@@ -35,9 +35,9 @@ export const fondaco1913Evidence = {
     'La veduta del 1913 riprende il prospetto sul canale dalla fotografia di Filippi del settembre 1908 e rappresenta in modo schematico il lucernario in ferro e vetro sopra la corte. Restano incerti il profilo e la data di posa.',
   ),
   attributes: {
-    height: { grade: 'D', sourceIds: [], note: bi(
-      'The eaves, window levels and arch heights use the existing schematic model dimensions.',
-      'Le quote di gronda e delle finestre e le altezze delle arcate riprendono le dimensioni schematiche del modello esistente.',
+    height: { grade: 'C', sourceIds: ['fondaco-dei-tedeschi-osm-part', filippi], note: bi(
+      'The walls keep the model’s 21.8 m eaves, used in every edition from c. 1729. OpenStreetMap tags a part of the standing building at 21 m, and Filippi’s September 1908 photograph shows the same canal front before this edition, so the height is carried to 1913 at C. Window levels and arch heights are schematic.',
+      'I muri mantengono la gronda del modello a 21,8 m, usata in tutte le edizioni dal 1729 circa. OpenStreetMap indica per una parte dell’edificio esistente un’altezza di 21 m e la fotografia di Filippi del settembre 1908 mostra lo stesso prospetto sul canale prima di questa edizione, perciò l’altezza è riportata al 1913 con grado C. Le quote delle finestre e delle arcate sono schematiche.',
     ) },
     roof: { grade: 'C', sourceIds: [molteni], note: roofNote },
     appearance: { grade: 'C', sourceIds: [filippi], note: appearanceNote },

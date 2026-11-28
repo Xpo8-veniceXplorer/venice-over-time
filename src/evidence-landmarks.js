@@ -172,8 +172,12 @@ const giorgio1997 = bi(
   'In 1997 the island holds Palladio’s church, the monastery ranges and the bell tower completed in 1791. The walls follow the modern outlines, which match the August 1996 and 9 July 1998 aerial frames over the whole island. The church and monastery take pipeline heights. The bell tower follows Silvio Mazzoleni’s 1970 survey, with its apex about 69 m above the drawn church grade. Jerome Bon’s photograph of August 1997 shows the façade, dome, tower and monastery roofs.',
   'Nel 1997 l’isola comprende la chiesa di Palladio, i corpi del monastero e il campanile ultimato nel 1791. I muri seguono le sagome attuali, che corrispondono ai fotogrammi aerei dell’agosto 1996 e del 9 luglio 1998 sull’intera isola. Chiesa e monastero hanno altezze ricavate dalla pipeline. Il campanile segue il rilievo di Silvio Mazzoleni del 1970, con la punta a circa 69 m sopra il piano di campagna disegnato per la chiesa. La fotografia di Jerome Bon dell’agosto 1997 mostra facciata, cupola, campanile e tetti del monastero.')
 const giorgioToday = bi(
-  'Today the walls follow the current map. The church body takes its 22.1 m eaves from CTRN record 2813553, and the monastery ranges carry pipeline heights. The bell tower is still drawn at the 38 m height cap, whereas Mazzoleni’s 1970 survey and the 1997 edition put its apex at about 69 m. The photograph of 11 February 2023 shows the façade, dome, tower and roofs.',
-  'Oggi i muri seguono la cartografia attuale. Il corpo della chiesa ha la gronda a 22,1 m dalla scheda CTRN 2813553 e i corpi del monastero hanno altezze ricavate dalla pipeline. Il campanile è ancora disegnato al limite di 38 m, mentre il rilievo di Mazzoleni del 1970 e l’edizione del 1997 ne collocano la punta a circa 69 m. La fotografia dell’11 febbraio 2023 mostra facciata, cupola, campanile e tetti.')
+  'Today the walls follow the current map. The church body takes its 22.1 m eaves from CTRN record 2813553, and the monastery ranges carry pipeline heights. The bell tower follows Silvio Mazzoleni’s 1970 survey, as in 1997, with its apex about 69 m above the drawn church grade. The photograph of 11 February 2023 shows the façade, dome, tower and roofs.',
+  'Oggi i muri seguono la cartografia attuale. Il corpo della chiesa ha la gronda a 22,1 m dalla scheda CTRN 2813553 e i corpi del monastero hanno altezze ricavate dalla pipeline. Il campanile segue il rilievo di Silvio Mazzoleni del 1970, come nel 1997, con la punta a circa 69 m sopra il piano di campagna disegnato per la chiesa. La fotografia dell’11 febbraio 2023 mostra facciata, cupola, campanile e tetti.')
+// c. 1729 to 1913 draw the modern outlines with their pipeline heights, not the 1500 proxy the shared note describes.
+const giorgioEarlier = bi(
+  'From c. 1729 to 1913 the island holds Palladio’s church, designed in 1565 with its façade of 1607–11, and the monastery. The walls are modern outlines carried back, with heights inferred from their type or kept from Today, so heights, roofs and appearance stay schematic. In 1913 the crossing dome has its own record. The bell tower is a placeholder block from the modern outline. Levi records that the earlier tower fell on 27 February 1774 and that the present one was completed on 24 December 1791. The harbor wall and the twentieth-century theatre have separate dated changes.',
+  'Dal 1729 circa al 1913 l’isola comprende la chiesa di Palladio, progettata nel 1565 e con la facciata del 1607–11, e il monastero. I muri sono sagome moderne riportate indietro, con altezze dedotte dalla tipologia o mantenute da Oggi, perciò altezze, coperture e aspetto restano schematici. Nel 1913 la cupola della crociera ha una scheda propria. Il campanile è un volume segnaposto ricavato dalla sagoma moderna. Levi registra che il campanile precedente crollò il 27 febbraio 1774 e che quello attuale fu compiuto il 24 dicembre 1791. La diga foranea e il teatro novecentesco hanno modifiche datate distinte.')
 
 export const sites = {
   'ponte-di-rialto': civil('san-polo', [
@@ -228,10 +232,10 @@ export const sites = {
   ], bi('The earlier depot is conjectural. Canaletto’s view supports the c. 1729 canal-front chimney caps. The courtyard is modeled open through c. 1886, with a schematic iron-and-glass cover in 1913. The 1997 roof is inferred from the August 1996 aerial image. Its first installation date and exact profile remain uncertain. Today’s edition shows the post-conversion roof terrace.', 'Il fondaco precedente è ipotetico. La veduta di Canaletto documenta i comignoli del prospetto sul canale per il 1729 circa. Il cortile è rappresentato scoperto fino al 1886 circa e con una copertura schematica in ferro e vetro nel 1913. La copertura del 1997 è dedotta dalla ripresa aerea dell’agosto 1996. Restano incerti la data della prima posa e il profilo esatto. L’edizione odierna mostra la terrazza sul tetto realizzata con la riconversione.')),
   'san-giorgio-maggiore': civil('san-marco', [
     form(0, 'proxy', 'Modern proxy for the earlier complex', 'Sagome moderne per il complesso precedente', 'CDDDDC', ['1500', 'giorgio-palladio-church']),
-    form(1, 'proxy', 'Schematic church and monastery massing', 'Volumi schematici della chiesa e del monastero', 'CCDDDC'),
+    { ...form(1, 'proxy', 'Schematic church and monastery massing', 'Volumi schematici della chiesa e del monastero', 'CCDDDC'), note: giorgioEarlier },
     { ...form(6, 'present', 'Palladian church, monastery and bell tower', 'Chiesa palladiana, monastero e campanile', 'CCCCCC',
       ['1997', 'san-giorgio-bon-1997', 'mase-orthophoto-1994-1998']), note: giorgio1997 },
-    { ...form(7, 'present', 'Palladian church, monastery and bell tower', 'Chiesa palladiana, monastero e campanile', 'CCDCCC',
+    { ...form(7, 'present', 'Palladian church, monastery and bell tower', 'Chiesa palladiana, monastero e campanile', 'CCCCCC',
       ['today', 'arpav-ctrn-edifici', 'san-giorgio-photo-2023']), note: giorgioToday },
   ],bi('The 1500 woodcut shows the earlier church, tower and monastery. Their footprints and heights are unresolved. The ordinary modern outlines still stand in for the earlier complex in the 1500 scene. The later harbor wall and the twentieth-century theatre have separate dated changes.', 'La xilografia del 1500 raffigura la chiesa precedente, il campanile e il monastero. Le loro sagome e altezze restano incerte. Nella scena del 1500 il complesso precedente è ancora rappresentato da sagome edilizie moderne generiche. La diga foranea successiva e il teatro novecentesco hanno modifiche datate distinte.')),
   'ponte-della-costituzione': civil('santa-croce', [
@@ -300,15 +304,22 @@ export const siteEvidence = {
         'La fotografia di Bon raffigura la facciata bianca, la cupola e il campanile in laterizio con il rivestimento verde. I muri disegnati hanno finiture generiche, perciò l’aspetto resta C.') },
     },
     today: {
-      height: { grade: 'D', sourceIds: ['arpav-ctrn-edifici', 'san-giorgio-mazzoleni-south'], note: bi(
-        'The church body’s CTRN eaves and the monastery’s pipeline heights would support C, but the bell tower is drawn at the 38 m cap instead of the surveyed apex of about 69 m. The height stays D until the next Today bake carries the surveyed tower forward.',
-        'La gronda CTRN del corpo della chiesa e le altezze del monastero ricavate dalla pipeline giustificherebbero il grado C, ma il campanile è disegnato al limite di 38 m invece che alla punta rilevata di circa 69 m. L’altezza resta D finché il prossimo bake di Oggi non riprenderà il campanile rilevato.') },
+      height: { grade: 'C', sourceIds: ['arpav-ctrn-edifici', 'san-giorgio-mazzoleni-south', 'san-giorgio-mazzoleni-transverse'], note: bi(
+        'The church body takes its CTRN eaves and the monastery ranges take pipeline heights inferred from their type. The bell tower follows Mazzoleni’s 1970 survey, as in 1997, which puts the roof seat at about 56–57 m and the apex at about 69–70.5 m above the drawn church grade. The tower’s threshold and its tie to ZMPS remain unknown.',
+        'Il corpo della chiesa ha la gronda CTRN e i corpi del monastero hanno altezze dedotte dalla tipologia tramite la pipeline. Il campanile segue il rilievo di Mazzoleni del 1970, come nel 1997, che colloca l’imposta della copertura a circa 56–57 m e la punta a circa 69–70,5 m sopra il piano di campagna disegnato per la chiesa. Restano ignoti la soglia del campanile e il raccordo allo ZMPS.') },
       roof: { grade: 'C', sourceIds: ['san-giorgio-photo-2023'], note: bi(
-        'The 2023 photograph shows the dome, the tower’s green cladding and the monastery’s pitched tiled roofs. Pitches, coverings and the capped tower roof are inferred.',
-        'La fotografia del 2023 mostra la cupola, il rivestimento verde del campanile e i tetti a falde in coppi del monastero. Pendenze, manti e la copertura del campanile tronco sono dedotti.') },
+        'The 2023 photograph shows the dome, the tower’s green cladding and the monastery’s pitched tiled roofs. Pitches and coverings are inferred.',
+        'La fotografia del 2023 mostra la cupola, il rivestimento verde del campanile e i tetti a falde in coppi del monastero. Pendenze e manti sono dedotti.') },
       appearance: { grade: 'C', sourceIds: ['san-giorgio-photo-2023'], note: bi(
         'The 2023 photograph depicts the white façade, the dome and the brick tower with its green cladding. The drawn walls use generic finishes, so the appearance stays C.',
         'La fotografia del 2023 raffigura la facciata bianca, la cupola e il campanile in laterizio con il rivestimento verde. I muri disegnati hanno finiture generiche, perciò l’aspetto resta C.') },
+    },
+  },
+  'fondaco-dei-tedeschi': {
+    1997: {
+      height: { grade: 'C', sourceIds: ['fondaco-dei-tedeschi-osm-part', 'mase-orthophoto-1994-1998'], note: bi(
+        'The walls keep the model’s 21.8 m eaves, used in every edition from c. 1729. OpenStreetMap tags a part of the building at 21 m, and the August 1996 frame shows the same roofs in plan, so the height of the standing building is carried to 1997 at C. The frame itself cannot measure height.',
+        'I muri mantengono la gronda del modello a 21,8 m, usata in tutte le edizioni dal 1729 circa. OpenStreetMap indica per una parte dell’edificio un’altezza di 21 m e il fotogramma dell’agosto 1996 mostra in pianta le stesse coperture, perciò l’altezza dell’edificio esistente è riportata al 1997 con grado C. Il fotogramma da solo non consente di misurare l’altezza.') },
     },
   },
 }
@@ -483,6 +494,11 @@ placeEvents.arsenale.sort((a, b) => a.earliest - b.earliest)
 
 positionSources['fondaco-dei-tedeschi'] = addReference('fondaco-dei-tedeschi-osm', 'Fondaco dei Tedeschi', 'OpenStreetMap', 'https://www.openstreetmap.org/way/138803475', {
   acquisition: 'atlas', rights: bi('ODbL 1.0', 'ODbL 1.0'),
+})
+addReference('fondaco-dei-tedeschi-osm-part', 'Fondaco dei Tedeschi · OpenStreetMap way 449267983', 'OpenStreetMap', 'https://www.openstreetmap.org/way/449267983', {
+  acquisition: 'inspected', rights: bi('ODbL 1.0', 'ODbL 1.0'),
+  limits: bi('A building part of the Fondaco tagged with a height of 21 m. The tag gives no datum or survey date.',
+    'Parte dell’edificio del Fondaco con un’altezza indicata di 21 m. L’etichetta non indica il riferimento altimetrico né la data del rilievo.'),
 })
 addReference('fondaco-fire', 'Fondaco dei Tedeschi', 'Venice Tourism', 'https://www.venice-tourism.com/en/places/san-marco-district/fondaco-dei-tedeschi')
 addReference('fondaco-sanudo-1505', 'I diarii di Marino Sanuto, vol. VI (1881), col. 126', 'Getty Research Institute · Internet Archive',
