@@ -1,3 +1,4 @@
+import reviews from '../data/city-reviews.json' with { type: 'json' }
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
@@ -68,7 +69,8 @@ test('Dorsoduro Today presents the revised Cubo chronology and one district summ
     assert.doesNotMatch(gesuatiCard, /· ·/)
     const era = editions(locale).find(edition => edition.id === 'today')
     const panel = reviewPanel(era, places[0], places, '', locale)
-    assert.equal(panel.split(html(audit.note[locale])).length, 2)
+    // The panel shows the row's current research note once and keeps the fixed-area audit download.
+    assert.equal(panel.split(html(reviews['dorsoduro/today'].research.note[locale])).length, 2)
     assert.ok(panel.includes('href="/reviews/district-audits/dorsoduro-today.json" download'))
   }
 })
