@@ -517,7 +517,7 @@
         "height": 0,
         "label": {"en": "Bragora and Santa Ternita settled ground", "it": "Suolo abitato della Bragora e di Santa Ternita"},
         "note": {"en": "A patch around the documented parish cores joins the modeled houses to the shore above the basin.", "it": "Una zona attorno ai nuclei parrocchiali documentati raccorda le case rappresentate alla riva verso il bacino."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
         "sourceIds": ["med-dorigo", "med-paolino", "med-barbari", "med-modern-map"],
         "site": "medieval-castello"
       }
@@ -537,7 +537,7 @@
         "height": 0,
         "label": {"en": "Castello bank facing Olivolo", "it": "Riva di Castello verso Olivolo"},
         "note": {"en": "Local dry ground links the western Olivolo approach to the parish waterfront. The low medieval shore remains uncertain.", "it": "Il terreno asciutto raccorda l’accesso occidentale di Olivolo alla riva di contrada. La bassa riva medievale rimane incerta."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
         "sourceIds": ["med-dorigo", "med-olivolo", "med-paolino", "med-barbari", "med-modern-map"],
         "site": "medieval-castello"
       }
@@ -777,7 +777,7 @@
         "height": 0,
         "label": {"en": "Wet ground at the future Santi Giovanni e Paolo", "it": "Bassure sul futuro sito dei Santi Giovanni e Paolo"},
         "note": {"en": "The Dominican tradition places the 1234 grant on marsh. The zone illustrates the setting before that grant.", "it": "La tradizione domenicana colloca la donazione del 1234 in un’area paludosa. La zona illustra il contesto precedente alla concessione."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
         "sourceIds": ["med-dorigo", "med-zanipolo", "med-modern-map"],
         "site": "medieval-zanipolo"
       }
@@ -877,7 +877,7 @@
         "height": 0,
         "label": {"en": "Olivolo channel", "it": "Canale di Olivolo"},
         "note": {"en": "The channel separates the episcopal island from the adjoining Castello shore. Its local course and width are generalized.", "it": "Il canale separa l’isola episcopale dalla riva contigua di Castello. Tracciato locale e larghezza sono indicativi."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
         "sourceIds": ["med-dorigo", "med-olivolo", "med-paolino", "med-barbari", "med-modern-map"],
         "site": "medieval-castello"
       }
@@ -897,7 +897,7 @@
         "height": 0,
         "label": {"en": "Olivolo episcopal ground", "it": "Area episcopale di Olivolo"},
         "note": {"en": "The documented episcopal site occupies Olivolo, by today’s San Pietro di Castello. The patch suggests the core of the precinct in both editions. Its medieval extent is uncertain.", "it": "La sede episcopale documentata occupa Olivolo, presso l’odierno San Pietro di Castello. L’area suggerisce il nucleo del complesso in entrambe le edizioni. La sua estensione medievale è incerta."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
         "sourceIds": ["med-dorigo", "med-olivolo", "med-paolino", "med-barbari", "med-modern-map"],
         "site": "medieval-castello"
       }
