@@ -1,0 +1,1818 @@
+{
+  "area": "giudecca",
+  "edition": "today",
+  "key": "giudecca/today",
+  "stage": "editor",
+  "status": "passed",
+  "reviewer": "Atlas historical editor · Giudecca 1997 and Today (Claude)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/giudecca-today-editor.json",
+  "note": {
+    "en": "Of 258 checks on 43 sampled outlines, 5 failed (1.94%), within the 2% limit. Three flat roofs are drawn with ridges, a greenhouse has a house façade and a kiosk-sized square stands 12 m tall. Every survey height matches the pinned CTRN record and every OSM height its tags. The four mandatory buildings hold their grades. Systematic faults outside the sample are listed for the bake.",
+    "it": "Su 258 verifiche relative a 43 sagome del campione, 5 hanno avuto esito negativo (1,94%), entro il limite del 2%. Tre tetti piani sono disegnati con un colmo, una serra ha una facciata domestica e un piccolo volume delle dimensioni di un chiosco è alto 12 m. Ogni altezza di rilievo corrisponde alla scheda CTRN fissata e ogni altezza OSM ai suoi attributi. I quattro edifici obbligatori confermano i propri gradi. I difetti sistematici fuori campione sono elencati per la rielaborazione."
+  },
+  "provenance": {
+    "en": "Run by the agent that drew and checked this sample. Independence comes from the separate independent stage, run by a reviewer from another model family.",
+    "it": "Eseguito dall’agente che ha estratto e verificato questo campione. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
+  },
+  "branch": "t3/audit-giudecca-1997-today",
+  "reviewedRevision": "c0246a4b338e871fcb53876a78bf10ad235c8851",
+  "reviewedFiles": {
+    "data/giudecca-1997.json": "b6818b9b30040ae77a23caed2873f83dc6e93f2c23d09a3acef7e9bdb87377c2",
+    "data/giudecca-1997-stock-cutouts.json": "f6d2cd950f976e9342688b0285d793efcffd62bc9794980da3d121d458863b49",
+    "public/city/giudecca-1997.geojson": "b0b7909a793763c39dd29d18c71f73eea8adfcd0b7cf4b542ceb1813b90677fd",
+    "data/period-city/city-1997.geojson.gz": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654",
+    "data/period-city/today-heights.json.gz": "c4fef27018d397fb91eebbae6e4eb3e420bf3f3b573d0c40a952b72bdd9549e7",
+    "data/period-city/osm-tags.json.gz": "33683d83fd81dc2d2b62875863e57f7e4505386eee81034449a4c6bedce0b8c6",
+    "data/period-city/tile-evidence.json": "c2b04c8bd130deeb95eb8ca7134a76df2013b46750fb5f79a5b906917b344430",
+    "data/period-city/bake-overrides.json": "9b8099ba648b8f8c25904eeae878018a08e86f93b40476fdae17eb70653fe520",
+    "data/period-city/events.json": "9071d4ee3a939ca7c00e09a97029463f1d1b29a647a024409bf3801c99bd4252",
+    "data/period-city/post-1997.json": "8fa33937450b976d9b8827f78e91209ee8a9ee378293f01c1c32804faad9a6d6",
+    "data/ctrn-venice.json.gz": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce",
+    "data/district-work/giudecca-today-junghans.json": "5558956069b3d43ed590490f8877be7a399688486b26cabb163919c67a97bb97",
+    "data/district-work/giudecca-today-ponte-scuole.json": "ee52d524ba3931b35522027aa77efc15f548c7439cc9d320ab9c7d31eb5344b8",
+    "scripts/giudecca_1997.py": "1ee6ee998eb4ca8db440ac7d2cfe529d9dfbc0e89916130aff118398abc48b7d",
+    "scripts/period_city/modern.py": "7e76f10b6047645e6fe39cf34175e644da88a095ad1ce5d5b9e25bc762c18955",
+    "src/giudecca-evidence.js": "cf26b8a48e1c4ddc43c2c204464b8ac413ffc263cc020e34f1defb62b8c6f469",
+    "src/giudecca-today-evidence.js": "85fd8337ae0cd8a4e378cb5e45948fbb5f83c54cbe2c906d848ee339f7c66775",
+    "src/city-evidence.js": "a6a5cd2cb55ecb632bc65bad14c6e4dd5b9d8c74eb1fcb26cddefc178cc87ba2",
+    "src/pipeline-evidence.js": "2f0620cd2ee6170ee2deb7c3ebfa9159ea9216e8f7c9ddb676b83f77cef9b31d"
+  },
+  "draw": {
+    "run": "giudecca-today-wave2-c0246a4",
+    "population": 842,
+    "sampleSize": 43,
+    "mandatory": 6,
+    "method": "scripts/city-audit-tiles.mjs | scripts/city-audit-inventory.py --area giudecca --era today --run giudecca-today-wave2-c0246a4 | scripts/evidence-audit.mjs sample",
+    "inventoryDigest": "e19162739993fa9863b6169a91d86cbda3df0135821b082b764aecc25c545b77",
+    "download": "/reviews/ordinary/giudecca-today.json"
+  },
+  "gradeScore": {
+    "sampledChecks": 258,
+    "sampledFailed": 5,
+    "sampledFailurePercent": 1.94,
+    "mandatoryChecked": 24,
+    "mandatoryFailed": 0,
+    "allCheckedFailurePercent": 1.77,
+    "limitPercent": 2,
+    "byAttribute": {
+      "position": {
+        "supported": 43,
+        "failed": 0
+      },
+      "footprint": {
+        "supported": 43,
+        "failed": 0
+      },
+      "height": {
+        "supported": 42,
+        "failed": 1
+      },
+      "roof": {
+        "supported": 40,
+        "failed": 3
+      },
+      "appearance": {
+        "supported": 42,
+        "failed": 1
+      },
+      "date": {
+        "supported": 43,
+        "failed": 0
+      }
+    },
+    "mandatoryEvents": [
+      "il-redentore-1577",
+      "il-redentore-1592"
+    ]
+  },
+  "method": {
+    "en": "Each sampled tile height was traced to its pipeline row and then to the OSM tags or the pinned CTRN record. Position, footprint, roof and date were compared with the 1996 and 1998 flights for 1997 and with the 2025 WorldView-3 view for Today, and every doubtful case with all three. Appearance was checked against the tags and the visible building use. An attribute fails only when the evidence contradicts it; unconfirmed cases are noted.",
+    "it": "Ogni altezza del campione è stata ricondotta alla sua riga nella pipeline e quindi agli attributi OSM o alla scheda CTRN fissata. Posizione, sagoma, copertura e data sono state confrontate con i voli del 1996 e del 1998 per il 1997 e con la ripresa WorldView-3 del 2025 per l’edizione attuale, e ogni caso dubbio con tutte e tre. L’aspetto è stato controllato sugli attributi e sull’uso visibile dell’edificio. Un attributo fallisce solo se le fonti lo contraddicono; i casi non confermati sono annotati."
+  },
+  "findings": [
+    {
+      "id": "ctrn-2826133-fe318a29ebe9ac1a",
+      "rank": 1,
+      "heightTrace": "CTRN 2826133: gronda 4.81 m, piede 1.71 m, altezza 3.10 m (pinned snapshot)",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Low surveyed structure beside the lane; not contradicted."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Low surveyed structure beside the lane; not contradicted."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "CTRN 2826133: gronda 4.81 m, piede 1.71 m, altezza 3.10 m (pinned snapshot)"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Low surveyed structure beside the lane; not contradicted."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Low surveyed structure beside the lane; not contradicted."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Low surveyed structure beside the lane; not contradicted."
+        }
+      }
+    },
+    {
+      "id": "osm-20804210-fd31522eb9e7241f",
+      "rank": 2,
+      "heightTrace": "OSM way 138843726: building:levels=3 × 3.7692 m = 11.31 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Present in 2025."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Present in 2025."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "OSM way 138843726: building:levels=3 × 3.7692 m = 11.31 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "failed",
+          "basis": "WorldView-3 shows a grey flat roof with skylights. The tiles draw a tiled roof with a ridge."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Present in 2025."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Present in 2025."
+        }
+      }
+    },
+    {
+      "id": "ctrn-2812760-b3787ac12a8f8d79",
+      "rank": 3,
+      "heightTrace": "CTRN 2812760: gronda 7.36 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the canal-side tiled roofs."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the canal-side tiled roofs."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "CTRN 2812760: gronda 7.36 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the canal-side tiled roofs."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the canal-side tiled roofs."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the canal-side tiled roofs."
+        }
+      }
+    },
+    {
+      "id": "ctrn-2813499-6245153cc52dffb1",
+      "rank": 4,
+      "heightTrace": "CTRN 2813499: gronda 11.09 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the convent roofs south of the Redentore dome."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the convent roofs south of the Redentore dome."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "CTRN 2813499: gronda 11.09 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the convent roofs south of the Redentore dome."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the convent roofs south of the Redentore dome."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the convent roofs south of the Redentore dome."
+        }
+      }
+    },
+    {
+      "id": "osm-23828290-856c7cc374c76c7e",
+      "rank": 5,
+      "heightTrace": "OSM way 138800846: building=commercial, building:levels=2 × 3.7692 m = 7.54 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Present in 2025."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Present in 2025."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "OSM way 138800846: building=commercial, building:levels=2 × 3.7692 m = 7.54 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "failed",
+          "basis": "WorldView-3 shows a flat roof with rooftop plant. The tiles draw a ridge."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Present in 2025."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Present in 2025."
+        }
+      }
+    },
+    {
+      "id": "ctrn-2812729-def71f23010cd764",
+      "rank": 6,
+      "heightTrace": "CTRN 2812729: gronda 8.86 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On tiled roofs."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On tiled roofs."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "CTRN 2812729: gronda 8.86 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On tiled roofs."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On tiled roofs."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On tiled roofs."
+        }
+      }
+    },
+    {
+      "id": "osm-20804210-551c89824717785b",
+      "rank": 7,
+      "heightTrace": "CTRN block median 14.62 m (survey 2813524)",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the long range."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the long range."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "CTRN block median 14.62 m (survey 2813524)"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the long range."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the long range."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the long range."
+        }
+      }
+    },
+    {
+      "id": "osm-20804210-9f897cea2108ae8f",
+      "rank": 8,
+      "heightTrace": "OSM way 138803639: building:levels=3 × 3.7692 m = 11.31 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Waterfront group present in 2025."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Waterfront group present in 2025."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "OSM way 138803639: building:levels=3 × 3.7692 m = 11.31 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Waterfront group present in 2025."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Waterfront group present in 2025."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Waterfront group present in 2025."
+        }
+      }
+    },
+    {
+      "id": "ctrn-2826067-d98f986f7be2a22a",
+      "rank": 9,
+      "heightTrace": "CTRN 2826067: gronda 7.89 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the boatyard shed roof."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the boatyard shed roof."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "CTRN 2826067: gronda 7.89 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the boatyard shed roof."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the boatyard shed roof."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the boatyard shed roof."
+        }
+      }
+    },
+    {
+      "id": "osm-490573610-d221b6c858b5463b",
+      "rank": 10,
+      "heightTrace": "OSM way 791404716: building:levels=4 × 3.7692 m = 15.08 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Block present in 2025."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Block present in 2025."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "OSM way 791404716: building:levels=4 × 3.7692 m = 15.08 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Block present in 2025."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Block present in 2025."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Block present in 2025."
+        }
+      }
+    },
+    {
+      "id": "ctrn-2811327-86ba704c09c5144d",
+      "rank": 11,
+      "heightTrace": "CTRN 2811327: gronda 7.22 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the long striped shed roof."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the long striped shed roof."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "CTRN 2811327: gronda 7.22 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the long striped shed roof."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the long striped shed roof."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the long striped shed roof."
+        }
+      }
+    },
+    {
+      "id": "osm-20804210-37c1471ceb986023",
+      "rank": 12,
+      "heightTrace": "CTRN 2813203 eaves 12.23 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On a tiled range."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On a tiled range."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "CTRN 2813203 eaves 12.23 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On a tiled range."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On a tiled range."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On a tiled range."
+        }
+      }
+    },
+    {
+      "id": "osm-1388415380-3b75a7741535f183",
+      "rank": 13,
+      "heightTrace": "No OSM height tags; CTRN type median for casa, 12.32 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Long tiled range present in 2025."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Long tiled range present in 2025."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "No OSM height tags; CTRN type median for casa, 12.32 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Long tiled range present in 2025."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Long tiled range present in 2025."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Long tiled range present in 2025."
+        }
+      }
+    },
+    {
+      "id": "ctrn-2810600-ad8685648743cf4f",
+      "rank": 14,
+      "heightTrace": "CTRN 2810600: gronda 5.48 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On roofs by the quay."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On roofs by the quay."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "CTRN 2810600: gronda 5.48 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On roofs by the quay."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On roofs by the quay."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On roofs by the quay."
+        }
+      }
+    },
+    {
+      "id": "ctrn-2812704-d6112ef5313297e1",
+      "rank": 15,
+      "heightTrace": "CTRN 2812704: gronda 7.88 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Partly under tree canopy; not contradicted."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Partly under tree canopy; not contradicted."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "CTRN 2812704: gronda 7.88 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Partly under tree canopy; not contradicted."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Partly under tree canopy; not contradicted."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Partly under tree canopy; not contradicted."
+        }
+      }
+    },
+    {
+      "id": "ctrn-2812932-977e78254744d1f2",
+      "rank": 16,
+      "heightTrace": "CTRN 2812932: gronda 11.82 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the large shed roof."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the large shed roof."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "CTRN 2812932: gronda 11.82 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the large shed roof."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the large shed roof."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the large shed roof."
+        }
+      }
+    },
+    {
+      "id": "osm-1388427242-59c79305fb31fd45",
+      "rank": 17,
+      "heightTrace": "CTRN 2810719 eaves 8.95 m (OSM height=9)",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Present in 2025."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Present in 2025."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "CTRN 2810719 eaves 8.95 m (OSM height=9)"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "failed",
+          "basis": "WorldView-3 shows a flat roof with rooftop units. The tiles draw a ridge."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Present in 2025."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Present in 2025."
+        }
+      }
+    },
+    {
+      "id": "osm-1388412270-bea4812774e62a61",
+      "rank": 18,
+      "heightTrace": "OSM way 791786704: building:levels=2 × 3.7692 m = 7.54 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Canal-side house present in 2025."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Canal-side house present in 2025."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "OSM way 791786704: building:levels=2 × 3.7692 m = 7.54 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Canal-side house present in 2025."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Canal-side house present in 2025."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Canal-side house present in 2025."
+        }
+      }
+    },
+    {
+      "id": "ctrn-2811794-86b6a469e0570d5e",
+      "rank": 19,
+      "heightTrace": "CTRN 2811794: gronda 8.00 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the hall roof."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the hall roof."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "CTRN 2811794: gronda 8.00 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the hall roof."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the hall roof."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the hall roof."
+        }
+      }
+    },
+    {
+      "id": "osm-23828290-ba67c136cd577d96",
+      "rank": 20,
+      "heightTrace": "OSM way 138800789: building:levels=2 × 3.7692 m = 7.54 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Corner house on the quay."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Corner house on the quay."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "OSM way 138800789: building:levels=2 × 3.7692 m = 7.54 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Corner house on the quay."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Corner house on the quay."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Corner house on the quay."
+        }
+      }
+    },
+    {
+      "id": "osm-1388010670-eb99e82f0e45662b",
+      "rank": 21,
+      "heightTrace": "OSM way 791931462: building:levels=1 × 3.7692 m = 3.77 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Low structure; not contradicted."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Low structure; not contradicted."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "OSM way 791931462: building:levels=1 × 3.7692 m = 3.77 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Low structure; not contradicted."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Low structure; not contradicted."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Low structure; not contradicted."
+        }
+      }
+    },
+    {
+      "id": "ctrn-2812245-3e4b1f44a4cd5a57",
+      "rank": 22,
+      "heightTrace": "CTRN 2812245: gronda 6.78 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On tiled roofs."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On tiled roofs."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "CTRN 2812245: gronda 6.78 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On tiled roofs."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On tiled roofs."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On tiled roofs."
+        }
+      }
+    },
+    {
+      "id": "ctrn-2811613-b55655b5c5d7792a",
+      "rank": 23,
+      "heightTrace": "CTRN 2811613: gronda 5.25 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On tiled roofs by the canal."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On tiled roofs by the canal."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "CTRN 2811613: gronda 5.25 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On tiled roofs by the canal."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On tiled roofs by the canal."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On tiled roofs by the canal."
+        }
+      }
+    },
+    {
+      "id": "ctrn-2811959-6019c010af6d6102",
+      "rank": 24,
+      "heightTrace": "CTRN 2811959: gronda 7.90 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Over roof and court edge; not contradicted."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Over roof and court edge; not contradicted."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "CTRN 2811959: gronda 7.90 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Over roof and court edge; not contradicted."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Over roof and court edge; not contradicted."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Over roof and court edge; not contradicted."
+        }
+      }
+    },
+    {
+      "id": "osm-19269850-86b0cafc196305d0",
+      "rank": 25,
+      "heightTrace": "No OSM height tags; CTRN type median for casa, 12.32 m on an 18.6 m² footprint",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small structure present."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small structure present."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "failed",
+          "basis": "A kiosk-sized square at the canal end by the bridge. WorldView-3 shows no tall form or shadow."
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small structure present."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small structure present."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small structure present."
+        }
+      }
+    },
+    {
+      "id": "osm-20804210-7afd397979786661",
+      "rank": 26,
+      "heightTrace": "OSM way 138841106: building:levels=3 × 3.7692 m = 11.31 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "House by the garden present in 2025."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "House by the garden present in 2025."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "OSM way 138841106: building:levels=3 × 3.7692 m = 11.31 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "House by the garden present in 2025."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "House by the garden present in 2025."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "House by the garden present in 2025."
+        }
+      }
+    },
+    {
+      "id": "ctrn-2812086-f1aae23f41a04d51",
+      "rank": 27,
+      "heightTrace": "CTRN 2812086: gronda 13.81 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Along a tiled range."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Along a tiled range."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "CTRN 2812086: gronda 13.81 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Along a tiled range."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Along a tiled range."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Along a tiled range."
+        }
+      }
+    },
+    {
+      "id": "ctrn-2811587-b83daf27133a58fb",
+      "rank": 28,
+      "heightTrace": "CTRN 2811587: gronda 9.60 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On roof and court edge; not contradicted."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On roof and court edge; not contradicted."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "CTRN 2811587: gronda 9.60 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On roof and court edge; not contradicted."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On roof and court edge; not contradicted."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On roof and court edge; not contradicted."
+        }
+      }
+    },
+    {
+      "id": "osm-23827960-9938428a0a23efb6",
+      "rank": 29,
+      "heightTrace": "OSM way 138843383: building=industrial, height=5 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small building by the bridge."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small building by the bridge."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "OSM way 138843383: building=industrial, height=5 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small building by the bridge."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small building by the bridge."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small building by the bridge."
+        }
+      }
+    },
+    {
+      "id": "osm-1388413220-abcc979252f7b05f",
+      "rank": 30,
+      "heightTrace": "OSM way 791786675: building=industrial, building:levels=1 × 3.7692 m = 3.77 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Long tiled building; not contradicted."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Long tiled building; not contradicted."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "OSM way 791786675: building=industrial, building:levels=1 × 3.7692 m = 3.77 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Long tiled building; not contradicted."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Long tiled building; not contradicted."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Long tiled building; not contradicted."
+        }
+      }
+    },
+    {
+      "id": "ctrn-2810717-4b0c13732e7c9bfe",
+      "rank": 31,
+      "heightTrace": "CTRN 2810717: gronda 16.62 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On a tall range."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On a tall range."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "CTRN 2810717: gronda 16.62 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On a tall range."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On a tall range."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On a tall range."
+        }
+      }
+    },
+    {
+      "id": "osm-23758100-61af48834b612b13",
+      "rank": 32,
+      "heightTrace": "OSM way 138801031: building:levels=4 × 3.7692 m = 15.08 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Mixed hipped and flat roofs; not contradicted."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Mixed hipped and flat roofs; not contradicted."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "OSM way 138801031: building:levels=4 × 3.7692 m = 15.08 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Mixed hipped and flat roofs; not contradicted."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Mixed hipped and flat roofs; not contradicted."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Mixed hipped and flat roofs; not contradicted."
+        }
+      }
+    },
+    {
+      "id": "osm-20804210-d2ca03e92c64bbb8",
+      "rank": 33,
+      "heightTrace": "CTRN 2811232 eaves 11.76 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Row building present in 2025."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Row building present in 2025."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "CTRN 2811232 eaves 11.76 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Row building present in 2025."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Row building present in 2025."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Row building present in 2025."
+        }
+      }
+    },
+    {
+      "id": "osm-1388412270-21e4392cd49e949a",
+      "rank": 34,
+      "heightTrace": "OSM way 791786717: building=industrial, building:levels=2 × 3.7692 m = 7.54 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Long tiled building."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Long tiled building."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "OSM way 791786717: building=industrial, building:levels=2 × 3.7692 m = 7.54 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Long tiled building."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Long tiled building."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Long tiled building."
+        }
+      }
+    },
+    {
+      "id": "osm-7917867120-57ee1f84c611cefc",
+      "rank": 35,
+      "heightTrace": "OSM way 791786713: building=greenhouse, height=3 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Present in 2025."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Present in 2025."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "OSM way 791786713: building=greenhouse, height=3 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Present in 2025."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "failed",
+          "basis": "The tags say building=greenhouse, and WorldView-3 shows a glazed house. facade_type has no greenhouse rule, so the wall draws a domestic casa façade."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Present in 2025."
+        }
+      }
+    },
+    {
+      "id": "ctrn-2810999-02fbc501d068f51c",
+      "rank": 36,
+      "heightTrace": "CTRN 2810999: gronda 13.44 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the large shed roof."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the large shed roof."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "CTRN 2810999: gronda 13.44 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the large shed roof."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the large shed roof."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On the large shed roof."
+        }
+      }
+    },
+    {
+      "id": "ctrn-2811597-3bd35f52b6cd3a17",
+      "rank": 37,
+      "heightTrace": "CTRN 2811597: gronda 9.15 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On tiled roofs."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On tiled roofs."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "CTRN 2811597: gronda 9.15 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On tiled roofs."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On tiled roofs."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On tiled roofs."
+        }
+      }
+    },
+    {
+      "id": "ctrn-2811730-563b171b935d632f",
+      "rank": 38,
+      "heightTrace": "CTRN 2811730: gronda 10.93 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On a grey roof."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On a grey roof."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "CTRN 2811730: gronda 10.93 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On a grey roof."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On a grey roof."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On a grey roof."
+        }
+      }
+    },
+    {
+      "id": "ctrn-2824929-1a9ae5aaf8747aa4",
+      "rank": 39,
+      "heightTrace": "CTRN 2824929: gronda 18.31 m, piede 5.61 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "At the corner of a tall building; image lean, not contradicted."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "At the corner of a tall building; image lean, not contradicted."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "CTRN 2824929: gronda 18.31 m, piede 5.61 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "At the corner of a tall building; image lean, not contradicted."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "At the corner of a tall building; image lean, not contradicted."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "At the corner of a tall building; image lean, not contradicted."
+        }
+      }
+    },
+    {
+      "id": "ctrn-2811338-b8847895699e279e",
+      "rank": 40,
+      "heightTrace": "CTRN 2811338: gronda 6.80 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On a dark flat roof."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On a dark flat roof."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "CTRN 2811338: gronda 6.80 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On a dark flat roof."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On a dark flat roof."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On a dark flat roof."
+        }
+      }
+    },
+    {
+      "id": "osm-23828290-f0543250e4ca58f3",
+      "rank": 41,
+      "heightTrace": "OSM way 140873398: building=industrial, building:levels=2 × 3.7692 m = 7.54 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Boatyard shed present in 2025."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Boatyard shed present in 2025."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "OSM way 140873398: building=industrial, building:levels=2 × 3.7692 m = 7.54 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Boatyard shed present in 2025."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Boatyard shed present in 2025."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Boatyard shed present in 2025."
+        }
+      }
+    },
+    {
+      "id": "ctrn-2810757-2705af8a57fcc34b",
+      "rank": 42,
+      "heightTrace": "CTRN 2810757: gronda 6.00 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On tiled roofs."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On tiled roofs."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "CTRN 2810757: gronda 6.00 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On tiled roofs."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On tiled roofs."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On tiled roofs."
+        }
+      }
+    },
+    {
+      "id": "ctrn-2812057-8439cdc6eba8736b",
+      "rank": 43,
+      "heightTrace": "CTRN 2812057: gronda 7.33 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On tiled roofs."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On tiled roofs."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "CTRN 2812057: gronda 7.33 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On tiled roofs."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On tiled roofs."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "On tiled roofs."
+        }
+      }
+    }
+  ],
+  "mandatoryFindings": [
+    {
+      "id": "il-redentore",
+      "grades": "CCCCCC",
+      "outcome": "supported",
+      "basis": "Landmark church as in 1997."
+    },
+    {
+      "id": "ctrn-2810851-4bb65067ed8aee12",
+      "grades": "CCCDDC",
+      "outcome": "supported",
+      "basis": "Ponte de le Scuole building; CTRN geometry and eaves match the pinned correction; opening checked by review 9094824b. D grades are understated, not overstated (artist stage)."
+    },
+    {
+      "id": "giudecca-junghans-a2-a3-ctrn-2826137-today",
+      "grades": "CCCDBB",
+      "outcome": "supported",
+      "basis": "Junghans A2–A3 ground vector; CTRN 2826137 with the WorldView-3 roof group and the Cino Zucchi chronology (1998–2002)."
+    },
+    {
+      "id": "giudecca-junghans-a2-a3-ctrn-2826139-today",
+      "grades": "CCCDBB",
+      "outcome": "supported",
+      "basis": "As 2826137."
+    }
+  ],
+  "bakeCorrections": [
+    {
+      "ids": [
+        "osm-20804210-023678542676b5e3",
+        "osm-20804210-7fffe6c949b2c3d5",
+        "osm-20804210-9012c7bd7c0d2a73",
+        "osm-20804210-d6f167d0264d1558",
+        "osm-20804210-f6726d0537930a01",
+        "osm-490573610-5e96c721866bda42",
+        "osm-490573610-cb093ed2024a5ba9"
+      ],
+      "attribute": "height",
+      "fix": "Give the seven kept walls their pipeline heights, grades and evidence keys; check the Molino Stucky envelope (osm-20804210-f6726d0537930a01) against the adjacent CTRN parts at 21.7–32.6 m."
+    },
+    {
+      "ids": [
+        "osm-20804210-fd31522eb9e7241f",
+        "osm-23828290-856c7cc374c76c7e",
+        "osm-1388427242-59c79305fb31fd45"
+      ],
+      "attribute": "roof",
+      "fix": "Draw flat roofs, as WorldView-3 2025 shows."
+    },
+    {
+      "ids": [
+        "osm-19269850-34c2fe9d9ecd434e",
+        "osm-19269850-51f8deebd2ea368e",
+        "osm-19269850-75fe6c3eaea17b88",
+        "osm-19269850-86b0cafc196305d0",
+        "osm-19269850-8b678d277c482e0c",
+        "osm-19269850-bf6d24fca98e46c5",
+        "osm-19269850-d75fdc25b745fd3a",
+        "osm-19269850-ec1bfba0aa79db70",
+        "osm-23827960-2349f69c738fedb7",
+        "osm-23827960-2fdea982dc36a1ad",
+        "osm-23827960-31b75c5990c49be0",
+        "osm-23827960-38b2c8b8866780a2",
+        "osm-23827960-57ca549f7babd516",
+        "osm-23827960-6d88ee3ff5e8025d",
+        "osm-23827960-7d638c6ffebe9e12",
+        "osm-23827960-7fdf43cd2d55c6cd",
+        "osm-23827960-80fcb05433e25127",
+        "osm-23827960-96db11d217f2774b",
+        "osm-23827960-9770207f18d09a96",
+        "osm-23827960-984b547e5b898844",
+        "osm-23827960-d44557f2c6388a98",
+        "osm-23827960-e071b3629dd0a6fc"
+      ],
+      "attribute": "height",
+      "fix": "As in 1997: untagged footprints under 30 m² take the casa type median."
+    },
+    {
+      "ids": [
+        "osm-7917867120-57ee1f84c611cefc"
+      ],
+      "attribute": "appearance",
+      "fix": "Greenhouse, not a house façade."
+    },
+    {
+      "ids": [
+        "osm-23827960-070a460089f3ab14"
+      ],
+      "attribute": "all",
+      "fix": "Garden wall on the quay drawn as a 12.3 m building; omit."
+    }
+  ],
+  "sources": {
+    "wv3-2025": {
+      "title": "Esri World Imagery, WorldView-3 Venice block, 30 March 2025",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "access": "Export crops viewed for every sampled Today outline and for doubtful 1997 outlines; no image is published"
+    },
+    "ctrn-snapshot": {
+      "title": "ARPAV CTRN Edifici, pinned atlas snapshot data/ctrn-venice.json.gz",
+      "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "access": "Every sampled survey wall compared with its snapshot record (piede, gronda, altezza). The live WFS refused the connection, so the snapshot was not re-compared with the service"
+    },
+    "osm-tags": {
+      "title": "OpenStreetMap tag snapshot data/period-city/osm-tags.json.gz (15 November 2026 extract)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "access": "Every sampled OSM height traced to its way or relation and tags"
+    },
+    "pipeline": {
+      "title": "Modern height pipeline tables city-1997.geojson.gz and today-heights.json.gz",
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/c0246a4b338e871fcb53876a78bf10ad235c8851/docs/period-city-modern.md",
+      "access": "Every sampled tile height compared with its pipeline row"
+    }
+  },
+  "previousReviews": [
+    {
+      "href": "./giudecca-today.json",
+      "sha256": "0ed235044e29a18af01254b2b64ed7fe2c33cc99f02810fe8025543749bf1c7e",
+      "reviewer": "Independent atlas review 9094824b",
+      "status": "corrections-required"
+    }
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Atlas historical editor · Giudecca 1997 and Today (Claude)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "Of 258 checks on 43 sampled outlines, 5 failed (1.94%), within the 2% limit. Three flat roofs are drawn with ridges, a greenhouse has a house façade and a kiosk-sized square stands 12 m tall. Every survey height matches the pinned CTRN record and every OSM height its tags. The four mandatory buildings hold their grades. Systematic faults outside the sample are listed for the bake.",
+      "it": "Su 258 verifiche relative a 43 sagome del campione, 5 hanno avuto esito negativo (1,94%), entro il limite del 2%. Tre tetti piani sono disegnati con un colmo, una serra ha una facciata domestica e un piccolo volume delle dimensioni di un chiosco è alto 12 m. Ogni altezza di rilievo corrisponde alla scheda CTRN fissata e ogni altezza OSM ai suoi attributi. I quattro edifici obbligatori confermano i propri gradi. I difetti sistematici fuori campione sono elencati per la rielaborazione."
+    },
+    "record": "/reviews/district-audits/giudecca-today-editor.json"
+  }
+}

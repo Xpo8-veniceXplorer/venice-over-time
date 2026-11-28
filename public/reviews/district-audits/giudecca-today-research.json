@@ -1,0 +1,140 @@
+{
+  "area": "giudecca",
+  "edition": "today",
+  "key": "giudecca/today",
+  "stage": "research",
+  "status": "corrections-required",
+  "reviewer": "Atlas research review · Giudecca 1997 and Today (Claude)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/giudecca-today-research.json",
+  "note": {
+    "en": "Today rests on the 15 November 2026 OpenStreetMap extract, the pinned CTRN survey, whose capture dates per building are unknown, and a March 2025 WorldView-3 view. The Veneto LiDAR gave no usable eaves. The plan’s check of changed buildings against the 2018, 2021 and 2024 regional orthophotos has not been run for Giudecca. The event list dates the Junghans conversion and the second ex Fregnan lot. It lacks the Molino Stucky hotel, opened in 2007, and the Campo di Marte housing, completed in 2004 and 2016.",
+    "it": "L’edizione attuale si basa sull’estratto OpenStreetMap del 15 novembre 2026, sul rilievo CTRN fissato nell’atlante, di cui non si conoscono le date di ripresa dei singoli edifici, e su una ripresa WorldView-3 del marzo 2025. Il LiDAR del Veneto non ha fornito gronde utilizzabili. Per la Giudecca non è ancora stato fatto il controllo, previsto dal piano, degli edifici cambiati sulle ortofoto regionali del 2018, 2021 e 2024. L’elenco degli eventi data la conversione della Junghans e il secondo lotto ex Fregnan. Mancano l’albergo del Molino Stucky, aperto nel 2007, e le case del Campo di Marte, completate nel 2004 e nel 2016."
+  },
+  "provenance": {
+    "en": "Run by the agent that drew and checked this sample. Independence comes from the separate independent stage, run by a reviewer from another model family.",
+    "it": "Eseguito dall’agente che ha estratto e verificato questo campione. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
+  },
+  "branch": "t3/audit-giudecca-1997-today",
+  "reviewedRevision": "c0246a4b338e871fcb53876a78bf10ad235c8851",
+  "reviewedFiles": {
+    "data/giudecca-1997.json": "b6818b9b30040ae77a23caed2873f83dc6e93f2c23d09a3acef7e9bdb87377c2",
+    "data/giudecca-1997-stock-cutouts.json": "f6d2cd950f976e9342688b0285d793efcffd62bc9794980da3d121d458863b49",
+    "public/city/giudecca-1997.geojson": "b0b7909a793763c39dd29d18c71f73eea8adfcd0b7cf4b542ceb1813b90677fd",
+    "data/period-city/city-1997.geojson.gz": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654",
+    "data/period-city/today-heights.json.gz": "c4fef27018d397fb91eebbae6e4eb3e420bf3f3b573d0c40a952b72bdd9549e7",
+    "data/period-city/osm-tags.json.gz": "33683d83fd81dc2d2b62875863e57f7e4505386eee81034449a4c6bedce0b8c6",
+    "data/period-city/tile-evidence.json": "c2b04c8bd130deeb95eb8ca7134a76df2013b46750fb5f79a5b906917b344430",
+    "data/period-city/bake-overrides.json": "9b8099ba648b8f8c25904eeae878018a08e86f93b40476fdae17eb70653fe520",
+    "data/period-city/events.json": "9071d4ee3a939ca7c00e09a97029463f1d1b29a647a024409bf3801c99bd4252",
+    "data/period-city/post-1997.json": "8fa33937450b976d9b8827f78e91209ee8a9ee378293f01c1c32804faad9a6d6",
+    "data/ctrn-venice.json.gz": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce",
+    "data/district-work/giudecca-today-junghans.json": "5558956069b3d43ed590490f8877be7a399688486b26cabb163919c67a97bb97",
+    "data/district-work/giudecca-today-ponte-scuole.json": "ee52d524ba3931b35522027aa77efc15f548c7439cc9d320ab9c7d31eb5344b8",
+    "scripts/giudecca_1997.py": "1ee6ee998eb4ca8db440ac7d2cfe529d9dfbc0e89916130aff118398abc48b7d",
+    "scripts/period_city/modern.py": "7e76f10b6047645e6fe39cf34175e644da88a095ad1ce5d5b9e25bc762c18955",
+    "src/giudecca-evidence.js": "cf26b8a48e1c4ddc43c2c204464b8ac413ffc263cc020e34f1defb62b8c6f469",
+    "src/giudecca-today-evidence.js": "85fd8337ae0cd8a4e378cb5e45948fbb5f83c54cbe2c906d848ee339f7c66775",
+    "src/city-evidence.js": "a6a5cd2cb55ecb632bc65bad14c6e4dd5b9d8c74eb1fcb26cddefc178cc87ba2",
+    "src/pipeline-evidence.js": "2f0620cd2ee6170ee2deb7c3ebfa9159ea9216e8f7c9ddb676b83f77cef9b31d"
+  },
+  "sourcesRead": {
+    "wv3-2025": {
+      "title": "Esri World Imagery, WorldView-3 Venice block, 30 March 2025",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "access": "Export crops viewed for every sampled Today outline and for doubtful 1997 outlines; no image is published"
+    },
+    "ctrn-snapshot": {
+      "title": "ARPAV CTRN Edifici, pinned atlas snapshot data/ctrn-venice.json.gz",
+      "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "access": "Every sampled survey wall compared with its snapshot record (piede, gronda, altezza). The live WFS refused the connection, so the snapshot was not re-compared with the service"
+    },
+    "osm-tags": {
+      "title": "OpenStreetMap tag snapshot data/period-city/osm-tags.json.gz (15 November 2026 extract)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "access": "Every sampled OSM height traced to its way or relation and tags"
+    },
+    "pipeline": {
+      "title": "Modern height pipeline tables city-1997.geojson.gz and today-heights.json.gz",
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/c0246a4b338e871fcb53876a78bf10ad235c8851/docs/period-city-modern.md",
+      "access": "Every sampled tile height compared with its pipeline row"
+    },
+    "cca-campo-di-marte": {
+      "title": "Rafael Moneo, “The Giudecca Project”, CCA, note 1",
+      "url": "https://www.cca.qc.ca/en/articles/issues/25/a-history-of-references/51243/the-giudecca-project",
+      "access": "Read: “Aymonino’s and Rossi’s buildings were ultimately completed in 2004; after another delay, Siza’s was realized in 2016.” Moneo’s building is unbuilt"
+    },
+    "molino-stucky": {
+      "title": "Molino Stucky (Wikipedia), cited by the post-1997 inventory",
+      "url": "https://en.wikipedia.org/wiki/Molino_Stucky",
+      "access": "Secondary; the inventory records the hotel opening as June 2007. A primary record is still needed"
+    }
+  },
+  "eventsListed": [
+    "redentore-built",
+    "zitelle-built",
+    "molino-stucky-first-mill",
+    "molino-stucky-1890-1896",
+    "molino-stucky-1907",
+    "molino-stucky-1920-1925",
+    "sacca-fisola-first-patch",
+    "sacca-san-biagio-reclaimed",
+    "sacca-san-biagio-divided",
+    "junghans-factory",
+    "sacca-fisola-completed",
+    "sacca-fisola-housing",
+    "ex-fregnan-lot-1",
+    "junghans-conversion",
+    "ex-fregnan-lot-2",
+    "rio-de-le-convertite-fill"
+  ],
+  "eventGaps": [
+    {
+      "id": "campo-di-marte-housing",
+      "editions": [
+        "1997",
+        "today"
+      ],
+      "sources": [
+        "cca-campo-di-marte"
+      ],
+      "en": "Campo di Marte social housing is missing from the event list and the post-1997 inventory. CCA dates Aymonino’s and Rossi’s buildings to 2004 and Siza’s to 2016; Moneo’s is unbuilt. Whether the 1997 stock draws any of them is unverified. The rows at Calle del Campo di Marte that were checked stand in the August 1996 frame.",
+      "it": "Le case popolari del Campo di Marte mancano dall’elenco degli eventi e dall’inventario successivo al 1997. Il CCA data al 2004 gli edifici di Aymonino e di Rossi e al 2016 quello di Siza; quello di Moneo non è stato costruito. Non è verificato se il tessuto del 1997 ne disegni qualcuno. I corpi controllati in calle del Campo di Marte compaiono già nel fotogramma dell’agosto 1996."
+    },
+    {
+      "id": "molino-stucky-hotel",
+      "editions": [
+        "today"
+      ],
+      "sources": [
+        "molino-stucky"
+      ],
+      "en": "The Molino Stucky fire (2003) and hotel opening (June 2007) appear only in the post-1997 inventory, citing Wikipedia. The event list has no entry, and a primary record is needed.",
+      "it": "L’incendio del Molino Stucky (2003) e l’apertura dell’albergo (giugno 2007) compaiono solo nell’inventario successivo al 1997, che cita Wikipedia. L’elenco degli eventi non ne ha traccia e serve una fonte primaria."
+    }
+  ],
+  "missingSources": [
+    {
+      "en": "A dated, dimensioned plan of the Junghans A2–A3 range before conversion, with survey control (docs/district-work/giudecca.md).",
+      "it": "Una pianta datata e quotata del corpo Junghans A2–A3 prima della conversione, con riferimenti di rilievo (docs/district-work/giudecca.md)."
+    },
+    {
+      "en": "IACP or ATER lot records for Sacca Fisola and Campo di Marte.",
+      "it": "Le pratiche IACP o ATER dei lotti di Sacca Fisola e del Campo di Marte."
+    },
+    {
+      "en": "The 2018, 2021 and 2024 Veneto regional orthophotos for the changed-building check.",
+      "it": "Le ortofoto regionali del Veneto del 2018, 2021 e 2024 per il controllo degli edifici cambiati."
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Atlas research review · Giudecca 1997 and Today (Claude)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "Today rests on the 15 November 2026 OpenStreetMap extract, the pinned CTRN survey, whose capture dates per building are unknown, and a March 2025 WorldView-3 view. The Veneto LiDAR gave no usable eaves. The plan’s check of changed buildings against the 2018, 2021 and 2024 regional orthophotos has not been run for Giudecca. The event list dates the Junghans conversion and the second ex Fregnan lot. It lacks the Molino Stucky hotel, opened in 2007, and the Campo di Marte housing, completed in 2004 and 2016.",
+      "it": "L’edizione attuale si basa sull’estratto OpenStreetMap del 15 novembre 2026, sul rilievo CTRN fissato nell’atlante, di cui non si conoscono le date di ripresa dei singoli edifici, e su una ripresa WorldView-3 del marzo 2025. Il LiDAR del Veneto non ha fornito gronde utilizzabili. Per la Giudecca non è ancora stato fatto il controllo, previsto dal piano, degli edifici cambiati sulle ortofoto regionali del 2018, 2021 e 2024. L’elenco degli eventi data la conversione della Junghans e il secondo lotto ex Fregnan. Mancano l’albergo del Molino Stucky, aperto nel 2007, e le case del Campo di Marte, completate nel 2004 e nel 2016."
+    },
+    "record": "/reviews/district-audits/giudecca-today-research.json"
+  }
+}

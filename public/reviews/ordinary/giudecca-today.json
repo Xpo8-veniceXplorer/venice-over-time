@@ -1,0 +1,2619 @@
+{
+  "version": 1,
+  "area": "giudecca",
+  "edition": "today",
+  "editionIndex": 7,
+  "run": "giudecca-today-wave2-c0246a4",
+  "reviewedRevision": "c0246a4b338e871fcb53876a78bf10ad235c8851",
+  "inventoryComplete": false,
+  "note": {
+    "en": "Ordinary building draw for the Giudecca stage audit. Findings use the scripts/evidence-audit.mjs format, so the score command can recompute them against the same inventory and run.",
+    "it": "Estrazione degli edifici ordinari per la verifica per fasi della Giudecca. I riscontri usano il formato di scripts/evidence-audit.mjs, così il comando score può ricalcolarli sullo stesso inventario e sulla stessa estrazione."
+  },
+  "plan": {
+    "areaId": "giudecca",
+    "eraId": "today",
+    "run": "giudecca-today-wave2-c0246a4",
+    "inventoryComplete": false,
+    "population": 842,
+    "mandatory": [
+      "ctrn-2810851-4bb65067ed8aee12",
+      "giudecca-junghans-a2-a3-ctrn-2826137-today",
+      "giudecca-junghans-a2-a3-ctrn-2826139-today",
+      "il-redentore",
+      "il-redentore-1577",
+      "il-redentore-1592"
+    ],
+    "ordinary": [
+      "ctrn-2826133-fe318a29ebe9ac1a",
+      "osm-20804210-fd31522eb9e7241f",
+      "ctrn-2812760-b3787ac12a8f8d79",
+      "ctrn-2813499-6245153cc52dffb1",
+      "osm-23828290-856c7cc374c76c7e",
+      "ctrn-2812729-def71f23010cd764",
+      "osm-20804210-551c89824717785b",
+      "osm-20804210-9f897cea2108ae8f",
+      "ctrn-2826067-d98f986f7be2a22a",
+      "osm-490573610-d221b6c858b5463b",
+      "ctrn-2811327-86ba704c09c5144d",
+      "osm-20804210-37c1471ceb986023",
+      "osm-1388415380-3b75a7741535f183",
+      "ctrn-2810600-ad8685648743cf4f",
+      "ctrn-2812704-d6112ef5313297e1",
+      "ctrn-2812932-977e78254744d1f2",
+      "osm-1388427242-59c79305fb31fd45",
+      "osm-1388412270-bea4812774e62a61",
+      "ctrn-2811794-86b6a469e0570d5e",
+      "osm-23828290-ba67c136cd577d96",
+      "osm-1388010670-eb99e82f0e45662b",
+      "ctrn-2812245-3e4b1f44a4cd5a57",
+      "ctrn-2811613-b55655b5c5d7792a",
+      "ctrn-2811959-6019c010af6d6102",
+      "osm-19269850-86b0cafc196305d0",
+      "osm-20804210-7afd397979786661",
+      "ctrn-2812086-f1aae23f41a04d51",
+      "ctrn-2811587-b83daf27133a58fb",
+      "osm-23827960-9938428a0a23efb6",
+      "osm-1388413220-abcc979252f7b05f",
+      "ctrn-2810717-4b0c13732e7c9bfe",
+      "osm-23758100-61af48834b612b13",
+      "osm-20804210-d2ca03e92c64bbb8",
+      "osm-1388412270-21e4392cd49e949a",
+      "osm-7917867120-57ee1f84c611cefc",
+      "ctrn-2810999-02fbc501d068f51c",
+      "ctrn-2811597-3bd35f52b6cd3a17",
+      "ctrn-2811730-563b171b935d632f",
+      "ctrn-2824929-1a9ae5aaf8747aa4",
+      "ctrn-2811338-b8847895699e279e",
+      "osm-23828290-f0543250e4ca58f3",
+      "ctrn-2810757-2705af8a57fcc34b",
+      "ctrn-2812057-8439cdc6eba8736b"
+    ]
+  },
+  "ordinaryIds": [
+    "ctrn-2810557-5204d90727d819fb",
+    "ctrn-2810560-2194d64f2596f233",
+    "ctrn-2810566-fe4ac7c5ca3deb33",
+    "ctrn-2810568-2d96c06f77ea558d",
+    "ctrn-2810573-9276b1ce369c6e41",
+    "ctrn-2810576-45a4e24fbb42f624",
+    "ctrn-2810580-3d5386f164457552",
+    "ctrn-2810581-434bd99b40e98998",
+    "ctrn-2810582-c2044ff9f8ebfb1e",
+    "ctrn-2810585-f8d4fd83d159cf89",
+    "ctrn-2810600-ad8685648743cf4f",
+    "ctrn-2810601-bc39f4ab83d7d7a1",
+    "ctrn-2810604-8535cbaf6057621d",
+    "ctrn-2810609-4002a9da976d7829",
+    "ctrn-2810633-34d890f8dbaef62a",
+    "ctrn-2810642-7bdd7d540d55a9a0",
+    "ctrn-2810648-8f754289fedfe3ab",
+    "ctrn-2810652-2cb13301a44b6fac",
+    "ctrn-2810653-62722bfb64700bfd",
+    "ctrn-2810660-d139d28856fe5a7e",
+    "ctrn-2810661-8a0ac1584486d26e",
+    "ctrn-2810663-91718a5dfb67b957",
+    "ctrn-2810664-a6ebc6f51b8a41e9",
+    "ctrn-2810665-4d30f3b020278599",
+    "ctrn-2810709-08912b708b33390f",
+    "ctrn-2810712-870c347000f03924",
+    "ctrn-2810714-cbb19b43cd68c14e",
+    "ctrn-2810715-ddf779efc2bcc65b",
+    "ctrn-2810717-4b0c13732e7c9bfe",
+    "ctrn-2810719-af2939b9664df937",
+    "ctrn-2810725-4e9f0379becdae6e",
+    "ctrn-2810733-b42982533827c398",
+    "ctrn-2810746-cb5fe0e26dfc28c4",
+    "ctrn-2810754-4824292b6bdb24a1",
+    "ctrn-2810757-2705af8a57fcc34b",
+    "ctrn-2810759-d7072025d836259f",
+    "ctrn-2810770-a7b3e2352df750e4",
+    "ctrn-2810774-cdeb1961bf222c4d",
+    "ctrn-2810776-099e3b08be72e356",
+    "ctrn-2810778-2665cf992d210173",
+    "ctrn-2810779-372454af1045c41f",
+    "ctrn-2810781-1ea412f2b9f5f0b5",
+    "ctrn-2810783-3b5b2aacc43f0d79",
+    "ctrn-2810795-671207a003066b98",
+    "ctrn-2810805-781998fdbe9a3bb7",
+    "ctrn-2810814-4e2c3b4c54f5ca2e",
+    "ctrn-2810823-0d55f56042801e8d",
+    "ctrn-2810826-38710d1f6c2be01f",
+    "ctrn-2810836-87f2b38d0f2b3f63",
+    "ctrn-2810837-a73ecb15e3253310",
+    "ctrn-2810862-8daa3b392c354a9a",
+    "ctrn-2810867-591b9ea4969c7b66",
+    "ctrn-2810871-f71494c2862828c7",
+    "ctrn-2810961-94d2b59fd642a1e7",
+    "ctrn-2810966-87c4c394ede7895b",
+    "ctrn-2810967-27d8e7233901d7c9",
+    "ctrn-2810970-31f1dcbed2f6f577",
+    "ctrn-2810982-1abbf9a9c2f3c2a0",
+    "ctrn-2810999-02fbc501d068f51c",
+    "ctrn-2811000-912de8beab74e161",
+    "ctrn-2811001-4ada341bb0e06b26",
+    "ctrn-2811005-93e77230ebb89f26",
+    "ctrn-2811020-5fa3b9dd6f8df384",
+    "ctrn-2811024-067b3bb79d37c808",
+    "ctrn-2811039-4b02bc6ee8cab940",
+    "ctrn-2811045-56dd59008002ad42",
+    "ctrn-2811046-9a48b0405baea381",
+    "ctrn-2811054-e69d6656c9a9ebac",
+    "ctrn-2811055-c158f5e700100bd0",
+    "ctrn-2811057-a1d984112ac55f28",
+    "ctrn-2811058-924d5f79ef1fd83f",
+    "ctrn-2811059-faba972b811d5dc9",
+    "ctrn-2811081-a8e1d4e35c2fb60f",
+    "ctrn-2811107-b5a31ea2010dae6e",
+    "ctrn-2811113-59ba5a92ecf531ac",
+    "ctrn-2811116-677bd1360c01fb64",
+    "ctrn-2811123-7c57874b7dd250c2",
+    "ctrn-2811126-d074ffe423f09d59",
+    "ctrn-2811146-827a39d3299c0139",
+    "ctrn-2811160-93613028d34db3c6",
+    "ctrn-2811185-802a6c98d598dbb3",
+    "ctrn-2811195-6e32527cbdf8da12",
+    "ctrn-2811199-e4b565a93cce1a5e",
+    "ctrn-2811212-deb859b0f1b6972f",
+    "ctrn-2811213-4e742583b5c81878",
+    "ctrn-2811214-49124c3974a43919",
+    "ctrn-2811219-2c86517e325de9c6",
+    "ctrn-2811230-4ffcc1ff4126416b",
+    "ctrn-2811232-4409fa6ba43129b4",
+    "ctrn-2811241-bfbf68fdfefbe9f0",
+    "ctrn-2811242-0c5b21b8bf61db93",
+    "ctrn-2811243-a5dff40cabb7aa52",
+    "ctrn-2811244-b067834519181fe5",
+    "ctrn-2811250-ddeeafd33b50f1b2",
+    "ctrn-2811264-e783285035f37948",
+    "ctrn-2811272-462305f8a7779fc6",
+    "ctrn-2811279-a849072b28cb2312",
+    "ctrn-2811284-aaf68d14176e9b40",
+    "ctrn-2811296-5a7111d38633155c",
+    "ctrn-2811300-798625e64c4a64bf",
+    "ctrn-2811301-4aed3f0a77bca730",
+    "ctrn-2811309-facfe325bed38b38",
+    "ctrn-2811312-15b6574116542e2d",
+    "ctrn-2811319-19114b8578060231",
+    "ctrn-2811320-60f78f0059b01b79",
+    "ctrn-2811327-86ba704c09c5144d",
+    "ctrn-2811334-474dd673977af5be",
+    "ctrn-2811338-b8847895699e279e",
+    "ctrn-2811344-5783ab6e88a97454",
+    "ctrn-2811353-78107ead6ab8dbe1",
+    "ctrn-2811360-e2b7cae88e280839",
+    "ctrn-2811371-b47ec5631535dab3",
+    "ctrn-2811387-f962160032091e3a",
+    "ctrn-2811393-1343ed96d45a8dee",
+    "ctrn-2811523-717fd5e234f3eab9",
+    "ctrn-2811581-10f764f1e61bc719",
+    "ctrn-2811583-4ea2b3e63ffe0a9e",
+    "ctrn-2811585-43c365a793e21228",
+    "ctrn-2811587-b83daf27133a58fb",
+    "ctrn-2811597-3bd35f52b6cd3a17",
+    "ctrn-2811602-4fcac4f7531e61e3",
+    "ctrn-2811606-d522433e31846877",
+    "ctrn-2811613-b55655b5c5d7792a",
+    "ctrn-2811621-39538328a338ef71",
+    "ctrn-2811647-fd6e8cd5e42a760c",
+    "ctrn-2811652-46f4d14591f9b0d8",
+    "ctrn-2811653-4e734b5a971f1778",
+    "ctrn-2811657-595267ca9f29db58",
+    "ctrn-2811662-176b7adc7d15e69f",
+    "ctrn-2811668-47086136bebc0fab",
+    "ctrn-2811669-2bd867953bd6cb7f",
+    "ctrn-2811728-78cc7d4f955799df",
+    "ctrn-2811730-563b171b935d632f",
+    "ctrn-2811733-9dc4ef4af08a9d6b",
+    "ctrn-2811736-f20ca7c2e383125e",
+    "ctrn-2811746-6493a2f6b5367c02",
+    "ctrn-2811747-25cc708ccbfb454a",
+    "ctrn-2811753-272939407d5f1f15",
+    "ctrn-2811757-32615fc824134c10",
+    "ctrn-2811770-b52b2b5fab446304",
+    "ctrn-2811780-29296a111fe1f765",
+    "ctrn-2811784-6dd7da366d7f6218",
+    "ctrn-2811786-0b3bd82614f52ed5",
+    "ctrn-2811787-94a8122c598f13df",
+    "ctrn-2811794-86b6a469e0570d5e",
+    "ctrn-2811796-c088fe33a5d455f7",
+    "ctrn-2811797-65ee1c0dd274ebcf",
+    "ctrn-2811798-4b80538baf1ead2f",
+    "ctrn-2811799-b2a469b9208bbe70",
+    "ctrn-2811802-18808ff1915713fc",
+    "ctrn-2811805-dcf310d2fb45e6df",
+    "ctrn-2811807-a56926783071248b",
+    "ctrn-2811809-faa3b7de483d2442",
+    "ctrn-2811813-eef00b8b27b221b1",
+    "ctrn-2811906-e85f37cb124d95da",
+    "ctrn-2811909-3cb1b3d684981fb2",
+    "ctrn-2811917-6c25d1f158f5612a",
+    "ctrn-2811923-000071e0ba209798",
+    "ctrn-2811927-3dc83ed481be33ea",
+    "ctrn-2811929-78e7a45fd225635f",
+    "ctrn-2811942-bc54e766f44efb0e",
+    "ctrn-2811944-e7e95e639ee7483e",
+    "ctrn-2811949-b27ba2778dfe9b0b",
+    "ctrn-2811950-edda8bb5eca4b03e",
+    "ctrn-2811959-6019c010af6d6102",
+    "ctrn-2811972-0ef40233d7461eb0",
+    "ctrn-2811985-c70f2ea68acf1c00",
+    "ctrn-2811988-cfe75f25ff9e938d",
+    "ctrn-2812011-ad8f0ccd75d53a68",
+    "ctrn-2812015-4f7189719c9205c2",
+    "ctrn-2812017-cff70f3d870c7f49",
+    "ctrn-2812025-46e7fcf9acdc70f8",
+    "ctrn-2812033-caf480d1d197b856",
+    "ctrn-2812036-e48eb5bac2d30068",
+    "ctrn-2812039-beaacbc1a99a7f22",
+    "ctrn-2812042-fc2f3991b54c9423",
+    "ctrn-2812043-c267e577d042d206",
+    "ctrn-2812057-8439cdc6eba8736b",
+    "ctrn-2812069-0d0588a3c34c1f70",
+    "ctrn-2812071-0504d10b750ebb2c",
+    "ctrn-2812074-97e9a7a39f73790d",
+    "ctrn-2812080-01b513806c8b1982",
+    "ctrn-2812082-5991475fc04259e7",
+    "ctrn-2812086-f1aae23f41a04d51",
+    "ctrn-2812097-325ccb0066937195",
+    "ctrn-2812108-874aa6bc0be21c5b",
+    "ctrn-2812243-0cf5b50a6f820999",
+    "ctrn-2812245-3e4b1f44a4cd5a57",
+    "ctrn-2812259-356cd73eb9294ce9",
+    "ctrn-2812263-9d39bd5926c07694",
+    "ctrn-2812264-accf6e2e40c532c1",
+    "ctrn-2812272-0ee955271d33019b",
+    "ctrn-2812284-7b0416ab82c94b9d",
+    "ctrn-2812285-b50c389855aca68e",
+    "ctrn-2812319-4058f5455ba5d6c7",
+    "ctrn-2812321-92c8b644b16d61bf",
+    "ctrn-2812325-4379b3b6a0f543b0",
+    "ctrn-2812381-e375aef501e1af3a",
+    "ctrn-2812386-37246a57557c4d25",
+    "ctrn-2812387-fd60c8b54f08d748",
+    "ctrn-2812393-02e37d0c4d2c71e0",
+    "ctrn-2812398-c928202c4b49a573",
+    "ctrn-2812401-3897602c2871a583",
+    "ctrn-2812409-64d1df8b8b7e1511",
+    "ctrn-2812420-b15f4cfc2379f4fc",
+    "ctrn-2812432-6bfe386b4f6655b1",
+    "ctrn-2812433-4ff2a1316c99f349",
+    "ctrn-2812445-13410e76cbc61b97",
+    "ctrn-2812481-0ab9435877b9a127",
+    "ctrn-2812482-dbd55083d808d7fa",
+    "ctrn-2812492-817881f6796c9e2d",
+    "ctrn-2812609-dd6140ae5148cd80",
+    "ctrn-2812622-74bd1e07db7cf88f",
+    "ctrn-2812630-07f4536ddf03d7a0",
+    "ctrn-2812634-67e67d17f22ee29e",
+    "ctrn-2812635-3cdb3467468ffbc6",
+    "ctrn-2812636-385a3e1574524eb4",
+    "ctrn-2812644-d91dc515d490b77f",
+    "ctrn-2812645-86f8567f4ded06a8",
+    "ctrn-2812647-f382ecba6e8ab156",
+    "ctrn-2812649-592a47740058e7ae",
+    "ctrn-2812651-94dd15064d7882bd",
+    "ctrn-2812655-eb3ed45e917d1beb",
+    "ctrn-2812664-03535ce87eb693aa",
+    "ctrn-2812687-d06dd054ea3ec476",
+    "ctrn-2812704-d6112ef5313297e1",
+    "ctrn-2812713-c316acabf31060dd",
+    "ctrn-2812717-796440e2c40098ed",
+    "ctrn-2812726-39f94a12e2c78f2b",
+    "ctrn-2812729-def71f23010cd764",
+    "ctrn-2812732-4eebec62bac2d9e8",
+    "ctrn-2812733-ed13d4e7c345c202",
+    "ctrn-2812748-e024d360ddc73fb4",
+    "ctrn-2812751-aac4b4f4a5cebe9c",
+    "ctrn-2812753-1408ca2f5287d76f",
+    "ctrn-2812760-b3787ac12a8f8d79",
+    "ctrn-2812762-a764cb211ceab58c",
+    "ctrn-2812763-0e9f80652716273b",
+    "ctrn-2812764-1a5475349f9d030d",
+    "ctrn-2812772-0b479bb95935a2a4",
+    "ctrn-2812775-fd7a16a763272c78",
+    "ctrn-2812786-782fc5d30299b4f7",
+    "ctrn-2812793-ea64ca5d7f486935",
+    "ctrn-2812799-9945b622f78d6a83",
+    "ctrn-2812800-f6ef4ebe32130da1",
+    "ctrn-2812805-d269c9718bbb6139",
+    "ctrn-2812809-d597c408722454e8",
+    "ctrn-2812812-e248835b6a009cdd",
+    "ctrn-2812822-c7f914951ff2a12c",
+    "ctrn-2812823-908a9f369efd227d",
+    "ctrn-2812840-9bb7437f15a6709e",
+    "ctrn-2812850-8782f622db4df1f7",
+    "ctrn-2812851-104a435d83d8ba3c",
+    "ctrn-2812904-f948953d88a1cc8c",
+    "ctrn-2812921-781dce3487c4d601",
+    "ctrn-2812926-c238956417c57888",
+    "ctrn-2812932-977e78254744d1f2",
+    "ctrn-2812933-27311b53d28b748e",
+    "ctrn-2812937-7765ced1aa061fd8",
+    "ctrn-2812938-a42fccc88fafb931",
+    "ctrn-2812945-c3dea8158bf41250",
+    "ctrn-2812948-3d22c4c62db80bac",
+    "ctrn-2812950-a01ecfb4ea2abdaf",
+    "ctrn-2812951-953f783aedc08de3",
+    "ctrn-2812954-2a1a179d4455084f",
+    "ctrn-2812957-d37cb6265e78eecc",
+    "ctrn-2812984-3614cf60e93fa6da",
+    "ctrn-2812994-34ca1f82608558f0",
+    "ctrn-2812996-ddc39cd5417b2766",
+    "ctrn-2813000-c21b87b0c8949036",
+    "ctrn-2813003-74f70659b13fddc6",
+    "ctrn-2813007-b1278eb8592349ae",
+    "ctrn-2813009-2cc7d9649d9971de",
+    "ctrn-2813010-2a8dcb2aeccc8a8d",
+    "ctrn-2813021-a8afaf788e6db271",
+    "ctrn-2813026-4a850f00507338cc",
+    "ctrn-2813030-68db5ebf818aebf6",
+    "ctrn-2813038-c250205fd1e377a2",
+    "ctrn-2813043-139acda46cd5aa42",
+    "ctrn-2813046-b6e1fb87c665c4d4",
+    "ctrn-2813047-e403e14788d6f7ff",
+    "ctrn-2813053-ffb7fbc4c7b46852",
+    "ctrn-2813055-67ff1cc6e3269b01",
+    "ctrn-2813056-afcf7b5503f07ba4",
+    "ctrn-2813057-64eb363f9ae16766",
+    "ctrn-2813074-025c7c1543056941",
+    "ctrn-2813076-625a323bc525266a",
+    "ctrn-2813077-c250588a8cbc5255",
+    "ctrn-2813078-d29c9e9c26157f6b",
+    "ctrn-2813079-76ab102bb2d9b6a8",
+    "ctrn-2813119-c9abcd8fb05c24a0",
+    "ctrn-2813141-d215ba4877f00caa",
+    "ctrn-2813142-6b910f53dd4b0477",
+    "ctrn-2813145-5bd7d2222a83104a",
+    "ctrn-2813179-381a6fc05c8bcdb7",
+    "ctrn-2813182-bad204375f62b677",
+    "ctrn-2813201-fe895778e8babe2e",
+    "ctrn-2813202-de11bb3fb96de47b",
+    "ctrn-2813203-24be8ac7028c0975",
+    "ctrn-2813206-c04060ef6017ee32",
+    "ctrn-2813207-4fbe4227085e3e87",
+    "ctrn-2813208-3c0ee5807eece11f",
+    "ctrn-2813211-1dc0634b21e6faa3",
+    "ctrn-2813212-3cdb00fcf0bbf13e",
+    "ctrn-2813214-e51c36ec45814f4e",
+    "ctrn-2813215-7518ddbcd88d7722",
+    "ctrn-2813218-cdc92e31d75edf84",
+    "ctrn-2813220-8c1cca7da0477087",
+    "ctrn-2813221-7c9dd3e56fc03db1",
+    "ctrn-2813230-ce75491001d817ba",
+    "ctrn-2813231-594e8061e3790f1b",
+    "ctrn-2813246-2a4f91c31df6933a",
+    "ctrn-2813247-0b03672b676b8e72",
+    "ctrn-2813248-a05b54069d016960",
+    "ctrn-2813249-04b9eee33e52f99a",
+    "ctrn-2813258-343683413f6a096f",
+    "ctrn-2813265-8c932a2f4ee683a1",
+    "ctrn-2813266-a8a955d54d00a839",
+    "ctrn-2813305-efa93ae5f6912c1f",
+    "ctrn-2813309-0257b6979d2f8c88",
+    "ctrn-2813310-8b333eba028d8527",
+    "ctrn-2813314-cc6eaf355113c8d9",
+    "ctrn-2813317-f9607f375810ed87",
+    "ctrn-2813332-e968e924bc48132c",
+    "ctrn-2813337-6984013cb55461b1",
+    "ctrn-2813339-b4955ed62446458c",
+    "ctrn-2813340-a993fd9d8ccf5684",
+    "ctrn-2813353-d161c978e7622389",
+    "ctrn-2813359-e408ec247cee16a0",
+    "ctrn-2813361-707bd89110804a02",
+    "ctrn-2813374-d6c696767da203ee",
+    "ctrn-2813494-20433cef04c8c988",
+    "ctrn-2813497-40fb2d75beeeac14",
+    "ctrn-2813499-6245153cc52dffb1",
+    "ctrn-2813521-9d23d27702cde226",
+    "ctrn-2813524-358e1b21986f529c",
+    "ctrn-2813530-618bbdcedbc688ac",
+    "ctrn-2813531-2fb5027e25e952c0",
+    "ctrn-2813532-6743f9e761bc7ffc",
+    "ctrn-2813534-bd69cd716daf0493",
+    "ctrn-2813535-740e154b56811fa6",
+    "ctrn-2813536-b77a9fdaa1e3399f",
+    "ctrn-2813537-a6cc2dc1a2be9d57",
+    "ctrn-2813538-ba32ecbf062417cc",
+    "ctrn-2813540-687af2dc0d9b31ff",
+    "ctrn-2813542-7c0f45a824de4498",
+    "ctrn-2813543-750a336cb7dcc39b",
+    "ctrn-2813545-d01b638a52ffc864",
+    "ctrn-2813546-3d8bd8d5f221effb",
+    "ctrn-2813547-b8e7b04307105b5b",
+    "ctrn-2813549-15a9ca81bc961fdf",
+    "ctrn-2813550-df9b09eeaf42a1c8",
+    "ctrn-2813551-10e4e6f31cee33c0",
+    "ctrn-2813563-fef1ce8d259ed6aa",
+    "ctrn-2824920-6096a4c394eb3326",
+    "ctrn-2824924-a1792b025c803f8d",
+    "ctrn-2824929-1a9ae5aaf8747aa4",
+    "ctrn-2824930-e2b620cf9c242508",
+    "ctrn-2826066-20bcd9f7e6e58c7e",
+    "ctrn-2826067-d98f986f7be2a22a",
+    "ctrn-2826089-50b43dfb8db4f620",
+    "ctrn-2826094-33ea2ed3b6cbd2d5",
+    "ctrn-2826101-594af89ddef90fcf",
+    "ctrn-2826102-494845a1f86c8b6a",
+    "ctrn-2826110-fbdcc9e31ca0eb96",
+    "ctrn-2826118-fe2171ca55e4100a",
+    "ctrn-2826119-2e7ce15fdbba2147",
+    "ctrn-2826122-0608f57eb50af14c",
+    "ctrn-2826124-9588f5e07f8317aa",
+    "ctrn-2826125-fa6034ac595653c3",
+    "ctrn-2826133-fe318a29ebe9ac1a",
+    "ctrn-2826134-cae046f538c1693a",
+    "ctrn-2826135-474fc468577ea6fd",
+    "ctrn-2826139-e6f0f3f79ce0c0f5",
+    "ctrn-2826140-dcc91de18c816b5b",
+    "ctrn-2826143-7e57db5b07a02b9e",
+    "ctrn-2826159-a4e920acbbff9512",
+    "ctrn-2826165-9695d228bd0903e2",
+    "ctrn-2826197-5e3fddd41462a0aa",
+    "ctrn-2826199-517d201060a2d47b",
+    "ctrn-2826201-459a5b4d7d05af73",
+    "ctrn-2826202-82c4770800328b1d",
+    "osm-1388010420-e652e61422b84974",
+    "osm-1388010670-100db40e904ea287",
+    "osm-1388010670-318b2f6f04da7928",
+    "osm-1388010670-41c9e4e511090d9f",
+    "osm-1388010670-43eb866cb603c690",
+    "osm-1388010670-559ed6003bcc1dee",
+    "osm-1388010670-eb99e82f0e45662b",
+    "osm-1388022540-c132b2663d314ff8",
+    "osm-1388412270-0a791632c8318f8a",
+    "osm-1388412270-1ec4b039acdc5717",
+    "osm-1388412270-21e4392cd49e949a",
+    "osm-1388412270-223da441a639b4ab",
+    "osm-1388412270-243006bfd4ea782b",
+    "osm-1388412270-264ae45443269317",
+    "osm-1388412270-30b64390af0d8406",
+    "osm-1388412270-30f905a2585d3210",
+    "osm-1388412270-311173ca3e88306d",
+    "osm-1388412270-330b96641df43489",
+    "osm-1388412270-3b704c30d0ab6fcd",
+    "osm-1388412270-3c346c280d2529fd",
+    "osm-1388412270-3fe1c6ec3f5f0980",
+    "osm-1388412270-41de55ed25f54140",
+    "osm-1388412270-445de451aa710b73",
+    "osm-1388412270-4bdadd1090a4fc18",
+    "osm-1388412270-63a0eb1ea5517341",
+    "osm-1388412270-6415949d3c04598e",
+    "osm-1388412270-692b063a0310de3d",
+    "osm-1388412270-6ba2ca39d64562cc",
+    "osm-1388412270-6bd10960692c2b5b",
+    "osm-1388412270-6d060e76f0fd15c1",
+    "osm-1388412270-6ec893f5ff9ada7f",
+    "osm-1388412270-7e25e7252caf9cfb",
+    "osm-1388412270-84f558935e9f0597",
+    "osm-1388412270-9038261e05ddc275",
+    "osm-1388412270-98edbfbb86894d61",
+    "osm-1388412270-9d1660a9d64d7522",
+    "osm-1388412270-a3ed2607024c66fe",
+    "osm-1388412270-afbac94f0d06d704",
+    "osm-1388412270-bea4812774e62a61",
+    "osm-1388412270-c41e81e6139cf235",
+    "osm-1388412270-c591eaa6acd3944b",
+    "osm-1388412270-c76c29473d2d096d",
+    "osm-1388412270-d25080c743c0a497",
+    "osm-1388412270-da5ac5757868f7f0",
+    "osm-1388412270-dfb8fe2d3f61b3ba",
+    "osm-1388412270-e1fe645b3f23eb49",
+    "osm-1388412270-e41d0b0cb6aeb89e",
+    "osm-1388412270-e94a93b33588152f",
+    "osm-1388412270-ea3c1e85543ff319",
+    "osm-1388412270-f17c4cb851aa0d92",
+    "osm-1388412270-f77fbb0066849a18",
+    "osm-1388413220-0077a76c94948a98",
+    "osm-1388413220-01a2d4954af2f0da",
+    "osm-1388413220-0b93c7858fcb3909",
+    "osm-1388413220-12fba97fc7d9b095",
+    "osm-1388413220-2fc1d0ef5c77900d",
+    "osm-1388413220-32342c72731a0ac1",
+    "osm-1388413220-391c2a45aac0dbe8",
+    "osm-1388413220-5fd35c2671ce3662",
+    "osm-1388413220-675de4abb1586609",
+    "osm-1388413220-692a8797698a2e8d",
+    "osm-1388413220-6ca34b880f86079a",
+    "osm-1388413220-6d3f585b2fc16500",
+    "osm-1388413220-71d78dbf96915327",
+    "osm-1388413220-7b492172dead1320",
+    "osm-1388413220-7d7108d672826519",
+    "osm-1388413220-8e68257fed868988",
+    "osm-1388413220-93b376de776ee1d6",
+    "osm-1388413220-94acd13f9986996c",
+    "osm-1388413220-abcc979252f7b05f",
+    "osm-1388413220-b2a83901e6bdf77c",
+    "osm-1388413220-c15482248d960440",
+    "osm-1388413220-c2daa74fad9b7047",
+    "osm-1388413220-caa42c2a3650c91e",
+    "osm-1388413220-cb417b5021caaaf5",
+    "osm-1388413220-d1b4dc2e316ea2c8",
+    "osm-1388413220-db161339b3552122",
+    "osm-1388413220-e2b75646a18598f3",
+    "osm-1388413220-f77e9aa32d384510",
+    "osm-1388413400-6425f745aceb6420",
+    "osm-1388413400-756769a7e604daf6",
+    "osm-1388415380-0724fd3d875fd35e",
+    "osm-1388415380-337fa701333f3a3a",
+    "osm-1388415380-3b75a7741535f183",
+    "osm-1388415380-5c925e2190afb74f",
+    "osm-1388415380-60a7c0f861911163",
+    "osm-1388415380-60ba431026971c31",
+    "osm-1388415380-6bec9a7b328663d8",
+    "osm-1388415380-90733823d027d66f",
+    "osm-1388415380-90da15f44e4744b1",
+    "osm-1388415380-bb9b9af8b4e2b934",
+    "osm-1388415380-bd4c25e5d65db827",
+    "osm-1388415380-c7e22a7c422e868a",
+    "osm-1388415380-ca87b48b4ecce276",
+    "osm-1388415380-cce796b61210b556",
+    "osm-1388415380-d190991a0a2d198b",
+    "osm-1388415380-ddc91edf586fffe3",
+    "osm-1388415380-eec983b53cf4da04",
+    "osm-1388415380-f69b88da7bd705ab",
+    "osm-1388416750-89cb638b182e603e",
+    "osm-1388416750-a8d7fb3bdbb22618",
+    "osm-1388425500-02fcbc5ab0fdaef0",
+    "osm-1388425500-b1e3041b2c2ded6c",
+    "osm-1388427242-59c79305fb31fd45",
+    "osm-1388427752-38d06439c7f084d9",
+    "osm-19269850-0577857e5864c10d",
+    "osm-19269850-0b909c3caf7c3271",
+    "osm-19269850-121be726b0828ba5",
+    "osm-19269850-175f98d4d669b13d",
+    "osm-19269850-1aab6469954cccf9",
+    "osm-19269850-34c2fe9d9ecd434e",
+    "osm-19269850-37a7d2e90b3810e1",
+    "osm-19269850-477b0d857d3c900a",
+    "osm-19269850-4a540762d5629f31",
+    "osm-19269850-4d14962c3b073fa0",
+    "osm-19269850-51f8deebd2ea368e",
+    "osm-19269850-5623cdf3a3a654bf",
+    "osm-19269850-588e86c818a0b8c4",
+    "osm-19269850-607583fab4a3b469",
+    "osm-19269850-6659736242c043f3",
+    "osm-19269850-6b527be8df34e828",
+    "osm-19269850-75fe6c3eaea17b88",
+    "osm-19269850-788e9051811ac815",
+    "osm-19269850-7b78871f332d1f0d",
+    "osm-19269850-7c4408690f7a775f",
+    "osm-19269850-8322ae0ca685e343",
+    "osm-19269850-86b0cafc196305d0",
+    "osm-19269850-89fd4452a691287d",
+    "osm-19269850-8a51c325e78fecec",
+    "osm-19269850-8b678d277c482e0c",
+    "osm-19269850-8f63d52bff5da220",
+    "osm-19269850-92cdbc56833dd3b8",
+    "osm-19269850-938f8ce1aaa42074",
+    "osm-19269850-96765817ad895f7e",
+    "osm-19269850-9f408a540c4afb34",
+    "osm-19269850-a0fa32e2eb24a983",
+    "osm-19269850-a206ae60ff3cfe4c",
+    "osm-19269850-a371851ba99bffc4",
+    "osm-19269850-adab7ad991b2cd32",
+    "osm-19269850-b3f995bc837ca86d",
+    "osm-19269850-b6282d322e52e8af",
+    "osm-19269850-bb13dc98dd7c6867",
+    "osm-19269850-bf6d24fca98e46c5",
+    "osm-19269850-c3bc16dc4a18df12",
+    "osm-19269850-c6745e891a9c727e",
+    "osm-19269850-c6bab60fb20ae955",
+    "osm-19269850-c74c92dedf636348",
+    "osm-19269850-c9574b3e2d54a1e3",
+    "osm-19269850-c9896985c0fd2253",
+    "osm-19269850-ccf3d4da3b930a36",
+    "osm-19269850-d75fdc25b745fd3a",
+    "osm-19269850-df412a4d53c515bf",
+    "osm-19269850-ec1bfba0aa79db70",
+    "osm-19269850-ed89735425a0c7cb",
+    "osm-19269850-f54872c16e0b09ed",
+    "osm-19269850-f9fda372eee5d639",
+    "osm-19269850-fc650c387607e7e5",
+    "osm-20804210-023678542676b5e3",
+    "osm-20804210-0468caee0a148e42",
+    "osm-20804210-07db60df9c12c60f",
+    "osm-20804210-0b4d0312029d742a",
+    "osm-20804210-0b9be007d8f4bbf9",
+    "osm-20804210-184ca2718f36a0bd",
+    "osm-20804210-27bf2365db779e06",
+    "osm-20804210-29530f056c3f76a3",
+    "osm-20804210-29e342fa0ce7e202",
+    "osm-20804210-2e0c30b49a1dd670",
+    "osm-20804210-2ee00dadec5bf730",
+    "osm-20804210-3403ba9c3c99ebee",
+    "osm-20804210-3444c699aec921ab",
+    "osm-20804210-37c1471ceb986023",
+    "osm-20804210-38aa9576d035a6d8",
+    "osm-20804210-3fb15be9056c1ce8",
+    "osm-20804210-40386016652afce8",
+    "osm-20804210-428b9e5b07123364",
+    "osm-20804210-443c28f6f7cc3376",
+    "osm-20804210-490b26df24753592",
+    "osm-20804210-551c89824717785b",
+    "osm-20804210-5849a89095b9d731",
+    "osm-20804210-58711bd54c8b28e1",
+    "osm-20804210-5d5310b7d5b01a13",
+    "osm-20804210-5e6369961b2988ac",
+    "osm-20804210-6463648dea6756bb",
+    "osm-20804210-6788b4e20ae19c40",
+    "osm-20804210-6ef309186b7fb4ed",
+    "osm-20804210-70cc195585cf7d99",
+    "osm-20804210-770279c7dbeab9f8",
+    "osm-20804210-7ae4f6fb7122500a",
+    "osm-20804210-7afd397979786661",
+    "osm-20804210-7cdfa40832c32b5c",
+    "osm-20804210-7fffe6c949b2c3d5",
+    "osm-20804210-820ee1cc4019c7e5",
+    "osm-20804210-838f8c9966d06045",
+    "osm-20804210-89336d973db2af8c",
+    "osm-20804210-89931a3e814985ee",
+    "osm-20804210-8b15fd71b5b9d1ee",
+    "osm-20804210-8b66cf9ce6261bef",
+    "osm-20804210-8c72f9436dae91a7",
+    "osm-20804210-8f0eb4a7e6604cb6",
+    "osm-20804210-9012c7bd7c0d2a73",
+    "osm-20804210-92e79531c0f56fad",
+    "osm-20804210-96833128949da3bd",
+    "osm-20804210-9f897cea2108ae8f",
+    "osm-20804210-a4319efc23f5c70b",
+    "osm-20804210-a687bdcaea51c0fb",
+    "osm-20804210-aa0585545e69569f",
+    "osm-20804210-adb0b681dc0b386f",
+    "osm-20804210-b113b7f37e69cb6d",
+    "osm-20804210-b31cefef404e0bdd",
+    "osm-20804210-b4a09ff9d1952511",
+    "osm-20804210-b945d15715c61ac9",
+    "osm-20804210-bc67ecd1c4e11354",
+    "osm-20804210-bc9fe06237e5d060",
+    "osm-20804210-bfe00c459d21af09",
+    "osm-20804210-c2860c0cabb3b483",
+    "osm-20804210-c3ff98be291158f9",
+    "osm-20804210-c8cc5e881b52c635",
+    "osm-20804210-c8da60de148cee30",
+    "osm-20804210-cdd173e091ef0d2b",
+    "osm-20804210-d2ca03e92c64bbb8",
+    "osm-20804210-d543f69cd24079c2",
+    "osm-20804210-d6f167d0264d1558",
+    "osm-20804210-d7d701e5b1083c14",
+    "osm-20804210-dacbc2007e793662",
+    "osm-20804210-db08a15dd20b400d",
+    "osm-20804210-db6c12837cc99476",
+    "osm-20804210-ddfaea6127537a65",
+    "osm-20804210-e32f3dad487757cb",
+    "osm-20804210-ea9ae6c27c30ff72",
+    "osm-20804210-eba9c29a41c37923",
+    "osm-20804210-ebba7a0c24f29a12",
+    "osm-20804210-ed3b75f5efc83c8a",
+    "osm-20804210-f22df1243bbe3f83",
+    "osm-20804210-f3d24d446fdac4e0",
+    "osm-20804210-f6726d0537930a01",
+    "osm-20804210-f6b825433fc2760c",
+    "osm-20804210-fd31522eb9e7241f",
+    "osm-20804210-fd35b4914772a0c3",
+    "osm-20804210-fe266e30517704e8",
+    "osm-20804210-fee63f515bce4620",
+    "osm-23758100-1936dda893efba2c",
+    "osm-23758100-535fa3d713d19b41",
+    "osm-23758100-61af48834b612b13",
+    "osm-23758100-621e59d089cb903a",
+    "osm-23758100-7d89d79a568d4ed0",
+    "osm-23758100-a36cd2dd37a476b9",
+    "osm-23758100-a41f3fae70a6d5b3",
+    "osm-23758100-b9cb4ee9792e5632",
+    "osm-23758100-c2c6c6d48c67ea87",
+    "osm-23758100-d49f88a3e9fb0958",
+    "osm-23758100-d94ba8a939d19c94",
+    "osm-23758100-f7728fc9ff1340af",
+    "osm-23758100-fd2f37f7a4844d06",
+    "osm-23827960-019faec1a3eb6339",
+    "osm-23827960-070a460089f3ab14",
+    "osm-23827960-0bc2a47700d11180",
+    "osm-23827960-0faa138fee73c9fb",
+    "osm-23827960-16f99e100b777ba7",
+    "osm-23827960-170f2f22ebdb29ec",
+    "osm-23827960-19cc0bc13d192860",
+    "osm-23827960-19ee8f7924767dde",
+    "osm-23827960-19f089917a19ee06",
+    "osm-23827960-1cb957386f141426",
+    "osm-23827960-1d371c82b24e7afa",
+    "osm-23827960-1ea1b9305d0c83e4",
+    "osm-23827960-1f2d7043325879c4",
+    "osm-23827960-2299b4335bc31478",
+    "osm-23827960-2349f69c738fedb7",
+    "osm-23827960-24039e45a7a321d8",
+    "osm-23827960-26e0e838faae7372",
+    "osm-23827960-287eff238a591363",
+    "osm-23827960-29248c1918f3cdab",
+    "osm-23827960-2972fd9a38716d9a",
+    "osm-23827960-2b437a600a3d5ba0",
+    "osm-23827960-2c64c297e7c2e228",
+    "osm-23827960-2da5a6ae48d0428d",
+    "osm-23827960-2dd7a819de853ea0",
+    "osm-23827960-2ec6f73181e5bbc6",
+    "osm-23827960-2fdea982dc36a1ad",
+    "osm-23827960-30615ea699c8742d",
+    "osm-23827960-31b75c5990c49be0",
+    "osm-23827960-32ea7c4e179a6845",
+    "osm-23827960-3614c1d4831d3017",
+    "osm-23827960-361bab1d445f5edb",
+    "osm-23827960-38b2c8b8866780a2",
+    "osm-23827960-3b9ea1415e8215e0",
+    "osm-23827960-3d0f08cc79e04c5d",
+    "osm-23827960-3e27d3ff26829007",
+    "osm-23827960-3e7c8a03ed4a64de",
+    "osm-23827960-414a99535527445e",
+    "osm-23827960-433d2dbedfe86696",
+    "osm-23827960-43a41c8590fb8c19",
+    "osm-23827960-44efd4cb121c7d4c",
+    "osm-23827960-466129dce05eac01",
+    "osm-23827960-471312f384bc59a3",
+    "osm-23827960-49abaf0b27ba585b",
+    "osm-23827960-4c2c210c643fb77a",
+    "osm-23827960-4d19344252247f57",
+    "osm-23827960-506fc2380d7036ee",
+    "osm-23827960-533d69eb86b94881",
+    "osm-23827960-541edba62f46c18a",
+    "osm-23827960-56cc9d62ddeb1072",
+    "osm-23827960-57ca549f7babd516",
+    "osm-23827960-5880163fee413048",
+    "osm-23827960-5a31635cf78c45ff",
+    "osm-23827960-60f25705c7b48cf5",
+    "osm-23827960-62b3f8429dc64cd2",
+    "osm-23827960-66ebf30773b19c95",
+    "osm-23827960-68fcc9b73163307d",
+    "osm-23827960-6b061abae9ccf5c1",
+    "osm-23827960-6ba7b616f2b26396",
+    "osm-23827960-6c0bfc09a3b9ce02",
+    "osm-23827960-6cf03b81a2c2c6ff",
+    "osm-23827960-6d88ee3ff5e8025d",
+    "osm-23827960-75080402db68ff79",
+    "osm-23827960-7a22b2ae1ba13e08",
+    "osm-23827960-7b47c1b7b3af8c24",
+    "osm-23827960-7d638c6ffebe9e12",
+    "osm-23827960-7d717e5531d9f8f3",
+    "osm-23827960-7fdf43cd2d55c6cd",
+    "osm-23827960-80fcb05433e25127",
+    "osm-23827960-837a2d779560bcca",
+    "osm-23827960-84e68d0cdf0283bc",
+    "osm-23827960-855e5ef537ef8dad",
+    "osm-23827960-8772547ff888d157",
+    "osm-23827960-90bcf0f2ef63fa1d",
+    "osm-23827960-9176d707cb575180",
+    "osm-23827960-92ffcb506aab043c",
+    "osm-23827960-9532d3b88e822d5d",
+    "osm-23827960-96db11d217f2774b",
+    "osm-23827960-9770207f18d09a96",
+    "osm-23827960-9774dc1a957d7f4a",
+    "osm-23827960-97837e12f3a8b255",
+    "osm-23827960-984b547e5b898844",
+    "osm-23827960-9938428a0a23efb6",
+    "osm-23827960-9feab509adc14a04",
+    "osm-23827960-a091b37b61e7b81c",
+    "osm-23827960-a227191d0362aebe",
+    "osm-23827960-a8ac917897bca167",
+    "osm-23827960-ac05b6c9904c3161",
+    "osm-23827960-b034838e25ad699a",
+    "osm-23827960-b131c60119dc8a4e",
+    "osm-23827960-b20f656adea2d46b",
+    "osm-23827960-b65064b7fdaf019b",
+    "osm-23827960-b680dcdeb6422041",
+    "osm-23827960-b753535e21b3e279",
+    "osm-23827960-b8c55bc724274a4b",
+    "osm-23827960-bab1a164793ea684",
+    "osm-23827960-c342ede8b8525c6c",
+    "osm-23827960-c52645f0e9d6d07d",
+    "osm-23827960-c6dedbfcc5dc75b5",
+    "osm-23827960-c712d13722ccb8b7",
+    "osm-23827960-cae61fbdcf187c8d",
+    "osm-23827960-cc7928c2d7b2d3b5",
+    "osm-23827960-cd7be36c876aad43",
+    "osm-23827960-cf8562949d45dfe1",
+    "osm-23827960-cf9af43d1b5ec852",
+    "osm-23827960-d2a20833cb036b50",
+    "osm-23827960-d44557f2c6388a98",
+    "osm-23827960-d572674bbb33d2ce",
+    "osm-23827960-d63ba78ac03fceac",
+    "osm-23827960-d81fbf672239da6e",
+    "osm-23827960-dc2e6219f8e0d4c8",
+    "osm-23827960-dc56dd1a4864d950",
+    "osm-23827960-dcd85ff8b9a43766",
+    "osm-23827960-deeb59b60cc85aef",
+    "osm-23827960-dfa769952b296c88",
+    "osm-23827960-e071b3629dd0a6fc",
+    "osm-23827960-e075cbdc591a7db6",
+    "osm-23827960-ea71eec7093ede5d",
+    "osm-23827960-eed7f90a61eb9c9b",
+    "osm-23827960-eee4ec67c6e54916",
+    "osm-23827960-eff9cbcfccb2e405",
+    "osm-23827960-f0fc5ced9590433e",
+    "osm-23827960-f611ef19bdcce220",
+    "osm-23827960-f971240c493cfc66",
+    "osm-23827960-fc1212b949f9a754",
+    "osm-23828290-07463e32abf74fd0",
+    "osm-23828290-0bdce4fe47a4761a",
+    "osm-23828290-103473736392c1dd",
+    "osm-23828290-106914da7095e597",
+    "osm-23828290-108befcf8539f3ab",
+    "osm-23828290-1ecc7949c45b4f2a",
+    "osm-23828290-1edd6b70154a14c9",
+    "osm-23828290-23a27da61126f8fd",
+    "osm-23828290-25a5ff48cabdf2f3",
+    "osm-23828290-2c9e97bc488021a8",
+    "osm-23828290-36f0b34208ae7d81",
+    "osm-23828290-3cb9e2216d4f5332",
+    "osm-23828290-3d220c8478567c36",
+    "osm-23828290-4add6fd73e1cf4b4",
+    "osm-23828290-56a4ca6642a566fb",
+    "osm-23828290-631e6af086a09453",
+    "osm-23828290-654d594f66b9a90f",
+    "osm-23828290-767272e7d3f34440",
+    "osm-23828290-7cea0b67a44e8363",
+    "osm-23828290-856c7cc374c76c7e",
+    "osm-23828290-8ad1535eabcbd33f",
+    "osm-23828290-8b72f994b5325b2b",
+    "osm-23828290-9d7b20317fcd2a18",
+    "osm-23828290-abeec0aff2a0f53b",
+    "osm-23828290-aeae363fb9ebe267",
+    "osm-23828290-ba67c136cd577d96",
+    "osm-23828290-c7629c456f7e4290",
+    "osm-23828290-ca0bbf2a4793c935",
+    "osm-23828290-d58e8f23f1657a79",
+    "osm-23828290-d8fcfcd2ca270128",
+    "osm-23828290-dee668d13746eabe",
+    "osm-23828290-e1f5cc816aaf00e4",
+    "osm-23828290-e5d7a6c83c9af12d",
+    "osm-23828290-ec649b67fe3b0da2",
+    "osm-23828290-f0543250e4ca58f3",
+    "osm-23828290-f08fd6e0770684da",
+    "osm-23828290-f1ab7d4688e7e429",
+    "osm-23828290-f59a5d9f2c0374c6",
+    "osm-23828290-f9deb588304d11b9",
+    "osm-23828290-fa37467e4741b0b3",
+    "osm-490573610-02c806af27d48fc2",
+    "osm-490573610-07731dcd1e0b84ff",
+    "osm-490573610-0a4087db195fc11d",
+    "osm-490573610-1465c35455760ae9",
+    "osm-490573610-1cc7b45760f85e8d",
+    "osm-490573610-2932097a30f10e1c",
+    "osm-490573610-341881dec0fc4a14",
+    "osm-490573610-430dde9368cc87a5",
+    "osm-490573610-46bc1d51da01a2ce",
+    "osm-490573610-568ee080668a9ea8",
+    "osm-490573610-5d1c90bb0d3eeb81",
+    "osm-490573610-5e96c721866bda42",
+    "osm-490573610-67a6525137efe380",
+    "osm-490573610-6c123d4de87da97b",
+    "osm-490573610-98579d1ecc948aeb",
+    "osm-490573610-9b23ddf4555be7cb",
+    "osm-490573610-9f29a913e4657672",
+    "osm-490573610-acecd6ec07387f49",
+    "osm-490573610-bae6d85099bfbf51",
+    "osm-490573610-be360e38fc3e9c31",
+    "osm-490573610-cb093ed2024a5ba9",
+    "osm-490573610-cc2626d1ad9b72ae",
+    "osm-490573610-cf8a6041e4db655f",
+    "osm-490573610-d221b6c858b5463b",
+    "osm-490573610-d7e7b363b2e86ac4",
+    "osm-490573610-da41edaa0fdf3955",
+    "osm-490573610-e701a15846611982",
+    "osm-490573610-e93a154c8f76d39a",
+    "osm-490573610-e9d3aa38e13f8509",
+    "osm-490573610-eba5d997930483c6",
+    "osm-490573610-fdfcf29efee61130",
+    "osm-490573610-fea7bc36539bd441",
+    "osm-6180461582-1e4cc4a8b67a2072",
+    "osm-6180992802-b899c5e9d7b436e1",
+    "osm-7914047330-35bd0b5c95612dd8",
+    "osm-7914047330-994086daba2e9261",
+    "osm-7914047330-bab73d187b233712",
+    "osm-7914047330-d0ae030a6dbbc525",
+    "osm-7914047330-f44396862face2b1",
+    "osm-7917866772-002a9f6df5aa6ee0",
+    "osm-7917867120-57ee1f84c611cefc",
+    "osm-7917867120-7ca9e46e02904374",
+    "osm-7917867142-19c04422da87f907"
+  ],
+  "findings": [
+    {
+      "id": "ctrn-2826133-fe318a29ebe9ac1a",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Low surveyed structure beside the lane; not contradicted."
+    },
+    {
+      "id": "ctrn-2826133-fe318a29ebe9ac1a",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Low surveyed structure beside the lane; not contradicted."
+    },
+    {
+      "id": "ctrn-2826133-fe318a29ebe9ac1a",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "CTRN 2826133: gronda 4.81 m, piede 1.71 m, altezza 3.10 m (pinned snapshot)"
+    },
+    {
+      "id": "ctrn-2826133-fe318a29ebe9ac1a",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Low surveyed structure beside the lane; not contradicted."
+    },
+    {
+      "id": "ctrn-2826133-fe318a29ebe9ac1a",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Low surveyed structure beside the lane; not contradicted."
+    },
+    {
+      "id": "ctrn-2826133-fe318a29ebe9ac1a",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Low surveyed structure beside the lane; not contradicted."
+    },
+    {
+      "id": "osm-20804210-fd31522eb9e7241f",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Present in 2025."
+    },
+    {
+      "id": "osm-20804210-fd31522eb9e7241f",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Present in 2025."
+    },
+    {
+      "id": "osm-20804210-fd31522eb9e7241f",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "OSM way 138843726: building:levels=3 × 3.7692 m = 11.31 m"
+    },
+    {
+      "id": "osm-20804210-fd31522eb9e7241f",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "WorldView-3 shows a grey flat roof with skylights. The tiles draw a tiled roof with a ridge."
+    },
+    {
+      "id": "osm-20804210-fd31522eb9e7241f",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Present in 2025."
+    },
+    {
+      "id": "osm-20804210-fd31522eb9e7241f",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Present in 2025."
+    },
+    {
+      "id": "ctrn-2812760-b3787ac12a8f8d79",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "On the canal-side tiled roofs."
+    },
+    {
+      "id": "ctrn-2812760-b3787ac12a8f8d79",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "On the canal-side tiled roofs."
+    },
+    {
+      "id": "ctrn-2812760-b3787ac12a8f8d79",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "CTRN 2812760: gronda 7.36 m"
+    },
+    {
+      "id": "ctrn-2812760-b3787ac12a8f8d79",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "On the canal-side tiled roofs."
+    },
+    {
+      "id": "ctrn-2812760-b3787ac12a8f8d79",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "On the canal-side tiled roofs."
+    },
+    {
+      "id": "ctrn-2812760-b3787ac12a8f8d79",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "On the canal-side tiled roofs."
+    },
+    {
+      "id": "ctrn-2813499-6245153cc52dffb1",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "On the convent roofs south of the Redentore dome."
+    },
+    {
+      "id": "ctrn-2813499-6245153cc52dffb1",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "On the convent roofs south of the Redentore dome."
+    },
+    {
+      "id": "ctrn-2813499-6245153cc52dffb1",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "CTRN 2813499: gronda 11.09 m"
+    },
+    {
+      "id": "ctrn-2813499-6245153cc52dffb1",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "On the convent roofs south of the Redentore dome."
+    },
+    {
+      "id": "ctrn-2813499-6245153cc52dffb1",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "On the convent roofs south of the Redentore dome."
+    },
+    {
+      "id": "ctrn-2813499-6245153cc52dffb1",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "On the convent roofs south of the Redentore dome."
+    },
+    {
+      "id": "osm-23828290-856c7cc374c76c7e",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Present in 2025."
+    },
+    {
+      "id": "osm-23828290-856c7cc374c76c7e",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Present in 2025."
+    },
+    {
+      "id": "osm-23828290-856c7cc374c76c7e",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "OSM way 138800846: building=commercial, building:levels=2 × 3.7692 m = 7.54 m"
+    },
+    {
+      "id": "osm-23828290-856c7cc374c76c7e",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "WorldView-3 shows a flat roof with rooftop plant. The tiles draw a ridge."
+    },
+    {
+      "id": "osm-23828290-856c7cc374c76c7e",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Present in 2025."
+    },
+    {
+      "id": "osm-23828290-856c7cc374c76c7e",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Present in 2025."
+    },
+    {
+      "id": "ctrn-2812729-def71f23010cd764",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "On tiled roofs."
+    },
+    {
+      "id": "ctrn-2812729-def71f23010cd764",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "On tiled roofs."
+    },
+    {
+      "id": "ctrn-2812729-def71f23010cd764",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "CTRN 2812729: gronda 8.86 m"
+    },
+    {
+      "id": "ctrn-2812729-def71f23010cd764",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "On tiled roofs."
+    },
+    {
+      "id": "ctrn-2812729-def71f23010cd764",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "On tiled roofs."
+    },
+    {
+      "id": "ctrn-2812729-def71f23010cd764",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "On tiled roofs."
+    },
+    {
+      "id": "osm-20804210-551c89824717785b",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "On the long range."
+    },
+    {
+      "id": "osm-20804210-551c89824717785b",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "On the long range."
+    },
+    {
+      "id": "osm-20804210-551c89824717785b",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "CTRN block median 14.62 m (survey 2813524)"
+    },
+    {
+      "id": "osm-20804210-551c89824717785b",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "On the long range."
+    },
+    {
+      "id": "osm-20804210-551c89824717785b",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "On the long range."
+    },
+    {
+      "id": "osm-20804210-551c89824717785b",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "On the long range."
+    },
+    {
+      "id": "osm-20804210-9f897cea2108ae8f",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Waterfront group present in 2025."
+    },
+    {
+      "id": "osm-20804210-9f897cea2108ae8f",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Waterfront group present in 2025."
+    },
+    {
+      "id": "osm-20804210-9f897cea2108ae8f",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "OSM way 138803639: building:levels=3 × 3.7692 m = 11.31 m"
+    },
+    {
+      "id": "osm-20804210-9f897cea2108ae8f",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Waterfront group present in 2025."
+    },
+    {
+      "id": "osm-20804210-9f897cea2108ae8f",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Waterfront group present in 2025."
+    },
+    {
+      "id": "osm-20804210-9f897cea2108ae8f",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Waterfront group present in 2025."
+    },
+    {
+      "id": "ctrn-2826067-d98f986f7be2a22a",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "On the boatyard shed roof."
+    },
+    {
+      "id": "ctrn-2826067-d98f986f7be2a22a",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "On the boatyard shed roof."
+    },
+    {
+      "id": "ctrn-2826067-d98f986f7be2a22a",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "CTRN 2826067: gronda 7.89 m"
+    },
+    {
+      "id": "ctrn-2826067-d98f986f7be2a22a",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "On the boatyard shed roof."
+    },
+    {
+      "id": "ctrn-2826067-d98f986f7be2a22a",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "On the boatyard shed roof."
+    },
+    {
+      "id": "ctrn-2826067-d98f986f7be2a22a",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "On the boatyard shed roof."
+    },
+    {
+      "id": "osm-490573610-d221b6c858b5463b",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Block present in 2025."
+    },
+    {
+      "id": "osm-490573610-d221b6c858b5463b",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Block present in 2025."
+    },
+    {
+      "id": "osm-490573610-d221b6c858b5463b",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "OSM way 791404716: building:levels=4 × 3.7692 m = 15.08 m"
+    },
+    {
+      "id": "osm-490573610-d221b6c858b5463b",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Block present in 2025."
+    },
+    {
+      "id": "osm-490573610-d221b6c858b5463b",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Block present in 2025."
+    },
+    {
+      "id": "osm-490573610-d221b6c858b5463b",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Block present in 2025."
+    },
+    {
+      "id": "ctrn-2811327-86ba704c09c5144d",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "On the long striped shed roof."
+    },
+    {
+      "id": "ctrn-2811327-86ba704c09c5144d",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "On the long striped shed roof."
+    },
+    {
+      "id": "ctrn-2811327-86ba704c09c5144d",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "CTRN 2811327: gronda 7.22 m"
+    },
+    {
+      "id": "ctrn-2811327-86ba704c09c5144d",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "On the long striped shed roof."
+    },
+    {
+      "id": "ctrn-2811327-86ba704c09c5144d",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "On the long striped shed roof."
+    },
+    {
+      "id": "ctrn-2811327-86ba704c09c5144d",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "On the long striped shed roof."
+    },
+    {
+      "id": "osm-20804210-37c1471ceb986023",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "On a tiled range."
+    },
+    {
+      "id": "osm-20804210-37c1471ceb986023",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "On a tiled range."
+    },
+    {
+      "id": "osm-20804210-37c1471ceb986023",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "CTRN 2813203 eaves 12.23 m"
+    },
+    {
+      "id": "osm-20804210-37c1471ceb986023",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "On a tiled range."
+    },
+    {
+      "id": "osm-20804210-37c1471ceb986023",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "On a tiled range."
+    },
+    {
+      "id": "osm-20804210-37c1471ceb986023",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "On a tiled range."
+    },
+    {
+      "id": "osm-1388415380-3b75a7741535f183",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Long tiled range present in 2025."
+    },
+    {
+      "id": "osm-1388415380-3b75a7741535f183",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Long tiled range present in 2025."
+    },
+    {
+      "id": "osm-1388415380-3b75a7741535f183",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "No OSM height tags; CTRN type median for casa, 12.32 m"
+    },
+    {
+      "id": "osm-1388415380-3b75a7741535f183",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Long tiled range present in 2025."
+    },
+    {
+      "id": "osm-1388415380-3b75a7741535f183",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Long tiled range present in 2025."
+    },
+    {
+      "id": "osm-1388415380-3b75a7741535f183",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Long tiled range present in 2025."
+    },
+    {
+      "id": "ctrn-2810600-ad8685648743cf4f",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "On roofs by the quay."
+    },
+    {
+      "id": "ctrn-2810600-ad8685648743cf4f",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "On roofs by the quay."
+    },
+    {
+      "id": "ctrn-2810600-ad8685648743cf4f",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "CTRN 2810600: gronda 5.48 m"
+    },
+    {
+      "id": "ctrn-2810600-ad8685648743cf4f",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "On roofs by the quay."
+    },
+    {
+      "id": "ctrn-2810600-ad8685648743cf4f",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "On roofs by the quay."
+    },
+    {
+      "id": "ctrn-2810600-ad8685648743cf4f",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "On roofs by the quay."
+    },
+    {
+      "id": "ctrn-2812704-d6112ef5313297e1",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Partly under tree canopy; not contradicted."
+    },
+    {
+      "id": "ctrn-2812704-d6112ef5313297e1",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Partly under tree canopy; not contradicted."
+    },
+    {
+      "id": "ctrn-2812704-d6112ef5313297e1",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "CTRN 2812704: gronda 7.88 m"
+    },
+    {
+      "id": "ctrn-2812704-d6112ef5313297e1",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Partly under tree canopy; not contradicted."
+    },
+    {
+      "id": "ctrn-2812704-d6112ef5313297e1",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Partly under tree canopy; not contradicted."
+    },
+    {
+      "id": "ctrn-2812704-d6112ef5313297e1",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Partly under tree canopy; not contradicted."
+    },
+    {
+      "id": "ctrn-2812932-977e78254744d1f2",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "On the large shed roof."
+    },
+    {
+      "id": "ctrn-2812932-977e78254744d1f2",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "On the large shed roof."
+    },
+    {
+      "id": "ctrn-2812932-977e78254744d1f2",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "CTRN 2812932: gronda 11.82 m"
+    },
+    {
+      "id": "ctrn-2812932-977e78254744d1f2",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "On the large shed roof."
+    },
+    {
+      "id": "ctrn-2812932-977e78254744d1f2",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "On the large shed roof."
+    },
+    {
+      "id": "ctrn-2812932-977e78254744d1f2",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "On the large shed roof."
+    },
+    {
+      "id": "osm-1388427242-59c79305fb31fd45",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Present in 2025."
+    },
+    {
+      "id": "osm-1388427242-59c79305fb31fd45",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Present in 2025."
+    },
+    {
+      "id": "osm-1388427242-59c79305fb31fd45",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "CTRN 2810719 eaves 8.95 m (OSM height=9)"
+    },
+    {
+      "id": "osm-1388427242-59c79305fb31fd45",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "WorldView-3 shows a flat roof with rooftop units. The tiles draw a ridge."
+    },
+    {
+      "id": "osm-1388427242-59c79305fb31fd45",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Present in 2025."
+    },
+    {
+      "id": "osm-1388427242-59c79305fb31fd45",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Present in 2025."
+    },
+    {
+      "id": "osm-1388412270-bea4812774e62a61",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Canal-side house present in 2025."
+    },
+    {
+      "id": "osm-1388412270-bea4812774e62a61",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Canal-side house present in 2025."
+    },
+    {
+      "id": "osm-1388412270-bea4812774e62a61",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "OSM way 791786704: building:levels=2 × 3.7692 m = 7.54 m"
+    },
+    {
+      "id": "osm-1388412270-bea4812774e62a61",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Canal-side house present in 2025."
+    },
+    {
+      "id": "osm-1388412270-bea4812774e62a61",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Canal-side house present in 2025."
+    },
+    {
+      "id": "osm-1388412270-bea4812774e62a61",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Canal-side house present in 2025."
+    },
+    {
+      "id": "ctrn-2811794-86b6a469e0570d5e",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "On the hall roof."
+    },
+    {
+      "id": "ctrn-2811794-86b6a469e0570d5e",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "On the hall roof."
+    },
+    {
+      "id": "ctrn-2811794-86b6a469e0570d5e",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "CTRN 2811794: gronda 8.00 m"
+    },
+    {
+      "id": "ctrn-2811794-86b6a469e0570d5e",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "On the hall roof."
+    },
+    {
+      "id": "ctrn-2811794-86b6a469e0570d5e",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "On the hall roof."
+    },
+    {
+      "id": "ctrn-2811794-86b6a469e0570d5e",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "On the hall roof."
+    },
+    {
+      "id": "osm-23828290-ba67c136cd577d96",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Corner house on the quay."
+    },
+    {
+      "id": "osm-23828290-ba67c136cd577d96",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Corner house on the quay."
+    },
+    {
+      "id": "osm-23828290-ba67c136cd577d96",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "OSM way 138800789: building:levels=2 × 3.7692 m = 7.54 m"
+    },
+    {
+      "id": "osm-23828290-ba67c136cd577d96",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Corner house on the quay."
+    },
+    {
+      "id": "osm-23828290-ba67c136cd577d96",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Corner house on the quay."
+    },
+    {
+      "id": "osm-23828290-ba67c136cd577d96",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Corner house on the quay."
+    },
+    {
+      "id": "osm-1388010670-eb99e82f0e45662b",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Low structure; not contradicted."
+    },
+    {
+      "id": "osm-1388010670-eb99e82f0e45662b",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Low structure; not contradicted."
+    },
+    {
+      "id": "osm-1388010670-eb99e82f0e45662b",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "OSM way 791931462: building:levels=1 × 3.7692 m = 3.77 m"
+    },
+    {
+      "id": "osm-1388010670-eb99e82f0e45662b",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Low structure; not contradicted."
+    },
+    {
+      "id": "osm-1388010670-eb99e82f0e45662b",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Low structure; not contradicted."
+    },
+    {
+      "id": "osm-1388010670-eb99e82f0e45662b",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Low structure; not contradicted."
+    },
+    {
+      "id": "ctrn-2812245-3e4b1f44a4cd5a57",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "On tiled roofs."
+    },
+    {
+      "id": "ctrn-2812245-3e4b1f44a4cd5a57",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "On tiled roofs."
+    },
+    {
+      "id": "ctrn-2812245-3e4b1f44a4cd5a57",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "CTRN 2812245: gronda 6.78 m"
+    },
+    {
+      "id": "ctrn-2812245-3e4b1f44a4cd5a57",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "On tiled roofs."
+    },
+    {
+      "id": "ctrn-2812245-3e4b1f44a4cd5a57",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "On tiled roofs."
+    },
+    {
+      "id": "ctrn-2812245-3e4b1f44a4cd5a57",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "On tiled roofs."
+    },
+    {
+      "id": "ctrn-2811613-b55655b5c5d7792a",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "On tiled roofs by the canal."
+    },
+    {
+      "id": "ctrn-2811613-b55655b5c5d7792a",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "On tiled roofs by the canal."
+    },
+    {
+      "id": "ctrn-2811613-b55655b5c5d7792a",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "CTRN 2811613: gronda 5.25 m"
+    },
+    {
+      "id": "ctrn-2811613-b55655b5c5d7792a",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "On tiled roofs by the canal."
+    },
+    {
+      "id": "ctrn-2811613-b55655b5c5d7792a",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "On tiled roofs by the canal."
+    },
+    {
+      "id": "ctrn-2811613-b55655b5c5d7792a",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "On tiled roofs by the canal."
+    },
+    {
+      "id": "ctrn-2811959-6019c010af6d6102",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Over roof and court edge; not contradicted."
+    },
+    {
+      "id": "ctrn-2811959-6019c010af6d6102",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Over roof and court edge; not contradicted."
+    },
+    {
+      "id": "ctrn-2811959-6019c010af6d6102",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "CTRN 2811959: gronda 7.90 m"
+    },
+    {
+      "id": "ctrn-2811959-6019c010af6d6102",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Over roof and court edge; not contradicted."
+    },
+    {
+      "id": "ctrn-2811959-6019c010af6d6102",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Over roof and court edge; not contradicted."
+    },
+    {
+      "id": "ctrn-2811959-6019c010af6d6102",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Over roof and court edge; not contradicted."
+    },
+    {
+      "id": "osm-19269850-86b0cafc196305d0",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Small structure present."
+    },
+    {
+      "id": "osm-19269850-86b0cafc196305d0",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Small structure present."
+    },
+    {
+      "id": "osm-19269850-86b0cafc196305d0",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "A kiosk-sized square at the canal end by the bridge. WorldView-3 shows no tall form or shadow."
+    },
+    {
+      "id": "osm-19269850-86b0cafc196305d0",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Small structure present."
+    },
+    {
+      "id": "osm-19269850-86b0cafc196305d0",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Small structure present."
+    },
+    {
+      "id": "osm-19269850-86b0cafc196305d0",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Small structure present."
+    },
+    {
+      "id": "osm-20804210-7afd397979786661",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "House by the garden present in 2025."
+    },
+    {
+      "id": "osm-20804210-7afd397979786661",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "House by the garden present in 2025."
+    },
+    {
+      "id": "osm-20804210-7afd397979786661",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "OSM way 138841106: building:levels=3 × 3.7692 m = 11.31 m"
+    },
+    {
+      "id": "osm-20804210-7afd397979786661",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "House by the garden present in 2025."
+    },
+    {
+      "id": "osm-20804210-7afd397979786661",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "House by the garden present in 2025."
+    },
+    {
+      "id": "osm-20804210-7afd397979786661",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "House by the garden present in 2025."
+    },
+    {
+      "id": "ctrn-2812086-f1aae23f41a04d51",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Along a tiled range."
+    },
+    {
+      "id": "ctrn-2812086-f1aae23f41a04d51",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Along a tiled range."
+    },
+    {
+      "id": "ctrn-2812086-f1aae23f41a04d51",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "CTRN 2812086: gronda 13.81 m"
+    },
+    {
+      "id": "ctrn-2812086-f1aae23f41a04d51",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Along a tiled range."
+    },
+    {
+      "id": "ctrn-2812086-f1aae23f41a04d51",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Along a tiled range."
+    },
+    {
+      "id": "ctrn-2812086-f1aae23f41a04d51",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Along a tiled range."
+    },
+    {
+      "id": "ctrn-2811587-b83daf27133a58fb",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "On roof and court edge; not contradicted."
+    },
+    {
+      "id": "ctrn-2811587-b83daf27133a58fb",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "On roof and court edge; not contradicted."
+    },
+    {
+      "id": "ctrn-2811587-b83daf27133a58fb",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "CTRN 2811587: gronda 9.60 m"
+    },
+    {
+      "id": "ctrn-2811587-b83daf27133a58fb",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "On roof and court edge; not contradicted."
+    },
+    {
+      "id": "ctrn-2811587-b83daf27133a58fb",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "On roof and court edge; not contradicted."
+    },
+    {
+      "id": "ctrn-2811587-b83daf27133a58fb",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "On roof and court edge; not contradicted."
+    },
+    {
+      "id": "osm-23827960-9938428a0a23efb6",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Small building by the bridge."
+    },
+    {
+      "id": "osm-23827960-9938428a0a23efb6",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Small building by the bridge."
+    },
+    {
+      "id": "osm-23827960-9938428a0a23efb6",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "OSM way 138843383: building=industrial, height=5 m"
+    },
+    {
+      "id": "osm-23827960-9938428a0a23efb6",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Small building by the bridge."
+    },
+    {
+      "id": "osm-23827960-9938428a0a23efb6",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Small building by the bridge."
+    },
+    {
+      "id": "osm-23827960-9938428a0a23efb6",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Small building by the bridge."
+    },
+    {
+      "id": "osm-1388413220-abcc979252f7b05f",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Long tiled building; not contradicted."
+    },
+    {
+      "id": "osm-1388413220-abcc979252f7b05f",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Long tiled building; not contradicted."
+    },
+    {
+      "id": "osm-1388413220-abcc979252f7b05f",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "OSM way 791786675: building=industrial, building:levels=1 × 3.7692 m = 3.77 m"
+    },
+    {
+      "id": "osm-1388413220-abcc979252f7b05f",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Long tiled building; not contradicted."
+    },
+    {
+      "id": "osm-1388413220-abcc979252f7b05f",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Long tiled building; not contradicted."
+    },
+    {
+      "id": "osm-1388413220-abcc979252f7b05f",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Long tiled building; not contradicted."
+    },
+    {
+      "id": "ctrn-2810717-4b0c13732e7c9bfe",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "On a tall range."
+    },
+    {
+      "id": "ctrn-2810717-4b0c13732e7c9bfe",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "On a tall range."
+    },
+    {
+      "id": "ctrn-2810717-4b0c13732e7c9bfe",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "CTRN 2810717: gronda 16.62 m"
+    },
+    {
+      "id": "ctrn-2810717-4b0c13732e7c9bfe",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "On a tall range."
+    },
+    {
+      "id": "ctrn-2810717-4b0c13732e7c9bfe",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "On a tall range."
+    },
+    {
+      "id": "ctrn-2810717-4b0c13732e7c9bfe",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "On a tall range."
+    },
+    {
+      "id": "osm-23758100-61af48834b612b13",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Mixed hipped and flat roofs; not contradicted."
+    },
+    {
+      "id": "osm-23758100-61af48834b612b13",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Mixed hipped and flat roofs; not contradicted."
+    },
+    {
+      "id": "osm-23758100-61af48834b612b13",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "OSM way 138801031: building:levels=4 × 3.7692 m = 15.08 m"
+    },
+    {
+      "id": "osm-23758100-61af48834b612b13",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Mixed hipped and flat roofs; not contradicted."
+    },
+    {
+      "id": "osm-23758100-61af48834b612b13",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Mixed hipped and flat roofs; not contradicted."
+    },
+    {
+      "id": "osm-23758100-61af48834b612b13",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Mixed hipped and flat roofs; not contradicted."
+    },
+    {
+      "id": "osm-20804210-d2ca03e92c64bbb8",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Row building present in 2025."
+    },
+    {
+      "id": "osm-20804210-d2ca03e92c64bbb8",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Row building present in 2025."
+    },
+    {
+      "id": "osm-20804210-d2ca03e92c64bbb8",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "CTRN 2811232 eaves 11.76 m"
+    },
+    {
+      "id": "osm-20804210-d2ca03e92c64bbb8",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Row building present in 2025."
+    },
+    {
+      "id": "osm-20804210-d2ca03e92c64bbb8",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Row building present in 2025."
+    },
+    {
+      "id": "osm-20804210-d2ca03e92c64bbb8",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Row building present in 2025."
+    },
+    {
+      "id": "osm-1388412270-21e4392cd49e949a",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Long tiled building."
+    },
+    {
+      "id": "osm-1388412270-21e4392cd49e949a",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Long tiled building."
+    },
+    {
+      "id": "osm-1388412270-21e4392cd49e949a",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "OSM way 791786717: building=industrial, building:levels=2 × 3.7692 m = 7.54 m"
+    },
+    {
+      "id": "osm-1388412270-21e4392cd49e949a",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Long tiled building."
+    },
+    {
+      "id": "osm-1388412270-21e4392cd49e949a",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Long tiled building."
+    },
+    {
+      "id": "osm-1388412270-21e4392cd49e949a",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Long tiled building."
+    },
+    {
+      "id": "osm-7917867120-57ee1f84c611cefc",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Present in 2025."
+    },
+    {
+      "id": "osm-7917867120-57ee1f84c611cefc",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Present in 2025."
+    },
+    {
+      "id": "osm-7917867120-57ee1f84c611cefc",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "OSM way 791786713: building=greenhouse, height=3 m"
+    },
+    {
+      "id": "osm-7917867120-57ee1f84c611cefc",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Present in 2025."
+    },
+    {
+      "id": "osm-7917867120-57ee1f84c611cefc",
+      "attribute": "appearance",
+      "supportsGrade": false,
+      "record": "The tags say building=greenhouse, and WorldView-3 shows a glazed house. facade_type has no greenhouse rule, so the wall draws a domestic casa façade."
+    },
+    {
+      "id": "osm-7917867120-57ee1f84c611cefc",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Present in 2025."
+    },
+    {
+      "id": "ctrn-2810999-02fbc501d068f51c",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "On the large shed roof."
+    },
+    {
+      "id": "ctrn-2810999-02fbc501d068f51c",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "On the large shed roof."
+    },
+    {
+      "id": "ctrn-2810999-02fbc501d068f51c",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "CTRN 2810999: gronda 13.44 m"
+    },
+    {
+      "id": "ctrn-2810999-02fbc501d068f51c",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "On the large shed roof."
+    },
+    {
+      "id": "ctrn-2810999-02fbc501d068f51c",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "On the large shed roof."
+    },
+    {
+      "id": "ctrn-2810999-02fbc501d068f51c",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "On the large shed roof."
+    },
+    {
+      "id": "ctrn-2811597-3bd35f52b6cd3a17",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "On tiled roofs."
+    },
+    {
+      "id": "ctrn-2811597-3bd35f52b6cd3a17",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "On tiled roofs."
+    },
+    {
+      "id": "ctrn-2811597-3bd35f52b6cd3a17",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "CTRN 2811597: gronda 9.15 m"
+    },
+    {
+      "id": "ctrn-2811597-3bd35f52b6cd3a17",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "On tiled roofs."
+    },
+    {
+      "id": "ctrn-2811597-3bd35f52b6cd3a17",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "On tiled roofs."
+    },
+    {
+      "id": "ctrn-2811597-3bd35f52b6cd3a17",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "On tiled roofs."
+    },
+    {
+      "id": "ctrn-2811730-563b171b935d632f",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "On a grey roof."
+    },
+    {
+      "id": "ctrn-2811730-563b171b935d632f",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "On a grey roof."
+    },
+    {
+      "id": "ctrn-2811730-563b171b935d632f",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "CTRN 2811730: gronda 10.93 m"
+    },
+    {
+      "id": "ctrn-2811730-563b171b935d632f",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "On a grey roof."
+    },
+    {
+      "id": "ctrn-2811730-563b171b935d632f",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "On a grey roof."
+    },
+    {
+      "id": "ctrn-2811730-563b171b935d632f",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "On a grey roof."
+    },
+    {
+      "id": "ctrn-2824929-1a9ae5aaf8747aa4",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "At the corner of a tall building; image lean, not contradicted."
+    },
+    {
+      "id": "ctrn-2824929-1a9ae5aaf8747aa4",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "At the corner of a tall building; image lean, not contradicted."
+    },
+    {
+      "id": "ctrn-2824929-1a9ae5aaf8747aa4",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "CTRN 2824929: gronda 18.31 m, piede 5.61 m"
+    },
+    {
+      "id": "ctrn-2824929-1a9ae5aaf8747aa4",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "At the corner of a tall building; image lean, not contradicted."
+    },
+    {
+      "id": "ctrn-2824929-1a9ae5aaf8747aa4",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "At the corner of a tall building; image lean, not contradicted."
+    },
+    {
+      "id": "ctrn-2824929-1a9ae5aaf8747aa4",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "At the corner of a tall building; image lean, not contradicted."
+    },
+    {
+      "id": "ctrn-2811338-b8847895699e279e",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "On a dark flat roof."
+    },
+    {
+      "id": "ctrn-2811338-b8847895699e279e",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "On a dark flat roof."
+    },
+    {
+      "id": "ctrn-2811338-b8847895699e279e",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "CTRN 2811338: gronda 6.80 m"
+    },
+    {
+      "id": "ctrn-2811338-b8847895699e279e",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "On a dark flat roof."
+    },
+    {
+      "id": "ctrn-2811338-b8847895699e279e",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "On a dark flat roof."
+    },
+    {
+      "id": "ctrn-2811338-b8847895699e279e",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "On a dark flat roof."
+    },
+    {
+      "id": "osm-23828290-f0543250e4ca58f3",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Boatyard shed present in 2025."
+    },
+    {
+      "id": "osm-23828290-f0543250e4ca58f3",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Boatyard shed present in 2025."
+    },
+    {
+      "id": "osm-23828290-f0543250e4ca58f3",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "OSM way 140873398: building=industrial, building:levels=2 × 3.7692 m = 7.54 m"
+    },
+    {
+      "id": "osm-23828290-f0543250e4ca58f3",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Boatyard shed present in 2025."
+    },
+    {
+      "id": "osm-23828290-f0543250e4ca58f3",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Boatyard shed present in 2025."
+    },
+    {
+      "id": "osm-23828290-f0543250e4ca58f3",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Boatyard shed present in 2025."
+    },
+    {
+      "id": "ctrn-2810757-2705af8a57fcc34b",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "On tiled roofs."
+    },
+    {
+      "id": "ctrn-2810757-2705af8a57fcc34b",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "On tiled roofs."
+    },
+    {
+      "id": "ctrn-2810757-2705af8a57fcc34b",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "CTRN 2810757: gronda 6.00 m"
+    },
+    {
+      "id": "ctrn-2810757-2705af8a57fcc34b",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "On tiled roofs."
+    },
+    {
+      "id": "ctrn-2810757-2705af8a57fcc34b",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "On tiled roofs."
+    },
+    {
+      "id": "ctrn-2810757-2705af8a57fcc34b",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "On tiled roofs."
+    },
+    {
+      "id": "ctrn-2812057-8439cdc6eba8736b",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "On tiled roofs."
+    },
+    {
+      "id": "ctrn-2812057-8439cdc6eba8736b",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "On tiled roofs."
+    },
+    {
+      "id": "ctrn-2812057-8439cdc6eba8736b",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "CTRN 2812057: gronda 7.33 m"
+    },
+    {
+      "id": "ctrn-2812057-8439cdc6eba8736b",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "On tiled roofs."
+    },
+    {
+      "id": "ctrn-2812057-8439cdc6eba8736b",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "On tiled roofs."
+    },
+    {
+      "id": "ctrn-2812057-8439cdc6eba8736b",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "On tiled roofs."
+    },
+    {
+      "id": "il-redentore",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Landmark church as in 1997."
+    },
+    {
+      "id": "il-redentore",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Landmark church as in 1997."
+    },
+    {
+      "id": "il-redentore",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "Landmark church as in 1997."
+    },
+    {
+      "id": "il-redentore",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Landmark church as in 1997."
+    },
+    {
+      "id": "il-redentore",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Landmark church as in 1997."
+    },
+    {
+      "id": "il-redentore",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Landmark church as in 1997."
+    },
+    {
+      "id": "ctrn-2810851-4bb65067ed8aee12",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Ponte de le Scuole building; CTRN geometry and eaves match the pinned correction; opening checked by review 9094824b. D grades are understated, not overstated (artist stage)."
+    },
+    {
+      "id": "ctrn-2810851-4bb65067ed8aee12",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Ponte de le Scuole building; CTRN geometry and eaves match the pinned correction; opening checked by review 9094824b. D grades are understated, not overstated (artist stage)."
+    },
+    {
+      "id": "ctrn-2810851-4bb65067ed8aee12",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "Ponte de le Scuole building; CTRN geometry and eaves match the pinned correction; opening checked by review 9094824b. D grades are understated, not overstated (artist stage)."
+    },
+    {
+      "id": "ctrn-2810851-4bb65067ed8aee12",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Ponte de le Scuole building; CTRN geometry and eaves match the pinned correction; opening checked by review 9094824b. D grades are understated, not overstated (artist stage)."
+    },
+    {
+      "id": "ctrn-2810851-4bb65067ed8aee12",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Ponte de le Scuole building; CTRN geometry and eaves match the pinned correction; opening checked by review 9094824b. D grades are understated, not overstated (artist stage)."
+    },
+    {
+      "id": "ctrn-2810851-4bb65067ed8aee12",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Ponte de le Scuole building; CTRN geometry and eaves match the pinned correction; opening checked by review 9094824b. D grades are understated, not overstated (artist stage)."
+    },
+    {
+      "id": "giudecca-junghans-a2-a3-ctrn-2826137-today",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Junghans A2–A3 ground vector; CTRN 2826137 with the WorldView-3 roof group and the Cino Zucchi chronology (1998–2002)."
+    },
+    {
+      "id": "giudecca-junghans-a2-a3-ctrn-2826137-today",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Junghans A2–A3 ground vector; CTRN 2826137 with the WorldView-3 roof group and the Cino Zucchi chronology (1998–2002)."
+    },
+    {
+      "id": "giudecca-junghans-a2-a3-ctrn-2826137-today",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "Junghans A2–A3 ground vector; CTRN 2826137 with the WorldView-3 roof group and the Cino Zucchi chronology (1998–2002)."
+    },
+    {
+      "id": "giudecca-junghans-a2-a3-ctrn-2826137-today",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Junghans A2–A3 ground vector; CTRN 2826137 with the WorldView-3 roof group and the Cino Zucchi chronology (1998–2002)."
+    },
+    {
+      "id": "giudecca-junghans-a2-a3-ctrn-2826137-today",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Junghans A2–A3 ground vector; CTRN 2826137 with the WorldView-3 roof group and the Cino Zucchi chronology (1998–2002)."
+    },
+    {
+      "id": "giudecca-junghans-a2-a3-ctrn-2826137-today",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Junghans A2–A3 ground vector; CTRN 2826137 with the WorldView-3 roof group and the Cino Zucchi chronology (1998–2002)."
+    },
+    {
+      "id": "giudecca-junghans-a2-a3-ctrn-2826139-today",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "As 2826137."
+    },
+    {
+      "id": "giudecca-junghans-a2-a3-ctrn-2826139-today",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "As 2826137."
+    },
+    {
+      "id": "giudecca-junghans-a2-a3-ctrn-2826139-today",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "As 2826137."
+    },
+    {
+      "id": "giudecca-junghans-a2-a3-ctrn-2826139-today",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "As 2826137."
+    },
+    {
+      "id": "giudecca-junghans-a2-a3-ctrn-2826139-today",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "As 2826137."
+    },
+    {
+      "id": "giudecca-junghans-a2-a3-ctrn-2826139-today",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "As 2826137."
+    }
+  ],
+  "score": {
+    "status": "pending",
+    "expected": 294,
+    "checked": 282,
+    "failed": 5,
+    "failureRate": 0.01773049645390071
+  },
+  "stageRecord": "/reviews/district-audits/giudecca-today-editor.json"
+}

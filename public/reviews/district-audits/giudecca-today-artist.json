@@ -1,0 +1,164 @@
+{
+  "area": "giudecca",
+  "edition": "today",
+  "key": "giudecca/today",
+  "stage": "artist",
+  "status": "corrections-required",
+  "reviewer": "Atlas artist check · Giudecca 1997 and Today (Claude)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/giudecca-today-artist.json",
+  "note": {
+    "en": "All 2,132 rendered walls, roofs and ridges carry source IDs and six grades. Seven kept walls, including the Molino Stucky envelope and the ex Fregnan lot 2 envelope, keep a placeholder height D in the tiles while the reader shows C. Their pipeline heights exist. The Ponte de le Scuole building and the two Junghans survey walls keep roof D, and the former also appearance D, though the 2025 imagery shows their roofs.",
+    "it": "Tutti i 2.132 muri, tetti e colmi disegnati hanno identificativi delle fonti e sei gradi. Sette muri mantenuti, tra cui l’ingombro del Molino Stucky e quello del secondo lotto ex Fregnan, conservano nelle tessere un’altezza provvisoria D, mentre la scheda indica C; le altezze della pipeline esistono già. L’edificio presso il ponte de le Scuole e i due muri rilevati della Junghans mantengono la copertura D, e il primo anche l’aspetto D, benché la ripresa del 2025 mostri i tetti."
+  },
+  "provenance": {
+    "en": "Run by the agent that drew and checked this sample. Independence comes from the separate independent stage, run by a reviewer from another model family.",
+    "it": "Eseguito dall’agente che ha estratto e verificato questo campione. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
+  },
+  "branch": "t3/audit-giudecca-1997-today",
+  "reviewedRevision": "c0246a4b338e871fcb53876a78bf10ad235c8851",
+  "reviewedFiles": {
+    "data/giudecca-1997.json": "b6818b9b30040ae77a23caed2873f83dc6e93f2c23d09a3acef7e9bdb87377c2",
+    "data/giudecca-1997-stock-cutouts.json": "f6d2cd950f976e9342688b0285d793efcffd62bc9794980da3d121d458863b49",
+    "public/city/giudecca-1997.geojson": "b0b7909a793763c39dd29d18c71f73eea8adfcd0b7cf4b542ceb1813b90677fd",
+    "data/period-city/city-1997.geojson.gz": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654",
+    "data/period-city/today-heights.json.gz": "c4fef27018d397fb91eebbae6e4eb3e420bf3f3b573d0c40a952b72bdd9549e7",
+    "data/period-city/osm-tags.json.gz": "33683d83fd81dc2d2b62875863e57f7e4505386eee81034449a4c6bedce0b8c6",
+    "data/period-city/tile-evidence.json": "c2b04c8bd130deeb95eb8ca7134a76df2013b46750fb5f79a5b906917b344430",
+    "data/period-city/bake-overrides.json": "9b8099ba648b8f8c25904eeae878018a08e86f93b40476fdae17eb70653fe520",
+    "data/period-city/events.json": "9071d4ee3a939ca7c00e09a97029463f1d1b29a647a024409bf3801c99bd4252",
+    "data/period-city/post-1997.json": "8fa33937450b976d9b8827f78e91209ee8a9ee378293f01c1c32804faad9a6d6",
+    "data/ctrn-venice.json.gz": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce",
+    "data/district-work/giudecca-today-junghans.json": "5558956069b3d43ed590490f8877be7a399688486b26cabb163919c67a97bb97",
+    "data/district-work/giudecca-today-ponte-scuole.json": "ee52d524ba3931b35522027aa77efc15f548c7439cc9d320ab9c7d31eb5344b8",
+    "scripts/giudecca_1997.py": "1ee6ee998eb4ca8db440ac7d2cfe529d9dfbc0e89916130aff118398abc48b7d",
+    "scripts/period_city/modern.py": "7e76f10b6047645e6fe39cf34175e644da88a095ad1ce5d5b9e25bc762c18955",
+    "src/giudecca-evidence.js": "cf26b8a48e1c4ddc43c2c204464b8ac413ffc263cc020e34f1defb62b8c6f469",
+    "src/giudecca-today-evidence.js": "85fd8337ae0cd8a4e378cb5e45948fbb5f83c54cbe2c906d848ee339f7c66775",
+    "src/city-evidence.js": "a6a5cd2cb55ecb632bc65bad14c6e4dd5b9d8c74eb1fcb26cddefc178cc87ba2",
+    "src/pipeline-evidence.js": "2f0620cd2ee6170ee2deb7c3ebfa9159ea9216e8f7c9ddb676b83f77cef9b31d"
+  },
+  "method": {
+    "en": "Every building-layer feature in the highest-zoom city tiles whose ID is in the area–edition inventory or mandatory list was resolved through featureEvidence and pipelineEvidence, the path the inspector uses. The check counts six grades and nonempty source IDs per feature and compares the tile grades with the reader grades.",
+    "it": "Ogni elemento dello strato edifici nelle tessere urbane al massimo ingrandimento, con identificativo presente nell’inventario o nell’elenco obbligatorio dell’area ed edizione, è stato risolto con featureEvidence e pipelineEvidence, lo stesso percorso della scheda. Il controllo conta sei gradi e fonti non vuote per elemento e confronta i gradi delle tessere con quelli della scheda."
+  },
+  "checks": {
+    "renderedFeatures": 2132,
+    "distinctIds": 845,
+    "missingGradeOrSource": 0,
+    "readerGradeD": 5,
+    "tileGradeD": 26,
+    "byGroupKey": "layer, tier, reader record (generic ordinary or specific), reader grades, tile grades (- = absent), source check, tile evidence key",
+    "byGroup": {
+      "buildings wall generic CCCCCC CCCCCC ok t5": 182,
+      "buildings roof generic CCCCCC CCCCCC ok t5": 182,
+      "buildings ridge generic CCCCCC CCCCCC ok t5": 103,
+      "buildings wall generic CCCCCC --CC-- ok none": 382,
+      "buildings roof generic CCCCCC --CC-- ok none": 381,
+      "buildings ridge generic CCCCCC --CC-- ok none": 147,
+      "buildings wall generic CCCCCC CCCCCC ok t4": 217,
+      "buildings roof generic CCCCCC CCCCCC ok t4": 217,
+      "buildings ridge generic CCCCCC CCCCCC ok t4": 157,
+      "buildings wall generic CCCCCC CCCCCC ok t3": 27,
+      "buildings roof generic CCCCCC CCCCCC ok t3": 27,
+      "buildings ridge generic CCCCCC CCCCCC ok t3": 9,
+      "buildings wall generic CCCCCC CCCCCC ok t6": 3,
+      "buildings roof generic CCCCCC CCCCCC ok t6": 3,
+      "buildings ridge generic CCCCCC CCCCCC ok t6": 3,
+      "buildings wall generic CCCCCC --DC-- ok none": 7,
+      "buildings roof generic CCCCCC --DC-- ok none": 7,
+      "buildings ridge generic CCCCCC --DC-- ok none": 7,
+      "buildings wall generic CCCCCC CCCCCC ok t0": 24,
+      "buildings roof generic CCCCCC CCCCCC ok t0": 24,
+      "buildings ridge generic CCCCCC CCCCCC ok t0": 18,
+      "buildings wall specific CCCDBB --CD-- ok none": 2,
+      "buildings wall specific CCCDDC --CD-- ok none": 1,
+      "buildings roof specific CCCDDC --CD-- ok none": 1,
+      "buildings ridge specific CCCDDC --CD-- ok none": 1
+    }
+  },
+  "gradeDRule": [
+    {
+      "ids": [
+        "osm-20804210-023678542676b5e3",
+        "osm-20804210-7fffe6c949b2c3d5",
+        "osm-20804210-9012c7bd7c0d2a73",
+        "osm-20804210-d6f167d0264d1558",
+        "osm-20804210-f6726d0537930a01",
+        "osm-490573610-5e96c721866bda42",
+        "osm-490573610-cb093ed2024a5ba9"
+      ],
+      "attributes": [
+        "height"
+      ],
+      "en": "Tiles carry height D from atlas-modern-massing (11 m or 15 m) and no evidence key, so the reader falls back to the generic C record. The pipeline has C rows for all seven. CTRN parts beside the Molino Stucky envelope reach 21.7–32.6 m.",
+      "it": "Le tessere riportano altezza D da atlas-modern-massing (11 o 15 m) senza chiave di evidenza, e la scheda ricade sulla scheda generica C. La pipeline ha righe C per tutti e sette. Le parti CTRN accanto all’ingombro del Molino Stucky arrivano a 21,7–32,6 m."
+    },
+    {
+      "ids": [
+        "ctrn-2810851-4bb65067ed8aee12",
+        "giudecca-junghans-a2-a3-ctrn-2826137-today",
+        "giudecca-junghans-a2-a3-ctrn-2826139-today"
+      ],
+      "attributes": [
+        "roof",
+        "appearance"
+      ],
+      "en": "Roof D (and appearance D at Ponte de le Scuole) on Today buildings whose roofs the 2025 imagery shows.",
+      "it": "Copertura D (e aspetto D presso il ponte de le Scuole) su edifici attuali di cui la ripresa del 2025 mostra i tetti."
+    }
+  ],
+  "visual": {
+    "method": "Release build of c0246a4b served on 127.0.0.1 and captured in Chrome at 1280 × 800 from the fixed Giudecca overview and boundary cameras and the Redentore and Sacca Fisola route stops, in 1913, 1997 and Today. Screenshots are not committed.",
+    "cameras": {
+      "overview": {
+        "center": [
+          12.3258,
+          45.427
+        ],
+        "zoom": 14.3,
+        "pitch": 32,
+        "bearing": 0
+      },
+      "boundary": {
+        "center": [
+          12.3269,
+          45.4279
+        ],
+        "zoom": 15.7,
+        "pitch": 52,
+        "bearing": 10
+      },
+      "il-redentore-route": {
+        "center": [
+          12.33238,
+          45.42495
+        ],
+        "zoom": 16,
+        "pitch": 55,
+        "bearing": 180
+      },
+      "sacca-fisola-route": {
+        "center": [
+          12.31625,
+          45.4269
+        ],
+        "zoom": 15.45,
+        "pitch": 35,
+        "bearing": 0
+      }
+    },
+    "pageErrors": 0,
+    "observed": "Today shows continuous 3D massing; the survey walls form triangular roof parts, a property of the triangulated CTRN snapshot."
+  },
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Atlas artist check · Giudecca 1997 and Today (Claude)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "All 2,132 rendered walls, roofs and ridges carry source IDs and six grades. Seven kept walls, including the Molino Stucky envelope and the ex Fregnan lot 2 envelope, keep a placeholder height D in the tiles while the reader shows C. Their pipeline heights exist. The Ponte de le Scuole building and the two Junghans survey walls keep roof D, and the former also appearance D, though the 2025 imagery shows their roofs.",
+      "it": "Tutti i 2.132 muri, tetti e colmi disegnati hanno identificativi delle fonti e sei gradi. Sette muri mantenuti, tra cui l’ingombro del Molino Stucky e quello del secondo lotto ex Fregnan, conservano nelle tessere un’altezza provvisoria D, mentre la scheda indica C; le altezze della pipeline esistono già. L’edificio presso il ponte de le Scuole e i due muri rilevati della Junghans mantengono la copertura D, e il primo anche l’aspetto D, benché la ripresa del 2025 mostri i tetti."
+    },
+    "record": "/reviews/district-audits/giudecca-today-artist.json"
+  }
+}

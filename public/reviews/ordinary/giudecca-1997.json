@@ -1,0 +1,1827 @@
+{
+  "version": 1,
+  "area": "giudecca",
+  "edition": "1997",
+  "editionIndex": 6,
+  "run": "giudecca-1997-wave2-c0246a4",
+  "reviewedRevision": "c0246a4b338e871fcb53876a78bf10ad235c8851",
+  "inventoryComplete": false,
+  "note": {
+    "en": "Ordinary building draw for the Giudecca stage audit. Findings use the scripts/evidence-audit.mjs format, so the score command can recompute them against the same inventory and run.",
+    "it": "Estrazione degli edifici ordinari per la verifica per fasi della Giudecca. I riscontri usano il formato di scripts/evidence-audit.mjs, così il comando score può ricalcolarli sullo stesso inventario e sulla stessa estrazione."
+  },
+  "plan": {
+    "areaId": "giudecca",
+    "eraId": "1997",
+    "run": "giudecca-1997-wave2-c0246a4",
+    "inventoryComplete": false,
+    "population": 377,
+    "mandatory": [
+      "giudecca-building-osm-138800450",
+      "giudecca-building-osm-138800846",
+      "giudecca-building-osm-138800860",
+      "giudecca-building-osm-138801142",
+      "giudecca-building-osm-138801988",
+      "giudecca-building-osm-138802674",
+      "giudecca-building-osm-138802723",
+      "giudecca-building-osm-138803055",
+      "giudecca-building-osm-138803063",
+      "giudecca-building-osm-138803429",
+      "giudecca-building-osm-138804156",
+      "giudecca-building-osm-138804160",
+      "giudecca-building-osm-138804169",
+      "giudecca-building-osm-138804209",
+      "giudecca-building-osm-138804234",
+      "giudecca-building-osm-138804237",
+      "giudecca-building-osm-138804274",
+      "giudecca-building-osm-138804331",
+      "giudecca-building-osm-138841106",
+      "giudecca-building-osm-138841111",
+      "giudecca-building-osm-138841240",
+      "giudecca-building-osm-138841293",
+      "giudecca-building-osm-138841295",
+      "giudecca-building-osm-138841401",
+      "giudecca-building-osm-138841433",
+      "giudecca-building-osm-138841795",
+      "giudecca-building-osm-138841875",
+      "giudecca-building-osm-138841880",
+      "giudecca-building-osm-138841882",
+      "giudecca-building-osm-138841918",
+      "giudecca-building-osm-138841925",
+      "giudecca-building-osm-138841932",
+      "giudecca-building-osm-138842239",
+      "giudecca-building-osm-138842426",
+      "giudecca-building-osm-138842903",
+      "giudecca-building-osm-138843150",
+      "giudecca-building-osm-138843345",
+      "giudecca-building-osm-138843483",
+      "giudecca-building-osm-141982581",
+      "giudecca-building-osm-141986583",
+      "giudecca-building-osm-141987828",
+      "giudecca-building-osm-141988146",
+      "giudecca-building-osm-141988229",
+      "giudecca-building-osm-141988654",
+      "giudecca-building-osm-141988730",
+      "giudecca-building-osm-141989567",
+      "giudecca-building-osm-166648900",
+      "giudecca-building-osm-166648902",
+      "giudecca-building-osm-178848007",
+      "giudecca-building-osm-410344929",
+      "giudecca-building-osm-791404706",
+      "giudecca-building-osm-791404707",
+      "giudecca-building-osm-791404708",
+      "giudecca-building-osm-791404709",
+      "giudecca-building-osm-791404711",
+      "giudecca-building-osm-791404714",
+      "giudecca-building-osm-791404715",
+      "giudecca-building-osm-791404716",
+      "giudecca-building-osm-791404717",
+      "giudecca-building-osm-791404718",
+      "giudecca-building-osm-791404719",
+      "giudecca-building-osm-791404721",
+      "giudecca-building-osm-791404722",
+      "giudecca-building-osm-791404724",
+      "giudecca-building-osm-791404733",
+      "giudecca-building-osm-791404734",
+      "giudecca-building-osm-791404735",
+      "giudecca-building-osm-791404738",
+      "giudecca-building-osm-791404745",
+      "giudecca-building-osm-791404746",
+      "giudecca-building-osm-791404749",
+      "giudecca-building-osm-791786673",
+      "giudecca-building-osm-791786674",
+      "giudecca-building-osm-791786675",
+      "giudecca-building-osm-791786679",
+      "giudecca-building-osm-791786680",
+      "giudecca-building-osm-791786681",
+      "giudecca-building-osm-791786684",
+      "giudecca-building-osm-791786685",
+      "giudecca-building-osm-791786686",
+      "giudecca-building-osm-791786691",
+      "giudecca-building-osm-791786692",
+      "giudecca-building-osm-791786693",
+      "giudecca-building-osm-791786694",
+      "giudecca-building-osm-791786704",
+      "giudecca-building-osm-791786721",
+      "giudecca-building-osm-791786727",
+      "giudecca-building-osm-791931463",
+      "giudecca-building-osm-88078531",
+      "giudecca-canale-lavraneri",
+      "giudecca-canale-san-biagio",
+      "giudecca-ex-fregnan-lot-1-ctrn-2826073-1997",
+      "giudecca-ex-fregnan-lot-1-ctrn-2826081-1997",
+      "giudecca-ex-fregnan-lot-1-ctrn-2826083-1997",
+      "giudecca-ex-fregnan-lot-1-ctrn-2826089-1997",
+      "giudecca-land-main-island-01",
+      "giudecca-land-main-island-02",
+      "giudecca-land-main-island-03",
+      "giudecca-land-main-island-05-rio-morto-open",
+      "giudecca-land-main-island-06",
+      "giudecca-land-main-island-07",
+      "giudecca-land-sacca-fisola-01",
+      "giudecca-land-sacca-fisola-03",
+      "giudecca-land-sacca-fisola-04",
+      "giudecca-land-sacca-fisola-05",
+      "giudecca-rio-convertite",
+      "giudecca-rio-croce",
+      "giudecca-rio-morto",
+      "giudecca-rio-pallada",
+      "giudecca-rio-ponte-longo",
+      "giudecca-rio-ponte-picolo",
+      "giudecca-rio-sacca-fisola",
+      "giudecca-rio-san-biagio",
+      "giudecca-rio-sant-eufemia",
+      "giudecca-square-osm-1490237956",
+      "giudecca-square-osm-1494200819",
+      "giudecca-square-osm-166866626",
+      "giudecca-square-osm-320411401",
+      "il-redentore",
+      "il-redentore-1577",
+      "il-redentore-1592",
+      "sacca-fisola-1886",
+      "sacca-fisola-1956",
+      "sacca-fisola-housing-construction"
+    ],
+    "ordinary": [
+      "osm-23828290-103473736392c1dd",
+      "osm-20804210-cdd173e091ef0d2b",
+      "osm-23827960-26e0e838faae7372",
+      "osm-23758100-1936dda893efba2c",
+      "osm-23827960-070a460089f3ab14",
+      "osm-490573610-1cc7b45760f85e8d",
+      "osm-1388022540-c132b2663d314ff8",
+      "osm-20804210-551c89824717785b",
+      "osm-490573610-e93a154c8f76d39a",
+      "osm-23827960-30615ea699c8742d",
+      "osm-23827960-6d88ee3ff5e8025d",
+      "osm-23828290-f0543250e4ca58f3",
+      "osm-23828290-7cea0b67a44e8363",
+      "osm-1388412270-f17c4cb851aa0d92",
+      "osm-1388412270-d25080c743c0a497",
+      "osm-1388412270-9038261e05ddc275",
+      "osm-23827960-2b437a600a3d5ba0",
+      "osm-1388412270-84f558935e9f0597",
+      "osm-23827960-9532d3b88e822d5d",
+      "osm-1388425500-b1e3041b2c2ded6c",
+      "osm-23827960-31b75c5990c49be0",
+      "osm-23827960-170f2f22ebdb29ec",
+      "osm-1388415380-d190991a0a2d198b",
+      "osm-20804210-a687bdcaea51c0fb",
+      "osm-1388413220-0b93c7858fcb3909",
+      "osm-20804210-820ee1cc4019c7e5",
+      "osm-23758100-621e59d089cb903a",
+      "osm-23827960-32ea7c4e179a6845",
+      "osm-19269850-34c2fe9d9ecd434e",
+      "osm-19269850-badec63fdbc05b9a"
+    ]
+  },
+  "ordinaryIds": [
+    "osm-1388010420-e652e61422b84974",
+    "osm-1388010670-100db40e904ea287",
+    "osm-1388010670-318b2f6f04da7928",
+    "osm-1388010670-41c9e4e511090d9f",
+    "osm-1388010670-43eb866cb603c690",
+    "osm-1388010670-eb99e82f0e45662b",
+    "osm-1388022540-c132b2663d314ff8",
+    "osm-1388412270-0a791632c8318f8a",
+    "osm-1388412270-1ec4b039acdc5717",
+    "osm-1388412270-21e4392cd49e949a",
+    "osm-1388412270-223da441a639b4ab",
+    "osm-1388412270-243006bfd4ea782b",
+    "osm-1388412270-264ae45443269317",
+    "osm-1388412270-30f905a2585d3210",
+    "osm-1388412270-311173ca3e88306d",
+    "osm-1388412270-330b96641df43489",
+    "osm-1388412270-3fe1c6ec3f5f0980",
+    "osm-1388412270-41de55ed25f54140",
+    "osm-1388412270-445de451aa710b73",
+    "osm-1388412270-4bdadd1090a4fc18",
+    "osm-1388412270-63a0eb1ea5517341",
+    "osm-1388412270-6415949d3c04598e",
+    "osm-1388412270-692b063a0310de3d",
+    "osm-1388412270-6ba2ca39d64562cc",
+    "osm-1388412270-6bd10960692c2b5b",
+    "osm-1388412270-6d060e76f0fd15c1",
+    "osm-1388412270-6ec893f5ff9ada7f",
+    "osm-1388412270-7e25e7252caf9cfb",
+    "osm-1388412270-84f558935e9f0597",
+    "osm-1388412270-9038261e05ddc275",
+    "osm-1388412270-98edbfbb86894d61",
+    "osm-1388412270-9d1660a9d64d7522",
+    "osm-1388412270-a3ed2607024c66fe",
+    "osm-1388412270-afbac94f0d06d704",
+    "osm-1388412270-c41e81e6139cf235",
+    "osm-1388412270-c76c29473d2d096d",
+    "osm-1388412270-d25080c743c0a497",
+    "osm-1388412270-da5ac5757868f7f0",
+    "osm-1388412270-dfb8fe2d3f61b3ba",
+    "osm-1388412270-e94a93b33588152f",
+    "osm-1388412270-ea3c1e85543ff319",
+    "osm-1388412270-f17c4cb851aa0d92",
+    "osm-1388412270-f77fbb0066849a18",
+    "osm-1388413220-0077a76c94948a98",
+    "osm-1388413220-01a2d4954af2f0da",
+    "osm-1388413220-0b93c7858fcb3909",
+    "osm-1388413220-12fba97fc7d9b095",
+    "osm-1388413220-2fc1d0ef5c77900d",
+    "osm-1388413220-32342c72731a0ac1",
+    "osm-1388413220-391c2a45aac0dbe8",
+    "osm-1388413220-5fd35c2671ce3662",
+    "osm-1388413220-675de4abb1586609",
+    "osm-1388413220-692a8797698a2e8d",
+    "osm-1388413220-6ca34b880f86079a",
+    "osm-1388413220-6d3f585b2fc16500",
+    "osm-1388413220-71d78dbf96915327",
+    "osm-1388413220-7b492172dead1320",
+    "osm-1388413220-7d7108d672826519",
+    "osm-1388413220-8e68257fed868988",
+    "osm-1388413220-93b376de776ee1d6",
+    "osm-1388413220-94acd13f9986996c",
+    "osm-1388413220-b2a83901e6bdf77c",
+    "osm-1388413220-c15482248d960440",
+    "osm-1388413220-c2daa74fad9b7047",
+    "osm-1388413220-caa42c2a3650c91e",
+    "osm-1388413220-cb417b5021caaaf5",
+    "osm-1388413220-d1b4dc2e316ea2c8",
+    "osm-1388413220-db161339b3552122",
+    "osm-1388413220-e2b75646a18598f3",
+    "osm-1388413220-f77e9aa32d384510",
+    "osm-1388413400-6425f745aceb6420",
+    "osm-1388413400-756769a7e604daf6",
+    "osm-1388415380-0724fd3d875fd35e",
+    "osm-1388415380-337fa701333f3a3a",
+    "osm-1388415380-5c925e2190afb74f",
+    "osm-1388415380-60a7c0f861911163",
+    "osm-1388415380-90733823d027d66f",
+    "osm-1388415380-90da15f44e4744b1",
+    "osm-1388415380-bb9b9af8b4e2b934",
+    "osm-1388415380-bd4c25e5d65db827",
+    "osm-1388415380-cce796b61210b556",
+    "osm-1388415380-d190991a0a2d198b",
+    "osm-1388415380-ddc91edf586fffe3",
+    "osm-1388416750-89cb638b182e603e",
+    "osm-1388416750-a8d7fb3bdbb22618",
+    "osm-1388425500-02fcbc5ab0fdaef0",
+    "osm-1388425500-b1e3041b2c2ded6c",
+    "osm-1388427242-59c79305fb31fd45",
+    "osm-1388427752-38d06439c7f084d9",
+    "osm-19269850-0577857e5864c10d",
+    "osm-19269850-0b909c3caf7c3271",
+    "osm-19269850-121be726b0828ba5",
+    "osm-19269850-175f98d4d669b13d",
+    "osm-19269850-1aab6469954cccf9",
+    "osm-19269850-34c2fe9d9ecd434e",
+    "osm-19269850-37a7d2e90b3810e1",
+    "osm-19269850-477b0d857d3c900a",
+    "osm-19269850-4a540762d5629f31",
+    "osm-19269850-4d14962c3b073fa0",
+    "osm-19269850-51f8deebd2ea368e",
+    "osm-19269850-588e86c818a0b8c4",
+    "osm-19269850-607583fab4a3b469",
+    "osm-19269850-6659736242c043f3",
+    "osm-19269850-6b527be8df34e828",
+    "osm-19269850-75fe6c3eaea17b88",
+    "osm-19269850-788e9051811ac815",
+    "osm-19269850-7b78871f332d1f0d",
+    "osm-19269850-7c4408690f7a775f",
+    "osm-19269850-8322ae0ca685e343",
+    "osm-19269850-86b0cafc196305d0",
+    "osm-19269850-89fd4452a691287d",
+    "osm-19269850-8a51c325e78fecec",
+    "osm-19269850-8b678d277c482e0c",
+    "osm-19269850-8f63d52bff5da220",
+    "osm-19269850-92cdbc56833dd3b8",
+    "osm-19269850-938f8ce1aaa42074",
+    "osm-19269850-96765817ad895f7e",
+    "osm-19269850-9f408a540c4afb34",
+    "osm-19269850-a0fa32e2eb24a983",
+    "osm-19269850-a206ae60ff3cfe4c",
+    "osm-19269850-a371851ba99bffc4",
+    "osm-19269850-adab7ad991b2cd32",
+    "osm-19269850-b3f995bc837ca86d",
+    "osm-19269850-b6282d322e52e8af",
+    "osm-19269850-badec63fdbc05b9a",
+    "osm-19269850-bb13dc98dd7c6867",
+    "osm-19269850-bf6d24fca98e46c5",
+    "osm-19269850-c3bc16dc4a18df12",
+    "osm-19269850-c6745e891a9c727e",
+    "osm-19269850-c6bab60fb20ae955",
+    "osm-19269850-c74c92dedf636348",
+    "osm-19269850-c9574b3e2d54a1e3",
+    "osm-19269850-c9896985c0fd2253",
+    "osm-19269850-ccf3d4da3b930a36",
+    "osm-19269850-d75fdc25b745fd3a",
+    "osm-19269850-df412a4d53c515bf",
+    "osm-19269850-ec1bfba0aa79db70",
+    "osm-19269850-ed89735425a0c7cb",
+    "osm-19269850-f54872c16e0b09ed",
+    "osm-19269850-f9fda372eee5d639",
+    "osm-19269850-fc650c387607e7e5",
+    "osm-20804210-023678542676b5e3",
+    "osm-20804210-0468caee0a148e42",
+    "osm-20804210-0b4d0312029d742a",
+    "osm-20804210-0b9be007d8f4bbf9",
+    "osm-20804210-184ca2718f36a0bd",
+    "osm-20804210-29530f056c3f76a3",
+    "osm-20804210-29e342fa0ce7e202",
+    "osm-20804210-2e0c30b49a1dd670",
+    "osm-20804210-2ee00dadec5bf730",
+    "osm-20804210-3444c699aec921ab",
+    "osm-20804210-37c1471ceb986023",
+    "osm-20804210-38aa9576d035a6d8",
+    "osm-20804210-490b26df24753592",
+    "osm-20804210-551c89824717785b",
+    "osm-20804210-5d5310b7d5b01a13",
+    "osm-20804210-70cc195585cf7d99",
+    "osm-20804210-770279c7dbeab9f8",
+    "osm-20804210-7ae4f6fb7122500a",
+    "osm-20804210-7cdfa40832c32b5c",
+    "osm-20804210-820ee1cc4019c7e5",
+    "osm-20804210-89336d973db2af8c",
+    "osm-20804210-8c72f9436dae91a7",
+    "osm-20804210-9012c7bd7c0d2a73",
+    "osm-20804210-92e79531c0f56fad",
+    "osm-20804210-9f897cea2108ae8f",
+    "osm-20804210-a4319efc23f5c70b",
+    "osm-20804210-a687bdcaea51c0fb",
+    "osm-20804210-aa0585545e69569f",
+    "osm-20804210-adb0b681dc0b386f",
+    "osm-20804210-b113b7f37e69cb6d",
+    "osm-20804210-b4a09ff9d1952511",
+    "osm-20804210-b945d15715c61ac9",
+    "osm-20804210-bc67ecd1c4e11354",
+    "osm-20804210-bc9fe06237e5d060",
+    "osm-20804210-bfe00c459d21af09",
+    "osm-20804210-c8cc5e881b52c635",
+    "osm-20804210-c8da60de148cee30",
+    "osm-20804210-cdd173e091ef0d2b",
+    "osm-20804210-d543f69cd24079c2",
+    "osm-20804210-d7d701e5b1083c14",
+    "osm-20804210-eba9c29a41c37923",
+    "osm-20804210-ed3b75f5efc83c8a",
+    "osm-20804210-f6b825433fc2760c",
+    "osm-20804210-fd31522eb9e7241f",
+    "osm-20804210-fd35b4914772a0c3",
+    "osm-20804210-fe266e30517704e8",
+    "osm-20804210-fee63f515bce4620",
+    "osm-23758100-1936dda893efba2c",
+    "osm-23758100-61af48834b612b13",
+    "osm-23758100-621e59d089cb903a",
+    "osm-23758100-7d89d79a568d4ed0",
+    "osm-23758100-a36cd2dd37a476b9",
+    "osm-23758100-a41f3fae70a6d5b3",
+    "osm-23758100-d49f88a3e9fb0958",
+    "osm-23758100-d94ba8a939d19c94",
+    "osm-23758100-fd2f37f7a4844d06",
+    "osm-23827960-019faec1a3eb6339",
+    "osm-23827960-070a460089f3ab14",
+    "osm-23827960-0bc2a47700d11180",
+    "osm-23827960-0faa138fee73c9fb",
+    "osm-23827960-16f99e100b777ba7",
+    "osm-23827960-170f2f22ebdb29ec",
+    "osm-23827960-19cc0bc13d192860",
+    "osm-23827960-19f089917a19ee06",
+    "osm-23827960-1cb957386f141426",
+    "osm-23827960-1d371c82b24e7afa",
+    "osm-23827960-1ea1b9305d0c83e4",
+    "osm-23827960-2299b4335bc31478",
+    "osm-23827960-2349f69c738fedb7",
+    "osm-23827960-24039e45a7a321d8",
+    "osm-23827960-26e0e838faae7372",
+    "osm-23827960-287eff238a591363",
+    "osm-23827960-29248c1918f3cdab",
+    "osm-23827960-2972fd9a38716d9a",
+    "osm-23827960-2b437a600a3d5ba0",
+    "osm-23827960-2c64c297e7c2e228",
+    "osm-23827960-2da5a6ae48d0428d",
+    "osm-23827960-2dd7a819de853ea0",
+    "osm-23827960-2ec6f73181e5bbc6",
+    "osm-23827960-2fdea982dc36a1ad",
+    "osm-23827960-30615ea699c8742d",
+    "osm-23827960-31b75c5990c49be0",
+    "osm-23827960-32a0d47a3cbcc0ae",
+    "osm-23827960-32ea7c4e179a6845",
+    "osm-23827960-3614c1d4831d3017",
+    "osm-23827960-361bab1d445f5edb",
+    "osm-23827960-38b2c8b8866780a2",
+    "osm-23827960-3b9ea1415e8215e0",
+    "osm-23827960-3d0f08cc79e04c5d",
+    "osm-23827960-3e27d3ff26829007",
+    "osm-23827960-3e7c8a03ed4a64de",
+    "osm-23827960-414a99535527445e",
+    "osm-23827960-433d2dbedfe86696",
+    "osm-23827960-43a41c8590fb8c19",
+    "osm-23827960-44efd4cb121c7d4c",
+    "osm-23827960-466129dce05eac01",
+    "osm-23827960-471312f384bc59a3",
+    "osm-23827960-49abaf0b27ba585b",
+    "osm-23827960-4d19344252247f57",
+    "osm-23827960-506fc2380d7036ee",
+    "osm-23827960-533d69eb86b94881",
+    "osm-23827960-541edba62f46c18a",
+    "osm-23827960-56cc9d62ddeb1072",
+    "osm-23827960-57ca549f7babd516",
+    "osm-23827960-5880163fee413048",
+    "osm-23827960-5a31635cf78c45ff",
+    "osm-23827960-60f25705c7b48cf5",
+    "osm-23827960-62b3f8429dc64cd2",
+    "osm-23827960-66ebf30773b19c95",
+    "osm-23827960-68fcc9b73163307d",
+    "osm-23827960-6ba7b616f2b26396",
+    "osm-23827960-6c0bfc09a3b9ce02",
+    "osm-23827960-6cf03b81a2c2c6ff",
+    "osm-23827960-6d88ee3ff5e8025d",
+    "osm-23827960-75080402db68ff79",
+    "osm-23827960-7a22b2ae1ba13e08",
+    "osm-23827960-7b47c1b7b3af8c24",
+    "osm-23827960-7d638c6ffebe9e12",
+    "osm-23827960-7d717e5531d9f8f3",
+    "osm-23827960-7fdf43cd2d55c6cd",
+    "osm-23827960-80fcb05433e25127",
+    "osm-23827960-837a2d779560bcca",
+    "osm-23827960-84e68d0cdf0283bc",
+    "osm-23827960-855e5ef537ef8dad",
+    "osm-23827960-8772547ff888d157",
+    "osm-23827960-90bcf0f2ef63fa1d",
+    "osm-23827960-9176d707cb575180",
+    "osm-23827960-92ffcb506aab043c",
+    "osm-23827960-9532d3b88e822d5d",
+    "osm-23827960-96db11d217f2774b",
+    "osm-23827960-9770207f18d09a96",
+    "osm-23827960-9774dc1a957d7f4a",
+    "osm-23827960-97837e12f3a8b255",
+    "osm-23827960-984b547e5b898844",
+    "osm-23827960-9938428a0a23efb6",
+    "osm-23827960-9feab509adc14a04",
+    "osm-23827960-a091b37b61e7b81c",
+    "osm-23827960-a227191d0362aebe",
+    "osm-23827960-a8ac917897bca167",
+    "osm-23827960-ac05b6c9904c3161",
+    "osm-23827960-b131c60119dc8a4e",
+    "osm-23827960-b20f656adea2d46b",
+    "osm-23827960-b65064b7fdaf019b",
+    "osm-23827960-b680dcdeb6422041",
+    "osm-23827960-b753535e21b3e279",
+    "osm-23827960-b8c55bc724274a4b",
+    "osm-23827960-bab1a164793ea684",
+    "osm-23827960-c342ede8b8525c6c",
+    "osm-23827960-c52645f0e9d6d07d",
+    "osm-23827960-c6dedbfcc5dc75b5",
+    "osm-23827960-c712d13722ccb8b7",
+    "osm-23827960-cae61fbdcf187c8d",
+    "osm-23827960-cc7928c2d7b2d3b5",
+    "osm-23827960-cd7be36c876aad43",
+    "osm-23827960-cf8562949d45dfe1",
+    "osm-23827960-cf9af43d1b5ec852",
+    "osm-23827960-d2a20833cb036b50",
+    "osm-23827960-d44557f2c6388a98",
+    "osm-23827960-d572674bbb33d2ce",
+    "osm-23827960-d63ba78ac03fceac",
+    "osm-23827960-d81fbf672239da6e",
+    "osm-23827960-dc2e6219f8e0d4c8",
+    "osm-23827960-dc56dd1a4864d950",
+    "osm-23827960-dfa769952b296c88",
+    "osm-23827960-e071b3629dd0a6fc",
+    "osm-23827960-e075cbdc591a7db6",
+    "osm-23827960-ea71eec7093ede5d",
+    "osm-23827960-eed7f90a61eb9c9b",
+    "osm-23827960-eee4ec67c6e54916",
+    "osm-23827960-eff9cbcfccb2e405",
+    "osm-23827960-f0fc5ced9590433e",
+    "osm-23827960-f611ef19bdcce220",
+    "osm-23827960-f971240c493cfc66",
+    "osm-23827960-fc1212b949f9a754",
+    "osm-23828290-07463e32abf74fd0",
+    "osm-23828290-0bdce4fe47a4761a",
+    "osm-23828290-103473736392c1dd",
+    "osm-23828290-106914da7095e597",
+    "osm-23828290-108befcf8539f3ab",
+    "osm-23828290-1edd6b70154a14c9",
+    "osm-23828290-25a5ff48cabdf2f3",
+    "osm-23828290-2c9e97bc488021a8",
+    "osm-23828290-36f0b34208ae7d81",
+    "osm-23828290-3cb9e2216d4f5332",
+    "osm-23828290-3d220c8478567c36",
+    "osm-23828290-4add6fd73e1cf4b4",
+    "osm-23828290-56a4ca6642a566fb",
+    "osm-23828290-631e6af086a09453",
+    "osm-23828290-654d594f66b9a90f",
+    "osm-23828290-767272e7d3f34440",
+    "osm-23828290-7cea0b67a44e8363",
+    "osm-23828290-8ad1535eabcbd33f",
+    "osm-23828290-8b72f994b5325b2b",
+    "osm-23828290-9d7b20317fcd2a18",
+    "osm-23828290-abeec0aff2a0f53b",
+    "osm-23828290-aeae363fb9ebe267",
+    "osm-23828290-ba67c136cd577d96",
+    "osm-23828290-c7629c456f7e4290",
+    "osm-23828290-d58e8f23f1657a79",
+    "osm-23828290-d8fcfcd2ca270128",
+    "osm-23828290-dee668d13746eabe",
+    "osm-23828290-e1f5cc816aaf00e4",
+    "osm-23828290-e5d7a6c83c9af12d",
+    "osm-23828290-f0543250e4ca58f3",
+    "osm-23828290-f08fd6e0770684da",
+    "osm-23828290-f1ab7d4688e7e429",
+    "osm-23828290-f59a5d9f2c0374c6",
+    "osm-23828290-f9deb588304d11b9",
+    "osm-23828290-fa37467e4741b0b3",
+    "osm-490573610-02c806af27d48fc2",
+    "osm-490573610-0a4087db195fc11d",
+    "osm-490573610-1465c35455760ae9",
+    "osm-490573610-1cc7b45760f85e8d",
+    "osm-490573610-2932097a30f10e1c",
+    "osm-490573610-341881dec0fc4a14",
+    "osm-490573610-430dde9368cc87a5",
+    "osm-490573610-46bc1d51da01a2ce",
+    "osm-490573610-568ee080668a9ea8",
+    "osm-490573610-9b23ddf4555be7cb",
+    "osm-490573610-9f29a913e4657672",
+    "osm-490573610-acecd6ec07387f49",
+    "osm-490573610-be360e38fc3e9c31",
+    "osm-490573610-cf8a6041e4db655f",
+    "osm-490573610-d7e7b363b2e86ac4",
+    "osm-490573610-da41edaa0fdf3955",
+    "osm-490573610-e93a154c8f76d39a",
+    "osm-490573610-e9d3aa38e13f8509",
+    "osm-490573610-eba5d997930483c6",
+    "osm-490573610-fdfcf29efee61130",
+    "osm-6180461582-1e4cc4a8b67a2072",
+    "osm-6180992802-b899c5e9d7b436e1",
+    "osm-7914047330-d0ae030a6dbbc525",
+    "osm-7917866772-002a9f6df5aa6ee0",
+    "osm-7917867120-57ee1f84c611cefc",
+    "osm-7917867120-7ca9e46e02904374",
+    "osm-7917867142-19c04422da87f907"
+  ],
+  "findings": [
+    {
+      "id": "osm-23828290-103473736392c1dd",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Long range on the south bank visible in 1996; red tiled roof in 1998."
+    },
+    {
+      "id": "osm-23828290-103473736392c1dd",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Long range on the south bank visible in 1996; red tiled roof in 1998."
+    },
+    {
+      "id": "osm-23828290-103473736392c1dd",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "OSM way 141985254: building=kindergarten, building:levels=2 × 3.7692 m = 7.54 m"
+    },
+    {
+      "id": "osm-23828290-103473736392c1dd",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Long range on the south bank visible in 1996; red tiled roof in 1998."
+    },
+    {
+      "id": "osm-23828290-103473736392c1dd",
+      "attribute": "appearance",
+      "supportsGrade": false,
+      "record": "The tags say building=kindergarten. facade_type in scripts/period_city/modern.py has no school rule, so the wall draws a domestic casa façade."
+    },
+    {
+      "id": "osm-23828290-103473736392c1dd",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Long range on the south bank visible in 1996; red tiled roof in 1998."
+    },
+    {
+      "id": "osm-20804210-cdd173e091ef0d2b",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Square block in the courtyard housing visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-20804210-cdd173e091ef0d2b",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Square block in the courtyard housing visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-20804210-cdd173e091ef0d2b",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "OSM way 791404713: building:levels=3 × 3.7692 m = 11.31 m"
+    },
+    {
+      "id": "osm-20804210-cdd173e091ef0d2b",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Square block in the courtyard housing visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-20804210-cdd173e091ef0d2b",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Square block in the courtyard housing visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-20804210-cdd173e091ef0d2b",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Square block in the courtyard housing visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-23827960-26e0e838faae7372",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Short range between two longer ranges, roofed in 1996, 1998 and 2025."
+    },
+    {
+      "id": "osm-23827960-26e0e838faae7372",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Short range between two longer ranges, roofed in 1996, 1998 and 2025."
+    },
+    {
+      "id": "osm-23827960-26e0e838faae7372",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "No OSM height tags; CTRN type median for casa, 12.23 m"
+    },
+    {
+      "id": "osm-23827960-26e0e838faae7372",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Short range between two longer ranges, roofed in 1996, 1998 and 2025."
+    },
+    {
+      "id": "osm-23827960-26e0e838faae7372",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Short range between two longer ranges, roofed in 1996, 1998 and 2025."
+    },
+    {
+      "id": "osm-23827960-26e0e838faae7372",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Short range between two longer ranges, roofed in 1996, 1998 and 2025."
+    },
+    {
+      "id": "osm-23758100-1936dda893efba2c",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Courtyard block with matching roof envelope in 1996 and 1998."
+    },
+    {
+      "id": "osm-23758100-1936dda893efba2c",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Courtyard block with matching roof envelope in 1996 and 1998."
+    },
+    {
+      "id": "osm-23758100-1936dda893efba2c",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "OSM relation 20517136: building:levels=4 × 3.7692 m = 15.08 m"
+    },
+    {
+      "id": "osm-23758100-1936dda893efba2c",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Courtyard block with matching roof envelope in 1996 and 1998."
+    },
+    {
+      "id": "osm-23758100-1936dda893efba2c",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Courtyard block with matching roof envelope in 1996 and 1998."
+    },
+    {
+      "id": "osm-23758100-1936dda893efba2c",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Courtyard block with matching roof envelope in 1996 and 1998."
+    },
+    {
+      "id": "osm-23827960-070a460089f3ab14",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "The outline marks a real wall line, so its position is supported."
+    },
+    {
+      "id": "osm-23827960-070a460089f3ab14",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "The thin L-shaped outline follows the garden wall on the lagoon quay. No roofed structure appears in 1996, 1998 or 2025."
+    },
+    {
+      "id": "osm-23827960-070a460089f3ab14",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "A 12.23 m volume is drawn where the three flights show no building and no shadow."
+    },
+    {
+      "id": "osm-23827960-070a460089f3ab14",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "There is no roof to infer."
+    },
+    {
+      "id": "osm-23827960-070a460089f3ab14",
+      "attribute": "appearance",
+      "supportsGrade": false,
+      "record": "A domestic façade is drawn on a garden wall."
+    },
+    {
+      "id": "osm-23827960-070a460089f3ab14",
+      "attribute": "date",
+      "supportsGrade": false,
+      "record": "No building stands here in August 1996 or July 1998, so persistence to 1997 is contradicted."
+    },
+    {
+      "id": "osm-490573610-1cc7b45760f85e8d",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Small block in a row, visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-490573610-1cc7b45760f85e8d",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Small block in a row, visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-490573610-1cc7b45760f85e8d",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "OSM way 791425530: building:levels=4 × 3.7692 m = 15.08 m"
+    },
+    {
+      "id": "osm-490573610-1cc7b45760f85e8d",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Small block in a row, visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-490573610-1cc7b45760f85e8d",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Small block in a row, visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-490573610-1cc7b45760f85e8d",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Small block in a row, visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-1388022540-c132b2663d314ff8",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Small structure by the pool garden visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-1388022540-c132b2663d314ff8",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Small structure by the pool garden visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-1388022540-c132b2663d314ff8",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "OSM way 138802516: height=2 m; pavilion, no façade"
+    },
+    {
+      "id": "osm-1388022540-c132b2663d314ff8",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Small structure by the pool garden visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-1388022540-c132b2663d314ff8",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Small structure by the pool garden visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-1388022540-c132b2663d314ff8",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Small structure by the pool garden visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-20804210-551c89824717785b",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "The long range stands in 1996 and 1998."
+    },
+    {
+      "id": "osm-20804210-551c89824717785b",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "The 1997 wall is a 0.67 m² sliver left by the Giudecca trim of a long range, not the building envelope."
+    },
+    {
+      "id": "osm-20804210-551c89824717785b",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "No 1997 pipeline row; Today CTRN block median 14.62 m (survey 2813524) carried back, as the t8 note says"
+    },
+    {
+      "id": "osm-20804210-551c89824717785b",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "The long range stands in 1996 and 1998."
+    },
+    {
+      "id": "osm-20804210-551c89824717785b",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "The long range stands in 1996 and 1998."
+    },
+    {
+      "id": "osm-20804210-551c89824717785b",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "The long range stands in 1996 and 1998."
+    },
+    {
+      "id": "osm-490573610-e93a154c8f76d39a",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Block visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-490573610-e93a154c8f76d39a",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Block visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-490573610-e93a154c8f76d39a",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "OSM way 791404728: building:levels=4 × 3.7692 m = 15.08 m"
+    },
+    {
+      "id": "osm-490573610-e93a154c8f76d39a",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Block visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-490573610-e93a154c8f76d39a",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Block visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-490573610-e93a154c8f76d39a",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Block visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-23827960-30615ea699c8742d",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Villa in a garden, roofed in 1996 and 1998."
+    },
+    {
+      "id": "osm-23827960-30615ea699c8742d",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Villa in a garden, roofed in 1996 and 1998."
+    },
+    {
+      "id": "osm-23827960-30615ea699c8742d",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "No OSM height tags; CTRN type median for casa, 12.23 m"
+    },
+    {
+      "id": "osm-23827960-30615ea699c8742d",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Villa in a garden, roofed in 1996 and 1998."
+    },
+    {
+      "id": "osm-23827960-30615ea699c8742d",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Villa in a garden, roofed in 1996 and 1998."
+    },
+    {
+      "id": "osm-23827960-30615ea699c8742d",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Villa in a garden, roofed in 1996 and 1998."
+    },
+    {
+      "id": "osm-23827960-6d88ee3ff5e8025d",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Small annex in dense fabric, roofed in 1996 and 1998; the shadows cannot be separated."
+    },
+    {
+      "id": "osm-23827960-6d88ee3ff5e8025d",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Small annex in dense fabric, roofed in 1996 and 1998; the shadows cannot be separated."
+    },
+    {
+      "id": "osm-23827960-6d88ee3ff5e8025d",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "No OSM height tags; CTRN type median for casa, 12.23 m"
+    },
+    {
+      "id": "osm-23827960-6d88ee3ff5e8025d",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Small annex in dense fabric, roofed in 1996 and 1998; the shadows cannot be separated."
+    },
+    {
+      "id": "osm-23827960-6d88ee3ff5e8025d",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Small annex in dense fabric, roofed in 1996 and 1998; the shadows cannot be separated."
+    },
+    {
+      "id": "osm-23827960-6d88ee3ff5e8025d",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Small annex in dense fabric, roofed in 1996 and 1998; the shadows cannot be separated."
+    },
+    {
+      "id": "osm-23828290-f0543250e4ca58f3",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Boatyard shed roofed in 1996 and 1998."
+    },
+    {
+      "id": "osm-23828290-f0543250e4ca58f3",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Boatyard shed roofed in 1996 and 1998."
+    },
+    {
+      "id": "osm-23828290-f0543250e4ca58f3",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "OSM way 140873398: building=industrial, building:levels=2 × 3.7692 m = 7.54 m"
+    },
+    {
+      "id": "osm-23828290-f0543250e4ca58f3",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Boatyard shed roofed in 1996 and 1998."
+    },
+    {
+      "id": "osm-23828290-f0543250e4ca58f3",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Boatyard shed roofed in 1996 and 1998."
+    },
+    {
+      "id": "osm-23828290-f0543250e4ca58f3",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Boatyard shed roofed in 1996 and 1998."
+    },
+    {
+      "id": "osm-23828290-7cea0b67a44e8363",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Canal-side house roofed in 1996 and 1998."
+    },
+    {
+      "id": "osm-23828290-7cea0b67a44e8363",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Canal-side house roofed in 1996 and 1998."
+    },
+    {
+      "id": "osm-23828290-7cea0b67a44e8363",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "OSM way 1501700373: building:levels=2 × 3.7692 m = 7.54 m"
+    },
+    {
+      "id": "osm-23828290-7cea0b67a44e8363",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Canal-side house roofed in 1996 and 1998."
+    },
+    {
+      "id": "osm-23828290-7cea0b67a44e8363",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Canal-side house roofed in 1996 and 1998."
+    },
+    {
+      "id": "osm-23828290-7cea0b67a44e8363",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Canal-side house roofed in 1996 and 1998."
+    },
+    {
+      "id": "osm-1388412270-f17c4cb851aa0d92",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "The outline matches the present range, so its position is supported."
+    },
+    {
+      "id": "osm-1388412270-f17c4cb851aa0d92",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Garden or dark ground lies inside the outline in 1996 and 1998. A dormered red-tiled range stands there in 2025."
+    },
+    {
+      "id": "osm-1388412270-f17c4cb851aa0d92",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "The carried-back survey eaves assume persistence, which both 1990s flights contradict."
+    },
+    {
+      "id": "osm-1388412270-f17c4cb851aa0d92",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "No roof is visible inside the outline in 1996 or 1998."
+    },
+    {
+      "id": "osm-1388412270-f17c4cb851aa0d92",
+      "attribute": "appearance",
+      "supportsGrade": false,
+      "record": "No building is visible to carry a façade in 1996 or 1998."
+    },
+    {
+      "id": "osm-1388412270-f17c4cb851aa0d92",
+      "attribute": "date",
+      "supportsGrade": false,
+      "record": "Probably built after July 1998. The post-1997 inventory does not list it. The IUAV 1999 frame would settle it."
+    },
+    {
+      "id": "osm-1388412270-d25080c743c0a497",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "House visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-1388412270-d25080c743c0a497",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "House visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-1388412270-d25080c743c0a497",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "OSM way 791786726: building:levels=2 × 3.7692 m = 7.54 m"
+    },
+    {
+      "id": "osm-1388412270-d25080c743c0a497",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "House visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-1388412270-d25080c743c0a497",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "House visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-1388412270-d25080c743c0a497",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "House visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-1388412270-9038261e05ddc275",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Hall present in 1996 and 1998."
+    },
+    {
+      "id": "osm-1388412270-9038261e05ddc275",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Hall present in 1996 and 1998."
+    },
+    {
+      "id": "osm-1388412270-9038261e05ddc275",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "OSM way 138842035: height=8 m"
+    },
+    {
+      "id": "osm-1388412270-9038261e05ddc275",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "The large hall in the Sacca Fisola sports ground has a flat grey roof in 1996, 1998 and 2025. The tiles draw a ridge."
+    },
+    {
+      "id": "osm-1388412270-9038261e05ddc275",
+      "attribute": "appearance",
+      "supportsGrade": false,
+      "record": "The only tag is building=yes, so the sports hall draws a domestic casa façade."
+    },
+    {
+      "id": "osm-1388412270-9038261e05ddc275",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Hall present in 1996 and 1998."
+    },
+    {
+      "id": "osm-23827960-2b437a600a3d5ba0",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "House roof visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-23827960-2b437a600a3d5ba0",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "House roof visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-23827960-2b437a600a3d5ba0",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "OSM way 791786730: height=5 m"
+    },
+    {
+      "id": "osm-23827960-2b437a600a3d5ba0",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "House roof visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-23827960-2b437a600a3d5ba0",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "House roof visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-23827960-2b437a600a3d5ba0",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "House roof visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-1388412270-84f558935e9f0597",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Not contradicted, but unconfirmed. The outline is dark in 1996 and holds a light surface in 1998. In 2025 a flat-roofed pavilion stands there. The IUAV 1999 frame would settle the date."
+    },
+    {
+      "id": "osm-1388412270-84f558935e9f0597",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Not contradicted, but unconfirmed. The outline is dark in 1996 and holds a light surface in 1998. In 2025 a flat-roofed pavilion stands there. The IUAV 1999 frame would settle the date."
+    },
+    {
+      "id": "osm-1388412270-84f558935e9f0597",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "OSM way 583681367: building=commercial, building:levels=2 × 3.7692 m = 7.54 m"
+    },
+    {
+      "id": "osm-1388412270-84f558935e9f0597",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Not contradicted, but unconfirmed. The outline is dark in 1996 and holds a light surface in 1998. In 2025 a flat-roofed pavilion stands there. The IUAV 1999 frame would settle the date."
+    },
+    {
+      "id": "osm-1388412270-84f558935e9f0597",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Not contradicted, but unconfirmed. The outline is dark in 1996 and holds a light surface in 1998. In 2025 a flat-roofed pavilion stands there. The IUAV 1999 frame would settle the date."
+    },
+    {
+      "id": "osm-1388412270-84f558935e9f0597",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Not contradicted, but unconfirmed. The outline is dark in 1996 and holds a light surface in 1998. In 2025 a flat-roofed pavilion stands there. The IUAV 1999 frame would settle the date."
+    },
+    {
+      "id": "osm-23827960-9532d3b88e822d5d",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "The outline lies where OSM maps it, so its position is supported."
+    },
+    {
+      "id": "osm-23827960-9532d3b88e822d5d",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Open paved ground, with no roof or shadow, lies inside the outline in 1996. Tree canopy covers it in 1998 and 2025."
+    },
+    {
+      "id": "osm-23827960-9532d3b88e822d5d",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "A 12.23 m volume would cast a clear shadow in the 1996 frame, and none appears."
+    },
+    {
+      "id": "osm-23827960-9532d3b88e822d5d",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "No roof is visible in 1996."
+    },
+    {
+      "id": "osm-23827960-9532d3b88e822d5d",
+      "attribute": "appearance",
+      "supportsGrade": false,
+      "record": "No building is visible to carry a façade in 1996."
+    },
+    {
+      "id": "osm-23827960-9532d3b88e822d5d",
+      "attribute": "date",
+      "supportsGrade": false,
+      "record": "Nothing stands here in August 1996, so persistence to 1997 is contradicted."
+    },
+    {
+      "id": "osm-1388425500-b1e3041b2c2ded6c",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Small structure under trees; not contradicted."
+    },
+    {
+      "id": "osm-1388425500-b1e3041b2c2ded6c",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Small structure under trees; not contradicted."
+    },
+    {
+      "id": "osm-1388425500-b1e3041b2c2ded6c",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "OSM way 138842550: building=industrial, height=3 m"
+    },
+    {
+      "id": "osm-1388425500-b1e3041b2c2ded6c",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Small structure under trees; not contradicted."
+    },
+    {
+      "id": "osm-1388425500-b1e3041b2c2ded6c",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Small structure under trees; not contradicted."
+    },
+    {
+      "id": "osm-1388425500-b1e3041b2c2ded6c",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Small structure under trees; not contradicted."
+    },
+    {
+      "id": "osm-23827960-31b75c5990c49be0",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Small structure under garden trees; presence not contradicted."
+    },
+    {
+      "id": "osm-23827960-31b75c5990c49be0",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Small structure under garden trees; presence not contradicted."
+    },
+    {
+      "id": "osm-23827960-31b75c5990c49be0",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "No tall form or shadow appears in the garden in 1996, 1998 or 2025. The type median suits a house, not a structure of this size."
+    },
+    {
+      "id": "osm-23827960-31b75c5990c49be0",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Small structure under garden trees; presence not contradicted."
+    },
+    {
+      "id": "osm-23827960-31b75c5990c49be0",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Small structure under garden trees; presence not contradicted."
+    },
+    {
+      "id": "osm-23827960-31b75c5990c49be0",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Small structure under garden trees; presence not contradicted."
+    },
+    {
+      "id": "osm-23827960-170f2f22ebdb29ec",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "L-shaped block roofed in 1996 and 1998."
+    },
+    {
+      "id": "osm-23827960-170f2f22ebdb29ec",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "L-shaped block roofed in 1996 and 1998."
+    },
+    {
+      "id": "osm-23827960-170f2f22ebdb29ec",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "No OSM height tags; CTRN type median for casa, 12.23 m"
+    },
+    {
+      "id": "osm-23827960-170f2f22ebdb29ec",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "L-shaped block roofed in 1996 and 1998."
+    },
+    {
+      "id": "osm-23827960-170f2f22ebdb29ec",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "L-shaped block roofed in 1996 and 1998."
+    },
+    {
+      "id": "osm-23827960-170f2f22ebdb29ec",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "L-shaped block roofed in 1996 and 1998."
+    },
+    {
+      "id": "osm-1388415380-d190991a0a2d198b",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Block in a row, visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-1388415380-d190991a0a2d198b",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Block in a row, visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-1388415380-d190991a0a2d198b",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "OSM way 791425528: building:levels=5 × 3.7692 m = 18.85 m"
+    },
+    {
+      "id": "osm-1388415380-d190991a0a2d198b",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Block in a row, visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-1388415380-d190991a0a2d198b",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Block in a row, visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-1388415380-d190991a0a2d198b",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Block in a row, visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-20804210-a687bdcaea51c0fb",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Courtyard housing complex with its grid of patios in 1996 and 1998."
+    },
+    {
+      "id": "osm-20804210-a687bdcaea51c0fb",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Courtyard housing complex with its grid of patios in 1996 and 1998."
+    },
+    {
+      "id": "osm-20804210-a687bdcaea51c0fb",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "OSM relation 2382782: building:levels=3 × 3.7692 m = 11.31 m"
+    },
+    {
+      "id": "osm-20804210-a687bdcaea51c0fb",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Courtyard housing complex with its grid of patios in 1996 and 1998."
+    },
+    {
+      "id": "osm-20804210-a687bdcaea51c0fb",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Courtyard housing complex with its grid of patios in 1996 and 1998."
+    },
+    {
+      "id": "osm-20804210-a687bdcaea51c0fb",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Courtyard housing complex with its grid of patios in 1996 and 1998."
+    },
+    {
+      "id": "osm-1388413220-0b93c7858fcb3909",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Small house in dense fabric, visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-1388413220-0b93c7858fcb3909",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Small house in dense fabric, visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-1388413220-0b93c7858fcb3909",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "OSM way 138842409: building:levels=1 × 3.7692 m = 3.77 m"
+    },
+    {
+      "id": "osm-1388413220-0b93c7858fcb3909",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Small house in dense fabric, visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-1388413220-0b93c7858fcb3909",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Small house in dense fabric, visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-1388413220-0b93c7858fcb3909",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Small house in dense fabric, visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-20804210-820ee1cc4019c7e5",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Canal-side row, roofed in 1996 and 1998."
+    },
+    {
+      "id": "osm-20804210-820ee1cc4019c7e5",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Canal-side row, roofed in 1996 and 1998."
+    },
+    {
+      "id": "osm-20804210-820ee1cc4019c7e5",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "OSM way 791786720: building:levels=3 × 3.7692 m = 11.31 m"
+    },
+    {
+      "id": "osm-20804210-820ee1cc4019c7e5",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Canal-side row, roofed in 1996 and 1998."
+    },
+    {
+      "id": "osm-20804210-820ee1cc4019c7e5",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Canal-side row, roofed in 1996 and 1998."
+    },
+    {
+      "id": "osm-20804210-820ee1cc4019c7e5",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Canal-side row, roofed in 1996 and 1998."
+    },
+    {
+      "id": "osm-23758100-621e59d089cb903a",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "L-shaped range of a courtyard block, visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-23758100-621e59d089cb903a",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "L-shaped range of a courtyard block, visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-23758100-621e59d089cb903a",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "OSM way 138801010: building:levels=4 × 3.7692 m = 15.08 m"
+    },
+    {
+      "id": "osm-23758100-621e59d089cb903a",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "L-shaped range of a courtyard block, visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-23758100-621e59d089cb903a",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "L-shaped range of a courtyard block, visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-23758100-621e59d089cb903a",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "L-shaped range of a courtyard block, visible in 1996 and 1998."
+    },
+    {
+      "id": "osm-23827960-32ea7c4e179a6845",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Industrial complex roofed in 1996 and 1998."
+    },
+    {
+      "id": "osm-23827960-32ea7c4e179a6845",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Industrial complex roofed in 1996 and 1998."
+    },
+    {
+      "id": "osm-23827960-32ea7c4e179a6845",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "OSM way 138843114: building=industrial, height=5 m"
+    },
+    {
+      "id": "osm-23827960-32ea7c4e179a6845",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Industrial complex roofed in 1996 and 1998."
+    },
+    {
+      "id": "osm-23827960-32ea7c4e179a6845",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Industrial complex roofed in 1996 and 1998."
+    },
+    {
+      "id": "osm-23827960-32ea7c4e179a6845",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Industrial complex roofed in 1996 and 1998."
+    },
+    {
+      "id": "osm-19269850-34c2fe9d9ecd434e",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Narrow part of the convent range, roofed in 1996, 1998 and 2025."
+    },
+    {
+      "id": "osm-19269850-34c2fe9d9ecd434e",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Narrow part of the convent range, roofed in 1996, 1998 and 2025."
+    },
+    {
+      "id": "osm-19269850-34c2fe9d9ecd434e",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "No OSM height tags; CTRN type median for casa, 12.23 m"
+    },
+    {
+      "id": "osm-19269850-34c2fe9d9ecd434e",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Narrow part of the convent range, roofed in 1996, 1998 and 2025."
+    },
+    {
+      "id": "osm-19269850-34c2fe9d9ecd434e",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Narrow part of the convent range, roofed in 1996, 1998 and 2025."
+    },
+    {
+      "id": "osm-19269850-34c2fe9d9ecd434e",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Narrow part of the convent range, roofed in 1996, 1998 and 2025."
+    },
+    {
+      "id": "osm-19269850-badec63fdbc05b9a",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "The outline lies where OSM maps the court, so its position is supported."
+    },
+    {
+      "id": "osm-19269850-badec63fdbc05b9a",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "The outline is the open cloister court, with its tree, in 1996, 1998 and 2025."
+    },
+    {
+      "id": "osm-19269850-badec63fdbc05b9a",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "A 12.23 m block fills an open court."
+    },
+    {
+      "id": "osm-19269850-badec63fdbc05b9a",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "The court has no roof."
+    },
+    {
+      "id": "osm-19269850-badec63fdbc05b9a",
+      "attribute": "appearance",
+      "supportsGrade": false,
+      "record": "A domestic façade is drawn inside an open court."
+    },
+    {
+      "id": "osm-19269850-badec63fdbc05b9a",
+      "attribute": "date",
+      "supportsGrade": false,
+      "record": "The court is open on both 1990s flights."
+    },
+    {
+      "id": "il-redentore",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Landmark church. Dates 1577 and 1592 from the il-redentore-1577 and il-redentore-1592 sources. The CISA 1961 survey plan corroborates width and length (28.8 m and 71.3 m in the model)."
+    },
+    {
+      "id": "il-redentore",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Landmark church. Dates 1577 and 1592 from the il-redentore-1577 and il-redentore-1592 sources. The CISA 1961 survey plan corroborates width and length (28.8 m and 71.3 m in the model)."
+    },
+    {
+      "id": "il-redentore",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "Landmark church. Dates 1577 and 1592 from the il-redentore-1577 and il-redentore-1592 sources. The CISA 1961 survey plan corroborates width and length (28.8 m and 71.3 m in the model)."
+    },
+    {
+      "id": "il-redentore",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Landmark church. Dates 1577 and 1592 from the il-redentore-1577 and il-redentore-1592 sources. The CISA 1961 survey plan corroborates width and length (28.8 m and 71.3 m in the model)."
+    },
+    {
+      "id": "il-redentore",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Landmark church. Dates 1577 and 1592 from the il-redentore-1577 and il-redentore-1592 sources. The CISA 1961 survey plan corroborates width and length (28.8 m and 71.3 m in the model)."
+    },
+    {
+      "id": "il-redentore",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Landmark church. Dates 1577 and 1592 from the il-redentore-1577 and il-redentore-1592 sources. The CISA 1961 survey plan corroborates width and length (28.8 m and 71.3 m in the model)."
+    },
+    {
+      "id": "giudecca-ex-fregnan-lot-1-ctrn-2826073-1997",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "Flat ex Fregnan lot 1 range, approved by review 58088618; date B from the 1989 completion and the 1996 frame. Height and roof D are the same rule issue as the other flat footprints."
+    },
+    {
+      "id": "giudecca-ex-fregnan-lot-1-ctrn-2826073-1997",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "Flat ex Fregnan lot 1 range, approved by review 58088618; date B from the 1989 completion and the 1996 frame. Height and roof D are the same rule issue as the other flat footprints."
+    },
+    {
+      "id": "giudecca-ex-fregnan-lot-1-ctrn-2826073-1997",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "Flat ex Fregnan lot 1 range, approved by review 58088618; date B from the 1989 completion and the 1996 frame. Height and roof D are the same rule issue as the other flat footprints."
+    },
+    {
+      "id": "giudecca-ex-fregnan-lot-1-ctrn-2826073-1997",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "Flat ex Fregnan lot 1 range, approved by review 58088618; date B from the 1989 completion and the 1996 frame. Height and roof D are the same rule issue as the other flat footprints."
+    },
+    {
+      "id": "giudecca-ex-fregnan-lot-1-ctrn-2826073-1997",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "Flat ex Fregnan lot 1 range, approved by review 58088618; date B from the 1989 completion and the 1996 frame. Height and roof D are the same rule issue as the other flat footprints."
+    },
+    {
+      "id": "giudecca-ex-fregnan-lot-1-ctrn-2826073-1997",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Flat ex Fregnan lot 1 range, approved by review 58088618; date B from the 1989 completion and the 1996 frame. Height and roof D are the same rule issue as the other flat footprints."
+    },
+    {
+      "id": "giudecca-ex-fregnan-lot-1-ctrn-2826081-1997",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "As 2826073."
+    },
+    {
+      "id": "giudecca-ex-fregnan-lot-1-ctrn-2826081-1997",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "As 2826073."
+    },
+    {
+      "id": "giudecca-ex-fregnan-lot-1-ctrn-2826081-1997",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "As 2826073."
+    },
+    {
+      "id": "giudecca-ex-fregnan-lot-1-ctrn-2826081-1997",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "As 2826073."
+    },
+    {
+      "id": "giudecca-ex-fregnan-lot-1-ctrn-2826081-1997",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "As 2826073."
+    },
+    {
+      "id": "giudecca-ex-fregnan-lot-1-ctrn-2826081-1997",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "As 2826073."
+    },
+    {
+      "id": "giudecca-ex-fregnan-lot-1-ctrn-2826083-1997",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "As 2826073."
+    },
+    {
+      "id": "giudecca-ex-fregnan-lot-1-ctrn-2826083-1997",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "As 2826073."
+    },
+    {
+      "id": "giudecca-ex-fregnan-lot-1-ctrn-2826083-1997",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "As 2826073."
+    },
+    {
+      "id": "giudecca-ex-fregnan-lot-1-ctrn-2826083-1997",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "As 2826073."
+    },
+    {
+      "id": "giudecca-ex-fregnan-lot-1-ctrn-2826083-1997",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "As 2826073."
+    },
+    {
+      "id": "giudecca-ex-fregnan-lot-1-ctrn-2826083-1997",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "As 2826073."
+    },
+    {
+      "id": "giudecca-ex-fregnan-lot-1-ctrn-2826089-1997",
+      "attribute": "position",
+      "supportsGrade": true,
+      "record": "As 2826073."
+    },
+    {
+      "id": "giudecca-ex-fregnan-lot-1-ctrn-2826089-1997",
+      "attribute": "footprint",
+      "supportsGrade": true,
+      "record": "As 2826073."
+    },
+    {
+      "id": "giudecca-ex-fregnan-lot-1-ctrn-2826089-1997",
+      "attribute": "height",
+      "supportsGrade": true,
+      "record": "As 2826073."
+    },
+    {
+      "id": "giudecca-ex-fregnan-lot-1-ctrn-2826089-1997",
+      "attribute": "roof",
+      "supportsGrade": true,
+      "record": "As 2826073."
+    },
+    {
+      "id": "giudecca-ex-fregnan-lot-1-ctrn-2826089-1997",
+      "attribute": "appearance",
+      "supportsGrade": true,
+      "record": "As 2826073."
+    },
+    {
+      "id": "giudecca-ex-fregnan-lot-1-ctrn-2826089-1997",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "As 2826073."
+    }
+  ],
+  "score": {
+    "status": "pending",
+    "expected": 924,
+    "checked": 210,
+    "failed": 25,
+    "failureRate": 0.11904761904761904
+  },
+  "stageRecord": "/reviews/district-audits/giudecca-1997-editor.json"
+}

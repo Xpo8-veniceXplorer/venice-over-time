@@ -1,0 +1,1386 @@
+{
+  "area": "giudecca",
+  "edition": "1997",
+  "key": "giudecca/1997",
+  "stage": "editor",
+  "status": "corrections-required",
+  "reviewer": "Atlas historical editor · Giudecca 1997 and Today (Claude)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/giudecca-1997-editor.json",
+  "note": {
+    "en": "Of 180 checks on 30 sampled outlines, 25 failed (13.9%), against a 2% limit. Four outlines are not 1997 buildings: an open cloister court, a garden wall on the quay, open paving in 1996 and a range at San Biagio first seen after 1998. A sliver, a 12 m garden shed, a kindergarten with a house façade and a flat-roofed sports hall drawn with a ridge account for the rest. The 118 flat surfaces are unchanged since their review.",
+    "it": "Su 180 verifiche relative a 30 sagome del campione, 25 hanno avuto esito negativo (13,9%), contro un limite del 2%. Quattro sagome non sono edifici del 1997: un chiostro aperto, un muro di giardino sulla riva, un selciato libero nel 1996 e un corpo a San Biagio che compare solo dopo il 1998. Le altre riguardano un residuo sottilissimo, un capanno da giardino alto 12 m, un asilo con facciata domestica e una palestra a tetto piano disegnata con un colmo. Le 118 superfici piane sono invariate dalla loro revisione."
+  },
+  "provenance": {
+    "en": "Run by the agent that drew and checked this sample. Independence comes from the separate independent stage, run by a reviewer from another model family.",
+    "it": "Eseguito dall’agente che ha estratto e verificato questo campione. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
+  },
+  "branch": "t3/audit-giudecca-1997-today",
+  "reviewedRevision": "c0246a4b338e871fcb53876a78bf10ad235c8851",
+  "reviewedFiles": {
+    "data/giudecca-1997.json": "b6818b9b30040ae77a23caed2873f83dc6e93f2c23d09a3acef7e9bdb87377c2",
+    "data/giudecca-1997-stock-cutouts.json": "f6d2cd950f976e9342688b0285d793efcffd62bc9794980da3d121d458863b49",
+    "public/city/giudecca-1997.geojson": "b0b7909a793763c39dd29d18c71f73eea8adfcd0b7cf4b542ceb1813b90677fd",
+    "data/period-city/city-1997.geojson.gz": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654",
+    "data/period-city/today-heights.json.gz": "c4fef27018d397fb91eebbae6e4eb3e420bf3f3b573d0c40a952b72bdd9549e7",
+    "data/period-city/osm-tags.json.gz": "33683d83fd81dc2d2b62875863e57f7e4505386eee81034449a4c6bedce0b8c6",
+    "data/period-city/tile-evidence.json": "c2b04c8bd130deeb95eb8ca7134a76df2013b46750fb5f79a5b906917b344430",
+    "data/period-city/bake-overrides.json": "9b8099ba648b8f8c25904eeae878018a08e86f93b40476fdae17eb70653fe520",
+    "data/period-city/events.json": "9071d4ee3a939ca7c00e09a97029463f1d1b29a647a024409bf3801c99bd4252",
+    "data/period-city/post-1997.json": "8fa33937450b976d9b8827f78e91209ee8a9ee378293f01c1c32804faad9a6d6",
+    "data/ctrn-venice.json.gz": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce",
+    "data/district-work/giudecca-today-junghans.json": "5558956069b3d43ed590490f8877be7a399688486b26cabb163919c67a97bb97",
+    "data/district-work/giudecca-today-ponte-scuole.json": "ee52d524ba3931b35522027aa77efc15f548c7439cc9d320ab9c7d31eb5344b8",
+    "scripts/giudecca_1997.py": "1ee6ee998eb4ca8db440ac7d2cfe529d9dfbc0e89916130aff118398abc48b7d",
+    "scripts/period_city/modern.py": "7e76f10b6047645e6fe39cf34175e644da88a095ad1ce5d5b9e25bc762c18955",
+    "src/giudecca-evidence.js": "cf26b8a48e1c4ddc43c2c204464b8ac413ffc263cc020e34f1defb62b8c6f469",
+    "src/giudecca-today-evidence.js": "85fd8337ae0cd8a4e378cb5e45948fbb5f83c54cbe2c906d848ee339f7c66775",
+    "src/city-evidence.js": "a6a5cd2cb55ecb632bc65bad14c6e4dd5b9d8c74eb1fcb26cddefc178cc87ba2",
+    "src/pipeline-evidence.js": "2f0620cd2ee6170ee2deb7c3ebfa9159ea9216e8f7c9ddb676b83f77cef9b31d"
+  },
+  "draw": {
+    "run": "giudecca-1997-wave2-c0246a4",
+    "population": 377,
+    "sampleSize": 30,
+    "mandatory": 124,
+    "method": "scripts/city-audit-tiles.mjs | scripts/city-audit-inventory.py --area giudecca --era 1997 --run giudecca-1997-wave2-c0246a4 | scripts/evidence-audit.mjs sample",
+    "inventoryDigest": "3639a4395da5177d68326984a937190c5d077606e8f59ae68f855369e273c003",
+    "download": "/reviews/ordinary/giudecca-1997.json"
+  },
+  "gradeScore": {
+    "sampledChecks": 180,
+    "sampledFailed": 25,
+    "sampledFailurePercent": 13.89,
+    "mandatoryChecked": 30,
+    "mandatoryFailed": 0,
+    "allCheckedFailurePercent": 11.9,
+    "limitPercent": 2,
+    "byAttribute": {
+      "position": {
+        "supported": 30,
+        "failed": 0
+      },
+      "footprint": {
+        "supported": 25,
+        "failed": 5
+      },
+      "height": {
+        "supported": 25,
+        "failed": 5
+      },
+      "roof": {
+        "supported": 25,
+        "failed": 5
+      },
+      "appearance": {
+        "supported": 24,
+        "failed": 6
+      },
+      "date": {
+        "supported": 26,
+        "failed": 4
+      }
+    },
+    "mandatoryCarried": {
+      "ids": 118,
+      "en": "The 118 flat surfaces approved by review 58088618 were verified unchanged (geometry, six grades and sources against public/city/giudecca-1997.geojson) but not re-traced.",
+      "it": "Le 118 superfici piane approvate dalla revisione 58088618 sono state verificate invariate (geometria, sei gradi e fonti rispetto a public/city/giudecca-1997.geojson), ma non ritracciate."
+    },
+    "mandatoryEvents": [
+      "il-redentore-1577",
+      "il-redentore-1592",
+      "sacca-fisola-1886",
+      "sacca-fisola-1956",
+      "sacca-fisola-housing-construction"
+    ]
+  },
+  "method": {
+    "en": "Each sampled tile height was traced to its pipeline row and then to the OSM tags or the pinned CTRN record. Position, footprint, roof and date were compared with the 1996 and 1998 flights for 1997 and with the 2025 WorldView-3 view for Today, and every doubtful case with all three. Appearance was checked against the tags and the visible building use. An attribute fails only when the evidence contradicts it; unconfirmed cases are noted.",
+    "it": "Ogni altezza del campione è stata ricondotta alla sua riga nella pipeline e quindi agli attributi OSM o alla scheda CTRN fissata. Posizione, sagoma, copertura e data sono state confrontate con i voli del 1996 e del 1998 per il 1997 e con la ripresa WorldView-3 del 2025 per l’edizione attuale, e ogni caso dubbio con tutte e tre. L’aspetto è stato controllato sugli attributi e sull’uso visibile dell’edificio. Un attributo fallisce solo se le fonti lo contraddicono; i casi non confermati sono annotati."
+  },
+  "findings": [
+    {
+      "id": "osm-23828290-103473736392c1dd",
+      "rank": 1,
+      "heightTrace": "OSM way 141985254: building=kindergarten, building:levels=2 × 3.7692 m = 7.54 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Long range on the south bank visible in 1996; red tiled roof in 1998."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Long range on the south bank visible in 1996; red tiled roof in 1998."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "OSM way 141985254: building=kindergarten, building:levels=2 × 3.7692 m = 7.54 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Long range on the south bank visible in 1996; red tiled roof in 1998."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "failed",
+          "basis": "The tags say building=kindergarten. facade_type in scripts/period_city/modern.py has no school rule, so the wall draws a domestic casa façade."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Long range on the south bank visible in 1996; red tiled roof in 1998."
+        }
+      }
+    },
+    {
+      "id": "osm-20804210-cdd173e091ef0d2b",
+      "rank": 2,
+      "heightTrace": "OSM way 791404713: building:levels=3 × 3.7692 m = 11.31 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Square block in the courtyard housing visible in 1996 and 1998."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Square block in the courtyard housing visible in 1996 and 1998."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "OSM way 791404713: building:levels=3 × 3.7692 m = 11.31 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Square block in the courtyard housing visible in 1996 and 1998."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Square block in the courtyard housing visible in 1996 and 1998."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Square block in the courtyard housing visible in 1996 and 1998."
+        }
+      }
+    },
+    {
+      "id": "osm-23827960-26e0e838faae7372",
+      "rank": 3,
+      "heightTrace": "No OSM height tags; CTRN type median for casa, 12.23 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Short range between two longer ranges, roofed in 1996, 1998 and 2025."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Short range between two longer ranges, roofed in 1996, 1998 and 2025."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "No OSM height tags; CTRN type median for casa, 12.23 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Short range between two longer ranges, roofed in 1996, 1998 and 2025."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Short range between two longer ranges, roofed in 1996, 1998 and 2025."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Short range between two longer ranges, roofed in 1996, 1998 and 2025."
+        }
+      }
+    },
+    {
+      "id": "osm-23758100-1936dda893efba2c",
+      "rank": 4,
+      "heightTrace": "OSM relation 20517136: building:levels=4 × 3.7692 m = 15.08 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Courtyard block with matching roof envelope in 1996 and 1998."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Courtyard block with matching roof envelope in 1996 and 1998."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "OSM relation 20517136: building:levels=4 × 3.7692 m = 15.08 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Courtyard block with matching roof envelope in 1996 and 1998."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Courtyard block with matching roof envelope in 1996 and 1998."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Courtyard block with matching roof envelope in 1996 and 1998."
+        }
+      }
+    },
+    {
+      "id": "osm-23827960-070a460089f3ab14",
+      "rank": 5,
+      "heightTrace": "No OSM height tags; CTRN type median for casa, 12.23 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "The outline marks a real wall line, so its position is supported."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "failed",
+          "basis": "The thin L-shaped outline follows the garden wall on the lagoon quay. No roofed structure appears in 1996, 1998 or 2025."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "failed",
+          "basis": "A 12.23 m volume is drawn where the three flights show no building and no shadow."
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "failed",
+          "basis": "There is no roof to infer."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "failed",
+          "basis": "A domestic façade is drawn on a garden wall."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "failed",
+          "basis": "No building stands here in August 1996 or July 1998, so persistence to 1997 is contradicted."
+        }
+      }
+    },
+    {
+      "id": "osm-490573610-1cc7b45760f85e8d",
+      "rank": 6,
+      "heightTrace": "OSM way 791425530: building:levels=4 × 3.7692 m = 15.08 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small block in a row, visible in 1996 and 1998."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small block in a row, visible in 1996 and 1998."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "OSM way 791425530: building:levels=4 × 3.7692 m = 15.08 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small block in a row, visible in 1996 and 1998."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small block in a row, visible in 1996 and 1998."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small block in a row, visible in 1996 and 1998."
+        }
+      }
+    },
+    {
+      "id": "osm-1388022540-c132b2663d314ff8",
+      "rank": 7,
+      "heightTrace": "OSM way 138802516: height=2 m; pavilion, no façade",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small structure by the pool garden visible in 1996 and 1998."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small structure by the pool garden visible in 1996 and 1998."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "OSM way 138802516: height=2 m; pavilion, no façade"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small structure by the pool garden visible in 1996 and 1998."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small structure by the pool garden visible in 1996 and 1998."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small structure by the pool garden visible in 1996 and 1998."
+        }
+      }
+    },
+    {
+      "id": "osm-20804210-551c89824717785b",
+      "rank": 8,
+      "heightTrace": "No 1997 pipeline row; Today CTRN block median 14.62 m (survey 2813524) carried back, as the t8 note says",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "The long range stands in 1996 and 1998."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "failed",
+          "basis": "The 1997 wall is a 0.67 m² sliver left by the Giudecca trim of a long range, not the building envelope."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "No 1997 pipeline row; Today CTRN block median 14.62 m (survey 2813524) carried back, as the t8 note says"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "The long range stands in 1996 and 1998."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "The long range stands in 1996 and 1998."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "The long range stands in 1996 and 1998."
+        }
+      }
+    },
+    {
+      "id": "osm-490573610-e93a154c8f76d39a",
+      "rank": 9,
+      "heightTrace": "OSM way 791404728: building:levels=4 × 3.7692 m = 15.08 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Block visible in 1996 and 1998."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Block visible in 1996 and 1998."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "OSM way 791404728: building:levels=4 × 3.7692 m = 15.08 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Block visible in 1996 and 1998."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Block visible in 1996 and 1998."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Block visible in 1996 and 1998."
+        }
+      }
+    },
+    {
+      "id": "osm-23827960-30615ea699c8742d",
+      "rank": 10,
+      "heightTrace": "No OSM height tags; CTRN type median for casa, 12.23 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Villa in a garden, roofed in 1996 and 1998."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Villa in a garden, roofed in 1996 and 1998."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "No OSM height tags; CTRN type median for casa, 12.23 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Villa in a garden, roofed in 1996 and 1998."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Villa in a garden, roofed in 1996 and 1998."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Villa in a garden, roofed in 1996 and 1998."
+        }
+      }
+    },
+    {
+      "id": "osm-23827960-6d88ee3ff5e8025d",
+      "rank": 11,
+      "heightTrace": "No OSM height tags; CTRN type median for casa, 12.23 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small annex in dense fabric, roofed in 1996 and 1998; the shadows cannot be separated."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small annex in dense fabric, roofed in 1996 and 1998; the shadows cannot be separated."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "No OSM height tags; CTRN type median for casa, 12.23 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small annex in dense fabric, roofed in 1996 and 1998; the shadows cannot be separated."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small annex in dense fabric, roofed in 1996 and 1998; the shadows cannot be separated."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small annex in dense fabric, roofed in 1996 and 1998; the shadows cannot be separated."
+        }
+      }
+    },
+    {
+      "id": "osm-23828290-f0543250e4ca58f3",
+      "rank": 12,
+      "heightTrace": "OSM way 140873398: building=industrial, building:levels=2 × 3.7692 m = 7.54 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Boatyard shed roofed in 1996 and 1998."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Boatyard shed roofed in 1996 and 1998."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "OSM way 140873398: building=industrial, building:levels=2 × 3.7692 m = 7.54 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Boatyard shed roofed in 1996 and 1998."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Boatyard shed roofed in 1996 and 1998."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Boatyard shed roofed in 1996 and 1998."
+        }
+      }
+    },
+    {
+      "id": "osm-23828290-7cea0b67a44e8363",
+      "rank": 13,
+      "heightTrace": "OSM way 1501700373: building:levels=2 × 3.7692 m = 7.54 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Canal-side house roofed in 1996 and 1998."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Canal-side house roofed in 1996 and 1998."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "OSM way 1501700373: building:levels=2 × 3.7692 m = 7.54 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Canal-side house roofed in 1996 and 1998."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Canal-side house roofed in 1996 and 1998."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Canal-side house roofed in 1996 and 1998."
+        }
+      }
+    },
+    {
+      "id": "osm-1388412270-f17c4cb851aa0d92",
+      "rank": 14,
+      "heightTrace": "CTRN 2810560 eaves 7.79 m carried back under a persistence assumption",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "The outline matches the present range, so its position is supported."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "failed",
+          "basis": "Garden or dark ground lies inside the outline in 1996 and 1998. A dormered red-tiled range stands there in 2025."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "failed",
+          "basis": "The carried-back survey eaves assume persistence, which both 1990s flights contradict."
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "failed",
+          "basis": "No roof is visible inside the outline in 1996 or 1998."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "failed",
+          "basis": "No building is visible to carry a façade in 1996 or 1998."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "failed",
+          "basis": "Probably built after July 1998. The post-1997 inventory does not list it. The IUAV 1999 frame would settle it."
+        }
+      }
+    },
+    {
+      "id": "osm-1388412270-d25080c743c0a497",
+      "rank": 15,
+      "heightTrace": "OSM way 791786726: building:levels=2 × 3.7692 m = 7.54 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "House visible in 1996 and 1998."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "House visible in 1996 and 1998."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "OSM way 791786726: building:levels=2 × 3.7692 m = 7.54 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "House visible in 1996 and 1998."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "House visible in 1996 and 1998."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "House visible in 1996 and 1998."
+        }
+      }
+    },
+    {
+      "id": "osm-1388412270-9038261e05ddc275",
+      "rank": 16,
+      "heightTrace": "OSM way 138842035: height=8 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Hall present in 1996 and 1998."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Hall present in 1996 and 1998."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "OSM way 138842035: height=8 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "failed",
+          "basis": "The large hall in the Sacca Fisola sports ground has a flat grey roof in 1996, 1998 and 2025. The tiles draw a ridge."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "failed",
+          "basis": "The only tag is building=yes, so the sports hall draws a domestic casa façade."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Hall present in 1996 and 1998."
+        }
+      }
+    },
+    {
+      "id": "osm-23827960-2b437a600a3d5ba0",
+      "rank": 17,
+      "heightTrace": "OSM way 791786730: height=5 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "House roof visible in 1996 and 1998."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "House roof visible in 1996 and 1998."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "OSM way 791786730: height=5 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "House roof visible in 1996 and 1998."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "House roof visible in 1996 and 1998."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "House roof visible in 1996 and 1998."
+        }
+      }
+    },
+    {
+      "id": "osm-1388412270-84f558935e9f0597",
+      "rank": 18,
+      "heightTrace": "OSM way 583681367: building=commercial, building:levels=2 × 3.7692 m = 7.54 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Not contradicted, but unconfirmed. The outline is dark in 1996 and holds a light surface in 1998. In 2025 a flat-roofed pavilion stands there. The IUAV 1999 frame would settle the date."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Not contradicted, but unconfirmed. The outline is dark in 1996 and holds a light surface in 1998. In 2025 a flat-roofed pavilion stands there. The IUAV 1999 frame would settle the date."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "OSM way 583681367: building=commercial, building:levels=2 × 3.7692 m = 7.54 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Not contradicted, but unconfirmed. The outline is dark in 1996 and holds a light surface in 1998. In 2025 a flat-roofed pavilion stands there. The IUAV 1999 frame would settle the date."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Not contradicted, but unconfirmed. The outline is dark in 1996 and holds a light surface in 1998. In 2025 a flat-roofed pavilion stands there. The IUAV 1999 frame would settle the date."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Not contradicted, but unconfirmed. The outline is dark in 1996 and holds a light surface in 1998. In 2025 a flat-roofed pavilion stands there. The IUAV 1999 frame would settle the date."
+        }
+      }
+    },
+    {
+      "id": "osm-23827960-9532d3b88e822d5d",
+      "rank": 19,
+      "heightTrace": "No OSM height tags; CTRN type median for casa, 12.23 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "The outline lies where OSM maps it, so its position is supported."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "failed",
+          "basis": "Open paved ground, with no roof or shadow, lies inside the outline in 1996. Tree canopy covers it in 1998 and 2025."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "failed",
+          "basis": "A 12.23 m volume would cast a clear shadow in the 1996 frame, and none appears."
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "failed",
+          "basis": "No roof is visible in 1996."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "failed",
+          "basis": "No building is visible to carry a façade in 1996."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "failed",
+          "basis": "Nothing stands here in August 1996, so persistence to 1997 is contradicted."
+        }
+      }
+    },
+    {
+      "id": "osm-1388425500-b1e3041b2c2ded6c",
+      "rank": 20,
+      "heightTrace": "OSM way 138842550: building=industrial, height=3 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small structure under trees; not contradicted."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small structure under trees; not contradicted."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "OSM way 138842550: building=industrial, height=3 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small structure under trees; not contradicted."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small structure under trees; not contradicted."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small structure under trees; not contradicted."
+        }
+      }
+    },
+    {
+      "id": "osm-23827960-31b75c5990c49be0",
+      "rank": 21,
+      "heightTrace": "No OSM height tags; CTRN type median for casa, 12.23 m on an 18.3 m² footprint",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small structure under garden trees; presence not contradicted."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small structure under garden trees; presence not contradicted."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "failed",
+          "basis": "No tall form or shadow appears in the garden in 1996, 1998 or 2025. The type median suits a house, not a structure of this size."
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small structure under garden trees; presence not contradicted."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small structure under garden trees; presence not contradicted."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small structure under garden trees; presence not contradicted."
+        }
+      }
+    },
+    {
+      "id": "osm-23827960-170f2f22ebdb29ec",
+      "rank": 22,
+      "heightTrace": "No OSM height tags; CTRN type median for casa, 12.23 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "L-shaped block roofed in 1996 and 1998."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "L-shaped block roofed in 1996 and 1998."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "No OSM height tags; CTRN type median for casa, 12.23 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "L-shaped block roofed in 1996 and 1998."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "L-shaped block roofed in 1996 and 1998."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "L-shaped block roofed in 1996 and 1998."
+        }
+      }
+    },
+    {
+      "id": "osm-1388415380-d190991a0a2d198b",
+      "rank": 23,
+      "heightTrace": "OSM way 791425528: building:levels=5 × 3.7692 m = 18.85 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Block in a row, visible in 1996 and 1998."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Block in a row, visible in 1996 and 1998."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "OSM way 791425528: building:levels=5 × 3.7692 m = 18.85 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Block in a row, visible in 1996 and 1998."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Block in a row, visible in 1996 and 1998."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Block in a row, visible in 1996 and 1998."
+        }
+      }
+    },
+    {
+      "id": "osm-20804210-a687bdcaea51c0fb",
+      "rank": 24,
+      "heightTrace": "OSM relation 2382782: building:levels=3 × 3.7692 m = 11.31 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Courtyard housing complex with its grid of patios in 1996 and 1998."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Courtyard housing complex with its grid of patios in 1996 and 1998."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "OSM relation 2382782: building:levels=3 × 3.7692 m = 11.31 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Courtyard housing complex with its grid of patios in 1996 and 1998."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Courtyard housing complex with its grid of patios in 1996 and 1998."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Courtyard housing complex with its grid of patios in 1996 and 1998."
+        }
+      }
+    },
+    {
+      "id": "osm-1388413220-0b93c7858fcb3909",
+      "rank": 25,
+      "heightTrace": "OSM way 138842409: building:levels=1 × 3.7692 m = 3.77 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small house in dense fabric, visible in 1996 and 1998."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small house in dense fabric, visible in 1996 and 1998."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "OSM way 138842409: building:levels=1 × 3.7692 m = 3.77 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small house in dense fabric, visible in 1996 and 1998."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small house in dense fabric, visible in 1996 and 1998."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Small house in dense fabric, visible in 1996 and 1998."
+        }
+      }
+    },
+    {
+      "id": "osm-20804210-820ee1cc4019c7e5",
+      "rank": 26,
+      "heightTrace": "OSM way 791786720: building:levels=3 × 3.7692 m = 11.31 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Canal-side row, roofed in 1996 and 1998."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Canal-side row, roofed in 1996 and 1998."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "OSM way 791786720: building:levels=3 × 3.7692 m = 11.31 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Canal-side row, roofed in 1996 and 1998."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Canal-side row, roofed in 1996 and 1998."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Canal-side row, roofed in 1996 and 1998."
+        }
+      }
+    },
+    {
+      "id": "osm-23758100-621e59d089cb903a",
+      "rank": 27,
+      "heightTrace": "OSM way 138801010: building:levels=4 × 3.7692 m = 15.08 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "L-shaped range of a courtyard block, visible in 1996 and 1998."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "L-shaped range of a courtyard block, visible in 1996 and 1998."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "OSM way 138801010: building:levels=4 × 3.7692 m = 15.08 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "L-shaped range of a courtyard block, visible in 1996 and 1998."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "L-shaped range of a courtyard block, visible in 1996 and 1998."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "L-shaped range of a courtyard block, visible in 1996 and 1998."
+        }
+      }
+    },
+    {
+      "id": "osm-23827960-32ea7c4e179a6845",
+      "rank": 28,
+      "heightTrace": "OSM way 138843114: building=industrial, height=5 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Industrial complex roofed in 1996 and 1998."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Industrial complex roofed in 1996 and 1998."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "OSM way 138843114: building=industrial, height=5 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Industrial complex roofed in 1996 and 1998."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Industrial complex roofed in 1996 and 1998."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Industrial complex roofed in 1996 and 1998."
+        }
+      }
+    },
+    {
+      "id": "osm-19269850-34c2fe9d9ecd434e",
+      "rank": 29,
+      "heightTrace": "No OSM height tags; CTRN type median for casa, 12.23 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Narrow part of the convent range, roofed in 1996, 1998 and 2025."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Narrow part of the convent range, roofed in 1996, 1998 and 2025."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "No OSM height tags; CTRN type median for casa, 12.23 m"
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Narrow part of the convent range, roofed in 1996, 1998 and 2025."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Narrow part of the convent range, roofed in 1996, 1998 and 2025."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Narrow part of the convent range, roofed in 1996, 1998 and 2025."
+        }
+      }
+    },
+    {
+      "id": "osm-19269850-badec63fdbc05b9a",
+      "rank": 30,
+      "heightTrace": "No OSM height tags; CTRN type median for casa, 12.23 m",
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "The outline lies where OSM maps the court, so its position is supported."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "failed",
+          "basis": "The outline is the open cloister court, with its tree, in 1996, 1998 and 2025."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "failed",
+          "basis": "A 12.23 m block fills an open court."
+        },
+        "roof": {
+          "grade": "C",
+          "outcome": "failed",
+          "basis": "The court has no roof."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "failed",
+          "basis": "A domestic façade is drawn inside an open court."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "failed",
+          "basis": "The court is open on both 1990s flights."
+        }
+      }
+    }
+  ],
+  "mandatoryFindings": [
+    {
+      "id": "il-redentore",
+      "grades": "CCCCCC",
+      "outcome": "supported",
+      "basis": "Landmark church. Dates 1577 and 1592 from the il-redentore-1577 and il-redentore-1592 sources. The CISA 1961 survey plan corroborates width and length (28.8 m and 71.3 m in the model)."
+    },
+    {
+      "id": "giudecca-ex-fregnan-lot-1-ctrn-2826073-1997",
+      "grades": "CCDDCB",
+      "outcome": "supported",
+      "basis": "Flat ex Fregnan lot 1 range, approved by review 58088618; date B from the 1989 completion and the 1996 frame. Height and roof D are the same rule issue as the other flat footprints."
+    },
+    {
+      "id": "giudecca-ex-fregnan-lot-1-ctrn-2826081-1997",
+      "grades": "CCDDCB",
+      "outcome": "supported",
+      "basis": "As 2826073."
+    },
+    {
+      "id": "giudecca-ex-fregnan-lot-1-ctrn-2826083-1997",
+      "grades": "CCDDCB",
+      "outcome": "supported",
+      "basis": "As 2826073."
+    },
+    {
+      "id": "giudecca-ex-fregnan-lot-1-ctrn-2826089-1997",
+      "grades": "CCDDCB",
+      "outcome": "supported",
+      "basis": "As 2826073."
+    }
+  ],
+  "bakeCorrections": [
+    {
+      "ids": [
+        "osm-19269850-badec63fdbc05b9a"
+      ],
+      "attribute": "all",
+      "fix": "Omit in 1997: the outline is an open cloister court in 1996, 1998 and 2025."
+    },
+    {
+      "ids": [
+        "osm-23827960-070a460089f3ab14"
+      ],
+      "attribute": "all",
+      "fix": "Omit in 1997 and Today: the outline is a garden wall on the quay, not a building."
+    },
+    {
+      "ids": [
+        "osm-23827960-9532d3b88e822d5d"
+      ],
+      "attribute": "date",
+      "fix": "Omit in 1997: open paving in August 1996."
+    },
+    {
+      "ids": [
+        "osm-1388412270-f17c4cb851aa0d92"
+      ],
+      "attribute": "date",
+      "fix": "Omit in 1997 and add to data/period-city/post-1997.json after checking the IUAV 1999 frame."
+    },
+    {
+      "ids": [
+        "osm-20804210-d7d701e5b1083c14",
+        "osm-20804210-29e342fa0ce7e202",
+        "osm-490573610-e9d3aa38e13f8509",
+        "osm-1388412270-dfb8fe2d3f61b3ba",
+        "osm-20804210-551c89824717785b",
+        "osm-23828290-e5d7a6c83c9af12d"
+      ],
+      "attribute": "footprint",
+      "fix": "Apply the bake’s 18 m² floor for cut parts in scripts/giudecca_1997.py trim_stock."
+    },
+    {
+      "ids": "93 flat giudecca-building-* footprints",
+      "attribute": "height, roof",
+      "fix": "Extrude with the 1997 pipeline heights (C, persistence, presence confirmed by review 58088618) instead of zero-height D."
+    },
+    {
+      "ids": [
+        "osm-20804210-9012c7bd7c0d2a73"
+      ],
+      "attribute": "height, appearance, date",
+      "fix": "Carry the pipeline height (osm-levels 11.31 m, C) with an evidence key; date C from junghans-factory; appearance C industrial."
+    },
+    {
+      "ids": [
+        "osm-19269850-51f8deebd2ea368e",
+        "osm-19269850-75fe6c3eaea17b88",
+        "osm-19269850-86b0cafc196305d0",
+        "osm-19269850-8b678d277c482e0c",
+        "osm-19269850-bf6d24fca98e46c5",
+        "osm-19269850-d75fdc25b745fd3a",
+        "osm-19269850-ec1bfba0aa79db70",
+        "osm-23827960-2349f69c738fedb7",
+        "osm-23827960-2fdea982dc36a1ad",
+        "osm-23827960-31b75c5990c49be0",
+        "osm-23827960-32a0d47a3cbcc0ae",
+        "osm-23827960-38b2c8b8866780a2",
+        "osm-23827960-6d88ee3ff5e8025d",
+        "osm-23827960-7d638c6ffebe9e12",
+        "osm-23827960-7fdf43cd2d55c6cd",
+        "osm-23827960-80fcb05433e25127",
+        "osm-23827960-92ffcb506aab043c",
+        "osm-23827960-96db11d217f2774b",
+        "osm-23827960-9770207f18d09a96",
+        "osm-23827960-984b547e5b898844",
+        "osm-23827960-d44557f2c6388a98",
+        "osm-23827960-e071b3629dd0a6fc"
+      ],
+      "attribute": "height",
+      "fix": "Untagged footprints under 30 m² take the 12.2–12.3 m casa type median. Classify them before choosing the cohort (scripts/period_city/modern.py), for example as pavilions."
+    },
+    {
+      "ids": [
+        "osm-23828290-103473736392c1dd",
+        "osm-1388412270-9038261e05ddc275",
+        "osm-7917867120-57ee1f84c611cefc"
+      ],
+      "attribute": "appearance, roof",
+      "fix": "facade_type needs rules for building=kindergarten or school, greenhouse and sports halls; the Sacca Fisola sports hall needs a flat roof."
+    }
+  ],
+  "sources": {
+    "aima-1996": {
+      "title": "MASE national black-and-white AIMA mosaic, 1994–98 (Giudecca frames August 1996)",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities",
+      "access": "WMS GetMap crops viewed for every sampled outline and for the whole district at about 0.6 m per pixel"
+    },
+    "mase-1998": {
+      "title": "MASE colour orthophoto, 9 July 1998 (2000 series)",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities",
+      "access": "WMS GetMap crops viewed for every sampled 1997 outline; some requests failed and were retried"
+    },
+    "wv3-2025": {
+      "title": "Esri World Imagery, WorldView-3 Venice block, 30 March 2025",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "access": "Export crops viewed for every sampled Today outline and for doubtful 1997 outlines; no image is published"
+    },
+    "ctrn-snapshot": {
+      "title": "ARPAV CTRN Edifici, pinned atlas snapshot data/ctrn-venice.json.gz",
+      "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "access": "Every sampled survey wall compared with its snapshot record (piede, gronda, altezza). The live WFS refused the connection, so the snapshot was not re-compared with the service"
+    },
+    "osm-tags": {
+      "title": "OpenStreetMap tag snapshot data/period-city/osm-tags.json.gz (15 November 2026 extract)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "access": "Every sampled OSM height traced to its way or relation and tags"
+    },
+    "pipeline": {
+      "title": "Modern height pipeline tables city-1997.geojson.gz and today-heights.json.gz",
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/c0246a4b338e871fcb53876a78bf10ad235c8851/docs/period-city-modern.md",
+      "access": "Every sampled tile height compared with its pipeline row"
+    }
+  },
+  "previousReviews": [
+    {
+      "href": "./giudecca-1997.json",
+      "sha256": "609d8460f5b674c2ce94f69f06c6e35a2b69ce112a9041b4c0393c54c85436f9",
+      "reviewer": "Independent atlas review 58088618",
+      "status": "corrections-required"
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Atlas historical editor · Giudecca 1997 and Today (Claude)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "Of 180 checks on 30 sampled outlines, 25 failed (13.9%), against a 2% limit. Four outlines are not 1997 buildings: an open cloister court, a garden wall on the quay, open paving in 1996 and a range at San Biagio first seen after 1998. A sliver, a 12 m garden shed, a kindergarten with a house façade and a flat-roofed sports hall drawn with a ridge account for the rest. The 118 flat surfaces are unchanged since their review.",
+      "it": "Su 180 verifiche relative a 30 sagome del campione, 25 hanno avuto esito negativo (13,9%), contro un limite del 2%. Quattro sagome non sono edifici del 1997: un chiostro aperto, un muro di giardino sulla riva, un selciato libero nel 1996 e un corpo a San Biagio che compare solo dopo il 1998. Le altre riguardano un residuo sottilissimo, un capanno da giardino alto 12 m, un asilo con facciata domestica e una palestra a tetto piano disegnata con un colmo. Le 118 superfici piane sono invariate dalla loro revisione."
+    },
+    "record": "/reviews/district-audits/giudecca-1997-editor.json"
+  }
+}

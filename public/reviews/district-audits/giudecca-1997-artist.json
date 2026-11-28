@@ -1,0 +1,191 @@
+{
+  "area": "giudecca",
+  "edition": "1997",
+  "key": "giudecca/1997",
+  "stage": "artist",
+  "status": "corrections-required",
+  "reviewer": "Atlas artist check · Giudecca 1997 and Today (Claude)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/giudecca-1997-artist.json",
+  "note": {
+    "en": "All 1,012 rendered walls, roofs and ridges and the 118 flat surfaces carry source IDs and six grades. Three uses of D break the owner’s rule for ordinary buildings. The 93 flat building footprints are height and roof D, though their presence and modern heights are known. The held Junghans range shows a placeholder height D in the tiles but C in the reader, with date and appearance D. Six walls under 3 m² are trim remnants.",
+    "it": "Tutti i 1.012 muri, tetti e colmi disegnati e le 118 superfici piane hanno identificativi delle fonti e sei gradi. Tre usi del grado D violano la regola fissata per gli edifici ordinari. Le 93 sagome piane di edifici hanno altezza e copertura D, benché presenza e altezze moderne siano note. Il corpo Junghans trattenuto ha nelle tessere un’altezza provvisoria D, mentre la scheda indica C, con data e aspetto D. Sei muri sotto i 3 m² sono residui del ritaglio."
+  },
+  "provenance": {
+    "en": "Run by the agent that drew and checked this sample. Independence comes from the separate independent stage, run by a reviewer from another model family.",
+    "it": "Eseguito dall’agente che ha estratto e verificato questo campione. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
+  },
+  "branch": "t3/audit-giudecca-1997-today",
+  "reviewedRevision": "c0246a4b338e871fcb53876a78bf10ad235c8851",
+  "reviewedFiles": {
+    "data/giudecca-1997.json": "b6818b9b30040ae77a23caed2873f83dc6e93f2c23d09a3acef7e9bdb87377c2",
+    "data/giudecca-1997-stock-cutouts.json": "f6d2cd950f976e9342688b0285d793efcffd62bc9794980da3d121d458863b49",
+    "public/city/giudecca-1997.geojson": "b0b7909a793763c39dd29d18c71f73eea8adfcd0b7cf4b542ceb1813b90677fd",
+    "data/period-city/city-1997.geojson.gz": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654",
+    "data/period-city/today-heights.json.gz": "c4fef27018d397fb91eebbae6e4eb3e420bf3f3b573d0c40a952b72bdd9549e7",
+    "data/period-city/osm-tags.json.gz": "33683d83fd81dc2d2b62875863e57f7e4505386eee81034449a4c6bedce0b8c6",
+    "data/period-city/tile-evidence.json": "c2b04c8bd130deeb95eb8ca7134a76df2013b46750fb5f79a5b906917b344430",
+    "data/period-city/bake-overrides.json": "9b8099ba648b8f8c25904eeae878018a08e86f93b40476fdae17eb70653fe520",
+    "data/period-city/events.json": "9071d4ee3a939ca7c00e09a97029463f1d1b29a647a024409bf3801c99bd4252",
+    "data/period-city/post-1997.json": "8fa33937450b976d9b8827f78e91209ee8a9ee378293f01c1c32804faad9a6d6",
+    "data/ctrn-venice.json.gz": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce",
+    "data/district-work/giudecca-today-junghans.json": "5558956069b3d43ed590490f8877be7a399688486b26cabb163919c67a97bb97",
+    "data/district-work/giudecca-today-ponte-scuole.json": "ee52d524ba3931b35522027aa77efc15f548c7439cc9d320ab9c7d31eb5344b8",
+    "scripts/giudecca_1997.py": "1ee6ee998eb4ca8db440ac7d2cfe529d9dfbc0e89916130aff118398abc48b7d",
+    "scripts/period_city/modern.py": "7e76f10b6047645e6fe39cf34175e644da88a095ad1ce5d5b9e25bc762c18955",
+    "src/giudecca-evidence.js": "cf26b8a48e1c4ddc43c2c204464b8ac413ffc263cc020e34f1defb62b8c6f469",
+    "src/giudecca-today-evidence.js": "85fd8337ae0cd8a4e378cb5e45948fbb5f83c54cbe2c906d848ee339f7c66775",
+    "src/city-evidence.js": "a6a5cd2cb55ecb632bc65bad14c6e4dd5b9d8c74eb1fcb26cddefc178cc87ba2",
+    "src/pipeline-evidence.js": "2f0620cd2ee6170ee2deb7c3ebfa9159ea9216e8f7c9ddb676b83f77cef9b31d"
+  },
+  "method": {
+    "en": "Every building-layer feature in the highest-zoom city tiles whose ID is in the area–edition inventory or mandatory list was resolved through featureEvidence and pipelineEvidence, the path the inspector uses. The check counts six grades and nonempty source IDs per feature and compares the tile grades with the reader grades.",
+    "it": "Ogni elemento dello strato edifici nelle tessere urbane al massimo ingrandimento, con identificativo presente nell’inventario o nell’elenco obbligatorio dell’area ed edizione, è stato risolto con featureEvidence e pipelineEvidence, lo stesso percorso della scheda. Il controllo conta sei gradi e fonti non vuote per elemento e confronta i gradi delle tessere con quelli della scheda."
+  },
+  "checks": {
+    "renderedFeatures": 1012,
+    "distinctIds": 377,
+    "missingGradeOrSource": 0,
+    "readerGradeD": 3,
+    "tileGradeD": 3,
+    "byGroupKey": "layer, tier, reader record (generic ordinary or specific), reader grades, tile grades (- = absent), source check, tile evidence key",
+    "byGroup": {
+      "buildings wall generic CCCCCC CCCCCC ok y4": 172,
+      "buildings roof generic CCCCCC CCCCCC ok y4": 172,
+      "buildings ridge generic CCCCCC CCCCCC ok y4": 103,
+      "buildings wall generic CCCCCC CCCCCC ok y1": 17,
+      "buildings roof generic CCCCCC CCCCCC ok y1": 17,
+      "buildings ridge generic CCCCCC CCCCCC ok y1": 17,
+      "buildings wall generic CCCCCC CCCCCC ok y2": 150,
+      "buildings roof generic CCCCCC CCCCCC ok y2": 150,
+      "buildings ridge generic CCCCCC CCCCCC ok y2": 123,
+      "buildings wall generic CCCCCC CCCCCC ok y0": 21,
+      "buildings roof generic CCCCCC CCCCCC ok y0": 21,
+      "buildings ridge generic CCCCCC CCCCCC ok y0": 16,
+      "buildings wall generic CCCCCC CCCCCC ok t2": 1,
+      "buildings roof generic CCCCCC CCCCCC ok t2": 1,
+      "buildings wall generic CCCCCC CCCCCC ok t7": 5,
+      "buildings wall generic CCCCCB CCCCCB ok y60": 1,
+      "buildings roof generic CCCCCB CCCCCB ok y60": 1,
+      "buildings wall generic CCCCCB CCCCCB ok y63": 1,
+      "buildings roof generic CCCCCB CCCCCB ok y63": 1,
+      "buildings ridge generic CCCCCB CCCCCB ok y63": 1,
+      "buildings wall generic CCCCCC CCCCCC ok y30": 1,
+      "buildings roof generic CCCCCC CCCCCC ok y30": 1,
+      "buildings ridge generic CCCCCC CCCCCC ok y30": 1,
+      "buildings wall generic CCCCCC CCCCCC ok t8": 1,
+      "buildings wall generic CCCCCC CCCCCC ok y36": 1,
+      "buildings roof generic CCCCCC CCCCCC ok y36": 1,
+      "buildings wall generic CCCCCC CCCCCC ok y44": 1,
+      "buildings roof generic CCCCCC CCCCCC ok y44": 1,
+      "buildings wall generic CCCCCC CCCCCC ok y61": 1,
+      "buildings roof generic CCCCCC CCCCCC ok y61": 1,
+      "buildings wall generic CCCCCB CCCCCB ok y62": 1,
+      "buildings roof generic CCCCCB CCCCCB ok y62": 1,
+      "buildings wall generic CCCCDD --DC-- ok none": 1,
+      "buildings roof generic CCCCDD --DC-- ok none": 1,
+      "buildings ridge generic CCCCDD --DC-- ok none": 1,
+      "buildings wall generic CCCCCB CCCCCB ok y35": 1,
+      "buildings roof generic CCCCCB CCCCCB ok y35": 1,
+      "buildings ridge generic CCCCCB CCCCCB ok y35": 1,
+      "buildings roof generic CCCCCC CCCCCC ok t7": 1,
+      "buildings wall generic CCCCCC CCCCCC ok t9": 1,
+      "buildings roof generic CCCCCC CCCCCC ok t9": 1
+    },
+    "flatSurfaces": {
+      "count": 118,
+      "sixGradesAndSources": 118,
+      "matchPublished": 118,
+      "unchangedSince": "e832835b59ef6b6dcaf24fd6baf5740b0912f490",
+      "buildingFootprintsHeightRoofD": 93
+    }
+  },
+  "gradeDRule": [
+    {
+      "ids": "93 giudecca-building-* flat footprints in data/giudecca-1997.json",
+      "attributes": [
+        "height",
+        "roof"
+      ],
+      "en": "Presence in August 1996 is confirmed and the 1997 pipeline has C heights for the stock they replace, so D overstates what is unknown.",
+      "it": "La presenza nell’agosto 1996 è accertata e la pipeline del 1997 ha altezze C per il tessuto che sostituiscono: il grado D sottostima ciò che è noto."
+    },
+    {
+      "ids": [
+        "osm-20804210-9012c7bd7c0d2a73"
+      ],
+      "attributes": [
+        "height",
+        "appearance",
+        "date"
+      ],
+      "en": "The held Junghans range has a tile height D at 11 m, while the reader shows height C and appearance and date D. The junghans-factory event and the industrial type support C.",
+      "it": "Il corpo Junghans trattenuto ha nelle tessere un’altezza D a 11 m, mentre la scheda indica altezza C e aspetto e data D. L’evento junghans-factory e il tipo industriale giustificano il grado C."
+    }
+  ],
+  "engineering": {
+    "slivers": [
+      "osm-20804210-d7d701e5b1083c14",
+      "osm-20804210-29e342fa0ce7e202",
+      "osm-490573610-e9d3aa38e13f8509",
+      "osm-1388412270-dfb8fe2d3f61b3ba",
+      "osm-20804210-551c89824717785b",
+      "osm-23828290-e5d7a6c83c9af12d"
+    ],
+    "en": "Walls under 3 m² left by trim_stock, which applies no area floor to clipped parts.",
+    "it": "Muri sotto i 3 m² lasciati da trim_stock, che non applica soglie di superficie alle parti ritagliate."
+  },
+  "visual": {
+    "method": "Release build of c0246a4b served on 127.0.0.1 and captured in Chrome at 1280 × 800 from the fixed Giudecca overview and boundary cameras and the Redentore and Sacca Fisola route stops, in 1913, 1997 and Today. Screenshots are not committed.",
+    "cameras": {
+      "overview": {
+        "center": [
+          12.3258,
+          45.427
+        ],
+        "zoom": 14.3,
+        "pitch": 32,
+        "bearing": 0
+      },
+      "boundary": {
+        "center": [
+          12.3269,
+          45.4279
+        ],
+        "zoom": 15.7,
+        "pitch": 52,
+        "bearing": 10
+      },
+      "il-redentore-route": {
+        "center": [
+          12.33238,
+          45.42495
+        ],
+        "zoom": 16,
+        "pitch": 55,
+        "bearing": 180
+      },
+      "sacca-fisola-route": {
+        "center": [
+          12.31625,
+          45.4269
+        ],
+        "zoom": 15.45,
+        "pitch": 35,
+        "bearing": 0
+      }
+    },
+    "pageErrors": 0,
+    "observed": "In 1997 the reviewed building footprints on Sacca Fisola and west of the Redentore read as flat grey shapes beside 3D stock; Today shows them as blocks."
+  },
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Atlas artist check · Giudecca 1997 and Today (Claude)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "All 1,012 rendered walls, roofs and ridges and the 118 flat surfaces carry source IDs and six grades. Three uses of D break the owner’s rule for ordinary buildings. The 93 flat building footprints are height and roof D, though their presence and modern heights are known. The held Junghans range shows a placeholder height D in the tiles but C in the reader, with date and appearance D. Six walls under 3 m² are trim remnants.",
+      "it": "Tutti i 1.012 muri, tetti e colmi disegnati e le 118 superfici piane hanno identificativi delle fonti e sei gradi. Tre usi del grado D violano la regola fissata per gli edifici ordinari. Le 93 sagome piane di edifici hanno altezza e copertura D, benché presenza e altezze moderne siano note. Il corpo Junghans trattenuto ha nelle tessere un’altezza provvisoria D, mentre la scheda indica C, con data e aspetto D. Sei muri sotto i 3 m² sono residui del ritaglio."
+    },
+    "record": "/reviews/district-audits/giudecca-1997-artist.json"
+  }
+}
