@@ -35,9 +35,9 @@ export const fondaco1913Evidence = {
     'La veduta del 1913 riprende il prospetto sul canale dalla fotografia di Filippi del settembre 1908 e rappresenta in modo schematico il lucernario in ferro e vetro sopra la corte. Restano incerti il profilo e la data di posa.',
   ),
   attributes: {
-    height: { grade: 'C', sourceIds: ['fondaco-dei-tedeschi-osm-part', filippi], note: bi(
-      'The walls keep the model’s 21.8 m eaves, used in every edition from c. 1729. OpenStreetMap tags a part of the standing building at 21 m, and Filippi’s September 1908 photograph shows the same canal front before this edition, so the height is carried to 1913 at C. Window levels and arch heights are schematic.',
-      'I muri mantengono la gronda del modello a 21,8 m, usata in tutte le edizioni dal 1729 circa. OpenStreetMap indica per una parte dell’edificio esistente un’altezza di 21 m e la fotografia di Filippi del settembre 1908 mostra lo stesso prospetto sul canale prima di questa edizione, perciò l’altezza è riportata al 1913 con grado C. Le quote delle finestre e delle arcate sono schematiche.',
+    height: { grade: 'C', sourceIds: ['arpav-ctrn-edifici', filippi], note: bi(
+      'The walls keep the model’s 21.8 m eaves in every edition from c. 1729. CTRN records 2848228 and 2848960, which lie within the mapped outline, measure the standing building at 21.06 m and 20.08 m from foot to eaves, and Filippi’s September 1908 photograph shows its canal front before this edition, so the height is carried to 1913 at C. Window levels and arch heights are schematic.',
+      'I muri mantengono la gronda del modello a 21,8 m in tutte le edizioni dal 1729 circa. Le schede CTRN 2848228 e 2848960, comprese nella sagoma cartografata, misurano l’edificio esistente a 21,06 m e 20,08 m dal piede alla gronda, e la fotografia di Filippi del settembre 1908 ne mostra il prospetto sul canale prima di questa edizione, perciò l’altezza è riportata al 1913 con grado C. Le quote delle finestre e delle arcate sono schematiche.',
     ) },
     roof: { grade: 'C', sourceIds: [molteni], note: roofNote },
     appearance: { grade: 'C', sourceIds: [filippi], note: appearanceNote },

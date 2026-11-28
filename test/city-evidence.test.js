@@ -162,15 +162,18 @@ test('Fondaco appearance applies dated evidence to the corresponding editions', 
   const aerial = fondaco('1997')
   assert.match(aerial.form.it, /copertura del cortile ipotizzata/)
   assert.deepEqual(aerial.attributes.roof.sourceIds, ['mase-orthophoto-1994-1998'])
-  // The orthophoto cannot measure height, so the 1997 height cites the tagged building part as well.
-  assert.equal(aerial.attributes.height.grade, 'C')
-  assert.ok(aerial.attributes.height.sourceIds.includes('fondaco-dei-tedeschi-osm-part'))
-  assert.match(evidenceSources['fondaco-dei-tedeschi-osm-part'].url, /way\/449267983$/)
+  // Plans, views and the orthophoto cannot measure height; every edition of the standing building cites the CTRN eaves.
+  for (const era of ['c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']) {
+    const { height } = fondaco(era).attributes
+    assert.equal(height.grade, 'C', era)
+    assert.equal(height.sourceIds[0], 'arpav-ctrn-edifici', era)
+    assert.match(height.note.en, /2848228 and 2848960/, era)
+    assert.match(height.note.it, /2848228 e 2848960/, era)
+  }
   assert.deepEqual(fondaco('today').attributes.appearance.sourceIds, ['fondaco-oma'])
 
   const { height, appearance, roof } = fondaco('1913').attributes
-  assert.equal(height.grade, 'C')
-  assert.deepEqual(height.sourceIds, ['fondaco-dei-tedeschi-osm-part', 'fondaco-1913-filippi'])
+  assert.deepEqual(height.sourceIds, ['arpav-ctrn-edifici', 'fondaco-1913-filippi'])
   assert.deepEqual([appearance.grade, roof.grade], ['C', 'C'])
   assert.deepEqual(appearance.sourceIds, ['fondaco-1913-filippi'])
   assert.deepEqual(roof.sourceIds, ['fondaco-1913-molteni'])

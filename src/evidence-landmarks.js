@@ -315,13 +315,13 @@ export const siteEvidence = {
         'La fotografia del 2023 raffigura la facciata bianca, la cupola e il campanile in laterizio con il rivestimento verde. I muri disegnati hanno finiture generiche, perciò l’aspetto resta C.') },
     },
   },
-  'fondaco-dei-tedeschi': {
-    1997: {
-      height: { grade: 'C', sourceIds: ['fondaco-dei-tedeschi-osm-part', 'mase-orthophoto-1994-1998'], note: bi(
-        'The walls keep the model’s 21.8 m eaves, used in every edition from c. 1729. OpenStreetMap tags a part of the building at 21 m, and the August 1996 frame shows the same roofs in plan, so the height of the standing building is carried to 1997 at C. The frame itself cannot measure height.',
-        'I muri mantengono la gronda del modello a 21,8 m, usata in tutte le edizioni dal 1729 circa. OpenStreetMap indica per una parte dell’edificio un’altezza di 21 m e il fotogramma dell’agosto 1996 mostra in pianta le stesse coperture, perciò l’altezza dell’edificio esistente è riportata al 1997 con grado C. Il fotogramma da solo non consente di misurare l’altezza.') },
-    },
-  },
+  // The plans, views and photographs the forms cite cannot measure height; the CTRN survey of the standing building can.
+  // 1913 takes the same reading in src/fondaco-1913-evidence.js.
+  'fondaco-dei-tedeschi': Object.fromEntries(['c1729', '1846', 'c1863', 'c1886', '1997', 'today'].map((eraId) => [eraId, {
+    height: { grade: 'C', sourceIds: ['arpav-ctrn-edifici', 'fondaco-dei-tedeschi-osm'], note: bi(
+      'The walls keep the model’s 21.8 m eaves in every edition from c. 1729. CTRN records 2848228 and 2848960, which lie within the mapped outline, measure the standing building at 21.06 m and 20.08 m from foot to eaves. The building rebuilt after the 1505 fire still stands, so the height is carried to this edition at C. Window levels and arch heights are schematic.',
+      'I muri mantengono la gronda del modello a 21,8 m in tutte le edizioni dal 1729 circa. Le schede CTRN 2848228 e 2848960, comprese nella sagoma cartografata, misurano l’edificio esistente a 21,06 m e 20,08 m dal piede alla gronda. L’edificio ricostruito dopo l’incendio del 1505 è ancora in piedi, perciò l’altezza è riportata a questa edizione con grado C. Le quote delle finestre e delle arcate sono schematiche.') },
+  }])),
 }
 
 export const positionSources = Object.fromEntries(places.filter(({ id }) => sites[id]).map((place) => [
@@ -494,11 +494,6 @@ placeEvents.arsenale.sort((a, b) => a.earliest - b.earliest)
 
 positionSources['fondaco-dei-tedeschi'] = addReference('fondaco-dei-tedeschi-osm', 'Fondaco dei Tedeschi', 'OpenStreetMap', 'https://www.openstreetmap.org/way/138803475', {
   acquisition: 'atlas', rights: bi('ODbL 1.0', 'ODbL 1.0'),
-})
-addReference('fondaco-dei-tedeschi-osm-part', 'Fondaco dei Tedeschi · OpenStreetMap way 449267983', 'OpenStreetMap', 'https://www.openstreetmap.org/way/449267983', {
-  acquisition: 'inspected', rights: bi('ODbL 1.0', 'ODbL 1.0'),
-  limits: bi('A building part of the Fondaco tagged with a height of 21 m. The tag gives no datum or survey date.',
-    'Parte dell’edificio del Fondaco con un’altezza indicata di 21 m. L’etichetta non indica il riferimento altimetrico né la data del rilievo.'),
 })
 addReference('fondaco-fire', 'Fondaco dei Tedeschi', 'Venice Tourism', 'https://www.venice-tourism.com/en/places/san-marco-district/fondaco-dei-tedeschi')
 addReference('fondaco-sanudo-1505', 'I diarii di Marino Sanuto, vol. VI (1881), col. 126', 'Getty Research Institute · Internet Archive',
