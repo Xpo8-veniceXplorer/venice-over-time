@@ -29,6 +29,13 @@ test('no open surface revision carries a C or D roof', () => {
   }
 })
 
+test('the 1913 exhibition buildings keep their unverified heights and roofs at D', () => {
+  // Castello 1913 final review: no dated pavilion record supports a C height or roof.
+  const { attributes } = featureEvidence('1913', 'giardini-first-pavilions')
+  assert.equal(attributes.height.grade, 'D')
+  assert.equal(attributes.roof.grade, 'D')
+})
+
 test('open bridges have no roof, and the open channel before a bridge has no height or roof', () => {
   for (const era of evidenceEditionIds) {
     for (const id of openBridges) {

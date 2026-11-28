@@ -410,7 +410,7 @@ export function featureEvidence(eraId, id) {
     const [form, placement, materials] = sanLorenzo1500.findings
     const views = ['bellini-san-lorenzo-1500', '1500']
     const location = ['c1729', 'san-lorenzo-mapped-crossing']
-    const record = entry(id, 'castello', 'present', sanLorenzo1500.title, 'CCCBCB',
+    const record = entry(id, 'castello', 'present', sanLorenzo1500.title, 'CCCNCB',
       [...views, ...location], form.note, [])
     for (const attribute of ['position', 'footprint', 'height']) {
       record.attributes[attribute] = { grade: 'C', sourceIds: location, note: placement.note }

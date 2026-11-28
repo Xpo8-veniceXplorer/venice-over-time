@@ -331,10 +331,11 @@ export const revisions = {
   'eastern-castello-before-gardens': revision('castello', 0, 1, 'Eastern Castello before the gardens', 'Castello orientale prima dei giardini', ['c1729', '1846']),
   giardini: revision('castello', 2, 5, 'Giardini waterfront', 'Fronte d’acqua dei Giardini', ['1846', '1913'], giardini),
   // The label and note describe the pavilions, whose roofs remain to be checked, so the roof keeps a grade.
+  // No dated pavilion record measures their heights or roofs, so both stay D (Castello 1913 final review).
   'giardini-first-pavilions': {
     ...revision('castello', 5, 5, 'First exhibition buildings', 'Primi edifici espositivi', ['1913'], giardini,
       bi('The 1895 exhibition and 1907 pavilion establish early buildings. Check each footprint and roof against a dated pavilion record.', 'L’esposizione del 1895 e il padiglione del 1907 documentano i primi edifici. Verificare ogni pianta e copertura sui documenti datati dei padiglioni.')),
-    grades: { position: 'C', footprint: 'C', height: 'C', roof: 'C', appearance: 'C', date: 'C' },
+    grades: { position: 'C', footprint: 'C', height: 'D', roof: 'D', appearance: 'C', date: 'C' },
   },
   'arsenale-basin-divider': revision('castello', 0, 3, 'Divider between the Arsenale basins', 'Isola divisoria fra le darsene dell’Arsenale', ['c1863', 'arsenale-works'], [basin]),
   'arsenale-before-dry-docks': preDockWater(0, ['1500', 'c1729', 'today'], 'D', 'C', bi(
