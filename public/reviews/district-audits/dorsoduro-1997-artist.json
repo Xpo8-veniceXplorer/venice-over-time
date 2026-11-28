@@ -8,8 +8,8 @@
  "date": "2026-11-28",
  "record": "/reviews/district-audits/dorsoduro-1997-artist.json",
  "note": {
-  "en": "All 666 walls show six grades with sources in the inspector, on wall and roof, in English and Italian: 2,664 cards. The download for the signed packet still gives every profile height D, while the tiles and inspector show the pipeline height at C for 646 walls. That file is a bake output. This branch adds sources to the Salute landing’s three D attributes and stops labelling pipeline heights schematic.",
-  "it": "Tutti i 666 muri mostrano nell’ispettore sei gradi con le fonti, per muro e copertura, in inglese e in italiano: 2.664 schede. Il file scaricabile della scheda firmata assegna ancora a ogni profilo l’altezza D, mentre tessere e ispettore mostrano per 646 muri l’altezza della pipeline al grado C. Quel file è un prodotto dell’elaborazione. Questo ramo aggiunge le fonti ai tre attributi D dell’approdo della Salute e non indica più come schematiche le altezze della pipeline."
+  "en": "All 666 walls show six grades with sources in the inspector, on wall and roof, in English and Italian: 2,664 cards. The download for the signed packet still gives every profile height D, while the tiles and inspector show the pipeline height at C for 646 walls. That file is a bake output. This branch stops labelling pipeline heights schematic. PR #245 has since given the Salute landing’s three D attributes a source.",
+  "it": "Tutti i 666 muri mostrano nell’ispettore sei gradi con le fonti, per muro e copertura, in inglese e in italiano: 2.664 schede. Il file scaricabile della scheda firmata assegna ancora a ogni profilo l’altezza D, mentre tessere e ispettore mostrano per 646 muri l’altezza della pipeline al grado C. Quel file è un prodotto dell’elaborazione. Questo ramo non indica più come schematiche le altezze della pipeline. La PR #245 ha poi dato una fonte ai tre attributi D dell’approdo della Salute."
  },
  "provenance": {
   "en": "Run by the implementation agent that made this branch’s corrections. Independence comes from the separate independent stage, run by a reviewer from another model family.",
@@ -68,10 +68,10 @@
   },
   {
    "id": "salute-landing-sources",
-   "status": "fixed-in-branch",
+   "status": "fixed-on-main",
    "note": {
-    "en": "The Salute landing (osm-19269730-97040a654017b1be) graded height, roof and appearance D with no sources. They now cite the shelter way, the AIMA 1994–98 mosaic and the Vantor image. The San Stae landing shares the code.",
-    "it": "L’approdo della Salute (osm-19269730-97040a654017b1be) assegnava D ad altezza, copertura e aspetto senza fonti. Ora cita la via OSM della pensilina, il mosaico AIMA 1994–98 e l’immagine Vantor. L’approdo di San Stae condivide lo stesso codice."
+    "en": "At the audited revision the Salute landing (osm-19269730-97040a654017b1be) graded height, roof and appearance D with no sources. PR #245, merged during this review, gives them the shelter way. The San Stae landing shares the code.",
+    "it": "Alla revisione verificata l’approdo della Salute (osm-19269730-97040a654017b1be) assegnava D ad altezza, copertura e aspetto senza fonti. La PR #245, integrata durante questa revisione, cita per essi la via OSM della pensilina. L’approdo di San Stae condivide lo stesso codice."
    }
   }
  ],

@@ -8,8 +8,8 @@
  "date": "2026-11-28",
  "record": "/reviews/district-audits/dorsoduro-today-artist.json",
  "note": {
-  "en": "All 1,574 walls show six grades with sources in the inspector, on wall and roof, in English and Italian: 6,294 cards. For 27 walls with a listed frontage, the appearance sources sit in the appearance section. This branch marks the 33 placeholder wall tops in the frozen roof draw as replaced by the Today pipeline. It also adds sources to the Salute landing’s three D attributes.",
-  "it": "Tutti i 1.574 muri mostrano nell’ispettore sei gradi con le fonti, per muro e copertura, in inglese e in italiano: 6.294 schede. Per 27 muri con un fronte catalogato, le fonti dell’aspetto si trovano nella sezione dell’aspetto. Questo ramo indica che la pipeline di Oggi ha sostituito le 33 sommità provvisorie del campione fisso delle coperture. Aggiunge anche le fonti ai tre attributi D dell’approdo della Salute."
+  "en": "All 1,574 walls show six grades with sources in the inspector, on wall and roof, in English and Italian: 6,294 cards. For 27 walls with a listed frontage, the appearance sources sit in the appearance section. This branch marks the 33 placeholder wall tops in the frozen roof draw as replaced by the Today pipeline. PR #245 has since given the Salute landing’s three D attributes a source.",
+  "it": "Tutti i 1.574 muri mostrano nell’ispettore sei gradi con le fonti, per muro e copertura, in inglese e in italiano: 6.294 schede. Per 27 muri con un fronte catalogato, le fonti dell’aspetto si trovano nella sezione dell’aspetto. Questo ramo indica che la pipeline di Oggi ha sostituito le 33 sommità provvisorie del campione fisso delle coperture. La PR #245 ha poi dato una fonte ai tre attributi D dell’approdo della Salute."
  },
  "provenance": {
   "en": "Run by the implementation agent that made this branch’s corrections. Independence comes from the separate independent stage, run by a reviewer from another model family.",
@@ -58,18 +58,18 @@
   },
   {
    "id": "pipeline-attribute-notes",
-   "status": "open",
+   "status": "fixed-on-main",
    "note": {
-    "en": "Pipeline walls repeat the height note for position, footprint, roof, appearance and date, because src/pipeline-evidence.js gives all six attributes one note. The reader needs a note per attribute. This affects every district, so the coordinator should assign it.",
-    "it": "I muri della pipeline ripetono la nota dell’altezza per posizione, sagoma, copertura, aspetto e data, perché src/pipeline-evidence.js assegna una sola nota ai sei attributi. Serve una nota per attributo. Riguarda tutti i sestieri, quindi l’assegnazione spetta al coordinatore."
+    "en": "At the audited revision, Today pipeline walls repeated the height note for position, footprint, roof, appearance and date. PR #245, merged during this review, gives those attributes a note on the mapped outline.",
+    "it": "Alla revisione verificata i muri della pipeline di Oggi ripetevano la nota dell’altezza per posizione, sagoma, copertura, aspetto e data. La PR #245, integrata durante questa revisione, assegna a quegli attributi una nota sulla sagoma cartografata."
    }
   },
   {
    "id": "salute-landing-sources",
-   "status": "fixed-in-branch",
+   "status": "fixed-on-main",
    "note": {
-    "en": "The Salute landing (osm-19269730-97040a654017b1be) graded height, roof and appearance D with no sources. They now cite the shelter way, the AIMA 1994–98 mosaic and the Vantor image. The San Stae landing shares the code.",
-    "it": "L’approdo della Salute (osm-19269730-97040a654017b1be) assegnava D ad altezza, copertura e aspetto senza fonti. Ora cita la via OSM della pensilina, il mosaico AIMA 1994–98 e l’immagine Vantor. L’approdo di San Stae condivide lo stesso codice."
+    "en": "At the audited revision the Salute landing (osm-19269730-97040a654017b1be) graded height, roof and appearance D with no sources. PR #245, merged during this review, gives them the shelter way. The San Stae landing shares the code.",
+    "it": "Alla revisione verificata l’approdo della Salute (osm-19269730-97040a654017b1be) assegnava D ad altezza, copertura e aspetto senza fonti. La PR #245, integrata durante questa revisione, cita per essi la via OSM della pensilina. L’approdo di San Stae condivide lo stesso codice."
    }
   }
  ],
