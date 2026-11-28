@@ -12,7 +12,7 @@ import { areaReview } from './area-review.js'
 export { reviewStages } from './area-review.js'
 import { addReference, bilingual as bi, evidenceSources } from './evidence-sources.js'
 import sanPoloMarket from '../data/san-polo-market-c1729.json' with { type: 'json' }
-import { sites, positionSources, placeEvents, detailedSiteIds, campanile1886Photo, campanile1886Note, sanStaeRebuilt } from './evidence-landmarks.js'
+import { sites, siteEvidence, positionSources, placeEvents, detailedSiteIds, campanile1886Photo, campanile1886Note, sanStaeRebuilt } from './evidence-landmarks.js'
 import { revisions, modeledVolumes } from './evidence-revisions.js'
 import { campanile1913Dimensions, landmarkDepictions, landmarkResearch, salute1913DrumEvidence } from './landmark-references.js'
 import { giudecca1997FeatureIds, giudeccaEvidence } from './giudecca-evidence.js'
@@ -325,7 +325,7 @@ export function featureEvidence(eraId, id) {
     const sourceIds = [...new Set([positionSources[id], ...visualIds, ...dateIds])]
     const fondaco1913 = id === 'fondaco-dei-tedeschi' && eraId === '1913' ? fondaco1913Evidence : undefined
     const record = entry(id, site.area, current.state, frontage?.title ?? current.label,
-      current.grades, sourceIds, fondaco1913?.note ?? site.gap, events)
+      current.grades, sourceIds, fondaco1913?.note ?? current.note ?? site.gap, events)
     record.attributes.position.sourceIds = [positionSources[id], eraId]
     record.attributes.footprint.sourceIds = [...new Set([positionSources[id], ...visualIds])]
     record.attributes.date.sourceIds = dateIds
@@ -345,9 +345,14 @@ export function featureEvidence(eraId, id) {
       const absentNote = bi('The structure is absent in this edition. The grade applies to the open site interpretation.', 'La struttura è assente in questa edizione. Il grado riguarda la ricostruzione del sito libero.')
       for (const attribute of ['height', 'roof']) record.attributes[attribute].note = absentNote
     }
+    // The depictions that show the open deck or channel give the reason for grade N.
+    for (const attribute of ['height', 'roof']) {
+      if (record.attributes[attribute].grade === 'N') record.attributes[attribute].note = current.state === 'absent' ? openChannel : openDeck
+    }
     for (const [attribute, sourceId] of Object.entries(landmarkDepictions[id]?.[eraId] ?? {})) {
       record.attributes[attribute] = { grade: 'B', sourceIds: [sourceId], note: evidenceSources[sourceId].limits }
     }
+    Object.assign(record.attributes, siteEvidence[id]?.[eraId])
     if (id === 'santa-maria-della-salute' && eraId === '1913') {
       record.attributes.appearance = salute1913DrumEvidence
     }
