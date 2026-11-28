@@ -12,8 +12,8 @@
     "it": "Un corpo della Libreria sulla particella della Zecca è reso come volume moderno mantenuto a 13 m, con altezza e data D, mentre il rilievo attuale indica 16,32 m e l’atlante data la Libreria al 1537–1588; con l’altezza D senza fonte del Fondaco, 3 attributi su 100 non sono conformi. L’altezza del Fondaco cita ora il rilievo CTRN con grado C, ma i 79 muri mantenuti a San Marco richiedono una nuova elaborazione. Il campanile ricostruito, misurato da Donghi nel giugno 1913, conferma il grado A."
   },
   "method": {
-    "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row, on the shipped head 0beff464 after the #265 re-bake; main has since moved to 5464110d without touching the city tiles or these records. A seeded draw of 12 ordinary walls from the decoded tiles and every mandatory ID of the row were checked attribute by attribute against the reader card, the cited sources, the 1808 register and the tile geometry. The row was viewed from its fixed review cameras on a local release build. Failed attributes that needed no re-bake were fixed and only those were re-checked.",
-    "it": "Un solo passaggio di revisione secondo le regole del proprietario del 28 novembre, svolto da un agente Claude che non ha costruito la sezione, sulla versione pubblicata 0beff464 dopo la nuova elaborazione della #265; il ramo principale è poi passato a 5464110d senza modificare le tessere della città né queste schede. Un’estrazione con seme fisso di 12 muri ordinari dalle tessere decodificate e tutti gli identificativi obbligatori della sezione sono stati verificati attributo per attributo rispetto alla scheda di lettura, alle fonti citate, al catasto del 1808 e alla geometria delle tessere. La sezione è stata osservata dalle inquadrature fisse di revisione su una build locale. Gli attributi non conformi che non richiedevano una nuova elaborazione sono stati corretti, e solo questi sono stati riverificati."
+    "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row, on the shipped head 0beff464 after the #265 re-bake; main has since moved to d4752b8f without touching the city tiles or these records. A seeded draw of 12 ordinary walls from the decoded tiles and every mandatory ID of the row were checked attribute by attribute against the reader card, the cited sources, the 1808 register and the tile geometry. The row was viewed from its fixed review cameras on a local release build. Failed attributes that needed no re-bake were fixed and only those were re-checked.",
+    "it": "Un solo passaggio di revisione secondo le regole del proprietario del 28 novembre, svolto da un agente Claude che non ha costruito la sezione, sulla versione pubblicata 0beff464 dopo la nuova elaborazione della #265; il ramo principale è poi passato a d4752b8f senza modificare le tessere della città né queste schede. Un’estrazione con seme fisso di 12 muri ordinari dalle tessere decodificate e tutti gli identificativi obbligatori della sezione sono stati verificati attributo per attributo rispetto alla scheda di lettura, alle fonti citate, al catasto del 1808 e alla geometria delle tessere. La sezione è stata osservata dalle inquadrature fisse di revisione su una build locale. Gli attributi non conformi che non richiedevano una nuova elaborazione sono stati corretti, e solo questi sono stati riverificati."
   },
   "reviewedHead": "0beff464057755c8d47dc1839b961dcab16b05ca",
   "sample": {
@@ -88,7 +88,7 @@
           "height"
         ],
         "check": "Height D cited no source, although CTRN records 2848228 and 2848960 measure the standing building at 21.06 m and 20.08 m from foot to eaves against the model’s 21.8 m. Now graded C with the CTRN survey and Filippi’s September 1908 photograph. Position, footprint, roof (Molteni, C) and appearance (Filippi, C) hold.",
-        "resolution": "Fixed in e52e6f3d and 4db60bf0, and re-checked."
+        "resolution": "Fixed in PR #268 and re-checked."
       },
       {
         "id": "san-giorgio-maggiore",
@@ -102,7 +102,7 @@
         },
         "decision": "holds",
         "check": "The grades hold as placeholders outside the detailed sites: the walls are modern outlines carried back and the bell tower is a placeholder block. The note described only the 1500 proxy; it now describes the c. 1729 to 1913 scene.",
-        "recordDefect": "Fixed in e52e6f3d and re-checked."
+        "recordDefect": "Fixed in PR #268 and re-checked."
       }
     ],
     "events": [
@@ -357,7 +357,7 @@
         "height": "D"
       },
       "finding": "Height D with no source, although the CTRN survey measures the standing building.",
-      "resolution": "Fixed in e52e6f3d and 4db60bf0 (src/fondaco-1913-evidence.js) and re-checked."
+      "resolution": "Fixed in PR #268 (src/fondaco-1913-evidence.js) and re-checked."
     },
     {
       "ids": [
@@ -367,13 +367,14 @@
         "note"
       ],
       "finding": "The note described only the 1500 proxy.",
-      "resolution": "Fixed in e52e6f3d and re-checked."
+      "resolution": "Fixed in PR #268 and re-checked."
     }
   ],
   "recheck": {
-    "commits": [
-      "e52e6f3d",
-      "4db60bf0"
+    "pullRequest": 268,
+    "files": [
+      "src/evidence-landmarks.js",
+      "src/fondaco-1913-evidence.js"
     ],
     "scope": "Only the failed attributes fixed in data and the San Marco features with the same cause.",
     "result": "The San Giorgio notes and Today height and the Fondaco heights now read as recorded above; the reader cards were re-rendered.",

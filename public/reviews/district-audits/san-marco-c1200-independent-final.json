@@ -12,8 +12,8 @@
     "it": "In un’estrazione con seme fisso di 12 unità di tetto e lotti liberi e in tutti i 13 elementi di sito, compreso il centro ducale, i gradi risultano confermati: le altezze seguono i piani indicati dalla ricerca e le misure di Dorigo per la muratura, e nessun attributo del sito di dettaglio è D. Le coperture della riva di Rialto e del suolo di San Giorgio, classificate D su un terreno che non ne ha, sono corrette come non applicabili (2 attributi su 150). Le viste fisse mostrano le cupole basse, la cuspide dorata del campanile e nessun volume sospeso o anacronistico."
   },
   "method": {
-    "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row, on the shipped head 0beff464; main has since moved to 5464110d without touching these records. A seeded draw of 12 block-pipeline records and every site feature of the row were checked attribute by attribute against their recorded reasoning, the research profiles and the drawn geometry. The row was viewed from its fixed review cameras on a local release build. Failed attributes that needed no re-bake were fixed and only those were re-checked.",
-    "it": "Un solo passaggio di revisione secondo le regole del proprietario del 28 novembre, svolto da un agente Claude che non ha costruito la sezione, sulla versione pubblicata 0beff464; il ramo principale è poi passato a 5464110d senza modificare queste schede. Un’estrazione con seme fisso di 12 schede della pipeline degli isolati e tutti gli elementi di sito della sezione sono stati verificati attributo per attributo rispetto alle motivazioni registrate, ai profili della ricerca e alla geometria disegnata. La sezione è stata osservata dalle inquadrature fisse di revisione su una build locale. Gli attributi non conformi che non richiedevano una nuova elaborazione sono stati corretti, e solo questi sono stati riverificati."
+    "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row, on the shipped head 0beff464; main has since moved to d4752b8f without touching these records. A seeded draw of 12 block-pipeline records and every site feature of the row were checked attribute by attribute against their recorded reasoning, the research profiles and the drawn geometry. The row was viewed from its fixed review cameras on a local release build. Failed attributes that needed no re-bake were fixed and only those were re-checked.",
+    "it": "Un solo passaggio di revisione secondo le regole del proprietario del 28 novembre, svolto da un agente Claude che non ha costruito la sezione, sulla versione pubblicata 0beff464; il ramo principale è poi passato a d4752b8f senza modificare queste schede. Un’estrazione con seme fisso di 12 schede della pipeline degli isolati e tutti gli elementi di sito della sezione sono stati verificati attributo per attributo rispetto alle motivazioni registrate, ai profili della ricerca e alla geometria disegnata. La sezione è stata osservata dalle inquadrature fisse di revisione su una build locale. Gli attributi non conformi che non richiedevano una nuova elaborazione sono stati corretti, e solo questi sono stati riverificati."
   },
   "reviewedHead": "0beff464057755c8d47dc1839b961dcab16b05ca",
   "sample": {
@@ -420,11 +420,14 @@
         "roof": "D"
       },
       "finding": "Ground and water have no roof, so the attribute is not applicable (N), as the c. 1200 Grand Canal and the accepted rows before 900 already grade it. Roof D states a placeholder roof.",
-      "resolution": "Fixed in bf151ab4 in `data/early-medieval.json` and re-checked. The Grand Canal record is shared with San Polo, which gains the same correction."
+      "resolution": "Fixed in PR #268 in `data/early-medieval.json` and re-checked. The Grand Canal record is shared with San Polo, which gains the same correction."
     }
   ],
   "recheck": {
-    "commit": "bf151ab4",
+    "pullRequest": 268,
+    "files": [
+      "data/early-medieval.json"
+    ],
     "scope": "Only the failed roof attributes and the San Marco ground and water features with the same cause.",
     "result": "The three San Marco land and water site features now grade the roof N in both editions.",
     "tests": "test/early-medieval.test.js: the new test failed before the fix (expected N, actual D) and passes after it."

@@ -12,8 +12,8 @@
     "it": "Tutti i 12 muri del campione hanno le altezze CTRN od OpenStreetMap indicate nelle schede. Le correzioni della verifica precedente risultano applicate: i 52 muri mantenuti e i 38 corpi alti hanno gradi e chiavi della pipeline del 1997, il Teatro Verde non è più un volume coperto e il campanile di San Giorgio segue il rilievo del 1970. L’altezza del Fondaco, che citava ancora solo un’ortofoto, cita ora il rilievo CTRN dell’edificio esistente (1 attributo su 106, corretto), e le viste fisse non mostrano errori visibili."
   },
   "method": {
-    "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row, on the shipped head 0beff464 after the #265 re-bake; main has since moved to 5464110d without touching the city tiles or these records. A seeded draw of 12 ordinary walls from the decoded tiles and every mandatory ID of the row were checked attribute by attribute against the reader card, the cited sources, the 1808 register and the tile geometry. The row was viewed from its fixed review cameras on a local release build. Failed attributes that needed no re-bake were fixed and only those were re-checked.",
-    "it": "Un solo passaggio di revisione secondo le regole del proprietario del 28 novembre, svolto da un agente Claude che non ha costruito la sezione, sulla versione pubblicata 0beff464 dopo la nuova elaborazione della #265; il ramo principale è poi passato a 5464110d senza modificare le tessere della città né queste schede. Un’estrazione con seme fisso di 12 muri ordinari dalle tessere decodificate e tutti gli identificativi obbligatori della sezione sono stati verificati attributo per attributo rispetto alla scheda di lettura, alle fonti citate, al catasto del 1808 e alla geometria delle tessere. La sezione è stata osservata dalle inquadrature fisse di revisione su una build locale. Gli attributi non conformi che non richiedevano una nuova elaborazione sono stati corretti, e solo questi sono stati riverificati."
+    "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row, on the shipped head 0beff464 after the #265 re-bake; main has since moved to d4752b8f without touching the city tiles or these records. A seeded draw of 12 ordinary walls from the decoded tiles and every mandatory ID of the row were checked attribute by attribute against the reader card, the cited sources, the 1808 register and the tile geometry. The row was viewed from its fixed review cameras on a local release build. Failed attributes that needed no re-bake were fixed and only those were re-checked.",
+    "it": "Un solo passaggio di revisione secondo le regole del proprietario del 28 novembre, svolto da un agente Claude che non ha costruito la sezione, sulla versione pubblicata 0beff464 dopo la nuova elaborazione della #265; il ramo principale è poi passato a d4752b8f senza modificare le tessere della città né queste schede. Un’estrazione con seme fisso di 12 muri ordinari dalle tessere decodificate e tutti gli identificativi obbligatori della sezione sono stati verificati attributo per attributo rispetto alla scheda di lettura, alle fonti citate, al catasto del 1808 e alla geometria delle tessere. La sezione è stata osservata dalle inquadrature fisse di revisione su una build locale. Gli attributi non conformi che non richiedevano una nuova elaborazione sono stati corretti, e solo questi sono stati riverificati."
   },
   "reviewedHead": "0beff464057755c8d47dc1839b961dcab16b05ca",
   "sample": {
@@ -102,7 +102,7 @@
           "height"
         ],
         "check": "Height C cited only the August 1996 orthophoto, which cannot measure height (the earlier editor’s record defect). It now cites CTRN records 2848228 and 2848960, which measure the standing building at 21.06 m and 20.08 m from foot to eaves against the model’s 21.8 m; the other attributes hold.",
-        "resolution": "Fixed in 4db60bf0 and re-checked."
+        "resolution": "Fixed in PR #268 and re-checked."
       },
       {
         "id": "san-giorgio-maggiore",
@@ -351,13 +351,14 @@
         "height": "C"
       },
       "finding": "The cited orthophoto cannot support a height.",
-      "resolution": "Fixed in 4db60bf0 and re-checked."
+      "resolution": "Fixed in PR #268 and re-checked."
     }
   ],
   "recheck": {
-    "commits": [
-      "e52e6f3d",
-      "4db60bf0"
+    "pullRequest": 268,
+    "files": [
+      "src/evidence-landmarks.js",
+      "src/fondaco-1913-evidence.js"
     ],
     "scope": "Only the failed attributes fixed in data and the San Marco features with the same cause.",
     "result": "The San Giorgio notes and Today height and the Fondaco heights now read as recorded above; the reader cards were re-rendered.",
@@ -412,7 +413,7 @@
       {
         "item": "Fondaco height cites only the orthophoto",
         "result": "fails",
-        "check": "Still cited only the orthophoto, which cannot measure height. Fixed in 4db60bf0 by citing CTRN records 2848228 and 2848960 (21.06 m and 20.08 m from foot to eaves) with a note."
+        "check": "Still cited only the orthophoto, which cannot measure height. Fixed in PR #268 by citing CTRN records 2848228 and 2848960 (21.06 m and 20.08 m from foot to eaves) with a note."
       },
       {
         "item": "Event records (Campanile 1902 and 1912, Fondaco fire, San Giorgio 1791 and 1951, Teatro Verde)",

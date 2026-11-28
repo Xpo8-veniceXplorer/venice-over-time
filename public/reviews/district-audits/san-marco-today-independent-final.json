@@ -12,8 +12,8 @@
     "it": "La torre scenica della Fenice riporta ancora l’altezza D nelle tessere, una correzione chiesta dalla verifica precedente che la #265 non ha applicato, e la pensilina dell’imbarcadero di Santa Maria del Giglio è resa come un volume chiuso; entrambe richiedono una nuova elaborazione. La scheda di San Giorgio descriveva ancora un campanile di 38 m, che la #265 aveva sostituito con il modello del rilievo del 1970, e l’altezza del Fondaco non citava alcuna misura; entrambe hanno ora il grado C (4 attributi su 106 non conformi, due corretti). Le altre correzioni precedenti risultano applicate, compresa la rimozione di 1.204 muri triangolari del rilievo."
   },
   "method": {
-    "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row, on the shipped head 0beff464 after the #265 re-bake; main has since moved to 5464110d without touching the city tiles or these records. A seeded draw of 12 ordinary walls from the decoded tiles and every mandatory ID of the row were checked attribute by attribute against the reader card, the cited sources, the 1808 register and the tile geometry. The row was viewed from its fixed review cameras on a local release build. Failed attributes that needed no re-bake were fixed and only those were re-checked.",
-    "it": "Un solo passaggio di revisione secondo le regole del proprietario del 28 novembre, svolto da un agente Claude che non ha costruito la sezione, sulla versione pubblicata 0beff464 dopo la nuova elaborazione della #265; il ramo principale è poi passato a 5464110d senza modificare le tessere della città né queste schede. Un’estrazione con seme fisso di 12 muri ordinari dalle tessere decodificate e tutti gli identificativi obbligatori della sezione sono stati verificati attributo per attributo rispetto alla scheda di lettura, alle fonti citate, al catasto del 1808 e alla geometria delle tessere. La sezione è stata osservata dalle inquadrature fisse di revisione su una build locale. Gli attributi non conformi che non richiedevano una nuova elaborazione sono stati corretti, e solo questi sono stati riverificati."
+    "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row, on the shipped head 0beff464 after the #265 re-bake; main has since moved to d4752b8f without touching the city tiles or these records. A seeded draw of 12 ordinary walls from the decoded tiles and every mandatory ID of the row were checked attribute by attribute against the reader card, the cited sources, the 1808 register and the tile geometry. The row was viewed from its fixed review cameras on a local release build. Failed attributes that needed no re-bake were fixed and only those were re-checked.",
+    "it": "Un solo passaggio di revisione secondo le regole del proprietario del 28 novembre, svolto da un agente Claude che non ha costruito la sezione, sulla versione pubblicata 0beff464 dopo la nuova elaborazione della #265; il ramo principale è poi passato a d4752b8f senza modificare le tessere della città né queste schede. Un’estrazione con seme fisso di 12 muri ordinari dalle tessere decodificate e tutti gli identificativi obbligatori della sezione sono stati verificati attributo per attributo rispetto alla scheda di lettura, alle fonti citate, al catasto del 1808 e alla geometria delle tessere. La sezione è stata osservata dalle inquadrature fisse di revisione su una build locale. Gli attributi non conformi che non richiedevano una nuova elaborazione sono stati corretti, e solo questi sono stati riverificati."
   },
   "reviewedHead": "0beff464057755c8d47dc1839b961dcab16b05ca",
   "sample": {
@@ -88,7 +88,7 @@
           "height"
         ],
         "check": "OMA documents the converted building and roof terrace (appearance and date B); position, footprint and roof hold at C. Height C cited only plans, views or the outline, none of which can measure height. It now cites CTRN records 2848228 and 2848960, which measure the standing building at 21.06 m and 20.08 m from foot to eaves against the model’s 21.8 m.",
-        "resolution": "Fixed in 4db60bf0 and re-checked."
+        "resolution": "Fixed in PR #268 and re-checked."
       },
       {
         "id": "san-giorgio-maggiore",
@@ -105,7 +105,7 @@
           "height"
         ],
         "check": "Height D said the tower was drawn at the 38 m cap, but the tiles draw Mazzoleni’s 1970 model in Today, as in 1997. Now graded C with the CTRN eaves, the pipeline and the 1970 survey; the roof note no longer mentions a capped tower. Position, footprint, roof, appearance and date hold.",
-        "resolution": "Fixed in e52e6f3d and re-checked."
+        "resolution": "Fixed in PR #268 and re-checked."
       }
     ],
     "events": [
@@ -386,7 +386,7 @@
         "height": "D"
       },
       "finding": "The record still described the 38 m cap removed by #265.",
-      "resolution": "Fixed in e52e6f3d and re-checked; test/open-structure-roofs.test.js pins the new grades."
+      "resolution": "Fixed in PR #268 and re-checked; test/open-structure-roofs.test.js pins the new grades."
     },
     {
       "ids": [
@@ -399,13 +399,14 @@
         "height": "C"
       },
       "finding": "The height cited plans, views or the outline, which cannot measure height.",
-      "resolution": "Fixed in 4db60bf0 and re-checked."
+      "resolution": "Fixed in PR #268 and re-checked."
     }
   ],
   "recheck": {
-    "commits": [
-      "e52e6f3d",
-      "4db60bf0"
+    "pullRequest": 268,
+    "files": [
+      "src/evidence-landmarks.js",
+      "src/fondaco-1913-evidence.js"
     ],
     "scope": "Only the failed attributes fixed in data and the San Marco features with the same cause.",
     "result": "The San Giorgio notes and Today height and the Fondaco heights now read as recorded above; the reader cards were re-rendered.",
@@ -459,7 +460,7 @@
       {
         "item": "San Giorgio Today form",
         "result": "fails",
-        "check": "The form added by #261 still graded height D and described the 38 m cap that #265 removed. Fixed in e52e6f3d: height C from the CTRN eaves, the pipeline and the 1970 survey."
+        "check": "The form added by #261 still graded height D and described the 38 m cap that #265 removed. Fixed in PR #268: height C from the CTRN eaves, the pipeline and the 1970 survey."
       },
       {
         "item": "La Fenice stage house grades",
