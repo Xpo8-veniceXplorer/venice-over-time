@@ -42,12 +42,15 @@ async function inspectMap(client) {
         const renderedIds = layer => [...new Set(map.queryRenderedFeatures(undefined, { layers: [layer] })
           .map(feature => feature.properties.id))].sort()
         const sites = map.getStyle().sources['early-sites'].data.features
-        const margin = Math.min(...sites.flatMap(({ geometry }) => geometry.coordinates.flat().map(vertex => {
+        // Traced Altinum records are multipolygons. Use each record's first outer ring for its position.
+        const outerRing = ({ type, coordinates }) => type === 'MultiPolygon' ? coordinates[0][0] : coordinates[0]
+        const vertices = ({ type, coordinates }) => type === 'MultiPolygon' ? coordinates.flat(2) : coordinates.flat()
+        const margin = Math.min(...sites.flatMap(({ geometry }) => vertices(geometry).map(vertex => {
           const { x, y } = map.project(vertex)
           return Math.min(x, y, width - x, height - y)
         })))
         const positions = Object.fromEntries(sites.map(({ geometry, properties }) => {
-          const [start, , end] = geometry.coordinates[0]
+          const [start, , end] = outerRing(geometry)
           return [properties.id, map.project([(start[0] + end[0]) / 2, (start[1] + end[1]) / 2])]
         }))
         const covered = Object.entries(positions).filter(([, { x, y }]) =>
