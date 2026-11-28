@@ -1,0 +1,40 @@
+{
+  "area": "santa-croce",
+  "edition": "1997",
+  "key": "santa-croce/1997",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent atlas review · Santa Croce 1997 and Today (GPT Sol)",
+  "date": "2026-11-28",
+  "reviewedRevision": "45d4e7586416a8826355a21155b5b1265d01e7c1",
+  "note": {
+    "en": "The 1996 and 1998 aerials show open ground at two sampled sites occupied in the 1997 scene, and the attribute audit exceeds the 2% limit.",
+    "it": "Le riprese aeree del 1996 e del 1998 mostrano aree libere in due siti campionati che risultano edificati nella scena del 1997, e la verifica degli attributi supera la soglia del 2%."
+  },
+  "reasons": {
+    "en": "The fourth crossing is correctly absent. The rendered walls at Terminal 103 and Piazzale Roma occupy ground shown open in both bracketing flights. The audit exceeds 2%, and the Santa Lucia reader events still need corroboration.",
+    "it": "Il quarto ponte è correttamente assente. I muri resi al Terminal 103 e a Piazzale Roma occupano aree che entrambe le riprese di riferimento mostrano libere. La verifica supera il 2% e gli eventi di Santa Lucia nella scheda richiedono ancora una conferma."
+  },
+  "scope": "Cross-model review (gpt-6.2-sol, high) of the row from the fixed cameras, the dated event list and the research, artist and editor records, in a separate checkout, by a reviewer who produced none of them.",
+  "camerasInspected": {
+    "en": "Santa Croce district overview (12.3213, 45.4381, zoom 14.6, bearing 80, pitch 35) and boundary approach (12.32179, 45.44093, zoom 16.5, bearing 132, pitch 52), and the three San Stae approaches, in both editions on a local preview build; the Marittima and Piazzale Roma in 1997; and MASE overlays of the Terminal 103 and Piazzale Roma omissions.",
+    "it": "Veduta d’insieme di Santa Croce (12,3213, 45,4381, zoom 14,6, orientamento 80, inclinazione 35) e accesso dal confine (12,32179, 45,44093, zoom 16,5, orientamento 132, inclinazione 52), e i tre accessi a San Stae, in entrambe le edizioni su una build locale; la Marittima e Piazzale Roma nel 1997; e le sovrapposizioni MASE delle omissioni al Terminal 103 e a Piazzale Roma."
+  },
+  "sourcesInspected": [
+    "https://www.venice-tourism.com/en/luoghi/santa-croce-district/san-stae-church",
+    "https://www.veneziamuseo.it/terra/santa_croce/Stae/stae_cie_stae.htm",
+    "https://chorusvenezia.org/visita/chiesa-di-san-stae/",
+    "https://www.venice-tourism.com/en/places/santa-croce-district/constitution-bridge-aka-calatrava-bridge",
+    "https://www.archiportale.com/news/2007/08/architettura/venezia-le-due-sponde-del-canal-grande-unite-dal-quarto-ponte_10329_3.html",
+    "https://www.conoscerevenezia.it/?p=37888",
+    "https://www.venice-tourism.com/en/places/cannaregio-district/church-san-geremia-and-grave-santa-lucia",
+    "https://www.grandistazioni.it/it/le-nostre-stazioni/venezia-s--lucia.html",
+    "https://www.iuav.it/it/ateneo/archivio-progetti%E2%80%93petit-tour/06",
+    "https://www.conoscerevenezia.it/?p=5053"
+  ],
+  "records": {
+    "research": "/reviews/district-audits/santa-croce-1997-research.json",
+    "artist": "/reviews/district-audits/santa-croce-1997-artist.json",
+    "editor": "/reviews/district-audits/santa-croce-1997-editor.json"
+  }
+}
