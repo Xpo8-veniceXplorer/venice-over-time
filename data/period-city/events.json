@@ -8457,7 +8457,7 @@
       "primaryRecord": {
         "title": "Austrian cadastre, Cannaregio sheet VIII (ASVE_MA_003253), ASVe",
         "url": "https://asve.arianna4.cloud/patrimonio/89d0412e-ed23-4d37-b936-6512ae747e1b",
-        "note": "Read online for this list (IIIF scan). Beside the “Campo dei Servi” the church, the main cloister and the east wing are unbuilt parcels (812, 814, 815, 817), with the apse traced as a curved line. Ranges still stand on the north fondamenta (819, 816) and in small parcels on the south fondamenta (811, 810, 809). Fitted against the 1808 vector at about 6.6 px/m, parcel 819 matches the convent’s north range (way/21334, 65 × 15 m).",
+        "note": "Read online for this list (IIIF scan). Beside the “Campo dei Servi” the church nave, the convent’s west wing and most of both cloisters are unbuilt parcels (812, 814, 815, 817, 818), with the apse traced as a curved line. Buildings still stand on the north fondamenta (819, 816), north of the church’s north-west corner (813) and over the church’s south chapels on the south fondamenta (811). Austrian Cannaregio VIII was fitted to the EPFL 1808 vector by a similarity transform on three points (the island’s north-west and south-west corners and the apse curve; residuals ≤ 0.8 m). The cuts are straight lines in the 1808 geometry at the measured parcel edges, good to about 1–2 m. The outline is EPFL’s; the Austrian sheet is used only to compare.",
         "inspected": true
       },
       "secondarySources": [
@@ -8480,11 +8480,19 @@
       "geometryRef": [
         {
           "type": "epfl-1808",
-          "role": "before",
+          "role": "site",
           "features": [
             {
               "id": "way/21317",
               "geometryId": 15879
+            },
+            {
+              "id": "way/21334",
+              "geometryId": 15878
+            },
+            {
+              "id": "relation/527",
+              "geometryId": 15878
             },
             {
               "id": "relation/528",
@@ -8495,7 +8503,440 @@
               "geometryId": 15878
             }
           ],
-          "note": "The church (parcel LN), the main cloister and the east wing of the convent (parcel LM). The north range (way/21334) and the north-east cloister (relation/527) are left standing because the Austrian sheet shows buildings on their fondamenta frontage. The surviving fragments, including the Volto Santo chapel, have no separate outline in OpenStreetMap."
+          "note": "The church (parcel LN) and convent (parcel LM) as registered. Only way/22000 is cleared whole; the other four are split below into cleared and surviving parts, so a bake must cut them rather than drop whole parcels."
+        },
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/22000",
+              "geometryId": 15878
+            }
+          ],
+          "note": "The convent’s east wing, open ground (815) on the Austrian sheet."
+        },
+        {
+          "type": "polygon",
+          "role": "before",
+          "coordinates": [
+            [
+              12.330624,
+              45.4444477
+            ],
+            [
+              12.3308047,
+              45.4444037
+            ],
+            [
+              12.3309063,
+              45.4446083
+            ],
+            [
+              12.3307123,
+              45.4446556
+            ],
+            [
+              12.330624,
+              45.4444477
+            ]
+          ],
+          "derivation": "Cleared part of EPFL 1808 way/21317, way/21334, relation/527 and relation/528: the convent’s west wing between the north range and the foot of the wing (open parcel 818). Austrian Cannaregio VIII was fitted to the EPFL 1808 vector by a similarity transform on three points (the island’s north-west and south-west corners and the apse curve; residuals ≤ 0.8 m). The cuts are straight lines in the 1808 geometry at the measured parcel edges, good to about 1–2 m. The outline is EPFL’s; the Austrian sheet is used only to compare."
+        },
+        {
+          "type": "polygon",
+          "role": "before",
+          "coordinates": [
+            [
+              12.3303371,
+              45.4441967
+            ],
+            [
+              12.3307198,
+              45.4441162
+            ],
+            [
+              12.3307213,
+              45.4441194
+            ],
+            [
+              12.3310553,
+              45.444038
+            ],
+            [
+              12.3310587,
+              45.4440442
+            ],
+            [
+              12.3310873,
+              45.4440347
+            ],
+            [
+              12.3311669,
+              45.4440171
+            ],
+            [
+              12.3312096,
+              45.4440245
+            ],
+            [
+              12.3312334,
+              45.4440635
+            ],
+            [
+              12.3312487,
+              45.4440586
+            ],
+            [
+              12.3312632,
+              45.444057
+            ],
+            [
+              12.3312896,
+              45.4440596
+            ],
+            [
+              12.3313104,
+              45.4440699
+            ],
+            [
+              12.331319,
+              45.4440771
+            ],
+            [
+              12.3313269,
+              45.4441017
+            ],
+            [
+              12.3313141,
+              45.4441221
+            ],
+            [
+              12.3313008,
+              45.4441323
+            ],
+            [
+              12.3312744,
+              45.4441399
+            ],
+            [
+              12.3313028,
+              45.4441984
+            ],
+            [
+              12.3311834,
+              45.4442231
+            ],
+            [
+              12.3312814,
+              45.4444191
+            ],
+            [
+              12.3316365,
+              45.4443064
+            ],
+            [
+              12.3318235,
+              45.4445651
+            ],
+            [
+              12.3317438,
+              45.4444549
+            ],
+            [
+              12.3316956,
+              45.4444666
+            ],
+            [
+              12.3316229,
+              45.4443525
+            ],
+            [
+              12.3313496,
+              45.4444383
+            ],
+            [
+              12.3314636,
+              45.4446172
+            ],
+            [
+              12.3314117,
+              45.4445358
+            ],
+            [
+              12.3313476,
+              45.4445514
+            ],
+            [
+              12.3313251,
+              45.4445064
+            ],
+            [
+              12.3311532,
+              45.4445482
+            ],
+            [
+              12.3312652,
+              45.4445208
+            ],
+            [
+              12.3311397,
+              45.4442827
+            ],
+            [
+              12.3307852,
+              45.4443643
+            ],
+            [
+              12.3307873,
+              45.4443638
+            ],
+            [
+              12.3307665,
+              45.4443214
+            ],
+            [
+              12.3304253,
+              45.4443962
+            ],
+            [
+              12.3303371,
+              45.4441967
+            ]
+          ],
+          "derivation": "Cleared part of EPFL 1808 way/21317, way/21334, relation/527 and relation/528: the church nave and apse, the main cloister’s west, south and east arms, and the north-east cloister’s south part (open parcels 812, 814, 817 and 815). Austrian Cannaregio VIII was fitted to the EPFL 1808 vector by a similarity transform on three points (the island’s north-west and south-west corners and the apse curve; residuals ≤ 0.8 m). The cuts are straight lines in the 1808 geometry at the measured parcel edges, good to about 1–2 m. The outline is EPFL’s; the Austrian sheet is used only to compare."
+        },
+        {
+          "type": "polygon",
+          "role": "both",
+          "coordinates": [
+            [
+              12.3307123,
+              45.4446556
+            ],
+            [
+              12.3313251,
+              45.4445064
+            ],
+            [
+              12.3313495,
+              45.4445552
+            ],
+            [
+              12.3314001,
+              45.4446433
+            ],
+            [
+              12.3306131,
+              45.4448349
+            ],
+            [
+              12.3305556,
+              45.4447027
+            ],
+            [
+              12.3307179,
+              45.4446688
+            ],
+            [
+              12.3307123,
+              45.4446556
+            ]
+          ],
+          "derivation": "Surviving part of the EPFL 1808 outline. The convent’s north range and the main cloister’s north arm, to 16.3 m from the fondamenta, where the cloister court begins; Austrian parcel 819. Austrian Cannaregio VIII was fitted to the EPFL 1808 vector by a similarity transform on three points (the island’s north-west and south-west corners and the apse curve; residuals ≤ 0.8 m). The cuts are straight lines in the 1808 geometry at the measured parcel edges, good to about 1–2 m. The outline is EPFL’s; the Austrian sheet is used only to compare."
+        },
+        {
+          "type": "polygon",
+          "role": "both",
+          "coordinates": [
+            [
+              12.3317424,
+              45.4445981
+            ],
+            [
+              12.3315834,
+              45.4446256
+            ],
+            [
+              12.3314223,
+              45.4446695
+            ],
+            [
+              12.3314001,
+              45.4446433
+            ],
+            [
+              12.3313476,
+              45.4445514
+            ],
+            [
+              12.3314117,
+              45.4445358
+            ],
+            [
+              12.3314636,
+              45.4446172
+            ],
+            [
+              12.3317369,
+              45.4445314
+            ],
+            [
+              12.3316956,
+              45.4444666
+            ],
+            [
+              12.3317438,
+              45.4444549
+            ],
+            [
+              12.3318235,
+              45.4445651
+            ],
+            [
+              12.3317424,
+              45.4445981
+            ]
+          ],
+          "derivation": "Surviving part of the EPFL 1808 outline. The north-east cloister’s frontage, to 11 m from the fondamenta; Austrian parcel 816. Austrian Cannaregio VIII was fitted to the EPFL 1808 vector by a similarity transform on three points (the island’s north-west and south-west corners and the apse curve; residuals ≤ 0.8 m). The cuts are straight lines in the 1808 geometry at the measured parcel edges, good to about 1–2 m. The outline is EPFL’s; the Austrian sheet is used only to compare."
+        },
+        {
+          "type": "polygon",
+          "role": "both",
+          "coordinates": [
+            [
+              12.3306236,
+              45.4444467
+            ],
+            [
+              12.3304613,
+              45.4444806
+            ],
+            [
+              12.3304253,
+              45.4443962
+            ],
+            [
+              12.3307665,
+              45.4443214
+            ],
+            [
+              12.3308047,
+              45.4444037
+            ],
+            [
+              12.3306236,
+              45.4444467
+            ]
+          ],
+          "derivation": "Surviving part of the EPFL 1808 outline. The foot of the west wing and the main cloister’s south-west corner, north of the church; Austrian parcel 813. Austrian Cannaregio VIII was fitted to the EPFL 1808 vector by a similarity transform on three points (the island’s north-west and south-west corners and the apse curve; residuals ≤ 0.8 m). The cuts are straight lines in the 1808 geometry at the measured parcel edges, good to about 1–2 m. The outline is EPFL’s; the Austrian sheet is used only to compare."
+        },
+        {
+          "type": "polygon",
+          "role": "both",
+          "coordinates": [
+            [
+              12.3307335,
+              45.4441133
+            ],
+            [
+              12.3306977,
+              45.444034
+            ],
+            [
+              12.3307294,
+              45.4440263
+            ],
+            [
+              12.3307231,
+              45.4440178
+            ],
+            [
+              12.3307545,
+              45.4440115
+            ],
+            [
+              12.3307599,
+              45.4440191
+            ],
+            [
+              12.3308031,
+              45.4440088
+            ],
+            [
+              12.3307993,
+              45.4439989
+            ],
+            [
+              12.3308231,
+              45.443995
+            ],
+            [
+              12.3308299,
+              45.4440046
+            ],
+            [
+              12.3308695,
+              45.4439943
+            ],
+            [
+              12.3308657,
+              45.443984
+            ],
+            [
+              12.3308927,
+              45.443978
+            ],
+            [
+              12.3308987,
+              45.4439867
+            ],
+            [
+              12.3309282,
+              45.4439795
+            ],
+            [
+              12.3309228,
+              45.443972
+            ],
+            [
+              12.3309525,
+              45.4439635
+            ],
+            [
+              12.3309605,
+              45.4439722
+            ],
+            [
+              12.3309861,
+              45.4439655
+            ],
+            [
+              12.3309798,
+              45.4439563
+            ],
+            [
+              12.3310052,
+              45.4439497
+            ],
+            [
+              12.3310553,
+              45.444038
+            ],
+            [
+              12.3307213,
+              45.4441194
+            ],
+            [
+              12.3307198,
+              45.4441162
+            ],
+            [
+              12.3307335,
+              45.4441133
+            ]
+          ],
+          "derivation": "Surviving part of the EPFL 1808 outline. The church’s south chapels on the Fondamenta dei Servi; Austrian parcel 811. The surviving Volto Santo chapel and Gothic portal are reported on this side. Austrian Cannaregio VIII was fitted to the EPFL 1808 vector by a similarity transform on three points (the island’s north-west and south-west corners and the apse curve; residuals ≤ 0.8 m). The cuts are straight lines in the 1808 geometry at the measured parcel edges, good to about 1–2 m. The outline is EPFL’s; the Austrian sheet is used only to compare."
         }
       ],
       "dateGrade": "B",
@@ -8542,7 +8983,7 @@
         {
           "title": "Wikipedia (it), Chiesa di Santa Marina (Venezia)",
           "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Marina_(Venezia)",
-          "note": "Deconsecrated and made an osteria in 1818; demolished 1820."
+          "note": "Deconsecrated and made an osteria in 1818; demolished 1820. Its note cites Conoscere Venezia."
         },
         {
           "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “S. Marina (Campo, Rio)”",
@@ -8582,7 +9023,7 @@
         }
       ],
       "dateGrade": "B",
-      "dateNote": "Two independent accounts date the demolition to 1820; Moschini’s 1815 remark would place it earlier. Either way the dated Austrian sheet shows houses, not a church, before 1846.",
+      "dateNote": "Conoscere Venezia, after Zangirolami (1962), dates the demolition to 1820, and the Wikipedia article cites it, so they are one account. Moschini’s 1815 remark would place it earlier. The grade rests on the bracket between the 1808 register, which records the church, and the dated Austrian sheet, which shows houses before 1846.",
       "effect": {
         "before": [
           0,
@@ -8638,7 +9079,7 @@
         }
       ],
       "dateGrade": "C",
-      "dateNote": "Both accounts give 1813. Tassini and the Wikipedia article agree, but the article may draw on Tassini, so they are not counted as independent. The 1864 chapel stands from c. 1886.",
+      "dateNote": "Both accounts give 1813. Tassini and the Wikipedia article agree, but the article may draw on Tassini, so they are not counted as independent. The 1864 chapel on the site has its own event.",
       "effect": {
         "before": [
           0,
@@ -8647,6 +9088,59 @@
         "after": [
           2,
           3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-vio-chapel-built",
+      "title": {
+        "en": "Chapel built on the San Vio church site",
+        "it": "Costruzione della cappella sul sedime di San Vio"
+      },
+      "kind": "construction",
+      "area": [
+        "dorsoduro"
+      ],
+      "earliest": 1864,
+      "latest": 1872,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The building permit was not located.",
+      "secondarySources": [
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “S. Vio (Rio terrà, Campo, Ponte)”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "Gaspare Biondetti Crovato began the chapel in 1864 to a design by Giovanni Pividor, setting marble fragments of the old church in its door; the 1872 edition describes it built."
+        },
+        {
+          "title": "Wikipedia (it), Chiesa di San Vio",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Vio",
+          "note": "A small chapel was built at the old façade; it is now deconsecrated and a private dwelling."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            1131683701
+          ],
+          "note": "Cappella di San Vio. The present outline is taken as the 1864 chapel."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "Begun in 1864; standing by the 1872 edition. A single secondary account dates it.",
+      "effect": {
+        "before": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "after": [
           4,
           5,
           6,
@@ -8664,7 +9158,7 @@
       "area": [
         "san-polo"
       ],
-      "earliest": 1807,
+      "earliest": 1808,
       "latest": 1818,
       "primaryRecord": null,
       "primaryRecordMissing": "Primary record not found. The demolition order was not located.",
@@ -8694,7 +9188,7 @@
         }
       ],
       "dateGrade": "C",
-      "dateNote": "Closed in 1807; one account gives the demolition year, 1818.",
+      "dateNote": "Closed in 1807. The 1808–09 cadastre still records the church, so the range starts in 1808; one account gives the demolition year, 1818.",
       "effect": {
         "before": [
           0,
@@ -9079,9 +9573,9 @@
           "note": "Closed 25 April 1810; demolished 1832. The bell tower, made a dwelling, stood until 1880."
         },
         {
-          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “S. Ternita (Campo, Ponte, Rio)”",
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, p. 729, entry “S. Ternita (Campo, Ponte, Rio)”",
           "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
-          "note": "Closed 1810 and later demolished. The year is unreadable in the scan’s text layer."
+          "note": "Closed in 1810 and demolished in 1832."
         }
       ],
       "geometryRef": [
@@ -9102,7 +9596,7 @@
         }
       ],
       "dateGrade": "C",
-      "dateNote": "A single account gives the year, 1832.",
+      "dateNote": "Both accounts give 1832. Tassini and the Wikipedia article agree, but the article may draw on Tassini, so they are not counted as independent.",
       "effect": {
         "before": [
           0,
@@ -9287,6 +9781,62 @@
       }
     },
     {
+      "id": "anconetta-oratory-demolished",
+      "title": {
+        "en": "Anconetta oratory demolished",
+        "it": "Demolizione dell’oratorio dell’Anconetta"
+      },
+      "kind": "demolition",
+      "area": [
+        "cannaregio"
+      ],
+      "earliest": 1855,
+      "latest": 1855,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The municipal file for the widening was not located.",
+      "secondarySources": [
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, p. 26, entry “Anconetta”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "Closed early in the century and wholly razed in 1855 to widen the nearby street; a stone in the paving marks the site."
+        },
+        {
+          "title": "Wikipedia (it), Chiesa dell’Anconetta",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_dell%27Anconetta",
+          "note": "Demolished in 1855 with other buildings for the route from the station to Rialto, forming the Campiello dell’Anconetta."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/30940",
+              "geometryId": 12079
+            }
+          ],
+          "note": "Register entry “Locale altre volte ad uso di Chiesa dell’Anconetta” (parcel 6699), classed LOCALE rather than CHIESA."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "Both accounts give 1855. Tassini and the Wikipedia article agree, but the article may draw on Tassini, so they are not counted as independent.",
+      "effect": {
+        "before": [
+          0,
+          1,
+          2
+        ],
+        "after": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
       "id": "sant-agostin-demolished",
       "title": {
         "en": "Sant’Agostin church demolished",
@@ -9357,7 +9907,7 @@
       "primaryRecord": {
         "title": "Gazzetta di Venezia, 15 December 1880, p. 2, city chronicle",
         "url": "https://archive.org/details/GV1880-12/page/n55/mode/1up",
-        "note": "Read online for this list. The old bell tower, bought from the Demanio and made a family dwelling, collapsed “ieri” at about 4.10 pm after the municipal engineer Enrico Trevisanato cleared the area. The report gives the tower as 22 m tall with walls about 80 cm thick.",
+        "note": "Read online for this list. The city news, datelined Venezia 14 dicembre, reports that the old bell tower, bought from the Demanio and made a family dwelling, collapsed “ieri”, 13 December, at about 4.10 pm, after the municipal engineer Enrico Trevisanato had the area cleared. It gives the tower as 22 m tall with walls about 80 cm thick.",
         "inspected": true
       },
       "secondarySources": [
@@ -9381,7 +9931,7 @@
         }
       ],
       "dateGrade": "A",
-      "dateNote": "The Gazzetta of 15 December reports the collapse the previous day; Wikipedia gives 13 December. Either way the year is 1880.",
+      "dateNote": "The Gazzetta’s report and Wikipedia agree on 13 December 1880.",
       "effect": {
         "before": [
           0,
