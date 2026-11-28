@@ -1,0 +1,358 @@
+{
+  "area": "giudecca",
+  "edition": "today",
+  "key": "giudecca/today",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final review · Giudecca (Claude)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/giudecca-today-independent-final.json",
+  "note": {
+    "en": "The 12 sampled walls match their CTRN records, OpenStreetMap levels or type medians. Three reviewed walls keep grade D for a roof generated from the outline or observed in the 2025 image, and for a palette inferred from type, although the owner’s rule allows D only when nothing beyond built ground is known. The Zitelle stand at 7.63 m without their dome.",
+    "it": "I 12 muri estratti corrispondono ai record CTRN, ai piani di OpenStreetMap o alle mediane per tipo. Tre muri verificati mantengono il grado D per una copertura generata dalla sagoma o osservata nell’immagine del 2025 e per una tavolozza desunta dal tipo, benché la regola del proprietario ammetta D solo quando non si sa altro che la presenza di terreno edificato. Le Zitelle sono alte 7,63 m e prive della cupola."
+  },
+  "reviewedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
+  "rebasedOnto": {
+    "revision": "317cd94a7b7f",
+    "note": "Between the reviewed revision and this base, #271 gave the c. 1200 and c. 1346 Giudecca houses and convent ranges their roof forms and grades; those features were re-checked on this base. Apart from #271 and e2ad638c, which set the default roof of every c. 1200 and c. 1346 terrain cell to N, no commit in that range changes a Giudecca tile, scene or early feature."
+  },
+  "method": "The shipped walls were decoded from public/city/tiles (scripts/city-audit-tiles.mjs) and assigned to Giudecca by scripts/city-audit-inventory.py. The ordinary sample is the first 12 IDs of auditPlan’s hash order for the run. Each sampled outline was drawn over the edition’s georeferenced survey tiles (public/maps/v1) or, for 1997 and Today, compared with its CTRN record (data/ctrn-venice.json.gz) and OpenStreetMap tags; mandatory IDs come from mandatoryAuditIds and their evidence records. The row was viewed from its fixed cameras.",
+  "camerasInspected": "Giudecca district overview (12.3258, 45.427, zoom 14.3, pitch 32, bearing 0) and boundary (12.3269, 45.4279, zoom 15.7, pitch 52, bearing 10), the Il Redentore first, second and third approaches, and close views of the west end, the eastern end and the Zitelle, on a local preview build of 0beff46 in Chrome, with no page errors.",
+  "sample": {
+    "run": "giudecca-today-final-0beff46",
+    "population": 462,
+    "ordinary": [
+      "osm-20804210-820ee1cc4019c7e5",
+      "osm-23827960-68fcc9b73163307d",
+      "osm-1388412270-f17c4cb851aa0d92",
+      "osm-23828290-07463e32abf74fd0",
+      "osm-1388412270-c76c29473d2d096d",
+      "osm-19269850-adab7ad991b2cd32",
+      "osm-23828290-25a5ff48cabdf2f3",
+      "osm-1388413220-0077a76c94948a98",
+      "osm-1388413220-abcc979252f7b05f",
+      "osm-19269850-37a7d2e90b3810e1",
+      "osm-23827960-31b75c5990c49be0",
+      "osm-23828290-103473736392c1dd"
+    ],
+    "mandatory": [
+      "ctrn-2810851-4bb65067ed8aee12",
+      "giudecca-junghans-a2-a3-ctrn-2826137-today",
+      "giudecca-junghans-a2-a3-ctrn-2826139-today",
+      "il-redentore",
+      "il-redentore-1577",
+      "il-redentore-1592"
+    ]
+  },
+  "findings": {
+    "checkedAttributes": 96,
+    "failedAttributes": 4,
+    "failureRate": 0.0417,
+    "features": [
+      {
+        "id": "osm-20804210-820ee1cc4019c7e5",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "CTRN record 2810820 lies inside the outline and gives the drawn 13.05 m eaves (method arpav-ctrn-edifici, key t1). Footprint B (OpenStreetMap outline), position, roof, appearance and date C hold."
+      },
+      {
+        "id": "osm-23827960-68fcc9b73163307d",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "No CTRN record is centred in the outline; the drawn 10.8 m is the documented type median (key t5), an inference graded C. Footprint B (OpenStreetMap outline), position, roof, appearance and date C hold."
+      },
+      {
+        "id": "osm-1388412270-f17c4cb851aa0d92",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "CTRN record 2811201 lies inside the outline and gives the drawn 7.94 m eaves (method arpav-ctrn-edifici, key t1). Footprint B (OpenStreetMap outline), position, roof, appearance and date C hold."
+      },
+      {
+        "id": "osm-23828290-07463e32abf74fd0",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "CTRN record 2813070 lies inside the outline and gives the drawn 4.55 m eaves (method arpav-ctrn-edifici, key t1). Footprint B (OpenStreetMap outline), position, roof, appearance and date C hold."
+      },
+      {
+        "id": "osm-1388412270-c76c29473d2d096d",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "OpenStreetMap gives 2 levels, and 2 × 3.71 m gives the drawn 7.42 m (key t3). Footprint B (OpenStreetMap outline), position, roof, appearance and date C hold."
+      },
+      {
+        "id": "osm-19269850-adab7ad991b2cd32",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "CTRN record 2811380 lies inside the outline and gives the drawn 17.64 m eaves (method arpav-ctrn-edifici, key t1). Footprint B (OpenStreetMap outline), position, roof, appearance and date C hold."
+      },
+      {
+        "id": "osm-23828290-25a5ff48cabdf2f3",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "CTRN record 2813030 lies inside the outline and gives the drawn 4.32 m eaves (method arpav-ctrn-edifici, key t1). Footprint B (OpenStreetMap outline), position, roof, appearance and date C hold."
+      },
+      {
+        "id": "osm-1388413220-0077a76c94948a98",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "CTRN record 2811126 lies inside the outline and gives the drawn 8.58 m eaves (method arpav-ctrn-edifici, key t1). Footprint B (OpenStreetMap outline), position, roof, appearance and date C hold."
+      },
+      {
+        "id": "osm-1388413220-abcc979252f7b05f",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "CTRN record 2810749 lies inside the outline and gives the drawn 4.86 m eaves (method arpav-ctrn-edifici, key t1). Footprint B (OpenStreetMap outline), position, roof, appearance and date C hold."
+      },
+      {
+        "id": "osm-19269850-37a7d2e90b3810e1",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "CTRN record 2812631 lies inside the outline and gives the drawn 14.97 m eaves (method arpav-ctrn-edifici, key t1). Footprint B (OpenStreetMap outline), position, roof, appearance and date C hold."
+      },
+      {
+        "id": "osm-23827960-31b75c5990c49be0",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "No CTRN record is centred in the outline; the drawn 10.8 m is the documented type median (key t5), an inference graded C. Footprint B (OpenStreetMap outline), position, roof, appearance and date C hold."
+      },
+      {
+        "id": "osm-23828290-103473736392c1dd",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "CTRN record 2812111 lies inside the outline and gives the drawn 5.29 m eaves (method arpav-ctrn-edifici, key t1). Footprint B (OpenStreetMap outline), position, roof, appearance and date C hold."
+      },
+      {
+        "id": "ctrn-2810851-4bb65067ed8aee12",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "failed": [
+          "roof",
+          "appearance"
+        ],
+        "record": "Position, footprint and height C (CTRN 2810851, 14.63 m eaves) and date C hold. Roof D (“The atlas generates a schematic roof from the corrected wall outline”) and appearance D (“ordinary building palette”) fail the owner’s rule: the pipeline grades exactly these generated roofs and type-based palettes C, and far more than the presence of built ground is known."
+      },
+      {
+        "id": "giudecca-junghans-a2-a3-ctrn-2826137-today",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "failed": [
+          "roof"
+        ],
+        "record": "Position, footprint and height C, appearance B and date B hold. Roof D fails the owner’s rule: the record itself observes the light roof range in the 30 March 2025 image (B), so the flat cap is an inference from an observed roof, grade C, not D."
+      },
+      {
+        "id": "giudecca-junghans-a2-a3-ctrn-2826139-today",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "failed": [
+          "roof"
+        ],
+        "record": "Position, footprint and height C, appearance B and date B hold. Roof D fails the owner’s rule: the record itself observes the light roof range in the 30 March 2025 image (B), so the flat cap is an inference from an observed roof, grade C, not D."
+      },
+      {
+        "id": "il-redentore",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "The Palladian church with its dome and twin towers is drawn on its mapped site from the approaches. Position and footprint C (present outline checked against the 1961 CISA survey), height, roof and appearance C, and date C from the 1577 and 1592 events hold."
+      }
+    ],
+    "events": [
+      {
+        "id": "il-redentore-1577",
+        "dated": "1577",
+        "status": "record-needed",
+        "sources": [
+          "https://www.venice-tourism.com/en/luoghi/dorsoduro-district/redentores-church"
+        ],
+        "supported": true,
+        "record": "First stone of 1577. The cited page is a secondary tourism account and the event is marked record-needed, which grade C reflects."
+      },
+      {
+        "id": "il-redentore-1592",
+        "dated": "1592",
+        "status": "record-needed",
+        "sources": [
+          "https://www.conoscerevenezia.it/?p=24543"
+        ],
+        "supported": true,
+        "record": "Consecration of 1592 from a secondary local account, marked record-needed; grade C reflects this."
+      }
+    ],
+    "visible": [
+      {
+        "ids": [
+          "osm-19269850-175f98d4d669b13d"
+        ],
+        "text": "The Zitelle church, which FAI describes under a large central dome, is drawn with its hospice as one 7.63 m block without the dome: the lower median of seven CTRN records replaces record 2813366 (24.58 m eaves) under the church and the 15.95–16.67 m wings."
+      }
+    ]
+  },
+  "bakeCorrections": [
+    {
+      "ids": [
+        "osm-19269850-175f98d4d669b13d"
+      ],
+      "editions": [
+        "today"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "change": "Stop drawing the church-and-hospice outline at the lower median of its seven CTRN records (7.63 m). Split it, or at least draw the church body from CTRN 2813366 (24.58 m eaves) and the wings from 2813309, 2812329 and 2813310 (15.95–16.67 m). FAI describes the large central dome, and the 1911 Tardivo photoplan (https://www.conoscerevenezia.it/?p=123301) shows it; its dimensions still need a measured source. Grade date and appearance from the 1586 inauguration rather than D."
+    },
+    {
+      "ids": [
+        "ctrn-2810851-4bb65067ed8aee12"
+      ],
+      "editions": [
+        "today"
+      ],
+      "attributes": [
+        "roof",
+        "appearance"
+      ],
+      "change": "Grade the generated roof and the type-based palette C in data/district-work/giudecca-today-ponte-scuole.json and in the wall’s baked roof_grade, with the pipeline’s reasoning."
+    },
+    {
+      "ids": [
+        "giudecca-junghans-a2-a3-ctrn-2826137-today",
+        "giudecca-junghans-a2-a3-ctrn-2826139-today"
+      ],
+      "editions": [
+        "today"
+      ],
+      "attributes": [
+        "roof"
+      ],
+      "change": "Grade the flat cap C as an inference from the roof range observed on 30 March 2025, or draw that roof, in data/district-work/giudecca-today-junghans.json and the baked roof_grade."
+    }
+  ]
+}

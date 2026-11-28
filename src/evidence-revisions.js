@@ -247,7 +247,13 @@ export const revisions = {
       'Riva della Giudecca prima del Redentore', redentoreSources, [], bi(
         'De’ Barbari’s 1500 woodcut shows low buildings along the wider Giudecca waterfront and gardens behind them. Santa Maria degli Angeli and its hermitage are documented in the 1530s and 1540s. Work on Palladio’s church began in 1577. It appears on Ughi’s plan around 1729. The dot locates the entrance of the later church. The exact bank line and earlier buildings at this point are uncertain.',
         'Nella xilografia del 1500 di de’ Barbari si vedono edifici bassi lungo la riva della Giudecca, con orti alle spalle. Santa Maria degli Angeli e il suo eremo sono documentati negli anni Trenta e Quaranta del Cinquecento. Nel 1577 iniziarono i lavori della chiesa di Palladio, raffigurata nella pianta di Ughi del 1729 circa. Il punto indica l’ingresso della chiesa palladiana. Qui restano incerti il tracciato della riva e gli edifici precedenti.')),
-    grades: { position: 'B', footprint: 'D', height: 'D', roof: 'D', appearance: 'D', date: 'B' },
+    // The dot draws no building at this detailed site, so the undrawn attributes do not apply.
+    grades: { position: 'B', footprint: 'N', height: 'N', roof: 'N', appearance: 'N', date: 'B' },
+    attributes: Object.fromEntries(['footprint', 'height', 'roof', 'appearance'].map(attribute => [attribute, {
+      grade: 'N', sourceIds: redentoreSources, note: bi(
+        'The dot locates the site and draws no building, so this attribute does not apply.',
+        'Il punto localizza il sito e non disegna alcun edificio, quindi l’attributo non si applica.'),
+    }])),
   },
   'fenice-pre-theatre': {
     ...revision('san-marco', 0, 1, 'Campo San Fantin · Before La Fenice',

@@ -1,0 +1,2822 @@
+{
+  "area": "giudecca",
+  "edition": "1997",
+  "key": "giudecca/1997",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final review · Giudecca (Claude)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/giudecca-1997-independent-final.json",
+  "note": {
+    "en": "The 12 sampled walls match their CTRN records and grades, but 93 of the row’s mandatory buildings are drawn flat with height and roof graded D. Their records cite aerials that show each roof; 61 share an OpenStreetMap way with a wall measured by a CTRN eaves record, and the four Ex-Fregnan Lot 1 ranges, finished in 1989, have their own CTRN records. The Zitelle stand at 7.63 m without their dome.",
+    "it": "I 12 muri estratti corrispondono ai record CTRN e ai gradi, ma 93 degli edifici obbligatori della riga sono resi piani con altezza e copertura di grado D. Le loro schede citano foto aeree che mostrano ciascuna copertura; 61 condividono la via OpenStreetMap con un muro misurato da un record CTRN di gronda, e i quattro corpi del primo lotto ex Fregnan, completato nel 1989, hanno record CTRN propri. Le Zitelle sono alte 7,63 m e prive della cupola."
+  },
+  "reviewedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
+  "rebasedOnto": {
+    "revision": "317cd94a7b7f",
+    "note": "Between the reviewed revision and this base, #271 gave the c. 1200 and c. 1346 Giudecca houses and convent ranges their roof forms and grades; those features were re-checked on this base. Apart from #271 and e2ad638c, which set the default roof of every c. 1200 and c. 1346 terrain cell to N, no commit in that range changes a Giudecca tile, scene or early feature."
+  },
+  "method": "The shipped walls were decoded from public/city/tiles (scripts/city-audit-tiles.mjs) and assigned to Giudecca by scripts/city-audit-inventory.py. The ordinary sample is the first 12 IDs of auditPlan’s hash order for the run. Each sampled outline was drawn over the edition’s georeferenced survey tiles (public/maps/v1) or, for 1997 and Today, compared with its CTRN record (data/ctrn-venice.json.gz) and OpenStreetMap tags; mandatory IDs come from mandatoryAuditIds and their evidence records. The row was viewed from its fixed cameras.",
+  "camerasInspected": "Giudecca district overview (12.3258, 45.427, zoom 14.3, pitch 32, bearing 0) and boundary (12.3269, 45.4279, zoom 15.7, pitch 52, bearing 10), the Il Redentore first, second and third approaches, and close views of the west end, the eastern end and the Zitelle, on a local preview build of 0beff46 in Chrome, with no page errors.",
+  "sample": {
+    "run": "giudecca-1997-final-0beff46",
+    "population": 377,
+    "ordinary": [
+      "osm-23827960-c52645f0e9d6d07d",
+      "osm-23827960-6c0bfc09a3b9ce02",
+      "osm-19269850-df412a4d53c515bf",
+      "osm-23827960-2fdea982dc36a1ad",
+      "osm-23827960-75080402db68ff79",
+      "osm-23827960-ea71eec7093ede5d",
+      "osm-23827960-d572674bbb33d2ce",
+      "osm-23827960-e075cbdc591a7db6",
+      "osm-1388415380-bd4c25e5d65db827",
+      "osm-23827960-a091b37b61e7b81c",
+      "osm-20804210-0b9be007d8f4bbf9",
+      "osm-1388413220-692a8797698a2e8d"
+    ],
+    "mandatory": [
+      "giudecca-building-osm-138800450",
+      "giudecca-building-osm-138800846",
+      "giudecca-building-osm-138800860",
+      "giudecca-building-osm-138801142",
+      "giudecca-building-osm-138801988",
+      "giudecca-building-osm-138802674",
+      "giudecca-building-osm-138802723",
+      "giudecca-building-osm-138803055",
+      "giudecca-building-osm-138803063",
+      "giudecca-building-osm-138803429",
+      "giudecca-building-osm-138804156",
+      "giudecca-building-osm-138804160",
+      "giudecca-building-osm-138804169",
+      "giudecca-building-osm-138804209",
+      "giudecca-building-osm-138804234",
+      "giudecca-building-osm-138804237",
+      "giudecca-building-osm-138804274",
+      "giudecca-building-osm-138804331",
+      "giudecca-building-osm-138841106",
+      "giudecca-building-osm-138841111",
+      "giudecca-building-osm-138841240",
+      "giudecca-building-osm-138841293",
+      "giudecca-building-osm-138841295",
+      "giudecca-building-osm-138841401",
+      "giudecca-building-osm-138841433",
+      "giudecca-building-osm-138841795",
+      "giudecca-building-osm-138841875",
+      "giudecca-building-osm-138841880",
+      "giudecca-building-osm-138841882",
+      "giudecca-building-osm-138841918",
+      "giudecca-building-osm-138841925",
+      "giudecca-building-osm-138841932",
+      "giudecca-building-osm-138842239",
+      "giudecca-building-osm-138842426",
+      "giudecca-building-osm-138842903",
+      "giudecca-building-osm-138843150",
+      "giudecca-building-osm-138843345",
+      "giudecca-building-osm-138843483",
+      "giudecca-building-osm-141982581",
+      "giudecca-building-osm-141986583",
+      "giudecca-building-osm-141987828",
+      "giudecca-building-osm-141988146",
+      "giudecca-building-osm-141988229",
+      "giudecca-building-osm-141988654",
+      "giudecca-building-osm-141988730",
+      "giudecca-building-osm-141989567",
+      "giudecca-building-osm-166648900",
+      "giudecca-building-osm-166648902",
+      "giudecca-building-osm-178848007",
+      "giudecca-building-osm-410344929",
+      "giudecca-building-osm-791404706",
+      "giudecca-building-osm-791404707",
+      "giudecca-building-osm-791404708",
+      "giudecca-building-osm-791404709",
+      "giudecca-building-osm-791404711",
+      "giudecca-building-osm-791404714",
+      "giudecca-building-osm-791404715",
+      "giudecca-building-osm-791404716",
+      "giudecca-building-osm-791404717",
+      "giudecca-building-osm-791404718",
+      "giudecca-building-osm-791404719",
+      "giudecca-building-osm-791404721",
+      "giudecca-building-osm-791404722",
+      "giudecca-building-osm-791404724",
+      "giudecca-building-osm-791404733",
+      "giudecca-building-osm-791404734",
+      "giudecca-building-osm-791404735",
+      "giudecca-building-osm-791404738",
+      "giudecca-building-osm-791404745",
+      "giudecca-building-osm-791404746",
+      "giudecca-building-osm-791404749",
+      "giudecca-building-osm-791786673",
+      "giudecca-building-osm-791786674",
+      "giudecca-building-osm-791786675",
+      "giudecca-building-osm-791786679",
+      "giudecca-building-osm-791786680",
+      "giudecca-building-osm-791786681",
+      "giudecca-building-osm-791786684",
+      "giudecca-building-osm-791786685",
+      "giudecca-building-osm-791786686",
+      "giudecca-building-osm-791786691",
+      "giudecca-building-osm-791786692",
+      "giudecca-building-osm-791786693",
+      "giudecca-building-osm-791786694",
+      "giudecca-building-osm-791786704",
+      "giudecca-building-osm-791786721",
+      "giudecca-building-osm-791786727",
+      "giudecca-building-osm-791931463",
+      "giudecca-building-osm-88078531",
+      "giudecca-canale-lavraneri",
+      "giudecca-canale-san-biagio",
+      "giudecca-ex-fregnan-lot-1-ctrn-2826073-1997",
+      "giudecca-ex-fregnan-lot-1-ctrn-2826081-1997",
+      "giudecca-ex-fregnan-lot-1-ctrn-2826083-1997",
+      "giudecca-ex-fregnan-lot-1-ctrn-2826089-1997",
+      "giudecca-land-main-island-01",
+      "giudecca-land-main-island-02",
+      "giudecca-land-main-island-03",
+      "giudecca-land-main-island-05-rio-morto-open",
+      "giudecca-land-main-island-06",
+      "giudecca-land-main-island-07",
+      "giudecca-land-sacca-fisola-01",
+      "giudecca-land-sacca-fisola-03",
+      "giudecca-land-sacca-fisola-04",
+      "giudecca-land-sacca-fisola-05",
+      "giudecca-rio-convertite",
+      "giudecca-rio-croce",
+      "giudecca-rio-morto",
+      "giudecca-rio-pallada",
+      "giudecca-rio-ponte-longo",
+      "giudecca-rio-ponte-picolo",
+      "giudecca-rio-sacca-fisola",
+      "giudecca-rio-san-biagio",
+      "giudecca-rio-sant-eufemia",
+      "giudecca-square-osm-1490237956",
+      "giudecca-square-osm-1494200819",
+      "giudecca-square-osm-166866626",
+      "giudecca-square-osm-320411401",
+      "il-redentore",
+      "il-redentore-1577",
+      "il-redentore-1592",
+      "sacca-fisola-1886",
+      "sacca-fisola-1956",
+      "sacca-fisola-housing-construction"
+    ]
+  },
+  "findings": {
+    "checkedAttributes": 786,
+    "failedAttributes": 186,
+    "failureRate": 0.2366,
+    "features": [
+      {
+        "id": "osm-23827960-c52645f0e9d6d07d",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "No CTRN record is centred in the outline; the drawn 8.86 m is the documented type median (key y8), an inference graded C. Position, footprint and date C (OpenStreetMap outline carried back, persistence from the 2007 survey assumed), roof C (generated) and appearance C (housing typology) hold."
+      },
+      {
+        "id": "osm-23827960-6c0bfc09a3b9ce02",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "CTRN record 2810638 lies inside the outline and gives the drawn 5.64 m eaves (method arpav-ctrn-edifici, key y5). Position, footprint and date C (OpenStreetMap outline carried back, persistence from the 2007 survey assumed), roof C (generated) and appearance C (housing typology) hold."
+      },
+      {
+        "id": "osm-19269850-df412a4d53c515bf",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "CTRN record 2813045 lies inside the outline and gives the drawn 9.13 m eaves (method arpav-ctrn-edifici, key y1). Position, footprint and date C (OpenStreetMap outline carried back, persistence from the 2007 survey assumed), roof C (generated) and appearance C (housing typology) hold."
+      },
+      {
+        "id": "osm-23827960-2fdea982dc36a1ad",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "No CTRN record is centred in the outline; the drawn 8.86 m is the documented type median (key y8), an inference graded C. Position, footprint and date C (OpenStreetMap outline carried back, persistence from the 2007 survey assumed), roof C (generated) and appearance C (housing typology) hold."
+      },
+      {
+        "id": "osm-23827960-75080402db68ff79",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "CTRN record 2811786 lies inside the outline and gives the drawn 8.16 m eaves (method arpav-ctrn-edifici, key y5). Position, footprint and date C (OpenStreetMap outline carried back, persistence from the 2007 survey assumed), roof C (generated) and appearance C (housing typology) hold."
+      },
+      {
+        "id": "osm-23827960-ea71eec7093ede5d",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "No CTRN record is centred in the outline; the drawn 8.86 m is the documented type median (key y8), an inference graded C. Position, footprint and date C (OpenStreetMap outline carried back, persistence from the 2007 survey assumed), roof C (generated) and appearance C (housing typology) hold."
+      },
+      {
+        "id": "osm-23827960-d572674bbb33d2ce",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "CTRN record 2811731 lies inside the outline and gives the drawn 11.13 m eaves (method arpav-ctrn-edifici, key y5). Position, footprint and date C (OpenStreetMap outline carried back, persistence from the 2007 survey assumed), roof C (generated) and appearance C (housing typology) hold."
+      },
+      {
+        "id": "osm-23827960-e075cbdc591a7db6",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "CTRN record 2812752 lies inside the outline and gives the drawn 11.99 m eaves (method arpav-ctrn-edifici, key y1). Position, footprint and date C (OpenStreetMap outline carried back, persistence from the 2007 survey assumed), roof C (generated) and appearance C (housing typology) hold."
+      },
+      {
+        "id": "osm-1388415380-bd4c25e5d65db827",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "CTRN record 2811309 lies inside the outline and gives the drawn 18.84 m eaves (method arpav-ctrn-edifici, key y5). Position, footprint and date C (OpenStreetMap outline carried back, persistence from the 2007 survey assumed), roof C (generated) and appearance C (housing typology) hold."
+      },
+      {
+        "id": "osm-23827960-a091b37b61e7b81c",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "CTRN record 2812054 lies inside the outline and gives the drawn 6.72 m eaves (method arpav-ctrn-edifici, key y5). Position, footprint and date C (OpenStreetMap outline carried back, persistence from the 2007 survey assumed), roof C (generated) and appearance C (housing typology) hold."
+      },
+      {
+        "id": "osm-20804210-0b9be007d8f4bbf9",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "CTRN record 2826110 lies inside the outline and gives the drawn 10.76 m eaves (method arpav-ctrn-edifici, key y5). Position, footprint and date C (OpenStreetMap outline carried back, persistence from the 2007 survey assumed), roof C (generated) and appearance C (housing typology) hold."
+      },
+      {
+        "id": "osm-1388413220-692a8797698a2e8d",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "CTRN record 2810576 lies inside the outline and gives the drawn 5.84 m eaves (method arpav-ctrn-edifici, key y1). Position, footprint and date C (OpenStreetMap outline carried back, persistence from the 2007 survey assumed), roof C (generated) and appearance C (housing typology) hold."
+      },
+      {
+        "id": "giudecca-building-osm-138800450",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138800846",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138800860",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138801142",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138801988",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138802674",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138802723",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138803055",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138803063",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138803429",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138804156",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138804160",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138804169",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138804209",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138804234",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138804237",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138804274",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138804331",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138841106",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138841111",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138841240",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138841293",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138841295",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138841401",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138841433",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138841795",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138841875",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138841880",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138841882",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138841918",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138841925",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138841932",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138842239",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138842426",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138842903",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138843150",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138843345",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-138843483",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-141982581",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-141986583",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-141987828",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-141988146",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-141988229",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-141988654",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-141988730",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-141989567",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-166648900",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-166648902",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-178848007",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-410344929",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791404706",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791404707",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791404708",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791404709",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791404711",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791404714",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791404715",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791404716",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791404717",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791404718",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791404719",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791404721",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791404722",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791404724",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791404733",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791404734",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791404735",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791404738",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791404745",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791404746",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791404749",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791786673",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791786674",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791786675",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791786679",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791786680",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791786681",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791786684",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791786685",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791786686",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791786691",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791786692",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791786693",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791786694",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791786704",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791786721",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791786727",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-791931463",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-building-osm-88078531",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Drawn as a flat footprint with height and roof D (“Unresolved for 17 September 1997. The map shows a flat plan.”). The record’s own sources show a matching roof on the aerial, so more than the presence of built ground is known; the owner’s rule then requires C, which the 1997 pipeline gives every other ordinary building from CTRN with persistence assumed. Position, footprint, appearance and date hold."
+      },
+      {
+        "id": "giudecca-canale-lavraneri",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "B"
+        },
+        "failed": [],
+        "record": "Flat surface (land, canal or square) from the approved 1997 packet; height and roof N, and the position, footprint, appearance and date grades hold against the cited OpenStreetMap ways and aerials."
+      },
+      {
+        "id": "giudecca-canale-san-biagio",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "B"
+        },
+        "failed": [],
+        "record": "Flat surface (land, canal or square) from the approved 1997 packet; height and roof N, and the position, footprint, appearance and date grades hold against the cited OpenStreetMap ways and aerials."
+      },
+      {
+        "id": "giudecca-ex-fregnan-lot-1-ctrn-2826073-1997",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "B"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Ex-Fregnan Lot 1 range drawn flat with height and roof D. docs/district-work/giudecca.md dates Lot 1 to 1989 and identifies its principal ranges on the August 1996 and 1999 aerials; only Lot 2 has an unresolved state in September 1997. The range’s own CTRN record (2826073) gives a later base-to-eaves height, so more than the presence of built ground is known and the owner’s rule requires C. Position, footprint, appearance and date hold. Corrected in review round 1."
+      },
+      {
+        "id": "giudecca-ex-fregnan-lot-1-ctrn-2826081-1997",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "B"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Ex-Fregnan Lot 1 range drawn flat with height and roof D. docs/district-work/giudecca.md dates Lot 1 to 1989 and identifies its principal ranges on the August 1996 and 1999 aerials; only Lot 2 has an unresolved state in September 1997. The range’s own CTRN record (2826081) gives a later base-to-eaves height, so more than the presence of built ground is known and the owner’s rule requires C. Position, footprint, appearance and date hold. Corrected in review round 1."
+      },
+      {
+        "id": "giudecca-ex-fregnan-lot-1-ctrn-2826083-1997",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "B"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Ex-Fregnan Lot 1 range drawn flat with height and roof D. docs/district-work/giudecca.md dates Lot 1 to 1989 and identifies its principal ranges on the August 1996 and 1999 aerials; only Lot 2 has an unresolved state in September 1997. The range’s own CTRN record (2826083) gives a later base-to-eaves height, so more than the presence of built ground is known and the owner’s rule requires C. Position, footprint, appearance and date hold. Corrected in review round 1."
+      },
+      {
+        "id": "giudecca-ex-fregnan-lot-1-ctrn-2826089-1997",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "B"
+        },
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Ex-Fregnan Lot 1 range drawn flat with height and roof D. docs/district-work/giudecca.md dates Lot 1 to 1989 and identifies its principal ranges on the August 1996 and 1999 aerials; only Lot 2 has an unresolved state in September 1997. The range’s own CTRN record (2826089) gives a later base-to-eaves height, so more than the presence of built ground is known and the owner’s rule requires C. Position, footprint, appearance and date hold. Corrected in review round 1."
+      },
+      {
+        "id": "giudecca-land-main-island-01",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "B",
+          "date": "B"
+        },
+        "failed": [],
+        "record": "Flat surface (land, canal or square) from the approved 1997 packet; height and roof N, and the position, footprint, appearance and date grades hold against the cited OpenStreetMap ways and aerials."
+      },
+      {
+        "id": "giudecca-land-main-island-02",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "B",
+          "date": "B"
+        },
+        "failed": [],
+        "record": "Flat surface (land, canal or square) from the approved 1997 packet; height and roof N, and the position, footprint, appearance and date grades hold against the cited OpenStreetMap ways and aerials."
+      },
+      {
+        "id": "giudecca-land-main-island-03",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "B",
+          "date": "B"
+        },
+        "failed": [],
+        "record": "Flat surface (land, canal or square) from the approved 1997 packet; height and roof N, and the position, footprint, appearance and date grades hold against the cited OpenStreetMap ways and aerials."
+      },
+      {
+        "id": "giudecca-land-main-island-05-rio-morto-open",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "B",
+          "date": "B"
+        },
+        "failed": [],
+        "record": "Flat surface (land, canal or square) from the approved 1997 packet; height and roof N, and the position, footprint, appearance and date grades hold against the cited OpenStreetMap ways and aerials."
+      },
+      {
+        "id": "giudecca-land-main-island-06",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "B",
+          "date": "B"
+        },
+        "failed": [],
+        "record": "Flat surface (land, canal or square) from the approved 1997 packet; height and roof N, and the position, footprint, appearance and date grades hold against the cited OpenStreetMap ways and aerials."
+      },
+      {
+        "id": "giudecca-land-main-island-07",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "B",
+          "date": "B"
+        },
+        "failed": [],
+        "record": "Flat surface (land, canal or square) from the approved 1997 packet; height and roof N, and the position, footprint, appearance and date grades hold against the cited OpenStreetMap ways and aerials."
+      },
+      {
+        "id": "giudecca-land-sacca-fisola-01",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "B",
+          "date": "B"
+        },
+        "failed": [],
+        "record": "Flat surface (land, canal or square) from the approved 1997 packet; height and roof N, and the position, footprint, appearance and date grades hold against the cited OpenStreetMap ways and aerials."
+      },
+      {
+        "id": "giudecca-land-sacca-fisola-03",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "B",
+          "date": "B"
+        },
+        "failed": [],
+        "record": "Flat surface (land, canal or square) from the approved 1997 packet; height and roof N, and the position, footprint, appearance and date grades hold against the cited OpenStreetMap ways and aerials."
+      },
+      {
+        "id": "giudecca-land-sacca-fisola-04",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "B",
+          "date": "B"
+        },
+        "failed": [],
+        "record": "Flat surface (land, canal or square) from the approved 1997 packet; height and roof N, and the position, footprint, appearance and date grades hold against the cited OpenStreetMap ways and aerials."
+      },
+      {
+        "id": "giudecca-land-sacca-fisola-05",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "B",
+          "date": "B"
+        },
+        "failed": [],
+        "record": "Flat surface (land, canal or square) from the approved 1997 packet; height and roof N, and the position, footprint, appearance and date grades hold against the cited OpenStreetMap ways and aerials."
+      },
+      {
+        "id": "giudecca-rio-convertite",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "B"
+        },
+        "failed": [],
+        "record": "Flat surface (land, canal or square) from the approved 1997 packet; height and roof N, and the position, footprint, appearance and date grades hold against the cited OpenStreetMap ways and aerials."
+      },
+      {
+        "id": "giudecca-rio-croce",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "B"
+        },
+        "failed": [],
+        "record": "Flat surface (land, canal or square) from the approved 1997 packet; height and roof N, and the position, footprint, appearance and date grades hold against the cited OpenStreetMap ways and aerials."
+      },
+      {
+        "id": "giudecca-rio-morto",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "B",
+          "date": "B"
+        },
+        "failed": [],
+        "record": "Flat surface (land, canal or square) from the approved 1997 packet; height and roof N, and the position, footprint, appearance and date grades hold against the cited OpenStreetMap ways and aerials."
+      },
+      {
+        "id": "giudecca-rio-pallada",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "B"
+        },
+        "failed": [],
+        "record": "Flat surface (land, canal or square) from the approved 1997 packet; height and roof N, and the position, footprint, appearance and date grades hold against the cited OpenStreetMap ways and aerials."
+      },
+      {
+        "id": "giudecca-rio-ponte-longo",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "B"
+        },
+        "failed": [],
+        "record": "Flat surface (land, canal or square) from the approved 1997 packet; height and roof N, and the position, footprint, appearance and date grades hold against the cited OpenStreetMap ways and aerials."
+      },
+      {
+        "id": "giudecca-rio-ponte-picolo",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "B"
+        },
+        "failed": [],
+        "record": "Flat surface (land, canal or square) from the approved 1997 packet; height and roof N, and the position, footprint, appearance and date grades hold against the cited OpenStreetMap ways and aerials."
+      },
+      {
+        "id": "giudecca-rio-sacca-fisola",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "B"
+        },
+        "failed": [],
+        "record": "Flat surface (land, canal or square) from the approved 1997 packet; height and roof N, and the position, footprint, appearance and date grades hold against the cited OpenStreetMap ways and aerials."
+      },
+      {
+        "id": "giudecca-rio-san-biagio",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "B"
+        },
+        "failed": [],
+        "record": "Flat surface (land, canal or square) from the approved 1997 packet; height and roof N, and the position, footprint, appearance and date grades hold against the cited OpenStreetMap ways and aerials."
+      },
+      {
+        "id": "giudecca-rio-sant-eufemia",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "B"
+        },
+        "failed": [],
+        "record": "Flat surface (land, canal or square) from the approved 1997 packet; height and roof N, and the position, footprint, appearance and date grades hold against the cited OpenStreetMap ways and aerials."
+      },
+      {
+        "id": "giudecca-square-osm-1490237956",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "Flat surface (land, canal or square) from the approved 1997 packet; height and roof N, and the position, footprint, appearance and date grades hold against the cited OpenStreetMap ways and aerials."
+      },
+      {
+        "id": "giudecca-square-osm-1494200819",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "Flat surface (land, canal or square) from the approved 1997 packet; height and roof N, and the position, footprint, appearance and date grades hold against the cited OpenStreetMap ways and aerials."
+      },
+      {
+        "id": "giudecca-square-osm-166866626",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "Flat surface (land, canal or square) from the approved 1997 packet; height and roof N, and the position, footprint, appearance and date grades hold against the cited OpenStreetMap ways and aerials."
+      },
+      {
+        "id": "giudecca-square-osm-320411401",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "B",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "Flat surface (land, canal or square) from the approved 1997 packet; height and roof N, and the position, footprint, appearance and date grades hold against the cited OpenStreetMap ways and aerials."
+      },
+      {
+        "id": "il-redentore",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "The Palladian church with its dome and twin towers is drawn on its mapped site from the approaches. Position and footprint C (present outline checked against the 1961 CISA survey), height, roof and appearance C, and date C from the 1577 and 1592 events hold."
+      }
+    ],
+    "events": [
+      {
+        "id": "il-redentore-1577",
+        "dated": "1577",
+        "status": "record-needed",
+        "sources": [
+          "https://www.venice-tourism.com/en/luoghi/dorsoduro-district/redentores-church"
+        ],
+        "supported": true,
+        "record": "First stone of 1577. The cited page is a secondary tourism account and the event is marked record-needed, which grade C reflects."
+      },
+      {
+        "id": "il-redentore-1592",
+        "dated": "1592",
+        "status": "record-needed",
+        "sources": [
+          "https://www.conoscerevenezia.it/?p=24543"
+        ],
+        "supported": true,
+        "record": "Consecration of 1592 from a secondary local account, marked record-needed; grade C reflects this."
+      },
+      {
+        "id": "sacca-fisola-1886",
+        "dated": "1886",
+        "status": "period-depiction",
+        "sources": [
+          "https://tile.loc.gov/image-services/iiif/service:gmd:gmd6:g6714:g6714v:ct000630/630,2910,900,865/600,/0/default.jpg"
+        ],
+        "supported": true,
+        "record": "The c. 1886 plan crop shows the first reclamation patches; it supports the dated change."
+      },
+      {
+        "id": "sacca-fisola-1956",
+        "dated": "1956",
+        "status": "record-needed",
+        "sources": [
+          "https://www.conoscerevenezia.it/?p=42565"
+        ],
+        "supported": true,
+        "record": "Secondary account of the 1956 proposal, marked record-needed."
+      },
+      {
+        "id": "sacca-fisola-housing-construction",
+        "dated": "1960–1974",
+        "status": "record-needed",
+        "sources": [
+          "https://www.conoscerevenezia.it/?p=42565"
+        ],
+        "supported": true,
+        "record": "Housing construction 1960–1974 from the same secondary account, marked record-needed."
+      }
+    ],
+    "visible": [
+      {
+        "ids": [
+          "osm-19269850-175f98d4d669b13d"
+        ],
+        "text": "The Zitelle church, which FAI describes under a large central dome, is drawn with its hospice as one 7.63 m block without the dome: the lower median of seven CTRN records replaces record 2813366 (24.58 m eaves) under the church and the 15.95–16.67 m wings."
+      },
+      {
+        "ids": [
+          "giudecca-ex-fregnan-lot-1-ctrn-2826073-1997",
+          "giudecca-ex-fregnan-lot-1-ctrn-2826081-1997",
+          "giudecca-ex-fregnan-lot-1-ctrn-2826083-1997",
+          "giudecca-ex-fregnan-lot-1-ctrn-2826089-1997",
+          "giudecca-building-osm-138841106",
+          "giudecca-building-osm-138841111",
+          "giudecca-building-osm-138841433",
+          "giudecca-building-osm-138842239",
+          "giudecca-building-osm-138843150",
+          "giudecca-building-osm-791404706",
+          "giudecca-building-osm-791404707",
+          "giudecca-building-osm-791404708",
+          "giudecca-building-osm-791404709",
+          "giudecca-building-osm-791404711",
+          "giudecca-building-osm-791404714",
+          "giudecca-building-osm-791404715",
+          "giudecca-building-osm-791404716",
+          "giudecca-building-osm-791404717",
+          "giudecca-building-osm-791404719",
+          "giudecca-building-osm-791404721",
+          "giudecca-building-osm-791404722",
+          "giudecca-building-osm-791404724",
+          "giudecca-building-osm-791404733",
+          "giudecca-building-osm-791404734",
+          "giudecca-building-osm-791404735",
+          "giudecca-building-osm-791404738",
+          "giudecca-building-osm-791404745",
+          "giudecca-building-osm-791404746",
+          "giudecca-building-osm-791404749",
+          "giudecca-building-osm-88078531",
+          "giudecca-building-osm-138841882",
+          "giudecca-building-osm-791404718",
+          "giudecca-building-osm-138843345",
+          "giudecca-building-osm-138843483",
+          "giudecca-building-osm-791786673",
+          "giudecca-building-osm-791786674",
+          "giudecca-building-osm-791786727",
+          "giudecca-building-osm-138841240",
+          "giudecca-building-osm-138841795",
+          "giudecca-building-osm-138841875",
+          "giudecca-building-osm-138841880",
+          "giudecca-building-osm-410344929",
+          "giudecca-building-osm-791786675",
+          "giudecca-building-osm-791786679",
+          "giudecca-building-osm-791786680",
+          "giudecca-building-osm-791786681",
+          "giudecca-building-osm-791786684",
+          "giudecca-building-osm-791786685",
+          "giudecca-building-osm-791786686",
+          "giudecca-building-osm-791786691",
+          "giudecca-building-osm-791786692",
+          "giudecca-building-osm-791786693",
+          "giudecca-building-osm-791786694",
+          "giudecca-building-osm-791786704",
+          "giudecca-building-osm-791786721",
+          "giudecca-building-osm-138841401",
+          "giudecca-building-osm-138841925",
+          "giudecca-building-osm-138841932",
+          "giudecca-building-osm-138842903",
+          "giudecca-building-osm-138841293",
+          "giudecca-building-osm-138841295",
+          "giudecca-building-osm-138841918",
+          "giudecca-building-osm-138842426",
+          "giudecca-building-osm-138800846",
+          "giudecca-building-osm-138800860",
+          "giudecca-building-osm-138801142",
+          "giudecca-building-osm-138801988",
+          "giudecca-building-osm-138803429",
+          "giudecca-building-osm-138804160",
+          "giudecca-building-osm-138804234",
+          "giudecca-building-osm-138804274",
+          "giudecca-building-osm-138804331",
+          "giudecca-building-osm-141986583",
+          "giudecca-building-osm-141987828",
+          "giudecca-building-osm-141988229",
+          "giudecca-building-osm-141988654",
+          "giudecca-building-osm-141988730",
+          "giudecca-building-osm-141989567",
+          "giudecca-building-osm-138800450",
+          "giudecca-building-osm-138802674",
+          "giudecca-building-osm-138802723",
+          "giudecca-building-osm-138803055",
+          "giudecca-building-osm-138803063",
+          "giudecca-building-osm-138804156",
+          "giudecca-building-osm-138804169",
+          "giudecca-building-osm-138804209",
+          "giudecca-building-osm-138804237",
+          "giudecca-building-osm-141982581",
+          "giudecca-building-osm-141988146",
+          "giudecca-building-osm-166648900",
+          "giudecca-building-osm-166648902",
+          "giudecca-building-osm-178848007",
+          "giudecca-building-osm-791931463"
+        ],
+        "text": "93 buildings that existed in 1997, including the four Ex-Fregnan Lot 1 ranges, are drawn as flat footprints among extruded neighbours, which reads as cleared ground from every camera."
+      }
+    ]
+  },
+  "bakeCorrections": [
+    {
+      "ids": [
+        "osm-19269850-175f98d4d669b13d"
+      ],
+      "editions": [
+        "1997"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "change": "Stop drawing the church-and-hospice outline at the lower median of its seven CTRN records (7.63 m). Split it, or at least draw the church body from CTRN 2813366 (24.58 m eaves) and the wings from 2813309, 2812329 and 2813310 (15.95–16.67 m). FAI describes the large central dome, and the 1911 Tardivo photoplan (https://www.conoscerevenezia.it/?p=123301) shows it; its dimensions still need a measured source. Grade date and appearance from the 1586 inauguration rather than D."
+    },
+    {
+      "ids": [
+        "giudecca-ex-fregnan-lot-1-ctrn-2826073-1997",
+        "giudecca-ex-fregnan-lot-1-ctrn-2826081-1997",
+        "giudecca-ex-fregnan-lot-1-ctrn-2826083-1997",
+        "giudecca-ex-fregnan-lot-1-ctrn-2826089-1997"
+      ],
+      "editions": [
+        "1997"
+      ],
+      "attributes": [
+        "height",
+        "roof"
+      ],
+      "change": "Extrude the four Ex-Fregnan Lot 1 ranges in 1997 from their own CTRN records (2826073, 2826081, 2826083: 11.07 m eaves; 2826089: 11.07 m eaves on a 3.41 m base), as the Today edition already does, with persistence from the 1996 and 1999 aerials, and grade height and roof C (data/district-work/giudecca-modern.json and public/city/giudecca-1997.geojson)."
+    },
+    {
+      "ids": [
+        "giudecca-building-osm-138841106",
+        "giudecca-building-osm-138841111",
+        "giudecca-building-osm-138841433",
+        "giudecca-building-osm-138842239",
+        "giudecca-building-osm-138843150",
+        "giudecca-building-osm-791404706",
+        "giudecca-building-osm-791404707",
+        "giudecca-building-osm-791404708",
+        "giudecca-building-osm-791404709",
+        "giudecca-building-osm-791404711",
+        "giudecca-building-osm-791404714",
+        "giudecca-building-osm-791404715",
+        "giudecca-building-osm-791404716",
+        "giudecca-building-osm-791404717",
+        "giudecca-building-osm-791404719",
+        "giudecca-building-osm-791404721",
+        "giudecca-building-osm-791404722",
+        "giudecca-building-osm-791404724",
+        "giudecca-building-osm-791404733",
+        "giudecca-building-osm-791404734",
+        "giudecca-building-osm-791404735",
+        "giudecca-building-osm-791404738",
+        "giudecca-building-osm-791404745",
+        "giudecca-building-osm-791404746",
+        "giudecca-building-osm-791404749",
+        "giudecca-building-osm-88078531",
+        "giudecca-building-osm-138841882",
+        "giudecca-building-osm-791404718",
+        "giudecca-building-osm-138843345",
+        "giudecca-building-osm-138843483",
+        "giudecca-building-osm-791786673",
+        "giudecca-building-osm-791786674",
+        "giudecca-building-osm-791786727",
+        "giudecca-building-osm-138841240",
+        "giudecca-building-osm-138841795",
+        "giudecca-building-osm-138841875",
+        "giudecca-building-osm-138841880",
+        "giudecca-building-osm-410344929",
+        "giudecca-building-osm-791786675",
+        "giudecca-building-osm-791786679",
+        "giudecca-building-osm-791786680",
+        "giudecca-building-osm-791786681",
+        "giudecca-building-osm-791786684",
+        "giudecca-building-osm-791786685",
+        "giudecca-building-osm-791786686",
+        "giudecca-building-osm-791786691",
+        "giudecca-building-osm-791786692",
+        "giudecca-building-osm-791786693",
+        "giudecca-building-osm-791786694",
+        "giudecca-building-osm-791786704",
+        "giudecca-building-osm-791786721",
+        "giudecca-building-osm-138841401",
+        "giudecca-building-osm-138841925",
+        "giudecca-building-osm-138841932",
+        "giudecca-building-osm-138842903",
+        "giudecca-building-osm-138841293",
+        "giudecca-building-osm-138841295",
+        "giudecca-building-osm-138841918",
+        "giudecca-building-osm-138842426",
+        "giudecca-building-osm-138800846",
+        "giudecca-building-osm-138800860",
+        "giudecca-building-osm-138801142",
+        "giudecca-building-osm-138801988",
+        "giudecca-building-osm-138803429",
+        "giudecca-building-osm-138804160",
+        "giudecca-building-osm-138804234",
+        "giudecca-building-osm-138804274",
+        "giudecca-building-osm-138804331",
+        "giudecca-building-osm-141986583",
+        "giudecca-building-osm-141987828",
+        "giudecca-building-osm-141988229",
+        "giudecca-building-osm-141988654",
+        "giudecca-building-osm-141988730",
+        "giudecca-building-osm-141989567",
+        "giudecca-building-osm-138800450",
+        "giudecca-building-osm-138802674",
+        "giudecca-building-osm-138802723",
+        "giudecca-building-osm-138803055",
+        "giudecca-building-osm-138803063",
+        "giudecca-building-osm-138804156",
+        "giudecca-building-osm-138804169",
+        "giudecca-building-osm-138804209",
+        "giudecca-building-osm-138804237",
+        "giudecca-building-osm-141982581",
+        "giudecca-building-osm-141988146",
+        "giudecca-building-osm-166648900",
+        "giudecca-building-osm-166648902",
+        "giudecca-building-osm-178848007",
+        "giudecca-building-osm-791931463"
+      ],
+      "editions": [
+        "1997"
+      ],
+      "attributes": [
+        "height",
+        "roof"
+      ],
+      "change": "Stop drawing these buildings as flat fills in public/city/giudecca-1997.geojson. Extrude the matching OpenStreetMap walls in 1997 with the city-1997 pipeline (CTRN eaves with persistence assumed, else the type median), generate their roofs, and grade height and roof C. The matching tile wall IDs are listed under tileWalls; 12 ways have no Today wall and need the type median.",
+      "tileWalls": {
+        "giudecca-building-osm-138841106": [
+          "osm-20804210-7afd397979786661"
+        ],
+        "giudecca-building-osm-138841111": [
+          "osm-490573610-cb093ed2024a5ba9"
+        ],
+        "giudecca-building-osm-138841433": [
+          "osm-490573610-5e96c721866bda42"
+        ],
+        "giudecca-building-osm-138842239": [
+          "osm-20804210-d2ca03e92c64bbb8"
+        ],
+        "giudecca-building-osm-138843150": [
+          "osm-23827960-1f2d7043325879c4"
+        ],
+        "giudecca-building-osm-791404706": [
+          "osm-490573610-bae6d85099bfbf51"
+        ],
+        "giudecca-building-osm-791404707": [],
+        "giudecca-building-osm-791404708": [
+          "osm-490573610-6c123d4de87da97b"
+        ],
+        "giudecca-building-osm-791404709": [
+          "osm-20804210-3fb15be9056c1ce8"
+        ],
+        "giudecca-building-osm-791404711": [
+          "osm-490573610-cc2626d1ad9b72ae"
+        ],
+        "giudecca-building-osm-791404714": [
+          "osm-20804210-443c28f6f7cc3376"
+        ],
+        "giudecca-building-osm-791404715": [
+          "osm-1388415380-eec983b53cf4da04"
+        ],
+        "giudecca-building-osm-791404716": [
+          "osm-490573610-d221b6c858b5463b"
+        ],
+        "giudecca-building-osm-791404717": [
+          "osm-1388415380-f69b88da7bd705ab"
+        ],
+        "giudecca-building-osm-791404719": [],
+        "giudecca-building-osm-791404721": [],
+        "giudecca-building-osm-791404722": [
+          "osm-1388415380-3b75a7741535f183"
+        ],
+        "giudecca-building-osm-791404724": [
+          "osm-1388415380-6bec9a7b328663d8"
+        ],
+        "giudecca-building-osm-791404733": [
+          "osm-7914047330-994086daba2e9261"
+        ],
+        "giudecca-building-osm-791404734": [
+          "osm-1388415380-ca87b48b4ecce276"
+        ],
+        "giudecca-building-osm-791404735": [
+          "osm-490573610-07731dcd1e0b84ff"
+        ],
+        "giudecca-building-osm-791404738": [
+          "osm-7914047330-f44396862face2b1"
+        ],
+        "giudecca-building-osm-791404745": [
+          "osm-1388415380-c7e22a7c422e868a"
+        ],
+        "giudecca-building-osm-791404746": [
+          "osm-7914047330-bab73d187b233712"
+        ],
+        "giudecca-building-osm-791404749": [],
+        "giudecca-building-osm-88078531": [
+          "osm-23827960-dcd85ff8b9a43766"
+        ],
+        "giudecca-building-osm-138841882": [
+          "osm-1388415380-60ba431026971c31"
+        ],
+        "giudecca-building-osm-791404718": [],
+        "giudecca-building-osm-138843345": [
+          "osm-1388412270-3b704c30d0ab6fcd"
+        ],
+        "giudecca-building-osm-138843483": [
+          "osm-1388412270-dfb8fe2d3f61b3ba"
+        ],
+        "giudecca-building-osm-791786673": [
+          "osm-7914047330-35bd0b5c95612dd8"
+        ],
+        "giudecca-building-osm-791786674": [
+          "osm-1388412270-3c346c280d2529fd"
+        ],
+        "giudecca-building-osm-791786727": [],
+        "giudecca-building-osm-138841240": [
+          "osm-23827960-19ee8f7924767dde"
+        ],
+        "giudecca-building-osm-138841795": [
+          "osm-20804210-d7d701e5b1083c14"
+        ],
+        "giudecca-building-osm-138841875": [
+          "osm-490573610-67a6525137efe380"
+        ],
+        "giudecca-building-osm-138841880": [
+          "osm-490573610-e9d3aa38e13f8509"
+        ],
+        "giudecca-building-osm-410344929": [],
+        "giudecca-building-osm-791786675": [
+          "osm-1388413220-abcc979252f7b05f"
+        ],
+        "giudecca-building-osm-791786679": [
+          "osm-20804210-3403ba9c3c99ebee"
+        ],
+        "giudecca-building-osm-791786680": [
+          "osm-1388412270-c591eaa6acd3944b"
+        ],
+        "giudecca-building-osm-791786681": [
+          "osm-490573610-e701a15846611982"
+        ],
+        "giudecca-building-osm-791786684": [
+          "osm-20804210-551c89824717785b"
+        ],
+        "giudecca-building-osm-791786685": [],
+        "giudecca-building-osm-791786686": [
+          "osm-20804210-428b9e5b07123364"
+        ],
+        "giudecca-building-osm-791786691": [
+          "osm-1388412270-e41d0b0cb6aeb89e"
+        ],
+        "giudecca-building-osm-791786692": [
+          "osm-490573610-98579d1ecc948aeb"
+        ],
+        "giudecca-building-osm-791786693": [
+          "osm-1388412270-30b64390af0d8406"
+        ],
+        "giudecca-building-osm-791786694": [
+          "osm-490573610-5d1c90bb0d3eeb81"
+        ],
+        "giudecca-building-osm-791786704": [
+          "osm-1388412270-bea4812774e62a61"
+        ],
+        "giudecca-building-osm-791786721": [
+          "osm-23827960-4c2c210c643fb77a"
+        ],
+        "giudecca-building-osm-138841401": [],
+        "giudecca-building-osm-138841925": [
+          "osm-1388412270-e1fe645b3f23eb49"
+        ],
+        "giudecca-building-osm-138841932": [],
+        "giudecca-building-osm-138842903": [],
+        "giudecca-building-osm-138841293": [
+          "osm-23828290-e5d7a6c83c9af12d"
+        ],
+        "giudecca-building-osm-138841295": [
+          "osm-20804210-dacbc2007e793662"
+        ],
+        "giudecca-building-osm-138841918": [
+          "osm-20804210-5e6369961b2988ac"
+        ],
+        "giudecca-building-osm-138842426": [
+          "osm-20804210-8b15fd71b5b9d1ee"
+        ],
+        "giudecca-building-osm-138800846": [
+          "osm-23828290-856c7cc374c76c7e"
+        ],
+        "giudecca-building-osm-138800860": [
+          "osm-20804210-6ef309186b7fb4ed"
+        ],
+        "giudecca-building-osm-138801142": [
+          "osm-20804210-db6c12837cc99476"
+        ],
+        "giudecca-building-osm-138801988": [
+          "osm-1388010670-559ed6003bcc1dee"
+        ],
+        "giudecca-building-osm-138803429": [],
+        "giudecca-building-osm-138804160": [
+          "osm-20804210-c2860c0cabb3b483"
+        ],
+        "giudecca-building-osm-138804234": [
+          "osm-20804210-96833128949da3bd"
+        ],
+        "giudecca-building-osm-138804274": [
+          "osm-20804210-ebba7a0c24f29a12"
+        ],
+        "giudecca-building-osm-138804331": [
+          "osm-23828290-1ecc7949c45b4f2a"
+        ],
+        "giudecca-building-osm-141986583": [
+          "osm-20804210-07db60df9c12c60f"
+        ],
+        "giudecca-building-osm-141987828": [
+          "osm-20804210-f22df1243bbe3f83"
+        ],
+        "giudecca-building-osm-141988229": [
+          "osm-20804210-40386016652afce8"
+        ],
+        "giudecca-building-osm-141988654": [
+          "osm-23758100-b9cb4ee9792e5632"
+        ],
+        "giudecca-building-osm-141988730": [
+          "osm-20804210-ddfaea6127537a65"
+        ],
+        "giudecca-building-osm-141989567": [
+          "osm-23828290-23a27da61126f8fd"
+        ],
+        "giudecca-building-osm-138800450": [
+          "osm-23828290-ca0bbf2a4793c935"
+        ],
+        "giudecca-building-osm-138802674": [
+          "osm-20804210-e32f3dad487757cb"
+        ],
+        "giudecca-building-osm-138802723": [
+          "osm-20804210-27bf2365db779e06"
+        ],
+        "giudecca-building-osm-138803055": [
+          "osm-20804210-b31cefef404e0bdd"
+        ],
+        "giudecca-building-osm-138803063": [
+          "osm-20804210-6788b4e20ae19c40"
+        ],
+        "giudecca-building-osm-138804156": [
+          "osm-20804210-f3d24d446fdac4e0"
+        ],
+        "giudecca-building-osm-138804169": [
+          "osm-20804210-8b66cf9ce6261bef"
+        ],
+        "giudecca-building-osm-138804209": [
+          "osm-20804210-db08a15dd20b400d"
+        ],
+        "giudecca-building-osm-138804237": [
+          "osm-20804210-89931a3e814985ee"
+        ],
+        "giudecca-building-osm-141982581": [
+          "osm-20804210-29e342fa0ce7e202"
+        ],
+        "giudecca-building-osm-141988146": [
+          "osm-20804210-8f0eb4a7e6604cb6"
+        ],
+        "giudecca-building-osm-166648900": [
+          "osm-19269850-5623cdf3a3a654bf"
+        ],
+        "giudecca-building-osm-166648902": [
+          "osm-20804210-ea9ae6c27c30ff72"
+        ],
+        "giudecca-building-osm-178848007": [
+          "osm-20804210-58711bd54c8b28e1"
+        ],
+        "giudecca-building-osm-791931463": [
+          "osm-20804210-838f8c9966d06045"
+        ]
+      }
+    }
+  ]
+}

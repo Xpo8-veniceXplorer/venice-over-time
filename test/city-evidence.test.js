@@ -529,7 +529,12 @@ test('the 1500 Redentore locator and place notes share bilingual evidence', () =
   const id = 'redentore-pre-church-site'
   assert.deepEqual(evidenceEditionIds.filter(era => revisionIds(era).includes(id)), ['1500'])
   const record = featureEvidence('1500', id)
-  assert.deepEqual(Object.values(record.attributes).map(attr => attr.grade), ['B', 'D', 'D', 'D', 'D', 'B'])
+  // The dot draws no building at this detailed site, so the undrawn attributes are N rather than D.
+  assert.deepEqual(Object.values(record.attributes).map(attr => attr.grade), ['B', 'N', 'N', 'N', 'N', 'B'])
+  for (const attribute of ['footprint', 'height', 'roof', 'appearance']) {
+    assert.match(record.attributes[attribute].note.en, /draws no building/)
+    assert.match(record.attributes[attribute].note.it, /non disegna alcun edificio/)
+  }
   for (const [locale, chronology] of [
     ['en', /Santa Maria degli Angeli.*1530s and 1540s.*1577.*entrance of the later church/],
     ['it', /Santa Maria degli Angeli.*anni Trenta e Quaranta.*1577.*ingresso della chiesa palladiana/],
