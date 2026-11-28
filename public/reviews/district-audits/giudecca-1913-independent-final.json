@@ -12,6 +12,10 @@
     "it": "Quattro dei 12 muri estratti sorgono in orti della pianta Baedeker del 1913 georeferenziata, che mostra a orti la punta orientale e gran parte della riva meridionale. Il complesso delle Zitelle, estratto nel campione, è alto 7,63 m benché il rilievo registri una gronda a 24,58 m entro la stessa sagoma, e restano in piedi muri che la verifica precedente del 1913 aveva sospeso su aree a orto. Il tessuto richiede una maschera d’epoca alla prossima elaborazione."
   },
   "reviewedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
+  "rebasedOnto": {
+    "revision": "1ed34d4e09ff",
+    "note": "The commits between the reviewed revision and this base change no Giudecca tile, roof, scene or early feature."
+  },
   "method": "The shipped walls were decoded from public/city/tiles (scripts/city-audit-tiles.mjs) and assigned to Giudecca by scripts/city-audit-inventory.py. The ordinary sample is the first 12 IDs of auditPlan’s hash order for the run. Each sampled outline was drawn over the edition’s georeferenced survey tiles (public/maps/v1) or, for 1997 and Today, compared with its CTRN record (data/ctrn-venice.json.gz) and OpenStreetMap tags; mandatory IDs come from mandatoryAuditIds and their evidence records. The row was viewed from its fixed cameras.",
   "camerasInspected": "Giudecca district overview (12.3258, 45.427, zoom 14.3, pitch 32, bearing 0) and boundary (12.3269, 45.4279, zoom 15.7, pitch 52, bearing 10), the Il Redentore first, second and third approaches, and close views of the west end, the eastern end and the Zitelle, on a local preview build of 0beff46 in Chrome, with no page errors.",
   "sample": {

@@ -8,10 +8,14 @@
   "date": "2026-11-28",
   "record": "/reviews/district-audits/giudecca-c1346-independent-final.json",
   "note": {
-    "en": "Twelve of the 21 Giudecca features in c. 1346, drawn with a fixed hash, were checked together with the dated Santi Biagio e Cataldo convent, its ground and the later Sant’Eufemia houses. Every grade matches its cited source, and the fixed views show no floating, misplaced or anachronistic geometry. Sant’Eufemia itself is located but not drawn, a limit the medieval church rule records.",
-    "it": "Sono stati verificati 12 dei 21 elementi della Giudecca intorno al 1346, estratti con un hash fisso, insieme al monastero datato dei Santi Biagio e Cataldo, al suo terreno e alle case più tarde di Sant’Eufemia. Ogni grado corrisponde alla fonte citata e le vedute fisse non mostrano geometrie sospese, fuori posto o anacronistiche. La chiesa di Sant’Eufemia è localizzata ma non disegnata, un limite registrato dalla regola sulle chiese medievali."
+    "en": "Twelve of the 21 Giudecca features in c. 1346, drawn with a fixed hash, were checked together with the dated Santi Biagio e Cataldo convent, its ground and the later Sant’Eufemia houses, and the fixed views show nothing out of place. The back fill and the convent ground graded their roofs D although they have no roof, 2.1% of the attributes checked. Every flat Giudecca site patch now grades the roof N, and the re-check passes.",
+    "it": "Sono stati verificati 12 dei 21 elementi della Giudecca intorno al 1346, estratti con un hash fisso, insieme al monastero datato dei Santi Biagio e Cataldo, al suo terreno e alle case più tarde di Sant’Eufemia, e le vedute fisse non mostrano nulla fuori posto. La bonifica retrostante e il terreno del monastero avevano il grado D per la copertura benché non ne abbiano, il 2,1% degli attributi verificati. Ora ogni area piana della Giudecca medievale porta N per la copertura, e la nuova verifica è superata."
   },
   "reviewedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
+  "rebasedOnto": {
+    "revision": "1ed34d4e09ff",
+    "note": "The commits between the reviewed revision and this base change no Giudecca tile, roof, scene or early feature."
+  },
   "method": "The early inventory (scripts/evidence-audit.mjs inventory --early) gives the row’s site and landscape features. The sample is drawn with the auditPlan hash order (sha256 of area, edition, run and ID). Each attribute grade was checked against its cited source records and the early evidence card, and the row was viewed from its fixed cameras.",
   "camerasInspected": "Giudecca district overview (12.3258, 45.427, zoom 14.3, pitch 32, bearing 0) and boundary (12.3269, 45.4279, zoom 15.7, pitch 52, bearing 10) at the working water level with the modern basemap absent, plus close views of the Sant’Eufemia core and the western end, on a local preview build of 0beff46 in Chrome, with no page errors.",
   "sample": {
@@ -40,8 +44,25 @@
   },
   "findings": {
     "checkedAttributes": 96,
-    "failedAttributes": 0,
-    "failureRate": 0,
+    "failedAttributes": 2,
+    "failureRate": 0.0208,
+    "verdictBeforeFix": "corrections-required",
+    "fixedInThisReview": {
+      "ids": [
+        "medieval-giudecca-back-fill",
+        "medieval-giudecca-west-convent-ground"
+      ],
+      "sameCause": [
+        "medieval-giudecca-channel",
+        "medieval-spinale-settled-core"
+      ],
+      "attributes": [
+        "roof"
+      ],
+      "failedAttributesAfterFix": 0,
+      "failureRateAfterFix": 0,
+      "recheck": "data/early-medieval.json now grades the roof of every flat Giudecca ground, marsh and channel patch N in c. 1200 and c. 1346; test/early-medieval.test.js failed before the change and passes after it. No other attribute changed."
+    },
     "features": [
       {
         "id": "medieval-giudecca-back-fill",
@@ -54,8 +75,18 @@
           "appearance": "C",
           "date": "C"
         },
-        "failed": [],
-        "record": "Possible early fourteenth-century garden fill behind Spinale; grades C with schematic extent hold."
+        "gradesAfterFix": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [
+          "roof"
+        ],
+        "record": "Possible early fourteenth-century garden fill behind Spinale; position, footprint, appearance and date C with schematic extent and height D hold. Roof D fails: open ground has no roof, so the grade is N, fixed in this pull request."
       },
       {
         "id": "c1346-giudecca-channel-1",
@@ -250,8 +281,18 @@
           "appearance": "C",
           "date": "C"
         },
-        "failed": [],
-        "record": "Monastic ground of Santi Biagio e Cataldo; grades C hold for a small dry patch with an uncertain shoreline."
+        "gradesAfterFix": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [
+          "roof"
+        ],
+        "record": "Monastic ground of Santi Biagio e Cataldo; position, footprint, appearance and date C and height D hold for a small dry patch with an uncertain shoreline. Roof D fails: open ground has no roof, so the grade is N, fixed in this pull request."
       },
       {
         "id": "c1346-giudecca-west-convent-1",
@@ -271,8 +312,7 @@
     "events": [],
     "visible": [],
     "observations": [
-      "The medieval church rule draws a parish church only on an 1808 parcel, so Sant’Eufemia is listed as left-to-site in data/period-city/medieval-blocks-summary.json and the medieval Giudecca site only labels its ground. The plan requires early detailed sites, not parish churches, before 1500, so this is recorded as a limit rather than an error.",
-      "The flat water, land and marsh polygons of the medieval Giudecca site grade roof D where the attribute does not apply. This is the convention across data/early-medieval.json for ordinary early features; grade N would state it more precisely."
+      "The medieval church rule draws a parish church only on an 1808 parcel, so Sant’Eufemia is listed as left-to-site in data/period-city/medieval-blocks-summary.json and the medieval Giudecca site only labels its ground. The plan requires early detailed sites, not parish churches, before 1500, so this is recorded as a limit rather than an error."
     ]
   },
   "bakeCorrections": []

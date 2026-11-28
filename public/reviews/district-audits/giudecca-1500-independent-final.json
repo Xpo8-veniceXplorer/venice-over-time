@@ -12,6 +12,10 @@
     "it": "Nel 1500 la Giudecca conserva 358 sagome moderne con altezze dalla regola dei piani e solo due gruppi di fronte tracciati. Due dei 12 muri estratti sorgono dove la veduta di de’ Barbari e la pianta di Ughi georeferenziata mostrano orti o riva aperta, e sorgono anche una struttura industriale di 33 m, un corpo industriale di 23 m e le Zitelle, inaugurate nel 1586. Il punto del Redentore ha ora grado N per gli attributi non disegnati; il tessuto richiede una maschera d’epoca alla prossima elaborazione."
   },
   "reviewedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
+  "rebasedOnto": {
+    "revision": "1ed34d4e09ff",
+    "note": "The commits between the reviewed revision and this base change no Giudecca tile, roof, scene or early feature."
+  },
   "method": "The shipped walls were decoded from public/city/tiles (scripts/city-audit-tiles.mjs) and assigned to Giudecca by scripts/city-audit-inventory.py. The ordinary sample is the first 12 IDs of auditPlan’s hash order for the run. Each sampled outline was drawn over the edition’s georeferenced survey tiles (public/maps/v1) or, for 1997 and Today, compared with its CTRN record (data/ctrn-venice.json.gz) and OpenStreetMap tags; mandatory IDs come from mandatoryAuditIds and their evidence records. The row was viewed from its fixed cameras.",
   "camerasInspected": "Giudecca district overview (12.3258, 45.427, zoom 14.3, pitch 32, bearing 0) and boundary (12.3269, 45.4279, zoom 15.7, pitch 52, bearing 10), the Il Redentore first, second and third approaches, and close views of the west end, the eastern end and the Zitelle, on a local preview build of 0beff46 in Chrome, with no page errors.",
   "sample": {
@@ -46,6 +50,7 @@
     "checkedAttributes": 90,
     "failedAttributes": 16,
     "failureRate": 0.1778,
+    "verdictBeforeFix": "corrections-required",
     "fixedInThisReview": {
       "ids": [
         "redentore-pre-church-site"
@@ -57,7 +62,8 @@
         "appearance"
       ],
       "failedAttributesAfterFix": 12,
-      "recheck": "After the fix the four attributes read N with a note that the dot draws no building; position and date stay B, and the four corrected attributes pass. The rate above counts them as found."
+      "failureRateAfterFix": 0.1333,
+      "recheck": "After the fix the four attributes read N with a note that the dot draws no building; position and date stay B, and the four corrected attributes pass. test/city-evidence.test.js failed before the change and passes after it."
     },
     "features": [
       {

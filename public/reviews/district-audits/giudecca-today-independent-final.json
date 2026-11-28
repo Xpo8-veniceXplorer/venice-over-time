@@ -12,6 +12,10 @@
     "it": "I 12 muri estratti corrispondono ai record CTRN, ai piani di OpenStreetMap o alle mediane per tipo. Tre muri verificati mantengono il grado D per una copertura generata dalla sagoma o osservata nell’immagine del 2025 e per una tavolozza desunta dal tipo, benché la regola del proprietario ammetta D solo quando non si sa altro che la presenza di terreno edificato. Le Zitelle sono alte 7,63 m e prive della cupola."
   },
   "reviewedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
+  "rebasedOnto": {
+    "revision": "1ed34d4e09ff",
+    "note": "The commits between the reviewed revision and this base change no Giudecca tile, roof, scene or early feature."
+  },
   "method": "The shipped walls were decoded from public/city/tiles (scripts/city-audit-tiles.mjs) and assigned to Giudecca by scripts/city-audit-inventory.py. The ordinary sample is the first 12 IDs of auditPlan’s hash order for the run. Each sampled outline was drawn over the edition’s georeferenced survey tiles (public/maps/v1) or, for 1997 and Today, compared with its CTRN record (data/ctrn-venice.json.gz) and OpenStreetMap tags; mandatory IDs come from mandatoryAuditIds and their evidence records. The row was viewed from its fixed cameras.",
   "camerasInspected": "Giudecca district overview (12.3258, 45.427, zoom 14.3, pitch 32, bearing 0) and boundary (12.3269, 45.4279, zoom 15.7, pitch 52, bearing 10), the Il Redentore first, second and third approaches, and close views of the west end, the eastern end and the Zitelle, on a local preview build of 0beff46 in Chrome, with no page errors.",
   "sample": {
