@@ -738,17 +738,43 @@
   "santa-croce/1997": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent atlas review SC97-ordinary-2f6717e",
-      "date": "2026-11-24",
-      "record": "/reviews/district-audits/santa-croce-1997-ordinary-reaudit.json",
+      "reviewer": "Independent atlas review · Santa Croce 1997 and Today (GPT Sol)",
+      "date": "2026-11-28",
       "note": {
-        "en": "Accept the ordinary-building evidence corrections for the working preview. All 148 returned claims now display grade D. A new draw of 37 walls found no unsupported grades in 222 checks. The full district review remains open for exact 1997 wall lines, eaves, roofs, finishes, banks and bridge decks.",
-        "it": "Le correzioni ai riscontri sugli edifici ordinari sono approvate per l’anteprima di lavoro. Tutti i 148 riscontri restituiti sono ora di grado D. Un nuovo campione di 37 muri non ha rilevato gradi privi di riscontro in 222 verifiche. La revisione dell’intero settore resta aperta per fili dei muri, gronde, tetti, finiture, rive e impalcati nel 1997."
+        "en": "The 1996 and 1998 aerials show open ground at two sampled sites occupied in the 1997 scene, and the attribute audit exceeds the 2% limit.",
+        "it": "Le riprese aeree del 1996 e del 1998 mostrano aree libere in due siti campionati che risultano edificati nella scena del 1997, e la verifica degli attributi supera la soglia del 2%."
       },
-      "followUp": {
-        "en": "All four flat comparisons opened their own records in English and Italian. Reload and browser history restored the saved 1997 selections. The bus apron and Rio Marin housing still overlap schematic walls or roofs in the normal map.",
-        "it": "Tutti e quattro i confronti planimetrici hanno aperto la propria scheda in italiano e in inglese. Il ricaricamento e la cronologia del browser hanno ripristinato le selezioni salvate per il 1997. Nella mappa ordinaria il piazzale degli autobus e il gruppo di case di Rio Marin si sovrappongono ancora a muri o tetti schematici."
-      }
+      "record": "/reviews/district-audits/santa-croce-1997-independent.json"
+    },
+    "research": {
+      "status": "corrections-required",
+      "reviewer": "Atlas research review · Santa Croce 1997 and Today (Claude Opus 5.5)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The dated sources for September 1997 are registered: Landsat of 17 September 1997, the AIMA flight of August 1996, the MASE colour flight of 9 July 1998, the IUAV frames of 1994 and 1999, the CTRN survey and the 2026 map extract. They place built land and roofs, not wall lines. The post-1997 inventory misses Cruise Terminal 103 and a government building at Piazzale Roma, which the 1996 and 1998 frames show as open ground. The Santa Lucia demolition and station competition each rest on one source, and the Rio Novo date grade B rests on a photograph that has not been inspected.",
+        "it": "Le fonti datate per il settembre 1997 sono registrate: Landsat del 17 settembre 1997, il volo AIMA dell’agosto 1996, il volo a colori MASE del 9 luglio 1998, i fotogrammi IUAV del 1994 e del 1999, il rilievo CTRN e l’estrazione cartografica del 2026. Localizzano il costruito e le coperture, non i fili dei muri. L’inventario delle trasformazioni successive al 1997 non comprende il Terminal Crociere 103 né un edificio pubblico a Piazzale Roma, che i fotogrammi del 1996 e del 1998 mostrano come aree libere. La demolizione di Santa Lucia e il concorso per la stazione poggiano ciascuno su una sola fonte, e il grado B della data del Rio Novo poggia su una fotografia non ancora esaminata."
+      },
+      "record": "/reviews/district-audits/santa-croce-1997-research.json"
+    },
+    "artist": {
+      "status": "passed",
+      "reviewer": "Atlas artist check · Santa Croce 1997 and Today (Claude Opus 5.5)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "All 894 wall features and 1,537 roof and ridge tiers of the 730 ordinary IDs open a record with six graded attributes, notes and source links in English and Italian. The tile grades match the reader. After this PR every mandatory feature cites a source for each attribute, including the San Stae landing shelter.",
+        "it": "Tutti gli 894 muri e i 1.537 elementi di tetto e di colmo dei 730 edifici ordinari aprono una scheda con sei attributi graduati, note e collegamenti alle fonti in inglese e in italiano. I gradi delle tessere coincidono con quelli della scheda. Con questa modifica ogni elemento obbligatorio cita una fonte per ciascun attributo, compresa la pensilina dell’approdo di San Stae."
+      },
+      "record": "/reviews/district-audits/santa-croce-1997-artist.json"
+    },
+    "editor": {
+      "status": "corrections-required",
+      "reviewer": "Atlas historical editor · Santa Croce 1997 and Today (Claude Opus 5.5)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The draw of 37 of 730 ordinary walls and all 15 mandatory records gives 312 attribute checks, of which 19 fail (6.1%). Two sampled walls, part of Cruise Terminal 103 and a government building at Piazzale Roma, stand on ground that the 1996 and 1998 frames show open, so all their attributes fail. The roofs of the causeway and the access deck and the height and roof of the absent fourth bridge should be not applicable, the Santa Lucia dates need a second source and the Rio Novo date B is unconfirmed. Ten walls must be removed from 1997 in the next bake.",
+        "it": "Il campione di 37 dei 730 muri ordinari e tutte le 15 voci obbligatorie danno 312 verifiche, di cui 19 non superate (6,1%). Due muri campionati, parte del Terminal Crociere 103 e di un edificio pubblico a Piazzale Roma, sorgono su aree che i fotogrammi del 1996 e del 1998 mostrano libere, perciò nessuno dei loro attributi è sostenuto. I tetti del ponte stradale e della passerella d’accesso, e l’altezza e il tetto del quarto ponte non ancora costruito, andrebbero indicati come non applicabili; le date di Santa Lucia richiedono una seconda fonte e il grado B della data del Rio Novo non è confermato. Dieci muri vanno tolti dal 1997 nel prossimo calcolo."
+      },
+      "record": "/reviews/district-audits/santa-croce-1997-editor.json"
     }
   },
   "cannaregio/c1863": {
@@ -989,6 +1015,48 @@
         "en": "The audit covers 30 ordinary and seven mandatory records. Aerial views from 1996 and 1998 support two market roofs and the open notch at draw 24. The precise finishes on 17 September 1997 remain unresolved.",
         "it": "La verifica comprende 30 estrazioni ordinarie e sette voci obbligatorie. Le riprese aeree del 1996 e del 1998 documentano due coperture del mercato e il rientro aperto all’estrazione 24. Restano da verificare le finiture esatte del 17 settembre 1997."
       }
+    }
+  },
+  "santa-croce/today": {
+    "research": {
+      "status": "passed",
+      "reviewer": "Atlas research review · Santa Croce 1997 and Today (Claude Opus 5.5)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The Today sources are registered and dated: the 15 November 2026 map extract, its tag snapshot, the CTRN survey with its base of 2007 or earlier, and the façade typology and palette studies. They support grade C for every ordinary attribute. The dated changes at San Stae and the fourth bridge now each cite two independent sources. Later constructions at the Marittima and Piazzale Roma appear in Today from the current map; their dated entries are listed with the 1997 corrections.",
+        "it": "Le fonti per l’edizione attuale sono registrate e datate: l’estrazione cartografica del 15 novembre 2026, l’istantanea dei suoi attributi, il rilievo CTRN con base al 2007 o precedente, e gli studi sui tipi di facciata e sulle tavolozze. Sostengono il grado C per ogni attributo degli edifici ordinari. Le trasformazioni datate di San Stae e del quarto ponte citano ora ciascuna due fonti indipendenti. Le costruzioni successive alla Marittima e a Piazzale Roma compaiono nell’edizione attuale dalla cartografia corrente; le relative voci datate sono elencate tra le correzioni del 1997."
+      },
+      "record": "/reviews/district-audits/santa-croce-today-research.json"
+    },
+    "artist": {
+      "status": "passed",
+      "reviewer": "Atlas artist check · Santa Croce 1997 and Today (Claude Opus 5.5)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "All 1,952 wall features and 2,875 roof and ridge tiers of the 1,343 ordinary IDs open a record with six graded attributes, notes and source links in English and Italian. After this PR, Today pipeline walls state the basis of their outline, roof and façade instead of repeating the height method, and every mandatory feature cites a source for each attribute.",
+        "it": "Tutti i 1.952 muri e i 2.875 elementi di tetto e di colmo dei 1.343 edifici ordinari aprono una scheda con sei attributi graduati, note e collegamenti alle fonti in inglese e in italiano. Con questa modifica i muri della pipeline attuale indicano l’origine di sagoma, tetto e facciata invece di ripetere il metodo dell’altezza, e ogni elemento obbligatorio cita una fonte per ciascun attributo."
+      },
+      "record": "/reviews/district-audits/santa-croce-today-artist.json"
+    },
+    "editor": {
+      "status": "passed",
+      "reviewer": "Atlas historical editor · Santa Croce 1997 and Today (Claude Opus 5.5)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The draw of 68 of 1,343 ordinary walls and all 9 mandatory records gives 462 attribute checks, of which 3 fail (0.6%). Every sampled height traces to its survey, tag, neighbour median or type median. The three failures are the roofs of the road causeway, the fourth bridge and the San Stae access deck, graded C or D where the standard asks for not applicable.",
+        "it": "Il campione di 68 dei 1.343 muri ordinari e tutte le 9 voci obbligatorie danno 462 verifiche, di cui 3 non superate (0,6%). Ogni altezza campionata risale al rilievo, all’attributo, alla mediana dei vicini o a quella del tipo da cui deriva. Le tre verifiche non superate riguardano i tetti del ponte stradale, del quarto ponte e della passerella d’accesso di San Stae, di grado C o D dove la norma richiede «non applicabile»."
+      },
+      "record": "/reviews/district-audits/santa-croce-today-editor.json"
+    },
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent atlas review · Santa Croce 1997 and Today (GPT Sol)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The fixed views show San Stae and the fourth crossing, the event years are corroborated, and the three roof-grade exceptions stay below the 2% audit limit.",
+        "it": "Le viste fisse mostrano San Stae e il quarto ponte, gli anni degli eventi sono corroborati e le tre anomalie nella classificazione delle coperture restano sotto la soglia del 2%."
+      },
+      "record": "/reviews/district-audits/santa-croce-today-independent.json"
     }
   }
 }
