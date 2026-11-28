@@ -28,13 +28,16 @@ test('draw 29 omits just the theatre wall, cap and ridge in 1913', () => {
     if (z === 16) {
       assert.equal(wallAt(anchor, 4, z, true)?.properties.building_id, 'epfl1808-11055')
       assert.equal(wallAt(anchor, 5, z, true), undefined)
+      const neighbour = properties.find(p => p.building_id === 'osm-19269730-3bc6cc183926c8f5' && p.tier === 'wall')
+      assert.match(wallAt([neighbour.building_lon, neighbour.building_lat], 5, z).properties.building_id, /^epfl1808-/)
     }
     for (const [id, edition, expected] of [
       [garden.id, 4, []],
       ['epfl1808-11055', 4, ['wall', 'roof', 'ridge']],
       [garden.id, 5, []],
       [garden.id, 6, ['wall', 'roof', 'ridge']],
-      ['osm-19269730-3bc6cc183926c8f5', 5, ['wall', 'roof', 'ridge']],
+      // The CTRN eaves now measure this neighbour at 7.21 m, so from 1846 its 1808 parcel replaces it.
+      ['osm-19269730-3bc6cc183926c8f5', 5, []],
     ]) {
       const tiers = properties.filter(p => p.building_id === id && p.first <= edition && edition <= p.last)
         .map(p => p.tier)
