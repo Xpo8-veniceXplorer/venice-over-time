@@ -503,7 +503,7 @@ async function checkDownloads(origin, prefix) {
         } else {
           const label = auditDownload ? (locale === 'it' ? 'Scarica il rapporto' : 'Download review report') : reportLabel
           assert.ok(markup.includes(`href="${report}"${auditDownload ? ' download' : ''}>${label}</a>`))
-          assert.ok(markup.includes(note[locale]))
+          assert.ok(markup.includes(h(note[locale])))
           if (followUp) assert.ok(markup.includes(h(followUp[locale])))
         }
       }

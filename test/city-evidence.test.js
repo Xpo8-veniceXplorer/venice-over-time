@@ -8,6 +8,7 @@ import {
 import { featureCard, santaCroce1913SampleCard, santaCroce1913SamplePath } from '../src/review-reader.js'
 import { reconstructionNotes } from '../src/reconstruction-notes.js'
 import { auditPlan, auditResult, mandatoryAuditIds, sheetResiduals } from '../scripts/evidence-audit.mjs'
+import { escape as h } from '../src/template.js'
 
 test('evidence inventory names 56 distinct area–editions and documents pending review', () => {
   assert.equal(coverageRows.length, 56)
@@ -510,7 +511,7 @@ test('the four Santa Croce 1913 sample cards match the downloadable audit', () =
       assert.equal(santaCroce1913SamplePath('1913', id), record)
       const card = santaCroce1913SampleCard(audit, id, locale)
       assert.ok(card.includes(`1913 / ${id} / ${label} ${draw}`))
-      assert.ok(card.includes(row.note[locale]))
+      assert.ok(card.includes(h(row.note[locale])))
       assert.equal((card.match(/<dd>D<\/dd>/g) ?? []).length, 6)
       assert.ok(card.includes(`${record}" download`))
       for (const sourceId of row.sourceIds) assert.ok(card.includes(audit.sources[sourceId].url))
