@@ -13,8 +13,8 @@ import { gunzipSync } from 'node:zlib'
 const todayHeights = JSON.parse(gunzipSync(readFileSync(new URL('../data/period-city/today-heights.json.gz', import.meta.url))))
 const city1997 = Object.fromEntries(JSON.parse(gunzipSync(readFileSync(new URL('../data/period-city/city-1997.geojson.gz', import.meta.url))))
   .features.map(({ id, properties }) => [id, properties]))
-// The pipeline value each edition's re-bake applies.
-const pipelineHeight = { 6: id => city1997[id]?.height, 7: id => todayHeights[id]?.height }
+// The pipeline value each edition's re-bake applies. A 1997 wall without a 1997 row carries the Today estimate back.
+const pipelineHeight = { 6: id => city1997[id]?.height ?? todayHeights[id]?.height, 7: id => todayHeights[id]?.height }
 const pipelineSource = { 6: 'period-city-1997', 7: 'period-city-today' }
 
 test('The Salute and San Stae landing shelters cite sources for every graded attribute', () => {
@@ -113,8 +113,10 @@ test('The Dorsoduro 1997 and Today stage records draw the 5% sample from active 
       })
       assert.equal(walls.length, row.parts, `${era} draw ${row.draw}`)
       // The stage records keep the heights they reviewed. The re-bake after the CTRN attachment (PR #256)
-      // applies the new 1997 and Today estimates, so a pipeline wall now carries its lookup value.
-      if (walls[0].height_source === pipelineSource[slot] && walls[0].height !== row.tileHeightM) {
+      // applies the new 1997 and Today estimates, so a pipeline wall carries its lookup value. A tall component
+      // that keeps its tagged extract height (osm-render-height) and a wall outside the pipeline keep the
+      // reviewed height.
+      if (walls[0].height_source === pipelineSource[slot] && walls[0].height_method !== 'osm-render-height') {
         assert.ok(Math.abs(walls[0].height - pipelineHeight[slot](row.id)) < 0.006, `${era} draw ${row.draw}`)
       } else {
         assert.equal(walls[0].height, row.tileHeightM, `${era} draw ${row.draw}`)
