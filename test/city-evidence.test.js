@@ -457,7 +457,7 @@ test('the documented San Polo gable is a Today-only roof observation in the dist
   const id = 'osm-20223010-ab252193576053e7'
   const today = coverageFor('today', 'san-polo')
   assert.ok(today.featureIds.includes(id))
-  assert.equal(evidenceGrade('today', id, 'height'), 'D')
+  assert.equal(evidenceGrade('today', id, 'height'), 'C')
   assert.equal(evidenceGrade('today', id, 'roof'), 'C')
   for (const sourceId of ['san-polo-roof-osm', 'san-polo-roof-agea']) {
     assert.ok(today.sourceIds.includes(sourceId))

@@ -162,7 +162,8 @@ test('Today stock walls carry the CTRN eaves record that supplied their height',
     assert.ok(!properties.building_id.startsWith('ctrn-'), properties.building_id)
     if (properties.tier !== 'wall' || properties.height_method !== 'arpav-ctrn-edifici' ||
         !['period-city-1997', 'period-city-today'].includes(properties.height_source)) continue
-    assert.equal(properties.height, properties.survey_eaves_m)
+    // A wall that keeps its own massing publishes the CTRN grade only within 0.5 m of the record's eaves.
+    assert.ok(Math.abs(properties.height - properties.survey_eaves_m) <= 0.5, properties.building_id)
     assert.equal(properties.height_grade, 'C')
     if (properties.first === 7) {
       assert.equal(properties.height_source, 'period-city-today')

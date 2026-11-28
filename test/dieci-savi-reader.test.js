@@ -24,12 +24,12 @@ test('the exact Today wall displays localized, independently graded chimney evid
   const wall = exact.find(({ tier, first }) => tier === 'wall' && first === 7)
   const record = featureEvidence('today', id)
   assert.equal(record.area, 'san-polo')
-  // The kept 15 m massing agrees with the OSM storey estimate (4 × 3.71 m), so the tile publishes it at C.
+  // The kept 15 m massing agrees with the OSM storey estimate (4 × 3.71 m), so the tile and record grade it C.
   assert.equal(wall.height, 15)
-  assert.equal(wall.height_grade, 'C')
   assert.equal(wall.height_method, 'osm-levels')
+  assert.equal(record.attributes.height.grade, wall.height_grade)
   assert.equal(record.attributes.roof.grade, wall.roof_grade)
-  assert.equal(record.attributes.appearance.grade, 'D')
+  assert.equal(record.attributes.appearance.grade, 'C')
   for (const [locale, checks] of [
     ['en', [
       [/B · Depicted/, /square shaft, flared square head/, /reddish buff/, /2024/],

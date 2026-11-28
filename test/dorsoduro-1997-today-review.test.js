@@ -135,8 +135,11 @@ test('The Dorsoduro 1997 and Today stage records draw the 5% sample from active 
         const tileGrade = walls[0][attribute + '_grade'] ?? 'C'
         // The re-bake applied the pending bake corrections: pipeline grades replace reviewed D grades, and Today
         // publishes the mapped outline at B (docs/period-city-modern.md). A grade may only improve.
-        if (finding.grade !== tileGrade) assert.ok('ABCD'.indexOf(tileGrade) < 'ABCD'.indexOf(finding.grade) &&
-          editor.bakeCorrections, `${era} draw ${row.draw} ${attribute}`)
+        if (finding.grade !== tileGrade) {
+          const pipeline = slot === 7 && attribute === 'footprint' ? 'B' : 'C'
+          assert.ok(tileGrade === pipeline && 'ABCD'.indexOf(pipeline) < 'ABCD'.indexOf(finding.grade) &&
+            walls[0].height_source === pipelineSource[slot], `${era} draw ${row.draw} ${attribute}`)
+        }
         for (const id of finding.sourceIds) assert.ok(editor.sources[id], id)
       }
     }
