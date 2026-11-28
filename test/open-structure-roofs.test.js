@@ -70,10 +70,22 @@ test('the stone Rialto cites its span readings and dated roof depictions', () =>
   assert.deepEqual(featureEvidence('1997', 'ponte-di-rialto').attributes.roof.sourceIds,
     ['rialto-orthophoto-1996', 'rialto-orthophoto-1998', 'rialto-roof-photo-2024'])
   assert.deepEqual(featureEvidence('today', 'ponte-di-rialto').attributes.roof.sourceIds, ['rialto-roof-photo-2024'])
-  for (const year of [1590, 1592]) {
+  // Petrecca's Dizionario Biografico entry corroborates the 1590 arch. The 1592 shop date rests on one account.
+  for (const [year, status] of [[1590, 'corroborated'], [1592, 'record-needed']]) {
     const event = featureEvidence('c1729', 'ponte-di-rialto').events.find(({ earliest }) => earliest === year)
     assert.ok(event.sourceIds.includes('rialto-inscription-1591'), String(year))
-    assert.equal(event.status, 'record-needed', String(year))
+    assert.equal(event.status, status, String(year))
+  }
+  assert.ok(featureEvidence('c1729', 'ponte-di-rialto').events.find(({ earliest }) => earliest === 1590)
+    .sourceIds.includes('rialto-dbi-da-ponte'))
+  // Every stone edition cites a dated depiction of the roofs, not only the published dimensions.
+  for (const era of evidenceEditionIds.slice(1)) {
+    const { roof } = featureEvidence(era, 'ponte-di-rialto').attributes
+    assert.equal(roof.grade, 'C', era)
+    assert.ok(roof.sourceIds.some(id => /canaletto|photochrom|orthophoto|photo-2024/.test(id)), era)
+    assert.ok(!roof.sourceIds.includes('rialto-size'), era)
+    assert.match(roof.note.en, /roof/, era)
+    assert.match(roof.note.it, /tett|copertur/, era)
   }
 })
 
@@ -104,6 +116,7 @@ test('the place story cites the same added sources as the evidence records', () 
     ['san-giorgio-maggiore', 1791, 'san-giorgio-levi-1890'], ['san-giorgio-maggiore', 1951, 'giorgio-cini-census'],
     ['santa-lucia', 1861, 'santa-lucia-tassini'], ['santa-lucia', 1934, 'santa-lucia-vallot-jury-1935'],
     ['ponte-di-rialto', 1590, 'rialto-inscription-1591'], ['ponte-di-rialto', 1592, 'rialto-inscription-1591'],
+    ['ponte-di-rialto', 1590, 'rialto-dbi-da-ponte'],
   ]) {
     const observation = byId.get(place).observations.find(entry => entry.year === year)
     const urls = (observation.citations ?? []).map(({ url }) => url)
