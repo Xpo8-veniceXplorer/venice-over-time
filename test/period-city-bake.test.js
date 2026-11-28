@@ -92,8 +92,15 @@ test('the Strada Nova parcels stand in 1846 and the 1871 cut opens the street fr
     }
   }
   const cited = overview.filter(p => p.tier === 'wall' && String(p.event_ids).split(',').includes('strada-nova-cut'))
-  // Cut remainders narrower than about 3 m do not stand, so a few strips along the street are gone.
-  assert.ok(cited.length > 15)
+  assert.deepEqual([...new Set(cited.map(p => p.building_id))].sort(), [
+    'epfl1808-10193', 'epfl1808-10221', 'epfl1808-10223', 'epfl1808-10230', 'epfl1808-10244', 'epfl1808-10250',
+    'epfl1808-10255', 'epfl1808-10258', 'epfl1808-10322', 'epfl1808-10352', 'epfl1808-10356', 'epfl1808-10362',
+    'epfl1808-10366', 'epfl1808-10370', 'epfl1808-10372', 'epfl1808-10472', 'epfl1808-10823', 'epfl1808-15829',
+  ])
+  // The cut leaves only strips narrower than about 3 m of these parcels, which do not stand once it applies.
+  for (const id of ['epfl1808-10220', 'epfl1808-10257', 'epfl1808-10351', 'epfl1808-10359']) {
+    assert.ok(!overview.some(p => p.building_id === id && p.tier === 'wall' && p.last >= 4), id)
+  }
   assert.ok(cited.every(p => p.height_source === 'epfl-1808-parcels'))
   // The cut is cited only once it applies.
   assert.ok(cited.every(p => effect.after.includes(p.first) && effect.after.includes(p.last)))
@@ -257,9 +264,11 @@ test('no ordinary wall keeps a placeholder height in 1500–Today outside the do
   const typology = overview.filter(p => p.tier === 'wall' && p.height_source === 'period-city-typology')
   assert.ok(typology.some(p => p.first === 0) && typology.some(p => p.last === 5))
   for (const wall of typology) {
-    // In 1500 the San Giorgio outlines stand in for the earlier complex, and the site record grades their height D.
-    const proxy = /stand in for the earlier Benedictine complex/.test(tileEvidence.records[wall.evidence_id]?.note.en)
-    assert.equal(wall.height_grade, proxy && wall.first === 0 && wall.last === 0 ? 'D' : 'C', wall.building_id)
+    // In 1500 the San Giorgio outlines stand in for the earlier complex, and in c. 1729 the campanile for the tower that
+    // fell in 1774, so the site record grades their height D.
+    const proxy = /stand in for the earlier Benedictine complex|stands in for that earlier tower/
+      .test(tileEvidence.records[wall.evidence_id]?.note.en)
+    assert.equal(wall.height_grade, proxy && wall.last <= 1 ? 'D' : 'C', wall.building_id)
     assert.ok(wall.last <= 5, wall.building_id)
     if (wall.height_method === 'footprint-area') assert.ok([2, 3, 4].map(n => n * 3.1).some(h => Math.abs(h - wall.height) < 0.01) ||
       (wall.first === 0 && Math.abs(wall.height - 6.2) < 0.01), wall.building_id)

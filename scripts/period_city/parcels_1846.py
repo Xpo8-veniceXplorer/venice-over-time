@@ -41,13 +41,13 @@ STOREY = 3.1
 ENTRIES = (ROOT / '.cache/epfl-1808-entries.csv', 'https://raw.githubusercontent.com/epfl-timemachine/venice-1808-landregister/'
            '15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717/venice_1808_landregister_textual_entries.csv',
            '846f009f02493807ab504acd0ffc239cc7ceb0127beccf412ac1aa9828021f31')
-ORDINALS = ('primo', 'secondo', 'terzo', 'quarto', 'quinto', 'sesto', 'settimo')
-ORDINAL_EN = ('first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh')
+ORDINALS = ('primo', 'secondo', 'terzo', 'quarto', 'quinto', 'sesto', 'settimo', 'ottavo', 'nono')
+ORDINAL_EN = ('first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth')
 # An entry that speaks of floors ("piano", "piani", and the spellings "paino" and "pano") names each one by an ordinal
 # word or numeral, before or after the noun: "al primo, secondo, e terzo piano", "al primo piano, e secondo",
 # "al primo. 2° e 3° piano".
 FLOOR_WORD = re.compile(r'p(?:ia|ai)n[oi]|\bpano\b', re.I)
-FLOOR_NAMES = re.compile(r'\b(' + '|'.join(ORDINALS) + r')\b|\b([1-7])°', re.I)
+FLOOR_NAMES = re.compile(r'\b(' + '|'.join(ORDINALS) + r')\b|\b([1-9])°', re.I)
 
 
 def records(path=OUTPUT / FILENAME):

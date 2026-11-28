@@ -1130,6 +1130,16 @@ def castello_c1886():
 
 
 
+DRAWN_APPEARANCE = {
+    'en': ' The atlas draws plain walls with at most the generic façade of the building type, not these details, so the drawn appearance is graded C.',
+    'it': ' L’atlante disegna muri semplici, al più con la facciata generica del tipo edilizio, senza questi dettagli: l’aspetto disegnato ha quindi grado C.',
+}
+UNDRAWN_DOME = {
+    'en': ' The dome is not drawn: its diameter is unknown and the roof bake has no dome form, so the nave gable is the highest drawn roof.',
+    'it': ' La cupola non è disegnata: il diametro è ignoto e il calcolo dei tetti non ha una forma a cupola, perciò il frontone della navata è la copertura più alta disegnata.',
+}
+
+
 def lost_buildings(evidence, pipelines):
     """The lost buildings of Piazza San Marco traced for 1500 and c. 1729. Each stands as a wall with its traced height,
     roof form and grades, and cuts the roof units it meets (docs/period-city.md#lost-buildings-of-piazza-san-marco)."""
@@ -1157,11 +1167,18 @@ def lost_buildings(evidence, pipelines):
             cut = LineString([(centre.x - along[0], centre.y - along[1]), (centre.x + along[0], centre.y + along[1])])
             parts = sorted(features(split(footprint, cut), 'Polygon'), key=lambda part: part.wkb)
         notes = {attribute: packet['reasons'][p['gradeReasons'][attribute]] for attribute in bake.ATTRIBUTES}
+        traced = dict(p['grades'])
+        # The renderer draws plain walls with at most the generic façade of the type, not the depicted details.
+        if traced['appearance'] in 'AB':
+            traced['appearance'] = 'C'
+            notes['appearance'] = {language: notes['appearance'][language] + DRAWN_APPEARANCE[language] for language in ('en', 'it')}
+        if 'dome' in roof:
+            notes['roof'] = {language: notes['roof'][language] + UNDRAWN_DOME[language] for language in ('en', 'it')}
         key = evidence.key('l', 'traced', p['note'], {attribute: p['sourceIds'] for attribute in bake.ATTRIBUTES}, notes)
         events = sorted(event for event in (p.get('removedBy'), p.get('builtBy')) if event)
         for event_id in events:
             evidence.event(pipelines.events[event_id])
-        grades = {f'{attribute}_grade': grade for attribute, grade in p['grades'].items()}
+        grades = {f'{attribute}_grade': grade for attribute, grade in traced.items()}
         for part in parts:
             building(p['first'], p['last'], part, p['height'], bake.tone(p['id']), p['id'], part.representative_point(),
                      wall_decimals=8, height_source=bake.TRACED_SOURCE, facade_type=p['type'], evidence_id=key,

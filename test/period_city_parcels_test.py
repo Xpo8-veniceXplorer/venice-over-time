@@ -86,6 +86,8 @@ class PeriodCityParcelsTest(unittest.TestCase):
                                ("Porzione di casa d'affitto al primo piano, e secondo, e terzo di propria abitazione", 3),
                                ("Casa d'affitto al primo. 2° e 3° piano", 3), ("Porzione di casa d'affitto al terzo paino", 3),
                                ("Appartamento di proprio uso al sesto piano e d'affitto al settimo", 7),
+                               ("Porzione di casa d'affitto al secondo, terzo, quarto, ottavo, sesto, settimo piano", 8),
+                               ("Casa d'affitto al 6°. 7° e 8° piano", 8),
                                ('Casa in pian terreno e corte', 0), ('Casa goduta dal Primo Prete', 0), ('Bottega', 0)]:
             self.assertEqual(named_floor(quality), floor, quality)
 

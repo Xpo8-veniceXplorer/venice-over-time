@@ -11314,6 +11314,56 @@
         ]
       },
       "effectNote": "1500 precedes the church; c. 1729 follows it (public/reviews/district-audits/giudecca-1500-independent-final.json)."
+    },
+    {
+      "id": "san-giorgio-campanile-rebuilt",
+      "title": {
+        "en": "San Giorgio Maggiore campanile rebuilt",
+        "it": "Ricostruzione del campanile di San Giorgio Maggiore"
+      },
+      "kind": "construction",
+      "area": [
+        "san-marco"
+      ],
+      "earliest": 1774,
+      "latest": 1791,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The building accounts of the 1774–1791 rebuilding were not located online.",
+      "secondarySources": [
+        {
+          "title": "Cesare Augusto Levi, I campanili di Venezia (1890), §67, p. 42",
+          "url": "https://archive.org/download/icampanilidivene00levi/page/n43",
+          "note": "The earlier tower fell on 27 February 1774 and the present tower was completed on 24 December 1791."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            397824459,
+            777223382
+          ],
+          "note": "The two OSM parts of the present campanile, the stock components osm-3978244592-6130e9187370a4aa and osm-7772233822-b93d68e722cba9d2."
+        }
+      ],
+      "dateGrade": "B",
+      "dateNote": "One detailed nineteenth-century history gives the fall of the earlier tower and the completion of the present one to the day. The building accounts were not checked.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "effectNote": "1500 and c. 1729 show the earlier tower, whose form is not recorded; the present outline stands in for it as a proxy (public/reviews/district-audits/san-marco-c1886-independent-final.json)."
     }
   ]
 }

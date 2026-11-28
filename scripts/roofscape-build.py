@@ -261,7 +261,8 @@ def main():
                     # A reviewed pipeline roof keeps its wall's evidence key, grades and events, because a
                     # quantized eave can lie outside the vector wall that the picker would otherwise read.
                     tags = {key: value for key, value in {**props, **variant}.items() if key in PIPELINE_TAGS}
-                    if review and 'evidence_id' in tags:
+                    # A tapered cap with its own evidence keeps the key too, as the San Rocco dome does.
+                    if (review or taper_colour) and 'evidence_id' in tags:
                         reference.extend([tags] if taper_colour else [None, tags])
                     references.append(reference)
                 faces.extend(positions)

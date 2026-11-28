@@ -57,6 +57,16 @@ SESTIERI = {'Cannaregio', 'Castello', 'Dorsoduro', 'San Marco', 'San Polo', 'San
 # (OSM way 138804537) is dated by the event list from c. 1729 (san-marco-1500 and san-marco-c1886 final reviews).
 SAN_GIORGIO = 'Isola di San Giorgio Maggiore'
 SAN_GIORGIO_CHURCH = ('san-giorgio-maggiore-church', 138804537)
+# The present campanile, completed in 1791 after the earlier tower fell in 1774 (Levi 1890, §67, p. 42).
+SAN_GIORGIO_TOWER = ('san-giorgio-campanile-rebuilt', {'osm-3978244592-6130e9187370a4aa', 'osm-7772233822-b93d68e722cba9d2'})
+SAN_GIORGIO_TOWER_NOTES = {
+    'before': (' The present campanile was completed in 1791, after the earlier tower fell in 1774 (Levi 1890). This outline stands in for that earlier tower, whose form is not recorded, so its footprint, height, roof and appearance are proxies.',
+               ' Il campanile attuale fu ultimato nel 1791, dopo il crollo della torre precedente nel 1774 (Levi 1890). Questa sagoma rappresenta la torre precedente, di cui non è nota la forma: sagoma, altezza, copertura e aspetto sono approssimazioni.'),
+    'after': (' It is the campanile completed on 24 December 1791, after the earlier tower fell in 1774 (Levi 1890).',
+              ' È il campanile ultimato il 24 dicembre 1791, dopo il crollo della torre precedente nel 1774 (Levi 1890).'),
+    'kept': (' This wall keeps the massing that its own record and frontage are fitted to, so its height is a placeholder.',
+             ' Questo muro conserva la volumetria a cui sono adattate la sua scheda e la sua facciata: l’altezza è quindi provvisoria.'),
+}
 SAN_GIORGIO_1500 = {
     'en': ' On San Giorgio Maggiore these modern outlines stand in for the earlier Benedictine complex that the 1500 woodcut shows, which Palladio’s church and the later monastery replaced. Their footprint, height, roof and appearance are proxies (D), as the site record grades them.',
     'it': ' Su San Giorgio Maggiore queste sagome moderne rappresentano il precedente complesso benedettino raffigurato nella xilografia del 1500, sostituito dalla chiesa di Palladio e dal monastero successivo. Sagoma, altezza, copertura e aspetto sono approssimazioni (D), come nella scheda del sito.',
@@ -132,6 +142,11 @@ REFERENCES = {
                    'Juergen Schulz, Jacopo de’ Barbari’s View of Venice (1978)'),
     'frari-history': ('Basilica dei Frari, official site', 'Basilica dei Frari, sito ufficiale'),
 }
+ERAS = ('1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today')
+# A theatre hall whose shorter predecessor stood on part of the 1808 outline in an edition (data/period-city/events.json).
+THEATRE_PREDECESSORS = {'teatro-san-cassiano-rebuilt': {1: {
+    'en': 'In this edition a shorter theatre stood on part of this outline: the Tron theatre, first recorded in 1581 and opened for opera in 1637, was lengthened over two houses for a deeper stage in 1763, to the hall the 1808 register names. No source maps the shorter theatre, so the site is marked and no building is drawn.',
+    'it': 'In questa edizione su parte di questa sagoma sorgeva un teatro più corto: il teatro Tron, documentato dal 1581 e aperto all’opera nel 1637, fu allungato su due case nel 1763 per un palcoscenico più profondo, fino alla sala registrata nel catasto del 1808. Nessuna fonte mostra la pianta del teatro più corto: si segna il sito e non si disegna alcun edificio.'}}}
 # Façade types of the modern height pipeline, mapped onto src/facade-types.js. 'none' draws no type façade.
 MODERN_FACADES = {'casa': 'casa', 'palazzo': 'palazzo', 'industrial': 'industrial', 'commercial': 'institutional',
                   'pavilion': 'none', 'church': 'none', 'tower': 'none'}
@@ -378,11 +393,21 @@ def event_surfaces(context, surface):
         slots = sorted(set(event['effect']['before']) & set(BLOCK_EDITIONS))
         if not halls or not slots:
             continue
-        surface(f'{event["id"]}-site', 'site-locator', slots[0], slots[-1], union_all(halls))
-        added.append(dict(event_record(context, event['id'], f'{event["id"]}-site', 'site-locator', slots[0], slots[-1], {
+        houses = {
             'en': 'The 1808 register names this hall as a theatre, built after this edition. No source shows the houses that stood here before it, so the site is marked and no building is drawn.',
-            'it': 'Il catasto del 1808 indica questa sala come teatro, costruito dopo questa edizione. Nessuna fonte mostra le case che vi sorgevano prima: si segna il sito e non si disegna alcun edificio.'}),
-            grades=dict(position='C', footprint='D', height='D', roof='D', appearance='D', date=event['dateGrade'])))
+            'it': 'Il catasto del 1808 indica questa sala come teatro, costruito dopo questa edizione. Nessuna fonte mostra le case che vi sorgevano prima: si segna il sito e non si disegna alcun edificio.'}
+        notes = [(slot, THEATRE_PREDECESSORS.get(event['id'], {}).get(slot, houses)) for slot in slots]
+        runs = []
+        for slot, note in notes:
+            if runs and runs[-1][2] == note and runs[-1][1] == slot - 1:
+                runs[-1][1] = slot
+            else:
+                runs.append([slot, slot, note])
+        for index, (first, last, note) in enumerate(runs):
+            site = f'{event["id"]}-site' + (f'-{ERAS[first]}' if index else '')
+            surface(site, 'site-locator', first, last, union_all(halls))
+            added.append(dict(event_record(context, event['id'], site, 'site-locator', first, last, note),
+                              grades=dict(position='C', footprint='D', height='D', roof='D', appearance='D', date=event['dateGrade'])))
     # The Rio Novo was cut in 1932–33 through ground that the 1808 register maps as land.
     novo = context.way(178854210).buffer(14, cap_style='flat')
     novo_land = context.modern_water.intersection(novo).intersection(context.register_land)
@@ -723,8 +748,16 @@ def modern_heights(buildings, bespoke, reviewed, special, evidence):
                 height = round(dome['height'] - dome['rise'], 2)
                 italian = {f'{name}_it': f'{value:g}'.replace('.', ',') for name, value in
                            (('rise', dome['rise']), ('height', dome['height']), ('seat', height))}
-                key = evidence.amended(key, {language: text.format(seat=height, **dome, **italian)
-                                             for language, text in DOME_NOTE.items()})
+                addition = {language: text.format(seat=height, **dome, **italian) for language, text in DOME_NOTE.items()}
+                # The tagged way supplies the height and the cap, and the roof row explains the cap.
+                way = f'osm-way-{dome["way"]}-v{dome["version"]}'
+                evidence.cite(way, f'OpenStreetMap · way {dome["way"]} v{dome["version"]}',
+                              f'https://www.openstreetmap.org/way/{dome["way"]}/history/{dome["version"]}')
+                record = evidence.records[key]
+                key = evidence.registered(key.rstrip('0123456789'), record['kind'],
+                                          {language: text + addition[language] for language, text in record['note'].items()},
+                                          dict(record['sources'], height=[evidence.source(way)], roof=[evidence.source(way)]),
+                                          {'roof': {language: text.strip() for language, text in addition.items()}})
                 survey.update(taper_rise=dome['rise'], taper_colour=dome['colour'])
             plans[edition][identifier] = (dict(height_source=MODERN_SOURCES[edition], height_method=method,
                                                facade_type='none' if silhouette else modern_facade(kind, method),
@@ -951,6 +984,22 @@ class Carryback:
         return dict(height_source=KEPT_SOURCE, height_method=BLOCK_SOURCE if block else PARCEL_SOURCE, evidence_id=key,
                     parcel_id=parcel, **values), host['height']
 
+    def facade_today(self, identifier, stock_height):
+        """Changes and height for a wall kept for its listed façade that lies mostly off the 1808 records: its Today
+        height, assuming the building persisted."""
+        row = today_row(self.today, identifier, stock_height)
+        surveyed = row['source'].startswith(('arpav', 'ctrn'))
+        note = {
+            'en': 'This modern outline is kept for its listed or pilot façade. Less than half of it lies on 1808 parcels or roof units, so its height is the Today estimate, assuming the building persisted, and its roof and appearance are inferred from its type.',
+            'it': 'Questa sagoma moderna è mantenuta per la sua facciata schedata o pilota. Meno della metà ricade su particelle o unità di tetto del 1808: l’altezza è quindi la stima odierna, nell’ipotesi che l’edificio sia rimasto, e copertura e aspetto sono dedotti dal tipo.',
+        }
+        key = self.evidence.key('c', 'persisted', note, {
+            'position': ['openstreetmap'], 'footprint': ['openstreetmap'],
+            'height': ['arpav-ctrn-edifici'] if surveyed else ['openstreetmap'], 'roof': TYPOLOGY, 'appearance': TYPOLOGY,
+            'date': ['epfl-1808']})
+        return dict(height_source=KEPT_SOURCE, height_method=row['source'], evidence_id=key,
+                    **grades({attribute: 'C' for attribute in ATTRIBUTES})), round(row['height'], 2)
+
     def dated_stock(self, identifier, stock_height):
         """Changes and height for stock with a dated first edition: its Today height, assuming the building persisted,
         and the date of its dated construction where the event list has one."""
@@ -995,6 +1044,8 @@ class Carryback:
         if edition == 0:
             changes.update(evidence_id=evidence.amended(changes['evidence_id'], SAN_GIORGIO_1500),
                            **grades({attribute: 'D' for attribute in ATTRIBUTES}, position='C', date='C'))
+        elif identifier in SAN_GIORGIO_TOWER[1]:
+            changes.update(self.campanile(changes['evidence_id'], edition))
         elif footprint.intersection(self.church).area >= 0.5 * footprint.area and \
                 edition in context.slots(SAN_GIORGIO_CHURCH[0], 'after'):
             event = context.events[SAN_GIORGIO_CHURCH[0]]
@@ -1006,6 +1057,32 @@ class Carryback:
             changes.update(evidence_id=evidence.registered(changes['evidence_id'].rstrip('0123456789'), record['kind'], note, sources),
                            event_ids=SAN_GIORGIO_CHURCH[0], date_grade='C')
         return changes, height
+
+    def campanile(self, key, edition, kept=False):
+        """Date evidence of the San Giorgio campanile: a proxy for the earlier tower before 1791, the present tower after.
+        A wall kept for its own record and frontage keeps its placeholder height."""
+        context, evidence = self.context, self.evidence
+        site = SAN_GIORGIO_TOWER[0]
+        event = context.events[site]
+        evidence.event(event)
+        record = evidence.records[key]
+        before = edition in context.slots(site, 'before')
+        additions = [SAN_GIORGIO_TOWER_NOTES['kept']] if kept else []
+        additions.append(SAN_GIORGIO_TOWER_NOTES['before' if before else 'after'])
+        note = {language: text + ''.join(addition[index] for addition in additions)
+                for index, (language, text) in enumerate(record['note'].items())}
+        sources = dict(record['sources'], date=[EVENT_REFERENCE + site])
+        values = ({attribute: 'D' for attribute in ATTRIBUTES} | {'position': 'C', 'date': 'C'}) if before else \
+            ({attribute: 'C' for attribute in ATTRIBUTES} | {'date': event['dateGrade'], **({'height': 'D', 'appearance': 'D'} if kept else {})})
+        return dict(evidence_id=evidence.registered(key.rstrip('0123456789'), record['kind'], note, sources),
+                    event_ids=site, **grades(values))
+
+    def kept_campanile(self, identifier, edition, stock_height):
+        """Changes and height for a campanile wall kept for its own record: its massing with the date evidence."""
+        note = {'en': 'This modern outline is the campanile of San Giorgio Maggiore.', 'it': 'Questa sagoma moderna è il campanile di San Giorgio Maggiore.'}
+        key = self.evidence.key('k', 'kept-tall', note, {attribute: ['openstreetmap'] for attribute in ATTRIBUTES})
+        changes = self.campanile(key, edition, kept=True)
+        return dict(changes, height_source=STOCK_SOURCE), stock_height
 
     def storey_estimate(self, kind, identifier, edition, footprint, stock_height):
         """The storey rule's changes and height, before the San Giorgio site record adjusts them."""
@@ -1062,6 +1139,11 @@ def kept_heights(carryback, classes, pieces, stock_heights, bespoke, extra, spec
         if kind not in STOREY_NOTES:
             continue
         reason = kept_reason(identifier, edition, bespoke, extra, special)
+        # The San Giorgio campanile kept for its 1913 card and frontage keeps its massing and takes its date evidence.
+        if reason and identifier in SAN_GIORGIO_TOWER[1]:
+            exceptions[edition][identifier] = reason
+            plan[identifier][edition] = carryback.kept_campanile(identifier, edition, stock_heights[identifier])
+            continue
         if reason == 'special:' + FOLLOWS_PIPELINE[1]:
             plan[identifier][edition] = carryback.dated_stock(identifier, stock_heights[identifier])
             continue
@@ -1112,6 +1194,9 @@ def kept_pipeline(carryback, classes, pieces, stock_heights, bespoke, special, h
         host, share = hosts(edition, footprint)
         if host and share >= REGISTER_SHARE:
             plan[identifier][edition] = carryback.facade_host(edition, host)
+        elif identifier in carryback.today:
+            # Mostly off the 1808 records, the wall takes its Today height, assuming the building persisted.
+            plan[identifier][edition] = carryback.facade_today(identifier, stock_heights[identifier])
 
 
 def restyled_runs(plan):
