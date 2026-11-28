@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { earlyLandscape } from '../src/early-landscape.js'
+import { earlyLandscape, earlySeaLevels } from '../src/early-landscape.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
 import { earlyCoverageRows, earlyEditionIds } from '../src/early-editions.js'
 import { churchReadings, waterLevels } from '../src/state.js'
@@ -69,6 +69,12 @@ test('the medieval terrain audit includes all Giudecca cells and their published
   }
 })
 
+// The terrain classes relative to a water level, as in data/early-lagoon/build.py.
+function classify(surface, water) {
+  const relative = Math.round((surface - water) * 10000) / 10000
+  return relative >= 0.3 ? 'land' : relative >= 0 ? 'marsh' : relative >= -0.5 ? 'mudflat' : 'channel'
+}
+
 test('the northern stage audits record every current grade from 421 to c. 840', () => {
   const report = auditEarlyPolygons()
   for (const [eraId, sites, cells] of [['421', 12, 30], ['c540', 15, 35], ['c700', 6, 34], ['c840', 2, 34]]) {
@@ -86,7 +92,15 @@ test('the northern stage audits record every current grade from 421 to c. 840', 
       for (const [name, { grade, outcome }] of Object.entries(attributes)) assert.equal(outcome === 'not-applicable', grade === 'N', `${id}/${name}`)
       assert.equal(record.placeholderAttributes.includes('roof'), record.grades.roof === 'D', id)
     }
-    assert.equal(editor.checks.sensitiveCells, north(edition.terrain).filter(record => record.sensitive).length, eraId)
+    // Each record counts sensitive cells at the water levels it states. Records
+    // made before the index-point levels keep their earlier levels, so classify
+    // the current surfaces at those levels.
+    const { low, working, high } = editor.checks.waterLevelsMZMPS
+    const shift = working - earlySeaLevels[eraId].working
+    const sensitiveAtRecordedLevels = north(edition.terrain).filter(({ surfaceM }) =>
+      classify(surfaceM + shift, low) !== classify(surfaceM + shift, high)).length
+    assert.equal(editor.checks.sensitiveCells, sensitiveAtRecordedLevels, eraId)
+    if (shift === 0) assert.equal(editor.checks.sensitiveCells, north(edition.terrain).filter(record => record.sensitive).length, eraId)
   }
 })
 
