@@ -1938,6 +1938,10 @@
       "fix": "Replace the D grades with C (roof from the 2025 view, appearance from the building type and current photographs) in data/district-work/giudecca-today-ponte-scuole.json, src/city-evidence.js and the Junghans packet, and re-bake the tile grades."
     }
   ],
+  "tablesChangedAfterAudit": {
+    "en": "PR #256 changed city-1997.geojson.gz, today-heights.json.gz and osm-tags.json.gz after this audit, including building types from the OSM class. The city tiles were not re-baked, so the shipped geometry audited here is unchanged; every trace above refers to the tables at the reviewed revision.",
+    "it": "La PR #256 ha modificato city-1997.geojson.gz, today-heights.json.gz e osm-tags.json.gz dopo questa verifica, compresi i tipi edilizi ricavati dalla classe OSM. Le tessere urbane non sono state rielaborate, quindi la geometria pubblicata qui verificata non cambia; ogni riscontro si riferisce alle tabelle della revisione esaminata."
+  },
   "sources": {
     "wv3-2025": {
       "title": "Esri World Imagery, WorldView-3 Venice block, 30 March 2025",

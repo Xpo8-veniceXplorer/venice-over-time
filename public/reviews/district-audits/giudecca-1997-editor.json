@@ -1479,7 +1479,7 @@
     {
       "ids": "93 flat building footprints in data/giudecca-1997.json (89 giudecca-building-* and 4 ex Fregnan lot 1)",
       "attribute": "height, roof",
-      "fix": "Extrude each shape instead of drawing it at zero height. scripts/period_city/modern.py applies the scene mask before it computes 1997 heights, so the heights cannot come from the 1997 table. For each shape, take the Today table value (data/period-city/today-heights.json.gz) of the stock component that covers most of it, measured with stock() in scripts/period_city/modern.py before any cut, as the share of the flat shape’s projected area or, for ex Fregnan lot 1, the CTRN gronda of its own component, and publish it at C as persistence: review 58088618 confirmed each shape in the August 1996 frame. The roof is C from the building type unless the 1998 colour frame shows a flat roof. Every shape has a stock match covering at least 65% of it; 20 matches carry only a cohort median and are marked.",
+      "fix": "Extrude each shape instead of drawing it at zero height. scripts/period_city/modern.py applies the scene mask before it computes 1997 heights, so the heights cannot come from the 1997 table. For each shape, take the Today table value (data/period-city/today-heights.json.gz) of the stock component that covers most of it, measured with stock() in scripts/period_city/modern.py before any cut, as the share of the flat shape’s projected area or, for ex Fregnan lot 1, the CTRN gronda of its own component, and publish a tag or survey value at C as persistence: review 58088618 confirmed each shape in the August 1996 frame. A cohort median stays a candidate until a building-specific source corroborates it. The roof is C from the building type unless the 1998 colour frame shows a flat roof. Every shape has a stock match covering at least 64.61% of it; 20 matches carry only a cohort median and are candidates. The values come from the Today table at the reviewed revision; PR #256 has since changed that table, so refresh the candidates against it before the re-bake.",
       "shapes": [
         {
           "id": "giudecca-ex-fregnan-lot-1-ctrn-2826073-1997",
@@ -1614,10 +1614,10 @@
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
-            "heightM": 11.19,
+            "candidateHeightM": 11.19,
             "source": "Today table ctrn-type-median on osm-23827960-1f2d7043325879c4",
-            "grade": "C",
-            "caution": "cohort median, not a measurement of this building"
+            "grade": null,
+            "requires": "a building-specific source (tag, survey or dated view) before a height grade is assigned; the value is a cohort median"
           }
         },
         {
@@ -1647,10 +1647,10 @@
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
-            "heightM": 12.32,
+            "candidateHeightM": 12.32,
             "source": "Today table ctrn-type-median on osm-490573610-6c123d4de87da97b",
-            "grade": "C",
-            "caution": "cohort median, not a measurement of this building"
+            "grade": null,
+            "requires": "a building-specific source (tag, survey or dated view) before a height grade is assigned; the value is a cohort median"
           }
         },
         {
@@ -1664,10 +1664,10 @@
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
-            "heightM": 12.32,
+            "candidateHeightM": 12.32,
             "source": "Today table ctrn-type-median on osm-490573610-6c123d4de87da97b",
-            "grade": "C",
-            "caution": "cohort median, not a measurement of this building"
+            "grade": null,
+            "requires": "a building-specific source (tag, survey or dated view) before a height grade is assigned; the value is a cohort median"
           }
         },
         {
@@ -1777,10 +1777,10 @@
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
-            "heightM": 11.19,
+            "candidateHeightM": 11.19,
             "source": "Today table ctrn-type-median on osm-490573610-be360e38fc3e9c31",
-            "grade": "C",
-            "caution": "cohort median, not a measurement of this building"
+            "grade": null,
+            "requires": "a building-specific source (tag, survey or dated view) before a height grade is assigned; the value is a cohort median"
           }
         },
         {
@@ -1794,10 +1794,10 @@
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
-            "heightM": 12.32,
+            "candidateHeightM": 12.32,
             "source": "Today table ctrn-type-median on osm-1388415380-3b75a7741535f183",
-            "grade": "C",
-            "caution": "cohort median, not a measurement of this building"
+            "grade": null,
+            "requires": "a building-specific source (tag, survey or dated view) before a height grade is assigned; the value is a cohort median"
           }
         },
         {
@@ -1811,10 +1811,10 @@
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
-            "heightM": 12.32,
+            "candidateHeightM": 12.32,
             "source": "Today table ctrn-type-median on osm-1388415380-3b75a7741535f183",
-            "grade": "C",
-            "caution": "cohort median, not a measurement of this building"
+            "grade": null,
+            "requires": "a building-specific source (tag, survey or dated view) before a height grade is assigned; the value is a cohort median"
           }
         },
         {
@@ -1940,10 +1940,10 @@
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
-            "heightM": 12.32,
+            "candidateHeightM": 12.32,
             "source": "Today table ctrn-type-median on osm-490573610-cf8a6041e4db655f",
-            "grade": "C",
-            "caution": "cohort median, not a measurement of this building"
+            "grade": null,
+            "requires": "a building-specific source (tag, survey or dated view) before a height grade is assigned; the value is a cohort median"
           }
         },
         {
@@ -1957,10 +1957,10 @@
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
-            "heightM": 17.52,
+            "candidateHeightM": 17.52,
             "source": "Today table ctrn-type-median on osm-23827960-dcd85ff8b9a43766",
-            "grade": "C",
-            "caution": "cohort median, not a measurement of this building"
+            "grade": null,
+            "requires": "a building-specific source (tag, survey or dated view) before a height grade is assigned; the value is a cohort median"
           }
         },
         {
@@ -1994,10 +1994,10 @@
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
-            "heightM": 11.19,
+            "candidateHeightM": 11.19,
             "source": "Today table ctrn-type-median on osm-490573610-be360e38fc3e9c31",
-            "grade": "C",
-            "caution": "cohort median, not a measurement of this building"
+            "grade": null,
+            "requires": "a building-specific source (tag, survey or dated view) before a height grade is assigned; the value is a cohort median"
           }
         },
         {
@@ -2075,10 +2075,10 @@
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
-            "heightM": 11.19,
+            "candidateHeightM": 11.19,
             "source": "Today table ctrn-type-median on osm-1388412270-330b96641df43489",
-            "grade": "C",
-            "caution": "cohort median, not a measurement of this building"
+            "grade": null,
+            "requires": "a building-specific source (tag, survey or dated view) before a height grade is assigned; the value is a cohort median"
           }
         },
         {
@@ -2092,10 +2092,10 @@
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
-            "heightM": 12.32,
+            "candidateHeightM": 12.32,
             "source": "Today table ctrn-type-median on osm-23827960-19ee8f7924767dde",
-            "grade": "C",
-            "caution": "cohort median, not a measurement of this building"
+            "grade": null,
+            "requires": "a building-specific source (tag, survey or dated view) before a height grade is assigned; the value is a cohort median"
           }
         },
         {
@@ -2157,10 +2157,10 @@
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
-            "heightM": 11.19,
+            "candidateHeightM": 11.19,
             "source": "Today table ctrn-type-median on osm-23827960-19f089917a19ee06",
-            "grade": "C",
-            "caution": "cohort median, not a measurement of this building"
+            "grade": null,
+            "requires": "a building-specific source (tag, survey or dated view) before a height grade is assigned; the value is a cohort median"
           }
         },
         {
@@ -2240,10 +2240,10 @@
             "2813524"
           ],
           "proposal": {
-            "heightM": 14.62,
+            "candidateHeightM": 14.62,
             "source": "Today table ctrn-block-median on osm-20804210-551c89824717785b",
-            "grade": "C",
-            "caution": "cohort median, not a measurement of this building"
+            "grade": null,
+            "requires": "a building-specific source (tag, survey or dated view) before a height grade is assigned; the value is a cohort median"
           }
         },
         {
@@ -2259,10 +2259,10 @@
             "2813524"
           ],
           "proposal": {
-            "heightM": 14.62,
+            "candidateHeightM": 14.62,
             "source": "Today table ctrn-block-median on osm-20804210-551c89824717785b",
-            "grade": "C",
-            "caution": "cohort median, not a measurement of this building"
+            "grade": null,
+            "requires": "a building-specific source (tag, survey or dated view) before a height grade is assigned; the value is a cohort median"
           }
         },
         {
@@ -2376,10 +2376,10 @@
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
-            "heightM": 12.32,
+            "candidateHeightM": 12.32,
             "source": "Today table ctrn-type-median on osm-23827960-4c2c210c643fb77a",
-            "grade": "C",
-            "caution": "cohort median, not a measurement of this building"
+            "grade": null,
+            "requires": "a building-specific source (tag, survey or dated view) before a height grade is assigned; the value is a cohort median"
           }
         },
         {
@@ -2393,10 +2393,10 @@
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
-            "heightM": 11.19,
+            "candidateHeightM": 11.19,
             "source": "Today table ctrn-type-median on osm-23827960-deeb59b60cc85aef",
-            "grade": "C",
-            "caution": "cohort median, not a measurement of this building"
+            "grade": null,
+            "requires": "a building-specific source (tag, survey or dated view) before a height grade is assigned; the value is a cohort median"
           }
         },
         {
@@ -2426,10 +2426,10 @@
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
-            "heightM": 12.32,
+            "candidateHeightM": 12.32,
             "source": "Today table ctrn-type-median on osm-23827960-6b061abae9ccf5c1",
-            "grade": "C",
-            "caution": "cohort median, not a measurement of this building"
+            "grade": null,
+            "requires": "a building-specific source (tag, survey or dated view) before a height grade is assigned; the value is a cohort median"
           }
         },
         {
@@ -2443,10 +2443,10 @@
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
-            "heightM": 11.19,
+            "candidateHeightM": 11.19,
             "source": "Today table ctrn-type-median on osm-23827960-b034838e25ad699a",
-            "grade": "C",
-            "caution": "cohort median, not a measurement of this building"
+            "grade": null,
+            "requires": "a building-specific source (tag, survey or dated view) before a height grade is assigned; the value is a cohort median"
           }
         },
         {
@@ -2588,10 +2588,10 @@
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
-            "heightM": 11.19,
+            "candidateHeightM": 11.19,
             "source": "Today table ctrn-type-median on osm-19269850-a0fa32e2eb24a983",
-            "grade": "C",
-            "caution": "cohort median, not a measurement of this building"
+            "grade": null,
+            "requires": "a building-specific source (tag, survey or dated view) before a height grade is assigned; the value is a cohort median"
           }
         },
         {
@@ -2945,10 +2945,10 @@
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
-            "heightM": 12.32,
+            "candidateHeightM": 12.32,
             "source": "Today table ctrn-type-median on osm-19269850-5623cdf3a3a654bf",
-            "grade": "C",
-            "caution": "cohort median, not a measurement of this building"
+            "grade": null,
+            "requires": "a building-specific source (tag, survey or dated view) before a height grade is assigned; the value is a cohort median"
           }
         },
         {
@@ -3048,6 +3048,10 @@
       "fix": "facade_type needs rules for building=kindergarten or school, greenhouse and sports halls; the Sacca Fisola sports hall needs a flat roof."
     }
   ],
+  "tablesChangedAfterAudit": {
+    "en": "PR #256 changed city-1997.geojson.gz, today-heights.json.gz and osm-tags.json.gz after this audit, including building types from the OSM class. The city tiles were not re-baked, so the shipped geometry audited here is unchanged; every trace above refers to the tables at the reviewed revision.",
+    "it": "La PR #256 ha modificato city-1997.geojson.gz, today-heights.json.gz e osm-tags.json.gz dopo questa verifica, compresi i tipi edilizi ricavati dalla classe OSM. Le tessere urbane non sono state rielaborate, quindi la geometria pubblicata qui verificata non cambia; ogni riscontro si riferisce alle tabelle della revisione esaminata."
+  },
   "sources": {
     "aima-1996": {
       "title": "MASE national black-and-white AIMA mosaic, 1994–98 (Giudecca frames August 1996)",

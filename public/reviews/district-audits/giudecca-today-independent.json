@@ -7,14 +7,14 @@
   "reviewer": "Independent atlas review · Giudecca 1997 and Today (GPT Sol)",
   "date": "2026-11-28",
   "note": {
-    "en": "The saved score reproduces 10 failures in 258 ordinary checks, already above the 2% limit, while further checks remain unresolved. Three mandatory buildings also fail on grade D, and seven walls retain placeholder heights.",
-    "it": "Il punteggio registrato riproduce 10 esiti negativi su 258 verifiche del campione ordinario, già oltre la soglia del 2%, mentre altre verifiche restano aperte. Anche tre edifici soggetti a verifica obbligatoria presentano esiti negativi per il grado D e sette muri conservano altezze provvisorie."
+    "en": "10 of 258 sampled checks failed (3.9%) and 40 remain unresolved. Four mandatory roof or appearance checks fail across three buildings, and seven walls retain placeholder heights.",
+    "it": "Su 258 verifiche del campione, 10 hanno avuto esito negativo (3,9%) e 40 restano aperte. Quattro verifiche obbligatorie di copertura o aspetto hanno avuto esito negativo su tre edifici, e sette muri mantengono altezze provvisorie."
   },
   "record": "/reviews/district-audits/giudecca-today-independent.json",
-  "reviewedRevision": "a8bbca58cad49b7e11b41af6bad9fb5674448ce2",
+  "reviewedRevision": "cec3b0097ebbc66e51afc86203898963f406396e",
   "method": {
-    "en": "Independent review by GPT Sol (gpt-6.2-sol, high reasoning effort), a different model family from the author, on PR #251 in its own checkout. Over two rounds the reviewer reproduced both draws and scores, traced all 73 sampled heights, recomputed the flat-footprint overlaps from the bake’s stock reconstruction, viewed 29 MASE and Esri crops and checked the CCA citation.",
-    "it": "Revisione indipendente di GPT Sol (gpt-6.2-sol, ragionamento elevato), di una famiglia di modelli diversa da quella dell’autore, sulla PR #251 in una copia di lavoro separata. In due turni il revisore ha riprodotto entrambe le estrazioni e i punteggi, ricondotto alle fonti tutte le 73 altezze del campione, ricalcolato le sovrapposizioni delle sagome piane sulla ricostruzione del tessuto usata dall’elaborazione, esaminato 29 ritagli MASE ed Esri e controllato la citazione del CCA."
+    "en": "Independent review by GPT Sol (gpt-6.2-sol, high reasoning effort), a different model family from the author, on PR #251 in its own checkout. Over three rounds the reviewer reproduced both draws and scores, traced all 73 sampled heights, recomputed the flat-footprint overlaps from the bake’s stock reconstruction, viewed 29 MASE and Esri crops and checked the CCA citation.",
+    "it": "Revisione indipendente di GPT Sol (gpt-6.2-sol, ragionamento elevato), di una famiglia di modelli diversa da quella dell’autore, sulla PR #251 in una copia di lavoro separata. In tre turni il revisore ha riprodotto entrambe le estrazioni e i punteggi, ricondotto alle fonti tutte le 73 altezze del campione, ricalcolato le sovrapposizioni delle sagome piane sulla ricostruzione del tessuto usata dall’elaborazione, esaminato 29 ritagli MASE ed Esri e controllato la citazione del CCA."
   },
   "pullRequest": 251,
   "rounds": [
@@ -27,19 +27,22 @@
       "round": 2,
       "head": "a8bbca58cad49b7e11b41af6bad9fb5674448ce2",
       "status": "corrections-required"
+    },
+    {
+      "round": 3,
+      "head": "cec3b0097ebbc66e51afc86203898963f406396e",
+      "status": "corrections-required"
     }
   ],
   "transcription": {
-    "en": "The note follows the reviewer’s round-2 verdict. Counts changed by the round-2 corrections are omitted.",
-    "it": "La nota segue il giudizio del revisore al secondo turno. Sono omessi i conteggi cambiati con le correzioni del secondo turno."
+    "en": "The note and open items are the reviewer’s round-3 verdict, verbatim.",
+    "it": "La nota e le questioni aperte riproducono alla lettera il giudizio del revisore al terzo turno."
   },
   "camerasInspected": "District overview and boundary cameras and the Redentore and Sacca Fisola route stops (src/review-cameras.js); camera definitions checked against the artist records.",
-  "openItems": [
-    "Complete the mandatory checks.",
-    "Inspect the 2018, 2021 and 2024 regional orthophotos.",
-    "Substantiate the Campo di Marte and Molino Stucky events.",
-    "Apply the bake corrections and draw a fresh sample."
-  ],
+  "openItems": {
+    "en": "Complete the mandatory checks, inspect the 2018, 2021 and 2024 regional orthophotos, substantiate the Campo di Marte and Molino Stucky events, then apply the bake corrections and draw a fresh sample.",
+    "it": "Completare le verifiche obbligatorie, esaminare le ortofoto regionali del 2018, 2021 e 2024, documentare gli eventi del Campo di Marte e del Molino Stucky, quindi applicare le correzioni al modello ed estrarre un nuovo campione."
+  },
   "stageRecords": {
     "research": "/reviews/district-audits/giudecca-today-research.json",
     "artist": "/reviews/district-audits/giudecca-today-artist.json",
@@ -51,8 +54,8 @@
     "reviewer": "Independent atlas review · Giudecca 1997 and Today (GPT Sol)",
     "date": "2026-11-28",
     "note": {
-      "en": "The saved score reproduces 10 failures in 258 ordinary checks, already above the 2% limit, while further checks remain unresolved. Three mandatory buildings also fail on grade D, and seven walls retain placeholder heights.",
-      "it": "Il punteggio registrato riproduce 10 esiti negativi su 258 verifiche del campione ordinario, già oltre la soglia del 2%, mentre altre verifiche restano aperte. Anche tre edifici soggetti a verifica obbligatoria presentano esiti negativi per il grado D e sette muri conservano altezze provvisorie."
+      "en": "10 of 258 sampled checks failed (3.9%) and 40 remain unresolved. Four mandatory roof or appearance checks fail across three buildings, and seven walls retain placeholder heights.",
+      "it": "Su 258 verifiche del campione, 10 hanno avuto esito negativo (3,9%) e 40 restano aperte. Quattro verifiche obbligatorie di copertura o aspetto hanno avuto esito negativo su tre edifici, e sette muri mantengono altezze provvisorie."
     },
     "record": "/reviews/district-audits/giudecca-today-independent.json"
   }
