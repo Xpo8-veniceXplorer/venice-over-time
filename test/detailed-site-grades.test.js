@@ -4,6 +4,7 @@ import { detailedSiteIds, evidenceAttributes, evidenceEditionIds, featureEvidenc
 import { earlyEditionIds, earlyEditions } from '../src/early-editions.js'
 import { earlyPiazzaId } from '../src/early-piazza.js'
 import { earlyFeatureCard } from '../src/early-reader.js'
+import { earlyRoofForm } from '../src/early-roof-forms.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
 import { appearanceFieldsFor, appearanceFor } from '../src/period-materials.js'
 import { churchReadings } from '../src/state.js'
@@ -37,10 +38,11 @@ const openBridges = new Set(['ponte-dell-accademia', 'ponte-delle-guglie'])
 const roofless = new Set(['altinum-city-wall', 'altinum-forum', 'altinum-theatre', 'altinum-amphitheatre',
   'altinum-canal-alignment', 'altinum-campo-rialto-late', 'torcello-late-roman-occupation', 'torcello-port-bank',
   'torcello-port-bank-evidence'])
-function notApplicable({ id, kind, attribute }) {
+function notApplicable({ id, era, kind, attribute }) {
   const base = attribute.split('.')[0]
   if (kind === 'locator') return !['position', 'date'].includes(base)
-  if (base === 'roof') return ['land', 'water', 'marsh', 'surface', 'bridge'].includes(kind) || roofless.has(id)
+  if (base === 'roof') return ['land', 'water', 'marsh', 'surface', 'bridge'].includes(kind) || roofless.has(id) ||
+    earlyRoofForm(era, id)?.form === 'none'
   if (base === 'height') return ['land', 'surface', 'water'].includes(kind)
   return base === 'footprint' && id === earlyPiazzaId
 }

@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import { Box3, Raycaster, Vector3 } from 'three'
 import appearanceData from '../data/period-appearance.json' with { type: 'json' }
 import { earlyDucalLandmarks } from '../src/early-ducal.js'
+import { rooflessEarlyVolume } from '../src/early-roof-forms.js'
 import { allPlaces, editions } from '../src/catalog.js'
 import { earlyFeatureCard, earlyReview } from '../src/early-reader.js'
 import { earlySiteRecord } from '../src/early-sites.js'
@@ -33,7 +34,9 @@ test('ducal volumes have local simple rings, cited evidence and bilingual notes'
     }
     assert.ok(p.label.en && p.label.it && p.note.en && p.note.it, p.id)
     assert.equal(Object.keys(p.grades).length, 6)
-    for (const value of Object.values(p.grades)) assert.match(value, /^[ABCD]$/)
+    for (const [attribute, value] of Object.entries(p.grades)) {
+      assert.match(value, attribute === 'roof' && rooflessEarlyVolume(p) ? /^N$/ : /^[ABCD]$/, `${p.id} ${attribute}`)
+    }
     const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
     for (const polygon of polygons) {
       for (const [ringIndex, ring] of polygon.entries()) {
