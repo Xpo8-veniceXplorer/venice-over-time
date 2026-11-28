@@ -100,7 +100,9 @@ test('the northern stage audits record every current grade from 421 to c. 840', 
     const sensitiveAtRecordedLevels = north(edition.terrain).filter(({ surfaceM }) =>
       classify(surfaceM + shift, low) !== classify(surfaceM + shift, high)).length
     assert.equal(editor.checks.sensitiveCells, sensitiveAtRecordedLevels, eraId)
-    if (shift === 0) assert.equal(editor.checks.sensitiveCells, north(edition.terrain).filter(record => record.sensitive).length, eraId)
+    if (['low', 'working', 'high'].every(water => editor.checks.waterLevelsMZMPS[water] === earlySeaLevels[eraId][water])) {
+      assert.equal(editor.checks.sensitiveCells, north(edition.terrain).filter(record => record.sensitive).length, eraId)
+    }
   }
 })
 
