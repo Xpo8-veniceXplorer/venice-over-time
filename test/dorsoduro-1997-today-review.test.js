@@ -20,6 +20,18 @@ test('The Salute and San Stae landing shelters cite sources for every graded att
   }
 })
 
+test('Open landing decks and the Accademia footways grade their roof not applicable, with a reason', () => {
+  const decks = [['1997', 'salute-landing-deck-1997'], ['today', 'salute-landing-deck-today'], ['1997', 'san-stae-landing-deck-1997'],
+    ['today', 'san-stae-landing-deck-today'], ['today', 'accademia-platform-connections']]
+  for (const [era, id] of decks) {
+    const { roof } = featureEvidence(era, id).attributes
+    assert.equal(roof.grade, 'N', id)
+    assert.ok(roof.sourceIds.length, id)
+    assert.match(roof.note.en, /no roof/, id)
+    assert.match(roof.note.it, /non ha(nno)? copertura/, id)
+  }
+})
+
 test('Dorsoduro Today draw cards mark the placeholder wall tops that the Today pipeline replaced', () => {
   const placeholders = [...audit.previousOrdinary, ...audit.ordinary].filter(row => row.height?.grade === 'D')
   assert.equal(placeholders.length, 33)
@@ -66,6 +78,10 @@ test('The Dorsoduro 1997 and Today stage records draw the 5% sample from active 
   for (const [era, slot] of /** @type {const} */ ([['1997', 6], ['today', 7]])) {
     const records = ['research', 'artist', 'editor'].map(stage => stageRecord(era, stage))
     assert.equal(new Set(records.map(record => record.reviewer)).size, 3)
+    const independent = stageRecord(era, 'independent')
+    assert.ok(!records.some(record => record.reviewer.toLowerCase() === independent.reviewer.toLowerCase()))
+    assert.equal(independent.registryEntry.record, `/reviews/district-audits/dorsoduro-${era}-independent.json`)
+    assert.deepEqual(independent.registryEntry.note, independent.note)
     for (const [index, record] of records.entries()) {
       assert.equal(record.key, `dorsoduro/${era}`)
       assert.equal(record.record, `/reviews/district-audits/dorsoduro-${era}-${['research', 'artist', 'editor'][index]}.json`)

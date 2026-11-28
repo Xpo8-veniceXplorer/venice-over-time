@@ -269,7 +269,11 @@ export const revisions = {
       accademiaConnectionSources, [], bi(
         'The present wooden footways connect the Dorsoduro quay with both boarding platforms. The deck follows mapped centrelines with an estimated width and no measured elevation. The installation date and 1997 layout remain unresolved.',
         'I passaggi pedonali in legno collegano oggi la riva di Dorsoduro ai due approdi. Il piano di calpestio segue gli assi cartografati con larghezza stimata e quota non rilevata. Restano da verificare la data di posa e la disposizione nel 1997.')),
-    grades: { position: 'C', footprint: 'C', height: 'D', roof: 'D', appearance: 'C', date: 'C' },
+    grades: { position: 'C', footprint: 'C', height: 'D', roof: 'N', appearance: 'C', date: 'C' },
+    attributes: {
+      roof: { grade: 'N', sourceIds: accademiaConnectionSources, note: bi('The footways are open decks, so they have no roof.',
+        'I passaggi pedonali sono passerelle scoperte e non hanno copertura.') },
+    },
   },
   'santa-croce-rio-tera-dei-pensieri-fill-1846': {
     ...revision('santa-croce', 2, 2, 'Rio Terà dei Pensieri · Filled canal', 'Rio Terà dei Pensieri · Rio interrato',
