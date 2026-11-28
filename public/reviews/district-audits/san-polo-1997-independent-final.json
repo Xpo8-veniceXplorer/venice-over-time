@@ -7,11 +7,11 @@
   "reviewer": "Independent final review · San Polo (Claude)",
   "date": "2026-11-28",
   "auditedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
-  "reviewedRevision": "9410246c4483ff1b6655ccc8f907bb5362f21820",
+  "reviewedRevision": "aa595b0153ac58f56c8d9d39cba0fa2c3ef16a5c",
   "record": "/reviews/district-audits/san-polo-1997-independent-final.json",
   "note": {
-    "en": "The sample fails 2 of 84 applicable checks (2.4%): the 1590 date, corroborated in this PR, and the 1592 shop date, which still needs a primary record, so after the fix the sample is within the threshold. The re-check of the earlier editor findings finds two still open, both needing a re-bake: the San Rocco dome drum keeps a flat schematic cap instead of its mapped dome, and the two market volumes keep appearance B while drawn as plain walls, the cause found in 1913.",
-    "it": "Il campione non supera 2 verifiche applicabili su 84 (2,4%): la data del 1590, confermata in questa PR, e la data del 1592 delle botteghe, che richiede ancora una fonte primaria, perciò dopo la correzione il campione rientra nella soglia. La nuova verifica dei rilievi precedenti dei redattori ne trova due ancora aperti, entrambi da risolvere con un nuovo bake: il tamburo della cupola di San Rocco ha ancora una copertura piana schematica invece della cupola cartografata, e i due volumi del mercato mantengono l’aspetto B pur essendo disegnati come muri semplici, la causa riscontrata nel 1913."
+    "en": "The sample fails 2 of 84 applicable checks (2.4%), above the threshold: the 1590 crossing and the 1592 shops each rest on one account and need a primary record. The re-check of the earlier editor findings finds two still open, both needing a re-bake: the San Rocco dome drum keeps a flat schematic cap instead of its mapped dome, and the two market volumes keep appearance B while drawn as plain walls, the cause found in 1913.",
+    "it": "Il campione non supera 2 verifiche applicabili su 84 (2,4%), oltre la soglia: il passaggio del 1590 e le botteghe del 1592 si basano ciascuno su un solo resoconto e richiedono una fonte primaria. La nuova verifica dei rilievi precedenti dei redattori ne trova due ancora aperti, entrambi da risolvere con un nuovo bake: il tamburo della cupola di San Rocco ha ancora una copertura piana schematica invece della cupola cartografata, e i due volumi del mercato mantengono l’aspetto B pur essendo disegnati come muri semplici, la causa riscontrata nel 1913."
   },
   "method": {
     "en": "Twelve ordinary walls were drawn from the published tiles by hashing each stable ID with the run ID (the auditPlan order of scripts/evidence-audit.mjs), and every mandatory feature and dated change of the coverage row was added. Each wall was compared with the pinned EPFL 1808 parcels and their register entries, the block exports or parcels-1846, the CTRN records and, for 1997, the August 1996 and 9 July 1998 orthophotos. The reader card of every sampled feature was rendered, its cited links opened, and the row viewed from its fixed cameras.",
@@ -60,8 +60,8 @@
       "attribute": "date",
       "grade": "C",
       "supportsGrade": false,
-      "record": "One account (Malgarotto) for the 1590 crossing.",
-      "resolution": "fixed in this PR: Petrecca, Dizionario Biografico vol. 32 (1986), corroborates the 1590 arch; re-checked"
+      "record": "One account (Malgarotto) for the 1590 crossing; Petrecca, now cited as context, dates only the completed arch.",
+      "resolution": "open: a primary record is needed (human archive item)"
     },
     {
       "id": "ponte-di-rialto-1592",
@@ -163,8 +163,7 @@
     {
       "id": "ponte-di-rialto-1590",
       "result": "fails",
-      "fixed": true,
-      "record": "Date C failed the date standard on the audited revision: only the chronicle cited by Malgarotto (Conoscere Venezia) dated the crossing to 1590, and the 1591 inscription does not confirm it. Fixed in this PR: Petrecca’s Dizionario Biografico entry independently states that the vault was completed in the course of 1590, so the year rests on two accounts that do not derive from each other and the event is marked corroborated. The month stays Malgarotto’s alone, as the note says. Re-checked: holds. A dated event has no position, outline, height, roof or appearance of its own; the bridge or reach record carries them. Grade N holds."
+      "record": "Date C fails the date standard and stays open: the August 1590 crossing rests on the chronicle cited by Malgarotto (Conoscere Venezia) alone, and the 1591 inscription does not confirm it. This PR cites Petrecca’s Dizionario Biografico entry (vol. 32, 1986) as context, but it dates only the completed arch to 1590, not the crossing. A primary record is needed. A dated event has no position, outline, height, roof or appearance of its own; the bridge or reach record carries them. Grade N holds."
     },
     {
       "id": "ponte-di-rialto-1592",
@@ -232,6 +231,17 @@
     }
   ],
   "otherCorrections": [
+    {
+      "id": "rialto-1590-primary-record",
+      "ids": [
+        "ponte-di-rialto-1590"
+      ],
+      "fix": {
+        "en": "Find a primary record of the first crossing, in the accounts of the Provveditori sopra la fabbrica del ponte or in the chronicle Malgarotto cites, or retitle the event to the arch’s completion, which Petrecca dates to 1590.",
+        "it": "Trovare una fonte primaria del primo passaggio, nei conti dei Provveditori sopra la fabbrica del ponte o nella cronaca citata da Malgarotto, oppure intitolare l’evento al completamento della volta, che Petrecca data al 1590."
+      },
+      "needsPeople": true
+    },
     {
       "id": "rialto-1592-primary-record",
       "ids": [
@@ -301,8 +311,8 @@
     },
     {
       "id": "ponte-di-rialto-1590 / ponte-di-rialto-1592",
-      "result": "1590 resolved in this PR; 1592 open",
-      "record": "See the event checks."
+      "result": "open",
+      "record": "Both still rest on one account; Petrecca, now cited, dates only the arch. See the event checks."
     }
   ],
   "visual": {
@@ -321,8 +331,8 @@
     "reviewer": "Independent final review · San Polo (Claude)",
     "date": "2026-11-28",
     "note": {
-      "en": "The sample fails 2 of 84 applicable checks (2.4%): the 1590 date, corroborated in this PR, and the 1592 shop date, which still needs a primary record, so after the fix the sample is within the threshold. The re-check of the earlier editor findings finds two still open, both needing a re-bake: the San Rocco dome drum keeps a flat schematic cap instead of its mapped dome, and the two market volumes keep appearance B while drawn as plain walls, the cause found in 1913.",
-      "it": "Il campione non supera 2 verifiche applicabili su 84 (2,4%): la data del 1590, confermata in questa PR, e la data del 1592 delle botteghe, che richiede ancora una fonte primaria, perciò dopo la correzione il campione rientra nella soglia. La nuova verifica dei rilievi precedenti dei redattori ne trova due ancora aperti, entrambi da risolvere con un nuovo bake: il tamburo della cupola di San Rocco ha ancora una copertura piana schematica invece della cupola cartografata, e i due volumi del mercato mantengono l’aspetto B pur essendo disegnati come muri semplici, la causa riscontrata nel 1913."
+      "en": "The sample fails 2 of 84 applicable checks (2.4%), above the threshold: the 1590 crossing and the 1592 shops each rest on one account and need a primary record. The re-check of the earlier editor findings finds two still open, both needing a re-bake: the San Rocco dome drum keeps a flat schematic cap instead of its mapped dome, and the two market volumes keep appearance B while drawn as plain walls, the cause found in 1913.",
+      "it": "Il campione non supera 2 verifiche applicabili su 84 (2,4%), oltre la soglia: il passaggio del 1590 e le botteghe del 1592 si basano ciascuno su un solo resoconto e richiedono una fonte primaria. La nuova verifica dei rilievi precedenti dei redattori ne trova due ancora aperti, entrambi da risolvere con un nuovo bake: il tamburo della cupola di San Rocco ha ancora una copertura piana schematica invece della cupola cartografata, e i due volumi del mercato mantengono l’aspetto B pur essendo disegnati come muri semplici, la causa riscontrata nel 1913."
     },
     "record": "/reviews/district-audits/san-polo-1997-independent-final.json"
   }

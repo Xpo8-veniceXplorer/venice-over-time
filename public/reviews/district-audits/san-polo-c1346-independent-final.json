@@ -7,7 +7,7 @@
   "reviewer": "Independent final review · San Polo (Claude)",
   "date": "2026-11-28",
   "auditedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
-  "reviewedRevision": "9410246c4483ff1b6655ccc8f907bb5362f21820",
+  "reviewedRevision": "aa595b0153ac58f56c8d9d39cba0fa2c3ef16a5c",
   "record": "/reviews/district-audits/san-polo-c1346-independent-final.json",
   "note": {
     "en": "The sample failed 8 of 208 applicable checks (3.8%) on the audited revision: five open ground, marsh and water features and the three parts of the open timber Rialto crossing carried a roof grade where none applies. This PR grades four of those roofs N and PRs #268 and #271 the other four, and the re-check holds, so the row passes. The houses, churches, palaces and canal reaches all follow their recorded method and sources.",
@@ -360,10 +360,11 @@
   "bakeCorrections": [],
   "otherCorrections": [],
   "scoreAfterFixes": {
-    "applicable": 208,
+    "applicable": 200,
     "failed": 0,
     "failurePercent": 0,
-    "status": "passed"
+    "status": "passed",
+    "basis": "The eight roofs now graded N leave the applicable count; none of the remaining attributes fails."
   },
   "visual": {
     "method": "Fixed cameras from scripts/review-cameras.mjs (src/review-cameras.js) on a local build of the reviewed revision, 1280 × 800, Chrome",

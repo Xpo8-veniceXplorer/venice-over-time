@@ -7,11 +7,11 @@
   "reviewer": "Independent final review · San Polo (Claude)",
   "date": "2026-11-28",
   "auditedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
-  "reviewedRevision": "9410246c4483ff1b6655ccc8f907bb5362f21820",
+  "reviewedRevision": "aa595b0153ac58f56c8d9d39cba0fa2c3ef16a5c",
   "record": "/reviews/district-audits/san-polo-c1729-independent-final.json",
   "note": {
-    "en": "The sample fails 7 of 110 applicable checks (6.4%). A house over the public passage of the Sottoportico del Forner is two storeys lower than the floors the 1808 register records, the Fabbriche Nuove frontage keeps placeholder height, roof and appearance although the range survives and Canaletto shows it, and the Rialto roof and the 1590 and 1592 dates lacked support. This PR fixes the Rialto roof citation and the 1590 date; the heights need a re-bake, the Fabbriche model a change and 1592 a primary record.",
-    "it": "Il campione non supera 7 verifiche applicabili su 110 (6,4%). Una casa sopra il passaggio pubblico del Sottoportico del Forner è due piani più bassa dei piani registrati dal catasto del 1808, il fronte delle Fabbriche Nuove mantiene altezza, copertura e aspetto segnaposto benché il corpo esista ancora e Canaletto lo raffiguri, e la copertura del ponte di Rialto e le date del 1590 e del 1592 non erano documentate. Questa PR corregge la citazione della copertura di Rialto e la data del 1590; le altezze richiedono un nuovo bake, il modello delle Fabbriche una modifica e il 1592 una fonte primaria."
+    "en": "The sample fails 11 of 110 applicable checks (10.0%). A house over the public passage of the Sottoportico del Forner is two storeys lower than the floors the 1808 register records, the Fabbriche Nuove frontage kept placeholder height, roof and appearance although the range survives and Canaletto shows it, the Rialto roof lacked a depiction, and the 1590 and 1592 Rialto dates and four canal-fill years rest on one account each. This PR raises and regrades the Fabbriche frontage and cites dated views for the Rialto roof; the heights need a re-bake and the dates a primary record or an independent dated plan.",
+    "it": "Il campione non supera 11 verifiche applicabili su 110 (10,0%). Una casa sopra il passaggio pubblico del Sottoportico del Forner è due piani più bassa dei piani registrati dal catasto del 1808, il fronte delle Fabbriche Nuove aveva altezza, copertura e aspetto segnaposto benché il corpo esista ancora e Canaletto lo raffiguri, la copertura del ponte di Rialto non aveva una raffigurazione, e le date del ponte del 1590 e del 1592 e gli anni di quattro interramenti si basano ciascuno su un solo resoconto. Questa PR alza e riclassifica il fronte delle Fabbriche e cita vedute datate per la copertura di Rialto; le altezze richiedono un nuovo bake e le date una fonte primaria o una pianta datata indipendente."
   },
   "method": {
     "en": "Twelve ordinary walls were drawn from the published tiles by hashing each stable ID with the run ID (the auditPlan order of scripts/evidence-audit.mjs), and every mandatory feature and dated change of the coverage row was added. Each wall was compared with the pinned EPFL 1808 parcels and their register entries, the block exports or parcels-1846, the CTRN records and, for 1997, the August 1996 and 9 July 1998 orthophotos. The reader card of every sampled feature was rendered, its cited links opened, and the row viewed from its fixed cameras.",
@@ -57,8 +57,8 @@
   },
   "score": {
     "applicable": 110,
-    "failed": 7,
-    "failurePercent": 6.36,
+    "failed": 11,
+    "failurePercent": 10.0,
     "threshold": 2,
     "status": "corrections-required",
     "basis": "Ordinary walls and houses count six attributes and open plots four; mandatory features count their grades other than N on the audited revision, and each dated event its date."
@@ -85,8 +85,8 @@
       "attribute": "date",
       "grade": "C",
       "supportsGrade": false,
-      "record": "One account (Malgarotto) for the 1590 crossing.",
-      "resolution": "fixed in this PR: Petrecca, Dizionario Biografico vol. 32 (1986), corroborates the 1590 arch; re-checked"
+      "record": "One account (Malgarotto) for the 1590 crossing; Petrecca, now cited as context, dates only the completed arch.",
+      "resolution": "open: a primary record is needed (human archive item)"
     },
     {
       "id": "ponte-di-rialto-1592",
@@ -101,24 +101,56 @@
       "attribute": "height",
       "grade": "D",
       "supportsGrade": false,
-      "record": "Grade D on a surviving, depicted range; the 11 m eaves are about 5 m below CTRN record 2850051.",
-      "resolution": "needs a model change (otherCorrections fabbriche-nuove-range)"
+      "record": "Grade D on a surviving, depicted range; the 11 m eaves were about 5 m below the CTRN records.",
+      "resolution": "fixed in this PR (data/san-polo-market-c1729.json, src/san-polo-market-c1729.js); re-checked"
     },
     {
       "id": "san-polo-c1729-fabbriche-bank-range",
       "attribute": "roof",
       "grade": "D",
       "supportsGrade": false,
-      "record": "Grade D on a surviving, depicted range; the 11 m eaves are about 5 m below CTRN record 2850051.",
-      "resolution": "needs a model change (otherCorrections fabbriche-nuove-range)"
+      "record": "Grade D on a surviving, depicted range; the 11 m eaves were about 5 m below the CTRN records.",
+      "resolution": "fixed in this PR (data/san-polo-market-c1729.json, src/san-polo-market-c1729.js); re-checked"
     },
     {
       "id": "san-polo-c1729-fabbriche-bank-range",
       "attribute": "appearance",
       "grade": "D",
       "supportsGrade": false,
-      "record": "Grade D on a surviving, depicted range; the 11 m eaves are about 5 m below CTRN record 2850051.",
-      "resolution": "needs a model change (otherCorrections fabbriche-nuove-range)"
+      "record": "Grade D on a surviving, depicted range; the 11 m eaves were about 5 m below the CTRN records.",
+      "resolution": "fixed in this PR (data/san-polo-market-c1729.json, src/san-polo-market-c1729.js); re-checked"
+    },
+    {
+      "id": "period-city-rio-de-le-carampane-fill",
+      "attribute": "date",
+      "grade": "C",
+      "supportsGrade": false,
+      "record": "The fill year rests on Zucchetta’s lists alone; the 1808 register shows only that the canal was still open in 1808.",
+      "resolution": "open: needs the plan revised through 1846, the Austrian sheets or a works record"
+    },
+    {
+      "id": "period-city-rio-de-san-silvestro-fill",
+      "attribute": "date",
+      "grade": "C",
+      "supportsGrade": false,
+      "record": "The fill year rests on Zucchetta’s lists alone; the 1808 register shows only that the canal was still open in 1808.",
+      "resolution": "open: needs the plan revised through 1846, the Austrian sheets or a works record"
+    },
+    {
+      "id": "period-city-rio-de-sant-aponal-fill",
+      "attribute": "date",
+      "grade": "C",
+      "supportsGrade": false,
+      "record": "The fill year rests on Zucchetta’s lists alone; the 1808 register shows only that the canal was still open in 1808.",
+      "resolution": "open: needs the plan revised through 1846, the Austrian sheets or a works record"
+    },
+    {
+      "id": "period-city-rio-dei-nomboli-fill",
+      "attribute": "date",
+      "grade": "C",
+      "supportsGrade": false,
+      "record": "The fill year rests on Zucchetta’s lists alone; the 1808 register shows only that the canal was still open in 1808.",
+      "resolution": "open: needs the plan revised through 1846, the Austrian sheets or a works record"
     }
   ],
   "checks": [
@@ -204,27 +236,27 @@
     {
       "id": "san-polo-c1729-fabbriche-bank-range",
       "result": "fails",
-      "record": "Position C (Ughi fit, local translation), footprint C (Ughi’s outline) and date B (Ughi; Canaletto’s view of about 1725) hold. Height, roof and appearance D fail the grade D rule: the Fabbriche Nuove (1554–56) survive, CTRN record 2850051 gives the range 15.95 m at the eaves against the model’s 11 m, and Canaletto’s view of about 1725 (WGA03853) shows a ground arcade and two storeys under a pitched roof. More than the presence of built land is known, so D is not allowed, and the 11 m eaves are more than one storey below the surviving range."
+      "record": "Position C (Ughi fit, local translation), footprint C (Ughi’s outline) and date B (Ughi; Canaletto’s view of about 1725) hold. Height, roof and appearance D failed the grade D rule on the audited revision: the Fabbriche Nuove (1554–56) survive, four CTRN records centred inside the frontage (2844724 and 2850051–2850053) give 15.95 m at the eaves against the model’s 11 m, and Canaletto’s view of about 1725 (WGA03853) shows a ground arcade and two storeys under a pitched roof. Fixed in this PR: data/san-polo-market-c1729.json raises the frontage to 15.95 m and grades height C (CTRN, on persistence), roof C and appearance C (Canaletto, colours illustrative), and src/san-polo-market-c1729.js scales the arcade and both window rows with the eaves. The bake reads only stockIds from that packet, so no re-bake is needed. Re-checked from a close canal view before and after: the frontage now stands level with its neighbours, with its arcade and two window rows. Holds."
     },
     {
       "id": "period-city-rio-de-le-carampane-fill",
-      "result": "holds",
-      "record": "Dated event rio-de-le-carampane-fill: the 1808 register (EPFL vectors, pinned commit 15dafe2) maps the reach as water, a primary record that brackets the fill, and the year comes from Zucchetta’s lists (Conoscere Venezia; Wikipedia, which derives from the same author). Date C holds; the event note states the conflict where the lists disagree. A dated event has no position, outline, height, roof or appearance of its own; the bridge or reach record carries them. Grade N holds."
+      "result": "fails",
+      "record": "Dated event rio-de-le-carampane-fill, date C. The mapped bound and the reported year are different evidence: the 1808 register (EPFL vectors, pinned commit 15dafe2) maps the reach as water, a primary record that the canal was still open in 1808, but not of the fill. The register’s 1776–1847 rests on Zucchetta’s lists alone: Conoscere Venezia gives 1776 and 1847, and the Wikipedia list, which derives from the same author, gives 1776 for a partial fill and 1840–44 for completion. The fill year therefore rests on one account and fails the date standard; it stays open until the plan revised through 1846, the Austrian sheets of 1838–46 or a works record brackets it. A dated event has no position, outline, height, roof or appearance of its own; the bridge or reach record carries them. Grade N holds."
     },
     {
       "id": "period-city-rio-de-san-silvestro-fill",
-      "result": "holds",
-      "record": "Dated event rio-de-san-silvestro-fill: the 1808 register (EPFL vectors, pinned commit 15dafe2) maps the reach as water, a primary record that brackets the fill, and the year comes from Zucchetta’s lists (Conoscere Venezia; Wikipedia, which derives from the same author). Date C holds; the event note states the conflict where the lists disagree. A dated event has no position, outline, height, roof or appearance of its own; the bridge or reach record carries them. Grade N holds."
+      "result": "fails",
+      "record": "Dated event rio-de-san-silvestro-fill, date C. The mapped bound and the reported year are different evidence: the 1808 register (EPFL vectors, pinned commit 15dafe2) maps the reach as water, a primary record that the canal was still open in 1808, but not of the fill. The register’s 1840–1846 rests on Zucchetta’s lists alone: Conoscere Venezia gives 1846 and the Wikipedia list, which derives from the same author, 1840–44 and 1846. The fill year therefore rests on one account and fails the date standard; it stays open until the plan revised through 1846, the Austrian sheets of 1838–46 or a works record brackets it. A dated event has no position, outline, height, roof or appearance of its own; the bridge or reach record carries them. Grade N holds."
     },
     {
       "id": "period-city-rio-de-sant-aponal-fill",
-      "result": "holds",
-      "record": "Dated event rio-de-sant-aponal-fill: the 1808 register (EPFL vectors, pinned commit 15dafe2) maps the reach as water, a primary record that brackets the fill, and the year comes from Zucchetta’s lists (Conoscere Venezia; Wikipedia, which derives from the same author). Date C holds; the event note states the conflict where the lists disagree. A dated event has no position, outline, height, roof or appearance of its own; the bridge or reach record carries them. Grade N holds."
+      "result": "fails",
+      "record": "Dated event rio-de-sant-aponal-fill, date C. The mapped bound and the reported year are different evidence: the 1808 register (EPFL vectors, pinned commit 15dafe2) maps the reach as water, a primary record that the canal was still open in 1808, but not of the fill. The register’s 1842 rests on Conoscere Venezia alone; the Wikipedia list has no separate entry. The fill year therefore rests on one account and fails the date standard; it stays open until the plan revised through 1846, the Austrian sheets of 1838–46 or a works record brackets it. A dated event has no position, outline, height, roof or appearance of its own; the bridge or reach record carries them. Grade N holds."
     },
     {
       "id": "period-city-rio-dei-nomboli-fill",
-      "result": "holds",
-      "record": "Dated event rio-dei-nomboli-fill: the 1808 register (EPFL vectors, pinned commit 15dafe2) maps the reach as water, a primary record that brackets the fill, and the year comes from Zucchetta’s lists (Conoscere Venezia; Wikipedia, which derives from the same author). Date C holds; the event note states the conflict where the lists disagree. A dated event has no position, outline, height, roof or appearance of its own; the bridge or reach record carries them. Grade N holds."
+      "result": "fails",
+      "record": "Dated event rio-dei-nomboli-fill, date C. The mapped bound and the reported year are different evidence: the 1808 register (EPFL vectors, pinned commit 15dafe2) maps the reach as water, a primary record that the canal was still open in 1808, but not of the fill. The register’s upper bound of 1818 rests on Conoscere Venezia alone; the Wikipedia list’s 1802–05 is contradicted by the 1808 water. The fill year therefore rests on one account and fails the date standard; it stays open until the plan revised through 1846, the Austrian sheets of 1838–46 or a works record brackets it. A dated event has no position, outline, height, roof or appearance of its own; the bridge or reach record carries them. Grade N holds."
     },
     {
       "id": "ponte-di-rialto-1500",
@@ -239,8 +271,7 @@
     {
       "id": "ponte-di-rialto-1590",
       "result": "fails",
-      "fixed": true,
-      "record": "Date C failed the date standard on the audited revision: only the chronicle cited by Malgarotto (Conoscere Venezia) dated the crossing to 1590, and the 1591 inscription does not confirm it. Fixed in this PR: Petrecca’s Dizionario Biografico entry independently states that the vault was completed in the course of 1590, so the year rests on two accounts that do not derive from each other and the event is marked corroborated. The month stays Malgarotto’s alone, as the note says. Re-checked: holds. A dated event has no position, outline, height, roof or appearance of its own; the bridge or reach record carries them. Grade N holds."
+      "record": "Date C fails the date standard and stays open: the August 1590 crossing rests on the chronicle cited by Malgarotto (Conoscere Venezia) alone, and the 1591 inscription does not confirm it. This PR cites Petrecca’s Dizionario Biografico entry (vol. 32, 1986) as context, but it dates only the completed arch to 1590, not the crossing. A primary record is needed. A dated event has no position, outline, height, roof or appearance of its own; the bridge or reach record carries them. Grade N holds."
     },
     {
       "id": "ponte-di-rialto-1592",
@@ -508,26 +539,22 @@
         "sha256": "846f009f02493807ab504acd0ffc239cc7ceb0127beccf412ac1aa9828021f31"
       },
       "fix": {
-        "en": "scripts/period_city/parcels_1846.py infers storeys from footprint area and ignores the floors the 1808 Sommarioni record. Where an entry of the parcel names floors (for example “porzione di casa d’affitto al secondo, e terzo piano”), take at least the highest named floor plus one as the levels, counting the public passage as the ground level under a sottoportico. Checked against 75 persisted parcels with a CTRN unit inside, the register’s count never exceeds the measured storeys by two or more. Re-bake 1846–1913, then the 1500 and c. 1729 block exports (one storey lower in 1500 for housing over two storeys, as now), the city tiles and the roofscape. Citywide, 740 parcels are two or more storeys below their register.",
-        "it": "scripts/period_city/parcels_1846.py desume i piani dalla superficie in pianta e ignora i piani registrati nei Sommarioni del 1808. Dove una voce della particella nomina i piani (per esempio «porzione di casa d’affitto al secondo, e terzo piano»), assumere almeno il piano più alto nominato più uno come numero di livelli, contando il passaggio pubblico come piano terra sotto un sottoportico. Verificato su 75 particelle persistenti con un’unità CTRN interna, il conteggio del catasto non supera mai di due o più i piani misurati. Rifare il bake del 1846–1913, poi delle esportazioni a isolati del 1500 e del 1729 circa (un piano in meno nel 1500 per le abitazioni oltre i due piani, come ora), delle tessere e delle coperture. In tutta la città 740 particelle sono di due o più piani sotto il catasto."
+        "en": "scripts/period_city/parcels_1846.py infers storeys from footprint area and ignores the floors the 1808 Sommarioni record. Use the register as a dated input to each edition’s height estimate: where an entry of the parcel names floors (for example “porzione di casa d’affitto al secondo, e terzo piano”), the building had at least the highest named floor plus one levels in 1808, counting the public passage as the ground level under a sottoportico. Carry that minimum to 1846–1913, and back to c. 1729, only on the parcel’s persistence, as the edition already assumes for its outline; where the register of dated changes, the Austrian sheets or a dated view records a rebuilding, demolition or raising, follow that record instead, and keep the one-storey reduction the 1500 rule applies to housing over two storeys. In the check behind this rule, each parcels-1846 parcel marked persisted, with no passage and at least one named floor, was compared with the median relative height (altezza) of the CTRN records whose centroids lie inside it, at 3.3 m a storey; for all 75 such parcels the register’s minimum stays within one storey of the measured building, and in 68 it is at or below it. Re-bake 1846–1913, then the 1500 and c. 1729 block exports, the city tiles and the roofscape. Citywide, 740 parcels are two or more storeys below their register.",
+        "it": "scripts/period_city/parcels_1846.py desume i piani dalla superficie in pianta e ignora i piani registrati nei Sommarioni del 1808. Usare il catasto come dato datato per la stima dell’altezza di ogni edizione: dove una voce della particella nomina i piani (per esempio «porzione di casa d’affitto al secondo, e terzo piano»), nel 1808 l’edificio aveva almeno tanti livelli quanto il piano più alto nominato più uno, contando il passaggio pubblico come piano terra sotto un sottoportico. Riportare questo minimo al 1846–1913, e indietro al 1729 circa, solo sulla base della persistenza della particella, come l’edizione già presuppone per la sagoma; dove il registro dei cambiamenti datati, i fogli austriaci o una veduta datata registrano una ricostruzione, una demolizione o un rialzo, seguire quel documento, e mantenere la riduzione di un piano che la regola del 1500 applica alle abitazioni oltre i due piani. Nella verifica alla base della regola, ogni particella di parcels-1846 segnata come persistente, senza passaggio e con almeno un piano nominato, è stata confrontata con la mediana delle altezze relative (altezza) delle schede CTRN con centroide al suo interno, a 3,3 m per piano; per tutte le 75 particelle così selezionate il minimo del catasto resta entro un piano dall’edificio misurato, e in 68 è pari o inferiore. Rifare il bake del 1846–1913, poi delle esportazioni a isolati del 1500 e del 1729 circa, delle tessere e delle coperture. In tutta la città 740 particelle sono di due o più piani sotto il catasto."
       }
     }
   ],
   "otherCorrections": [
     {
-      "id": "fabbriche-nuove-range",
+      "id": "rialto-1590-primary-record",
       "ids": [
-        "san-polo-c1729-fabbriche-bank-range"
+        "ponte-di-rialto-1590"
       ],
-      "files": [
-        "data/san-polo-market-c1729.json",
-        "src/san-polo-market-c1729.js"
-      ],
-      "needsRebake": false,
       "fix": {
-        "en": "Raise the frontage to the surviving range’s 15.95 m eaves (CTRN record 2850051), scaling the arcade and the two window rows with it, and grade height C on persistence since 1556, roof C and appearance C from Canaletto’s view of about 1725, keeping the colours illustrative. The bake reads only stockIds from the packet, so this needs no re-bake, but it changes the rendered model and needs fixed-camera checks.",
-        "it": "Portare il fronte alla gronda di 15,95 m del corpo superstite (scheda CTRN 2850051), scalando con essa il portico e le due file di finestre, e assegnare all’altezza il grado C per persistenza dal 1556, alla copertura e all’aspetto il grado C dalla veduta di Canaletto del 1725 circa, mantenendo indicativi i colori. Il bake legge dal pacchetto solo stockIds, perciò non serve un nuovo bake, ma la modifica cambia il modello visualizzato e richiede verifiche dalle inquadrature fisse."
-      }
+        "en": "Find a primary record of the first crossing, in the accounts of the Provveditori sopra la fabbrica del ponte or in the chronicle Malgarotto cites, or retitle the event to the arch’s completion, which Petrecca dates to 1590.",
+        "it": "Trovare una fonte primaria del primo passaggio, nei conti dei Provveditori sopra la fabbrica del ponte o nella cronaca citata da Malgarotto, oppure intitolare l’evento al completamento della volta, che Petrecca data al 1590."
+      },
+      "needsPeople": true
     },
     {
       "id": "rialto-1592-primary-record",
@@ -539,6 +566,19 @@
         "it": "Consultare i conti dei Provveditori sopra la fabbrica del ponte di Rialto (Archivio di Stato di Venezia) o il Rialto di Cessi e Alberti (1934) per il completamento delle botteghe, quindi graduare la data in base a quel documento."
       },
       "needsPeople": true
+    },
+    {
+      "id": "canal-fill-dates",
+      "ids": [
+        "period-city-rio-de-le-carampane-fill",
+        "period-city-rio-de-san-silvestro-fill",
+        "period-city-rio-de-sant-aponal-fill",
+        "period-city-rio-dei-nomboli-fill"
+      ],
+      "fix": {
+        "en": "Bracket each fill with a second dated source independent of Zucchetta: the BPL plan revised through 1846 and the Austrian sheets of 1838–46 show which reaches were water at the edition, and the municipal works records may date the fills. Until then the register keeps date C with the single-source note.",
+        "it": "Delimitare ogni interramento con una seconda fonte datata indipendente da Zucchetta: la pianta BPL aggiornata al 1846 e i fogli austriaci del 1838–46 mostrano quali tratti erano acqua all’epoca dell’edizione, e gli atti dei lavori comunali possono datare gli interramenti. Fino ad allora il registro mantiene la data C con la nota sulla fonte unica."
+      }
     }
   ],
   "visual": {
@@ -550,15 +590,15 @@
       "ponte-di-rialto-c1729-second",
       "ponte-di-rialto-c1729-third"
     ],
-    "observation": "The stone Rialto, the Fabbriche frontage and the open market ground read correctly; no wall stands in water and no roof is doubled. The Fabbriche frontage reads lower than its neighbours, which is the height failure above."
+    "observation": "The stone Rialto, the Fabbriche frontage and the open market ground read correctly; no wall stands in water and no roof is doubled. Before the fix the Fabbriche frontage read lower than its neighbours; after it, a close canal view (camera 12.33515, 45.43930, zoom 17.4, pitch 55, bearing 230) shows it level with them."
   },
   "registryEntry": {
     "status": "corrections-required",
     "reviewer": "Independent final review · San Polo (Claude)",
     "date": "2026-11-28",
     "note": {
-      "en": "The sample fails 7 of 110 applicable checks (6.4%). A house over the public passage of the Sottoportico del Forner is two storeys lower than the floors the 1808 register records, the Fabbriche Nuove frontage keeps placeholder height, roof and appearance although the range survives and Canaletto shows it, and the Rialto roof and the 1590 and 1592 dates lacked support. This PR fixes the Rialto roof citation and the 1590 date; the heights need a re-bake, the Fabbriche model a change and 1592 a primary record.",
-      "it": "Il campione non supera 7 verifiche applicabili su 110 (6,4%). Una casa sopra il passaggio pubblico del Sottoportico del Forner è due piani più bassa dei piani registrati dal catasto del 1808, il fronte delle Fabbriche Nuove mantiene altezza, copertura e aspetto segnaposto benché il corpo esista ancora e Canaletto lo raffiguri, e la copertura del ponte di Rialto e le date del 1590 e del 1592 non erano documentate. Questa PR corregge la citazione della copertura di Rialto e la data del 1590; le altezze richiedono un nuovo bake, il modello delle Fabbriche una modifica e il 1592 una fonte primaria."
+      "en": "The sample fails 11 of 110 applicable checks (10.0%). A house over the public passage of the Sottoportico del Forner is two storeys lower than the floors the 1808 register records, the Fabbriche Nuove frontage kept placeholder height, roof and appearance although the range survives and Canaletto shows it, the Rialto roof lacked a depiction, and the 1590 and 1592 Rialto dates and four canal-fill years rest on one account each. This PR raises and regrades the Fabbriche frontage and cites dated views for the Rialto roof; the heights need a re-bake and the dates a primary record or an independent dated plan.",
+      "it": "Il campione non supera 11 verifiche applicabili su 110 (10,0%). Una casa sopra il passaggio pubblico del Sottoportico del Forner è due piani più bassa dei piani registrati dal catasto del 1808, il fronte delle Fabbriche Nuove aveva altezza, copertura e aspetto segnaposto benché il corpo esista ancora e Canaletto lo raffiguri, la copertura del ponte di Rialto non aveva una raffigurazione, e le date del ponte del 1590 e del 1592 e gli anni di quattro interramenti si basano ciascuno su un solo resoconto. Questa PR alza e riclassifica il fronte delle Fabbriche e cita vedute datate per la copertura di Rialto; le altezze richiedono un nuovo bake e le date una fonte primaria o una pianta datata indipendente."
     },
     "record": "/reviews/district-audits/san-polo-c1729-independent-final.json"
   }
