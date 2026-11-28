@@ -82,6 +82,14 @@ test('footprints are closed rings inside the Piazza area and the San Marco produ
       assert.ok(lon > piazzaArea.west && lon < piazzaArea.east && lat > piazzaArea.south && lat < piazzaArea.north, `${p.id}: ${lon}, ${lat}`)
       assert.ok(boundary.some(([outer]) => inside([lon, lat], outer)), `${p.id}: outside san-marco at ${lon}, ${lat}`)
     }
+    // A slit or pinch shows up as two vertices that nearly touch without being neighbours.
+    const points = ring.slice(0, -1).map(metres)
+    for (let i = 0; i < points.length; i++) {
+      for (let j = i + 2; j < points.length; j++) {
+        if (i === 0 && j === points.length - 1) continue
+        assert.ok(Math.hypot(points[i][0] - points[j][0], points[i][1] - points[j][1]) > 0.5, `${p.id}: vertices ${i} and ${j} nearly touch`)
+      }
+    }
     const measured = area(ring.map(metres))
     assert.ok(measured > 20, `${p.id}: ${measured} m²`)
     assert.ok(Math.abs(measured - p.area) / p.area < 0.01, `${p.id}: area ${measured} against ${p.area}`)

@@ -11044,7 +11044,63 @@
         }
       ],
       "dateGrade": "C",
-      "dateNote": "The 1808 hall is the theatre lengthened in 1763, so the outline stands from 1846 only. A shorter theatre stood on part of it from 1581 (the letters of Ettore Tron, dated 4 January 1580 more veneto, that is 1581, and of Paolo Mori, 7 October 1581, which were not read), but no source maps it. Register: Reg. 6, p. 43, parcel 10376.",
+      "dateNote": "The 1808 hall is the theatre lengthened in 1763. It stood until 1812 (`teatro-san-cassiano-demolished`). A shorter theatre stood on part of the outline from 1581: the letters of Ettore Tron, dated 4 January 1580 more veneto (1581), and of Paolo Mori, 7 October 1581, record it, but they were not read and no source maps that theatre. Register: Reg. 6, p. 43, parcel 10376.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "teatro-san-cassiano-demolished",
+      "title": {
+        "en": "Teatro San Cassiano demolished",
+        "it": "Demolizione del Teatro San Cassiano"
+      },
+      "kind": "demolition",
+      "area": [
+        "santa-croce"
+      ],
+      "earliest": 1812,
+      "latest": 1812,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopedia entries give the year without naming a record.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (en), Teatro San Cassiano",
+          "url": "https://en.wikipedia.org/wiki/Teatro_San_Cassiano",
+          "note": "The entire building was demolished in 1812 to make room for houses."
+        },
+        {
+          "title": "Wikipedia (it), Teatro San Cassiano",
+          "url": "https://it.wikipedia.org/wiki/Teatro_San_Cassiano",
+          "note": "Last years and demolition."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/15690",
+              "geometryId": 420
+            }
+          ],
+          "note": "The 1763 hall. The houses built on the site after 1812 have no traced footprint (unresolved)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "Encyclopedia entries only. The houses that replaced the theatre are not traced, so the site has no dated state from 1846 until they are; see docs/period-city.md#lost-buildings-of-piazza-san-marco.",
       "effect": {
         "before": [
           0,

@@ -1,6 +1,6 @@
 # Dated events for the citywide rebuild
 
-[`data/period-city/events.json`](../data/period-city/events.json) lists 163 dated changes to land, water, block extents or building presence that a rooftop camera would see. The citywide pipelines use it to carry the 1808 cadastre forward to 1846–1913 and back to 1500 and c. 1729, and to take 1997 back from the CTRN survey. It answers step 3 of [Research before modeling](citywide-3d-delivery-plan.md#research-before-modeling). [`test/period-city-events.test.js`](../test/period-city-events.test.js) checks the schema.
+[`data/period-city/events.json`](../data/period-city/events.json) lists 164 dated changes to land, water, block extents or building presence that a rooftop camera would see. The citywide pipelines use it to carry the 1808 cadastre forward to 1846–1913 and back to 1500 and c. 1729, and to take 1997 back from the CTRN survey. It answers step 3 of [Research before modeling](citywide-3d-delivery-plan.md#research-before-modeling). [`test/period-city-events.test.js`](../test/period-city-events.test.js) checks the schema.
 
 ## Method
 
@@ -24,7 +24,7 @@ Three canals were checked differently. The Rio de Sant’Andrea was checked at i
 
 - **A:** a primary record read online fixes the dates. The test enforces this. There are 9: the railway bridge, the Strada Nova from Santi Apostoli to Santa Sofia, Campo Manin, the Arsenale dry docks and their 1887–90 extension, Via XXII Marzo, the first Molino Stucky, the 1901–08 Pescheria and the collapse of the Santa Ternita bell tower.
 - **B:** a dated depiction brackets the change, a study cites a specific dated record that was not read, or two independent secondary sources agree. There are 45.
-- **C:** a single secondary account, compiled lists from one author, or brackets between plans of unknown survey date. There are 109.
+- **C:** a single secondary account, compiled lists from one author, or brackets between plans of unknown survey date. There are 110.
 
 Every canal fill taken from the two lists is C, because the Conoscere Venezia list and the Wikipedia list both come from Zucchetta and are not independent. Via Eugenia is B: a decree is cited and the 1808 survey agrees. Where the 1808 survey contradicts a listed year, the record says so and the range is narrowed.
 
@@ -48,8 +48,8 @@ Area rows count an event once in each area it names, so they sum to more than th
 | Giudecca | 2 | 7 | 4 | 2 | 1 | 16 |
 | San Marco | 20 | 12 | 4 | 0 | 2 | 38 |
 | San Polo | 4 | 9 | 0 | 0 | 1 | 14 |
-| Santa Croce | 1 | 5 | 8 | 1 | 1 | 16 |
-| All events | 42 | 76 | 23 | 6 | 16 | 163 |
+| Santa Croce | 1 | 6 | 8 | 1 | 1 | 17 |
+| All events | 42 | 77 | 23 | 6 | 16 | 164 |
 
 The 16 events that cross a boundary are:
 
@@ -58,7 +58,7 @@ The 16 events that cross a boundary are:
 - the Rio Morto, the Rio dei Sechi, the Marittima western mole, the Junghans factory, the Piemonte dock and the later Sant’Elena fill, each of which crosses 1913
 - the Fenice reconstruction, which runs from 1996 to 2004
 
-By kind, there are 44 canal fills, 54 constructions, 30 demolitions, 13 reclamations, 10 bridges, 6 quays, 4 canal cuts and 2 street cuts.
+By kind, there are 44 canal fills, 54 constructions, 31 demolitions, 13 reclamations, 10 bridges, 6 quays, 4 canal cuts and 2 street cuts.
 
 Seven events end after 17 September 1997: the Fenice reconstruction (1996–2004), the reopening of the Rio de la Crea, the Junghans conversion, the second ex-Fregnan lot, the Ponte della Costituzione, the new Australian pavilion and the court in the Santa Marta Cubo. They are kept because 1997 comes from modern surveys, and these changes must be removed from them.
 
@@ -108,9 +108,9 @@ The 1997 and Today district audits found six gaps. Five events were added and fo
 
 ## Theatre halls and the Piazza’s lost buildings
 
-The San Marco final reviews of 1500 and c. 1729 found two causes that need dated events ([1500 record](../public/reviews/district-audits/san-marco-1500-independent-final.json), [c. 1729 record](../public/reviews/district-audits/san-marco-c1729-independent-final.json)). Ten events were added.
+The San Marco final reviews of 1500 and c. 1729 found two causes that need dated events ([1500 record](../public/reviews/district-audits/san-marco-1500-independent-final.json), [c. 1729 record](../public/reviews/district-audits/san-marco-c1729-independent-final.json)). Eleven events were added.
 
-- **Theatre halls (C).** The block export carried the halls that the 1808 register names as theatres back to 1500 as single palazzi, such as San Benedetto at 15.5 m. Every register entry with the quality “TEATRO” was checked. Seven are halls, and each now has a construction event with its 1808 outline as `after` geometry: San Benedetto (1755–56), Sant’Angelo with its two timber porticoes (1676–77), San Moisè (1620–40), San Samuele (1655–56) and San Luca (1595–1622) in San Marco, San Giovanni Grisostomo (1677–78) in Cannaregio and San Cassiano in Santa Croce. San Cassiano’s 1808 hall is the theatre lengthened in 1763 by demolishing two houses. A theatre stood there from 1581, but no source maps it, so the outline is masked in c. 1729 too. La Fenice already had an event. The other entries are houses or rooms let to a theatre. Each date rests on the Italian and English encyclopedia entries, which are not independent, so all seven are C.
+- **Theatre halls (C).** The block export carried the halls that the 1808 register names as theatres back to 1500 as single palazzi, such as San Benedetto at 15.5 m. Every register entry with the quality “TEATRO” was checked. Seven are halls, and each now has a construction event with its 1808 outline as `after` geometry: San Benedetto (1755–56), Sant’Angelo with its two timber porticoes (1676–77), San Moisè (1620–40), San Samuele (1655–56) and San Luca (1595–1622) in San Marco, San Giovanni Grisostomo (1677–78) in Cannaregio and San Cassiano in Santa Croce. San Cassiano’s 1808 hall is the theatre lengthened in 1763 by demolishing two houses. A theatre stood there from 1581, but no source maps it, so the outline is masked in c. 1729 too. A demolition event dates its end to 1812; the houses built in its place are not traced. La Fenice already had an event. The other entries are houses or rooms let to a theatre. Each date rests on the Italian and English encyclopedia entries, which are not independent, so all seven are C.
 - **San Geminiano rebuilt (B), 1505–1557.** The encyclopedia entry and Balletti and others (2020) agree that Cristoforo da Legname began the new church in 1505 and Sansovino completed it in 1557. The woodcut shows the Gothic church before the works.
 - **Procuratie Vecchie rebuilt (C), 1514–1538**, after the fire of 1512, including the five bays on the west side of the Piazza that Sansovino finished.
 - **Zecca rebuilt (C), 1536–1545.** The sources differ on 1536 or 1537 for the start.
