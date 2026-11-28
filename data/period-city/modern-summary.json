@@ -11,8 +11,8 @@
     "city1997": {
       "attached": 25321,
       "componentsByGrade": {
-        "B": 2851,
-        "C": 1785
+        "B": 2820,
+        "C": 1720
       },
       "fullOutlineRecords": {
         "largestOverlap": 460,
@@ -22,11 +22,11 @@
       },
       "mixedComponents": {
         "count": 2329,
-        "meanShiftM": 0.003,
-        "p10ShiftM": -1.585,
-        "p90ShiftM": 1.56
+        "meanShiftM": 0.056,
+        "p10ShiftM": -1.81,
+        "p90ShiftM": 2.13
       },
-      "recordsUsed": 17985,
+      "recordsUsed": 17843,
       "unambiguous": 15414,
       "unattached": 5510,
       "validRecords": 30831
@@ -35,8 +35,8 @@
     "today": {
       "attached": 25656,
       "componentsByGrade": {
-        "A": 2903,
-        "B": 1854
+        "A": 2871,
+        "B": 1783
       },
       "fullOutlineRecords": {
         "largestOverlap": 466,
@@ -46,11 +46,11 @@
       },
       "mixedComponents": {
         "count": 2365,
-        "meanShiftM": -0.003,
-        "p10ShiftM": -1.585,
-        "p90ShiftM": 1.54
+        "meanShiftM": 0.053,
+        "p10ShiftM": -1.81,
+        "p90ShiftM": 2.12
       },
-      "recordsUsed": 18250,
+      "recordsUsed": 18099,
       "unambiguous": 15583,
       "unattached": 5175,
       "validRecords": 30831
@@ -99,52 +99,52 @@
   },
   "calibration": {
     "heldOut": 76,
-    "heldOutMAEM": 2.529,
-    "heldOutMedianAbsoluteErrorM": 1.86,
-    "heldOutRMSEM": 3.417,
-    "matched": 350,
-    "storeyHeightM": 3.7217
+    "heldOutMAEM": 2.527,
+    "heldOutMedianAbsoluteErrorM": 1.825,
+    "heldOutRMSEM": 3.412,
+    "matched": 346,
+    "storeyHeightM": 3.7112
   },
   "city1997": {
     "byArea": {
       "cannaregio": {
         "byGrade": {
-          "B": 802,
-          "C": 928
+          "B": 799,
+          "C": 931
         },
         "bySource": {
-          "arpav-ctrn-edifici": 1320,
+          "arpav-ctrn-edifici": 1306,
           "ctrn-block-median": 107,
           "ctrn-type-median": 141,
-          "osm-height": 39,
+          "osm-height": 53,
           "osm-levels": 123
         },
         "total": 1730
       },
       "castello": {
         "byGrade": {
-          "B": 642,
-          "C": 610
+          "B": 637,
+          "C": 615
         },
         "bySource": {
-          "arpav-ctrn-edifici": 1018,
-          "ctrn-block-median": 34,
-          "ctrn-type-median": 152,
-          "osm-height": 27,
+          "arpav-ctrn-edifici": 1001,
+          "ctrn-block-median": 32,
+          "ctrn-type-median": 154,
+          "osm-height": 44,
           "osm-levels": 21
         },
         "total": 1252
       },
       "dorsoduro": {
         "byGrade": {
-          "B": 341,
-          "C": 326
+          "B": 339,
+          "C": 328
         },
         "bySource": {
-          "arpav-ctrn-edifici": 520,
-          "ctrn-block-median": 25,
-          "ctrn-type-median": 78,
-          "osm-height": 25,
+          "arpav-ctrn-edifici": 515,
+          "ctrn-block-median": 22,
+          "ctrn-type-median": 81,
+          "osm-height": 30,
           "osm-levels": 19
         },
         "total": 667
@@ -179,14 +179,14 @@
       },
       "san-marco": {
         "byGrade": {
-          "B": 392,
-          "C": 422
+          "B": 374,
+          "C": 440
         },
         "bySource": {
-          "arpav-ctrn-edifici": 645,
+          "arpav-ctrn-edifici": 599,
           "ctrn-block-median": 35,
           "ctrn-type-median": 59,
-          "osm-height": 63,
+          "osm-height": 109,
           "osm-levels": 12
         },
         "total": 814
@@ -197,47 +197,47 @@
           "C": 128
         },
         "bySource": {
-          "arpav-ctrn-edifici": 269,
+          "arpav-ctrn-edifici": 265,
           "ctrn-block-median": 16,
           "ctrn-type-median": 24,
-          "osm-height": 8,
+          "osm-height": 12,
           "osm-levels": 4
         },
         "total": 321
       },
       "santa-croce": {
         "byGrade": {
-          "B": 313,
-          "C": 420
+          "B": 310,
+          "C": 423
         },
         "bySource": {
-          "arpav-ctrn-edifici": 540,
+          "arpav-ctrn-edifici": 530,
           "ctrn-block-median": 32,
           "ctrn-type-median": 62,
-          "osm-height": 35,
+          "osm-height": 45,
           "osm-levels": 64
         },
         "total": 733
       }
     },
     "byGrade": {
-      "B": 2851,
-      "C": 3362
+      "B": 2820,
+      "C": 3393
     },
     "bySource": {
-      "arpav-ctrn-edifici": 4636,
-      "ctrn-block-median": 260,
-      "ctrn-type-median": 687,
-      "osm-height": 345,
+      "arpav-ctrn-edifici": 4540,
+      "ctrn-block-median": 255,
+      "ctrn-type-median": 692,
+      "osm-height": 441,
       "osm-levels": 285
     },
     "total": 6213
   },
   "coverage": {
-    "city1997SurveyPercent": 74.62,
+    "city1997SurveyPercent": 73.07,
     "city1997WithSourcePercent": 100,
     "population": "candidate OSM stock footprint IDs",
-    "todaySurveyPercent": 74.9,
+    "todaySurveyPercent": 73.28,
     "todayWithSourcePercent": 100
   },
   "giudecca": {
@@ -268,45 +268,45 @@
     "byArea": {
       "cannaregio": {
         "byGrade": {
-          "A": 802,
-          "B": 560,
+          "A": 799,
+          "B": 563,
           "C": 369
         },
         "bySource": {
-          "arpav-ctrn-edifici": 1323,
+          "arpav-ctrn-edifici": 1309,
           "ctrn-block-median": 106,
           "ctrn-type-median": 141,
-          "osm-height": 39,
+          "osm-height": 53,
           "osm-levels": 122
         },
         "total": 1731
       },
       "castello": {
         "byGrade": {
-          "A": 642,
-          "B": 403,
+          "A": 637,
+          "B": 408,
           "C": 207
         },
         "bySource": {
-          "arpav-ctrn-edifici": 1018,
-          "ctrn-block-median": 34,
-          "ctrn-type-median": 152,
-          "osm-height": 27,
+          "arpav-ctrn-edifici": 1001,
+          "ctrn-block-median": 32,
+          "ctrn-type-median": 154,
+          "osm-height": 44,
           "osm-levels": 21
         },
         "total": 1252
       },
       "dorsoduro": {
         "byGrade": {
-          "A": 343,
-          "B": 215,
+          "A": 341,
+          "B": 217,
           "C": 125
         },
         "bySource": {
-          "arpav-ctrn-edifici": 533,
-          "ctrn-block-median": 25,
-          "ctrn-type-median": 83,
-          "osm-height": 25,
+          "arpav-ctrn-edifici": 526,
+          "ctrn-block-median": 22,
+          "ctrn-type-median": 86,
+          "osm-height": 32,
           "osm-levels": 17
         },
         "total": 683
@@ -343,15 +343,15 @@
       },
       "san-marco": {
         "byGrade": {
-          "A": 394,
-          "B": 328,
+          "A": 375,
+          "B": 347,
           "C": 108
         },
         "bySource": {
-          "arpav-ctrn-edifici": 656,
-          "ctrn-block-median": 38,
-          "ctrn-type-median": 58,
-          "osm-height": 66,
+          "arpav-ctrn-edifici": 605,
+          "ctrn-block-median": 37,
+          "ctrn-type-median": 59,
+          "osm-height": 117,
           "osm-levels": 12
         },
         "total": 830
@@ -363,40 +363,40 @@
           "C": 42
         },
         "bySource": {
-          "arpav-ctrn-edifici": 273,
+          "arpav-ctrn-edifici": 269,
           "ctrn-block-median": 14,
           "ctrn-type-median": 24,
-          "osm-height": 12,
+          "osm-height": 16,
           "osm-levels": 4
         },
         "total": 327
       },
       "santa-croce": {
         "byGrade": {
-          "A": 316,
-          "B": 265,
+          "A": 313,
+          "B": 268,
           "C": 154
         },
         "bySource": {
-          "arpav-ctrn-edifici": 547,
+          "arpav-ctrn-edifici": 537,
           "ctrn-block-median": 32,
           "ctrn-type-median": 61,
-          "osm-height": 34,
+          "osm-height": 44,
           "osm-levels": 61
         },
         "total": 735
       }
     },
     "byGrade": {
-      "A": 2903,
-      "B": 2204,
+      "A": 2871,
+      "B": 2236,
       "C": 1244
     },
     "bySource": {
-      "arpav-ctrn-edifici": 4757,
-      "ctrn-block-median": 263,
-      "ctrn-type-median": 690,
-      "osm-height": 350,
+      "arpav-ctrn-edifici": 4654,
+      "ctrn-block-median": 257,
+      "ctrn-type-median": 696,
+      "osm-height": 453,
       "osm-levels": 291
     },
     "total": 6351

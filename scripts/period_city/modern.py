@@ -58,6 +58,9 @@ HOUSES = {'apartments', 'residential', 'house', 'detached', 'semidetached_house'
 NON_HOUSE = {'church', 'tower', 'pavilion', 'industrial'}
 # A component at least this share inside an OSM outline takes that outline's class.
 CLASS_SHARE = .5
+# A tower or building part tagged at least this high (the bake's MONUMENT_HEIGHT) keeps its OSM
+# height: a record centred in its plan may measure the lower building beneath or around it.
+TALL_PART = 20
 # A CTRN vertex this close to a stock outline counts as lying on it. CTRN and OSM
 # outlines of the same wall commonly differ by about a metre.
 VERTEX_TOLERANCE = 1.5
@@ -217,6 +220,18 @@ def attach_records(buildings, records):
     return attached
 
 
+def tall_part(row):
+    """A tower or building part whose matched OSM outline is tagged at least TALL_PART high."""
+    tags = row.get('tags', {})
+    height = tagged_height(tags.get('height'))
+    return height is not None and height >= TALL_PART and ('building:part' in tags or osm_class(tags) == 'tower')
+
+
+def lower_median(values):
+    """The observed value at the lower median, as the eaves selection uses."""
+    return sorted(values)[(len(values) - 1) // 2]
+
+
 def match_survey(attached):
     """One observed eaves per component: the lower median of its unambiguous records, else of all its records."""
     matched = {}
@@ -246,9 +261,13 @@ def attachment_summary(buildings, records, attached, entries):
         rings['mostlyOffStock' if overlap < .5 * survey.area else 'unattached' if found is None else
               'largestOverlap' if found == best else 'otherComponent'] += 1
     # Where a component holds both kinds of record, how far preferring the unambiguous ones moves its median.
-    shifts = sorted(median(eaves for eaves, clear in pairs if clear) - median(eaves for eaves, _ in pairs)
-                    for pairs in ([(row['survey_eaves_m'], clear) for row, clear in rows] for rows in attached.values())
-                    if 0 < sum(clear for _, clear in pairs) < len(pairs))
+    shifts = []
+    for rows in attached.values():
+        eaves = [row['survey_eaves_m'] for row, _ in rows]
+        clear = [row['survey_eaves_m'] for row, unambiguous in rows if unambiguous]
+        if 0 < len(clear) < len(eaves):
+            shifts.append(lower_median(clear) - lower_median(eaves))
+    shifts.sort()
     return dict(validRecords=len(records), attached=len(flags), unambiguous=sum(flags),
                 unattached=len(records) - len(flags), recordsUsed=len(used),
                 componentsByGrade=dict(Counter(row['grade'] for row in entries.values() if row['source'] == CTRN)),
@@ -309,7 +328,9 @@ def facade_type(footprint, height, row):
     kind = component_class(row)
     if kind in FACADE_CLASSES:
         return FACADE_CLASSES[kind]
-    if footprint.area >= 650 and height >= 10 and kind != 'house':
+    if kind == 'house':
+        return 'casa'
+    if footprint.area >= 650 and height >= 10:
         return 'palazzo'
     if footprint.area <= 45 and height < 5:
         return 'pavilion'
@@ -339,17 +360,19 @@ def height_estimates(buildings, areas, survey, osm, storey_height):
     areas_and_types = defaultdict(list)
     by_type = defaultdict(list)
     by_area = defaultdict(list)
+    survey_types = {}
     for key, row in survey.items():
         height = row['survey_eaves_m']
-        kind = facade_type(buildings[key], height, osm.get(key, {}))
+        kind = survey_types[key] = facade_type(buildings[key], height, osm.get(key, {}))
         areas_and_types[areas[key], kind].append(height)
         by_type[kind].append(height)
         by_area[areas[key]].append(height)
     city_median = median(row['survey_eaves_m'] for row in survey.values())
     output = {}
     for block in connected_blocks(buildings, areas):
+        # Only surveyed houses set the housing median of their block.
         anchors = sorted({survey[key]['height_source_id']: survey[key]['survey_eaves_m']
-                          for key in block if key in survey}.items())
+                          for key in block if key in survey and survey_types[key] not in NON_HOUSE}.items())
         for key in block:
             source_id = None
             osm_row = osm.get(key, {})
@@ -421,12 +444,12 @@ def historical_feature(key, footprint, entry, check, unresolved):
         height_sources.append(CTRN)
     if entry['source'] == CTRN and grade == 'B':
         height_note = dict(
-            en='CTRN mapping based on surveys from 2007 or earlier supplies the nearest measured eaves. Persistence to 1997 is assumed.',
-            it='La CTRN, basata su rilievi del 2007 o precedenti, fornisce la misura di gronda più vicina. Si presume la permanenza fino al 1997.')
+            en='The height is the median of the CTRN eaves elevations recorded inside this outline. The CTRN mapping dates from 2007 or earlier, with later updates. Persistence to 1997 is assumed.',
+            it='L’altezza è la mediana delle quote di gronda CTRN registrate entro questa sagoma. La CTRN risale al 2007 o prima, con aggiornamenti successivi. Si presume la permanenza fino al 1997.')
     elif entry['source'] == CTRN:
         height_note = dict(
-            en='A CTRN eaves measurement from 2007 or earlier lies within this outline, but its survey points extend beyond it. Persistence to 1997 is assumed.',
-            it='Una misura di gronda CTRN del 2007 o precedente ricade in questa sagoma, ma i suoi punti di rilievo ne escono. Si presume la permanenza fino al 1997.')
+            en='The height is the median of the CTRN eaves elevations whose records are centred in this outline. Their simplified geometry extends beyond it, so the match is uncertain. The CTRN mapping dates from 2007 or earlier, with later updates. Persistence to 1997 is assumed.',
+            it='L’altezza è la mediana delle quote di gronda CTRN i cui record sono centrati in questa sagoma. La loro geometria semplificata ne esce, per cui la corrispondenza è incerta. La CTRN risale al 2007 o prima, con aggiornamenti successivi. Si presume la permanenza fino al 1997.')
     else:
         height_note = dict(
             en='Height is inferred from modern tags or surveyed comparables.',
@@ -481,7 +504,7 @@ def build(extract, output=OUTPUT, overpass=None):
     osm = read_gzip(tags_path)
     records = list(bake.survey_records(bake.project))
     attached = attach_records(buildings, records)
-    survey = match_survey(attached)
+    survey = {key: row for key, row in match_survey(attached).items() if not tall_part(osm.get(key, {}))}
     calibration = calibrate(survey, osm)
     today = height_estimates(buildings, areas, survey, osm, calibration['storeyHeightM'])
 
@@ -515,7 +538,8 @@ def build(extract, output=OUTPUT, overpass=None):
     carried = attach_records(historical, records)
     carry = match_survey(carried)
     carry = {key: row for key, row in carry.items()
-             if key not in unresolved and aerial.get(key, {}).get('result') not in ('changed', 'inconclusive')}
+             if key not in unresolved and aerial.get(key, {}).get('result') not in ('changed', 'inconclusive')
+             and not tall_part(osm.get(key, {}))}
     heights = height_estimates(historical, areas, carry, osm, calibration['storeyHeightM'])
     for key, entry in heights.items():
         # A carried-back measurement is B only where its attachment is unambiguous.

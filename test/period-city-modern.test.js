@@ -114,6 +114,14 @@ test('audited church components and small structures take non-house types and he
   assert.ok(stock(churches.featureIds.today).length >= 50)
   for (const id of stock(churches.featureIds.today)) assert.equal(today[id].type, 'church', id)
   for (const id of stock(types.featureIds.today)) assert.ok(!['casa', 'palazzo'].includes(today[id].type), id)
+  // A CTRN record centred in a bell tower's plan measured the lower building, not the 50 m tower.
+  assert.deepEqual(today['osm-8128696272-66a6348f946c8a96'],
+    { area: 'san-marco', grade: 'B', height: 50, source: 'osm-height', sourceId: 'way/812869627', type: 'tower' })
+  const tags = artifact('osm-tags.json.gz')
+  for (const [id, row] of Object.entries(today)) {
+    const { height, 'building:part': part } = tags[id]?.tags ?? {}
+    if (row.type === 'tower' || part) assert.ok(!(Number(height) >= 20) || row.source === 'osm-height', id)
+  }
   const inferred = Object.values(today).filter(row => row.type === 'pavilion' && row.source === 'ctrn-type-median')
   assert.ok(inferred.length > 50)
   // Small structures without their own measurement stay at single-storey height.
