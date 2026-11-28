@@ -82,6 +82,7 @@ test('The Dorsoduro 1997 and Today stage records draw the 5% sample from active 
     assert.ok(!records.some(record => record.reviewer.toLowerCase() === independent.reviewer.toLowerCase()))
     assert.equal(independent.registryEntry.record, `/reviews/district-audits/dorsoduro-${era}-independent.json`)
     assert.deepEqual(independent.registryEntry.note, independent.note)
+    for (const text of [...independent.reasons, ...independent.openItems]) assert.ok(text.en && text.it && text.en !== text.it)
     for (const [index, record] of records.entries()) {
       assert.equal(record.key, `dorsoduro/${era}`)
       assert.equal(record.record, `/reviews/district-audits/dorsoduro-${era}-${['research', 'artist', 'editor'][index]}.json`)
