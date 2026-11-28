@@ -1,0 +1,630 @@
+{
+  "area": "santa-croce",
+  "edition": "today",
+  "key": "santa-croce/today",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final review · santa-croce (Claude)",
+  "date": "2026-11-28",
+  "reviewedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
+  "record": "/reviews/district-audits/santa-croce-today-independent-final.json",
+  "note": {
+    "en": "Under the owner’s rule 4 this review re-checks only the 93 checks failed in the independent re-check and the three roof grades failed in the editor audit, and all now hold. The 34 CTRN draws resolve to whole OpenStreetMap outlines, every height that names a CTRN record equals its eaves, and the 16 cut walls are whole again; the 15 that also stand in 1997 match their 1997 outlines and roofs, and the Terminal 103 wall stands only in Today. The bridge, causeway and deck have roof N.",
+    "it": "Secondo la regola 4 del committente, questa revisione ricontrolla solo le 93 verifiche non superate nel ricontrollo indipendente e i tre gradi di copertura non superati nella verifica del curatore, e ora risultano tutti sostenuti. I 34 muri CTRN estratti corrispondono a sagome OpenStreetMap intere, ogni altezza che indica un record CTRN coincide con la sua gronda e i 16 muri ritagliati sono di nuovo interi; i 15 presenti anche nel 1997 coincidono con le sagome e le coperture di quell’anno, mentre il muro del Terminal 103 compare solo in Oggi. Ponte, ponte stradale e passerella hanno copertura N."
+  },
+  "scope": "Owner rule 4 re-check after PR #265 of /reviews/district-audits/santa-croce-today-independent-recheck.json (draw /reviews/ordinary/santa-croce-today.json) and the failures of /reviews/district-audits/santa-croce-today-editor.json. No fresh sample was drawn.",
+  "sample": {
+    "run": "santa-croce-today-final-0beff464 (re-check of santa-croce-today-wave2-c0246a4b)",
+    "ordinary": [
+      "ctrn-2843904-e9020281df222d64",
+      "ctrn-2833283-2d6dfb232f75cda1",
+      "ctrn-2838622-69d0da283d330b92",
+      "ctrn-2842136-4c4163d62af6bdc8",
+      "ctrn-2838429-656b1305b8cc3553",
+      "ctrn-2838573-8286a7042315abdf",
+      "ctrn-2839038-f0dcc31113cd0a08",
+      "ctrn-2843929-3f7a9e3233f0e6ea",
+      "ctrn-2836892-df8bb4dfa34e304c",
+      "ctrn-2828111-3389f109bba0a817",
+      "ctrn-2842982-3cd85c5a4290fc5d",
+      "ctrn-2841683-429f8f4a931c23be",
+      "ctrn-2839104-1abed877360cc783",
+      "ctrn-2841908-ad645cfd622e4e46",
+      "ctrn-2836724-eec87994ee2691a0",
+      "ctrn-2833286-abb4750b1e2577a7",
+      "ctrn-2843775-9430e18a1297f90e",
+      "ctrn-2844508-134ce9a38aa51658",
+      "ctrn-2839041-cf2e0b9d9abc66d8",
+      "ctrn-2833365-d9143a2fecfb4c7b",
+      "ctrn-2842440-d2999e7b0ef05d89",
+      "ctrn-2834259-356674595ae0eb8b",
+      "ctrn-2836829-48995aec22955037",
+      "ctrn-2844396-37f60a63b9914404",
+      "ctrn-2850153-1383e79b3e89439e",
+      "ctrn-2844496-036159b642a3dbfe",
+      "ctrn-2839163-058ad77d02fd1d31",
+      "ctrn-2838854-c40cbb758dc03d18",
+      "ctrn-2839357-47e99be8cb753af0",
+      "ctrn-2838175-69a30c6f97982aeb",
+      "ctrn-2842660-2792759e6a2065d1",
+      "ctrn-2842633-789336660dee9ed0",
+      "ctrn-2842438-4d60f634b0131f77",
+      "ctrn-2839086-4bda821c3e9d482d",
+      "osm-20223010-68b88da5f191ffec",
+      "osm-20901570-c39e0a984043bd9e",
+      "osm-19269730-8b09d93b6ee86a77",
+      "osm-23758130-ab590d35790bad5b",
+      "osm-19269730-f353fe66e41864d7",
+      "osm-918676790-f9b3d53e9a7b9ee2",
+      "osm-8180025890-0fd858b1eafcb72e",
+      "osm-19269730-6832cf0f4e9c3dac",
+      "osm-20901570-41c26caf054b131b",
+      "osm-1388420550-a6e10c92697599ed",
+      "osm-23758130-609370b000d8196a",
+      "osm-918676790-deb1950fe5184182",
+      "osm-8175457290-6868483d7476dda9",
+      "osm-18047380-c25b9881b019253e",
+      "osm-20804400-a8aa34323d282efd",
+      "osm-20901570-b3fc7aae6f8600a0"
+    ],
+    "mandatory": [
+      "ponte-della-costituzione",
+      "rome-causeway",
+      "san-stae-landing-deck-today"
+    ]
+  },
+  "score": {
+    "expected": 103,
+    "checked": 103,
+    "failed": 0,
+    "failureRate": 0,
+    "threshold": 0.02,
+    "scope": "the 93 failed checks (footprint and roof of the 34 CTRN draws and 11 OSM walls, and the three roof grades) plus footprint and roof of the five provisional OSM walls (entries 2, 3, 8, 16 and 38); heights were checked on the same walls"
+  },
+  "checks": {
+    "method": "Decoded z16 walls and roofs, unioned per ID and edition. Each CTRN draw was located by its pinned snapshot polygon (data/ctrn-venice.json.gz) and matched to the Today wall containing its representative point, except draw 33, whose point falls 1.2 m outside its wall and which was matched by polygon overlap (76.5%); each OSM wall was compared with its own 1997 outline, which CTRN never cut. Reader cards were rendered in English and Italian.",
+    "draws": [
+      {
+        "entry": 5,
+        "id": "ctrn-2843904-e9020281df222d64",
+        "wall": "osm-19269730-a6c9366a6c2c89e2",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 9.73,
+        "ctrnRecord": "2843879",
+        "result": "supported"
+      },
+      {
+        "entry": 10,
+        "id": "ctrn-2833283-2d6dfb232f75cda1",
+        "wall": "osm-18047380-c5d68a8680935ea5",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 10.55,
+        "ctrnRecord": "2833279",
+        "result": "supported"
+      },
+      {
+        "entry": 12,
+        "id": "ctrn-2838622-69d0da283d330b92",
+        "wall": "osm-18047380-b4621226a3bdec81",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 19.69,
+        "ctrnRecord": "2838621",
+        "result": "supported"
+      },
+      {
+        "entry": 13,
+        "id": "ctrn-2842136-4c4163d62af6bdc8",
+        "wall": "osm-20804400-e2c6973299f7905b",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 12.63,
+        "ctrnRecord": "2842134",
+        "result": "supported"
+      },
+      {
+        "entry": 14,
+        "id": "ctrn-2838429-656b1305b8cc3553",
+        "wall": "osm-20804300-dff713e888a49139",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 14.18,
+        "ctrnRecord": "2838429",
+        "result": "supported"
+      },
+      {
+        "entry": 17,
+        "id": "ctrn-2838573-8286a7042315abdf",
+        "wall": "osm-18047380-b4621226a3bdec81",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 19.69,
+        "ctrnRecord": "2838621",
+        "result": "supported"
+      },
+      {
+        "entry": 18,
+        "id": "ctrn-2839038-f0dcc31113cd0a08",
+        "wall": "osm-18047380-3c946dd675cb5af7",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 13.36,
+        "ctrnRecord": "2839067",
+        "result": "supported"
+      },
+      {
+        "entry": 19,
+        "id": "ctrn-2843929-3f7a9e3233f0e6ea",
+        "wall": "osm-19269730-718f12bd320d4841",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 10.66,
+        "ctrnRecord": "2843925",
+        "result": "supported"
+      },
+      {
+        "entry": 20,
+        "id": "ctrn-2836892-df8bb4dfa34e304c",
+        "wall": "osm-19269730-d7c905d8ead91484",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 11.96,
+        "ctrnRecord": "2843843",
+        "result": "supported"
+      },
+      {
+        "entry": 23,
+        "id": "ctrn-2828111-3389f109bba0a817",
+        "wall": "osm-8185659022-4da753f4b8a2efcc",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 20,
+        "result": "supported"
+      },
+      {
+        "entry": 25,
+        "id": "ctrn-2842982-3cd85c5a4290fc5d",
+        "wall": "osm-20901570-3356c4be71ae3630",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 11.57,
+        "ctrnRecord": "2843024",
+        "result": "supported"
+      },
+      {
+        "entry": 26,
+        "id": "ctrn-2841683-429f8f4a931c23be",
+        "wall": "osm-18047380-7470dca60f65a448",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 21.98,
+        "ctrnRecord": "2841682",
+        "result": "supported"
+      },
+      {
+        "entry": 29,
+        "id": "ctrn-2839104-1abed877360cc783",
+        "wall": "osm-18047380-e89b0e2835b8f0d0",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 11.9,
+        "ctrnRecord": "2835483",
+        "result": "supported"
+      },
+      {
+        "entry": 32,
+        "id": "ctrn-2841908-ad645cfd622e4e46",
+        "wall": "osm-19269730-bccfb59e80dcafcb",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 18.28,
+        "ctrnRecord": "2844167",
+        "result": "supported"
+      },
+      {
+        "entry": 33,
+        "id": "ctrn-2836724-eec87994ee2691a0",
+        "wall": "osm-1388410800-5a6334848a5e285a",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 23.98,
+        "ctrnRecord": "2833644",
+        "ctrnShareInsideWall": 0.765,
+        "result": "supported"
+      },
+      {
+        "entry": 37,
+        "id": "ctrn-2833286-abb4750b1e2577a7",
+        "wall": "osm-18047380-c5d68a8680935ea5",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 10.55,
+        "ctrnRecord": "2833279",
+        "result": "supported"
+      },
+      {
+        "entry": 39,
+        "id": "ctrn-2843775-9430e18a1297f90e",
+        "wall": "osm-19269990-e0f5048b0535f075",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 11.56,
+        "ctrnRecord": "2843765",
+        "result": "supported"
+      },
+      {
+        "entry": 41,
+        "id": "ctrn-2844508-134ce9a38aa51658",
+        "wall": "osm-19269990-3b3b27a79054eea3",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 11.65,
+        "ctrnRecord": "2844508",
+        "result": "supported"
+      },
+      {
+        "entry": 42,
+        "id": "ctrn-2839041-cf2e0b9d9abc66d8",
+        "wall": "osm-18047380-3c946dd675cb5af7",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 13.36,
+        "ctrnRecord": "2839067",
+        "result": "supported"
+      },
+      {
+        "entry": 43,
+        "id": "ctrn-2833365-d9143a2fecfb4c7b",
+        "wall": "osm-18047380-82abb1b0ef82b740",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 18.1,
+        "ctrnRecord": "2838352",
+        "result": "supported"
+      },
+      {
+        "entry": 45,
+        "id": "ctrn-2842440-d2999e7b0ef05d89",
+        "wall": "osm-19269730-68b8d068adb614d7",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 14.7,
+        "ctrnRecord": "2842423",
+        "result": "supported"
+      },
+      {
+        "entry": 46,
+        "id": "ctrn-2834259-356674595ae0eb8b",
+        "wall": "osm-23758210-fe9a9db4f86344af",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 14.03,
+        "ctrnRecord": "2834258",
+        "result": "supported"
+      },
+      {
+        "entry": 48,
+        "id": "ctrn-2836829-48995aec22955037",
+        "wall": "osm-18047380-692eae6a68f9c3de",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 10.86,
+        "ctrnRecord": "2838882",
+        "result": "supported"
+      },
+      {
+        "entry": 50,
+        "id": "ctrn-2844396-37f60a63b9914404",
+        "wall": "osm-19269730-6b7ee1268e093a8d",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 11.62,
+        "ctrnRecord": "2844435",
+        "result": "supported"
+      },
+      {
+        "entry": 52,
+        "id": "ctrn-2850153-1383e79b3e89439e",
+        "wall": "osm-20223010-824fd107661c5ebc",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 13.1,
+        "ctrnRecord": "2850153",
+        "result": "supported"
+      },
+      {
+        "entry": 54,
+        "id": "ctrn-2844496-036159b642a3dbfe",
+        "wall": "osm-19269730-664e1426bcba6194",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 10.19,
+        "ctrnRecord": "2844495",
+        "result": "supported"
+      },
+      {
+        "entry": 55,
+        "id": "ctrn-2839163-058ad77d02fd1d31",
+        "wall": "osm-20901570-9404bd7520dca87f",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 9.13,
+        "ctrnRecord": "2833383",
+        "result": "supported"
+      },
+      {
+        "entry": 57,
+        "id": "ctrn-2838854-c40cbb758dc03d18",
+        "wall": "osm-18047380-9190058d7d4c7765",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 6.56,
+        "ctrnRecord": "2838818",
+        "result": "supported"
+      },
+      {
+        "entry": 59,
+        "id": "ctrn-2839357-47e99be8cb753af0",
+        "wall": "osm-19269990-b6ad3cb711a36861",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 12.61,
+        "ctrnRecord": "2842359",
+        "result": "supported"
+      },
+      {
+        "entry": 62,
+        "id": "ctrn-2838175-69a30c6f97982aeb",
+        "wall": "osm-18047380-2df3deffb845839a",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 18.77,
+        "ctrnRecord": "2835475",
+        "result": "supported"
+      },
+      {
+        "entry": 63,
+        "id": "ctrn-2842660-2792759e6a2065d1",
+        "wall": "osm-20804300-26893a5c4b2e6718",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 13.75,
+        "ctrnRecord": "2842660",
+        "result": "supported"
+      },
+      {
+        "entry": 64,
+        "id": "ctrn-2842633-789336660dee9ed0",
+        "wall": "osm-20901570-f3646b0a12ac14b0",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 10.31,
+        "ctrnRecord": "2838320",
+        "result": "supported"
+      },
+      {
+        "entry": 66,
+        "id": "ctrn-2842438-4d60f634b0131f77",
+        "wall": "osm-19269730-6832cf0f4e9c3dac",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 9.8,
+        "ctrnRecord": "2842435",
+        "result": "supported"
+      },
+      {
+        "entry": 68,
+        "id": "ctrn-2839086-4bda821c3e9d482d",
+        "wall": "osm-18047380-b2a3225432c6b32b",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 12.04,
+        "ctrnRecord": "2839086",
+        "result": "supported"
+      },
+      {
+        "entry": 21,
+        "id": "osm-20223010-68b88da5f191ffec",
+        "wall": "osm-20223010-68b88da5f191ffec",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 7.3,
+        "ctrnRecord": "2839353",
+        "result": "supported"
+      },
+      {
+        "entry": 24,
+        "id": "osm-20901570-c39e0a984043bd9e",
+        "wall": "osm-20901570-c39e0a984043bd9e",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 11.13,
+        "result": "supported"
+      },
+      {
+        "entry": 27,
+        "id": "osm-19269730-8b09d93b6ee86a77",
+        "wall": "osm-19269730-8b09d93b6ee86a77",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 14.17,
+        "ctrnRecord": "2842685",
+        "result": "supported"
+      },
+      {
+        "entry": 31,
+        "id": "osm-23758130-ab590d35790bad5b",
+        "wall": "osm-23758130-ab590d35790bad5b",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 10.82,
+        "result": "supported"
+      },
+      {
+        "entry": 34,
+        "id": "osm-19269730-f353fe66e41864d7",
+        "wall": "osm-19269730-f353fe66e41864d7",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 9.89,
+        "ctrnRecord": "2844501",
+        "result": "supported"
+      },
+      {
+        "entry": 35,
+        "id": "osm-918676790-f9b3d53e9a7b9ee2",
+        "wall": "osm-918676790-f9b3d53e9a7b9ee2",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 3.39,
+        "result": "supported"
+      },
+      {
+        "entry": 40,
+        "id": "osm-8180025890-0fd858b1eafcb72e",
+        "wall": "osm-8180025890-0fd858b1eafcb72e",
+        "parts": 1,
+        "iouWith1997": null,
+        "heightM": 12.29,
+        "ctrnRecord": "2828120",
+        "result": "supported"
+      },
+      {
+        "entry": 51,
+        "id": "osm-19269730-6832cf0f4e9c3dac",
+        "wall": "osm-19269730-6832cf0f4e9c3dac",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 9.8,
+        "ctrnRecord": "2842435",
+        "result": "supported"
+      },
+      {
+        "entry": 61,
+        "id": "osm-20901570-41c26caf054b131b",
+        "wall": "osm-20901570-41c26caf054b131b",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 12.43,
+        "ctrnRecord": "2837172",
+        "result": "supported"
+      },
+      {
+        "entry": 65,
+        "id": "osm-1388420550-a6e10c92697599ed",
+        "wall": "osm-1388420550-a6e10c92697599ed",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 6,
+        "result": "supported"
+      },
+      {
+        "entry": 67,
+        "id": "osm-23758130-609370b000d8196a",
+        "wall": "osm-23758130-609370b000d8196a",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 16.86,
+        "ctrnRecord": "2836734",
+        "result": "supported"
+      },
+      {
+        "entry": 2,
+        "id": "osm-918676790-deb1950fe5184182",
+        "wall": "osm-918676790-deb1950fe5184182",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 3.71,
+        "result": "supported"
+      },
+      {
+        "entry": 3,
+        "id": "osm-8175457290-6868483d7476dda9",
+        "wall": "osm-8175457290-6868483d7476dda9",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 18.85,
+        "ctrnRecord": "2838395",
+        "result": "supported"
+      },
+      {
+        "entry": 8,
+        "id": "osm-18047380-c25b9881b019253e",
+        "wall": "osm-18047380-c25b9881b019253e",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 10.86,
+        "ctrnRecord": "2838863",
+        "result": "supported"
+      },
+      {
+        "entry": 16,
+        "id": "osm-20804400-a8aa34323d282efd",
+        "wall": "osm-20804400-a8aa34323d282efd",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 9.82,
+        "ctrnRecord": "2843014",
+        "result": "supported"
+      },
+      {
+        "entry": 38,
+        "id": "osm-20901570-b3fc7aae6f8600a0",
+        "wall": "osm-20901570-b3fc7aae6f8600a0",
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 5.38,
+        "ctrnRecord": "2843026",
+        "result": "supported"
+      }
+    ],
+    "cards": "All 46 walls show “Ordinary building” with grades C B C C C C in both languages.",
+    "roofs": "Every Today roof tier of these walls that also stands in 1997 equals the 1997 roof tier of the same ID (overlap ≥ 0.99, same parts). That covers 15 of the 16 recovered OSM walls; osm-8180025890-0fd858b1eafcb72e (Terminal 103) stands only in Today.",
+    "draw33": "Entry 33, CTRN 2836724, is a 99 m² triangle; 76.5% of it lies inside osm-1388410800-5a6334848a5e285a, although its representative point falls 1.2 m outside that wall. The wall carries 23.98 m from CTRN 2833644 and matches its 1997 outline and roof exactly.",
+    "mandatory": [
+      {
+        "id": "ponte-della-costituzione",
+        "attribute": "roof",
+        "grade": "N",
+        "result": "supported"
+      },
+      {
+        "id": "rome-causeway",
+        "attribute": "roof",
+        "grade": "N",
+        "result": "supported"
+      },
+      {
+        "id": "san-stae-landing-deck-today",
+        "attribute": "roof",
+        "grade": "N",
+        "result": "supported"
+      }
+    ]
+  },
+  "findings": [],
+  "observations": [
+    {
+      "id": "source-hosts",
+      "note": {
+        "en": "All 87 cited source URLs were requested. The Library of Congress, Gallica, IUAV and Album di Venezia return 403 and ARPAV times out for automated requests; Veneziamuseo, Chorus and the archived Rio Novo thesis were read directly. The GitHub links to atlas data and docs resolve in this repository but return 404 to readers outside it, because the repository is private.",
+        "it": "Sono state richieste tutte le 87 fonti citate. Library of Congress, Gallica, IUAV e Album di Venezia rispondono 403 e ARPAV non risponde alle richieste automatiche; Veneziamuseo, Chorus e la tesi archiviata sul Rio Novo sono stati letti direttamente. I collegamenti GitHub a dati e documenti dell’atlante esistono in questo repository ma restituiscono 404 ai lettori esterni, perché il repository è privato."
+      }
+    }
+  ],
+  "bakeCorrections": [],
+  "cameras": {
+    "fixed": [
+      "santa-croce-today-overview",
+      "santa-croce-today-boundary",
+      "san-stae-today-first",
+      "san-stae-today-second",
+      "san-stae-today-third",
+      "santa-lucia-today-route",
+      "ponte-della-costituzione-today-first"
+    ],
+    "tool": "scripts/review-cameras.mjs (generateReviewGallery) on the release build, Chrome 1280 × 800; images not committed"
+  }
+}

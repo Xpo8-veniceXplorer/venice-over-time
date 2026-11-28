@@ -529,3 +529,17 @@ test('the Castello ground, marsh and channel patches of c. 1200 have no roof', (
     }
   }
 })
+
+test('the Santa Croce ground has no roof and its c. 1346 locators draw no form', () => {
+  // Santa Croce final review: open ground takes roof N, and a label draws no footprint, height, roof or appearance.
+  for (const era of ['c1200', 'c1346']) {
+    assert.equal(earlySiteRecord('medieval-santa-croce-parish-ground', era).properties.grades.roof, 'N', era)
+  }
+  for (const id of ['medieval-santa-croce-public-store', 'medieval-san-giacomo-dallorio', 'medieval-san-zan-degola']) {
+    const { kind, grades, note } = earlySiteRecord(id, 'c1346').properties
+    assert.equal(kind, 'locator', id)
+    assert.deepEqual(['footprint', 'height', 'roof', 'appearance'].map(attribute => grades[attribute]), ['N', 'N', 'N', 'N'], id)
+    assert.match(note.en, /draws no building/, id)
+    assert.match(note.it, /non disegna alcun edificio/, id)
+  }
+})

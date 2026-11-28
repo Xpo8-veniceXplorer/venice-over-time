@@ -497,7 +497,7 @@
         "height": 0,
         "label": {"en": "Ground at Luprio and San Giacomo", "it": "Suolo a Luprio e San Giacomo"},
         "note": {"en": "An indicative area of habitable ground links parish groups and the Grand Canal frontage. Its landward edge leaves room for low and wet ground.", "it": "Un’area abitabile indicativa collega i gruppi di contrada alla riva del Canal Grande. Il margine interno lascia spazio alle bassure."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
         "sourceIds": ["med-dorigo", "med-paolino", "med-giacomo", "med-modern-map"],
         "site": "medieval-santa-croce"
       }
@@ -1758,8 +1758,8 @@
         "kind": "locator",
         "height": 0,
         "label": {"en": "Public salt storage · Megio locality", "it": "Deposito pubblico del sale · zona del Megio"},
-        "note": {"en": "Dorigo (note 80, Liber Fronesis, fols. 68, 112v and 135v) connects the later Megio warehouse with public salt houses that predate 1321. Salt storage around 1346 is inferred from that account. The point uses the later warehouse to orient visitors to the wider locality. Today the Rio del Megio leads from the Grand Canal between that warehouse and the Fondaco dei Turchi toward Ponte del Megio. The 1500 print provides later context. Where the medieval branch reached the Grand Canal, which bank the salt houses stood on, and their parcels and forms remain unresolved.", "it": "Dorigo (nota 80, Liber Fronesis, cc. 68, 112v e 135v) collega il successivo deposito del Megio alle case pubbliche del sale anteriori al 1321. Da questa lettura si desume l’attività di deposito intorno al 1346. Il punto usa il deposito successivo come riferimento per la zona. Oggi il Rio del Megio parte dal Canal Grande tra quel deposito e il Fondaco dei Turchi e va verso il Ponte del Megio. La veduta del 1500 offre un riscontro più tardo. Restano incerti lo sbocco del rio medievale sul Canal Grande, la sponda delle case del sale, le loro particelle e le loro forme."},
-        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "D", "appearance": "D", "date": "C"},
+        "note": {"en": "Dorigo (note 80, Liber Fronesis, fols. 68, 112v and 135v) connects the later Megio warehouse with public salt houses that predate 1321. Salt storage around 1346 is inferred from that account. The point uses the later warehouse to orient visitors to the wider locality. Today the Rio del Megio leads from the Grand Canal between that warehouse and the Fondaco dei Turchi toward Ponte del Megio. The 1500 print provides later context. Where the medieval branch reached the Grand Canal, which bank the salt houses stood on, and their parcels and forms remain unresolved. The edition marks the site with a label and draws no building, so footprint, height, roof and appearance do not apply.", "it": "Dorigo (nota 80, Liber Fronesis, cc. 68, 112v e 135v) collega il successivo deposito del Megio alle case pubbliche del sale anteriori al 1321. Da questa lettura si desume l’attività di deposito intorno al 1346. Il punto usa il deposito successivo come riferimento per la zona. Oggi il Rio del Megio parte dal Canal Grande tra quel deposito e il Fondaco dei Turchi e va verso il Ponte del Megio. La veduta del 1500 offre un riscontro più tardo. Restano incerti lo sbocco del rio medievale sul Canal Grande, la sponda delle case del sale, le loro particelle e le loro forme. L’edizione ne segnala il sito con un’etichetta e non disegna alcun edificio, perciò pianta, altezza, copertura e aspetto non sono pertinenti."},
+        "grades": {"position": "C", "footprint": "N", "height": "N", "roof": "N", "appearance": "N", "date": "C"},
         "sourceIds": ["med-dorigo", "med-barbari", "med-megio-rio", "med-modern-map"],
         "site": "medieval-santa-croce"
       }

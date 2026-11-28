@@ -1,0 +1,321 @@
+{
+  "area": "santa-croce",
+  "edition": "c1200",
+  "key": "santa-croce/c1200",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final review · santa-croce (Claude)",
+  "date": "2026-11-28",
+  "reviewedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
+  "record": "/reviews/district-audits/santa-croce-c1200-independent-final.json",
+  "note": {
+    "en": "The sample of 12 of 1,014 houses and all 7 mandatory records gives 114 attribute checks; the one failure, roof D on the Luprio and San Giacomo ground where N applies, is fixed in this PR and re-checked. Every sampled house lies inside the dated c. 1200 edge and its 1500 unit, outside the canals, with storeys, height and materials within its setting’s research range. The fixed views at working water show no floating, water-borne or anachronistic geometry.",
+    "it": "Il campione di 12 case su 1.014 e tutte le 7 voci obbligatorie danno 114 verifiche; l’unica non superata, la copertura D del suolo di Luprio e San Giacomo dove spetta N, è corretta in questa PR e ricontrollata. Ogni casa del campione ricade nel margine datato del 1200 circa e nella sua unità del 1500, fuori dai rii, con piani, altezza e materiali entro l’intervallo della ricerca per il suo contesto. Le viste fisse a livello d’acqua di lavoro non mostrano volumi sospesi, in acqua o anacronistici."
+  },
+  "scope": "Final independent sample audit of the early-renderer block groups (PRs #244, #263 and #264): 12 houses drawn from the Santa Croce roof units and every site feature, church, palace and dated canal reach, six attributes each, plus the fixed review cameras at working water.",
+  "sample": {
+    "run": "santa-croce-c1200-final-0beff464",
+    "population": 1014,
+    "method": "Seeded draw equivalent to auditPlan: SHA-256 of [area, edition, run, id] over the Santa Croce roof units of data/period-city/blocks-c1200.geojson.gz, first 12 in hash order.",
+    "ordinary": [
+      "c1200-epfl1808-1137-block-24a09047457a0416",
+      "c1200-epfl1808-1422-block-abc3d3b02217a04b",
+      "c1200-epfl1808-950-block-b585b9bf918d22e2",
+      "c1200-epfl1808-2516-block-01a417a17a060b8e",
+      "c1200-epfl1808-1552-block-abae016dc6e48025",
+      "c1200-epfl1808-1723-block-9e641de7d9b814c2",
+      "c1200-epfl1808-411-block-e217cb96287d63b7",
+      "c1200-epfl1808-1015-block-9dfb2199c8bb307c",
+      "c1200-epfl1808-1676-block-afa443797d10160c",
+      "c1200-epfl1808-2577-block-fb38fa90096e6d11",
+      "c1200-epfl1808-1848-block-ad9d692877092290",
+      "c1200-epfl1808-355-way-16107-block-32423bc9042c5dc2"
+    ],
+    "mandatory": [
+      "medieval-santa-croce-parish-ground",
+      "medieval-san-stae",
+      "c1200-church-santa-maria-mater-domini",
+      "c1200-canal-rio-de-gesu-e-maria",
+      "c1200-canal-rio-de-l-isola-san-giacomo",
+      "c1200-canal-rio-de-sant-andrea-piazzale-roma",
+      "c1200-canal-rio-dei-pensieri"
+    ]
+  },
+  "score": {
+    "expected": 114,
+    "checked": 114,
+    "failed": 0,
+    "failureRate": 0,
+    "threshold": 0.02,
+    "failedBeforeFix": 1,
+    "note": "Grades that should have been N were fixed in this PR and re-checked (owner rule 4); the score is after the fix."
+  },
+  "method": {
+    "en": "Each house was checked against the dated edge of built ground for this edition, the canal network, the landmark sites and its 1500 roof unit. Storeys, height and wall and roof materials were compared with the setting’s research range and the dated material library. Site features, churches, palaces and canal reaches were traced to their cited sources.",
+    "it": "Ogni casa è stata confrontata con il margine datato dell’area edificata per questa edizione, con la rete dei rii, con i siti monumentali e con la sua unità di tetto del 1500. Piani, altezza e materiali di muri e coperture sono stati confrontati con l’intervallo della ricerca per il contesto e con il repertorio dei materiali datati. Elementi dei siti, chiese, palazzi e tratti di rio sono stati ricondotti alle fonti citate."
+  },
+  "checks": {
+    "ordinary": [
+      {
+        "id": "c1200-epfl1808-1137-block-24a09047457a0416",
+        "setting": "core",
+        "wall": "timber",
+        "roof": "shingle",
+        "storeys": 1,
+        "heightM": 3.1,
+        "insideDatedEdge": 1,
+        "inCanal": 0,
+        "insideUnit1500": 1,
+        "storeys1500": 2,
+        "grades": "CCCCCC",
+        "result": "supported"
+      },
+      {
+        "id": "c1200-epfl1808-1422-block-abc3d3b02217a04b",
+        "setting": "core",
+        "wall": "timber",
+        "roof": "shingle",
+        "storeys": 1,
+        "heightM": 3.1,
+        "insideDatedEdge": 1,
+        "inCanal": 0,
+        "insideUnit1500": 0.994,
+        "storeys1500": 3,
+        "grades": "CCCCCC",
+        "result": "supported"
+      },
+      {
+        "id": "c1200-epfl1808-950-block-b585b9bf918d22e2",
+        "setting": "core",
+        "wall": "timber",
+        "roof": "shingle",
+        "storeys": 1,
+        "heightM": 3.1,
+        "insideDatedEdge": 1,
+        "inCanal": 0,
+        "insideUnit1500": 1,
+        "storeys1500": 2,
+        "grades": "CCCCCC",
+        "result": "supported"
+      },
+      {
+        "id": "c1200-epfl1808-2516-block-01a417a17a060b8e",
+        "setting": "core",
+        "wall": "timber",
+        "roof": "shingle",
+        "storeys": 1,
+        "heightM": 3.1,
+        "insideDatedEdge": 1,
+        "inCanal": 0,
+        "insideUnit1500": 0.996,
+        "storeys1500": 3,
+        "grades": "CCCCCC",
+        "result": "supported"
+      },
+      {
+        "id": "c1200-epfl1808-1552-block-abae016dc6e48025",
+        "setting": "outskirts",
+        "wall": "timber",
+        "roof": "straw-thatch",
+        "storeys": 1,
+        "heightM": 3.1,
+        "insideDatedEdge": 1,
+        "inCanal": 0,
+        "insideUnit1500": 0.999,
+        "storeys1500": 3,
+        "grades": "CCCCCC",
+        "result": "supported"
+      },
+      {
+        "id": "c1200-epfl1808-1723-block-9e641de7d9b814c2",
+        "setting": "core",
+        "wall": "timber",
+        "roof": "clay-roof-tile",
+        "storeys": 1,
+        "heightM": 3.1,
+        "insideDatedEdge": 1,
+        "inCanal": 0,
+        "insideUnit1500": 1,
+        "storeys1500": 2,
+        "grades": "CCCCCC",
+        "result": "supported"
+      },
+      {
+        "id": "c1200-epfl1808-411-block-e217cb96287d63b7",
+        "setting": "outskirts",
+        "wall": "altinella-brick",
+        "roof": "shingle",
+        "storeys": 1,
+        "heightM": 4.45,
+        "insideDatedEdge": 1,
+        "inCanal": 0,
+        "insideUnit1500": 1,
+        "storeys1500": 2,
+        "grades": "CCCCCC",
+        "result": "supported"
+      },
+      {
+        "id": "c1200-epfl1808-1015-block-9dfb2199c8bb307c",
+        "setting": "core",
+        "wall": "timber",
+        "roof": "clay-roof-tile",
+        "storeys": 1,
+        "heightM": 3.1,
+        "insideDatedEdge": 1,
+        "inCanal": 0,
+        "insideUnit1500": 1,
+        "storeys1500": 2,
+        "grades": "CCCCCC",
+        "result": "supported"
+      },
+      {
+        "id": "c1200-epfl1808-1676-block-afa443797d10160c",
+        "setting": "core",
+        "wall": "timber",
+        "roof": "shingle",
+        "storeys": 1,
+        "heightM": 3.1,
+        "insideDatedEdge": 1,
+        "inCanal": 0,
+        "insideUnit1500": 1,
+        "storeys1500": 4,
+        "grades": "CCCCCC",
+        "result": "supported"
+      },
+      {
+        "id": "c1200-epfl1808-2577-block-fb38fa90096e6d11",
+        "setting": "outskirts",
+        "wall": "timber",
+        "roof": "straw-thatch",
+        "storeys": 1,
+        "heightM": 3.1,
+        "insideDatedEdge": 1,
+        "inCanal": 0,
+        "insideUnit1500": 0.999,
+        "storeys1500": 2,
+        "grades": "CCCCCC",
+        "result": "supported"
+      },
+      {
+        "id": "c1200-epfl1808-1848-block-ad9d692877092290",
+        "setting": "outskirts",
+        "wall": "timber",
+        "roof": "straw-thatch",
+        "storeys": 1,
+        "heightM": 3.1,
+        "insideDatedEdge": 1,
+        "inCanal": 0,
+        "insideUnit1500": 0.999,
+        "storeys1500": 2,
+        "grades": "CCCCCC",
+        "result": "supported"
+      },
+      {
+        "id": "c1200-epfl1808-355-way-16107-block-32423bc9042c5dc2",
+        "setting": "core",
+        "wall": "timber",
+        "roof": "clay-roof-tile",
+        "storeys": 1,
+        "heightM": 3.1,
+        "insideDatedEdge": 1,
+        "inCanal": 0,
+        "insideUnit1500": 1,
+        "storeys1500": 2,
+        "grades": "CCCCCC",
+        "result": "supported"
+      }
+    ],
+    "mandatory": [
+      {
+        "id": "medieval-santa-croce-parish-ground",
+        "kind": "land",
+        "grades": "CCDNCC",
+        "sourceIds": [
+          "med-dorigo",
+          "med-paolino",
+          "med-giacomo",
+          "med-modern-map"
+        ],
+        "result": "supported"
+      },
+      {
+        "id": "medieval-san-stae",
+        "kind": "locator",
+        "grades": "CNNNNC",
+        "sourceIds": [
+          "med-stae",
+          "med-modern-map"
+        ],
+        "result": "supported"
+      },
+      {
+        "id": "c1200-church-santa-maria-mater-domini",
+        "kind": "landmark",
+        "grades": "CCCCCC",
+        "result": "supported"
+      },
+      {
+        "id": "c1200-canal-rio-de-gesu-e-maria",
+        "kind": "canal reach",
+        "event": "rio-de-gesu-e-maria-fill",
+        "years": "1856",
+        "grades": "CCNNCC",
+        "result": "supported"
+      },
+      {
+        "id": "c1200-canal-rio-de-l-isola-san-giacomo",
+        "kind": "canal reach",
+        "event": "rio-de-l-isola-san-giacomo-fill",
+        "years": "1968",
+        "grades": "CCNNCC",
+        "result": "supported"
+      },
+      {
+        "id": "c1200-canal-rio-de-sant-andrea-piazzale-roma",
+        "kind": "canal reach",
+        "event": "rio-de-sant-andrea-piazzale-roma-fill",
+        "years": "1933–1949",
+        "grades": "CCNNCC",
+        "result": "supported"
+      },
+      {
+        "id": "c1200-canal-rio-dei-pensieri",
+        "kind": "canal reach",
+        "event": "rio-dei-pensieri-fill",
+        "years": "1845–1846",
+        "grades": "CCNNCC",
+        "result": "supported"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "medieval-santa-croce-parish-ground",
+      "attributes": [
+        "roof"
+      ],
+      "record": "Open ground has no roof, so roof D should be N (as for the Castello parish ground). Fixed in data/early-medieval.json; the card now shows N.",
+      "supportsGrade": false,
+      "fixedInThisPR": true,
+      "recheck": "supported"
+    }
+  ],
+  "observations": [
+    {
+      "id": "source-hosts",
+      "note": {
+        "en": "All 87 cited source URLs were requested. The Library of Congress, Gallica, IUAV and Album di Venezia return 403 and ARPAV times out for automated requests; Veneziamuseo, Chorus and the archived Rio Novo thesis were read directly. The GitHub links to atlas data and docs resolve in this repository but return 404 to readers outside it, because the repository is private.",
+        "it": "Sono state richieste tutte le 87 fonti citate. Library of Congress, Gallica, IUAV e Album di Venezia rispondono 403 e ARPAV non risponde alle richieste automatiche; Veneziamuseo, Chorus e la tesi archiviata sul Rio Novo sono stati letti direttamente. I collegamenti GitHub a dati e documenti dell’atlante esistono in questo repository ma restituiscono 404 ai lettori esterni, perché il repository è privato."
+      }
+    }
+  ],
+  "bakeCorrections": [],
+  "cameras": {
+    "fixed": [
+      "santa-croce-c1200-overview",
+      "santa-croce-c1200-boundary"
+    ],
+    "extra": "Top-down view of Santa Croce at working water",
+    "tool": "scripts/review-cameras.mjs on the release build; images not committed"
+  }
+}
