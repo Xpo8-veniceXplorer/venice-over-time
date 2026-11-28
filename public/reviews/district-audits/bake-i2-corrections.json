@@ -31,7 +31,7 @@
   "remnants": "A cut parcel that draws less than half of its 1808 outline says so in its note: the height is the estimate for the whole parcel. Remnants narrower than 3 m are dropped.",
   "register-uses": "A parcel the register lists as a theatre, mint, barracks, school, loggia, hospital, prison, office, archive or a church, bell tower or chapel draws no house façade. Where its height is the housing storey rule, it takes the Today height of a modern outline that matches it both ways (80%), or keeps the placeholder at D.",
   "san-giorgio-1500": "In 1500 the outlines on San Giorgio Maggiore take the site record grades (position C, footprint, height, roof and appearance D, date C) and a note naming them as proxies for the earlier complex.",
-  "san-giorgio-church": "From c. 1729 the walls inside Palladio’s church outline (OSM way 138804537) take date C and cite san-giorgio-maggiore-church.",
+  "san-giorgio-church": "From c. 1729 the walls inside Palladio’s church outline (OSM way 138804537) take date C and cite san-giorgio-maggiore-church. The campanile takes its own event, san-giorgio-campanile-rebuilt (Levi 1890: the earlier tower fell in 1774, the present one was completed on 24 December 1791): in c. 1729 its outline stands in for the earlier tower (footprint, height, roof and appearance D); from 1846 it is dated B, and the 1913 walls kept for the card and frontage keep their massing with that date.",
   "san-giorgio-tower": "Not applied: the 1913 campanile card and frontage (src/evidence-cards/san-marco.js) are fitted to the stock tower wall and grade its height D. Carrying the 1970 model into 1846–1913 needs those records changed with the geometry.",
   "santa-croce-constructions": "San Simeon Piccolo (1718–1738), San Nicola da Tolentino (1591–1602) and Ca’ Pesaro (1628–1710) are construction events with pinned OSM sites. Before their dates the stock retires and the 1808 roof units take the ground (c. 1729 for San Simeon Piccolo, under construction); afterwards the stock stands with the event date, and the 1808 church parcels inside each site give way. The four other 21–22 m walls (alsoCheck) have no dated record before 1808, so a tall building carried back to 1500 or c. 1729 by the monument rule now has date D.",
   "register-coverage": "Outside the six sestieri, an outline that lies mostly on 1808 register land is classed against the register, so the Santa Chiara outline gives way to parcel 2706 in 1846–c. 1863 and to its roof unit in 1500 and c. 1729.",
@@ -48,7 +48,7 @@
   "register-floors": "scripts/period_city/parcels_1846.py takes the floors that the 1808 register names as a minimum: the highest named floor plus one levels, with the public passage as the ground level under a sottoportico. The parcel export, the 1500 and c. 1729 block exports and the c. 1200 and c. 1346 exports (capped by the 1500 estimate) were rebuilt.",
   "market-appearance": "The 1913 Stalon and wholesale loggia, and their 1997 volumes, grade appearance C (data/district-work/final-review-regrades.json, src/san-polo-market-1997.js).",
   "san-rocco": "The San Rocco drum stops at 21.5 m and a tapered metal cap of the tagged 4.5 m rises to 26 m (OSM way 815455016 v2, roof:shape dome). The curvature is not modelled.",
-  "c1200-palaces": "Ca’ Barzizza, Ca’ Businello and Ca’ Donà-Dolcetti stand in c. 1346 only (data/period-city/medieval-edges.json); the c. 1200 landmarks and block export were rebuilt.",
+  "c1200-palaces": "Ca’ Barzizza, Ca’ Businello and Ca’ Donà-Dolcetti stand in c. 1346 only (data/period-city/medieval-edges.json); the c. 1200 landmarks and block export were rebuilt. The changes list every c. 1200 export feature that the rebuild added or removed, including those that follow the raised 1500 estimates, which cap the medieval storeys.",
   "canopy": "The 1884 iron canopy’s roof stands at the record’s 6 m over open sides in c. 1886 (base 5.5 m); the ground tint stays.",
   "giudecca-checked": "Retired in the edition named, from the outlines the final review checked against the registered plan (data/period-city/giudecca-plan-retirements.json).",
   "giudecca-san-biagio-1913": "Applied as instructed: the 1911 Tardivo photoplan places both structures inside the Stucky complex, so they stand in 1913 unchanged.",
@@ -56,7 +56,8 @@
   "zitelle": "Partly applied. A construction event (zitelle-church-built, FAI: inaugurated 1586) retires the outline in 1500 and dates it from c. 1729 (date C, appearance C). The split into church body and hospice wings is not applied: OpenStreetMap maps both as one multipolygon (relation 2382773) and the CTRN snapshot reduces its records to triangles, so no source gives the body’s footprint. The dome needs a measured source.",
   "giudecca-1997": "Not applied: the 1997 Giudecca forms are the flat-plan layer of data/giudecca-1997.json with their own reader, coverage and grade view (src/giudecca-evidence.js, src/city-style.js) and the stock cutouts of scripts/giudecca_1997.py. Extruding them replaces that layer, not a pipeline parameter; it is queued as a separate change.",
   "ponte-scuole": "The Ponte de le Scuole unit grades its generated roof and type palette C, in the tile and in its record (src/city-evidence.js, data/district-work/giudecca-today-ponte-scuole.json).",
-  "junghans": "The Junghans A2–A3 flat caps grade roof C as an inference from the observed roof range (data/district-work/final-review-regrades.json; the published packet keeps its bytes)."
+  "junghans": "The Junghans A2–A3 flat caps grade roof C as an inference from the observed roof range (data/district-work/final-review-regrades.json; the published packet keeps its bytes).",
+  "zitelle-modern": "Not applied in this edition: the pipeline already grades the date and appearance C, and the split into church body and hospice wings has no source for the body’s footprint (OpenStreetMap maps both as one multipolygon, relation 2382773, and the CTRN snapshot reduces its records to triangles). The dome needs a measured source."
  },
  "entries": [
   {
@@ -65,7 +66,14 @@
    "cause": "fondamente-nove",
    "outcome": "applied",
    "detail": "The fondamente-nove-sacche-filled-before surface cites the 1500 woodcut for its footprint and names data/period-city/medieval-edges.json#fondamente-nove-band.",
-   "changes": []
+   "changes": [
+    [
+     "fondamente-nove-sacche-filled-before",
+     "1500",
+     "event source only",
+     "footprint also cites the 1500 woodcut; band data/period-city/medieval-edges.json#fondamente-nove-band"
+    ]
+   ]
   },
   {
    "source": "public/reviews/district-audits/cannaregio-c1863-independent-final.json",
@@ -277,6 +285,12 @@
      "c1863",
      "11 m atlas-modern-massing ··DC··",
      "6.2 m period-city-kept CCCCCC"
+    ],
+    [
+     "osm-19269990-b90069ecad870c71",
+     "c1863",
+     "11 m atlas-modern-massing ··DC··",
+     "10.74 m period-city-kept CCCCCC"
     ],
     [
      "osm-19269990-e716b30fcf177190",
@@ -2603,11 +2617,9 @@
   {
    "source": "public/reviews/district-audits/giudecca-1997-independent-final.json",
    "entry": "bakeCorrections[0]",
-   "cause": "zitelle",
-   "outcome": "applied",
-   "partial": true,
-   "detail": "Partly applied. A construction event (zitelle-church-built, FAI: inaugurated 1586) retires the outline in 1500 and dates it from c. 1729 (date C, appearance C). The split into church body and hospice wings is not applied: OpenStreetMap maps both as one multipolygon (relation 2382773) and the CTRN snapshot reduces its records to triangles, so no source gives the body’s footprint. The dome needs a measured source.",
-   "changes": []
+   "cause": "zitelle-modern",
+   "outcome": "not-applied",
+   "detail": "Not applied in this edition: the pipeline already grades the date and appearance C, and the split into church body and hospice wings has no source for the body’s footprint (OpenStreetMap maps both as one multipolygon, relation 2382773, and the CTRN snapshot reduces its records to triangles). The dome needs a measured source."
   },
   {
    "source": "public/reviews/district-audits/giudecca-1997-independent-final.json",
@@ -3442,11 +3454,9 @@
   {
    "source": "public/reviews/district-audits/giudecca-today-independent-final.json",
    "entry": "bakeCorrections[0]",
-   "cause": "zitelle",
-   "outcome": "applied",
-   "partial": true,
-   "detail": "Partly applied. A construction event (zitelle-church-built, FAI: inaugurated 1586) retires the outline in 1500 and dates it from c. 1729 (date C, appearance C). The split into church body and hospice wings is not applied: OpenStreetMap maps both as one multipolygon (relation 2382773) and the CTRN snapshot reduces its records to triangles, so no source gives the body’s footprint. The dome needs a measured source.",
-   "changes": []
+   "cause": "zitelle-modern",
+   "outcome": "not-applied",
+   "detail": "Not applied in this edition: the pipeline already grades the date and appearance C, and the split into church body and hospice wings has no source for the body’s footprint (OpenStreetMap maps both as one multipolygon, relation 2382773, and the CTRN snapshot reduces its records to triangles). The dome needs a measured source."
   },
   {
    "source": "public/reviews/district-audits/giudecca-today-independent-final.json",
@@ -3559,13 +3569,13 @@
      "san-marco-1500-procurators-range",
      "1500",
      "absent",
-     "14 m period-city-traced CCCCBB"
+     "14 m period-city-traced CCCCCB"
     ],
     [
      "san-marco-1500-ospizio-orseolo",
      "1500",
      "absent",
-     "16.3 m period-city-traced CCCCBB"
+     "16.3 m period-city-traced CCCCCB"
     ],
     [
      "san-marco-1500-west-wing-north",
@@ -3583,13 +3593,13 @@
      "san-marco-1500-san-geminiano",
      "1500",
      "absent",
-     "11 m period-city-traced CCCBBB"
+     "11 m period-city-traced CCCBCB"
     ],
     [
      "san-marco-1500-san-geminiano-tower",
      "1500",
      "absent",
-     "24 m period-city-traced CCCBBB cap 8 m"
+     "24 m period-city-traced CCCBCB cap 8 m"
     ],
     [
      "san-marco-1500-piazzetta-hostelries",
@@ -3619,25 +3629,25 @@
      "san-marco-granaio-terranova-1",
      "1500",
      "absent",
-     "14 m period-city-traced CCCCBB (2 parts)"
+     "14 m period-city-traced CCCCCB (2 parts)"
     ],
     [
      "san-marco-granaio-terranova-2",
      "1500",
      "absent",
-     "14 m period-city-traced CCCCBB (2 parts)"
+     "14 m period-city-traced CCCCCB (2 parts)"
     ],
     [
      "san-marco-granaio-terranova-3",
      "1500",
      "absent",
-     "14 m period-city-traced CCCCBB (2 parts)"
+     "14 m period-city-traced CCCCCB (2 parts)"
     ],
     [
      "san-marco-granaio-terranova-4",
      "1500",
      "absent",
-     "14 m period-city-traced CCCCBB (2 parts)"
+     "14 m period-city-traced CCCCCB (2 parts)"
     ]
    ]
   },
@@ -4357,6 +4367,12 @@
    "detail": "Walls kept for a listed or pilot façade take the height and grades of the 1808 parcel or roof unit that covers most of them (height_source period-city-kept); dated stock takes its Today height with the date of its event (period-city-persisted). Walls with a whole-wall audit, a card, frontage, hold or relief keep their massing.",
    "changes": [
     [
+     "osm-1388002230-d238095cd63288cf",
+     "1500",
+     "7.2 m atlas-modern-massing ··DC··",
+     "3.71 m period-city-kept CCCCCC"
+    ],
+    [
      "osm-1388006700-3a08aae8e59214a9",
      "1500",
      "18 m atlas-modern-massing ··DC··",
@@ -4889,6 +4905,12 @@
      "1500",
      "8 m atlas-modern-massing ··DC··",
      "6.2 m period-city-kept CCCCCC"
+    ],
+    [
+     "osm-66393180-59c63bc21782c11b",
+     "1500",
+     "8 m atlas-modern-massing ··DC··",
+     "7.74 m period-city-kept CCCCCC"
     ],
     [
      "osm-66393180-63f5fac1fb4d042f",
@@ -6062,6 +6084,12 @@
      "9.3 m period-city-kept CCCCCC"
     ],
     [
+     "osm-3978244592-6130e9187370a4aa",
+     "1913",
+     "71 m atlas-modern-massing ··DC··",
+     "71 m atlas-modern-massing CCDCDB"
+    ],
+    [
      "osm-4310036220-0596725981fdf3ca",
      "1913",
      "24 m atlas-modern-massing ··DC··",
@@ -6158,6 +6186,12 @@
      "15.5 m period-city-kept CCCCCC"
     ],
     [
+     "osm-7772233822-b93d68e722cba9d2",
+     "1913",
+     "51 m atlas-modern-massing ··DC··",
+     "51 m atlas-modern-massing CCDCDB"
+    ],
+    [
      "osm-8108088212-fff9be87f88c691c",
      "1913",
      "17 m atlas-modern-massing ··DC··",
@@ -6195,43 +6229,43 @@
      "san-marco-granaio-terranova-1",
      "c1729",
      "absent",
-     "14 m period-city-traced CCCCBB (2 parts)"
+     "14 m period-city-traced CCCCCB (2 parts)"
     ],
     [
      "san-marco-granaio-terranova-2",
      "c1729",
      "absent",
-     "14 m period-city-traced CCCCBB (2 parts)"
+     "14 m period-city-traced CCCCCB (2 parts)"
     ],
     [
      "san-marco-granaio-terranova-3",
      "c1729",
      "absent",
-     "14 m period-city-traced CCCCBB (2 parts)"
+     "14 m period-city-traced CCCCCB (2 parts)"
     ],
     [
      "san-marco-granaio-terranova-4",
      "c1729",
      "absent",
-     "14 m period-city-traced CCCCBB (2 parts)"
+     "14 m period-city-traced CCCCCB (2 parts)"
     ],
     [
      "san-marco-c1729-san-geminiano",
      "c1729",
      "absent",
-     "18.4 m period-city-traced CCCCBB"
+     "18.4 m period-city-traced CCCCCB"
     ],
     [
      "san-marco-c1729-procuratie-vecchie-west-wing",
      "c1729",
      "absent",
-     "20 m period-city-traced CCCCBB"
+     "20 m period-city-traced CCCCCB"
     ],
     [
      "san-marco-c1729-procuratie-nuove-west-wing",
      "c1729",
      "absent",
-     "20.5 m period-city-traced CCCCBB"
+     "20.5 m period-city-traced CCCCCB"
     ]
    ]
   },
@@ -6255,7 +6289,7 @@
      "site locator"
     ],
     [
-     "teatro-san-cassiano-rebuilt-site",
+     "teatro-san-cassiano-rebuilt-site-c1729",
      "c1729",
      "absent",
      "site locator"
@@ -6269,6 +6303,12 @@
    "outcome": "applied",
    "detail": "Walls kept for a listed or pilot façade take the height and grades of the 1808 parcel or roof unit that covers most of them (height_source period-city-kept); dated stock takes its Today height with the date of its event (period-city-persisted). Walls with a whole-wall audit, a card, frontage, hold or relief keep their massing.",
    "changes": [
+    [
+     "osm-1388002230-d238095cd63288cf",
+     "1500–c1729",
+     "7.2 m atlas-modern-massing ··DC··",
+     "3.71 m period-city-kept CCCCCC"
+    ],
     [
      "osm-1388003650-8ede0ec5631879f3",
      "1846–1913",
@@ -7344,6 +7384,12 @@
      "9.3 m period-city-kept CCCCCC"
     ],
     [
+     "osm-3978244592-6130e9187370a4aa",
+     "1913",
+     "71 m atlas-modern-massing ··DC··",
+     "71 m atlas-modern-massing CCDCDB"
+    ],
+    [
      "osm-4310036220-0596725981fdf3ca",
      "c1729–1913",
      "24 m atlas-modern-massing ··DC··",
@@ -7626,6 +7672,12 @@
      "6.2 m period-city-kept CCCCCC"
     ],
     [
+     "osm-66393180-59c63bc21782c11b",
+     "1500–c1729",
+     "8 m atlas-modern-massing ··DC··",
+     "7.74 m period-city-kept CCCCCC"
+    ],
+    [
      "osm-66393180-63f5fac1fb4d042f",
      "1500",
      "8 m atlas-modern-massing ··DC··",
@@ -7654,6 +7706,12 @@
      "1500–c1729",
      "8 m atlas-modern-massing ··DC··",
      "6.2 m period-city-kept CCCCCC"
+    ],
+    [
+     "osm-7772233822-b93d68e722cba9d2",
+     "1913",
+     "51 m atlas-modern-massing ··DC··",
+     "51 m atlas-modern-massing CCDCDB"
     ],
     [
      "osm-8108088212-fff9be87f88c691c",
@@ -8158,7 +8216,7 @@
    "entry": "bakeCorrections[0]",
    "cause": "san-giorgio-church",
    "outcome": "applied",
-   "detail": "From c. 1729 the walls inside Palladio’s church outline (OSM way 138804537) take date C and cite san-giorgio-maggiore-church.",
+   "detail": "From c. 1729 the walls inside Palladio’s church outline (OSM way 138804537) take date C and cite san-giorgio-maggiore-church. The campanile takes its own event, san-giorgio-campanile-rebuilt (Levi 1890: the earlier tower fell in 1774, the present one was completed on 24 December 1791): in c. 1729 its outline stands in for the earlier tower (footprint, height, roof and appearance D); from 1846 it is dated B, and the 1913 walls kept for the card and frontage keep their massing with that date.",
    "changes": [
     [
      "osm-1388006700-8b09422820375b29",
@@ -8212,7 +8270,13 @@
      "osm-3978244592-6130e9187370a4aa",
      "1846–c1886",
      "71 m period-city-typology CCCCDD",
-     "71 m period-city-typology CCCCDC"
+     "71 m period-city-typology CCCCCB"
+    ],
+    [
+     "osm-3978244592-6130e9187370a4aa",
+     "1913",
+     "71 m atlas-modern-massing ··DC··",
+     "71 m atlas-modern-massing CCDCDB"
     ],
     [
      "osm-4492680980-a08051cdb38097a2",
@@ -8224,7 +8288,13 @@
      "osm-7772233822-b93d68e722cba9d2",
      "1846–c1886",
      "51 m period-city-typology CCCCDD",
-     "51 m period-city-typology CCCCDC"
+     "51 m period-city-typology CCCCCB"
+    ],
+    [
+     "osm-7772233822-b93d68e722cba9d2",
+     "1913",
+     "51 m atlas-modern-massing ··DC··",
+     "51 m atlas-modern-massing CCDCDB"
     ],
     [
      "osm-8136074602-942f7fd35913417e",
@@ -12696,8 +12766,711 @@
    "entryId": "early-thirteenth-century-palaces",
    "cause": "c1200-palaces",
    "outcome": "applied",
-   "detail": "Ca’ Barzizza, Ca’ Businello and Ca’ Donà-Dolcetti stand in c. 1346 only (data/period-city/medieval-edges.json); the c. 1200 landmarks and block export were rebuilt.",
-   "changes": []
+   "detail": "Ca’ Barzizza, Ca’ Businello and Ca’ Donà-Dolcetti stand in c. 1346 only (data/period-city/medieval-edges.json); the c. 1200 landmarks and block export were rebuilt. The changes list every c. 1200 export feature that the rebuild added or removed, including those that follow the raised 1500 estimates, which cap the medieval storeys.",
+   "changes": [
+    [
+     "c1200-epfl1808-10033-block-f6026a77bfd4f6d6",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-10044-block-f6026a77bfd4f6d6",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-10055-block-f6026a77bfd4f6d6",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-11623-block-1feeb00238e23d17",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-11701-block-1feeb00238e23d17",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-14557-block-f07d4503ac5a4253",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-14568-block-f07d4503ac5a4253",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-14579-block-f07d4503ac5a4253",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-14590-block-f07d4503ac5a4253",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-14601-block-f07d4503ac5a4253",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-14612-block-f07d4503ac5a4253",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-14625-block-f07d4503ac5a4253",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-14636-block-f07d4503ac5a4253",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-14647-block-f07d4503ac5a4253",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-14669-block-f07d4503ac5a4253",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-14680-block-f07d4503ac5a4253",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-15737-block-d32f8aaf950cf98d",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-15737-way-14315-block-d32f8aaf950cf98d",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-15738-block-d32f8aaf950cf98d",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-412-block-f71e4856b23521cc",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-4162-block-ec8143aac29a091f",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-4173-block-ec8143aac29a091f",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-420-block-f71e4856b23521cc",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-4306-block-ec8143aac29a091f",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-4317-block-ec8143aac29a091f",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-4328-block-ec8143aac29a091f",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-4340-block-ec8143aac29a091f",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-7773-block-d32f8aaf950cf98d",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-7788-block-d32f8aaf950cf98d",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-7789-block-d32f8aaf950cf98d",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-7791-block-d32f8aaf950cf98d",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-7792-block-d32f8aaf950cf98d",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-7793-block-d32f8aaf950cf98d",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-7794-block-d32f8aaf950cf98d",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-7795-block-d32f8aaf950cf98d",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-7796-block-d32f8aaf950cf98d",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-7797-block-d32f8aaf950cf98d",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-7798-block-d32f8aaf950cf98d",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-7799-block-d32f8aaf950cf98d",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-7800-block-d32f8aaf950cf98d",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-8393-block-f6026a77bfd4f6d6",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-8404-block-f6026a77bfd4f6d6",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-8415-block-f6026a77bfd4f6d6",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-8427-block-f6026a77bfd4f6d6",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-8439-block-f6026a77bfd4f6d6",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-8450-block-f6026a77bfd4f6d6",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-8472-block-f6026a77bfd4f6d6",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-9140-block-c15ec0defb6bb381",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-9151-block-c15ec0defb6bb381",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-9162-block-c15ec0defb6bb381",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-9174-block-c15ec0defb6bb381",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-epfl1808-9185-block-c15ec0defb6bb381",
+     "c1200",
+     "present",
+     "absent"
+    ],
+    [
+     "c1200-block-1feeb00238e23d17-a1e51acbf5130bb4",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-block-c15ec0defb6bb381-19a4fd45ae643d79",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-block-cc68e24de560e04b",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-block-d32f8aaf950cf98d-767d275737a9dfd3",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-block-ec8143aac29a091f-81e7f9b9d2aef02d",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-block-f07d4503ac5a4253-bcb919c220d238c3",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-block-f6026a77bfd4f6d6-ebe5fbfc235e86b9",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-block-f71e4856b23521cc-a4edee8737177799",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-10839-block-2674fde3df435d09",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-10842-block-2674fde3df435d09",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-11701-block-1feeb00238e23d17-a1e51acbf5130bb4",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-1259-block-24a09047457a0416",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-14568-block-f07d4503ac5a4253-bcb919c220d238c3",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-14579-block-f07d4503ac5a4253-bcb919c220d238c3",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-14590-block-f07d4503ac5a4253-bcb919c220d238c3",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-14601-block-f07d4503ac5a4253-bcb919c220d238c3",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-14612-block-f07d4503ac5a4253-bcb919c220d238c3",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-14625-block-f07d4503ac5a4253-bcb919c220d238c3",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-14636-block-f07d4503ac5a4253-bcb919c220d238c3",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-14647-block-f07d4503ac5a4253-bcb919c220d238c3",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-14669-block-f07d4503ac5a4253-bcb919c220d238c3",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-14680-block-f07d4503ac5a4253-bcb919c220d238c3",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-15222-way-14853-block-f15d632176f8af9f",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-15225-block-f15d632176f8af9f",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-15342-block-cc68e24de560e04b",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-15369-block-526e88d8275580fc",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-15737-block-d32f8aaf950cf98d-767d275737a9dfd3",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-15737-way-14315-block-d32f8aaf950cf98d-767d275737a9dfd3",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-15738-block-d32f8aaf950cf98d-767d275737a9dfd3",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-1594-block-abae016dc6e48025",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-166-block-926fb179f0917d46",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-412-block-f71e4856b23521cc-a4edee8737177799",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-4162-block-ec8143aac29a091f-81e7f9b9d2aef02d",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-4306-block-ec8143aac29a091f-81e7f9b9d2aef02d",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-4317-block-ec8143aac29a091f-81e7f9b9d2aef02d",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-4328-block-ec8143aac29a091f-81e7f9b9d2aef02d",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-4338-block-8cd96d86396908a0",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-4340-block-ec8143aac29a091f-81e7f9b9d2aef02d",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-5130-block-d0d0d859ec336d0a",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-559-block-6f26dd7aa84e3a59",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-614-block-20592a840753c7ee",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-7788-block-d32f8aaf950cf98d-767d275737a9dfd3",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-7789-block-d32f8aaf950cf98d-767d275737a9dfd3",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-7791-block-d32f8aaf950cf98d-767d275737a9dfd3",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-7792-block-d32f8aaf950cf98d-767d275737a9dfd3",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-7793-block-d32f8aaf950cf98d-767d275737a9dfd3",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-7794-block-d32f8aaf950cf98d-767d275737a9dfd3",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-7796-block-d32f8aaf950cf98d-767d275737a9dfd3",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-7797-block-d32f8aaf950cf98d-767d275737a9dfd3",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-7798-block-d32f8aaf950cf98d-767d275737a9dfd3",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-7799-block-d32f8aaf950cf98d-767d275737a9dfd3",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-7800-block-d32f8aaf950cf98d-767d275737a9dfd3",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-8393-block-f6026a77bfd4f6d6-ebe5fbfc235e86b9",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-8404-block-f6026a77bfd4f6d6-ebe5fbfc235e86b9",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-8415-block-f6026a77bfd4f6d6-ebe5fbfc235e86b9",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-8427-block-f6026a77bfd4f6d6-ebe5fbfc235e86b9",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-8439-block-f6026a77bfd4f6d6-ebe5fbfc235e86b9",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-8450-block-f6026a77bfd4f6d6-ebe5fbfc235e86b9",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-8472-block-f6026a77bfd4f6d6-ebe5fbfc235e86b9",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-900-block-f38dc65e40c01115",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-9140-block-c15ec0defb6bb381-19a4fd45ae643d79",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-9151-block-c15ec0defb6bb381-19a4fd45ae643d79",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-9162-block-c15ec0defb6bb381-19a4fd45ae643d79",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-9174-block-c15ec0defb6bb381-19a4fd45ae643d79",
+     "c1200",
+     "absent",
+     "roof unit"
+    ],
+    [
+     "c1200-epfl1808-9272-block-2ee44d521aa84fe8",
+     "c1200",
+     "absent",
+     "roof unit"
+    ]
+   ]
   },
   {
    "source": "public/reviews/district-audits/san-polo-c1729-independent-final.json",
@@ -18340,6 +19113,7 @@
   "kept-walls": {
    "1500": [
     "osm-1388002230-3ab07add66575c9e",
+    "osm-1388002230-d238095cd63288cf",
     "osm-1388006700-3a08aae8e59214a9",
     "osm-1388006700-48b7afe3943b91cb",
     "osm-1388006700-6312205bd4e8d829",
@@ -18434,6 +19208,7 @@
     "osm-20717560-4165b645027b2e9d",
     "osm-20717560-7cc2d7664e555cf8",
     "osm-20717560-863167b90d968d29",
+    "osm-20717560-86aa7525803ae7fc",
     "osm-20804300-26893a5c4b2e6718",
     "osm-20804400-2e3b1cd5c3a6febf",
     "osm-20901570-3356c4be71ae3630",
@@ -18442,7 +19217,9 @@
     "osm-20901570-91fafa324e975931",
     "osm-23733090-e053b236b49e7cdc",
     "osm-23733090-f351787831e82707",
+    "osm-3321261780-78e0ffe582affadf",
     "osm-4486533492-3b26167f04b7d9a1",
+    "osm-4488438570-6d31dc1157513e69",
     "osm-4488438772-a20abafbf1fb3825",
     "osm-4488438782-d46aafd722f6e9a7",
     "osm-4488438920-7858ea3f669fb7d9",
@@ -18470,6 +19247,7 @@
     "osm-4515722352-a82716c36e11a77e",
     "osm-66393180-454fd248409176bc",
     "osm-66393180-58d8ce47e9ae1a8e",
+    "osm-66393180-59c63bc21782c11b",
     "osm-66393180-63f5fac1fb4d042f",
     "osm-66393180-71f6e8a1396492f1",
     "osm-66393180-831f5e9d4131024f",
@@ -18477,6 +19255,7 @@
     "osm-66393180-9a65257ebea2d9ba"
    ],
    "c1729": [
+    "osm-1388002230-d238095cd63288cf",
     "osm-1388002230-fa9bb0105ef722ab",
     "osm-1388006700-3a08aae8e59214a9",
     "osm-1388006700-48b7afe3943b91cb",
@@ -18607,6 +19386,7 @@
     "osm-20717560-4165b645027b2e9d",
     "osm-20717560-7cc2d7664e555cf8",
     "osm-20717560-863167b90d968d29",
+    "osm-20717560-86aa7525803ae7fc",
     "osm-20804300-ce009909eb899176",
     "osm-20804400-2e3b1cd5c3a6febf",
     "osm-20901570-76246bef9cc7a54f",
@@ -18615,11 +19395,13 @@
     "osm-23733090-6e7ebeb90ce0b4c2",
     "osm-23733090-e053b236b49e7cdc",
     "osm-23733090-f351787831e82707",
+    "osm-3321261780-78e0ffe582affadf",
     "osm-4310036220-0596725981fdf3ca",
     "osm-4310036220-7d6cd0d7228a44fc",
     "osm-4316137040-2d5efd84780dbb8f",
     "osm-4316137040-7f2229aeb077a9ba",
     "osm-4486533492-3b26167f04b7d9a1",
+    "osm-4488438570-6d31dc1157513e69",
     "osm-4488438772-a20abafbf1fb3825",
     "osm-4488438782-d46aafd722f6e9a7",
     "osm-4488438920-7858ea3f669fb7d9",
@@ -18647,6 +19429,7 @@
     "osm-4515722352-a82716c36e11a77e",
     "osm-66393180-454fd248409176bc",
     "osm-66393180-58d8ce47e9ae1a8e",
+    "osm-66393180-59c63bc21782c11b",
     "osm-66393180-63f5fac1fb4d042f",
     "osm-66393180-71f6e8a1396492f1",
     "osm-66393180-831f5e9d4131024f",
@@ -18742,6 +19525,7 @@
     "osm-19269730-e930133153742081",
     "osm-19269730-f9587f4718ed3b06",
     "osm-19269730-fcf595b942b9b675",
+    "osm-19269990-03721f818ed2238a",
     "osm-19269990-072dc395fcef174a",
     "osm-19269990-0a0bf35bb06e765b",
     "osm-19269990-0db742c29237a93a",
@@ -18761,6 +19545,7 @@
     "osm-19269990-9abca6dc66adf389",
     "osm-19269990-a0f5f7efc18f2644",
     "osm-19269990-aec554b44ebb515c",
+    "osm-19269990-b90069ecad870c71",
     "osm-19269990-d997bc708fa2d474",
     "osm-19269990-dc2c4571cbde35f4",
     "osm-19269990-e716b30fcf177190",
@@ -18801,6 +19586,7 @@
     "osm-20658830-b818462088a70d73",
     "osm-20658830-dbf990945bd22d33",
     "osm-20716090-4ec556dc0b8f389c",
+    "osm-20716090-5e99af9e7d322b27",
     "osm-20717560-7cc2d7664e555cf8",
     "osm-20804300-79b645b81e8061ae",
     "osm-20804300-8ce3c9e69bebc9af",
@@ -18938,6 +19724,7 @@
     "osm-19269730-e930133153742081",
     "osm-19269730-f9587f4718ed3b06",
     "osm-19269730-fcf595b942b9b675",
+    "osm-19269990-03721f818ed2238a",
     "osm-19269990-072dc395fcef174a",
     "osm-19269990-0a0bf35bb06e765b",
     "osm-19269990-0db742c29237a93a",
@@ -18957,6 +19744,7 @@
     "osm-19269990-9abca6dc66adf389",
     "osm-19269990-a0f5f7efc18f2644",
     "osm-19269990-aec554b44ebb515c",
+    "osm-19269990-b90069ecad870c71",
     "osm-19269990-d997bc708fa2d474",
     "osm-19269990-dc2c4571cbde35f4",
     "osm-19269990-e716b30fcf177190",
@@ -18997,6 +19785,7 @@
     "osm-20658830-b818462088a70d73",
     "osm-20658830-dbf990945bd22d33",
     "osm-20716090-4ec556dc0b8f389c",
+    "osm-20716090-5e99af9e7d322b27",
     "osm-20717560-7cc2d7664e555cf8",
     "osm-20804300-79b645b81e8061ae",
     "osm-20804300-8ce3c9e69bebc9af",
@@ -19134,6 +19923,7 @@
     "osm-19269730-e930133153742081",
     "osm-19269730-f9587f4718ed3b06",
     "osm-19269730-fcf595b942b9b675",
+    "osm-19269990-03721f818ed2238a",
     "osm-19269990-072dc395fcef174a",
     "osm-19269990-0a0bf35bb06e765b",
     "osm-19269990-0db742c29237a93a",
@@ -19153,6 +19943,7 @@
     "osm-19269990-9abca6dc66adf389",
     "osm-19269990-a0f5f7efc18f2644",
     "osm-19269990-aec554b44ebb515c",
+    "osm-19269990-b90069ecad870c71",
     "osm-19269990-d997bc708fa2d474",
     "osm-19269990-dc2c4571cbde35f4",
     "osm-19269990-e716b30fcf177190",
@@ -19193,6 +19984,7 @@
     "osm-20658830-b818462088a70d73",
     "osm-20658830-dbf990945bd22d33",
     "osm-20716090-4ec556dc0b8f389c",
+    "osm-20716090-5e99af9e7d322b27",
     "osm-20717560-7cc2d7664e555cf8",
     "osm-20804300-79b645b81e8061ae",
     "osm-20804300-8ce3c9e69bebc9af",
@@ -19333,6 +20125,7 @@
     "osm-19269990-9abca6dc66adf389",
     "osm-19269990-a0f5f7efc18f2644",
     "osm-19269990-aec554b44ebb515c",
+    "osm-19269990-b90069ecad870c71",
     "osm-19269990-d997bc708fa2d474",
     "osm-19269990-dc2c4571cbde35f4",
     "osm-19269990-e716b30fcf177190",
@@ -20250,6 +21043,197 @@
     "epfl1808-9834",
     "epfl1808-988",
     "epfl1808-9930"
+   ]
+  },
+  "pier-class": {
+   "1997": [
+    "osm-1187146480-b3f0c4bd2703d101",
+    "osm-1388002230-a86c8f2c25ac6043",
+    "osm-1388002230-b3768a21c19ed056",
+    "osm-1388002230-b8b16b8eef092bf8",
+    "osm-154117550-3a299b7f6ae8bf1b",
+    "osm-154117550-6a710c8df46b248f",
+    "osm-154117550-7530f4fbc100dada",
+    "osm-154117550-7a744cfabe909b2a",
+    "osm-154117550-8b144e87e9630b0e",
+    "osm-154117550-8f9a3f0381822458",
+    "osm-154117550-9574ae151117b559",
+    "osm-154117550-9d86f7831f9b9f4f",
+    "osm-154117550-a0ef61f3acba85e4",
+    "osm-154117550-d5fee13dc9277adc",
+    "osm-18047380-0b8fb623795ceaca",
+    "osm-18047380-2abcfedace54a67b",
+    "osm-18047380-3b9027e42e9a3221",
+    "osm-18047380-3dac255bdad202ea",
+    "osm-18047380-b17e17e64829ee0f",
+    "osm-18047380-ec5ea6dad2154865",
+    "osm-19222710-0d895033a2186f47",
+    "osm-19222710-2441aede00544f66",
+    "osm-19222710-320fe9e1d7dc0eb4",
+    "osm-19222710-33f2a1e9c4cb098d",
+    "osm-19222710-49b102a00b953ca0",
+    "osm-19222710-56202f2633cc0742",
+    "osm-19222710-8f7d827c48cf7b34",
+    "osm-19222710-ac012b3757d1c6ac",
+    "osm-19222710-aca54a1432b62eaf",
+    "osm-19222710-b3a268d8d2907bd3",
+    "osm-19222710-c4572d3abe091d58",
+    "osm-19225200-990a58b4a1a62695",
+    "osm-19225200-ac4ab0cbc898ae2b",
+    "osm-19225260-0d67609cb08e084f",
+    "osm-19225260-5199182861099c94",
+    "osm-19225260-96145b33a81340ea",
+    "osm-19225260-c335ae2d8f2c54c4",
+    "osm-19225260-c4f0efb7c4827e8d",
+    "osm-19269730-00b7c5e389ec08aa",
+    "osm-19269730-0d122d1c31d0507a",
+    "osm-19269730-112d1531c6d3d757",
+    "osm-19269730-18ae0a04ff4a1722",
+    "osm-19269730-27aed2df8cf578d5",
+    "osm-19269730-2e3c94326f759486",
+    "osm-19269730-3579bc0a971fe158",
+    "osm-19269730-3adc3aeb98caeb13",
+    "osm-19269730-4f4e3379c344e451",
+    "osm-19269730-58adc034d8ca2506",
+    "osm-19269730-592515a92fd8c39b",
+    "osm-19269730-5a30e85193724998",
+    "osm-19269730-5e73253f90e95ded",
+    "osm-19269730-85282d2dc06cfd9d",
+    "osm-19269730-875d7bbf507266ea",
+    "osm-19269730-8c6be4fc54d4813f",
+    "osm-19269730-90b1646553abd62e",
+    "osm-19269730-9f0bc0befd9f999f",
+    "osm-19269730-a178f47527972f70",
+    "osm-19269730-a8dc30af692ce83f",
+    "osm-19269730-ac5ce62d3d4976ef",
+    "osm-19269730-b195092f8da1b1e1",
+    "osm-19269730-bc37e3aadb151c3d",
+    "osm-19269730-c992c2096dbeea14",
+    "osm-19269730-cb867f47dd06c397",
+    "osm-19269730-ccde557263b99b93",
+    "osm-19269730-d0d29d2dca2962b7",
+    "osm-19269730-d5d3fcc20ce3df5a",
+    "osm-19269730-da7c00dda217060a",
+    "osm-19269730-e3e6531d08b1ad99",
+    "osm-19269730-e8fecd343383fc7b",
+    "osm-19269730-f1a33fcdf3641c3a",
+    "osm-19269730-f1e68ac6040f8e90",
+    "osm-19269730-f99ad71f74d48bb7",
+    "osm-19269850-377b481b294f77da",
+    "osm-19269850-4c43f80704b33017",
+    "osm-19269850-7718ffdf64bc9440",
+    "osm-19269850-bb8ff4f4f053c5a4",
+    "osm-20716090-22a87859904c4a38",
+    "osm-20716090-35181364347ddcfd",
+    "osm-20716090-5fc6baac89981480",
+    "osm-20716090-6295ebd9693bc4ce",
+    "osm-20716090-79099889956347bb",
+    "osm-20716090-7cc6becf022615dc",
+    "osm-20716090-c3616cfe93f65735",
+    "osm-20716090-d9ea1716890d43f1",
+    "osm-20716090-f40828225465ef98",
+    "osm-20716090-f93aa3874e179a70",
+    "osm-23827960-1b85285a31ba89c6",
+    "osm-23827960-9db2732c76a08c44",
+    "osm-2526376942-ca5dff331a69e243",
+    "osm-918676790-72dbd811a44a2ebd",
+    "osm-918676790-dd28f27516383c93"
+   ],
+   "today": [
+    "osm-1187146480-b3f0c4bd2703d101",
+    "osm-1388002230-a86c8f2c25ac6043",
+    "osm-1388002230-b3768a21c19ed056",
+    "osm-1388002230-b8b16b8eef092bf8",
+    "osm-154117550-3a299b7f6ae8bf1b",
+    "osm-154117550-6a710c8df46b248f",
+    "osm-154117550-7530f4fbc100dada",
+    "osm-154117550-7a744cfabe909b2a",
+    "osm-154117550-8b144e87e9630b0e",
+    "osm-154117550-8f9a3f0381822458",
+    "osm-154117550-9574ae151117b559",
+    "osm-154117550-9d86f7831f9b9f4f",
+    "osm-154117550-a0ef61f3acba85e4",
+    "osm-154117550-d5fee13dc9277adc",
+    "osm-18047380-0b8fb623795ceaca",
+    "osm-18047380-2abcfedace54a67b",
+    "osm-18047380-3b9027e42e9a3221",
+    "osm-18047380-3dac255bdad202ea",
+    "osm-18047380-48ac382ff9f5bcdf",
+    "osm-18047380-b17e17e64829ee0f",
+    "osm-18047380-ec5ea6dad2154865",
+    "osm-19222710-0d895033a2186f47",
+    "osm-19222710-2441aede00544f66",
+    "osm-19222710-320fe9e1d7dc0eb4",
+    "osm-19222710-33f2a1e9c4cb098d",
+    "osm-19222710-49b102a00b953ca0",
+    "osm-19222710-56202f2633cc0742",
+    "osm-19222710-8f7d827c48cf7b34",
+    "osm-19222710-ac012b3757d1c6ac",
+    "osm-19222710-aca54a1432b62eaf",
+    "osm-19222710-b3a268d8d2907bd3",
+    "osm-19222710-c4572d3abe091d58",
+    "osm-19225200-990a58b4a1a62695",
+    "osm-19225200-ac4ab0cbc898ae2b",
+    "osm-19225260-0d67609cb08e084f",
+    "osm-19225260-5199182861099c94",
+    "osm-19225260-96145b33a81340ea",
+    "osm-19225260-c335ae2d8f2c54c4",
+    "osm-19225260-c4f0efb7c4827e8d",
+    "osm-19269730-00b7c5e389ec08aa",
+    "osm-19269730-0d122d1c31d0507a",
+    "osm-19269730-112d1531c6d3d757",
+    "osm-19269730-18ae0a04ff4a1722",
+    "osm-19269730-27aed2df8cf578d5",
+    "osm-19269730-2e3c94326f759486",
+    "osm-19269730-3579bc0a971fe158",
+    "osm-19269730-3adc3aeb98caeb13",
+    "osm-19269730-4f4e3379c344e451",
+    "osm-19269730-58adc034d8ca2506",
+    "osm-19269730-592515a92fd8c39b",
+    "osm-19269730-5a30e85193724998",
+    "osm-19269730-5e73253f90e95ded",
+    "osm-19269730-6e12ab3b56b3506c",
+    "osm-19269730-85282d2dc06cfd9d",
+    "osm-19269730-875d7bbf507266ea",
+    "osm-19269730-8c6be4fc54d4813f",
+    "osm-19269730-90b1646553abd62e",
+    "osm-19269730-9f0bc0befd9f999f",
+    "osm-19269730-a178f47527972f70",
+    "osm-19269730-a8dc30af692ce83f",
+    "osm-19269730-ac5ce62d3d4976ef",
+    "osm-19269730-b195092f8da1b1e1",
+    "osm-19269730-bc37e3aadb151c3d",
+    "osm-19269730-c6487c1d589c225d",
+    "osm-19269730-c992c2096dbeea14",
+    "osm-19269730-cb867f47dd06c397",
+    "osm-19269730-ccde557263b99b93",
+    "osm-19269730-d0d29d2dca2962b7",
+    "osm-19269730-d5d3fcc20ce3df5a",
+    "osm-19269730-da7c00dda217060a",
+    "osm-19269730-e3e6531d08b1ad99",
+    "osm-19269730-e8fecd343383fc7b",
+    "osm-19269730-f1a33fcdf3641c3a",
+    "osm-19269730-f1e68ac6040f8e90",
+    "osm-19269730-f99ad71f74d48bb7",
+    "osm-19269850-377b481b294f77da",
+    "osm-19269850-4c43f80704b33017",
+    "osm-19269850-7718ffdf64bc9440",
+    "osm-19269850-bb8ff4f4f053c5a4",
+    "osm-20716090-22a87859904c4a38",
+    "osm-20716090-35181364347ddcfd",
+    "osm-20716090-5fc6baac89981480",
+    "osm-20716090-6295ebd9693bc4ce",
+    "osm-20716090-79099889956347bb",
+    "osm-20716090-7cc6becf022615dc",
+    "osm-20716090-c3616cfe93f65735",
+    "osm-20716090-d9ea1716890d43f1",
+    "osm-20716090-f40828225465ef98",
+    "osm-20716090-f93aa3874e179a70",
+    "osm-23827960-1b85285a31ba89c6",
+    "osm-23827960-9db2732c76a08c44",
+    "osm-4488438570-6813ea6bf0325e56",
+    "osm-918676790-72dbd811a44a2ebd",
+    "osm-918676790-dd28f27516383c93"
    ]
   },
   "register-floors": {

@@ -614,7 +614,7 @@
   "event": "teatro-san-cassiano-rebuilt",
   "kind": "site-locator",
   "first": 0,
-  "last": 1,
+  "last": 0,
   "area": "santa-croce",
   "title": {
    "en": "Teatro San Cassiano rebuilt and lengthened",
@@ -630,6 +630,37 @@
   "note": {
    "en": "The 1808 register names this hall as a theatre, built after this edition. No source shows the houses that stood here before it, so the site is marked and no building is drawn.",
    "it": "Il catasto del 1808 indica questa sala come teatro, costruito dopo questa edizione. Nessuna fonte mostra le case che vi sorgevano prima: si segna il sito e non si disegna alcun edificio."
+  },
+  "grades": {
+   "position": "C",
+   "footprint": "D",
+   "height": "D",
+   "roof": "D",
+   "appearance": "D",
+   "date": "C"
+  }
+ },
+ {
+  "id": "teatro-san-cassiano-rebuilt-site-c1729",
+  "event": "teatro-san-cassiano-rebuilt",
+  "kind": "site-locator",
+  "first": 1,
+  "last": 1,
+  "area": "santa-croce",
+  "title": {
+   "en": "Teatro San Cassiano rebuilt and lengthened",
+   "it": "Ricostruzione e allungamento del Teatro San Cassiano"
+  },
+  "earliest": 1763,
+  "latest": 1763,
+  "dateGrade": "C",
+  "source": {
+   "title": "Wikipedia (it), Teatro San Cassiano",
+   "url": "https://it.wikipedia.org/wiki/Teatro_San_Cassiano"
+  },
+  "note": {
+   "en": "In this edition a shorter theatre stood on part of this outline: the Tron theatre, first recorded in 1581 and opened for opera in 1637, was lengthened over two houses for a deeper stage in 1763, to the hall the 1808 register names. No source maps the shorter theatre, so the site is marked and no building is drawn.",
+   "it": "In questa edizione su parte di questa sagoma sorgeva un teatro più corto: il teatro Tron, documentato dal 1581 e aperto all’opera nel 1637, fu allungato su due case nel 1763 per un palcoscenico più profondo, fino alla sala registrata nel catasto del 1808. Nessuna fonte mostra la pianta del teatro più corto: si segna il sito e non si disegna alcun edificio."
   },
   "grades": {
    "position": "C",
