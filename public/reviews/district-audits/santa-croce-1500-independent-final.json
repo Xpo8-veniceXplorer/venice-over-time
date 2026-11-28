@@ -9,8 +9,8 @@
   "reviewedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
   "record": "/reviews/district-audits/santa-croce-1500-independent-final.json",
   "note": {
-    "en": "The sample of 12 of 1,574 roof units and all 22 mandatory records passes, with none of 204 attribute checks failed. The fixed boundary view and close views show later buildings carried back with their Today heights: the San Simeon Piccolo rotunda (1718–1738), the Tolentini church (1591–1602) and Ca’ Pesaro (1628–1710). Sixteen walls must leave 1500 at the next bake, so the row stays corrections-required.",
-    "it": "Il campione di 12 unità di tetto su 1.574 e tutte le 22 voci obbligatorie risultano conformi: nessuna delle 204 verifiche è non superata. La vista fissa di confine e le viste ravvicinate mostrano edifici successivi riportati con l’altezza odierna: la rotonda di San Simeon Piccolo (1718–1738), la chiesa dei Tolentini (1591–1602) e Ca’ Pesaro (1628–1710). Sedici muri vanno tolti dal 1500 nel prossimo calcolo, perciò la riga resta da correggere."
+    "en": "The sample of 12 of 1,574 roof units and all 22 mandatory records gives 204 attribute checks, of which 2 fail (0.98%): the uncorroborated fill years of the Isola and Sant’Andrea canals. The fixed boundary view and close views show later buildings carried back with their Today heights: the San Simeon Piccolo rotunda (1718–1738), the Tolentini church (1591–1602) and Ca’ Pesaro (1628–1710). Sixteen walls must leave 1500 at the next bake, so the row stays corrections-required.",
+    "it": "Il campione di 12 unità di tetto su 1.574 e tutte le 22 voci obbligatorie danno 204 verifiche, di cui 2 non superate (0,98%): gli anni non confermati dell’interramento dei rii dell’Isola e di Sant’Andrea. La vista fissa di confine e le viste ravvicinate mostrano edifici successivi riportati con l’altezza odierna: la rotonda di San Simeon Piccolo (1718–1738), la chiesa dei Tolentini (1591–1602) e Ca’ Pesaro (1628–1710). Sedici muri vanno tolti dal 1500 nel prossimo calcolo, perciò la riga resta da correggere."
   },
   "scope": "Final independent sample audit after the last re-bake (PR #265), under the owner’s rules of 28 November: 12 ordinary walls drawn from the shipped tiles and every mandatory record, six attributes each, plus the fixed review cameras.",
   "sample": {
@@ -59,8 +59,8 @@
   "score": {
     "expected": 204,
     "checked": 204,
-    "failed": 0,
-    "failureRate": 0,
+    "failed": 2,
+    "failureRate": 0.0098,
     "threshold": 0.02
   },
   "method": {
@@ -223,8 +223,8 @@
         "sourceIds": [
           "period-city-event-rio-de-l-isola-san-giacomo-fill"
         ],
-        "result": "supported",
-        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. The date rests on the cited sources at the stated status."
+        "result": "failed: date",
+        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. Date C (1968) rests only on the Conoscere Venezia and Wikipedia lists, both from Zucchetta, so not on two independent sources; the card cites only the 1808 cadastre, which shows the reach open in 1808. The edition placement is bracketed (open in 1808; paved street in the 1996 and 1998 frames, per the 1997 editor audit) but the year is not corroborated."
       },
       {
         "id": "period-city-rio-de-sant-andrea-piazzale-roma-fill",
@@ -235,8 +235,8 @@
         "sourceIds": [
           "period-city-event-rio-de-sant-andrea-piazzale-roma-fill"
         ],
-        "result": "supported",
-        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. The date rests on the cited sources at the stated status."
+        "result": "failed: date",
+        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. Date C (1933–1949) rests only on the two Zucchetta-derived lists, which disagree on the year; the card cites only the 1808 cadastre. The placement between 1913 and 1997 is bracketed by the plans and the 1996 and 1998 frames, but no primary record or independent source dates the fill."
       },
       {
         "id": "period-city-rio-dei-pensieri-fill",
@@ -248,7 +248,7 @@
           "period-city-event-rio-dei-pensieri-fill"
         ],
         "result": "supported",
-        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. The date rests on the cited sources at the stated status."
+        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. Supported: Combatti’s 1846 plan (event pensieri-fill, period depiction) shows the filled street and Conoscere Venezia gives 1845, two independent sources for 1845–1846; the 1808 cadastre shows the reach open."
       },
       {
         "id": "period-city-rio-novo-cut",
@@ -420,7 +420,19 @@
         "osm-23758130-6578b66d05e976c4",
         "osm-19269990-9a1db32037494d5c"
       ],
-      "record": "Seen from santa-croce-1500-boundary (the rotunda opposite the station) and close views at San Simeon Piccolo, the Tolentini and Ca’ Pesaro (beside the crenellated San Stae tower). The bake carries these modern outlines back as persisted church components or tall buildings (evidence keys c0, c1, c3), with date C “assuming it persisted”; their documented construction contradicts that in 1500."
+      "record": "Seen from santa-croce-1500-boundary (the rotunda opposite the station) and close views at San Simeon Piccolo, the Tolentini and Ca’ Pesaro (beside the crenellated San Stae tower). The bake carries these modern outlines back as persisted church components or tall buildings (evidence keys c0, c1, c2 and c3), with date C “assuming it persisted”; their documented construction contradicts that in 1500."
+    },
+    {
+      "id": "period-city-rio-de-l-isola-san-giacomo-fill",
+      "attribute": "date",
+      "supportsGrade": false,
+      "record": "Date C (1968) rests only on the Conoscere Venezia and Wikipedia lists, both from Zucchetta, so not on two independent sources; the card cites only the 1808 cadastre, which shows the reach open in 1808. The edition placement is bracketed (open in 1808; paved street in the 1996 and 1998 frames, per the 1997 editor audit) but the year is not corroborated."
+    },
+    {
+      "id": "period-city-rio-de-sant-andrea-piazzale-roma-fill",
+      "attribute": "date",
+      "supportsGrade": false,
+      "record": "Date C (1933–1949) rests only on the two Zucchetta-derived lists, which disagree on the year; the card cites only the 1808 cadastre. The placement between 1913 and 1997 is bracketed by the plans and the 1996 and 1998 frames, but no primary record or independent source dates the fill."
     }
   ],
   "observations": [
@@ -432,8 +444,8 @@
         "period-city-rio-de-sant-andrea-piazzale-roma-fill"
       ],
       "note": {
-        "en": "The reader cards of these fills cite only the 1808 cadastre, which shows the canal open in 1808 but gives no fill year. The year comes from the Conoscere Venezia and Wikipedia lists (both from Zucchetta) in data/period-city/events.json, which the card does not link. Grade C holds; the c. 1200 and c. 1346 canal cards already cite those lists.",
-        "it": "Le schede di questi interramenti citano solo il catasto del 1808, che mostra il rio aperto nel 1808 ma non indica l’anno dell’interramento. L’anno proviene dagli elenchi di Conoscere Venezia e di Wikipedia (entrambi da Zucchetta) in data/period-city/events.json, che la scheda non collega. Il grado C resta valido; le schede dei rii del 1200 e del 1346 citano già quegli elenchi."
+        "en": "The reader cards of these fills cite only the 1808 cadastre, which shows the canal open in 1808 but gives no fill year. The year comes from the Conoscere Venezia and Wikipedia lists (both from Zucchetta) in data/period-city/events.json, which the card does not link; the c. 1200 and c. 1346 canal cards already cite those lists. Combatti’s 1846 plan corroborates the Pensieri fill; the Isola and Sant’Andrea years are counted as date failures.",
+        "it": "Le schede di questi interramenti citano solo il catasto del 1808, che mostra il rio aperto nel 1808 ma non indica l’anno dell’interramento. L’anno proviene dagli elenchi di Conoscere Venezia e di Wikipedia (entrambi da Zucchetta) in data/period-city/events.json, che la scheda non collega; le schede dei rii del 1200 e del 1346 citano già quegli elenchi. La pianta di Combatti del 1846 conferma l’interramento dei Pensieri; gli anni dell’Isola e di Sant’Andrea sono conteggiati come date non sostenute."
       }
     },
     {
@@ -483,7 +495,7 @@
         "1500"
       ],
       "attribute": "all six (presence before construction)",
-      "fix": "Add three construction events to data/period-city/events.json so the bake stops carrying these walls back before their dates and the 1808-derived roof units take the ground: San Simeon Piccolo rebuilt 1718–1738 (the walls of OSM ways 816952444 and 816952443), San Nicola da Tolentino built 1591–1602 (way 138841815 and parts 817545723 and 817545727), and Ca’ Pesaro built 1628–1710 (relation 2382783). Then re-bake. The bake already holds stock inside a dated construction site until its date (scripts/period_city/bake.py, CarryBack.kind). Decide c. 1729 for San Simeon Piccolo from the event: it was under construction then.",
+      "fix": "Register three constructions so the bake stops carrying these walls back before their dates and the 1808-derived roof units take the ground. For each, add a construction event with its edition effect to data/period-city/events.json, pin the site footprint’s OSM ways in data/period-city/event-ways.json, and add the event to CONSTRUCTIONS in scripts/period_city/bake.py, which feeds CarryBack.sites; an events.json row alone changes nothing. San Simeon Piccolo, rebuilt 1718–1738: ways 816952444 and 816952443 and the church outline. San Nicola da Tolentino, built 1591–1602: way 138841815 and parts 817545723 and 817545727. Ca’ Pesaro, built 1628–1710: relation 2382783 needs its outer ways pinned as the site footprint. The walls carry evidence keys c0, c1, c2 and c3. Then re-bake 1500 and c. 1729 (San Simeon Piccolo was under construction around 1729).",
       "evidence": {
         "en": "San Simeon Piccolo’s medieval church was probably a three-aisled basilica parallel to the Grand Canal; the rotunda was begun in 1718 and consecrated on 27 April 1738. Scamozzi built the Tolentini church from November 1591 to its consecration on 12 November 1602, on the site of a small confraternity oratory. The Pesaro bought the Contarini, Morosini and Trevisan houses in 1558–1628; Longhena’s palace was built from 1628 or 1652 and completed by Gaspari in 1710. These are secondary accounts that lead to the primary records.",
         "it": "La chiesa medievale di San Simeon Piccolo era probabilmente una basilica a tre navate parallela al Canal Grande; la rotonda fu iniziata nel 1718 e consacrata il 27 aprile 1738. Scamozzi costruì la chiesa dei Tolentini dal novembre 1591 alla consacrazione del 12 novembre 1602, dove sorgeva un piccolo oratorio di confraternita. I Pesaro acquistarono le case Contarini, Morosini e Trevisan tra il 1558 e il 1628; il palazzo di Longhena fu costruito dal 1628 o dal 1652 e completato da Gaspari nel 1710. Sono resoconti secondari che rimandano alle fonti primarie."
@@ -532,6 +544,17 @@
         "it": "Nel 1846 la particella di 4.954 m² è disegnata in dieci frammenti per complessivi 1.323 m² (sovrapposizione con l’esportazione del 27%); 3.520 m² ricadono sotto la sagoma moderna di 12,4 m mantenuta dal calcolo. Dalla vista ravvicinata i due volumi si leggono come un unico edificio a corte, perciò l’errore non è visibile dalle viste fisse."
       },
       "see": "/reviews/district-audits/santa-croce-1846-independent-final.json"
+    }
+  ],
+  "otherCorrections": [
+    {
+      "id": "fill-dates-isola-sant-andrea",
+      "ids": [
+        "period-city-rio-de-l-isola-san-giacomo-fill",
+        "period-city-rio-de-sant-andrea-piazzale-roma-fill"
+      ],
+      "attribute": "date",
+      "fix": "No re-bake: find a primary record (a council resolution, works contract or dated photograph) or a second source independent of Zucchetta for the Isola San Giacomo fill (1968) and the Piazzale Roma fills of the Rio de Sant’Andrea (1933 or 1949), add it to data/period-city/events.json, and cite the year’s sources on the late reader cards beside the 1808 cadastre."
     }
   ],
   "cameras": {

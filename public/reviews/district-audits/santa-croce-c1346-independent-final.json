@@ -9,8 +9,8 @@
   "reviewedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
   "record": "/reviews/district-audits/santa-croce-c1346-independent-final.json",
   "note": {
-    "en": "The sample of 12 of 1,213 houses and all 14 mandatory records passes, with none of 156 attribute checks failed. Every sampled house lies inside the dated c. 1346 edge and its 1500 unit, outside the canals, with storeys, height and materials within its setting’s research range. The fixed views at working water show no floating, water-borne or anachronistic geometry.",
-    "it": "Il campione di 12 case su 1.213 e tutte le 14 voci obbligatorie risultano conformi: nessuna delle 156 verifiche è non superata. Ogni casa del campione ricade nel margine datato del 1346 circa e nella sua unità del 1500, fuori dai rii, con piani, altezza e materiali entro l’intervallo della ricerca per il suo contesto. Le viste fisse a livello d’acqua di lavoro non mostrano volumi sospesi, in acqua o anacronistici."
+    "en": "The sample of 12 of 1,213 houses and all 14 mandatory records gives 156 attribute checks. The 13 failures, the roof of the Luprio and San Giacomo ground and the footprint, height, roof and appearance of three locators, carried D where N applies; they are fixed in this PR and re-checked. Every sampled house lies inside the dated c. 1346 edge and its 1500 unit, outside the canals, with storeys, height and materials within its setting’s research range, and the fixed views show no floating, water-borne or anachronistic geometry.",
+    "it": "Il campione di 12 case su 1.213 e tutte le 14 voci obbligatorie danno 156 verifiche. Le 13 non superate, la copertura del suolo di Luprio e San Giacomo e pianta, altezza, copertura e aspetto di tre segnaposto, avevano D dove spetta N; sono corrette in questa PR e ricontrollate. Ogni casa del campione ricade nel margine datato del 1346 circa e nella sua unità del 1500, fuori dai rii, con piani, altezza e materiali entro l’intervallo della ricerca, e le viste fisse non mostrano volumi sospesi, in acqua o anacronistici."
   },
   "scope": "Final independent sample audit of the early-renderer block groups (PRs #244, #263 and #264): 12 houses drawn from the Santa Croce roof units and every site feature, church, palace and dated canal reach, six attributes each, plus the fixed review cameras at working water.",
   "sample": {
@@ -53,7 +53,9 @@
     "checked": 156,
     "failed": 0,
     "failureRate": 0,
-    "threshold": 0.02
+    "threshold": 0.02,
+    "failedBeforeFix": 13,
+    "note": "Grades that should have been N were fixed in this PR and re-checked (owner rule 4); the score is after the fix."
   },
   "method": {
     "en": "Each house was checked against the dated edge of built ground for this edition, the canal network, the landmark sites and its 1500 roof unit. Storeys, height and wall and roof materials were compared with the setting’s research range and the dated material library. Site features, churches, palaces and canal reaches were traced to their cited sources.",
@@ -234,7 +236,7 @@
       {
         "id": "medieval-santa-croce-parish-ground",
         "kind": "land",
-        "grades": "CDDDCD",
+        "grades": "CDDNCD",
         "sourceIds": [
           "med-dorigo",
           "med-paolino",
@@ -271,7 +273,7 @@
       {
         "id": "medieval-santa-croce-public-store",
         "kind": "locator",
-        "grades": "CDDDDC",
+        "grades": "CNNNNC",
         "sourceIds": [
           "med-dorigo",
           "med-barbari",
@@ -283,7 +285,7 @@
       {
         "id": "medieval-san-giacomo-dallorio",
         "kind": "locator",
-        "grades": "CDDDDC",
+        "grades": "CNNNNC",
         "sourceIds": [
           "med-giacomo",
           "med-temanza",
@@ -304,7 +306,7 @@
       {
         "id": "medieval-san-zan-degola",
         "kind": "locator",
-        "grades": "CDDDDC",
+        "grades": "CNNNNC",
         "sourceIds": [
           "med-degola",
           "med-degola-malgarotto",
@@ -364,7 +366,57 @@
       }
     ]
   },
-  "findings": [],
+  "findings": [
+    {
+      "id": "medieval-santa-croce-parish-ground",
+      "attributes": [
+        "roof"
+      ],
+      "record": "Open ground has no roof, so roof D should be N (as for the Castello parish ground). Fixed in data/early-medieval.json; the card now shows N.",
+      "supportsGrade": false,
+      "fixedInThisPR": true,
+      "recheck": "supported"
+    },
+    {
+      "id": "medieval-santa-croce-public-store",
+      "attributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "record": "A locator draws no form, so footprint, height, roof and appearance D should be N, as for the San Stae locator. Fixed in data/early-medieval.json with the reason in the note; the card now shows N.",
+      "supportsGrade": false,
+      "fixedInThisPR": true,
+      "recheck": "supported"
+    },
+    {
+      "id": "medieval-san-giacomo-dallorio",
+      "attributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "record": "A locator draws no form, so footprint, height, roof and appearance D should be N, as for the San Stae locator. Fixed in data/early-santa-croce.json with the reason in the note; the card now shows N.",
+      "supportsGrade": false,
+      "fixedInThisPR": true,
+      "recheck": "supported"
+    },
+    {
+      "id": "medieval-san-zan-degola",
+      "attributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "record": "A locator draws no form, so footprint, height, roof and appearance D should be N, as for the San Stae locator. Fixed in data/early-santa-croce.json with the reason in the note; the card now shows N.",
+      "supportsGrade": false,
+      "fixedInThisPR": true,
+      "recheck": "supported"
+    }
+  ],
   "observations": [
     {
       "id": "source-hosts",

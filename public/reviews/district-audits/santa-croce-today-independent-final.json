@@ -9,8 +9,8 @@
   "reviewedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
   "record": "/reviews/district-audits/santa-croce-today-independent-final.json",
   "note": {
-    "en": "Under the owner’s rule 4 this review re-checks only the 93 checks failed in the independent re-check and the three roof grades failed in the editor audit, and all now hold. The 34 CTRN draws resolve to whole OpenStreetMap outlines, every height that names a CTRN record equals its eaves, and the 16 cut walls are whole again, with roofs identical to the same walls in 1997. The bridge, causeway and deck have roof N.",
-    "it": "Secondo la regola 4 del committente, questa revisione ricontrolla solo le 93 verifiche non superate nel ricontrollo indipendente e i tre gradi di copertura non superati nella verifica del curatore, e ora risultano tutti sostenuti. I 34 muri CTRN estratti corrispondono a sagome OpenStreetMap intere, ogni altezza che indica un record CTRN coincide con la sua gronda e i 16 muri ritagliati sono di nuovo interi, con coperture identiche a quelle degli stessi muri nel 1997. Ponte, ponte stradale e passerella hanno copertura N."
+    "en": "Under the owner’s rule 4 this review re-checks only the 93 checks failed in the independent re-check and the three roof grades failed in the editor audit, and all now hold. The 34 CTRN draws resolve to whole OpenStreetMap outlines, every height that names a CTRN record equals its eaves, and the 16 cut walls are whole again; the 15 that also stand in 1997 match their 1997 outlines and roofs, and the Terminal 103 wall stands only in Today. The bridge, causeway and deck have roof N.",
+    "it": "Secondo la regola 4 del committente, questa revisione ricontrolla solo le 93 verifiche non superate nel ricontrollo indipendente e i tre gradi di copertura non superati nella verifica del curatore, e ora risultano tutti sostenuti. I 34 muri CTRN estratti corrispondono a sagome OpenStreetMap intere, ogni altezza che indica un record CTRN coincide con la sua gronda e i 16 muri ritagliati sono di nuovo interi; i 15 presenti anche nel 1997 coincidono con le sagome e le coperture di quell’anno, mentre il muro del Terminal 103 compare solo in Oggi. Ponte, ponte stradale e passerella hanno copertura N."
   },
   "scope": "Owner rule 4 re-check after PR #265 of /reviews/district-audits/santa-croce-today-independent-recheck.json (draw /reviews/ordinary/santa-croce-today.json) and the failures of /reviews/district-audits/santa-croce-today-editor.json. No fresh sample was drawn.",
   "sample": {
@@ -227,7 +227,11 @@
         "entry": 33,
         "id": "ctrn-2836724-eec87994ee2691a0",
         "wall": "osm-1388410800-5a6334848a5e285a",
-        "heightM": null,
+        "parts": 1,
+        "iouWith1997": 1,
+        "heightM": 23.98,
+        "ctrnRecord": "2833644",
+        "ctrnShareInsideWall": 0.765,
         "result": "supported"
       },
       {
@@ -577,8 +581,8 @@
       }
     ],
     "cards": "All 46 walls show “Ordinary building” with grades C B C C C C in both languages.",
-    "roofs": "Every Today roof tier of these walls equals the 1997 roof tier of the same ID (overlap ≥ 0.99, same parts); osm-8180025890-0fd858b1eafcb72e (Terminal 103) is Today only.",
-    "unmatched": "Entry 33, ctrn-2836724-eec87994ee2691a0, is a degenerate snapshot polygon of zero area; the nearest Today wall, osm-1388410800-5a6334848a5e285a, lies 1.2 m away.",
+    "roofs": "Every Today roof tier of these walls that also stands in 1997 equals the 1997 roof tier of the same ID (overlap ≥ 0.99, same parts). That covers 15 of the 16 recovered OSM walls; osm-8180025890-0fd858b1eafcb72e (Terminal 103) stands only in Today.",
+    "draw33": "Entry 33, CTRN 2836724, is a 99 m² triangle; 76.5% of it lies inside osm-1388410800-5a6334848a5e285a, although its representative point falls 1.2 m outside that wall. The wall carries 23.98 m from CTRN 2833644 and matches its 1997 outline and roof exactly.",
     "mandatory": [
       {
         "id": "ponte-della-costituzione",

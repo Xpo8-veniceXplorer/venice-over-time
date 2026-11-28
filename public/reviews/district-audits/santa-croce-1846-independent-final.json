@@ -9,8 +9,8 @@
   "reviewedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
   "record": "/reviews/district-audits/santa-croce-1846-independent-final.json",
   "note": {
-    "en": "The sample of 12 of 1,580 walls and all 23 mandatory records gives 210 attribute checks, of which 2 fail (0.95%). The 1808 parcel at Santa Chiara (epfl1808-2706) draws in ten fragments because the bake keeps the modern police headquarters outline over it; the fix is recorded for the next bake. Every other sampled wall falls on built ground on the registered 1846 plan, and the fixed views show nothing visibly wrong.",
-    "it": "Il campione di 12 muri su 1.580 e tutte le 23 voci obbligatorie danno 210 verifiche, di cui 2 non superate (0,95%). La particella del 1808 a Santa Chiara (epfl1808-2706) è disegnata in dieci frammenti perché il calcolo vi mantiene sopra la sagoma moderna della questura; la correzione è annotata per il prossimo calcolo. Ogni altro muro del campione ricade su area edificata nella pianta del 1846 georeferenziata e le viste fisse non mostrano errori visibili."
+    "en": "The sample of 12 of 1,580 walls and all 23 mandatory records gives 210 attribute checks, of which 4 fail (1.90%), within the 2% threshold. The 1808 parcel at Santa Chiara (epfl1808-2706) draws in ten fragments under the kept modern police headquarters outline, a bake correction recorded here, and the Isola and Sant’Andrea fill years lack corroboration. Every other sampled wall falls on built ground on the registered 1846 plan, and the fixed views show nothing visibly wrong.",
+    "it": "Il campione di 12 muri su 1.580 e tutte le 23 voci obbligatorie danno 210 verifiche, di cui 4 non superate (1,90%), entro la soglia del 2%. La particella del 1808 a Santa Chiara (epfl1808-2706) è disegnata in dieci frammenti sotto la sagoma moderna della questura mantenuta dal calcolo, una correzione annotata qui, e gli anni dell’interramento dei rii dell’Isola e di Sant’Andrea non sono confermati. Ogni altro muro del campione ricade su area edificata nella pianta del 1846 georeferenziata e le viste fisse non mostrano errori visibili."
   },
   "scope": "Final independent sample audit after the last re-bake (PR #265), under the owner’s rules of 28 November: 12 ordinary walls drawn from the shipped tiles and every mandatory record, six attributes each, plus the fixed review cameras.",
   "sample": {
@@ -60,8 +60,8 @@
   "score": {
     "expected": 210,
     "checked": 210,
-    "failed": 2,
-    "failureRate": 0.0095,
+    "failed": 4,
+    "failureRate": 0.019,
     "threshold": 0.02
   },
   "method": {
@@ -235,8 +235,8 @@
         "sourceIds": [
           "period-city-event-rio-de-l-isola-san-giacomo-fill"
         ],
-        "result": "supported",
-        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. The date rests on the cited sources at the stated status."
+        "result": "failed: date",
+        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. Date C (1968) rests only on the Conoscere Venezia and Wikipedia lists, both from Zucchetta, so not on two independent sources; the card cites only the 1808 cadastre, which shows the reach open in 1808. The edition placement is bracketed (open in 1808; paved street in the 1996 and 1998 frames, per the 1997 editor audit) but the year is not corroborated."
       },
       {
         "id": "period-city-rio-de-sant-andrea-piazzale-roma-fill",
@@ -247,8 +247,8 @@
         "sourceIds": [
           "period-city-event-rio-de-sant-andrea-piazzale-roma-fill"
         ],
-        "result": "supported",
-        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. The date rests on the cited sources at the stated status."
+        "result": "failed: date",
+        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. Date C (1933–1949) rests only on the two Zucchetta-derived lists, which disagree on the year; the card cites only the 1808 cadastre. The placement between 1913 and 1997 is bracketed by the plans and the 1996 and 1998 frames, but no primary record or independent source dates the fill."
       },
       {
         "id": "period-city-rio-dei-pensieri-fill",
@@ -260,7 +260,7 @@
           "period-city-event-rio-dei-pensieri-fill"
         ],
         "result": "supported",
-        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. The date rests on the cited sources at the stated status."
+        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. Supported: Combatti’s 1846 plan (event pensieri-fill, period depiction) shows the filled street and Conoscere Venezia gives 1845, two independent sources for 1845–1846; the 1808 cadastre shows the reach open."
       },
       {
         "id": "period-city-rio-novo-cut",
@@ -422,6 +422,18 @@
       "attribute": "roof",
       "supportsGrade": false,
       "record": "The pitched roof is generated on the ten fragments, not on the 1808 outline that roof C describes."
+    },
+    {
+      "id": "period-city-rio-de-l-isola-san-giacomo-fill",
+      "attribute": "date",
+      "supportsGrade": false,
+      "record": "Date C (1968) rests only on the Conoscere Venezia and Wikipedia lists, both from Zucchetta, so not on two independent sources; the card cites only the 1808 cadastre, which shows the reach open in 1808. The edition placement is bracketed (open in 1808; paved street in the 1996 and 1998 frames, per the 1997 editor audit) but the year is not corroborated."
+    },
+    {
+      "id": "period-city-rio-de-sant-andrea-piazzale-roma-fill",
+      "attribute": "date",
+      "supportsGrade": false,
+      "record": "Date C (1933–1949) rests only on the two Zucchetta-derived lists, which disagree on the year; the card cites only the 1808 cadastre. The placement between 1913 and 1997 is bracketed by the plans and the 1996 and 1998 frames, but no primary record or independent source dates the fill."
     }
   ],
   "observations": [
@@ -455,8 +467,8 @@
         "period-city-rio-de-sant-andrea-piazzale-roma-fill"
       ],
       "note": {
-        "en": "The reader cards of these fills cite only the 1808 cadastre, which shows the canal open in 1808 but gives no fill year. The year comes from the Conoscere Venezia and Wikipedia lists (both from Zucchetta) in data/period-city/events.json, which the card does not link. Grade C holds; the c. 1200 and c. 1346 canal cards already cite those lists.",
-        "it": "Le schede di questi interramenti citano solo il catasto del 1808, che mostra il rio aperto nel 1808 ma non indica l’anno dell’interramento. L’anno proviene dagli elenchi di Conoscere Venezia e di Wikipedia (entrambi da Zucchetta) in data/period-city/events.json, che la scheda non collega. Il grado C resta valido; le schede dei rii del 1200 e del 1346 citano già quegli elenchi."
+        "en": "The reader cards of these fills cite only the 1808 cadastre, which shows the canal open in 1808 but gives no fill year. The year comes from the Conoscere Venezia and Wikipedia lists (both from Zucchetta) in data/period-city/events.json, which the card does not link; the c. 1200 and c. 1346 canal cards already cite those lists. Combatti’s 1846 plan corroborates the Pensieri fill; the Isola and Sant’Andrea years are counted as date failures.",
+        "it": "Le schede di questi interramenti citano solo il catasto del 1808, che mostra il rio aperto nel 1808 ma non indica l’anno dell’interramento. L’anno proviene dagli elenchi di Conoscere Venezia e di Wikipedia (entrambi da Zucchetta) in data/period-city/events.json, che la scheda non collega; le schede dei rii del 1200 e del 1346 citano già quegli elenchi. La pianta di Combatti del 1846 conferma l’interramento dei Pensieri; gli anni dell’Isola e di Sant’Andrea sono conteggiati come date non sostenute."
       }
     },
     {
@@ -487,6 +499,17 @@
         "en": "In 1846 the 4,954 m² parcel draws as ten fragments totalling 1,323 m² (overlap with its export 27%); 3,520 m² of it lies under the kept 12.4 m modern outline. From the close camera the two read as one courtyard building, so the error is not visible from the fixed views.",
         "it": "Nel 1846 la particella di 4.954 m² è disegnata in dieci frammenti per complessivi 1.323 m² (sovrapposizione con l’esportazione del 27%); 3.520 m² ricadono sotto la sagoma moderna di 12,4 m mantenuta dal calcolo. Dalla vista ravvicinata i due volumi si leggono come un unico edificio a corte, perciò l’errore non è visibile dalle viste fisse."
       }
+    }
+  ],
+  "otherCorrections": [
+    {
+      "id": "fill-dates-isola-sant-andrea",
+      "ids": [
+        "period-city-rio-de-l-isola-san-giacomo-fill",
+        "period-city-rio-de-sant-andrea-piazzale-roma-fill"
+      ],
+      "attribute": "date",
+      "fix": "No re-bake: find a primary record (a council resolution, works contract or dated photograph) or a second source independent of Zucchetta for the Isola San Giacomo fill (1968) and the Piazzale Roma fills of the Rio de Sant’Andrea (1933 or 1949), add it to data/period-city/events.json, and cite the year’s sources on the late reader cards beside the 1808 cadastre."
     }
   ],
   "cameras": {
