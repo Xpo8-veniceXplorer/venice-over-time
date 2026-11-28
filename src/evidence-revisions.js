@@ -330,11 +330,13 @@ export const revisions = {
   'santelena-parade-ground': revision('castello', 4, 5, 'Sant’Elena parade ground', 'Piazza d’armi di Sant’Elena', ['c1886', '1913']),
   'eastern-castello-before-gardens': revision('castello', 0, 1, 'Eastern Castello before the gardens', 'Castello orientale prima dei giardini', ['c1729', '1846']),
   giardini: revision('castello', 2, 5, 'Giardini waterfront', 'Fronte d’acqua dei Giardini', ['1846', '1913'], giardini),
-  // The label and note describe the pavilions, whose roofs remain to be checked, so the roof keeps a grade.
+  // The label and note describe the pavilions standing on this ground, so the grades are theirs.
+  // No dated plan locates or traces the individual buildings (Castello 1913 final review).
   'giardini-first-pavilions': {
     ...revision('castello', 5, 5, 'First exhibition buildings', 'Primi edifici espositivi', ['1913'], giardini,
-      bi('The 1895 exhibition and 1907 pavilion establish early buildings. Check each footprint and roof against a dated pavilion record.', 'L’esposizione del 1895 e il padiglione del 1907 documentano i primi edifici. Verificare ogni pianta e copertura sui documenti datati dei padiglioni.')),
-    grades: { position: 'C', footprint: 'C', height: 'C', roof: 'C', appearance: 'C', date: 'C' },
+      bi('The 1913 plan marks the exhibition site, and La Biennale dates the first buildings to the 1895 exhibition and the pavilions of 1907–1912. No dated plan locates or traces the individual buildings, so their footprints, heights, roofs and appearance are placeholders.',
+        'La pianta del 1913 segnala l’area espositiva, e La Biennale data i primi edifici all’esposizione del 1895 e ai padiglioni del 1907–1912. Nessuna pianta datata localizza o traccia i singoli edifici, quindi piante, altezze, coperture e aspetto sono provvisori.')),
+    grades: { position: 'C', footprint: 'D', height: 'D', roof: 'D', appearance: 'D', date: 'C' },
   },
   'arsenale-basin-divider': revision('castello', 0, 3, 'Divider between the Arsenale basins', 'Isola divisoria fra le darsene dell’Arsenale', ['c1863', 'arsenale-works'], [basin]),
   'arsenale-before-dry-docks': preDockWater(0, ['1500', 'c1729', 'today'], 'D', 'C', bi(
@@ -436,8 +438,14 @@ export const modeledVolumes = {
   'atlas-transport-1': revision('cannaregio', 2, 2, 'Schematic early station volume', 'Volume schematico della prima stazione', ['1846', 'c1863'], western),
   'atlas-transport-2': revision('cannaregio', 4, 5, 'Schematic railway terminus volume', 'Volume schematico del capolinea ferroviario', ['c1863', '1913'], western),
   'atlas-transport-3': revision('cannaregio', 4, 5, 'Schematic railway yard volume', 'Volume schematico dello scalo ferroviario', ['c1863', '1913'], western),
-  'atlas-transport-4': revision('castello', 5, 5, 'Schematic exhibition building', 'Edificio espositivo schematico', ['1913'], giardini),
-  'atlas-transport-5': revision('castello', 5, 5, 'Schematic exhibition pavilion', 'Padiglione espositivo schematico', ['1913'], giardini),
+  // Representative volumes: the 1913 plan marks the occupied site only at guidebook scale (Castello 1913 final review).
+  ...Object.fromEntries([['atlas-transport-4', 'Schematic exhibition building', 'Edificio espositivo schematico'],
+    ['atlas-transport-5', 'Schematic exhibition pavilion', 'Padiglione espositivo schematico']].map(([id, en, it]) => [id, {
+    ...revision('castello', 5, 5, en, it, ['1913'], giardini,
+      bi('The 1913 plan marks the exhibition site at guidebook scale. This representative volume stands within it; no dated plan traces the building, so its footprint, height, roof and appearance are placeholders.',
+        'La pianta del 1913 segnala l’area espositiva alla scala di una guida. Questo volume rappresentativo vi è collocato; nessuna pianta datata traccia l’edificio, quindi pianta, altezza, copertura e aspetto sono provvisori.')),
+    grades: { position: 'C', footprint: 'D', height: 'D', roof: 'D', appearance: 'D', date: 'C' },
+  }])),
   'vittorio-emanuele-ii-monument': {
     ...revision('castello', 5, 7, 'Monument to Vittorio Emanuele II', 'Monumento a Vittorio Emanuele II', monumentSources, [], bi(
       'Ettore Ferrari’s equestrian monument on the Riva degli Schiavoni was inaugurated in 1887. The roofless model shows a stepped stone plinth, horse and rider, and lower bronze groups, 10.00 m high overall as the 2011 restoration record gives. The record’s 5.25 × 6.84 m base is smaller than the model’s 8.9 × 6.2 m lowest step, and it does not say which parts it covers, so the plan dimensions remain schematic.',

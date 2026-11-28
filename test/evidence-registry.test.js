@@ -174,7 +174,8 @@ test('every card is well formed, bilingual and cites known sources', () => {
       for (const finding of block.findings ?? []) {
         bilingual(finding.label, where)
         bilingual(finding.note, where)
-        assert.match(finding.grade, /^[A-D]$/, where)
+        // N marks an attribute the feature does not have, with its reason (accuracy standard).
+        assert.match(finding.grade, /^[A-DN]$/, where)
         assert.ok(!finding.gradeLabel || labels.has(finding.gradeLabel), where)
         for (const item of finding.sources ?? []) source(item, where)
       }

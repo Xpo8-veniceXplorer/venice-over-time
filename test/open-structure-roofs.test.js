@@ -29,6 +29,18 @@ test('no open surface revision carries a C or D roof', () => {
   }
 })
 
+test('the 1913 exhibition buildings keep their untraced forms at D', () => {
+  // Castello 1913 final review: no dated plan locates or traces the individual pavilions.
+  const { attributes } = featureEvidence('1913', 'giardini-first-pavilions')
+  for (const attribute of ['footprint', 'height', 'roof', 'appearance']) assert.equal(attributes[attribute].grade, 'D', attribute)
+  assert.equal(attributes.position.grade, 'C')
+  assert.equal(attributes.date.grade, 'C')
+  // The two schematic exhibition volumes have representative, untraced footprints.
+  for (const id of ['atlas-transport-4', 'atlas-transport-5']) {
+    assert.equal(featureEvidence('1913', id).attributes.footprint.grade, 'D', id)
+  }
+})
+
 test('open bridges have no roof, and the open channel before a bridge has no height or roof', () => {
   for (const era of evidenceEditionIds) {
     for (const id of openBridges) {

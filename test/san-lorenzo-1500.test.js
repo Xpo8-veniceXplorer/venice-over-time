@@ -15,6 +15,11 @@ test('the San Lorenzo crossing and evidence belong to the 1500 normal scene', ()
   assert.equal(bridgeFor('1500').id, id)
   assert.ok(coverageFor('1500', 'castello').featureIds.includes(id))
   assert.equal(featureEvidence('1500', id).attributes.date.grade, 'B')
+  // An open bridge deck has no roof (docs/citywide-3d-delivery-plan.md, grade N).
+  const { roof } = featureEvidence('1500', id).attributes
+  assert.equal(roof.grade, 'N')
+  assert.match(roof.note.en, /no roof/)
+  assert.ok(roof.sourceIds.length)
   for (const packet of draws.packets) {
     assert.equal(packet.mandatory.includes(id), packet.area === 'castello' && packet.eraId === '1500')
   }
@@ -28,7 +33,7 @@ test('the San Lorenzo crossing and evidence belong to the 1500 normal scene', ()
     const card = featureCard('1500', id, locale)
     assert.ok(card.includes(title))
     assert.ok(card.includes('1500 / ' + id))
-    assert.deepEqual([...card.matchAll(/<strong>([A-D])<\/strong>/g)].map(([, grade]) => grade), ['B', 'C', 'C', 'B', 'D'])
+    assert.deepEqual([...card.matchAll(/<strong>([A-DN])<\/strong>/g)].map(([, grade]) => grade), ['B', 'C', 'C', 'N', 'D'])
     assert.ok(card.includes(featureEvidence('1500', id).attributes.roof.note[locale]))
     for (const { url, rights } of sanLorenzo1500.sources) {
       assert.ok(card.includes(url))

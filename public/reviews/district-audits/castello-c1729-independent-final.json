@@ -1,0 +1,1536 @@
+{
+  "area": "castello",
+  "edition": "c1729",
+  "key": "castello/c1729",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final review · Castello (Claude)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/castello-c1729-independent-final.json",
+  "note": {
+    "en": "The 12 sampled roof units match their 1808 parcels and the eaves carried back from the parcel baseline, and every mandatory record holds its grade. The boundary camera shows modern vaporetto pontoons and pier roofs drawn as 6–12 m buildings in the water, seven in all with the two at the Fondamente Nove. Removing them needs the next bake.",
+    "it": "Le 12 unità di tetto del campione corrispondono alle particelle del 1808 e alle gronde riprese dal modello particellare, e ogni scheda obbligatoria conferma il proprio grado. L’inquadratura del confine mostra pontili moderni dei vaporetti e coperture di imbarcaderi disegnati come edifici di 6–12 m in acqua, sette in tutto con i due delle Fondamente Nove. Per rimuoverli serve la prossima rigenerazione dei tasselli."
+  },
+  "reviewedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
+  "scope": "Final single-pass review under the owner’s rules of 28 November, after the last re-bake (PR #265), by a reviewer who built none of the row.",
+  "sample": {
+    "run": "castello-c1729-final-0beff464",
+    "population": 3097,
+    "ordinaryCount": 12,
+    "ordinary": [
+      "roof-epfl1808-14159-block-cff588b983864e86",
+      "roof-epfl1808-10062-block-3682762b98434a0a",
+      "roof-epfl1808-8586-block-39d5b2c55f746ee1",
+      "roof-epfl1808-8679-block-126088ad08d444ca",
+      "roof-epfl1808-9548-block-c9d881116028f070",
+      "roof-epfl1808-14583-block-a4e13063371179a5",
+      "roof-epfl1808-5794-way-2799-block-4744292558b03a85",
+      "roof-epfl1808-unassigned-way-30427-block-4d97c0688aff7f63",
+      "roof-epfl1808-10181-block-78919b54f795e260",
+      "roof-epfl1808-9413-block-1006622cfc3e69aa",
+      "roof-epfl1808-9166-block-32598dceb36c8866",
+      "roof-epfl1808-14113-block-cff588b983864e86"
+    ],
+    "mandatory": [
+      "arsenale",
+      "arsenale-1579",
+      "arsenale-1980",
+      "arsenale-basin-divider",
+      "arsenale-before-dry-docks-c1729",
+      "arsenale-both-crossings-aerial",
+      "arsenale-crossings-unresolved",
+      "arsenale-darsena-channels",
+      "arsenale-early-gateway",
+      "arsenale-inner-iron-photochrom",
+      "arsenale-inner-iron-ponti",
+      "arsenale-later-monuments",
+      "arsenale-north-docks",
+      "arsenale-outer-iron-publication",
+      "arsenale-outer-timber",
+      "arsenale-standing-crossings",
+      "eastern-castello-before-gardens",
+      "giardini-della-biennale-1895",
+      "giardini-della-biennale-1907",
+      "historic-santelena-islet",
+      "join-darsena-grande",
+      "period-city-rielo-del-forner-fill",
+      "period-city-rio-de-sant-isepo-fill",
+      "period-city-via-eugenia-fill",
+      "rielo-del-forner-fill-before",
+      "rio-de-castelo",
+      "rio-de-sant-isepo-fill-before",
+      "santelena-modern-reclamation",
+      "via-eugenia-fill-before",
+      "via-garibaldi-1807",
+      "via-garibaldi-1866"
+    ],
+    "method": "node scripts/city-audit-tiles.mjs > walls.ndjson; uv run --with shapely==2.2.0 python scripts/city-audit-inventory.py --area castello --era c1729 --run castello-c1729-final-0beff464 < walls.ndjson | node scripts/evidence-audit.mjs sample -; the first 12 IDs of `ordinary` (hash order)"
+  },
+  "ordinaryChecks": "Each sampled roof unit was decoded from public/city/tiles and compared in UTM 33N with its 1808 parcel in data/period-city/parcels-1846.geojson.gz (98–100% of each wall lies inside its parcel; cut units follow the kept-wall cuts). Heights were recomputed from the 1808 estimate with the edition rule, façade types from the block export, and the evidence keys resolved in data/period-city/tile-evidence.json.",
+  "mandatoryChecks": "Every mandatory feature record was read with its grades, notes and cited sources, its geometry located in the edition, and each dated event checked for a cited source and the edition’s before or after state. Sources spot-checked online on 28 November 2026 include conoscerevenezia.it/?p=38818 (Via Eugenia filled 1807, renamed after 1866) and labiennale.org/en/venues/arsenale (Corderie rebuilt 1579–85, first used by the Biennale in 1980).",
+  "score": {
+    "ordinaryAttributes": 72,
+    "ordinaryFailed": 0,
+    "mandatoryApplicable": 73,
+    "mandatoryFailed": 0,
+    "combinedApplicable": 145,
+    "combinedFailed": 0,
+    "failurePercent": 0.0,
+    "threshold": 2,
+    "basis": "Shipped state at the reviewed revision. Ordinary walls count six attributes, open plots four; mandatory features count their non-N attributes and each dated event its date."
+  },
+  "decisions": {
+    "ordinary": [
+      {
+        "id": "roof-epfl1808-14159-block-cff588b983864e86",
+        "evidenceId": "b43",
+        "heightSource": "period-city-blocks",
+        "anchor": [
+          12.352231,
+          45.432617
+        ],
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel epfl1808-14159 (48.9 m²): 99% of the 49.5 m² wall lies inside it and it covers 100% of the parcel; cuts follow kept walls and masks"
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel epfl1808-14159 (48.9 m²): 99% of the 49.5 m² wall lies inside it and it covers 100% of the parcel; cuts follow kept walls and masks"
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel estimate 9.3 m (3 storeys); the 1808 estimate kept: 9.3 m, as the block export gives"
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Inferred pitch; ridge on the frontage or longest edge, as the pipeline note states"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Façade type casa from the pipeline's type rule, typology studies cited"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Persistence of the 1808 parcel into c1729"
+          }
+        }
+      },
+      {
+        "id": "roof-epfl1808-10062-block-3682762b98434a0a",
+        "evidenceId": "b44",
+        "heightSource": "period-city-blocks",
+        "anchor": [
+          12.349152,
+          45.434792
+        ],
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel epfl1808-10062 (37.6 m²): 100% of the 29.8 m² wall lies inside it and it covers 79% of the parcel; cuts follow kept walls and masks"
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel epfl1808-10062 (37.6 m²): 100% of the 29.8 m² wall lies inside it and it covers 79% of the parcel; cuts follow kept walls and masks"
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel estimate 6.2 m (2 storeys); the 1808 estimate kept: 6.2 m, as the block export gives"
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Inferred pitch; ridge on the frontage or longest edge, as the pipeline note states"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Façade type casa-a-schiera from the pipeline's type rule, typology studies cited"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Persistence of the 1808 parcel into c1729"
+          }
+        }
+      },
+      {
+        "id": "roof-epfl1808-8586-block-39d5b2c55f746ee1",
+        "evidenceId": "b43",
+        "heightSource": "period-city-blocks",
+        "anchor": [
+          12.341997,
+          45.437666
+        ],
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel epfl1808-8586 (62.2 m²): 100% of the 61.6 m² wall lies inside it and it covers 99% of the parcel; cuts follow kept walls and masks"
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel epfl1808-8586 (62.2 m²): 100% of the 61.6 m² wall lies inside it and it covers 99% of the parcel; cuts follow kept walls and masks"
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel estimate 9.3 m (3 storeys); the 1808 estimate kept: 9.3 m, as the block export gives"
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Inferred pitch; ridge on the frontage or longest edge, as the pipeline note states"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Façade type casa from the pipeline's type rule, typology studies cited"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Persistence of the 1808 parcel into c1729"
+          }
+        }
+      },
+      {
+        "id": "roof-epfl1808-8679-block-126088ad08d444ca",
+        "evidenceId": "b43",
+        "heightSource": "period-city-blocks",
+        "anchor": [
+          12.342946,
+          45.435749
+        ],
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel epfl1808-8679 (46.2 m²): 99% of the 46.4 m² wall lies inside it and it covers 99% of the parcel; cuts follow kept walls and masks"
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel epfl1808-8679 (46.2 m²): 99% of the 46.4 m² wall lies inside it and it covers 99% of the parcel; cuts follow kept walls and masks"
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel estimate 12.4 m (4 storeys); the 1808 estimate kept: 12.4 m, as the block export gives"
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Inferred pitch; ridge on the frontage or longest edge, as the pipeline note states"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Façade type casa from the pipeline's type rule, typology studies cited"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Persistence of the 1808 parcel into c1729"
+          }
+        }
+      },
+      {
+        "id": "roof-epfl1808-9548-block-c9d881116028f070",
+        "evidenceId": "b43",
+        "heightSource": "period-city-blocks",
+        "anchor": [
+          12.346045,
+          45.436089
+        ],
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel epfl1808-9548 (148.1 m²): 100% of the 148.3 m² wall lies inside it and it covers 100% of the parcel; cuts follow kept walls and masks"
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel epfl1808-9548 (148.1 m²): 100% of the 148.3 m² wall lies inside it and it covers 100% of the parcel; cuts follow kept walls and masks"
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel estimate 12.4 m (4 storeys); the 1808 estimate kept: 12.4 m, as the block export gives"
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Inferred pitch; ridge on the frontage or longest edge, as the pipeline note states"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Façade type palazzetto from the pipeline's type rule, typology studies cited"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Persistence of the 1808 parcel into c1729"
+          }
+        }
+      },
+      {
+        "id": "roof-epfl1808-14583-block-a4e13063371179a5",
+        "evidenceId": "b44",
+        "heightSource": "period-city-blocks",
+        "anchor": [
+          12.358836,
+          45.433418
+        ],
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel epfl1808-14583 (14.3 m²): 98% of the 14.4 m² wall lies inside it and it covers 99% of the parcel; cuts follow kept walls and masks"
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel epfl1808-14583 (14.3 m²): 98% of the 14.4 m² wall lies inside it and it covers 99% of the parcel; cuts follow kept walls and masks"
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel estimate 6.2 m (2 storeys); the 1808 estimate kept: 6.2 m, as the block export gives"
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Inferred pitch; ridge on the frontage or longest edge, as the pipeline note states"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Façade type casa from the pipeline's type rule, typology studies cited"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Persistence of the 1808 parcel into c1729"
+          }
+        }
+      },
+      {
+        "id": "roof-epfl1808-5794-way-2799-block-4744292558b03a85",
+        "evidenceId": "b44",
+        "heightSource": "period-city-blocks",
+        "anchor": [
+          12.357441,
+          45.432307
+        ],
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel epfl1808-5794-way-2799 (28.2 m²): 100% of the 27.6 m² wall lies inside it and it covers 98% of the parcel; cuts follow kept walls and masks"
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel epfl1808-5794-way-2799 (28.2 m²): 100% of the 27.6 m² wall lies inside it and it covers 98% of the parcel; cuts follow kept walls and masks"
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel estimate 6.2 m (2 storeys); the 1808 estimate kept: 6.2 m, as the block export gives"
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Inferred pitch; ridge on the frontage or longest edge, as the pipeline note states"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Façade type casa from the pipeline's type rule, typology studies cited"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Persistence of the 1808 parcel into c1729"
+          }
+        }
+      },
+      {
+        "id": "roof-epfl1808-unassigned-way-30427-block-4d97c0688aff7f63",
+        "evidenceId": "b43",
+        "heightSource": "period-city-blocks",
+        "anchor": [
+          12.341922,
+          45.436386
+        ],
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel epfl1808-unassigned-way-30427 (50.1 m²): 99% of the 50.2 m² wall lies inside it and it covers 100% of the parcel; cuts follow kept walls and masks"
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel epfl1808-unassigned-way-30427 (50.1 m²): 99% of the 50.2 m² wall lies inside it and it covers 100% of the parcel; cuts follow kept walls and masks"
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel estimate 12.4 m (4 storeys); the 1808 estimate kept: 12.4 m, as the block export gives"
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Inferred pitch; ridge on the frontage or longest edge, as the pipeline note states"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Façade type casa from the pipeline's type rule, typology studies cited"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Persistence of the 1808 parcel into c1729"
+          }
+        }
+      },
+      {
+        "id": "roof-epfl1808-10181-block-78919b54f795e260",
+        "evidenceId": "b44",
+        "heightSource": "period-city-blocks",
+        "anchor": [
+          12.350477,
+          45.433813
+        ],
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel epfl1808-10181 (587.5 m²): 100% of the 587.6 m² wall lies inside it and it covers 100% of the parcel; cuts follow kept walls and masks"
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel epfl1808-10181 (587.5 m²): 100% of the 587.6 m² wall lies inside it and it covers 100% of the parcel; cuts follow kept walls and masks"
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel estimate 12.4 m (4 storeys); the 1808 estimate kept: 12.4 m, as the block export gives"
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Inferred pitch; ridge on the frontage or longest edge, as the pipeline note states"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Façade type palazzo from the pipeline's type rule, typology studies cited"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Persistence of the 1808 parcel into c1729"
+          }
+        }
+      },
+      {
+        "id": "roof-epfl1808-9413-block-1006622cfc3e69aa",
+        "evidenceId": "b44",
+        "heightSource": "period-city-blocks",
+        "anchor": [
+          12.348534,
+          45.434022
+        ],
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel epfl1808-9413 (188.8 m²): 100% of the 188.7 m² wall lies inside it and it covers 100% of the parcel; cuts follow kept walls and masks"
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel epfl1808-9413 (188.8 m²): 100% of the 188.7 m² wall lies inside it and it covers 100% of the parcel; cuts follow kept walls and masks"
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel estimate 12.4 m (4 storeys); the 1808 estimate kept: 12.4 m, as the block export gives"
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Inferred pitch; ridge on the frontage or longest edge, as the pipeline note states"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Façade type palazzetto from the pipeline's type rule, typology studies cited"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Persistence of the 1808 parcel into c1729"
+          }
+        }
+      },
+      {
+        "id": "roof-epfl1808-9166-block-32598dceb36c8866",
+        "evidenceId": "b44",
+        "heightSource": "period-city-blocks",
+        "anchor": [
+          12.345564,
+          45.438656
+        ],
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel epfl1808-9166 (53.5 m²): 99% of the 54.1 m² wall lies inside it and it covers 100% of the parcel; cuts follow kept walls and masks"
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel epfl1808-9166 (53.5 m²): 99% of the 54.1 m² wall lies inside it and it covers 100% of the parcel; cuts follow kept walls and masks"
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel estimate 9.3 m (3 storeys); the 1808 estimate kept: 9.3 m, as the block export gives"
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Inferred pitch; ridge on the frontage or longest edge, as the pipeline note states"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Façade type casa-a-schiera from the pipeline's type rule, typology studies cited"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Persistence of the 1808 parcel into c1729"
+          }
+        }
+      },
+      {
+        "id": "roof-epfl1808-14113-block-cff588b983864e86",
+        "evidenceId": "b44",
+        "heightSource": "period-city-blocks",
+        "anchor": [
+          12.351542,
+          45.432227
+        ],
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel epfl1808-14113 (48.0 m²): 100% of the 47.7 m² wall lies inside it and it covers 99% of the parcel; cuts follow kept walls and masks"
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel epfl1808-14113 (48.0 m²): 100% of the 47.7 m² wall lies inside it and it covers 99% of the parcel; cuts follow kept walls and masks"
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1808 parcel estimate 6.2 m (2 storeys); the 1808 estimate kept: 6.2 m, as the block export gives"
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Inferred pitch; ridge on the frontage or longest edge, as the pipeline note states"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Façade type casa-a-schiera from the pipeline's type rule, typology studies cited"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Persistence of the 1808 parcel into c1729"
+          }
+        }
+      }
+    ],
+    "mandatory": [
+      {
+        "id": "arsenale",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "arsenale-osm",
+              "c1729"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "arsenale-osm",
+              "arsenale-gates"
+            ]
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "arsenale-gates"
+            ]
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "arsenale-gates"
+            ]
+          },
+          "appearance": {
+            "grade": "B",
+            "supportsGrade": true,
+            "sources": [
+              "arsenale-canaletto"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "1500",
+              "arsenale-gates",
+              "arsenale-lions",
+              "arsenale-1579",
+              "arsenale-carlevarijs-bridge",
+              "arsenale-canaletto",
+              "arsenale-canaletto-painting",
+              "arsenale-carlevarijs",
+              "1846",
+              "arsenale-paoletti",
+              "arsenale-ponti",
+              "arsenale-photochrom",
+              "arsenale-naya",
+              "arsenale-cotterill",
+              "arsenale-baedeker",
+              "arsenale-1980",
+              "mase-orthophoto-1994-1998",
+              "arsenale-outer-photo",
+              "arsenale-inner-photo",
+              "arsenale-outer-osm",
+              "arsenale-inner-osm",
+              "arsenale-inner-gate-photo",
+              "arsenale-miozzi"
+            ]
+          }
+        }
+      },
+      {
+        "id": "rielo-del-forner-fill-before",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "cadastre-1808",
+              "period-city-event-rielo-del-forner-fill"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "cadastre-1808",
+              "period-city-event-rielo-del-forner-fill"
+            ]
+          },
+          "height": {
+            "grade": "N",
+            "supportsGrade": null,
+            "sources": [
+              "cadastre-1808",
+              "period-city-event-rielo-del-forner-fill"
+            ]
+          },
+          "roof": {
+            "grade": "N",
+            "supportsGrade": null,
+            "sources": [
+              "cadastre-1808",
+              "period-city-event-rielo-del-forner-fill"
+            ]
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "cadastre-1808",
+              "period-city-event-rielo-del-forner-fill"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "cadastre-1808",
+              "period-city-event-rielo-del-forner-fill"
+            ]
+          }
+        }
+      },
+      {
+        "id": "rio-de-sant-isepo-fill-before",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "cadastre-1808",
+              "period-city-event-rio-de-sant-isepo-fill"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "cadastre-1808",
+              "period-city-event-rio-de-sant-isepo-fill"
+            ]
+          },
+          "height": {
+            "grade": "N",
+            "supportsGrade": null,
+            "sources": [
+              "cadastre-1808",
+              "period-city-event-rio-de-sant-isepo-fill"
+            ]
+          },
+          "roof": {
+            "grade": "N",
+            "supportsGrade": null,
+            "sources": [
+              "cadastre-1808",
+              "period-city-event-rio-de-sant-isepo-fill"
+            ]
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "cadastre-1808",
+              "period-city-event-rio-de-sant-isepo-fill"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "cadastre-1808",
+              "period-city-event-rio-de-sant-isepo-fill"
+            ]
+          }
+        }
+      },
+      {
+        "id": "via-eugenia-fill-before",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "cadastre-1808",
+              "period-city-event-via-eugenia-fill"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "cadastre-1808",
+              "period-city-event-via-eugenia-fill"
+            ]
+          },
+          "height": {
+            "grade": "N",
+            "supportsGrade": null,
+            "sources": [
+              "cadastre-1808",
+              "period-city-event-via-eugenia-fill"
+            ]
+          },
+          "roof": {
+            "grade": "N",
+            "supportsGrade": null,
+            "sources": [
+              "cadastre-1808",
+              "period-city-event-via-eugenia-fill"
+            ]
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "cadastre-1808",
+              "period-city-event-via-eugenia-fill"
+            ]
+          },
+          "date": {
+            "grade": "B",
+            "supportsGrade": true,
+            "sources": [
+              "cadastre-1808",
+              "period-city-event-via-eugenia-fill"
+            ]
+          }
+        }
+      },
+      {
+        "id": "santelena-modern-reclamation",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "c1886",
+              "1913",
+              "1997"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "c1886",
+              "1913",
+              "1997"
+            ]
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "c1886",
+              "1913",
+              "1997"
+            ]
+          },
+          "roof": {
+            "grade": "N",
+            "supportsGrade": null,
+            "sources": [
+              "c1886",
+              "1913",
+              "1997"
+            ]
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "c1886",
+              "1913",
+              "1997"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "c1886",
+              "1913",
+              "1997"
+            ]
+          }
+        }
+      },
+      {
+        "id": "historic-santelena-islet",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "1500",
+              "today"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "1500",
+              "today"
+            ]
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "1500",
+              "today"
+            ]
+          },
+          "roof": {
+            "grade": "N",
+            "supportsGrade": null,
+            "sources": [
+              "1500",
+              "today"
+            ]
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "1500",
+              "today"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "1500",
+              "today"
+            ]
+          }
+        }
+      },
+      {
+        "id": "eastern-castello-before-gardens",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "c1729",
+              "1846"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "c1729",
+              "1846"
+            ]
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "c1729",
+              "1846"
+            ]
+          },
+          "roof": {
+            "grade": "N",
+            "supportsGrade": null,
+            "sources": [
+              "c1729",
+              "1846"
+            ]
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "c1729",
+              "1846"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "c1729",
+              "1846"
+            ]
+          }
+        }
+      },
+      {
+        "id": "arsenale-basin-divider",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "c1863",
+              "arsenale-works",
+              "c1886"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "c1863",
+              "arsenale-works",
+              "c1886"
+            ]
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "c1863",
+              "arsenale-works",
+              "c1886"
+            ]
+          },
+          "roof": {
+            "grade": "N",
+            "supportsGrade": null,
+            "sources": [
+              "c1863",
+              "arsenale-works",
+              "c1886"
+            ]
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "c1863",
+              "arsenale-works",
+              "c1886"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "c1863",
+              "arsenale-works",
+              "c1886"
+            ]
+          }
+        }
+      },
+      {
+        "id": "arsenale-before-dry-docks-c1729",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "c1729",
+              "today",
+              "arsenale-works",
+              "c1886",
+              "arsenale-maggiore-contract-1887",
+              "arsenale-maggiore-lloyds-1890"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "c1729",
+              "today",
+              "arsenale-works",
+              "c1886",
+              "arsenale-maggiore-contract-1887",
+              "arsenale-maggiore-lloyds-1890"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "supportsGrade": true,
+            "sources": [
+              "c1729",
+              "today",
+              "arsenale-works",
+              "c1886",
+              "arsenale-maggiore-contract-1887",
+              "arsenale-maggiore-lloyds-1890"
+            ]
+          },
+          "roof": {
+            "grade": "N",
+            "supportsGrade": null,
+            "sources": [
+              "c1729",
+              "today",
+              "arsenale-works",
+              "c1886",
+              "arsenale-maggiore-contract-1887",
+              "arsenale-maggiore-lloyds-1890"
+            ]
+          },
+          "appearance": {
+            "grade": "B",
+            "supportsGrade": true,
+            "sources": [
+              "c1729",
+              "today",
+              "arsenale-works",
+              "c1886",
+              "arsenale-maggiore-contract-1887",
+              "arsenale-maggiore-lloyds-1890"
+            ]
+          },
+          "date": {
+            "grade": "B",
+            "supportsGrade": true,
+            "sources": [
+              "c1729",
+              "today",
+              "arsenale-works",
+              "c1886",
+              "arsenale-maggiore-contract-1887",
+              "arsenale-maggiore-lloyds-1890"
+            ]
+          }
+        }
+      },
+      {
+        "id": "arsenale-darsena-channels",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "c1863",
+              "arsenale-works",
+              "c1886"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "c1863",
+              "arsenale-works",
+              "c1886"
+            ]
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "c1863",
+              "arsenale-works",
+              "c1886"
+            ]
+          },
+          "roof": {
+            "grade": "N",
+            "supportsGrade": null,
+            "sources": [
+              "c1863",
+              "arsenale-works",
+              "c1886"
+            ]
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "c1863",
+              "arsenale-works",
+              "c1886"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "c1863",
+              "arsenale-works",
+              "c1886"
+            ]
+          }
+        }
+      },
+      {
+        "id": "rio-de-castelo",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "1500",
+              "c1729",
+              "cadastre-1808",
+              "1846",
+              "today",
+              "via-garibaldi-1807",
+              "via-garibaldi-1866"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "1500",
+              "c1729",
+              "cadastre-1808",
+              "1846",
+              "today",
+              "via-garibaldi-1807",
+              "via-garibaldi-1866"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "supportsGrade": true,
+            "sources": [
+              "1500",
+              "c1729",
+              "cadastre-1808",
+              "1846",
+              "today",
+              "via-garibaldi-1807",
+              "via-garibaldi-1866"
+            ]
+          },
+          "roof": {
+            "grade": "N",
+            "supportsGrade": null,
+            "sources": [
+              "1500",
+              "c1729",
+              "cadastre-1808",
+              "1846",
+              "today",
+              "via-garibaldi-1807",
+              "via-garibaldi-1866"
+            ]
+          },
+          "appearance": {
+            "grade": "B",
+            "supportsGrade": true,
+            "sources": [
+              "1500",
+              "c1729",
+              "cadastre-1808",
+              "1846",
+              "today",
+              "via-garibaldi-1807",
+              "via-garibaldi-1866"
+            ]
+          },
+          "date": {
+            "grade": "B",
+            "supportsGrade": true,
+            "sources": [
+              "1500",
+              "c1729",
+              "cadastre-1808",
+              "1846",
+              "today",
+              "via-garibaldi-1807",
+              "via-garibaldi-1866"
+            ]
+          }
+        }
+      }
+    ],
+    "events": [
+      {
+        "id": "arsenale-1579",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "arsenale-1579"
+        ],
+        "earliest": 1579,
+        "latest": 1579
+      },
+      {
+        "id": "arsenale-1980",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "arsenale-1980"
+        ],
+        "earliest": 1980,
+        "latest": 1980
+      },
+      {
+        "id": "arsenale-both-crossings-aerial",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "mase-orthophoto-1994-1998",
+          "arsenale-outer-photo",
+          "arsenale-inner-photo"
+        ],
+        "earliest": 1996,
+        "latest": 1996
+      },
+      {
+        "id": "arsenale-crossings-unresolved",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "1846",
+          "arsenale-paoletti"
+        ],
+        "earliest": 1846,
+        "latest": 1846
+      },
+      {
+        "id": "arsenale-early-gateway",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "1500"
+        ],
+        "earliest": 1500,
+        "latest": 1500
+      },
+      {
+        "id": "arsenale-inner-iron-photochrom",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "arsenale-photochrom",
+          "arsenale-naya"
+        ],
+        "earliest": 1890,
+        "latest": 1900
+      },
+      {
+        "id": "arsenale-inner-iron-ponti",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "arsenale-ponti"
+        ],
+        "earliest": 1860,
+        "latest": 1870
+      },
+      {
+        "id": "arsenale-later-monuments",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "arsenale-gates",
+          "arsenale-lions"
+        ],
+        "earliest": 1571,
+        "latest": 1688
+      },
+      {
+        "id": "arsenale-north-docks",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "arsenale-works",
+          "c1886",
+          "arsenale-maggiore-contract-1887",
+          "arsenale-maggiore-lloyds-1890"
+        ],
+        "earliest": 1880,
+        "latest": 1880
+      },
+      {
+        "id": "arsenale-outer-iron-publication",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "arsenale-cotterill",
+          "arsenale-photochrom",
+          "arsenale-baedeker"
+        ],
+        "earliest": 1919,
+        "latest": 1919
+      },
+      {
+        "id": "arsenale-outer-timber",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "arsenale-carlevarijs-bridge",
+          "arsenale-canaletto",
+          "arsenale-canaletto-painting",
+          "arsenale-carlevarijs"
+        ],
+        "earliest": 1703,
+        "latest": 1733
+      },
+      {
+        "id": "arsenale-standing-crossings",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "arsenale-outer-osm",
+          "arsenale-inner-osm",
+          "arsenale-outer-photo",
+          "arsenale-inner-photo",
+          "arsenale-inner-gate-photo",
+          "arsenale-miozzi"
+        ],
+        "earliest": 2026,
+        "latest": 2026
+      },
+      {
+        "id": "giardini-della-biennale-1895",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "giardini-della-biennale-1895"
+        ],
+        "earliest": 1895,
+        "latest": 1895
+      },
+      {
+        "id": "giardini-della-biennale-1907",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "giardini-della-biennale-1907"
+        ],
+        "earliest": 1907,
+        "latest": 1907
+      },
+      {
+        "id": "join-darsena-grande",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "c1863",
+          "c1886",
+          "arsenale-works"
+        ],
+        "earliest": 1874,
+        "latest": 1880
+      },
+      {
+        "id": "period-city-rielo-del-forner-fill",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "period-city-event-rielo-del-forner-fill"
+        ],
+        "earliest": 1812,
+        "latest": 1844
+      },
+      {
+        "id": "period-city-rio-de-sant-isepo-fill",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "period-city-event-rio-de-sant-isepo-fill"
+        ],
+        "earliest": 1807,
+        "latest": 1811
+      },
+      {
+        "id": "period-city-via-eugenia-fill",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "period-city-event-via-eugenia-fill"
+        ],
+        "earliest": 1807,
+        "latest": 1809
+      },
+      {
+        "id": "via-garibaldi-1807",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "via-garibaldi-1807"
+        ],
+        "earliest": 1807,
+        "latest": 1807
+      },
+      {
+        "id": "via-garibaldi-1866",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "via-garibaldi-1866"
+        ],
+        "earliest": 1866,
+        "latest": 1866
+      }
+    ],
+    "basis": "supportsGrade is null for N attributes, which are not scored. Ordinary bases cite the decoded tile properties and the source rows named; mandatory features cite the record’s own sources for each attribute."
+  },
+  "visual": {
+    "cameras": [
+      "Castello district overview (12.3528, 45.4355, zoom 14.3, pitch 35, bearing 88)",
+      "Castello boundary approach (12.3414, 45.43433, zoom 16.6, pitch 52, bearing 5)",
+      "Arsenale detailed-site approaches (first, second, third)"
+    ],
+    "build": "Release build of 0beff464 served by vite preview on 127.0.0.1, captured with scripts/review-cameras.mjs generateReviewGallery in Chrome at 1280 × 800, no capture errors.",
+    "observations": "Overview as 1500 with the c. 1729 basins. Boundary: the same pontoon blocks in the water off the Riva. Arsenale approaches: the gateway, both towers and the single outer timber bridge of the engravings and views."
+  },
+  "findings": [
+    {
+      "type": "visible",
+      "ids": [
+        "osm-1388002230-b3768a21c19ed056",
+        "osm-1388002230-b8b16b8eef092bf8",
+        "osm-19269730-aa0ff18a724f16e9",
+        "osm-19269730-e57bb8435e1368e2",
+        "osm-19269730-f1a33fcdf3641c3a",
+        "osm-19269730-3579bc0a971fe158",
+        "osm-19269730-4f4e3379c344e451"
+      ],
+      "record": "Boundary camera: blocks 6.2–12.4 m tall in the water off the Riva; two more at the Fondamente Nove. Modern pontoons and pier roofs under the storey rule. See bakeCorrections."
+    },
+    {
+      "type": "open-item",
+      "id": "eastern-castello-before-gardens",
+      "record": "As in 1500: the eastern tip follows the 1808 register, and the convents Ughi shows there are not traced. Not counted as a sampled failure."
+    }
+  ],
+  "bakeCorrections": [
+    {
+      "ids": [
+        "osm-1388002230-b3768a21c19ed056",
+        "osm-1388002230-b8b16b8eef092bf8",
+        "osm-19269730-aa0ff18a724f16e9",
+        "osm-19269730-e57bb8435e1368e2",
+        "osm-19269730-f1a33fcdf3641c3a",
+        "osm-19269730-3579bc0a971fe158",
+        "osm-19269730-4f4e3379c344e451"
+      ],
+      "editions": [
+        "1500",
+        "c1729",
+        "1846",
+        "c1863",
+        "c1886",
+        "1913"
+      ],
+      "attribute": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "cause": "Modern stock that OpenStreetMap tags as a pier (`man_made=pier`, `building=transportation`) or a small structure (`building=roof`, `boathouse`) lies off the 1808 register land, so the bake gives it the housing storey rule (`period-city-typology`, 6.2–12.4 m) in 1500–1913. The Riva and Fondamente Nove pontoons stand in the water as two- to four-storey blocks. In 1997 and Today the Riva pontoons take their 3–4 m CTRN eaves; the two piers tagged only `building=yes` are covered by the modern correction in those records.",
+      "fix": "In scripts/period_city/bake.py, do not carry stock with a pier or small-structure OSM class back into 1500–1913 under the storey rule: omit it before 1881, when the steam ferry service and its pontoons began, and in c. 1886 and 1913 draw a pontoon only where a dated photograph or plan shows one, at pontoon height. Re-bake public/city/tiles and public/roofscape.",
+      "evidence": "OSM tags from data/period-city/osm-tags.json.gz: way/265934995 and way/222465068 (building=transportation, man_made=pier), way/138804300, way/138803710 and way/138803561 (building=roof); the 1913 and 1500 boundary cameras show the blocks in the water."
+    }
+  ]
+}

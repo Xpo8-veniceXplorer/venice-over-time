@@ -508,3 +508,12 @@ test('San Silvestro selection scopes the 1182 rooms to the c. 1200 palace', () =
   assert.ok(early.note.en.includes('shared vertical datum'))
   assert.ok(early.note.it.includes('riferimento altimetrico comune'))
 })
+
+test('the Castello ground, marsh and channel patches of c. 1200 have no roof', () => {
+  // Castello c. 1200 final review: open ground and water take roof N, as they already do in c. 1346.
+  for (const id of ['castello-parish-ground', 'castello-olivolo-approach', 'castello-olivolo-channel', 'olivolo-precinct', 'zanipolo-marsh']) {
+    for (const era of get(id).properties.eras) {
+      assert.equal(earlySiteRecord('medieval-' + id, era).properties.grades.roof, 'N', `${era} ${id}`)
+    }
+  }
+})
