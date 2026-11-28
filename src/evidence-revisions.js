@@ -438,8 +438,14 @@ export const modeledVolumes = {
   'atlas-transport-1': revision('cannaregio', 2, 2, 'Schematic early station volume', 'Volume schematico della prima stazione', ['1846', 'c1863'], western),
   'atlas-transport-2': revision('cannaregio', 4, 5, 'Schematic railway terminus volume', 'Volume schematico del capolinea ferroviario', ['c1863', '1913'], western),
   'atlas-transport-3': revision('cannaregio', 4, 5, 'Schematic railway yard volume', 'Volume schematico dello scalo ferroviario', ['c1863', '1913'], western),
-  'atlas-transport-4': revision('castello', 5, 5, 'Schematic exhibition building', 'Edificio espositivo schematico', ['1913'], giardini),
-  'atlas-transport-5': revision('castello', 5, 5, 'Schematic exhibition pavilion', 'Padiglione espositivo schematico', ['1913'], giardini),
+  // Representative volumes: the 1913 plan marks the occupied site only at guidebook scale (Castello 1913 final review).
+  ...Object.fromEntries([['atlas-transport-4', 'Schematic exhibition building', 'Edificio espositivo schematico'],
+    ['atlas-transport-5', 'Schematic exhibition pavilion', 'Padiglione espositivo schematico']].map(([id, en, it]) => [id, {
+    ...revision('castello', 5, 5, en, it, ['1913'], giardini,
+      bi('The 1913 plan marks the exhibition site at guidebook scale. This representative volume stands within it; no dated plan traces the building, so its footprint, height, roof and appearance are placeholders.',
+        'La pianta del 1913 segnala l’area espositiva alla scala di una guida. Questo volume rappresentativo vi è collocato; nessuna pianta datata traccia l’edificio, quindi pianta, altezza, copertura e aspetto sono provvisori.')),
+    grades: { position: 'C', footprint: 'D', height: 'D', roof: 'D', appearance: 'D', date: 'C' },
+  }])),
   'vittorio-emanuele-ii-monument': {
     ...revision('castello', 5, 7, 'Monument to Vittorio Emanuele II', 'Monumento a Vittorio Emanuele II', monumentSources, [], bi(
       'Ettore Ferrari’s equestrian monument on the Riva degli Schiavoni was inaugurated in 1887. The roofless model shows a stepped stone plinth, horse and rider, and lower bronze groups, 10.00 m high overall as the 2011 restoration record gives. The record’s 5.25 × 6.84 m base is smaller than the model’s 8.9 × 6.2 m lowest step, and it does not say which parts it covers, so the plan dimensions remain schematic.',

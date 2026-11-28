@@ -8,8 +8,8 @@
   "date": "2026-11-28",
   "record": "/reviews/district-audits/castello-1913-independent-final.json",
   "note": {
-    "en": "The 12 sampled parcel walls hold their grades. The four failed attributes, the C footprint, height, roof and appearance of the first exhibition buildings, which no dated plan traces, are now D. The boundary camera shows eight modern pontoons, pier roofs and a boathouse drawn as 6–12 m buildings in the water, and the church-parcel remainders found in 1846 recur, so both corrections need the next bake.",
-    "it": "I 12 muri particellari del campione confermano i propri gradi. I quattro attributi errati, pianta, altezza, copertura e aspetto C dei primi edifici espositivi, che nessuna pianta datata traccia, sono ora D. L’inquadratura del confine mostra otto pontili, coperture di imbarcaderi e una rimessa per barche moderni disegnati come edifici di 6–12 m in acqua, e ricorrono i residui delle particelle di chiese rilevati nel 1846: entrambe le correzioni richiedono la prossima rigenerazione dei tasselli."
+    "en": "The 12 sampled parcel walls hold their grades. Six attributes failed: the C footprint, height, roof and appearance of the first exhibition buildings and the C footprints of the two schematic exhibition volumes, which no dated plan traces; all are now D. The boundary camera shows eight modern pontoons, pier roofs and a boathouse drawn as 6–12 m buildings in the water, and the church-parcel remainders found in 1846 recur, so both corrections need the next bake.",
+    "it": "I 12 muri particellari del campione confermano i propri gradi. Sei attributi erano errati: pianta, altezza, copertura e aspetto C dei primi edifici espositivi e le piante C dei due volumi espositivi schematici, che nessuna pianta datata traccia; ora sono tutti D. L’inquadratura del confine mostra otto pontili, coperture di imbarcaderi e una rimessa per barche moderni disegnati come edifici di 6–12 m in acqua, e ricorrono i residui delle particelle di chiese rilevati nel 1846: entrambe le correzioni richiedono la prossima rigenerazione dei tasselli."
   },
   "reviewedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
   "scope": "Final single-pass review under the owner’s rules of 28 November, after the last re-bake (PR #265), by a reviewer who built none of the row.",
@@ -66,10 +66,10 @@
     "ordinaryAttributes": 72,
     "ordinaryFailed": 0,
     "mandatoryApplicable": 68,
-    "mandatoryFailed": 4,
+    "mandatoryFailed": 6,
     "combinedApplicable": 140,
-    "combinedFailed": 4,
-    "failurePercent": 2.86,
+    "combinedFailed": 6,
+    "failurePercent": 4.29,
     "threshold": 2,
     "basis": "Shipped state at the reviewed revision. Ordinary walls count six attributes, open plots four; mandatory features count their non-N attributes and each dated event its date."
   },
@@ -1005,12 +1005,13 @@
           },
           "footprint": {
             "grade": "C",
-            "supportsGrade": true,
+            "supportsGrade": false,
             "sources": [
               "1913",
               "giardini-della-biennale-1895",
               "giardini-della-biennale-1907"
-            ]
+            ],
+            "gradeAfterThisPR": "D"
           },
           "height": {
             "grade": "D",
@@ -1064,12 +1065,13 @@
           },
           "footprint": {
             "grade": "C",
-            "supportsGrade": true,
+            "supportsGrade": false,
             "sources": [
               "1913",
               "giardini-della-biennale-1895",
               "giardini-della-biennale-1907"
-            ]
+            ],
+            "gradeAfterThisPR": "D"
           },
           "height": {
             "grade": "D",
@@ -1382,6 +1384,22 @@
       "supportsGrade": false,
       "record": "The record grades the pavilions standing on the flat exhibition ground (its label and note describe them, and test/open-structure-roofs.test.js treats it so). It was graded C while its own note said each footprint and roof still had to be checked, and docs/district-work/castello.md says the guidebook marks cannot locate or trace the individual pavilions. No reasoning supports an inferred footprint, height, roof or appearance. Lowered to D in this PR with a note that says why (src/evidence-revisions.js, test/open-structure-roofs.test.js). Position C (the site mark on the 1913 plan) and date C (La Biennale’s pavilion dates) hold.",
       "fixed": true
+    },
+    {
+      "type": "failure",
+      "id": "atlas-transport-4",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "fixed": true,
+      "record": "Footprint graded C for a representative volume whose dimensions scripts/city-geography.py calls schematic, inside an exhibition site the 1913 plan marks only at guidebook scale (docs/district-work/castello.md). Found by the PR review. Lowered to D with a note in src/evidence-revisions.js; test/open-structure-roofs.test.js checks it. Height, roof and appearance were already D."
+    },
+    {
+      "type": "failure",
+      "id": "atlas-transport-5",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "fixed": true,
+      "record": "Footprint graded C for a representative volume whose dimensions scripts/city-geography.py calls schematic, inside an exhibition site the 1913 plan marks only at guidebook scale (docs/district-work/castello.md). Found by the PR review. Lowered to D with a note in src/evidence-revisions.js; test/open-structure-roofs.test.js checks it. Height, roof and appearance were already D."
     },
     {
       "type": "visible",
