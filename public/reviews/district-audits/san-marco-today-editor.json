@@ -17,9 +17,9 @@
  },
  "branch": "t3/audit-san-marco-1997-today",
  "reviewedRevision": "c0246a4b338e871fcb53876a78bf10ad235c8851",
- "inputsUnchangedAt": {
-  "revision": "aac86f4f8c83de37b573544e50619a20d1ef0ac3",
-  "basis": "git diff of public/city, data/period-city, the CTRN snapshot, data/places.json and the evidence and reader modules is empty between the two revisions, and every card was re-rendered with the same tallies."
+ "recheckedAt": {
+  "revision": "182eec9fcf0198e391d1808bb0c4a157f72f4b49",
+  "basis": "No tile, pipeline output or CTRN record changed after the audited revision. PR #246 changed the Today pipeline card notes (non-height attributes now cite the mapped outline) and added the 1986 Accademia event. Every card was re-rendered on this revision with identical grades."
  },
  "reviewedFiles": {
   "data/period-city/city-1997.geojson.gz": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654",
@@ -29,11 +29,11 @@
   "data/period-city/post-1997.json": "8fa33937450b976d9b8827f78e91209ee8a9ee378293f01c1c32804faad9a6d6",
   "data/ctrn-venice.json.gz": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce",
   "data/period-city/osm-tags.json.gz": "33683d83fd81dc2d2b62875863e57f7e4505386eee81034449a4c6bedce0b8c6",
-  "data/places.json": "1b2c1a2c2142c58b758568b217b0d10e84d0ab19bed1113257a88d3217274d8a",
-  "src/evidence-landmarks.js": "9f77ce93f71994c4f8336ac91c5df47efa53aa48141296cc9d98623350726c2c",
-  "src/evidence-revisions.js": "eaf93469a29a7c8c5dadc55ea73ad784a0cd4b8850bcfe8ff11e17b2017c1d6b",
-  "src/pipeline-evidence.js": "2f0620cd2ee6170ee2deb7c3ebfa9159ea9216e8f7c9ddb676b83f77cef9b31d",
-  "src/review-reader.js": "41175fb4004231f88dffd54c0b29d1c2e81d9e3f29507c2689c8b163b245d866",
+  "data/places.json": "717e1c6f007424369a63eec1262f3ecba7b204be3869fe3fcb8960ff6fee313a",
+  "src/evidence-landmarks.js": "c6b0437b732b8ace5f8070723c5a1fefec54c498ddc494839c50aac903300b60",
+  "src/evidence-revisions.js": "48d108f43f9f44f3832a16b5628f6886e2ff397374201bcda90c9abc0e845ed8",
+  "src/pipeline-evidence.js": "a70b12fa4ac36b72c1261fbac0b686ab4bbdb0b38b934ba96425f0d1c7a61f42",
+  "src/review-reader.js": "0d82ee3b254c1f5b2471abd78e835951e29e7c19182125370bc067bec62a8428",
   "public/city/tiles/** (sorted path:sha256 list)": "87a9a1c1b357cdb4cc9ed4901596b790f0c2b95d08d1d1cfec436af66af34229"
  },
  "draw": {
@@ -267,10 +267,11 @@
  ],
  "missingEvents": [
   {
-   "id": "accademia-reconstruction-1984-1986",
+   "id": "accademia-1986-structure",
    "dates": "1984–1986",
-   "lead": "Italian Wikipedia, Ponte dell’Accademia (oldid 151428944): rebuilt in 1984–86 to a design by Ballio, Creazza, Jogna and Turrini, with a steel structure clad in timber. A secondary lead that needs the works record.",
-   "effect": "No change of form between 1913 and 1997 beyond the 1933 timber arch, but the 1997 and Today crossing is the rebuilt structure."
+   "missingFrom": "data/period-city/events.json",
+   "lead": "The reader records the rebuild as accademia-1986-structure (1986, Revellini; added by PR #246). Italian Wikipedia, Ponte dell’Accademia (oldid 151428944), dates it 1984–86, to a design by Ballio, Creazza, Jogna and Turrini, with a steel structure clad in timber. The citywide inventory still lacks it, and the works record remains to be found.",
+   "effect": "The form follows the 1933 arch, so no slot changes, but the 1997 and Today crossing is the rebuilt structure."
   }
  ],
  "aerialCheck": {
