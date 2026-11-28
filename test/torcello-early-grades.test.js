@@ -53,7 +53,7 @@ test('Torcello’s c. 700 evidence reuses the c. 540 plans, and the later comple
       assert.ok(roof.sourceIds.some(key => key.endsWith('-iccd') && periodAppearanceSources[key].url), `${era}/${id}`)
     }
   }
-  for (const [locale, label] of [['en', /marks the site with a label and draws no building/], ['it', /segnala il sito con un’etichetta e non disegna alcun edificio/]]) {
+  for (const [locale, label] of [['en', /state then is uncertain.*marks the known site with a label and draws no building/], ['it', /stato in quegli anni resta incerto.*segnala il sito con un’etichetta e non disegna alcun edificio/]]) {
     assert.match(earlyFeatureCard('torcello-baptistery', 'c1200', undefined, locale), label)
   }
 })
