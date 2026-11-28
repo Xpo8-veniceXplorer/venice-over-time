@@ -1,0 +1,279 @@
+{
+  "area": "giudecca",
+  "edition": "c1346",
+  "key": "giudecca/c1346",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final review · Giudecca (Claude)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/giudecca-c1346-independent-final.json",
+  "note": {
+    "en": "Twelve of the 21 Giudecca features in c. 1346, drawn with a fixed hash, were checked together with the dated Santi Biagio e Cataldo convent, its ground and the later Sant’Eufemia houses. Every grade matches its cited source, and the fixed views show no floating, misplaced or anachronistic geometry. Sant’Eufemia itself is located but not drawn, a limit the medieval church rule records.",
+    "it": "Sono stati verificati 12 dei 21 elementi della Giudecca intorno al 1346, estratti con un hash fisso, insieme al monastero datato dei Santi Biagio e Cataldo, al suo terreno e alle case più tarde di Sant’Eufemia. Ogni grado corrisponde alla fonte citata e le vedute fisse non mostrano geometrie sospese, fuori posto o anacronistiche. La chiesa di Sant’Eufemia è localizzata ma non disegnata, un limite registrato dalla regola sulle chiese medievali."
+  },
+  "reviewedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
+  "method": "The early inventory (scripts/evidence-audit.mjs inventory --early) gives the row’s site and landscape features. The sample is drawn with the auditPlan hash order (sha256 of area, edition, run and ID). Each attribute grade was checked against its cited source records and the early evidence card, and the row was viewed from its fixed cameras.",
+  "camerasInspected": "Giudecca district overview (12.3258, 45.427, zoom 14.3, pitch 32, bearing 0) and boundary (12.3269, 45.4279, zoom 15.7, pitch 52, bearing 10) at the working water level with the modern basemap absent, plus close views of the Sant’Eufemia core and the western end, on a local preview build of 0beff46 in Chrome, with no page errors.",
+  "sample": {
+    "run": "giudecca-c1346-final-0beff46",
+    "population": 21,
+    "ordinary": [
+      "medieval-giudecca-back-fill",
+      "c1346-giudecca-channel-1",
+      "c1346-giudecca-back-marsh-1",
+      "c1346-giudecca-settled-core-1",
+      "c1346-built-ground-giudecca-1",
+      "c1346-giudecca-back-fill-1",
+      "c1346-built-ground-giudecca-7",
+      "c1346-built-ground-giudecca-2",
+      "c1346-built-ground-giudecca-5",
+      "c1346-giudecca-shoals-2",
+      "c1346-giudecca-shoals-1",
+      "c1346-built-ground-giudecca-4"
+    ],
+    "mandatory": [
+      "medieval-giudecca-late",
+      "medieval-giudecca-west-convent",
+      "medieval-giudecca-west-convent-ground",
+      "c1346-giudecca-west-convent-1"
+    ]
+  },
+  "findings": {
+    "checkedAttributes": 96,
+    "failedAttributes": 0,
+    "failureRate": 0,
+    "features": [
+      {
+        "id": "medieval-giudecca-back-fill",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "Possible early fourteenth-century garden fill behind Spinale; grades C with schematic extent hold."
+      },
+      {
+        "id": "c1346-giudecca-channel-1",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "N",
+          "appearance": "D",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "The rivus vicanus course from the dated overlay; position and date C, schematic bank, width and bed graded D, roof N; grades hold."
+      },
+      {
+        "id": "c1346-giudecca-back-marsh-1",
+        "role": "ordinary",
+        "grades": {
+          "position": "D",
+          "footprint": "D",
+          "height": "D",
+          "roof": "N",
+          "appearance": "D",
+          "date": "D"
+        },
+        "failed": [],
+        "record": "Schematic low-lying cell whose extent, elevation and age are unresolved, as its record states; the D grades and roof N hold for an ordinary landscape cell."
+      },
+      {
+        "id": "c1346-giudecca-settled-core-1",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "N",
+          "appearance": "D",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "Settled waterfront by Sant’Eufemia from the dated overlay; position and date C, schematic extent D, roof N; grades hold."
+      },
+      {
+        "id": "c1346-built-ground-giudecca-1",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "N",
+          "appearance": "D",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "Dry ground from the dated research edge of built ground (data/period-city/medieval-edges.json). Position and date C, footprint, height and appearance D (only built ground is known) and roof N hold."
+      },
+      {
+        "id": "c1346-giudecca-back-fill-1",
+        "role": "ordinary",
+        "grades": {
+          "position": "D",
+          "footprint": "D",
+          "height": "D",
+          "roof": "N",
+          "appearance": "D",
+          "date": "D"
+        },
+        "failed": [],
+        "record": "Schematic low-lying cell whose extent, elevation and age are unresolved, as its record states; the D grades and roof N hold for an ordinary landscape cell."
+      },
+      {
+        "id": "c1346-built-ground-giudecca-7",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "N",
+          "appearance": "D",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "Dry ground from the dated research edge of built ground (data/period-city/medieval-edges.json). Position and date C, footprint, height and appearance D (only built ground is known) and roof N hold."
+      },
+      {
+        "id": "c1346-built-ground-giudecca-2",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "N",
+          "appearance": "D",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "Dry ground from the dated research edge of built ground (data/period-city/medieval-edges.json). Position and date C, footprint, height and appearance D (only built ground is known) and roof N hold."
+      },
+      {
+        "id": "c1346-built-ground-giudecca-5",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "N",
+          "appearance": "D",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "Dry ground from the dated research edge of built ground (data/period-city/medieval-edges.json). Position and date C, footprint, height and appearance D (only built ground is known) and roof N hold."
+      },
+      {
+        "id": "c1346-giudecca-shoals-2",
+        "role": "ordinary",
+        "grades": {
+          "position": "D",
+          "footprint": "D",
+          "height": "D",
+          "roof": "N",
+          "appearance": "D",
+          "date": "D"
+        },
+        "failed": [],
+        "record": "Schematic low-lying cell whose extent, elevation and age are unresolved, as its record states; the D grades and roof N hold for an ordinary landscape cell."
+      },
+      {
+        "id": "c1346-giudecca-shoals-1",
+        "role": "ordinary",
+        "grades": {
+          "position": "D",
+          "footprint": "D",
+          "height": "D",
+          "roof": "N",
+          "appearance": "D",
+          "date": "D"
+        },
+        "failed": [],
+        "record": "Schematic low-lying cell whose extent, elevation and age are unresolved, as its record states; the D grades and roof N hold for an ordinary landscape cell."
+      },
+      {
+        "id": "c1346-built-ground-giudecca-4",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "N",
+          "appearance": "D",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "Dry ground from the dated research edge of built ground (data/period-city/medieval-edges.json). Position and date C, footprint, height and appearance D (only built ground is known) and roof N hold."
+      },
+      {
+        "id": "medieval-giudecca-late",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "Four mixed masonry houses extending east of the c. 1200 pair, after Dorigo and Niero. All grades C hold; the houses stand on the settled ridge."
+      },
+      {
+        "id": "medieval-giudecca-west-convent",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "Two modest ranges of the Santi Biagio e Cataldo convent, dated to 1222 by the secondary account and with a church consecrated in 1188 in the archived ASVe institution record. All grades C hold; the ranges stand on the monastic ground."
+      },
+      {
+        "id": "medieval-giudecca-west-convent-ground",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "Monastic ground of Santi Biagio e Cataldo; grades C hold for a small dry patch with an uncertain shoreline."
+      },
+      {
+        "id": "c1346-giudecca-west-convent-1",
+        "role": "mandatory",
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "N",
+          "appearance": "D",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "Dry ground of the monastery founded in 1222; position and date C, schematic extent D, roof N; grades hold."
+      }
+    ],
+    "events": [],
+    "visible": [],
+    "observations": [
+      "The medieval church rule draws a parish church only on an 1808 parcel, so Sant’Eufemia is listed as left-to-site in data/period-city/medieval-blocks-summary.json and the medieval Giudecca site only labels its ground. The plan requires early detailed sites, not parish churches, before 1500, so this is recorded as a limit rather than an error.",
+      "The flat water, land and marsh polygons of the medieval Giudecca site grade roof D where the attribute does not apply. This is the convention across data/early-medieval.json for ordinary early features; grade N would state it more precisely."
+    ]
+  },
+  "bakeCorrections": []
+}

@@ -1,0 +1,188 @@
+{
+  "area": "giudecca",
+  "edition": "c1200",
+  "key": "giudecca/c1200",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final review · Giudecca (Claude)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/giudecca-c1200-independent-final.json",
+  "note": {
+    "en": "All ten Giudecca features in c. 1200 were checked: the Sant’Eufemia settled ground with its two low houses, the back marsh, the channel and six landscape cells. Every grade matches its cited source, and the fixed views show no floating, misplaced or anachronistic geometry. Sant’Eufemia and the western church of 1188 are located but not drawn, a limit the medieval church rule records.",
+    "it": "Sono stati verificati tutti i dieci elementi della Giudecca intorno al 1200: il terreno abitato di Sant’Eufemia con le sue due case basse, la bassura retrostante, il canale e sei celle del paesaggio. Ogni grado corrisponde alla fonte citata e le vedute fisse non mostrano geometrie sospese, fuori posto o anacronistiche. Sant’Eufemia e la chiesa occidentale del 1188 sono localizzate ma non disegnate, un limite registrato dalla regola sulle chiese medievali."
+  },
+  "reviewedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
+  "method": "The early inventory (scripts/evidence-audit.mjs inventory --early) gives the row’s site and landscape features. The sample is drawn with the auditPlan hash order (sha256 of area, edition, run and ID). Each attribute grade was checked against its cited source records and the early evidence card, and the row was viewed from its fixed cameras.",
+  "camerasInspected": "Giudecca district overview (12.3258, 45.427, zoom 14.3, pitch 32, bearing 0) and boundary (12.3269, 45.4279, zoom 15.7, pitch 52, bearing 10) at the working water level with the modern basemap absent, plus close views of the Sant’Eufemia core and the western end, on a local preview build of 0beff46 in Chrome, with no page errors.",
+  "sample": {
+    "run": "giudecca-c1200-final-0beff46",
+    "population": 10,
+    "ordinary": [
+      "medieval-spinale-settled-core",
+      "medieval-giudecca-early",
+      "c1200-giudecca-west-church-1",
+      "medieval-giudecca-channel",
+      "c1200-built-ground-giudecca-1",
+      "medieval-giudecca-back-marsh",
+      "c1200-giudecca-channel-1",
+      "c1200-giudecca-shoals-1",
+      "c1200-giudecca-settled-core-1",
+      "c1200-giudecca-back-marsh-1"
+    ],
+    "mandatory": []
+  },
+  "findings": {
+    "checkedAttributes": 60,
+    "failedAttributes": 0,
+    "failureRate": 0,
+    "features": [
+      {
+        "id": "medieval-spinale-settled-core",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "Settled-ground proxy around Sant’Eufemia on Spinale; Dorigo discusses Sant’Eufemia and the rivus vicanus. Position and footprint C, appearance and date C, and height and roof D for a flat ground polygon hold for an ordinary early feature."
+      },
+      {
+        "id": "medieval-giudecca-early",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "Two low timber houses near Sant’Eufemia, after Dorigo and Niero’s study of thirteenth- and fourteenth-century minor building. All grades C hold; the houses stand on dry ground at the working water level."
+      },
+      {
+        "id": "c1200-giudecca-west-church-1",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "N",
+          "appearance": "D",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "Small dry cell near the western church consecrated in 1188 (archived ASVe record); position and date C, other attributes D or N; grades hold. No church is drawn."
+      },
+      {
+        "id": "medieval-giudecca-channel",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "The rivus vicanus between Spinale and Dorsoduro, after Dorigo and Paolino’s plan; width illustrative. Grades hold."
+      },
+      {
+        "id": "c1200-built-ground-giudecca-1",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "N",
+          "appearance": "D",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "Dry ground from the dated research edge of built ground (data/period-city/medieval-edges.json). Position and date C, footprint, height and appearance D (only built ground is known) and roof N hold."
+      },
+      {
+        "id": "medieval-giudecca-back-marsh",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "Marsh behind the settled waterfront; the cited sources describe gardens and low ground there. Grades hold."
+      },
+      {
+        "id": "c1200-giudecca-channel-1",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "N",
+          "appearance": "D",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "The rivus vicanus course from the dated overlay; position and date C, schematic bank, width and bed graded D, roof N; grades hold."
+      },
+      {
+        "id": "c1200-giudecca-shoals-1",
+        "role": "ordinary",
+        "grades": {
+          "position": "D",
+          "footprint": "D",
+          "height": "D",
+          "roof": "N",
+          "appearance": "D",
+          "date": "D"
+        },
+        "failed": [],
+        "record": "Schematic low-lying cell whose extent, elevation and age are unresolved, as its record states; the D grades and roof N hold for an ordinary landscape cell."
+      },
+      {
+        "id": "c1200-giudecca-settled-core-1",
+        "role": "ordinary",
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "N",
+          "appearance": "D",
+          "date": "C"
+        },
+        "failed": [],
+        "record": "Settled waterfront by Sant’Eufemia from the dated overlay; position and date C, schematic extent D, roof N; grades hold."
+      },
+      {
+        "id": "c1200-giudecca-back-marsh-1",
+        "role": "ordinary",
+        "grades": {
+          "position": "D",
+          "footprint": "D",
+          "height": "D",
+          "roof": "N",
+          "appearance": "D",
+          "date": "D"
+        },
+        "failed": [],
+        "record": "Schematic low-lying cell whose extent, elevation and age are unresolved, as its record states; the D grades and roof N hold for an ordinary landscape cell."
+      }
+    ],
+    "events": [],
+    "visible": [],
+    "observations": [
+      "The medieval church rule draws a parish church only on an 1808 parcel, so Sant’Eufemia is listed as left-to-site in data/period-city/medieval-blocks-summary.json and the medieval Giudecca site only labels its ground. The plan requires early detailed sites, not parish churches, before 1500, so this is recorded as a limit rather than an error.",
+      "The flat water, land and marsh polygons of the medieval Giudecca site grade roof D where the attribute does not apply. This is the convention across data/early-medieval.json for ordinary early features; grade N would state it more precisely."
+    ]
+  },
+  "bakeCorrections": []
+}
