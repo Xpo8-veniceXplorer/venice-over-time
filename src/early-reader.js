@@ -505,6 +505,37 @@ const blockMaterials = {
 
 const gradeOrder = ['A', 'B', 'C', 'D']
 
+const landmarkWords = {
+  en: {
+    church: 'Parish church', palace: 'Palace', selected: 'Selected part',
+    parts: { nave: 'nave', 'aisle-left': 'aisle', 'aisle-right': 'aisle', apse: 'apse', 'apse-left': 'side apse',
+      'apse-right': 'side apse', campanile: 'campanile', body: 'palace' },
+  },
+  it: {
+    church: 'Chiesa parrocchiale', palace: 'Palazzo', selected: 'Parte selezionata',
+    parts: { nave: 'navata centrale', 'aisle-left': 'navata laterale', 'aisle-right': 'navata laterale', apse: 'abside',
+      'apse-left': 'absidiola', 'apse-right': 'absidiola', campanile: 'campanile', body: 'palazzo' },
+  },
+}
+
+/** The record of a church, campanile or palace drawn with the c. 1200 and c. 1346 block groups. */
+function landmarkCard(part, blocks, era, locale) {
+  const t = landmarkWords[locale]
+  const rt = reviewWords(locale)
+  const record = blocks.landmarks[part.landmark]
+  const sourceIds = [...new Set(Object.values(record.sources).flat())]
+  return `<div class="review-panel"><h2>${h(rt.record)}</h2><section>
+    <h3 tabindex="-1">${h(record.name[locale])} · ${h(t[record.kind])}</h3>
+    <p>${h(era.label)}</p>
+    <p>${h(record.description[locale])}</p>
+    <p>${h(t.selected)}: ${h(t.parts[part.part])}</p>
+    <p class="record-id">${h(era.id)} / ${h(record.id)}</p>
+    <h4>${h(blockWords[locale].reasoning)}</h4>
+    <dl class="attribute-grades">${evidenceAttributes.map(attribute => `<div><dt>${h(attributeName(attribute, locale))}</dt><dd><b>${
+      h(record.grades[attribute])}</b> · ${h(record.reasoning[attribute][locale])}</dd></div>`).join('')}</dl>
+    <h4>${h(rt.sources)}</h4>${sourceList(sourceIds.map(key => blocks.sources[key]).filter(Boolean), locale)}</section></div>`
+}
+
 /** Grades and reasoning of one setting's houses or open plots. An open plot has no walls or roof.
  * A plot on documented open ground keeps the share it was drawn from. */
 function blockEvidence(profile, plot, documented) {
@@ -514,7 +545,7 @@ function blockEvidence(profile, plot, documented) {
   }
 }
 
-/** The record of a house, open plot or block group in the c. 1200 and c. 1346 block groups. */
+/** The record of a house, open plot, block group, church or palace in the c. 1200 and c. 1346 block groups. */
 export function earlyBlockCard(id, era, locale) {
   const t = blockWords[locale]
   const rt = reviewWords(locale)
@@ -522,6 +553,7 @@ export function earlyBlockCard(id, era, locale) {
   const record = blocks?.records.get(id)
   if (!record) return `<div class="review-panel"><h2>${h(rt.record)}</h2><p>${h(t.unavailable)}</p></div>`
   const f = record.properties
+  if (f.kind === 'landmark-part') return landmarkCard(f, blocks, era, locale)
   const isGroup = f.kind === 'block-group'
   const g = blocks.groups.get(isGroup ? f.id : f.block_id)?.properties
   // A group's evidence is that of its houses and open plots, setting by setting.

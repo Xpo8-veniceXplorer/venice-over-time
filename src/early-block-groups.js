@@ -1,4 +1,5 @@
-// The c. 1200 and c. 1346 block groups built by scripts/period_city/medieval_blocks.py.
+// The c. 1200 and c. 1346 block groups built by scripts/period_city/medieval_blocks.py, with the
+// parish churches, campanili and palaces of scripts/period_city/medieval_landmarks.py.
 // MapLibre draws the walls and open plots. early-block-roofs.js adds the pitched roofs in 3D.
 import { earlyLandscape } from './early-landscape.js'
 import { gradeColors } from './grade-colors.js'
@@ -15,11 +16,15 @@ export const plotColour = '#97976a'
 // Wet ground in a water scenario: houses are not drawn there.
 const wet = ['channel', 'marsh', 'mudflat']
 
-/** @typedef {{id: string, kind: 'roof-unit' | 'open-plot', block_id: string, area: string, setting: string,
+/** @typedef {{id: string, kind: 'roof-unit' | 'open-plot' | 'landmark-part', block_id?: string, area?: string, setting?: string,
  *   wall?: string, roof?: string, storeys?: number, height?: number, base?: number, ridge?: number,
- *   source_storeys?: number, documented?: string, events?: string[]}} BlockProperties */
+ *   source_storeys?: number, documented?: string, events?: string[], landmark?: string, part?: string,
+ *   roof_form?: 'gable' | 'shed' | 'cone', shed?: number, apex?: [number, number], rise?: number, pitch?: number}} BlockProperties */
+/** @typedef {{id: string, kind: 'church' | 'palace', name: {en: string, it: string}, description: {en: string, it: string},
+ *   grades: Record<string, string>, reasoning: Record<string, {en: string, it: string}>, sources: Record<string, string[]>,
+ *   wall: string}} LandmarkRecord */
 /** @typedef {{edition: string, profiles: Record<string, any>, sources: Record<string, {title: string, url: string}>,
- *   documented: Record<string, {en: string, it: string, share: number}>,
+ *   documented: Record<string, {en: string, it: string, share: number}>, landmarks: Record<string, LandmarkRecord>,
  *   groups: Map<string, GeoJSON.Feature>, records: Map<string, GeoJSON.Feature>,
  *   parts: GeoJSON.Feature<GeoJSON.Polygon, BlockProperties & Record<string, unknown>>[],
  *   visible: Map<string, GeoJSON.FeatureCollection>}} EarlyBlocks */
@@ -81,8 +86,25 @@ export function prepareEarlyBlocks(collection) {
       },
     })
   }
+  // Churches, campanili and palaces carry their own records and grades.
+  const landmarks = collection.landmarks?.records ?? {}
+  for (const feature of collection.landmarks?.features ?? []) {
+    const { properties } = feature
+    const { grades } = landmarks[properties.landmark]
+    records.set(properties.id, feature)
+    parts.push({
+      type: 'Feature', geometry: feature.geometry,
+      properties: {
+        ...properties,
+        ...Object.fromEntries(attributes.map(attribute => [attribute + '_grade', grades[attribute]])),
+        material_grade: grades.appearance, colour_grade: grades.appearance,
+        wall_colour: periodMaterials[properties.wall].baseColor,
+        roof_colour: periodMaterials[properties.roof].baseColor,
+      },
+    })
+  }
   const blocks = {
-    edition, profiles, sources, documented, groups, records, parts,
+    edition, profiles, sources, documented, landmarks, groups, records, parts,
     visible: new Map(),
   }
   ready.set(edition, blocks)
@@ -263,7 +285,7 @@ function gradeColour(grade) {
  */
 export function earlyBlockLayers({ flat, grade }) {
   /** @type {import('maplibre-gl').ExpressionSpecification} */
-  const unit = ['==', ['get', 'kind'], 'roof-unit']
+  const unit = ['in', ['get', 'kind'], ['literal', ['roof-unit', 'landmark-part']]]
   /** @type {import('maplibre-gl').ExpressionSpecification} */
   const plot = ['==', ['get', 'kind'], 'open-plot']
   return [
