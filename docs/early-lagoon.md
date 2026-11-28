@@ -80,7 +80,7 @@ For 421 and c. 540 there is no dated central counterpart to the San Francesco ob
 | 421 | −1.13 to −0.77 | −1.14 to −0.76 | −0.96 to −0.81 | −1.11 to −0.85 |
 | c. 540 | −1.09 to −0.71 | −1.09 to −0.71 | −0.91 to −0.80 | −1.07 to −0.80 |
 | c. 700 | −1.03 to −0.63 | −1.02 to −0.64 | −0.85 to −0.80 | −1.01 to −0.73 |
-| c. 840 | −0.98 to −0.56 | −0.96 to −0.58 | −0.79 to −0.76 | −0.96 to −0.67 |
+| c. 840 | −0.99 to −0.56 | −0.96 to −0.58 | −0.79 to −0.76 | −0.96 to −0.67 |
 | c. 1200 | −0.89 to −0.35 | −0.81 to −0.43 | −0.78 to −0.59 | −0.83 to −0.49 |
 | c. 1346 | −0.85 to −0.27 | −0.74 to −0.37 | −0.78 to −0.52 | −0.78 to −0.42 |
 
@@ -104,7 +104,7 @@ A point is dated to the edition when its calibrated range contains the edition y
 
 **Comparisons.** These observations stay in the ledger and outside the fit.
 
-- Ammerman et al. read about −2 m in the second century and −1.6 to −1.4 m by the eighth century from the 1999 curve. The fit gives −1.07 m at AD 150, with a 2σ band of −1.45 to −0.69 m, and −0.81 m at AD 750, with a 2σ band of −1.21 to −0.41 m. Both of Ammerman's values lie below those bands, by 0.55 m and 0.19–0.39 m. The 1999 curve and its points are not openly available, and p. 1625 gives no uncertainty. [Ammerman et al. 2017, p. 1625](https://doi.org/10.15184/aqy.2017.164) · [Ammerman et al. 1999](https://doi.org/10.1017/S0003598X00088268)
+- Ammerman et al. read about −2 m in the second century and −1.6 to −1.4 m by the eighth century from the 1999 curve. The fit gives −1.07 m at AD 150, with a 2σ band of −1.44 to −0.69 m, and −0.81 m at AD 750, with a 2σ band of −1.22 to −0.40 m. Both of Ammerman's values lie below those bands, by 0.56 m and 0.18–0.38 m. The 1999 curve and its points are not openly available, and p. 1625 gives no uncertainty. [Ammerman et al. 2017, p. 1625](https://doi.org/10.15184/aqy.2017.164) · [Ammerman et al. 1999](https://doi.org/10.1017/S0003598X00088268)
 - The canal-fill peach stones under San Marco at −2.75 to −2.77 m (AD 650–770) lie below every c. 700 level, as Ammerman et al. infer. [Ammerman et al. 2017, pp. 1623, 1626](https://doi.org/10.15184/aqy.2017.164)
 - At San Francesco del Deserto the boat at −1.67 m and the possible wharf at −1.80 m (AD 425–550) lie 0.8–0.9 m below the c. 540 working level. At San Lorenzo di Castello the AD 550–700 horizon at −1.9 m lies about 1.1 m below the c. 700 working level, and the ninth- or tenth-century pile tops at −0.8 m lie at about the c. 840 working level. Their working tides are unknown. Housley et al. give a building rule, not a measurement: floors stood at least 1 m above the mean sea level of their time. [Housley et al. 2004, pp. 142, 147–148](https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf)
 - Camuffo's two fits to the water-stair series give −1.187 and −1.231 m at 1350 relative to the year-2000 level. Converting them to ZMPS needs the year-2000 annual mean, which the sources read here do not tabulate. [Camuffo 2022, eqs. 7a–b](https://doi.org/10.21203/rs.3.rs-1073418/v1)

@@ -124,8 +124,9 @@ export function deriveSeaLevels(ledger) {
     const x = [1, time(year)]
     const mean = working(levels, year)
     const fitVariance = x.reduce((sum, xi, i) => sum + xi * x.reduce((inner, xj, j) => inner + fit.covariance[i][j] * xj, 0), 0)
-    // The level is linear in the point values, so each group's datum offset
-    // moves it by the summed weight of that group's points.
+    // With the converged weights held fixed, the level is linear in the point
+    // values, so each group's datum offset moves it by the summed weight of
+    // that group's points.
     const shares = {}
     fit.rows.forEach((row, k) => {
       const weight = x.reduce((sum, xi, i) => sum + xi * row.reduce((inner, value, j) => inner + fit.unscaled[i][j] * value, 0), 0) * fit.weights[k]
