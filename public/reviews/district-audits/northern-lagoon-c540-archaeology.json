@@ -8,8 +8,8 @@
   "date": "2026-11-28",
   "record": "/reviews/district-audits/northern-lagoon-c540-archaeology.json",
   "note": {
-    "en": "Each reading was checked against its report where the report could be read. The forum excavators’ stripping phases and Calaon’s summary of the city’s life support Altinum around 540. The Torcello quay, warehouse and timber-house readings, the Sparesera courtyard, the Ammiana reclamation and the San Francesco del Deserto revetments match their sources, with the alternatives stated. Corrections are still required: the low, working and high water levels are editorial and lack a derivation from measured index points.",
-    "it": "Ogni lettura è stata verificata sul relativo rapporto, ove consultabile. Le fasi di spoliazione documentate dagli scavatori del foro e la sintesi di Calaon sulla vita della città sostengono Altino intorno al 540. Le letture del molo, del magazzino e delle case lignee di Torcello, il cortile di Sparesera, la bonifica di Ammiana e le opere spondali di San Francesco del Deserto concordano con le fonti, con le alternative dichiarate. Restano necessarie correzioni: i livelli dell’acqua basso, di riferimento e alto sono editoriali e non derivano da punti indice misurati."
+    "en": "Each reading was checked against its report where the report could be read. The forum excavators’ stripping phases and Calaon’s summary of the city’s life support Altinum around 540. The Torcello quay and warehouse, the Sparesera courtyard, the Ammiana reclamation and the San Francesco del Deserto revetments match their sources. The earlier timber-house reading is now a selectable alternative to Calaon’s warehouse reading. Corrections are still required: the low, working and high water levels are editorial and lack a derivation from measured index points.",
+    "it": "Ogni lettura è stata verificata sul relativo rapporto, ove consultabile. Le fasi di spoliazione documentate dagli scavatori del foro e la sintesi di Calaon sulla vita della città sostengono Altino intorno al 540. Il molo e il magazzino di Torcello, il cortile di Sparesera, la bonifica di Ammiana e le opere spondali di San Francesco del Deserto concordano con le fonti. La precedente lettura delle case lignee è ora un’alternativa selezionabile alla lettura del magazzino di Calaon. Restano necessarie correzioni: i livelli dell’acqua basso, di riferimento e alto sono editoriali e non derivano da punti indice misurati."
   },
   "provenance": {
     "en": "Run by the implementation agent that made this branch’s corrections. Independence comes from the separate independent stage, run by a reviewer from another model family.",
@@ -17,16 +17,16 @@
   },
   "branch": "t3/northern-lagoon-stage-reviews",
   "reviewedFiles": {
-    "data/early-north.json": "8e694f33f959e1214a93f461c9f21fb7bfbf3321b1b131982d2036cfe7545eee",
+    "data/early-north.json": "493bb28e6bfe366a8dd0c6529508fb6757ca44086d102b0c1ea62728c0e44283",
     "data/early-torcello-readings.json": "2e6fca4c58c2026f303f77c9af5ee196b19f4bbd324b4bbb1f127804a366e6c7",
     "data/early-lagoon/geometry.json": "abaaae76f29a19f39aba16c67867a24e8b9df88dfd755845f0d937142bccbae3",
     "data/early-lagoon/sources.json": "fa9605ad04a6cb767caf3eee765e5058c4a6018f019f3b846b99e59e1fbf8ecb",
     "data/period-appearance.json": "17ce1fdf90973099503607ef65c45321d0bd9fc479f83cc7fca85b908f158bf3",
     "data/early-work/altinum-controls.json": "e642dfc8f95830b6bfd34effecfc792faac7b33598a03e2f31026698a06b72fa",
-    "src/early-sites.js": "19a7b94838e847a4e056dd3188f298b11e421f5215d7c7771e0a1001c8e10f6a",
+    "src/early-sites.js": "7a5d6018227d56f96dfaa214e1a4828569e30bbc2c04cfb216e1c76862720499",
     "src/early-landscape.js": "fead385f8ef757be5a2ba557e8fadaf4182c95b7e851fd721195568b509eb587",
-    "src/early-landscape-sources.js": "933f14deab10bae4ed3f466a40a613efaa38bcbe66bf8739fac6bc6369e7b0ff",
-    "src/early-editions.js": "6ff74affd7d58e6c5a444217cc404ebfe20d0dc4484afa96c18a89c5d9ad0d64"
+    "src/early-landscape-sources.js": "c056a4125f25d6be94d0a4b63c8f2c6961c170932baf16a559810fb32bd02808",
+    "src/early-editions.js": "de68b9fed701a696bda25ff9e29fc15f680504aaa38c892d1a9e9c6418b2411c"
   },
   "reportsRead": {
     "gda2026": {
@@ -108,7 +108,7 @@
       "verdict": "supported; date C"
     },
     {
-      "reading": "Altinum episcopal hall standing around 540; dismantled within the first half of the seventh century",
+      "reading": "Altinum episcopal hall standing around 540; the excavators propose dismantling within the first half of the seventh century",
       "reports": [
         "archeomedia2026"
       ],
@@ -139,12 +139,12 @@
       "verdict": "supported as quoted; Calaon 2021 p. 13 confirms the caranto make-up"
     },
     {
-      "reading": "Torcello timber houses north of the basilica, with Calaon’s warehouse alternative",
+      "reading": "Torcello footings north of the basilica: timber houses (Ammerman and McClennen, via Housley) or the warehouse (Calaon)",
       "reports": [
         "housley2004",
         "torcelloScavata2"
       ],
-      "verdict": "supported; alternative stated in the note"
+      "verdict": "contested; the scene follows Calaon’s later reading and the house reading is selectable"
     },
     {
       "reading": "Sparesera courtyard foundations",
@@ -168,6 +168,18 @@
       "verdict": "corrected wording as in 421; date C stands"
     }
   ],
+  "outstandingReportChecks": [
+    {
+      "id": "torcelloScavata2",
+      "reference": "Calaon, Torcello Scavata 2 (2014), §§ 2.1.2, 2.3.2.3–5, 3.1, 3.2.3, 4.1 and the Area 5000 matrix, p. 99",
+      "url": "https://iris.unive.it/handle/10278/43962"
+    },
+    {
+      "id": "cottica2026",
+      "reference": "Cottica, Calaon et al. 2026, Lio Piccolo – località Sparesera, Antichità Altoadriatiche 98, pp. 199–204",
+      "url": "https://iris.unive.it/handle/10278/5101855"
+    }
+  ],
   "waterLevels": {
     "low": -2,
     "working": -1.7,
@@ -180,8 +192,8 @@
     "reviewer": "Atlas archaeology review · Northern lagoon 421–c. 840 (Claude)",
     "date": "2026-11-28",
     "note": {
-      "en": "Each reading was checked against its report where the report could be read. The forum excavators’ stripping phases and Calaon’s summary of the city’s life support Altinum around 540. The Torcello quay, warehouse and timber-house readings, the Sparesera courtyard, the Ammiana reclamation and the San Francesco del Deserto revetments match their sources, with the alternatives stated. Corrections are still required: the low, working and high water levels are editorial and lack a derivation from measured index points.",
-      "it": "Ogni lettura è stata verificata sul relativo rapporto, ove consultabile. Le fasi di spoliazione documentate dagli scavatori del foro e la sintesi di Calaon sulla vita della città sostengono Altino intorno al 540. Le letture del molo, del magazzino e delle case lignee di Torcello, il cortile di Sparesera, la bonifica di Ammiana e le opere spondali di San Francesco del Deserto concordano con le fonti, con le alternative dichiarate. Restano necessarie correzioni: i livelli dell’acqua basso, di riferimento e alto sono editoriali e non derivano da punti indice misurati."
+      "en": "Each reading was checked against its report where the report could be read. The forum excavators’ stripping phases and Calaon’s summary of the city’s life support Altinum around 540. The Torcello quay and warehouse, the Sparesera courtyard, the Ammiana reclamation and the San Francesco del Deserto revetments match their sources. The earlier timber-house reading is now a selectable alternative to Calaon’s warehouse reading. Corrections are still required: the low, working and high water levels are editorial and lack a derivation from measured index points.",
+      "it": "Ogni lettura è stata verificata sul relativo rapporto, ove consultabile. Le fasi di spoliazione documentate dagli scavatori del foro e la sintesi di Calaon sulla vita della città sostengono Altino intorno al 540. Il molo e il magazzino di Torcello, il cortile di Sparesera, la bonifica di Ammiana e le opere spondali di San Francesco del Deserto concordano con le fonti. La precedente lettura delle case lignee è ora un’alternativa selezionabile alla lettura del magazzino di Calaon. Restano necessarie correzioni: i livelli dell’acqua basso, di riferimento e alto sono editoriali e non derivano da punti indice misurati."
     },
     "record": "/reviews/district-audits/northern-lagoon-c540-archaeology.json"
   }

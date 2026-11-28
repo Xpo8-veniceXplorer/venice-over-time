@@ -8,8 +8,8 @@
   "date": "2026-11-28",
   "record": "/reviews/district-audits/northern-lagoon-c700-research.json",
   "note": {
-    "en": "The register for c. 700 was rechecked against the published reports. At Torcello the earlier quay, the first timber house, the first church and the first baptistery are dated by the excavation sequence, and their presence around 700 is tentative. The 639 inscription keeps its three readings. Altinum’s church was dismantled within the first half of the seventh century. The sources disagree on when the Ammiana burials end. The water levels lack a derivation from measured index points.",
-    "it": "Il registro delle fonti per il 700 circa è stato riverificato sui rapporti pubblicati. A Torcello il molo più antico, la prima casa lignea, la prima chiesa e il primo battistero sono datati dalla sequenza di scavo e la loro presenza intorno al 700 è ipotetica. L’epigrafe del 639 conserva le sue tre letture. La chiesa di Altino fu smontata entro la prima metà del VII secolo. Le fonti non concordano sulla fine delle sepolture di Ammiana. I livelli dell’acqua non derivano ancora da punti indice misurati."
+    "en": "The register for c. 700 was rechecked against the published reports. At Torcello the earlier quay, the first timber house, the first church and the first baptistery are dated by the excavation sequence, and their presence around 700 is tentative. The 639 inscription keeps its three readings. The excavators propose that Altinum’s church was dismantled within the first half of the seventh century, partly on the disputed link with the 639 inscription. The sources disagree on when the Ammiana burials end. The water levels lack a derivation from measured index points.",
+    "it": "Il registro delle fonti per il 700 circa è stato riverificato sui rapporti pubblicati. A Torcello il molo più antico, la prima casa lignea, la prima chiesa e il primo battistero sono datati dalla sequenza di scavo e la loro presenza intorno al 700 è ipotetica. L’epigrafe del 639 conserva le sue tre letture. Gli scavatori propongono che la chiesa di Altino sia stata smontata entro la prima metà del VII secolo, in parte sulla base del legame discusso con l’epigrafe del 639. Le fonti non concordano sulla fine delle sepolture di Ammiana. I livelli dell’acqua non derivano ancora da punti indice misurati."
   },
   "provenance": {
     "en": "Run by the implementation agent that made this branch’s corrections. Independence comes from the separate independent stage, run by a reviewer from another model family.",
@@ -17,16 +17,16 @@
   },
   "branch": "t3/northern-lagoon-stage-reviews",
   "reviewedFiles": {
-    "data/early-north.json": "8e694f33f959e1214a93f461c9f21fb7bfbf3321b1b131982d2036cfe7545eee",
+    "data/early-north.json": "493bb28e6bfe366a8dd0c6529508fb6757ca44086d102b0c1ea62728c0e44283",
     "data/early-torcello-readings.json": "2e6fca4c58c2026f303f77c9af5ee196b19f4bbd324b4bbb1f127804a366e6c7",
     "data/early-lagoon/geometry.json": "abaaae76f29a19f39aba16c67867a24e8b9df88dfd755845f0d937142bccbae3",
     "data/early-lagoon/sources.json": "fa9605ad04a6cb767caf3eee765e5058c4a6018f019f3b846b99e59e1fbf8ecb",
     "data/period-appearance.json": "17ce1fdf90973099503607ef65c45321d0bd9fc479f83cc7fca85b908f158bf3",
     "data/early-work/altinum-controls.json": "e642dfc8f95830b6bfd34effecfc792faac7b33598a03e2f31026698a06b72fa",
-    "src/early-sites.js": "19a7b94838e847a4e056dd3188f298b11e421f5215d7c7771e0a1001c8e10f6a",
+    "src/early-sites.js": "7a5d6018227d56f96dfaa214e1a4828569e30bbc2c04cfb216e1c76862720499",
     "src/early-landscape.js": "fead385f8ef757be5a2ba557e8fadaf4182c95b7e851fd721195568b509eb587",
-    "src/early-landscape-sources.js": "933f14deab10bae4ed3f466a40a613efaa38bcbe66bf8739fac6bc6369e7b0ff",
-    "src/early-editions.js": "6ff74affd7d58e6c5a444217cc404ebfe20d0dc4484afa96c18a89c5d9ad0d64"
+    "src/early-landscape-sources.js": "c056a4125f25d6be94d0a4b63c8f2c6961c170932baf16a559810fb32bd02808",
+    "src/early-editions.js": "de68b9fed701a696bda25ff9e29fc15f680504aaa38c892d1a9e9c6418b2411c"
   },
   "sourcesRead": {
     "archeomedia2026": {
@@ -69,7 +69,7 @@
       "reference": "Ca’ Foscari, Motta di San Lorenzo in Ammiana, 2007 campaign, “I primi risultati della ricerca”",
       "url": "https://web.archive.org/web/20080929023253/http://www.arcmed-venezia.it/lorenzo.html",
       "access": "read in full in this audit",
-      "checked": "The 2007 trenches stopped above the Roman levels; residual mosaic tesserae and sesquipedalian bricks; the “castrum” wall is a line of pillars earlier than the twelfth century; a multi-phase cemetery “dal VI almeno al IX secolo”."
+      "checked": "The 2007 trenches stopped above the Roman levels; residual mosaic tesserae and sesquipedalian bricks; the “castrum” wall is a line of pillars earlier than the twelfth century; a multi-phase cemetery “dal VI almeno al IX secolo”, from the sixth century to at least the ninth."
     },
     "ammianaSummary": {
       "reference": "Ammiana, Motta di San Lorenzo, Wikipedia summary of Gelichi, Moine et al. 2012",
@@ -86,8 +86,8 @@
   },
   "eventList": [
     {
-      "event": "Altinum church dismantled",
-      "earliest": "7th century",
+      "event": "Altinum church dismantled (the excavators’ proposal, partly on the disputed 639 inscription)",
+      "earliest": "early 7th century",
       "latest": "first half of the 7th century",
       "record": "Calaon and Ferraris, Archeomedia 2026",
       "grade": "C"
@@ -114,10 +114,10 @@
       "grade": "C"
     },
     {
-      "event": "Ammiana cemetery ends",
-      "earliest": "early 7th century",
-      "latest": "9th century",
-      "record": "Summary of the 2012 report against the 2007 field report",
+      "event": "Ammiana cemetery in use",
+      "earliest": "6th century (2007 field report); late 6th century (summary of the 2012 report)",
+      "latest": "open: early 7th century in the 2012 summary; at least the 9th century in the 2007 field report",
+      "record": "2007 field report; Wikipedia summary of Gelichi, Moine et al. 2012",
       "grade": "D"
     }
   ],
@@ -175,8 +175,8 @@
     "reviewer": "Atlas research review · Northern lagoon 421–c. 840 (Claude)",
     "date": "2026-11-28",
     "note": {
-      "en": "The register for c. 700 was rechecked against the published reports. At Torcello the earlier quay, the first timber house, the first church and the first baptistery are dated by the excavation sequence, and their presence around 700 is tentative. The 639 inscription keeps its three readings. Altinum’s church was dismantled within the first half of the seventh century. The sources disagree on when the Ammiana burials end. The water levels lack a derivation from measured index points.",
-      "it": "Il registro delle fonti per il 700 circa è stato riverificato sui rapporti pubblicati. A Torcello il molo più antico, la prima casa lignea, la prima chiesa e il primo battistero sono datati dalla sequenza di scavo e la loro presenza intorno al 700 è ipotetica. L’epigrafe del 639 conserva le sue tre letture. La chiesa di Altino fu smontata entro la prima metà del VII secolo. Le fonti non concordano sulla fine delle sepolture di Ammiana. I livelli dell’acqua non derivano ancora da punti indice misurati."
+      "en": "The register for c. 700 was rechecked against the published reports. At Torcello the earlier quay, the first timber house, the first church and the first baptistery are dated by the excavation sequence, and their presence around 700 is tentative. The 639 inscription keeps its three readings. The excavators propose that Altinum’s church was dismantled within the first half of the seventh century, partly on the disputed link with the 639 inscription. The sources disagree on when the Ammiana burials end. The water levels lack a derivation from measured index points.",
+      "it": "Il registro delle fonti per il 700 circa è stato riverificato sui rapporti pubblicati. A Torcello il molo più antico, la prima casa lignea, la prima chiesa e il primo battistero sono datati dalla sequenza di scavo e la loro presenza intorno al 700 è ipotetica. L’epigrafe del 639 conserva le sue tre letture. Gli scavatori propongono che la chiesa di Altino sia stata smontata entro la prima metà del VII secolo, in parte sulla base del legame discusso con l’epigrafe del 639. Le fonti non concordano sulla fine delle sepolture di Ammiana. I livelli dell’acqua non derivano ancora da punti indice misurati."
     },
     "record": "/reviews/district-audits/northern-lagoon-c700-research.json"
   }

@@ -8,8 +8,8 @@
   "date": "2026-11-28",
   "record": "/reviews/district-audits/northern-lagoon-c840-archaeology.json",
   "note": {
-    "en": "Each reading was checked against its report where the report could be read. The first church floor and baptistery keep date C, and the Area 5000 house is omitted after its dated abandonment. Corrections are still required: the low, working and high water levels are editorial and lack a derivation from measured index points.",
-    "it": "Ogni lettura è stata verificata sul relativo rapporto, ove consultabile. Il pavimento della prima chiesa e il battistero mantengono la data C, e la casa dell’Area 5000 è omessa dopo il suo abbandono datato. Restano necessarie correzioni: i livelli dell’acqua basso, di riferimento e alto sono editoriali e non derivano da punti indice misurati."
+    "en": "Each reading was checked against its report where the report could be read. The first church floor and baptistery keep date C. The Area 5000 house is omitted because the excavation matrix (p. 99, Period IV phase 1) dates its stripping and abandonment to the late eighth or early ninth century. That entry was recorded in PR #196 and could not be re-read here, so it remains an outstanding report check. Corrections are still required: the low, working and high water levels are editorial and lack a derivation from measured index points.",
+    "it": "Ogni lettura è stata verificata sul relativo rapporto, ove consultabile. Il pavimento della prima chiesa e il battistero mantengono la data C. La casa dell’Area 5000 è omessa perché la matrice di scavo (p. 99, periodo IV, fase 1) ne data la spoliazione e l’abbandono tra la fine dell’VIII e l’inizio del IX secolo. Quella voce è stata registrata nella PR #196 e qui non è stato possibile rileggerla, perciò resta una verifica del rapporto da completare. Restano necessarie correzioni: i livelli dell’acqua basso, di riferimento e alto sono editoriali e non derivano da punti indice misurati."
   },
   "provenance": {
     "en": "Run by the implementation agent that made this branch’s corrections. Independence comes from the separate independent stage, run by a reviewer from another model family.",
@@ -17,16 +17,16 @@
   },
   "branch": "t3/northern-lagoon-stage-reviews",
   "reviewedFiles": {
-    "data/early-north.json": "8e694f33f959e1214a93f461c9f21fb7bfbf3321b1b131982d2036cfe7545eee",
+    "data/early-north.json": "493bb28e6bfe366a8dd0c6529508fb6757ca44086d102b0c1ea62728c0e44283",
     "data/early-torcello-readings.json": "2e6fca4c58c2026f303f77c9af5ee196b19f4bbd324b4bbb1f127804a366e6c7",
     "data/early-lagoon/geometry.json": "abaaae76f29a19f39aba16c67867a24e8b9df88dfd755845f0d937142bccbae3",
     "data/early-lagoon/sources.json": "fa9605ad04a6cb767caf3eee765e5058c4a6018f019f3b846b99e59e1fbf8ecb",
     "data/period-appearance.json": "17ce1fdf90973099503607ef65c45321d0bd9fc479f83cc7fca85b908f158bf3",
     "data/early-work/altinum-controls.json": "e642dfc8f95830b6bfd34effecfc792faac7b33598a03e2f31026698a06b72fa",
-    "src/early-sites.js": "19a7b94838e847a4e056dd3188f298b11e421f5215d7c7771e0a1001c8e10f6a",
+    "src/early-sites.js": "7a5d6018227d56f96dfaa214e1a4828569e30bbc2c04cfb216e1c76862720499",
     "src/early-landscape.js": "fead385f8ef757be5a2ba557e8fadaf4182c95b7e851fd721195568b509eb587",
-    "src/early-landscape-sources.js": "933f14deab10bae4ed3f466a40a613efaa38bcbe66bf8739fac6bc6369e7b0ff",
-    "src/early-editions.js": "6ff74affd7d58e6c5a444217cc404ebfe20d0dc4484afa96c18a89c5d9ad0d64"
+    "src/early-landscape-sources.js": "c056a4125f25d6be94d0a4b63c8f2c6961c170932baf16a559810fb32bd02808",
+    "src/early-editions.js": "de68b9fed701a696bda25ff9e29fc15f680504aaa38c892d1a9e9c6418b2411c"
   },
   "reportsRead": {
     "torcelloScavata2": {
@@ -71,11 +71,11 @@
       "verdict": "supported; date C"
     },
     {
-      "reading": "Area 5000 house stripped and abandoned in the late eighth or early ninth century, omitted",
+      "reading": "Area 5000 house omitted: the matrix (Torcello Scavata 2, p. 99, § 2.3.2.5) puts the first dwelling in Period IV phase 3 (beginning of the eighth century), use and repairs in phase 2 (second half of the eighth) and stripping and abandonment in phase 1 (late eighth or early ninth)",
       "reports": [
         "torcelloScavata2"
       ],
-      "verdict": "supported as quoted in docs/early-700-840.md; not re-read"
+      "verdict": "recorded from the matrix in commit 1efd8ec8 (PR #196, merged 27 November 2026), which also compared the Italian prose (eighth–ninth century) with the English translation (seventh–ninth); not re-read in this audit, so it is an outstanding report check"
     },
     {
       "reading": "Ammiana and Altinum as geographic references; no occupation levels at the Motta until the tenth century",
@@ -85,6 +85,18 @@
         "ammianaSummary"
       ],
       "verdict": "supported for the locator; Gelichi 2016 not re-read"
+    }
+  ],
+  "outstandingReportChecks": [
+    {
+      "id": "torcelloScavata2",
+      "reference": "Calaon, Torcello Scavata 2 (2014), §§ 2.1.2, 2.3.2.3–5, 3.1, 3.2.3, 4.1 and the Area 5000 matrix, p. 99",
+      "url": "https://iris.unive.it/handle/10278/43962"
+    },
+    {
+      "id": "gelichi2016",
+      "reference": "Gelichi 2016, Castles on the Water?, pp. 267–268",
+      "url": "https://iris.unive.it/handle/10278/3677671"
     }
   ],
   "waterLevels": {
@@ -99,8 +111,8 @@
     "reviewer": "Atlas archaeology review · Northern lagoon 421–c. 840 (Claude)",
     "date": "2026-11-28",
     "note": {
-      "en": "Each reading was checked against its report where the report could be read. The first church floor and baptistery keep date C, and the Area 5000 house is omitted after its dated abandonment. Corrections are still required: the low, working and high water levels are editorial and lack a derivation from measured index points.",
-      "it": "Ogni lettura è stata verificata sul relativo rapporto, ove consultabile. Il pavimento della prima chiesa e il battistero mantengono la data C, e la casa dell’Area 5000 è omessa dopo il suo abbandono datato. Restano necessarie correzioni: i livelli dell’acqua basso, di riferimento e alto sono editoriali e non derivano da punti indice misurati."
+      "en": "Each reading was checked against its report where the report could be read. The first church floor and baptistery keep date C. The Area 5000 house is omitted because the excavation matrix (p. 99, Period IV phase 1) dates its stripping and abandonment to the late eighth or early ninth century. That entry was recorded in PR #196 and could not be re-read here, so it remains an outstanding report check. Corrections are still required: the low, working and high water levels are editorial and lack a derivation from measured index points.",
+      "it": "Ogni lettura è stata verificata sul relativo rapporto, ove consultabile. Il pavimento della prima chiesa e il battistero mantengono la data C. La casa dell’Area 5000 è omessa perché la matrice di scavo (p. 99, periodo IV, fase 1) ne data la spoliazione e l’abbandono tra la fine dell’VIII e l’inizio del IX secolo. Quella voce è stata registrata nella PR #196 e qui non è stato possibile rileggerla, perciò resta una verifica del rapporto da completare. Restano necessarie correzioni: i livelli dell’acqua basso, di riferimento e alto sono editoriali e non derivano da punti indice misurati."
     },
     "record": "/reviews/district-audits/northern-lagoon-c840-archaeology.json"
   }
