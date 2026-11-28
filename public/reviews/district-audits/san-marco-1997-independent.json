@@ -6,7 +6,7 @@
  "status": "corrections-required",
  "reviewer": "Independent atlas review · San Marco 1997 and Today (GPT Sol)",
  "date": "2026-11-28",
- "reviewedRevision": "32e3a970fade47ecc6059e168241509c3da9e7b6",
+ "reviewedRevision": "f4817c439ed583e8879d2933e2519e2eb01fc005",
  "record": "/reviews/district-audits/san-marco-1997-independent.json",
  "note": {
   "en": "Eight of 246 sampled attributes fail (3.25%). Four walls retain unsupported D grades for height and date, and the open-air Teatro Verde is drawn as a roofed block. Donghi confirms the 1902 collapse and 1912 inauguration of the Campanile, but the cards still need the citation. The citywide inventory also lacks the 1984–86 Accademia rebuild.",
@@ -58,6 +58,13 @@
    "head": "32e3a970fade47ecc6059e168241509c3da9e7b6",
    "verdict": "CHANGES",
    "row": "corrections-required"
+  },
+  {
+   "round": 3,
+   "head": "f4817c439ed583e8879d2933e2519e2eb01fc005",
+   "verdict": "CHANGES",
+   "row": "corrections-required",
+   "note": "Kept both notes verbatim; reworded the first Today reason."
   }
  ],
  "previousIndependent": "/reviews/district-audits/san-marco-1997.json (24 November 2026, corrections-required), which the registry still cites until the coordinator applies this record.",

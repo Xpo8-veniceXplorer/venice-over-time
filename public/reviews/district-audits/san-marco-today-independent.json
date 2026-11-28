@@ -6,7 +6,7 @@
  "status": "corrections-required",
  "reviewer": "Independent atlas review · San Marco 1997 and Today (GPT Sol)",
  "date": "2026-11-28",
- "reviewedRevision": "32e3a970fade47ecc6059e168241509c3da9e7b6",
+ "reviewedRevision": "f4817c439ed583e8879d2933e2519e2eb01fc005",
  "record": "/reviews/district-audits/san-marco-today-independent.json",
  "note": {
   "en": "Of 630 sampled attributes, 135 fail (21.43%), mostly because generalised CTRN triangles distort footprints and roofs. The San Giorgio bell tower uses a 38 m placeholder, Teatro Verde appears as a roofed block, and the La Fenice stage house fails its mandatory height, appearance and date checks. The Fenice event record should cite the theatre’s chronology and distinguish the 2003 reopening from final delivery on 8 May 2004.",
@@ -14,7 +14,7 @@
  },
  "scope": "Independent area–edition review from the fixed cameras with the event list and the research, artist and editor records. The reviewer, a model of another family, did not produce the batch and made no edits.",
  "reasons": [
-  "1,204 three-vertex CTRN outlines in San Marco draw triangular volumes across the roof outlines in the 2012 comparison.",
+  "The CTRN snapshot contains 1,204 three-vertex outlines in San Marco. Sampled comparisons with the 2012 orthophoto show triangular building volumes cutting across roof outlines.",
   "The San Giorgio bell tower falls from about 69 m in 1997 to a 38 m massing.",
   "Teatro Verde is a roofed block, and the La Fenice stage house fails height, appearance and date.",
   "The Fenice reconstruction event cites one page and ends in 2003 instead of the theatre’s 8 May 2004 final delivery."
@@ -58,6 +58,13 @@
    "head": "32e3a970fade47ecc6059e168241509c3da9e7b6",
    "verdict": "CHANGES",
    "row": "corrections-required"
+  },
+  {
+   "round": 3,
+   "head": "f4817c439ed583e8879d2933e2519e2eb01fc005",
+   "verdict": "CHANGES",
+   "row": "corrections-required",
+   "note": "Kept both notes verbatim; reworded the first Today reason."
   }
  ],
  "registryEntry": {
