@@ -1,0 +1,441 @@
+{
+ "area": "cannaregio",
+ "edition": "c1886",
+ "key": "cannaregio/c1886",
+ "stage": "independent",
+ "status": "passed",
+ "reviewer": "Independent final review · cannaregio (Claude)",
+ "date": "2026-11-28",
+ "record": "/reviews/district-audits/cannaregio-c1886-independent-final.json",
+ "note": {
+  "en": "All 12 sampled walls match their sources: 11 parcels, among them a Servi remnant that cites the demolition, and a tall component near Ca’ da Mosto carried back at C. All 24 mandatory records hold, and the Wagner & Debes plan shows the Rio Morto still open, as the bake draws it. Nothing visibly wrong appears from the fixed cameras.",
+  "it": "I 12 muri campionati coincidono con le fonti: 11 particelle, tra cui un residuo dei Servi che cita la demolizione, e un elemento alto presso Ca’ da Mosto riportato con grado C. Le 24 schede obbligatorie sono confermate, e la pianta di Wagner & Debes mostra il rio Morto ancora aperto, come lo disegna la città. Dalle inquadrature fisse non emergono errori visibili."
+ },
+ "method": {
+  "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row. It used the shipped geometry of the PR #265 bake, unchanged on the current head. A seeded draw of 12 ordinary features and every mandatory feature and dated event of the row were checked attribute by attribute against their cited sources and the source exports. The row was viewed from its fixed review cameras on a local release build in Chrome. Failed attributes that needed no re-bake were fixed and only those were re-checked.",
+  "it": "Un solo passaggio di revisione secondo le regole del proprietario del 28 novembre, svolto da un agente Claude che non ha costruito la sezione. Ha usato la geometria pubblicata con la rigenerazione della PR #265, invariata nella versione corrente. Un’estrazione con seme fisso di 12 elementi ordinari e tutti gli elementi obbligatori e gli eventi datati della sezione sono stati verificati attributo per attributo rispetto alle fonti citate e alle esportazioni d’origine. La sezione è stata osservata dalle inquadrature fisse di revisione su una build locale in Chrome. Gli attributi non conformi che non richiedevano una nuova rigenerazione sono stati corretti, e solo questi sono stati verificati di nuovo."
+ },
+ "reviewedHead": "1ed34d4ea8a10d8e891a28274f4222a1abdef994",
+ "bakeCommit": "0beff464057755c8d47dc1839b961dcab16b05ca",
+ "sample": {
+  "run": "cannaregio-c1886-final-0beff464",
+  "method": "The ordinary population is the row’s wall IDs from `node scripts/city-audit-tiles.mjs | python scripts/city-audit-inventory.py --area cannaregio --era <era>` on the shipped tiles. `auditPlan` from `scripts/evidence-audit.mjs` orders them by the SHA-256 hash of [area, edition, run, id], and the first 12 of its draw are taken, as the brief asks for about 12. Mandatory IDs are `mandatoryAuditIds(<era>, 'cannaregio')`: the detailed sites, dated revisions and their events.",
+  "population": 4061,
+  "ordinary": [
+   "epfl1808-15740",
+   "epfl1808-11403",
+   "epfl1808-10836",
+   "epfl1808-11682",
+   "epfl1808-8142",
+   "epfl1808-7827",
+   "epfl1808-15878-relation-527",
+   "epfl1808-12894",
+   "epfl1808-13890",
+   "epfl1808-10312",
+   "epfl1808-11406",
+   "osm-20223010-acec60adca61cc28"
+  ],
+  "mandatory": [
+   "atlas-transport-2",
+   "atlas-transport-3",
+   "guglie-stone-replacement",
+   "lagoon-railway-bridge",
+   "leonardo-fill",
+   "period-city-rio-de-la-crea-reopened",
+   "period-city-rio-morto-farsetti-fill",
+   "ponte-degli-scalzi",
+   "ponte-degli-scalzi-1858",
+   "ponte-degli-scalzi-1934",
+   "ponte-delle-guglie",
+   "ponte-delle-guglie-1823",
+   "ponte-delle-guglie-1987",
+   "rail-yard-track-0",
+   "rail-yard-track-1",
+   "rail-yard-track-2",
+   "railway-1846",
+   "railway-track-0",
+   "railway-track-1",
+   "rio-de-la-crea-reopened-before",
+   "rio-morto-farsetti-fill-before",
+   "rio-terra-san-leonardo",
+   "santa-lucia-1861",
+   "santa-lucia-1934"
+  ]
+ },
+ "audit": {
+  "attributesChecked": 161,
+  "failed": 0,
+  "failureRate": 0,
+  "threshold": 0.02,
+  "visibleErrors": 0,
+  "verdict": "passed",
+  "attributeCount": "Six attributes for each sampled wall and mandatory feature; one, the date, for each dated event.",
+  "ordinary": [
+   {
+    "id": "epfl1808-15740",
+    "grades": "CCCCCC",
+    "decision": "holds",
+    "check": "1808 parcel: 18.6 m equals the parcel export’s 18.6 m (6 storeys, palazzo); outline IoU 0.664 with 0.999 of the wall inside the EPFL polygon; six C grades as the export states. The rest of this church parcel (225 m²) is the carried-back church component osm-19269990-f39ca53d7fb4ca71; the façade type is none, as for a church parcel."
+   },
+   {
+    "id": "epfl1808-11403",
+    "grades": "CCCCCC",
+    "decision": "holds",
+    "check": "1808 parcel: 15.5 m equals the parcel export’s 15.5 m (5 storeys, casa); outline IoU 0.991 with 0.997 of the wall inside the EPFL polygon; six C grades as the export states."
+   },
+   {
+    "id": "epfl1808-10836",
+    "grades": "CCCCCC",
+    "decision": "holds",
+    "check": "1808 parcel: 9.3 m equals the parcel export’s 9.3 m (3 storeys, casa); outline IoU 0.953 with 0.994 of the wall inside the EPFL polygon; six C grades as the export states."
+   },
+   {
+    "id": "epfl1808-11682",
+    "grades": "CCCCCC",
+    "decision": "holds",
+    "check": "1808 parcel: 12.4 m equals the parcel export’s 12.4 m (4 storeys, palazzo); outline IoU 0.995 with 0.996 of the wall inside the EPFL polygon; six C grades as the export states."
+   },
+   {
+    "id": "epfl1808-8142",
+    "grades": "CCCCCC",
+    "decision": "holds",
+    "check": "1808 parcel: 6.2 m equals the parcel export’s 6.2 m (2 storeys, casa-a-schiera); outline IoU 0.978 with 0.993 of the wall inside the EPFL polygon; six C grades as the export states."
+   },
+   {
+    "id": "epfl1808-7827",
+    "grades": "CCCCCC",
+    "decision": "holds",
+    "check": "1808 parcel: 9.3 m equals the parcel export’s 9.3 m (2 storeys, casa-a-schiera); outline IoU 0.641 with 0.995 of the wall inside the EPFL polygon; six C grades as the export states. The remaining 22 m² lie in the modern water."
+   },
+   {
+    "id": "epfl1808-15878-relation-527",
+    "grades": "CCCCCC",
+    "decision": "holds",
+    "check": "1808 parcel: 12.4 m equals the parcel export’s 12.4 m (4 storeys, palazzo); outline IoU 0.038 with 0.991 of the wall inside the EPFL polygon; six C grades as the export states. A 19 m² remnant: 163 m² of the parcel lie in the modern water and the rest in the Servi clearance, and the wall cites santa-maria-dei-servi-demolished."
+   },
+   {
+    "id": "epfl1808-12894",
+    "grades": "CCCCCC",
+    "decision": "holds",
+    "check": "1808 parcel: 9.3 m equals the parcel export’s 9.3 m (3 storeys, casa-a-schiera); outline IoU 0.99 with 0.998 of the wall inside the EPFL polygon; six C grades as the export states."
+   },
+   {
+    "id": "epfl1808-13890",
+    "grades": "CCCCCC",
+    "decision": "holds",
+    "check": "1808 parcel: 9.3 m equals the parcel export’s 9.3 m (3 storeys, casa-a-schiera); outline IoU 0.992 with 0.997 of the wall inside the EPFL polygon; six C grades as the export states."
+   },
+   {
+    "id": "epfl1808-10312",
+    "grades": "CCCCCC",
+    "decision": "holds",
+    "check": "1808 parcel: 6.2 m equals the parcel export’s 6.2 m (2 storeys, casa-a-schiera); outline IoU 0.987 with 0.99 of the wall inside the EPFL polygon; six C grades as the export states."
+   },
+   {
+    "id": "epfl1808-11406",
+    "grades": "CCCCCC",
+    "decision": "holds",
+    "check": "1808 parcel: 9.3 m equals the parcel export’s 9.3 m (3 storeys, palazzetto); outline IoU 0.993 with 0.994 of the wall inside the EPFL polygon; six C grades as the export states."
+   },
+   {
+    "id": "osm-20223010-acec60adca61cc28",
+    "grades": "CCCCCC",
+    "decision": "holds",
+    "check": "Component carried back at C with its Today height 20.69 m (arpav-ctrn-edifici), as docs/period-city.md describes for church, tower and tall components inside one 1808 parcel. OSM way/449268089 (4 levels) with CTRN eaves 20.69 m inside 1808 parcel epfl1808-7832 near Ca’ da Mosto. A component of at least 20 m inside one parcel is carried back at C under the documented rule."
+   }
+  ],
+  "mandatory": [
+   {
+    "id": "atlas-transport-2",
+    "kind": "feature",
+    "grades": "CDDDDC",
+    "decision": "holds",
+    "check": "Schematic terminus marker inland of the canal front. The D grades and the notes state that the 1911 photoplan and the photographs give only the frontage; no locally registered station plan exists."
+   },
+   {
+    "id": "atlas-transport-3",
+    "kind": "feature",
+    "grades": "CCDDDC",
+    "decision": "holds",
+    "check": "Schematic yard volume. D for height, roof and appearance marks a placeholder."
+   },
+   {
+    "id": "guglie-stone-replacement",
+    "kind": "event",
+    "date": "1580",
+    "status": "record-needed",
+    "decision": "holds",
+    "check": "Stone and brick crossing. The 1580 stone rebuilding is read from the bridge inscriptions transcribed at Conoscere Venezia (p=37190), which also give restorations in 1641 and 1777."
+   },
+   {
+    "id": "lagoon-railway-bridge",
+    "kind": "event",
+    "date": "1846",
+    "status": "contemporary-record",
+    "decision": "holds",
+    "check": "Railway crosses the lagoon. Opened 11 January 1846, from the 1846 pamphlet, Combatti’s plan and the railway chronology."
+   },
+   {
+    "id": "leonardo-fill",
+    "kind": "event",
+    "date": "1818",
+    "status": "record-needed",
+    "decision": "holds",
+    "check": "Rio di San Leonardo filled. Conoscere Venezia (p=37830) gives 1818 for the Rio Terà San Leonardo."
+   },
+   {
+    "id": "period-city-rio-de-la-crea-reopened",
+    "kind": "event",
+    "date": "1998–2012",
+    "status": "lead",
+    "decision": "holds",
+    "check": "Rio de la Crea reopened. Conoscere Venezia (p=38265) records the reopening between 1998 and 2012; Today shows the canal open."
+   },
+   {
+    "id": "period-city-rio-morto-farsetti-fill",
+    "kind": "event",
+    "date": "1818–1915",
+    "status": "lead",
+    "decision": "holds",
+    "check": "Rio Morto filled (Rio Terà Farsetti). Conoscere Venezia gives 1915, the Wikipedia list 1851. The Wagner & Debes and Baedeker plans show the reach open, which supports the bake’s water through 1913."
+   },
+   {
+    "id": "ponte-degli-scalzi",
+    "kind": "feature",
+    "grades": "CCCNBB",
+    "decision": "holds",
+    "check": "Neville’s iron lattice bridge of 1858, replaced in 1934: the 1858 and 1934 photographs support appearance B; the deck height is estimated (C); date B."
+   },
+   {
+    "id": "ponte-degli-scalzi-1858",
+    "kind": "event",
+    "date": "1858",
+    "status": "record-needed",
+    "decision": "holds",
+    "check": "The first station crossing. Rosada and Travaini (Canal Grande di Venezia) give Neville’s iron bridge of 1858."
+   },
+   {
+    "id": "ponte-degli-scalzi-1934",
+    "kind": "event",
+    "date": "1934",
+    "status": "record-needed",
+    "decision": "holds",
+    "check": "Miozzi’s stone arch opens. Rosada and Travaini give Miozzi’s stone arch of 1934."
+   },
+   {
+    "id": "ponte-delle-guglie",
+    "kind": "feature",
+    "grades": "CCCNCC",
+    "decision": "holds",
+    "check": "Stone and brick arch with the four pinnacles of the 1823 restoration. C grades hold; the pinnacles show from the fixed views."
+   },
+   {
+    "id": "ponte-delle-guglie-1823",
+    "kind": "event",
+    "date": "1823",
+    "status": "record-needed",
+    "decision": "holds",
+    "check": "Pinnacles mark the approaches. Venice Tourism dates the pinnacles to the 1823 restoration; the 1750 print after Canaletto shows the arch without them. Grade C, as recorded."
+   },
+   {
+    "id": "ponte-delle-guglie-1987",
+    "kind": "event",
+    "date": "1987",
+    "status": "record-needed",
+    "decision": "holds",
+    "check": "Restoration and two assisted-step ramps. Tatano’s Atlante dell’accessibilità (ch. 10) and Venice Tourism give the 1987 restoration with the ramps."
+   },
+   {
+    "id": "rail-yard-track-0",
+    "kind": "feature",
+    "grades": "CCCNCC",
+    "decision": "holds",
+    "check": "Yard track traced at district scale. C grades hold."
+   },
+   {
+    "id": "rail-yard-track-1",
+    "kind": "feature",
+    "grades": "CCCNCC",
+    "decision": "holds",
+    "check": "Yard track traced at district scale. C grades hold."
+   },
+   {
+    "id": "rail-yard-track-2",
+    "kind": "feature",
+    "grades": "CCCNCC",
+    "decision": "holds",
+    "check": "Yard track traced at district scale. C grades hold."
+   },
+   {
+    "id": "railway-1846",
+    "kind": "feature",
+    "grades": "CCCNCC",
+    "decision": "holds",
+    "check": "Railway crossing carried forward at district scale. C grades hold."
+   },
+   {
+    "id": "railway-track-0",
+    "kind": "feature",
+    "grades": "CCCNCC",
+    "decision": "holds",
+    "check": "Railway crossing carried forward at district scale. C grades hold."
+   },
+   {
+    "id": "railway-track-1",
+    "kind": "feature",
+    "grades": "CCCNCC",
+    "decision": "holds",
+    "check": "Railway crossing carried forward at district scale. C grades hold."
+   },
+   {
+    "id": "rio-de-la-crea-reopened-before",
+    "kind": "feature",
+    "grades": "CCNNCC",
+    "decision": "holds",
+    "check": "The 1834–35 fill keeps the reach a street until its reopening between 1998 and 2012. C grades hold."
+   },
+   {
+    "id": "rio-morto-farsetti-fill-before",
+    "kind": "feature",
+    "grades": "CCNNCC",
+    "decision": "holds",
+    "check": "The 1808 water polygon way/21977 stays open before the 1915 default. The c. 1886 and 1913 registered plans show the reach as water."
+   },
+   {
+    "id": "rio-terra-san-leonardo",
+    "kind": "feature",
+    "grades": "CCCNCC",
+    "decision": "holds",
+    "check": "The street over the reach filled in 1818. C grades hold; the fixed Guglie views show the branch filled from 1846."
+   },
+   {
+    "id": "santa-lucia-1861",
+    "kind": "event",
+    "date": "1860–1863",
+    "status": "corroborated",
+    "decision": "holds",
+    "check": "A church gives way to the station. Tassini, the sanctuary and Venice Tourism agree on the demolition of 1860–63 for the station."
+   },
+   {
+    "id": "santa-lucia-1934",
+    "kind": "event",
+    "date": "1934–1935",
+    "status": "contemporary-record",
+    "decision": "holds",
+    "check": "Redesigning the terminus. Grandi Stazioni and the archived Vallot jury page support the 1934–35 redesign competition."
+   }
+  ]
+ },
+ "findings": [
+  {
+   "observation": true,
+   "ids": [
+    "61 walls kept for their façades"
+   ],
+   "finding": "61 walls of this row are kept only for their listed façades and keep the placeholder massing (height D), the cause found in the c. 1863 sample. None was drawn here. The correction is recorded in cannaregio-c1863-independent-final.json."
+  },
+  {
+   "observation": true,
+   "ids": [
+    "osm-1388413090-e1c61dc06a2baa95"
+   ],
+   "finding": "This 12.4 m storey-rule wall at the west end of the station front stands on ground the bake classes as made after 1808. The 1846 and Ettling plans draw lagoon near this spot, within their registration error (P90 37 and 92 m). Its date is D. Not sampled; recorded for the next bake to check the station ground against a dated plan."
+  },
+  {
+   "observation": true,
+   "ids": [
+    "atlas-transport-2"
+   ],
+   "finding": "The station front on the canal is drawn only as a flat trace with an inland terminus block. The D grades and notes say the photoplan and photographs give no registered footprint. A recorded evidence limit, not counted as a visible error."
+  },
+  {
+   "observation": true,
+   "ids": [
+    "rio-morto-farsetti-fill-before",
+    "period-city-rio-morto-farsetti-fill"
+   ],
+   "finding": "The registered Wagner & Debes (c. 1886) and Baedeker (1913) plans both colour the reach along today’s Rio Terà Farsetti as water. The Rio Morto was therefore still open in 1913, as the bake draws it, which supports Conoscere Venezia’s 1915 against the 1851 of the Wikipedia list. docs/period-city.md now says so. The event’s `effectNote` in events.json, a bake input, can say so at the next bake."
+  }
+ ],
+ "bakeCorrections": [],
+ "checksRun": [
+  "`node scripts/city-audit-tiles.mjs` and `scripts/city-audit-inventory.py` on the shipped tiles for the eight late populations; the seeded draws described under sample.",
+  "Every sampled wall’s tile properties decoded and compared with its source export (`parcels-1846`, `blocks-1500`, `blocks-c1729`, `city-1997`, `today-heights`) for outline (IoU in UTM 33N), height and the six grades, and with the cited CTRN record for measured eaves. Remainders of cut parcels were intersected with the modern water and the other walls of the edition.",
+  "Every sampled wall intersected with every other wall of its edition: no overlap above 1 m².",
+  "Every mandatory feature’s reader record from `featureEvidence` and every event’s dates and sources; the reader dialog opened in Chrome for three sampled walls to confirm the grades shown.",
+  "The medieval houses checked against the export rules: storeys by setting and wall, 3.1 m timber storeys, Dorigo’s 4.45, 8.88 and 12.43 m masonry heights, the covering rule and the 1500 unit each house is clipped from.",
+  "`scripts/review-cameras.mjs` with the plan filtered to the ten Cannaregio rows and the Ponte delle Guglie, on a local release build in Chrome at 1280×800, plus top-down views of the station front and the northern fringe in 1500–1913.",
+  "The registered Ughi, 1846, Ettling, Wagner & Debes and Baedeker plan tiles mosaicked with the Rio Terà Farsetti course, the station-front walls and the walls on ground made after 1808.",
+  "Every cited source URL requested; those that refused scripted access are listed under sourcesNotReached."
+ ],
+ "sourcesOpened": [
+  "https://archive.org/details/bub_gb_xDDJWqHXBpEC",
+  "https://archive.org/details/bub_gb_zz3e2wlZxi0C",
+  "https://archive.org/details/guidetovenetiand0000trin",
+  "https://archive.org/details/polioramapittore10unse/page/n263/mode/1up",
+  "https://archive.org/details/polioramapittore10unse/page/n289/mode/1up",
+  "https://archive.org/details/polioramapittore10unse/page/n298/mode/1up",
+  "https://archive.org/details/sim_illustrated-london-news_1846-01-31_8_196/page/n4/mode/1up",
+  "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636",
+  "https://ark.digitalcommonwealth.org/ark:/50959/k643h212m",
+  "https://ateneoveneto.org/wp-content/uploads/2023/06/Galeazzo.pdf",
+  "https://commons.wikimedia.org/wiki/File:Pietro_Bertoja_-_L%27arrivo_di_Vittorio_Emanuele_II_a_Venezia_il_7_novembre_1866.jpg",
+  "https://commons.wikimedia.org/wiki/File:Ponte_degli_Scalzi_Venezia_07_2017_4297.jpg",
+  "https://commons.wikimedia.org/wiki/File:Scalzi_1934.jpg",
+  "https://commons.wikimedia.org/wiki/File:Scalzi_Neville_1858.jpg",
+  "https://commons.wikimedia.org/wiki/File:Venice_center_1913_map.jpg",
+  "https://commons.wikimedia.org/wiki/Special:Redirect/page/121225956",
+  "https://openlibrary.org/books/OL43748883M",
+  "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LT05_L2SP_191029_19970917_02_T1",
+  "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+  "https://www.bdl.servizirl.it/bdl/bookreader/index.html?path=fe&cdOggetto=1527#page/212/mode/2up",
+  "https://www.canalgrandevenezia.it/palazzi-canal-grande/lato-destro/103-ponti-degli-scalzi",
+  "https://www.clevelandart.org/art/1949.565",
+  "https://www.conoscerevenezia.it/?p=123301",
+  "https://www.conoscerevenezia.it/?p=2364",
+  "https://www.conoscerevenezia.it/?p=37190",
+  "https://www.conoscerevenezia.it/?p=37830",
+  "https://www.conoscerevenezia.it/?p=38265",
+  "https://www.conoscerevenezia.it/?p=5053",
+  "https://www.delcampe.net/en_GB/collectables/postcards/italy/venezia-venice/venezia-la-stazione-carte-postale-postcard-2677200584.html",
+  "https://www.ferrovie.it/portale/leggi.php?id=4527",
+  "https://www.grandistazioni.it/it/le-nostre-stazioni/venezia-s--lucia.html",
+  "https://www.openstreetmap.org/copyright",
+  "https://www.openstreetmap.org/way/172320963",
+  "https://www.openstreetmap.org/way/175849763/history/1",
+  "https://www.openstreetmap.org/way/414602136",
+  "https://www.openstreetmap.org/way/414602154",
+  "https://www.openstreetmap.org/way/414602156",
+  "https://www.openstreetmap.org/way/556558558/history/14",
+  "https://www.rijksmuseum.nl/en/collection/RP-P-1932-467",
+  "https://www.santuariodilucia.it/en/project/sanctuary/",
+  "https://www.venice-tourism.com/en/places/cannaregio-district/church-san-geremia-and-grave-santa-lucia",
+  "https://www.venice-tourism.com/en/places/cannaregio-district/guglie-bridge",
+  "https://iiif.micr.io/HAshs/full/1600,/0/default.jpg (Rijksmuseum RP-P-1932-467, viewed)",
+  "Registered plan tiles public/maps/v1/{c1729,1846,c1863,c1886,1913} (viewed)"
+ ],
+ "sourcesNotReached": [
+  "https://doi.org/10.5281/zenodo.16761169",
+  "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+  "https://www.loc.gov/item/2006629148/",
+  "https://www.loc.gov/item/2001620482/",
+  "https://www.loc.gov/pictures/item/2020684170/",
+  "https://gallica.bnf.fr/ark:/12148/btv1b53075148q/f1",
+  "https://hdl.handle.net/11578/274793",
+  "https://hdl.handle.net/11572/367845",
+  "https://iris.unive.it/bitstream/10579/5624/1/Def.%20EDILIZIAMINOREAVENEZIAXIIIXIVSECOLOMARINANIERO.pdf#page=179",
+  "https://doi.org/10.15184/aqy.2017.164",
+  "https://doi.org/10.1017/S0003598X00088268"
+ ],
+ "sourcesNotReachedNote": "These hosts refused scripted access (HTTP 403) or timed out. The EPFL record resolved at https://zenodo.org/records/16761169, the Ughi and Wagner & Debes plans were read from their registered tiles in public/maps, and the CTRN values from the pinned snapshot data/ctrn-venice.json.gz. Links to the atlas repository answer 404 without a login because it is private; the files exist on main.",
+ "registryEntry": {
+  "status": "passed",
+  "reviewer": "Independent final review · cannaregio (Claude)",
+  "date": "2026-11-28",
+  "note": {
+   "en": "All 12 sampled walls match their sources: 11 parcels, among them a Servi remnant that cites the demolition, and a tall component near Ca’ da Mosto carried back at C. All 24 mandatory records hold, and the Wagner & Debes plan shows the Rio Morto still open, as the bake draws it. Nothing visibly wrong appears from the fixed cameras.",
+   "it": "I 12 muri campionati coincidono con le fonti: 11 particelle, tra cui un residuo dei Servi che cita la demolizione, e un elemento alto presso Ca’ da Mosto riportato con grado C. Le 24 schede obbligatorie sono confermate, e la pianta di Wagner & Debes mostra il rio Morto ancora aperto, come lo disegna la città. Dalle inquadrature fisse non emergono errori visibili."
+  },
+  "record": "/reviews/district-audits/cannaregio-c1886-independent-final.json"
+ }
+}
