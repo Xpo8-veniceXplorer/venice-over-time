@@ -113,7 +113,7 @@ test('both market evidence cards keep the broad roof evidence and unresolved det
       assert.ok(card.includes(packet.markets[id].form[locale]))
       // Six graded rows, one per attribute, matching the drawn walls and roof envelopes.
       const grades = [...card.matchAll(/<summary>([A-D]) · /g)].map(([, grade]) => grade).join('')
-      assert.equal(grades, 'CDDCDB')
+      assert.equal(grades, 'CDDCDA')
       for (const source of [...packet.aerials, ...packet.markets[id].sources]) assert.ok(card.includes(source.title[locale]))
       for (const era of ['c1886', '1913', 'today']) {
         assert.ok(!featureCard(era, 'ordinary-building', locale, properties).includes(packet.position[locale]))

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
+import places from '../data/places.json' with { type: 'json' }
 import { evidenceEditionIds, evidenceSources, featureEvidence } from '../src/city-evidence.js'
 
 // The accuracy standard grades N the roof of open ground, water, paving and roofless
@@ -79,7 +80,24 @@ test('dated events cite the primary or second sources the district audits found'
   assert.equal(giorgio.get('san-giorgio-maggiore-1951').status, 'corroborated')
   assert.ok(giorgio.get('giorgio-teatro-verde-1954').sourceIds.includes('giorgio-cini-census'))
   const lucia = events('1846', 'santa-lucia-before-rail-yards')
-  for (const id of ['santa-lucia-1861', 'santa-lucia-1934']) assert.equal(lucia.get(id).status, 'corroborated', id)
+  assert.equal(lucia.get('santa-lucia-1861').status, 'corroborated')
+  // The jury's report of 6 July 1935 decided the 1934 competition.
+  assert.deepEqual([lucia.get('santa-lucia-1934').status, lucia.get('santa-lucia-1934').latest], ['contemporary-record', 1935])
+})
+
+test('the place story cites the same added sources as the evidence records', () => {
+  const byId = new Map(places.map(place => [place.id, place]))
+  for (const [place, year, sourceId] of [
+    ['campanile-di-san-marco', 1902, 'campanile-donghi-1913-statistics'], ['campanile-di-san-marco', 1912, 'campanile-donghi-1913-statistics'],
+    ['san-giorgio-maggiore', 1791, 'san-giorgio-levi-1890'], ['san-giorgio-maggiore', 1951, 'giorgio-cini-census'],
+    ['santa-lucia', 1861, 'santa-lucia-tassini'], ['santa-lucia', 1934, 'santa-lucia-vallot-jury-1935'],
+    ['ponte-di-rialto', 1590, 'rialto-inscription-1591'], ['ponte-di-rialto', 1592, 'rialto-inscription-1591'],
+  ]) {
+    const observation = byId.get(place).observations.find(entry => entry.year === year)
+    const urls = (observation.citations ?? []).map(({ url }) => url)
+    assert.ok(urls.includes(evidenceSources[sourceId].url), `${place} ${year}`)
+    for (const { title } of observation.citations) assert.ok(title.en && title.it, `${place} ${year}`)
+  }
 })
 
 test('San Giorgio Maggiore has its own graded 1997 and Today forms', () => {

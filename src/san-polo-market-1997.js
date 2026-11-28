@@ -38,9 +38,9 @@ export function marketGrades1997(market) {
       en: 'The 1997 volumes draw no façade materials, finishes, openings or trim. The 1908 photographs and the 1915 view show the buildings, which their 1913 records grade B.',
       it: 'I volumi del 1997 non disegnano materiali, finiture, aperture né decorazioni dei prospetti. Le fotografie del 1908 e la veduta del 1915 mostrano gli edifici, che le schede del 1913 classificano B.',
     } },
-    date: { grade: 'B', note: {
-      en: 'Breda’s report of February 1908 describes the rebuilt market, and the August 1996 and 9 July 1998 aerials show both roofs either side of 17 September 1997.',
-      it: 'La relazione di Breda del febbraio 1908 descrive il mercato ricostruito, e le ortofoto dell’agosto 1996 e del 9 luglio 1998 mostrano entrambe le coperture prima e dopo il 17 settembre 1997.',
+    date: { grade: 'A', note: {
+      en: 'The 1901 plan still shows the iron canopy, and Breda’s report of February 1908, a primary record, describes the new buildings, so the rebuilding falls between 1901 and 1908. Separately, the August 1996 and 9 July 1998 aerials show both roofs either side of 17 September 1997.',
+      it: 'La pianta del 1901 mostra ancora la tettoia in ferro e la relazione di Breda del febbraio 1908, fonte primaria, descrive i nuovi edifici, perciò la ricostruzione cade tra il 1901 e il 1908. Le ortofoto dell’agosto 1996 e del 9 luglio 1998 mostrano inoltre entrambe le coperture prima e dopo il 17 settembre 1997.',
     } },
   }
 }

@@ -167,7 +167,7 @@ placeEvents['san-giorgio-maggiore'].unshift(
 )
 placeEvents['san-giorgio-maggiore'].push(
   datedEvent('giorgio-teatro-verde-1954', 1954, 1954,
-    'Construction of Teatro Verde', 'Costruzione del Teatro Verde',
+    'Inauguration of Teatro Verde', 'Inaugurazione del Teatro Verde',
     bi('The open-air theatre was inaugurated on 11 July 1954. Its building proxy is excluded from the six scenes through 1913.', 'Il teatro all’aperto fu inaugurato l’11 luglio 1954. Il suo volume schematico è escluso dalle sei scene fino al 1913.'),
     ['san-giorgio-maggiore-1951', 'giorgio-cini-census', 'giorgio-teatro-verde-osm'], 'corroborated'),
 )

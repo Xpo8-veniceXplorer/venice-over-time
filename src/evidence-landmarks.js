@@ -278,13 +278,13 @@ export const siteEvidence = {
   'ponte-di-rialto': {
     1997: {
       roof: { grade: 'C', sourceIds: ['rialto-orthophoto-1996', 'rialto-orthophoto-1998', 'rialto-roof-photo-2024'], note: bi(
-        'The August 1996 and 9 July 1998 frames bracket the edition and show the two shop-row roofs and the central roof in plan. Their profile is not legible there, so the model carries back the stepped shop roofs and the central gable that the 2024 photograph shows.',
-        'I fotogrammi dell’agosto 1996 e del 9 luglio 1998 precedono e seguono l’edizione e mostrano in pianta le coperture delle due file di botteghe e quella centrale. Il loro profilo non vi è leggibile, perciò il modello riporta a ritroso i tetti a gradoni delle botteghe e il tetto a capanna centrale visibili nella fotografia del 2024.') },
+        'The August 1996 and 9 July 1998 frames bracket the edition and show the two shop-row roofs and the central roof in plan. Their profile is not legible there. The central gable follows the 2024 photograph, which shows continuous roofs stepping down the ramps; the model’s separate gable over each shop is schematic.',
+        'I fotogrammi dell’agosto 1996 e del 9 luglio 1998 precedono e seguono l’edizione e mostrano in pianta le coperture delle due file di botteghe e quella centrale. Il loro profilo non vi è leggibile. Il tetto a capanna centrale segue la fotografia del 2024, che mostra coperture continue a gradoni lungo le rampe; il tetto a capanna distinto per ogni bottega nel modello è schematico.') },
     },
     today: {
-      roof: { grade: 'B', sourceIds: ['rialto-roof-photo-2024'], note: bi(
-        'The photograph of 20 September 2024 shows the shop-row roofs stepping down the ramps under a grey covering and the gabled roof over the central arch. The pitches and levels are estimated.',
-        'La fotografia del 20 settembre 2024 mostra i tetti delle botteghe che scendono a gradoni lungo le rampe sotto un manto grigio e il tetto a capanna sopra l’arco centrale. Pendenze e quote sono stimate.') },
+      roof: { grade: 'C', sourceIds: ['rialto-roof-photo-2024'], note: bi(
+        'The photograph of 20 September 2024 shows the gabled roof over the central arch and the shop-row roofs as continuous slopes stepping down the ramps under a grey covering. The central gable and the general layout follow it. The model gives each shop its own gable, so the shop roofs are schematic and the roof stays C. Pitches and levels are estimated.',
+        'La fotografia del 20 settembre 2024 mostra il tetto a capanna sopra l’arco centrale e le coperture delle botteghe come falde continue che scendono a gradoni lungo le rampe sotto un manto grigio. Il tetto centrale e la disposizione generale la seguono. Il modello assegna a ogni bottega un proprio tetto a capanna, perciò le coperture delle botteghe sono schematiche e il tetto resta C. Pendenze e quote sono stimate.') },
     },
   },
   'san-giorgio-maggiore': {
@@ -531,11 +531,13 @@ addReference('giorgio-cini-census', 'Teatro Verde · Censimento delle architettu
     limits: bi('States that Vittorio Cini established the Fondazione Giorgio Cini in 1951, that work on the Teatro Verde began in September 1952 and that the theatre was inaugurated on 11 July 1954.',
       'Riferisce che Vittorio Cini istituì la Fondazione Giorgio Cini nel 1951, che i lavori del Teatro Verde iniziarono nel settembre 1952 e che il teatro fu inaugurato l’11 luglio 1954.'),
   })
-addReference('santa-lucia-italia-1934', 'Stazione di Venezia Santa Lucia', 'Italia.it', 'https://www.italia.it/it/veneto/venezia/stazione-di-venezia-santa-lucia', {
-  acquisition: 'inspected',
-  limits: bi('States that in 1934 the architect Virgilio Vallot won a competition for the station, and that construction begun with Angiolo Mazzoni two years later ended only in 1952.',
-    'Riferisce che nel 1934 l’architetto Virgilio Vallot vinse un concorso per la stazione e che la costruzione, avviata con Angiolo Mazzoni due anni dopo, terminò solo nel 1952.'),
-})
+addReference('santa-lucia-vallot-jury-1935', 'Virgilio Vallot · Progetti per Venezia', 'Università Iuav di Venezia · Archivio Progetti',
+  'https://web.archive.org/web/20240712155337/https://www5.iuav.it/homepage/webgraphics/IUAV-PAGINE.INTERNE/IUAV-MOSTREONLINE/VALLOT/vallot.htm', {
+    title: bi('Virgilio Vallot · Progetti per Venezia (Iuav online exhibition, archived 12 July 2024)', 'Virgilio Vallot · Progetti per Venezia (mostra online Iuav, copia del 12 luglio 2024)'),
+    record: 'Relazione [1. stesura], 6 luglio 1935', acquisition: 'inspected',
+    limits: bi('The Archivio Progetti exhibition, curated by Sabina Carboni, quotes the jury’s report of 6 July 1935 on the competition for the new Santa Lucia passenger building: after sessions on 5 and 6 July the jury gave first place to Vallot’s project by four votes to three. It also shows his competition drawings, Solutions A and B, dated 1934.',
+      'La mostra dell’Archivio Progetti, a cura di Sabina Carboni, cita la relazione della commissione del 6 luglio 1935 sul concorso per il nuovo fabbricato viaggiatori di Santa Lucia: dopo le sedute del 5 e 6 luglio la commissione assegnò il primo posto al progetto di Vallot con quattro voti contro tre. Mostra anche i disegni di concorso, Soluzioni A e B, datati 1934.'),
+  })
 for (const [place, event, sourceId, status = 'corroborated'] of [
   ['san-stae', 'san-stae-1127', 'san-stae-veneziamuseo'],
   ['san-stae', 'san-stae-1709', 'san-stae-veneziamuseo'],
@@ -547,13 +549,15 @@ for (const [place, event, sourceId, status = 'corroborated'] of [
   ['san-giorgio-maggiore', 'san-giorgio-maggiore-1951', 'giorgio-cini-census'],
   // Registered with the early rail yard in evidence-revisions.js.
   ['santa-lucia', 'santa-lucia-1861', 'santa-lucia-tassini'],
-  ['santa-lucia', 'santa-lucia-1934', 'santa-lucia-italia-1934'],
+  ['santa-lucia', 'santa-lucia-1934', 'santa-lucia-vallot-jury-1935', 'contemporary-record'],
 ]) {
   const dated = placeEvents[place].find(({ id }) => id === event)
   if (!dated) throw new Error('Missing dated event ' + event)
   dated.sourceIds.push(sourceId)
   dated.status = status
 }
+// The 1934 competition was decided by the jury on 6 July 1935.
+placeEvents['santa-lucia'].find(({ id }) => id === 'santa-lucia-1934').latest = 1935
 
 placeEvents['ponte-dell-accademia'].push(
   datedEvent('accademia-1986-structure', 1986, 1986, 'Wood-clad steel replaces the timber structure', 'L’acciaio rivestito in legno sostituisce la struttura lignea',
