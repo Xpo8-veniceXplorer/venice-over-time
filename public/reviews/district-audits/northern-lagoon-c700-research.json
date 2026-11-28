@@ -1,0 +1,183 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c700",
+  "key": "northern-lagoon/c700",
+  "stage": "research",
+  "status": "passed",
+  "reviewer": "Atlas research review · Northern lagoon 421–c. 840 (Claude)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/northern-lagoon-c700-research.json",
+  "note": {
+    "en": "The register for c. 700 was rechecked against the published reports. At Torcello the earlier quay, the first timber house, the first church and the first baptistery are dated by the excavation sequence, and their presence around 700 is tentative. The 639 inscription keeps its three readings. Altinum’s church was dismantled within the first half of the seventh century. The sources disagree on when the Ammiana burials end. The water levels lack a derivation from measured index points.",
+    "it": "Il registro delle fonti per il 700 circa è stato riverificato sui rapporti pubblicati. A Torcello il molo più antico, la prima casa lignea, la prima chiesa e il primo battistero sono datati dalla sequenza di scavo e la loro presenza intorno al 700 è ipotetica. L’epigrafe del 639 conserva le sue tre letture. La chiesa di Altino fu smontata entro la prima metà del VII secolo. Le fonti non concordano sulla fine delle sepolture di Ammiana. I livelli dell’acqua non derivano ancora da punti indice misurati."
+  },
+  "provenance": {
+    "en": "Run by the implementation agent that made this branch’s corrections. Independence comes from the separate independent stage, run by a reviewer from another model family.",
+    "it": "Eseguito dall’agente che ha apportato le correzioni di questo ramo. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
+  },
+  "branch": "t3/northern-lagoon-stage-reviews",
+  "reviewedFiles": {
+    "data/early-north.json": "8e694f33f959e1214a93f461c9f21fb7bfbf3321b1b131982d2036cfe7545eee",
+    "data/early-torcello-readings.json": "2e6fca4c58c2026f303f77c9af5ee196b19f4bbd324b4bbb1f127804a366e6c7",
+    "data/early-lagoon/geometry.json": "abaaae76f29a19f39aba16c67867a24e8b9df88dfd755845f0d937142bccbae3",
+    "data/early-lagoon/sources.json": "fa9605ad04a6cb767caf3eee765e5058c4a6018f019f3b846b99e59e1fbf8ecb",
+    "data/period-appearance.json": "17ce1fdf90973099503607ef65c45321d0bd9fc479f83cc7fca85b908f158bf3",
+    "data/early-work/altinum-controls.json": "e642dfc8f95830b6bfd34effecfc792faac7b33598a03e2f31026698a06b72fa",
+    "src/early-sites.js": "19a7b94838e847a4e056dd3188f298b11e421f5215d7c7771e0a1001c8e10f6a",
+    "src/early-landscape.js": "fead385f8ef757be5a2ba557e8fadaf4182c95b7e851fd721195568b509eb587",
+    "src/early-landscape-sources.js": "933f14deab10bae4ed3f466a40a613efaa38bcbe66bf8739fac6bc6369e7b0ff",
+    "src/early-editions.js": "6ff74affd7d58e6c5a444217cc404ebfe20d0dc4484afa96c18a89c5d9ad0d64"
+  },
+  "sourcesRead": {
+    "archeomedia2026": {
+      "reference": "Calaon and Ferraris, Altino excavation findings, Archeomedia, 16 October 2026",
+      "url": "https://www.archeomedia.net/altino-ve-la-chiesa-piu-antica-del-territorio-veneziano-riemerge-dallo-scavo-di-ca-foscari/",
+      "access": "read in full in this audit",
+      "checked": "A rectangular hall of about 30 × 20 m, without apse, facing east, founded between the late fourth and the first half of the fifth century on finds from the robbing trenches; foundations of Roman trachyte basoli reused upside down; southwest corner found in 2025 along Via S. Eliodoro; dismantled within the first half of the seventh century, “in accordo con l’epigrafe di Torcello del 639”; radiocarbon dating of the stripped burials is planned."
+    },
+    "torcelloScavata2": {
+      "reference": "Calaon, Torcello Scavata 2 (2014), §§ 2.1.2, 2.3.2.3–5, 3.1, 3.2.3, 4.1 and the Area 5000 matrix, p. 99",
+      "url": "https://iris.unive.it/handle/10278/43962",
+      "access": "not re-read: the repository refused automated access in this audit; relies on the excerpt quoted in the docs and earlier stage records",
+      "checked": "Quay of reused marly limestone on imported caranto; warehouse foundation and plinth; US 5155 second half of the seventh century; wall 5119 stripped between the seventh and eighth centuries; first timber house at the beginning of the eighth century; first church and baptistery in the late seventh or early eighth century."
+    },
+    "calaon2021": {
+      "reference": "Calaon 2021, Le origini di Venezia, Ateneo Veneto lecture transcript, pp. 8, 12–16",
+      "url": "https://ateneoveneto.org/wp-content/uploads/2022/01/TRASCRIZIONE-LEZIONE-CALAON.pdf",
+      "access": "read in full in this audit",
+      "checked": "p. 8: “Attestata vitalità del centro Altinate fino al VII-VIII secolo”. p. 13: Torcello warehouses like those of Classe, partly masonry, partly plastered timber, porticoes on the water, over a metre of caranto brought from Altino; harbour works in the seventh century."
+    },
+    "gelichi2010": {
+      "reference": "Gelichi 2010, L’archeologia nella laguna veneziana e la nascita di una nuova città, Reti Medievali Rivista 11/2, p. 10 and n. 55",
+      "url": "https://doi.org/10.6092/1593-2214/53",
+      "access": "read in full in this audit",
+      "checked": "p. 10: at San Lorenzo di Ammiana a sequence beginning in late antiquity with “una struttura abitativa di un certo pregio”, continuing to an eleventh-century parish church; the walls read as a Byzantine fort are recent; the church structures do not predate 1000. n. 55: the 639 inscription and its readings."
+    },
+    "venturi2018": {
+      "reference": "Venturi 2018, Opus sectile pavimentale, Ca’ Foscari thesis, pp. 6–9",
+      "url": "https://unitesi.unive.it/retrieve/3703baf4-f8b2-461d-9277-d98cebe97af6/989193-1218175.pdf",
+      "access": "not re-read: the repository refused automated access in this audit; relies on the excerpt quoted in the docs and earlier stage records",
+      "checked": "A smaller rectangular three-aisled first basilica on the cathedral site."
+    },
+    "housley2004": {
+      "reference": "Housley, Ammerman and McClennen 2004, That Sinking Feeling, Journal of Wetland Archaeology 4, pp. 147–150",
+      "url": "https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf",
+      "access": "read in full in this audit",
+      "checked": "p. 148: San Francesco del Deserto palisades from the late fourth (phase II) to the early sixth century (phase X), after Ammerman and McClennen 2001; AMS dates on two pegs of a boat from the 1993 trench give AD 425–550. Torcello: earliest structure beneath the fourth nave and north of the basilica; two fifth-century walls below the portico; sixth-century timber-framed houses on stone and tile footings. p. 149: first baptistery built at the end of the seventh century on glass and coins."
+    },
+    "ammiana2007": {
+      "reference": "Ca’ Foscari, Motta di San Lorenzo in Ammiana, 2007 campaign, “I primi risultati della ricerca”",
+      "url": "https://web.archive.org/web/20080929023253/http://www.arcmed-venezia.it/lorenzo.html",
+      "access": "read in full in this audit",
+      "checked": "The 2007 trenches stopped above the Roman levels; residual mosaic tesserae and sesquipedalian bricks; the “castrum” wall is a line of pillars earlier than the twelfth century; a multi-phase cemetery “dal VI almeno al IX secolo”."
+    },
+    "ammianaSummary": {
+      "reference": "Ammiana, Motta di San Lorenzo, Wikipedia summary of Gelichi, Moine et al. 2012",
+      "url": "https://en.wikipedia.org/wiki/Ammiana#The_surviving_islands",
+      "access": "read in full in this audit",
+      "checked": "Resettlement in the sixth century after reclamation; a cemetery for about fifty years between the late sixth and early seventh centuries; mid-seventh-century reclamation and resumed settlement; no transport amphorae after the late seventh or early eighth century."
+    },
+    "gelichi2016": {
+      "reference": "Gelichi 2016, Castles on the Water?, pp. 267–268",
+      "url": "https://iris.unive.it/handle/10278/3677671",
+      "access": "not re-read: the repository refused automated access in this audit; relies on the excerpt quoted in the docs and earlier stage records",
+      "checked": "Funerary activity and a gap in known occupation levels until the tenth century, as quoted in docs/early-work/north.md."
+    }
+  },
+  "eventList": [
+    {
+      "event": "Altinum church dismantled",
+      "earliest": "7th century",
+      "latest": "first half of the 7th century",
+      "record": "Calaon and Ferraris, Archeomedia 2026",
+      "grade": "C"
+    },
+    {
+      "event": "Torcello warehouse use deposit US 5155",
+      "earliest": "second half of the 7th century",
+      "latest": "—",
+      "record": "Malaguti, Torcello Scavata 2, § 3.2.3",
+      "grade": "C"
+    },
+    {
+      "event": "Torcello first baptistery built",
+      "earliest": "end of the 7th century",
+      "latest": "early 8th century",
+      "record": "Housley et al. 2004, p. 149; Calaon",
+      "grade": "C"
+    },
+    {
+      "event": "Torcello first timber house",
+      "earliest": "beginning of the 8th century",
+      "latest": "—",
+      "record": "Area 5000 matrix, p. 99",
+      "grade": "C"
+    },
+    {
+      "event": "Ammiana cemetery ends",
+      "earliest": "early 7th century",
+      "latest": "9th century",
+      "record": "Summary of the 2012 report against the 2007 field report",
+      "grade": "D"
+    }
+  ],
+  "contestedReadings": [
+    {
+      "en": "The 639 inscription: Lazzarini and Pertusi read a local foundation, Cessi a stone brought from Cittanova, Gelichi a doubtful origin. The reader switches between them.",
+      "it": "L’epigrafe del 639: Lazzarini e Pertusi vi leggono una fondazione locale, Cessi una pietra portata da Cittanova, Gelichi un’origine dubbia. La scheda consente di passare da una lettura all’altra."
+    },
+    {
+      "en": "The end of the Ammiana cemetery: the 2007 field report against the summary of the 2012 report. Recorded as an evidence limit.",
+      "it": "La fine del sepolcreto di Ammiana: la relazione di scavo del 2007 rispetto alla sintesi del rapporto del 2012. Registrata come limite delle fonti."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "water-levels",
+      "en": "The low, working and high water levels are editorial, not derived from measured index points. Task W1 (PR #234) derives them.",
+      "it": "I livelli dell’acqua basso, di riferimento e alto sono editoriali e non derivano da punti indice misurati. Il compito W1 (PR #234) li ricava."
+    },
+    {
+      "id": "shore-and-ground",
+      "en": "No dated local shoreline or ground level tied to the 1897 datum. Terrain heights stay D. Recorded in docs/early-work/north.md.",
+      "it": "Mancano linee di riva e quote del terreno locali datate e riferite allo zero del 1897. Le altezze del terreno restano D. Registrato in docs/early-work/north.md."
+    },
+    {
+      "id": "unread-reports",
+      "en": "Reports whose repositories refused automated access are marked in sourcesRead; their readings rest on the quoted excerpts.",
+      "it": "I rapporti i cui archivi hanno rifiutato l’accesso automatico sono segnalati in sourcesRead; le relative letture si basano sugli estratti citati."
+    }
+  ],
+  "acquisitions": [
+    {
+      "action": "Surveyed plans and levels for Torcello, San Lorenzo di Ammiana, Lio Piccolo and San Francesco del Deserto, and the 2025–2026 Altinum church plans",
+      "record": "docs/human-actions.md, action 7",
+      "status": "open, human-only"
+    },
+    {
+      "action": "Reuse terms for the GNA coordinate extracts of Campo Rialto (295) and Sparesera (189)",
+      "record": "docs/human-actions.md, action 8",
+      "status": "open, human-only"
+    },
+    {
+      "action": "The July 2007 Altinum aerial plan and geophysical grids in their original reference system",
+      "record": "docs/human-actions.md, action 10",
+      "status": "open, human-only"
+    },
+    {
+      "action": "Library copies of the reports that refused automated access (Torcello Scavata 2, Cottica et al. 2026, Gelichi 2016, the 2012 Ammiana report)",
+      "record": "docs/human-actions.md, action 14",
+      "status": "open, human-only"
+    }
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Atlas research review · Northern lagoon 421–c. 840 (Claude)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "The register for c. 700 was rechecked against the published reports. At Torcello the earlier quay, the first timber house, the first church and the first baptistery are dated by the excavation sequence, and their presence around 700 is tentative. The 639 inscription keeps its three readings. Altinum’s church was dismantled within the first half of the seventh century. The sources disagree on when the Ammiana burials end. The water levels lack a derivation from measured index points.",
+      "it": "Il registro delle fonti per il 700 circa è stato riverificato sui rapporti pubblicati. A Torcello il molo più antico, la prima casa lignea, la prima chiesa e il primo battistero sono datati dalla sequenza di scavo e la loro presenza intorno al 700 è ipotetica. L’epigrafe del 639 conserva le sue tre letture. La chiesa di Altino fu smontata entro la prima metà del VII secolo. Le fonti non concordano sulla fine delle sepolture di Ammiana. I livelli dell’acqua non derivano ancora da punti indice misurati."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c700-research.json"
+  }
+}

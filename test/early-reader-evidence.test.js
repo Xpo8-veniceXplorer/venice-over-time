@@ -141,8 +141,11 @@ test('the northern 421 reader labels inapplicable roofs and keeps current notes 
     assert.match(north, /San Francesco del Deserto/)
     assert.doesNotMatch(north, /31-cell|31 unità|common excavation reference|riferimento di scavo comune/)
     assert.doesNotMatch(review('c540'), /Current release|Edizione attuale/)
-    for (const suffix of ['-research', '-artist', '-editor', '']) {
-      assert.ok(north.includes(`href="${prefix}${suffix}.json">${locale === 'it' ? 'Rapporto storico' : 'Historical review report'}</a>`))
+    // The links follow the recorded decisions, so the coordinator can record the stage reruns.
+    for (const stage of ['research', 'artist', 'editor', 'independent']) {
+      const { record } = reviewRecords['northern-lagoon/421'][stage]
+      assert.ok(record.startsWith(prefix))
+      assert.ok(north.includes(`href="${record}">${locale === 'it' ? 'Rapporto storico' : 'Historical review report'}</a>`), stage)
     }
 
     const roof = locale === 'it' ? 'Tetto' : 'Roof'

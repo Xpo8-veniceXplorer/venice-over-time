@@ -1,0 +1,2495 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c700",
+  "key": "northern-lagoon/c700",
+  "stage": "editor",
+  "status": "passed",
+  "reviewer": "Atlas historical editor · Northern lagoon 421–c. 840 (Claude)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/northern-lagoon-c700-editor.json",
+  "note": {
+    "en": "Every site and polygon was checked: 6 sites and 34 terrain cells, 240 stored grades. Corrections changed 25 grades (11.0% of the applicable grades before correction), and none fails now. Terrain, the quay, the stripped Altinum church site and the Ammiana burials now carry roof N. Twenty cells covering about 76.9 km² change class between the low and high water scenarios.",
+    "it": "Ogni sito e poligono è stato verificato: 6 siti e 34 unità di terreno, 240 gradi registrati. Sono stati corretti 25 gradi (11,0% dei gradi applicabili prima della correzione) e ora nessuno risulta errato. Il terreno, il molo, il sito spoliato della chiesa di Altino e le sepolture di Ammiana hanno ora tetto N. Venti unità, per circa 76,9 km², cambiano classe tra lo scenario basso e quello alto."
+  },
+  "provenance": {
+    "en": "Run by the implementation agent that made this branch’s corrections. Independence comes from the separate independent stage, run by a reviewer from another model family.",
+    "it": "Eseguito dall’agente che ha apportato le correzioni di questo ramo. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
+  },
+  "branch": "t3/northern-lagoon-stage-reviews",
+  "reviewedFiles": {
+    "data/early-north.json": "8e694f33f959e1214a93f461c9f21fb7bfbf3321b1b131982d2036cfe7545eee",
+    "data/early-torcello-readings.json": "2e6fca4c58c2026f303f77c9af5ee196b19f4bbd324b4bbb1f127804a366e6c7",
+    "data/early-lagoon/geometry.json": "abaaae76f29a19f39aba16c67867a24e8b9df88dfd755845f0d937142bccbae3",
+    "data/early-lagoon/sources.json": "fa9605ad04a6cb767caf3eee765e5058c4a6018f019f3b846b99e59e1fbf8ecb",
+    "data/period-appearance.json": "17ce1fdf90973099503607ef65c45321d0bd9fc479f83cc7fca85b908f158bf3",
+    "data/early-work/altinum-controls.json": "e642dfc8f95830b6bfd34effecfc792faac7b33598a03e2f31026698a06b72fa",
+    "src/early-sites.js": "19a7b94838e847a4e056dd3188f298b11e421f5215d7c7771e0a1001c8e10f6a",
+    "src/early-landscape.js": "fead385f8ef757be5a2ba557e8fadaf4182c95b7e851fd721195568b509eb587",
+    "src/early-landscape-sources.js": "933f14deab10bae4ed3f466a40a613efaa38bcbe66bf8739fac6bc6369e7b0ff",
+    "src/early-editions.js": "6ff74affd7d58e6c5a444217cc404ebfe20d0dc4484afa96c18a89c5d9ad0d64"
+  },
+  "scope": "Editor audit of every dated site and every land and water polygon in the area–edition (no sampling), tracing each attribute to its source.",
+  "gradeScore": {
+    "storedSlots": 240,
+    "applicable": 203,
+    "notApplicable": 37,
+    "correctedInThisBranch": 25,
+    "failingAfterCorrection": 0,
+    "failurePercentBeforeCorrection": 10.96,
+    "failurePercentAfterCorrection": 0,
+    "byAttribute": {
+      "position": {
+        "supported": 40,
+        "corrected": 0,
+        "notApplicable": 0
+      },
+      "footprint": {
+        "supported": 40,
+        "corrected": 0,
+        "notApplicable": 0
+      },
+      "height": {
+        "supported": 40,
+        "corrected": 0,
+        "notApplicable": 0
+      },
+      "roof": {
+        "supported": 3,
+        "corrected": 25,
+        "notApplicable": 37
+      },
+      "appearance": {
+        "supported": 40,
+        "corrected": 0,
+        "notApplicable": 0
+      },
+      "date": {
+        "supported": 40,
+        "corrected": 0,
+        "notApplicable": 0
+      }
+    }
+  },
+  "checks": {
+    "sites": 6,
+    "terrainCells": 34,
+    "scenarioChecks": 102,
+    "scenarioChecksPassed": 102,
+    "sensitiveCells": 20,
+    "sensitiveAreaM2": 76929840.25,
+    "engineeringErrors": 0,
+    "waterLevelsMZMPS": {
+      "low": -1.7,
+      "working": -1.5,
+      "high": -0.9
+    }
+  },
+  "corrections": [
+    {
+      "id": "altinum-episcopal-spoliation",
+      "attribute": "roof",
+      "from": "D",
+      "to": "N"
+    },
+    {
+      "id": "torcello-port-bank-evidence",
+      "attribute": "roof",
+      "from": "D",
+      "to": "N"
+    },
+    {
+      "id": "ammiana-cemetery",
+      "attribute": "roof",
+      "from": "D",
+      "to": "N"
+    },
+    {
+      "id": "c700-altinum-1",
+      "attribute": "roof",
+      "from": "D",
+      "to": "N"
+    },
+    {
+      "id": "c700-ammiana-1",
+      "attribute": "roof",
+      "from": "D",
+      "to": "N"
+    },
+    {
+      "id": "c700-ammiana-motta-1",
+      "attribute": "roof",
+      "from": "D",
+      "to": "N"
+    },
+    {
+      "id": "c700-costanziaco-1",
+      "attribute": "roof",
+      "from": "D",
+      "to": "N"
+    },
+    {
+      "id": "c700-costanziaco-la-cura-1",
+      "attribute": "roof",
+      "from": "D",
+      "to": "N"
+    },
+    {
+      "id": "c700-murano-flats-1",
+      "attribute": "roof",
+      "from": "D",
+      "to": "N"
+    },
+    {
+      "id": "c700-northern-margin-1",
+      "attribute": "roof",
+      "from": "D",
+      "to": "N"
+    },
+    {
+      "id": "c700-northern-margin-2",
+      "attribute": "roof",
+      "from": "D",
+      "to": "N"
+    },
+    {
+      "id": "c700-piave-vecchia-1",
+      "attribute": "roof",
+      "from": "D",
+      "to": "N"
+    },
+    {
+      "id": "c700-san-francesco-marsh-1",
+      "attribute": "roof",
+      "from": "D",
+      "to": "N"
+    },
+    {
+      "id": "c700-sant-erasmo-1",
+      "attribute": "roof",
+      "from": "D",
+      "to": "N"
+    },
+    {
+      "id": "c700-sant-erasmo-2",
+      "attribute": "roof",
+      "from": "D",
+      "to": "N"
+    },
+    {
+      "id": "c700-sant-erasmo-inlet-1",
+      "attribute": "roof",
+      "from": "D",
+      "to": "N"
+    },
+    {
+      "id": "c700-sant-erasmo-inlet-2",
+      "attribute": "roof",
+      "from": "D",
+      "to": "N"
+    },
+    {
+      "id": "c700-sile-inflow-1",
+      "attribute": "roof",
+      "from": "D",
+      "to": "N"
+    },
+    {
+      "id": "c700-torcello-cathedral-ground-1",
+      "attribute": "roof",
+      "from": "D",
+      "to": "N"
+    },
+    {
+      "id": "c700-torcello-channel-1",
+      "attribute": "roof",
+      "from": "D",
+      "to": "N"
+    },
+    {
+      "id": "c700-torcello-delta-1",
+      "attribute": "roof",
+      "from": "D",
+      "to": "N"
+    },
+    {
+      "id": "c700-torcello-delta-2",
+      "attribute": "roof",
+      "from": "D",
+      "to": "N"
+    },
+    {
+      "id": "c700-torcello-port-1",
+      "attribute": "roof",
+      "from": "D",
+      "to": "N"
+    },
+    {
+      "id": "c700-torcello-shore-1",
+      "attribute": "roof",
+      "from": "D",
+      "to": "N"
+    },
+    {
+      "id": "c700-treporti-flats-1",
+      "attribute": "roof",
+      "from": "D",
+      "to": "N"
+    }
+  ],
+  "findings": [
+    {
+      "id": "altinum-episcopal-spoliation",
+      "layer": "site",
+      "label": {
+        "en": "Altinum · Former episcopal church site",
+        "it": "Altino · Sito dell’antica chiesa episcopale"
+      },
+      "owners": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "site/altinum/altinum-late-church",
+        "site/altinum/osm-altino"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "The hall’s approximate position at Via Sant’Eliodoro."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "The reported 30 × 20 m outline over the robbing trenches."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Flat marker over robbing trenches. No standing height. Altinum is not a detailed site in c. 700."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "The hall was dismantled by the first half of the seventh century, so no roof remained.",
+          "correctedFrom": "D"
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Generic marker tint, with no appearance record."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "The excavators propose dismantling within the first half of the seventh century, partly on the disputed link with the 639 inscription. The date refers to the building."
+        }
+      }
+    },
+    {
+      "id": "torcello-port-bank-evidence",
+      "layer": "site",
+      "label": {
+        "en": "Torcello · Earlier quay evidence",
+        "it": "Torcello · Testimonianze del molo precedente"
+      },
+      "owners": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "site/torcello/torcello-scavata-quay",
+        "site/torcello/torcello-warehouse-use-deposit",
+        "site/torcello/torcello-warehouse-stripping",
+        "site/torcello/calaon-2019",
+        "site/torcello/osm-torcello",
+        "site/torcello/calaon-2021"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "At the c. 540 quay proxy."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Repeats the c. 540 quay strip, an inferred envelope."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No excavation preserves a standing height. D is allowed for height before 900."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "A quay has no roof.",
+          "correctedFrom": "D"
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Reused marly limestone (Torcello Scavata 2)."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "The quay predates the warehouse and part of it was excavated in place. Trombin places the stripping of wall 5119 between the seventh and eighth centuries. Its remains are inferred to exist around 700."
+        }
+      }
+    },
+    {
+      "id": "torcello-canal-housing-evidence",
+      "layer": "site",
+      "label": {
+        "en": "Torcello · Early timber housing evidence",
+        "it": "Torcello · Testimonianze delle prime abitazioni lignee"
+      },
+      "owners": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "site/torcello/torcello-scavata-area-5000",
+        "site/torcello/calaon-2019",
+        "site/torcello/osm-torcello",
+        "site/torcello/torcello-scavata-matrix",
+        "site/torcello/torcello-warehouse-use-deposit"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "At the Area 5000 warehouse site."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Repeats the warehouse’s inferred plan, because the posts cut the stripped warehouse."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No excavation preserves a standing height. D is allowed for height before 900."
+        },
+        "roof": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The house had a roof of unknown form. The roof form is unknown. D is allowed for roof before 900."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Yellow clay make-up alternating with dark occupation layers (Torcello Scavata 2)."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "The Area 5000 matrix (p. 99) dates the first timber house to the beginning of the eighth century, so its presence around 700 is tentative."
+        }
+      }
+    },
+    {
+      "id": "torcello-cathedral-first",
+      "layer": "site",
+      "label": {
+        "en": "Torcello · Early episcopal church floor",
+        "it": "Torcello · Pavimento della prima chiesa episcopale"
+      },
+      "owners": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "site/torcello/torcello-inscription-readings",
+        "site/torcello/gelichi-2010",
+        "site/torcello/torcello-cathedral-phases",
+        "site/torcello/torcello-scavata-church-sequence",
+        "site/torcello/osm-torcello"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Inside the later cathedral and on its axis."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "A 31 × 17 m envelope after the proposed smaller three-aisled basilica (Venturi 2018, pp. 6–9)."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No excavation preserves a standing height. D is allowed for height before 900."
+        },
+        "roof": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The roof form is unknown. D is allowed for roof before 900."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Excavated cocciopesto flooring; its colour is inferred."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Calaon dates the first church to the late seventh or early eighth century, so its presence around 700 is tentative. The three readings of the 639 inscription are switchable."
+        }
+      }
+    },
+    {
+      "id": "torcello-baptistery-first",
+      "layer": "site",
+      "label": {
+        "en": "Torcello · First baptistery site",
+        "it": "Torcello · Sito del primo battistero"
+      },
+      "owners": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "site/torcello/torcello-scavata-church-sequence",
+        "site/torcello/torcello-cathedral-phases",
+        "site/torcello/gelichi-2010",
+        "site/torcello/osm-torcello-baptistery"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Centred on the mapped remains in front of the church (OpenStreetMap way 1563057420)."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "A simplified octagon sized to the mapped remains. An octagonal exterior is one proposed form."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No excavation preserves a standing height. D is allowed for height before 900."
+        },
+        "roof": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The roof form is unknown. D is allowed for roof before 900."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "A pale tint marks the foundation area and claims no material."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Housley et al., p. 149: built at the end of the seventh century, on window glass and coins. Calaon gives the late seventh or early eighth century, so its presence around 700 is tentative."
+        }
+      }
+    },
+    {
+      "id": "ammiana-cemetery",
+      "layer": "site",
+      "label": {
+        "en": "San Lorenzo di Ammiana · Early medieval burials",
+        "it": "San Lorenzo di Ammiana · Sepolture altomedievali"
+      },
+      "owners": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "site/san-lorenzo-di-ammiana/ammiana-excavations-preview",
+        "site/san-lorenzo-di-ammiana/gelichi-2010",
+        "site/san-lorenzo-di-ammiana/ammiana-castratium-gelichi",
+        "site/san-lorenzo-di-ammiana/ammiana-wikidata"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "The same islet marker."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The extent of the burials is unknown."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Non-detailed site; no height."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "A burial ground has no roof.",
+          "correctedFrom": "D"
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Generic tint."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The 2007 field report describes a cemetery from at least the sixth to the ninth century. A summary of the 2012 report confines it to about fifty years in the late sixth and early seventh centuries. Gelichi (2016) could not be re-read. Whether burial reached 700 is unresolved, so the date stays D."
+        }
+      }
+    },
+    {
+      "id": "c700-altinum-1",
+      "layer": "terrain",
+      "label": {
+        "en": "Altinum rise",
+        "it": "Rialzo di Altino"
+      },
+      "zone": "altinum",
+      "owners": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/altinum",
+        "landscape/north2017"
+      ],
+      "surfaceM": 0.95,
+      "areaM2": 754312.55,
+      "classes": {
+        "low": "land",
+        "working": "land",
+        "high": "land"
+      },
+      "sensitive": false,
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Ninfo et al. 2009 map the Roman city on the mainland edge, and Fontana et al. give the regional setting. The cell edge around the city is authored."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof.",
+          "correctedFrom": "D"
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c700-ammiana-1",
+      "layer": "terrain",
+      "label": {
+        "en": "Ammiana low islands",
+        "it": "Isole basse di Ammiana"
+      },
+      "zone": "ammiana",
+      "owners": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/ammiana",
+        "landscape/north2017"
+      ],
+      "surfaceM": -1.41,
+      "areaM2": 1866666.5,
+      "classes": {
+        "low": "marsh",
+        "working": "marsh",
+        "high": "channel"
+      },
+      "sensitive": true,
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "The Ammiana island group lies east of Torcello (Gelichi and Moine 2012, preview fig. 1). The low-islands outline is authored."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof.",
+          "correctedFrom": "D"
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c700-ammiana-motta-1",
+      "layer": "terrain",
+      "label": {
+        "en": "San Lorenzo di Ammiana",
+        "it": "San Lorenzo di Ammiana"
+      },
+      "zone": "ammiana-motta",
+      "owners": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/ammiana",
+        "landscape/north1983"
+      ],
+      "surfaceM": -0.78,
+      "areaM2": 4251.06,
+      "classes": {
+        "low": "land",
+        "working": "land",
+        "high": "marsh"
+      },
+      "sensitive": true,
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Centred on the Motta di San Lorenzo located by the excavation publication. The outline is authored."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof.",
+          "correctedFrom": "D"
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c700-costanziaco-1",
+      "layer": "terrain",
+      "label": {
+        "en": "Sant’Ariano at Costanziaco",
+        "it": "Sant’Ariano a Costanziaco"
+      },
+      "zone": "costanziaco",
+      "owners": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/costanziaco",
+        "landscape/north1983"
+      ],
+      "surfaceM": -1.16,
+      "areaM2": 38342.38,
+      "classes": {
+        "low": "land",
+        "working": "land",
+        "high": "mudflat"
+      },
+      "sensitive": true,
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "The Costanziaco investigations locate former inhabited ground in the northern lagoon broadly. The outline is authored."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof.",
+          "correctedFrom": "D"
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c700-costanziaco-la-cura-1",
+      "layer": "terrain",
+      "label": {
+        "en": "La Cura at Costanziaco",
+        "it": "La Cura a Costanziaco"
+      },
+      "zone": "costanziaco-la-cura",
+      "owners": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/costanziaco",
+        "landscape/north1983"
+      ],
+      "surfaceM": -1.23,
+      "areaM2": 78679.95,
+      "classes": {
+        "low": "land",
+        "working": "marsh",
+        "high": "mudflat"
+      },
+      "sensitive": true,
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "The La Cura locality of the Costanziaco investigations, at the same broad scale."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof.",
+          "correctedFrom": "D"
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c700-east-barrier-1",
+      "layer": "terrain",
+      "label": {
+        "en": "Eastern barrier",
+        "it": "Cordone litoraneo orientale"
+      },
+      "zone": "east-barrier",
+      "owners": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/north2017"
+      ],
+      "surfaceM": -0.25,
+      "areaM2": 4718790.19,
+      "classes": {
+        "low": "land",
+        "working": "land",
+        "high": "land"
+      },
+      "sensitive": false,
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Fontana et al. (PDF p. 4) refer to the sandy barriers of the coast; Bondesan’s regional morphology supports a barrier setting. The drawn continuation is schematic."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c700-lagoon-1",
+      "layer": "terrain",
+      "label": {
+        "en": "Lagoon basin",
+        "it": "Bacino lagunare"
+      },
+      "zone": "lagoon",
+      "owners": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/basins"
+      ],
+      "surfaceM": -3.1,
+      "areaM2": 57146347.67,
+      "classes": {
+        "low": "channel",
+        "working": "channel",
+        "high": "channel"
+      },
+      "sensitive": false,
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Favero and Serandrei Barbero pp. 84–85 describe the lagoon sectors behind the barrier; Bondesan gives the basin at regional scale. The cells are residual parts of one authored basin."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c700-lagoon-2",
+      "layer": "terrain",
+      "label": {
+        "en": "Lagoon basin",
+        "it": "Bacino lagunare"
+      },
+      "zone": "lagoon",
+      "owners": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/basins"
+      ],
+      "surfaceM": -3.1,
+      "areaM2": 87080.55,
+      "classes": {
+        "low": "channel",
+        "working": "channel",
+        "high": "channel"
+      },
+      "sensitive": false,
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Favero and Serandrei Barbero pp. 84–85 describe the lagoon sectors behind the barrier; Bondesan gives the basin at regional scale. The cells are residual parts of one authored basin."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c700-lagoon-3",
+      "layer": "terrain",
+      "label": {
+        "en": "Lagoon basin",
+        "it": "Bacino lagunare"
+      },
+      "zone": "lagoon",
+      "owners": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/basins"
+      ],
+      "surfaceM": -3.1,
+      "areaM2": 6897.84,
+      "classes": {
+        "low": "channel",
+        "working": "channel",
+        "high": "channel"
+      },
+      "sensitive": false,
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Favero and Serandrei Barbero pp. 84–85 describe the lagoon sectors behind the barrier; Bondesan gives the basin at regional scale. The cells are residual parts of one authored basin."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c700-lagoon-4",
+      "layer": "terrain",
+      "label": {
+        "en": "Lagoon basin",
+        "it": "Bacino lagunare"
+      },
+      "zone": "lagoon",
+      "owners": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/basins"
+      ],
+      "surfaceM": -3.1,
+      "areaM2": 18307966.7,
+      "classes": {
+        "low": "channel",
+        "working": "channel",
+        "high": "channel"
+      },
+      "sensitive": false,
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Favero and Serandrei Barbero pp. 84–85 describe the lagoon sectors behind the barrier; Bondesan gives the basin at regional scale. The cells are residual parts of one authored basin."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c700-lagoon-5",
+      "layer": "terrain",
+      "label": {
+        "en": "Lagoon basin",
+        "it": "Bacino lagunare"
+      },
+      "zone": "lagoon",
+      "owners": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/basins"
+      ],
+      "surfaceM": -3.1,
+      "areaM2": 343884.07,
+      "classes": {
+        "low": "channel",
+        "working": "channel",
+        "high": "channel"
+      },
+      "sensitive": false,
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Favero and Serandrei Barbero pp. 84–85 describe the lagoon sectors behind the barrier; Bondesan gives the basin at regional scale. The cells are residual parts of one authored basin."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c700-landward-marsh-1",
+      "layer": "terrain",
+      "label": {
+        "en": "Landward wetland margin",
+        "it": "Margine umido di gronda"
+      },
+      "zone": "landward-marsh",
+      "owners": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983",
+        "landscape/rivers"
+      ],
+      "surfaceM": -1.66,
+      "areaM2": 29552514.6,
+      "classes": {
+        "low": "marsh",
+        "working": "mudflat",
+        "high": "channel"
+      },
+      "sensitive": true,
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Favero and Serandrei Barbero p. 85: the sector nearest the mainland was invaded by lagoon water at the end of the Roman period or later. Bondesan and Furlanetto §§12–13 give the river setting."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c700-landward-marsh-2",
+      "layer": "terrain",
+      "label": {
+        "en": "Landward wetland margin",
+        "it": "Margine umido di gronda"
+      },
+      "zone": "landward-marsh",
+      "owners": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983",
+        "landscape/rivers"
+      ],
+      "surfaceM": -1.66,
+      "areaM2": 427632.08,
+      "classes": {
+        "low": "marsh",
+        "working": "mudflat",
+        "high": "channel"
+      },
+      "sensitive": true,
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Favero and Serandrei Barbero p. 85: the sector nearest the mainland was invaded by lagoon water at the end of the Roman period or later. Bondesan and Furlanetto §§12–13 give the river setting."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c700-landward-marsh-3",
+      "layer": "terrain",
+      "label": {
+        "en": "Landward wetland margin",
+        "it": "Margine umido di gronda"
+      },
+      "zone": "landward-marsh",
+      "owners": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983",
+        "landscape/rivers"
+      ],
+      "surfaceM": -1.66,
+      "areaM2": 11768780.79,
+      "classes": {
+        "low": "marsh",
+        "working": "mudflat",
+        "high": "channel"
+      },
+      "sensitive": true,
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Favero and Serandrei Barbero p. 85: the sector nearest the mainland was invaded by lagoon water at the end of the Roman period or later. Bondesan and Furlanetto §§12–13 give the river setting."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c700-landward-marsh-4",
+      "layer": "terrain",
+      "label": {
+        "en": "Landward wetland margin",
+        "it": "Margine umido di gronda"
+      },
+      "zone": "landward-marsh",
+      "owners": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983",
+        "landscape/rivers"
+      ],
+      "surfaceM": -1.66,
+      "areaM2": 1979335.91,
+      "classes": {
+        "low": "marsh",
+        "working": "mudflat",
+        "high": "channel"
+      },
+      "sensitive": true,
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Favero and Serandrei Barbero p. 85: the sector nearest the mainland was invaded by lagoon water at the end of the Roman period or later. Bondesan and Furlanetto §§12–13 give the river setting."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c700-mainland-1",
+      "layer": "terrain",
+      "label": {
+        "en": "Mainland rise",
+        "it": "Rialzo di terraferma"
+      },
+      "zone": "mainland",
+      "owners": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/rivers",
+        "landscape/altinum"
+      ],
+      "surfaceM": 0.3,
+      "areaM2": 130262704.06,
+      "classes": {
+        "low": "land",
+        "working": "land",
+        "high": "land"
+      },
+      "sensitive": false,
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Bondesan and Furlanetto support the regional alluvial plain; Ninfo et al. locate Altinum as a northeastern control."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c700-mainland-2",
+      "layer": "terrain",
+      "label": {
+        "en": "Mainland rise",
+        "it": "Rialzo di terraferma"
+      },
+      "zone": "mainland",
+      "owners": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/rivers",
+        "landscape/altinum"
+      ],
+      "surfaceM": 0.3,
+      "areaM2": 1676653.31,
+      "classes": {
+        "low": "land",
+        "working": "land",
+        "high": "land"
+      },
+      "sensitive": false,
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Bondesan and Furlanetto support the regional alluvial plain; Ninfo et al. locate Altinum as a northeastern control."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c700-murano-flats-1",
+      "layer": "terrain",
+      "label": {
+        "en": "Murano low islands",
+        "it": "Isole basse di Murano"
+      },
+      "zone": "murano-flats",
+      "owners": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/basins"
+      ],
+      "surfaceM": -1.34,
+      "areaM2": 2024128.29,
+      "classes": {
+        "low": "land",
+        "working": "marsh",
+        "high": "mudflat"
+      },
+      "sensitive": true,
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Flats around the Murano group at regional scale (Bondesan; Ammerman et al. 2017 on central-lagoon landforms)."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof.",
+          "correctedFrom": "D"
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c700-northern-margin-1",
+      "layer": "terrain",
+      "label": {
+        "en": "Lio Piccolo and Lio Maggiore margin",
+        "it": "Margine di Lio Piccolo e Lio Maggiore"
+      },
+      "zone": "northern-margin",
+      "owners": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/north2025",
+        "landscape/north2017",
+        "landscape/north1983"
+      ],
+      "surfaceM": -1.59,
+      "areaM2": 8975284.34,
+      "classes": {
+        "low": "marsh",
+        "working": "mudflat",
+        "high": "channel"
+      },
+      "sensitive": true,
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "The northern lagoon margin after Favero and Serandrei Barbero’s palaeogeography, Fontana et al. and the submerged Roman sites of Beltrame et al."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof.",
+          "correctedFrom": "D"
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c700-northern-margin-2",
+      "layer": "terrain",
+      "label": {
+        "en": "Lio Piccolo and Lio Maggiore margin",
+        "it": "Margine di Lio Piccolo e Lio Maggiore"
+      },
+      "zone": "northern-margin",
+      "owners": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/north2025",
+        "landscape/north2017",
+        "landscape/north1983"
+      ],
+      "surfaceM": -1.59,
+      "areaM2": 1520601.11,
+      "classes": {
+        "low": "marsh",
+        "working": "mudflat",
+        "high": "channel"
+      },
+      "sensitive": true,
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "The northern lagoon margin after Favero and Serandrei Barbero’s palaeogeography, Fontana et al. and the submerged Roman sites of Beltrame et al."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof.",
+          "correctedFrom": "D"
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c700-piave-vecchia-1",
+      "layer": "terrain",
+      "label": {
+        "en": "Piave Vecchia inflow",
+        "it": "Immissione della Piave Vecchia"
+      },
+      "zone": "piave-vecchia",
+      "owners": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/rivers",
+        "landscape/north2017"
+      ],
+      "surfaceM": -2.85,
+      "areaM2": 3161711.57,
+      "classes": {
+        "low": "channel",
+        "working": "channel",
+        "high": "channel"
+      },
+      "sensitive": false,
+      "attributes": {
+        "position": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The Piave Vecchia’s avulsion is dated regionally, but its course here is illustrative."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof.",
+          "correctedFrom": "D"
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c700-san-francesco-marsh-1",
+      "layer": "terrain",
+      "label": {
+        "en": "San Francesco del Deserto marsh island",
+        "it": "Isola di barena di San Francesco del Deserto"
+      },
+      "zone": "san-francesco-marsh",
+      "owners": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/north2025",
+        "landscape/sfd-banks"
+      ],
+      "surfaceM": -1.4,
+      "areaM2": 7948.24,
+      "classes": {
+        "low": "land",
+        "working": "marsh",
+        "high": "mudflat"
+      },
+      "sensitive": true,
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Ground around San Francesco del Deserto at island scale (Housley et al.; Beltrame et al.)."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof.",
+          "correctedFrom": "D"
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c700-sant-erasmo-1",
+      "layer": "terrain",
+      "label": {
+        "en": "Sant’Erasmo barrier",
+        "it": "Cordone di Sant’Erasmo"
+      },
+      "zone": "sant-erasmo",
+      "owners": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/north2025",
+        "landscape/works"
+      ],
+      "surfaceM": -0.89,
+      "areaM2": 3788116.38,
+      "classes": {
+        "low": "land",
+        "working": "land",
+        "high": "marsh"
+      },
+      "sensitive": true,
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "The Sant’Erasmo barrier-island zone at regional scale (Bondesan; D’Alpaos; Beltrame et al.)."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof.",
+          "correctedFrom": "D"
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c700-sant-erasmo-2",
+      "layer": "terrain",
+      "label": {
+        "en": "Sant’Erasmo barrier",
+        "it": "Cordone di Sant’Erasmo"
+      },
+      "zone": "sant-erasmo",
+      "owners": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/north2025",
+        "landscape/works"
+      ],
+      "surfaceM": -0.89,
+      "areaM2": 341707.5,
+      "classes": {
+        "low": "land",
+        "working": "land",
+        "high": "marsh"
+      },
+      "sensitive": true,
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "The Sant’Erasmo barrier-island zone at regional scale (Bondesan; D’Alpaos; Beltrame et al.)."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof.",
+          "correctedFrom": "D"
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c700-sant-erasmo-inlet-1",
+      "layer": "terrain",
+      "label": {
+        "en": "Sant’Erasmo tidal opening",
+        "it": "Bocca di marea di Sant’Erasmo"
+      },
+      "zone": "sant-erasmo-inlet",
+      "owners": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/works"
+      ],
+      "surfaceM": -2.7,
+      "areaM2": 6442.95,
+      "classes": {
+        "low": "channel",
+        "working": "channel",
+        "high": "channel"
+      },
+      "sensitive": false,
+      "attributes": {
+        "position": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No dated inlet position. The channel is illustrative."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof.",
+          "correctedFrom": "D"
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c700-sant-erasmo-inlet-2",
+      "layer": "terrain",
+      "label": {
+        "en": "Sant’Erasmo tidal opening",
+        "it": "Bocca di marea di Sant’Erasmo"
+      },
+      "zone": "sant-erasmo-inlet",
+      "owners": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/works"
+      ],
+      "surfaceM": -2.7,
+      "areaM2": 4198524.42,
+      "classes": {
+        "low": "channel",
+        "working": "channel",
+        "high": "channel"
+      },
+      "sensitive": false,
+      "attributes": {
+        "position": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No dated inlet position. The channel is illustrative."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof.",
+          "correctedFrom": "D"
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c700-sile-inflow-1",
+      "layer": "terrain",
+      "label": {
+        "en": "Sile inflow",
+        "it": "Immissione del Sile"
+      },
+      "zone": "sile-inflow",
+      "owners": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/rivers",
+        "landscape/north2017"
+      ],
+      "surfaceM": -2.85,
+      "areaM2": 1915828.95,
+      "classes": {
+        "low": "channel",
+        "working": "channel",
+        "high": "channel"
+      },
+      "sensitive": false,
+      "attributes": {
+        "position": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The Sile’s course into the lagoon has no local date (Bondesan and Furlanetto). The channel is illustrative."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof.",
+          "correctedFrom": "D"
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c700-torcello-cathedral-ground-1",
+      "layer": "terrain",
+      "label": {
+        "en": "Torcello cathedral ground",
+        "it": "Suolo della cattedrale di Torcello"
+      },
+      "zone": "torcello-cathedral-ground",
+      "owners": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/north1983",
+        "landscape/torcello-excavations"
+      ],
+      "surfaceM": -0.76,
+      "areaM2": 5488.51,
+      "classes": {
+        "low": "land",
+        "working": "land",
+        "high": "marsh"
+      },
+      "sensitive": true,
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Ground under the cathedral group at island scale. The patch is authored."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof.",
+          "correctedFrom": "D"
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c700-torcello-channel-1",
+      "layer": "terrain",
+      "label": {
+        "en": "Torcello tidal channel",
+        "it": "Canale di marea di Torcello"
+      },
+      "zone": "torcello-channel",
+      "owners": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983"
+      ],
+      "surfaceM": -2.85,
+      "areaM2": 644959.22,
+      "classes": {
+        "low": "channel",
+        "working": "channel",
+        "high": "channel"
+      },
+      "sensitive": false,
+      "attributes": {
+        "position": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No dated course for the channel. It is illustrative."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof.",
+          "correctedFrom": "D"
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c700-torcello-delta-1",
+      "layer": "terrain",
+      "label": {
+        "en": "Torcello and Sile delta",
+        "it": "Delta del Sile e di Torcello"
+      },
+      "zone": "torcello-delta",
+      "owners": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983",
+        "landscape/rivers"
+      ],
+      "surfaceM": -1.48,
+      "areaM2": 6731966.44,
+      "classes": {
+        "low": "marsh",
+        "working": "marsh",
+        "high": "channel"
+      },
+      "sensitive": true,
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Deltaic and tidal flats north of Torcello at regional scale (Favero and Serandrei Barbero; Fontana et al.; Bondesan and Furlanetto)."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof.",
+          "correctedFrom": "D"
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c700-torcello-delta-2",
+      "layer": "terrain",
+      "label": {
+        "en": "Torcello and Sile delta",
+        "it": "Delta del Sile e di Torcello"
+      },
+      "zone": "torcello-delta",
+      "owners": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983",
+        "landscape/rivers"
+      ],
+      "surfaceM": -1.48,
+      "areaM2": 2428973.35,
+      "classes": {
+        "low": "marsh",
+        "working": "marsh",
+        "high": "channel"
+      },
+      "sensitive": true,
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Deltaic and tidal flats north of Torcello at regional scale (Favero and Serandrei Barbero; Fontana et al.; Bondesan and Furlanetto)."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof.",
+          "correctedFrom": "D"
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c700-torcello-port-1",
+      "layer": "terrain",
+      "label": {
+        "en": "Torcello settlement and port shore",
+        "it": "Abitato e riva portuale di Torcello"
+      },
+      "zone": "torcello-port",
+      "owners": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/torcello-excavations",
+        "landscape/north1983"
+      ],
+      "surfaceM": -0.67,
+      "areaM2": 1253.07,
+      "classes": {
+        "low": "land",
+        "working": "land",
+        "high": "marsh"
+      },
+      "sensitive": true,
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "The Area 5000 port quarter north of the cathedral (Calaon et al. 2019). The patch is authored."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof.",
+          "correctedFrom": "D"
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c700-torcello-shore-1",
+      "layer": "terrain",
+      "label": {
+        "en": "Torcello low island",
+        "it": "Isola bassa di Torcello"
+      },
+      "zone": "torcello-shore",
+      "owners": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/north1983",
+        "landscape/torcello-excavations"
+      ],
+      "surfaceM": -1.23,
+      "areaM2": 66213.04,
+      "classes": {
+        "low": "land",
+        "working": "marsh",
+        "high": "mudflat"
+      },
+      "sensitive": true,
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "The Torcello shore zone at island scale. Housley et al. note that the original island was much smaller."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof.",
+          "correctedFrom": "D"
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c700-treporti-flats-1",
+      "layer": "terrain",
+      "label": {
+        "en": "Treporti shoals",
+        "it": "Bassifondi di Treporti"
+      },
+      "zone": "treporti-flats",
+      "owners": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/north2025",
+        "landscape/north2017"
+      ],
+      "surfaceM": -1.8,
+      "areaM2": 5321956.72,
+      "classes": {
+        "low": "mudflat",
+        "working": "mudflat",
+        "high": "channel"
+      },
+      "sensitive": true,
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Tidal flats toward Treporti and Lio Piccolo at regional scale (Beltrame et al.; Fontana et al.)."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof.",
+          "correctedFrom": "D"
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    }
+  ],
+  "resolvedCorrections": [],
+  "bilingual": "English and Italian site notes, the northern row text and the corrected San Francesco del Deserto wording compared for sense.",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Atlas historical editor · Northern lagoon 421–c. 840 (Claude)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "Every site and polygon was checked: 6 sites and 34 terrain cells, 240 stored grades. Corrections changed 25 grades (11.0% of the applicable grades before correction), and none fails now. Terrain, the quay, the stripped Altinum church site and the Ammiana burials now carry roof N. Twenty cells covering about 76.9 km² change class between the low and high water scenarios.",
+      "it": "Ogni sito e poligono è stato verificato: 6 siti e 34 unità di terreno, 240 gradi registrati. Sono stati corretti 25 gradi (11,0% dei gradi applicabili prima della correzione) e ora nessuno risulta errato. Il terreno, il molo, il sito spoliato della chiesa di Altino e le sepolture di Ammiana hanno ora tetto N. Venti unità, per circa 76,9 km², cambiano classe tra lo scenario basso e quello alto."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c700-editor.json"
+  }
+}

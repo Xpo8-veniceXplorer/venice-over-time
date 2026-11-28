@@ -1,0 +1,1002 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c540",
+  "key": "northern-lagoon/c540",
+  "stage": "artist",
+  "status": "passed",
+  "reviewer": "Atlas artist check · Northern lagoon 421–c. 840 (Claude)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/northern-lagoon-c540-artist.json",
+  "note": {
+    "en": "All 15 sites and 35 terrain cells carry source IDs and a grade for each attribute. This branch changed the roof grade from D to N on 23 terrain cells and 9 roofless sites. The polygon audit finds no engineering errors and all 105 water-scenario classes match. The normal views from the fixed northern cameras are unchanged.",
+    "it": "I 15 siti e le 35 unità di terreno hanno gli identificativi delle fonti e un grado per ciascun attributo. In questo ramo è stato portato il grado del tetto da D a N su 23 unità di terreno e 9 siti senza copertura. La verifica dei poligoni non rileva errori tecnici e tutte le 105 classi degli scenari idrici corrispondono. Le viste normali dalle camere fisse settentrionali restano invariate."
+  },
+  "provenance": {
+    "en": "Run by the implementation agent that made this branch’s corrections. Independence comes from the separate independent stage, run by a reviewer from another model family.",
+    "it": "Eseguito dall’agente che ha apportato le correzioni di questo ramo. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
+  },
+  "branch": "t3/northern-lagoon-stage-reviews",
+  "reviewedFiles": {
+    "data/early-north.json": "8e694f33f959e1214a93f461c9f21fb7bfbf3321b1b131982d2036cfe7545eee",
+    "data/early-torcello-readings.json": "2e6fca4c58c2026f303f77c9af5ee196b19f4bbd324b4bbb1f127804a366e6c7",
+    "data/early-lagoon/geometry.json": "abaaae76f29a19f39aba16c67867a24e8b9df88dfd755845f0d937142bccbae3",
+    "data/early-lagoon/sources.json": "fa9605ad04a6cb767caf3eee765e5058c4a6018f019f3b846b99e59e1fbf8ecb",
+    "data/period-appearance.json": "17ce1fdf90973099503607ef65c45321d0bd9fc479f83cc7fca85b908f158bf3",
+    "data/early-work/altinum-controls.json": "e642dfc8f95830b6bfd34effecfc792faac7b33598a03e2f31026698a06b72fa",
+    "src/early-sites.js": "19a7b94838e847a4e056dd3188f298b11e421f5215d7c7771e0a1001c8e10f6a",
+    "src/early-landscape.js": "fead385f8ef757be5a2ba557e8fadaf4182c95b7e851fd721195568b509eb587",
+    "src/early-landscape-sources.js": "933f14deab10bae4ed3f466a40a613efaa38bcbe66bf8739fac6bc6369e7b0ff",
+    "src/early-editions.js": "6ff74affd7d58e6c5a444217cc404ebfe20d0dc4484afa96c18a89c5d9ad0d64"
+  },
+  "checks": {
+    "sites": 15,
+    "terrainCells": 35,
+    "scenarioChecks": 105,
+    "scenarioChecksPassed": 105,
+    "sensitiveCells": 21,
+    "sensitiveAreaM2": 76929866.27,
+    "engineeringErrors": 0,
+    "waterLevelsMZMPS": {
+      "low": -2,
+      "working": -1.7,
+      "high": -1.1
+    }
+  },
+  "features": [
+    {
+      "id": "altinum-city-wall",
+      "layer": "site",
+      "sourceIds": [
+        "site/altinum/altinum-aerial-plan",
+        "site/altinum/osm-altino",
+        "site/altinum/altinum-gate",
+        "site/altinum/altinum-romanus-590",
+        "site/altinum/altinum-marano-590"
+      ],
+      "grades": {
+        "position": "A",
+        "footprint": "A",
+        "height": "D",
+        "roof": "N",
+        "appearance": "C",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "altinum-forum",
+      "layer": "site",
+      "sourceIds": [
+        "site/altinum/altinum-archaeological-map",
+        "site/altinum/altinum-aerial-plan",
+        "site/altinum/osm-altino",
+        "site/altinum/altinum-forum-excavation-2026",
+        "site/altinum/altinum-forum-phases-2026"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "N",
+        "appearance": "C",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "altinum-theatre",
+      "layer": "site",
+      "sourceIds": [
+        "site/altinum/altinum-aerial-plan",
+        "site/altinum/osm-altino",
+        "site/altinum/altinum-forum-excavation-2026",
+        "site/altinum/altinum-forum-phases-2026"
+      ],
+      "grades": {
+        "position": "A",
+        "footprint": "A",
+        "height": "D",
+        "roof": "N",
+        "appearance": "C",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "altinum-odeon",
+      "layer": "site",
+      "sourceIds": [
+        "site/altinum/altinum-aerial-plan",
+        "site/altinum/osm-altino",
+        "site/altinum/altinum-survey-2018",
+        "site/altinum/altinum-forum-excavation-2026",
+        "site/altinum/altinum-forum-phases-2026",
+        "site/altinum/altinum-vitality-2021"
+      ],
+      "grades": {
+        "position": "A",
+        "footprint": "A",
+        "height": "D",
+        "roof": "D",
+        "appearance": "C",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "altinum-amphitheatre",
+      "layer": "site",
+      "sourceIds": [
+        "site/altinum/altinum-aerial-plan",
+        "site/altinum/osm-altino",
+        "site/altinum/altinum-archaeological-map",
+        "site/altinum/altinum-late-church",
+        "site/altinum/altinum-vitality-2021",
+        "site/altinum/altinum-marano-590"
+      ],
+      "grades": {
+        "position": "A",
+        "footprint": "A",
+        "height": "D",
+        "roof": "N",
+        "appearance": "C",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "altinum-canal-alignment",
+      "layer": "site",
+      "sourceIds": [
+        "site/altinum/altinum-aerial-plan",
+        "site/altinum/osm-altino",
+        "site/altinum/calaon-2019",
+        "site/altinum/altinum-gate",
+        "site/altinum/altinum-waterways",
+        "site/altinum/altinum-vitality-2021"
+      ],
+      "grades": {
+        "position": "A",
+        "footprint": "A",
+        "height": "D",
+        "roof": "N",
+        "appearance": "C",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "altinum-harbour-gate",
+      "layer": "site",
+      "sourceIds": [
+        "site/altinum/altca3d-2023",
+        "site/altinum/altinum-aerial-plan",
+        "site/altinum/altinum-gate",
+        "site/altinum/altinum-gate-survey",
+        "site/altinum/altinum-waterways",
+        "site/altinum/altinum-vitality-2021"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "C",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "altinum-campo-rialto-late",
+      "layer": "site",
+      "sourceIds": [
+        "site/altinum/altinum-aerial-plan",
+        "site/altinum/altinum-survey-2018",
+        "site/altinum/altinum-campo-rialto",
+        "site/altinum/osm-altino"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "N",
+        "appearance": "C",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "altinum-episcopal-church",
+      "layer": "site",
+      "sourceIds": [
+        "site/altinum/altinum-late-church",
+        "site/altinum/altinum-jerome-letter-60",
+        "site/altinum/aquileia-early-halls",
+        "site/altinum/aquileia-timber-roof",
+        "site/altinum/porec-exterior-gable",
+        "site/altinum/altinum-survey-flanged-tiles",
+        "site/altinum/osm-altino"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "torcello-port-warehouse",
+      "layer": "site",
+      "sourceIds": [
+        "site/torcello/torcello-scavata-area-5000",
+        "site/torcello/torcello-classe-warehouse-comparison",
+        "site/torcello/calaon-2019",
+        "site/torcello/calaon-2021",
+        "site/torcello/torcello-warehouse-context",
+        "site/torcello/osm-torcello",
+        "site/torcello/torcello-port-2018"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "D",
+        "appearance": "C",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "torcello-port-bank",
+      "layer": "site",
+      "sourceIds": [
+        "site/torcello/torcello-scavata-area-5000",
+        "site/torcello/calaon-2019",
+        "site/torcello/calaon-2021",
+        "site/torcello/torcello-warehouse-context",
+        "site/torcello/osm-torcello"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "N",
+        "appearance": "C",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "torcello-north-timber-houses",
+      "layer": "site",
+      "sourceIds": [
+        "site/torcello/torcello-house-reinterpretation-2014",
+        "site/torcello/housley-2004",
+        "site/torcello/calaon-2019",
+        "site/torcello/osm-torcello"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "lio-piccolo-brick-courtyard",
+      "layer": "site",
+      "sourceIds": [
+        "site/lio-piccolo/lio-cottica-2026",
+        "site/lio-piccolo/osm-riga"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "N",
+        "appearance": "C",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "ammiana-reclamation",
+      "layer": "site",
+      "sourceIds": [
+        "site/san-lorenzo-di-ammiana/ammiana-excavations",
+        "site/san-lorenzo-di-ammiana/ammiana-castratium-gelichi",
+        "site/san-lorenzo-di-ammiana/ammiana-reclamation-summary",
+        "site/san-lorenzo-di-ammiana/ammiana-wikidata"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "san-francesco-north-bank-palisades-uncertain",
+      "layer": "site",
+      "sourceIds": [
+        "site/san-francesco-del-deserto/housley-2004",
+        "site/san-francesco-del-deserto/osm-sfd"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-altinum-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/altinum",
+        "landscape/north2017"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-ammiana-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/ammiana",
+        "landscape/north2017"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-ammiana-motta-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/ammiana",
+        "landscape/north1983"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-costanziaco-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/costanziaco",
+        "landscape/north1983"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-costanziaco-la-cura-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/costanziaco",
+        "landscape/north1983"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-east-barrier-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/north2017"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-lagoon-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/basins"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-lagoon-2",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/basins"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-lagoon-3",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/basins"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-lagoon-4",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/basins"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-lagoon-5",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/basins"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-landward-marsh-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983",
+        "landscape/rivers"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-landward-marsh-2",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983",
+        "landscape/rivers"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-landward-marsh-3",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983",
+        "landscape/rivers"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-landward-marsh-4",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983",
+        "landscape/rivers"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-lio-piccolo-bank-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/lio-villa",
+        "landscape/north2025"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-mainland-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/rivers",
+        "landscape/altinum"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-mainland-2",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/rivers",
+        "landscape/altinum"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-murano-flats-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/basins"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-northern-margin-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/north2025",
+        "landscape/north2017",
+        "landscape/north1983"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-northern-margin-2",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/north2025",
+        "landscape/north2017",
+        "landscape/north1983"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-piave-vecchia-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/rivers",
+        "landscape/north2017"
+      ],
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-san-francesco-bank-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/sfd-banks",
+        "landscape/north2025"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-san-francesco-marsh-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/north2025",
+        "landscape/sfd-banks"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-sant-erasmo-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/north2025",
+        "landscape/works"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-sant-erasmo-2",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/north2025",
+        "landscape/works"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-sant-erasmo-inlet-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/works"
+      ],
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-sant-erasmo-inlet-2",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/works"
+      ],
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-sile-inflow-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/rivers",
+        "landscape/north2017"
+      ],
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-torcello-channel-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983"
+      ],
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-torcello-delta-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983",
+        "landscape/rivers"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-torcello-delta-2",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983",
+        "landscape/rivers"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-torcello-port-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/torcello-excavations",
+        "landscape/north1983"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-torcello-shore-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/north1983",
+        "landscape/torcello-excavations"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-treporti-flats-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/north2025",
+        "landscape/north2017"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    }
+  ],
+  "visual": {
+    "method": "Release builds of origin/main b88950e9 and of this branch, served locally and captured in Chrome 158.0.8127.37 at 1280 × 800 from each fixed northern camera of this edition, in the normal, roof and appearance views. Canvas images were compared byte for byte.",
+    "cameras": {
+      "overview": {
+        "center": [
+          12.38,
+          45.51
+        ],
+        "zoom": 11.7,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "boundary": {
+        "center": [
+          12.46167,
+          45.50336
+        ],
+        "zoom": 13.2,
+        "pitch": 22,
+        "bearing": 0
+      },
+      "altinum": {
+        "center": [
+          12.3943,
+          45.5488
+        ],
+        "zoom": 14.7,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "torcello": {
+        "center": [
+          12.41924,
+          45.49854
+        ],
+        "zoom": 17.7,
+        "pitch": 45,
+        "bearing": 0
+      }
+    },
+    "changed": [
+      "Roof review view: the northern terrain, the roofless Altinum monuments, the Ghiacciaia survey area, the Torcello quay, the Ammiana reclamation and the San Francesco del Deserto marker change from D (highlighted) to N. The odeon and gate stay D, the hall C."
+    ],
+    "unchanged": "The normal views from every fixed northern camera are byte-identical before and after.",
+    "pageErrors": 0,
+    "e2e": "e2e/early-editions, early-comparison-reader, lagoon-coverage, northern-lagoon-overview (seven viewport sizes in both languages), torcello-inscription, reconstruction and scene-interaction passed in Chrome: 67 tests."
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Atlas artist check · Northern lagoon 421–c. 840 (Claude)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "All 15 sites and 35 terrain cells carry source IDs and a grade for each attribute. This branch changed the roof grade from D to N on 23 terrain cells and 9 roofless sites. The polygon audit finds no engineering errors and all 105 water-scenario classes match. The normal views from the fixed northern cameras are unchanged.",
+      "it": "I 15 siti e le 35 unità di terreno hanno gli identificativi delle fonti e un grado per ciascun attributo. In questo ramo è stato portato il grado del tetto da D a N su 23 unità di terreno e 9 siti senza copertura. La verifica dei poligoni non rileva errori tecnici e tutte le 105 classi degli scenari idrici corrispondono. Le viste normali dalle camere fisse settentrionali restano invariate."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c540-artist.json"
+  }
+}

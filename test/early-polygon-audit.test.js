@@ -69,33 +69,24 @@ test('the medieval terrain audit includes all Giudecca cells and their published
   }
 })
 
-test('the northern 421 engineering audit carries the editor’s roof applicability and applicable grades', () => {
-  const editor = JSON.parse(readFileSync(new URL('../public/reviews/district-audits/northern-lagoon-421-editor.json', import.meta.url), 'utf8'))
-  const { sites, terrain } = auditEarlyPolygons().editions.find(({ eraId }) => eraId === '421')
-  const north = records => records.filter(record => record.areaIds.includes('northern-lagoon'))
-  assert.equal(north(sites).length, 12)
-  assert.equal(north(terrain).length, 30)
-  assert.equal(north(terrain).filter(record => record.sensitive).length, 18)
-  const records = new Map([...north(sites), ...north(terrain)].map(record => [record.id, record]))
-  assert.equal(editor.findings.length, records.size)
-  // The registered Altinum plans (data/early-work/altinum-controls.json) replaced these records
-  // after the 24 November review. They keep grade D only for height and roof until the next review.
-  const revised = new Set(['altinum-city-wall', 'altinum-forum', 'altinum-theatre', 'altinum-odeon',
-    'altinum-amphitheatre', 'altinum-canal-alignment', 'altinum-harbour-gate', 'altinum-episcopal-church-site'])
-  // The grade D rule regraded these attributes after the review. The editor's other grades stand.
-  const regraded = { 'torcello-late-roman-occupation': { footprint: 'C', appearance: 'C' },
-    // The timber tints carry their surface record's appearance grade.
-    'lio-piccolo-timber-building': { appearance: 'C' }, 'san-francesco-north-bank-palisades': { appearance: 'C' } }
-  for (const { id, attributes } of editor.findings) {
-    const record = records.get(id)
-    if (revised.has(id)) {
-      assert.deepEqual(Object.entries(record.grades).filter(([name, grade]) => grade === 'D' && !['height', 'roof'].includes(name)), [], id)
-      continue
+test('the northern stage audits record every current grade from 421 to c. 840', () => {
+  const report = auditEarlyPolygons()
+  for (const [eraId, sites, cells] of [['421', 12, 30], ['c540', 15, 35], ['c700', 6, 34], ['c840', 2, 34]]) {
+    const suffix = eraId === '421' ? '-rerun' : ''
+    const editor = JSON.parse(readFileSync(new URL(`../public/reviews/district-audits/northern-lagoon-${eraId}-editor${suffix}.json`, import.meta.url), 'utf8'))
+    const edition = report.editions.find(edition => edition.eraId === eraId)
+    const north = records => records.filter(record => record.areaIds.includes('northern-lagoon'))
+    assert.equal(north(edition.sites).length, sites)
+    assert.equal(north(edition.terrain).length, cells)
+    const records = new Map([...north(edition.sites), ...north(edition.terrain)].map(record => [record.id, record]))
+    assert.deepEqual(editor.findings.map(({ id }) => id).sort(), [...records.keys()].sort(), eraId)
+    for (const { id, attributes } of editor.findings) {
+      const record = records.get(id)
+      assert.deepEqual(record.grades, Object.fromEntries(Object.entries(attributes).map(([name, { grade }]) => [name, grade])), id)
+      for (const [name, { grade, outcome }] of Object.entries(attributes)) assert.equal(outcome === 'not-applicable', grade === 'N', `${id}/${name}`)
+      assert.equal(record.placeholderAttributes.includes('roof'), record.grades.roof === 'D', id)
     }
-    const grades = Object.fromEntries(Object.entries(attributes).map(([name, finding]) =>
-      [name, regraded[id]?.[name] ?? (finding.outcome === 'not-applicable' ? 'N' : finding.editor)]))
-    assert.deepEqual(record.grades, grades, id)
-    assert.equal(record.placeholderAttributes.includes('roof'), grades.roof === 'D', id)
+    assert.equal(editor.checks.sensitiveCells, north(edition.terrain).filter(record => record.sensitive).length, eraId)
   }
 })
 
