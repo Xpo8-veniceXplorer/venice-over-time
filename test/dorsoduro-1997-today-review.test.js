@@ -116,10 +116,12 @@ test('The Dorsoduro 1997 and Today stage records draw the 5% sample from active 
       // applies the new 1997 and Today estimates, so a pipeline wall carries its lookup value. A tall component
       // that keeps its tagged extract height (osm-render-height) and a wall outside the pipeline keep the
       // reviewed height.
-      if (walls[0].height_source === pipelineSource[slot] && walls[0].height_method !== 'osm-render-height') {
-        assert.ok(Math.abs(walls[0].height - pipelineHeight[slot](row.id)) < 0.006, `${era} draw ${row.draw}`)
-      } else {
-        assert.equal(walls[0].height, row.tileHeightM, `${era} draw ${row.draw}`)
+      for (const [part, wall] of walls.entries()) {
+        if (wall.height_source === pipelineSource[slot] && wall.height_method !== 'osm-render-height') {
+          assert.ok(Math.abs(wall.height - pipelineHeight[slot](row.id)) < 0.006, `${era} draw ${row.draw} part ${part}`)
+        } else {
+          assert.equal(wall.height, row.tileHeightM, `${era} draw ${row.draw} part ${part}`)
+        }
       }
       for (const attribute of evidenceAttributes) {
         const finding = row.attributes[attribute]
