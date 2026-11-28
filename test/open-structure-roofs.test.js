@@ -115,14 +115,26 @@ test('the place story cites the same added sources as the evidence records', () 
 test('San Giorgio Maggiore has its own graded 1997 and Today forms', () => {
   const grades = era => Object.values(featureEvidence(era, 'san-giorgio-maggiore').attributes).map(({ grade }) => grade).join('')
   assert.equal(grades('1997'), 'CCCCCC')
-  // The Today bell tower is still the 38 m placeholder until the next bake.
-  assert.equal(grades('today'), 'CCDCCC')
+  // The Today bake draws the bell tower from the same 1970 survey model as 1997.
+  assert.equal(grades('today'), 'CCCCCC')
   const proxy = featureEvidence('1913', 'san-giorgio-maggiore').note.en
   for (const era of ['1997', 'today']) {
     const { note, attributes } = featureEvidence(era, 'san-giorgio-maggiore')
     assert.notEqual(note.en, proxy)
     assert.match(note.en, /69 m/)
     assert.match(note.it, /69 m/)
-    assert.match(attributes.height.note.en, era === 'today' ? /38 m/ : /Mazzoleni/)
+    assert.match(attributes.height.note.en, /Mazzoleni/)
+    assert.doesNotMatch(`${note.en} ${attributes.height.note.en} ${attributes.roof.note.en}`, /38 m|capped/)
+  }
+})
+
+test('San Giorgio Maggiore describes the c. 1729 to 1913 scenes, not the 1500 proxy', () => {
+  const proxy = featureEvidence('1500', 'san-giorgio-maggiore').note
+  for (const era of ['c1729', '1846', 'c1863', 'c1886', '1913']) {
+    const { note } = featureEvidence(era, 'san-giorgio-maggiore')
+    assert.notEqual(note.en, proxy.en, era)
+    assert.notEqual(note.it, proxy.it, era)
+    assert.match(note.en, /1774.*1791/, era)
+    assert.match(note.it, /1774.*1791/, era)
   }
 })

@@ -321,6 +321,17 @@ test('reclamation, construction and storage features use the correct edition', (
   assert.equal(get('misericordia-land').properties.kind, 'land')
 })
 
+test('San Marco ground and water features in c. 1200 and c. 1346 grade the roof not applicable', () => {
+  const roofless = ['medieval-rialto-east-bank', 'medieval-grand-canal', 'medieval-san-giorgio-monastic-ground']
+  for (const eraId of ['c1200', 'c1346']) {
+    for (const id of roofless) {
+      const { kind, grades } = earlySiteRecord(id, eraId).properties
+      assert.ok(['land', 'water'].includes(kind), `${eraId} ${id}`)
+      assert.equal(grades.roof, 'N', `${eraId} ${id}`)
+    }
+  }
+})
+
 test('c. 1346 Arsenale water records share an uninked edge and keep their external banks', () => {
   const basinIds = ['medieval-arsenale-vecchio', 'medieval-arsenale-nuovo']
   const zoom = { zoom: 17 }
