@@ -116,6 +116,10 @@ test('the San Nicolò precinct and basilica stand on the Lido at every water lev
     assert.deepEqual(shore.properties.grades,
       { position: 'C', footprint: 'D', height: 'D', roof: 'N', appearance: 'D', date: 'C' })
     assert.ok(shore.properties.note.en.includes('1202') && shore.properties.note.it.includes('1202'))
+    // The shore joins the barrier: the noded cells share boundary vertices, so it is no islet.
+    const barrier = earlyLandscape(eraId).features.find(({ properties }) => properties.id === `${eraId}-lido-barrier-2`)
+    const barrierPoints = new Set(barrier.geometry.coordinates[0].map(point => point.join()))
+    assert.ok(new Set(shore.geometry.coordinates[0].map(point => point.join()).filter(point => barrierPoints.has(point))).size >= 2)
   }
   for (const eraId of [...eras, '1500']) {
     assert.ok(!earlyLandscape(eraId).features.some(({ properties }) => properties.zone === 'san-nicolo-shore'), eraId)
