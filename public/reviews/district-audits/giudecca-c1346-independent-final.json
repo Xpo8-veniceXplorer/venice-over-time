@@ -13,8 +13,8 @@
   },
   "reviewedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
   "rebasedOnto": {
-    "revision": "1ed34d4e09ff",
-    "note": "The commits between the reviewed revision and this base change no Giudecca tile, roof, scene or early feature."
+    "revision": "9410246c4483",
+    "note": "Between the reviewed revision and this base, #271 gave the c. 1200 and c. 1346 Giudecca houses and convent ranges their roof forms and grades; those features were re-checked on this base. No other commit changes a Giudecca tile, roof, scene or early feature."
   },
   "method": "The early inventory (scripts/evidence-audit.mjs inventory --early) gives the row’s site and landscape features. The sample is drawn with the auditPlan hash order (sha256 of area, edition, run and ID). Each attribute grade was checked against its cited source records and the early evidence card, and the row was viewed from its fixed cameras.",
   "camerasInspected": "Giudecca district overview (12.3258, 45.427, zoom 14.3, pitch 32, bearing 0) and boundary (12.3269, 45.4279, zoom 15.7, pitch 52, bearing 10) at the working water level with the modern basemap absent, plus close views of the Sant’Eufemia core and the western end, on a local preview build of 0beff46 in Chrome, with no page errors.",
@@ -249,12 +249,12 @@
           "position": "C",
           "footprint": "C",
           "height": "C",
-          "roof": "C",
+          "roof": "D",
           "appearance": "C",
           "date": "C"
         },
         "failed": [],
-        "record": "Four mixed masonry houses extending east of the c. 1200 pair, after Dorigo and Niero. All grades C hold; the houses stand on the settled ridge."
+        "record": "Four mixed masonry houses extending east of the c. 1200 pair on the settled ridge, after Dorigo and Niero. Position, footprint, height, appearance and date C hold. Since #271 one house carries a gabled example and the others flat massing placeholders, and roof D states that the group’s covering is not known."
       },
       {
         "id": "medieval-giudecca-west-convent",
@@ -268,7 +268,7 @@
           "date": "C"
         },
         "failed": [],
-        "record": "Two modest ranges of the Santi Biagio e Cataldo convent, dated to 1222 by the secondary account and with a church consecrated in 1188 in the archived ASVe institution record. All grades C hold; the ranges stand on the monastic ground."
+        "record": "Two modest ranges of the Santi Biagio e Cataldo convent, dated to 1222 by the secondary account and with a church consecrated in 1188 in the archived ASVe institution record. They stand on the monastic ground under 22° clay-tile gables inferred from the building type (#271); all grades C hold."
       },
       {
         "id": "medieval-giudecca-west-convent-ground",
