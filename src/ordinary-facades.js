@@ -91,7 +91,7 @@ function isClipVertex([x, y], tile, margin = 0) {
 }
 
 /** @param {CanonicalWallFeature[]} features @param {number} edition */
-function footprintsByTile(features, edition) {
+export function footprintsByTile(features, edition) {
   /** @type {Map<string, Footprint[]>} */
   const tiles = new Map()
   for (const feature of features) {
@@ -131,7 +131,7 @@ function containsPoint({ rings, minX, minY, maxX, maxY }, x, y) {
 
 /** @param {Footprint} footprint @param {Footprint[]} neighbours @param {number} metresPerUnit
  * @param {import('./domestic-facades.js').ParcelEdge} [narrowLaneEdge] */
-function* exposedEdges({ feature: { tile }, rings: [ring], minX, minY, maxX, maxY }, neighbours, metresPerUnit, narrowLaneEdge) {
+export function* exposedEdges({ feature: { tile }, rings: [ring], minX, minY, maxX, maxY }, neighbours, metresPerUnit, narrowLaneEdge) {
   const [corner] = ring
   let signedArea = 0
   for (let i = 1; i < ring.length - 1; i++) {

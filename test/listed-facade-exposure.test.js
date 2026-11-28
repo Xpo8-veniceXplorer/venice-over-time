@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { test } from 'node:test'
+import { fileURLToPath } from 'node:url'
 import { VectorTile } from '@mapbox/vector-tile'
 import maplibregl from 'maplibre-gl'
 import Pbf from 'pbf'
@@ -47,6 +51,27 @@ test('no listed edge in any edition lies inside the current geometry', () => {
   const counts = Object.fromEntries(['1846', 'c1863', 'c1886', '1913'].map(edition => [edition,
     results.filter(row => row.kind === 'parcel' && row.edition === edition && row.status !== 'exposed').length]))
   assert.deepEqual(counts, { '1846': 133, c1863: 133, c1886: 133, '1913': 136 })
+  // A clear segment that the renderer clips in every tile copy is not exposed.
+  const [clipped] = listedEdgeExposure([{ kind: 'parcel', wall: 'osm-176512910-b8eaaf018f5ede51', edition: '1846',
+    edge: [143417316, 96104452, 143417408, 96104422] }])
+  assert.equal(clipped.status, 'not-drawn')
+})
+
+test('the bake keep list still keeps every wall whose listed edges were retired', () => {
+  // Pass the shipped wall variants to the script the bake runs, as the bake does before integration.
+  const walls = new Map()
+  for (const { wall, edge } of retirements.retired) {
+    for (const { properties } of tileFeatures({ x: Math.floor(edge[0] / 4096), y: Math.floor(edge[1] / 4096) }))
+      if (properties.building_id === wall && properties.tier === 'wall') walls.set(JSON.stringify(properties), properties)
+  }
+  const directory = mkdtempSync(join(tmpdir(), 'bespoke-'))
+  const input = join(directory, 'walls.json')
+  writeFileSync(input, JSON.stringify([...walls.values()]))
+  const script = fileURLToPath(new URL('../scripts/period-city-bespoke.mjs', import.meta.url))
+  const keep = JSON.parse(execFileSync(process.execPath, [script, input], { encoding: 'utf8' }))
+  rmSync(directory, { recursive: true })
+  for (const { wall, editions } of retirements.retired)
+    for (const edition of editions) assert.ok(keep[edition]?.[wall]?.includes('domestic-facade:historic'), `${edition} ${wall}`)
 })
 
 test('a retired edge keeps its record and wall, and the wall takes its generated type façade', () => {

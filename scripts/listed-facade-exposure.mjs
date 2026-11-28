@@ -1,5 +1,5 @@
 // Check every listed domestic façade edge against the shipped city tiles, edition by edition.
-// An edge is exposed when the renderer's clearance samples outside it are free of other walls.
+// An edge is exposed when the renderer's own edge test draws it from some tile copy.
 // Report: node scripts/listed-facade-exposure.mjs [--rev <git revision>]
 // Record:  node scripts/listed-facade-exposure.mjs --write  (data/domestic-facade-retirements.json)
 import { execFileSync } from 'node:child_process'
@@ -8,18 +8,21 @@ import { log } from 'node:console'
 import { argv } from 'node:process'
 import { URL } from 'node:url'
 import { VectorTile } from '@mapbox/vector-tile'
+import maplibregl from 'maplibre-gl'
 import Pbf from 'pbf'
 import periodEdges from '../data/domestic-period-edges.json' with { type: 'json' }
 import { cannaregioHouse } from '../src/cannaregio-c1863-facade.js'
 import { domesticFacadeEditions, parcel2091WallId } from '../src/domestic-facades.js'
 import { earlyDomesticGroups } from '../src/early-domestic-facades.js'
 import { hasBespokeFrontage } from '../src/facade-types.js'
+import { exposedEdges, footprintsByTile } from '../src/ordinary-facades.js'
 import { sanLucaFrontage } from '../src/san-luca-frontage.js'
 
 const zoom = 16
 const extent = 4096
+const buffer = 64
 const worldExtent = extent * 2 ** zoom
-const metresPerUnit = 40075016.686 * Math.cos(45.437 * Math.PI / 180) / worldExtent
+const metresPerUnit = 1 / (maplibregl.MercatorCoordinate.fromLngLat([12.335, 45.435]).meterInMercatorCoordinateUnits() * worldExtent)
 // The renderer's clearances: 0.55 m for every edge, 1.35 m except on a documented narrow lane.
 const near = 0.55
 const lane = 1.35
@@ -27,10 +30,10 @@ const tilesDir = new URL('../public/city/tiles/16/', import.meta.url)
 export const retirementsPath = new URL('../data/domestic-facade-retirements.json', import.meta.url)
 
 /** @typedef {[number, number]} Point */
-/** @typedef {{id: string, rings: Point[][], minX: number, minY: number, maxX: number, maxY: number}} Footprint */
+/** @typedef {import('../src/ordinary-facades.js').Footprint} Footprint */
 /** @typedef {'parcel' | 'window-pair' | 'frontage' | 'lane-frontage' | 'canal-house'} Kind */
 /** @typedef {{kind: Kind, wall: string, edition: string, edge: number[], parcel?: string, narrowLane?: boolean}} ListedEdge */
-/** @typedef {'exposed' | 'interior' | 'partial' | 'narrow' | 'not-on-wall' | 'no-wall'} Status */
+/** @typedef {'exposed' | 'interior' | 'partial' | 'narrow' | 'not-drawn' | 'not-on-wall' | 'no-wall'} Status */
 /** @typedef {ListedEdge & {status: Status, coveredBy: string[]}} EdgeResult */
 
 /** @param {number[]} lngLat */
@@ -72,7 +75,7 @@ function bounds(rings) {
 }
 
 /** Ray crossings over all rings subtract holes and join the parts of a multipolygon.
- * @param {{rings: Point[][], minX: number, minY: number, maxX: number, maxY: number}} footprint
+ * @param {{rings: number[][][], minX: number, minY: number, maxX: number, maxY: number}} footprint
  * @param {number} x @param {number} y */
 function contains({ rings, minX, minY, maxX, maxY }, x, y) {
   if (x < minX || x > maxX || y < minY || y > maxY) return false
@@ -100,25 +103,20 @@ function tileReader(rev) {
   return key => present.has(key) ? execFileSync('git', ['show', `${rev}:${prefix}${key}.pbf`], { maxBuffer: 1 << 28 }) : undefined
 }
 
-/** Ground-level walls of one tile drawn in each edition slot, in global z16 grid units.
- * @param {Buffer} buffer @param {number} x @param {number} y */
-function tileWalls(buffer, x, y) {
-  const layer = new VectorTile(new Pbf(buffer)).layers.buildings
-  /** @type {Map<number, Footprint[]>} */
-  const editions = new Map(domesticFacadeEditions.map((_, slot) => [slot, []]))
-  for (let i = 0; i < (layer?.length ?? 0); i++) {
-    const feature = layer.feature(i)
-    const { tier, base, height, first, last, building_id: id } = feature.properties
-    if (tier !== 'wall' || base !== 0 || !(Number(height) > 0) || feature.type !== 3) continue
-    const rings = feature.loadGeometry().map(ring => ring.map(({ x: u, y: v }) => /** @type {Point} */ (
-      [x * extent + u, y * extent + v])))
-    const footprint = { id: String(id), rings, ...bounds(rings) }
-    for (let slot = Number(first); slot <= Number(last); slot++) editions.get(slot)?.push(footprint)
-  }
-  return editions
+/** The renderer's wall footprints of one tile for each edition slot, in global z16 grid units.
+ * @param {Buffer} data @param {number} x @param {number} y */
+function tileWalls(data, x, y) {
+  const layer = new VectorTile(new Pbf(data)).layers.buildings
+  const features = Array.from({ length: layer?.length ?? 0 }, (_, i) => ({
+    ...layer.feature(i).toGeoJSON(x, y, zoom), tile: { x, y, z: zoom } }))
+  return new Map(domesticFacadeEditions.map((_, slot) => [slot,
+    footprintsByTile(/** @type {any} */ (features), slot).get(`${x}/${y}`) ?? []]))
 }
 
-/** @param {Footprint} footprint @param {number[]} edge */
+/** @param {Footprint} footprint */
+const idOf = ({ feature }) => String(feature.properties.building_id)
+
+/** @param {{rings: number[][][]}} footprint @param {number[]} edge */
 function hasEdge({ rings }, [ax, ay, bx, by]) {
   return rings.some(ring => ring.some(([x, y], i) => i > 0 && (
     (ring[i - 1][0] === ax && ring[i - 1][1] === ay && x === bx && y === by) ||
@@ -145,13 +143,22 @@ export function listedEdgeExposure(edges = listedEdges(), rev = undefined) {
     const slot = domesticFacadeEditions.indexOf(listed.edition)
     /** @type {(status: Status, coveredBy?: string[]) => EdgeResult} */
     const result = (status, coveredBy = []) => ({ ...listed, status, coveredBy })
-    // Like the renderer, take the first tile copy whose buffer holds the whole edge.
-    const keys = [...new Set([[(ax + bx) / 2, (ay + by) / 2], [ax, ay], [bx, by]]
-      .map(([x, y]) => `${Math.floor(x / extent)}/${Math.floor(y / extent)}`))]
+    // Every tile whose buffer holds the edge carries a copy of it.
+    const keys = []
+    for (let x = Math.floor((Math.min(ax, bx) - buffer) / extent); x <= Math.floor((Math.max(ax, bx) + buffer) / extent); x++)
+      for (let y = Math.floor((Math.min(ay, by) - buffer) / extent); y <= Math.floor((Math.max(ay, by) + buffer) / extent); y++)
+        keys.push(`${x}/${y}`)
     const copies = keys.map(key => tile(key).get(slot) ?? [])
-    const walls = copies.find(walls => walls.some(footprint => footprint.id === listed.wall && hasEdge(footprint, listed.edge)))
-    if (!walls) return result(copies.some(walls => walls.some(({ id }) => id === listed.wall)) ? 'not-on-wall' : 'no-wall')
-    const wall = /** @type {Footprint} */ (walls.find(footprint => footprint.id === listed.wall && hasEdge(footprint, listed.edge)))
+    const own = (/** @type {Footprint} */ footprint) => idOf(footprint) === listed.wall && hasEdge(footprint, listed.edge)
+    // The renderer draws the edge if any copy yields it.
+    const narrowLane = listed.narrowLane ? /** @type {import('../src/domestic-facades.js').ParcelEdge} */ ([0, '', ...listed.edge]) : undefined
+    const drawn = copies.some(walls => walls.filter(own).some(footprint =>
+      [...exposedEdges(footprint, walls, metresPerUnit, narrowLane)].some(({ start, end }) =>
+        [start, end].flat().join() === [ax, ay, bx, by].join() || [end, start].flat().join() === [ax, ay, bx, by].join())))
+    if (drawn) return result('exposed')
+    const walls = copies.find(walls => walls.some(own))
+    if (!walls) return result(copies.some(walls => walls.some(footprint => idOf(footprint) === listed.wall)) ? 'not-on-wall' : 'no-wall')
+    const wall = /** @type {Footprint} */ (walls.find(own))
     const dx = bx - ax
     const dy = by - ay
     const length = Math.hypot(dx, dy)
@@ -164,7 +171,7 @@ export function listedEdgeExposure(edges = listedEdges(), rev = undefined) {
       const t = (sample + 0.5) / samples
       const offset = outward * metres / metresPerUnit / length
       return walls.filter(footprint => contains(footprint, ax + t * dx - dy * offset, ay + t * dy + dx * offset))
-        .map(({ id }) => id)
+        .map(idOf)
     })
     const inner = covers(near)
     const blocked = inner.filter(ids => ids.length).length
@@ -172,7 +179,8 @@ export function listedEdgeExposure(edges = listedEdges(), rev = undefined) {
     if (blocked === samples) return result('interior', ids(inner))
     if (blocked) return result('partial', ids(inner))
     const outer = listed.narrowLane ? [] : covers(lane)
-    return outer.some(ids => ids.length) ? result('narrow', ids(outer)) : result('exposed')
+    // Otherwise every copy clips the edge, leaves its apron outside the buffer or finds it under 3.2 m.
+    return outer.some(ids => ids.length) ? result('narrow', ids(outer)) : result('not-drawn')
   })
 }
 
@@ -196,7 +204,7 @@ export function retirementRecord(results) {
     rows.get(key)?.editions.push(edition)
   }
   return {
-    note: 'Written by scripts/listed-facade-exposure.mjs --write from the shipped z16 city tiles. Each row withdraws a listed domestic façade edge in the named editions. The edge record stays in domestic-period-edges.json with its sources. Reasons: interior, another wall lies within 0.55 m along the whole outer side; partial, along part of it; narrow, within 1.35 m; not-on-wall, the edition wall no longer has this edge; no-wall, the wall is absent. coveredBy names the tile walls found there, usually 1808 parcels. Conflicts are bespoke or described edges that a retirement row cannot withdraw.',
+    note: 'Written by scripts/listed-facade-exposure.mjs --write from the shipped z16 city tiles. Each row withdraws a listed domestic façade edge in the named editions. The edge record stays in domestic-period-edges.json with its sources. Reasons: interior, another wall lies within 0.55 m along the whole outer side; partial, along part of it; narrow, within 1.35 m; not-drawn, the renderer clips the edge in every tile copy or finds it under 3.2 m; not-on-wall, the edition wall no longer has this edge; no-wall, the wall is absent. coveredBy names the tile walls found there, usually 1808 parcels. Conflicts are bespoke or described edges that a retirement row cannot withdraw.',
     retired: [...retired.values()],
     conflicts: [...conflicts.values()],
   }
