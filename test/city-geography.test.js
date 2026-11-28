@@ -169,6 +169,8 @@ test('Today stock walls carry the CTRN eaves record that supplied their height',
       assert.equal(properties.height_source, 'period-city-today')
       assert.equal(properties.footprint_grade, 'B')
       assert.equal(properties.height_source_id, today[properties.building_id].sourceId, properties.building_id)
+      // The survey field reports the record's own eaves, also where a kept wall's model height differs.
+      assert.equal(properties.survey_eaves_m, today[properties.building_id].height, properties.building_id)
       surveyIds.add(properties.height_source_id)
     }
   }

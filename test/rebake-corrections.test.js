@@ -80,7 +80,7 @@ test('the dated constructions and demolitions of the event list reach the 1846â€
   assert.deepEqual([...editionsOf(cotonificio)].sort(), [4, 5, 6, 7])
   assert.ok(walls(cotonificio, 4).length && walls(cotonificio, 4).every(({ feature: { properties: p } }) => p.event_ids === 'cotonificio-veneziano'))
   // A demolished convent no longer carries a modern wall back as its monument (Corpus Domini, before 1846).
-  assert.ok(walls('osm-20804400-a2cf8ea34870f9e1', 2).every(({ feature: { properties: p } }) => p.parcel_id !== 'epfl1808-15872'))
+  for (const edition of [2, 3, 4, 5]) assert.equal(walls('osm-20804400-a2cf8ea34870f9e1', edition).length, 0, String(edition))
   // The cleared parts of the Servi cut the surviving 1808 parcels from 1846, which cite the demolition.
   const servi = features.filter(({ feature: { properties: p } }) => p.tier === 'wall' && p.first >= 2 && p.last <= 5 &&
     String(p.event_ids ?? '').split(',').includes('santa-maria-dei-servi-demolished'))
