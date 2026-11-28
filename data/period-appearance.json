@@ -226,6 +226,42 @@
           "it": "Venturi riassume i dati di scavo sul pavimento in cocciopesto della prima chiesa e sulla successiva ricostruzione medievale. Restano ignote le finiture esterne alle date rappresentate."
         }
       },
+    "torcello-cathedral-iccd": {
+      "kind": "document",
+      "title": {
+        "en": "Catalogo generale dei beni culturali, Chiesa di Santa Maria Assunta, Torcello (record 0500267157)",
+        "it": "Catalogo generale dei beni culturali, Chiesa di Santa Maria Assunta, Torcello (scheda 0500267157)"
+      },
+      "url": "https://catalogo.beniculturali.it/detail/ArchitecturalOrLandscapeHeritage/0500267157",
+      "note": {
+        "en": "Soprintendenza record of the surviving cathedral: “copertura a tetto a due falde in coppi”. It describes the present building, not its medieval covering.",
+        "it": "Scheda della Soprintendenza sulla cattedrale conservata: “copertura a tetto a due falde in coppi”. Descrive l’edificio attuale, non la copertura medievale."
+      }
+    },
+    "torcello-campanile-iccd": {
+      "kind": "document",
+      "title": {
+        "en": "Catalogo generale dei beni culturali, campanile, Torcello (record CRV-A_0001706, Regione Veneto)",
+        "it": "Catalogo generale dei beni culturali, campanile, Torcello (scheda CRV-A_0001706, Regione Veneto)"
+      },
+      "url": "https://catalogo.beniculturali.it/detail/Veneto/ArchitecturalOrLandscapeHeritage/CRV-A_0001706",
+      "note": {
+        "en": "Regional record of the eleventh-century tower behind the cathedral: “copertura a padiglione in coppi”. It describes the present tower, not its medieval covering.",
+        "it": "Scheda regionale del campanile dell’XI secolo dietro la cattedrale: “copertura a padiglione in coppi”. Descrive la torre attuale, non la copertura medievale."
+      }
+    },
+    "torcello-santa-fosca-iccd": {
+      "kind": "document",
+      "title": {
+        "en": "Catalogo generale dei beni culturali, Chiesa di Santa Fosca Vergine, Torcello (record 0500267161)",
+        "it": "Catalogo generale dei beni culturali, Chiesa di Santa Fosca Vergine, Torcello (scheda 0500267161)"
+      },
+      "url": "https://catalogo.beniculturali.it/detail/ArchitecturalOrLandscapeHeritage/0500267161",
+      "note": {
+        "en": "Soprintendenza record of the surviving church: “copertura in coppi”. It describes the present building, not its medieval covering.",
+        "it": "Scheda della Soprintendenza sulla chiesa conservata: “copertura in coppi”. Descrive l’edificio attuale, non la copertura medievale."
+      }
+    },
     "torcello-calaon-materials": {
         "kind": "study",
         "title": {
@@ -1105,15 +1141,16 @@
             }
           },
           "roof": {
-            "value": "unspecified",
-            "grade": "D",
+            "value": "clay-roof-tile",
+            "grade": "C",
             "sourceIds": [
+              "torcello-cathedral-iccd",
               "torcello-orseolo-phases",
               "torcello-complex-phases"
             ],
             "note": {
-              "en": "The original roof form and covering are unresolved in this reconstruction.",
-              "it": "Forma e materiale della copertura originaria restano ignoti in questa ricostruzione."
+              "en": "The heritage catalogue records a two-pitched roof covered in curved clay tiles (coppi) on the surviving cathedral. Coverings are renewed over time, so the medieval tiles are inferred from the present roof.",
+              "it": "Il catalogo dei beni culturali registra sulla cattedrale conservata una copertura a due falde in coppi. I manti si rinnovano nel tempo, perciò i coppi medievali sono dedotti dalla copertura attuale."
             }
           }
         }
@@ -1136,14 +1173,15 @@
             }
           },
           "roof": {
-            "value": "unspecified",
-            "grade": "D",
+            "value": "clay-roof-tile",
+            "grade": "C",
             "sourceIds": [
+              "torcello-campanile-iccd",
               "torcello-complex-phases"
             ],
             "note": {
-              "en": "The original roof form and covering are unresolved in this reconstruction.",
-              "it": "Forma e materiale della copertura originaria restano ignoti in questa ricostruzione."
+              "en": "The heritage catalogue records a pavilion roof covered in curved clay tiles (coppi) on the surviving eleventh-century tower. Coverings are renewed over time, so the medieval tiles are inferred from the present roof.",
+              "it": "Il catalogo dei beni culturali registra sul campanile conservato dell’XI secolo una copertura a padiglione in coppi. I manti si rinnovano nel tempo, perciò i coppi medievali sono dedotti dalla copertura attuale."
             }
           }
         }
@@ -1167,15 +1205,16 @@
             }
           },
           "roof": {
-            "value": "unspecified",
-            "grade": "D",
+            "value": "clay-roof-tile",
+            "grade": "C",
             "sourceIds": [
+              "torcello-santa-fosca-iccd",
               "torcello-orseolo-phases",
               "torcello-complex-phases"
             ],
             "note": {
-              "en": "The original roof form and covering are unresolved in this reconstruction.",
-              "it": "Forma e materiale della copertura originaria restano ignoti in questa ricostruzione."
+              "en": "The heritage catalogue records a covering of curved clay tiles (coppi) on the surviving church. Coverings are renewed over time, so the medieval tiles are inferred from the present roof.",
+              "it": "Il catalogo dei beni culturali registra sulla chiesa conservata una copertura in coppi. I manti si rinnovano nel tempo, perciò i coppi medievali sono dedotti dalla copertura attuale."
             }
           }
         }

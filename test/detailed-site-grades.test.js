@@ -26,23 +26,9 @@ const cityFeatures = {
   arsenale: ({ site }) => site === 'medieval-arsenale',
 }
 
-const keys = (eras, ids, attributes) =>
-  eras.flatMap(era => ids.flatMap(id => attributes.map(attribute => `${era}/${id}/${attribute}`)))
-
 // Grade D attributes that other agents are fixing. Remove an entry when its grade changes.
-const pending = [
-  {
-    owner: 'unassigned',
-    reason: 'The rest of Torcello’s grade D, outside L2’s brief: the excavation markers before 900, the first baptistery’s appearance, and after 900 the baptistery’s height and roof and the roof coverings of the cathedral, campanile and Santa Fosca.',
-    keys: [
-      ...keys(['421'], ['torcello-late-roman-occupation'], ['footprint', 'appearance']),
-      ...keys(['c700'], ['torcello-port-bank-evidence', 'torcello-canal-housing-evidence'], ['footprint', 'date']),
-      ...keys(['c700', 'c840'], ['torcello-baptistery-first'], ['appearance']),
-      ...keys(['c1200', 'c1346'], ['torcello-baptistery'], ['height', 'roof']),
-      ...keys(['c1200', 'c1346'], ['torcello-cathedral-orseolo', 'torcello-campanile', 'torcello-santa-fosca'], ['roof.material']),
-    ],
-  },
-]
+/** @type {{ owner: string, reason: string, keys: string[] }[]} */
+const pending = []
 
 // Grade N marks an attribute the feature does not have. A label draws no form, the Piazza
 // paving patch is a material sample whose edges claim no extent, and open ground, water,

@@ -50,7 +50,6 @@ const site421Grades = {
   'altinum-amphitheatre': { roof: 'N' },
   'altinum-canal-alignment': { roof: 'N' },
   'lio-piccolo-timber-building': { appearance: 'D' },
-  'torcello-late-roman-occupation': { roof: 'N' },
   'san-francesco-north-bank-palisades': { roof: 'N' },
 }
 

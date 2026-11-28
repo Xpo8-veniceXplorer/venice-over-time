@@ -79,9 +79,11 @@ test('the northern 421 engineering audit carries the editor’s roof applicabili
   const records = new Map([...north(sites), ...north(terrain)].map(record => [record.id, record]))
   assert.equal(editor.findings.length, records.size)
   // The registered Altinum plans (data/early-work/altinum-controls.json) replaced these records
-  // after the 24 November review. They keep grade D only for height and roof until the next review.
+  // after the 24 November review, and the grade D rule regraded the Torcello pad. They keep
+  // grade D only for height and roof until the next review.
   const revised = new Set(['altinum-city-wall', 'altinum-forum', 'altinum-theatre', 'altinum-odeon',
-    'altinum-amphitheatre', 'altinum-canal-alignment', 'altinum-harbour-gate', 'altinum-episcopal-church-site'])
+    'altinum-amphitheatre', 'altinum-canal-alignment', 'altinum-harbour-gate', 'altinum-episcopal-church-site',
+    'torcello-late-roman-occupation'])
   for (const { id, attributes } of editor.findings) {
     const record = records.get(id)
     if (revised.has(id)) {

@@ -271,6 +271,30 @@
         "it": "Lo studio delle ceramiche data in via preliminare il deposito d’uso US 5155 alla seconda metà del VII secolo."
       }
     },
+    "torcello-scavata-matrix": {
+      "title": "Calaon, Torcello Scavata 2 (2014), § 2.3.2.5 and Area 5000 matrix, p. 99",
+      "url": "https://iris.unive.it/handle/10278/43962",
+      "rights": {
+        "en": "Excavation report cited for the phase matrix, which dates the first Area 5000 timber house (Period IV phase 3) to the beginning of the eighth century.",
+        "it": "Relazione di scavo citata per la matrice delle fasi, che colloca la prima casa lignea dell’Area 5000 (periodo IV, fase 3) all’inizio dell’VIII secolo."
+      }
+    },
+    "torcello-lorenzoni-2000": {
+      "title": "G. Lorenzoni, Venezia, Enciclopedia dell’Arte Medievale (2000), section Torcello",
+      "url": "https://www.treccani.it/enciclopedia/venezia_(Enciclopedia-dell'-Arte-Medievale)/",
+      "rights": {
+        "en": "Istituto della Enciclopedia Italiana. Cited for the baptistery in front of the basilica, “ora ridotto a qualche rudere”, and its probable circular plan with niches.",
+        "it": "Istituto della Enciclopedia Italiana. Citata per il battistero di fronte alla basilica, “ora ridotto a qualche rudere”, e per la probabile pianta circolare con nicchie."
+      }
+    },
+    "torcello-forlati-brunetti-1937": {
+      "title": "F. Forlati and M. Brunetti, Torcello, Enciclopedia Italiana (1937)",
+      "url": "https://www.treccani.it/enciclopedia/torcello_(Enciclopedia-Italiana)/",
+      "rights": {
+        "en": "Istituto della Enciclopedia Italiana. Cited for the baptistery’s remains in front of the church, which show “chiare tracce di almeno tre rimaneggiamenti”.",
+        "it": "Istituto della Enciclopedia Italiana. Citata per i resti del battistero davanti alla chiesa, che mostrano “chiare tracce di almeno tre rimaneggiamenti”."
+      }
+    },
     "torcello-scavata-church-sequence": {
       "title": "Calaon, Torcello Scavata 2 (2014), § 2.1.2, pp. 36–37",
       "url": "https://iris.unive.it/handle/10278/43962",
@@ -1773,15 +1797,15 @@
           "it": "Torcello · Frequentazione tardoromana"
         },
         "note": {
-          "en": "Fifth-century walls and finds dating from the second half of the fourth century indicate activity near the later cathedral. The pad marks the excavation vicinity. The date of the walls within the fifth century and the layout around 421 remain uncertain.",
-          "it": "Muri del V secolo e reperti databili dalla seconda metà del IV secolo attestano una frequentazione presso la futura cattedrale. Il riquadro indica l’area degli scavi. Restano incerte la datazione precisa dei muri entro il V secolo e la disposizione delle strutture intorno al 421."
+          "en": "Fifth-century walls and finds dating from the second half of the fourth century indicate activity near the later cathedral. The earliest remains lie beneath the church’s fourth nave and just north of the basilica, so the pad is an inferred envelope over the excavations on that side. It traces no structure and claims no extent for the activity, and the fifth-century walls below the portico lie outside it. The neutral tint claims no surface. The date of the walls within the fifth century and the layout around 421 remain uncertain.",
+          "it": "Muri del V secolo e reperti databili dalla seconda metà del IV secolo attestano una frequentazione presso la futura cattedrale. I resti più antichi si trovano sotto la quarta navata della chiesa e appena a nord della basilica, perciò il riquadro è un ingombro ipotetico sugli scavi di quel lato. Non traccia alcuna struttura né attribuisce un’estensione alla frequentazione, e i muri del V secolo sotto il portico ne restano fuori. La tinta neutra non indica alcuna superficie. Restano incerte la datazione precisa dei muri entro il V secolo e la disposizione delle strutture intorno al 421."
         },
         "grades": {
           "position": "C",
-          "footprint": "D",
+          "footprint": "C",
           "height": "D",
-          "roof": "D",
-          "appearance": "D",
+          "roof": "N",
+          "appearance": "C",
           "date": "C"
         },
         "sourceIds": [
@@ -1894,15 +1918,11 @@
         "type": "Polygon",
         "coordinates": [
           [
-            [12.41962167, 45.498652],
-            [12.41960478, 45.49868063],
-            [12.419564, 45.49869249],
-            [12.41952322, 45.49868063],
-            [12.41950633, 45.498652],
-            [12.41952322, 45.49862337],
-            [12.419564, 45.49861151],
-            [12.41960478, 45.49862337],
-            [12.41962167, 45.498652]
+            [12.419184, 45.498793],
+            [12.419163, 45.49876],
+            [12.419592, 45.498619],
+            [12.419614, 45.498652],
+            [12.419184, 45.498793]
           ]
         ]
       },
@@ -1918,23 +1938,24 @@
           "it": "Torcello · Testimonianze del molo precedente"
         },
         "note": {
-          "en": "Area 5000 exposed part of an earlier quay in reused marly limestone over 30–40 cm of imported compact clay. The later warehouse’s use deposit US 5155 dates provisionally to the second half of the seventh century. The study of wall 5119 places its stripping between the seventh and eighth centuries. The octagonal symbol marks the approximate find area. The quay’s course, use and exposure around 700 remain uncertain.",
-          "it": "Nell’Area 5000 è stato rinvenuto un tratto di un molo precedente in calcare marnoso di reimpiego, posato su 30–40 cm di argilla compatta di riporto. Il deposito d’uso US 5155 del magazzino successivo è datato in via preliminare alla seconda metà del VII secolo. Lo studio del muro 5119 ne colloca la rasatura tra il VII e l’VIII secolo. Il simbolo ottagonale indica la zona approssimativa dei rinvenimenti. Tracciato, uso e visibilità del molo intorno al 700 restano incerti."
+          "en": "Area 5000 exposed part of an earlier quay in reused marly limestone over 30–40 cm of imported compact clay. The later warehouse’s use deposit US 5155 dates provisionally to the second half of the seventh century. The study of wall 5119 places its stripping between the seventh and eighth centuries. Calaon places the harbour works along the warehouse bank in the seventh century, so the quay’s presence around 700 is inferred. The strip repeats the schematic c. 540 quay location rather than a traced course. The quay’s course, use and exposure around 700 remain uncertain.",
+          "it": "Nell’Area 5000 è stato rinvenuto un tratto di un molo precedente in calcare marnoso di reimpiego, posato su 30–40 cm di argilla compatta di riporto. Il deposito d’uso US 5155 del magazzino successivo è datato in via preliminare alla seconda metà del VII secolo. Lo studio del muro 5119 ne colloca la rasatura tra il VII e l’VIII secolo. Calaon colloca nel VII secolo le opere portuali lungo la riva del magazzino, perciò la presenza del molo intorno al 700 è dedotta. La fascia ripete la posizione schematica del molo del 540 circa e non ne traccia il percorso. Tracciato, uso e visibilità del molo intorno al 700 restano incerti."
         },
         "grades": {
           "position": "C",
-          "footprint": "D",
+          "footprint": "C",
           "height": "D",
           "roof": "D",
           "appearance": "C",
-          "date": "D"
+          "date": "C"
         },
         "sourceIds": [
           "torcello-scavata-quay",
           "torcello-warehouse-use-deposit",
           "torcello-warehouse-stripping",
           "calaon-2019",
-          "osm-torcello"
+          "osm-torcello",
+          "calaon-2021"
         ],
         "site": "torcello",
         "solidSurface": true
@@ -2003,11 +2024,11 @@
         "type": "Polygon",
         "coordinates": [
           [
-            [12.41948082, 45.4985566],
-            [12.41955051, 45.49853378],
-            [12.41957218, 45.4985664],
-            [12.41950249, 45.49858922],
-            [12.41948082, 45.4985566]
+            [12.41919, 45.498629],
+            [12.41919, 45.498531],
+            [12.41951, 45.498531],
+            [12.41951, 45.498629],
+            [12.41919, 45.498629]
           ]
         ]
       },
@@ -2023,21 +2044,23 @@
           "it": "Torcello · Testimonianze delle prime abitazioni lignee"
         },
         "note": {
-          "en": "Postholes cut the stripped warehouse remains, and reused bricks wedged the timber posts. Yellow clay make-up alternated with dark domestic occupation layers. The rectangular symbol locates the sequence approximately. The first house’s occupation around 700, outline, finished floor, wall finish and roof remain uncertain.",
-          "it": "Le buche per i pali lignei tagliano i resti del magazzino spogliato. Laterizi di reimpiego servivano da zeppe per i pali. Riporti di argilla gialla si alternavano a strati scuri di frequentazione domestica. Il simbolo rettangolare indica la posizione approssimativa della sequenza. Restano incerti l’uso della prima casa intorno al 700, il suo perimetro, il piano di calpestio, la finitura delle pareti e la copertura."
+          "en": "Postholes cut the stripped warehouse remains, and reused bricks wedged the timber posts. Yellow clay make-up alternated with dark domestic occupation layers. The excavation matrix dates the first timber house to the beginning of the eighth century, after the warehouse’s use in the second half of the seventh, so its presence around 700 is tentative. Because the posts cut the warehouse, the envelope repeats the warehouse’s inferred c. 540 plan. The first house’s outline, finished floor, wall finish and roof remain uncertain.",
+          "it": "Le buche per i pali lignei tagliano i resti del magazzino spogliato. Laterizi di reimpiego servivano da zeppe per i pali. Riporti di argilla gialla si alternavano a strati scuri di frequentazione domestica. La matrice stratigrafica colloca la prima casa lignea all’inizio dell’VIII secolo, dopo l’uso del magazzino nella seconda metà del VII, perciò la sua presenza intorno al 700 è ipotetica. Poiché i pali tagliano il magazzino, l’ingombro ripete la pianta ipotetica del magazzino del 540 circa. Restano incerti il perimetro della prima casa, il piano di calpestio, la finitura delle pareti e la copertura."
         },
         "grades": {
           "position": "C",
-          "footprint": "D",
+          "footprint": "C",
           "height": "D",
           "roof": "D",
           "appearance": "C",
-          "date": "D"
+          "date": "C"
         },
         "sourceIds": [
           "torcello-scavata-area-5000",
           "calaon-2019",
-          "osm-torcello"
+          "osm-torcello",
+          "torcello-scavata-matrix",
+          "torcello-warehouse-use-deposit"
         ],
         "site": "torcello",
         "solidSurface": true
@@ -2095,20 +2118,8 @@
     {
       "type": "Feature",
       "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [12.41901, 45.498471],
-            [12.418976, 45.498494],
-            [12.418929, 45.498494],
-            [12.418896, 45.498471],
-            [12.418896, 45.498438],
-            [12.418929, 45.498414],
-            [12.418976, 45.498414],
-            [12.41901, 45.498438],
-            [12.41901, 45.498471]
-          ]
-        ]
+        "type": "Point",
+        "coordinates": [12.418953, 45.498454]
       },
       "properties": {
         "id": "torcello-baptistery",
@@ -2116,28 +2127,30 @@
           "c1200",
           "c1346"
         ],
-        "kind": "block",
+        "kind": "locator",
         "height": 0,
         "label": {
           "en": "Torcello · Baptistery of San Giovanni",
           "it": "Torcello · Battistero di San Giovanni"
         },
         "note": {
-          "en": "The suggested construction range, late seventh to early eighth century, straddles the c. 700 edition. The proposed octagon is centred on the mapped remains. The exact plan, dimensions and height remain unresolved.",
-          "it": "L’intervallo di costruzione proposto, tra fine VII e inizio VIII secolo, comprende il 700 circa. L’ottagono proposto è centrato sui resti cartografati. Pianta esatta, dimensioni e altezza restano incerte."
+          "en": "The baptistery of the first cathedral stood in front of the church, and its few surviving remains show at least three remodellings. Lorenzoni reads a circular plan with niches rather than the more common octagon. Its standing in c. 1200 and c. 1346 is inferred from that long use. No survey or view records its medieval plan, elevation or roof, so this edition marks the site with a label and draws no building. Footprint, height, roof and appearance therefore do not apply.",
+          "it": "Il battistero della prima cattedrale sorgeva davanti alla chiesa e i suoi pochi resti mostrano tracce di almeno tre rimaneggiamenti. Lorenzoni vi riconosce una pianta circolare con nicchie, anziché quella ottagonale più diffusa. La sua presenza intorno al 1200 e al 1346 è dedotta da questo lungo uso. Nessun rilievo o veduta ne documenta pianta, alzato o copertura medievali, perciò l’edizione ne segnala il sito con un’etichetta e non disegna alcun edificio. Pianta, altezza, copertura e aspetto non sono quindi pertinenti."
         },
         "grades": {
           "position": "C",
-          "footprint": "C",
-          "height": "D",
-          "roof": "D",
-          "appearance": "C",
+          "footprint": "N",
+          "height": "N",
+          "roof": "N",
+          "appearance": "N",
           "date": "C"
         },
         "sourceIds": [
           "torcello-cathedral-phases",
           "gelichi-2010",
-          "osm-torcello"
+          "osm-torcello",
+          "torcello-lorenzoni-2000",
+          "torcello-forlati-brunetti-1937"
         ],
         "site": "torcello"
       }
@@ -2173,15 +2186,15 @@
           "it": "Torcello · Sito del primo battistero"
         },
         "note": {
-          "en": "Excavations date the first baptistery to the late seventh or early eighth century, so its presence around 700 is tentative. A few eastern remains survive in front of the church. The octagon is a simplified envelope centred on and sized to the mapped remains, and an octagonal exterior is one proposed form (C). The excavation plans could not be consulted online, so the exact early corners, dimensions and roof are unresolved.",
-          "it": "Gli scavi datano il primo battistero tra la fine del VII e l’inizio dell’VIII secolo. La sua presenza intorno al 700 è quindi ipotetica. Davanti alla chiesa si conservano pochi resti sul lato orientale. L’ottagono è un ingombro semplificato, centrato sui resti cartografati e commisurato a essi; un perimetro esterno ottagonale è una delle forme proposte (C). Non è stato possibile consultare online le piante di scavo, perciò vertici, dimensioni e copertura della prima fase restano incerti."
+          "en": "Excavations date the first baptistery to the late seventh or early eighth century, so its presence around 700 is tentative. A few eastern remains survive in front of the church. The octagon is a simplified envelope centred on and sized to the mapped remains, and an octagonal exterior is one proposed form (C). The excavation plans could not be consulted online, so the exact early corners, dimensions and roof are unresolved. The pale tint marks the foundation area and claims no material.",
+          "it": "Gli scavi datano il primo battistero tra la fine del VII e l’inizio dell’VIII secolo. La sua presenza intorno al 700 è quindi ipotetica. Davanti alla chiesa si conservano pochi resti sul lato orientale. L’ottagono è un ingombro semplificato, centrato sui resti cartografati e commisurato a essi; un perimetro esterno ottagonale è una delle forme proposte (C). Non è stato possibile consultare online le piante di scavo, perciò vertici, dimensioni e copertura della prima fase restano incerti. La tinta chiara indica l’area delle fondazioni e non ne attribuisce il materiale."
         },
         "grades": {
           "position": "C",
           "footprint": "C",
           "height": "D",
           "roof": "D",
-          "appearance": "D",
+          "appearance": "C",
           "date": "C"
         },
         "sourceIds": [
