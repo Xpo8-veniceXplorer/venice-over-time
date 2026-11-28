@@ -1,0 +1,135 @@
+{
+  "area": "lido-mainland-edge",
+  "edition": "c1200",
+  "key": "lido-mainland-edge/c1200",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final re-check · lagoon (Claude)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/lido-mainland-edge-c1200-independent-final-recheck.json",
+  "note": {
+    "en": "The San Nicolò precinct, its basilica ground and the basilica now stand on a new Lido shore cell at low, working and high water, about 14 m inside its edge, so the monastery no longer reads as an islet. The 71,847 m² cell is taken from the lagoon basin, is graded C for position and date and D for its schematic outline and level, and cites the 2025 survey, Merlo’s history and Villehardouin. The row now has 22 terrain cells, of which 9 still change class over about 100.1 km², and the final review’s Malamocco and roof corrections still hold.",
+    "it": "Il recinto di San Nicolò, il suolo della basilica e la basilica poggiano ora su una nuova cella di riva del Lido con acqua bassa, di lavoro e alta, a circa 14 m dal suo margine, e il monastero non appare più come un isolotto. La cella di 71.847 m² è sottratta al bacino lagunare, ha grado C per posizione e data e D per perimetro e quota schematici, e cita il rilievo del 2025, la storia di Merlo e Villehardouin. La sezione conta ora 22 unità di terreno, di cui 9 cambiano ancora classe su circa 100,1 km², e restano valide le correzioni di Malamocco e delle coperture della revisione finale."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November, by a Claude agent that built neither the row nor its fixes, on origin/main at 9410246c. Only the open item of the final review and features with the same cause were re-checked, with no fresh sample. The fix was viewed from the row’s fixed early cameras and closer views on a local release build, its grades and notes were checked against the cited sources, and the row’s cell counts and areas were recomputed from the shipped geometry.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, svolta da un agente Claude che non ha costruito né la sezione né le sue correzioni, su origin/main a 9410246c. Sono stati riverificati solo il punto aperto della revisione finale e gli elementi con la stessa causa, senza un nuovo campione. La correzione è stata osservata dalle inquadrature fisse della sezione e da viste ravvicinate su una build locale, i gradi e le note sono stati confrontati con le fonti citate, e il numero e le superfici delle unità della sezione sono stati ricalcolati dalla geometria pubblicata."
+  },
+  "reviewedHead": "9410246c4483ff1b6655ccc8f907bb5362f21820",
+  "rechecks": "/reviews/district-audits/lido-mainland-edge-c1200-independent-final.json",
+  "scope": "The final review’s bakeCorrections for c. 1200: the San Nicolò precinct, basilica ground and basilica over open channel water, 37 m and 53 m off the modelled Lido. Any other site feature of the row standing off its ground for the same reason.",
+  "items": [
+    {
+      "ids": [
+        "medieval-lido-san-nicolo-precinct",
+        "medieval-lido-san-nicolo-church-ground",
+        "medieval-lido-san-nicolo-church"
+      ],
+      "attribute": "visible",
+      "finding": "The monastery stood over the open-channel cell in all three water scenarios and read as an islet.",
+      "fix": "PR #269 (434eb780, c98f0ab7, 9f33c499)",
+      "rendered": "A c1200-san-nicolo-shore-1 cell joins the site to the Lido barrier. On the previous geometry the precinct stood 37.0 m and the basilica 53.2 m from the barrier, as the final review found. Now the precinct (12,699 m² on the polygon audit’s area reference), basilica ground (450 m²) and basilica (274 m²) have 0 m² outside land at low, working and high water. The nearest cell that is not land lies 13.86 m from the precinct and 76.8 m from the basilica. The top-down views at all three levels and the oblique view from the lagoon show the precinct and basilica on the dune-tinted shore, with water only beyond its edge.",
+      "graded": "The cell grades position C, footprint D, height D, roof N, appearance D and date C, the terrain defaults, and its note says why. Its level is the barrier’s +1.45 m above working water (0.83 m on the ZMPS datum against -0.62 m working water), so it is land in all three scenarios. It cites the basins study, Lazzaretto et al. (2025), Bernardello and Merlo (2021) and Villehardouin, and each claim it takes from the three San Nicolò sources was found on the stated page.",
+      "decision": "holds"
+    }
+  ],
+  "sameCause": {
+    "en": "No other site feature of the row stands off its ground. The Malamocco village and ground and the Brenta’s northern course are placed as the final review found them. The terrain change is confined to the lagoon cell, which loses exactly the 71,847 m² the shore cell gains in each edition. The terrain of 421 to c. 840 is unchanged, feature by feature.",
+    "it": "Nessun altro elemento di sito della sezione è staccato dal proprio suolo. Il borgo e il suolo di Malamocco e il corso settentrionale del Brenta sono collocati come li ha trovati la revisione finale. La modifica del terreno riguarda solo la cella lagunare, che perde in ogni edizione esattamente i 71.847 m² acquistati dalla cella di riva. Il terreno dal 421 al c. 840 è invariato, elemento per elemento."
+  },
+  "readerFigures": {
+    "terrainCells": 22,
+    "changingCells": 9,
+    "changingAreaKm2": 100.13,
+    "edition": "Lagoon-wide sensitivity area 133.64 km², unchanged by the shore cell, which is land in every scenario.",
+    "check": "The row has 22 terrain cells, 21 before the fix plus the shore cell. 9 change class, about 100.1 km², as the final review recorded. Every cell grades the roof N. docs/early-lagoon.md gives 71,847 m², a margin of about 14 m and anchors 300 m and 450 m from the barrier’s bend, and each figure was recomputed and matches."
+  },
+  "originalFindings": [
+    {
+      "ids": [
+        "medieval-brenta-north-course"
+      ],
+      "now": {
+        "roof": "N"
+      },
+      "holds": true
+    },
+    {
+      "ids": [
+        "medieval-lido-san-nicolo-church-ground"
+      ],
+      "now": {
+        "roof": "N"
+      },
+      "holds": true
+    },
+    {
+      "ids": [
+        "medieval-lido-san-nicolo-precinct"
+      ],
+      "now": {
+        "roof": "N"
+      },
+      "holds": true
+    },
+    {
+      "ids": [
+        "medieval-new-malamocco-blocks"
+      ],
+      "now": {
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D"
+      },
+      "holds": true
+    },
+    {
+      "ids": [
+        "medieval-new-malamocco-ground"
+      ],
+      "now": {
+        "footprint": "D",
+        "roof": "N",
+        "appearance": "D"
+      },
+      "holds": true
+    },
+    {
+      "ids": [
+        "the 12 sampled terrain cells"
+      ],
+      "now": {
+        "roof": "N"
+      },
+      "holds": true
+    }
+  ],
+  "visibleErrors": 0,
+  "verdict": "passed",
+  "checksRun": [
+    "`npm test` on origin/main before the re-check: 743 pass.",
+    "`node scripts/audit-early-polygons.mjs`: no errors in c. 1200 or c. 1346. Terrain polygons 78 and 99, scenario-sensitive cells 36 and 50, sensitivity areas 133,638,604 m² and 134,740,698 m², as docs/early-work/polygon-audit.md and the reader’s water panel state.",
+    "Row membership from `earlyInventory()` in scripts/early-coverage.mjs, with cell areas on the builder’s local area reference and Shapely 2.2 for the land checks.",
+    "`scripts/review-cameras.mjs` `generateReviewGallery` with the plan filtered to the four lagoon rows, on a local release build of 9410246c in Chrome at 1280×800: the fixed overview, boundary and Torcello views, closer Torcello views from the south-west and north-west, and San Nicolò from above at low, working and high water and obliquely from the lagoon.",
+    "The previous geometry from d4752b8f^1 compared zone by zone with the shipped geometry.",
+    "`npm test`: test/lido-mainland-edge.test.js passes."
+  ],
+  "sourcesOpened": [
+    "https://doi.org/10.3280/oa-1430-c910",
+    "https://ateneoveneto.org/wp-content/uploads/2023/06/Ateneo_Veneto_3_CCVIII_20_2_Bernardello-Merlo.pdf",
+    "https://sourcebooks.fordham.edu/basis/villehardouin.asp"
+  ],
+  "sourcesNote": "Lazzaretto et al.: the foundation in 1053–1063 at the northern tip of the Lido near a port mouth and Gallo’s 1559 view on p. 2990, the five columns and six arches on p. 2991, and the nave below the cloister with its foundations under fill on p. 2993. Merlo: the foundation in 1053 beside the port mouth and the littoral as a screen from the sea on p. 67, the church facing the lagoon and the large garden to the north on p. 69. Villehardouin: the crusaders “lodged on an island which is called St. Nicholas in the port” in 1202.",
+  "bakeCorrections": [],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final re-check · lagoon (Claude)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "The San Nicolò precinct, its basilica ground and the basilica now stand on a new Lido shore cell at low, working and high water, about 14 m inside its edge, so the monastery no longer reads as an islet. The 71,847 m² cell is taken from the lagoon basin, is graded C for position and date and D for its schematic outline and level, and cites the 2025 survey, Merlo’s history and Villehardouin. The row now has 22 terrain cells, of which 9 still change class over about 100.1 km², and the final review’s Malamocco and roof corrections still hold.",
+      "it": "Il recinto di San Nicolò, il suolo della basilica e la basilica poggiano ora su una nuova cella di riva del Lido con acqua bassa, di lavoro e alta, a circa 14 m dal suo margine, e il monastero non appare più come un isolotto. La cella di 71.847 m² è sottratta al bacino lagunare, ha grado C per posizione e data e D per perimetro e quota schematici, e cita il rilievo del 2025, la storia di Merlo e Villehardouin. La sezione conta ora 22 unità di terreno, di cui 9 cambiano ancora classe su circa 100,1 km², e restano valide le correzioni di Malamocco e delle coperture della revisione finale."
+    },
+    "record": "/reviews/district-audits/lido-mainland-edge-c1200-independent-final-recheck.json"
+  }
+}
