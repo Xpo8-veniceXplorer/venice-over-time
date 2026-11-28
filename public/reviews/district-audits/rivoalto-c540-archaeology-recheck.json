@@ -1,0 +1,129 @@
+{
+  "area": "rivoalto",
+  "edition": "c540",
+  "key": "rivoalto/c540",
+  "stage": "archaeology",
+  "status": "passed",
+  "reviewer": "Atlas archaeology re-check · early rows (Claude)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/rivoalto-c540-archaeology-recheck.json",
+  "note": {
+    "en": "Re-check of the water levels only. The row now uses −1.09, −0.90 and −0.71 m ZMPS for low, working and high water, fitted to the Vacchi et al. 2016 index points (PR #234); the stored levels and terrain match the script output. All 14 terrain cells keep their working classes. The polygon audit finds that 11 of them, covering 7.98 km², change class between low and high water. The reader gives no local count or area for this row. No site is drawn in this row, so no excavated feature can move under water. The reader’s water sources now state that the datum conversion is assumed and that Ammerman et al.’s curve lies below the fit.",
+    "it": "Riverifica limitata ai livelli dell’acqua. La sezione usa ora −1,09, −0,90 e −0,71 m ZMPS per i livelli basso, di riferimento e alto, stimati dai punti indice di Vacchi et al. 2016 (PR #234); i livelli e il terreno salvati coincidono con l’output dello script. Le 14 unità di terreno mantengono la classe dello scenario di riferimento. La verifica dei poligoni indica che 11 di esse, per 7,98 km², cambiano classe tra il livello basso e quello alto. Il testo non indica un conteggio o una superficie locali per questa sezione. In questa sezione non sono rappresentati siti, quindi nessun elemento scavato può finire sott’acqua. Le fonti sull’acqua indicano ora che la conversione del datum è ipotizzata e che la curva di Ammerman et al. resta sotto la stima."
+  },
+  "scope": "Re-check of the one failed item, under the owner’s rule of 28 November: the water levels. It checks that the row’s levels come from the index-point derivation of PR #234, that the reader states the datum caveat and the Ammerman comparison, that the stated cell counts and areas match the regenerated terrain, and that no excavated site moved under working water. The other readings stand as recorded in the previous archaeology record.",
+  "provenance": {
+    "en": "Run by a Claude agent that did not build these rows or the derivation in PR #234. The same agent made this pull request’s source-note correction, which the independent re-check reviewed.",
+    "it": "Eseguita da un agente Claude che non ha costruito queste sezioni né la stima della PR #234. Lo stesso agente ha apportato la correzione alle note delle fonti di questa pull request, verificata dalla riverifica indipendente."
+  },
+  "reviewedRevision": "a24a71cbd5eb83876114d95c36a4eeb132610ec9",
+  "reviewedFiles": {
+    "data/early-lagoon/sea-level-index-points.json": "6f4de05d9b200401520398a21cca14029ce0686e5cd8bf252bbae68fc2d7e343",
+    "data/early-lagoon/sea-levels.json": "a49d4b8a2f241e753cfb3f3cbcc4d06cc0676b2a76c4d12793667ab5e901a257",
+    "scripts/early-sea-levels.mjs": "360d077927de27d7af9f7aa2b6be53747601cc50b36cb6a968813edbb31b18f9",
+    "data/early-lagoon/landforms.py": "6d4ae2fb27a2dbb9e03d9375a802404a4c0a2699210520cf876745e47ca112c5",
+    "data/early-lagoon/geometry.json": "b0764ae944e75679e29d40f51b9de1029cb4d4e6f69b0400213b077e3304fce5",
+    "data/early-lagoon/sources.json": "6b94f29589490b0b2b46a83848a467f99c29c3a0ff960f741e5bfd41b7eafaa3",
+    "src/early-landscape.js": "776c8e152015048f47caa27cc9a6f87c78ab814a5a7f7c7cac42c7d6bbe486da",
+    "src/early-reader.js": "f8c80aff3593a49a346c9f19bb0c9b4b72ece0845aa97d0f72eda10d46c7f75d",
+    "src/early-editions.js": "f0da57c543194b61e3d764b41f706e2cfea3cd68e270790b5503ad3acafc211f",
+    "src/copy.js": "2cd6a81f6315563ed06070f20e8b0d97304a8064a8b3cf5e6aafbeb8cb4ff14b",
+    "data/early-north.json": "971981df05a173273b6b42fe0c1de8c4afe4972690311693e137d13872450b20",
+    "data/early-rivoalto.json": "2923826dfd504872a92a62aada2c1453c678d6c66f64c3c15c9da9d1aba6e5da",
+    "data/early-ducal.json": "6c643cdce63d2777ba50535b47988e2fc4427673d9d959ae184d2627990e8d01",
+    "docs/early-lagoon.md": "2209b26c98f1a4d5b9d1f9c7d38d6a9bce2647865edc5386004f31fd515c7d8e",
+    "docs/early-work/north.md": "4661feadcdb33d9b340876b80461aab7da30c6c883cafd9e6d89b1b09503dedc"
+  },
+  "previousReview": {
+    "record": "/reviews/district-audits/rivoalto-c540-archaeology.json",
+    "status": "passed",
+    "held": "The coordinator held this pass until the water levels were derived from measured index points (PR #234)."
+  },
+  "waterLevels": {
+    "low": -1.09,
+    "working": -0.9,
+    "high": -0.71,
+    "sigmaM": 0.19,
+    "twoSigma": [
+      -1.27,
+      -0.53
+    ],
+    "indexPointIds": [
+      "vacchi2016-row585",
+      "vacchi2016-row597",
+      "vacchi2016-row616"
+    ],
+    "status": "derived",
+    "source": "data/early-lagoon/sea-levels.json",
+    "derivation": "scripts/early-sea-levels.mjs over data/early-lagoon/sea-level-index-points.json (24 Vacchi et al. 2016 points, last 3,000 years)",
+    "editorialBefore": {
+      "low": -2,
+      "working": -1.7,
+      "high": -1.1
+    }
+  },
+  "checks": [
+    {
+      "id": "derivation",
+      "result": "passed",
+      "detail": "`node scripts/early-sea-levels.mjs` and `uv run --with shapely==2.2.0 python -B data/early-lagoon/build.py` regenerate sea-levels.json and geometry.json with no diff. geometry.json carries the same low, working and high levels as sea-levels.json."
+    },
+    {
+      "id": "datum-caveat",
+      "result": "fixed in this pull request",
+      "detail": "The reader’s Vacchi et al. 2016 source note said the levels are fitted to 24 points but not that the compiled heights name no benchmark. data/early-lagoon/sources.json (index2016) now says their conversion to the 1897 datum is assumed and the levels depend on it. The water panel’s datum line still calls each scenario provisional and leaves the north–centre difference unresolved. docs/early-lagoon.md states the datum groups and their ranges in full."
+    },
+    {
+      "id": "ammerman-comparison",
+      "result": "fixed in this pull request",
+      "detail": "The reader listed Ammerman et al. (1999 for 421, c. 540, c. 1200 and c. 1346; 2017 for c. 700 and c. 840) among the water sources without saying their curve disagrees with the fit. The central1999 and central2017 notes now say the curve’s readings of about −2 m in the second century and −1.6 to −1.4 m by the eighth lie below the fit’s ±2σ range and stay as comparisons outside it, as docs/early-lagoon.md states."
+    },
+    {
+      "id": "stated-counts",
+      "result": "passed",
+      "stated": "The reader states no cell count or area for this row. The earlier independent record states 14 terrain cells and zero site polygons.",
+      "statedIn": "none in the reader",
+      "regenerated": {
+        "cells": 14,
+        "sensitiveCells": 11,
+        "sensitiveAreaM2": 7984619,
+        "sensitiveCellIds": [
+          "c540-olivolo-1",
+          "c540-rivoalto-flats-1",
+          "c540-rivoalto-flats-2",
+          "c540-rivoalto-flats-3",
+          "c540-rivoalto-flats-4",
+          "c540-rivoalto-flats-5",
+          "c540-rivoalto-flats-6",
+          "c540-rivoalto-north-1",
+          "c540-rivoalto-north-2",
+          "c540-rivoalto-south-1",
+          "c540-rivoalto-south-2"
+        ],
+        "sites": 0
+      },
+      "lagoonWideAreaM2": 133736815
+    },
+    {
+      "id": "working-classes",
+      "result": "passed",
+      "detail": "Every terrain cell in the row keeps its working class from before PR #234 (14 of 14); no cell geometry changed."
+    },
+    {
+      "id": "sites-under-working-water",
+      "result": "passed",
+      "detail": "The row has no site records; the polygon audit’s absence check passes.",
+      "sites": []
+    }
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Atlas archaeology re-check · early rows (Claude)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "Re-check of the water levels only. The row now uses −1.09, −0.90 and −0.71 m ZMPS for low, working and high water, fitted to the Vacchi et al. 2016 index points (PR #234); the stored levels and terrain match the script output. All 14 terrain cells keep their working classes. The polygon audit finds that 11 of them, covering 7.98 km², change class between low and high water. The reader gives no local count or area for this row. No site is drawn in this row, so no excavated feature can move under water. The reader’s water sources now state that the datum conversion is assumed and that Ammerman et al.’s curve lies below the fit.",
+      "it": "Riverifica limitata ai livelli dell’acqua. La sezione usa ora −1,09, −0,90 e −0,71 m ZMPS per i livelli basso, di riferimento e alto, stimati dai punti indice di Vacchi et al. 2016 (PR #234); i livelli e il terreno salvati coincidono con l’output dello script. Le 14 unità di terreno mantengono la classe dello scenario di riferimento. La verifica dei poligoni indica che 11 di esse, per 7,98 km², cambiano classe tra il livello basso e quello alto. Il testo non indica un conteggio o una superficie locali per questa sezione. In questa sezione non sono rappresentati siti, quindi nessun elemento scavato può finire sott’acqua. Le fonti sull’acqua indicano ora che la conversione del datum è ipotizzata e che la curva di Ammerman et al. resta sotto la stima."
+    },
+    "record": "/reviews/district-audits/rivoalto-c540-archaeology-recheck.json"
+  }
+}
