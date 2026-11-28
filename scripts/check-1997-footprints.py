@@ -60,7 +60,7 @@ def main():
 
     # Filter whole survey records here; the city bake applies its area cutoff to individual polygons.
     surveyed = list(survey_records(project))
-    eaves = {props['height_source_id']: props['survey_eaves_m'] for _, props in surveyed}
+    record_eaves = {props['height_source_id']: props['survey_eaves_m'] for _, props in surveyed}
     records = [(geom, props) for geom, props in surveyed if geom.area >= 18]
     index = STRtree([geom for geom, _ in records])
     results = []
@@ -77,8 +77,8 @@ def main():
         # A pipeline wall names the CTRN record that supplied its eaves. Most snapshot outlines are degenerate,
         # so the footprint score below is a weak check (docs/period-city-modern.md).
         if wall_id in named:
-            row.update(namedSurveyId=named[wall_id], namedEavesM=eaves[named[wall_id]],
-                       namedDifferenceM=round(heights[wall_id] - eaves[named[wall_id]], 2))
+            row.update(namedSurveyId=named[wall_id], namedEavesM=record_eaves[named[wall_id]],
+                       namedDifferenceM=round(heights[wall_id] - record_eaves[named[wall_id]], 2))
         if matches:
             iou, survey_id, eaves = max(matches)
             row.update(iou=iou, surveyId=survey_id, eavesM=eaves,
