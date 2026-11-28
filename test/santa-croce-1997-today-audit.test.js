@@ -1,0 +1,78 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { auditPlan, auditResult } from '../scripts/evidence-audit.mjs'
+import { coverageFor, evidenceAttributes, featureEvidence } from '../src/city-evidence.js'
+import { evidenceSources } from '../src/evidence-sources.js'
+import { pipelineEvidence } from '../src/pipeline-evidence.js'
+import { featureCard } from '../src/review-reader.js'
+
+const editions = ['1997', 'today']
+
+test('each Santa Croce 1997 and Today dated change at San Stae and the fourth bridge cites two sources', () => {
+  for (const era of editions) {
+    for (const site of ['san-stae', 'ponte-della-costituzione']) {
+      for (const { id, sourceIds } of featureEvidence(era, site).events) {
+        const distinct = new Set(sourceIds.map(sourceId => evidenceSources[sourceId]?.url))
+        assert.ok(distinct.size >= 2 && !distinct.has(undefined), `${era} ${id}`)
+      }
+      // The reader labels them as corroborated, not as leads still needing a record.
+      for (const [locale, label] of [['en', 'Two independent sources'], ['it', 'Due fonti indipendenti']]) {
+        const card = featureCard(era, site, locale)
+        assert.equal(card.split(label).length - 1, 2, `${era} ${site} ${locale}`)
+      }
+    }
+  }
+})
+
+test('every mandatory Santa Croce 1997 and Today feature cites a source for each attribute', () => {
+  for (const era of editions) {
+    for (const id of coverageFor(era, 'santa-croce').featureIds) {
+      const { attributes } = featureEvidence(era, id)
+      for (const attribute of evidenceAttributes) {
+        assert.ok(attributes[attribute].sourceIds.length, `${era} ${id} ${attribute}`)
+        for (const sourceId of attributes[attribute].sourceIds) assert.ok(evidenceSources[sourceId]?.url, sourceId)
+      }
+    }
+  }
+})
+
+test('a Today pipeline wall explains its outline apart from its height method in both languages', () => {
+  const wall = {
+    building_id: 'osm-18047380-fcd088c4f80a6ff0', tier: 'wall', evidence_id: 't6', height_source: 'period-city-today',
+    position_grade: 'C', footprint_grade: 'C', height_grade: 'C', roof_grade: 'C', appearance_grade: 'C', date_grade: 'C',
+  }
+  const { attributes } = pipelineEvidence(wall, featureEvidence('today', 'ordinary-building'))
+  for (const locale of ['en', 'it']) {
+    assert.match(attributes.height.note[locale], locale === 'en' ? /median surveyed eaves/ : /mediana delle gronde/)
+    for (const attribute of ['position', 'footprint', 'roof', 'appearance', 'date']) {
+      assert.notEqual(attributes[attribute].note[locale], attributes.height.note[locale], `${locale} ${attribute}`)
+      assert.match(attributes[attribute].note[locale], /OpenStreetMap/, `${locale} ${attribute}`)
+    }
+  }
+  // A 1997 wall that carries the Today estimate back keeps its own note, which says so.
+  const carried = pipelineEvidence({ ...wall, evidence_id: 't8', height_source: 'period-city-1997' }, featureEvidence('1997', 'ordinary-building'))
+  assert.equal(carried.attributes.position.note, carried.attributes.height.note)
+})
+
+test('the Santa Croce 1997 and Today editor draws reproduce from their populations and match their records', () => {
+  const read = path => JSON.parse(readFileSync(new URL('../public' + path, import.meta.url), 'utf8'))
+  for (const [era, file, status] of [
+    ['1997', '/reviews/ordinary/santa-croce-1997-draws.json', 'corrections-required'],
+    ['today', '/reviews/ordinary/santa-croce-today.json', 'passed'],
+  ]) {
+    const { draw, record } = read(file)
+    const { populationIds: ordinaryIds, run, inventoryComplete } = draw
+    assert.equal(createHash('sha256').update(JSON.stringify(ordinaryIds)).digest('hex'), draw.populationSha256)
+    const plan = auditPlan({ eraId: era, area: 'santa-croce', run, ordinaryIds, inventoryComplete })
+    assert.deepEqual([plan.ordinary, plan.mandatory, plan.population], [draw.ordinary, draw.mandatory, draw.population], era)
+    const score = auditResult(plan, draw.findings)
+    assert.deepEqual([score.checked, score.failed], [draw.score.checked, draw.score.failed], era)
+    assert.equal(score.status, status)
+    assert.equal(score.failureRate > 0.02, status !== 'passed')
+    const editor = read(record)
+    assert.deepEqual([editor.stage, editor.status, editor.score.failed], ['editor', status, score.failed], era)
+    assert.deepEqual(editor.failures, draw.findings.filter(finding => !finding.supportsGrade))
+  }
+})

@@ -1,0 +1,91 @@
+{
+  "area": "santa-croce",
+  "edition": "today",
+  "key": "santa-croce/today",
+  "stage": "research",
+  "status": "passed",
+  "reviewer": "Atlas research review · Santa Croce 1997 and Today (Claude Opus 5.5)",
+  "date": "2026-11-28",
+  "reviewedRevision": "c0246a4b338e871fcb53876a78bf10ad235c8851",
+  "note": {
+    "en": "The Today sources are registered and dated: the 15 November 2026 map extract, its tag snapshot, the CTRN survey with its base of 2007 or earlier, and the façade typology and palette studies. They support grade C for every ordinary attribute. The dated changes at San Stae and the fourth bridge now each cite two independent sources. Later constructions at the Marittima and Piazzale Roma appear in Today from the current map; their dated entries are listed with the 1997 corrections.",
+    "it": "Le fonti per l’edizione attuale sono registrate e datate: l’estrazione cartografica del 15 novembre 2026, l’istantanea dei suoi attributi, il rilievo CTRN con base al 2007 o precedente, e gli studi sui tipi di facciata e sulle tavolozze. Sostengono il grado C per ogni attributo degli edifici ordinari. Le trasformazioni datate di San Stae e del quarto ponte citano ora ciascuna due fonti indipendenti. Le costruzioni successive alla Marittima e a Piazzale Roma compaiono nell’edizione attuale dalla cartografia corrente; le relative voci datate sono elencate tra le correzioni del 1997."
+  },
+  "scope": "Source register and dated event list for the Santa Croce production area in the Today edition.",
+  "sources": [
+    {
+      "id": "today",
+      "title": "OpenFreeMap extract of OpenStreetMap, pinned 15 November 2026",
+      "date": "2026-11-15",
+      "role": "Stock outlines in both editions",
+      "url": "https://www.openstreetmap.org/copyright",
+      "assessment": "Registered in src/evidence-sources.js with ODbL terms; the extract is pinned in public/modern/CREDITS.txt. Adequate for modern outlines at C."
+    },
+    {
+      "id": "osm-2026-11-15-tags",
+      "title": "OSM tag snapshot data/period-city/osm-tags.json.gz",
+      "date": "2026-11-15",
+      "role": "Explicit heights and storey counts",
+      "url": "https://wiki.openstreetmap.org/wiki/Key:height",
+      "assessment": "Stores the matched way, tags and overlap per component; every sampled tag height was traced to it."
+    },
+    {
+      "id": "arpav-ctrn-edifici",
+      "title": "ARPAV CTRN Edifici",
+      "date": "base mapping 2007 or earlier, database date 2020-05-16",
+      "role": "Eaves elevations and survey outlines",
+      "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "assessment": "CC BY 3.0. The individual survey dates are unknown, so carried values stay C in both editions."
+    },
+    {
+      "id": "trincanato-housing",
+      "title": "Trincanato, Venezia minore (1948), and Maretto (1986), façade typology",
+      "date": "1948, 1986",
+      "role": "Façade types",
+      "url": "https://opac.sbn.it/bid/RAV0233192",
+      "assessment": "Typology for illustrative façades; no individual frontage is dated by it."
+    }
+  ],
+  "events": [
+    {
+      "id": "san-stae-1127",
+      "dates": "1127",
+      "sources": [
+        "Venice Tourism",
+        "Veneziamuseo (Bonifazio da Molin deed)"
+      ],
+      "assessment": "Two independent accounts after this PR."
+    },
+    {
+      "id": "san-stae-1709",
+      "dates": "1709–1710",
+      "sources": [
+        "Venice Tourism",
+        "Veneziamuseo (Mocenigo bequest, twelve designs, finished 1710)"
+      ],
+      "assessment": "Two independent accounts after this PR. Chorus Venezia also gives 1709–1710."
+    },
+    {
+      "id": "ponte-della-costituzione-2007",
+      "dates": "2007",
+      "sources": [
+        "Venice Tourism",
+        "Archiportale, 29 August 2007"
+      ],
+      "assessment": "Two independent accounts of the 2007 installation after this PR. Venice Tourism gives 28 July for all three parts; Archiportale, contemporary trade press, gives 27–29 July for the side sections and 7–8 August for the central one."
+    },
+    {
+      "id": "ponte-della-costituzione-2008",
+      "dates": "2008",
+      "sources": [
+        "Venice Tourism",
+        "Conoscere Venezia"
+      ],
+      "assessment": "Two independent accounts after this PR (opening on the night of 11 September 2008)."
+    }
+  ],
+  "laterConstructions": {
+    "en": "Cruise Terminal 103, the People Mover stations and the Isonzo terminal draw from the current map in Today and need no event to appear. Their dates belong to the 1997 omissions in post-1997.json.",
+    "it": "Il Terminal Crociere 103, le fermate del People Mover e il terminal Isonzo derivano dalla cartografia corrente nell’edizione attuale e non richiedono un evento per comparire. Le loro date riguardano le omissioni del 1997 in post-1997.json."
+  }
+}

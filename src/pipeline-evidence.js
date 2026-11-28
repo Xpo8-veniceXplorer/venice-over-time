@@ -30,6 +30,11 @@ const forms = {
   'city-today': bi('Ordinary building', 'Edificio ordinario'),
 }
 
+// A Today record's note explains only how the height was found. The other attributes rest on the mapped outline.
+const todayOutline = bi(
+  'The position, outline and date follow the building as mapped in the 15 November 2026 OpenStreetMap extract. The roof is generated from the outline and the façade from the building type.',
+  'Posizione, sagoma e data seguono l’edificio cartografato nell’estrazione OpenStreetMap del 15 novembre 2026. Il tetto è generato dalla sagoma e la facciata dal tipo edilizio.')
+
 /**
  * The reader record for a pipeline wall, built on the record the atlas would otherwise show.
  * A review still drawn on the wall keeps its own grades except for the pipeline height. A district
@@ -44,9 +49,10 @@ export function pipelineEvidence(properties, base) {
   if (!record || !base) return base
   const parcel = typeof properties.parcel_id === 'string' ? properties.parcel_id : undefined
   const note = parcel ? bi(`${record.note.en} 1808 parcel: ${parcel}.`, `${record.note.it} Particella del 1808: ${parcel}.`) : record.note
+  const today = properties.height_source === 'period-city-today'
   const attributes = Object.fromEntries(evidenceAttributes.map(attribute => [attribute, {
     grade: String(properties[attribute + '_grade'] ?? base.attributes[attribute].grade),
-    sourceIds: record.sources[attribute] ?? [], note,
+    sourceIds: record.sources[attribute] ?? [], note: today && attribute !== 'height' ? todayOutline : note,
   }]))
   if (base.ordinaryReview && properties.ordinary_review) return { ...base, attributes: { ...base.attributes, height: attributes.height } }
   const dated = String(properties.event_ids ?? '').split(',').filter(id => Object.hasOwn(events, id)).map(id => events[id])
