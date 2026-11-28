@@ -175,7 +175,7 @@ export const sites = {
     form(1, 'present', 'Arch before the pinnacles', 'Arcata prima delle guglie', 'CCCCCC', ['guglie-earlier']),
     form(2, 'present', 'Stone and brick arch with four pinnacles', 'Arcata in pietra e laterizio con quattro guglie', 'CCCCCC'),
     form(6, 'present', 'Bridge after the 1987 intervention', 'Ponte dopo l’intervento del 1987', 'CCCCCC', ['guglie-accessibilita'], 2),
-  ], bi('The timber geometry is inferred. The model simplifies the approaches and the two ramps with assisted steps added in 1987.', 'La geometria del ponte ligneo è ipotetica. Il modello semplifica gli accessi e le due rampe a gradino agevolato aggiunte nel 1987.')),
+  ], bi('The earlier timber crossing is inferred. The masonry arch follows the mapped crossing. The model simplifies the approaches and the two ramps with assisted steps added in 1987.', 'Il precedente ponte ligneo è ipotetico. L’arcata in muratura segue l’attraversamento cartografato. Il modello semplifica gli accessi e le due rampe a gradino agevolato aggiunte nel 1987.')),
   arsenale: civil('castello', [
     form(0, 'present', 'Porta Magna and the two water-gate towers', 'Porta Magna e le due torri dell’ingresso d’acqua', 'CCCCBB', ['1500', 'arsenale-gates']),
     form(1, 'present', 'Land portal with later monuments and water-gate towers', 'Portale di terra con i monumenti successivi e torri dell’ingresso d’acqua', 'CCCCCC', ['arsenale-gates']),

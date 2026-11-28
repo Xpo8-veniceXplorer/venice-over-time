@@ -373,7 +373,18 @@ for (const number of [0, 1, 2]) {
   revisions[`rail-yard-track-${number}`] = revision('cannaregio', 3, 5, 'Rail yard track', 'Binario dello scalo ferroviario', ['c1863', 'c1886', '1913'], western)
 }
 revisions['rome-causeway'] = revision('santa-croce', 6, 7, 'Road causeway', 'Ponte stradale', ['1997', 'today'])
-revisions['rio-terra-san-leonardo'] = revision('cannaregio', 2, 7, 'Street over the former Rio di San Leonardo', 'Strada sopra l’ex Rio di San Leonardo', ['c1729', '1846', 'today'], [leonardo])
+revisions['rio-terra-san-leonardo'] = {
+  ...revision('cannaregio', 2, 7, 'Street over the former Rio di San Leonardo', 'Strada sopra l’ex Rio di San Leonardo', ['c1729', '1846', 'today'], [leonardo]),
+  grades: { position: 'C', footprint: 'C', height: 'C', roof: 'N', appearance: 'C', date: 'C' },
+  attributes: {
+    height: { grade: 'C', sourceIds: ['today'], note: bi(
+      'The street is drawn flat at the level of the surrounding ground. Its historical level is not surveyed.',
+      'La strada è disegnata in piano alla quota del terreno circostante. La sua quota storica non è rilevata.') },
+    roof: { grade: 'N', sourceIds: ['today'], note: bi(
+      'An open paved street has no roof.',
+      'Una strada pavimentata all’aperto non ha copertura.') },
+  },
+}
 revisions['via-eugenia'] = revision('castello', 2, 3, 'Via Eugenia', 'Via Eugenia', ['1846', 'c1863'], placeEvents['via-garibaldi'])
 revisions['via-garibaldi'] = revision('castello', 4, 7, 'Via Garibaldi', 'Via Garibaldi', ['c1886', 'today'], placeEvents['via-garibaldi'])
 
