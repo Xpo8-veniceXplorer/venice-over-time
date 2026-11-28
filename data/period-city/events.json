@@ -5202,7 +5202,8 @@
           "file": "data/district-work/cannaregio.json",
           "ids": [
             "cannaregio-santa-lucia-rail-yard-1886"
-          ]
+          ],
+          "note": "Yard extent only; no defensible footprint for the 1861 passenger building was found. Wagner & Debes (c. 1886) and Baedeker (1913) draw one terminal block on the Grand Canal between the Scalzi and the railway warehouses, merged at guidebook scale with the train shed, and the registered plans sit about 35–40 m off at the Scalzi and San Simeon Piccolo. The building was replaced by the present station (1936–1952), so no modern outline persists. No measured plan was found online; the Austrian correction sheets were not checked for it."
         }
       ],
       "dateGrade": "B",
@@ -5800,7 +5801,7 @@
         "dorsoduro"
       ],
       "earliest": 1882,
-      "latest": 1913,
+      "latest": 1883,
       "primaryRecord": null,
       "primaryRecordMissing": "Primary record not found. The company and municipal files were not located.",
       "secondarySources": [
@@ -5813,9 +5814,27 @@
           "title": "Martina Carraro, Il margine orientale, Insula Quaderni 17, pp. 56–62",
           "url": "https://www.insula.it/images/pdf/resource/quadernipdf/Q17-08.pdf",
           "note": "In 1882 the new company sought the Campo di Marte for its works."
+        },
+        {
+          "title": "Conoscere Venezia, Società Anonima Cotonificio Veneziano a Santa Marta",
+          "url": "https://www.conoscerevenezia.it/?p=45169",
+          "note": "Of four planned blocks only one was built, completed in 1883 along the Rio di San Nicolò; a smaller block followed later. An air raid in summer 1916 burned and brought down the whole north wing, rebuilt after the war. Restored for Ca’ Foscari and IUAV to a design by Gino Valle at the end of the 1980s."
+        },
+        {
+          "title": "Wagner & Debes, Venezia, c. 1886, Library of Congress",
+          "url": "https://www.loc.gov/item/2001620482/",
+          "note": "Labels the “Cotonificio Veneziano” and draws one long north–south block."
         }
       ],
       "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138843454
+          ],
+          "note": "Footprint, grade C by persistence. The IUAV Cotonificio (Dorsoduro 2196) is 186 × 37 m on a north–south axis. The c. 1886 and 1913 plans draw one block of the same proportions, about 184 × 28 m on the 1913 plan, east of the Magazzini Generali. On the registered plans it sits about 55 m east and 55 m south of this outline, the same offset as San Nicolò dei Mendicoli and the Terese beside it, so the shift is registration error. The 1916 north-wing rebuild may have changed the shell; no measured plan was found."
+        },
         {
           "type": "osm",
           "role": "after",
@@ -5826,23 +5845,22 @@
           "note": "Present IUAV Cotonificio; no footprint way is tagged with the name."
         }
       ],
-      "dateGrade": "C",
-      "dateNote": "Start 1882; the second mill is dated only to the turn of the century.",
+      "dateGrade": "B",
+      "dateNote": "The land was ceded in 1882 and the first block was completed in 1883. The c. 1886 plan shows it.",
       "effect": {
         "before": [
           0,
           1,
           2,
-          3,
-          4
+          3
         ],
         "after": [
+          4,
           5,
           6,
           7
         ]
-      },
-      "effectNote": "Unresolved for c. 1886: the default keeps the pre-mill state because the first mill’s completion is undated. 1913 shows the mills."
+      }
     },
     {
       "id": "molino-stucky-first-mill",
@@ -6368,6 +6386,11 @@
         {
           "title": "Baedeker, Northern Italy, 1913, plan of Venice (UT Austin scan)",
           "url": "https://maps.lib.utexas.edu/maps/historical/venezia_italy_1913.jpg"
+        },
+        {
+          "title": "Wikipedia (it), Padiglione Centrale (Biennale di Venezia)",
+          "url": "https://it.wikipedia.org/wiki/Padiglione_Centrale_(Biennale_di_Venezia)",
+          "note": "Built 1894–95 by Enrico Trevisanato, reusing earlier Giardini buildings; enlarged and refronted in 1905, 1914, 1928, 1932, 1968 and 1977."
         }
       ],
       "geometryRef": [
@@ -6377,7 +6400,8 @@
           "file": "data/district-work/castello.json",
           "ids": [
             "castello-palazzo-esposizione-site-1913"
-          ]
+          ],
+          "note": "Guidebook site mark only; no defensible 1895 footprint was found. The palace reused Tommaso Meduna’s Cavallerizza and the Palazzo dei Concerti of the 1887 exhibition, and was enlarged and refronted from 1905 to 1977. Today’s Padiglione Centrale, about 5,450 m², is not the 1895 outline. No measured plan of 1895 was found online; the Biennale’s ASAC drawings were not consulted."
         }
       ],
       "dateGrade": "B",
