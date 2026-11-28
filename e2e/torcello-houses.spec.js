@@ -30,3 +30,15 @@ for (const [path, label, earlier] of [
     expect(params(page).has('houses')).toBe(false)
   })
 }
+
+test('choosing the Torcello houses keeps the c. 1200 Ca’ Loredan choice', async ({ page }) => {
+  await page.goto('/?era=c1200&place=ponte-di-rialto&view=3d&arcades=possible-loredan')
+  await expect.poll(() => params(page).get('arcades')).toBe('possible-loredan')
+  await page.locator('#date').selectOption('c540')
+  await page.locator('#place-list [data-place="early-torcello"]').click()
+  await page.locator('#story').getByRole('combobox', { name: 'c. 540 reading' }).selectOption('timber-houses')
+  await expect.poll(() => params(page).get('houses')).toBe('timber-houses')
+  await page.locator('#date').selectOption('c1200')
+  await expect.poll(() => params(page).get('arcades')).toBe('possible-loredan')
+  expect(params(page).has('houses')).toBe(false)
+})

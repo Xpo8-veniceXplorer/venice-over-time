@@ -111,6 +111,7 @@ export function mountMap(
   let water = state.water
   let reading = state.reading
   let arcades = state.arcades
+  let houses = state.houses
   let terrainReference = state.terrainReference
   let selected = state.place
   let frame = state.frame
@@ -125,7 +126,7 @@ export function mountMap(
   const earlyGrade = () => evidenceAttributes.includes(inspection) ? inspection : ''
   const style = () => {
     if (renderers.earlyStyle) return renderers.earlyStyle(current.id, {
-      water, reading, arcades, terrainReference, flat: view !== '3d', grade: earlyGrade(),
+      water, reading, arcades: current.id === 'c540' ? houses : arcades, terrainReference, flat: view !== '3d', grade: earlyGrade(),
     })
     if (!city) return view === 'historic' ? historicalStyle(current) : modernStyle({ lagoon: true })
     const reference = ['cadastre', 'tracings'].includes(inspection)
@@ -184,7 +185,7 @@ export function mountMap(
             eraId: current.id,
             grade: early ? earlyGrade() : inspection,
             reading,
-            arcades,
+            arcades: current.id === 'c540' ? houses : arcades,
             water,
             onBusy(busy) {
               roofsBusy = busy
@@ -567,11 +568,12 @@ export function mountMap(
       const inspectionChanged = inspection !== next.inspection || building !== next.building
       const earlyOptionsChanged = early && (
         water !== next.water || reading !== next.reading || terrainReference !== next.terrainReference ||
-        (['c1200', 'c540'].includes(nextEra.id) && arcades !== next.arcades)
+        (nextEra.id === 'c1200' && arcades !== next.arcades) || (nextEra.id === 'c540' && houses !== next.houses)
       )
       water = next.water
       reading = next.reading
       arcades = next.arcades
+      houses = next.houses
       terrainReference = next.terrainReference
       building = next.building
       inspection = next.inspection

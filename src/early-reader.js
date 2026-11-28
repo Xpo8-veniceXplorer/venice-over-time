@@ -11,7 +11,7 @@ import { earlySiteFeatures, earlySiteRecord, torcelloHouses } from './early-site
 import { appearanceFieldsFor, appearanceFor } from './period-materials.js'
 import { arcadeReading, arcadeRecord, arcadeView, farsetti, loredan, timberHouse } from './grand-canal-arcades.js'
 import { donatoBlocksId, donatoEras, donatoId, donatoPavement } from './murano-donato.js'
-import { churchReadings, inscriptionReading, torcelloHouseReading, torcelloInscription as torcello } from './state.js'
+import { alternativeReading, churchReadings, inscriptionReading, torcelloHouseReading, torcelloInscription as torcello } from './state.js'
 import ducal from '../data/early-ducal.json' with { type: 'json' }
 import north from '../data/early-north.json' with { type: 'json' }
 import pact from '../data/early-pact.json' with { type: 'json' }
@@ -94,18 +94,18 @@ function torcelloHouseControls(state, locale) {
   return `<section class="model-note" aria-labelledby="torcello-houses-heading">
     <h3 id="torcello-houses-heading">${it ? 'Lettura delle fondazioni a nord della basilica' : 'Reading of the footings north of the basilica'}</h3>
     <p>${it
-    ? 'Ammerman e McClennen interpretano i resti a nord della basilica come case lignee del VI secolo su zoccoli di pietra e laterizio. Calaon riconduce invece queste strutture più antiche in laterizi di reimpiego al magazzino portuale, in attesa di scavi più estesi. Per impostazione la scena segue la lettura più recente di Calaon.'
-    : 'Ammerman and McClennen read the remains north of the basilica as sixth-century timber houses on stone and tile footings. Calaon identifies these earlier reused-brick structures with the port warehouse instead, pending wider excavation. By default the scene follows Calaon’s later reading.'}</p>
+    ? 'Ammerman e McClennen interpretano i resti a nord della basilica come case lignee del VI secolo su zoccoli di pietra e laterizio. Calaon riconduce invece queste strutture più antiche in laterizi di reimpiego al magazzino portuale, in attesa di scavi più estesi. Il magazzino è attestato dal proprio scavo del 2012–2013 nell’Area 5000 e compare quindi in entrambe le letture. La sua pianta ipotetica di 25 × 11 m potrebbe sovrapporsi alle fondazioni delle case. Per impostazione la scena segue la lettura più recente di Calaon.'
+    : 'Ammerman and McClennen read the remains north of the basilica as sixth-century timber houses on stone and tile footings. Calaon identifies these earlier reused-brick structures with the port warehouse instead, pending wider excavation. The warehouse rests on its own 2012–2013 excavation in Area 5000, so it appears in both readings. Its inferred 25 × 11 m plan may overlap the house footings. By default the scene follows Calaon’s later reading.'}</p>
     <div class="early-controls">
       <label>${it ? 'Lettura del 540 circa' : 'c. 540 reading'}
         <select id="torcello-houses" data-torcello-houses>
-          ${option('', it ? 'Magazzino (Calaon 2014)' : 'Warehouse (Calaon 2014)', state.arcades)}
-          ${option(torcelloHouseReading, it ? 'Aggiungi le case lignee (Ammerman e McClennen 2001)' : 'Add the timber houses (Ammerman and McClennen 2001)', state.arcades)}
+          ${option('', it ? 'Magazzino (Calaon 2014)' : 'Warehouse (Calaon 2014)', state.houses)}
+          ${option(torcelloHouseReading, it ? 'Aggiungi le case lignee (Ammerman e McClennen 2001)' : 'Add the timber houses (Ammerman and McClennen 2001)', state.houses)}
         </select>
       </label>
     </div>
     ${storyCitation(housley.url, housley.title)}${storyCitation(reading.url, reading.title)}
-    ${state.arcades === torcelloHouseReading ? `<div class="model-actions"><button class="notes" data-review-feature="${torcelloHouses}">${it ? 'Case lignee' : 'Timber houses'}</button></div>` : ''}
+    ${state.houses === torcelloHouseReading ? `<div class="model-actions"><button class="notes" data-review-feature="${torcelloHouses}">${it ? 'Case lignee' : 'Timber houses'}</button></div>` : ''}
   </section>`
 }
 
@@ -499,7 +499,7 @@ export function earlyLandscapeCard(id, era, { water, terrainReference }, locale)
 export function earlyReview(era, state, locale, featureId = '') {
   const t = copy[locale].early
   const rt = reviewWords(locale)
-  const features = earlySiteFeatures(era.id, state.reading, state.arcades ?? '').features
+  const features = earlySiteFeatures(era.id, state.reading, alternativeReading(era.id, state)).features
   const rows = earlyCoverageRows.filter(row => row.eraId === era.id)
   return `<div class="review-panel"><h2>${h(rt.title)}</h2><p>${h(era.label)} · ${h(era.title)}</p>
     <form id="inspection-form"><label>${h(rt.style)} <select name="inspection">
@@ -512,7 +512,7 @@ export function earlyReview(era, state, locale, featureId = '') {
     <label>${h(t.chooseFeature)}<select id="early-feature" data-early-feature>
       ${option('', '—', featureId)}
       ${features.map(({ properties: f }) => option(f.id, f.label[locale], featureId)).join('')}</select></label>
-    <div id="early-feature-record" aria-live="polite">${earlyFeatureCard(featureId, era.id, state.reading, locale, state.arcades, state.inscription)}</div>
+    <div id="early-feature-record" aria-live="polite">${earlyFeatureCard(featureId, era.id, state.reading, locale, alternativeReading(era.id, state), state.inscription)}</div>
     <details data-early-landmarks><summary>${h(t.landmarkHistory)} · ${h(era.label)}</summary>
       ${earlyLandmarksForEra(era.id).map(row => `<section data-landmark-id="${h(row.siteId)}">
         <h4>${h(places.find(place => place.id === row.siteId).name)}</h4>

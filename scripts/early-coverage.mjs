@@ -176,7 +176,9 @@ export function earlyInventory() {
       const list = landscape ? row.landscapeFeatureIds : row.featureIds
       if (list.includes(properties.id)) throw new Error('Duplicate early feature: ' + properties.id)
       list.push(properties.id)
-      if (properties.reading) (row.alternatives[properties.reading] ??= []).push(properties.id)
+      // Church plans in c. 840 and the c. 540 Torcello houses appear only under their selected reading.
+      const alternative = properties.reading ?? properties.alternative
+      if (alternative) (row.alternatives[alternative] ??= []).push(properties.id)
       row.featureSources[properties.id] = refs
       row.sourceIds.push(...refs)
     }

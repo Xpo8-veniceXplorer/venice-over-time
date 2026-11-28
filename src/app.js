@@ -3,7 +3,7 @@ import './style.css'
 import { copy } from './copy.js'
 import { allPlaces, editions, places, placeForEra, placesForEra, nearestObservation, normalized } from './catalog.js'
 import { escape as h, icon, illustration, placeIcon } from './markup.js'
-import { churchReadings, earlyBounds, editionView, inscriptionReading, lidoMainlandAreaEditions, lidoMainlandOverview, northernLagoonOverview, readState, stateURL, torcelloHouseReading, waterLevels } from './state.js'
+import { alternativeReading, churchReadings, earlyBounds, editionView, inscriptionReading, lidoMainlandAreaEditions, lidoMainlandOverview, northernLagoonOverview, readState, stateURL, torcelloHouseReading, waterLevels } from './state.js'
 import { reconstructionNotes } from './reconstruction-notes.js'
 import { roofTerraceNotes } from './roof-terrace-notes.js'
 import { attributeName, cadastreCredit, gradeLegend, reviewWords } from './review-common.js'
@@ -627,12 +627,12 @@ document.addEventListener('change', (event) => {
   const field = event.target
   if (!(field instanceof HTMLSelectElement)) return
   if (field.matches('[data-early-feature]')) {
-    $('early-feature-record').innerHTML = earlyReader.earlyFeatureCard(field.value, state.era, state.reading, locale, state.arcades, state.inscription)
+    $('early-feature-record').innerHTML = earlyReader.earlyFeatureCard(field.value, state.era, state.reading, locale, alternativeReading(state.era, state), state.inscription)
     return
   }
   if (field.matches('[data-early-water]')) state.water = waterLevels.find(level => level === field.value) ?? state.water
   else if (field.matches('[data-arcade-reading]')) state.arcades = field.value === arcadeReading ? arcadeReading : ''
-  else if (field.matches('[data-torcello-houses]')) state.arcades = field.value === torcelloHouseReading ? torcelloHouseReading : ''
+  else if (field.matches('[data-torcello-houses]')) state.houses = field.value === torcelloHouseReading ? torcelloHouseReading : ''
   else if (field.matches('[data-early-reading]')) state.reading = churchReadings.find(reading => reading === field.value) ?? state.reading
   else if (field.matches('[data-early-inscription]')) state.inscription = inscriptionReading(field.value)
   else return
@@ -1022,7 +1022,7 @@ window.addEventListener('popstate', () => {
     (state.era !== bovolo.edition || state.view !== '3d')
   const sampleOutOfView = infoControl.querySelector('[data-santa-croce-sample]') &&
     (previous.building !== state.building || previous.era !== state.era || previous.view !== state.view)
-  if (infoControl.open && (previous.terrainReference !== state.terrainReference || previous.arcades !== state.arcades || bovoloOutOfView || sampleOutOfView ||
+  if (infoControl.open && (previous.terrainReference !== state.terrainReference || previous.arcades !== state.arcades || previous.houses !== state.houses || bovoloOutOfView || sampleOutOfView ||
       (traceDialog && (previous.era !== state.era || previous.trace !== state.trace)))) infoControl.close()
   restoreTrace()
   ignoreMove = true

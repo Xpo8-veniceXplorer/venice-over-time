@@ -13,9 +13,10 @@ export const defaultChurchReading = 'dorigo'
 export const churchReadings = /** @type {const} */ (['cattaneo', 'forlati', 'dorigo', 'herzner'])
 export const inscriptionReading = (value) => Object.hasOwn(torcelloInscription.readings, value) ? value : torcelloInscription.defaultReading
 // The earlier reading of timber houses north of the Torcello basilica in c. 540. By default the scene follows
-// Calaon's reading of the same reused-brick remains as the warehouse. `state.arcades` holds the selected
-// alternative reading of its edition: the Ca' Loredan arcades in c. 1200 or these houses in c. 540.
+// Calaon's reading of the same reused-brick remains as the warehouse.
 export const torcelloHouseReading = 'timber-houses'
+// The site packets take one alternative reading per edition: the Ca' Loredan arcades in c. 1200 or these houses in c. 540.
+export const alternativeReading = (eraId, state) => (eraId === 'c540' ? state.houses : state.arcades) ?? ''
 
 const earlyPlaceIds = new Set(earlyPlaces.map(({ id }) => id))
 const evidenceAttributes = ['position', 'footprint', 'height', 'roof', 'appearance', 'date']
@@ -130,9 +131,9 @@ export function readState(search, eras, places) {
     reading: reading ?? defaultChurchReading,
     inscription: inscriptionReading(torcelloInscription.eras.includes(comparing ? compareFrom : era.id) ? params.get('inscription') : ''),
     arcades: (era.id === 'c1200' || (comparing && compareFrom === 'c1200')) && params.get('arcades') === arcadeReading
-      ? arcadeReading
-      : (era.id === 'c540' || (comparing && compareFrom === 'c540')) && params.get('houses') === torcelloHouseReading
-        ? torcelloHouseReading : '',
+      ? arcadeReading : '',
+    houses: (era.id === 'c540' || (comparing && compareFrom === 'c540')) && params.get('houses') === torcelloHouseReading
+      ? torcelloHouseReading : '',
     inspection,
     trace: inspection === 'tracings' && /^[a-z0-9-]{1,150}$/.test(trace) ? trace : '',
     building: inspection && !['cadastre', 'tracings'].includes(inspection) && /^[a-z0-9-]{1,90}$/.test(building) ? building : '',
@@ -176,7 +177,7 @@ export function stateURL(state, href) {
   if ((state.era === 'c1200' || (comparing && state.compareFrom === 'c1200')) && state.arcades === arcadeReading)
     url.searchParams.set('arcades', arcadeReading)
   else url.searchParams.delete('arcades')
-  if ((state.era === 'c540' || (comparing && state.compareFrom === 'c540')) && state.arcades === torcelloHouseReading)
+  if ((state.era === 'c540' || (comparing && state.compareFrom === 'c540')) && state.houses === torcelloHouseReading)
     url.searchParams.set('houses', torcelloHouseReading)
   else url.searchParams.delete('houses')
   const northernFrame = hasNorthernLagoonFrame(state.era, state.place, state.frame)

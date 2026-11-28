@@ -9,6 +9,8 @@ import { earlyStyle } from '../src/early-style.js'
 import { appearanceFor } from '../src/period-materials.js'
 import { allPlaces, editions, nearestObservation, placeForEra, placesForEra } from '../src/catalog.js'
 import { readState, stateURL, torcelloHouseReading } from '../src/state.js'
+import { earlyInventory } from '../scripts/early-coverage.mjs'
+import { arcadeReading } from '../src/grand-canal-arcades.js'
 
 const eras = ['421', 'c540', 'c700', 'c840']
 const ones = {
@@ -116,31 +118,42 @@ test('c. 540 Torcello follows Calaon’s warehouse reading and switches on the e
   assert.ok(sceneIds('').includes('torcello-port-warehouse'))
   assert.ok(sceneIds('').includes('torcello-port-bank'))
   assert.ok(sceneIds(torcelloHouseReading).includes(torcelloHouses))
-  // The quay and warehouse stay in both readings, and inventories keep every evidence record.
+  // The quay and the Area 5000 warehouse rest on their own excavation, so they stay in both readings.
   assert.deepEqual(sceneIds(torcelloHouseReading).filter(id => id !== torcelloHouses), sceneIds(''))
+  // Inventories keep every evidence record and mark the houses as the alternative they are.
   assert.ok(earlySiteFeatures('c540').features.some(({ properties }) => properties.id === torcelloHouses))
+  const row = earlyInventory().rows.find(row => row.eraId === 'c540' && row.areaId === 'northern-lagoon')
+  assert.deepEqual(row.alternatives, { [torcelloHouseReading]: [torcelloHouses] })
+  const audited = auditEarlyPolygons().editions.find(({ eraId }) => eraId === 'c540')
+  assert.equal(audited.sites.find(({ id }) => id === torcelloHouses).reading, torcelloHouseReading)
+  assert.equal(audited.totals.alternativeFeatures, 1)
   for (const eraId of ['421', 'c700', 'c840']) assert.deepEqual(earlyStyle(eraId, { arcades: torcelloHouseReading }), earlyStyle(eraId))
 
   for (const locale of ['en', 'it']) {
     const eras = editions(locale)
     const start = readState('?era=c540&place=early-torcello&view=3d', eras, allPlaces)
-    assert.equal(start.arcades, '')
-    const url = stateURL({ ...start, arcades: torcelloHouseReading }, 'https://example.org/')
+    assert.equal(start.houses, '')
+    const url = stateURL({ ...start, houses: torcelloHouseReading }, 'https://example.org/')
     assert.equal(url.searchParams.get('houses'), torcelloHouseReading)
-    assert.equal(readState(url.search, eras, allPlaces).arcades, torcelloHouseReading)
+    assert.equal(readState(url.search, eras, allPlaces).houses, torcelloHouseReading)
     for (const era of ['c700', 'c1200']) {
-      assert.equal(readState(`?era=${era}&houses=${torcelloHouseReading}`, eras, allPlaces).arcades, '')
-      assert.ok(!stateURL({ ...readState(`?era=${era}`, eras, allPlaces), arcades: torcelloHouseReading }, 'https://example.org/').searchParams.has('houses'))
+      assert.equal(readState(`?era=${era}&houses=${torcelloHouseReading}`, eras, allPlaces).houses, '')
+      assert.ok(!stateURL({ ...readState(`?era=${era}`, eras, allPlaces), houses: torcelloHouseReading }, 'https://example.org/').searchParams.has('houses'))
     }
+    // The house choice and the c. 1200 Ca’ Loredan choice are separate fields.
+    const loredan = readState(`?era=c1200&arcades=${arcadeReading}`, eras, allPlaces)
+    const both = { ...loredan, era: 'c540', houses: torcelloHouseReading }
+    assert.equal(stateURL({ ...both, era: 'c1200' }, 'https://example.org/').searchParams.get('arcades'), arcadeReading)
+    assert.equal(stateURL(both, 'https://example.org/').searchParams.get('houses'), torcelloHouseReading)
     const era = eras.find(({ id }) => id === 'c540')
     const place = placeForEra('c540', 'early-torcello', locale)
-    for (const arcades of ['', torcelloHouseReading]) {
-      const card = earlyStory(era, place, nearestObservation(place, era.year), { ...start, arcades }, locale, '#')
+    for (const houses of ['', torcelloHouseReading]) {
+      const card = earlyStory(era, place, nearestObservation(place, era.year), { ...start, houses }, locale, '#')
       assert.match(card, /data-torcello-houses/)
-      assert.match(card, locale === 'it' ? /Calaon riconduce/ : /Calaon identifies these earlier reused-brick structures/)
-      assert.equal(card.includes(`data-review-feature="${torcelloHouses}"`), Boolean(arcades))
-      const review = earlyReview(era, { ...start, arcades }, locale)
-      assert.equal(review.includes(`value="${torcelloHouses}"`), Boolean(arcades))
+      assert.match(card, locale === 'it' ? /Calaon riconduce.*Area 5000 e compare quindi in entrambe le letture/ : /Calaon identifies these earlier reused-brick structures.*Area 5000, so it appears in both readings/)
+      assert.equal(card.includes(`data-review-feature="${torcelloHouses}"`), Boolean(houses))
+      const review = earlyReview(era, { ...start, houses }, locale)
+      assert.equal(review.includes(`value="${torcelloHouses}"`), Boolean(houses))
     }
     const row = earlyCoverageRows.find(row => row.eraId === 'c540' && row.areaId === 'northern-lagoon')
     assert.match(row.gaps[0][locale], locale === 'it' ? /precedente lettura delle fondazioni a nord della basilica come case lignee/ : /earlier reading of the footings north of the basilica as timber houses can be selected/)
