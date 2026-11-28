@@ -195,44 +195,54 @@
   },
   "northern-lagoon/421": {
     "research": {
-      "status": "corrections-required",
-      "reviewer": "Atlas research review R421",
-      "date": "2026-11-23",
+      "status": "passed",
+      "reviewer": "Atlas research review · Northern lagoon 421–c. 840 (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "The records support approximate markers for Roman remains at Altinum and late antique activity elsewhere in the northern lagoon. The research needs surveyed controls and elevations for the Altinum plan and a common excavation reference for the Sparesera timber structure and bank. The dates of individual phases, the extent of occupation and the fifth-century shoreline remain uncertain.",
-        "it": "Le fonti sostengono l’uso di indicatori approssimativi per i resti romani di Altino e per la frequentazione tardoantica in altri siti della laguna settentrionale. Occorrono punti di controllo rilevati e quote per la pianta di Altino, oltre a un riferimento di scavo comune per la struttura lignea e la sponda di Sparesera. Restano incerte la datazione delle singole fasi, l’estensione degli insediamenti e la linea di riva del V secolo."
+        "en": "The register for 421 was rechecked against the published reports. Altinum’s two published plans are registered with held-out residuals, and the possible episcopal church has its reported 30 × 20 m outline. Torcello, Sparesera, Ammiana and San Francesco del Deserto rest on their excavation reports. Local shorelines and ground levels remain unresolved. The water levels lack a derivation from measured index points.",
+        "it": "Il registro delle fonti per il 421 è stato riverificato sui rapporti pubblicati. Le due piante pubblicate di Altino sono georeferenziate con scarti misurati su punti di verifica, e la possibile chiesa episcopale ha il perimetro di 30 × 20 m riportato dagli scavatori. Torcello, Sparesera, Ammiana e San Francesco del Deserto si basano sui rispettivi rapporti di scavo. Restano incerte le linee di riva e le quote locali. I livelli dell’acqua non derivano ancora da punti indice misurati."
       },
-      "record": "/reviews/district-audits/northern-lagoon-421-research.json"
+      "record": "/reviews/district-audits/northern-lagoon-421-research-rerun.json"
     },
     "artist": {
-      "status": "corrections-required",
-      "reviewer": "Codex, artist metadata QA",
-      "date": "2026-11-23",
+      "status": "passed",
+      "reviewer": "Atlas artist check · Northern lagoon 421–c. 840 (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "The revised model has 12 site markers and 30 terrain cells with grades and source links. At Sparesera the surrounding colours show regional water scenarios. At Torcello the marker shows sparse late Roman activity. The area review still displays the previous 31-cell census and describes a bank removed from this edition.",
-        "it": "Il modello aggiornato comprende 12 indicatori di sito e 30 unità di terreno con gradi di evidenza e collegamenti alle fonti. A Sparesera i colori circostanti mostrano gli scenari idrici regionali. A Torcello il simbolo indica una frequentazione tardoromana sporadica. Il riepilogo della revisione riporta ancora il censimento precedente di 31 unità e descrive una sponda rimossa da questa edizione."
+        "en": "All 12 sites and 30 terrain cells carry source IDs and a grade for each attribute. This branch changed the appearance grade from D to C on the two markers whose timber tint is graded C. The polygon audit finds no engineering errors and all 90 water-scenario classes match. The normal views from the fixed northern cameras are unchanged.",
+        "it": "I 12 siti e le 30 unità di terreno hanno gli identificativi delle fonti e un grado per ciascun attributo. In questo ramo è stato portato il grado dell’aspetto da D a C sui due simboli con tinta del legno di grado C. La verifica dei poligoni non rileva errori tecnici e tutte le 90 classi degli scenari idrici corrispondono. Le viste normali dalle camere fisse settentrionali restano invariate."
       },
-      "record": "/reviews/district-audits/northern-lagoon-421-artist.json"
+      "record": "/reviews/district-audits/northern-lagoon-421-artist-rerun.json"
     },
     "editor": {
-      "status": "corrections-required",
-      "reviewer": "Atlas historical editor 421-HE-4f61 (Codex)",
-      "date": "2026-11-24",
+      "status": "passed",
+      "reviewer": "Atlas historical editor · Northern lagoon 421–c. 840 (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "Ground markers give approximate locations for Roman remains at Altinum and for late antique activity in the northern lagoon. At Torcello the evidence points to sparse activity, before the later port quarter. The shoreline and ground elevations remain uncertain. About 79.0 km² of terrain assigned to this area changes class between the model’s low and high mean sea-level scenarios.",
-        "it": "I simboli a terra indicano la posizione approssimativa dei resti romani di Altino e delle attività tardoantiche nella laguna settentrionale. A Torcello le fonti attestano una frequentazione sporadica, precedente al quartiere portuale. La linea di riva e le quote del terreno restano incerte. Tra lo scenario basso e quello alto del livello medio del mare, circa 79,0 km² di superficie modellata assegnata a quest’area cambiano classe."
+        "en": "Every site and polygon was checked: 12 sites and 30 terrain cells, 252 stored grades. Corrections changed 2 grades (0.9% of the applicable grades before correction), and none fails now. The two corrected grades are the appearance of the Sparesera and San Francesco del Deserto markers, whose timber tints are graded C. The San Francesco del Deserto notes no longer say radiocarbon dates the revetments. Eighteen cells covering about 79.0 km² change class between the low and high water scenarios.",
+        "it": "Ogni sito e poligono è stato verificato: 12 siti e 30 unità di terreno, 252 gradi registrati. Sono stati corretti 2 gradi (0,9% dei gradi applicabili prima della correzione) e ora nessuno risulta errato. I due gradi corretti riguardano l’aspetto dei simboli di Sparesera e di San Francesco del Deserto, le cui tinte del legno hanno grado C. Le schede di San Francesco del Deserto non attribuiscono più al radiocarbonio la datazione delle opere spondali. Diciotto unità, per circa 79,0 km², cambiano classe tra lo scenario basso e quello alto."
       },
-      "record": "/reviews/district-audits/northern-lagoon-421-editor.json"
+      "record": "/reviews/district-audits/northern-lagoon-421-editor-rerun.json"
     },
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent atlas re-review, Northern Lagoon 421",
-      "date": "2026-11-24",
+      "reviewer": "Independent atlas review (GPT Sol)",
+      "date": "2026-11-28",
       "note": {
-        "en": "The 421 schematic preview contains 12 site markers and 30 terrain cells. Eight markers locate archaeological evidence at Altinum approximately. At Torcello, finds indicate sparse activity before the later port quarter. At Sparesera, the timber marker locates the excavation and the surrounding colours show regional water scenarios. Eighteen cells covering about 79.0 km² change class between the low and high modeled mean sea levels. Fifth-century shorelines and site elevations remain uncertain. The independent review remains open while the saved overview zoom and older review summaries are corrected.",
-        "it": "L’anteprima schematica del 421 comprende 12 indicatori di sito e 30 unità di terreno. Otto indicatori localizzano in modo approssimativo le testimonianze archeologiche di Altino. A Torcello i reperti indicano una frequentazione sporadica, precedente al quartiere portuale. A Sparesera il simbolo della struttura lignea indica l’area dello scavo e i colori circostanti rappresentano gli scenari idrici regionali. Diciotto unità, per circa 79,0 km², cambiano classe tra lo scenario basso e quello alto del livello medio del mare. Le linee di riva del V secolo e le quote dei siti restano incerte. La revisione indipendente resta aperta in attesa di correggere lo zoom dell’inquadratura d’insieme e aggiornare i riepiloghi delle revisioni precedenti."
+        "en": "Registered plans locate Roman remains at Altinum, and approximate markers show sparse late Roman activity at Torcello and elsewhere in the northern lagoon. Eighteen cells covering about 79.0 km² change class across the provisional water scenarios. The water levels still need a derivation from measured index points.",
+        "it": "Le piante georeferenziate localizzano i resti romani di Altino, e simboli approssimativi indicano una frequentazione tardoromana sporadica a Torcello e in altri siti della laguna settentrionale. Diciotto unità, per circa 79,0 km², cambiano classe tra gli scenari idrici provvisori. I livelli dell’acqua devono ancora essere ricavati da punti indice misurati."
       },
-      "record": "/reviews/district-audits/northern-lagoon-421.json"
+      "record": "/reviews/district-audits/northern-lagoon-421-independent.json"
+    },
+    "archaeology": {
+      "status": "corrections-required",
+      "reviewer": "Atlas archaeology review · Northern lagoon 421–c. 840 (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Each reading was checked against its report where the report could be read. The registered Altinum plans, the gate record and the church report support the traced and reported outlines. Torcello’s fifth-century walls, the Sparesera foundation and the possible Ammiana villa match their reports. The San Francesco del Deserto notes now give the investigators’ phasing, because the AMS dates in the cited paper come from an adjoining boat. Corrections are still required: the low, working and high water levels are editorial and lack a derivation from measured index points.",
+        "it": "Ogni lettura è stata verificata sul relativo rapporto, ove consultabile. Le piante georeferenziate di Altino, la scheda della porta e il resoconto sulla chiesa sostengono i perimetri tracciati e riportati. I muri del V secolo di Torcello, la fondazione di Sparesera e la possibile villa di Ammiana concordano con le pubblicazioni. Le schede di San Francesco del Deserto riportano ora la scansione in fasi degli scavatori, perché le datazioni AMS dell’articolo citato provengono da un’imbarcazione rinvenuta in un saggio adiacente. Restano necessarie correzioni: i livelli dell’acqua basso, di riferimento e alto sono editoriali e non derivano da punti indice misurati."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-421-archaeology.json"
     }
   },
   "giudecca/1846": {
@@ -286,17 +296,53 @@
   "northern-lagoon/c540": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent integrated reviewer early-c540-c840 (GPT-6.1 Sol)",
-      "date": "2026-11-24",
+      "reviewer": "Independent atlas review (GPT Sol)",
+      "date": "2026-11-28",
       "note": {
-        "en": "All 42 grade corrections are integrated, with the Torcello alternative-warehouse wording and dedicated citation. Retain as a schematic research preview; explicitly state that the Altinum survey tiles have no demonstrated association with the hall. Precisely dated shorelines, registered boundaries, local vertical control and archaeological dimensions remain unresolved. English and Italian picks and records were checked; fresh visual redraw and physical-device evidence remain open. No full production clearance.",
-        "it": "Le 42 correzioni di grado sono integrate, con il testo sulla lettura alternativa del magazzino a Torcello e la citazione dedicata. Conservare come anteprima di ricerca schematica; precisare che le tegole della ricognizione di Altino non hanno un’associazione dimostrata con l’aula. Restano irrisolti le rive precisamente datate, i limiti georeferenziati, il controllo altimetrico locale e le dimensioni archeologiche. Verificate selezioni e schede in inglese e italiano; restano aperte le verifiche visive dei ridisegni e sui dispositivi fisici. Nessuna approvazione per la produzione completa."
+        "en": "Altinum shows traced Roman monuments and the reported episcopal hall. At Torcello, visitors can add the proposed timber houses alongside the separately excavated warehouse, whose inferred plan may overlap the house footings. Twenty-one cells covering about 76.9 km² change class across the provisional water scenarios. The water levels still need a derivation from measured index points.",
+        "it": "Ad Altino sono rappresentati i monumenti romani tracciati e l’aula episcopale con le dimensioni riportate. A Torcello si possono aggiungere le case lignee proposte accanto al magazzino scavato separatamente, la cui pianta ipotetica potrebbe sovrapporsi alle fondazioni delle case. Ventuno unità, per circa 76,9 km², cambiano classe tra gli scenari idrici provvisori. I livelli dell’acqua devono ancora essere ricavati da punti indice misurati."
       },
-      "record": "/reviews/district-audits/northern-lagoon-c540-recheck.json",
-      "followUp": {
-        "en": "The hall record and its download now explain that the tile fragments came from the wider Altino survey. Their association with this building remains unproven.",
-        "it": "La scheda dell’aula e la versione scaricabile precisano ora che i frammenti di tegole provengono dalla ricognizione su un’area più ampia di Altino. La loro associazione con questo edificio resta da dimostrare."
-      }
+      "record": "/reviews/district-audits/northern-lagoon-c540-independent.json"
+    },
+    "research": {
+      "status": "passed",
+      "reviewer": "Atlas research review · Northern lagoon 421–c. 840 (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The register for c. 540 was rechecked against the published reports. Altinum’s survival rests on the forum excavators’ stripping phases and on the city’s continued life into the seventh or eighth century. Torcello’s quay and warehouse, the Sparesera courtyard, the Ammiana reclamation and the San Francesco del Deserto revetments each have their source. The scene follows Calaon’s reading of the footings north of the basilica as the warehouse, and the earlier timber-house reading can be selected. Cassiodorus’s letter gives regional context only. The water levels lack a derivation from measured index points.",
+        "it": "Il registro delle fonti per il 540 circa è stato riverificato sui rapporti pubblicati. La sopravvivenza di Altino si basa sulle fasi di spoliazione documentate dagli scavatori del foro e sulla vitalità della città fino al VII-VIII secolo. Il molo e il magazzino di Torcello, il cortile di Sparesera, la bonifica di Ammiana e le opere spondali di San Francesco del Deserto hanno ciascuno la propria fonte. La scena segue la lettura di Calaon, che riconduce al magazzino le fondazioni a nord della basilica, e si può selezionare la precedente lettura delle case lignee. La lettera di Cassiodoro offre solo un quadro regionale. I livelli dell’acqua non derivano ancora da punti indice misurati."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c540-research.json"
+    },
+    "artist": {
+      "status": "passed",
+      "reviewer": "Atlas artist check · Northern lagoon 421–c. 840 (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "All 15 sites and 35 terrain cells carry source IDs and a grade for each attribute. This branch changed the roof grade from D to N on 23 terrain cells and 9 roofless sites. The polygon audit finds no engineering errors and all 105 water-scenario classes match. The normal Altinum view is unchanged. At Torcello the timber houses now appear only when the earlier reading is selected, and the Torcello card adds the reading control.",
+        "it": "I 15 siti e le 35 unità di terreno hanno gli identificativi delle fonti e un grado per ciascun attributo. In questo ramo è stato portato il grado del tetto da D a N su 23 unità di terreno e 9 siti senza copertura. La verifica dei poligoni non rileva errori tecnici e tutte le 105 classi degli scenari idrici corrispondono. La vista normale di Altino resta invariata. A Torcello le case lignee compaiono ora solo se si seleziona la lettura precedente, e la scheda di Torcello aggiunge il selettore della lettura."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c540-artist.json"
+    },
+    "editor": {
+      "status": "passed",
+      "reviewer": "Atlas historical editor · Northern lagoon 421–c. 840 (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Every site and polygon was checked: 15 sites and 35 terrain cells, 300 stored grades. Corrections changed 32 grades (11.1% of the applicable grades before correction), and none fails now. Terrain and roofless sites now carry roof N. The northern row now describes the scene and its water-sensitive area. The Torcello timber houses are a selectable earlier reading, and the scene follows Calaon’s warehouse reading by default. Twenty-one cells covering about 76.9 km² change class between the low and high water scenarios.",
+        "it": "Ogni sito e poligono è stato verificato: 15 siti e 35 unità di terreno, 300 gradi registrati. Sono stati corretti 32 gradi (11,1% dei gradi applicabili prima della correzione) e ora nessuno risulta errato. Il terreno e i siti senza copertura hanno ora tetto N. La scheda della laguna settentrionale descrive ora la scena e l’area sensibile ai livelli dell’acqua. Le case lignee di Torcello sono una lettura precedente selezionabile e per impostazione la scena segue la lettura del magazzino di Calaon. Ventuno unità, per circa 76,9 km², cambiano classe tra lo scenario basso e quello alto."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c540-editor.json"
+    },
+    "archaeology": {
+      "status": "corrections-required",
+      "reviewer": "Atlas archaeology review · Northern lagoon 421–c. 840 (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Each reading was checked against its report where the report could be read. The forum excavators’ stripping phases and Calaon’s summary of the city’s life support Altinum around 540. The Torcello quay and warehouse, the Sparesera courtyard, the Ammiana reclamation and the San Francesco del Deserto revetments match their sources. The earlier timber-house reading is now a selectable alternative to Calaon’s warehouse reading. Corrections are still required: the low, working and high water levels are editorial and lack a derivation from measured index points.",
+        "it": "Ogni lettura è stata verificata sul relativo rapporto, ove consultabile. Le fasi di spoliazione documentate dagli scavatori del foro e la sintesi di Calaon sulla vita della città sostengono Altino intorno al 540. Il molo e il magazzino di Torcello, il cortile di Sparesera, la bonifica di Ammiana e le opere spondali di San Francesco del Deserto concordano con le fonti. La precedente lettura delle case lignee è ora un’alternativa selezionabile alla lettura del magazzino di Calaon. Restano necessarie correzioni: i livelli dell’acqua basso, di riferimento e alto sono editoriali e non derivano da punti indice misurati."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c540-archaeology.json"
     }
   },
   "lido-mainland-edge/c540": {
@@ -720,25 +766,105 @@
   "northern-lagoon/c700": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent atlas review · Northern lagoon c. 700 and c. 840",
-      "date": "2026-11-24",
-      "record": "/reviews/district-audits/northern-lagoon-c700.json",
+      "reviewer": "Independent atlas review (GPT Sol)",
+      "date": "2026-11-28",
       "note": {
-        "en": "The schematic preview shows evidence of successive port and housing phases at Torcello. The transition around 700 and the presence of the early church and baptistery at that date remain tentative. Altinum marks the former hall and Ammiana the islet with earlier burials. The exact shoreline, surveyed levels and architectural forms remain open.",
-        "it": "L’anteprima schematica mostra le testimonianze di fasi portuali e abitative successive a Torcello. Il passaggio intorno al 700 e la presenza della prima chiesa e del battistero a quella data restano ipotetici. Ad Altino è indicata l’antica aula, ad Ammiana l’isolotto con le sepolture precedenti. Restano da accertare la linea di riva esatta, le quote misurate e le forme architettoniche."
-      }
+        "en": "Torcello’s markers locate evidence for successive quay, housing and church phases whose timing around 700 remains uncertain. At Ammiana the marker locates the burial islet, where the dates of individual graves remain unresolved. Twenty cells covering about 76.9 km² change class across the provisional water scenarios. The water levels still need a derivation from measured index points.",
+        "it": "I simboli di Torcello localizzano le testimonianze di fasi successive del molo, delle abitazioni e della chiesa, la cui cronologia intorno al 700 resta incerta. Ad Ammiana il simbolo indica l’isolotto delle sepolture, dove restano incerte le date delle singole tombe. Venti unità, per circa 76,9 km², cambiano classe tra gli scenari idrici provvisori. I livelli dell’acqua devono ancora essere ricavati da punti indice misurati."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c700-independent.json"
+    },
+    "research": {
+      "status": "passed",
+      "reviewer": "Atlas research review · Northern lagoon 421–c. 840 (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The register for c. 700 was rechecked against the published reports. At Torcello the earlier quay, the first timber house, the first church and the first baptistery are dated by the excavation sequence, and their presence around 700 is tentative. The 639 inscription keeps its three readings. The excavators propose that Altinum’s church was dismantled within the first half of the seventh century, partly on the disputed link with the 639 inscription. The sources disagree on when the Ammiana burials end. The water levels lack a derivation from measured index points.",
+        "it": "Il registro delle fonti per il 700 circa è stato riverificato sui rapporti pubblicati. A Torcello il molo più antico, la prima casa lignea, la prima chiesa e il primo battistero sono datati dalla sequenza di scavo e la loro presenza intorno al 700 è ipotetica. L’epigrafe del 639 conserva le sue tre letture. Gli scavatori propongono che la chiesa di Altino sia stata smontata entro la prima metà del VII secolo, in parte sulla base del legame discusso con l’epigrafe del 639. Le fonti non concordano sulla fine delle sepolture di Ammiana. I livelli dell’acqua non derivano ancora da punti indice misurati."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c700-research.json"
+    },
+    "artist": {
+      "status": "passed",
+      "reviewer": "Atlas artist check · Northern lagoon 421–c. 840 (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "All 6 sites and 34 terrain cells carry source IDs and a grade for each attribute. This branch changed the roof grade from D to N on 22 terrain cells and 3 roofless sites. The polygon audit finds no engineering errors and all 102 water-scenario classes match. The normal views from the fixed northern cameras are unchanged.",
+        "it": "I 6 siti e le 34 unità di terreno hanno gli identificativi delle fonti e un grado per ciascun attributo. In questo ramo è stato portato il grado del tetto da D a N su 22 unità di terreno e 3 siti senza copertura. La verifica dei poligoni non rileva errori tecnici e tutte le 102 classi degli scenari idrici corrispondono. Le viste normali dalle camere fisse settentrionali restano invariate."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c700-artist.json"
+    },
+    "editor": {
+      "status": "passed",
+      "reviewer": "Atlas historical editor · Northern lagoon 421–c. 840 (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Every site and polygon was checked: 6 sites and 34 terrain cells, 240 stored grades. Corrections changed 25 grades (11.0% of the applicable grades before correction), and none fails now. Terrain, the quay, the stripped Altinum church site and the Ammiana burials now carry roof N. Twenty cells covering about 76.9 km² change class between the low and high water scenarios.",
+        "it": "Ogni sito e poligono è stato verificato: 6 siti e 34 unità di terreno, 240 gradi registrati. Sono stati corretti 25 gradi (11,0% dei gradi applicabili prima della correzione) e ora nessuno risulta errato. Il terreno, il molo, il sito spoliato della chiesa di Altino e le sepolture di Ammiana hanno ora tetto N. Venti unità, per circa 76,9 km², cambiano classe tra lo scenario basso e quello alto."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c700-editor.json"
+    },
+    "archaeology": {
+      "status": "corrections-required",
+      "reviewer": "Atlas archaeology review · Northern lagoon 421–c. 840 (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Each reading was checked against its report where the report could be read. The Torcello quay, first house, first church and first baptistery keep date C from the excavation sequence, and the 639 inscription keeps its three readings. The excavators propose that Altinum’s church was dismantled within the first half of the seventh century, partly on the disputed 639 inscription. The Ammiana burials keep date D because the sources disagree on their end. Corrections are still required: the low, working and high water levels are editorial and lack a derivation from measured index points.",
+        "it": "Ogni lettura è stata verificata sul relativo rapporto, ove consultabile. Il molo, la prima casa, la prima chiesa e il primo battistero di Torcello mantengono la data C dalla sequenza di scavo, e l’epigrafe del 639 conserva le sue tre letture. Gli scavatori propongono che la chiesa di Altino sia stata smontata entro la prima metà del VII secolo, in parte sulla base dell’epigrafe discussa del 639. Le sepolture di Ammiana mantengono la data D perché le fonti non concordano sulla loro fine. Restano necessarie correzioni: i livelli dell’acqua basso, di riferimento e alto sono editoriali e non derivano da punti indice misurati."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c700-archaeology.json"
     }
   },
   "northern-lagoon/c840": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent atlas review · Northern lagoon c. 700 and c. 840",
-      "date": "2026-11-24",
-      "record": "/reviews/district-audits/northern-lagoon-c840.json",
+      "reviewer": "Independent atlas review (GPT Sol)",
+      "date": "2026-11-28",
       "note": {
-        "en": "The schematic preview shows one canal house floor and hearth, the early church floor and the first baptistery site. Altinum and Motta di San Lorenzo are geographic references. The pact names the wider Ammiana settlement group. At Motta, no occupation levels are known between the earlier burials and the tenth century. The exact shoreline, surveyed levels and architectural forms remain open.",
-        "it": "L’anteprima schematica mostra il battuto e il focolare di una casa sul canale, il pavimento della prima chiesa e il sito del primo battistero. Altino e la Motta di San Lorenzo sono riferimenti geografici. Il patto nomina il più ampio gruppo di insediamenti di Ammiana. Alla Motta non sono noti livelli di frequentazione tra le sepolture precedenti e il X secolo. Restano da accertare la linea di riva esatta, le quote misurate e le forme architettoniche."
-      }
+        "en": "Torcello shows the early church floor and baptistery site with inferred outlines. Altinum and Ammiana serve as geographic references. Eighteen cells covering about 76.9 km² change class across the provisional water scenarios. The water levels still need a derivation from measured index points.",
+        "it": "A Torcello sono rappresentati il pavimento della prima chiesa e il sito del battistero, con perimetri ipotetici. Altino e Ammiana servono da riferimenti geografici. Diciotto unità, per circa 76,9 km², cambiano classe tra gli scenari idrici provvisori. I livelli dell’acqua devono ancora essere ricavati da punti indice misurati."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c840-independent.json"
+    },
+    "research": {
+      "status": "passed",
+      "reviewer": "Atlas research review · Northern lagoon 421–c. 840 (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The register for c. 840 was rechecked against the published reports. Torcello shows the first church floor and the first baptistery site. The Area 5000 house was stripped and abandoned in the late eighth or early ninth century, so it is omitted. The 840 pact names the Ammiana group, and no occupation levels are known at the Motta between the earlier burials and the tenth century. The water levels lack a derivation from measured index points.",
+        "it": "Il registro delle fonti per l’840 circa è stato riverificato sui rapporti pubblicati. A Torcello sono rappresentati il pavimento della prima chiesa e il sito del primo battistero. La casa dell’Area 5000 fu spoliata e abbandonata tra la fine dell’VIII e l’inizio del IX secolo, perciò è omessa. Il patto dell’840 nomina il gruppo di Ammiana e alla Motta non sono noti livelli di frequentazione tra le sepolture precedenti e il X secolo. I livelli dell’acqua non derivano ancora da punti indice misurati."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c840-research.json"
+    },
+    "artist": {
+      "status": "passed",
+      "reviewer": "Atlas artist check · Northern lagoon 421–c. 840 (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Both sites and the 34 terrain cells carry source IDs and a grade for each attribute. This branch changed the roof grade from D to N on 22 terrain cells. The polygon audit finds no engineering errors and all 102 water-scenario classes match. The normal views from the fixed northern cameras are unchanged.",
+        "it": "Entrambi i siti e le 34 unità di terreno hanno gli identificativi delle fonti e un grado per ciascun attributo. In questo ramo è stato portato il grado del tetto da D a N su 22 unità di terreno. La verifica dei poligoni non rileva errori tecnici e tutte le 102 classi degli scenari idrici corrispondono. Le viste normali dalle camere fisse settentrionali restano invariate."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c840-artist.json"
+    },
+    "editor": {
+      "status": "passed",
+      "reviewer": "Atlas historical editor · Northern lagoon 421–c. 840 (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Every site and polygon was checked: 2 sites and 34 terrain cells, 216 stored grades. Corrections changed 22 grades (10.8% of the applicable grades before correction), and none fails now. The northern terrain now carries roof N. Eighteen cells covering about 76.9 km² change class between the low and high water scenarios.",
+        "it": "Ogni sito e poligono è stato verificato: 2 siti e 34 unità di terreno, 216 gradi registrati. Sono stati corretti 22 gradi (10,8% dei gradi applicabili prima della correzione) e ora nessuno risulta errato. Il terreno settentrionale ha ora tetto N. Diciotto unità, per circa 76,9 km², cambiano classe tra lo scenario basso e quello alto."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c840-editor.json"
+    },
+    "archaeology": {
+      "status": "corrections-required",
+      "reviewer": "Atlas archaeology review · Northern lagoon 421–c. 840 (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Each reading was checked against its report where the report could be read. The first church floor and baptistery keep date C. The Area 5000 house is omitted because the excavation matrix (p. 99, Period IV phase 1) dates its stripping and abandonment to the late eighth or early ninth century. That entry was recorded in PR #196 and could not be re-read here, so it remains an outstanding report check. Corrections are still required: the low, working and high water levels are editorial and lack a derivation from measured index points.",
+        "it": "Ogni lettura è stata verificata sul relativo rapporto, ove consultabile. Il pavimento della prima chiesa e il battistero mantengono la data C. La casa dell’Area 5000 è omessa perché la matrice di scavo (p. 99, periodo IV, fase 1) ne data la spoliazione e l’abbandono tra la fine dell’VIII e l’inizio del IX secolo. Quella voce è stata registrata nella PR #196 e qui non è stato possibile rileggerla, perciò resta una verifica del rapporto da completare. Restano necessarie correzioni: i livelli dell’acqua basso, di riferimento e alto sono editoriali e non derivano da punti indice misurati."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c840-archaeology.json"
     }
   },
   "dorsoduro/c1346": {
