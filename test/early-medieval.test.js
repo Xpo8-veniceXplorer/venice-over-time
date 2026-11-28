@@ -6,6 +6,7 @@ import { allPlaces, editions } from '../src/catalog.js'
 import { earlyPlaces } from '../src/early-editions.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { earlyDorsoduroRoofs, earlyOrdinaryRoofs } from '../src/early-reconstruction.js'
+import { rooflessEarlyVolume } from '../src/early-roof-forms.js'
 import { earlyFeatureCard, earlyReview } from '../src/early-reader.js'
 import { Box3 } from 'three'
 import { earlyStyle } from '../src/early-style.js'
@@ -71,7 +72,7 @@ test('medieval features have closed local geometry and bilingual evidence', () =
     assert.deepEqual(Object.keys(grades).sort(), attributes, id)
     assert.ok(Object.entries(grades).every(([attribute, grade]) =>
       /^[A-D]$/.test(grade) || (grade === 'N' && (kind === 'locator' ? !['position', 'date'].includes(attribute)
-        : attribute === 'roof' && height === 0))), id)
+        : attribute === 'roof' && (height === 0 || rooflessEarlyVolume(properties))))), id)
     assert.equal(grades.date, unresolvedShapes.has(id) ? 'D' : 'C', id)
     if (unresolvedShapes.has(id)) assert.equal(grades.footprint, 'D', id)
     assert.ok(Number.isFinite(height) && height >= 0 && Number.isFinite(base) && base >= 0 && base <= height, id)

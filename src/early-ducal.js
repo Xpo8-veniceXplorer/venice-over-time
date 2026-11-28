@@ -197,12 +197,12 @@ function zianiWing(basin, overview) {
 function zianiTowers(overview) {
   const g = new LandmarkGeometry(overview)
   for (const [x, y, width, depth] of [[-2.5, -32.5, 11, 11], [57, -71.5, 12, 13]]) {
+    const merlons = []
     for (const side of [-1, 1]) {
-      for (const along of [-1, 0, 1]) {
-        g.box(x + along * (width / 2 - .6), y + side * (depth / 2 - .45), 19.96, 1.2, .9, 1, 'brick')
-      }
-      g.box(x + side * (width / 2 - .45), y, 19.96, .9, 1.2, 1, 'brick')
+      for (const along of [-1, 0, 1]) merlons.push([x + along * (width / 2 - .6), y + side * (depth / 2 - .45), 19.96, 1.2, .9, 1])
+      merlons.push([x + side * (width / 2 - .45), y, 19.96, .9, 1.2, 1])
     }
+    g.boxes(merlons, 'brick')
   }
   return g.finish('Crenellated towers of the older palace')
 }

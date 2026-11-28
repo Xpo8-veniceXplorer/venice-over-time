@@ -9,6 +9,8 @@ import { arsenaleMeshIds, earlyArsenaleLandmarks } from './early-arsenale.js'
 import { earlyDonatoLandmarks } from './early-donato.js'
 import { earlyDucalLandmarks } from './early-ducal.js'
 import { earlyPalmieriLandmarks, palmieriHouse, palmieriTowers } from './early-palmieri.js'
+import { drawsEarlyRoof } from './early-roof-forms.js'
+import { earlyRoofLandmarks } from './early-roof-meshes.js'
 import { sanNicoloAisles, sanNicoloApse, sanNicoloBearing, sanNicoloFront, sanNicoloId, sanNicoloLength } from './early-san-nicolo.js'
 import { earlySiteFeatures } from './early-sites.js'
 import { createPeriodSceneLayer as renderLandmarks } from './engraving.js'
@@ -174,6 +176,7 @@ export function earlySceneLandmarks(eraId, features, reading, arcades = '', wate
     ...earlyPalmieriLandmarks(features),
     ...earlyArsenaleLandmarks(features),
     ...earlyOrdinaryRoofs(eraId, features, water),
+    ...earlyRoofLandmarks(eraId, features),
   ]
 }
 
@@ -192,7 +195,7 @@ export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', wa
       if (grade !== 'material') return donatoAppearance.colour.grade
       return (tone === 'donato-marble' ? donatoAppearance.trim : donatoAppearance.wall).grade
     }
-    if ((id === sanNicoloId || arsenaleMeshIds.includes(id) || ordinaryEarlyRoof(eraId, id)) &&
+    if ((id === sanNicoloId || arsenaleMeshIds.includes(id) || ordinaryEarlyRoof(eraId, id) || drawsEarlyRoof(eraId, id)) &&
       (grade === 'material' || grade === 'colour')) {
       const appearance = appearanceFor(eraId, id)
       if (grade === 'colour') return appearance.colour.grade
