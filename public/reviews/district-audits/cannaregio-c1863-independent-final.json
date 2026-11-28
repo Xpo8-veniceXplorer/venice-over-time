@@ -8,14 +8,14 @@
  "date": "2026-11-28",
  "record": "/reviews/district-audits/cannaregio-c1863-independent-final.json",
  "note": {
-  "en": "Of 155 sampled attributes, three fail (1.9%): a wall kept for its listed 1808 façade still has an 8 m placeholder, with height, appearance and date at D, although its parcel supports C. The same cause affects 61 walls of this row kept only for their listed façades, recorded for the next bake. The other 11 walls, the rail yard, the iron Scalzi bridge and the pinnacled Guglie hold their grades.",
-  "it": "Dei 155 attributi campionati, tre non superano la verifica (1,9%): un muro conservato per la sua facciata del 1808 mantiene un volume provvisorio di 8 m, con altezza, aspetto e data in D, benché la particella giustifichi il grado C. La stessa causa riguarda 61 muri di questa sezione conservati solo per la facciata, registrati per la prossima rigenerazione della città. Gli altri 11 muri, lo scalo ferroviario, il ponte in ferro degli Scalzi e il ponte delle Guglie con i pinnacoli confermano i gradi."
+  "en": "Of 155 sampled attributes, two fail (1.3%): a wall kept for its listed 1808 façade still has an 8 m placeholder, with height and date at D, although its parcel supports C. The same cause affects 61 walls of this row kept only for their listed façades, recorded for the next bake. The other 11 walls, the rail yard, the iron Scalzi bridge and the pinnacled Guglie hold their grades.",
+  "it": "Dei 155 attributi campionati, due non superano la verifica (1,3%): un muro conservato per la sua facciata del 1808 mantiene un volume provvisorio di 8 m, con altezza e data in D, benché la particella giustifichi il grado C. La stessa causa riguarda 61 muri di questa sezione conservati solo per la facciata, registrati per la prossima rigenerazione della città. Gli altri 11 muri, lo scalo ferroviario, il ponte in ferro degli Scalzi e il ponte delle Guglie con i pinnacoli confermano i gradi."
  },
  "method": {
   "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row. It used the shipped geometry of the PR #265 bake, unchanged on the current head. A seeded draw of 12 ordinary features and every mandatory feature and dated event of the row were checked attribute by attribute against their cited sources and the source exports. The row was viewed from its fixed review cameras on a local release build in Chrome. Failed attributes that needed no re-bake were fixed and only those were re-checked.",
   "it": "Un solo passaggio di revisione secondo le regole del proprietario del 28 novembre, svolto da un agente Claude che non ha costruito la sezione. Ha usato la geometria pubblicata con la rigenerazione della PR #265, invariata nella versione corrente. Un’estrazione con seme fisso di 12 elementi ordinari e tutti gli elementi obbligatori e gli eventi datati della sezione sono stati verificati attributo per attributo rispetto alle fonti citate e alle esportazioni d’origine. La sezione è stata osservata dalle inquadrature fisse di revisione su una build locale in Chrome. Gli attributi non conformi che non richiedevano una nuova rigenerazione sono stati corretti, e solo questi sono stati verificati di nuovo."
  },
- "reviewedHead": "1ed34d4ea8a10d8e891a28274f4222a1abdef994",
+ "reviewedHead": "9410246c4483ff1b6655ccc8f907bb5362f21820",
  "bakeCommit": "0beff464057755c8d47dc1839b961dcab16b05ca",
  "sample": {
   "run": "cannaregio-c1863-final-0beff464",
@@ -63,18 +63,19 @@
  },
  "audit": {
   "attributesChecked": 155,
-  "failed": 3,
-  "failureRate": 0.0194,
+  "failed": 2,
+  "failureRate": 0.0129,
   "threshold": 0.02,
   "visibleErrors": 0,
   "verdict": "passed",
+  "countingRule": "Each sampled wall and each mandatory feature counts six attributes; each dated event counts one, its date. An attribute fails when its cited sources or the drawn geometry do not support the grade, or when an ordinary building keeps D although its own record or the pipeline of its edition supports C (the owner’s grade-D rule). In c. 1200 and c. 1346 a flat top that stands for an unknown roof outside the detailed sites keeps D, as test/early-roof-forms.test.js requires since PR #271. The schematic station volumes keep D for the same reason: no source gives their dimensions or roofs.",
   "attributeCount": "Six attributes for each sampled wall and mandatory feature; one, the date, for each dated event.",
   "ordinary": [
    {
     "id": "osm-66393180-2fd7fd87c2e1c9cb",
-    "grades": "CCDCDD",
-    "decision": "height, appearance and date fail",
-    "check": "Kept for its listed 1808 domestic façade edge (`domestic-facade:historic`) with the placeholder massing of the modern stock: 8 m, `height_source: atlas-modern-massing`, no evidence key. The reader shows the generic ordinary-building record with height, appearance and date D. The owner’s rule allows D on an ordinary building only when nothing beyond built land is known, but the 1808 register attests a house on this parcel edge, the pipeline estimates its storeys (C), and OSM tags two levels."
+    "grades": "CCDCCD",
+    "decision": "height and date fail",
+    "check": "Kept for its listed 1808 domestic façade edge (`domestic-facade:historic`) with the placeholder massing of the modern stock: 8 m, `height_source: atlas-modern-massing`, no evidence key. Rendered from its wall properties, the reader shows height and date D on the generic ordinary-building record, and appearance C from the housing façade inferred for 1808 parcel 6109. The owner’s rule allows D on an ordinary building only when nothing beyond built land is known, but the 1808 register attests a house on this parcel edge, the pipeline estimates its storeys (C), and OSM tags two levels."
    },
    {
     "id": "epfl1808-11691-way-24312",
@@ -325,16 +326,21 @@
    ],
    "attributes": [
     "height",
-    "appearance",
     "date"
    ],
    "stated": {
     "height": "D",
-    "appearance": "D",
     "date": "D"
    },
-   "finding": "A wall kept for its listed 1808 façade keeps the placeholder massing of the modern stock and the generic record, so it shows D where its parcel supports C. 1997 and Today already let these walls follow the pipeline (`FOLLOWS_PIPELINE` in scripts/period_city/bake.py); 1500–1913 do not.",
+   "finding": "A wall kept for its listed 1808 façade keeps the placeholder massing of the modern stock and the generic record, so it shows height and date D where its parcel supports C. 1997 and Today already let these walls follow the pipeline (`FOLLOWS_PIPELINE` in scripts/period_city/bake.py); 1500–1913 do not. Its appearance holds at C from the inferred housing façade; the first count of three failures was corrected to two in review round 1.",
    "resolution": "Needs a re-bake. Recorded under bakeCorrections with every wall of the same cause in this row. Within the threshold, so the row passes."
+  },
+  {
+   "observation": true,
+   "ids": [
+    "osm-66393180-2fd7fd87c2e1c9cb"
+   ],
+   "finding": "Picking the roof of this wall instead of its façade opens the same record with appearance D, because the reader infers the housing façade only for the wall part. The re-bake that gives the wall an evidence key would make the two agree."
   },
   {
    "observation": true,
@@ -427,7 +433,6 @@
    "edition": "c1863",
    "attributes": [
     "height",
-    "appearance",
     "date"
    ],
    "change": "Give each kept wall the 1808 parcel pipeline’s height and its C grades with an evidence key, as `FOLLOWS_PIPELINE` does for these treatments in 1997 and Today, or let the wall give way to its parcel where the listed edge is its only reason. Keep the listed façade.",
@@ -516,8 +521,8 @@
   "reviewer": "Independent final review · cannaregio (Claude)",
   "date": "2026-11-28",
   "note": {
-   "en": "Of 155 sampled attributes, three fail (1.9%): a wall kept for its listed 1808 façade still has an 8 m placeholder, with height, appearance and date at D, although its parcel supports C. The same cause affects 61 walls of this row kept only for their listed façades, recorded for the next bake. The other 11 walls, the rail yard, the iron Scalzi bridge and the pinnacled Guglie hold their grades.",
-   "it": "Dei 155 attributi campionati, tre non superano la verifica (1,9%): un muro conservato per la sua facciata del 1808 mantiene un volume provvisorio di 8 m, con altezza, aspetto e data in D, benché la particella giustifichi il grado C. La stessa causa riguarda 61 muri di questa sezione conservati solo per la facciata, registrati per la prossima rigenerazione della città. Gli altri 11 muri, lo scalo ferroviario, il ponte in ferro degli Scalzi e il ponte delle Guglie con i pinnacoli confermano i gradi."
+   "en": "Of 155 sampled attributes, two fail (1.3%): a wall kept for its listed 1808 façade still has an 8 m placeholder, with height and date at D, although its parcel supports C. The same cause affects 61 walls of this row kept only for their listed façades, recorded for the next bake. The other 11 walls, the rail yard, the iron Scalzi bridge and the pinnacled Guglie hold their grades.",
+   "it": "Dei 155 attributi campionati, due non superano la verifica (1,3%): un muro conservato per la sua facciata del 1808 mantiene un volume provvisorio di 8 m, con altezza e data in D, benché la particella giustifichi il grado C. La stessa causa riguarda 61 muri di questa sezione conservati solo per la facciata, registrati per la prossima rigenerazione della città. Gli altri 11 muri, lo scalo ferroviario, il ponte in ferro degli Scalzi e il ponte delle Guglie con i pinnacoli confermano i gradi."
   },
   "record": "/reviews/district-audits/cannaregio-c1863-independent-final.json"
  }

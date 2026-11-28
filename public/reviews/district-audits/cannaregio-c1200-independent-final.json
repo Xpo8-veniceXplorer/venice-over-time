@@ -8,14 +8,14 @@
  "date": "2026-11-28",
  "record": "/reviews/district-audits/cannaregio-c1200-independent-final.json",
  "note": {
-  "en": "A seeded draw of 12 houses, plots and canals and all 15 mandatory records hold their grades: three site features, the Santi Apostoli church and 11 reaches of canals filled later. Every house follows its 1500 roof unit and the storey, height and covering rules of the export, and every later fill is dated after 1200. Nothing visibly wrong appears from the fixed cameras.",
-  "it": "Un’estrazione con seme fisso di 12 case, lotti e canali e tutte le 15 schede obbligatorie confermano i gradi: tre elementi di sito, la chiesa dei Santi Apostoli e 11 tratti di canali interrati in seguito. Ogni casa segue la sua unità di tetto del 1500 e le regole dell’esportazione per piani, altezze e coperture, e ogni interramento successivo è datato dopo il 1200. Dalle inquadrature fisse non emergono errori visibili."
+  "en": "A seeded draw of ten houses and two open plots and all 15 mandatory records hold their grades: three site features, the Santi Apostoli church and 11 reaches of canals filled later. Every house follows its 1500 roof unit and the storey, height and covering rules of the export, and every later fill is dated after 1200. Nothing visibly wrong appears from the fixed cameras.",
+  "it": "Un’estrazione con seme fisso di dieci case e due lotti liberi e tutte le 15 schede obbligatorie confermano i gradi: tre elementi di sito, la chiesa dei Santi Apostoli e 11 tratti di canali interrati in seguito. Ogni casa segue la sua unità di tetto del 1500 e le regole dell’esportazione per piani, altezze e coperture, e ogni interramento successivo è datato dopo il 1200. Dalle inquadrature fisse non emergono errori visibili."
  },
  "method": {
   "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row. It used the shipped geometry of the PR #265 bake, unchanged on the current head. A seeded draw of 12 ordinary features and every mandatory feature and dated event of the row were checked attribute by attribute against their cited sources and the source exports. The row was viewed from its fixed review cameras on a local release build in Chrome. Failed attributes that needed no re-bake were fixed and only those were re-checked.",
   "it": "Un solo passaggio di revisione secondo le regole del proprietario del 28 novembre, svolto da un agente Claude che non ha costruito la sezione. Ha usato la geometria pubblicata con la rigenerazione della PR #265, invariata nella versione corrente. Un’estrazione con seme fisso di 12 elementi ordinari e tutti gli elementi obbligatori e gli eventi datati della sezione sono stati verificati attributo per attributo rispetto alle fonti citate e alle esportazioni d’origine. La sezione è stata osservata dalle inquadrature fisse di revisione su una build locale in Chrome. Gli attributi non conformi che non richiedevano una nuova rigenerazione sono stati corretti, e solo questi sono stati verificati di nuovo."
  },
- "reviewedHead": "1ed34d4ea8a10d8e891a28274f4222a1abdef994",
+ "reviewedHead": "9410246c4483ff1b6655ccc8f907bb5362f21820",
  "bakeCommit": "0beff464057755c8d47dc1839b961dcab16b05ca",
  "sample": {
   "run": "cannaregio-c1200-final-0beff464",
@@ -60,6 +60,7 @@
   "threshold": 0.02,
   "visibleErrors": 0,
   "verdict": "passed",
+  "countingRule": "Each sampled wall and each mandatory feature counts six attributes; each dated event counts one, its date. An attribute fails when its cited sources or the drawn geometry do not support the grade, or when an ordinary building keeps D although its own record or the pipeline of its edition supports C (the owner’s grade-D rule). In c. 1200 and c. 1346 a flat top that stands for an unknown roof outside the detailed sites keeps D, as test/early-roof-forms.test.js requires since PR #271. The schematic station volumes keep D for the same reason: no source gives their dimensions or roofs.",
   "ordinary": [
    {
     "id": "c1200-epfl1808-13776-block-72ff050d7e2ed2e6",
@@ -317,8 +318,8 @@
   "reviewer": "Independent final review · cannaregio (Claude)",
   "date": "2026-11-28",
   "note": {
-   "en": "A seeded draw of 12 houses, plots and canals and all 15 mandatory records hold their grades: three site features, the Santi Apostoli church and 11 reaches of canals filled later. Every house follows its 1500 roof unit and the storey, height and covering rules of the export, and every later fill is dated after 1200. Nothing visibly wrong appears from the fixed cameras.",
-   "it": "Un’estrazione con seme fisso di 12 case, lotti e canali e tutte le 15 schede obbligatorie confermano i gradi: tre elementi di sito, la chiesa dei Santi Apostoli e 11 tratti di canali interrati in seguito. Ogni casa segue la sua unità di tetto del 1500 e le regole dell’esportazione per piani, altezze e coperture, e ogni interramento successivo è datato dopo il 1200. Dalle inquadrature fisse non emergono errori visibili."
+   "en": "A seeded draw of ten houses and two open plots and all 15 mandatory records hold their grades: three site features, the Santi Apostoli church and 11 reaches of canals filled later. Every house follows its 1500 roof unit and the storey, height and covering rules of the export, and every later fill is dated after 1200. Nothing visibly wrong appears from the fixed cameras.",
+   "it": "Un’estrazione con seme fisso di dieci case e due lotti liberi e tutte le 15 schede obbligatorie confermano i gradi: tre elementi di sito, la chiesa dei Santi Apostoli e 11 tratti di canali interrati in seguito. Ogni casa segue la sua unità di tetto del 1500 e le regole dell’esportazione per piani, altezze e coperture, e ogni interramento successivo è datato dopo il 1200. Dalle inquadrature fisse non emergono errori visibili."
   },
   "record": "/reviews/district-audits/cannaregio-c1200-independent-final.json"
  }

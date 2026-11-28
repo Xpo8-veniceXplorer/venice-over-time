@@ -8,14 +8,14 @@
  "date": "2026-11-28",
  "record": "/reviews/district-audits/cannaregio-1500-independent-final.json",
  "note": {
-  "en": "All 12 sampled roof units match the 1500 block export in outline, height and their six C grades, and all 25 mandatory records hold. The Guglie crossing is timber, the Rio di San Leonardo and the canals filled later are open, and the band behind the Fondamente Nove is lagoon. Nothing visibly wrong appears from the fixed cameras.",
-  "it": "Le 12 unità di tetto campionate coincidono con l’esportazione degli isolati del 1500 per sagoma, altezza e i sei gradi C, e le 25 schede obbligatorie sono confermate. Il ponte delle Guglie è in legno, il rio di San Leonardo e i canali interrati in seguito sono aperti, e la fascia dietro le Fondamente Nove è laguna. Dalle inquadrature fisse non emergono errori visibili."
+  "en": "Of 147 sampled attributes, one fails (0.7%): the 100 m lagoon band behind the Fondamente Nove takes its extent from the 1500 woodcut, which its footprint does not cite. That source is recorded for the next bake. The 12 sampled roof units match the 1500 block export in outline, height and grades, the Guglie crossing is timber, and the Rio di San Leonardo and the canals filled later are open.",
+  "it": "Dei 147 attributi campionati, uno non supera la verifica (0,7%): la fascia lagunare di 100 m dietro le Fondamente Nove deriva la sua estensione dalla xilografia del 1500, che l’impronta non cita. La fonte è registrata per la prossima rigenerazione della città. Le 12 unità di tetto campionate coincidono con l’esportazione degli isolati del 1500 per sagoma, altezza e gradi, il ponte delle Guglie è in legno, e il rio di San Leonardo e i canali interrati in seguito sono aperti."
  },
  "method": {
   "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row. It used the shipped geometry of the PR #265 bake, unchanged on the current head. A seeded draw of 12 ordinary features and every mandatory feature and dated event of the row were checked attribute by attribute against their cited sources and the source exports. The row was viewed from its fixed review cameras on a local release build in Chrome. Failed attributes that needed no re-bake were fixed and only those were re-checked.",
   "it": "Un solo passaggio di revisione secondo le regole del proprietario del 28 novembre, svolto da un agente Claude che non ha costruito la sezione. Ha usato la geometria pubblicata con la rigenerazione della PR #265, invariata nella versione corrente. Un’estrazione con seme fisso di 12 elementi ordinari e tutti gli elementi obbligatori e gli eventi datati della sezione sono stati verificati attributo per attributo rispetto alle fonti citate e alle esportazioni d’origine. La sezione è stata osservata dalle inquadrature fisse di revisione su una build locale in Chrome. Gli attributi non conformi che non richiedevano una nuova rigenerazione sono stati corretti, e solo questi sono stati verificati di nuovo."
  },
- "reviewedHead": "1ed34d4ea8a10d8e891a28274f4222a1abdef994",
+ "reviewedHead": "9410246c4483ff1b6655ccc8f907bb5362f21820",
  "bakeCommit": "0beff464057755c8d47dc1839b961dcab16b05ca",
  "sample": {
   "run": "cannaregio-1500-final-0beff464",
@@ -65,11 +65,12 @@
  },
  "audit": {
   "attributesChecked": 147,
-  "failed": 0,
-  "failureRate": 0,
+  "failed": 1,
+  "failureRate": 0.0068,
   "threshold": 0.02,
   "visibleErrors": 0,
   "verdict": "passed",
+  "countingRule": "Each sampled wall and each mandatory feature counts six attributes; each dated event counts one, its date. An attribute fails when its cited sources or the drawn geometry do not support the grade, or when an ordinary building keeps D although its own record or the pipeline of its edition supports C (the owner’s grade-D rule). In c. 1200 and c. 1346 a flat top that stands for an unknown roof outside the detailed sites keeps D, as test/early-roof-forms.test.js requires since PR #271. The schematic station volumes keep D for the same reason: no source gives their dimensions or roofs.",
   "attributeCount": "Six attributes for each sampled wall and mandatory feature; one, the date, for each dated event.",
   "ordinary": [
    {
@@ -150,8 +151,8 @@
     "id": "fondamente-nove-sacche-filled-before",
     "kind": "feature",
     "grades": "CCNNCB",
-    "decision": "holds",
-    "check": "The 100 m band behind today’s quay is lagoon in 1500; the quay and sacche date from 1588 (Galeazzo), so date B holds. The note relies on the 1500 woodcut, which the record does not list among its sources (see findings)."
+    "decision": "footprint fails",
+    "check": "The 100 m band behind today’s quay is lagoon in 1500, and the quay and sacche date from 1588 (Galeazzo), so date B and position C hold. The footprint fails: its extent comes from the 1500 woodcut and the atlas’s medieval-edges band, as its note says, but the footprint cites only the 1808 cadastre and the reclamation event, which establish the later fill, not the 1500 shore."
    },
    {
     "id": "guglie-stone-replacement",
@@ -340,6 +341,19 @@
  },
  "findings": [
   {
+   "ids": [
+    "fondamente-nove-sacche-filled-before"
+   ],
+   "attributes": [
+    "footprint"
+   ],
+   "stated": {
+    "footprint": "C"
+   },
+   "finding": "The note says the 1500 woodcut sets the 100 m lagoon band, the band of data/period-city/medieval-edges.json. The footprint cites only the 1808 cadastre and the reclamation event, which establish the later fill but not the 1500 shore. Found by the PR reviewer in round 1.",
+   "resolution": "The bake writes this record (event-surfaces.json), so the citation is recorded under bakeCorrections. Within the threshold, so the row passes."
+  },
+  {
    "observation": true,
    "ids": [
     "32 walls kept for their façades"
@@ -349,19 +363,24 @@
   {
    "observation": true,
    "ids": [
-    "fondamente-nove-sacche-filled-before"
-   ],
-   "finding": "The note says the 1500 woodcut sets the 100 m lagoon band, but the record cites only the 1808 cadastre and the event. The bake writes this record (event-surfaces.json), so the woodcut and the medieval edges can be added to its sources at the next bake. Not counted: the cited sources are real and support grade C."
-  },
-  {
-   "observation": true,
-   "ids": [
     "santa-croce/san-simeon-piccolo"
    ],
    "finding": "Out of this row: the boundary camera shows the San Simeon Piccolo drum across the Grand Canal in Santa Croce, carried back to the earlier church on its 1808 parcel. For the Santa Croce reviewer."
   }
  ],
- "bakeCorrections": [],
+ "bakeCorrections": [
+  {
+   "ids": [
+    "fondamente-nove-sacche-filled-before"
+   ],
+   "edition": "1500",
+   "attributes": [
+    "footprint"
+   ],
+   "change": "In scripts/period_city/bake.py, where the `fondamente-nove-sacche-filled-before` surface is recorded with `event_record`, add the source `1500` (Jacopo de’ Barbari’s view, https://www.clevelandart.org/art/1949.565) to the footprint, and name data/period-city/medieval-edges.json (zone `fondamente-nove-band`) as the band it uses.",
+   "blocking": false
+  }
+ ],
  "checksRun": [
   "`node scripts/city-audit-tiles.mjs` and `scripts/city-audit-inventory.py` on the shipped tiles for the eight late populations; the seeded draws described under sample.",
   "Every sampled wall’s tile properties decoded and compared with its source export (`parcels-1846`, `blocks-1500`, `blocks-c1729`, `city-1997`, `today-heights`) for outline (IoU in UTM 33N), height and the six grades, and with the cited CTRN record for measured eaves. Remainders of cut parcels were intersected with the modern water and the other walls of the edition.",
@@ -437,8 +456,8 @@
   "reviewer": "Independent final review · cannaregio (Claude)",
   "date": "2026-11-28",
   "note": {
-   "en": "All 12 sampled roof units match the 1500 block export in outline, height and their six C grades, and all 25 mandatory records hold. The Guglie crossing is timber, the Rio di San Leonardo and the canals filled later are open, and the band behind the Fondamente Nove is lagoon. Nothing visibly wrong appears from the fixed cameras.",
-   "it": "Le 12 unità di tetto campionate coincidono con l’esportazione degli isolati del 1500 per sagoma, altezza e i sei gradi C, e le 25 schede obbligatorie sono confermate. Il ponte delle Guglie è in legno, il rio di San Leonardo e i canali interrati in seguito sono aperti, e la fascia dietro le Fondamente Nove è laguna. Dalle inquadrature fisse non emergono errori visibili."
+   "en": "Of 147 sampled attributes, one fails (0.7%): the 100 m lagoon band behind the Fondamente Nove takes its extent from the 1500 woodcut, which its footprint does not cite. That source is recorded for the next bake. The 12 sampled roof units match the 1500 block export in outline, height and grades, the Guglie crossing is timber, and the Rio di San Leonardo and the canals filled later are open.",
+   "it": "Dei 147 attributi campionati, uno non supera la verifica (0,7%): la fascia lagunare di 100 m dietro le Fondamente Nove deriva la sua estensione dalla xilografia del 1500, che l’impronta non cita. La fonte è registrata per la prossima rigenerazione della città. Le 12 unità di tetto campionate coincidono con l’esportazione degli isolati del 1500 per sagoma, altezza e gradi, il ponte delle Guglie è in legno, e il rio di San Leonardo e i canali interrati in seguito sono aperti."
   },
   "record": "/reviews/district-audits/cannaregio-1500-independent-final.json"
  }

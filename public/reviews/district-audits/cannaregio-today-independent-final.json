@@ -3,19 +3,19 @@
  "edition": "today",
  "key": "cannaregio/today",
  "stage": "independent",
- "status": "passed",
+ "status": "corrections-required",
  "reviewer": "Independent final review · cannaregio (Claude)",
  "date": "2026-11-28",
  "record": "/reviews/district-audits/cannaregio-today-independent-final.json",
  "note": {
-  "en": "All 12 sampled walls follow their mapped outlines (footprint B), with heights at C from attached CTRN eaves, a block median or a type median. All 14 mandatory records hold, including the three surveyed Capuzzine ranges and the Ferrovia ferry platform. Nothing visibly wrong appears from the fixed cameras.",
-  "it": "I 12 muri campionati seguono le sagome cartografate (impronta B), con altezze di grado C dalla gronda CTRN associata, da una mediana di isolato o di tipo. Le 14 schede obbligatorie sono confermate, compresi i tre corpi rilevati alle Capuzzine e l’imbarcadero della Ferrovia. Dalle inquadrature fisse non emergono errori visibili."
+  "en": "Of 121 sampled attributes, six fail (5.0%): the three surveyed Capuzzine ranges end in flat caps with generic surfaces, graded D for roof and appearance, although the dated aerial shows their roof planes and every other Today wall takes an inferred roof and type façade at C. The fix needs the next bake. The 12 sampled walls, the Scalzi and Guglie bridges and the Ferrovia ferry platform hold their grades.",
+  "it": "Dei 121 attributi campionati, sei non superano la verifica (5,0%): i tre corpi rilevati alle Capuzzine terminano con coperture piane e superfici generiche, in D per copertura e aspetto, benché la ripresa aerea datata ne mostri le falde e ogni altro muro di oggi abbia tetto dedotto e facciata tipologica di grado C. La correzione richiede la prossima rigenerazione della città. I 12 muri campionati, i ponti degli Scalzi e delle Guglie e l’imbarcadero della Ferrovia confermano i gradi."
  },
  "method": {
   "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row. It used the shipped geometry of the PR #265 bake, unchanged on the current head. A seeded draw of 12 ordinary features and every mandatory feature and dated event of the row were checked attribute by attribute against their cited sources and the source exports. The row was viewed from its fixed review cameras on a local release build in Chrome. Failed attributes that needed no re-bake were fixed and only those were re-checked.",
   "it": "Un solo passaggio di revisione secondo le regole del proprietario del 28 novembre, svolto da un agente Claude che non ha costruito la sezione. Ha usato la geometria pubblicata con la rigenerazione della PR #265, invariata nella versione corrente. Un’estrazione con seme fisso di 12 elementi ordinari e tutti gli elementi obbligatori e gli eventi datati della sezione sono stati verificati attributo per attributo rispetto alle fonti citate e alle esportazioni d’origine. La sezione è stata osservata dalle inquadrature fisse di revisione su una build locale in Chrome. Gli attributi non conformi che non richiedevano una nuova rigenerazione sono stati corretti, e solo questi sono stati verificati di nuovo."
  },
- "reviewedHead": "1ed34d4ea8a10d8e891a28274f4222a1abdef994",
+ "reviewedHead": "9410246c4483ff1b6655ccc8f907bb5362f21820",
  "bakeCommit": "0beff464057755c8d47dc1839b961dcab16b05ca",
  "sample": {
   "run": "cannaregio-today-final-0beff464",
@@ -54,11 +54,12 @@
  },
  "audit": {
   "attributesChecked": 121,
-  "failed": 0,
-  "failureRate": 0,
+  "failed": 6,
+  "failureRate": 0.0496,
   "threshold": 0.02,
   "visibleErrors": 0,
-  "verdict": "passed",
+  "verdict": "corrections-required",
+  "countingRule": "Each sampled wall and each mandatory feature counts six attributes; each dated event counts one, its date. An attribute fails when its cited sources or the drawn geometry do not support the grade, or when an ordinary building keeps D although its own record or the pipeline of its edition supports C (the owner’s grade-D rule). In c. 1200 and c. 1346 a flat top that stands for an unknown roof outside the detailed sites keeps D, as test/early-roof-forms.test.js requires since PR #271. The schematic station volumes keep D for the same reason: no source gives their dimensions or roofs.",
   "attributeCount": "Six attributes for each sampled wall and mandatory feature; one, the date, for each dated event.",
   "ordinary": [
    {
@@ -139,22 +140,22 @@
     "id": "cannaregio-today-2829703",
     "kind": "feature",
     "grades": "CCCDDB",
-    "decision": "holds",
-    "check": "Surveyed Capuzzine range: CTRN outline and eaves (height C at the eaves elevation), WorldView-3 view of 30 March 2025 for the date (B). The flat cap marks only the eaves, so roof and appearance D are honest. No overlap with the neighbouring stock."
+    "decision": "roof and appearance fail",
+    "check": "Surveyed Capuzzine range: CTRN outline and eaves hold position, footprint and height at C, and the WorldView-3 view of 30 March 2025 holds date B. Roof and appearance fail: the tile wall has no roof or ridge tier and no façade type (`gable_across_rise: 0`), so it ends in a flat cap with generic surfaces graded D. The cited aerial depicts the roof planes, and every other Today wall takes the roof bake’s inferred roof and a type façade at C."
    },
    {
     "id": "cannaregio-today-2829704",
     "kind": "feature",
     "grades": "CCCDDB",
-    "decision": "holds",
-    "check": "Surveyed Capuzzine range: CTRN outline and eaves (height C at the eaves elevation), WorldView-3 view of 30 March 2025 for the date (B). The flat cap marks only the eaves, so roof and appearance D are honest. No overlap with the neighbouring stock."
+    "decision": "roof and appearance fail",
+    "check": "Surveyed Capuzzine range: CTRN outline and eaves hold position, footprint and height at C, and the WorldView-3 view of 30 March 2025 holds date B. Roof and appearance fail: the tile wall has no roof or ridge tier and no façade type (`gable_across_rise: 0`), so it ends in a flat cap with generic surfaces graded D. The cited aerial depicts the roof planes, and every other Today wall takes the roof bake’s inferred roof and a type façade at C."
    },
    {
     "id": "cannaregio-today-2829705",
     "kind": "feature",
     "grades": "CCCDDB",
-    "decision": "holds",
-    "check": "Surveyed Capuzzine range: CTRN outline and eaves (height C at the eaves elevation), WorldView-3 view of 30 March 2025 for the date (B). The flat cap marks only the eaves, so roof and appearance D are honest. No overlap with the neighbouring stock."
+    "decision": "roof and appearance fail",
+    "check": "Surveyed Capuzzine range: CTRN outline and eaves hold position, footprint and height at C, and the WorldView-3 view of 30 March 2025 holds date B. Roof and appearance fail: the tile wall has no roof or ridge tier and no façade type (`gable_across_rise: 0`), so it ends in a flat cap with generic surfaces graded D. The cited aerial depicts the roof planes, and every other Today wall takes the roof bake’s inferred roof and a type façade at C."
    },
    {
     "id": "guglie-stone-replacement",
@@ -242,8 +243,42 @@
    }
   ]
  },
- "findings": [],
- "bakeCorrections": [],
+ "findings": [
+  {
+   "ids": [
+    "cannaregio-today-2829703",
+    "cannaregio-today-2829704",
+    "cannaregio-today-2829705"
+   ],
+   "attributes": [
+    "roof",
+    "appearance"
+   ],
+   "stated": {
+    "roof": "D",
+    "appearance": "D"
+   },
+   "finding": "The three surveyed Capuzzine ranges are ordinary buildings. Their tile walls carry no roof or ridge tier and no façade type, so they end in flat caps with generic surfaces graded D. The cited WorldView-3 view of 30 March 2025 shows their roof planes, and the roof bake and type façades give every other Today wall roof and appearance C. Under the owner’s rule D is not available here. The roofs were found by the PR reviewer in round 1; the façades share the cause.",
+   "resolution": "Needs a re-bake. Recorded under bakeCorrections; the row stays corrections-required until the next bake."
+  }
+ ],
+ "bakeCorrections": [
+  {
+   "ids": [
+    "cannaregio-today-2829703",
+    "cannaregio-today-2829704",
+    "cannaregio-today-2829705"
+   ],
+   "edition": "today",
+   "attributes": [
+    "roof",
+    "appearance"
+   ],
+   "change": "Give the three walls the roof bake’s inferred roof, with the ridge parallel to the canal on 2829703 and along the courtyard sides on 2829704 and 2829705 as the aerial shows, and a type façade (`facade_type`) from the modern pipeline. Grade roof and appearance C and update the records in data/district-work/cannaregio-today-capuzzine.json.",
+   "source": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer (WorldView-3, 30 March 2025, object 2460883)",
+   "blocking": true
+  }
+ ],
  "checksRun": [
   "`node scripts/city-audit-tiles.mjs` and `scripts/city-audit-inventory.py` on the shipped tiles for the eight late populations; the seeded draws described under sample.",
   "Every sampled wall’s tile properties decoded and compared with its source export (`parcels-1846`, `blocks-1500`, `blocks-c1729`, `city-1997`, `today-heights`) for outline (IoU in UTM 33N), height and the six grades, and with the cited CTRN record for measured eaves. Remainders of cut parcels were intersected with the modern water and the other walls of the edition.",
@@ -315,12 +350,12 @@
  ],
  "sourcesNotReachedNote": "These hosts refused scripted access (HTTP 403) or timed out. The EPFL record resolved at https://zenodo.org/records/16761169, the Ughi and Wagner & Debes plans were read from their registered tiles in public/maps, and the CTRN values from the pinned snapshot data/ctrn-venice.json.gz. Links to the atlas repository answer 404 without a login because it is private; the files exist on main.",
  "registryEntry": {
-  "status": "passed",
+  "status": "corrections-required",
   "reviewer": "Independent final review · cannaregio (Claude)",
   "date": "2026-11-28",
   "note": {
-   "en": "All 12 sampled walls follow their mapped outlines (footprint B), with heights at C from attached CTRN eaves, a block median or a type median. All 14 mandatory records hold, including the three surveyed Capuzzine ranges and the Ferrovia ferry platform. Nothing visibly wrong appears from the fixed cameras.",
-   "it": "I 12 muri campionati seguono le sagome cartografate (impronta B), con altezze di grado C dalla gronda CTRN associata, da una mediana di isolato o di tipo. Le 14 schede obbligatorie sono confermate, compresi i tre corpi rilevati alle Capuzzine e l’imbarcadero della Ferrovia. Dalle inquadrature fisse non emergono errori visibili."
+   "en": "Of 121 sampled attributes, six fail (5.0%): the three surveyed Capuzzine ranges end in flat caps with generic surfaces, graded D for roof and appearance, although the dated aerial shows their roof planes and every other Today wall takes an inferred roof and type façade at C. The fix needs the next bake. The 12 sampled walls, the Scalzi and Guglie bridges and the Ferrovia ferry platform hold their grades.",
+   "it": "Dei 121 attributi campionati, sei non superano la verifica (5,0%): i tre corpi rilevati alle Capuzzine terminano con coperture piane e superfici generiche, in D per copertura e aspetto, benché la ripresa aerea datata ne mostri le falde e ogni altro muro di oggi abbia tetto dedotto e facciata tipologica di grado C. La correzione richiede la prossima rigenerazione della città. I 12 muri campionati, i ponti degli Scalzi e delle Guglie e l’imbarcadero della Ferrovia confermano i gradi."
   },
   "record": "/reviews/district-audits/cannaregio-today-independent-final.json"
  }

@@ -8,14 +8,14 @@
  "date": "2026-11-28",
  "record": "/reviews/district-audits/cannaregio-c1346-independent-final.json",
  "note": {
-  "en": "Of 186 sampled attributes, three fail (1.6%): the Cannaregio channel, the northern marsh fringe and the Misericordia ground were graded D for a roof they cannot have. They now take N, as in c. 1200; PR #270 did the same for the row’s ten terrain cells during this review. The houses, the Santi Apostoli, San Marcuola and San Marziale churches, the timber Guglie crossing and Ca’ da Mosto hold their grades.",
-  "it": "Dei 186 attributi campionati, tre non superano la verifica (1,6%): il canale di Cannaregio, il margine paludoso settentrionale e i terreni della Misericordia avevano il grado D per una copertura che non possono avere. Ora hanno N, come nel 1200 circa; durante questa revisione la PR #270 ha fatto lo stesso per le dieci unità di terreno della sezione. Le case, le chiese dei Santi Apostoli, di San Marcuola e di San Marziale, il ponte in legno delle Guglie e Ca’ da Mosto confermano i gradi."
+  "en": "Of 186 sampled attributes, three fail (1.6%): the Cannaregio channel, the northern marsh fringe and the Misericordia ground were graded D for a roof they cannot have. They now take N, as in c. 1200, and PR #270 did the same for the row’s terrain cells during this review. The houses, the three churches, the timber Guglie crossing and Ca’ da Mosto, whose flat cap stands for an unknown roof graded D, hold their grades.",
+  "it": "Dei 186 attributi campionati, tre non superano la verifica (1,6%): il canale di Cannaregio, il margine paludoso settentrionale e i terreni della Misericordia avevano il grado D per una copertura che non possono avere. Ora hanno N, come nel 1200 circa, e durante questa revisione la PR #270 ha fatto lo stesso per le unità di terreno della sezione. Le case, le tre chiese, il ponte in legno delle Guglie e Ca’ da Mosto, la cui copertura piana rappresenta un tetto ignoto di grado D, confermano i gradi."
  },
  "method": {
   "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row. It used the shipped geometry of the PR #265 bake, unchanged on the current head. A seeded draw of 12 ordinary features and every mandatory feature and dated event of the row were checked attribute by attribute against their cited sources and the source exports. The row was viewed from its fixed review cameras on a local release build in Chrome. Failed attributes that needed no re-bake were fixed and only those were re-checked.",
   "it": "Un solo passaggio di revisione secondo le regole del proprietario del 28 novembre, svolto da un agente Claude che non ha costruito la sezione. Ha usato la geometria pubblicata con la rigenerazione della PR #265, invariata nella versione corrente. Un’estrazione con seme fisso di 12 elementi ordinari e tutti gli elementi obbligatori e gli eventi datati della sezione sono stati verificati attributo per attributo rispetto alle fonti citate e alle esportazioni d’origine. La sezione è stata osservata dalle inquadrature fisse di revisione su una build locale in Chrome. Gli attributi non conformi che non richiedevano una nuova rigenerazione sono stati corretti, e solo questi sono stati verificati di nuovo."
  },
- "reviewedHead": "1ed34d4ea8a10d8e891a28274f4222a1abdef994",
+ "reviewedHead": "9410246c4483ff1b6655ccc8f907bb5362f21820",
  "bakeCommit": "0beff464057755c8d47dc1839b961dcab16b05ca",
  "sample": {
   "run": "cannaregio-c1346-final-0beff464",
@@ -64,6 +64,7 @@
   "threshold": 0.02,
   "visibleErrors": 0,
   "verdict": "passed",
+  "countingRule": "Each sampled wall and each mandatory feature counts six attributes; each dated event counts one, its date. An attribute fails when its cited sources or the drawn geometry do not support the grade, or when an ordinary building keeps D although its own record or the pipeline of its edition supports C (the owner’s grade-D rule). In c. 1200 and c. 1346 a flat top that stands for an unknown roof outside the detailed sites keeps D, as test/early-roof-forms.test.js requires since PR #271. The schematic station volumes keep D for the same reason: no source gives their dimensions or roofs.",
   "ordinary": [
    {
     "id": "c1346-epfl1808-11415-block-0f3c76960dd27e16",
@@ -163,16 +164,16 @@
    {
     "id": "medieval-guglie-timber",
     "kind": "site",
-    "grades": "CCCCCC",
+    "grades": "CCCNCC",
     "decision": "holds",
-    "check": "The timber crossing Tassini dates to 1285 (Conoscere Venezia p=37190 also cites it); deck schematic, all C. Part of the Ponte delle Guglie detailed site, with no D."
+    "check": "The timber crossing Tassini dates to 1285 (Conoscere Venezia p=37190 also cites it); deck schematic (C). The open deck has no roof, graded N since PR #271. Part of the Ponte delle Guglie detailed site, with no D."
    },
    {
     "id": "medieval-ca-da-mosto",
     "kind": "site",
     "grades": "CCCDCC",
     "decision": "holds",
-    "check": "Dorigo’s 48 × 30 Venetian-foot core with its portico and loggia; the later storeys are excluded, so roof D marks the unknown roof of a palace that is not a detailed site."
+    "check": "Dorigo’s measured 48 × 30 Venetian-foot core, its portico and loggia and its dating hold position, footprint, height, appearance and date at C. The model ends in a flat 0.08 m cap at the 10 m eaves (`ridgeRise: 0` in src/ca-da-mosto.js) with an unspecified covering. No cited source describes the c. 1346 roof: Dorigo gives the core and openings, and Malgarotto and the photograph show the two storeys added later. The flat cap therefore stands for an unknown roof, and roof D holds: since PR #271, test/early-roof-forms.test.js requires a volume outside the detailed sites with no recorded roof form to keep its flat top at D. Reassessed in review round 1."
    },
    {
     "id": "c1346-church-san-marcuola",
@@ -328,10 +329,17 @@
     "medieval-giudecca-back-fill"
    ],
    "finding": "The same cause remains on 11 site features of other areas, 16 feature–editions in c. 1200 and c. 1346: the Rialto west bank and market ground, the Badoer ground and the Frari rio in San Polo, the Santa Croce parish ground, and the Giudecca channel, settled core, marsh, convent ground and fill. For their reviewers."
+  },
+  {
+   "observation": true,
+   "ids": [
+    "medieval-ca-da-mosto"
+   ],
+   "finding": "Round 1 of the PR review asked for the flat cap to be reassessed. The model ends in a flat 0.08 m cap at the 10 m eaves with an unspecified covering, and no cited source describes the c. 1346 roof. PR #271, merged during this review, gives early volumes outside the detailed sites a roof form only where one is recorded and requires the others to keep the flat top at roof D. Roof D therefore holds. A modelled roof would need a recorded form first, as the Torcello roofs had."
   }
  ],
  "recheck": {
-  "scope": "Only the three failed features and the row’s terrain cells with the same cause.",
+  "scope": "Only the failed features and the row’s terrain cells with the same cause.",
   "result": "Every water, marsh and ground feature and every terrain cell of the row now grades the roof N.",
   "tests": "test/cannaregio-early-roofs.test.js failed before the fix (expected N, actual D) and passes after it."
  },
@@ -401,8 +409,8 @@
   "reviewer": "Independent final review · cannaregio (Claude)",
   "date": "2026-11-28",
   "note": {
-   "en": "Of 186 sampled attributes, three fail (1.6%): the Cannaregio channel, the northern marsh fringe and the Misericordia ground were graded D for a roof they cannot have. They now take N, as in c. 1200; PR #270 did the same for the row’s ten terrain cells during this review. The houses, the Santi Apostoli, San Marcuola and San Marziale churches, the timber Guglie crossing and Ca’ da Mosto hold their grades.",
-   "it": "Dei 186 attributi campionati, tre non superano la verifica (1,6%): il canale di Cannaregio, il margine paludoso settentrionale e i terreni della Misericordia avevano il grado D per una copertura che non possono avere. Ora hanno N, come nel 1200 circa; durante questa revisione la PR #270 ha fatto lo stesso per le dieci unità di terreno della sezione. Le case, le chiese dei Santi Apostoli, di San Marcuola e di San Marziale, il ponte in legno delle Guglie e Ca’ da Mosto confermano i gradi."
+   "en": "Of 186 sampled attributes, three fail (1.6%): the Cannaregio channel, the northern marsh fringe and the Misericordia ground were graded D for a roof they cannot have. They now take N, as in c. 1200, and PR #270 did the same for the row’s terrain cells during this review. The houses, the three churches, the timber Guglie crossing and Ca’ da Mosto, whose flat cap stands for an unknown roof graded D, hold their grades.",
+   "it": "Dei 186 attributi campionati, tre non superano la verifica (1,6%): il canale di Cannaregio, il margine paludoso settentrionale e i terreni della Misericordia avevano il grado D per una copertura che non possono avere. Ora hanno N, come nel 1200 circa, e durante questa revisione la PR #270 ha fatto lo stesso per le unità di terreno della sezione. Le case, le tre chiese, il ponte in legno delle Guglie e Ca’ da Mosto, la cui copertura piana rappresenta un tetto ignoto di grado D, confermano i gradi."
   },
   "record": "/reviews/district-audits/cannaregio-c1346-independent-final.json"
  }

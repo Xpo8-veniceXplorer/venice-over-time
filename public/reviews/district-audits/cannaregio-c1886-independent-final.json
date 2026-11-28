@@ -8,14 +8,14 @@
  "date": "2026-11-28",
  "record": "/reviews/district-audits/cannaregio-c1886-independent-final.json",
  "note": {
-  "en": "All 12 sampled walls match their sources: 11 parcels, among them a Servi remnant that cites the demolition, and a tall component near Ca’ da Mosto carried back at C. All 24 mandatory records hold, and the Wagner & Debes plan shows the Rio Morto still open, as the bake draws it. Nothing visibly wrong appears from the fixed cameras.",
-  "it": "I 12 muri campionati coincidono con le fonti: 11 particelle, tra cui un residuo dei Servi che cita la demolizione, e un elemento alto presso Ca’ da Mosto riportato con grado C. Le 24 schede obbligatorie sono confermate, e la pianta di Wagner & Debes mostra il rio Morto ancora aperto, come lo disegna la città. Dalle inquadrature fisse non emergono errori visibili."
+  "en": "All 12 sampled walls match their sources: 11 parcels, among them a Servi remnant that cites the demolition, and a tall component near Ca’ da Mosto carried back at C. All 24 mandatory records hold, and the modelled station front matches Bertoja’s 1866 photograph, with its seven wide arches and a taller end block. The Wagner & Debes plan shows the Rio Morto still open, as the bake draws it, and nothing visibly wrong appears from the fixed cameras.",
+  "it": "I 12 muri campionati coincidono con le fonti: 11 particelle, tra cui un residuo dei Servi che cita la demolizione, e un elemento alto presso Ca’ da Mosto riportato con grado C. Le 24 schede obbligatorie sono confermate, e il fronte della stazione modellato corrisponde alla fotografia di Bertoja del 1866, con le sette ampie arcate e un corpo terminale più alto. La pianta di Wagner & Debes mostra il rio Morto ancora aperto, come lo disegna la città, e dalle inquadrature fisse non emergono errori visibili."
  },
  "method": {
   "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row. It used the shipped geometry of the PR #265 bake, unchanged on the current head. A seeded draw of 12 ordinary features and every mandatory feature and dated event of the row were checked attribute by attribute against their cited sources and the source exports. The row was viewed from its fixed review cameras on a local release build in Chrome. Failed attributes that needed no re-bake were fixed and only those were re-checked.",
   "it": "Un solo passaggio di revisione secondo le regole del proprietario del 28 novembre, svolto da un agente Claude che non ha costruito la sezione. Ha usato la geometria pubblicata con la rigenerazione della PR #265, invariata nella versione corrente. Un’estrazione con seme fisso di 12 elementi ordinari e tutti gli elementi obbligatori e gli eventi datati della sezione sono stati verificati attributo per attributo rispetto alle fonti citate e alle esportazioni d’origine. La sezione è stata osservata dalle inquadrature fisse di revisione su una build locale in Chrome. Gli attributi non conformi che non richiedevano una nuova rigenerazione sono stati corretti, e solo questi sono stati verificati di nuovo."
  },
- "reviewedHead": "1ed34d4ea8a10d8e891a28274f4222a1abdef994",
+ "reviewedHead": "9410246c4483ff1b6655ccc8f907bb5362f21820",
  "bakeCommit": "0beff464057755c8d47dc1839b961dcab16b05ca",
  "sample": {
   "run": "cannaregio-c1886-final-0beff464",
@@ -60,15 +60,19 @@
    "rio-terra-san-leonardo",
    "santa-lucia-1861",
    "santa-lucia-1934"
+  ],
+  "alsoChecked": [
+   "santa-lucia-passenger-frontage"
   ]
  },
  "audit": {
-  "attributesChecked": 161,
+  "attributesChecked": 167,
   "failed": 0,
   "failureRate": 0,
   "threshold": 0.02,
   "visibleErrors": 0,
   "verdict": "passed",
+  "countingRule": "Each sampled wall and each mandatory feature counts six attributes; each dated event counts one, its date. An attribute fails when its cited sources or the drawn geometry do not support the grade, or when an ordinary building keeps D although its own record or the pipeline of its edition supports C (the owner’s grade-D rule). In c. 1200 and c. 1346 a flat top that stands for an unknown roof outside the detailed sites keeps D, as test/early-roof-forms.test.js requires since PR #271. The schematic station volumes keep D for the same reason: no source gives their dimensions or roofs.",
   "attributeCount": "Six attributes for each sampled wall and mandatory feature; one, the date, for each dated event.",
   "ordinary": [
    {
@@ -323,6 +327,13 @@
     "status": "contemporary-record",
     "decision": "holds",
     "check": "Redesigning the terminus. Grandi Stazioni and the archived Vallot jury page support the 1934–35 redesign competition."
+   },
+   {
+    "id": "santa-lucia-passenger-frontage",
+    "kind": "feature",
+    "grades": "CDDDCC",
+    "decision": "holds",
+    "check": "The separate 3D canal front of c. 1886 (src/santa-lucia-frontage.js), checked against Bertoja’s photograph of 7 November 1866 and the fixed Santa Lucia camera. Position C from the guide plan and the landing of the iron Scalzi bridge, where the model stands. Appearance C: Bertoja shows seven wide round-headed openings and a taller end block, and the model draws seven 4.6 m arches, 2.1 m end openings and 15 m end blocks over a 10.5 m front. The narrower end openings rest on Singley’s view, which the review could not open (HTTP 403). Date C from the plan and photographs. Footprint, height and roof D: the guide plan gives only a broad frontage, the photographs only the relative silhouette, and no source shows a roof profile, so the 96 m front, its absolute heights and its flat top are placeholders for a station building, for which the atlas has no C method."
    }
   ]
  },
@@ -344,9 +355,9 @@
   {
    "observation": true,
    "ids": [
-    "atlas-transport-2"
+    "santa-lucia-passenger-frontage"
    ],
-   "finding": "The station front on the canal is drawn only as a flat trace with an inland terminus block. The D grades and notes say the photoplan and photographs give no registered footprint. A recorded evidence limit, not counted as a visible error."
+   "finding": "Round 1 of the PR review pointed out that c. 1886 draws a pickable 3D station front, which the first version of this record had confused with the 1913 trace. Checked against Bertoja’s photograph of 7 November 1866 (Wikimedia Commons) and the fixed Santa Lucia camera: seven wide round-headed openings, narrower ends and higher end blocks, at the landing of the iron Scalzi bridge. Its grades hold, as recorded under audit.mandatory."
   },
   {
    "observation": true,
@@ -366,7 +377,8 @@
   "The medieval houses checked against the export rules: storeys by setting and wall, 3.1 m timber storeys, Dorigo’s 4.45, 8.88 and 12.43 m masonry heights, the covering rule and the 1500 unit each house is clipped from.",
   "`scripts/review-cameras.mjs` with the plan filtered to the ten Cannaregio rows and the Ponte delle Guglie, on a local release build in Chrome at 1280×800, plus top-down views of the station front and the northern fringe in 1500–1913.",
   "The registered Ughi, 1846, Ettling, Wagner & Debes and Baedeker plan tiles mosaicked with the Rio Terà Farsetti course, the station-front walls and the walls on ground made after 1808.",
-  "Every cited source URL requested; those that refused scripted access are listed under sourcesNotReached."
+  "Every cited source URL requested; those that refused scripted access are listed under sourcesNotReached.",
+  "For c. 1886: the Santa Lucia review camera and a canal-side view of the station front in c. 1886 and 1913 on a local release build in Chrome, compared with Bertoja’s 1866 photograph from Wikimedia Commons."
  ],
  "sourcesOpened": [
   "https://archive.org/details/bub_gb_xDDJWqHXBpEC",
@@ -433,8 +445,8 @@
   "reviewer": "Independent final review · cannaregio (Claude)",
   "date": "2026-11-28",
   "note": {
-   "en": "All 12 sampled walls match their sources: 11 parcels, among them a Servi remnant that cites the demolition, and a tall component near Ca’ da Mosto carried back at C. All 24 mandatory records hold, and the Wagner & Debes plan shows the Rio Morto still open, as the bake draws it. Nothing visibly wrong appears from the fixed cameras.",
-   "it": "I 12 muri campionati coincidono con le fonti: 11 particelle, tra cui un residuo dei Servi che cita la demolizione, e un elemento alto presso Ca’ da Mosto riportato con grado C. Le 24 schede obbligatorie sono confermate, e la pianta di Wagner & Debes mostra il rio Morto ancora aperto, come lo disegna la città. Dalle inquadrature fisse non emergono errori visibili."
+   "en": "All 12 sampled walls match their sources: 11 parcels, among them a Servi remnant that cites the demolition, and a tall component near Ca’ da Mosto carried back at C. All 24 mandatory records hold, and the modelled station front matches Bertoja’s 1866 photograph, with its seven wide arches and a taller end block. The Wagner & Debes plan shows the Rio Morto still open, as the bake draws it, and nothing visibly wrong appears from the fixed cameras.",
+   "it": "I 12 muri campionati coincidono con le fonti: 11 particelle, tra cui un residuo dei Servi che cita la demolizione, e un elemento alto presso Ca’ da Mosto riportato con grado C. Le 24 schede obbligatorie sono confermate, e il fronte della stazione modellato corrisponde alla fotografia di Bertoja del 1866, con le sette ampie arcate e un corpo terminale più alto. La pianta di Wagner & Debes mostra il rio Morto ancora aperto, come lo disegna la città, e dalle inquadrature fisse non emergono errori visibili."
   },
   "record": "/reviews/district-audits/cannaregio-c1886-independent-final.json"
  }
