@@ -16,7 +16,7 @@
     "it": "Eseguito dall’agente che ha estratto e verificato questo campione. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
   },
   "branch": "t3/audit-giudecca-1997-today",
-  "reviewedRevision": "2404562e5003f7270cb90ae431ef596353dea717",
+  "reviewedRevision": "fe02a499b5fb8c3c2ba0d398d982f17ec1921a18",
   "reviewedFiles": {
     "data/giudecca-1997.json": "b6818b9b30040ae77a23caed2873f83dc6e93f2c23d09a3acef7e9bdb87377c2",
     "data/giudecca-1997-stock-cutouts.json": "f6d2cd950f976e9342688b0285d793efcffd62bc9794980da3d121d458863b49",
@@ -107,8 +107,8 @@
         "height",
         "roof"
       ],
-      "en": "Presence in August 1996 is confirmed and the 1997 pipeline has C heights for the stock they replace, so D overstates what is unknown.",
-      "it": "La presenza nell’agosto 1996 è accertata e la pipeline del 1997 ha altezze C per il tessuto che sostituiscono: il grado D sottostima ciò che è noto."
+      "en": "Presence in August 1996 is confirmed and the Today height table (today-heights.json.gz) has C values for the stock components they overlap; the 1997 table masks them. D claims less than is known.",
+      "it": "La presenza nell’agosto 1996 è accertata e la tabella delle altezze attuali (today-heights.json.gz) ha valori C per i corpi del tessuto che vi si sovrappongono; la tabella del 1997 li esclude. Il grado D dichiara meno di quanto è noto."
     },
     {
       "ids": [

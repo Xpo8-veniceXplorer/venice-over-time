@@ -8,15 +8,15 @@
   "date": "2026-11-28",
   "record": "/reviews/district-audits/giudecca-1997-editor.json",
   "note": {
-    "en": "Of 180 checks on 30 sampled outlines, 25 failed (13.9%), against a 2% limit, and 20 remain unresolved. Four outlines are not 1997 buildings: an open cloister court, a garden wall on the quay, open paving in 1996 and a range at San Biagio first seen after 1998. A sliver, a 12 m garden shed, a kindergarten with a house façade and a flat-roofed sports hall drawn with a ridge account for the rest. The 93 flat footprints fail on height and roof D.",
-    "it": "Su 180 verifiche relative a 30 sagome del campione, 25 hanno avuto esito negativo (13,9%), contro un limite del 2%, e 20 restano aperte. Quattro sagome non sono edifici del 1997: un chiostro aperto, un muro di giardino sulla riva, un selciato libero nel 1996 e un corpo a San Biagio che compare solo dopo il 1998. Le altre riguardano un residuo sottilissimo, un capanno da giardino alto 12 m, un asilo con facciata domestica e una palestra a tetto piano disegnata con un colmo. Le 93 sagome piane non superano la verifica di altezza e copertura D."
+    "en": "Of 180 checks on 30 sampled outlines, 20 failed (11.1%), against a 2% limit, and 31 remain unresolved. Three outlines are not 1997 buildings: an open cloister court, a garden wall on the quay and a range at San Biagio first seen after 1998. A sliver, a 12 m garden shed, a kindergarten with a house façade and a flat-roofed sports hall drawn with a ridge account for the rest. The 93 flat footprints fail on height and roof D.",
+    "it": "Su 180 verifiche relative a 30 sagome del campione, 20 hanno avuto esito negativo (11,1%), contro un limite del 2%, e 31 restano aperte. Tre sagome non sono edifici del 1997: un chiostro aperto, un muro di giardino sulla riva e un corpo a San Biagio che compare solo dopo il 1998. Le altre riguardano un residuo sottilissimo, un capanno da giardino alto 12 m, un asilo con facciata domestica e una palestra a tetto piano disegnata con un colmo. Le 93 sagome piane non superano la verifica di altezza e copertura D."
   },
   "provenance": {
     "en": "Run by the agent that drew and checked this sample. Independence comes from the separate independent stage, run by a reviewer from another model family.",
     "it": "Eseguito dall’agente che ha estratto e verificato questo campione. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
   },
   "branch": "t3/audit-giudecca-1997-today",
-  "reviewedRevision": "2404562e5003f7270cb90ae431ef596353dea717",
+  "reviewedRevision": "fe02a499b5fb8c3c2ba0d398d982f17ec1921a18",
   "reviewedFiles": {
     "data/giudecca-1997.json": "b6818b9b30040ae77a23caed2873f83dc6e93f2c23d09a3acef7e9bdb87377c2",
     "data/giudecca-1997-stock-cutouts.json": "f6d2cd950f976e9342688b0285d793efcffd62bc9794980da3d121d458863b49",
@@ -49,11 +49,11 @@
   },
   "gradeScore": {
     "sampledChecks": 180,
-    "sampledSupported": 135,
-    "sampledFailed": 25,
-    "sampledUnresolved": 20,
-    "sampledFailurePercent": 13.89,
-    "resolvedFailurePercent": 15.62,
+    "sampledSupported": 129,
+    "sampledFailed": 20,
+    "sampledUnresolved": 31,
+    "sampledFailurePercent": 11.11,
+    "resolvedFailurePercent": 13.42,
     "limitPercent": 2,
     "provisional": {
       "en": "Unresolved checks are left out of the score. Resolving them can only add failures or support; the sample already exceeds the limit on failures alone.",
@@ -68,28 +68,28 @@
       },
       "footprint": {
         "supported": 22,
-        "failed": 5,
-        "unresolved": 3
+        "failed": 4,
+        "unresolved": 4
       },
       "height": {
-        "supported": 25,
-        "failed": 5,
-        "unresolved": 0
+        "supported": 19,
+        "failed": 4,
+        "unresolved": 7
       },
       "roof": {
         "supported": 17,
-        "failed": 5,
-        "unresolved": 8
+        "failed": 4,
+        "unresolved": 9
       },
       "appearance": {
         "supported": 21,
-        "failed": 6,
-        "unresolved": 3
+        "failed": 5,
+        "unresolved": 4
       },
       "date": {
         "supported": 23,
-        "failed": 4,
-        "unresolved": 3
+        "failed": 3,
+        "unresolved": 4
       }
     },
     "mandatoryFlat": {
@@ -123,7 +123,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "OSM way 141985254: building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree)"
+          "basis": "OSM way 141985254: building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -160,7 +160,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "OSM way 791404713: building:levels=3 × 3.7692 m = 11.31 m (pipeline row and OSM tag snapshot agree)"
+          "basis": "OSM way 791404713: building:levels=3 × 3.7692 m = 11.31 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -196,8 +196,8 @@
         },
         "height": {
           "grade": "C",
-          "outcome": "supported",
-          "basis": "No OSM height tags; the pipeline row gives the CTRN type median for casa, 12.23 m"
+          "outcome": "unresolved",
+          "basis": "No OSM height tags; the pipeline row gives the CTRN type median for casa, 12.23 m. A cohort median is not evidence about this building, so the height is left unresolved."
         },
         "roof": {
           "grade": "C",
@@ -234,7 +234,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "OSM relation 20517136: building:levels=4 × 3.7692 m = 15.08 m (pipeline row and OSM tag snapshot agree)"
+          "basis": "OSM relation 20517136: building:levels=4 × 3.7692 m = 15.08 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -308,7 +308,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "OSM way 791425530: building:levels=4 × 3.7692 m = 15.08 m (pipeline row and OSM tag snapshot agree)"
+          "basis": "OSM way 791425530: building:levels=4 × 3.7692 m = 15.08 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -345,7 +345,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "OSM way 138802516: height=2 m (pipeline row and tag snapshot agree)"
+          "basis": "OSM way 138802516: height=2 m (pipeline row and tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -381,8 +381,8 @@
         },
         "height": {
           "grade": "C",
-          "outcome": "supported",
-          "basis": "No 1997 pipeline row; the Today CTRN block median 14.62 m (survey 2813524) is carried back, as the t8 note says"
+          "outcome": "unresolved",
+          "basis": "No 1997 pipeline row; the Today CTRN block median 14.62 m (survey 2813524) is carried back, as the t8 note says. A cohort median is not evidence about this building, so the height is left unresolved."
         },
         "roof": {
           "grade": "C",
@@ -419,7 +419,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "OSM way 791404728: building:levels=4 × 3.7692 m = 15.08 m (pipeline row and OSM tag snapshot agree)"
+          "basis": "OSM way 791404728: building:levels=4 × 3.7692 m = 15.08 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -455,8 +455,8 @@
         },
         "height": {
           "grade": "C",
-          "outcome": "supported",
-          "basis": "No OSM height tags; the pipeline row gives the CTRN type median for casa, 12.23 m"
+          "outcome": "unresolved",
+          "basis": "No OSM height tags; the pipeline row gives the CTRN type median for casa, 12.23 m. A cohort median is not evidence about this building, so the height is left unresolved."
         },
         "roof": {
           "grade": "C",
@@ -492,8 +492,8 @@
         },
         "height": {
           "grade": "C",
-          "outcome": "supported",
-          "basis": "No OSM height tags; the pipeline row gives the CTRN type median for casa, 12.23 m"
+          "outcome": "unresolved",
+          "basis": "No OSM height tags; the pipeline row gives the CTRN type median for casa, 12.23 m. A cohort median is not evidence about this building, so the height is left unresolved."
         },
         "roof": {
           "grade": "C",
@@ -530,7 +530,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "OSM way 140873398 (building=industrial): building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree)"
+          "basis": "OSM way 140873398 (building=industrial): building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -567,7 +567,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "OSM way 1501700373: building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree)"
+          "basis": "OSM way 1501700373: building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -641,7 +641,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "OSM way 791786726: building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree)"
+          "basis": "OSM way 791786726: building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -678,7 +678,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "OSM way 138842035: height=8 m (pipeline row and tag snapshot agree)"
+          "basis": "OSM way 138842035: height=8 m (pipeline row and tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -715,7 +715,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "OSM way 791786730: height=5 m (pipeline row and tag snapshot agree)"
+          "basis": "OSM way 791786730: height=5 m (pipeline row and tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -752,7 +752,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "OSM way 583681367 (building=commercial): building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree)"
+          "basis": "OSM way 583681367 (building=commercial): building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -783,28 +783,28 @@
         },
         "footprint": {
           "grade": "C",
-          "outcome": "failed",
-          "basis": "Open paved ground, with no roof or shadow, lies inside the outline in 1996; tree canopy covers it in 1998 and 2025."
+          "outcome": "unresolved",
+          "basis": "Open paved ground, with no roof or shadow, lies inside the outline in August 1996; tree canopy covers it in 1998 and 2025, so a building raised between August 1996 and September 1997 cannot be excluded."
         },
         "height": {
           "grade": "C",
-          "outcome": "failed",
-          "basis": "A volume is drawn where the 1990s frames show no building and no shadow."
+          "outcome": "unresolved",
+          "basis": "No OSM height tags; the pipeline row gives the CTRN type median for casa, 12.23 m. A cohort median is not evidence about this building, so the height is left unresolved."
         },
         "roof": {
           "grade": "C",
-          "outcome": "failed",
-          "basis": "There is no roof in the 1990s frames."
+          "outcome": "unresolved",
+          "basis": "The roof material or pitch cannot be read in the August 1996 AIMA and 9 July 1998 MASE frames."
         },
         "appearance": {
           "grade": "C",
-          "outcome": "failed",
-          "basis": "A façade is drawn where no building stands."
+          "outcome": "unresolved",
+          "basis": "No building is visible to carry a façade."
         },
         "date": {
           "grade": "C",
-          "outcome": "failed",
-          "basis": "No building stands here in August 1996 or July 1998, so persistence to 1997 is contradicted."
+          "outcome": "unresolved",
+          "basis": "Absent in August 1996; the 1998 and 2025 frames show only canopy. A building raised before 17 September 1997 cannot be excluded."
         }
       }
     },
@@ -826,7 +826,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "OSM way 138842550: height=3 m (pipeline row and tag snapshot agree)"
+          "basis": "OSM way 138842550: height=3 m (pipeline row and tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -899,8 +899,8 @@
         },
         "height": {
           "grade": "C",
-          "outcome": "supported",
-          "basis": "No OSM height tags; the pipeline row gives the CTRN type median for casa, 12.23 m"
+          "outcome": "unresolved",
+          "basis": "No OSM height tags; the pipeline row gives the CTRN type median for casa, 12.23 m. A cohort median is not evidence about this building, so the height is left unresolved."
         },
         "roof": {
           "grade": "C",
@@ -937,7 +937,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "OSM way 791425528: building:levels=5 × 3.7692 m = 18.85 m (pipeline row and OSM tag snapshot agree)"
+          "basis": "OSM way 791425528: building:levels=5 × 3.7692 m = 18.85 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -974,7 +974,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "OSM relation 2382782: building:levels=3 × 3.7692 m = 11.31 m (pipeline row and OSM tag snapshot agree)"
+          "basis": "OSM relation 2382782: building:levels=3 × 3.7692 m = 11.31 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -1011,7 +1011,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "OSM way 138842409: building:levels=1 × 3.7692 m = 3.77 m (pipeline row and OSM tag snapshot agree)"
+          "basis": "OSM way 138842409: building:levels=1 × 3.7692 m = 3.77 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -1048,7 +1048,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "OSM way 791786720: building:levels=3 × 3.7692 m = 11.31 m (pipeline row and OSM tag snapshot agree)"
+          "basis": "OSM way 791786720: building:levels=3 × 3.7692 m = 11.31 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -1085,7 +1085,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "OSM way 138801010: building:levels=4 × 3.7692 m = 15.08 m (pipeline row and OSM tag snapshot agree)"
+          "basis": "OSM way 138801010: building:levels=4 × 3.7692 m = 15.08 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -1122,7 +1122,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "OSM way 138843114: building=industrial, height=5 m (pipeline row and tag snapshot agree)"
+          "basis": "OSM way 138843114: building=industrial, height=5 m (pipeline row and tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -1158,8 +1158,8 @@
         },
         "height": {
           "grade": "C",
-          "outcome": "supported",
-          "basis": "No OSM height tags; the pipeline row gives the CTRN type median for casa, 12.23 m"
+          "outcome": "unresolved",
+          "basis": "No OSM height tags; the pipeline row gives the CTRN type median for casa, 12.23 m. A cohort median is not evidence about this building, so the height is left unresolved."
         },
         "roof": {
           "grade": "C",
@@ -1249,7 +1249,7 @@
         "date": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "Begun 1577 and consecrated 1592 (il-redentore-1577, il-redentore-1592); C understates nothing claimed."
+          "basis": "The church stands in the 1996 and 1998 frames. Its 1577 and 1592 dates rest on one secondary source each and are scored with the events."
         }
       }
     },
@@ -1402,36 +1402,36 @@
     {
       "id": "il-redentore-1577",
       "attribute": "date",
-      "outcome": "supported",
-      "basis": "Begun 1577 (source il-redentore-1577).",
+      "outcome": "unresolved",
+      "basis": "Begun 1577: the only source is the Venice Tourism page (il-redentore-1577). The plan asks for a primary record or two independent sources, so the date is unresolved.",
       "otherAttributes": "not applicable to a dated event"
     },
     {
       "id": "il-redentore-1592",
       "attribute": "date",
-      "outcome": "supported",
-      "basis": "Consecrated 1592 (source il-redentore-1592).",
+      "outcome": "unresolved",
+      "basis": "Consecrated 1592: the only source is Flaminio Corner (1763) as given by Conoscere Venezia (il-redentore-1592), so the date is unresolved.",
       "otherAttributes": "not applicable to a dated event"
     },
     {
       "id": "sacca-fisola-housing-construction",
       "attribute": "date",
-      "outcome": "supported",
-      "basis": "IACP construction 1960–74 from one secondary history (sacca-fisola-1956); C, as a reported date.",
+      "outcome": "unresolved",
+      "basis": "IACP construction 1960–74 rests on one secondary history (Conoscere Venezia citing Vianello 1987), so the date is unresolved until IACP or ATER lot records are found.",
       "otherAttributes": "not applicable to a dated event"
     },
     {
       "id": "sacca-fisola-1886",
       "attribute": "date",
-      "outcome": "supported",
-      "basis": "The c. 1886 plan dates the first patch as a depiction; C.",
+      "outcome": "unresolved",
+      "basis": "The Wagner & Debes plan depicts the first patch, but its date is a publication estimate, not a survey date, so the date is unresolved.",
       "otherAttributes": "not applicable to a dated event"
     },
     {
       "id": "sacca-fisola-1956",
       "attribute": "date",
-      "outcome": "supported",
-      "basis": "The 1956 housing proposal date is reported by the local history; C.",
+      "outcome": "unresolved",
+      "basis": "The 1956 proposal is reported only by Conoscere Venezia, so the date is unresolved.",
       "otherAttributes": "not applicable to a dated event"
     }
   ],
@@ -1455,7 +1455,7 @@
         "osm-23827960-9532d3b88e822d5d"
       ],
       "attribute": "date",
-      "fix": "Omit in 1997: open paving in August 1996."
+      "fix": "Open paving in August 1996 and canopy in 1998 and 2025: check the IUAV 1999 frame, then omit in 1997 if nothing stands there."
     },
     {
       "ids": [
@@ -1479,13 +1479,13 @@
     {
       "ids": "93 flat building footprints in data/giudecca-1997.json (89 giudecca-building-* and 4 ex Fregnan lot 1)",
       "attribute": "height, roof",
-      "fix": "Extrude each shape instead of drawing it at zero height. scripts/period_city/modern.py applies the scene mask before it computes 1997 heights, so the heights cannot come from the 1997 table. For each shape, take the Today value of the stock component it overlaps most (today-heights.json.gz) or, for ex Fregnan lot 1, the CTRN gronda of its own component, and publish it at C as persistence: review 58088618 confirmed each shape in the August 1996 frame. The roof is C from the building type unless the 1998 colour frame shows a flat roof. 12 shapes have no stock match covering half their area and need a per-shape check.",
+      "fix": "Extrude each shape instead of drawing it at zero height. scripts/period_city/modern.py applies the scene mask before it computes 1997 heights, so the heights cannot come from the 1997 table. For each shape, take the Today table value (data/period-city/today-heights.json.gz) of the stock component that covers most of it, measured with stock() in scripts/period_city/modern.py before any cut, as the share of the flat shape’s projected area or, for ex Fregnan lot 1, the CTRN gronda of its own component, and publish it at C as persistence: review 58088618 confirmed each shape in the August 1996 frame. The roof is C from the building type unless the 1998 colour frame shows a flat roof. Every shape has a stock match covering at least 65% of it; 20 matches carry only a cohort median and are marked.",
       "shapes": [
         {
           "id": "giudecca-ex-fregnan-lot-1-ctrn-2826073-1997",
           "osmWays": [],
           "todayStockId": "osm-20804210-d6f167d0264d1558",
-          "shareCovered": 0.79,
+          "shareCovered": 0.7932,
           "todayHeightM": 11.31,
           "todaySource": "osm-levels",
           "surveyIds": null,
@@ -1499,7 +1499,7 @@
           "id": "giudecca-ex-fregnan-lot-1-ctrn-2826081-1997",
           "osmWays": [],
           "todayStockId": "osm-20804210-d6f167d0264d1558",
-          "shareCovered": 0.87,
+          "shareCovered": 0.873,
           "todayHeightM": 11.31,
           "todaySource": "osm-levels",
           "surveyIds": null,
@@ -1513,7 +1513,7 @@
           "id": "giudecca-ex-fregnan-lot-1-ctrn-2826083-1997",
           "osmWays": [],
           "todayStockId": "osm-20804210-d6f167d0264d1558",
-          "shareCovered": 0.65,
+          "shareCovered": 0.6461,
           "todayHeightM": 11.31,
           "todaySource": "osm-levels",
           "surveyIds": null,
@@ -1527,7 +1527,7 @@
           "id": "giudecca-ex-fregnan-lot-1-ctrn-2826089-1997",
           "osmWays": [],
           "todayStockId": "osm-20804210-d6f167d0264d1558",
-          "shareCovered": 0.61,
+          "shareCovered": 0.9973,
           "todayHeightM": 11.31,
           "todaySource": "osm-levels",
           "surveyIds": null,
@@ -1543,13 +1543,13 @@
             138841106
           ],
           "todayStockId": "osm-20804210-7afd397979786661",
-          "shareCovered": 0.96,
+          "shareCovered": 0.962,
           "todayHeightM": 11.31,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 11.31,
-            "source": "Today pipeline osm-levels on osm-20804210-7afd397979786661",
+            "source": "Today table osm-levels on osm-20804210-7afd397979786661",
             "grade": "C"
           }
         },
@@ -1559,13 +1559,13 @@
             138841111
           ],
           "todayStockId": "osm-490573610-cb093ed2024a5ba9",
-          "shareCovered": 1.0,
+          "shareCovered": 0.996,
           "todayHeightM": 15.08,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 15.08,
-            "source": "Today pipeline osm-levels on osm-490573610-cb093ed2024a5ba9",
+            "source": "Today table osm-levels on osm-490573610-cb093ed2024a5ba9",
             "grade": "C"
           }
         },
@@ -1575,13 +1575,13 @@
             138841433
           ],
           "todayStockId": "osm-490573610-5e96c721866bda42",
-          "shareCovered": 0.98,
+          "shareCovered": 0.9874,
           "todayHeightM": 15.08,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 15.08,
-            "source": "Today pipeline osm-levels on osm-490573610-5e96c721866bda42",
+            "source": "Today table osm-levels on osm-490573610-5e96c721866bda42",
             "grade": "C"
           }
         },
@@ -1591,13 +1591,17 @@
             138842239
           ],
           "todayStockId": "osm-20804210-d2ca03e92c64bbb8",
-          "shareCovered": 0.35,
+          "shareCovered": 0.9949,
           "todayHeightM": 11.76,
           "todaySource": "arpav-ctrn-edifici",
           "surveyIds": [
             "2811232"
           ],
-          "proposal": "check this shape: the best Today stock match covers under half of it"
+          "proposal": {
+            "heightM": 11.76,
+            "source": "Today table arpav-ctrn-edifici on osm-20804210-d2ca03e92c64bbb8",
+            "grade": "C"
+          }
         },
         {
           "id": "giudecca-building-osm-138843150",
@@ -1605,14 +1609,15 @@
             138843150
           ],
           "todayStockId": "osm-23827960-1f2d7043325879c4",
-          "shareCovered": 0.88,
+          "shareCovered": 0.9903,
           "todayHeightM": 11.19,
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
             "heightM": 11.19,
-            "source": "Today pipeline ctrn-type-median on osm-23827960-1f2d7043325879c4",
-            "grade": "C"
+            "source": "Today table ctrn-type-median on osm-23827960-1f2d7043325879c4",
+            "grade": "C",
+            "caution": "cohort median, not a measurement of this building"
           }
         },
         {
@@ -1621,13 +1626,13 @@
             791404706
           ],
           "todayStockId": "osm-490573610-bae6d85099bfbf51",
-          "shareCovered": 0.84,
+          "shareCovered": 0.9906,
           "todayHeightM": 15.08,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 15.08,
-            "source": "Today pipeline osm-levels on osm-490573610-bae6d85099bfbf51",
+            "source": "Today table osm-levels on osm-490573610-bae6d85099bfbf51",
             "grade": "C"
           }
         },
@@ -1637,14 +1642,15 @@
             791404707
           ],
           "todayStockId": "osm-490573610-6c123d4de87da97b",
-          "shareCovered": 0.97,
+          "shareCovered": 0.9711,
           "todayHeightM": 12.32,
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
             "heightM": 12.32,
-            "source": "Today pipeline ctrn-type-median on osm-490573610-6c123d4de87da97b",
-            "grade": "C"
+            "source": "Today table ctrn-type-median on osm-490573610-6c123d4de87da97b",
+            "grade": "C",
+            "caution": "cohort median, not a measurement of this building"
           }
         },
         {
@@ -1653,14 +1659,15 @@
             791404708
           ],
           "todayStockId": "osm-490573610-6c123d4de87da97b",
-          "shareCovered": 1.0,
+          "shareCovered": 0.9961,
           "todayHeightM": 12.32,
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
             "heightM": 12.32,
-            "source": "Today pipeline ctrn-type-median on osm-490573610-6c123d4de87da97b",
-            "grade": "C"
+            "source": "Today table ctrn-type-median on osm-490573610-6c123d4de87da97b",
+            "grade": "C",
+            "caution": "cohort median, not a measurement of this building"
           }
         },
         {
@@ -1669,13 +1676,13 @@
             791404709
           ],
           "todayStockId": "osm-20804210-3fb15be9056c1ce8",
-          "shareCovered": 0.99,
+          "shareCovered": 0.9943,
           "todayHeightM": 11.31,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 11.31,
-            "source": "Today pipeline osm-levels on osm-20804210-3fb15be9056c1ce8",
+            "source": "Today table osm-levels on osm-20804210-3fb15be9056c1ce8",
             "grade": "C"
           }
         },
@@ -1685,13 +1692,13 @@
             791404711
           ],
           "todayStockId": "osm-490573610-cc2626d1ad9b72ae",
-          "shareCovered": 0.99,
+          "shareCovered": 0.9871,
           "todayHeightM": 15.08,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 15.08,
-            "source": "Today pipeline osm-levels on osm-490573610-cc2626d1ad9b72ae",
+            "source": "Today table osm-levels on osm-490573610-cc2626d1ad9b72ae",
             "grade": "C"
           }
         },
@@ -1701,13 +1708,13 @@
             791404714
           ],
           "todayStockId": "osm-20804210-443c28f6f7cc3376",
-          "shareCovered": 0.99,
+          "shareCovered": 0.9819,
           "todayHeightM": 11.31,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 11.31,
-            "source": "Today pipeline osm-levels on osm-20804210-443c28f6f7cc3376",
+            "source": "Today table osm-levels on osm-20804210-443c28f6f7cc3376",
             "grade": "C"
           }
         },
@@ -1717,13 +1724,13 @@
             791404715
           ],
           "todayStockId": "osm-1388415380-eec983b53cf4da04",
-          "shareCovered": 0.83,
+          "shareCovered": 0.9727,
           "todayHeightM": 18.85,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 18.85,
-            "source": "Today pipeline osm-levels on osm-1388415380-eec983b53cf4da04",
+            "source": "Today table osm-levels on osm-1388415380-eec983b53cf4da04",
             "grade": "C"
           }
         },
@@ -1733,11 +1740,15 @@
             791404716
           ],
           "todayStockId": "osm-490573610-d221b6c858b5463b",
-          "shareCovered": 0.47,
+          "shareCovered": 0.9845,
           "todayHeightM": 15.08,
           "todaySource": "osm-levels",
           "surveyIds": null,
-          "proposal": "check this shape: the best Today stock match covers under half of it"
+          "proposal": {
+            "heightM": 15.08,
+            "source": "Today table osm-levels on osm-490573610-d221b6c858b5463b",
+            "grade": "C"
+          }
         },
         {
           "id": "giudecca-building-osm-791404717",
@@ -1745,13 +1756,13 @@
             791404717
           ],
           "todayStockId": "osm-1388415380-f69b88da7bd705ab",
-          "shareCovered": 0.99,
+          "shareCovered": 0.9917,
           "todayHeightM": 18.85,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 18.85,
-            "source": "Today pipeline osm-levels on osm-1388415380-f69b88da7bd705ab",
+            "source": "Today table osm-levels on osm-1388415380-f69b88da7bd705ab",
             "grade": "C"
           }
         },
@@ -1761,11 +1772,16 @@
             791404719
           ],
           "todayStockId": "osm-490573610-be360e38fc3e9c31",
-          "shareCovered": 0.38,
+          "shareCovered": 0.9762,
           "todayHeightM": 11.19,
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
-          "proposal": "check this shape: the best Today stock match covers under half of it"
+          "proposal": {
+            "heightM": 11.19,
+            "source": "Today table ctrn-type-median on osm-490573610-be360e38fc3e9c31",
+            "grade": "C",
+            "caution": "cohort median, not a measurement of this building"
+          }
         },
         {
           "id": "giudecca-building-osm-791404721",
@@ -1773,14 +1789,15 @@
             791404721
           ],
           "todayStockId": "osm-1388415380-3b75a7741535f183",
-          "shareCovered": 0.99,
+          "shareCovered": 0.9925,
           "todayHeightM": 12.32,
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
             "heightM": 12.32,
-            "source": "Today pipeline ctrn-type-median on osm-1388415380-3b75a7741535f183",
-            "grade": "C"
+            "source": "Today table ctrn-type-median on osm-1388415380-3b75a7741535f183",
+            "grade": "C",
+            "caution": "cohort median, not a measurement of this building"
           }
         },
         {
@@ -1789,14 +1806,15 @@
             791404722
           ],
           "todayStockId": "osm-1388415380-3b75a7741535f183",
-          "shareCovered": 0.99,
+          "shareCovered": 0.9948,
           "todayHeightM": 12.32,
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
             "heightM": 12.32,
-            "source": "Today pipeline ctrn-type-median on osm-1388415380-3b75a7741535f183",
-            "grade": "C"
+            "source": "Today table ctrn-type-median on osm-1388415380-3b75a7741535f183",
+            "grade": "C",
+            "caution": "cohort median, not a measurement of this building"
           }
         },
         {
@@ -1805,13 +1823,13 @@
             791404724
           ],
           "todayStockId": "osm-1388415380-6bec9a7b328663d8",
-          "shareCovered": 0.62,
+          "shareCovered": 0.9828,
           "todayHeightM": 18.85,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 18.85,
-            "source": "Today pipeline osm-levels on osm-1388415380-6bec9a7b328663d8",
+            "source": "Today table osm-levels on osm-1388415380-6bec9a7b328663d8",
             "grade": "C"
           }
         },
@@ -1821,13 +1839,13 @@
             791404733
           ],
           "todayStockId": "osm-7914047330-994086daba2e9261",
-          "shareCovered": 0.99,
+          "shareCovered": 0.9869,
           "todayHeightM": 22.62,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 22.62,
-            "source": "Today pipeline osm-levels on osm-7914047330-994086daba2e9261",
+            "source": "Today table osm-levels on osm-7914047330-994086daba2e9261",
             "grade": "C"
           }
         },
@@ -1837,13 +1855,13 @@
             791404734
           ],
           "todayStockId": "osm-1388415380-ca87b48b4ecce276",
-          "shareCovered": 0.99,
+          "shareCovered": 0.9897,
           "todayHeightM": 18.85,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 18.85,
-            "source": "Today pipeline osm-levels on osm-1388415380-ca87b48b4ecce276",
+            "source": "Today table osm-levels on osm-1388415380-ca87b48b4ecce276",
             "grade": "C"
           }
         },
@@ -1853,13 +1871,13 @@
             791404735
           ],
           "todayStockId": "osm-490573610-07731dcd1e0b84ff",
-          "shareCovered": 1.0,
+          "shareCovered": 0.9988,
           "todayHeightM": 15.08,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 15.08,
-            "source": "Today pipeline osm-levels on osm-490573610-07731dcd1e0b84ff",
+            "source": "Today table osm-levels on osm-490573610-07731dcd1e0b84ff",
             "grade": "C"
           }
         },
@@ -1869,13 +1887,13 @@
             791404738
           ],
           "todayStockId": "osm-7914047330-f44396862face2b1",
-          "shareCovered": 0.86,
+          "shareCovered": 0.9878,
           "todayHeightM": 22.62,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 22.62,
-            "source": "Today pipeline osm-levels on osm-7914047330-f44396862face2b1",
+            "source": "Today table osm-levels on osm-7914047330-f44396862face2b1",
             "grade": "C"
           }
         },
@@ -1885,11 +1903,15 @@
             791404745
           ],
           "todayStockId": "osm-1388415380-c7e22a7c422e868a",
-          "shareCovered": 0.36,
+          "shareCovered": 0.9829,
           "todayHeightM": 18.85,
           "todaySource": "osm-levels",
           "surveyIds": null,
-          "proposal": "check this shape: the best Today stock match covers under half of it"
+          "proposal": {
+            "heightM": 18.85,
+            "source": "Today table osm-levels on osm-1388415380-c7e22a7c422e868a",
+            "grade": "C"
+          }
         },
         {
           "id": "giudecca-building-osm-791404746",
@@ -1897,11 +1919,15 @@
             791404746
           ],
           "todayStockId": "osm-7914047330-bab73d187b233712",
-          "shareCovered": 0.35,
+          "shareCovered": 0.9944,
           "todayHeightM": 22.62,
           "todaySource": "osm-levels",
           "surveyIds": null,
-          "proposal": "check this shape: the best Today stock match covers under half of it"
+          "proposal": {
+            "heightM": 22.62,
+            "source": "Today table osm-levels on osm-7914047330-bab73d187b233712",
+            "grade": "C"
+          }
         },
         {
           "id": "giudecca-building-osm-791404749",
@@ -1909,14 +1935,15 @@
             791404749
           ],
           "todayStockId": "osm-490573610-cf8a6041e4db655f",
-          "shareCovered": 0.98,
+          "shareCovered": 0.9995,
           "todayHeightM": 12.32,
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
             "heightM": 12.32,
-            "source": "Today pipeline ctrn-type-median on osm-490573610-cf8a6041e4db655f",
-            "grade": "C"
+            "source": "Today table ctrn-type-median on osm-490573610-cf8a6041e4db655f",
+            "grade": "C",
+            "caution": "cohort median, not a measurement of this building"
           }
         },
         {
@@ -1925,14 +1952,15 @@
             88078531
           ],
           "todayStockId": "osm-23827960-dcd85ff8b9a43766",
-          "shareCovered": 0.67,
+          "shareCovered": 0.9903,
           "todayHeightM": 17.52,
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
             "heightM": 17.52,
-            "source": "Today pipeline ctrn-type-median on osm-23827960-dcd85ff8b9a43766",
-            "grade": "C"
+            "source": "Today table ctrn-type-median on osm-23827960-dcd85ff8b9a43766",
+            "grade": "C",
+            "caution": "cohort median, not a measurement of this building"
           }
         },
         {
@@ -1941,7 +1969,7 @@
             138841882
           ],
           "todayStockId": "osm-1388415380-60ba431026971c31",
-          "shareCovered": 0.47,
+          "shareCovered": 0.9887,
           "todayHeightM": 15.21,
           "todaySource": "arpav-ctrn-edifici",
           "surveyIds": [
@@ -1949,7 +1977,11 @@
             "2824930",
             "2826066"
           ],
-          "proposal": "check this shape: the best Today stock match covers under half of it"
+          "proposal": {
+            "heightM": 15.21,
+            "source": "Today table arpav-ctrn-edifici on osm-1388415380-60ba431026971c31",
+            "grade": "C"
+          }
         },
         {
           "id": "giudecca-building-osm-791404718",
@@ -1957,14 +1989,15 @@
             791404718
           ],
           "todayStockId": "osm-490573610-be360e38fc3e9c31",
-          "shareCovered": 0.99,
+          "shareCovered": 0.9936,
           "todayHeightM": 11.19,
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
             "heightM": 11.19,
-            "source": "Today pipeline ctrn-type-median on osm-490573610-be360e38fc3e9c31",
-            "grade": "C"
+            "source": "Today table ctrn-type-median on osm-490573610-be360e38fc3e9c31",
+            "grade": "C",
+            "caution": "cohort median, not a measurement of this building"
           }
         },
         {
@@ -1973,13 +2006,13 @@
             138843345
           ],
           "todayStockId": "osm-1388412270-3b704c30d0ab6fcd",
-          "shareCovered": 0.99,
+          "shareCovered": 0.9877,
           "todayHeightM": 7.54,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 7.54,
-            "source": "Today pipeline osm-levels on osm-1388412270-3b704c30d0ab6fcd",
+            "source": "Today table osm-levels on osm-1388412270-3b704c30d0ab6fcd",
             "grade": "C"
           }
         },
@@ -1989,13 +2022,13 @@
             138843483
           ],
           "todayStockId": "osm-1388412270-dfb8fe2d3f61b3ba",
-          "shareCovered": 0.75,
+          "shareCovered": 0.9967,
           "todayHeightM": 7.54,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 7.54,
-            "source": "Today pipeline osm-levels on osm-1388412270-dfb8fe2d3f61b3ba",
+            "source": "Today table osm-levels on osm-1388412270-dfb8fe2d3f61b3ba",
             "grade": "C"
           }
         },
@@ -2005,13 +2038,13 @@
             791786673
           ],
           "todayStockId": "osm-7914047330-35bd0b5c95612dd8",
-          "shareCovered": 0.59,
+          "shareCovered": 0.9908,
           "todayHeightM": 22.0,
           "todaySource": "osm-height",
           "surveyIds": null,
           "proposal": {
             "heightM": 22.0,
-            "source": "Today pipeline osm-height on osm-7914047330-35bd0b5c95612dd8",
+            "source": "Today table osm-height on osm-7914047330-35bd0b5c95612dd8",
             "grade": "C"
           }
         },
@@ -2021,13 +2054,13 @@
             791786674
           ],
           "todayStockId": "osm-1388412270-3c346c280d2529fd",
-          "shareCovered": 0.93,
+          "shareCovered": 0.9631,
           "todayHeightM": 7.54,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 7.54,
-            "source": "Today pipeline osm-levels on osm-1388412270-3c346c280d2529fd",
+            "source": "Today table osm-levels on osm-1388412270-3c346c280d2529fd",
             "grade": "C"
           }
         },
@@ -2037,14 +2070,15 @@
             791786727
           ],
           "todayStockId": "osm-1388412270-330b96641df43489",
-          "shareCovered": 0.99,
+          "shareCovered": 0.9948,
           "todayHeightM": 11.19,
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
             "heightM": 11.19,
-            "source": "Today pipeline ctrn-type-median on osm-1388412270-330b96641df43489",
-            "grade": "C"
+            "source": "Today table ctrn-type-median on osm-1388412270-330b96641df43489",
+            "grade": "C",
+            "caution": "cohort median, not a measurement of this building"
           }
         },
         {
@@ -2053,14 +2087,15 @@
             138841240
           ],
           "todayStockId": "osm-23827960-19ee8f7924767dde",
-          "shareCovered": 0.97,
+          "shareCovered": 0.9824,
           "todayHeightM": 12.32,
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
             "heightM": 12.32,
-            "source": "Today pipeline ctrn-type-median on osm-23827960-19ee8f7924767dde",
-            "grade": "C"
+            "source": "Today table ctrn-type-median on osm-23827960-19ee8f7924767dde",
+            "grade": "C",
+            "caution": "cohort median, not a measurement of this building"
           }
         },
         {
@@ -2069,13 +2104,13 @@
             138841795
           ],
           "todayStockId": "osm-20804210-d7d701e5b1083c14",
-          "shareCovered": 0.98,
+          "shareCovered": 0.9829,
           "todayHeightM": 11.31,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 11.31,
-            "source": "Today pipeline osm-levels on osm-20804210-d7d701e5b1083c14",
+            "source": "Today table osm-levels on osm-20804210-d7d701e5b1083c14",
             "grade": "C"
           }
         },
@@ -2085,13 +2120,13 @@
             138841875
           ],
           "todayStockId": "osm-490573610-67a6525137efe380",
-          "shareCovered": 0.72,
+          "shareCovered": 0.9919,
           "todayHeightM": 15.08,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 15.08,
-            "source": "Today pipeline osm-levels on osm-490573610-67a6525137efe380",
+            "source": "Today table osm-levels on osm-490573610-67a6525137efe380",
             "grade": "C"
           }
         },
@@ -2101,13 +2136,13 @@
             138841880
           ],
           "todayStockId": "osm-490573610-e9d3aa38e13f8509",
-          "shareCovered": 0.57,
+          "shareCovered": 0.9813,
           "todayHeightM": 15.08,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 15.08,
-            "source": "Today pipeline osm-levels on osm-490573610-e9d3aa38e13f8509",
+            "source": "Today table osm-levels on osm-490573610-e9d3aa38e13f8509",
             "grade": "C"
           }
         },
@@ -2117,14 +2152,15 @@
             410344929
           ],
           "todayStockId": "osm-23827960-19f089917a19ee06",
-          "shareCovered": 0.99,
+          "shareCovered": 0.9916,
           "todayHeightM": 11.19,
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
             "heightM": 11.19,
-            "source": "Today pipeline ctrn-type-median on osm-23827960-19f089917a19ee06",
-            "grade": "C"
+            "source": "Today table ctrn-type-median on osm-23827960-19f089917a19ee06",
+            "grade": "C",
+            "caution": "cohort median, not a measurement of this building"
           }
         },
         {
@@ -2133,13 +2169,13 @@
             791786675
           ],
           "todayStockId": "osm-1388413220-abcc979252f7b05f",
-          "shareCovered": 0.9,
+          "shareCovered": 0.9798,
           "todayHeightM": 3.77,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 3.77,
-            "source": "Today pipeline osm-levels on osm-1388413220-abcc979252f7b05f",
+            "source": "Today table osm-levels on osm-1388413220-abcc979252f7b05f",
             "grade": "C"
           }
         },
@@ -2149,13 +2185,13 @@
             791786679
           ],
           "todayStockId": "osm-20804210-3403ba9c3c99ebee",
-          "shareCovered": 0.99,
+          "shareCovered": 0.9877,
           "todayHeightM": 11.31,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 11.31,
-            "source": "Today pipeline osm-levels on osm-20804210-3403ba9c3c99ebee",
+            "source": "Today table osm-levels on osm-20804210-3403ba9c3c99ebee",
             "grade": "C"
           }
         },
@@ -2165,13 +2201,13 @@
             791786680
           ],
           "todayStockId": "osm-1388412270-c591eaa6acd3944b",
-          "shareCovered": 0.99,
+          "shareCovered": 0.9917,
           "todayHeightM": 7.54,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 7.54,
-            "source": "Today pipeline osm-levels on osm-1388412270-c591eaa6acd3944b",
+            "source": "Today table osm-levels on osm-1388412270-c591eaa6acd3944b",
             "grade": "C"
           }
         },
@@ -2181,13 +2217,13 @@
             791786681
           ],
           "todayStockId": "osm-490573610-e701a15846611982",
-          "shareCovered": 0.99,
+          "shareCovered": 0.9904,
           "todayHeightM": 15.08,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 15.08,
-            "source": "Today pipeline osm-levels on osm-490573610-e701a15846611982",
+            "source": "Today table osm-levels on osm-490573610-e701a15846611982",
             "grade": "C"
           }
         },
@@ -2197,7 +2233,7 @@
             791786684
           ],
           "todayStockId": "osm-20804210-551c89824717785b",
-          "shareCovered": 0.58,
+          "shareCovered": 0.9949,
           "todayHeightM": 14.62,
           "todaySource": "ctrn-block-median",
           "surveyIds": [
@@ -2205,8 +2241,9 @@
           ],
           "proposal": {
             "heightM": 14.62,
-            "source": "Today pipeline ctrn-block-median on osm-20804210-551c89824717785b",
-            "grade": "C"
+            "source": "Today table ctrn-block-median on osm-20804210-551c89824717785b",
+            "grade": "C",
+            "caution": "cohort median, not a measurement of this building"
           }
         },
         {
@@ -2215,7 +2252,7 @@
             791786685
           ],
           "todayStockId": "osm-20804210-551c89824717785b",
-          "shareCovered": 0.71,
+          "shareCovered": 0.9933,
           "todayHeightM": 14.62,
           "todaySource": "ctrn-block-median",
           "surveyIds": [
@@ -2223,8 +2260,9 @@
           ],
           "proposal": {
             "heightM": 14.62,
-            "source": "Today pipeline ctrn-block-median on osm-20804210-551c89824717785b",
-            "grade": "C"
+            "source": "Today table ctrn-block-median on osm-20804210-551c89824717785b",
+            "grade": "C",
+            "caution": "cohort median, not a measurement of this building"
           }
         },
         {
@@ -2233,13 +2271,17 @@
             791786686
           ],
           "todayStockId": "osm-20804210-428b9e5b07123364",
-          "shareCovered": 0.37,
+          "shareCovered": 0.9858,
           "todayHeightM": 9.92,
           "todaySource": "arpav-ctrn-edifici",
           "surveyIds": [
             "2812809"
           ],
-          "proposal": "check this shape: the best Today stock match covers under half of it"
+          "proposal": {
+            "heightM": 9.92,
+            "source": "Today table arpav-ctrn-edifici on osm-20804210-428b9e5b07123364",
+            "grade": "C"
+          }
         },
         {
           "id": "giudecca-building-osm-791786691",
@@ -2247,13 +2289,13 @@
             791786691
           ],
           "todayStockId": "osm-1388412270-e41d0b0cb6aeb89e",
-          "shareCovered": 0.99,
+          "shareCovered": 0.9921,
           "todayHeightM": 7.54,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 7.54,
-            "source": "Today pipeline osm-levels on osm-1388412270-e41d0b0cb6aeb89e",
+            "source": "Today table osm-levels on osm-1388412270-e41d0b0cb6aeb89e",
             "grade": "C"
           }
         },
@@ -2263,13 +2305,13 @@
             791786692
           ],
           "todayStockId": "osm-490573610-98579d1ecc948aeb",
-          "shareCovered": 0.64,
+          "shareCovered": 0.9831,
           "todayHeightM": 15.08,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 15.08,
-            "source": "Today pipeline osm-levels on osm-490573610-98579d1ecc948aeb",
+            "source": "Today table osm-levels on osm-490573610-98579d1ecc948aeb",
             "grade": "C"
           }
         },
@@ -2279,13 +2321,13 @@
             791786693
           ],
           "todayStockId": "osm-1388412270-30b64390af0d8406",
-          "shareCovered": 0.77,
+          "shareCovered": 0.982,
           "todayHeightM": 7.54,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 7.54,
-            "source": "Today pipeline osm-levels on osm-1388412270-30b64390af0d8406",
+            "source": "Today table osm-levels on osm-1388412270-30b64390af0d8406",
             "grade": "C"
           }
         },
@@ -2295,13 +2337,17 @@
             791786694
           ],
           "todayStockId": "osm-490573610-5d1c90bb0d3eeb81",
-          "shareCovered": 0.48,
+          "shareCovered": 0.9926,
           "todayHeightM": 14.62,
           "todaySource": "arpav-ctrn-edifici",
           "surveyIds": [
             "2813524"
           ],
-          "proposal": "check this shape: the best Today stock match covers under half of it"
+          "proposal": {
+            "heightM": 14.62,
+            "source": "Today table arpav-ctrn-edifici on osm-490573610-5d1c90bb0d3eeb81",
+            "grade": "C"
+          }
         },
         {
           "id": "giudecca-building-osm-791786704",
@@ -2309,13 +2355,13 @@
             791786704
           ],
           "todayStockId": "osm-1388412270-bea4812774e62a61",
-          "shareCovered": 0.99,
+          "shareCovered": 0.9906,
           "todayHeightM": 7.54,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 7.54,
-            "source": "Today pipeline osm-levels on osm-1388412270-bea4812774e62a61",
+            "source": "Today table osm-levels on osm-1388412270-bea4812774e62a61",
             "grade": "C"
           }
         },
@@ -2325,14 +2371,15 @@
             791786721
           ],
           "todayStockId": "osm-23827960-4c2c210c643fb77a",
-          "shareCovered": 1.0,
+          "shareCovered": 0.9971,
           "todayHeightM": 12.32,
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
             "heightM": 12.32,
-            "source": "Today pipeline ctrn-type-median on osm-23827960-4c2c210c643fb77a",
-            "grade": "C"
+            "source": "Today table ctrn-type-median on osm-23827960-4c2c210c643fb77a",
+            "grade": "C",
+            "caution": "cohort median, not a measurement of this building"
           }
         },
         {
@@ -2341,14 +2388,15 @@
             138841401
           ],
           "todayStockId": "osm-23827960-deeb59b60cc85aef",
-          "shareCovered": 0.92,
+          "shareCovered": 0.9714,
           "todayHeightM": 11.19,
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
             "heightM": 11.19,
-            "source": "Today pipeline ctrn-type-median on osm-23827960-deeb59b60cc85aef",
-            "grade": "C"
+            "source": "Today table ctrn-type-median on osm-23827960-deeb59b60cc85aef",
+            "grade": "C",
+            "caution": "cohort median, not a measurement of this building"
           }
         },
         {
@@ -2357,13 +2405,13 @@
             138841925
           ],
           "todayStockId": "osm-1388412270-e1fe645b3f23eb49",
-          "shareCovered": 0.89,
+          "shareCovered": 0.9749,
           "todayHeightM": 7.54,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 7.54,
-            "source": "Today pipeline osm-levels on osm-1388412270-e1fe645b3f23eb49",
+            "source": "Today table osm-levels on osm-1388412270-e1fe645b3f23eb49",
             "grade": "C"
           }
         },
@@ -2373,14 +2421,15 @@
             138841932
           ],
           "todayStockId": "osm-23827960-6b061abae9ccf5c1",
-          "shareCovered": 0.63,
+          "shareCovered": 0.9831,
           "todayHeightM": 12.32,
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
             "heightM": 12.32,
-            "source": "Today pipeline ctrn-type-median on osm-23827960-6b061abae9ccf5c1",
-            "grade": "C"
+            "source": "Today table ctrn-type-median on osm-23827960-6b061abae9ccf5c1",
+            "grade": "C",
+            "caution": "cohort median, not a measurement of this building"
           }
         },
         {
@@ -2389,14 +2438,15 @@
             138842903
           ],
           "todayStockId": "osm-23827960-b034838e25ad699a",
-          "shareCovered": 0.56,
+          "shareCovered": 0.9887,
           "todayHeightM": 11.19,
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
             "heightM": 11.19,
-            "source": "Today pipeline ctrn-type-median on osm-23827960-b034838e25ad699a",
-            "grade": "C"
+            "source": "Today table ctrn-type-median on osm-23827960-b034838e25ad699a",
+            "grade": "C",
+            "caution": "cohort median, not a measurement of this building"
           }
         },
         {
@@ -2405,13 +2455,13 @@
             138841293
           ],
           "todayStockId": "osm-23828290-e5d7a6c83c9af12d",
-          "shareCovered": 0.71,
+          "shareCovered": 0.9915,
           "todayHeightM": 7.54,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 7.54,
-            "source": "Today pipeline osm-levels on osm-23828290-e5d7a6c83c9af12d",
+            "source": "Today table osm-levels on osm-23828290-e5d7a6c83c9af12d",
             "grade": "C"
           }
         },
@@ -2421,13 +2471,13 @@
             138841295
           ],
           "todayStockId": "osm-20804210-dacbc2007e793662",
-          "shareCovered": 0.76,
+          "shareCovered": 0.9955,
           "todayHeightM": 11.31,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 11.31,
-            "source": "Today pipeline osm-levels on osm-20804210-dacbc2007e793662",
+            "source": "Today table osm-levels on osm-20804210-dacbc2007e793662",
             "grade": "C"
           }
         },
@@ -2437,13 +2487,13 @@
             138841918
           ],
           "todayStockId": "osm-20804210-5e6369961b2988ac",
-          "shareCovered": 0.67,
+          "shareCovered": 0.9837,
           "todayHeightM": 11.31,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 11.31,
-            "source": "Today pipeline osm-levels on osm-20804210-5e6369961b2988ac",
+            "source": "Today table osm-levels on osm-20804210-5e6369961b2988ac",
             "grade": "C"
           }
         },
@@ -2453,13 +2503,13 @@
             138842426
           ],
           "todayStockId": "osm-20804210-8b15fd71b5b9d1ee",
-          "shareCovered": 0.99,
+          "shareCovered": 0.9921,
           "todayHeightM": 11.31,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 11.31,
-            "source": "Today pipeline osm-levels on osm-20804210-8b15fd71b5b9d1ee",
+            "source": "Today table osm-levels on osm-20804210-8b15fd71b5b9d1ee",
             "grade": "C"
           }
         },
@@ -2469,13 +2519,13 @@
             138800846
           ],
           "todayStockId": "osm-23828290-856c7cc374c76c7e",
-          "shareCovered": 0.63,
+          "shareCovered": 0.9937,
           "todayHeightM": 7.54,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 7.54,
-            "source": "Today pipeline osm-levels on osm-23828290-856c7cc374c76c7e",
+            "source": "Today table osm-levels on osm-23828290-856c7cc374c76c7e",
             "grade": "C"
           }
         },
@@ -2485,13 +2535,13 @@
             138800860
           ],
           "todayStockId": "osm-20804210-6ef309186b7fb4ed",
-          "shareCovered": 0.99,
+          "shareCovered": 0.9894,
           "todayHeightM": 11.31,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 11.31,
-            "source": "Today pipeline osm-levels on osm-20804210-6ef309186b7fb4ed",
+            "source": "Today table osm-levels on osm-20804210-6ef309186b7fb4ed",
             "grade": "C"
           }
         },
@@ -2501,13 +2551,13 @@
             138801142
           ],
           "todayStockId": "osm-20804210-db6c12837cc99476",
-          "shareCovered": 0.74,
+          "shareCovered": 0.9941,
           "todayHeightM": 11.31,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 11.31,
-            "source": "Today pipeline osm-levels on osm-20804210-db6c12837cc99476",
+            "source": "Today table osm-levels on osm-20804210-db6c12837cc99476",
             "grade": "C"
           }
         },
@@ -2517,13 +2567,13 @@
             138801988
           ],
           "todayStockId": "osm-1388010670-559ed6003bcc1dee",
-          "shareCovered": 0.82,
+          "shareCovered": 0.9942,
           "todayHeightM": 3.77,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 3.77,
-            "source": "Today pipeline osm-levels on osm-1388010670-559ed6003bcc1dee",
+            "source": "Today table osm-levels on osm-1388010670-559ed6003bcc1dee",
             "grade": "C"
           }
         },
@@ -2532,12 +2582,17 @@
           "osmWays": [
             138803429
           ],
-          "todayStockId": null,
-          "shareCovered": 0,
-          "todayHeightM": null,
-          "todaySource": null,
+          "todayStockId": "osm-19269850-a0fa32e2eb24a983",
+          "shareCovered": 0.9921,
+          "todayHeightM": 11.19,
+          "todaySource": "ctrn-type-median",
           "surveyIds": null,
-          "proposal": "check this shape: the best Today stock match covers under half of it"
+          "proposal": {
+            "heightM": 11.19,
+            "source": "Today table ctrn-type-median on osm-19269850-a0fa32e2eb24a983",
+            "grade": "C",
+            "caution": "cohort median, not a measurement of this building"
+          }
         },
         {
           "id": "giudecca-building-osm-138804160",
@@ -2545,13 +2600,13 @@
             138804160
           ],
           "todayStockId": "osm-20804210-c2860c0cabb3b483",
-          "shareCovered": 0.63,
+          "shareCovered": 0.9957,
           "todayHeightM": 11.31,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 11.31,
-            "source": "Today pipeline osm-levels on osm-20804210-c2860c0cabb3b483",
+            "source": "Today table osm-levels on osm-20804210-c2860c0cabb3b483",
             "grade": "C"
           }
         },
@@ -2561,13 +2616,13 @@
             138804234
           ],
           "todayStockId": "osm-20804210-96833128949da3bd",
-          "shareCovered": 0.99,
+          "shareCovered": 0.9941,
           "todayHeightM": 11.31,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 11.31,
-            "source": "Today pipeline osm-levels on osm-20804210-96833128949da3bd",
+            "source": "Today table osm-levels on osm-20804210-96833128949da3bd",
             "grade": "C"
           }
         },
@@ -2577,13 +2632,13 @@
             138804274
           ],
           "todayStockId": "osm-20804210-ebba7a0c24f29a12",
-          "shareCovered": 0.98,
+          "shareCovered": 0.9835,
           "todayHeightM": 11.31,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 11.31,
-            "source": "Today pipeline osm-levels on osm-20804210-ebba7a0c24f29a12",
+            "source": "Today table osm-levels on osm-20804210-ebba7a0c24f29a12",
             "grade": "C"
           }
         },
@@ -2593,13 +2648,13 @@
             138804331
           ],
           "todayStockId": "osm-23828290-1ecc7949c45b4f2a",
-          "shareCovered": 0.99,
+          "shareCovered": 0.9876,
           "todayHeightM": 7.54,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 7.54,
-            "source": "Today pipeline osm-levels on osm-23828290-1ecc7949c45b4f2a",
+            "source": "Today table osm-levels on osm-23828290-1ecc7949c45b4f2a",
             "grade": "C"
           }
         },
@@ -2609,13 +2664,13 @@
             141986583
           ],
           "todayStockId": "osm-20804210-07db60df9c12c60f",
-          "shareCovered": 0.99,
+          "shareCovered": 0.986,
           "todayHeightM": 11.31,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 11.31,
-            "source": "Today pipeline osm-levels on osm-20804210-07db60df9c12c60f",
+            "source": "Today table osm-levels on osm-20804210-07db60df9c12c60f",
             "grade": "C"
           }
         },
@@ -2625,13 +2680,13 @@
             141987828
           ],
           "todayStockId": "osm-20804210-f22df1243bbe3f83",
-          "shareCovered": 0.53,
+          "shareCovered": 0.9916,
           "todayHeightM": 11.31,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 11.31,
-            "source": "Today pipeline osm-levels on osm-20804210-f22df1243bbe3f83",
+            "source": "Today table osm-levels on osm-20804210-f22df1243bbe3f83",
             "grade": "C"
           }
         },
@@ -2641,13 +2696,13 @@
             141988229
           ],
           "todayStockId": "osm-20804210-40386016652afce8",
-          "shareCovered": 1.0,
+          "shareCovered": 0.9971,
           "todayHeightM": 11.31,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 11.31,
-            "source": "Today pipeline osm-levels on osm-20804210-40386016652afce8",
+            "source": "Today table osm-levels on osm-20804210-40386016652afce8",
             "grade": "C"
           }
         },
@@ -2657,13 +2712,13 @@
             141988654
           ],
           "todayStockId": "osm-23758100-b9cb4ee9792e5632",
-          "shareCovered": 0.56,
+          "shareCovered": 0.9871,
           "todayHeightM": 15.08,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 15.08,
-            "source": "Today pipeline osm-levels on osm-23758100-b9cb4ee9792e5632",
+            "source": "Today table osm-levels on osm-23758100-b9cb4ee9792e5632",
             "grade": "C"
           }
         },
@@ -2673,13 +2728,13 @@
             141988730
           ],
           "todayStockId": "osm-20804210-ddfaea6127537a65",
-          "shareCovered": 0.99,
+          "shareCovered": 0.9859,
           "todayHeightM": 11.31,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 11.31,
-            "source": "Today pipeline osm-levels on osm-20804210-ddfaea6127537a65",
+            "source": "Today table osm-levels on osm-20804210-ddfaea6127537a65",
             "grade": "C"
           }
         },
@@ -2689,13 +2744,13 @@
             141989567
           ],
           "todayStockId": "osm-23828290-23a27da61126f8fd",
-          "shareCovered": 0.67,
+          "shareCovered": 0.9929,
           "todayHeightM": 7.54,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 7.54,
-            "source": "Today pipeline osm-levels on osm-23828290-23a27da61126f8fd",
+            "source": "Today table osm-levels on osm-23828290-23a27da61126f8fd",
             "grade": "C"
           }
         },
@@ -2705,13 +2760,13 @@
             138800450
           ],
           "todayStockId": "osm-23828290-ca0bbf2a4793c935",
-          "shareCovered": 0.63,
+          "shareCovered": 0.9979,
           "todayHeightM": 7.54,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 7.54,
-            "source": "Today pipeline osm-levels on osm-23828290-ca0bbf2a4793c935",
+            "source": "Today table osm-levels on osm-23828290-ca0bbf2a4793c935",
             "grade": "C"
           }
         },
@@ -2721,13 +2776,13 @@
             138802674
           ],
           "todayStockId": "osm-20804210-e32f3dad487757cb",
-          "shareCovered": 0.99,
+          "shareCovered": 0.9927,
           "todayHeightM": 11.31,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 11.31,
-            "source": "Today pipeline osm-levels on osm-20804210-e32f3dad487757cb",
+            "source": "Today table osm-levels on osm-20804210-e32f3dad487757cb",
             "grade": "C"
           }
         },
@@ -2737,13 +2792,17 @@
             138802723
           ],
           "todayStockId": "osm-20804210-27bf2365db779e06",
-          "shareCovered": 0.36,
+          "shareCovered": 0.9935,
           "todayHeightM": 12.22,
           "todaySource": "arpav-ctrn-edifici",
           "surveyIds": [
             "2813214"
           ],
-          "proposal": "check this shape: the best Today stock match covers under half of it"
+          "proposal": {
+            "heightM": 12.22,
+            "source": "Today table arpav-ctrn-edifici on osm-20804210-27bf2365db779e06",
+            "grade": "C"
+          }
         },
         {
           "id": "giudecca-building-osm-138803055",
@@ -2751,13 +2810,17 @@
             138803055
           ],
           "todayStockId": "osm-20804210-b31cefef404e0bdd",
-          "shareCovered": 0.32,
+          "shareCovered": 0.993,
           "todayHeightM": 11.74,
           "todaySource": "arpav-ctrn-edifici",
           "surveyIds": [
             "2813201"
           ],
-          "proposal": "check this shape: the best Today stock match covers under half of it"
+          "proposal": {
+            "heightM": 11.74,
+            "source": "Today table arpav-ctrn-edifici on osm-20804210-b31cefef404e0bdd",
+            "grade": "C"
+          }
         },
         {
           "id": "giudecca-building-osm-138803063",
@@ -2765,13 +2828,13 @@
             138803063
           ],
           "todayStockId": "osm-20804210-6788b4e20ae19c40",
-          "shareCovered": 0.98,
+          "shareCovered": 0.9808,
           "todayHeightM": 11.31,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 11.31,
-            "source": "Today pipeline osm-levels on osm-20804210-6788b4e20ae19c40",
+            "source": "Today table osm-levels on osm-20804210-6788b4e20ae19c40",
             "grade": "C"
           }
         },
@@ -2781,13 +2844,13 @@
             138804156
           ],
           "todayStockId": "osm-20804210-f3d24d446fdac4e0",
-          "shareCovered": 0.5,
+          "shareCovered": 0.9901,
           "todayHeightM": 11.31,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 11.31,
-            "source": "Today pipeline osm-levels on osm-20804210-f3d24d446fdac4e0",
+            "source": "Today table osm-levels on osm-20804210-f3d24d446fdac4e0",
             "grade": "C"
           }
         },
@@ -2797,13 +2860,13 @@
             138804169
           ],
           "todayStockId": "osm-20804210-8b66cf9ce6261bef",
-          "shareCovered": 1.0,
+          "shareCovered": 0.9978,
           "todayHeightM": 11.31,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 11.31,
-            "source": "Today pipeline osm-levels on osm-20804210-8b66cf9ce6261bef",
+            "source": "Today table osm-levels on osm-20804210-8b66cf9ce6261bef",
             "grade": "C"
           }
         },
@@ -2813,13 +2876,13 @@
             138804209
           ],
           "todayStockId": "osm-20804210-db08a15dd20b400d",
-          "shareCovered": 0.62,
+          "shareCovered": 0.9958,
           "todayHeightM": 11.31,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 11.31,
-            "source": "Today pipeline osm-levels on osm-20804210-db08a15dd20b400d",
+            "source": "Today table osm-levels on osm-20804210-db08a15dd20b400d",
             "grade": "C"
           }
         },
@@ -2829,13 +2892,13 @@
             138804237
           ],
           "todayStockId": "osm-20804210-89931a3e814985ee",
-          "shareCovered": 0.65,
+          "shareCovered": 0.9873,
           "todayHeightM": 11.31,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 11.31,
-            "source": "Today pipeline osm-levels on osm-20804210-89931a3e814985ee",
+            "source": "Today table osm-levels on osm-20804210-89931a3e814985ee",
             "grade": "C"
           }
         },
@@ -2845,13 +2908,13 @@
             141982581
           ],
           "todayStockId": "osm-20804210-29e342fa0ce7e202",
-          "shareCovered": 0.68,
+          "shareCovered": 0.993,
           "todayHeightM": 11.31,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 11.31,
-            "source": "Today pipeline osm-levels on osm-20804210-29e342fa0ce7e202",
+            "source": "Today table osm-levels on osm-20804210-29e342fa0ce7e202",
             "grade": "C"
           }
         },
@@ -2861,13 +2924,13 @@
             141988146
           ],
           "todayStockId": "osm-20804210-8f0eb4a7e6604cb6",
-          "shareCovered": 0.52,
+          "shareCovered": 0.9917,
           "todayHeightM": 11.31,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 11.31,
-            "source": "Today pipeline osm-levels on osm-20804210-8f0eb4a7e6604cb6",
+            "source": "Today table osm-levels on osm-20804210-8f0eb4a7e6604cb6",
             "grade": "C"
           }
         },
@@ -2877,14 +2940,15 @@
             166648900
           ],
           "todayStockId": "osm-19269850-5623cdf3a3a654bf",
-          "shareCovered": 0.98,
+          "shareCovered": 0.9824,
           "todayHeightM": 12.32,
           "todaySource": "ctrn-type-median",
           "surveyIds": null,
           "proposal": {
             "heightM": 12.32,
-            "source": "Today pipeline ctrn-type-median on osm-19269850-5623cdf3a3a654bf",
-            "grade": "C"
+            "source": "Today table ctrn-type-median on osm-19269850-5623cdf3a3a654bf",
+            "grade": "C",
+            "caution": "cohort median, not a measurement of this building"
           }
         },
         {
@@ -2893,13 +2957,13 @@
             166648902
           ],
           "todayStockId": "osm-20804210-ea9ae6c27c30ff72",
-          "shareCovered": 0.77,
+          "shareCovered": 0.9966,
           "todayHeightM": 11.31,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 11.31,
-            "source": "Today pipeline osm-levels on osm-20804210-ea9ae6c27c30ff72",
+            "source": "Today table osm-levels on osm-20804210-ea9ae6c27c30ff72",
             "grade": "C"
           }
         },
@@ -2909,13 +2973,13 @@
             178848007
           ],
           "todayStockId": "osm-20804210-58711bd54c8b28e1",
-          "shareCovered": 0.6,
+          "shareCovered": 0.9904,
           "todayHeightM": 11.31,
           "todaySource": "osm-levels",
           "surveyIds": null,
           "proposal": {
             "heightM": 11.31,
-            "source": "Today pipeline osm-levels on osm-20804210-58711bd54c8b28e1",
+            "source": "Today table osm-levels on osm-20804210-58711bd54c8b28e1",
             "grade": "C"
           }
         },
@@ -2925,13 +2989,17 @@
             791931463
           ],
           "todayStockId": "osm-20804210-838f8c9966d06045",
-          "shareCovered": 0.35,
+          "shareCovered": 0.9896,
           "todayHeightM": 13.73,
           "todaySource": "arpav-ctrn-edifici",
           "surveyIds": [
             "2810862"
           ],
-          "proposal": "check this shape: the best Today stock match covers under half of it"
+          "proposal": {
+            "heightM": 13.73,
+            "source": "Today table arpav-ctrn-edifici on osm-20804210-838f8c9966d06045",
+            "grade": "C"
+          }
         }
       ]
     },
@@ -3025,8 +3093,8 @@
     "reviewer": "Atlas historical editor · Giudecca 1997 and Today (Claude)",
     "date": "2026-11-28",
     "note": {
-      "en": "Of 180 checks on 30 sampled outlines, 25 failed (13.9%), against a 2% limit, and 20 remain unresolved. Four outlines are not 1997 buildings: an open cloister court, a garden wall on the quay, open paving in 1996 and a range at San Biagio first seen after 1998. A sliver, a 12 m garden shed, a kindergarten with a house façade and a flat-roofed sports hall drawn with a ridge account for the rest. The 93 flat footprints fail on height and roof D.",
-      "it": "Su 180 verifiche relative a 30 sagome del campione, 25 hanno avuto esito negativo (13,9%), contro un limite del 2%, e 20 restano aperte. Quattro sagome non sono edifici del 1997: un chiostro aperto, un muro di giardino sulla riva, un selciato libero nel 1996 e un corpo a San Biagio che compare solo dopo il 1998. Le altre riguardano un residuo sottilissimo, un capanno da giardino alto 12 m, un asilo con facciata domestica e una palestra a tetto piano disegnata con un colmo. Le 93 sagome piane non superano la verifica di altezza e copertura D."
+      "en": "Of 180 checks on 30 sampled outlines, 20 failed (11.1%), against a 2% limit, and 31 remain unresolved. Three outlines are not 1997 buildings: an open cloister court, a garden wall on the quay and a range at San Biagio first seen after 1998. A sliver, a 12 m garden shed, a kindergarten with a house façade and a flat-roofed sports hall drawn with a ridge account for the rest. The 93 flat footprints fail on height and roof D.",
+      "it": "Su 180 verifiche relative a 30 sagome del campione, 20 hanno avuto esito negativo (11,1%), contro un limite del 2%, e 31 restano aperte. Tre sagome non sono edifici del 1997: un chiostro aperto, un muro di giardino sulla riva e un corpo a San Biagio che compare solo dopo il 1998. Le altre riguardano un residuo sottilissimo, un capanno da giardino alto 12 m, un asilo con facciata domestica e una palestra a tetto piano disegnata con un colmo. Le 93 sagome piane non superano la verifica di altezza e copertura D."
     },
     "record": "/reviews/district-audits/giudecca-1997-editor.json"
   }

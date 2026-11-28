@@ -8,15 +8,15 @@
   "date": "2026-11-28",
   "record": "/reviews/district-audits/giudecca-today-editor.json",
   "note": {
-    "en": "Of 258 checks on 43 sampled outlines, 10 failed (3.9%), against a 2% limit, and 38 remain unresolved. Five survey walls on sheds and halls draw house façades, three flat roofs are drawn with ridges, a greenhouse has a house façade and a kiosk-sized square stands 12 m tall. Every survey height matches the pinned CTRN record and every OSM height its tags. Three mandatory buildings fail on their D grades.",
-    "it": "Su 258 verifiche relative a 43 sagome del campione, 10 hanno avuto esito negativo (3,9%), contro un limite del 2%, e 38 restano aperte. Cinque muri di rilievo su capannoni e sale hanno facciate domestiche, tre tetti piani sono disegnati con un colmo, una serra ha una facciata domestica e un piccolo volume delle dimensioni di un chiosco è alto 12 m. Ogni altezza di rilievo corrisponde alla scheda CTRN fissata e ogni altezza OSM ai suoi attributi. Tre edifici obbligatori non superano la verifica per i loro gradi D."
+    "en": "Of 258 checks on 43 sampled outlines, 10 failed (3.9%), against a 2% limit, and 40 remain unresolved. Five survey walls on sheds and halls draw house façades, three flat roofs are drawn with ridges, a greenhouse has a house façade and a kiosk-sized square stands 12 m tall. Every survey height matches the pinned CTRN record and every tagged height its OSM tags; heights from cohort medians are left unresolved. Three mandatory buildings fail on their D grades.",
+    "it": "Su 258 verifiche relative a 43 sagome del campione, 10 hanno avuto esito negativo (3,9%), contro un limite del 2%, e 40 restano aperte. Cinque muri di rilievo su capannoni e sale hanno facciate domestiche, tre tetti piani sono disegnati con un colmo, una serra ha una facciata domestica e un piccolo volume delle dimensioni di un chiosco è alto 12 m. Ogni altezza di rilievo corrisponde alla scheda CTRN fissata e ogni altezza da attributi ai suoi dati OSM; le altezze ricavate da mediane restano aperte. Tre edifici obbligatori non superano la verifica per i loro gradi D."
   },
   "provenance": {
     "en": "Run by the agent that drew and checked this sample. Independence comes from the separate independent stage, run by a reviewer from another model family.",
     "it": "Eseguito dall’agente che ha estratto e verificato questo campione. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
   },
   "branch": "t3/audit-giudecca-1997-today",
-  "reviewedRevision": "2404562e5003f7270cb90ae431ef596353dea717",
+  "reviewedRevision": "fe02a499b5fb8c3c2ba0d398d982f17ec1921a18",
   "reviewedFiles": {
     "data/giudecca-1997.json": "b6818b9b30040ae77a23caed2873f83dc6e93f2c23d09a3acef7e9bdb87377c2",
     "data/giudecca-1997-stock-cutouts.json": "f6d2cd950f976e9342688b0285d793efcffd62bc9794980da3d121d458863b49",
@@ -49,11 +49,11 @@
   },
   "gradeScore": {
     "sampledChecks": 258,
-    "sampledSupported": 210,
+    "sampledSupported": 208,
     "sampledFailed": 10,
-    "sampledUnresolved": 38,
+    "sampledUnresolved": 40,
     "sampledFailurePercent": 3.88,
-    "resolvedFailurePercent": 4.55,
+    "resolvedFailurePercent": 4.59,
     "limitPercent": 2,
     "provisional": {
       "en": "Unresolved checks are left out of the score. Resolving them can only add failures or support; the sample already exceeds the limit on failures alone.",
@@ -72,9 +72,9 @@
         "unresolved": 6
       },
       "height": {
-        "supported": 42,
+        "supported": 40,
         "failed": 1,
-        "unresolved": 0
+        "unresolved": 2
       },
       "roof": {
         "supported": 25,
@@ -116,7 +116,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "CTRN 2826133: gronda 4.81 m in the pinned snapshot, piede 1.71 m, altezza 3.10 m; the tile height equals the gronda elevation"
+          "basis": "CTRN 2826133: gronda 4.81 m in the pinned snapshot, piede 1.71 m, altezza 3.10 m; the tile height equals the gronda elevation. The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -153,7 +153,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "OSM way 138843726: building:levels=3 × 3.7692 m = 11.31 m (pipeline row and OSM tag snapshot agree)"
+          "basis": "OSM way 138843726: building:levels=3 × 3.7692 m = 11.31 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -190,7 +190,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "CTRN 2812760: gronda 7.36 m in the pinned snapshot; the tile height equals the gronda elevation"
+          "basis": "CTRN 2812760: gronda 7.36 m in the pinned snapshot; the tile height equals the gronda elevation. The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -227,7 +227,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "CTRN 2813499: gronda 11.09 m in the pinned snapshot; the tile height equals the gronda elevation"
+          "basis": "CTRN 2813499: gronda 11.09 m in the pinned snapshot; the tile height equals the gronda elevation. The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -264,7 +264,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "OSM way 138800846 (building=commercial): building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree)"
+          "basis": "OSM way 138800846 (building=commercial): building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -301,7 +301,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "CTRN 2812729: gronda 8.86 m in the pinned snapshot; the tile height equals the gronda elevation"
+          "basis": "CTRN 2812729: gronda 8.86 m in the pinned snapshot; the tile height equals the gronda elevation. The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -337,8 +337,8 @@
         },
         "height": {
           "grade": "C",
-          "outcome": "supported",
-          "basis": "The pipeline row gives the CTRN block median 14.62 m (survey 2813524)"
+          "outcome": "unresolved",
+          "basis": "The pipeline row gives the CTRN block median 14.62 m (survey 2813524). A cohort median is not evidence about this building, so the height is left unresolved."
         },
         "roof": {
           "grade": "C",
@@ -375,7 +375,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "OSM way 138803639: building:levels=3 × 3.7692 m = 11.31 m (pipeline row and OSM tag snapshot agree)"
+          "basis": "OSM way 138803639: building:levels=3 × 3.7692 m = 11.31 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -412,7 +412,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "CTRN 2826067: gronda 7.89 m in the pinned snapshot; the tile height equals the gronda elevation"
+          "basis": "CTRN 2826067: gronda 7.89 m in the pinned snapshot; the tile height equals the gronda elevation. The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -449,7 +449,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "OSM way 791404716: building:levels=4 × 3.7692 m = 15.08 m (pipeline row and OSM tag snapshot agree)"
+          "basis": "OSM way 791404716: building:levels=4 × 3.7692 m = 15.08 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -486,7 +486,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "CTRN 2811327: gronda 7.22 m in the pinned snapshot; the tile height equals the gronda elevation"
+          "basis": "CTRN 2811327: gronda 7.22 m in the pinned snapshot; the tile height equals the gronda elevation. The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -523,7 +523,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "The pipeline row gives CTRN 2813203 eaves 12.23 m (OSM building:levels=3 on way 138802319)"
+          "basis": "The pipeline row gives CTRN 2813203 eaves 12.23 m (OSM building:levels=3 on way 138802319). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -559,8 +559,8 @@
         },
         "height": {
           "grade": "C",
-          "outcome": "supported",
-          "basis": "No OSM height tags; the pipeline row gives the CTRN type median for casa, 12.32 m"
+          "outcome": "unresolved",
+          "basis": "No OSM height tags; the pipeline row gives the CTRN type median for casa, 12.32 m. A cohort median is not evidence about this building, so the height is left unresolved."
         },
         "roof": {
           "grade": "C",
@@ -597,7 +597,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "CTRN 2810600: gronda 5.48 m in the pinned snapshot; the tile height equals the gronda elevation"
+          "basis": "CTRN 2810600: gronda 5.48 m in the pinned snapshot; the tile height equals the gronda elevation. The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -634,7 +634,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "CTRN 2812704: gronda 7.88 m in the pinned snapshot; the tile height equals the gronda elevation"
+          "basis": "CTRN 2812704: gronda 7.88 m in the pinned snapshot; the tile height equals the gronda elevation. The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -671,7 +671,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "CTRN 2812932: gronda 11.82 m in the pinned snapshot; the tile height equals the gronda elevation"
+          "basis": "CTRN 2812932: gronda 11.82 m in the pinned snapshot; the tile height equals the gronda elevation. The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -708,7 +708,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "The pipeline row gives CTRN 2810719 eaves 8.95 m (OSM height=9)"
+          "basis": "The pipeline row gives CTRN 2810719 eaves 8.95 m (OSM height=9). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -745,7 +745,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "OSM way 791786704: building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree)"
+          "basis": "OSM way 791786704: building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -782,7 +782,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "CTRN 2811794: gronda 8.0 m in the pinned snapshot; the tile height equals the gronda elevation"
+          "basis": "CTRN 2811794: gronda 8.0 m in the pinned snapshot; the tile height equals the gronda elevation. The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -819,7 +819,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "OSM way 138800789: building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree)"
+          "basis": "OSM way 138800789: building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -856,7 +856,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "OSM way 791931462: building:levels=1 × 3.7692 m = 3.77 m (pipeline row and OSM tag snapshot agree)"
+          "basis": "OSM way 791931462: building:levels=1 × 3.7692 m = 3.77 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -893,7 +893,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "CTRN 2812245: gronda 6.78 m in the pinned snapshot; the tile height equals the gronda elevation"
+          "basis": "CTRN 2812245: gronda 6.78 m in the pinned snapshot; the tile height equals the gronda elevation. The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -930,7 +930,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "CTRN 2811613: gronda 5.25 m in the pinned snapshot; the tile height equals the gronda elevation"
+          "basis": "CTRN 2811613: gronda 5.25 m in the pinned snapshot; the tile height equals the gronda elevation. The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -967,7 +967,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "CTRN 2811959: gronda 7.9 m in the pinned snapshot; the tile height equals the gronda elevation"
+          "basis": "CTRN 2811959: gronda 7.9 m in the pinned snapshot; the tile height equals the gronda elevation. The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -1041,7 +1041,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "OSM way 138841106: building:levels=3 × 3.7692 m = 11.31 m (pipeline row and OSM tag snapshot agree)"
+          "basis": "OSM way 138841106: building:levels=3 × 3.7692 m = 11.31 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -1078,7 +1078,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "CTRN 2812086: gronda 13.81 m in the pinned snapshot; the tile height equals the gronda elevation"
+          "basis": "CTRN 2812086: gronda 13.81 m in the pinned snapshot; the tile height equals the gronda elevation. The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -1115,7 +1115,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "CTRN 2811587: gronda 9.6 m in the pinned snapshot; the tile height equals the gronda elevation"
+          "basis": "CTRN 2811587: gronda 9.6 m in the pinned snapshot; the tile height equals the gronda elevation. The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -1152,7 +1152,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "OSM way 138843383: building=industrial, height=5 m (pipeline row and tag snapshot agree)"
+          "basis": "OSM way 138843383: building=industrial, height=5 m (pipeline row and tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -1189,7 +1189,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "OSM way 791786675 (building=industrial): building:levels=1 × 3.7692 m = 3.77 m (pipeline row and OSM tag snapshot agree)"
+          "basis": "OSM way 791786675 (building=industrial): building:levels=1 × 3.7692 m = 3.77 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -1226,7 +1226,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "CTRN 2810717: gronda 16.62 m in the pinned snapshot; the tile height equals the gronda elevation"
+          "basis": "CTRN 2810717: gronda 16.62 m in the pinned snapshot; the tile height equals the gronda elevation. The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -1263,7 +1263,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "OSM way 138801031: building:levels=4 × 3.7692 m = 15.08 m (pipeline row and OSM tag snapshot agree)"
+          "basis": "OSM way 138801031: building:levels=4 × 3.7692 m = 15.08 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -1300,7 +1300,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "The pipeline row gives CTRN 2811232 eaves 11.76 m (OSM building:levels=3 on way 138842239)"
+          "basis": "The pipeline row gives CTRN 2811232 eaves 11.76 m (OSM building:levels=3 on way 138842239). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -1337,7 +1337,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "OSM way 791786717 (building=industrial): building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree)"
+          "basis": "OSM way 791786717 (building=industrial): building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -1374,7 +1374,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "OSM way 791786713: height=3 m (pipeline row and tag snapshot agree)"
+          "basis": "OSM way 791786713: height=3 m (pipeline row and tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -1411,7 +1411,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "CTRN 2810999: gronda 13.44 m in the pinned snapshot; the tile height equals the gronda elevation"
+          "basis": "CTRN 2810999: gronda 13.44 m in the pinned snapshot; the tile height equals the gronda elevation. The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -1448,7 +1448,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "CTRN 2811597: gronda 9.15 m in the pinned snapshot; the tile height equals the gronda elevation"
+          "basis": "CTRN 2811597: gronda 9.15 m in the pinned snapshot; the tile height equals the gronda elevation. The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -1485,7 +1485,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "CTRN 2811730: gronda 10.93 m in the pinned snapshot; the tile height equals the gronda elevation"
+          "basis": "CTRN 2811730: gronda 10.93 m in the pinned snapshot; the tile height equals the gronda elevation. The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -1522,7 +1522,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "CTRN 2824929: gronda 18.31 m in the pinned snapshot, piede 5.61 m; the tile height equals the gronda elevation"
+          "basis": "CTRN 2824929: gronda 18.31 m in the pinned snapshot, piede 5.61 m; the tile height equals the gronda elevation. The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -1559,7 +1559,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "CTRN 2811338: gronda 6.8 m in the pinned snapshot; the tile height equals the gronda elevation"
+          "basis": "CTRN 2811338: gronda 6.8 m in the pinned snapshot; the tile height equals the gronda elevation. The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -1596,7 +1596,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "OSM way 140873398 (building=industrial): building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree)"
+          "basis": "OSM way 140873398 (building=industrial): building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -1633,7 +1633,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "CTRN 2810757: gronda 6.0 m in the pinned snapshot; the tile height equals the gronda elevation"
+          "basis": "CTRN 2810757: gronda 6.0 m in the pinned snapshot; the tile height equals the gronda elevation. The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -1670,7 +1670,7 @@
         "height": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "CTRN 2812057: gronda 7.33 m in the pinned snapshot; the tile height equals the gronda elevation"
+          "basis": "CTRN 2812057: gronda 7.33 m in the pinned snapshot; the tile height equals the gronda elevation. The value rests on a tag or survey record of this building, as grade C allows."
         },
         "roof": {
           "grade": "C",
@@ -1723,7 +1723,7 @@
         "date": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "Begun 1577 and consecrated 1592 (il-redentore-1577, il-redentore-1592)."
+          "basis": "The church stands in the 2025 view. Its 1577 and 1592 dates rest on one secondary source each and are scored with the events."
         }
       }
     },
@@ -1840,15 +1840,15 @@
     {
       "id": "il-redentore-1577",
       "attribute": "date",
-      "outcome": "supported",
-      "basis": "Begun 1577 (source il-redentore-1577).",
+      "outcome": "unresolved",
+      "basis": "Begun 1577: the only source is the Venice Tourism page (il-redentore-1577). The plan asks for a primary record or two independent sources, so the date is unresolved.",
       "otherAttributes": "not applicable to a dated event"
     },
     {
       "id": "il-redentore-1592",
       "attribute": "date",
-      "outcome": "supported",
-      "basis": "Consecrated 1592 (source il-redentore-1592).",
+      "outcome": "unresolved",
+      "basis": "Consecrated 1592: the only source is Flaminio Corner (1763) as given by Conoscere Venezia (il-redentore-1592), so the date is unresolved.",
       "otherAttributes": "not applicable to a dated event"
     }
   ],
@@ -1973,8 +1973,8 @@
     "reviewer": "Atlas historical editor · Giudecca 1997 and Today (Claude)",
     "date": "2026-11-28",
     "note": {
-      "en": "Of 258 checks on 43 sampled outlines, 10 failed (3.9%), against a 2% limit, and 38 remain unresolved. Five survey walls on sheds and halls draw house façades, three flat roofs are drawn with ridges, a greenhouse has a house façade and a kiosk-sized square stands 12 m tall. Every survey height matches the pinned CTRN record and every OSM height its tags. Three mandatory buildings fail on their D grades.",
-      "it": "Su 258 verifiche relative a 43 sagome del campione, 10 hanno avuto esito negativo (3,9%), contro un limite del 2%, e 38 restano aperte. Cinque muri di rilievo su capannoni e sale hanno facciate domestiche, tre tetti piani sono disegnati con un colmo, una serra ha una facciata domestica e un piccolo volume delle dimensioni di un chiosco è alto 12 m. Ogni altezza di rilievo corrisponde alla scheda CTRN fissata e ogni altezza OSM ai suoi attributi. Tre edifici obbligatori non superano la verifica per i loro gradi D."
+      "en": "Of 258 checks on 43 sampled outlines, 10 failed (3.9%), against a 2% limit, and 40 remain unresolved. Five survey walls on sheds and halls draw house façades, three flat roofs are drawn with ridges, a greenhouse has a house façade and a kiosk-sized square stands 12 m tall. Every survey height matches the pinned CTRN record and every tagged height its OSM tags; heights from cohort medians are left unresolved. Three mandatory buildings fail on their D grades.",
+      "it": "Su 258 verifiche relative a 43 sagome del campione, 10 hanno avuto esito negativo (3,9%), contro un limite del 2%, e 40 restano aperte. Cinque muri di rilievo su capannoni e sale hanno facciate domestiche, tre tetti piani sono disegnati con un colmo, una serra ha una facciata domestica e un piccolo volume delle dimensioni di un chiosco è alto 12 m. Ogni altezza di rilievo corrisponde alla scheda CTRN fissata e ogni altezza da attributi ai suoi dati OSM; le altezze ricavate da mediane restano aperte. Tre edifici obbligatori non superano la verifica per i loro gradi D."
     },
     "record": "/reviews/district-audits/giudecca-today-editor.json"
   }

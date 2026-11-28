@@ -4,7 +4,7 @@
   "edition": "1997",
   "editionIndex": 6,
   "run": "giudecca-1997-wave2-c0246a4",
-  "reviewedRevision": "2404562e5003f7270cb90ae431ef596353dea717",
+  "reviewedRevision": "fe02a499b5fb8c3c2ba0d398d982f17ec1921a18",
   "inventoryComplete": false,
   "note": {
     "en": "Ordinary building draw for the Giudecca stage audit. Findings use the scripts/evidence-audit.mjs format, so the score command can recompute them against the same inventory and run. Unresolved checks are left out, so the score stays pending.",
@@ -571,7 +571,7 @@
       "id": "osm-23828290-103473736392c1dd",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 141985254: building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree)"
+      "record": "OSM way 141985254: building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
     },
     {
       "id": "osm-23828290-103473736392c1dd",
@@ -607,7 +607,7 @@
       "id": "osm-20804210-cdd173e091ef0d2b",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 791404713: building:levels=3 × 3.7692 m = 11.31 m (pipeline row and OSM tag snapshot agree)"
+      "record": "OSM way 791404713: building:levels=3 × 3.7692 m = 11.31 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
     },
     {
       "id": "osm-20804210-cdd173e091ef0d2b",
@@ -632,12 +632,6 @@
       "attribute": "footprint",
       "supportsGrade": true,
       "record": "The envelope matches the visible roof outline in the August 1996 AIMA and 9 July 1998 MASE frames, within the approximate envelope that grade C claims."
-    },
-    {
-      "id": "osm-23827960-26e0e838faae7372",
-      "attribute": "height",
-      "supportsGrade": true,
-      "record": "No OSM height tags; the pipeline row gives the CTRN type median for casa, 12.23 m"
     },
     {
       "id": "osm-23827960-26e0e838faae7372",
@@ -673,7 +667,7 @@
       "id": "osm-23758100-1936dda893efba2c",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM relation 20517136: building:levels=4 × 3.7692 m = 15.08 m (pipeline row and OSM tag snapshot agree)"
+      "record": "OSM relation 20517136: building:levels=4 × 3.7692 m = 15.08 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
     },
     {
       "id": "osm-23758100-1936dda893efba2c",
@@ -745,7 +739,7 @@
       "id": "osm-490573610-1cc7b45760f85e8d",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 791425530: building:levels=4 × 3.7692 m = 15.08 m (pipeline row and OSM tag snapshot agree)"
+      "record": "OSM way 791425530: building:levels=4 × 3.7692 m = 15.08 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
     },
     {
       "id": "osm-490573610-1cc7b45760f85e8d",
@@ -781,7 +775,7 @@
       "id": "osm-1388022540-c132b2663d314ff8",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 138802516: height=2 m (pipeline row and tag snapshot agree)"
+      "record": "OSM way 138802516: height=2 m (pipeline row and tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
     },
     {
       "id": "osm-1388022540-c132b2663d314ff8",
@@ -806,12 +800,6 @@
       "attribute": "footprint",
       "supportsGrade": false,
       "record": "The 1997 wall is a 0.67 m² sliver left by the Giudecca trim of a long range, not the building envelope."
-    },
-    {
-      "id": "osm-20804210-551c89824717785b",
-      "attribute": "height",
-      "supportsGrade": true,
-      "record": "No 1997 pipeline row; the Today CTRN block median 14.62 m (survey 2813524) is carried back, as the t8 note says"
     },
     {
       "id": "osm-20804210-551c89824717785b",
@@ -847,7 +835,7 @@
       "id": "osm-490573610-e93a154c8f76d39a",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 791404728: building:levels=4 × 3.7692 m = 15.08 m (pipeline row and OSM tag snapshot agree)"
+      "record": "OSM way 791404728: building:levels=4 × 3.7692 m = 15.08 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
     },
     {
       "id": "osm-490573610-e93a154c8f76d39a",
@@ -881,12 +869,6 @@
     },
     {
       "id": "osm-23827960-30615ea699c8742d",
-      "attribute": "height",
-      "supportsGrade": true,
-      "record": "No OSM height tags; the pipeline row gives the CTRN type median for casa, 12.23 m"
-    },
-    {
-      "id": "osm-23827960-30615ea699c8742d",
       "attribute": "roof",
       "supportsGrade": true,
       "record": "A pitched tiled roof is visible in the August 1996 AIMA and 9 July 1998 MASE frames, consistent with the generated roof."
@@ -917,12 +899,6 @@
     },
     {
       "id": "osm-23827960-6d88ee3ff5e8025d",
-      "attribute": "height",
-      "supportsGrade": true,
-      "record": "No OSM height tags; the pipeline row gives the CTRN type median for casa, 12.23 m"
-    },
-    {
-      "id": "osm-23827960-6d88ee3ff5e8025d",
       "attribute": "appearance",
       "supportsGrade": true,
       "record": "Untagged, in residential fabric; the house type façade follows the type rule (Trincanato typology)."
@@ -949,7 +925,7 @@
       "id": "osm-23828290-f0543250e4ca58f3",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 140873398 (building=industrial): building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree)"
+      "record": "OSM way 140873398 (building=industrial): building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
     },
     {
       "id": "osm-23828290-f0543250e4ca58f3",
@@ -985,7 +961,7 @@
       "id": "osm-23828290-7cea0b67a44e8363",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 1501700373: building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree)"
+      "record": "OSM way 1501700373: building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
     },
     {
       "id": "osm-23828290-7cea0b67a44e8363",
@@ -1057,7 +1033,7 @@
       "id": "osm-1388412270-d25080c743c0a497",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 791786726: building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree)"
+      "record": "OSM way 791786726: building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
     },
     {
       "id": "osm-1388412270-d25080c743c0a497",
@@ -1093,7 +1069,7 @@
       "id": "osm-1388412270-9038261e05ddc275",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 138842035: height=8 m (pipeline row and tag snapshot agree)"
+      "record": "OSM way 138842035: height=8 m (pipeline row and tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
     },
     {
       "id": "osm-1388412270-9038261e05ddc275",
@@ -1129,7 +1105,7 @@
       "id": "osm-23827960-2b437a600a3d5ba0",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 791786730: height=5 m (pipeline row and tag snapshot agree)"
+      "record": "OSM way 791786730: height=5 m (pipeline row and tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
     },
     {
       "id": "osm-23827960-2b437a600a3d5ba0",
@@ -1147,7 +1123,7 @@
       "id": "osm-1388412270-84f558935e9f0597",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 583681367 (building=commercial): building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree)"
+      "record": "OSM way 583681367 (building=commercial): building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
     },
     {
       "id": "osm-23827960-9532d3b88e822d5d",
@@ -1156,40 +1132,10 @@
       "record": "The outline lies where OSM maps a feature."
     },
     {
-      "id": "osm-23827960-9532d3b88e822d5d",
-      "attribute": "footprint",
-      "supportsGrade": false,
-      "record": "Open paved ground, with no roof or shadow, lies inside the outline in 1996; tree canopy covers it in 1998 and 2025."
-    },
-    {
-      "id": "osm-23827960-9532d3b88e822d5d",
-      "attribute": "height",
-      "supportsGrade": false,
-      "record": "A volume is drawn where the 1990s frames show no building and no shadow."
-    },
-    {
-      "id": "osm-23827960-9532d3b88e822d5d",
-      "attribute": "roof",
-      "supportsGrade": false,
-      "record": "There is no roof in the 1990s frames."
-    },
-    {
-      "id": "osm-23827960-9532d3b88e822d5d",
-      "attribute": "appearance",
-      "supportsGrade": false,
-      "record": "A façade is drawn where no building stands."
-    },
-    {
-      "id": "osm-23827960-9532d3b88e822d5d",
-      "attribute": "date",
-      "supportsGrade": false,
-      "record": "No building stands here in August 1996 or July 1998, so persistence to 1997 is contradicted."
-    },
-    {
       "id": "osm-1388425500-b1e3041b2c2ded6c",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 138842550: height=3 m (pipeline row and tag snapshot agree)"
+      "record": "OSM way 138842550: height=3 m (pipeline row and tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
     },
     {
       "id": "osm-1388425500-b1e3041b2c2ded6c",
@@ -1214,12 +1160,6 @@
       "attribute": "footprint",
       "supportsGrade": true,
       "record": "The envelope matches the visible roof outline in the August 1996 AIMA and 9 July 1998 MASE frames, within the approximate envelope that grade C claims."
-    },
-    {
-      "id": "osm-23827960-170f2f22ebdb29ec",
-      "attribute": "height",
-      "supportsGrade": true,
-      "record": "No OSM height tags; the pipeline row gives the CTRN type median for casa, 12.23 m"
     },
     {
       "id": "osm-23827960-170f2f22ebdb29ec",
@@ -1249,7 +1189,7 @@
       "id": "osm-1388415380-d190991a0a2d198b",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 791425528: building:levels=5 × 3.7692 m = 18.85 m (pipeline row and OSM tag snapshot agree)"
+      "record": "OSM way 791425528: building:levels=5 × 3.7692 m = 18.85 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
     },
     {
       "id": "osm-1388415380-d190991a0a2d198b",
@@ -1285,7 +1225,7 @@
       "id": "osm-20804210-a687bdcaea51c0fb",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM relation 2382782: building:levels=3 × 3.7692 m = 11.31 m (pipeline row and OSM tag snapshot agree)"
+      "record": "OSM relation 2382782: building:levels=3 × 3.7692 m = 11.31 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
     },
     {
       "id": "osm-20804210-a687bdcaea51c0fb",
@@ -1321,7 +1261,7 @@
       "id": "osm-1388413220-0b93c7858fcb3909",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 138842409: building:levels=1 × 3.7692 m = 3.77 m (pipeline row and OSM tag snapshot agree)"
+      "record": "OSM way 138842409: building:levels=1 × 3.7692 m = 3.77 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
     },
     {
       "id": "osm-1388413220-0b93c7858fcb3909",
@@ -1357,7 +1297,7 @@
       "id": "osm-20804210-820ee1cc4019c7e5",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 791786720: building:levels=3 × 3.7692 m = 11.31 m (pipeline row and OSM tag snapshot agree)"
+      "record": "OSM way 791786720: building:levels=3 × 3.7692 m = 11.31 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
     },
     {
       "id": "osm-20804210-820ee1cc4019c7e5",
@@ -1393,7 +1333,7 @@
       "id": "osm-23758100-621e59d089cb903a",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 138801010: building:levels=4 × 3.7692 m = 15.08 m (pipeline row and OSM tag snapshot agree)"
+      "record": "OSM way 138801010: building:levels=4 × 3.7692 m = 15.08 m (pipeline row and OSM tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
     },
     {
       "id": "osm-23758100-621e59d089cb903a",
@@ -1429,7 +1369,7 @@
       "id": "osm-23827960-32ea7c4e179a6845",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 138843114: building=industrial, height=5 m (pipeline row and tag snapshot agree)"
+      "record": "OSM way 138843114: building=industrial, height=5 m (pipeline row and tag snapshot agree). The value rests on a tag or survey record of this building, as grade C allows."
     },
     {
       "id": "osm-23827960-32ea7c4e179a6845",
@@ -1460,12 +1400,6 @@
       "attribute": "footprint",
       "supportsGrade": true,
       "record": "The envelope matches the visible roof outline in the August 1996 AIMA and 9 July 1998 MASE frames, within the approximate envelope that grade C claims."
-    },
-    {
-      "id": "osm-19269850-34c2fe9d9ecd434e",
-      "attribute": "height",
-      "supportsGrade": true,
-      "record": "No OSM height tags; the pipeline row gives the CTRN type median for casa, 12.23 m"
     },
     {
       "id": "osm-19269850-34c2fe9d9ecd434e",
@@ -1531,7 +1465,7 @@
       "id": "il-redentore",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Begun 1577 and consecrated 1592 (il-redentore-1577, il-redentore-1592); C understates nothing claimed."
+      "record": "The church stands in the 1996 and 1998 frames. Its 1577 and 1592 dates rest on one secondary source each and are scored with the events."
     },
     {
       "id": "giudecca-ex-fregnan-lot-1-ctrn-2826073-1997",
@@ -1676,36 +1610,6 @@
       "attribute": "date",
       "supportsGrade": true,
       "record": "Completed in 1989 (giudecca-fregnan-history) and visible in the 1996 frame."
-    },
-    {
-      "id": "il-redentore-1577",
-      "attribute": "date",
-      "supportsGrade": true,
-      "record": "Begun 1577 (source il-redentore-1577)."
-    },
-    {
-      "id": "il-redentore-1592",
-      "attribute": "date",
-      "supportsGrade": true,
-      "record": "Consecrated 1592 (source il-redentore-1592)."
-    },
-    {
-      "id": "sacca-fisola-housing-construction",
-      "attribute": "date",
-      "supportsGrade": true,
-      "record": "IACP construction 1960–74 from one secondary history (sacca-fisola-1956); C, as a reported date."
-    },
-    {
-      "id": "sacca-fisola-1886",
-      "attribute": "date",
-      "supportsGrade": true,
-      "record": "The c. 1886 plan dates the first patch as a depiction; C."
-    },
-    {
-      "id": "sacca-fisola-1956",
-      "attribute": "date",
-      "supportsGrade": true,
-      "record": "The 1956 housing proposal date is reported by the local history; C."
     },
     {
       "id": "giudecca-building-osm-138841106",
@@ -2779,9 +2683,9 @@
   "score": {
     "status": "pending",
     "expected": 924,
-    "checked": 370,
-    "failed": 211,
-    "failureRate": 0.5702702702702702
+    "checked": 354,
+    "failed": 206,
+    "failureRate": 0.5819209039548022
   },
   "stageRecord": "/reviews/district-audits/giudecca-1997-editor.json"
 }
