@@ -30,7 +30,7 @@ const bankColor = '#56786f'
 // and the Rivoalto islands once the medieval city covers them.
 const settlementZones = ['san-marco-settlement-ground', 'torcello-cathedral-ground', 'torcello-port', 'san-francesco-monastery-ground']
 // The barrier islands between the lagoon and the sea read as dunes.
-const dunes = ['lido-barrier', 'east-barrier']
+const dunes = ['lido-barrier', 'east-barrier', 'san-nicolo-shore']
 const cityZones = ['rivoalto-north', 'rivoalto-south', 'rivoalto-flats', 'dorsoduro-flats', 'olivolo', 'rialto-east-bank', 'rialto-west-bank']
 
 /** Blend two hex colours. */
