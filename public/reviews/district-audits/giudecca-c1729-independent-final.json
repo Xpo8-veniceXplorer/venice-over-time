@@ -14,7 +14,7 @@
   "reviewedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
   "rebasedOnto": {
     "revision": "aa595b0153ac",
-    "note": "Between the reviewed revision and this base, #271 gave the c. 1200 and c. 1346 Giudecca houses and convent ranges their roof forms and grades; those features were re-checked on this base. No other commit changes a Giudecca tile, roof, scene or early feature."
+    "note": "Between the reviewed revision and this base, #271 gave the c. 1200 and c. 1346 Giudecca houses and convent ranges their roof forms and grades; those features were re-checked on this base. Apart from #271 and e2ad638c, which set the default roof of every c. 1200 and c. 1346 terrain cell to N, no commit in that range changes a Giudecca tile, scene or early feature."
   },
   "method": "The shipped walls were decoded from public/city/tiles (scripts/city-audit-tiles.mjs) and assigned to Giudecca by scripts/city-audit-inventory.py. The ordinary sample is the first 12 IDs of auditPlan’s hash order for the run. Each sampled outline was drawn over the edition’s georeferenced survey tiles (public/maps/v1) or, for 1997 and Today, compared with its CTRN record (data/ctrn-venice.json.gz) and OpenStreetMap tags; mandatory IDs come from mandatoryAuditIds and their evidence records. The row was viewed from its fixed cameras.",
   "camerasInspected": "Giudecca district overview (12.3258, 45.427, zoom 14.3, pitch 32, bearing 0) and boundary (12.3269, 45.4279, zoom 15.7, pitch 52, bearing 10), the Il Redentore first, second and third approaches, and close views of the west end, the eastern end and the Zitelle, on a local preview build of 0beff46 in Chrome, with no page errors.",
@@ -387,7 +387,7 @@
         "appearance",
         "date"
       ],
-      "change": "Stop drawing the church-and-hospice outline at the lower median of its seven CTRN records (7.63 m). Split it, or at least draw the church body from CTRN 2813366 (24.58 m eaves) and the wings from 2813309, 2812329 and 2813310 (15.95–16.67 m); a dome needs a dated source before it is drawn. Grade date and appearance from the 1586 inauguration rather than D."
+      "change": "Stop drawing the church-and-hospice outline at the lower median of its seven CTRN records (7.63 m). Split it, or at least draw the church body from CTRN 2813366 (24.58 m eaves) and the wings from 2813309, 2812329 and 2813310 (15.95–16.67 m). FAI describes the large central dome, and the 1911 Tardivo photoplan (https://www.conoscerevenezia.it/?p=123301) shows it; its dimensions still need a measured source. Grade date and appearance from the 1586 inauguration rather than D."
     },
     {
       "ids": [

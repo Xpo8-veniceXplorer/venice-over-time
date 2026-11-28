@@ -8,13 +8,13 @@
   "date": "2026-11-28",
   "record": "/reviews/district-audits/giudecca-1997-independent-final.json",
   "note": {
-    "en": "The 12 sampled walls match their CTRN records and grades, but 89 of the row’s mandatory buildings are drawn flat with height and roof graded D. Their own records cite an aerial that shows each roof, and 61 of them share an OpenStreetMap way with a wall measured by a CTRN eaves record, which the rest of the 1997 city carries back at grade C. The Zitelle stand at 7.63 m without their dome.",
-    "it": "I 12 muri estratti corrispondono ai record CTRN e ai gradi, ma 89 degli edifici obbligatori della riga sono resi piani con altezza e copertura di grado D. Le loro schede citano una foto aerea che mostra ciascuna copertura, e 61 di essi condividono la via OpenStreetMap con un muro misurato da un record CTRN di gronda, che nel resto della città del 1997 è riportato con grado C. Le Zitelle sono alte 7,63 m e prive della cupola."
+    "en": "The 12 sampled walls match their CTRN records and grades, but 93 of the row’s mandatory buildings are drawn flat with height and roof graded D. Their records cite aerials that show each roof; 61 share an OpenStreetMap way with a wall measured by a CTRN eaves record, and the four Ex-Fregnan Lot 1 ranges, finished in 1989, have their own CTRN records. The Zitelle stand at 7.63 m without their dome.",
+    "it": "I 12 muri estratti corrispondono ai record CTRN e ai gradi, ma 93 degli edifici obbligatori della riga sono resi piani con altezza e copertura di grado D. Le loro schede citano foto aeree che mostrano ciascuna copertura; 61 condividono la via OpenStreetMap con un muro misurato da un record CTRN di gronda, e i quattro corpi del primo lotto ex Fregnan, completato nel 1989, hanno record CTRN propri. Le Zitelle sono alte 7,63 m e prive della cupola."
   },
   "reviewedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
   "rebasedOnto": {
     "revision": "aa595b0153ac",
-    "note": "Between the reviewed revision and this base, #271 gave the c. 1200 and c. 1346 Giudecca houses and convent ranges their roof forms and grades; those features were re-checked on this base. No other commit changes a Giudecca tile, roof, scene or early feature."
+    "note": "Between the reviewed revision and this base, #271 gave the c. 1200 and c. 1346 Giudecca houses and convent ranges their roof forms and grades; those features were re-checked on this base. Apart from #271 and e2ad638c, which set the default roof of every c. 1200 and c. 1346 terrain cell to N, no commit in that range changes a Giudecca tile, scene or early feature."
   },
   "method": "The shipped walls were decoded from public/city/tiles (scripts/city-audit-tiles.mjs) and assigned to Giudecca by scripts/city-audit-inventory.py. The ordinary sample is the first 12 IDs of auditPlan’s hash order for the run. Each sampled outline was drawn over the edition’s georeferenced survey tiles (public/maps/v1) or, for 1997 and Today, compared with its CTRN record (data/ctrn-venice.json.gz) and OpenStreetMap tags; mandatory IDs come from mandatoryAuditIds and their evidence records. The row was viewed from its fixed cameras.",
   "camerasInspected": "Giudecca district overview (12.3258, 45.427, zoom 14.3, pitch 32, bearing 0) and boundary (12.3269, 45.4279, zoom 15.7, pitch 52, bearing 10), the Il Redentore first, second and third approaches, and close views of the west end, the eastern end and the Zitelle, on a local preview build of 0beff46 in Chrome, with no page errors.",
@@ -164,8 +164,8 @@
   },
   "findings": {
     "checkedAttributes": 786,
-    "failedAttributes": 178,
-    "failureRate": 0.2265,
+    "failedAttributes": 186,
+    "failureRate": 0.2366,
     "features": [
       {
         "id": "osm-23827960-c52645f0e9d6d07d",
@@ -1887,8 +1887,11 @@
           "appearance": "C",
           "date": "B"
         },
-        "failed": [],
-        "record": "Ex-Fregnan Lot 1 range drawn flat: its state on 17 September 1997 falls inside the documented conversion, so height and roof D are the honest grades; position, footprint, appearance and date hold."
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Ex-Fregnan Lot 1 range drawn flat with height and roof D. docs/district-work/giudecca.md dates Lot 1 to 1989 and identifies its principal ranges on the August 1996 and 1999 aerials; only Lot 2 has an unresolved state in September 1997. The range’s own CTRN record (2826073) gives a later base-to-eaves height, so more than the presence of built ground is known and the owner’s rule requires C. Position, footprint, appearance and date hold. Corrected in review round 1."
       },
       {
         "id": "giudecca-ex-fregnan-lot-1-ctrn-2826081-1997",
@@ -1901,8 +1904,11 @@
           "appearance": "C",
           "date": "B"
         },
-        "failed": [],
-        "record": "Ex-Fregnan Lot 1 range drawn flat: its state on 17 September 1997 falls inside the documented conversion, so height and roof D are the honest grades; position, footprint, appearance and date hold."
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Ex-Fregnan Lot 1 range drawn flat with height and roof D. docs/district-work/giudecca.md dates Lot 1 to 1989 and identifies its principal ranges on the August 1996 and 1999 aerials; only Lot 2 has an unresolved state in September 1997. The range’s own CTRN record (2826081) gives a later base-to-eaves height, so more than the presence of built ground is known and the owner’s rule requires C. Position, footprint, appearance and date hold. Corrected in review round 1."
       },
       {
         "id": "giudecca-ex-fregnan-lot-1-ctrn-2826083-1997",
@@ -1915,8 +1921,11 @@
           "appearance": "C",
           "date": "B"
         },
-        "failed": [],
-        "record": "Ex-Fregnan Lot 1 range drawn flat: its state on 17 September 1997 falls inside the documented conversion, so height and roof D are the honest grades; position, footprint, appearance and date hold."
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Ex-Fregnan Lot 1 range drawn flat with height and roof D. docs/district-work/giudecca.md dates Lot 1 to 1989 and identifies its principal ranges on the August 1996 and 1999 aerials; only Lot 2 has an unresolved state in September 1997. The range’s own CTRN record (2826083) gives a later base-to-eaves height, so more than the presence of built ground is known and the owner’s rule requires C. Position, footprint, appearance and date hold. Corrected in review round 1."
       },
       {
         "id": "giudecca-ex-fregnan-lot-1-ctrn-2826089-1997",
@@ -1929,8 +1938,11 @@
           "appearance": "C",
           "date": "B"
         },
-        "failed": [],
-        "record": "Ex-Fregnan Lot 1 range drawn flat: its state on 17 September 1997 falls inside the documented conversion, so height and roof D are the honest grades; position, footprint, appearance and date hold."
+        "failed": [
+          "height",
+          "roof"
+        ],
+        "record": "Ex-Fregnan Lot 1 range drawn flat with height and roof D. docs/district-work/giudecca.md dates Lot 1 to 1989 and identifies its principal ranges on the August 1996 and 1999 aerials; only Lot 2 has an unresolved state in September 1997. The range’s own CTRN record (2826089) gives a later base-to-eaves height, so more than the presence of built ground is known and the owner’s rule requires C. Position, footprint, appearance and date hold. Corrected in review round 1."
       },
       {
         "id": "giudecca-land-main-island-01",
@@ -2330,6 +2342,10 @@
       },
       {
         "ids": [
+          "giudecca-ex-fregnan-lot-1-ctrn-2826073-1997",
+          "giudecca-ex-fregnan-lot-1-ctrn-2826081-1997",
+          "giudecca-ex-fregnan-lot-1-ctrn-2826083-1997",
+          "giudecca-ex-fregnan-lot-1-ctrn-2826089-1997",
           "giudecca-building-osm-138841106",
           "giudecca-building-osm-138841111",
           "giudecca-building-osm-138841433",
@@ -2420,7 +2436,7 @@
           "giudecca-building-osm-178848007",
           "giudecca-building-osm-791931463"
         ],
-        "text": "89 buildings that existed in 1997 are drawn as flat footprints among extruded neighbours, which reads as cleared ground from every camera."
+        "text": "93 buildings that existed in 1997, including the four Ex-Fregnan Lot 1 ranges, are drawn as flat footprints among extruded neighbours, which reads as cleared ground from every camera."
       }
     ]
   },
@@ -2438,7 +2454,23 @@
         "appearance",
         "date"
       ],
-      "change": "Stop drawing the church-and-hospice outline at the lower median of its seven CTRN records (7.63 m). Split it, or at least draw the church body from CTRN 2813366 (24.58 m eaves) and the wings from 2813309, 2812329 and 2813310 (15.95–16.67 m); a dome needs a dated source before it is drawn. Grade date and appearance from the 1586 inauguration rather than D."
+      "change": "Stop drawing the church-and-hospice outline at the lower median of its seven CTRN records (7.63 m). Split it, or at least draw the church body from CTRN 2813366 (24.58 m eaves) and the wings from 2813309, 2812329 and 2813310 (15.95–16.67 m). FAI describes the large central dome, and the 1911 Tardivo photoplan (https://www.conoscerevenezia.it/?p=123301) shows it; its dimensions still need a measured source. Grade date and appearance from the 1586 inauguration rather than D."
+    },
+    {
+      "ids": [
+        "giudecca-ex-fregnan-lot-1-ctrn-2826073-1997",
+        "giudecca-ex-fregnan-lot-1-ctrn-2826081-1997",
+        "giudecca-ex-fregnan-lot-1-ctrn-2826083-1997",
+        "giudecca-ex-fregnan-lot-1-ctrn-2826089-1997"
+      ],
+      "editions": [
+        "1997"
+      ],
+      "attributes": [
+        "height",
+        "roof"
+      ],
+      "change": "Extrude the four Ex-Fregnan Lot 1 ranges in 1997 from their own CTRN records (2826073, 2826081, 2826083: 11.07 m eaves; 2826089: 11.07 m eaves on a 3.41 m base), as the Today edition already does, with persistence from the 1996 and 1999 aerials, and grade height and roof C (data/district-work/giudecca-modern.json and public/city/giudecca-1997.geojson)."
     },
     {
       "ids": [

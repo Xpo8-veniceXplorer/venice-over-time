@@ -8,13 +8,13 @@
   "date": "2026-11-28",
   "record": "/reviews/district-audits/giudecca-1913-independent-final.json",
   "note": {
-    "en": "Four of the 12 sampled walls stand in gardens on the registered 1913 Baedeker plan, which shows the eastern end and much of the southern shore as gardens. The sampled Zitelle complex is drawn at 7.63 m although the survey records 24.58 m eaves inside the same outline, and walls that the earlier 1913 audit held on garden sites still stand. The stock needs a period mask at the next bake.",
-    "it": "Quattro dei 12 muri estratti sorgono in orti della pianta Baedeker del 1913 georeferenziata, che mostra a orti la punta orientale e gran parte della riva meridionale. Il complesso delle Zitelle, estratto nel campione, è alto 7,63 m benché il rilievo registri una gronda a 24,58 m entro la stessa sagoma, e restano in piedi muri che la verifica precedente del 1913 aveva sospeso su aree a orto. Il tessuto richiede una maschera d’epoca alla prossima elaborazione."
+    "en": "Four of the 12 sampled walls stand in gardens on the registered 1913 Baedeker plan, which shows the eastern end and much of the southern shore as gardens. The sampled Zitelle complex is drawn at 7.63 m without the dome that the 1911 photoplan shows, and walls that the earlier 1913 audit held on garden sites still stand. The stock needs a period mask at the next bake.",
+    "it": "Quattro dei 12 muri estratti sorgono in orti della pianta Baedeker del 1913 georeferenziata, che mostra a orti la punta orientale e gran parte della riva meridionale. Il complesso delle Zitelle, estratto nel campione, è alto 7,63 m e privo della cupola che il fotopiano del 1911 mostra, e restano in piedi muri che la verifica precedente del 1913 aveva sospeso su aree a orto. Il tessuto richiede una maschera d’epoca alla prossima elaborazione."
   },
   "reviewedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
   "rebasedOnto": {
     "revision": "aa595b0153ac",
-    "note": "Between the reviewed revision and this base, #271 gave the c. 1200 and c. 1346 Giudecca houses and convent ranges their roof forms and grades; those features were re-checked on this base. No other commit changes a Giudecca tile, roof, scene or early feature."
+    "note": "Between the reviewed revision and this base, #271 gave the c. 1200 and c. 1346 Giudecca houses and convent ranges their roof forms and grades; those features were re-checked on this base. Apart from #271 and e2ad638c, which set the default roof of every c. 1200 and c. 1346 terrain cell to N, no commit in that range changes a Giudecca tile, scene or early feature."
   },
   "method": "The shipped walls were decoded from public/city/tiles (scripts/city-audit-tiles.mjs) and assigned to Giudecca by scripts/city-audit-inventory.py. The ordinary sample is the first 12 IDs of auditPlan’s hash order for the run. Each sampled outline was drawn over the edition’s georeferenced survey tiles (public/maps/v1) or, for 1997 and Today, compared with its CTRN record (data/ctrn-venice.json.gz) and OpenStreetMap tags; mandatory IDs come from mandatoryAuditIds and their evidence records. The row was viewed from its fixed cameras.",
   "camerasInspected": "Giudecca district overview (12.3258, 45.427, zoom 14.3, pitch 32, bearing 0) and boundary (12.3269, 45.4279, zoom 15.7, pitch 52, bearing 10), the Il Redentore first, second and third approaches, and close views of the west end, the eastern end and the Zitelle, on a local preview build of 0beff46 in Chrome, with no page errors.",
@@ -51,8 +51,8 @@
   },
   "findings": {
     "checkedAttributes": 108,
-    "failedAttributes": 27,
-    "failureRate": 0.25,
+    "failedAttributes": 28,
+    "failureRate": 0.2593,
     "features": [
       {
         "id": "osm-1388412270-3b704c30d0ab6fcd",
@@ -249,10 +249,11 @@
         },
         "failed": [
           "height",
+          "roof",
           "appearance",
           "date"
         ],
-        "record": "The Zitelle church and hospice stand on salmon built ground in 1913, so position, footprint and the generated roof (C) hold. Height fails: CTRN records centred in this outline run from 4.74 m to 24.58 m eaves, record 2813366 at 24.58 m lies under the church and three four-storey wings reach 15.95–16.67 m, but the lower median of seven records draws the whole outline at 7.63 m. Appearance D and date D also fail the owner’s rule: FAI records the church as inaugurated in 1586 under a large central dome (https://fondoambiente.it/luoghi/chiesa-di-santa-maria-della-presentazione-detta-delle-zitelle), so more than the presence of built ground is known."
+        "record": "The Zitelle church and hospice stand on salmon built ground in 1913, so position and footprint hold. Roof fails: the generated roof caps the whole outline at 7.63 m, while the 1911 Tardivo balloon photoplan (https://www.conoscerevenezia.it/?p=123301, east fit of the 1913 fixed-sample audit, near pixel 4319, 2942) shows the church dome. Height fails: CTRN records centred in this outline run from 4.74 m to 24.58 m eaves, record 2813366 at 24.58 m lies under the church and three four-storey wings reach 15.95–16.67 m, but the lower median of seven records draws the whole outline at 7.63 m. Appearance D and date D also fail the owner’s rule: FAI records the church as inaugurated in 1586 under a large central dome (https://fondoambiente.it/luoghi/chiesa-di-santa-maria-della-presentazione-detta-delle-zitelle), so more than the presence of built ground is known."
       },
       {
         "id": "il-redentore",
@@ -445,7 +446,21 @@
         "appearance",
         "date"
       ],
-      "change": "Stop drawing the church-and-hospice outline at the lower median of its seven CTRN records (7.63 m). Split it, or at least draw the church body from CTRN 2813366 (24.58 m eaves) and the wings from 2813309, 2812329 and 2813310 (15.95–16.67 m); a dome needs a dated source before it is drawn. Grade date and appearance from the 1586 inauguration rather than D."
+      "change": "Stop drawing the church-and-hospice outline at the lower median of its seven CTRN records (7.63 m). Split it, or at least draw the church body from CTRN 2813366 (24.58 m eaves) and the wings from 2813309, 2812329 and 2813310 (15.95–16.67 m). FAI describes the large central dome, and the 1911 Tardivo photoplan (https://www.conoscerevenezia.it/?p=123301) shows it; its dimensions still need a measured source. Grade date and appearance from the 1586 inauguration rather than D."
+    },
+    {
+      "ids": [
+        "osm-7914047330-35bd0b5c95612dd8",
+        "osm-6180992802-b899c5e9d7b436e1"
+      ],
+      "editions": [
+        "1913"
+      ],
+      "attributes": [
+        "footprint",
+        "height"
+      ],
+      "change": "Do not retire these two walls in 1913 on the Baedeker reading alone. The registered Baedeker plan puts the 23.06 m outline at a canal and garden edge, while the west fit of the 1911 Tardivo photoplan (held-out 11.3 and 13.1 m) places its centre near pixel 2321, 3853 on a roof of the Stucky complex, and the 33 m structure near pixel 2324, 3903 inside the same built group. Assess each footprint and height against the photoplan before keeping or retiring them; the same-cause check below must treat them this way."
     },
     {
       "ids": [

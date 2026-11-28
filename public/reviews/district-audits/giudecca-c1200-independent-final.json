@@ -14,9 +14,9 @@
   "reviewedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
   "rebasedOnto": {
     "revision": "aa595b0153ac",
-    "note": "Between the reviewed revision and this base, #271 gave the c. 1200 and c. 1346 Giudecca houses and convent ranges their roof forms and grades; those features were re-checked on this base. No other commit changes a Giudecca tile, roof, scene or early feature."
+    "note": "Between the reviewed revision and this base, #271 gave the c. 1200 and c. 1346 Giudecca houses and convent ranges their roof forms and grades; those features were re-checked on this base. Apart from #271 and e2ad638c, which set the default roof of every c. 1200 and c. 1346 terrain cell to N, no commit in that range changes a Giudecca tile, scene or early feature."
   },
-  "method": "The early inventory (scripts/evidence-audit.mjs inventory --early) gives the row’s site and landscape features. The sample is drawn with the auditPlan hash order (sha256 of area, edition, run and ID). Each attribute grade was checked against its cited source records and the early evidence card, and the row was viewed from its fixed cameras.",
+  "method": "The early inventory (scripts/evidence-audit.mjs inventory --early) gives the row’s site and landscape features. The sample is drawn with the auditPlan hash order (sha256 of area, edition, run and ID) over the ordinary features; in c. 1346 the dated Santi Biagio e Cataldo convent, its ground and the later settlement blocks are mandatory and excluded from that population. Each attribute grade was checked against its cited source records and the early evidence card, and the row was viewed from its fixed cameras.",
   "camerasInspected": "Giudecca district overview (12.3258, 45.427, zoom 14.3, pitch 32, bearing 0) and boundary (12.3269, 45.4279, zoom 15.7, pitch 52, bearing 10) at the working water level with the modern basemap absent, plus close views of the Sant’Eufemia core and the western end, on a local preview build of 0beff46 in Chrome, with no page errors.",
   "sample": {
     "run": "giudecca-c1200-final-0beff46",
@@ -91,7 +91,7 @@
           "date": "C"
         },
         "failed": [],
-        "record": "Two low timber houses near Sant’Eufemia, after Dorigo and Niero’s study of thirteenth- and fourteenth-century minor building, standing on dry ground at the working water level. Position, footprint, height, appearance and date C hold. Since #271 one house carries a gabled example and the other a flat massing placeholder, and roof D states that the group’s covering is not known."
+        "record": "Two low timber houses near Sant’Eufemia, after Dorigo and Niero’s study of thirteenth- and fourteenth-century minor building, standing on dry ground at the working water level. Position, footprint, height, appearance and date C hold. Since #271 one house carries a gabled example whose shingle covering is graded C in its appearance record (src/early-appearance.js), and the other a flat massing placeholder. Roof D holds for the group: the flat cap stands for an unknown roof, and test/early-roof-forms.test.js requires an ordinary volume with a flat top to keep roof D."
       },
       {
         "id": "c1200-giudecca-west-church-1",
