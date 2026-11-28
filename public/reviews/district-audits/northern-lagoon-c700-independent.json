@@ -1,0 +1,67 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c700",
+  "key": "northern-lagoon/c700",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent atlas review (GPT Sol)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/northern-lagoon-c700-independent.json",
+  "note": {
+    "en": "Torcello’s markers locate evidence for successive quay, housing and church phases whose timing around 700 remains uncertain. At Ammiana the marker locates the burial islet, where the dates of individual graves remain unresolved. Twenty cells covering about 76.9 km² change class across the provisional water scenarios. The water levels still need a derivation from measured index points.",
+    "it": "I simboli di Torcello localizzano le testimonianze di fasi successive del molo, delle abitazioni e della chiesa, la cui cronologia intorno al 700 resta incerta. Ad Ammiana il simbolo indica l’isolotto delle sepolture, dove restano incerte le date delle singole tombe. Venti unità, per circa 76,9 km², cambiano classe tra gli scenari idrici provvisori. I livelli dell’acqua devono ancora essere ricavati da punti indice misurati."
+  },
+  "method": {
+    "en": "Independent review by GPT Sol (gpt-6.2-sol, high reasoning effort), a different model family from the author, in three rounds on PR #240. The reviewer read the scene data, the English and Italian reader text, the stage records and the cited publications it could reach, and ran lint, typecheck, the unit tests, the build, the polygon audit and the record hash checks.",
+    "it": "Revisione indipendente di GPT Sol (gpt-6.2-sol, ragionamento elevato), di una famiglia di modelli diversa da quella dell’autore, in tre tornate sulla PR #240. Il revisore ha letto i dati della scena, i testi in inglese e in italiano, le schede delle fasi di revisione e le pubblicazioni citate che ha potuto consultare, e ha eseguito lint, verifica dei tipi, test unitari, build, verifica dei poligoni e controllo delle impronte delle schede."
+  },
+  "pullRequest": 240,
+  "reviewedHead": "2621288e863986a18e859e486e1e07fadc931a4f",
+  "reasons": [
+    "The evidence supports showing successive Torcello phases with uncertain dates around 700, and the 639 inscription keeps its three readings.",
+    "Altinum’s dismantling date is given as the excavators’ proposal, and the Ammiana marker leaves the burial chronology open.",
+    "The editorial water levels (task W1) are the only remaining blocker."
+  ],
+  "openItems": [
+    "W1 and a rerun of the sensitivity audit, with the published counts and areas updated.",
+    "Torcello survey plans.",
+    "Re-reading the Area 5000 report and the inscription studies.",
+    "The full 2012 Ammiana report, for the cemetery’s end date."
+  ],
+  "blocker": "The low, working and high water levels are editorial, not derived from measured index points. Task W1 (PR #234) derives them; re-check this row after it merges.",
+  "rounds": [
+    {
+      "round": 1,
+      "pullRequestVerdict": "changes",
+      "rowStatus": "corrections-required"
+    },
+    {
+      "round": 2,
+      "pullRequestVerdict": "changes",
+      "rowStatus": "corrections-required"
+    },
+    {
+      "round": 3,
+      "pullRequestVerdict": "approve",
+      "rowStatus": "corrections-required",
+      "reason": "water levels only"
+    }
+  ],
+  "stageRecords": {
+    "research": "/reviews/district-audits/northern-lagoon-c700-research.json",
+    "artist": "/reviews/district-audits/northern-lagoon-c700-artist.json",
+    "editor": "/reviews/district-audits/northern-lagoon-c700-editor.json",
+    "archaeology": "/reviews/district-audits/northern-lagoon-c700-archaeology.json"
+  },
+  "supersedesIndependent": "/reviews/district-audits/northern-lagoon-c700.json",
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent atlas review (GPT Sol)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "Torcello’s markers locate evidence for successive quay, housing and church phases whose timing around 700 remains uncertain. At Ammiana the marker locates the burial islet, where the dates of individual graves remain unresolved. Twenty cells covering about 76.9 km² change class across the provisional water scenarios. The water levels still need a derivation from measured index points.",
+      "it": "I simboli di Torcello localizzano le testimonianze di fasi successive del molo, delle abitazioni e della chiesa, la cui cronologia intorno al 700 resta incerta. Ad Ammiana il simbolo indica l’isolotto delle sepolture, dove restano incerte le date delle singole tombe. Venti unità, per circa 76,9 km², cambiano classe tra gli scenari idrici provvisori. I livelli dell’acqua devono ancora essere ricavati da punti indice misurati."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c700-independent.json"
+  }
+}
