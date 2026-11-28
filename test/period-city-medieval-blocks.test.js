@@ -225,7 +225,8 @@ test('c. 1200 has no Istrian stone and neither edition has marmorino or later br
     const blocks = prepareEarlyBlocks(collections[era])
     const origin = maplibregl.MercatorCoordinate.fromLngLat([12.335, 45.435])
     const roofs = earlyBlockRoofGroup(blocks, 'working', origin, origin.meterInMercatorCoordinateUnits())
-    for (const mesh of roofs.children) {
+    // The churches and palaces have their own meshes and materials: see period-city-medieval-landmarks.test.js.
+    for (const mesh of roofs.children.filter(({ material }) => material.name.startsWith('early-block-'))) {
       assert.doesNotMatch(mesh.material.name, /istrian|marmorino/, era)
       const [, part, material] = mesh.material.name.match(/^early-block-(roof|gable)-(.+)$/)
       assert.ok(allowed[era].includes(material), `${era}: ${part} ${material}`)
@@ -389,7 +390,8 @@ test('roofs rise from the eaves to a ridge along the bearing and close their gab
     const blocks = prepareEarlyBlocks(collections[era])
     const origin = maplibregl.MercatorCoordinate.fromLngLat([12.335, 45.435])
     const group = earlyBlockRoofGroup(blocks, 'working', origin, origin.meterInMercatorCoordinateUnits())
-    const box = new Box3().setFromObject(group)
+    const box = new Box3()
+    for (const mesh of group.children) if (mesh.material.name.startsWith('early-block-')) box.expandByObject(mesh)
     assert.ok(box.min.z > 3 && box.max.z <= 12.43 + 4.5 + 1e-6, `${era}: ${box.min.z}–${box.max.z} m`)
     for (const mesh of group.children) {
       const positions = mesh.geometry.getAttribute('position').array
