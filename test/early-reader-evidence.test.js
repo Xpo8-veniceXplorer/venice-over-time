@@ -10,7 +10,7 @@ import { earlyEditionNotes, earlyFeatureCard, earlyLandscapeCard, earlyReview, e
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { earlyStyle } from '../src/early-style.js'
 import { appearanceFieldsFor } from '../src/period-materials.js'
-import { churchReadings, readState, stateURL, waterLevels } from '../src/state.js'
+import { churchReadings, readState, stateURL, torcelloHouseReading, waterLevels } from '../src/state.js'
 import { escape } from '../src/template.js'
 
 test('c. 540 Notes distinguish Cassiodorus’s letter from the manuscript transcribed by Fontes Istrie', () => {
@@ -450,14 +450,14 @@ test('early appearance evidence follows exact dated volumes and modeled finishes
     ['en', 'Wall material', 'Trim material', 'Roof material', 'Wall colour'],
     ['it', 'Materiale dei muri', 'Materiale delle cornici', 'Materiale della copertura', 'Colore dei muri'],
   ]) {
-    const fields = (id, era, reading = 'forlati') => {
-      const markup = earlyFeatureCard(id, era, reading, locale)
+    const fields = (id, era, reading = 'forlati', arcades = '') => {
+      const markup = earlyFeatureCard(id, era, reading, locale, arcades)
       const evidence = markup.split('<details data-appearance-evidence>')[1]
       return [...(evidence ?? '').split('</dl>')[0].matchAll(/<dt>([^<]+)<[/]dt>/g)].map(match => match[1])
     }
     assert.deepEqual(fields('torcello-port-warehouse', 'c540'), [wall, roof, colour,
       locale === 'it' ? 'Materiale dell’alzato superiore' : 'Upper wall material'])
-    assert.deepEqual(fields('torcello-north-timber-houses', 'c540'), [wall, colour])
+    assert.deepEqual(fields('torcello-north-timber-houses', 'c540', 'forlati', torcelloHouseReading), [wall, colour])
     assert.deepEqual(fields('ducal-basilica', 'c1200'), [wall, roof, colour])
     assert.deepEqual(fields('ducal-basilica', 'c1346'), [wall, trim, roof, colour])
     assert.deepEqual(fields('ducal-basilica-west-marble', 'c1346'), [wall, trim, colour])

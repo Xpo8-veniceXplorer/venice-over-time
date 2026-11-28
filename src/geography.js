@@ -567,7 +567,7 @@ export function mountMap(
       const inspectionChanged = inspection !== next.inspection || building !== next.building
       const earlyOptionsChanged = early && (
         water !== next.water || reading !== next.reading || terrainReference !== next.terrainReference ||
-        (nextEra.id === 'c1200' && arcades !== next.arcades)
+        (['c1200', 'c540'].includes(nextEra.id) && arcades !== next.arcades)
       )
       water = next.water
       reading = next.reading

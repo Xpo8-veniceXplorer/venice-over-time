@@ -3,7 +3,7 @@ import './style.css'
 import { copy } from './copy.js'
 import { allPlaces, editions, places, placeForEra, placesForEra, nearestObservation, normalized } from './catalog.js'
 import { escape as h, icon, illustration, placeIcon } from './markup.js'
-import { churchReadings, earlyBounds, editionView, inscriptionReading, lidoMainlandAreaEditions, lidoMainlandOverview, northernLagoonOverview, readState, stateURL, waterLevels } from './state.js'
+import { churchReadings, earlyBounds, editionView, inscriptionReading, lidoMainlandAreaEditions, lidoMainlandOverview, northernLagoonOverview, readState, stateURL, torcelloHouseReading, waterLevels } from './state.js'
 import { reconstructionNotes } from './reconstruction-notes.js'
 import { roofTerraceNotes } from './roof-terrace-notes.js'
 import { attributeName, cadastreCredit, gradeLegend, reviewWords } from './review-common.js'
@@ -632,6 +632,7 @@ document.addEventListener('change', (event) => {
   }
   if (field.matches('[data-early-water]')) state.water = waterLevels.find(level => level === field.value) ?? state.water
   else if (field.matches('[data-arcade-reading]')) state.arcades = field.value === arcadeReading ? arcadeReading : ''
+  else if (field.matches('[data-torcello-houses]')) state.arcades = field.value === torcelloHouseReading ? torcelloHouseReading : ''
   else if (field.matches('[data-early-reading]')) state.reading = churchReadings.find(reading => reading === field.value) ?? state.reading
   else if (field.matches('[data-early-inscription]')) state.inscription = inscriptionReading(field.value)
   else return

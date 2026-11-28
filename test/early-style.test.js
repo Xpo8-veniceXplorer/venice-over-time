@@ -5,11 +5,12 @@ import { editions, placeForEra } from '../src/catalog.js'
 import { earlyEditionIds } from '../src/early-editions.js'
 import { earlyFeatureCard, earlyLandscapeCard, earlyStory } from '../src/early-reader.js'
 import { earlyLandscape } from '../src/early-landscape.js'
-import { earlySiteFeatures, earlySiteRecord, santaCroceGround, santaCroceHousing } from '../src/early-sites.js'
+import { earlySiteFeatures, earlySiteRecord, santaCroceGround, santaCroceHousing, torcelloHouses } from '../src/early-sites.js'
 import { earlyStyle } from '../src/early-style.js'
 import { earlyTextureSprite } from '../src/early-textures.js'
 import { gradeColors } from '../src/grade-colors.js'
 import { appearanceFor, periodMaterials } from '../src/period-materials.js'
+import { torcelloHouseReading } from '../src/state.js'
 
 /** Build styles as a browser with the canvas APIs the textures need would. */
 function withTextures(run) {
@@ -224,7 +225,8 @@ test('rendered walls follow dated materials and site evidence in plan and volume
     ['c1346', 'medieval-rialto-timber-decks', 'timber'],
   ]
   for (const [eraId, id, material, displayColour = periodMaterials[material].baseColor] of cases) {
-    const style = earlyStyle(eraId)
+    // The c. 540 timber houses are the selectable earlier reading.
+    const style = earlyStyle(eraId, { arcades: id === torcelloHouses ? torcelloHouseReading : '' })
     const { properties } = style.sources['early-sites'].data.features.find(feature => feature.properties.id === id)
     for (const layer of style.layers.filter(layer => ['early-site', 'early-site-volume'].includes(layer.id))) {
       const feature = { type: 3, properties }

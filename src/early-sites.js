@@ -9,7 +9,7 @@ import { palmieriNotes } from './early-palmieri-evidence.js'
 import { sanNicoloPacket } from './early-san-nicolo.js'
 import { arcadeFootprint, arcadeReading, arcadeRecord, arcadeSources, loredan, timberHouse } from './grand-canal-arcades.js'
 import { donato1200Note, donatoId, donatoPacket } from './murano-donato.js'
-import { defaultChurchReading, inscriptionReading, torcelloInscription as torcello } from './state.js'
+import { defaultChurchReading, inscriptionReading, torcelloHouseReading, torcelloInscription as torcello } from './state.js'
 
 const arcadeReferences = { ...medieval.sources, ...arcadeSources }
 const timberRecord = {
@@ -88,10 +88,14 @@ function propertiesForEra(properties, era) {
   return properties
 }
 
-// An omitted arcade reading includes all evidence records for the atlas inventories.
+export const torcelloHouses = 'torcello-north-timber-houses'
+
+// An omitted arcade reading includes all evidence records for the atlas inventories. The same argument
+// carries the c. 540 Torcello house reading.
 function visible(properties, era, reading, arcades) {
   return properties.eras.includes(era) && (!properties.reading || properties.reading === reading) &&
-    (era !== 'c1200' || properties.id !== loredan || arcades === undefined || arcades === arcadeReading)
+    (era !== 'c1200' || properties.id !== loredan || arcades === undefined || arcades === arcadeReading) &&
+    (era !== 'c540' || properties.id !== torcelloHouses || arcades === undefined || arcades === torcelloHouseReading)
 }
 
 export function earlySiteRecord(id, era, reading = defaultChurchReading, arcades = undefined, inscription = undefined) {

@@ -3,9 +3,12 @@ import test from 'node:test'
 import { auditEarlyPolygons } from '../scripts/audit-early-polygons.mjs'
 import { earlyCoverageRows } from '../src/early-editions.js'
 import { earlyLandscape } from '../src/early-landscape.js'
-import { earlySiteRecord } from '../src/early-sites.js'
+import { earlyLandscapeCard, earlyReview, earlyStory } from '../src/early-reader.js'
+import { earlySiteFeatures, earlySiteRecord, torcelloHouses } from '../src/early-sites.js'
+import { earlyStyle } from '../src/early-style.js'
 import { appearanceFor } from '../src/period-materials.js'
-import { placesForEra } from '../src/catalog.js'
+import { allPlaces, editions, nearestObservation, placeForEra, placesForEra } from '../src/catalog.js'
+import { readState, stateURL, torcelloHouseReading } from '../src/state.js'
 
 const eras = ['421', 'c540', 'c700', 'c840']
 const ones = {
@@ -90,4 +93,56 @@ test('San Francesco del Deserto dates the revetments by phase and the adjoining 
 test('the Equilo label cites the pages that describe the fifth-century structures at Le Mure', () => {
   const place = placesForEra('421', 'en').find(place => place.id === 'early-equilo')
   assert.match(JSON.stringify(place), /pp\. 160 and 181/)
+})
+
+test('the San Francesco del Deserto terrain cards no longer credit radiocarbon with the palisade phases', () => {
+  for (const eraId of eras) {
+    for (const locale of ['en', 'it']) {
+      const era = editions(locale).find(({ id }) => id === eraId)
+      const cells = earlyLandscape(eraId).features.filter(({ properties }) => properties.sourceIds.includes('sfd-banks'))
+      assert.ok(cells.length, eraId)
+      for (const { id } of cells) {
+        const card = earlyLandscapeCard(id, era, { water: 'working' }, locale)
+        assert.match(card, locale === 'it' ? /saggio adiacente del 1993/ : /adjoining 1993 trench/, id)
+        assert.doesNotMatch(card, /Radiocarbon chronology|Cronologia al radiocarbonio/, id)
+      }
+    }
+  }
+})
+
+test('c. 540 Torcello follows Calaon’s warehouse reading and switches on the earlier timber houses', () => {
+  const sceneIds = arcades => earlyStyle('c540', { arcades }).sources['early-sites'].data.features.map(({ properties }) => properties.id)
+  assert.ok(!sceneIds('').includes(torcelloHouses))
+  assert.ok(sceneIds('').includes('torcello-port-warehouse'))
+  assert.ok(sceneIds('').includes('torcello-port-bank'))
+  assert.ok(sceneIds(torcelloHouseReading).includes(torcelloHouses))
+  // The quay and warehouse stay in both readings, and inventories keep every evidence record.
+  assert.deepEqual(sceneIds(torcelloHouseReading).filter(id => id !== torcelloHouses), sceneIds(''))
+  assert.ok(earlySiteFeatures('c540').features.some(({ properties }) => properties.id === torcelloHouses))
+  for (const eraId of ['421', 'c700', 'c840']) assert.deepEqual(earlyStyle(eraId, { arcades: torcelloHouseReading }), earlyStyle(eraId))
+
+  for (const locale of ['en', 'it']) {
+    const eras = editions(locale)
+    const start = readState('?era=c540&place=early-torcello&view=3d', eras, allPlaces)
+    assert.equal(start.arcades, '')
+    const url = stateURL({ ...start, arcades: torcelloHouseReading }, 'https://example.org/')
+    assert.equal(url.searchParams.get('houses'), torcelloHouseReading)
+    assert.equal(readState(url.search, eras, allPlaces).arcades, torcelloHouseReading)
+    for (const era of ['c700', 'c1200']) {
+      assert.equal(readState(`?era=${era}&houses=${torcelloHouseReading}`, eras, allPlaces).arcades, '')
+      assert.ok(!stateURL({ ...readState(`?era=${era}`, eras, allPlaces), arcades: torcelloHouseReading }, 'https://example.org/').searchParams.has('houses'))
+    }
+    const era = eras.find(({ id }) => id === 'c540')
+    const place = placeForEra('c540', 'early-torcello', locale)
+    for (const arcades of ['', torcelloHouseReading]) {
+      const card = earlyStory(era, place, nearestObservation(place, era.year), { ...start, arcades }, locale, '#')
+      assert.match(card, /data-torcello-houses/)
+      assert.match(card, locale === 'it' ? /Calaon riconduce/ : /Calaon identifies these earlier reused-brick structures/)
+      assert.equal(card.includes(`data-review-feature="${torcelloHouses}"`), Boolean(arcades))
+      const review = earlyReview(era, { ...start, arcades }, locale)
+      assert.equal(review.includes(`value="${torcelloHouses}"`), Boolean(arcades))
+    }
+    const row = earlyCoverageRows.find(row => row.eraId === 'c540' && row.areaId === 'northern-lagoon')
+    assert.match(row.gaps[0][locale], locale === 'it' ? /precedente lettura delle fondazioni a nord della basilica come case lignee/ : /earlier reading of the footings north of the basilica as timber houses can be selected/)
+  }
 })
