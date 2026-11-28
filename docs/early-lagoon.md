@@ -259,6 +259,14 @@ Castagnetti describes the elongated, serial layout of courtyard plots in late re
 
 The areas include the modeled tidal flats south and west of Spinale, including the western canal approach, the remaining back marsh, and the built ground of the dated edges, which is marsh at high water (see [Built ground of the dated edges](#built-ground-of-the-dated-edges)). In c. 1346 the research edge makes the whole northern front of the island built ground, so seven such cells replace the flats there. Each area is the sum of the cells whose class changes between the low and high scenarios, rounded to the nearest square metre. [Landform inputs](../data/early-lagoon/landforms.py)
 
+### San Nicolò in c. 1200 and c. 1346
+
+The Benedictine monastery of San Nicolò was founded in 1053–1063 at the northern tip of the Lido, beside the port mouth of the same name. Parts of its eleventh-century basilica survive in the north wall of the later monastery. In 1202 the crusaders assembling at Venice "were lodged on an island which is called St. Nicholas in the port". Domenico Gallo's view of 1559 shows the walled precinct on the water's edge, with a landing in front of it. [Lazzaretto et al., pp. 2990 and 2993, fig. 1](https://doi.org/10.3280/oa-1430-c910) · [Bernardello and Merlo, pp. 67 and 69](https://ateneoveneto.org/wp-content/uploads/2023/06/Ateneo_Veneto_3_CCVIII_20_2_Bernardello-Merlo.pdf) · [Villehardouin, trans. Marzials](https://sourcebooks.fordham.edu/basis/villehardouin.asp)
+
+The schematic inner shore of the barrier ran 37–175 m south-east of the drawn precinct, so the monastery stood over open channel water in every scenario. A `san-nicolo-shore` cell carries that shore out to the precinct and basilica ground with a 15 m margin. Its outline is the hull of those outlines and of two points on the barrier edge, 300 m south-west and 450 m north-east of the barrier's bend at 12.380 E, 45.426 N. In each edition it takes 71,847 m² from the lagoon basin and has the barrier's height, +1.45 m above working water, so it is land in all three scenarios and the scenario-sensitive areas are unchanged. Position and date are C, inferred from the monastery records. Footprint, height and appearance are D: the line of the medieval shore is unresolved, and the survey finds the medieval nave floor well below the present cloister, under later fill.
+
+Sabbadino's surveys of 1546–1557 are the earliest lagoon-wide maps, but their scans are not in hand (see [Gaps](#gaps-and-sources-to-acquire)), so the outline is not traced from them. The editions from 421 to c. 840 keep their barrier unchanged, because the monastery is later. The 1500 reference also keeps its barrier, as it draws no monastery.
+
 ## Scene footprint
 
 | Point | WGS84 | From Rialto |

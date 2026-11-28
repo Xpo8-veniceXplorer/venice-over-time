@@ -300,9 +300,14 @@ const medievalLagoonZones = new Set([
   'adriatic', 'altinum', 'ammiana', 'ammiana-motta', 'brenta-sant-ilario', 'brenta-southern', 'costanziaco',
   'costanziaco-la-cura', 'east-barrier', 'lagoon', 'landward-marsh', 'lido-barrier', 'mainland', 'malamocco-inlet',
   'murano-flats', 'northern-margin', 'san-francesco-marsh', 'san-francesco-monastery-ground', 'san-nicolo-inlet',
-  'sant-erasmo', 'sant-erasmo-inlet', 'sile-inflow', 'torcello-cathedral-ground', 'torcello-channel', 'torcello-delta',
-  'torcello-shore', 'treporti-flats', 'western-flats',
+  'san-nicolo-shore', 'sant-erasmo', 'sant-erasmo-inlet', 'sile-inflow', 'torcello-cathedral-ground', 'torcello-channel',
+  'torcello-delta', 'torcello-shore', 'treporti-flats', 'western-flats',
 ])
+// The barrier's lagoon front at the San Nicolò monastery (data/early-lagoon/landforms.py).
+const sanNicoloShoreNote = {
+  en: 'The Lido barrier reaches the lagoon front of the San Nicolò monastery, founded in 1053–1063 beside the port mouth. Remains of its basilica survive in place, the crusaders of 1202 camped on the island of St Nicholas in the port, and Gallo’s view of 1559 shows the walled precinct on the water’s edge. Position and date are inferred from these records (C). The outline is schematic (D): it carries the inner shore out to the precinct and basilica with a 15 m margin, and the line of the medieval shore is unresolved. The cell takes the barrier’s schematic height, and the survey finds the medieval nave floor under later fill, so the ground level is unresolved too (D).',
+  it: 'Il cordone del Lido raggiunge il fronte lagunare del monastero di San Nicolò, fondato tra il 1053 e il 1063 accanto alla bocca di porto. Resti della sua basilica si conservano in situ, i crociati del 1202 si accamparono sull’isola di San Nicolò nel porto e la veduta di Gallo del 1559 mostra il recinto murato in riva all’acqua. Posizione e data sono dedotte da queste testimonianze (C). Il perimetro è schematico (D): porta la riva interna fino al recinto e alla basilica con un margine di 15 m, e il tracciato della riva medievale resta incerto. La cella assume la quota schematica del cordone, e il rilievo trova il piano della navata medievale sotto interri successivi: anche la quota del suolo resta incerta (D).',
+}
 const northScenarioNote = {
   en: 'This cell is schematic. The exact boundary, ground level and date of the land or water class remain uncertain. The three water levels show how the model responds. The position of a named channel or inlet remains unresolved.',
   it: 'Questa cella è schematica. Restano incerti il confine, la quota del terreno e la datazione della classe di terra o acqua. I tre livelli del mare mostrano come varia il modello. Il tracciato dei canali o delle bocche citati resta incerto.',
@@ -415,6 +420,7 @@ export function earlyLandscape(eraId, water = 'working') {
       const castelloNote = castello1346Terrain[eraId === 'c1346' && properties.zone === 'olivolo-channel'
         ? 'c1346-olivolo-channel-1' : properties.id]
       const builtGround = properties.zone.startsWith('built-ground-')
+      const sanNicoloShore = properties.zone === 'san-nicolo-shore'
       const classification = classes[scenario]
       const uncertain = classes[0] !== classes[2]
       const rivoalto421 = isRivoalto421Terrain(eraId, properties.zone)
@@ -465,6 +471,7 @@ export function earlyLandscape(eraId, water = 'working') {
           basis: 'schematic',
           ...(castelloNote ? { note: castelloNote } : {}),
           ...(builtGround ? { note: builtGroundNote } : {}),
+          ...(sanNicoloShore ? { note: sanNicoloShoreNote } : {}),
           ...(medievalNote ? { note: medievalNote } : {}),
           ...(giudeccaNote ? { note: giudeccaNote } : {}),
           ...(rivoalto540 ? { note: rivoalto540Limit } : northScenario ? { note: northScenarioNote } : {}),

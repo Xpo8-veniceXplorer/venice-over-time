@@ -36,6 +36,8 @@ The Adriatic has a distinct zone seaward of the schematic barrier. It shares the
 
 - **Built ground.** In c. 1200 and c. 1346 the dated edges of built ground of the period-city research take precedence. Ground inside them that the proxies leave wet at working water becomes a `built-ground-<area>` cell at the height of the Rivoalto tidal flats, except under the dated waterways and marshes of the site packet. [Method and areas](../../docs/early-lagoon.md#built-ground-of-the-dated-edges) · [Research edges](../period-city/medieval-edges.json)
 
+- **San Nicolò.** In c. 1200 and c. 1346 a `san-nicolo-shore` cell carries the Lido barrier's schematic inner shore out to the San Nicolò monastery and its basilica, at the barrier's height. The dated records place the monastery on the Lido's lagoon front from 1053–1063. The line of the medieval shore remains unresolved. [Evidence and area](../../docs/early-lagoon.md#san-nicolò-in-c-1200-and-c-1346)
+
 Area and classification describe the base landscape, including imported Rialto and Giudecca land and water. The separately rendered site overlays and structures are outside that calculation. Local site footprint grades and render heights belong to those packets. The current edition water planes lack an independently calibrated spatial correction. Differences in source datum and proxy type leave an estimated 0.20–0.34 m unresolved comparison band in the research notes. The c. 1346 source list includes Camuffo et al. for comparison with observations beginning in 1350.
 
 
