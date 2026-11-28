@@ -11,8 +11,10 @@ test('a painted chimney and an ordinary stack open their own evidence records', 
     'https://www.gallerieaccademia.it/opera/miracolo-della-reliquia-della-croce-al-ponte-di-rialto/')
   await page.keyboard.press('Escape')
 
-  await page.mouse.click(110, 492)
+  // The 1500 block roof units take the ordinary fittings. This stack stands on the unit of 1808 parcel 15041.
+  await page.mouse.click(151, 471)
   await expect(card).toContainText('Inverted-cone chimney')
+  await expect(card).toContainText('1500 / roof-epfl1808-15041-')
   await expect(card.locator('div').filter({ hasText: 'Appearance' }).locator('dd')).toHaveText('C')
   await expect(card.getByRole('link', { name: /de’ Barbari/ })).toBeVisible()
 })

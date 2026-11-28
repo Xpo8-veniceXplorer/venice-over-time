@@ -12,12 +12,17 @@ import { grassiGardenDisposition } from '../src/grassi-garden-1913.js'
 import { appearanceFieldsFor } from '../src/period-materials.js'
 import { featureEvidence } from '../src/city-evidence.js'
 import { evidenceCards } from '../src/evidence-cards/index.js'
+import { dieciSaviChimney } from '../src/dieci-savi-chimney.js'
+import { carpaccioChimneys } from '../src/roof-fitting-evidence.js'
 
 const eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 // Bulk review profiles cover whole districts of placeholder massing. Named profiles are individual.
 const bulkProfiles = new Set(['unlocated', 'block', 'group', 'unverified'])
 const cards = new Set(evidenceCards.flatMap(({ edition, match }) => [edition].flat().flatMap(era =>
   [match.building ?? match.sample ?? []].flat().map(id => era + '/' + id))))
+// Depicted and documented chimneys stand on the roof of the wall they name.
+const fittings = new Set([...carpaccioChimneys, dieciSaviChimney].flatMap(({ featureId, editions }) =>
+  editions.map(era => era + '/' + featureId)))
 
 /** @type {Record<string, Record<string, string[]>>} */
 const keep = {}
@@ -36,6 +41,7 @@ for (const properties of JSON.parse(readFileSync(argv[2], 'utf8'))) {
         wall.ordinary_review && !bulkProfiles.has(wall.ordinary_review) && 'ordinary-review:' + wall.ordinary_review,
         hasBespokeFrontage(era, id) && 'frontage',
         cards.has(era + '/' + id) && 'card',
+        fittings.has(era + '/' + id) && 'roof-fitting',
         heldWalls.has(id) && 'held',
         giudecca1913Disposition(era, id) && 'giudecca-1913-disposition',
         grassiGardenDisposition(era, id) && 'grassi-garden-disposition',

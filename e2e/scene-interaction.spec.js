@@ -201,7 +201,8 @@ for (const era of ['1846', 'c1863', 'c1886', '1913', '1997']) {
       await expect(map(page)).toHaveAttribute('aria-busy', 'false')
       const dialog = page.getByRole('dialog')
       // In 1997 the height pipeline raises the house in front of the lane face, so only the roof picks remain in view.
-      const picks = [[627, 350, true], [640, roofY, false], [ridgeX, ridgeY, false]].filter(([, , wall]) => era !== '1997' || !wall)
+      // From 1846 to 1913 parcel 6942, which replaces a wall kept only for retired listed edges, hides the lower face.
+      const picks = [[628, 326, true], [640, roofY, false], [ridgeX, ridgeY, false]].filter(([, , wall]) => era !== '1997' || !wall)
       for (const [x, y, wall] of picks) {
         await page.mouse.click(x, y)
         await expect(dialog.locator('.record-id')).toHaveText(`${era} / osm-4492680980-d07a8da04fae4d6d`)
@@ -220,7 +221,8 @@ for (const [path, wallY, slopeY, ridgeY] of [['/', 342, 294, 301], ['/it/', 342,
     await page.goto(`${path}?era=c1729&view=3d&place=campo-san-polo&cam=12.32845,45.43920,18,55,0`)
     await expect(map(page)).toHaveAttribute('aria-busy', 'false')
     const dialog = page.getByRole('dialog')
-    for (const [x, y, wall] of [[604, wallY, true], [596, slopeY, false], [588, ridgeY, false], [663, slopeY - 2, false]]) {
+    // The taller c. 1729 block roof unit from 1808 parcel 823 hides the eastern part of the face and roof.
+    for (const [x, y, wall] of [[564, wallY + 8, true], [596, slopeY, false], [588, ridgeY, false], [624, slopeY - 12, false]]) {
       await page.mouse.click(x, y)
       await expect(dialog.locator('.record-id')).toHaveText('c1729 / osm-66393180-ac9f027d075e5f18')
       const note = dialog.getByText(/horizontal sills and fine surrounds|davanzali chiari e le cornici sottili/)
