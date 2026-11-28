@@ -11,8 +11,6 @@ const urls = {
 }
 export const earlyBlockEditions = Object.keys(urls)
 const attributes = ['position', 'footprint', 'height', 'roof', 'appearance', 'date']
-// Open plots have no walls or roof, so those attributes do not apply.
-const plotGrades = { height: 'N', roof: 'N' }
 export const plotColour = '#97976a'
 // Wet ground in a water scenario: houses are not drawn there.
 const wet = ['channel', 'marsh', 'mudflat']
@@ -24,17 +22,29 @@ const wet = ['channel', 'marsh', 'mudflat']
  *   documented: Record<string, {en: string, it: string, share: number}>,
  *   groups: Map<string, GeoJSON.Feature>, records: Map<string, GeoJSON.Feature>,
  *   parts: GeoJSON.Feature<GeoJSON.Polygon, BlockProperties & Record<string, unknown>>[],
- *   centres: [number, number][], visible: Map<string, GeoJSON.FeatureCollection>}} EarlyBlocks */
+ *   visible: Map<string, GeoJSON.FeatureCollection>}} EarlyBlocks */
 
 /** @type {Map<string, Promise<EarlyBlocks | undefined>>} */
 const requests = new Map()
 /** @type {Map<string, EarlyBlocks>} */
 const ready = new Map()
 
-/** Mean of the outer ring's vertices, enough to place a small unit on the terrain. */
-function centre(ring) {
-  const vertices = ring.slice(0, -1)
-  return /** @type {[number, number]} */ ([0, 1].map(axis => vertices.reduce((sum, point) => sum + point[axis], 0) / vertices.length))
+const sampleGrid = 5
+
+/**
+ * Points spread over a footprint: the centres of a grid over its bounding box that fall inside it,
+ * or its vertices when the footprint is too thin for the grid.
+ * @param {number[][][]} rings @returns {[number, number][]}
+ */
+export function footprintSamples(rings) {
+  const xs = rings[0].map(([x]) => x), ys = rings[0].map(([, y]) => y)
+  const [west, south, east, north] = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]
+  const points = []
+  for (let i = 0; i < sampleGrid; i++) for (let j = 0; j < sampleGrid; j++) {
+    const point = /** @type {[number, number]} */ ([west + (east - west) * (i + 0.5) / sampleGrid, south + (north - south) * (j + 0.5) / sampleGrid])
+    if (insidePolygon(point, rings)) points.push(point)
+  }
+  return points.length ? points : rings[0].slice(0, -1).map(([x, y]) => /** @type {[number, number]} */ ([x, y]))
 }
 
 /**
@@ -56,7 +66,7 @@ export function prepareEarlyBlocks(collection) {
     }
     const profile = profiles[properties.setting]
     const plot = properties.kind === 'open-plot'
-    const grades = { ...profile.grades, ...(plot && plotGrades) }
+    const grades = plot ? profile.plotGrades : profile.grades
     parts.push({
       type: 'Feature', geometry: feature.geometry,
       properties: {
@@ -73,7 +83,7 @@ export function prepareEarlyBlocks(collection) {
   }
   const blocks = {
     edition, profiles, sources, documented, groups, records, parts,
-    centres: parts.map(({ geometry }) => centre(geometry.coordinates[0])), visible: new Map(),
+    visible: new Map(),
   }
   ready.set(edition, blocks)
   return blocks
@@ -115,7 +125,7 @@ function insidePolygon(point, rings) {
  * Wet terrain of the scenario as bounding boxes and polygons.
  * @param {string} eraId @param {'low' | 'working' | 'high'} water
  */
-function wetGround(eraId, water) {
+export function wetGround(eraId, water) {
   return earlyLandscape(eraId, water).features.flatMap(({ geometry, properties }) => {
     if (!wet.includes(properties.classification)) return []
     const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.type === 'MultiPolygon' ? geometry.coordinates : []
@@ -128,8 +138,21 @@ function wetGround(eraId, water) {
 }
 
 /**
+ * The share of a footprint's sample points on wet ground.
+ * @param {[number, number][]} samples @param {ReturnType<typeof wetGround>} ground
+ */
+export function wetShare(samples, ground) {
+  return samples.filter(point => onWetGround(point, ground)).length / samples.length
+}
+
+/** @param {[number, number]} point @param {ReturnType<typeof wetGround>} ground */
+function onWetGround([x, y], ground) {
+  return ground.some(({ rings, box }) => x >= box[0] && x <= box[2] && y >= box[1] && y <= box[3] && insidePolygon([x, y], rings))
+}
+
+/**
  * The units and plots on dry ground in a water scenario. Where the terrain model shows
- * channel, marsh or mudflat under a unit's centre, the unit is not drawn.
+ * channel, marsh or mudflat under half or more of a footprint, the unit is not drawn.
  * @param {EarlyBlocks} blocks @param {'low' | 'working' | 'high'} water
  * @returns {GeoJSON.FeatureCollection}
  */
@@ -137,9 +160,13 @@ export function visibleEarlyBlocks(blocks, water) {
   let visible = blocks.visible.get(water)
   if (visible) return visible
   const ground = wetGround(blocks.edition, water)
-  const dry = ([x, y]) => !ground.some(({ rings, box }) =>
-    x >= box[0] && x <= box[2] && y >= box[1] && y <= box[3] && insidePolygon([x, y], rings))
-  visible = { type: 'FeatureCollection', features: blocks.parts.filter((_, index) => dry(blocks.centres[index])) }
+  visible = { type: 'FeatureCollection', features: blocks.parts.filter(({ geometry }) => {
+    // Most footprints lie wholly on one class. Only a footprint whose corners disagree is sampled across.
+    const corners = geometry.coordinates[0].slice(0, -1).map(([x, y]) => /** @type {[number, number]} */ ([x, y]))
+    const wet = corners.filter(point => onWetGround(point, ground)).length
+    if (wet === 0 || wet === corners.length) return wet === 0
+    return wetShare(footprintSamples(geometry.coordinates), ground) < 0.5
+  }) }
   blocks.visible.set(water, visible)
   return visible
 }

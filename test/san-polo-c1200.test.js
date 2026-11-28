@@ -29,6 +29,7 @@ test('ordinary map selection opens both layers of c. 1200 Rialto evidence', asyn
   let focus
   dialog.querySelector('.review-panel > h2').focus = () => { focus = 'terrain' }
   dialog.querySelector('#early-feature-record h3').focus = () => { focus = 'site' }
+  dialog.querySelector('.review-panel h3').focus = () => { focus = 'block' }
   function follow(attribute, id) {
     const button = new globalThis.Element()
     button.dataset[attribute] = id
@@ -67,8 +68,8 @@ test('ordinary map selection opens both layers of c. 1200 Rialto evidence', asyn
       app.get('info').close()
     }
 
-    // Block groups replace the representative San Polo volumes. Units whose centre the terrain
-    // puts on marsh at high water are not drawn in that scenario.
+    // Block groups replace the representative San Polo volumes. Units the terrain puts wholly
+    // on marsh at high water are not drawn in that scenario.
     await waitFor(() => map.getSource('early-blocks').data.features.length > 0)
     const flats = hit('early-landscape', 'early-landscape', 'c1200-rivoalto-flats-1')
     const stableGround = hit('early-landscape', 'early-landscape', 'c1200-rivoalto-north-2')
@@ -80,13 +81,22 @@ test('ordinary map selection opens both layers of c. 1200 Rialto evidence', asyn
     }
     const units = map.getSource('early-blocks').data.features
       .filter(({ properties }) => properties.area === 'san-polo' && properties.kind === 'roof-unit')
-    assert.equal(units.some(unit => on(flats, unit)), water !== 'high')
+    const wholly = (ground, { geometry: { coordinates: [ring] } }) => {
+      const [outer, ...holes] = ground.geometry.coordinates
+      return ring.every(point => insideFootprint(point, outer) && holes.every(hole => !insideFootprint(point, hole)))
+    }
+    if (water === 'high') assert.ok(!units.some(unit => wholly(flats, unit)))
+    else assert.ok(units.some(unit => wholly(flats, unit)))
     const unit = units.find(unit => on(stableGround, unit))
     assert.ok(unit, 'a San Polo unit on stable ground')
     map.foreground = [{ ...unit, source: 'early-blocks', layer: map.getLayer('early-block-volume') }, stableGround]
     map.fire('click', { point: app.click, lngLat: map.getCenter() })
     await waitFor(() => dialog.innerHTML.includes('c1200 / ' + unit.properties.id))
     assert.ok(dialog.innerHTML.includes('House in a block group'))
+    // The house links to its group record.
+    follow('earlyBlock', unit.properties.block_id)
+    await waitFor(() => focus === 'block' && dialog.innerHTML.includes('c1200 / ' + unit.properties.block_id))
+    assert.ok(dialog.innerHTML.includes('Block group'))
     app.get('info').close()
 
     for (const fragment of [flats, hit('early-landscape', 'early-landscape', 'c1200-rivoalto-flats-2')]) {

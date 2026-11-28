@@ -176,14 +176,25 @@ export function mountMap(
     const image = cityPavingImage(id) ?? earlyPiazzaImage(id)
     if (image) primary.addImage(id, image)
   })
+  // Only the request of the current style may clear the busy state or report a failure.
+  let blocksRequest = 0
   primary.on('style.load', () => {
+    const request = ++blocksRequest
+    blocksBusy = false
     if (!renderers.attachEarlyBlocks || current.mode !== 'early') return
-    const load = renderers.attachEarlyBlocks(primary, { eraId: current.id, water })
     blocksBusy = true
     host.setAttribute('aria-busy', 'true')
-    load.catch(error => console.error(error)).finally(() => {
+    renderers.attachEarlyBlocks(primary, { eraId: current.id, water }).then(() => {
+      if (request !== blocksRequest) return
       blocksBusy = false
       primary.triggerRepaint()
+    }, error => {
+      if (request !== blocksRequest) return
+      console.error(error)
+      blocksBusy = false
+      baseFailed = true
+      host.setAttribute('aria-busy', 'false')
+      status()
     })
   })
   if (city) {
@@ -225,6 +236,8 @@ export function mountMap(
       const features = primary.queryRenderedFeatures(event.point, { layers })
       const locator = features.find(feature => feature.layer.id === 'early-site-locator')
       if (locator) return onInspect('early-site', { id: locator.properties.id })
+      const roof = periodLayer?.pickFaceRecord(event.point, primary.getCanvas(), features)
+      if (roof) return onInspect('early-block', { id: roof })
       const landmark = periodLayer?.pickLandmark(event.point, primary.getCanvas(), features)
       if (landmark) return onInspect('early-site', { id: landmark })
 

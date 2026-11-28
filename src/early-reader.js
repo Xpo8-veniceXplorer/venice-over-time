@@ -476,6 +476,8 @@ const blockWords = {
     passage: 'A passage runs under the house, as in the 1500 group.',
     replaces: 'Replaces the representative group',
     reasoning: 'Grades and reasoning',
+    houses: 'houses', plots: 'open plots', groupLink: 'Block group record', replacedOption: 'replaced by the block groups',
+    breakdown: (setting, houses, plots) => `${setting}: ${houses} ${houses === 1 ? 'house' : 'houses'}, ${plots} open ${plots === 1 ? 'plot' : 'plots'}.`,
   },
   it: {
     unit: 'Casa in un gruppo di isolato', plot: 'Lotto libero od orto', group: 'Gruppo di isolato',
@@ -488,6 +490,8 @@ const blockWords = {
     passage: 'Sotto la casa passa un sottoportico, come nel gruppo del 1500.',
     replaces: 'Sostituisce il gruppo esemplificativo',
     reasoning: 'Gradi e motivazioni',
+    houses: 'case', plots: 'lotti liberi', groupLink: 'Scheda del gruppo di isolato', replacedOption: 'sostituito dai gruppi di isolato',
+    breakdown: (setting, houses, plots) => `${setting}: ${houses} ${houses === 1 ? 'casa' : 'case'}, ${plots} ${plots === 1 ? 'lotto libero' : 'lotti liberi'}.`,
   },
 }
 const blockMaterials = {
@@ -499,6 +503,16 @@ const blockMaterials = {
   'straw-thatch': { en: 'straw thatch', it: 'paglia' },
 }
 
+const gradeOrder = ['A', 'B', 'C', 'D']
+
+/** Grades and reasoning of one setting's houses or open plots. An open plot has no walls or roof. */
+function blockEvidence(profile, plot) {
+  return {
+    grades: plot ? profile.plotGrades : profile.grades,
+    reasoning: plot ? { ...profile.reasoning, ...profile.plotReasoning } : profile.reasoning,
+  }
+}
+
 /** The record of a house, open plot or block group in the c. 1200 and c. 1346 block groups. */
 export function earlyBlockCard(id, era, locale) {
   const t = blockWords[locale]
@@ -507,31 +521,54 @@ export function earlyBlockCard(id, era, locale) {
   const record = blocks?.records.get(id)
   if (!record) return `<div class="review-panel"><h2>${h(rt.record)}</h2><p>${h(t.unavailable)}</p></div>`
   const f = record.properties
-  const group = f.kind === 'block-group' ? record : blocks.groups.get(f.block_id)
-  const g = group?.properties
-  const profile = blocks.profiles[f.setting ?? g.setting]
-  const plot = f.kind === 'open-plot'
-  const grades = { ...profile.grades, ...(plot && { height: 'N', roof: 'N' }) }
-  const title = f.kind === 'block-group' ? t.group : plot ? t.plot : t.unit
+  const isGroup = f.kind === 'block-group'
+  const g = blocks.groups.get(isGroup ? f.id : f.block_id)?.properties
+  // A group's evidence is that of its houses and open plots, setting by setting.
+  const members = isGroup ? blocks.parts.filter(({ properties }) => properties.block_id === f.id).map(({ properties }) => properties) : [f]
+  const entries = []
+  for (const member of members) {
+    const plot = member.kind === 'open-plot'
+    const entry = entries.find(item => item.setting === member.setting && item.plot === plot)
+    if (entry) entry.count++
+    else entries.push({ setting: member.setting, plot, count: 1, ...blockEvidence(blocks.profiles[member.setting], plot) })
+  }
+  const label = entry => `${blocks.profiles[entry.setting].label[locale]} · ${entry.plot ? t.plots : t.houses}`
+  const grades = Object.fromEntries(evidenceAttributes.map(attribute => {
+    const values = entries.map(entry => entry.grades[attribute]).filter(grade => grade !== 'N')
+    return [attribute, values.length ? values.reduce((worst, grade) => gradeOrder.indexOf(grade) > gradeOrder.indexOf(worst) ? grade : worst) : 'N']
+  }))
+  const reasons = attribute => {
+    const applicable = entries.filter(entry => entry.grades[attribute] !== 'N')
+    const texts = [...new Set(applicable.map(entry => entry.reasoning[attribute][locale]))]
+    if (texts.length === 1) return h(texts[0])
+    return applicable.map(entry => `<br>${h(label(entry))}: ${h(entry.reasoning[attribute][locale])}`).join('')
+  }
+  const settings = [...new Set(entries.map(entry => entry.setting))]
+  const title = isGroup ? t.group : f.kind === 'open-plot' ? t.plot : t.unit
   const material = key => blockMaterials[key][locale]
-  const sourceIds = [...new Set(Object.values(profile.sources).flat()), ...(f.events?.length ? ['citywide-dated-events', 'osm-maddalena'] : [])]
-  const documented = f.documented && blocks.documented[f.documented]
+  const sourceIds = [...new Set([...settings.flatMap(setting => Object.values(blocks.profiles[setting].sources).flat()),
+    ...(members.some(member => member.events?.length) || g?.events?.length ? ['citywide-dated-events', 'osm-maddalena'] : [])])]
+  const documented = [...new Set(members.map(member => member.documented).filter(Boolean))].map(key => blocks.documented[key])
   return `<div class="review-panel"><h2>${h(rt.record)}</h2><section>
-    <h3 tabindex="-1">${h(title)} · ${h(profile.label[locale])}</h3>
+    <h3 tabindex="-1">${h(title)}${settings.length === 1 ? ` · ${h(blocks.profiles[settings[0]].label[locale])}` : ''}</h3>
     <p>${h(era.label)}</p>
     ${f.kind === 'roof-unit' ? `<p>${h(t.describe(material(f.wall), material(f.roof), f.storeys,
       new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(f.height)))}</p>` : ''}
     ${f.kind === 'roof-unit' && f.base ? `<p>${h(t.passage)}</p>` : ''}
-    ${plot ? `<p>${h(t.plotNote)}</p>` : ''}
-    ${documented ? `<p>${h(documented[locale])}</p>` : ''}
-    <p>${h(profile.note[locale])}</p>
+    ${f.kind === 'open-plot' ? `<p>${h(t.plotNote)}</p>` : ''}
     ${g ? `<p>${h(t.groupNote(g.units, g.open_plots, g.storeys[0], g.storeys[1], g.block_1500))}</p>` : ''}
+    ${isGroup ? `<ul>${settings.map(setting => `<li>${h(t.breakdown(blocks.profiles[setting].label[locale],
+      entries.find(entry => entry.setting === setting && !entry.plot)?.count ?? 0,
+      entries.find(entry => entry.setting === setting && entry.plot)?.count ?? 0))}</li>`).join('')}</ul>` : ''}
+    ${documented.map(note => `<p>${h(note[locale])}</p>`).join('')}
+    ${settings.map(setting => `<p>${h(blocks.profiles[setting].note[locale])}</p>`).join('')}
     <p class="record-id">${h(era.id)} / ${h(id)}</p>
+    ${!isGroup && g ? `<button type="button" class="notes" data-early-block="${h(g.id)}">${h(t.groupLink)}</button>` : ''}
     ${g?.absorbs?.length ? `<p>${h(t.replaces)}: ${g.absorbs.map(absorbed =>
       `<button type="button" class="notes" data-review-feature="${h(absorbed)}">${h(earlySiteRecord(absorbed, era.id)?.properties.label[locale] ?? absorbed)}</button>`).join(' ')}</p>` : ''}
     <h4>${h(t.reasoning)}</h4>
     <dl class="attribute-grades">${evidenceAttributes.map(attribute => `<div><dt>${h(attributeName(attribute, locale))}</dt><dd><b>${
-      h(grades[attribute] === 'N' ? rt.notApplicable : grades[attribute])}</b>${grades[attribute] === 'N' ? '' : ` · ${h(profile.reasoning[attribute][locale])}`}</dd></div>`).join('')}</dl>
+      h(grades[attribute] === 'N' ? rt.notApplicable : grades[attribute])}</b>${grades[attribute] === 'N' ? '' : ` · ${reasons(attribute)}`}</dd></div>`).join('')}</dl>
     <h4>${h(rt.sources)}</h4>${sourceList(sourceIds.map(key => blocks.sources[key]).filter(Boolean), locale)}</section></div>`
 }
 
@@ -589,7 +626,9 @@ export function earlyReview(era, state, locale, featureId = '') {
     <h3>${h(t.features)}</h3>
     <label>${h(t.chooseFeature)}<select id="early-feature" data-early-feature>
       ${option('', '—', featureId)}
-      ${features.map(({ properties: f }) => option(f.id, f.label[locale], featureId)).join('')}</select></label>
+      ${features.map(({ properties: f }) => option(f.id, f.label[locale], featureId)).join('')}
+      ${earlySiteFeatures(era.id, state.reading, state.arcades ?? '', { absorbed: true }).features.map(({ properties: f }) =>
+        option(f.id, `${f.label[locale]} · ${blockWords[locale].replacedOption}`, featureId)).join('')}</select></label>
     <div id="early-feature-record" aria-live="polite">${earlyFeatureCard(featureId, era.id, state.reading, locale, alternativeReading(era.id, state), state.inscription)}</div>
     <details data-early-landmarks><summary>${h(t.landmarkHistory)} · ${h(era.label)}</summary>
       ${earlyLandmarksForEra(era.id).map(row => `<section data-landmark-id="${h(row.siteId)}">

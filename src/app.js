@@ -717,6 +717,7 @@ document.addEventListener('click', (event) => {
   })
   if (button.dataset.earlyTerrain) return openEarlyTerrain(button.dataset.earlyTerrain, true)
   if (button.dataset.reviewFeature) return openEarlyReview(button.dataset.reviewFeature, Boolean(button.closest('#info')))
+  if (button.dataset.earlyBlock) return showEarlyReader(reader => reader.earlyBlockCard(button.dataset.earlyBlock, findEra(), locale), '.review-panel h3')
   if (button.hasAttribute('data-review')) {
     if (findEra().mode === 'early') return openEarlyReview()
     return withInspector(({ reviewPanel }) => {

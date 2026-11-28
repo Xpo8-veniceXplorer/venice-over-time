@@ -84,10 +84,12 @@ export function roofTriangles(rings, eaves, ridge, pitch) {
   return { roof, gables }
 }
 
-function mesh(positions, colour, roughness, name) {
+function mesh({ positions, owners }, ids, colour, roughness, name) {
   const geometry = new BufferGeometry()
   geometry.setAttribute('position', new Float32BufferAttribute(positions, 3))
   geometry.computeVertexNormals()
+  // Each triangle names its house, so a click on a merged roof opens that house's record.
+  geometry.userData.faceRecords = { ids, faces: Uint32Array.from(owners) }
   // Gable triangles face either way along an edge, so both sides are drawn.
   const material = new MeshStandardMaterial({ color: colour, roughness, metalness: 0, name, flatShading: true, side: DoubleSide })
   return new Mesh(geometry, material)
@@ -103,36 +105,41 @@ function mesh(positions, colour, roughness, name) {
  */
 export function earlyBlockRoofGroup(blocks, water, origin, scale, grade = '') {
   // One mesh per material, or per grade when an evidence attribute is shown.
-  /** @type {Map<string, number[]>} */
+  /** @typedef {{positions: number[], owners: number[]}} Batch */
+  /** @type {Map<string, Batch>} */
   const roofs = new Map()
-  /** @type {Map<string, number[]>} */
+  /** @type {Map<string, Batch>} */
   const walls = new Map()
-  const add = (map, key, positions) => {
-    if (!map.has(key)) map.set(key, [])
-    const list = map.get(key)
-    for (const value of positions) list.push(value)
+  /** @type {string[]} */
+  const ids = []
+  const add = (map, key, positions, owner) => {
+    if (!map.has(key)) map.set(key, { positions: [], owners: [] })
+    const batch = map.get(key)
+    for (const value of positions) batch.positions.push(value)
+    for (let triangle = 0; triangle < positions.length / 9; triangle++) batch.owners.push(owner)
   }
   for (const { geometry, properties } of visibleEarlyBlocks(blocks, water).features) {
     if (properties.kind !== 'roof-unit') continue
+    const owner = ids.push(String(properties.id)) - 1
     const rings = /** @type {GeoJSON.Polygon} */ (geometry).coordinates.map(ring => ring.map(([lng, lat]) => {
       const point = maplibregl.MercatorCoordinate.fromLngLat([lng, lat])
       return /** @type {[number, number]} */ ([(point.x - origin.x) / scale, (origin.y - point.y) / scale])
     }))
     const { roof, gables } = roofTriangles(rings, Number(properties.height), Number(properties.ridge), roofPitch[properties.roof])
     const graded = grade && String(properties[grade + '_grade'] ?? 'D')
-    add(roofs, graded ? 'grade-' + graded : properties.roof, roof)
-    add(walls, graded ? 'grade-' + graded : properties.wall, gables)
+    add(roofs, graded ? 'grade-' + graded : properties.roof, roof, owner)
+    add(walls, graded ? 'grade-' + graded : properties.wall, gables, owner)
   }
   const group = new Group()
   group.name = 'early-block-roofs'
   const finish = key => key.startsWith('grade-')
     ? { colour: gradeColors[key.slice(6)] ?? gradeColors.D, roughness: 0.9 }
     : { colour: periodMaterials[key].baseColor, roughness: periodMaterials[key].roughness }
-  for (const [part, meshes] of /** @type {[string, Map<string, number[]>][]} */ ([['roof', roofs], ['gable', walls]])) {
-    for (const [key, positions] of [...meshes].sort(([a], [b]) => a.localeCompare(b))) {
-      if (!positions.length) continue
+  for (const [part, meshes] of /** @type {[string, Map<string, Batch>][]} */ ([['roof', roofs], ['gable', walls]])) {
+    for (const [key, batch] of [...meshes].sort(([a], [b]) => a.localeCompare(b))) {
+      if (!batch.positions.length) continue
       const { colour, roughness } = finish(key)
-      group.add(mesh(positions, colour, roughness, `early-block-${part}-${key}`))
+      group.add(mesh(batch, ids, colour, roughness, `early-block-${part}-${key}`))
     }
   }
   return group

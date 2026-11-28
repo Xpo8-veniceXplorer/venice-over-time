@@ -6,10 +6,9 @@ import maplibregl from 'maplibre-gl'
 import { Box3 } from 'three'
 import { editions } from '../src/catalog.js'
 import { absorbedBlockIds } from '../src/early-block-ids.js'
-import { earlyBlockLayers, prepareEarlyBlocks, visibleEarlyBlocks } from '../src/early-block-groups.js'
+import { earlyBlockLayers, footprintSamples, prepareEarlyBlocks, visibleEarlyBlocks, wetGround, wetShare } from '../src/early-block-groups.js'
 import { earlyBlockRoofGroup, roofPitch, roofTriangles } from '../src/early-block-roofs.js'
-import { earlyBlockCard } from '../src/early-reader.js'
-import { earlyLandscape } from '../src/early-landscape.js'
+import { earlyBlockCard, earlyReview } from '../src/early-reader.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { periodMaterials } from '../src/period-materials.js'
 import edges from '../data/period-city/medieval-edges.json' with { type: 'json' }
@@ -142,6 +141,27 @@ test('no house or open plot stands outside the dated edge or on later land', () 
   }
 })
 
+test('listed parish churches and institutional parcels never become houses or open plots', () => {
+  const source = JSON.parse(gunzipSync(readFileSync(new URL('../data/period-city/blocks-1500.geojson.gz', import.meta.url))))
+  const institutional = new Set(source.features.filter(({ properties }) => properties.type === 'institutional')
+    .map(({ properties }) => properties.id.replace(/^roof-/, '')))
+  assert.equal(institutional.size, 13)
+  for (const era of eras) {
+    const cores = edges.parishCores.filter(core => core.editions.includes(era))
+    // San Zaccaria in both editions, and Santa Lucia, rebuilt in 1313, in c. 1346.
+    for (const id of ['san-zaccaria', 'santa-lucia']) assert.ok(cores.some(core => core.id === id), `${era}: ${id}`)
+    const polygons = parts(era).map(({ geometry, properties }) => ({ id: properties.id, polygon: shapes(geometry) }))
+    for (const core of cores) {
+      const point = metric(core.coordinate)
+      const covering = polygons.filter(({ polygon }) => depth(point, polygon) > 0).map(({ id }) => id)
+      assert.deepEqual(covering, [], `${era}: ${core.id}`)
+    }
+    assert.ok(parts(era).every(({ properties }) => !institutional.has(properties.id.slice(era.length + 1))), era)
+    assert.ok(summary[era].churchSites['san-zaccaria'] || summary[era].dropped.institutional > 0, era)
+  }
+  assert.ok(summary.c1346.churchSites['santa-lucia'], 'the c. 1346 Santa Lucia parcel is reserved')
+})
+
 test('cores, outskirts and reclaimed ground follow the research material shares', () => {
   for (const era of eras) {
     const research = edges.materialMix.shares.filter(row => row.edition === era)
@@ -170,13 +190,21 @@ test('cores, outskirts and reclaimed ground follow the research material shares'
   }
 })
 
-test('heights follow medieval storeys and never exceed the 1500 estimate', () => {
+test('storeys stay in the research range for each setting and never exceed the 1500 storeys', () => {
+  const numbers = { one: 1, two: 2, three: 3 }
   for (const era of eras) {
+    // "One to two", "One, ground-floor houses" and "Two to three" in the research text.
+    const ranges = Object.fromEntries(edges.materialMix.shares.filter(row => row.edition === era).map(row => {
+      const [, low, high = low] = row.storeys.toLowerCase().match(/^(one|two|three)(?: to (one|two|three))?/)
+      return [row.setting, [numbers[low], numbers[high]]]
+    }))
+    assert.deepEqual(ranges.outskirts, era === 'c1200' ? [1, 1] : [1, 2])
     for (const { properties: unit } of units(era)) {
       const masonry = unit.wall !== 'timber'
+      const [low, high] = ranges[unit.setting]
       assert.ok(unit.storeys >= 1 && unit.storeys <= unit.source_storeys, unit.id)
-      assert.ok(unit.storeys <= (era === 'c1346' && unit.setting === 'core' ? 3 : 2), unit.id)
-      if (!masonry) assert.ok(unit.storeys <= (era === 'c1346' && unit.setting === 'core' ? 2 : 1), unit.id)
+      // Masonry takes the top of the range and timber the bottom, unless 1500 has fewer storeys.
+      assert.equal(unit.storeys, Math.min(masonry ? high : low, unit.source_storeys), unit.id)
       const expected = masonry ? { 1: 4.45, 2: 8.88, 3: 12.43 }[unit.storeys] : Number((unit.storeys * 3.1).toFixed(2))
       assert.equal(unit.height, expected, unit.id)
       if ('base' in unit) assert.ok(unit.height - unit.base >= 2.4, unit.id)
@@ -226,7 +254,8 @@ test('detailed sites stay in place and the block groups leave them clear', () =>
     for (const id of kept[era]) assert.ok(sites.some(({ properties }) => properties.id === id), `${era}: ${id}`)
     for (const id of absorbedBlockIds[era]) {
       assert.ok(earlySiteRecord(id, era), `${era}: ${id} record`)
-      assert.ok(summary[era].absorbed[id] >= 0.7, `${era}: ${id} covered`)
+      // What the groups leave uncovered lies in the landscape's Olivolo channel or on reserved church parcels.
+      assert.ok(summary[era].absorbed[id] >= 0.65, `${era}: ${id} covered`)
     }
     const cut = shapes({
       type: 'MultiPolygon',
@@ -266,17 +295,41 @@ test('each house has one roof: no house centre lies inside another house', () =>
   }
 })
 
+test('a footprint mostly on wet ground is hidden, measured over the footprint', () => {
+  // A 10 m square of wet ground, and two houses crossing its east shore.
+  const square = [[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]].map(([x, y]) => [12.33 + x / 78100, 45.43 + y / 111100])
+  const ground = [{ rings: [square], box: [square[0][0], square[0][1], square[2][0], square[2][1]] }]
+  const house = from => [[[from, 2], [from + 10, 2], [from + 10, 8], [from, 8], [from, 2]]
+    .map(([x, y]) => [12.33 + x / 78100, 45.43 + y / 111100])]
+  // The vertex mean of both lies on dry ground or the shore, so a centre test would show both.
+  assert.ok(Math.abs(wetShare(footprintSamples(house(3)), ground) - 0.7) < 0.11)
+  assert.ok(Math.abs(wetShare(footprintSamples(house(7)), ground) - 0.3) < 0.11)
+  assert.ok(wetShare(footprintSamples(house(3)), ground) >= 0.5 && wetShare(footprintSamples(house(7)), ground) < 0.5)
+})
+
 test('houses on wet ground in a water scenario are not drawn', () => {
+  // An independent, offset sample: no drawn footprint is more than 60% wet.
+  const fine = rings => {
+    const xs = rings[0].map(([x]) => x), ys = rings[0].map(([, y]) => y)
+    const points = []
+    for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) {
+      const point = [Math.min(...xs) + (Math.max(...xs) - Math.min(...xs)) * (i + 0.3 + 0.4 * (j % 2)) / 8,
+        Math.min(...ys) + (Math.max(...ys) - Math.min(...ys)) * (j + 0.5) / 8]
+      if (inRing(point, rings[0]) && !rings.slice(1).some(ring => inRing(point, ring))) points.push(point)
+    }
+    return points
+  }
   for (const era of eras) {
     const blocks = prepareEarlyBlocks(collections[era])
     const counts = {}
     for (const water of /** @type {const} */ (['low', 'working', 'high'])) {
-      const wet = earlyLandscape(era, water).features.filter(({ properties }) =>
-        ['channel', 'marsh', 'mudflat'].includes(properties.classification)).flatMap(({ geometry }) => shapes(geometry))
+      const ground = wetGround(era, water)
       const visible = visibleEarlyBlocks(blocks, water).features
       counts[water] = visible.length
-      for (const { geometry, properties } of visible) {
-        assert.equal(depth(metric(centroid(geometry.coordinates[0])), wet), 0, `${era} / ${water} / ${properties.id}`)
+      // Low water only shrinks the wet ground of working water, so the two wetter scenarios are sampled.
+      if (water !== 'low') for (const { geometry, properties } of visible) {
+        const points = fine(geometry.coordinates)
+        if (points.length >= 12) assert.ok(wetShare(points, ground) <= 0.6, `${era} / ${water} / ${properties.id}`)
       }
       assert.ok(visible.every(({ properties }) => properties[properties.kind === 'open-plot' ? 'height_grade' : 'roof_grade']))
     }
@@ -335,7 +388,35 @@ test('block cards give grades, reasoning and sources in English and Italian', ()
       const plotCard = earlyBlockCard(plot.id, edition, locale)
       assert.match(plotCard, locale === 'en' ? /Open plot or garden/ : /Lotto libero od orto/)
       assert.equal((plotCard.match(/<dd><b>C<\/b>/g) ?? []).length, 4, `${era} / ${locale}: open plots have no height or roof grade`)
+      // A plot's appearance and date reasoning are its own, not a house's.
+      assert.match(plotCard, locale === 'en' ? /open plot, yard or garden from an assumed share/ : /disegnato libero, come terreno, corte od orto/)
+      assert.match(plotCard, locale === 'en' ? /Whether it stood open at this date/ : /Che fosse libero a questa data/)
+      assert.doesNotMatch(plotCard, locale === 'en' ? /wall material|The unit stands/ : /materiale delle pareti|L’unità è presente/)
+      // Houses and plots link to their group record.
+      for (const card of [houseCard, plotCard]) {
+        assert.ok(card.includes(`data-early-block="${card === houseCard ? house.block_id : plot.block_id}"`))
+      }
       assert.ok(earlyBlockCard(group.id, edition, locale).includes(`${era} / ${group.id}`))
+      // A group summarizes each setting it contains and labels each setting's reasoning.
+      const mixed = [...blocks.groups.values()].map(({ properties }) => properties).find(candidate => {
+        const members = blocks.parts.filter(({ properties }) => properties.block_id === candidate.id)
+        return new Set(members.map(({ properties }) => properties.setting)).size > 1 && members.some(({ properties }) => properties.kind === 'open-plot')
+      })
+      const groupCard = earlyBlockCard(mixed.id, edition, locale)
+      const members = blocks.parts.filter(({ properties }) => properties.block_id === mixed.id).map(({ properties }) => properties)
+      for (const setting of new Set(members.map(member => member.setting))) {
+        const name = blocks.profiles[setting].label[locale]
+        assert.match(groupCard, new RegExp(`<li>${name}: \\d+ `), `${era} / ${locale}: ${setting} breakdown`)
+      }
+      // The date reasoning differs between houses and plots, so every setting and kind is labelled.
+      for (const member of members) {
+        const kind = member.kind === 'open-plot' ? (locale === 'en' ? 'open plots' : 'lotti liberi') : (locale === 'en' ? 'houses' : 'case')
+        assert.ok(groupCard.includes(`<br>${blocks.profiles[member.setting].label[locale]} · ${kind}: `), `${era} / ${locale}: ${member.setting} ${kind}`)
+      }
+      assert.ok(!groupCard.includes('data-early-block='))
+      // The replaced records stay in the evidence selector.
+      const review = earlyReview(edition, { reading: undefined, arcades: '', inspection: '' }, locale)
+      for (const id of absorbedBlockIds[era]) assert.ok(review.includes(`<option value="${id}"`), `${era}: ${id} in the selector`)
     }
     // Groups that replace a representative group link to its record.
     const replacing = [...blocks.groups.values()].find(({ properties }) => properties.absorbs?.length).properties
