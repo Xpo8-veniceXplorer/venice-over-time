@@ -232,7 +232,7 @@ def block_properties(identifier, area, slot, events, sources, trace_ids, *, prox
                 note=dict(en=f'{en} {fit_en}', it=f'{it} {fit_it}'))
 
 
-def roof_properties(block, parcel, ridge, facing):
+def roof_properties(block, parcel, ridge, facing, events):
     identifier, slot = block['id'], block['first']
     storeys = parcel['storeys']
     reduction = slot == 0 and storeys > 2 and parcel['type'] != 'institutional'
@@ -249,8 +249,6 @@ def roof_properties(block, parcel, ridge, facing):
     roof_en = 'The ridge follows the parcel or block frontage.' if facing else 'The longest exterior edge is the ridge proxy.'
     roof_it = 'Il colmo segue il fronte della particella o dell’isolato.' if facing else 'Il lato esterno più lungo suggerisce il colmo.'
     sources = {key: list(values) for key, values in parcel['sources'].items()}
-    # An enclosure annotates its group but dates no individual house.
-    events = [key for key in block['events'] if key not in ENCLOSURES]
     footprint = [EPFL, *([EVENTS] if events else [])]
     sources.update(position=footprint, footprint=footprint,
                    date=[key for key in block['sources']['date'] if key != EVENTS or events])
@@ -383,7 +381,12 @@ def build(epfl_features, parcel_features, sources, catastici):
                     unit_ridge, unit_front = frontage(unit, frontage_tree)
                     if not unit_front and front:
                         unit_ridge, unit_front = ridge, front
-                    roof_rows.append(geojson(unit, roof_properties(props, parcel, unit_ridge, unit_front)))
+                    # A roof cites only events whose mask clipped its parcel or whose retained footprint it overlaps.
+                    # An enclosure annotates its group but dates no individual house.
+                    unit_events = sorted(key for key in linked if key not in ENCLOSURES and (
+                        footprint.intersection(masks[key]).area > MIN_AREA if key in masks
+                        else unit.intersection(retained[key]).area > MIN_AREA))
+                    roof_rows.append(geojson(unit, roof_properties(props, parcel, unit_ridge, unit_front, unit_events)))
                     if slot == 1 and (number := parcel_numbers.get(parcel['id'])):
                         by_number[number].append((unit, identifier))
                         numbers_by_block[identifier].add(number)

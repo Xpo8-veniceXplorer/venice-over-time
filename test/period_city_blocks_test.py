@@ -9,7 +9,7 @@ from shapely import union_all
 from shapely.geometry import Polygon, box
 
 from scripts.period_city.blocks import (
-    EDITIONS, OUTPUT, count_catastici, edition_events, load_packets, metric, read, stable_id,
+    EDITIONS, MIN_AREA, OUTPUT, count_catastici, edition_events, load_packets, metric, read, stable_id,
 )
 from scripts.period_city.parcels_1846 import records
 
@@ -80,6 +80,20 @@ class PeriodBlocksTest(unittest.TestCase):
         self.assertEqual([group['traces'] for group in groups], [['dorsoduro-early-dogana-1500']])
         overlap = read(OUTPUT / 'blocks-summary.json')['1500']['traceOverlap']['dorsoduro-early-dogana-1500']
         self.assertIn('block-before-dogana-da-mar-built', overlap)
+
+    def test_roof_units_cite_only_events_that_touch_them(self):
+        repository, _ = load_packets({})
+        osm = {row['properties']['id']: metric(row['geometry'])
+               for row in read(OUTPUT / 'blocks-osm-references.geojson')['features']
+               if row['geometry']['type'] in {'Polygon', 'MultiPolygon'}}
+        event = next(row for row in self.events if row['id'] == 'libreria-sansoviniana-built')
+        _, retained, _, _ = edition_events([event], 1, {}, osm, repository)
+        rows = [row for row in self.collections[1] if event['id'] in row['properties']['events']]
+        units = [metric(row['geometry']) for row in rows if row['properties']['kind'] == 'roof-unit']
+        self.assertTrue(units and len(units) < len(rows))
+        for unit in units:
+            # Allow for the eight-decimal coordinate rounding of the export.
+            self.assertGreater(unit.intersection(retained[event['id']]).area, 0.8 * MIN_AREA)
 
     def test_ids_ignore_winding_and_start_vertex(self):
         a = box(1, 2, 3, 4)
