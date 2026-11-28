@@ -12,7 +12,7 @@
     "it": "Le tessere pubblicate mostrano muri triangolari o frammentati derivati da tutte le 34 sagome CTRN campionate. I ritagli CTRN sottraggono inoltre dal 16,1% al 66,8% della sagoma cartografata di 11 muri OSM del campione, e le coperture generate ne riprendono le deformazioni. Il punteggio aggiornato è di 93 verifiche non superate su 462 (20,13%), oltre la soglia del 2%."
   },
   "supersedes": "/reviews/district-audits/santa-croce-today-independent.json",
-  "trigger": "The Dorsoduro Today audit (PR #246) found the pinned CTRN snapshot data/ctrn-venice.json.gz degenerate: of 30,832 footprints, 18,551 have at most 2 unique vertices, 11,749 are triangles and 532 have 4 or more. Today draws 586 of 1,236 Santa Croce walls (47%) from it.",
+  "trigger": "The Dorsoduro Today audit (PR #246) found the pinned CTRN snapshot data/ctrn-venice.json.gz degenerate: of 30,832 footprints, 18,551 have at most 2 unique vertices, 11,749 have exactly three unique vertices (54 of them with zero area) and 532 have 4 or more. Today draws 586 of 1,236 Santa Croce walls (47%) from it.",
   "evidence": {
     "score": {
       "checks": 462,
