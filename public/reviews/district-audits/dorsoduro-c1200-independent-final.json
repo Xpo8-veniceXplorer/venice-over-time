@@ -654,7 +654,7 @@
     "roof": "D"
    },
    "finding": "These terrain cells graded the roof D. Terrain has no roof: src/early-landscape.js grades every cell before 900 N and #266 extended that to the northern and Lido zones, but the default for the other c. 1200 and c. 1346 cells stayed D.",
-   "resolution": "Fixed in 126ef709: the terrain default is now roof N in every edition, which also covers the same cause in the other city areas: 12 c. 1200 and 19 c. 1346 cells still had roof D at 5464110d after #266, and the 64 cells of the 1500 comparison layer, which now also grade the roof N. Re-checked: every Dorsoduro terrain cell of the row now grades the roof N."
+   "resolution": "Fixed in 126ef709: the terrain default is now roof N in every edition, which fixes every terrain cell with this cause: at 5464110d, after #266, 12 c. 1200 and 19 c. 1346 cells across all areas, this row’s included, had roof D, and the 64 cells of the 1500 comparison layer now also grade the roof N. Re-checked: every Dorsoduro terrain cell of the row now grades the roof N."
   }
  ],
  "recheck": {

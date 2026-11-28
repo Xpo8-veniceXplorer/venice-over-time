@@ -502,8 +502,8 @@
     "height"
    ],
    "problem": {
-    "en": "The held Calle Gambara wall osm-19269730-c4878cc25064f2d5 is drawn at a 5 m placeholder with height D in Today, although the pipeline estimates 19.33 m: the lower median of the eaves of the 39 CTRN records located in the outline (grade A in today-heights, published as C).",
-    "it": "Il muro di calle Gambara osm-19269730-c4878cc25064f2d5, in sospeso, è disegnato in Oggi con un’altezza provvisoria di 5 m e grado D, benché la pipeline stimi 19,33 m: la mediana inferiore delle gronde dei 39 record CTRN che ricadono nella sagoma (grado A in today-heights, pubblicato come C)."
+    "en": "The held Calle Gambara wall osm-19269730-c4878cc25064f2d5 is drawn at a 5 m placeholder with height D in Today, although the pipeline estimates 19.33 m: the lower median of the eaves of the 39 CTRN records located in the outline (grade A in today-heights; the tiles will publish it as C).",
+    "it": "Il muro di calle Gambara osm-19269730-c4878cc25064f2d5, in sospeso, è disegnato in Oggi con un’altezza provvisoria di 5 m e grado D, benché la pipeline stimi 19,33 m: la mediana inferiore delle gronde dei 39 record CTRN che ricadono nella sagoma (grado A in today-heights; le tessere lo pubblicheranno come C)."
    },
    "fix": {
     "en": "Scope the Calle Gambara entry of heldWalls (src/domestic-facades.js), which scripts/period-city-bespoke.mjs turns into the held reason in every edition, to 1500–1913, so that Today takes the pipeline height and grades, and re-bake. The same change serves 1997.",
