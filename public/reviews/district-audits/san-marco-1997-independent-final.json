@@ -8,8 +8,8 @@
   "date": "2026-11-28",
   "record": "/reviews/district-audits/san-marco-1997-independent-final.json",
   "note": {
-    "en": "All 12 sampled walls take their CTRN or OpenStreetMap heights as their records state. The earlier audit’s corrections hold: the 52 kept walls and 38 tall components carry 1997 pipeline grades and keys, Teatro Verde is no longer a roofed block, and San Giorgio’s tower follows the 1970 survey. The Fondaco height, which still cited only an orthophoto, now cites the tagged building part (1 of 106 attributes, fixed), and the fixed views show no visible errors.",
-    "it": "Tutti i 12 muri del campione hanno le altezze CTRN od OpenStreetMap indicate nelle schede. Le correzioni della verifica precedente risultano applicate: i 52 muri mantenuti e i 38 corpi alti hanno gradi e chiavi della pipeline del 1997, il Teatro Verde non è più un volume coperto e il campanile di San Giorgio segue il rilievo del 1970. L’altezza del Fondaco, che citava ancora solo un’ortofoto, cita ora la parte dell’edificio con l’altezza indicata (1 attributo su 106, corretto), e le viste fisse non mostrano errori visibili."
+    "en": "All 12 sampled walls take their CTRN or OpenStreetMap heights as their records state. The earlier audit’s corrections hold: the 52 kept walls and 38 tall components carry 1997 pipeline grades and keys, Teatro Verde is no longer a roofed block, and San Giorgio’s tower follows the 1970 survey. The Fondaco height, which still cited only an orthophoto, now cites the CTRN survey of the standing building (1 of 106 attributes, fixed), and the fixed views show no visible errors.",
+    "it": "Tutti i 12 muri del campione hanno le altezze CTRN od OpenStreetMap indicate nelle schede. Le correzioni della verifica precedente risultano applicate: i 52 muri mantenuti e i 38 corpi alti hanno gradi e chiavi della pipeline del 1997, il Teatro Verde non è più un volume coperto e il campanile di San Giorgio segue il rilievo del 1970. L’altezza del Fondaco, che citava ancora solo un’ortofoto, cita ora il rilievo CTRN dell’edificio esistente (1 attributo su 106, corretto), e le viste fisse non mostrano errori visibili."
   },
   "method": {
     "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row, on the shipped head 0beff464 after the #265 re-bake; main has since moved to 5464110d without touching the city tiles or these records. A seeded draw of 12 ordinary walls from the decoded tiles and every mandatory ID of the row were checked attribute by attribute against the reader card, the cited sources, the 1808 register and the tile geometry. The row was viewed from its fixed review cameras on a local release build. Failed attributes that needed no re-bake were fixed and only those were re-checked.",
@@ -101,8 +101,8 @@
         "failedAttributes": [
           "height"
         ],
-        "check": "Height C cited only the August 1996 orthophoto, which cannot measure height (the earlier editor’s record defect). Now cites OpenStreetMap way 449267983 (21 m) with a note; the other attributes hold.",
-        "resolution": "Fixed in e52e6f3d and re-checked."
+        "check": "Height C cited only the August 1996 orthophoto, which cannot measure height (the earlier editor’s record defect). It now cites CTRN records 2848228 and 2848960, which measure the standing building at 21.06 m and 20.08 m from foot to eaves against the model’s 21.8 m; the other attributes hold.",
+        "resolution": "Fixed in 4db60bf0 and re-checked."
       },
       {
         "id": "san-giorgio-maggiore",
@@ -351,10 +351,18 @@
         "height": "C"
       },
       "finding": "The cited orthophoto cannot support a height.",
-      "resolution": "Fixed in e52e6f3d and re-checked."
+      "resolution": "Fixed in 4db60bf0 and re-checked."
     }
   ],
-  "bakeCorrections": [],
+  "recheck": {
+    "commits": [
+      "e52e6f3d",
+      "4db60bf0"
+    ],
+    "scope": "Only the failed attributes fixed in data and the San Marco features with the same cause.",
+    "result": "The San Giorgio notes and Today height and the Fondaco heights now read as recorded above; the reader cards were re-rendered.",
+    "tests": "test/open-structure-roofs.test.js and test/city-evidence.test.js failed before the fixes and pass after them."
+  },
   "visual": {
     "cameras": [
       "san-marco-1997-overview",
@@ -404,7 +412,7 @@
       {
         "item": "Fondaco height cites only the orthophoto",
         "result": "fails",
-        "check": "Still cited only the orthophoto, which cannot measure height. Fixed in e52e6f3d by citing OpenStreetMap way 449267983 (height 21 m) with a note."
+        "check": "Still cited only the orthophoto, which cannot measure height. Fixed in 4db60bf0 by citing CTRN records 2848228 and 2848960 (21.06 m and 20.08 m from foot to eaves) with a note."
       },
       {
         "item": "Event records (Campanile 1902 and 1912, Fondaco fire, San Giorgio 1791 and 1951, Teatro Verde)",
@@ -413,6 +421,7 @@
       }
     ]
   },
+  "bakeCorrections": [],
   "sourcesOpened": [
     "https://apollo-magazine.com/oldest-drawing-venice-niccolo-da-poggibonsi/",
     "https://archive.org/details/guidaartisticae00selvgoog/page/n59/mode/1up",
@@ -467,7 +476,6 @@
     "https://www.openstreetmap.org/node/7578687313",
     "https://www.openstreetmap.org/way/138803475",
     "https://www.openstreetmap.org/way/138804537",
-    "https://www.openstreetmap.org/way/449267983",
     "https://www.openstreetmap.org/way/813451645/history/3",
     "https://www.openstreetmap.org/way/813824921/history/2",
     "https://www.teatrolafenice.it/fondazione-teatro-la-fenice/storia/",
@@ -488,8 +496,8 @@
     "reviewer": "Independent final review · san-marco (Claude)",
     "date": "2026-11-28",
     "note": {
-      "en": "All 12 sampled walls take their CTRN or OpenStreetMap heights as their records state. The earlier audit’s corrections hold: the 52 kept walls and 38 tall components carry 1997 pipeline grades and keys, Teatro Verde is no longer a roofed block, and San Giorgio’s tower follows the 1970 survey. The Fondaco height, which still cited only an orthophoto, now cites the tagged building part (1 of 106 attributes, fixed), and the fixed views show no visible errors.",
-      "it": "Tutti i 12 muri del campione hanno le altezze CTRN od OpenStreetMap indicate nelle schede. Le correzioni della verifica precedente risultano applicate: i 52 muri mantenuti e i 38 corpi alti hanno gradi e chiavi della pipeline del 1997, il Teatro Verde non è più un volume coperto e il campanile di San Giorgio segue il rilievo del 1970. L’altezza del Fondaco, che citava ancora solo un’ortofoto, cita ora la parte dell’edificio con l’altezza indicata (1 attributo su 106, corretto), e le viste fisse non mostrano errori visibili."
+      "en": "All 12 sampled walls take their CTRN or OpenStreetMap heights as their records state. The earlier audit’s corrections hold: the 52 kept walls and 38 tall components carry 1997 pipeline grades and keys, Teatro Verde is no longer a roofed block, and San Giorgio’s tower follows the 1970 survey. The Fondaco height, which still cited only an orthophoto, now cites the CTRN survey of the standing building (1 of 106 attributes, fixed), and the fixed views show no visible errors.",
+      "it": "Tutti i 12 muri del campione hanno le altezze CTRN od OpenStreetMap indicate nelle schede. Le correzioni della verifica precedente risultano applicate: i 52 muri mantenuti e i 38 corpi alti hanno gradi e chiavi della pipeline del 1997, il Teatro Verde non è più un volume coperto e il campanile di San Giorgio segue il rilievo del 1970. L’altezza del Fondaco, che citava ancora solo un’ortofoto, cita ora il rilievo CTRN dell’edificio esistente (1 attributo su 106, corretto), e le viste fisse non mostrano errori visibili."
     },
     "record": "/reviews/district-audits/san-marco-1997-independent-final.json"
   }

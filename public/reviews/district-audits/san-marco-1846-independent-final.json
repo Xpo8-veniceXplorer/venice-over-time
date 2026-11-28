@@ -8,8 +8,8 @@
   "date": "2026-11-28",
   "record": "/reviews/district-audits/san-marco-1846-independent-final.json",
   "note": {
-    "en": "Eleven of the 12 sampled walls match their 1808 parcels and the storey rule, but the wall of the Mint is a 36 m² remnant of its 1,174 m² parcel that still claims the full outline, the housing storey rule and a house façade (3 of 101 attributes fail). Fixing it, with the 57 remnants and 22 public buildings that share the causes, needs a re-bake. The San Giorgio card now describes the scene from c. 1729 to 1913 instead of the 1500 proxy.",
-    "it": "Undici dei 12 muri del campione corrispondono alle particelle del 1808 e alla regola dei piani, ma il muro della Zecca è un residuo di 36 m² della particella di 1.174 m² e riporta ancora l’intera sagoma, la regola dei piani delle abitazioni e una facciata da casa (3 attributi su 101 non conformi). La correzione, estesa ai 57 residui e ai 22 edifici pubblici con le stesse cause, richiede una nuova elaborazione. La scheda di San Giorgio descrive ora la scena dal 1729 circa al 1913 invece del sostituto del 1500."
+    "en": "Eleven of the 12 sampled walls match their 1808 parcels and the storey rule, but the wall of the Mint is a 36 m² remnant of its 1,174 m² parcel that still claims the full outline, the housing storey rule and a house façade. With the Fondaco height, which cited no measurement and now cites the CTRN survey, 4 of 101 attributes fail. Fixing the Mint, with the 57 remnants and 22 public buildings that share its causes, needs a re-bake; the San Giorgio card now describes the scene from c. 1729 to 1913.",
+    "it": "Undici dei 12 muri del campione corrispondono alle particelle del 1808 e alla regola dei piani, ma il muro della Zecca è un residuo di 36 m² della particella di 1.174 m² e riporta ancora l’intera sagoma, la regola dei piani delle abitazioni e una facciata da casa. Con l’altezza del Fondaco, che non citava alcuna misura e ora cita il rilievo CTRN, 4 attributi su 101 non sono conformi. La correzione della Zecca, estesa ai 57 residui e ai 22 edifici pubblici con le stesse cause, richiede una nuova elaborazione; la scheda di San Giorgio descrive ora la scena dal 1729 circa al 1913."
   },
   "method": {
     "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row, on the shipped head 0beff464 after the #265 re-bake; main has since moved to 5464110d without touching the city tiles or these records. A seeded draw of 12 ordinary walls from the decoded tiles and every mandatory ID of the row were checked attribute by attribute against the reader card, the cited sources, the 1808 register and the tile geometry. The row was viewed from its fixed review cameras on a local release build. Failed attributes that needed no re-bake were fixed and only those were re-checked.",
@@ -53,8 +53,8 @@
   },
   "audit": {
     "attributesChecked": 101,
-    "failed": 3,
-    "failureRate": 0.0297,
+    "failed": 4,
+    "failureRate": 0.0396,
     "threshold": 0.02,
     "visibleErrors": 0,
     "verdict": "corrections-required",
@@ -84,8 +84,12 @@
           "appearance": "C",
           "date": "C"
         },
-        "decision": "holds",
-        "check": "The 1505–08 building stands; its outline and the 21.8 m model, close to the 21 m tagged on OpenStreetMap way 449267983, hold at C."
+        "decision": "fails",
+        "failedAttributes": [
+          "height"
+        ],
+        "check": "The 1505–08 building stands; its outline, roof, appearance and date hold at C. Height C cited only plans, views or the outline, none of which can measure height. It now cites CTRN records 2848228 and 2848960, which measure the standing building at 21.06 m and 20.08 m from foot to eaves against the model’s 21.8 m.",
+        "resolution": "Fixed in 4db60bf0 and re-checked."
       },
       {
         "id": "san-giorgio-maggiore",
@@ -361,7 +365,49 @@
       ],
       "finding": "The note described only the 1500 proxy.",
       "resolution": "Fixed in e52e6f3d and re-checked."
+    },
+    {
+      "ids": [
+        "fondaco-dei-tedeschi"
+      ],
+      "attributes": [
+        "height"
+      ],
+      "stated": {
+        "height": "C"
+      },
+      "finding": "The height cited plans, views or the outline, which cannot measure height.",
+      "resolution": "Fixed in 4db60bf0 and re-checked."
     }
+  ],
+  "recheck": {
+    "commits": [
+      "e52e6f3d",
+      "4db60bf0"
+    ],
+    "scope": "Only the failed attributes fixed in data and the San Marco features with the same cause.",
+    "result": "The San Giorgio notes and Today height and the Fondaco heights now read as recorded above; the reader cards were re-rendered.",
+    "tests": "test/open-structure-roofs.test.js and test/city-evidence.test.js failed before the fixes and pass after them."
+  },
+  "visual": {
+    "cameras": [
+      "san-marco-1846-overview",
+      "san-marco-1846-boundary",
+      "campanile-di-san-marco-1846-first",
+      "campanile-di-san-marco-1846-second",
+      "campanile-di-san-marco-1846-third",
+      "san-giorgio-maggiore-1846-route",
+      "san-giorgio-maggiore-1846-first",
+      "fondaco-1846-rialto-first"
+    ],
+    "result": "No visible error beyond the placeholder San Giorgio bell tower, which its D height states (listed for the next bake). San Geminiano is correctly absent, and there is no Accademia bridge yet."
+  },
+  "checksRun": [
+    "The seeded draw above, with `scripts/city-audit-tiles.mjs` and `scripts/city-audit-inventory.py` on the shipped tiles.",
+    "Every sampled wall’s reader card rendered with `featureCard` from `src/review-reader.js`, and its tile properties and evidence key read from `public/city/tiles`.",
+    "Drawn outlines compared with the 1808 parcels of `data/period-city/parcels-1846.geojson.gz` and the 1500 and c. 1729 block exports (IoU), heights with the storey rule, the Today height table and its CTRN record, and parcel uses with the pinned 1808 register (`venice_1808_landregister_textual_entries.csv` at commit 15dafe2, SHA-256 846f009f…f21f31).",
+    "`scripts/review-cameras.mjs` with the plan filtered to San Marco: the district overview and boundary, the Piazza north frontage where defined, the campanile’s three approaches, three San Giorgio views and the Rialto view of the Fondaco, on a local release build of the shipped head in Chrome at 1280×800.",
+    "`npm run lint`, `npm run typecheck`, `npm test` and `npm run build`, and the Playwright specs listed in the PR."
   ],
   "bakeCorrections": [
     {
@@ -432,7 +478,8 @@
         "c1863",
         "c1886",
         "1913"
-      ]
+      ],
+      "blocking": true
     },
     {
       "pipeline": "scripts/period_city/parcels (storey rule) and scripts/period_city/bake.py",
@@ -467,7 +514,8 @@
         "c1863",
         "c1886",
         "1913"
-      ]
+      ],
+      "blocking": true
     },
     {
       "pipeline": "scripts/period_city/bake.py (kept stock walls, `keptStock` bespoke and special) and scripts/city-geography.py",
@@ -557,30 +605,9 @@
         "appearance",
         "date"
       ],
-      "change": "These walls keep the modern placeholder massing (height_source atlas-modern-massing) with height D and no evidence key, so the card falls back to the district record with appearance and date D. Give them six grades and an evidence key, as #265 did for 1997 and Today: carry the Today height at C where the building persisted, or the 1808 estimate, and take the date from the 1808 register, the edition plan or the dated event that keeps them (for example `libreria-sansoviniana-built` and `procuratie-nuove-built`)."
-    }
-  ],
-  "visual": {
-    "cameras": [
-      "san-marco-1846-overview",
-      "san-marco-1846-boundary",
-      "campanile-di-san-marco-1846-first",
-      "campanile-di-san-marco-1846-second",
-      "campanile-di-san-marco-1846-third",
-      "san-giorgio-maggiore-1846-route",
-      "san-giorgio-maggiore-1846-first",
-      "fondaco-1846-rialto-first"
-    ],
-    "result": "No visible error beyond the placeholder San Giorgio bell tower, which its D height states (listed for the next bake). San Geminiano is correctly absent, and there is no Accademia bridge yet."
-  },
-  "checksRun": [
-    "The seeded draw above, with `scripts/city-audit-tiles.mjs` and `scripts/city-audit-inventory.py` on the shipped tiles.",
-    "Every sampled wall’s reader card rendered with `featureCard` from `src/review-reader.js`, and its tile properties and evidence key read from `public/city/tiles`.",
-    "Drawn outlines compared with the 1808 parcels of `data/period-city/parcels-1846.geojson.gz` and the 1500 and c. 1729 block exports (IoU), heights with the storey rule, the Today height table and its CTRN record, and parcel uses with the pinned 1808 register (`venice_1808_landregister_textual_entries.csv` at commit 15dafe2, SHA-256 846f009f…f21f31).",
-    "`scripts/review-cameras.mjs` with the plan filtered to San Marco: the district overview and boundary, the Piazza north frontage where defined, the campanile’s three approaches, three San Giorgio views and the Rialto view of the Fondaco, on a local release build of the shipped head in Chrome at 1280×800.",
-    "`npm run lint`, `npm run typecheck`, `npm test` and `npm run build`, and the Playwright specs listed in the PR."
-  ],
-  "nonBlocking": [
+      "change": "These walls keep the modern placeholder massing (height_source atlas-modern-massing) with height D and no evidence key, so the card falls back to the district record with appearance and date D. Give them six grades and an evidence key, as #265 did for 1997 and Today: carry the Today height at C where the building persisted, or the 1808 estimate, and take the date from the 1808 register, the edition plan or the dated event that keeps them (for example `libreria-sansoviniana-built` and `procuratie-nuove-built`).",
+      "blocking": true
+    },
     {
       "ids": [
         "osm-3978244592-6130e9187370a4aa",
@@ -592,9 +619,11 @@
         "c1863",
         "c1886",
         "1913"
-      ]
+      ],
+      "blocking": false
     }
   ],
+  "bakeCorrectionsNote": "Entries with blocking false are failures below the 2% threshold, or causes found in another San Marco row, that the next bake should also correct. They do not hold this row at corrections-required.",
   "sourcesOpened": [
     "https://apollo-magazine.com/oldest-drawing-venice-niccolo-da-poggibonsi/",
     "https://archive.org/details/guidaartisticae00selvgoog/page/n59/mode/1up",
@@ -649,7 +678,6 @@
     "https://www.openstreetmap.org/node/7578687313",
     "https://www.openstreetmap.org/way/138803475",
     "https://www.openstreetmap.org/way/138804537",
-    "https://www.openstreetmap.org/way/449267983",
     "https://www.openstreetmap.org/way/813451645/history/3",
     "https://www.openstreetmap.org/way/813824921/history/2",
     "https://www.teatrolafenice.it/fondazione-teatro-la-fenice/storia/",
@@ -670,8 +698,8 @@
     "reviewer": "Independent final review · san-marco (Claude)",
     "date": "2026-11-28",
     "note": {
-      "en": "Eleven of the 12 sampled walls match their 1808 parcels and the storey rule, but the wall of the Mint is a 36 m² remnant of its 1,174 m² parcel that still claims the full outline, the housing storey rule and a house façade (3 of 101 attributes fail). Fixing it, with the 57 remnants and 22 public buildings that share the causes, needs a re-bake. The San Giorgio card now describes the scene from c. 1729 to 1913 instead of the 1500 proxy.",
-      "it": "Undici dei 12 muri del campione corrispondono alle particelle del 1808 e alla regola dei piani, ma il muro della Zecca è un residuo di 36 m² della particella di 1.174 m² e riporta ancora l’intera sagoma, la regola dei piani delle abitazioni e una facciata da casa (3 attributi su 101 non conformi). La correzione, estesa ai 57 residui e ai 22 edifici pubblici con le stesse cause, richiede una nuova elaborazione. La scheda di San Giorgio descrive ora la scena dal 1729 circa al 1913 invece del sostituto del 1500."
+      "en": "Eleven of the 12 sampled walls match their 1808 parcels and the storey rule, but the wall of the Mint is a 36 m² remnant of its 1,174 m² parcel that still claims the full outline, the housing storey rule and a house façade. With the Fondaco height, which cited no measurement and now cites the CTRN survey, 4 of 101 attributes fail. Fixing the Mint, with the 57 remnants and 22 public buildings that share its causes, needs a re-bake; the San Giorgio card now describes the scene from c. 1729 to 1913.",
+      "it": "Undici dei 12 muri del campione corrispondono alle particelle del 1808 e alla regola dei piani, ma il muro della Zecca è un residuo di 36 m² della particella di 1.174 m² e riporta ancora l’intera sagoma, la regola dei piani delle abitazioni e una facciata da casa. Con l’altezza del Fondaco, che non citava alcuna misura e ora cita il rilievo CTRN, 4 attributi su 101 non sono conformi. La correzione della Zecca, estesa ai 57 residui e ai 22 edifici pubblici con le stesse cause, richiede una nuova elaborazione; la scheda di San Giorgio descrive ora la scena dal 1729 circa al 1913."
     },
     "record": "/reviews/district-audits/san-marco-1846-independent-final.json"
   }

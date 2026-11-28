@@ -8,8 +8,8 @@
   "date": "2026-11-28",
   "record": "/reviews/district-audits/san-marco-c1863-independent-final.json",
   "note": {
-    "en": "All 12 sampled walls match their 1808 parcels and the storey rule, and the campanile, the Fondaco and San Giorgio hold their grades and dated events (0 of 100 attributes fail). The San Giorgio card, which described only the 1500 proxy, now describes the scene from c. 1729 to 1913. The fixed views show the iron Accademia bridge of 1854 and no visible errors; the San Giorgio bell tower stays a placeholder block, as its D height states.",
-    "it": "Tutti i 12 muri del campione corrispondono alle particelle del 1808 e alla regola dei piani, e il campanile, il Fondaco e San Giorgio confermano gradi ed eventi datati (0 attributi su 100 non conformi). La scheda di San Giorgio, che descriveva solo il sostituto del 1500, descrive ora la scena dal 1729 circa al 1913. Le viste fisse mostrano il ponte in ferro dell’Accademia del 1854 e nessun errore visibile; il campanile di San Giorgio resta un volume segnaposto, come indica il grado D dell’altezza."
+    "en": "All 12 sampled walls match their 1808 parcels and the storey rule, and the campanile and San Giorgio hold their grades and dated events; the Fondaco height, which cited no measurement, now cites the CTRN survey (1 of 100 attributes, fixed). The San Giorgio card, which described only the 1500 proxy, now describes the scene from c. 1729 to 1913. The fixed views show the iron Accademia bridge of 1854 and no visible errors; the San Giorgio bell tower stays a placeholder block, as its D height states.",
+    "it": "Tutti i 12 muri del campione corrispondono alle particelle del 1808 e alla regola dei piani, e il campanile e San Giorgio confermano gradi ed eventi datati; l’altezza del Fondaco, che non citava alcuna misura, cita ora il rilievo CTRN (1 attributo su 100, corretto). La scheda di San Giorgio, che descriveva solo il sostituto del 1500, descrive ora la scena dal 1729 circa al 1913. Le viste fisse mostrano il ponte in ferro dell’Accademia del 1854 e nessun errore visibile; il campanile di San Giorgio resta un volume segnaposto, come indica il grado D dell’altezza."
   },
   "method": {
     "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row, on the shipped head 0beff464 after the #265 re-bake; main has since moved to 5464110d without touching the city tiles or these records. A seeded draw of 12 ordinary walls from the decoded tiles and every mandatory ID of the row were checked attribute by attribute against the reader card, the cited sources, the 1808 register and the tile geometry. The row was viewed from its fixed review cameras on a local release build. Failed attributes that needed no re-bake were fixed and only those were re-checked.",
@@ -52,8 +52,8 @@
   },
   "audit": {
     "attributesChecked": 100,
-    "failed": 0,
-    "failureRate": 0.0,
+    "failed": 1,
+    "failureRate": 0.01,
     "threshold": 0.02,
     "visibleErrors": 0,
     "verdict": "passed",
@@ -83,8 +83,12 @@
           "appearance": "C",
           "date": "C"
         },
-        "decision": "holds",
-        "check": "The 1505–08 building stands; its outline and the 21.8 m model, close to the 21 m tagged on OpenStreetMap way 449267983, hold at C."
+        "decision": "fails",
+        "failedAttributes": [
+          "height"
+        ],
+        "check": "The 1505–08 building stands; its outline, roof, appearance and date hold at C. Height C cited only plans, views or the outline, none of which can measure height. It now cites CTRN records 2848228 and 2848960, which measure the standing building at 21.06 m and 20.08 m from foot to eaves against the model’s 21.8 m.",
+        "resolution": "Fixed in 4db60bf0 and re-checked."
       },
       {
         "id": "san-giorgio-maggiore",
@@ -332,9 +336,30 @@
       ],
       "finding": "The note described only the 1500 proxy, not the c. 1729 to 1913 scene.",
       "resolution": "Fixed in e52e6f3d and re-checked."
+    },
+    {
+      "ids": [
+        "fondaco-dei-tedeschi"
+      ],
+      "attributes": [
+        "height"
+      ],
+      "stated": {
+        "height": "C"
+      },
+      "finding": "The height cited plans, views or the outline, which cannot measure height.",
+      "resolution": "Fixed in 4db60bf0 and re-checked."
     }
   ],
-  "bakeCorrections": [],
+  "recheck": {
+    "commits": [
+      "e52e6f3d",
+      "4db60bf0"
+    ],
+    "scope": "Only the failed attributes fixed in data and the San Marco features with the same cause.",
+    "result": "The San Giorgio notes and Today height and the Fondaco heights now read as recorded above; the reader cards were re-rendered.",
+    "tests": "test/open-structure-roofs.test.js and test/city-evidence.test.js failed before the fixes and pass after them."
+  },
   "visual": {
     "cameras": [
       "san-marco-c1863-overview",
@@ -355,16 +380,17 @@
     "`scripts/review-cameras.mjs` with the plan filtered to San Marco: the district overview and boundary, the Piazza north frontage where defined, the campanile’s three approaches, three San Giorgio views and the Rialto view of the Fondaco, on a local release build of the shipped head in Chrome at 1280×800.",
     "`npm run lint`, `npm run typecheck`, `npm test` and `npm run build`, and the Playwright specs listed in the PR."
   ],
-  "nonBlocking": [
+  "bakeCorrections": [
     {
       "ids": [
         "osm-3978244592-6130e9187370a4aa",
         "osm-7772233822-b93d68e722cba9d2"
       ],
-      "change": "Carry the 1970 survey model of the San Giorgio bell tower back to 1846–1913, as recorded in the 1846 record.",
+      "change": "Carry the 1970 survey model of the San Giorgio bell tower back to 1846–1913, as listed in the 1846 record.",
       "editions": [
         "c1863"
-      ]
+      ],
+      "blocking": false
     },
     {
       "ids": [
@@ -449,9 +475,11 @@
       "change": "The 77 kept walls of this edition share the cause that fails the c. 1729 and 1913 samples (height, appearance and date D on the district record). None was drawn here; the correction is listed in the c. 1729 record.",
       "editions": [
         "c1863"
-      ]
+      ],
+      "blocking": false
     }
   ],
+  "bakeCorrectionsNote": "Entries with blocking false are failures below the 2% threshold, or causes found in another San Marco row, that the next bake should also correct. They do not hold this row at corrections-required.",
   "sourcesOpened": [
     "https://apollo-magazine.com/oldest-drawing-venice-niccolo-da-poggibonsi/",
     "https://archive.org/details/guidaartisticae00selvgoog/page/n59/mode/1up",
@@ -506,7 +534,6 @@
     "https://www.openstreetmap.org/node/7578687313",
     "https://www.openstreetmap.org/way/138803475",
     "https://www.openstreetmap.org/way/138804537",
-    "https://www.openstreetmap.org/way/449267983",
     "https://www.openstreetmap.org/way/813451645/history/3",
     "https://www.openstreetmap.org/way/813824921/history/2",
     "https://www.teatrolafenice.it/fondazione-teatro-la-fenice/storia/",
@@ -527,8 +554,8 @@
     "reviewer": "Independent final review · san-marco (Claude)",
     "date": "2026-11-28",
     "note": {
-      "en": "All 12 sampled walls match their 1808 parcels and the storey rule, and the campanile, the Fondaco and San Giorgio hold their grades and dated events (0 of 100 attributes fail). The San Giorgio card, which described only the 1500 proxy, now describes the scene from c. 1729 to 1913. The fixed views show the iron Accademia bridge of 1854 and no visible errors; the San Giorgio bell tower stays a placeholder block, as its D height states.",
-      "it": "Tutti i 12 muri del campione corrispondono alle particelle del 1808 e alla regola dei piani, e il campanile, il Fondaco e San Giorgio confermano gradi ed eventi datati (0 attributi su 100 non conformi). La scheda di San Giorgio, che descriveva solo il sostituto del 1500, descrive ora la scena dal 1729 circa al 1913. Le viste fisse mostrano il ponte in ferro dell’Accademia del 1854 e nessun errore visibile; il campanile di San Giorgio resta un volume segnaposto, come indica il grado D dell’altezza."
+      "en": "All 12 sampled walls match their 1808 parcels and the storey rule, and the campanile and San Giorgio hold their grades and dated events; the Fondaco height, which cited no measurement, now cites the CTRN survey (1 of 100 attributes, fixed). The San Giorgio card, which described only the 1500 proxy, now describes the scene from c. 1729 to 1913. The fixed views show the iron Accademia bridge of 1854 and no visible errors; the San Giorgio bell tower stays a placeholder block, as its D height states.",
+      "it": "Tutti i 12 muri del campione corrispondono alle particelle del 1808 e alla regola dei piani, e il campanile e San Giorgio confermano gradi ed eventi datati; l’altezza del Fondaco, che non citava alcuna misura, cita ora il rilievo CTRN (1 attributo su 100, corretto). La scheda di San Giorgio, che descriveva solo il sostituto del 1500, descrive ora la scena dal 1729 circa al 1913. Le viste fisse mostrano il ponte in ferro dell’Accademia del 1854 e nessun errore visibile; il campanile di San Giorgio resta un volume segnaposto, come indica il grado D dell’altezza."
     },
     "record": "/reviews/district-audits/san-marco-c1863-independent-final.json"
   }

@@ -8,8 +8,8 @@
   "date": "2026-11-28",
   "record": "/reviews/district-audits/san-marco-c1729-independent-final.json",
   "note": {
-    "en": "The c. 1729 Piazza lacks San Geminiano at its west end, demolished only in 1807, so the row needs a traced footprint and a re-bake. In the sample a Rialto wall kept for its façade shows height, appearance and date D, although the 1808 register, the Today survey and its own Canaletto-based finish support C (3 of 119 attributes fail); 117 San Marco walls share this cause. The Procuratie Nuove, the Libreria and the spired campanile hold.",
-    "it": "Nella Piazza del 1729 circa manca San Geminiano sul lato occidentale, demolita solo nel 1807; la sezione richiede quindi il tracciato della pianta e una nuova elaborazione. Nel campione un muro di Rialto mantenuto per la facciata riporta altezza, aspetto e data D, mentre il catasto del 1808, il rilievo attuale e la sua stessa finitura basata su Canaletto giustificano il grado C (3 attributi su 119 non conformi); 117 muri di San Marco hanno la stessa causa. Le Procuratie Nuove, la Libreria e il campanile con la cuspide risultano confermati."
+    "en": "The c. 1729 Piazza lacks San Geminiano at its west end, demolished only in 1807, so the row needs a traced footprint and a re-bake. In the sample a Rialto wall kept for its façade shows height, appearance and date D, although the 1808 register, the Today survey and its own Canaletto-based finish support C, a cause that 117 San Marco walls share. With the Fondaco height, which cited no measurement and now cites the CTRN survey, 4 of 119 attributes fail; the Procuratie Nuove, the Libreria and the spired campanile hold.",
+    "it": "Nella Piazza del 1729 circa manca San Geminiano sul lato occidentale, demolita solo nel 1807; la sezione richiede quindi il tracciato della pianta e una nuova elaborazione. Nel campione un muro di Rialto mantenuto per la facciata riporta altezza, aspetto e data D, mentre il catasto del 1808, il rilievo attuale e la sua stessa finitura basata su Canaletto giustificano il grado C, una causa comune a 117 muri di San Marco. Con l’altezza del Fondaco, che non citava alcuna misura e ora cita il rilievo CTRN, 4 attributi su 119 non sono conformi; le Procuratie Nuove, la Libreria e il campanile con la cuspide risultano confermati."
   },
   "method": {
     "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row, on the shipped head 0beff464 after the #265 re-bake; main has since moved to 5464110d without touching the city tiles or these records. A seeded draw of 12 ordinary walls from the decoded tiles and every mandatory ID of the row were checked attribute by attribute against the reader card, the cited sources, the 1808 register and the tile geometry. The row was viewed from its fixed review cameras on a local release build. Failed attributes that needed no re-bake were fixed and only those were re-checked.",
@@ -56,8 +56,8 @@
   },
   "audit": {
     "attributesChecked": 119,
-    "failed": 3,
-    "failureRate": 0.0252,
+    "failed": 4,
+    "failureRate": 0.0336,
     "threshold": 0.02,
     "visibleErrors": 1,
     "verdict": "corrections-required",
@@ -100,8 +100,12 @@
           "appearance": "B",
           "date": "C"
         },
-        "decision": "holds",
-        "check": "Canaletto’s view supports the canal front and chimney caps (appearance B); the outline and model height are carried from the standing building at C."
+        "decision": "fails",
+        "failedAttributes": [
+          "height"
+        ],
+        "check": "Canaletto’s view supports the canal front and chimney caps (appearance B); position, footprint, roof and date hold at C. Height C cited only plans, views or the outline, none of which can measure height. It now cites CTRN records 2848228 and 2848960, which measure the standing building at 21.06 m and 20.08 m from foot to eaves against the model’s 21.8 m.",
+        "resolution": "Fixed in 4db60bf0 and re-checked."
       },
       {
         "id": "rio-de-le-colonne-fill-before",
@@ -413,7 +417,49 @@
       ],
       "finding": "The note described only the 1500 proxy.",
       "resolution": "Fixed in e52e6f3d and re-checked."
+    },
+    {
+      "ids": [
+        "fondaco-dei-tedeschi"
+      ],
+      "attributes": [
+        "height"
+      ],
+      "stated": {
+        "height": "C"
+      },
+      "finding": "The height cited plans, views or the outline, which cannot measure height.",
+      "resolution": "Fixed in 4db60bf0 and re-checked."
     }
+  ],
+  "recheck": {
+    "commits": [
+      "e52e6f3d",
+      "4db60bf0"
+    ],
+    "scope": "Only the failed attributes fixed in data and the San Marco features with the same cause.",
+    "result": "The San Giorgio notes and Today height and the Fondaco heights now read as recorded above; the reader cards were re-rendered.",
+    "tests": "test/open-structure-roofs.test.js and test/city-evidence.test.js failed before the fixes and pass after them."
+  },
+  "visual": {
+    "cameras": [
+      "san-marco-c1729-overview",
+      "san-marco-c1729-boundary",
+      "san-marco-c1729-piazza-north",
+      "campanile-di-san-marco-c1729-first",
+      "campanile-di-san-marco-c1729-second",
+      "campanile-di-san-marco-c1729-third",
+      "san-giorgio-maggiore-c1729-route",
+      "fondaco-c1729-rialto-first"
+    ],
+    "result": "One visible error: San Geminiano is missing from the Piazza’s west end. The Procuratie Nuove, the Libreria, the campanile spire and the Fondaco’s open court are present."
+  },
+  "checksRun": [
+    "The seeded draw above, with `scripts/city-audit-tiles.mjs` and `scripts/city-audit-inventory.py` on the shipped tiles.",
+    "Every sampled wall’s reader card rendered with `featureCard` from `src/review-reader.js`, and its tile properties and evidence key read from `public/city/tiles`.",
+    "Drawn outlines compared with the 1808 parcels of `data/period-city/parcels-1846.geojson.gz` and the 1500 and c. 1729 block exports (IoU), heights with the storey rule, the Today height table and its CTRN record, and parcel uses with the pinned 1808 register (`venice_1808_landregister_textual_entries.csv` at commit 15dafe2, SHA-256 846f009f…f21f31).",
+    "`scripts/review-cameras.mjs` with the plan filtered to San Marco: the district overview and boundary, the Piazza north frontage where defined, the campanile’s three approaches, three San Giorgio views and the Rialto view of the Fondaco, on a local release build of the shipped head in Chrome at 1280×800.",
+    "`npm run lint`, `npm run typecheck`, `npm test` and `npm run build`, and the Playwright specs listed in the PR."
   ],
   "bakeCorrections": [
     {
@@ -426,7 +472,8 @@
       "editions": [
         "1500",
         "c1729"
-      ]
+      ],
+      "blocking": true
     },
     {
       "pipeline": "the c. 1729 block export and scripts/period_city/bake.py",
@@ -437,7 +484,8 @@
       "change": "The 1808 parcel of the Teatro San Benedetto, built in 1755, stands as one 18.6 m block in c. 1729. Subdivide or mask it before 1755.",
       "editions": [
         "c1729"
-      ]
+      ],
+      "blocking": true
     },
     {
       "pipeline": "scripts/period_city/bake.py (kept stock walls, `keptStock` bespoke and special) and scripts/city-geography.py",
@@ -992,28 +1040,9 @@
         "c1863",
         "c1886",
         "1913"
-      ]
+      ],
+      "blocking": true
     }
-  ],
-  "visual": {
-    "cameras": [
-      "san-marco-c1729-overview",
-      "san-marco-c1729-boundary",
-      "san-marco-c1729-piazza-north",
-      "campanile-di-san-marco-c1729-first",
-      "campanile-di-san-marco-c1729-second",
-      "campanile-di-san-marco-c1729-third",
-      "san-giorgio-maggiore-c1729-route",
-      "fondaco-c1729-rialto-first"
-    ],
-    "result": "One visible error: San Geminiano is missing from the Piazza’s west end. The Procuratie Nuove, the Libreria, the campanile spire and the Fondaco’s open court are present."
-  },
-  "checksRun": [
-    "The seeded draw above, with `scripts/city-audit-tiles.mjs` and `scripts/city-audit-inventory.py` on the shipped tiles.",
-    "Every sampled wall’s reader card rendered with `featureCard` from `src/review-reader.js`, and its tile properties and evidence key read from `public/city/tiles`.",
-    "Drawn outlines compared with the 1808 parcels of `data/period-city/parcels-1846.geojson.gz` and the 1500 and c. 1729 block exports (IoU), heights with the storey rule, the Today height table and its CTRN record, and parcel uses with the pinned 1808 register (`venice_1808_landregister_textual_entries.csv` at commit 15dafe2, SHA-256 846f009f…f21f31).",
-    "`scripts/review-cameras.mjs` with the plan filtered to San Marco: the district overview and boundary, the Piazza north frontage where defined, the campanile’s three approaches, three San Giorgio views and the Rialto view of the Fondaco, on a local release build of the shipped head in Chrome at 1280×800.",
-    "`npm run lint`, `npm run typecheck`, `npm test` and `npm run build`, and the Playwright specs listed in the PR."
   ],
   "sourcesOpened": [
     "https://apollo-magazine.com/oldest-drawing-venice-niccolo-da-poggibonsi/",
@@ -1069,7 +1098,6 @@
     "https://www.openstreetmap.org/node/7578687313",
     "https://www.openstreetmap.org/way/138803475",
     "https://www.openstreetmap.org/way/138804537",
-    "https://www.openstreetmap.org/way/449267983",
     "https://www.openstreetmap.org/way/813451645/history/3",
     "https://www.openstreetmap.org/way/813824921/history/2",
     "https://www.teatrolafenice.it/fondazione-teatro-la-fenice/storia/",
@@ -1090,8 +1118,8 @@
     "reviewer": "Independent final review · san-marco (Claude)",
     "date": "2026-11-28",
     "note": {
-      "en": "The c. 1729 Piazza lacks San Geminiano at its west end, demolished only in 1807, so the row needs a traced footprint and a re-bake. In the sample a Rialto wall kept for its façade shows height, appearance and date D, although the 1808 register, the Today survey and its own Canaletto-based finish support C (3 of 119 attributes fail); 117 San Marco walls share this cause. The Procuratie Nuove, the Libreria and the spired campanile hold.",
-      "it": "Nella Piazza del 1729 circa manca San Geminiano sul lato occidentale, demolita solo nel 1807; la sezione richiede quindi il tracciato della pianta e una nuova elaborazione. Nel campione un muro di Rialto mantenuto per la facciata riporta altezza, aspetto e data D, mentre il catasto del 1808, il rilievo attuale e la sua stessa finitura basata su Canaletto giustificano il grado C (3 attributi su 119 non conformi); 117 muri di San Marco hanno la stessa causa. Le Procuratie Nuove, la Libreria e il campanile con la cuspide risultano confermati."
+      "en": "The c. 1729 Piazza lacks San Geminiano at its west end, demolished only in 1807, so the row needs a traced footprint and a re-bake. In the sample a Rialto wall kept for its façade shows height, appearance and date D, although the 1808 register, the Today survey and its own Canaletto-based finish support C, a cause that 117 San Marco walls share. With the Fondaco height, which cited no measurement and now cites the CTRN survey, 4 of 119 attributes fail; the Procuratie Nuove, the Libreria and the spired campanile hold.",
+      "it": "Nella Piazza del 1729 circa manca San Geminiano sul lato occidentale, demolita solo nel 1807; la sezione richiede quindi il tracciato della pianta e una nuova elaborazione. Nel campione un muro di Rialto mantenuto per la facciata riporta altezza, aspetto e data D, mentre il catasto del 1808, il rilievo attuale e la sua stessa finitura basata su Canaletto giustificano il grado C, una causa comune a 117 muri di San Marco. Con l’altezza del Fondaco, che non citava alcuna misura e ora cita il rilievo CTRN, 4 attributi su 119 non sono conformi; le Procuratie Nuove, la Libreria e il campanile con la cuspide risultano confermati."
     },
     "record": "/reviews/district-audits/san-marco-c1729-independent-final.json"
   }

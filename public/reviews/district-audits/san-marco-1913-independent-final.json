@@ -8,8 +8,8 @@
   "date": "2026-11-28",
   "record": "/reviews/district-audits/san-marco-1913-independent-final.json",
   "note": {
-    "en": "A Libreria component over the Mint’s parcel is drawn as kept modern massing at 13 m with height and date D, although the Today survey measures 16.32 m and the atlas dates the Libreria to 1537–1588; with the Fondaco’s unsourced height D, 3 of 100 attributes fail. The Fondaco height now has a source and grade C, but the 79 kept walls in San Marco need a re-bake. The rebuilt campanile, measured by Donghi in June 1913, holds at A.",
-    "it": "Un corpo della Libreria sulla particella della Zecca è reso come volume moderno mantenuto a 13 m, con altezza e data D, mentre il rilievo attuale indica 16,32 m e l’atlante data la Libreria al 1537–1588; con l’altezza D senza fonte del Fondaco, 3 attributi su 100 non sono conformi. L’altezza del Fondaco ha ora una fonte e il grado C, ma i 79 muri mantenuti a San Marco richiedono una nuova elaborazione. Il campanile ricostruito, misurato da Donghi nel giugno 1913, conferma il grado A."
+    "en": "A Libreria component over the Mint’s parcel is drawn as kept modern massing at 13 m with height and date D, although the Today survey measures 16.32 m and the atlas dates the Libreria to 1537–1588; with the Fondaco’s unsourced height D, 3 of 100 attributes fail. The Fondaco height now cites the CTRN survey at C, but the 79 kept walls in San Marco need a re-bake. The rebuilt campanile, measured by Donghi in June 1913, holds at A.",
+    "it": "Un corpo della Libreria sulla particella della Zecca è reso come volume moderno mantenuto a 13 m, con altezza e data D, mentre il rilievo attuale indica 16,32 m e l’atlante data la Libreria al 1537–1588; con l’altezza D senza fonte del Fondaco, 3 attributi su 100 non sono conformi. L’altezza del Fondaco cita ora il rilievo CTRN con grado C, ma i 79 muri mantenuti a San Marco richiedono una nuova elaborazione. Il campanile ricostruito, misurato da Donghi nel giugno 1913, conferma il grado A."
   },
   "method": {
     "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row, on the shipped head 0beff464 after the #265 re-bake; main has since moved to 5464110d without touching the city tiles or these records. A seeded draw of 12 ordinary walls from the decoded tiles and every mandatory ID of the row were checked attribute by attribute against the reader card, the cited sources, the 1808 register and the tile geometry. The row was viewed from its fixed review cameras on a local release build. Failed attributes that needed no re-bake were fixed and only those were re-checked.",
@@ -87,8 +87,8 @@
         "failedAttributes": [
           "height"
         ],
-        "check": "Height D cited no source, while the same 21.8 m model is C in c. 1886 and 1997 and OpenStreetMap tags a part of the standing building at 21 m. Now graded C with OpenStreetMap way 449267983 and Filippi’s September 1908 photograph. Position, footprint, roof (Molteni, C) and appearance (Filippi, C) hold.",
-        "resolution": "Fixed in e52e6f3d and re-checked."
+        "check": "Height D cited no source, although CTRN records 2848228 and 2848960 measure the standing building at 21.06 m and 20.08 m from foot to eaves against the model’s 21.8 m. Now graded C with the CTRN survey and Filippi’s September 1908 photograph. Position, footprint, roof (Molteni, C) and appearance (Filippi, C) hold.",
+        "resolution": "Fixed in e52e6f3d and 4db60bf0, and re-checked."
       },
       {
         "id": "san-giorgio-maggiore",
@@ -356,8 +356,8 @@
       "stated": {
         "height": "D"
       },
-      "finding": "Height D with no source, inconsistent with the C grades of the same model.",
-      "resolution": "Fixed in e52e6f3d (src/fondaco-1913-evidence.js) and re-checked."
+      "finding": "Height D with no source, although the CTRN survey measures the standing building.",
+      "resolution": "Fixed in e52e6f3d and 4db60bf0 (src/fondaco-1913-evidence.js) and re-checked."
     },
     {
       "ids": [
@@ -369,6 +369,35 @@
       "finding": "The note described only the 1500 proxy.",
       "resolution": "Fixed in e52e6f3d and re-checked."
     }
+  ],
+  "recheck": {
+    "commits": [
+      "e52e6f3d",
+      "4db60bf0"
+    ],
+    "scope": "Only the failed attributes fixed in data and the San Marco features with the same cause.",
+    "result": "The San Giorgio notes and Today height and the Fondaco heights now read as recorded above; the reader cards were re-rendered.",
+    "tests": "test/open-structure-roofs.test.js and test/city-evidence.test.js failed before the fixes and pass after them."
+  },
+  "visual": {
+    "cameras": [
+      "san-marco-1913-overview",
+      "san-marco-1913-boundary",
+      "campanile-di-san-marco-1913-first",
+      "campanile-di-san-marco-1913-second",
+      "campanile-di-san-marco-1913-third",
+      "san-giorgio-maggiore-1913-route",
+      "san-giorgio-maggiore-1913-first",
+      "fondaco-1913-rialto-first"
+    ],
+    "result": "No visible errors beyond the San Giorgio bell tower’s disclosed placeholder. The rebuilt campanile, the Fondaco’s glazed court and the San Giorgio crossing dome are present."
+  },
+  "checksRun": [
+    "The seeded draw above, with `scripts/city-audit-tiles.mjs` and `scripts/city-audit-inventory.py` on the shipped tiles.",
+    "Every sampled wall’s reader card rendered with `featureCard` from `src/review-reader.js`, and its tile properties and evidence key read from `public/city/tiles`.",
+    "Drawn outlines compared with the 1808 parcels of `data/period-city/parcels-1846.geojson.gz` and the 1500 and c. 1729 block exports (IoU), heights with the storey rule, the Today height table and its CTRN record, and parcel uses with the pinned 1808 register (`venice_1808_landregister_textual_entries.csv` at commit 15dafe2, SHA-256 846f009f…f21f31).",
+    "`scripts/review-cameras.mjs` with the plan filtered to San Marco: the district overview and boundary, the Piazza north frontage where defined, the campanile’s three approaches, three San Giorgio views and the Rialto view of the Fondaco, on a local release build of the shipped head in Chrome at 1280×800.",
+    "`npm run lint`, `npm run typecheck`, `npm test` and `npm run build`, and the Playwright specs listed in the PR."
   ],
   "bakeCorrections": [
     {
@@ -461,41 +490,22 @@
         "appearance",
         "date"
       ],
-      "change": "These walls keep the modern placeholder massing (height_source atlas-modern-massing) with height D and no evidence key, so the card falls back to the district record with appearance and date D. Give them six grades and an evidence key, as #265 did for 1997 and Today: carry the Today height at C where the building persisted, or the 1808 estimate, and take the date from the 1808 register, the edition plan or the dated event that keeps them (for example `libreria-sansoviniana-built` and `procuratie-nuove-built`)."
-    }
-  ],
-  "visual": {
-    "cameras": [
-      "san-marco-1913-overview",
-      "san-marco-1913-boundary",
-      "campanile-di-san-marco-1913-first",
-      "campanile-di-san-marco-1913-second",
-      "campanile-di-san-marco-1913-third",
-      "san-giorgio-maggiore-1913-route",
-      "san-giorgio-maggiore-1913-first",
-      "fondaco-1913-rialto-first"
-    ],
-    "result": "No visible errors beyond the San Giorgio bell tower’s disclosed placeholder. The rebuilt campanile, the Fondaco’s glazed court and the San Giorgio crossing dome are present."
-  },
-  "checksRun": [
-    "The seeded draw above, with `scripts/city-audit-tiles.mjs` and `scripts/city-audit-inventory.py` on the shipped tiles.",
-    "Every sampled wall’s reader card rendered with `featureCard` from `src/review-reader.js`, and its tile properties and evidence key read from `public/city/tiles`.",
-    "Drawn outlines compared with the 1808 parcels of `data/period-city/parcels-1846.geojson.gz` and the 1500 and c. 1729 block exports (IoU), heights with the storey rule, the Today height table and its CTRN record, and parcel uses with the pinned 1808 register (`venice_1808_landregister_textual_entries.csv` at commit 15dafe2, SHA-256 846f009f…f21f31).",
-    "`scripts/review-cameras.mjs` with the plan filtered to San Marco: the district overview and boundary, the Piazza north frontage where defined, the campanile’s three approaches, three San Giorgio views and the Rialto view of the Fondaco, on a local release build of the shipped head in Chrome at 1280×800.",
-    "`npm run lint`, `npm run typecheck`, `npm test` and `npm run build`, and the Playwright specs listed in the PR."
-  ],
-  "nonBlocking": [
+      "change": "These walls keep the modern placeholder massing (height_source atlas-modern-massing) with height D and no evidence key, so the card falls back to the district record with appearance and date D. Give them six grades and an evidence key, as #265 did for 1997 and Today: carry the Today height at C where the building persisted, or the 1808 estimate, and take the date from the 1808 register, the edition plan or the dated event that keeps them (for example `libreria-sansoviniana-built` and `procuratie-nuove-built`).",
+      "blocking": true
+    },
     {
       "ids": [
         "osm-3978244592-6130e9187370a4aa",
         "osm-7772233822-b93d68e722cba9d2"
       ],
-      "change": "Carry the 1970 survey model of the San Giorgio bell tower back to 1846–1913, as recorded in the 1846 record.",
+      "change": "Carry the 1970 survey model of the San Giorgio bell tower back to 1846–1913, as listed in the 1846 record.",
       "editions": [
         "1913"
-      ]
+      ],
+      "blocking": false
     }
   ],
+  "bakeCorrectionsNote": "Entries with blocking false are failures below the 2% threshold, or causes found in another San Marco row, that the next bake should also correct. They do not hold this row at corrections-required.",
   "sourcesOpened": [
     "https://apollo-magazine.com/oldest-drawing-venice-niccolo-da-poggibonsi/",
     "https://archive.org/details/guidaartisticae00selvgoog/page/n59/mode/1up",
@@ -550,7 +560,6 @@
     "https://www.openstreetmap.org/node/7578687313",
     "https://www.openstreetmap.org/way/138803475",
     "https://www.openstreetmap.org/way/138804537",
-    "https://www.openstreetmap.org/way/449267983",
     "https://www.openstreetmap.org/way/813451645/history/3",
     "https://www.openstreetmap.org/way/813824921/history/2",
     "https://www.teatrolafenice.it/fondazione-teatro-la-fenice/storia/",
@@ -571,8 +580,8 @@
     "reviewer": "Independent final review · san-marco (Claude)",
     "date": "2026-11-28",
     "note": {
-      "en": "A Libreria component over the Mint’s parcel is drawn as kept modern massing at 13 m with height and date D, although the Today survey measures 16.32 m and the atlas dates the Libreria to 1537–1588; with the Fondaco’s unsourced height D, 3 of 100 attributes fail. The Fondaco height now has a source and grade C, but the 79 kept walls in San Marco need a re-bake. The rebuilt campanile, measured by Donghi in June 1913, holds at A.",
-      "it": "Un corpo della Libreria sulla particella della Zecca è reso come volume moderno mantenuto a 13 m, con altezza e data D, mentre il rilievo attuale indica 16,32 m e l’atlante data la Libreria al 1537–1588; con l’altezza D senza fonte del Fondaco, 3 attributi su 100 non sono conformi. L’altezza del Fondaco ha ora una fonte e il grado C, ma i 79 muri mantenuti a San Marco richiedono una nuova elaborazione. Il campanile ricostruito, misurato da Donghi nel giugno 1913, conferma il grado A."
+      "en": "A Libreria component over the Mint’s parcel is drawn as kept modern massing at 13 m with height and date D, although the Today survey measures 16.32 m and the atlas dates the Libreria to 1537–1588; with the Fondaco’s unsourced height D, 3 of 100 attributes fail. The Fondaco height now cites the CTRN survey at C, but the 79 kept walls in San Marco need a re-bake. The rebuilt campanile, measured by Donghi in June 1913, holds at A.",
+      "it": "Un corpo della Libreria sulla particella della Zecca è reso come volume moderno mantenuto a 13 m, con altezza e data D, mentre il rilievo attuale indica 16,32 m e l’atlante data la Libreria al 1537–1588; con l’altezza D senza fonte del Fondaco, 3 attributi su 100 non sono conformi. L’altezza del Fondaco cita ora il rilievo CTRN con grado C, ma i 79 muri mantenuti a San Marco richiedono una nuova elaborazione. Il campanile ricostruito, misurato da Donghi nel giugno 1913, conferma il grado A."
     },
     "record": "/reviews/district-audits/san-marco-1913-independent-final.json"
   }

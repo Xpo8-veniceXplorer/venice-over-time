@@ -442,6 +442,36 @@
       "resolution": "Needs a traced footprint and a re-bake; listed under bakeCorrections."
     }
   ],
+  "recheck": {
+    "commits": [
+      "e52e6f3d",
+      "4db60bf0"
+    ],
+    "scope": "Only the failed attributes fixed in data and the San Marco features with the same cause.",
+    "result": "The San Giorgio notes and Today height and the Fondaco heights now read as recorded above; the reader cards were re-rendered.",
+    "tests": "test/open-structure-roofs.test.js and test/city-evidence.test.js failed before the fixes and pass after them."
+  },
+  "visual": {
+    "cameras": [
+      "san-marco-1500-overview",
+      "san-marco-1500-boundary",
+      "san-marco-1500-piazza-north",
+      "campanile-di-san-marco-1500-first",
+      "campanile-di-san-marco-1500-second",
+      "campanile-di-san-marco-1500-third",
+      "san-giorgio-maggiore-1500-route",
+      "san-giorgio-maggiore-1500-first",
+      "fondaco-1500-rialto-first"
+    ],
+    "result": "One visible error: the open south side of the Piazza and west side of the Piazzetta. The campanile shows its flat timber cap, the north arcade stands, and the Procuratie Nuove and Libreria are correctly absent."
+  },
+  "checksRun": [
+    "The seeded draw above, with `scripts/city-audit-tiles.mjs` and `scripts/city-audit-inventory.py` on the shipped tiles.",
+    "Every sampled wall’s reader card rendered with `featureCard` from `src/review-reader.js`, and its tile properties and evidence key read from `public/city/tiles`.",
+    "Drawn outlines compared with the 1808 parcels of `data/period-city/parcels-1846.geojson.gz` and the 1500 and c. 1729 block exports (IoU), heights with the storey rule, the Today height table and its CTRN record, and parcel uses with the pinned 1808 register (`venice_1808_landregister_textual_entries.csv` at commit 15dafe2, SHA-256 846f009f…f21f31).",
+    "`scripts/review-cameras.mjs` with the plan filtered to San Marco: the district overview and boundary, the Piazza north frontage where defined, the campanile’s three approaches, three San Giorgio views and the Rialto view of the Fondaco, on a local release build of the shipped head in Chrome at 1280×800.",
+    "`npm run lint`, `npm run typecheck`, `npm test` and `npm run build`, and the Playwright specs listed in the PR."
+  ],
   "bakeCorrections": [
     {
       "pipeline": "scripts/period_city/bake.py masks for `procuratie-nuove-built` and `libreria-sansoviniana-built`, and the 1500 block export",
@@ -456,7 +486,8 @@
       "change": "Draw the old south side of the Piazza and the buildings on the Piazzetta before the Libreria from a footprint registered on the 1500 woodcut, graded honestly, instead of leaving the masked footprints open. Until a footprint is traced, the reader should state that buildings stood there.",
       "editions": [
         "1500"
-      ]
+      ],
+      "blocking": true
     },
     {
       "pipeline": "scripts/period_city/blocks (1500 export) and scripts/period_city/bake.py",
@@ -471,7 +502,8 @@
       "change": "These roof units are the 1808 parcels the register names as theatres (San Benedetto, Sant’Angelo, San Samuele, San Moisè and the hall in Calle del Teatro). San Benedetto dates from 1755; check the construction date of each other hall and, where it postdates the edition, subdivide or mask the hall instead of carrying it back as one building.",
       "editions": [
         "1500"
-      ]
+      ],
+      "blocking": true
     },
     {
       "pipeline": "scripts/period_city/bake.py (typology and kept-tall stock outside 1808 coverage)",
@@ -584,7 +616,8 @@
       "change": "The 103 modern outlines on San Giorgio grade footprint, height and roof C in 1500, but they stand in for an earlier complex whose footprints and heights the site record grades D. Give them the site’s grades, or a note that names the proxy.",
       "editions": [
         "1500"
-      ]
+      ],
+      "blocking": true
     },
     {
       "pipeline": "scripts/period_city/bake.py (kept stock walls, `keptStock` bespoke and special) and scripts/city-geography.py",
@@ -695,29 +728,9 @@
         "appearance",
         "date"
       ],
-      "change": "These walls keep the modern placeholder massing (height_source atlas-modern-massing) with height D and no evidence key, so the card falls back to the district record with appearance and date D. Give them six grades and an evidence key, as #265 did for 1997 and Today: carry the Today height at C where the building persisted, or the 1808 estimate, and take the date from the 1808 register, the edition plan or the dated event that keeps them (for example `libreria-sansoviniana-built` and `procuratie-nuove-built`)."
+      "change": "These walls keep the modern placeholder massing (height_source atlas-modern-massing) with height D and no evidence key, so the card falls back to the district record with appearance and date D. Give them six grades and an evidence key, as #265 did for 1997 and Today: carry the Today height at C where the building persisted, or the 1808 estimate, and take the date from the 1808 register, the edition plan or the dated event that keeps them (for example `libreria-sansoviniana-built` and `procuratie-nuove-built`).",
+      "blocking": true
     }
-  ],
-  "visual": {
-    "cameras": [
-      "san-marco-1500-overview",
-      "san-marco-1500-boundary",
-      "san-marco-1500-piazza-north",
-      "campanile-di-san-marco-1500-first",
-      "campanile-di-san-marco-1500-second",
-      "campanile-di-san-marco-1500-third",
-      "san-giorgio-maggiore-1500-route",
-      "san-giorgio-maggiore-1500-first",
-      "fondaco-1500-rialto-first"
-    ],
-    "result": "One visible error: the open south side of the Piazza and west side of the Piazzetta. The campanile shows its flat timber cap, the north arcade stands, and the Procuratie Nuove and Libreria are correctly absent."
-  },
-  "checksRun": [
-    "The seeded draw above, with `scripts/city-audit-tiles.mjs` and `scripts/city-audit-inventory.py` on the shipped tiles.",
-    "Every sampled wall’s reader card rendered with `featureCard` from `src/review-reader.js`, and its tile properties and evidence key read from `public/city/tiles`.",
-    "Drawn outlines compared with the 1808 parcels of `data/period-city/parcels-1846.geojson.gz` and the 1500 and c. 1729 block exports (IoU), heights with the storey rule, the Today height table and its CTRN record, and parcel uses with the pinned 1808 register (`venice_1808_landregister_textual_entries.csv` at commit 15dafe2, SHA-256 846f009f…f21f31).",
-    "`scripts/review-cameras.mjs` with the plan filtered to San Marco: the district overview and boundary, the Piazza north frontage where defined, the campanile’s three approaches, three San Giorgio views and the Rialto view of the Fondaco, on a local release build of the shipped head in Chrome at 1280×800.",
-    "`npm run lint`, `npm run typecheck`, `npm test` and `npm run build`, and the Playwright specs listed in the PR."
   ],
   "sourcesOpened": [
     "https://apollo-magazine.com/oldest-drawing-venice-niccolo-da-poggibonsi/",
@@ -773,7 +786,6 @@
     "https://www.openstreetmap.org/node/7578687313",
     "https://www.openstreetmap.org/way/138803475",
     "https://www.openstreetmap.org/way/138804537",
-    "https://www.openstreetmap.org/way/449267983",
     "https://www.openstreetmap.org/way/813451645/history/3",
     "https://www.openstreetmap.org/way/813824921/history/2",
     "https://www.teatrolafenice.it/fondazione-teatro-la-fenice/storia/",

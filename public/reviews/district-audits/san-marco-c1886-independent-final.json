@@ -8,8 +8,8 @@
   "date": "2026-11-28",
   "record": "/reviews/district-audits/san-marco-c1886-independent-final.json",
   "note": {
-    "en": "Eleven of the 12 sampled walls hold; a part of San Giorgio’s church shows date D although the site record dates the church from 1565 (1 of 100 attributes fails, recorded for the next bake). The campanile follows the 1852 guide and the 1883 album, and the Fondaco and San Giorgio hold their grades. The fixed views show no visible errors beyond the San Giorgio bell tower’s disclosed placeholder.",
-    "it": "Undici dei 12 muri del campione risultano confermati; una parte della chiesa di San Giorgio riporta la data D, mentre la scheda del sito data la chiesa dal 1565 (1 attributo su 100 non conforme, segnalato per la prossima elaborazione). Il campanile segue la guida del 1852 e l’album del 1883, e il Fondaco e San Giorgio confermano i gradi. Le viste fisse non mostrano errori visibili oltre al volume segnaposto dichiarato del campanile di San Giorgio."
+    "en": "Eleven of the 12 sampled walls hold; a part of San Giorgio’s church shows date D although the site record dates the church from 1565, which is listed for the next bake. With the Fondaco height, which cited no measurement and now cites the CTRN survey, 2 of 100 attributes fail, within the 2% threshold. The campanile follows the 1852 guide and the 1883 album, and the fixed views show no visible errors beyond the San Giorgio bell tower’s disclosed placeholder.",
+    "it": "Undici dei 12 muri del campione risultano confermati; una parte della chiesa di San Giorgio riporta la data D, mentre la scheda del sito data la chiesa dal 1565, ed è segnalata per la prossima elaborazione. Con l’altezza del Fondaco, che non citava alcuna misura e ora cita il rilievo CTRN, 2 attributi su 100 non sono conformi, entro la soglia del 2%. Il campanile segue la guida del 1852 e l’album del 1883, e le viste fisse non mostrano errori visibili oltre al volume segnaposto dichiarato del campanile di San Giorgio."
   },
   "method": {
     "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row, on the shipped head 0beff464 after the #265 re-bake; main has since moved to 5464110d without touching the city tiles or these records. A seeded draw of 12 ordinary walls from the decoded tiles and every mandatory ID of the row were checked attribute by attribute against the reader card, the cited sources, the 1808 register and the tile geometry. The row was viewed from its fixed review cameras on a local release build. Failed attributes that needed no re-bake were fixed and only those were re-checked.",
@@ -52,8 +52,8 @@
   },
   "audit": {
     "attributesChecked": 100,
-    "failed": 1,
-    "failureRate": 0.01,
+    "failed": 2,
+    "failureRate": 0.02,
     "threshold": 0.02,
     "visibleErrors": 0,
     "verdict": "passed",
@@ -83,8 +83,12 @@
           "appearance": "C",
           "date": "C"
         },
-        "decision": "holds",
-        "check": "The 1505–08 building stands; its outline and the 21.8 m model, close to the 21 m tagged on OpenStreetMap way 449267983, hold at C."
+        "decision": "fails",
+        "failedAttributes": [
+          "height"
+        ],
+        "check": "The 1505–08 building stands; its outline, roof, appearance and date hold at C. Height C cited only plans, views or the outline, none of which can measure height. It now cites CTRN records 2848228 and 2848960, which measure the standing building at 21.06 m and 20.08 m from foot to eaves against the model’s 21.8 m.",
+        "resolution": "Fixed in 4db60bf0 and re-checked."
       },
       {
         "id": "san-giorgio-maggiore",
@@ -336,8 +340,8 @@
       "stated": {
         "date": "D"
       },
-      "finding": "Typology and kept-tall walls on San Giorgio grade date D while the site record grades the church and monastery date C.",
-      "resolution": "Below the 2% threshold. Recorded under nonBlocking for the next bake."
+      "finding": "Walls of San Giorgio’s church outline, kept from the modern map, grade date D while the site record grades the church date C.",
+      "resolution": "Within the 2% threshold. Listed under bakeCorrections as non-blocking for the next bake."
     },
     {
       "ids": [
@@ -348,9 +352,30 @@
       ],
       "finding": "The note described only the 1500 proxy.",
       "resolution": "Fixed in e52e6f3d and re-checked."
+    },
+    {
+      "ids": [
+        "fondaco-dei-tedeschi"
+      ],
+      "attributes": [
+        "height"
+      ],
+      "stated": {
+        "height": "C"
+      },
+      "finding": "The height cited plans, views or the outline, which cannot measure height.",
+      "resolution": "Fixed in 4db60bf0 and re-checked."
     }
   ],
-  "bakeCorrections": [],
+  "recheck": {
+    "commits": [
+      "e52e6f3d",
+      "4db60bf0"
+    ],
+    "scope": "Only the failed attributes fixed in data and the San Marco features with the same cause.",
+    "result": "The San Giorgio notes and Today height and the Fondaco heights now read as recorded above; the reader cards were re-rendered.",
+    "tests": "test/open-structure-roofs.test.js and test/city-evidence.test.js failed before the fixes and pass after them."
+  },
   "visual": {
     "cameras": [
       "san-marco-c1886-overview",
@@ -371,84 +396,26 @@
     "`scripts/review-cameras.mjs` with the plan filtered to San Marco: the district overview and boundary, the Piazza north frontage where defined, the campanile’s three approaches, three San Giorgio views and the Rialto view of the Fondaco, on a local release build of the shipped head in Chrome at 1280×800.",
     "`npm run lint`, `npm run typecheck`, `npm test` and `npm run build`, and the Playwright specs listed in the PR."
   ],
-  "nonBlocking": [
+  "bakeCorrections": [
     {
       "ids": [
-        "osm-1187146480-0a878c2f6c908a1f",
-        "osm-1187146480-1320550f31cff16c",
-        "osm-1187146480-35930d12207a5eec",
-        "osm-1187146480-3cd611b004b66675",
-        "osm-1187146480-3f47b7d834577f7d",
-        "osm-1187146480-7cae52a7d73eaf1f",
-        "osm-1187146480-b7e9fb1b0fe6ff1a",
-        "osm-1388004820-9ddbb8d06222b9a3",
         "osm-1388006700-8b09422820375b29",
-        "osm-1388010420-19545d55ad051fda",
-        "osm-1388010420-4852178e3551f16d",
-        "osm-1388010420-935c08dde16fe0bd",
-        "osm-1388010420-bed10f55f7d8f152",
-        "osm-1388010420-c79a48f69bfc82b4",
-        "osm-1388010420-d072466c6ed3dbb0",
-        "osm-1388010670-f3dbf8b7e51607b8",
-        "osm-1388022540-60396958718d4058",
-        "osm-1388026500-84e91b3c4c279ddb",
-        "osm-1388416750-6b514aece62a07f7",
-        "osm-19269730-12032c29b7a141cd",
-        "osm-19269730-7732a2a3fb25eb14",
-        "osm-19269730-a5cefa7aa6d2f708",
-        "osm-19269850-bb8ff4f4f053c5a4",
-        "osm-19269850-d179f24274977cc1",
-        "osm-19269990-26219aa766fbef2b",
-        "osm-19269990-53ae2c75c09698f0",
-        "osm-19269990-dcf8751de319becd",
-        "osm-19270040-af8ec0097bbbd802",
-        "osm-19270230-401c52422c5eccab",
         "osm-19270230-e0488ca1826dfc21",
-        "osm-20223010-043612784a9947bb",
-        "osm-20223010-16a3b9334e63e4d8",
-        "osm-20223010-55f0ef204619c799",
-        "osm-20717560-2857f2d69a0ff883",
-        "osm-20717560-3da07eb436e1d220",
-        "osm-20717560-6f2775fdeb106f53",
-        "osm-20717560-82b28af5d67eb65d",
-        "osm-20717560-90a0455bb0cfc8f8",
-        "osm-20717560-ab54434b8a757d26",
-        "osm-20717560-d14a48356b2af0cd",
-        "osm-20804210-42a850b4f44e7010",
-        "osm-20804210-6c249d44d76adf13",
-        "osm-20804210-af94b993515efbe4",
-        "osm-20804210-c27549b69bd68723",
-        "osm-20804210-e9d0130e12afd15c",
-        "osm-21069800-082cd0ce8502d9b4",
-        "osm-21069800-2d703463d6b33b75",
         "osm-21069800-3e5420b3efe3afea",
-        "osm-21069800-48cb9d75a9833535",
-        "osm-21069800-9c224c5693bd4f1e",
-        "osm-21069800-a50f603bd44fb39b",
         "osm-21069800-de9bc59829ab9bbc",
-        "osm-21069800-e734193749586f27",
         "osm-21069800-f3b950f125753f8f",
-        "osm-23758100-a6baa2be25f3169e",
         "osm-3321261780-1d22f60ff9c73dca",
-        "osm-3321261780-5cfbb9542e6e67ba",
-        "osm-3321261780-84b466979dde33fe",
-        "osm-340398512-7ee4f583e50cf4fd",
         "osm-3978244572-8ab09659980134bc",
         "osm-3978244582-ff984173b2dd1d17",
         "osm-3978244592-6130e9187370a4aa",
-        "osm-4488438570-ebbdb7b9b3628475",
         "osm-4492680980-a08051cdb38097a2",
-        "osm-66393180-3be27c61fcaeb058",
         "osm-7772233822-b93d68e722cba9d2",
-        "osm-8136074570-2b8e16de1ce83d17",
-        "osm-8136074570-bbf79ace4d2bc86a",
         "osm-8136074602-942f7fd35913417e",
         "osm-8136074620-274cb794dee9ebe2",
         "osm-8136074620-37c1bc75d17e1206",
         "osm-8136074620-5c1b3bcba04f4b69",
         "osm-8136074620-beb6535859b1644b",
         "osm-8136074620-e6ce0923b88abd33",
-        "osm-8136074630-d73e6fadce7d70e3",
         "osm-8136074632-33c2b8a4639a48fc",
         "osm-8136074632-5e5380cbdfa68671",
         "osm-8136074632-93395ba14997830e",
@@ -456,46 +423,28 @@
         "osm-8136074632-ca8bc0a673806c1d",
         "osm-8136074632-d3ba657a37021230",
         "osm-8136074632-de838c3123425417",
-        "osm-8136903510-258352ba4d03a915",
-        "osm-8136903510-2a3382cff14794a6",
-        "osm-8136903510-a105f13634df534a",
-        "osm-8136903540-07511e1f4284abcc",
-        "osm-8136903550-2047f7c006943929",
-        "osm-8136903550-234a3dc4230d5030",
-        "osm-8136903550-8e91ebdf3c17c766",
-        "osm-8136903550-d0a3b91c012a8f5f",
-        "osm-8136903582-759ebab5a96ade17",
-        "osm-8136903592-5906f57d7baed6b6",
-        "osm-8136903600-07f9bf814bdfcd0f",
-        "osm-8136903600-271f5ae519825cb0",
-        "osm-8136903602-b81b67e4325c4467",
-        "osm-8136903612-136750958116e98b",
-        "osm-8136903652-3adf5c71e8eb9c5b",
-        "osm-8136903792-1414087183a40d06",
-        "osm-8136903802-439170ec3c654828",
-        "osm-8137115582-6c1aa205622f55ff",
-        "osm-8138090052-c3a9e87b9d82705e",
-        "osm-8138090060-f589fe2159818c6a",
         "osm-8139642472-8a8c02dcbd31dc34"
       ],
       "attribute": "date",
-      "change": "Give the 103 typology and kept-tall walls on San Giorgio the site record’s date C and its dated events from 1846 to 1913.",
+      "change": "Give the 25 walls of San Giorgio’s church outline (OpenStreetMap way 138804537), including the bell tower completed in 1791, the site record’s date C and its dated events from 1846 to 1913. The other 78 outlines on the island need evidence of continuity before they change; the modern shelter osm-1388026500-84e91b3c4c279ddb keeps D.",
       "editions": [
         "1846",
         "c1863",
         "c1886",
         "1913"
-      ]
+      ],
+      "blocking": false
     },
     {
       "ids": [
         "osm-3978244592-6130e9187370a4aa",
         "osm-7772233822-b93d68e722cba9d2"
       ],
-      "change": "Carry the 1970 survey model of the San Giorgio bell tower back to 1846–1913, as recorded in the 1846 record.",
+      "change": "Carry the 1970 survey model of the San Giorgio bell tower back to 1846–1913, as listed in the 1846 record.",
       "editions": [
         "c1886"
-      ]
+      ],
+      "blocking": false
     },
     {
       "ids": [
@@ -579,9 +528,11 @@
       "change": "The 76 kept walls of this edition share the cause that fails the c. 1729 and 1913 samples. None was drawn here; the correction is listed in the c. 1729 record.",
       "editions": [
         "c1886"
-      ]
+      ],
+      "blocking": false
     }
   ],
+  "bakeCorrectionsNote": "Entries with blocking false are failures below the 2% threshold, or causes found in another San Marco row, that the next bake should also correct. They do not hold this row at corrections-required.",
   "sourcesOpened": [
     "https://apollo-magazine.com/oldest-drawing-venice-niccolo-da-poggibonsi/",
     "https://archive.org/details/guidaartisticae00selvgoog/page/n59/mode/1up",
@@ -636,7 +587,6 @@
     "https://www.openstreetmap.org/node/7578687313",
     "https://www.openstreetmap.org/way/138803475",
     "https://www.openstreetmap.org/way/138804537",
-    "https://www.openstreetmap.org/way/449267983",
     "https://www.openstreetmap.org/way/813451645/history/3",
     "https://www.openstreetmap.org/way/813824921/history/2",
     "https://www.teatrolafenice.it/fondazione-teatro-la-fenice/storia/",
@@ -657,8 +607,8 @@
     "reviewer": "Independent final review · san-marco (Claude)",
     "date": "2026-11-28",
     "note": {
-      "en": "Eleven of the 12 sampled walls hold; a part of San Giorgio’s church shows date D although the site record dates the church from 1565 (1 of 100 attributes fails, recorded for the next bake). The campanile follows the 1852 guide and the 1883 album, and the Fondaco and San Giorgio hold their grades. The fixed views show no visible errors beyond the San Giorgio bell tower’s disclosed placeholder.",
-      "it": "Undici dei 12 muri del campione risultano confermati; una parte della chiesa di San Giorgio riporta la data D, mentre la scheda del sito data la chiesa dal 1565 (1 attributo su 100 non conforme, segnalato per la prossima elaborazione). Il campanile segue la guida del 1852 e l’album del 1883, e il Fondaco e San Giorgio confermano i gradi. Le viste fisse non mostrano errori visibili oltre al volume segnaposto dichiarato del campanile di San Giorgio."
+      "en": "Eleven of the 12 sampled walls hold; a part of San Giorgio’s church shows date D although the site record dates the church from 1565, which is listed for the next bake. With the Fondaco height, which cited no measurement and now cites the CTRN survey, 2 of 100 attributes fail, within the 2% threshold. The campanile follows the 1852 guide and the 1883 album, and the fixed views show no visible errors beyond the San Giorgio bell tower’s disclosed placeholder.",
+      "it": "Undici dei 12 muri del campione risultano confermati; una parte della chiesa di San Giorgio riporta la data D, mentre la scheda del sito data la chiesa dal 1565, ed è segnalata per la prossima elaborazione. Con l’altezza del Fondaco, che non citava alcuna misura e ora cita il rilievo CTRN, 2 attributi su 100 non sono conformi, entro la soglia del 2%. Il campanile segue la guida del 1852 e l’album del 1883, e le viste fisse non mostrano errori visibili oltre al volume segnaposto dichiarato del campanile di San Giorgio."
     },
     "record": "/reviews/district-audits/san-marco-c1886-independent-final.json"
   }

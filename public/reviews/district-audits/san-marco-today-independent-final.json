@@ -8,8 +8,8 @@
   "date": "2026-11-28",
   "record": "/reviews/district-audits/san-marco-today-independent-final.json",
   "note": {
-    "en": "The La Fenice stage house still carries height D in the tiles, a correction the earlier audit asked for that #265 did not apply, and the Santa Maria del Giglio ferry shelter is drawn as a closed block; both need a re-bake. The San Giorgio card still described a 38 m tower that #265 had replaced with the 1970 survey model, and now grades its height C (3 of 106 attributes failed, one fixed). The other earlier corrections hold, including the removal of 1,204 triangular survey walls.",
-    "it": "La torre scenica della Fenice riporta ancora l’altezza D nelle tessere, una correzione chiesta dalla verifica precedente che la #265 non ha applicato, e la pensilina dell’imbarcadero di Santa Maria del Giglio è resa come un volume chiuso; entrambe richiedono una nuova elaborazione. La scheda di San Giorgio descriveva ancora un campanile di 38 m, che la #265 aveva sostituito con il modello del rilievo del 1970, e ora ne classifica l’altezza C (3 attributi su 106 non conformi, uno corretto). Le altre correzioni precedenti risultano applicate, compresa la rimozione di 1.204 muri triangolari del rilievo."
+    "en": "The La Fenice stage house still carries height D in the tiles, a correction the earlier audit asked for that #265 did not apply, and the Santa Maria del Giglio ferry shelter is drawn as a closed block; both need a re-bake. The San Giorgio card still described a 38 m tower that #265 had replaced with the 1970 survey model, and the Fondaco height cited no measurement; both now grade height C (4 of 106 attributes failed, two fixed). The other earlier corrections hold, including the removal of 1,204 triangular survey walls.",
+    "it": "La torre scenica della Fenice riporta ancora l’altezza D nelle tessere, una correzione chiesta dalla verifica precedente che la #265 non ha applicato, e la pensilina dell’imbarcadero di Santa Maria del Giglio è resa come un volume chiuso; entrambe richiedono una nuova elaborazione. La scheda di San Giorgio descriveva ancora un campanile di 38 m, che la #265 aveva sostituito con il modello del rilievo del 1970, e l’altezza del Fondaco non citava alcuna misura; entrambe hanno ora il grado C (4 attributi su 106 non conformi, due corretti). Le altre correzioni precedenti risultano applicate, compresa la rimozione di 1.204 muri triangolari del rilievo."
   },
   "method": {
     "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row, on the shipped head 0beff464 after the #265 re-bake; main has since moved to 5464110d without touching the city tiles or these records. A seeded draw of 12 ordinary walls from the decoded tiles and every mandatory ID of the row were checked attribute by attribute against the reader card, the cited sources, the 1808 register and the tile geometry. The row was viewed from its fixed review cameras on a local release build. Failed attributes that needed no re-bake were fixed and only those were re-checked.",
@@ -52,8 +52,8 @@
   },
   "audit": {
     "attributesChecked": 106,
-    "failed": 3,
-    "failureRate": 0.0283,
+    "failed": 4,
+    "failureRate": 0.0377,
     "threshold": 0.02,
     "visibleErrors": 0,
     "verdict": "corrections-required",
@@ -83,8 +83,12 @@
           "appearance": "B",
           "date": "B"
         },
-        "decision": "holds",
-        "check": "OMA documents the converted building and roof terrace (appearance and date B); the outline and model hold at C."
+        "decision": "fails",
+        "failedAttributes": [
+          "height"
+        ],
+        "check": "OMA documents the converted building and roof terrace (appearance and date B); position, footprint and roof hold at C. Height C cited only plans, views or the outline, none of which can measure height. It now cites CTRN records 2848228 and 2848960, which measure the standing building at 21.06 m and 20.08 m from foot to eaves against the model’s 21.8 m.",
+        "resolution": "Fixed in 4db60bf0 and re-checked."
       },
       {
         "id": "san-giorgio-maggiore",
@@ -383,43 +387,30 @@
       },
       "finding": "The record still described the 38 m cap removed by #265.",
       "resolution": "Fixed in e52e6f3d and re-checked; test/open-structure-roofs.test.js pins the new grades."
-    }
-  ],
-  "bakeCorrections": [
-    {
-      "pipeline": "scripts/city-geography.py (fenice stage house) and scripts/period_city/bake.py",
-      "ids": [
-        "osm-813451654"
-      ],
-      "attribute": "height",
-      "change": "Grade the stage house’s height C in the tile, from the height tags of OpenStreetMap way 813451654 v1 (28.0 m eaves, 7.6 m rise), as its record already states.",
-      "editions": [
-        "today"
-      ]
     },
     {
-      "pipeline": "scripts/period_city/bake.py (Today stock) or data/ferry-pier-evidence.json",
       "ids": [
-        "osm-1388002230-18500f85a49267fe",
-        "osm-1388002230-1ad4bd46c53b8ff5",
-        "osm-1388002230-d238095cd63288cf",
-        "osm-1388002230-e809a20713e6e9e8",
-        "osm-1388026500-84e91b3c4c279ddb",
-        "osm-19269730-85282d2dc06cfd9d",
-        "osm-19269730-b195092f8da1b1e1",
-        "osm-19269730-cb867f47dd06c397",
-        "osm-19269730-d5d3fcc20ce3df5a",
-        "osm-19269730-f99ad71f74d48bb7",
-        "osm-19269990-7cb61851d9704e0f"
+        "fondaco-dei-tedeschi"
       ],
-      "attribute": "appearance",
-      "change": "These outlines are tagged building=roof, most of them ferry platforms. Draw them as roofs on open supports, or with the ferry piers, instead of closed blocks.",
-      "editions": [
-        "1997",
-        "today"
-      ]
+      "attributes": [
+        "height"
+      ],
+      "stated": {
+        "height": "C"
+      },
+      "finding": "The height cited plans, views or the outline, which cannot measure height.",
+      "resolution": "Fixed in 4db60bf0 and re-checked."
     }
   ],
+  "recheck": {
+    "commits": [
+      "e52e6f3d",
+      "4db60bf0"
+    ],
+    "scope": "Only the failed attributes fixed in data and the San Marco features with the same cause.",
+    "result": "The San Giorgio notes and Today height and the Fondaco heights now read as recorded above; the reader cards were re-rendered.",
+    "tests": "test/open-structure-roofs.test.js and test/city-evidence.test.js failed before the fixes and pass after them."
+  },
   "visual": {
     "cameras": [
       "san-marco-today-overview",
@@ -482,6 +473,43 @@
       }
     ]
   },
+  "bakeCorrections": [
+    {
+      "pipeline": "scripts/city-geography.py (fenice stage house) and scripts/period_city/bake.py",
+      "ids": [
+        "osm-813451654"
+      ],
+      "attribute": "height",
+      "change": "Grade the stage house’s height C in the tile, from the height tags of OpenStreetMap way 813451654 v1 (28.0 m eaves, 7.6 m rise), as its record already states.",
+      "editions": [
+        "today"
+      ],
+      "blocking": true
+    },
+    {
+      "pipeline": "scripts/period_city/bake.py (Today stock) or data/ferry-pier-evidence.json",
+      "ids": [
+        "osm-1388002230-18500f85a49267fe",
+        "osm-1388002230-1ad4bd46c53b8ff5",
+        "osm-1388002230-d238095cd63288cf",
+        "osm-1388002230-e809a20713e6e9e8",
+        "osm-1388026500-84e91b3c4c279ddb",
+        "osm-19269730-85282d2dc06cfd9d",
+        "osm-19269730-b195092f8da1b1e1",
+        "osm-19269730-cb867f47dd06c397",
+        "osm-19269730-d5d3fcc20ce3df5a",
+        "osm-19269730-f99ad71f74d48bb7",
+        "osm-19269990-7cb61851d9704e0f"
+      ],
+      "attribute": "appearance",
+      "change": "These outlines are tagged building=roof, most of them ferry platforms. Draw them as roofs on open supports, or with the ferry piers, instead of closed blocks.",
+      "editions": [
+        "1997",
+        "today"
+      ],
+      "blocking": true
+    }
+  ],
   "sourcesOpened": [
     "https://apollo-magazine.com/oldest-drawing-venice-niccolo-da-poggibonsi/",
     "https://archive.org/details/guidaartisticae00selvgoog/page/n59/mode/1up",
@@ -536,7 +564,6 @@
     "https://www.openstreetmap.org/node/7578687313",
     "https://www.openstreetmap.org/way/138803475",
     "https://www.openstreetmap.org/way/138804537",
-    "https://www.openstreetmap.org/way/449267983",
     "https://www.openstreetmap.org/way/813451645/history/3",
     "https://www.openstreetmap.org/way/813824921/history/2",
     "https://www.teatrolafenice.it/fondazione-teatro-la-fenice/storia/",
@@ -557,8 +584,8 @@
     "reviewer": "Independent final review · san-marco (Claude)",
     "date": "2026-11-28",
     "note": {
-      "en": "The La Fenice stage house still carries height D in the tiles, a correction the earlier audit asked for that #265 did not apply, and the Santa Maria del Giglio ferry shelter is drawn as a closed block; both need a re-bake. The San Giorgio card still described a 38 m tower that #265 had replaced with the 1970 survey model, and now grades its height C (3 of 106 attributes failed, one fixed). The other earlier corrections hold, including the removal of 1,204 triangular survey walls.",
-      "it": "La torre scenica della Fenice riporta ancora l’altezza D nelle tessere, una correzione chiesta dalla verifica precedente che la #265 non ha applicato, e la pensilina dell’imbarcadero di Santa Maria del Giglio è resa come un volume chiuso; entrambe richiedono una nuova elaborazione. La scheda di San Giorgio descriveva ancora un campanile di 38 m, che la #265 aveva sostituito con il modello del rilievo del 1970, e ora ne classifica l’altezza C (3 attributi su 106 non conformi, uno corretto). Le altre correzioni precedenti risultano applicate, compresa la rimozione di 1.204 muri triangolari del rilievo."
+      "en": "The La Fenice stage house still carries height D in the tiles, a correction the earlier audit asked for that #265 did not apply, and the Santa Maria del Giglio ferry shelter is drawn as a closed block; both need a re-bake. The San Giorgio card still described a 38 m tower that #265 had replaced with the 1970 survey model, and the Fondaco height cited no measurement; both now grade height C (4 of 106 attributes failed, two fixed). The other earlier corrections hold, including the removal of 1,204 triangular survey walls.",
+      "it": "La torre scenica della Fenice riporta ancora l’altezza D nelle tessere, una correzione chiesta dalla verifica precedente che la #265 non ha applicato, e la pensilina dell’imbarcadero di Santa Maria del Giglio è resa come un volume chiuso; entrambe richiedono una nuova elaborazione. La scheda di San Giorgio descriveva ancora un campanile di 38 m, che la #265 aveva sostituito con il modello del rilievo del 1970, e l’altezza del Fondaco non citava alcuna misura; entrambe hanno ora il grado C (4 attributi su 106 non conformi, due corretti). Le altre correzioni precedenti risultano applicate, compresa la rimozione di 1.204 muri triangolari del rilievo."
     },
     "record": "/reviews/district-audits/san-marco-today-independent-final.json"
   }

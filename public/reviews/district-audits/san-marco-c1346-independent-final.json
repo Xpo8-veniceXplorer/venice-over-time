@@ -502,7 +502,6 @@
     "result": "The three San Marco land and water site features now grade the roof N in both editions.",
     "tests": "test/early-medieval.test.js: the new test failed before the fix (expected N, actual D) and passes after it."
   },
-  "bakeCorrections": [],
   "otherRows": "The same roof D appears on land features owned by other areas, such as the Rialto west bank in San Polo. They were not changed here.",
   "visual": {
     "cameras": [
@@ -519,6 +518,7 @@
     "`scripts/review-cameras.mjs` with the plan filtered to San Marco: overview, boundary and the ducal basin view, on a local release build in Chrome at 1280×800.",
     "`npm run lint`, `npm run typecheck`, `npm test` and `npm run build`, and the Playwright specs listed in the PR."
   ],
+  "bakeCorrections": [],
   "sourcesOpened": [
     "https://apollo-magazine.com/oldest-drawing-venice-niccolo-da-poggibonsi/",
     "https://archive.org/details/guidaartisticae00selvgoog/page/n59/mode/1up",
@@ -573,7 +573,6 @@
     "https://www.openstreetmap.org/node/7578687313",
     "https://www.openstreetmap.org/way/138803475",
     "https://www.openstreetmap.org/way/138804537",
-    "https://www.openstreetmap.org/way/449267983",
     "https://www.openstreetmap.org/way/813451645/history/3",
     "https://www.openstreetmap.org/way/813824921/history/2",
     "https://www.teatrolafenice.it/fondazione-teatro-la-fenice/storia/",
