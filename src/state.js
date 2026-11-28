@@ -28,6 +28,17 @@ export const defaultCamera = {
   bearing: -60,
 }
 export const homePlace = 'ponte-di-rialto'
+// Opening views look north-east up the Grand Canal to the Rialto. Before the first
+// crossing a wider frame follows the tidal channel past Rivoalto. From c. 1200 the
+// crossing sits on the lower third with the bend towards the Fondaco beyond it.
+const lagoonOpening = { center: [12.33593, 45.43804], zoom: 14.6, pitch: 45, bearing: 45 }
+const cityOpening = { center: [12.3363, 45.43831], zoom: 17.75, pitch: 60, bearing: 45 }
+const lagoonOpeningEditions = ['421', 'c540', 'c700', 'c840']
+
+export function openingCamera(eraId) {
+  const camera = lagoonOpeningEditions.includes(eraId) ? lagoonOpening : cityOpening
+  return { ...camera, center: [...camera.center] }
+}
 export const lidoMainlandArea = 'lido-mainland-edge'
 export const lidoMainlandAreaEditions = ['421', 'c540', 'c700', 'c840']
 export const lidoMainlandOverview = { center:[12.380, 45.410], zoom:12.35, pitch:0, bearing:0 }
@@ -53,9 +64,7 @@ export function readState(search, eras, places) {
   const city = fresh || requested === '3d'
   const initialMode = city ? 'print' : 'survey'
   const fallback = eras.find((era) => era.mode === initialMode) || eras.at(-1)
-  // Inspection-only links used the 1500 default even without an explicit view.
-  const openingLagoon = fresh && !params.has('inspect')
-  const era = eras.find((era) => era.id === (openingLagoon ? '421' : params.get('era'))) || fallback
+  const era = eras.find((era) => era.id === params.get('era')) || fallback
   const compareFrom = params.get('from')
   const early = earlyEditionIds.includes(era.id)
   const view = editionView(era, city ? '3d' : requested)
@@ -73,9 +82,7 @@ export function readState(search, eras, places) {
   /** @type {typeof defaultCamera & { fit?: boolean }} */
   let camera = { ...defaultCamera, center }
   if (view === '3d') {
-    camera = openingLagoon && era.id === '421'
-      ? { center, zoom: 16.25, pitch: 35, bearing: 22 }
-      : { center, zoom: 17.7, pitch: 55, bearing: 22, ...place.camera }
+    camera = place.id === homePlace ? openingCamera(era.id) : { center, zoom: 17.7, pitch: 55, bearing: 22, ...place.camera }
   } else if (earlyOptions) camera = { ...camera, pitch: 0, bearing: 0 }
   if (earlyOptions && !insideBounds(center, lagoonBounds)) {
     const [west, south, east, north] = lagoonBounds

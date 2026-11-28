@@ -1,6 +1,6 @@
 # Venice Over Time
 
-A standalone, bilingual atlas of Venice. The English and Italian viewers open above the Rialto tidal flats in 421, the legendary founding year. Drag to explore, right-drag or use the camera buttons to orbit, and choose from 14 dates on the timeline. Search **Places** by name or open the landmark index to read dated observations and jump to the map. The source controls for 1500 onward open the original woodcut, registered plans, satellite image or modern map. Shared links restore the place, edition, view and camera.
+A standalone, bilingual atlas of Venice. The English and Italian viewers open above the timber Rialto in 1500, looking up the Grand Canal. Drag to explore, right-drag or use the camera buttons to orbit, and choose from 14 dates on the timeline. Search **Places** by name or open the landmark index to read dated observations and jump to the map. The source controls for 1500 onward open the original woodcut, registered plans, satellite image or modern map. Shared links restore the place, edition, view and camera.
 
 ## Run locally
 

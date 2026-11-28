@@ -114,7 +114,8 @@ for (const [locale, t] of Object.entries(locales)) {
         if (/\/(?:city\/tiles|roofscape)\//.test(path)) lateAssets.push(path)
       })
       page.on('pageerror', (error) => errors.push(error.message))
-      await page.goto(t.path)
+      // Roofs load from zoom 15, so the walk starts from a shared camera above the Rialto.
+      await page.goto(`${t.path}?era=421&view=3d&cam=12.33593,45.43804,16.25,35,22`)
       await expect(page.locator('html')).toHaveAttribute('lang', locale)
       const date = page.locator('#date')
       await expect(date).toHaveValue('421')
@@ -148,6 +149,13 @@ for (const [locale, t] of Object.entries(locales)) {
       await expect(page.locator('#place-list [data-place="ponte-della-costituzione"]')).toBeVisible()
       expect(lateAssets.some((path) => path.includes('/city/tiles/'))).toBe(true)
       expect(lateAssets.some((path) => path.includes('/roofscape/'))).toBe(true)
+
+      await page.goto(t.path)
+      await expect(date).toHaveValue('1500')
+      await expect(page.getByRole('button', { name: t.city, exact: true })).toHaveAttribute('aria-pressed', 'true')
+      await expect(page.locator('#geography .pin.selected')).toHaveAccessibleName('Ponte di Rialto')
+      await expectCamera(page, '12.33630,45.43831,17.75,60.0,45.0')
+      await expectScene(page)
       expect(errors).toEqual([])
     })
 
