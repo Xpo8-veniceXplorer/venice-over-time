@@ -2,29 +2,29 @@
   "c1200": {
     "absorbed": {
       "medieval-cannaregio-early": 1.0,
-      "medieval-castello-early": 0.757,
-      "medieval-dorsoduro-early": 1.0,
+      "medieval-castello-early": 0.746,
+      "medieval-dorsoduro-early": 0.812,
       "medieval-rialto-market-early": 1.0,
       "medieval-san-marco-mercatoria-early": 1.0,
       "medieval-san-polo-early": 1.0,
       "medieval-santa-croce-early": 1.0
     },
-    "blockGroups": 947,
+    "blockGroups": 946,
     "byArea": {
       "cannaregio": {
         "blockGroups": 186,
-        "openPlots": 559,
-        "roofUnits": 1858
+        "openPlots": 558,
+        "roofUnits": 1853
       },
       "castello": {
         "blockGroups": 155,
         "openPlots": 368,
-        "roofUnits": 1387
+        "roofUnits": 1383
       },
       "dorsoduro": {
         "blockGroups": 156,
         "openPlots": 443,
-        "roofUnits": 1439
+        "roofUnits": 1434
       },
       "giudecca": {
         "blockGroups": 0,
@@ -32,31 +32,31 @@
         "roofUnits": 0
       },
       "san-marco": {
-        "blockGroups": 237,
-        "openPlots": 581,
-        "roofUnits": 1684
+        "blockGroups": 236,
+        "openPlots": 580,
+        "roofUnits": 1677
       },
       "san-polo": {
         "blockGroups": 121,
         "openPlots": 188,
-        "roofUnits": 1257
+        "roofUnits": 1251
       },
       "santa-croce": {
         "blockGroups": 92,
         "openPlots": 164,
-        "roofUnits": 1020
+        "roofUnits": 1014
       }
     },
     "bySetting": {
       "core": {
-        "masonryShare": 0.3069,
-        "openPlots": 178,
-        "openShare": 0.0442,
-        "roofUnits": 3845,
-        "shingleShare": 0.5454,
+        "masonryShare": 0.3063,
+        "openPlots": 177,
+        "openShare": 0.0444,
+        "roofUnits": 3813,
+        "shingleShare": 0.5458,
         "storeys": {
-          "1": 2665,
-          "2": 1180
+          "1": 2645,
+          "2": 1168
         },
         "strawShare": 0.0,
         "target": {
@@ -72,17 +72,16 @@
             60
           ]
         },
-        "tileShare": 0.4546
+        "tileShare": 0.4542
       },
       "outskirts": {
         "masonryShare": 0.0523,
-        "openPlots": 2125,
-        "openShare": 0.3069,
-        "roofUnits": 4800,
+        "openPlots": 2124,
+        "openShare": 0.3068,
+        "roofUnits": 4799,
         "shingleShare": 0.0446,
         "storeys": {
-          "1": 4550,
-          "2": 250
+          "1": 4799
         },
         "strawShare": 0.8283,
         "target": {
@@ -101,14 +100,49 @@
         "tileShare": 0.1271
       }
     },
+    "churchSites": {
+      "angelo-raffaele": "roof-epfl1808-15975-block-a38097420cb2f8ce",
+      "san-bartolomeo": "roof-epfl1808-15882-block-7c9fc0bf5f0545c8",
+      "san-benetto": "roof-epfl1808-15887-block-dd0b0c2165882eaa",
+      "san-biagio": "roof-epfl1808-14063-block-a7a243d3913a0eb4",
+      "san-cassiano": "roof-epfl1808-15908-block-14276c9c2b96e226",
+      "san-giacomo-dall-orio": "roof-epfl1808-15926-block-07d9fda0a59e4d9f",
+      "san-giacomo-di-rialto": "roof-epfl1808-15890-block-64c8cc9226696a4c",
+      "san-giovanni-in-bragora": "roof-epfl1808-15781-block-6c89d49cdc3d6265",
+      "san-gregorio": "roof-epfl1808-5606-block-efd0bd334e673609",
+      "san-marcuola": "roof-epfl1808-15844-block-b0993cf24b8fd902",
+      "san-marziale": "roof-epfl1808-15838-block-748f3b70bce0069d",
+      "san-moise": "roof-epfl1808-15806-block-1424cec24b39d104",
+      "san-nicolo-dei-mendicoli": "roof-epfl1808-15972-block-4c0a71718f952304",
+      "san-pantalon": "roof-epfl1808-15952-block-28717820a4fe8b90",
+      "san-polo": "roof-epfl1808-15914-block-fd5d16ef0eb9533c",
+      "san-salvador": "roof-epfl1808-15824-block-0b82a16f387de86c",
+      "san-samuele": "roof-epfl1808-15938-block-c324d0909791e7ca",
+      "san-silvestro": "roof-epfl1808-15901-block-f15d632176f8af9f",
+      "san-simeone-profeta": "roof-epfl1808-15930-block-afa443797d10160c",
+      "san-stae": "roof-epfl1808-15925-block-9dfb2199c8bb307c",
+      "san-toma": "roof-epfl1808-15948-block-81b1eb945f14cf35",
+      "san-zan-degola": "roof-epfl1808-1198-block-9fc7490983705f45",
+      "san-zulian": "roof-epfl1808-15888-block-c2d5a3431f99af18",
+      "santa-lucia": "roof-epfl1808-15869-block-fc53b56142266bef",
+      "santa-maria-della-carita": "roof-epfl1808-16003-block-d0d0d859ec336d0a",
+      "santa-maria-formosa": "roof-epfl1808-16870-block-f47a7a7cc05ba74c",
+      "santa-maria-mater-domini": "roof-epfl1808-15922-block-f38dc65e40c01115",
+      "santa-maria-zobenigo": "roof-epfl1808-15818-block-97ae241c3669338f",
+      "santa-sofia": "roof-epfl1808-15825-way-14800-block-90c381c497fd13e7",
+      "santi-apostoli": "roof-epfl1808-15825-block-5e454e560881d7e2",
+      "santi-simone-e-giuda": "roof-epfl1808-15932-block-9e641de7d9b814c2"
+    },
     "dropped": {
+      "churchSite": 31,
       "edgeBand": 2,
+      "institutional": 13,
       "openPassage": 274,
-      "outsideOrCut": 3669,
+      "outsideOrCut": 3660,
       "sliver": 964
     },
-    "gzipBytes": 720127,
-    "openPlots": 2303,
+    "gzipBytes": 716628,
+    "openPlots": 2301,
     "outlineOnly1500Groups": [
       "block-before-dogana-da-mar-built",
       "block-before-trinita-cleared-for-salute",
@@ -158,34 +192,34 @@
       "rio-de-la-maddalena-fill": 534,
       "santa-lucia-church": 5032
     },
-    "roofUnits": 8645
+    "roofUnits": 8612
   },
   "c1346": {
     "absorbed": {
       "medieval-cannaregio-late": 0.871,
-      "medieval-castello-late": 0.706,
-      "medieval-dorsoduro-late": 1.0,
+      "medieval-castello-late": 0.696,
+      "medieval-dorsoduro-late": 0.884,
       "medieval-rialto-market-late": 1.0,
       "medieval-san-marco-mercatoria-late": 1.0,
       "medieval-san-polo-late": 1.0,
       "medieval-santa-croce-late": 0.995
     },
-    "blockGroups": 1078,
+    "blockGroups": 1077,
     "byArea": {
       "cannaregio": {
         "blockGroups": 234,
         "openPlots": 468,
-        "roofUnits": 2485
+        "roofUnits": 2479
       },
       "castello": {
         "blockGroups": 184,
         "openPlots": 296,
-        "roofUnits": 1714
+        "roofUnits": 1710
       },
       "dorsoduro": {
         "blockGroups": 197,
         "openPlots": 413,
-        "roofUnits": 1981
+        "roofUnits": 1975
       },
       "giudecca": {
         "blockGroups": 0,
@@ -193,31 +227,31 @@
         "roofUnits": 0
       },
       "san-marco": {
-        "blockGroups": 237,
+        "blockGroups": 236,
         "openPlots": 303,
-        "roofUnits": 1963
+        "roofUnits": 1954
       },
       "san-polo": {
         "blockGroups": 126,
-        "openPlots": 119,
-        "roofUnits": 1478
+        "openPlots": 118,
+        "roofUnits": 1473
       },
       "santa-croce": {
         "blockGroups": 100,
         "openPlots": 115,
-        "roofUnits": 1221
+        "roofUnits": 1215
       }
     },
     "bySetting": {
       "core": {
-        "masonryShare": 0.6615,
+        "masonryShare": 0.6611,
         "openPlots": 87,
-        "openShare": 0.0194,
-        "roofUnits": 4393,
-        "shingleShare": 0.1261,
+        "openShare": 0.0196,
+        "roofUnits": 4358,
+        "shingleShare": 0.1257,
         "storeys": {
-          "2": 3389,
-          "3": 1004
+          "2": 3379,
+          "3": 979
         },
         "strawShare": 0.0,
         "target": {
@@ -233,19 +267,19 @@
             95
           ]
         },
-        "tileShare": 0.8739
+        "tileShare": 0.8743
       },
       "outskirts": {
-        "masonryShare": 0.3781,
+        "masonryShare": 0.3782,
         "openPlots": 1097,
-        "openShare": 0.1612,
-        "roofUnits": 5707,
+        "openShare": 0.1613,
+        "roofUnits": 5706,
         "shingleShare": 0.1335,
         "storeys": {
-          "1": 3566,
+          "1": 3565,
           "2": 2141
         },
-        "strawShare": 0.2111,
+        "strawShare": 0.2112,
         "target": {
           "masonry": 0.375,
           "masonryRange": [
@@ -263,8 +297,8 @@
       },
       "reclaimed": {
         "masonryShare": 0.217,
-        "openPlots": 530,
-        "openShare": 0.4167,
+        "openPlots": 529,
+        "openShare": 0.4162,
         "roofUnits": 742,
         "shingleShare": 0.1065,
         "storeys": {
@@ -288,14 +322,51 @@
         "tileShare": 0.5458
       }
     },
+    "churchSites": {
+      "angelo-raffaele": "roof-epfl1808-15975-block-a38097420cb2f8ce",
+      "san-bartolomeo": "roof-epfl1808-15882-block-7c9fc0bf5f0545c8",
+      "san-benetto": "roof-epfl1808-15887-block-dd0b0c2165882eaa",
+      "san-biagio": "roof-epfl1808-14063-block-a7a243d3913a0eb4",
+      "san-cassiano": "roof-epfl1808-15908-block-14276c9c2b96e226",
+      "san-giacomo-dall-orio": "roof-epfl1808-15926-block-07d9fda0a59e4d9f",
+      "san-giacomo-di-rialto": "roof-epfl1808-15890-block-64c8cc9226696a4c",
+      "san-giovanni-in-bragora": "roof-epfl1808-15781-block-6c89d49cdc3d6265",
+      "san-gregorio": "roof-epfl1808-5606-block-efd0bd334e673609",
+      "san-marcuola": "roof-epfl1808-15844-block-b0993cf24b8fd902",
+      "san-marziale": "roof-epfl1808-15838-block-748f3b70bce0069d",
+      "san-moise": "roof-epfl1808-15806-block-1424cec24b39d104",
+      "san-nicolo-dei-mendicoli": "roof-epfl1808-15972-block-4c0a71718f952304",
+      "san-pantalon": "roof-epfl1808-15952-block-28717820a4fe8b90",
+      "san-polo": "roof-epfl1808-15914-block-fd5d16ef0eb9533c",
+      "san-salvador": "roof-epfl1808-15824-block-0b82a16f387de86c",
+      "san-samuele": "roof-epfl1808-15938-block-c324d0909791e7ca",
+      "san-silvestro": "roof-epfl1808-15901-block-f15d632176f8af9f",
+      "san-simeone-profeta": "roof-epfl1808-15930-block-afa443797d10160c",
+      "san-stae": "roof-epfl1808-15925-block-9dfb2199c8bb307c",
+      "san-toma": "roof-epfl1808-15948-block-81b1eb945f14cf35",
+      "san-trovaso": "roof-epfl1808-16000-block-9a86fca2459341c2",
+      "san-zan-degola": "roof-epfl1808-1198-block-9fc7490983705f45",
+      "san-zulian": "roof-epfl1808-15888-block-c2d5a3431f99af18",
+      "santa-lucia": "roof-epfl1808-15869-block-fc53b56142266bef",
+      "santa-maria-della-carita": "roof-epfl1808-16003-block-d0d0d859ec336d0a",
+      "santa-maria-formosa": "roof-epfl1808-16870-block-f47a7a7cc05ba74c",
+      "santa-maria-mater-domini": "roof-epfl1808-15922-block-f38dc65e40c01115",
+      "santa-maria-zobenigo": "roof-epfl1808-15818-block-97ae241c3669338f",
+      "santa-sofia": "roof-epfl1808-15825-way-14800-block-90c381c497fd13e7",
+      "santi-apostoli": "roof-epfl1808-15825-block-5e454e560881d7e2",
+      "santi-simone-e-giuda": "roof-epfl1808-15932-block-9e641de7d9b814c2",
+      "santo-stefano": "roof-epfl1808-15846-block-98f5470db6dd2e52"
+    },
     "dropped": {
+      "churchSite": 33,
       "edgeBand": 5,
+      "institutional": 13,
       "openPassage": 304,
-      "outsideOrCut": 1969,
+      "outsideOrCut": 1960,
       "sliver": 1023
     },
-    "gzipBytes": 835356,
-    "openPlots": 1714,
+    "gzipBytes": 831248,
+    "openPlots": 1713,
     "outlineOnly1500Groups": [
       "block-before-dogana-da-mar-built",
       "block-before-trinita-cleared-for-salute",
@@ -371,7 +442,7 @@
       "zanipolo-grant": 26120,
       "zirada-hospital": 1964
     },
-    "roofUnits": 10842
+    "roofUnits": 10806
   },
   "inputs": {
     "blocks-1500.geojson.gz": "74b1193afceff6a54a7a6df812b6329466b590dd537a512e119ead730061becd",
