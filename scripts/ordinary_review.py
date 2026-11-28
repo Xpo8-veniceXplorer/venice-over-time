@@ -93,3 +93,18 @@ def apply_ordinary_reviews(root, buildings):
         export = {**packet, 'profiles': {name: group['attributes'] for name, group in packet['profiles'].items()},
                   'records': records}
         (directory / f'{key}.json').write_text(json.dumps(export, ensure_ascii=False, separators=(',', ':')) + '\n')
+
+
+def mark_superseded(root, restyled):
+    """Record in each review download the walls whose reviewed placeholder the 1846–1913 integration replaced."""
+    directory = root / 'public' / 'reviews' / 'ordinary'
+    for edition, key in PACKETS:
+        path = directory / f'{key}.json'
+        export = json.loads(path.read_text())
+        superseded = {identifier: dict(height_source=source, height=height)
+                      for identifier, (editions, source, height) in sorted(restyled.items())
+                      if edition in editions and identifier in export['records']}
+        export.pop('supersededInBake', None)
+        if superseded:
+            export['supersededInBake'] = superseded
+        path.write_text(json.dumps(export, ensure_ascii=False, separators=(',', ':')) + '\n')

@@ -382,6 +382,9 @@ def restyle(buildings, plan):
                 end += 1
             segment = dict(props, first=start, last=end)
             if inside:
+                # The pipeline evidence supersedes a district review of the placeholder massing.
+                for key in ('ordinary_review', 'wall_height'):
+                    segment.pop(key, None)
                 tier = props['tier']
                 old = props['height'] if tier == 'wall' else props['base'] - (0.95 if tier == 'ridge' else 0)
                 shift = height - old
@@ -462,6 +465,9 @@ GROUND = {'land', 'reclaimed', 'garden', 'rail', 'road', 'canopy-projection', 'd
 CONSTRUCTIONS = {'macello-san-giobbe': (241097126, 492743857), 'ala-napoleonica-built': (410344936,)}
 DEMOLITION_SITES = {'granai-di-terranova-demolished': 180833795, 'santa-croce-church-demolished': 174476472,
                     'san-basilio-demolished': 172447978}
+# Where the present site polygon misses the demolished building, the 1808 Sommarioni name its parcels:
+# geometry 15982 "Chiesa di San Basilio" and 15983 "Campanile della Chiesa suddetta".
+DEMOLISHED_PARCELS = {'san-basilio-demolished': ('15982', '15983')}
 STREET_CUTS = {'strada-nova-cut': ((163084742, 5), (744568914, 5), (639439410, 5)),
                'via-xxii-marzo-cut': ((465403738, 0), (1101581806, 4))}
 
@@ -627,29 +633,34 @@ def integrate_parcels(buildings, periods, context, masks, omitted, bespoke, extr
             if any(geometry.intersection(geometries[i]).area >= 0.5 * geometry.area
                    for i in site_tree.query(geometry, predicate='intersects')):
                 removed[props['id']].add(event_id)
+    for event_id, gids in DEMOLISHED_PARCELS.items():
+        for props, _ in parcels:
+            if geometry_id(props['id']) in gids:
+                removed[props['id']].add(event_id)
 
     emitted = defaultdict(int)
     for props, geometry in parcels:
         identifier = props['id']
         gid = geometry_id(identifier)
         runs = []
-        cited = set(removed[identifier])
         for edition in range(max(2, props['first']), min(5, props['last']) + 1):
+            # A parcel cites a demolition while it still stands, and a street cut once the cut applies.
+            cited = frozenset(event_id for event_id in removed[identifier]
+                              if edition in context.slots(event_id, 'before'))
             if any(edition in context.slots(event_id, 'after') for event_id in removed[identifier]):
                 visible = None
             else:
                 tree = cutters[edition]
                 nearby = tree.geometries.take(tree.query(geometry, predicate='intersects'))
                 visible = geometry.difference(union_all(nearby)) if len(nearby) else geometry
-                for event_id, cut in cuts.items():
-                    if edition in context.slots(event_id, 'after') and geometry.intersects(cut):
-                        cited.add(event_id)
-            if runs and runs[-1][1] == edition - 1 and (
+                cited |= {event_id for event_id, cut in cuts.items()
+                          if edition in context.slots(event_id, 'after') and geometry.intersects(cut)}
+            if runs and runs[-1][1] == edition - 1 and runs[-1][3] == cited and (
                     (visible is None and runs[-1][2] is None) or
                     (visible is not None and runs[-1][2] is not None and visible.equals(runs[-1][2]))):
-                runs[-1] = (runs[-1][0], edition, runs[-1][2])
+                runs[-1] = (runs[-1][0], edition, runs[-1][2], cited)
             else:
-                runs.append((edition, edition, visible))
+                runs.append((edition, edition, visible, cited))
         note = props['note']
         if gid in context.religious:
             labels = context.religious[gid]
@@ -664,19 +675,20 @@ def integrate_parcels(buildings, periods, context, masks, omitted, bespoke, extr
         common = dict(height_source=PARCEL_SOURCE, facade_type='none' if gid in context.religious else props['type'],
                       evidence_id=key, ridge_deg=ridge_bearing(lon, lat, props['ridge_deg']),
                       **grades(props['grades']))
-        if cited:
-            common['event_ids'] = ','.join(sorted(cited))
-        for first, last, visible in runs:
+        for first, last, visible, cited in runs:
             if visible is None:
                 continue
+            dated = {'event_ids': ','.join(sorted(cited))} if cited else {}
             # Small register polygons such as shops and stair towers stay whole. Cut remainders need 18 m².
             for part in substantial(visible, PARCEL_MIN_AREA if visible.equals(geometry) else MIN_AREA):
                 building(first, last, part, props['height'], tone(identifier), identifier, part.representative_point(),
-                         base=props.get('base', 0), wall_decimals=7, **common)
+                         base=props.get('base', 0), wall_decimals=7, **common, **dated)
                 emitted[first, last] += 1
 
     summary = {
         'byEdition': classes,
+        'restyled': {identifier: (sorted(editions), changes['height_source'], height)
+                     for identifier, (editions, changes, height) in plan.items()},
         'classes': {str(edition): dict(sorted(
             {kind.split(':')[0]: sum(1 for value in rows.values() if value.split(':')[0] == kind.split(':')[0])
              for kind in rows.values()}.items())) for edition, rows in sorted(classes.items())},

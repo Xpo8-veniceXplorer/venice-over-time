@@ -5,12 +5,13 @@ import { gunzipSync } from 'node:zlib'
 import tileEvidence from '../data/period-city/tile-evidence.json' with { type: 'json' }
 import events from '../data/period-city/events.json' with { type: 'json' }
 import eventWays from '../data/period-city/event-ways.json' with { type: 'json' }
+import eventSurfaces from '../data/period-city/event-surfaces.json' with { type: 'json' }
 import { evidenceCards } from '../src/evidence-cards/index.js'
 import { facadeTypeFor, typeFacadeEligible } from '../src/facade-types.js'
 import { featureCard } from '../src/review-reader.js'
 import { noFacade, parcelSources } from '../src/stock-sources.js'
 import { keptClass, overrides } from './support/bake-overrides.js'
-import { tileFeatures, wallAt } from './support/tile-walls.js'
+import { insideRing, tileFeatures, wallAt } from './support/tile-walls.js'
 
 globalThis.location ??= new URL('https://example.org')
 const eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
@@ -79,8 +80,61 @@ test('the Strada Nova parcels stand in 1846 and the 1871 cut opens the street fr
   const cited = overview.filter(p => p.tier === 'wall' && String(p.event_ids).split(',').includes('strada-nova-cut'))
   assert.ok(cited.length > 20)
   assert.ok(cited.every(p => p.height_source === 'epfl-1808-parcels'))
-  assert.ok(cited.some(p => effect.after.includes(p.first)))
+  // The cut is cited only once it applies.
+  assert.ok(cited.every(p => effect.after.includes(p.first) && effect.after.includes(p.last)))
   assert.ok(Object.hasOwn(tileEvidence.events, 'strada-nova-cut'))
+})
+
+test('demolitions cite the event only while the parcel stands and remove it afterwards', () => {
+  for (const { id, effect } of events.events.filter(({ id }) => ['campo-manin-san-paternian', 'san-basilio-demolished',
+    'santa-lucia-church-demolished', 'santa-lucia-first-station'].includes(id))) {
+    for (const wall of overview.filter(p => p.tier === 'wall' && String(p.event_ids).split(',').includes(id))) {
+      assert.ok(effect.before.includes(wall.first) && effect.before.includes(wall.last), `${id} / ${wall.building_id}`)
+    }
+  }
+  // The campo misses the church, so the Sommarioni entries for San Basilio and its campanile identify the parcels.
+  assert.deepEqual(overview.filter(p => ['epfl1808-15982', 'epfl1808-15983'].includes(p.building_id)), [])
+})
+
+test('no wall stands in a canal that the event list keeps open', () => {
+  const { features } = JSON.parse(readFileSync(new URL('../public/city/revisions.geojson', import.meta.url), 'utf8'))
+  const surfaces = new Set(eventSurfaces.filter(({ kind }) => kind === 'water').map(({ id }) => id))
+  const reaches = features.filter(({ properties }) => surfaces.has(properties.id))
+  assert.equal(reaches.length, surfaces.size)
+  for (const { geometry, properties } of reaches) {
+    const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
+    // Sample the reach on a grid of about 2 m and look for a wall at each point. Points within
+    // about 0.5 m of the bank are skipped, because z16 tiles round each wall edge by a few centimetres.
+    for (const [outline] of polygons) {
+      const xs = outline.map(([x]) => x)
+      const ys = outline.map(([, y]) => y)
+      for (let x = Math.min(...xs); x <= Math.max(...xs); x += 0.000026) {
+        for (let y = Math.min(...ys); y <= Math.max(...ys); y += 0.000018) {
+          if (![[0, 0], [0.0000064, 0], [-0.0000064, 0], [0, 0.0000045], [0, -0.0000045]]
+            .every(([dx, dy]) => insideRing([x + dx, y + dy], outline))) continue
+          for (let edition = properties.first; edition <= properties.last; edition++) {
+            const wall = wallAt([x, y], edition, 16, true)?.properties.building_id
+            assert.equal(wall, undefined, `${properties.id} / ${eras[edition]}`)
+          }
+        }
+      }
+    }
+  }
+})
+
+test('stock walls carried back over a district review show the pipeline values everywhere', () => {
+  const download = JSON.parse(readFileSync(new URL('../public/reviews/ordinary/castello-1913.json', import.meta.url), 'utf8'))
+  const [[id, superseded]] = Object.entries(download.supersededInBake)
+  const wall = overview.find(p => p.building_id === id && p.tier === 'wall' && p.first <= 5 && p.last >= 5)
+  assert.equal(wall.height, superseded.height)
+  assert.equal(wall.height_source, superseded.height_source)
+  assert.equal(Object.hasOwn(wall, 'ordinary_review'), false)
+  for (const locale of ['en', 'it']) {
+    const card = featureCard('1913', 'ordinary-building', locale, wall)
+    const grades = [...card.matchAll(/<summary>([A-D]) · /g)].slice(0, 6).map(([, grade]) => grade)
+    assert.deepEqual(grades, attributes.map(attribute => wall[attribute + '_grade']), locale)
+    assert.doesNotMatch(card, /castello-1913\.json/)
+  }
 })
 
 test('no ordinary wall keeps a placeholder height in 1846–Today outside the documented exceptions', () => {

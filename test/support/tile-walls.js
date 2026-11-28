@@ -16,7 +16,7 @@ export function tileFeatures(z, x, y) {
 }
 
 /** @param {[number, number]} point @param {number[][]} ring */
-function inside([px, py], ring) {
+export function insideRing([px, py], ring) {
   let hit = false
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
     const [xi, yi] = ring[i]
@@ -50,14 +50,24 @@ export function wallAt([lng, lat], edition, z = 16, exact = false) {
   const x = Math.floor((lng + 180) / 360 * scale)
   const sin = Math.sin(lat * Math.PI / 180)
   const y = Math.floor((0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * scale)
-  const walls = tileFeatures(z, x, y).filter(feature => {
-    const { tier, base, first, last } = feature.properties
-    return tier === 'wall' && base === 0 && first <= edition && last >= edition
-  }).map(feature => {
-    const { geometry } = feature.toGeoJSON(x, y, z)
-    const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
-    const hit = polygons.some(([outline, ...holes]) => inside([lng, lat], outline) && !holes.some(hole => inside([lng, lat], hole)))
-    return { feature, gap: hit ? 0 : Math.min(...polygons.flat().map(ring => distance([lng, lat], ring))) }
-  }).sort((a, b) => a.gap - b.gap)
+  const walls = groundWalls(z, x, y).filter(({ feature: { properties: p } }) => p.first <= edition && p.last >= edition)
+    .map(({ feature, polygons }) => {
+      const hit = polygons.some(([outline, ...holes]) => insideRing([lng, lat], outline) && !holes.some(hole => insideRing([lng, lat], hole)))
+      return { feature, gap: hit ? 0 : exact ? Infinity : Math.min(...polygons.flat().map(ring => distance([lng, lat], ring))) }
+    }).sort((a, b) => a.gap - b.gap)
   return walls[0]?.gap < (exact ? Number.EPSILON : 0.00006) ? walls[0].feature : undefined
+}
+
+const grounds = new Map()
+
+/** Ground walls of a tile with their decoded rings, decoded once. @param {number} z @param {number} x @param {number} y */
+function groundWalls(z, x, y) {
+  const key = `${z}/${x}/${y}`
+  if (!grounds.has(key)) {
+    grounds.set(key, tileFeatures(z, x, y).filter(({ properties: p }) => p.tier === 'wall' && p.base === 0).map(feature => {
+      const { geometry } = feature.toGeoJSON(x, y, z)
+      return { feature, polygons: geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates }
+    }))
+  }
+  return grounds.get(key)
 }

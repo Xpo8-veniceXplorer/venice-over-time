@@ -15,7 +15,7 @@ from shapely.ops import unary_union
 
 from ctrn_survey import survey_records
 from giudecca_1997 import bake_base_water, dated_surfaces, trim_stock
-from ordinary_review import apply_ordinary_reviews, named_reviews
+from ordinary_review import apply_ordinary_reviews, mark_superseded, named_reviews
 from period_city import bake
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1102,6 +1102,9 @@ if __name__ == '__main__':
     transport()
     market_volumes = pescheria_volumes()
     junghans_volumes()
+    # The dated event water masks the stock as well as the parcels, so it is added before extraction.
+    pipelines = bake.Context(project, geographic)
+    event_water = bake.event_surfaces(pipelines, surface)
     extract_buildings(extract)
     cannaregio_today_volumes()
     # Representative volumes reflect location and use on their documented date. Their
@@ -1130,8 +1133,6 @@ if __name__ == '__main__':
     for scene in giudecca_scenes.values():
         periods.extend(scene['features'])
     surface('redentore-pre-church-site', 'site-locator', 0, 0, project(Point(12.332519, 45.425252)))
-    pipelines = bake.Context(project, geographic)
-    event_water = bake.event_surfaces(pipelines, surface)
     persist(OUT / 'revisions.geojson', periods)
     persist(OUT / 'giudecca-1997.geojson', dated_surfaces(), edition='1997-09-17', attribution=[
         {'credit': '© OpenStreetMap contributors', 'licence': 'https://opendatacommons.org/licenses/odbl/1-0/'},
@@ -1213,6 +1214,7 @@ if __name__ == '__main__':
         parcel_sources = json.load(source)['sources']
     evidence.write({**modern_sources, **parcel_sources})
     parcels['frozenDraws'] = bake.freeze_draws(buildings, parcels.pop('byEdition'), project)
+    mark_superseded(ROOT, parcels.pop('restyled'))
     bake.write_overrides(parcels, bespoke, modern, carried_back, event_water,
                          {edition: len(footprints) for edition, footprints in omitted_footprints.items()},
                          sorted(held_variants))
