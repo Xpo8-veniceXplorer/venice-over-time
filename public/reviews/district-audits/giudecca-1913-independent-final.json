@@ -839,7 +839,7 @@
         "appearance",
         "date"
       ],
-      "change": "Every listed wall was kept by the same rule: Giudecca lies outside the 1808 cadastre, so the bake keeps each modern outline (storey rule, kept-tall rule or held modern massing) unless a traced group or omitStock entry covers it. Check each against the registered 1913 Baedeker plan (public/maps/v1/1913) and retire those that stand on gardens, courts, open shore or water, as data/district-work/giudecca-1846-scene.json omitStock already does for three walls in 1846. Do not apply the housing storey rule or the kept-tall rule to modern non-housing outlines (greenhouses, roof canopies, huts, boat stores, chimneys)."
+      "change": "Every listed wall was kept by the same rule: Giudecca lies outside the 1808 cadastre, so the bake keeps each modern outline (storey rule, kept-tall rule or held modern massing) unless a traced group or omitStock entry covers it. Check each against the registered 1913 Baedeker plan (public/maps/v1/1913) and retire those that stand on gardens, courts, open shore or water, as data/district-work/giudecca-1846-scene.json omitStock already does for three walls in 1846. Do not apply the housing storey rule or the kept-tall rule to modern non-housing outlines (greenhouses, roof canopies, huts, boat stores, chimneys). Exception: decide osm-7914047330-35bd0b5c95612dd8 and osm-6180992802-b899c5e9d7b436e1 from the 1911 Tardivo photoplan, as the San Biagio correction above requires, not from the Baedeker plan."
     }
   ]
 }
