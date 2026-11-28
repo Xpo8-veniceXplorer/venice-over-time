@@ -107,6 +107,9 @@ test('a campanile stands only where a source dates the tower by the edition', ()
       assert.equal(part.properties.height + part.properties.rise, tower.heightM, `${era}: ${id}`)
       for (const source of tower.sourceIds) assert.ok(collections[era].sources[source], `${era}: ${source}`)
       assert.ok(collections[era].landmarks.records[`${era}-church-${id}`].sources.date.includes(tower.sourceIds[0]))
+      // The cap's shape and height come from the tower's own pinned way.
+      const osm = tower.sourceIds.find(source => source.startsWith('osm-'))
+      assert.ok(collections[era].landmarks.records[`${era}-church-${id}`].sources.roof.includes(osm), `${era}: ${id} roof cites ${osm}`)
     }
   }
   assert.deepEqual(summary.c1200.landmarks.campanili, ['san-samuele'])

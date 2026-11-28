@@ -220,7 +220,8 @@ def church_record(record_id, core, extra, dated, parcel_id, dimensions, campanil
         footprint=['dorigo-1995', 'atlas-san-nicolo-lido', 'epfl-1808'] + (apses['sourceIds'] if apses else []) +
                   [source for source in tower_sources if source.startswith('osm-')],
         height=['atlas-san-nicolo-lido'] + tower_sources,
-        roof=['dorigo-1995'] + [source for note in roof_notes for source in note['sourceIds']],
+        roof=['dorigo-1995'] + [source for source in tower_sources if source.startswith('osm-')] +
+             [source for note in roof_notes for source in note['sourceIds']],
         appearance=['period-appearance', 'dorigo-1995'] + fabric_sources,
         date=list(dated['sourceIds']) + tower_sources + fabric_sources,
     )
