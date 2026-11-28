@@ -92,6 +92,12 @@ def apply_ordinary_reviews(root, buildings):
             grades = {f'{attribute}_grade': row['grade'] for attribute, row in attributes.items()}
             if pipeline:
                 grades['height_grade'] = props['height_grade']
+            # In the retired bulk packets a signed disposition or named profile keeps its review, but the pipeline's
+            # grade replaces each attribute the review grades D (dorsoduro-1997-independent-final.json). The reader
+            # shows the pipeline's reasoning with the review's note and sources alongside (src/pipeline-evidence.js).
+            if pipeline and key in RETIRED_BULK:
+                grades.update({f'{attribute}_grade': props[f'{attribute}_grade'] for attribute, row in attributes.items()
+                               if row['grade'] == 'D' and f'{attribute}_grade' in props})
             variants.append(dict(first=edition, last=edition, ordinary_review=profile, wall_height=wall_height, **grades))
         # A wall whose reviews all gave way to the pipeline keeps its single run.
         if start == props['first'] or retired == applied:

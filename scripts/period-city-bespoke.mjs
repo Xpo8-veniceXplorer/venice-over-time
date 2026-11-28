@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs'
 import { log } from 'node:console'
 import { argv } from 'node:process'
 import { hasBespokeFrontage } from '../src/facade-types.js'
-import { domesticFacadeFor, heldWalls } from '../src/domestic-facades.js'
+import { domesticFacadeFor, isHeldWall } from '../src/domestic-facades.js'
 import { giudecca1913Disposition } from '../src/giudecca-1913-audit.js'
 import { grassiGardenDisposition } from '../src/grassi-garden-1913.js'
 import { appearanceFieldsFor } from '../src/period-materials.js'
@@ -42,7 +42,7 @@ for (const properties of JSON.parse(readFileSync(argv[2], 'utf8'))) {
         hasBespokeFrontage(era, id) && 'frontage',
         cards.has(era + '/' + id) && 'card',
         fittings.has(era + '/' + id) && 'roof-fitting',
-        heldWalls.has(id) && 'held',
+        isHeldWall(era, id) && 'held',
         giudecca1913Disposition(era, id) && 'giudecca-1913-disposition',
         grassiGardenDisposition(era, id) && 'grassi-garden-disposition',
         appearanceFieldsFor(era, id).length && 'appearance-record',

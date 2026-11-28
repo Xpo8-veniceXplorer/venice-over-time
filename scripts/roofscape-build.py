@@ -57,7 +57,10 @@ def aligned_rectangle(polygon, bearing):
     return Polygon([(s * ux - t * uy, s * uy + t * ux) for s, t in corners])
 
 
-def roof_planes(polygon, gable_across_rise=None, roof_outline=None, *, gable_along=False, ridge_bearing=None):
+def roof_planes(polygon, gable_across_rise=None, roof_outline=None, *, gable_along=False, ridge_bearing=None,
+                roof_form=None, roof_rise=None, high_side=None):
+    """The roof planes of a wall. A traced building can name its form (gable, hip or lean-to) and its rise; a lean-to
+    rises towards the named compass side of its ridge."""
     reference = polygon if roof_outline is None else roof_outline
     if ridge_bearing is None:
         rectangle = reference.minimum_rotated_rectangle
@@ -87,9 +90,21 @@ def roof_planes(polygon, gable_across_rise=None, roof_outline=None, *, gable_alo
     # Buffer only the analytical rectangle by a small fraction so exact rim
     # vertices stay on the roof when the clipping lines meet at floating precision.
     half_x, half_y = length / 2 + 1e-6, width / 2 + 1e-6
-    rise = gable_across_rise if gable_across_rise is not None else min(4.4, max(0.65, width * 0.26))
+    rise = gable_across_rise if gable_across_rise is not None else roof_rise if roof_rise is not None else \
+        min(4.4, max(0.65, width * 0.26))
     outline = transform(polygon, flat, interleaved=False)
-    gabled = gable_along or gable_across_rise is not None or length / max(width, 0.01) > 2.8
+    if roof_form == 'lean-to':
+        # One plane, low at one long side and high at the other.
+        east, north = world(0, half_y)
+        centre_east, centre_north = world(0, 0)
+        towards = {'east': east - centre_east, 'west': centre_east - east, 'north': north - centre_north,
+                   'south': centre_north - north}[high_side]
+        sign = 1 if towards > 0 else -1
+        face = Polygon([(-half_x, -half_y), (half_x, -half_y), (half_x, half_y), (-half_x, half_y)])
+        yield outline.intersection(face), outline.boundary, world, lambda x, y: max(0, rise * (half_y + sign * y) / (2 * half_y))
+        return
+    gabled = roof_form == 'gable' or (roof_form != 'hip' and (gable_along or gable_across_rise is not None or
+                                                              length / max(width, 0.01) > 2.8))
     ridge = half_x if gabled else max(half_x * 0.25, half_x - half_y * 0.83)
     for side in (-1, 1):
         if gabled:
@@ -104,7 +119,7 @@ def roof_planes(polygon, gable_across_rise=None, roof_outline=None, *, gable_alo
 
 
 def roof_mesh(polygon, eaves, offset_x, offset_y, gable_across_rise=None, roof_outline=None, *, gable_along=False,
-              ridge_bearing=None):
+              ridge_bearing=None, roof_form=None, roof_rise=None, high_side=None):
     faces = []
     strokes = []
     eaves += 0.13
@@ -114,7 +129,8 @@ def roof_mesh(polygon, eaves, offset_x, offset_y, gable_across_rise=None, roof_o
         return [round(value * QUANTIZATION) for value in (x - offset_x, y - offset_y, z)]
 
     for clipped, rim, world, rise in roof_planes(polygon, gable_across_rise, roof_outline, gable_along=gable_along,
-                                                 ridge_bearing=ridge_bearing):
+                                                 ridge_bearing=ridge_bearing, roof_form=roof_form, roof_rise=roof_rise,
+                                                 high_side=high_side):
         for panel in components(clipped, 'Polygon'):
             if panel.area < 0.025:
                 continue
@@ -138,7 +154,7 @@ def roof_mesh(polygon, eaves, offset_x, offset_y, gable_across_rise=None, roof_o
                     b1 = encode(world, x2, y2, eaves + rise(x2, y2))
                     faces.extend(a0 + b0 + a1 + b0 + b1 + a1)
 
-            if gable_across_rise == 0:
+            if gable_across_rise == 0 or roof_form == 'lean-to':
                 continue
             # The flat-frame line y=0 crosses the two principal pitched slopes.
             left, _, right, _ = panel.bounds
@@ -214,7 +230,8 @@ def main():
             else:
                 positions, strokes = roof_mesh(polygon, props['height'], cx, cy,
                                                props.get('gable_across_rise'), roof_outline, gable_along=gable_along,
-                                               ridge_bearing=props.get('ridge_deg'))
+                                               ridge_bearing=props.get('ridge_deg'), roof_form=props.get('roof_form'),
+                                               roof_rise=props.get('roof_rise'), high_side=props.get('roof_high_side'))
             if market_roof:
                 # Keep the principal ridge, ending the stroke at the hip junctions.
                 strokes = [coordinate for i in range(0, len(strokes), 6)

@@ -144,7 +144,8 @@ def osm_class(tags):
         return 'tower'
     if kinds & WORSHIP or tags.get('amenity') == 'place_of_worship' or tags.get('historic') in ('church', 'chapel'):
         return 'church'
-    if kinds & SMALL:
+    # A pier tagged only as a building is a landing stage, not a house (castello-1997-independent-final.json).
+    if kinds & SMALL or tags.get('man_made') == 'pier':
         return 'small'
     if kinds & INDUSTRIAL or tags.get('amenity') == 'parking':
         return 'industrial'
