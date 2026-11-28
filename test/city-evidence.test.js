@@ -519,3 +519,10 @@ test('the 1500 Redentore locator and place notes share bilingual evidence', () =
     assert.match(reconstructionNotes('c1729', 'il-redentore', locale).place, /1592/)
   }
 })
+
+test('Via Garibaldi is graded as paving, without a height or roof', () => {
+  for (const eraId of ['c1886', '1913', '1997', 'today']) {
+    const { attributes } = featureEvidence(eraId, 'via-garibaldi')
+    assert.deepEqual(evidenceAttributes.map(attribute => attributes[attribute].grade), ['C', 'C', 'N', 'N', 'C', 'C'])
+  }
+})
