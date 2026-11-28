@@ -1,0 +1,73 @@
+{
+ "area": "san-marco",
+ "edition": "today",
+ "key": "san-marco/today",
+ "stage": "independent",
+ "status": "corrections-required",
+ "reviewer": "Independent atlas review · San Marco 1997 and Today (GPT Sol)",
+ "date": "2026-11-28",
+ "reviewedRevision": "32e3a970fade47ecc6059e168241509c3da9e7b6",
+ "record": "/reviews/district-audits/san-marco-today-independent.json",
+ "note": {
+  "en": "Of 630 sampled attributes, 135 fail (21.43%), mostly because generalised CTRN triangles distort footprints and roofs. The San Giorgio bell tower uses a 38 m placeholder, Teatro Verde appears as a roofed block, and the La Fenice stage house fails its mandatory height, appearance and date checks. The Fenice event record should cite the theatre’s chronology and distinguish the 2003 reopening from final delivery on 8 May 2004.",
+  "it": "Dei 630 attributi campionati, 135 non superano la verifica (21,43%), soprattutto perché i triangoli generalizzati del CTRN deformano impronte e coperture. Il campanile di San Giorgio è rappresentato da un volume provvisorio di 38 m, il Teatro Verde appare come un blocco coperto e la torre scenica della Fenice non supera le verifiche obbligatorie di altezza, aspetto e data. La scheda dell’evento deve citare la cronologia del teatro e distinguere la riapertura del 2003 dalla consegna definitiva dell’8 maggio 2004."
+ },
+ "scope": "Independent area–edition review from the fixed cameras with the event list and the research, artist and editor records. The reviewer, a model of another family, did not produce the batch and made no edits.",
+ "reasons": [
+  "1,204 three-vertex CTRN outlines in San Marco draw triangular volumes across the roof outlines in the 2012 comparison.",
+  "The San Giorgio bell tower falls from about 69 m in 1997 to a 38 m massing.",
+  "Teatro Verde is a roofed block, and the La Fenice stage house fails height, appearance and date.",
+  "The Fenice reconstruction event cites one page and ends in 2003 instead of the theatre’s 8 May 2004 final delivery."
+ ],
+ "checked": {
+  "cameras": [
+   "districtCamera('san-marco', 'overview')",
+   "districtCamera('san-marco', 'boundary') at the Accademia landing",
+   "reviewCamera(campanile-di-san-marco, 'first')",
+   "reviewCamera(san-giorgio-maggiore, 'first')"
+  ],
+  "cameraSource": "src/review-cameras.js",
+  "method": "Round 1 projected the shipped tiles and landmark meshes offline through MapLibre’s camera transform for both editions. Round 2 used the checked-in records and the source documents. Live rendering and picking in the viewer were not verified by the reviewer; the audit agent captured the same cameras in Chrome.",
+  "languages": [
+   "en",
+   "it"
+  ],
+  "sourcesOpened": [
+   "MASE orthophotos: AIMA August 1996, colour 9 July 1998, colour 2012",
+   "Pinned CTRN snapshot (data/ctrn-venice.json.gz) and OpenStreetMap tag snapshot",
+   "Donghi 1913, Giornale del Genio Civile (Dati statistici, p. 362)",
+   "Mazzoleni 1970 survey sheets (Palladio Museum mediateca)",
+   "Bon, San Giorgio Maggiore, August 1997 (Wikimedia Commons)",
+   "Teatro La Fenice, La Fenice and Malibran history"
+  ],
+  "reproduced": "Both draws and their checksums, every sampled grade against the inspector cards, and the 1,204 Today triangle IDs against the CTRN snapshot.",
+  "unavailable": [
+   "Present survey heights",
+   "The regional 2024 orthophoto"
+  ]
+ },
+ "reviewRounds": [
+  {
+   "round": 1,
+   "head": "8dbfbb6bec033943f21b132a86a269682b5a67a6",
+   "verdict": "CHANGES",
+   "row": "corrections-required"
+  },
+  {
+   "round": 2,
+   "head": "32e3a970fade47ecc6059e168241509c3da9e7b6",
+   "verdict": "CHANGES",
+   "row": "corrections-required"
+  }
+ ],
+ "registryEntry": {
+  "status": "corrections-required",
+  "reviewer": "Independent atlas review · San Marco 1997 and Today (GPT Sol)",
+  "date": "2026-11-28",
+  "note": {
+   "en": "Of 630 sampled attributes, 135 fail (21.43%), mostly because generalised CTRN triangles distort footprints and roofs. The San Giorgio bell tower uses a 38 m placeholder, Teatro Verde appears as a roofed block, and the La Fenice stage house fails its mandatory height, appearance and date checks. The Fenice event record should cite the theatre’s chronology and distinguish the 2003 reopening from final delivery on 8 May 2004.",
+   "it": "Dei 630 attributi campionati, 135 non superano la verifica (21,43%), soprattutto perché i triangoli generalizzati del CTRN deformano impronte e coperture. Il campanile di San Giorgio è rappresentato da un volume provvisorio di 38 m, il Teatro Verde appare come un blocco coperto e la torre scenica della Fenice non supera le verifiche obbligatorie di altezza, aspetto e data. La scheda dell’evento deve citare la cronologia del teatro e distinguere la riapertura del 2003 dalla consegna definitiva dell’8 maggio 2004."
+  },
+  "record": "/reviews/district-audits/san-marco-today-independent.json"
+ }
+}
