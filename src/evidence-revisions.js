@@ -330,12 +330,13 @@ export const revisions = {
   'santelena-parade-ground': revision('castello', 4, 5, 'Sant’Elena parade ground', 'Piazza d’armi di Sant’Elena', ['c1886', '1913']),
   'eastern-castello-before-gardens': revision('castello', 0, 1, 'Eastern Castello before the gardens', 'Castello orientale prima dei giardini', ['c1729', '1846']),
   giardini: revision('castello', 2, 5, 'Giardini waterfront', 'Fronte d’acqua dei Giardini', ['1846', '1913'], giardini),
-  // The label and note describe the pavilions, whose roofs remain to be checked, so the roof keeps a grade.
-  // No dated pavilion record measures their heights or roofs, so both stay D (Castello 1913 final review).
+  // The label and note describe the pavilions standing on this ground, so the grades are theirs.
+  // No dated plan locates or traces the individual buildings (Castello 1913 final review).
   'giardini-first-pavilions': {
     ...revision('castello', 5, 5, 'First exhibition buildings', 'Primi edifici espositivi', ['1913'], giardini,
-      bi('The 1895 exhibition and 1907 pavilion establish early buildings. Check each footprint and roof against a dated pavilion record.', 'L’esposizione del 1895 e il padiglione del 1907 documentano i primi edifici. Verificare ogni pianta e copertura sui documenti datati dei padiglioni.')),
-    grades: { position: 'C', footprint: 'C', height: 'D', roof: 'D', appearance: 'C', date: 'C' },
+      bi('The 1913 plan marks the exhibition site, and La Biennale dates the first buildings to the 1895 exhibition and the pavilions of 1907–1912. No dated plan locates or traces the individual buildings, so their footprints, heights, roofs and appearance are placeholders.',
+        'La pianta del 1913 segnala l’area espositiva, e La Biennale data i primi edifici all’esposizione del 1895 e ai padiglioni del 1907–1912. Nessuna pianta datata localizza o traccia i singoli edifici, quindi piante, altezze, coperture e aspetto sono provvisori.')),
+    grades: { position: 'C', footprint: 'D', height: 'D', roof: 'D', appearance: 'D', date: 'C' },
   },
   'arsenale-basin-divider': revision('castello', 0, 3, 'Divider between the Arsenale basins', 'Isola divisoria fra le darsene dell’Arsenale', ['c1863', 'arsenale-works'], [basin]),
   'arsenale-before-dry-docks': preDockWater(0, ['1500', 'c1729', 'today'], 'D', 'C', bi(
