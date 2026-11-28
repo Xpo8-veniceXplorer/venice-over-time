@@ -5801,7 +5801,7 @@
         "dorsoduro"
       ],
       "earliest": 1882,
-      "latest": 1883,
+      "latest": 1886,
       "primaryRecord": null,
       "primaryRecordMissing": "Primary record not found. The company and municipal files were not located.",
       "secondarySources": [
@@ -5846,7 +5846,7 @@
         }
       ],
       "dateGrade": "B",
-      "dateNote": "The land was ceded in 1882 and the first block was completed in 1883. The c. 1886 plan shows it.",
+      "dateNote": "The land was ceded in 1882; one account reports the first block completed in 1883. The c. 1886 plan is the first dated record of the mill standing.",
       "effect": {
         "before": [
           0,
@@ -5860,7 +5860,8 @@
           6,
           7
         ]
-      }
+      },
+      "effectNote": "c. 1886 falls inside the range. The Wagner & Debes plan that defines the c. 1886 edition labels the Cotonificio Veneziano and draws the block, so the default is after."
     },
     {
       "id": "molino-stucky-first-mill",

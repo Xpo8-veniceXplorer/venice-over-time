@@ -89,7 +89,7 @@ Where houses or a public building replaced a church, the bake’s church rule ca
 
 ### Footprints for three constructions
 
-- **Cotonificio Veneziano.** The 1883 block survives as the IUAV Cotonificio (OSM way 138843454), with grade C for the footprint. The c. 1886 and 1913 plans draw one block of the same proportions. Its 55 m offset on the registered plans matches San Nicolò dei Mendicoli and the Terese beside it. The Wagner & Debes plan that defines c. 1886 labels the mill, so the event now covers 1882–83 and c. 1886 shows it.
+- **Cotonificio Veneziano.** The 1883 block survives as the IUAV Cotonificio (OSM way 138843454), with grade C for the footprint. The c. 1886 and 1913 plans draw one block of the same proportions. Its 55 m offset on the registered plans matches San Nicolò dei Mendicoli and the Terese beside it. The Wagner & Debes plan that defines c. 1886 labels the mill, so the event now runs from 1882 to the c. 1886 plan, with completion reported in 1883, and c. 1886 shows it.
 - **First Santa Lucia station (1861).** No defensible building footprint was found. The guidebook plans merge the passenger building with the train shed and sit 35–40 m off at the Scalzi, and the building was replaced. Only the yard extent is traced.
 - **Palazzo dell’Esposizione (1895).** No defensible footprint was found. The palace reused Meduna’s Cavallerizza and the 1887 Palazzo dei Concerti and was enlarged until 1977, so today’s outline is not the 1895 one. Only the guidebook site mark is traced.
 
@@ -128,6 +128,7 @@ These visible changes were found but not entered, because no dated source was re
 - the Celestia church, demolished after 1810 on no dated source
 - the churches of San Daniele (demolished 1839) and the Santo Sepolcro, which the register folds into their convents’ large outlines (relation/59 and relation/96), so no church outline can be removed on its own
 - the replacement footprints and dates for San Severo’s prisons (after 1829) and the Albergo Luna on the Ascensione site
+- San Nicolò della Lattuga (dei Frari), held: the register folds the church into the suppressed convent and court of parcel 11728 (geometry 1923, relation/629 and relation/439), which still stand in 1846–1913. Moschini (1815) calls the church razed and Wikipedia gives about 1830, and the church outline cannot be isolated from the convent
 - the Sant’Agostin bell tower, held: the 1808 parcel SH (geometry 15921) holds the tower, the cemetery and part of a rented house, and no source read dates the tower’s end, so the parcel stays standing
 - buildings that went up on the cleared Corpus Domini ground and have no footprint: a long range and a house on the Austrian sheet, the railway wax works (c. 1863), warehouses (c. 1886) and Direzione Compartimentale (1913)
 - the Patronato for women released from prison, begun on the Servi site on 30 June 1862, which OpenStreetMap maps only as part of larger blocks
