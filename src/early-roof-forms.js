@@ -4,31 +4,34 @@
 //
 // Forms that early-roof-meshes.js draws over the feature's own outline:
 // - gable: a gable over each part, its ridge along the part's long axis, or across it for 'across'.
-// - pyramid: a pyramid rising to the centre of the plan, for a tower or a centrally planned church.
+// - pyramid: a pavilion roof rising to the centre of a tower's square plan.
+// - drum: lower roofs rising to a central drum with a conical roof, for a centrally planned church.
 // - basilica: a nave gable above lean-to aisle roofs. It replaces the volume's flat extrusion.
 // Forms drawn elsewhere:
 // - mesh: the feature's own model draws its roof (domes, spire, sheds, gables).
+// - crenellated: merlons crown a flat wall-walk or tower top, drawn by the feature's own model.
 // - terrace: the flat top is the documented form, such as the terrace over the San Marco narthex.
 // - none: an open crossing or a building site has no roof, so its roof grade is N.
 
-/** @typedef {{form: 'gable' | 'pyramid' | 'basilica' | 'mesh' | 'terrace' | 'none', ridge?: 'long' | 'across'}} RoofForm */
+/** @typedef {{form: 'gable' | 'pyramid' | 'drum' | 'basilica' | 'mesh' | 'crenellated' | 'terrace' | 'none',
+ *   ridge?: 'long' | 'across'}} RoofForm */
 
 const torcello = /** @type {Record<string, RoofForm>} */ ({
   'torcello-cathedral-orseolo': { form: 'basilica' },
   'torcello-campanile': { form: 'pyramid' },
-  'torcello-santa-fosca': { form: 'pyramid' },
+  'torcello-santa-fosca': { form: 'drum' },
 })
 const ducal = /** @type {Record<string, RoofForm>} */ ({
   'ducal-basilica': { form: 'mesh' },
   'ducal-campanile': { form: 'mesh' },
   'ducal-ziani-piazzetta': { form: 'mesh' },
-  'ducal-ziani-towers': { form: 'terrace' },
+  'ducal-ziani-towers': { form: 'crenellated' },
 })
 const arsenale = /** @type {Record<string, RoofForm>} */ ({
   'medieval-arsenale-old-sheds': { form: 'mesh' },
-  'medieval-arsenale-walls': { form: 'mesh' },
-  'medieval-arsenale-corner-towers': { form: 'mesh' },
-  'medieval-arsenale-water-gate': { form: 'mesh' },
+  'medieval-arsenale-walls': { form: 'crenellated' },
+  'medieval-arsenale-corner-towers': { form: 'crenellated' },
+  'medieval-arsenale-water-gate': { form: 'crenellated' },
 })
 
 /** @type {Record<string, Record<string, RoofForm>>} */
@@ -50,15 +53,15 @@ export const earlyRoofForms = {
     ...arsenale,
     'ducal-basilica-west-marble': { form: 'terrace' },
     'ducal-basilica-narthex-turns': { form: 'terrace' },
-    'ducal-baptistery-works': { form: 'terrace' },
+    'ducal-baptistery-works': { form: 'none' },
     'ducal-gothic-basin-works': { form: 'none' },
     'medieval-rialto-timber-decks': { form: 'none' },
     'medieval-rialto-timber-leaves': { form: 'none' },
     'medieval-rialto-timber-piles': { form: 'none' },
     'medieval-guglie-timber': { form: 'none' },
     'medieval-arsenale-new-yards': { form: 'mesh' },
-    'medieval-arsenale-gorne-wall': { form: 'mesh' },
-    'medieval-arsenale-north-wall': { form: 'mesh' },
+    'medieval-arsenale-gorne-wall': { form: 'crenellated' },
+    'medieval-arsenale-north-wall': { form: 'crenellated' },
     'medieval-lido-san-nicolo-church': { form: 'mesh' },
     'medieval-san-gregorio-canal-house': { form: 'mesh' },
     'medieval-san-gregorio-low-house': { form: 'mesh' },
@@ -86,7 +89,7 @@ export function rooflessEarlyVolume({ id, eras }) {
 
 /** True where early-roof-meshes.js draws the roof. @param {string} eraId @param {string} id */
 export function drawsEarlyRoof(eraId, id) {
-  return ['gable', 'pyramid', 'basilica'].includes(earlyRoofForm(eraId, id)?.form ?? '')
+  return ['gable', 'pyramid', 'drum', 'basilica'].includes(earlyRoofForm(eraId, id)?.form ?? '')
 }
 
 // The basilica draws its own walls, so the map style leaves these volumes out of its extrusions.

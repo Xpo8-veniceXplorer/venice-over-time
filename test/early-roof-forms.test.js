@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { featureFilter } from '@maplibre/maplibre-gl-style-spec'
-import { Box3, Mesh } from 'three'
+import maplibregl from 'maplibre-gl'
+import { Box3, Mesh, Vector3 } from 'three'
 import { earlyEditions } from '../src/early-editions.js'
 import { earlySceneLandmarks } from '../src/early-reconstruction.js'
 import { earlyRoofForm, earlyRoofForms } from '../src/early-roof-forms.js'
-import { aisleShare, earlyRoofPitch } from '../src/early-roof-meshes.js'
+import { aisleShare, drum, earlyRoofPitch } from '../src/early-roof-meshes.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
 import { earlyStyle } from '../src/early-style.js'
 import { landmarkMaterialId } from '../src/engraving.js'
@@ -21,16 +22,74 @@ const detailedSites = new Set(['torcello', 'ducal-centre', 'medieval-arsenale'])
 const detailed = ({ id, site }) => detailedSites.has(site) || id === 'ducal-campanile' || id === 'medieval-rialto-boats' ||
   id.startsWith('medieval-rialto-timber-') || id === 'medieval-guglie-timber' || id === 'medieval-san-stae'
 
+// A flat top is allowed only where its evidence says so. Changing the registry means changing this list.
+const flatTops = {
+  // The Procuratoria describes the terrace that divides the west front of San Marco into two orders.
+  terrace: ['c1200/ducal-basilica-west', 'c1346/ducal-basilica-west-marble', 'c1346/ducal-basilica-narthex-turns'],
+  // Poggibonsi's drawing shows crenellated palace towers. Dorigo records merlons on the Arsenale walls
+  // and towers at the corners and the water gate, which the 1500 view shows crenellated.
+  crenellated: eras.flatMap(era => ['ducal-ziani-towers', 'medieval-arsenale-walls', 'medieval-arsenale-corner-towers',
+    'medieval-arsenale-water-gate'].map(id => `${era}/${id}`)).concat('c1346/medieval-arsenale-gorne-wall',
+    'c1346/medieval-arsenale-north-wall'),
+  // Open timber crossings, and building sites drawn as unfinished walls.
+  none: ['c1200/medieval-rialto-boats', 'c1346/medieval-rialto-timber-decks', 'c1346/medieval-rialto-timber-leaves',
+    'c1346/medieval-rialto-timber-piles', 'c1346/medieval-guglie-timber', 'c1346/ducal-gothic-basin-works',
+    'c1346/ducal-baptistery-works'],
+}
+
 // Every record of the edition, including the optional Ca’ Loredan reading.
 const volumes = era => earlySiteFeatures(era).features.filter(({ properties }) =>
   properties.height > (properties.base ?? 0))
 
-function bounds(group, tone) {
-  const box = new Box3()
+/** Each mesh's triangles as world points, with its tone. */
+function triangles(group, tone = '') {
+  const found = []
+  group.updateMatrixWorld(true)
   group.traverse(part => {
-    if (part instanceof Mesh && part.material.name === 'landmark-' + tone) box.expandByObject(part)
+    if (!(part instanceof Mesh) || (tone && part.material.name !== 'landmark-' + tone)) return
+    const position = part.geometry.getAttribute('position')
+    const index = part.geometry.index
+    const count = index ? index.count : position.count
+    for (let i = 0; i < count; i += 3) {
+      found.push([0, 1, 2].map(k => new Vector3().fromBufferAttribute(position, index ? index.getX(i + k) : i + k)
+        .applyMatrix4(part.matrixWorld)))
+    }
   })
-  return box
+  return found
+}
+
+const slope = ([a, b, c]) => {
+  const normal = b.clone().sub(a).cross(c.clone().sub(a))
+  return { area: normal.length() / 2, angle: Math.acos(Math.abs(normal.normalize().z)) * 180 / Math.PI }
+}
+
+/** The feature's outer rings in the landmark's local metres. */
+function outline(feature, landmark) {
+  const centre = maplibregl.MercatorCoordinate.fromLngLat(landmark.coordinate)
+  const scale = centre.meterInMercatorCoordinateUnits()
+  const { geometry } = feature
+  return (geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates).map(([outer]) => outer.map(lngLat => {
+    const point = maplibregl.MercatorCoordinate.fromLngLat(lngLat)
+    return [(point.x - centre.x) / scale, (centre.y - point.y) / scale]
+  }))
+}
+
+const ringArea = ring => Math.abs(ring.slice(1).reduce((sum, [x, y], i) => sum + ring[i][0] * y - x * ring[i][1], 0)) / 2
+
+function inside(rings, { x, y }) {
+  for (const ring of rings) {
+    let crossings = 0
+    for (let i = 0; i < ring.length - 1; i++) {
+      const [[ax, ay], [bx, by]] = [ring[i], ring[i + 1]]
+      // A point on an edge counts as inside.
+      const t = ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2)
+      const [px, py] = [ax + Math.max(0, Math.min(1, t)) * (bx - ax), ay + Math.max(0, Math.min(1, t)) * (by - ay)]
+      if (Math.hypot(x - px, y - py) < 0.05) return true
+      if ((ay > y) !== (by > y) && x < ax + (y - ay) * (bx - ax) / (by - ay)) crossings++
+    }
+    if (crossings % 2) return true
+  }
+  return false
 }
 
 test('no detailed-site volume after 900 keeps a flat placeholder top or a grade D height or roof', () => {
@@ -55,24 +114,76 @@ test('an ordinary volume keeps a flat top only with roof grade D', () => {
   }
 })
 
-test('each recorded roof form belongs to a volume of its edition and each modelled roof is in the scene', () => {
+test('flat tops, crenellations and roofless volumes are only those the evidence lists', () => {
+  for (const [form, keys] of Object.entries(flatTops)) {
+    const recorded = eras.flatMap(era => Object.entries(earlyRoofForms[era])
+      .filter(([, entry]) => entry.form === form).map(([id]) => `${era}/${id}`))
+    assert.deepEqual(recorded.sort(), keys.slice().sort(), form)
+  }
+})
+
+test('each recorded roof form belongs to a volume of its edition and is drawn at both levels of detail', () => {
   for (const era of eras) {
     const features = earlySiteFeatures(era).features
     const landmarks = earlySceneLandmarks(era, features, undefined, arcadeReading)
     for (const [id, { form }] of Object.entries(earlyRoofForms[era])) {
+      const key = `${era}/${id}`
       const feature = features.find(({ properties }) => properties.id === id)
-      assert.ok(feature && feature.properties.height > (feature.properties.base ?? 0), `${era}/${id}`)
+      assert.ok(feature && feature.properties.height > (feature.properties.base ?? 0), key)
       if (form === 'terrace' || form === 'none') continue
       const landmark = landmarks.find(landmark => landmark.id === id)
-      assert.ok(landmark, `${era}/${id} has no model`)
-      if (form === 'mesh') continue
-      // The drawn roof rises above the eaves at the feature's height, in the period covering.
+      assert.ok(landmark, `${key} has no model`)
       const { height } = feature.properties
-      const roof = bounds(landmark.build(false), 'roof')
-      assert.ok(roof.max.z > height + 1 && roof.min.z <= height + 1e-6, `${era}/${id}`)
+      for (const overview of [false, true]) {
+        const model = landmark.build(overview)
+        const top = new Box3().setFromObject(model).max.z
+        if (form === 'crenellated') {
+          // The merlons reach the top of the volume.
+          assert.ok(Math.abs(top - height) < 1.01, `${key} overview ${overview}: merlons reach ${top}`)
+          continue
+        }
+        // A pitched or curved covering, not a flat cap, crowns the model.
+        assert.ok(triangles(model).some(face => {
+          const { area, angle } = slope(face)
+          return area > 0.05 && angle > 3 && angle < 87 && Math.min(...face.map(({ z }) => z)) >= height / 2
+        }), `${key} overview ${overview}: no sloped covering`)
+        if (form === 'mesh') continue
+        const roof = new Box3()
+        for (const face of triangles(model, 'roof')) for (const point of face) roof.expandByPoint(point)
+        assert.ok(roof.max.z > height + 1 && roof.min.z <= height + 1e-6, `${key} overview ${overview}`)
+      }
+      if (form === 'mesh') continue
       const covering = landmarkMaterialId('roof', era, id)
-      assert.ok(periodMaterials[covering].firstYear <= year[era] && covering !== 'istrian-stone', `${era}/${id}: ${covering}`)
-      assert.ok(landmark.build(true).children.length, `${era}/${id} overview`)
+      assert.ok(periodMaterials[covering].firstYear <= year[era] && covering !== 'istrian-stone', `${key}: ${covering}`)
+    }
+  }
+})
+
+test('drawn roofs cover their outlines without overlapping and keep their covering’s pitch', () => {
+  for (const era of eras) {
+    const features = earlySiteFeatures(era).features
+    const landmarks = earlySceneLandmarks(era, features)
+    for (const [id, { form }] of Object.entries(earlyRoofForms[era])) {
+      if (!['gable', 'pyramid', 'drum', 'basilica'].includes(form)) continue
+      const key = `${era}/${id}`
+      const feature = features.find(({ properties }) => properties.id === id)
+      const landmark = landmarks.find(landmark => landmark.id === id)
+      const rings = outline(feature, landmark)
+      const faces = triangles(landmark.build(false), 'roof')
+      // Projected roof faces add up to the outline's area and stay inside it, so none overlap.
+      const covered = faces.reduce((sum, [a, b, c]) => sum + Math.abs((b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y)) / 2, 0)
+      const area = rings.reduce((sum, ring) => sum + ringArea(ring), 0)
+      assert.ok(Math.abs(covered - area) < area * 0.005, `${key}: roofs cover ${covered.toFixed(1)} of ${area.toFixed(1)} m²`)
+      for (const face of faces) for (const point of face) assert.ok(inside(rings, point), `${key}: roof leaves the outline`)
+      // Every face falls at the covering's pitch, except the drum's skirt, which rises by a set height.
+      const pitch = earlyRoofPitch(era, id)
+      const { height } = feature.properties
+      const top = height + drum.skirtRise + drum.wall
+      for (const face of faces) {
+        const { area: faceArea, angle } = slope(face)
+        if (faceArea < 0.01 || (form === 'drum' && Math.min(...face.map(({ z }) => z)) < top - 1e-6)) continue
+        assert.ok(Math.abs(angle - pitch) < (form === 'pyramid' ? 1 : 0.5), `${key}: a face falls at ${angle.toFixed(1)}° not ${pitch}°`)
+      }
     }
   }
 })
@@ -83,15 +194,18 @@ test('Torcello’s cathedral, campanile and Santa Fosca have their roofs in c. 1
     const landmarks = earlySceneLandmarks(era, features)
     const model = id => landmarks.find(landmark => landmark.id === id).build(false)
     const height = id => features.find(({ properties }) => properties.id === id).properties.height
-    const pitch = earlyRoofPitch(era, 'torcello-cathedral-orseolo')
-    assert.equal(pitch, 22)
+    const bounds = (group, tone) => {
+      const box = new Box3()
+      for (const face of triangles(group, tone)) for (const point of face) box.expandByPoint(point)
+      return box
+    }
+    assert.equal(earlyRoofPitch(era, 'torcello-cathedral-orseolo'), 22)
 
     // The nave rises to its 14 m eaves and a ridge above them. The aisles lean against it from lower eaves.
     const cathedral = model('torcello-cathedral-orseolo')
     const roof = bounds(cathedral, 'roof')
-    const walls = bounds(cathedral, 'wall')
     const eaves = height('torcello-cathedral-orseolo')
-    assert.equal(walls.min.z, 0)
+    assert.equal(bounds(cathedral, 'wall').min.z, 0)
     assert.ok(Math.abs(roof.min.z - eaves * aisleShare) < 1e-6)
     assert.ok(roof.max.z > eaves + 2.5 && roof.max.z < eaves + 3.2, `${era} nave ridge ${roof.max.z}`)
     // Its walls are part of the model, so the flat extrusion is left out of the map style.
@@ -101,17 +215,21 @@ test('Torcello’s cathedral, campanile and Santa Fosca have their roofs in c. 1
       .find(({ properties }) => properties.id === id).properties })
     assert.ok(!volume.filter({ zoom: 17.5 }, record('torcello-cathedral-orseolo')))
 
-    // The pavilion roof of the tower and the central roof of Santa Fosca sit on their extrusions.
-    for (const [id, low, high] of [['torcello-campanile', 1.5, 2], ['torcello-santa-fosca', 4.4, 4.6]]) {
-      assert.ok(volume.filter({ zoom: 17.5 }, record(id)), id)
-      const cap = bounds(model(id), 'roof')
-      assert.ok(Math.abs(cap.min.z - height(id)) < 1e-6, `${era}/${id}`)
-      assert.ok(cap.max.z - height(id) > low && cap.max.z - height(id) < high, `${era}/${id} rise ${cap.max.z - height(id)}`)
-    }
-    for (const id of ['torcello-cathedral-orseolo', 'torcello-campanile', 'torcello-santa-fosca']) {
+    // The tower's pavilion roof and Santa Fosca's drum sit on their extrusions.
+    const tower = 'torcello-campanile'
+    assert.ok(volume.filter({ zoom: 17.5 }, record(tower)))
+    const cap = bounds(model(tower), 'roof')
+    assert.ok(Math.abs(cap.min.z - height(tower)) < 1e-6 && cap.max.z - height(tower) > 1.5 && cap.max.z - height(tower) < 2)
+    const fosca = 'torcello-santa-fosca'
+    assert.ok(volume.filter({ zoom: 17.5 }, record(fosca)))
+    const church = model(fosca)
+    const drumTop = height(fosca) + drum.skirtRise + drum.wall
+    assert.ok(Math.abs(bounds(church, 'wall').max.z - drumTop) < 1e-6)
+    assert.ok(bounds(church, 'roof').max.z > drumTop + 1.5, `${era} Santa Fosca cone`)
+    for (const id of ['torcello-cathedral-orseolo', tower, fosca]) {
       assert.equal(landmarkMaterialId('roof', era, id), 'clay-roof-tile', `${era}/${id}`)
-      assert.equal(earlyRoofForm(era, id)?.form, id === 'torcello-cathedral-orseolo' ? 'basilica' : 'pyramid')
     }
+    assert.deepEqual([tower, fosca, 'torcello-cathedral-orseolo'].map(id => earlyRoofForm(era, id)?.form), ['pyramid', 'drum', 'basilica'])
   }
 })
 

@@ -271,6 +271,22 @@
         "it": "Scheda della Soprintendenza sulla chiesa conservata, letta tramite i dati aperti del catalogo su dati.beniculturali.it. Citata per la “pianta a croce greca” con abside pentagonale, il portico su cinque lati e la “copertura in coppi”. Descrive l’edificio attuale, non il tetto medievale."
       }
     },
+    "torcello-campanile-photo-2016": {
+      "title": "José Luiz, Campanile – Santa Maria Assunta (Torcello), photograph of 14 September 2016, Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Campanile_-_Santa_Maria_Assunta_(Torcello)_-_Venice_2016.jpg",
+      "rights": {
+        "en": "Photograph, CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Cited for the low four-sided roof above the bell chamber of the standing tower. It shows the present roof, not the medieval one.",
+        "it": "Fotografia, CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Citata per il basso tetto a quattro falde sopra la cella campanaria della torre attuale. Mostra il tetto attuale, non quello medievale."
+      }
+    },
+    "santa-fosca-monti-1977": {
+      "title": "Paolo Monti, Servizio fotografico (Venezia, 1977), BEIC 6358102, Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Paolo_Monti_-_Servizio_fotografico_(Venezia,_1977)_-_BEIC_6358102.jpg",
+      "rights": {
+        "en": "Photograph from the BEIC collection, CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Cited for the round drum with a low conical tiled roof above the gabled arms and the portico roof of Santa Fosca in 1977. It shows the present building, not the medieval one.",
+        "it": "Fotografia della collezione BEIC, CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Citata per il tamburo circolare con basso tetto conico in coppi sopra i bracci a due falde e il tetto del portico di Santa Fosca nel 1977. Mostra l’edificio attuale, non quello medievale."
+      }
+    },
     "torcello-scavata-quay": {
       "title": "Calaon, Torcello Scavata 2 (2014), §§ 2.3.2.3–5, pp. 56–60, figs. 2, 6–7",
       "url": "https://iris.unive.it/handle/10278/43962",
@@ -2312,8 +2328,8 @@
           "it": "Torcello · Campanile della cattedrale"
         },
         "note": {
-          "en": "The standing bell tower marks the medieval complex. The modern outline is carried back provisionally. The 55 m model height is approximate. The regional heritage record describes the eleventh-century tower with a pavilion roof of curved tiles. The model caps the shaft with a four-sided pyramid at the 22° pitch of the atlas tile roofs, rising 1.7 m. The pitch is inferred, not measured (C).",
-          "it": "Il campanile visibile oggi individua il complesso medievale. Il perimetro attuale è riportato alle due edizioni in via provvisoria. L’altezza di 55 m è indicativa. La scheda regionale descrive la torre dell’XI secolo con copertura a padiglione in coppi. Il modello chiude la canna con una piramide a quattro falde alla pendenza di 22° dei tetti in coppi dell’atlante, alta 1,7 m. La pendenza è dedotta, non misurata (C)."
+          "en": "The standing bell tower marks the medieval complex. The modern outline is carried back provisionally. The 55 m model height is approximate. The regional heritage record describes the eleventh-century tower with a pavilion roof of curved tiles, and a 2016 photograph shows the low four-sided roof of the standing tower. The model caps the shaft with a four-sided pyramid at the 22° pitch of the atlas tile roofs, rising 1.7 m. The pitch is inferred, not measured (C).",
+          "it": "Il campanile visibile oggi individua il complesso medievale. Il perimetro attuale è riportato alle due edizioni in via provvisoria. L’altezza di 55 m è indicativa. La scheda regionale descrive la torre dell’XI secolo con copertura a padiglione in coppi e una fotografia del 2016 mostra il basso tetto a quattro falde della torre attuale. Il modello chiude la canna con una piramide a quattro falde alla pendenza di 22° dei tetti in coppi dell’atlante, alta 1,7 m. La pendenza è dedotta, non misurata (C)."
         },
         "grades": {
           "position": "C",
@@ -2326,7 +2342,8 @@
         "sourceIds": [
           "torcello-cathedral-phases",
           "osm-torcello-campanile",
-          "torcello-campanile-iccd"
+          "torcello-campanile-iccd",
+          "torcello-campanile-photo-2016"
         ],
         "site": "torcello"
       }
@@ -2368,8 +2385,8 @@
           "it": "Torcello · Santa Fosca"
         },
         "note": {
-          "en": "The church beside the cathedral was rebuilt in the medieval period. The standing outline is carried back at schematic height. The heritage catalogue records a Greek-cross plan with a pentagonal apse, a portico on five sides and a covering of curved tiles. The model covers the whole plan with one roof rising to its centre at the 22° tile pitch, limited to a 4.5 m rise as in the atlas block roofs. It stands for the central space of the cross. The separate roofs of the arms, the apse and the portico are not modelled, and the form is inferred (C).",
-          "it": "La chiesa accanto alla cattedrale fu ricostruita in età medievale. Il perimetro attuale è riportato alle due edizioni con un’altezza schematica. La scheda del catalogo descrive una pianta a croce greca con abside pentagonale, un portico su cinque lati e una copertura in coppi. Il modello copre l’intera pianta con un unico tetto che sale verso il centro, con la pendenza di 22° dei coppi e un’altezza massima di 4,5 m come nei tetti degli isolati dell’atlante. Il tetto rappresenta lo spazio centrale della croce. Non sono modellati i tetti distinti dei bracci, dell’abside e del portico, e la forma è dedotta (C)."
+          "en": "The church beside the cathedral was rebuilt in the medieval period. The standing outline is carried back at schematic height. The heritage catalogue records a Greek-cross plan with a pentagonal apse, a portico on five sides and a covering of curved tiles. Paolo Monti’s 1977 photograph shows a round drum with a low conical tiled roof above the gabled arms and the portico roof. The model draws lower roofs rising 2 m from the 9 m eaves to a central drum, the drum to 14 m and a cone at the 22° tile pitch to 16 m. The drum’s width of about 10 m and these heights are schematic, and the separate gables of the arms are not modelled. Carrying the drum back to the medieval church is an inference (C).",
+          "it": "La chiesa accanto alla cattedrale fu ricostruita in età medievale. Il perimetro attuale è riportato alle due edizioni con un’altezza schematica. La scheda del catalogo descrive una pianta a croce greca con abside pentagonale, un portico su cinque lati e una copertura in coppi. La fotografia di Paolo Monti del 1977 mostra un tamburo circolare con un basso tetto conico in coppi sopra i bracci a due falde e il tetto del portico. Il modello disegna tetti inferiori che salgono di 2 m dalla gronda di 9 m fino a un tamburo centrale, il tamburo fino a 14 m e un cono con la pendenza di 22° dei coppi fino a 16 m. Il diametro del tamburo, circa 10 m, e queste altezze sono schematici, e i tetti a due falde dei bracci non sono modellati. Riportare il tamburo alla chiesa medievale è un’inferenza (C)."
         },
         "grades": {
           "position": "C",
@@ -2383,7 +2400,8 @@
           "lorenzoni-1992",
           "torcello-cathedral-phases",
           "osm-torcello-santa-fosca",
-          "torcello-santa-fosca-iccd"
+          "torcello-santa-fosca-iccd",
+          "santa-fosca-monti-1977"
         ],
         "site": "torcello"
       }

@@ -21,9 +21,10 @@ const maxRise = 4.5
  * @param {number} pitch Roof pitch in degrees.
  * @param {number} [shed] 0 for a ridge on the middle line; 1 or -1 for a lean-to rising toward
  *   positive or negative offsets across the ridge bearing.
+ * @param {number} [limit] The highest rise. Wide block roofs stop at 4.5 m.
  * @returns {{roof: number[], gables: number[]}} Flat xyz triangle lists.
  */
-export function roofTriangles(rings, eaves, ridge, pitch, shed = 0) {
+export function roofTriangles(rings, eaves, ridge, pitch, shed = 0, limit = maxRise) {
   const open = rings.map(ring => {
     const points = ring.map(([x, y]) => new Vector2(x, y))
     if (points.length > 1 && points[0].equals(points.at(-1))) points.pop()
@@ -39,7 +40,7 @@ export function roofTriangles(rings, eaves, ridge, pitch, shed = 0) {
   const middle = (low + high) / 2, half = (high - low) / 2
   if (!(half > 0)) return { roof, gables }
   // A lean-to rises across the whole width; a ridged roof across half of it each way.
-  const rise = Math.min((shed ? 2 * half : half) * Math.tan(pitch * Math.PI / 180), maxRise, eaves)
+  const rise = Math.min((shed ? 2 * half : half) * Math.tan(pitch * Math.PI / 180), limit, eaves)
   const side = point => point.dot(across) - middle
   const height = shed
     ? point => eaves + rise * (half + shed * side(point)) / (2 * half)

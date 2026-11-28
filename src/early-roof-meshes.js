@@ -1,6 +1,7 @@
 // Roofs fitted to the outlines of the c. 1200 and c. 1346 site volumes listed in early-roof-forms.js.
 // MapLibre extrudes the walls to the eaves (the feature height) and these meshes add the roof above.
-// The basilica draws its own walls so that the aisles can stand lower than the nave.
+// The basilica draws its own walls so that the aisles can stand lower than the nave. Each roof keeps
+// its covering's full pitch: unlike the block roofs, a site roof has no 4.5 m limit on its rise.
 import maplibregl from 'maplibre-gl'
 import { BufferGeometry, ExtrudeGeometry, Float32BufferAttribute, Shape, ShapeUtils, Vector2 } from 'three'
 import { apexTriangles, roofPitch, roofTriangles } from './early-block-roofs.js'
@@ -11,8 +12,9 @@ import { appearanceFor } from './period-materials.js'
 // The aisle eaves stand at 0.75 of the nave eaves, the 6.75 m to 9 m of the atlas model of San Nicolò
 // al Lido that the c. 1200 and c. 1346 church type also uses (data/period-city/medieval-landmarks.json).
 export const aisleShare = 0.75
-// The highest rise early-block-roofs.js gives a ridge. Pyramids over wide plans keep the same limit.
-const maxRise = 4.5
+// A drum over a centrally planned church, as on the surviving Santa Fosca: the lower roofs rise from
+// the eaves to the drum, whose walls carry a conical roof. The proportions are schematic.
+export const drum = { radiusShare: 0.2, skirtRise: 2, wall: 3, sides: 16 }
 
 /** The covering's pitch from the period library, as for the block roofs. @param {string} eraId @param {string} id */
 export function earlyRoofPitch(eraId, id) {
@@ -106,9 +108,9 @@ function addRoof(geometry, { roof, gables }) {
   if (gables.length) geometry.add(surface(gables, 'gable'), 'wall')
 }
 
-function walls(geometry, ring, height) {
+function walls(geometry, ring, height, base = 0) {
   const shape = new Shape(ring)
-  geometry.add(new ExtrudeGeometry(shape, { depth: height, bevelEnabled: false }), 'wall')
+  geometry.add(new ExtrudeGeometry(shape, { depth: height, bevelEnabled: false }).translate(0, 0, base), 'wall')
 }
 
 /** Nave and aisles: the middle half of the width rises to the eaves and the outer quarters lean against it. */
@@ -123,13 +125,37 @@ function basilica(geometry, ring, eaves, pitch) {
   const aisleEaves = eaves * aisleShare
   const nave = clip(clip(ring, across, high - aisle), across.clone().negate(), -(low + aisle))
   walls(geometry, nave, eaves)
-  addRoof(geometry, roofTriangles([nave.map(({ x, y }) => [x, y])], eaves, ridge, pitch))
+  addRoof(geometry, roofTriangles([nave.map(({ x, y }) => [x, y])], eaves, ridge, pitch, 0, Infinity))
   // The ridge bearing's right-hand side is the negative across direction, so each lean-to rises toward the nave.
   for (const [part, shed] of /** @type {[Vector2[], number][]} */ ([
     [clip(ring, across, low + aisle), -1], [clip(ring, across.clone().negate(), -(high - aisle)), 1]])) {
     walls(geometry, part, aisleEaves)
-    addRoof(geometry, roofTriangles([part.map(({ x, y }) => [x, y])], aisleEaves, ridge, pitch, shed))
+    addRoof(geometry, roofTriangles([part.map(({ x, y }) => [x, y])], aisleEaves, ridge, pitch, shed, Infinity))
   }
+}
+
+/** Lower roofs rising from the outline to a central drum, the drum's walls and its conical roof. */
+function centralDrum(geometry, ring, eaves, pitch) {
+  const centre = centroid(ring)
+  const radius = longAxis(ring).width * drum.radiusShare
+  const circle = Array.from({ length: drum.sides }, (_, index) => {
+    const angle = 2 * Math.PI * index / drum.sides
+    return centre.clone().add(new Vector2(Math.cos(angle), Math.sin(angle)).multiplyScalar(radius))
+  })
+  // Triangulate the ring around the drum. Points on the outline stay at the eaves and points on
+  // the drum rise by the skirt, so the lower roofs never overlap or leave the outline.
+  const hole = circle.slice().reverse()
+  const points = [...ring, ...hole]
+  const skirt = []
+  for (const face of ShapeUtils.triangulateShape(ring, [hole])) {
+    for (const index of face) skirt.push(points[index].x, points[index].y, index < ring.length ? eaves : eaves + drum.skirtRise)
+  }
+  addRoof(geometry, { roof: skirt, gables: [] })
+  const top = eaves + drum.skirtRise + drum.wall
+  walls(geometry, circle, top - eaves, eaves)
+  // The cone keeps the covering's pitch across each face of the polygonal drum.
+  const rise = radius * Math.cos(Math.PI / drum.sides) * Math.tan(pitch * Math.PI / 180)
+  addRoof(geometry, apexTriangles([circle.map(({ x, y }) => [x, y])], top, [centre.x, centre.y], rise))
 }
 
 /**
@@ -162,14 +188,16 @@ export function earlyRoofLandmarks(eraId, features) {
         const mesh = new LandmarkGeometry(overview)
         for (const ring of parts) {
           if (form === 'basilica') basilica(mesh, ring, height, pitch)
+          else if (form === 'drum') centralDrum(mesh, ring, height, pitch)
           else if (form === 'pyramid') {
-            const rise = Math.min(longAxis(ring).width / 2 * Math.tan(pitch * Math.PI / 180), maxRise)
+            // A pavilion over a tower's square plan: each face falls at the pitch to its eaves.
+            const rise = longAxis(ring).width / 2 * Math.tan(pitch * Math.PI / 180)
             const apex = centroid(ring)
             addRoof(mesh, apexTriangles([ring.map(({ x, y }) => [x, y])], height, [apex.x, apex.y], rise))
           } else {
             const { angle } = longAxis(ring)
             const bearing = bearingOf(ridge === 'across' ? angle + Math.PI / 2 : angle)
-            addRoof(mesh, roofTriangles([ring.map(({ x, y }) => [x, y])], height, bearing, pitch))
+            addRoof(mesh, roofTriangles([ring.map(({ x, y }) => [x, y])], height, bearing, pitch, 0, Infinity))
           }
         }
         return mesh.finish('Inferred roof form')

@@ -817,20 +817,19 @@
           "it": "Cantiere del Battistero"
         },
         "note": {
-          "en": "The Procuratoria’s chronology lists the Baptistery under Andrea Dandolo, doge 1343–1354. Its Baptistery page describes his work as the present fitting-out of an older space south of the basilica, once open to the Piazzetta. Little is known about that space before his work. The south flank shows a low unfinished volume. Its attained height in c. 1346 is unknown. The Procuratoria’s history of the façades says part of the atrium became the baptistery in the 1300s, so the flat top takes the terrace over the narthex as an inference (C).",
-          "it": "La cronologia della Procuratoria registra il Battistero sotto Andrea Dandolo, doge dal 1343 al 1354. La pagina sul Battistero descrive il suo intervento come l’attuale allestimento di uno spazio più antico a sud della basilica, un tempo aperto verso la Piazzetta. Di quello spazio prima del suo intervento si sa poco. Sul fianco sud il cantiere è reso con un volume basso, incompiuto. Non è nota l’altezza raggiunta intorno al 1346. La storia delle facciate della Procuratoria indica che nel Trecento parte dell’atrio divenne battistero, perciò la sommità piana riprende per deduzione la terrazza sopra il nartece (C)."
+          "en": "The Procuratoria’s chronology lists the Baptistery under Andrea Dandolo, doge 1343–1354. Its Baptistery page describes his work as the present fitting-out of an older space south of the basilica, once open to the Piazzetta. Little is known about that space before his work. The south flank shows a low unfinished volume. Its attained height in c. 1346 is unknown. The Procuratoria’s Baptistery page records no roof over the space before or during Dandolo’s work. The works are drawn as a low unfinished volume, so the roof attribute does not apply (N).",
+          "it": "La cronologia della Procuratoria registra il Battistero sotto Andrea Dandolo, doge dal 1343 al 1354. La pagina sul Battistero descrive il suo intervento come l’attuale allestimento di uno spazio più antico a sud della basilica, un tempo aperto verso la Piazzetta. Di quello spazio prima del suo intervento si sa poco. Sul fianco sud il cantiere è reso con un volume basso, incompiuto. Non è nota l’altezza raggiunta intorno al 1346. La pagina della Procuratoria sul Battistero non documenta la copertura dello spazio prima o durante l’intervento di Dandolo. Il cantiere è reso con un volume basso e incompiuto, perciò la copertura non è pertinente (N)."
         },
         "grades": {
           "position": "A",
           "footprint": "C",
           "height": "C",
-          "roof": "C",
+          "roof": "N",
           "appearance": "C",
           "date": "B"
         },
         "sourceIds": [
           "procuratoria-chronology",
-          "procuratoria-facade",
           "procuratoria-baptistery",
           "ctrn"
         ],

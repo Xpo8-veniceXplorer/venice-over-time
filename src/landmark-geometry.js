@@ -77,6 +77,13 @@ export class LandmarkGeometry {
     this.add(new BoxGeometry(width, depth, height).translate(x, y, z + height / 2), tone, upperTone)
   }
 
+  /** Small boxes such as merlons as one part, so the overview keeps them while together they are large. */
+  boxes(list, tone = 'stone') {
+    const parts = list.map(([x, y, z, width, depth, height]) => new BoxGeometry(width, depth, height).translate(x, y, z + height / 2))
+    this.add(mergeGeometries(parts), tone)
+    for (const part of parts) part.dispose()
+  }
+
   round(x, y, z, bottom, top, height, tone = 'trim', sides = 16, angle = 0) {
     const shape = new CylinderGeometry(top, bottom, height, this.overview ? Math.min(12, sides) : sides)
     shape.rotateX(Math.PI / 2).rotateZ(angle).translate(x, y, z + height / 2)
