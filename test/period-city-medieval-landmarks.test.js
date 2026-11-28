@@ -61,7 +61,7 @@ function firstDate(core) {
 test('every church cites a first date at or before its edition and none appears before its date', () => {
   for (const era of eras) {
     const { sources } = collections[era]
-    assert.ok(churches(era).length >= (era === 'c1200' ? 20 : 30), `${era}: ${churches(era).length} churches`)
+    assert.ok(churches(era).length >= (era === 'c1200' ? 18 : 27), `${era}: ${churches(era).length} churches`)
     for (const record of churches(era)) {
       const core = edges.parishCores.find(({ id }) => id === record.core)
       const dated = firstDate(core)
@@ -159,9 +159,9 @@ test('landmark materials come from the period library, with no Istrian stone in 
       mesh.material.dispose()
     }
   }
-  // Santa Lucia, consecrated anew in 1313, and Santo Stefano take Gothic brick; the Romanesque fabric stays altinella.
-  assert.equal(collections.c1346.landmarks.records['c1346-church-santa-lucia'].wall, 'gothic-brick')
-  assert.equal(collections.c1200.landmarks.records['c1200-church-santa-lucia'].wall, 'altinella-brick')
+  // Santo Stefano, rebuilt after the Augustinian hermits arrived, takes Gothic brick; the Romanesque fabric stays altinella.
+  assert.equal(collections.c1346.landmarks.records['c1346-church-santo-stefano'].wall, 'gothic-brick')
+  assert.equal(collections.c1200.landmarks.records['c1200-church-san-moise'].wall, 'altinella-brick')
   assert.equal(collections.c1346.landmarks.records['c1346-church-san-marcuola'].wall, 'altinella-brick')
 })
 
@@ -207,10 +207,12 @@ test('the located palaces are drawn with their sources and the rest say why not'
     assert.ok(extra, palace.id)
     assert.notEqual(row.status, 'not located against the 1808 parcels; listed without geometry', palace.id)
     if (extra.drawn === false) {
-      assert.ok(row.reason, palace.id)
+      assert.ok(row.reason && row.sourceIds.length, palace.id)
+      for (const id of row.sourceIds) assert.match(data.sources[id]?.url ?? edges.sources[id]?.url ?? '', /^https?:\/\//, `${palace.id}: ${id}`)
       continue
     }
     assert.equal(row.status, 'drawn')
+    assert.ok(row.sourceIds.length, palace.id)
     for (const era of palace.editions) {
       const record = collections[era].landmarks.records[`${era}-palace-${palace.id}`]
       assert.ok(record, `${era}: ${palace.id}`)
@@ -237,6 +239,31 @@ test('the located palaces are drawn with their sources and the rest say why not'
   assert.ok(Math.abs(sides[0] - 15.6) < 0.6 && Math.abs(sides.at(-1) - 26.1) < 0.6, sides.join(', '))
   assert.ok(Math.abs(area(ring) - 15.6 * 26.1) < 25)
   assert.deepEqual(summary.palaces.find(({ id }) => id === 'ca-molin-bragora').coordinate, data.palaces['ca-molin-bragora'].coordinate)
+})
+
+test('each church lies wholly inside the 1808 parcel it cites', () => {
+  const source = JSON.parse(gunzipSync(readFileSync(new URL('../data/period-city/blocks-1500.geojson.gz', import.meta.url))))
+  const parcels = new Map(source.features.map(({ properties, geometry }) => [properties.id, shapes(geometry)]))
+  const edgeDistance = (point, polygons) => Math.min(...polygons.flatMap(rings => rings.flatMap(ring =>
+    ring.slice(1).map((end, index) => segmentDistance(point, ring[index], end)))))
+  for (const era of eras) {
+    for (const record of churches(era)) {
+      const parcel = parcels.get(`roof-${record.parcel}`)
+      assert.ok(parcel, `${era} / ${record.id}: parcel ${record.parcel}`)
+      for (const { geometry, properties } of partsOf(era, record.id).filter(({ properties }) => properties.part !== 'campanile')) {
+        const ring = geometry.coordinates[0].map(metric)
+        // No vertex outside the parcel or in one of its holes, beyond the 0.3 m fit tolerance and rounding.
+        for (const vertex of ring) {
+          assert.ok(depth(vertex, parcel) > 0 || edgeDistance(vertex, parcel) < 0.5, `${era} / ${properties.id}: outside its parcel`)
+        }
+        // Nor does the part span a hole: its interior is parcel.
+        const centre = [0, 1].map(axis => ring.slice(0, -1).reduce((sum, point) => sum + point[axis], 0) / (ring.length - 1))
+        assert.ok(depth(centre, parcel) > 0, `${era} / ${properties.id}: centre outside its parcel`)
+      }
+    }
+    // Where no position fits, the church is recorded instead of drawn in a hole or beyond the parcel.
+    assert.equal(summary[era].landmarks.notDrawn['santa-lucia'], 'no-fit-in-parcel', era)
+  }
 })
 
 test('church parts follow the type: aisles lower than the nave, within 17.8 × 26.6 m', () => {
@@ -288,7 +315,7 @@ test('church and palace cards give grades, reasoning and sources in English and 
       assert.equal((card.match(/<dd><b>[ABC]<\/b>/g) ?? []).length, 6)
       for (const id of record.sources.date) assert.ok(card.includes(`href="${blocks.sources[id].url.replaceAll('&', '&amp;')}"`), id)
       const palaceCard = earlyBlockCard(palace.id, edition, locale)
-      assert.match(palaceCard, locale === 'en' ? /Measured palace/ : /Palazzo misurato/)
+      assert.match(palaceCard, locale === 'en' ? /· Palace<\/h3>/ : /· Palazzo<\/h3>/)
       assert.match(palaceCard, locale === 'en' ? /Dorigo’s date/ : /Datazione di Dorigo/)
     }
     // Each roof triangle of a church names a part whose card opens.

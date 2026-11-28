@@ -507,12 +507,12 @@ const gradeOrder = ['A', 'B', 'C', 'D']
 
 const landmarkWords = {
   en: {
-    church: 'Parish church', palace: 'Measured palace', selected: 'Selected part',
+    church: 'Parish church', palace: 'Palace', selected: 'Selected part',
     parts: { nave: 'nave', 'aisle-left': 'aisle', 'aisle-right': 'aisle', apse: 'apse', 'apse-left': 'side apse',
       'apse-right': 'side apse', campanile: 'campanile', body: 'palace' },
   },
   it: {
-    church: 'Chiesa parrocchiale', palace: 'Palazzo misurato', selected: 'Parte selezionata',
+    church: 'Chiesa parrocchiale', palace: 'Palazzo', selected: 'Parte selezionata',
     parts: { nave: 'navata centrale', 'aisle-left': 'navata laterale', 'aisle-right': 'navata laterale', apse: 'abside',
       'apse-left': 'absidiola', 'apse-right': 'absidiola', campanile: 'campanile', body: 'palazzo' },
   },

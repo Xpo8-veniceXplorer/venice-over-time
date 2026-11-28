@@ -10,7 +10,7 @@ around the footprints. See docs/period-city-medieval-blocks.md#churches-campanil
 
 from math import atan2, cos, degrees, hypot, pi, radians, sin, tan
 
-from shapely import STRtree, make_valid, union_all
+from shapely import STRtree, make_valid, prepare, union_all
 from shapely.geometry import Point, Polygon
 
 ATTRIBUTES = ('position', 'footprint', 'height', 'roof', 'appearance', 'date')
@@ -19,6 +19,11 @@ SOURCE_PAGE = 'https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main
 APSE_STEPS = 16
 # A part that loses more than this share to a detailed site or a channel is not drawn.
 MIN_KEPT = 0.5
+# The whole church must lie inside its parcel, allowing for the rounding of the parcel outline.
+FIT_TOLERANCE_M = 0.3
+FIT_STEP_M = 1
+# Where the type does not fit anywhere in the parcel, it is scaled down in these steps.
+FIT_SCALES = (1, 0.95, 0.9, 0.85, 0.8, 0.75, 0.7)
 BRICK_LABELS = {
     'altinella-brick': ('small altinella brick', 'piccolo mattone altinella'),
     'gothic-brick': ('Gothic brick', 'mattone gotico'),
@@ -71,14 +76,10 @@ def fabric_brick(year, church_type):
     return 'gothic-brick' if year >= church_type['gothicBrickFrom'] else 'altinella-brick'
 
 
-def church_parts(parcel, church_type, apses):
-    """Nave, aisles and recorded apses of the type church fitted to its parcel, in metres."""
-    centre, u, v, length, width = frame(parcel)
-    total_width = min(church_type['widthM'], width)
+def church_layout(place, total_width, body, church_type, apses):
+    """Nave, aisles and recorded apses of a church of the given width and body length, in metres."""
     half_nave = total_width * church_type['naveShare'] / 2
     aisle_radius = (total_width / 2 - half_nave) / 2
-    body = min(church_type['lengthM'], length - (half_nave if apses else 0))
-    place = placer(centre, u, v)
     pitch = church_type['pitchDeg']
     nave, aisle = church_type['naveEavesM'], church_type['aisleEavesM']
     # The across axis runs to the right of the ridge, so the left aisle rises toward positive offsets.
@@ -97,7 +98,44 @@ def church_parts(parcel, church_type, apses):
                           dict(height=eaves, roof_form='cone', apex=place(centre_x, body / 2), rise=round(radius * tan(radians(pitch)), 2))))
     for _, _, props in parts:
         props['pitch'] = pitch
-    return parts, grid_bearing(u), (round(total_width, 1), round(body, 1))
+    return parts
+
+
+def church_parts(parcel, point, church_type, apses):
+    """The type church placed wholly inside its parcel, as near the parish point as the parcel allows.
+
+    The church runs along the parcel's long axis. Candidate centres lie on a 1 m grid over the
+    parcel's minimum rotated rectangle, nearest the parish point first. Where no position fits, the
+    church is scaled down in steps. Returns None when even the smallest step does not fit.
+    """
+    centre, u, v, length, width = frame(parcel)
+    room = parcel.buffer(FIT_TOLERANCE_M)
+    prepare(room)
+    # The parish point in the rectangle's own coordinates: across (x) and along (y) from its centre.
+    offset = (point.x - centre[0], point.y - centre[1])
+    target = (offset[0] * v[0] + offset[1] * v[1], offset[0] * u[0] + offset[1] * u[1])
+    for scale in FIT_SCALES:
+        total_width = min(church_type['widthM'], width) * scale
+        half_nave = total_width * church_type['naveShare'] / 2
+        body = min(church_type['lengthM'], length - (half_nave if apses else 0)) * scale
+        reach = length - body - (half_nave if apses else 0)
+        # Centres that keep the body, and any apses beyond its end wall, inside the rectangle.
+        xs = steps((width - total_width) / 2)
+        ys = [y - (half_nave / 2 if apses else 0) for y in steps(reach / 2)]
+        candidates = sorted(((x, y) for x in xs for y in ys),
+                            key=lambda xy: (round(hypot(xy[0] - target[0], xy[1] - target[1]), 6), xy))
+        for x, y in candidates:
+            place = placer((centre[0] + x * v[0] + y * u[0], centre[1] + x * v[1] + y * u[1]), u, v)
+            parts = church_layout(place, total_width, body, church_type, apses)
+            if room.contains(union_all([polygon for _, polygon, _ in parts])):
+                return parts, grid_bearing(u), (round(total_width, 1), round(body, 1))
+    return None
+
+
+def steps(half_range):
+    """Offsets from -half_range to half_range on the fit grid, always including 0."""
+    count = int(max(half_range, 0) // FIT_STEP_M)
+    return [step * FIT_STEP_M for step in range(-count, count + 1)]
 
 
 def palace_body(parcel, form, water):
@@ -135,7 +173,7 @@ def italian(number):
     return f'{number:g}'.replace('.', ',')
 
 
-def church_record(record_id, core, extra, dated, parcel_id, dimensions, campanile, brick, church_type):
+def church_record(record_id, core, extra, dated, parcel_id, dimensions, campanile, brick, church_type, edition):
     width, length = dimensions
     apses = extra.get('apses')
     brick_en, brick_it = BRICK_LABELS[brick]
@@ -143,6 +181,10 @@ def church_record(record_id, core, extra, dated, parcel_id, dimensions, campanil
     if campanile:
         tower_en = f' {campanile["en"]}'
         tower_it = f' {campanile["it"]}'
+    # Dated notes on what the drawn roof leaves out, and the inferred covering of a campanile cap.
+    roof_notes = [note for note in extra.get('roofNotes', []) if edition in note['editions']]
+    if campanile:
+        roof_notes.append(church_type['campanileRoof'])
     apse_en = f' {apses["en"]}' if apses else ''
     apse_it = f' {apses["it"]}' if apses else ''
     date_en = f'The first secure date of the parish in the research layer is {span(dated["earliest"], dated["latest"])}: {dated["en"]}'
@@ -165,9 +207,8 @@ def church_record(record_id, core, extra, dated, parcel_id, dimensions, campanil
             en=f'{church_type["footprint"]["en"]} This church is drawn at {width:g} × {length:g} m.{apse_en}',
             it=f'{church_type["footprint"]["it"]} Questa chiesa è disegnata a {italian(width)} × {italian(length)} m.{apse_it}'),
         height=dict(en=church_type['height']['en'] + tower_en, it=church_type['height']['it'] + tower_it),
-        roof=dict(
-            en=church_type['roof']['en'] + (' The campanile takes a pyramidal tile cap of the mapped roof height.' if campanile else ''),
-            it=church_type['roof']['it'] + (' Il campanile ha una cuspide piramidale in coppi dell’altezza rilevata.' if campanile else '')),
+        roof=dict(en=' '.join([church_type['roof']['en']] + [note['en'] for note in roof_notes]),
+                  it=' '.join([church_type['roof']['it']] + [note['it'] for note in roof_notes])),
         appearance=dict(en=f'{church_type["appearance"]["en"]} This fabric: {brick_en}.',
                         it=f'{church_type["appearance"]["it"]} Questa fabbrica: {brick_it}.'),
         date=dict(en=date_en, it=date_it),
@@ -179,7 +220,7 @@ def church_record(record_id, core, extra, dated, parcel_id, dimensions, campanil
         footprint=['dorigo-1995', 'atlas-san-nicolo-lido', 'epfl-1808'] + (apses['sourceIds'] if apses else []) +
                   [source for source in tower_sources if source.startswith('osm-')],
         height=['atlas-san-nicolo-lido'] + tower_sources,
-        roof=['dorigo-1995'] + [source for source in tower_sources if source.startswith('osm-')],
+        roof=['dorigo-1995'] + [source for note in roof_notes for source in note['sourceIds']],
         appearance=['period-appearance', 'dorigo-1995'] + fabric_sources,
         date=list(dated['sourceIds']) + tower_sources + fabric_sources,
     )
@@ -203,16 +244,14 @@ def church_record(record_id, core, extra, dated, parcel_id, dimensions, campanil
 def palace_record(record_id, research, extra, palace_type, parcel_id, height, brick):
     lng, lat = extra['coordinate']
     date_it = extra['dateIt']
-    loggias_en = 'two loggias' if height > 9 else 'one loggia'
-    loggias_it = 'due logge' if height > 9 else 'una loggia'
     reasoning = dict(
         position=dict(
             en=f'The coordinate {lat:.6f}, {lng:.6f} of the surviving palace falls on 1808 parcel {parcel_id}, which the palace occupies.',
             it=f'La coordinata {italian(round(lat, 6))}, {italian(round(lng, 6))} del palazzo superstite cade sulla particella del 1808 '
                f'{parcel_id}, occupata dal palazzo.'),
         footprint=dict(en=extra['en'], it=extra['it']),
-        height=dict(en=f'{palace_type["height"]["en"]} Here: {loggias_en}, {height:g} m.',
-                    it=f'{palace_type["height"]["it"]} Qui: {loggias_it}, {italian(height)} m.'),
+        height=dict(en=f'{palace_type["height"]["en"]} Here: {height:g} m.',
+                    it=f'{palace_type["height"]["it"]} Qui: {italian(height)} m.'),
         roof=palace_type['roof'],
         appearance=palace_type['appearance'],
         date=dict(en=f'Dorigo’s date: {research["date"]}', it=f'Datazione di Dorigo: {date_it}'),
@@ -225,8 +264,8 @@ def palace_record(record_id, research, extra, palace_type, parcel_id, height, br
         appearance=['period-appearance', 'dorigo-1995'],
         date=research['sourceIds'],
     )
-    description_en = f'Palace drawn as one volume with {loggias_en}, eaves {height:g} m.'
-    description_it = f'Palazzo disegnato come un solo volume con {loggias_it}, gronda a {italian(height)} m.'
+    description_en = f'Palace drawn as one volume of portico and loggia, eaves {height:g} m.'
+    description_it = f'Palazzo disegnato come un solo volume di portico e loggia, gronda a {italian(height)} m.'
     return dict(
         id=record_id, kind='palace', palace=research['id'], area=research['area'],
         name=dict(en=research['name'], it=research['name']), parcel=parcel_id, wall=brick,
@@ -244,7 +283,7 @@ def build_landmarks(edition, year, data, edges, units, geo, land, blocked, water
     church_type, palace_type = data['churchType'], data['palaceType']
     left = {row['core']: row['sites'] for row in data['leftToSites'] if 'core' in row}
     tree = STRtree([geometry for _, geometry in units])
-    records, features, footprints, skipped = {}, [], [], {}
+    records, features, footprints, skipped, towers_left = {}, [], [], {}, {}
 
     def containing(point):
         hits = [units[int(index)] for index in tree.query(point, predicate='within')]
@@ -278,10 +317,14 @@ def build_landmarks(edition, year, data, edges, units, geo, land, blocked, water
             skipped[core['id']] = 'no-1808-parcel'
             continue
         parcel_props, parcel = hit
+        fitted = church_parts(parcel, geo.metric(Point(core['coordinate'])), church_type, extra.get('apses', {}).get('count', 0))
+        if not fitted:
+            skipped[core['id']] = 'no-fit-in-parcel'
+            continue
         if not dated['it']:
             raise ValueError(f'{core["id"]}: a drawn church needs its date text in Italian (churches.{core["id"]}.dateIt)')
         record_id = f'{edition}-church-{core["id"]}'
-        parts, bearing, dimensions = church_parts(parcel, church_type, extra.get('apses', {}).get('count', 0))
+        parts, bearing, dimensions = fitted
         body = union_all([polygon for _, polygon, _ in parts])
         if body.intersection(land).area < 0.5 * body.area:
             skipped[core['id']] = 'off-built-ground'
@@ -313,7 +356,11 @@ def build_landmarks(edition, year, data, edges, units, geo, land, blocked, water
                     wall=brick, roof='clay-roof-tile', ridge=0, pitch=church_type['pitchDeg'])):
                 campanile = None
         records[record_id] = church_record(record_id, core, extra, dated, parcel_props['id'].removeprefix('roof-'),
-                                           dimensions, campanile, brick, church_type)
+                                           dimensions, campanile, brick, church_type, edition)
+        if extra.get('campanileNotDrawn'):
+            towers_left[core['id']] = dict(reason='evidence-limit', sourceIds=extra['campanileNotDrawn']['sourceIds'])
+        elif extra.get('campanile') and not campanile:
+            towers_left[core['id']] = dict(reason='first-date-after-edition', sourceIds=extra['campanile']['sourceIds'])
 
     research = {palace['id']: palace for palace in edges['palaces']}
     for palace_id, extra in sorted(data['palaces'].items()):
@@ -349,6 +396,7 @@ def build_landmarks(edition, year, data, edges, units, geo, land, blocked, water
         campanili=sorted(record['core'] for record in records.values() if record.get('campanile')),
         palaces=sorted(record['palace'] for record in records.values() if record['kind'] == 'palace'),
         notDrawn=dict(sorted(skipped.items())),
+        campaniliNotDrawn=dict(sorted(towers_left.items())),
     )
     return dict(records=dict(sorted(records.items())), features=exported), footprints, summary
 
@@ -371,7 +419,7 @@ def palace_status(data, palace):
         return None
     row = dict(coordinate=extra['coordinate'])
     row['status'] = 'drawn' if extra.get('drawn') is not False else ('located, not drawn' if extra['coordinate'] else 'not located')
+    row['sourceIds'] = extra.get('coordinateSourceIds', []) + extra.get('sourceIds', [])
     if extra.get('drawn') is False:
         row['reason'] = extra['en']
     return row
-

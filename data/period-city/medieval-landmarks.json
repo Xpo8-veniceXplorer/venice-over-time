@@ -17,10 +17,13 @@
     "aisleEavesM": 6.75,
     "pitchDeg": 22,
     "gothicBrickFrom": 1275,
-    "sourceIds": ["dorigo-1995", "atlas-san-nicolo-lido"],
+    "sourceIds": [
+      "dorigo-1995",
+      "atlas-san-nicolo-lido"
+    ],
     "footprint": {
-      "en": "Dorigo describes the preponderant plan of the Venetian churches of the eleventh to thirteenth centuries as three-aisled, with a low ratio of length to width, a portico on the front and a straight end wall, and gives 17.80 × 26.60 m (60 × 90 Roman feet) as the dimensions most recurrent in the oldest Venetian churches. The body takes those dimensions, or the 1808 parcel’s where the parcel is smaller, along the parcel’s long axis. The nave takes half the width, as in the atlas model of San Nicolò al Lido. The end wall faces the more easterly end of the parcel, which is an assumption. Apses are drawn only where a source records them.",
-      "it": "Dorigo descrive come prevalente, nelle chiese veneziane dei secoli XI–XIII, la pianta a tre navate di basso rapporto fra lunghezza e larghezza, con portico in facciata e fondo rettilineo, e indica in 17,80 × 26,60 m (60 × 90 piedi romani) le misure più ricorrenti nelle chiese veneziane più antiche. Il corpo prende queste misure, o quelle della particella del 1808 se è più piccola, lungo l’asse maggiore della particella. La navata centrale occupa metà della larghezza, come nel modello di San Nicolò al Lido dell’atlante. Il fondo è rivolto all’estremità più orientale della particella, come ipotesi. Le absidi sono disegnate solo dove una fonte le registra."
+      "en": "Dorigo describes the preponderant plan of the Venetian churches of the eleventh to thirteenth centuries as three-aisled, with a low ratio of length to width, a portico on the front and a straight end wall, and gives 17.80 × 26.60 m (60 × 90 Roman feet) as the dimensions most recurrent in the oldest Venetian churches. The body takes those dimensions, or the 1808 parcel’s where the parcel is smaller, along the parcel’s long axis. The whole church lies inside its parcel, as near the parish point as the parcel allows, and is scaled down only where it fits nowhere at full size. The nave takes half the width, as in the atlas model of San Nicolò al Lido. The end wall faces the more easterly end of the parcel, which is an assumption. Apses are drawn only where a source records them.",
+      "it": "Dorigo descrive come prevalente, nelle chiese veneziane dei secoli XI–XIII, la pianta a tre navate di basso rapporto fra lunghezza e larghezza, con portico in facciata e fondo rettilineo, e indica in 17,80 × 26,60 m (60 × 90 piedi romani) le misure più ricorrenti nelle chiese veneziane più antiche. Il corpo prende queste misure, o quelle della particella del 1808 se è più piccola, lungo l’asse maggiore della particella. L’intera chiesa sta dentro la sua particella, il più vicino possibile al punto parrocchiale, ed è ridotta solo dove a piena misura non trova posto. La navata centrale occupa metà della larghezza, come nel modello di San Nicolò al Lido dell’atlante. Il fondo è rivolto all’estremità più orientale della particella, come ipotesi. Le absidi sono disegnate solo dove una fonte le registra."
     },
     "height": {
       "en": "No eaves height of a medieval Venetian parish church is recorded. The nave walls take 9 m and the aisles 6.75 m, the heights of the atlas model of the Romanesque basilica of San Nicolò al Lido, whose beam seats show a higher central roof. Romanesque churches were lower than their later rebuilds.",
@@ -33,37 +36,99 @@
     "appearance": {
       "en": "Brick from the period library. The fabric is taken as Romanesque, of small altinella brick, unless a source dates a rebuilding from 1275 by the edition, which takes Gothic brick. No stone or marble trim is drawn. Colours are the period material colours, not observed ones.",
       "it": "Laterizio della libreria d’epoca. La fabbrica è considerata romanica, in piccolo mattone altinella, salvo che una fonte dati una ricostruzione dal 1275 entro l’edizione, che prende il mattone gotico. Non sono disegnate finiture in pietra o marmo. I colori sono quelli dei materiali d’epoca, non osservati."
+    },
+    "campanileRoof": {
+      "sourceIds": [
+        "osm-zaccaria-campanile",
+        "osm-mendicoli-campanile"
+      ],
+      "en": "The campanile takes a pyramidal cap of the shape and height OpenStreetMap maps for its present cap. The medieval covering is not recorded. The cap is drawn in clay tile, the covering OpenStreetMap records on the present caps of San Zaccaria and San Nicolò dei Mendicoli, which is an inference.",
+      "it": "Il campanile ha una cuspide piramidale della forma e dell’altezza che OpenStreetMap rileva per la cuspide attuale. La copertura medievale non è registrata. La cuspide è disegnata in coppi, la copertura che OpenStreetMap registra sulle cuspidi attuali di San Zaccaria e San Nicolò dei Mendicoli, come ipotesi."
     }
   },
   "churches": {
-    "santi-apostoli": {"dateIt": "Il foro di Rivoalto del 942–959 si trovava tra San Demetrio e i Santi Apostoli. L’incendio del gennaio 1105 partì da una casa della parrocchia."},
-    "santa-sofia": {"dateIt": "La casa dei Crociferi nella contrada di Santa Sofia fu fondata «un secolo prima» della vendita del 1254, quindi nel XII secolo."},
-    "san-marziale": {"dateIt": "Un atto dell’agosto 1236 colloca una proprietà sul rio di San Marziale con una palude di fronte (Niero, tramite il pacchetto medievale)."},
-    "san-marcuola": {"dateIt": "Grazia del 1341 ai vicini di San Marcuola e San Marziale. È la data più antica verificata qui, non la fondazione."},
+    "santi-apostoli": {
+      "dateIt": "Il foro di Rivoalto del 942–959 si trovava tra San Demetrio e i Santi Apostoli. L’incendio del gennaio 1105 partì da una casa della parrocchia."
+    },
+    "santa-sofia": {
+      "dateIt": "La casa dei Crociferi nella contrada di Santa Sofia fu fondata «un secolo prima» della vendita del 1254, quindi nel XII secolo."
+    },
+    "san-marziale": {
+      "dateIt": "Un atto dell’agosto 1236 colloca una proprietà sul rio di San Marziale con una palude di fronte (Niero, tramite il pacchetto medievale)."
+    },
+    "san-marcuola": {
+      "dateIt": "Grazia del 1341 ai vicini di San Marcuola e San Marziale. È la data più antica verificata qui, non la fondazione."
+    },
     "santa-lucia": {
       "dateIt": "Una chiesa dedicata a Santa Lucia sorgeva in città dalla seconda metà del XII secolo (storia del santuario, fonte secondaria). Dopo l’annegamento di alcuni pellegrini nel 1279 le reliquie passarono da San Giorgio a Santa Maria Annunziata il 18 gennaio 1280. Una nuova chiesa di Santa Lucia, dove furono infine deposte, fu consacrata nel 1313. All’inizio del Trecento Santa Lucia era tra le parrocchie periferiche in espansione verso ovest e nord.",
-      "fabric": [{"year": 1313, "sourceIds": ["santuario-lucia"]}]
+      "fabric": [
+        {
+          "year": 1313,
+          "sourceIds": [
+            "santuario-lucia"
+          ]
+        }
+      ]
     },
-    "santa-maria-formosa": {"dateIt": "Una calle donata alla chiesa parrocchiale nel 1088."},
+    "santa-maria-formosa": {
+      "dateIt": "Una calle donata alla chiesa parrocchiale nel 1088."
+    },
     "san-zaccaria": {
       "dateIt": "Atto del 1086. Ricostruita dopo l’incendio del 1106.",
       "campanile": {
-        "osm": {"way": 138804526, "version": 6, "coordinates": [[12.3433929, 45.4344925], [12.3433918, 45.4344409], [12.3433202, 45.4344417], [12.3433214, 45.4344934], [12.3433929, 45.4344925]]},
+        "osm": {
+          "way": 138804526,
+          "version": 6,
+          "coordinates": [
+            [
+              12.3433929,
+              45.4344925
+            ],
+            [
+              12.3433918,
+              45.4344409
+            ],
+            [
+              12.3433202,
+              45.4344417
+            ],
+            [
+              12.3433214,
+              45.4344934
+            ],
+            [
+              12.3433929,
+              45.4344925
+            ]
+          ]
+        },
         "heightM": 24,
         "capM": 2,
-        "firstDate": {"earliest": 1000, "latest": 1299},
-        "sourceIds": ["dorigo-1995", "osm-zaccaria-campanile"],
+        "firstDate": {
+          "earliest": 1000,
+          "latest": 1299
+        },
+        "sourceIds": [
+          "dorigo-1995",
+          "osm-zaccaria-campanile"
+        ],
         "en": "Dorigo lists the brick bell chamber of San Zaccaria among the Romanesque features of the churches of the eleventh to thirteenth centuries, so the tower stood by 1300. OpenStreetMap maps the surviving tower in Campo San Zaccaria at 24 m with a 2 m pyramidal cap.",
         "it": "Dorigo elenca la cella campanaria in laterizio di San Zaccaria fra i caratteri romanici delle chiese dei secoli XI–XIII, quindi la torre esisteva entro il 1300. OpenStreetMap rileva la torre superstite in campo San Zaccaria a 24 m con una cuspide piramidale di 2 m."
       }
     },
-    "san-giovanni-in-bragora": {"dateIt": "Arbitrato di Ziani tra gli abitanti della Bragora e le monache di San Zaccaria, datato 1215 con un dubbio di Dorigo. Pietro Ziani fu doge nel 1205–1229."},
-    "san-biagio": {"dateIt": "Nel 1266 la ripa sancti Blasii e il suo ponte avevano bisogno di riparazioni."},
+    "san-giovanni-in-bragora": {
+      "dateIt": "Arbitrato di Ziani tra gli abitanti della Bragora e le monache di San Zaccaria, datato 1215 con un dubbio di Dorigo. Pietro Ziani fu doge nel 1205–1229."
+    },
+    "san-biagio": {
+      "dateIt": "Nel 1266 la ripa sancti Blasii e il suo ponte avevano bisogno di riparazioni."
+    },
     "san-pietro-di-castello": {
       "dateIt": "Nel 1120 il palazzo vescovile bruciò con le case vicine.",
       "apses": {
         "count": 3,
-        "sourceIds": ["itwiki-san-pietro-castello"],
+        "sourceIds": [
+          "itwiki-san-pietro-castello"
+        ],
         "en": "Italian Wikipedia gives the cathedral rebuilt after the fire of 1120 three aisles, a tripartite front and round apses.",
         "it": "Wikipedia in italiano attribuisce alla cattedrale ricostruita dopo l’incendio del 1120 tre navate, la facciata tripartita e absidi circolari."
       }
@@ -71,75 +136,190 @@
     "san-moise": {
       "dateIt": "Orti e vigne lungo il Canale nel 1144. Cippi di confine nel 1191.",
       "campanileNotDrawn": {
-        "sourceIds": ["itwiki-san-moise"],
+        "sourceIds": [
+          "itwiki-san-moise"
+        ],
         "en": "Italian Wikipedia calls the campanile the only surviving element of the medieval church, spared by the rebuilding of 1632 and raised in the sixteenth century, but gives no medieval date or height, so it is not drawn.",
         "it": "Wikipedia in italiano indica il campanile come unico elemento superstite della chiesa medievale, risparmiato dalla ricostruzione del 1632 e sopraelevato nel Cinquecento, ma non ne dà la data medievale né l’altezza, perciò non è disegnato."
       }
     },
-    "santa-maria-zobenigo": {"dateIt": "L’incendio del 976 distrusse 300 mansiones tra le cappelle ducali e Santa Maria Jubanico (Giovanni Diacono, tramite Dorigo). Un atto del febbraio 1199 descrive un edificio in legno coperto di coppi."},
+    "santa-maria-zobenigo": {
+      "dateIt": "L’incendio del 976 distrusse 300 mansiones tra le cappelle ducali e Santa Maria Jubanico (Giovanni Diacono, tramite Dorigo). Un atto del febbraio 1199 descrive un edificio in legno coperto di coppi."
+    },
     "san-salvador": {
       "dateIt": "Atto del 1153.",
       "apses": {
         "count": 3,
-        "sourceIds": ["dorigo-1995", "itwiki-san-salvador"],
+        "sourceIds": [
+          "dorigo-1995",
+          "itwiki-san-salvador"
+        ],
         "en": "Dorigo lists San Salvador, after 1167, among the churches with three free apses. Italian Wikipedia records the church consecrated in 1177 and rebuilt from 1184.",
         "it": "Dorigo elenca San Salvador, dopo il 1167, fra le chiese con tre absidi libere. Wikipedia in italiano registra la chiesa consacrata nel 1177 e ricostruita dal 1184."
       },
       "campanileNotDrawn": {
-        "sourceIds": ["itwiki-san-salvador"],
+        "sourceIds": [
+          "itwiki-san-salvador"
+        ],
         "en": "Italian Wikipedia dates the great campanile to the twelfth century and says it stayed unfinished in height until it was completed late in the nineteenth century. Its medieval height is not recorded, so it is not drawn.",
         "it": "Wikipedia in italiano data il grande campanile al XII secolo e riferisce che rimase incompiuto in altezza fino al completamento della fine dell’Ottocento. La sua altezza medievale non è registrata, perciò non è disegnato."
-      }
+      },
+      "roofNotes": [
+        {
+          "editions": [
+            "c1346"
+          ],
+          "sourceIds": [
+            "dorigo-1995"
+          ],
+          "en": "Dorigo records that the dome of San Salvador, decorated with mosaic in the mid-thirteenth century, was first covered with straw and received tiles only in 1365. The model draws no dome or straw covering: the tiled roofs stand for the aisled body alone.",
+          "it": "Dorigo riferisce che la cupola di San Salvador, decorata a mosaico a metà del Duecento, fu dapprima coperta di paglia ed ebbe i coppi solo nel 1365. Il modello non disegna la cupola né la copertura di paglia: i tetti in coppi rappresentano solo il corpo a tre navate."
+        }
+      ]
     },
-    "san-zulian": {"dateIt": "Una casa di pietra con solario sulla riva, donata nel 1115."},
-    "san-bartolomeo": {"dateIt": "Come San Demetrio, accanto al foro di Rivoalto del 942–959."},
-    "san-benetto": {"dateIt": "La casa in legno a due piani di Giovanni Aurio su terreno del monastero nel 1069."},
+    "san-zulian": {
+      "dateIt": "Una casa di pietra con solario sulla riva, donata nel 1115."
+    },
+    "san-bartolomeo": {
+      "dateIt": "Come San Demetrio, accanto al foro di Rivoalto del 942–959."
+    },
+    "san-benetto": {
+      "dateIt": "La casa in legno a due piani di Giovanni Aurio su terreno del monastero nel 1069."
+    },
     "san-samuele": {
       "dateIt": "Crouzet-Pavan indica che i centri parrocchiali tra San Marco e San Samuele si saldano nel XII secolo, quando la rete delle parrocchie è completa.",
       "campanile": {
-        "osm": {"way": 813496211, "version": 1, "coordinates": [[12.3280846, 45.4335584], [12.3281313, 45.4335759], [12.3281563, 45.4335429], [12.3281096, 45.4335254], [12.3280846, 45.4335584]]},
+        "osm": {
+          "way": 813496211,
+          "version": 1,
+          "coordinates": [
+            [
+              12.3280846,
+              45.4335584
+            ],
+            [
+              12.3281313,
+              45.4335759
+            ],
+            [
+              12.3281563,
+              45.4335429
+            ],
+            [
+              12.3281096,
+              45.4335254
+            ],
+            [
+              12.3280846,
+              45.4335584
+            ]
+          ]
+        },
         "heightM": 28,
         "capM": 6,
-        "firstDate": {"earliest": 1100, "latest": 1199},
-        "sourceIds": ["itwiki-san-samuele", "dorigo-1995", "osm-samuele-campanile"],
+        "firstDate": {
+          "earliest": 1100,
+          "latest": 1199
+        },
+        "sourceIds": [
+          "itwiki-san-samuele",
+          "dorigo-1995",
+          "osm-samuele-campanile"
+        ],
         "en": "Italian Wikipedia dates the Veneto-Byzantine campanile of San Samuele to the twelfth century, and Dorigo lists its brick bell chamber among the Romanesque features of the eleventh to thirteenth centuries. OpenStreetMap maps the surviving tower at 28 m with a 6 m pyramidal cap.",
         "it": "Wikipedia in italiano data al XII secolo il campanile veneto-bizantino di San Samuele, e Dorigo elenca la sua cella campanaria in laterizio fra i caratteri romanici dei secoli XI–XIII. OpenStreetMap rileva la torre superstite a 28 m con una cuspide piramidale di 6 m."
       }
     },
     "santo-stefano": {
       "dateIt": "Gli eremitani agostiniani si trasferirono a Santo Stefano alla fine del Duecento.",
-      "fabric": [{"year": 1275, "sourceIds": ["crouzet-pavan-1995"]}]
+      "fabric": [
+        {
+          "year": 1275,
+          "sourceIds": [
+            "crouzet-pavan-1995"
+          ]
+        }
+      ]
     },
-    "san-giacomo-di-rialto": {"dateIt": "Prima menzione certa nel maggio 1152. La fondazione del 421 è leggendaria."},
-    "san-silvestro": {"dateIt": "Il palatium del patriarca a San Silvestro è nominato in un documento del 15 luglio 1164."},
+    "san-giacomo-di-rialto": {
+      "dateIt": "Prima menzione certa nel maggio 1152. La fondazione del 421 è leggendaria."
+    },
+    "san-silvestro": {
+      "dateIt": "Il palatium del patriarca a San Silvestro è nominato in un documento del 15 luglio 1164."
+    },
     "san-polo": {
       "dateIt": "Abusi edilizi a Rialto, Santa Marina e San Polo nel 1224. Dorigo ricorda la tradizione di un antico mercato nel suo campo.",
       "campanileNotDrawn": {
-        "sourceIds": ["dorigo-1995"],
-        "en": "Dorigo lists the brick bell chamber of San Polo among the Romanesque features of the eleventh to thirteenth centuries, but the surviving tower is commonly dated 1362, after this edition. The conflict is unresolved, so no campanile is drawn.",
-        "it": "Dorigo elenca la cella campanaria in laterizio di San Polo fra i caratteri romanici dei secoli XI–XIII, ma la torre superstite è comunemente datata al 1362, dopo questa edizione. Il contrasto non è risolto, perciò non è disegnato alcun campanile."
+        "sourceIds": [
+          "dorigo-1995",
+          "itwiki-san-polo"
+        ],
+        "en": "Dorigo lists the brick bell chamber of San Polo among the Romanesque features of the eleventh to thirteenth centuries, but Italian Wikipedia dates the surviving tower, with its conical spire, to 1362, after this edition. The conflict is unresolved, so no campanile is drawn.",
+        "it": "Dorigo elenca la cella campanaria in laterizio di San Polo fra i caratteri romanici dei secoli XI–XIII, ma Wikipedia in italiano data la torre superstite, con la sua cuspide conica, al 1362, dopo questa edizione. Il contrasto non è risolto, perciò non è disegnato alcun campanile."
       }
     },
     "san-cassiano": {
       "dateIt": "Bruciata nell’incendio del gennaio 1105.",
       "campanileNotDrawn": {
-        "sourceIds": ["itwiki-san-cassiano"],
+        "sourceIds": [
+          "itwiki-san-cassiano"
+        ],
         "en": "Italian Wikipedia dates the Romanesque tower to the thirteenth century and its bell chamber to 1350. Its height before the bell chamber is not recorded, so it is not drawn.",
         "it": "Wikipedia in italiano data la torre romanica al XIII secolo e la sua cella campanaria al 1350. La sua altezza prima della cella non è registrata, perciò non è disegnata."
       }
     },
-    "san-toma": {"dateIt": "Divisione del 1121 di una casa con pozzo, forno, calle e una piscina comune."},
-    "santa-maria-mater-domini": {"dateIt": "Bruciata nell’incendio del gennaio 1105."},
-    "san-simeone-profeta": {"dateIt": "Dorigo elenca la parrocchia sui margini urbanizzati del lago Badoer, citando Corner per il maggio 1222 e il 3 maggio 1230."},
-    "santi-simone-e-giuda": {"dateIt": "Come San Simeone Profeta."},
+    "san-toma": {
+      "dateIt": "Divisione del 1121 di una casa con pozzo, forno, calle e una piscina comune."
+    },
+    "santa-maria-mater-domini": {
+      "dateIt": "Bruciata nell’incendio del gennaio 1105."
+    },
+    "san-simeone-profeta": {
+      "dateIt": "Dorigo elenca la parrocchia sui margini urbanizzati del lago Badoer, citando Corner per il maggio 1222 e il 3 maggio 1230."
+    },
+    "santi-simone-e-giuda": {
+      "dateIt": "Come San Simeone Profeta."
+    },
     "san-nicolo-dei-mendicoli": {
       "dateIt": "Data più antica verificata qui: la fondazione di Santa Marta nella parrocchia da parte di Iacobina Scorpioni, 1316. Dorigo e Crouzet-Pavan considerano la Mendigola una delle aree abitate più antiche.",
       "campanile": {
-        "osm": {"way": 817945566, "version": 1, "coordinates": [[12.3156045, 45.4323889], [12.3156835, 45.4324179], [12.3157255, 45.4323616], [12.3156465, 45.4323326], [12.3156045, 45.4323889]]},
+        "osm": {
+          "way": 817945566,
+          "version": 1,
+          "coordinates": [
+            [
+              12.3156045,
+              45.4323889
+            ],
+            [
+              12.3156835,
+              45.4324179
+            ],
+            [
+              12.3157255,
+              45.4323616
+            ],
+            [
+              12.3156465,
+              45.4323326
+            ],
+            [
+              12.3156045,
+              45.4323889
+            ]
+          ]
+        },
         "heightM": 27,
         "capM": 1,
-        "firstDate": {"earliest": 1200, "latest": 1299},
-        "sourceIds": ["itwiki-san-nicolo-mendicoli", "dorigo-1995", "osm-mendicoli-campanile"],
+        "firstDate": {
+          "earliest": 1200,
+          "latest": 1299
+        },
+        "sourceIds": [
+          "itwiki-san-nicolo-mendicoli",
+          "dorigo-1995",
+          "osm-mendicoli-campanile"
+        ],
         "en": "Italian Wikipedia dates the brick Veneto-Byzantine campanile of San Nicolò dei Mendicoli to the thirteenth century, and Dorigo lists its bell chamber among the Romanesque features of the eleventh to thirteenth centuries. OpenStreetMap maps the tower at 27 m with a 1 m pyramidal cap.",
         "it": "Wikipedia in italiano data al XIII secolo il campanile veneto-bizantino in cotto di San Nicolò dei Mendicoli, e Dorigo elenca la sua cella campanaria fra i caratteri romanici dei secoli XI–XIII. OpenStreetMap rileva la torre a 27 m con una cuspide piramidale di 1 m."
       }
@@ -150,100 +330,266 @@
         "earliest": 1106,
         "latest": 1149,
         "grade": "C",
-        "sourceIds": ["itwiki-angelo-raffaele"],
+        "sourceIds": [
+          "itwiki-angelo-raffaele"
+        ],
         "en": "Italian Wikipedia records that a church on this site burned in 899 and was rebuilt, and burned and was rebuilt again in 1106 and 1149. The research layer verified only the grazie of 1330, so the earlier date rests on this secondary account.",
         "it": "Wikipedia in italiano riferisce che una chiesa in questo luogo bruciò nell’899 e fu ricostruita, e bruciò e fu ricostruita di nuovo nel 1106 e nel 1149. Lo strato di ricerca ha verificato solo le grazie del 1330, perciò la data più antica poggia su questo resoconto secondario."
       }
     },
-    "san-pantalon": {"dateIt": "Il pievano Angelo Semitecolo avviò le bonifiche dal 1222."},
-    "santa-maria-della-carita": {"dateIt": "Fondazione monastica del 1109."},
-    "san-gregorio": {"dateIt": "Crouzet-Pavan afferma che la pieve esisteva almeno dal 1088 ed era soggetta al monastero dal 1140, senza citare il documento. Nel 1197 la fornace del monastero pagava un affitto di 12.000 coppi l’anno (Dorigo, che cita un documento datato)."},
-    "san-trovaso": {"dateIt": "Non risolta. La grazia sui tetti di paglia è nel registro delle Grazie 13, che segue il registro 11 del 1341, quindi può essere posteriore al 1346. Anche uno squero coperto di coppi a San Trovaso è trecentesco."}
+    "san-pantalon": {
+      "dateIt": "Il pievano Angelo Semitecolo avviò le bonifiche dal 1222."
+    },
+    "santa-maria-della-carita": {
+      "dateIt": "Fondazione monastica del 1109."
+    },
+    "san-gregorio": {
+      "dateIt": "Crouzet-Pavan afferma che la pieve esisteva almeno dal 1088 ed era soggetta al monastero dal 1140, senza citare il documento. Nel 1197 la fornace del monastero pagava un affitto di 12.000 coppi l’anno (Dorigo, che cita un documento datato)."
+    },
+    "san-trovaso": {
+      "dateIt": "Non risolta. La grazia sui tetti di paglia è nel registro delle Grazie 13, che segue il registro 11 del 1341, quindi può essere posteriore al 1346. Anche uno squero coperto di coppi a San Trovaso è trecentesco."
+    }
   },
   "leftToSites": [
-    {"core": "basilica-di-san-marco", "sites": ["ducal-basilica"], "en": "The Contarini basilica is a detailed site.", "it": "La basilica contariniana è un sito di dettaglio."},
-    {"core": "san-stae", "sites": ["medieval-san-stae"], "en": "The Santa Croce packet marks San Stae with a label because no plan, elevation or tower position of the medieval church is known.", "it": "Il pacchetto di Santa Croce segna San Stae con un’etichetta perché non si conoscono pianta, alzato o posizione della torre della chiesa medievale."},
-    {"core": "san-giacomo-dall-orio", "sites": ["medieval-san-giacomo-dallorio"], "en": "The Santa Croce packet locates the church with a label and leaves its plan, height and fabric unresolved.", "it": "Il pacchetto di Santa Croce localizza la chiesa con un’etichetta e lascia irrisolti pianta, altezza e struttura."},
-    {"core": "san-zan-degola", "sites": ["medieval-san-zan-degola"], "en": "The Santa Croce packet locates the church with a label and leaves its outline and height unresolved, so neither edition draws a volume.", "it": "Il pacchetto di Santa Croce localizza la chiesa con un’etichetta e lascia irrisolti contorno e altezza, perciò nessuna edizione disegna un volume."},
-    {"core": "san-giorgio-maggiore", "sites": ["medieval-san-giorgio-monastic-ground"], "en": "The abbey site draws the precinct and leaves its pre-Palladian buildings unresolved.", "it": "Il sito dell’abbazia disegna il recinto e lascia irrisolti i suoi edifici prepalladiani."},
-    {"core": "sant-eufemia", "sites": ["medieval-spinale-settled-core"], "en": "The Giudecca packet draws the Spinale ground and its settlement blocks.", "it": "Il pacchetto della Giudecca disegna il terreno di Spinale e i suoi gruppi di case."},
-    {"core": "santi-biagio-e-cataldo", "sites": ["medieval-giudecca-west-convent"], "en": "The Giudecca packet draws the convent ranges and leaves the early church plan unresolved.", "it": "Il pacchetto della Giudecca disegna i corpi del convento e lascia irrisolta la pianta della chiesa antica."},
-    {"id": "santa-maria-gloriosa-dei-frari", "sites": ["medieval-frari-older-church", "medieval-frari-gothic-works"], "buildingSite": ["c1346"], "en": "The Frari site draws the church of 1250 beside the Gothic apses and crossing begun about 1330. The Gothic church is a building site in c. 1346.", "it": "Il sito dei Frari disegna la chiesa del 1250 accanto alle absidi e alla crociera gotiche iniziate verso il 1330. La chiesa gotica è un cantiere nel 1346 circa."},
-    {"id": "santi-giovanni-e-paolo", "sites": ["medieval-zanipolo-gothic-works"], "buildingSite": ["c1346"], "en": "The Dominican site marks the works begun in 1333 and completed by 1368. The church is a building site in c. 1346.", "it": "Il sito domenicano segna i lavori iniziati nel 1333 e conclusi entro il 1368. La chiesa è un cantiere nel 1346 circa."}
+    {
+      "core": "basilica-di-san-marco",
+      "sites": [
+        "ducal-basilica"
+      ],
+      "en": "The Contarini basilica is a detailed site.",
+      "it": "La basilica contariniana è un sito di dettaglio."
+    },
+    {
+      "core": "san-stae",
+      "sites": [
+        "medieval-san-stae"
+      ],
+      "en": "The Santa Croce packet marks San Stae with a label because no plan, elevation or tower position of the medieval church is known.",
+      "it": "Il pacchetto di Santa Croce segna San Stae con un’etichetta perché non si conoscono pianta, alzato o posizione della torre della chiesa medievale."
+    },
+    {
+      "core": "san-giacomo-dall-orio",
+      "sites": [
+        "medieval-san-giacomo-dallorio"
+      ],
+      "en": "The Santa Croce packet locates the church with a label and leaves its plan, height and fabric unresolved.",
+      "it": "Il pacchetto di Santa Croce localizza la chiesa con un’etichetta e lascia irrisolti pianta, altezza e struttura."
+    },
+    {
+      "core": "san-zan-degola",
+      "sites": [
+        "medieval-san-zan-degola"
+      ],
+      "en": "The Santa Croce packet locates the church with a label and leaves its outline and height unresolved, so neither edition draws a volume.",
+      "it": "Il pacchetto di Santa Croce localizza la chiesa con un’etichetta e lascia irrisolti contorno e altezza, perciò nessuna edizione disegna un volume."
+    },
+    {
+      "core": "san-giorgio-maggiore",
+      "sites": [
+        "medieval-san-giorgio-monastic-ground"
+      ],
+      "en": "The abbey site draws the precinct and leaves its pre-Palladian buildings unresolved.",
+      "it": "Il sito dell’abbazia disegna il recinto e lascia irrisolti i suoi edifici prepalladiani."
+    },
+    {
+      "core": "sant-eufemia",
+      "sites": [
+        "medieval-spinale-settled-core"
+      ],
+      "en": "The Giudecca packet draws the Spinale ground and its settlement blocks.",
+      "it": "Il pacchetto della Giudecca disegna il terreno di Spinale e i suoi gruppi di case."
+    },
+    {
+      "core": "santi-biagio-e-cataldo",
+      "sites": [
+        "medieval-giudecca-west-convent"
+      ],
+      "en": "The Giudecca packet draws the convent ranges and leaves the early church plan unresolved.",
+      "it": "Il pacchetto della Giudecca disegna i corpi del convento e lascia irrisolta la pianta della chiesa antica."
+    },
+    {
+      "id": "santa-maria-gloriosa-dei-frari",
+      "sites": [
+        "medieval-frari-older-church",
+        "medieval-frari-gothic-works"
+      ],
+      "buildingSite": [
+        "c1346"
+      ],
+      "en": "The Frari site draws the church of 1250 beside the Gothic apses and crossing begun about 1330. The Gothic church is a building site in c. 1346.",
+      "it": "Il sito dei Frari disegna la chiesa del 1250 accanto alle absidi e alla crociera gotiche iniziate verso il 1330. La chiesa gotica è un cantiere nel 1346 circa."
+    },
+    {
+      "id": "santi-giovanni-e-paolo",
+      "sites": [
+        "medieval-zanipolo-gothic-works"
+      ],
+      "buildingSite": [
+        "c1346"
+      ],
+      "en": "The Dominican site marks the works begun in 1333 and completed by 1368. The church is a building site in c. 1346.",
+      "it": "Il sito domenicano segna i lavori iniziati nel 1333 e conclusi entro il 1368. La chiesa è un cantiere nel 1346 circa."
+    }
   ],
   "palaces": {
     "ca-barzizza": {
       "dateIt": "Primo Duecento, con interventi per circa un secolo e mezzo.",
-      "coordinate": [12.332781, 45.436856],
-      "coordinateSourceIds": ["itwiki-palazzo-barzizza"],
-      "form": {"frontM": 15.6, "depthM": 26.1},
-      "heightM": {"c1200": 8.88, "c1346": 12.43},
+      "coordinate": [
+        12.332781,
+        45.436856
+      ],
+      "coordinateSourceIds": [
+        "itwiki-palazzo-barzizza"
+      ],
+      "form": {
+        "frontM": 15.6,
+        "depthM": 26.1
+      },
+      "heightM": {
+        "c1200": 8.88,
+        "c1346": 8.88
+      },
       "fabricYear": 1200,
-      "grades": {"position": "B", "footprint": "A", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-      "en": "Dorigo reads a T-plan house of 45 × 75 Venetian feet, a portico of five equal arches and a continuous loggia of nine openings, later joined by a second loggia of six. The building stands on the Grand Canal at San Silvestro, next to Ca’ Businello with one house between them in the 1500 view. Its 1808 parcel has a 16.1 m canal front. The rectangle takes the measured front and depth from that front. The T plan and the arcades are not drawn.",
-      "it": "Dorigo legge una casa a T di 45 × 75 piedi veneti, un portico a cinque archi eguali e una loggia continua a nove fori, cui si aggiunse più tardi una seconda loggia a sei. L’edificio sorge sul Canal Grande a San Silvestro, accanto a Ca’ Businello con una casa in mezzo nella veduta del 1500. La sua particella del 1808 ha un fronte d’acqua di 16,1 m. Il rettangolo prende dal fronte la larghezza e la profondità misurate. La pianta a T e le arcate non sono disegnate."
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "en": "Dorigo reads a T-plan house of 45 × 75 Venetian feet, a portico of five equal arches and a continuous loggia of nine openings, later joined by a second loggia of six. The building stands on the Grand Canal at San Silvestro, next to Ca’ Businello with one house between them in the 1500 view. Its 1808 parcel has a 16.1 m canal front. The rectangle takes the measured front and depth from that front. Those measurements are the extents of a T plan, so the rectangle simplifies the footprint, and the arcades are not drawn.",
+      "it": "Dorigo legge una casa a T di 45 × 75 piedi veneti, un portico a cinque archi eguali e una loggia continua a nove fori, cui si aggiunse più tardi una seconda loggia a sei. L’edificio sorge sul Canal Grande a San Silvestro, accanto a Ca’ Businello con una casa in mezzo nella veduta del 1500. La sua particella del 1808 ha un fronte d’acqua di 16,1 m. Il rettangolo prende dal fronte la larghezza e la profondità misurate. Queste misure sono gli ingombri di una pianta a T, perciò il rettangolo semplifica l’impronta, e le arcate non sono disegnate."
     },
     "ca-businello": {
       "dateIt": "Primo Duecento.",
-      "coordinate": [12.332436, 45.436779],
-      "coordinateSourceIds": ["itwiki-palazzo-giustinian-businello"],
-      "heightM": {"c1200": 12.43, "c1346": 12.43},
+      "coordinate": [
+        12.332436,
+        45.436779
+      ],
+      "coordinateSourceIds": [
+        "itwiki-palazzo-giustinian-businello"
+      ],
+      "heightM": {
+        "c1200": 8.88,
+        "c1346": 8.88
+      },
       "fabricYear": 1200,
-      "grades": {"position": "B", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
       "en": "Dorigo dates the house to the early thirteenth century from its portico columns, buried over 50 cm, and reads two loggias of six openings of the first order on a T plan. No measurement is given, so the footprint is the 1808 parcel of the surviving palace on the Grand Canal at San Silvestro.",
       "it": "Dorigo data la casa al primo Duecento dalle colonne del portico, interrate per oltre 50 cm, e legge due logge di sei fori del primo ordine su pianta a T. Non è data alcuna misura, perciò l’impronta è la particella del 1808 del palazzo superstite sul Canal Grande a San Silvestro."
     },
     "ca-dona-dolcetti": {
       "dateIt": "Primo Duecento. Il portico era scomparso prima del 1500.",
-      "coordinate": [12.331345, 45.436495],
-      "coordinateSourceIds": ["itwiki-palazzo-dona-madonnetta"],
-      "heightM": {"c1200": 8.88, "c1346": 8.88},
+      "coordinate": [
+        12.331345,
+        45.436495
+      ],
+      "coordinateSourceIds": [
+        "itwiki-palazzo-dona-madonnetta"
+      ],
+      "heightM": {
+        "c1200": 8.88,
+        "c1346": 8.88
+      },
       "fabricYear": 1200,
-      "grades": {"position": "B", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
       "en": "Dorigo reads perhaps half of a never completed front with a five-light loggia of the first order, once fronted by a wide portico on the Canal. Italian Wikipedia identifies the palace, also called Palazzo Donà Dolcetti, on the Grand Canal at the Madonnetta. No measurement is given, so the footprint is its 1808 parcel and the height takes one loggia.",
       "it": "Dorigo legge forse metà di una facciata mai completata con una pentafora del primo ordine, un tempo preceduta da un ampio portico sul Canale. Wikipedia in italiano identifica il palazzo, detto anche Palazzo Donà Dolcetti, sul Canal Grande alla Madonnetta. Non è data alcuna misura, perciò l’impronta è la sua particella del 1808 e l’altezza prende una sola loggia."
     },
     "ca-priuli-bon": {
       "dateIt": "Seconda metà del Duecento; rifatto nel Quattrocento.",
-      "coordinate": [12.330533, 45.441657],
-      "coordinateSourceIds": ["itwiki-palazzo-priuli-bon"],
-      "heightM": {"c1346": 8.88},
+      "coordinate": [
+        12.330533,
+        45.441657
+      ],
+      "coordinateSourceIds": [
+        "itwiki-palazzo-priuli-bon"
+      ],
+      "heightM": {
+        "c1346": 8.88
+      },
       "fabricYear": 1250,
-      "grades": {"position": "B", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
       "en": "Dorigo dates the remains to the second half of the thirteenth century: a portico of five arches with reused capitals in a building rebuilt in the fifteenth. Italian Wikipedia places the palace on the Grand Canal beside the campo of San Stae. No measurement is given, so the footprint is its 1808 parcel and the height takes one loggia.",
       "it": "Dorigo data i resti alla seconda metà del Duecento: un portico a cinque archi con capitelli di reimpiego in un edificio rifatto nel Quattrocento. Wikipedia in italiano colloca il palazzo sul Canal Grande accanto al campo di San Stae. Non è data alcuna misura, perciò l’impronta è la sua particella del 1808 e l’altezza prende una sola loggia."
     },
     "ca-molin-bragora": {
-      "coordinate": [12.346317, 45.433717],
-      "coordinateSourceIds": ["itwiki-santo-sepolcro", "osm-caserma-cornoldi"],
+      "coordinate": [
+        12.346317,
+        45.433717
+      ],
+      "coordinateSourceIds": [
+        "itwiki-santo-sepolcro",
+        "osm-caserma-cornoldi",
+        "conoscerevenezia-palazzi"
+      ],
       "drawn": false,
-      "en": "Located at the former convent of the Santo Sepolcro on the Riva degli Schiavoni, now the Caserma Cornoldi, which absorbed the Molin palace with its two towers shown in the 1500 view. Dorigo identifies one corner tower in calle del Dose but gives no plan, and the 1808 parcels are those of the later convent, so no volume is drawn.",
-      "it": "Localizzato presso l’ex convento del Santo Sepolcro sulla Riva degli Schiavoni, oggi Caserma Cornoldi, che inglobò il palazzo Molin con le due torri visibili nella veduta del 1500. Dorigo identifica una torre angolare in calle del Dose ma non dà alcuna pianta, e le particelle del 1808 sono quelle del convento successivo, perciò non è disegnato alcun volume."
+      "en": "Located at the former convent of the Santo Sepolcro on the Riva degli Schiavoni, now the Caserma Cornoldi, which absorbed the Molin palace with its two towers shown in the 1500 view. Conoscere Venezia lists Palazzo Molin dalle due Torri at Riva degli Schiavoni 4142. Dorigo identifies one corner tower in calle del Dose but gives no plan, and the 1808 parcels are those of the later convent, so no volume is drawn.",
+      "it": "Localizzato presso l’ex convento del Santo Sepolcro sulla Riva degli Schiavoni, oggi Caserma Cornoldi, che inglobò il palazzo Molin con le due torri visibili nella veduta del 1500. Conoscere Venezia elenca Palazzo Molin dalle due Torri in Riva degli Schiavoni 4142. Dorigo identifica una torre angolare in calle del Dose ma non dà alcuna pianta, e le particelle del 1808 sono quelle del convento successivo, perciò non è disegnato alcun volume.",
+      "sourceIds": [
+        "dorigo-1995"
+      ]
     },
     "ca-foscolo": {
       "coordinate": null,
       "drawn": false,
-      "en": "Dorigo places the palace on the rio Nuovo without an address. A secondary list gives Corte del Tagiapiera 3367 in Dorsoduro, and a blog drawing on Brusegan puts the loggia in sight of Campo San Pantalon. The two points lie about 350 m apart, so it stays unlocated.",
-      "it": "Dorigo colloca il palazzo sul rio Nuovo senza indirizzo. Un elenco secondario indica Corte del Tagiapiera 3367 a Dorsoduro, e un blog che segue Brusegan pone la loggia in vista di campo San Pantalon. I due punti distano circa 350 m, perciò resta non localizzato."
+      "en": "Dorigo places the palace on the rio Nuovo without an address. Conoscere Venezia’s list of palaces gives Palazzo Foscolo at Corte del Tagiapiera 3367, and a blog citing Brusegan’s I palazzi di Venezia puts its thirteenth-century loggia in view of Campo San Pantalon. The only Corte del Tagiapiera in Dorsoduro in OpenStreetMap lies about 370 m south of Campo San Pantalon, so the two locators disagree and the palace stays unlocated.",
+      "it": "Dorigo colloca il palazzo sul rio Nuovo senza indirizzo. L’elenco dei palazzi di Conoscere Venezia indica Palazzo Foscolo in Corte del Tagiapiera 3367, e un blog che cita I palazzi di Venezia di Brusegan pone la sua loggia duecentesca in vista di campo San Pantalon. L’unica Corte del Tagiapiera di Dorsoduro in OpenStreetMap si trova circa 370 m a sud di campo San Pantalon, perciò i due indizi non concordano e il palazzo resta non localizzato.",
+      "sourceIds": [
+        "dorigo-1995",
+        "conoscerevenezia-palazzi",
+        "blog-rio-novo-brusegan",
+        "osm-corte-tagiapiera"
+      ]
     },
     "ca-del-papa-portico": {
       "coordinate": null,
       "drawn": false,
       "en": "Dorigo reads the portico fragments inside the so-called Ca’ del Papa as an extension of the patriarch’s palace, added beside it in the thirteenth century. No source places the fragments within the block, so they stay unlocated. The patriarch’s palace itself is a detailed site.",
-      "it": "Dorigo legge i frammenti di portico all’interno della cosiddetta Ca’ del Papa come un ampliamento del palazzo patriarcale, aggiunto accanto nel Duecento. Nessuna fonte colloca i frammenti nell’isolato, perciò restano non localizzati. Il palazzo patriarcale è un sito di dettaglio."
+      "it": "Dorigo legge i frammenti di portico all’interno della cosiddetta Ca’ del Papa come un ampliamento del palazzo patriarcale, aggiunto accanto nel Duecento. Nessuna fonte colloca i frammenti nell’isolato, perciò restano non localizzati. Il palazzo patriarcale è un sito di dettaglio.",
+      "sourceIds": [
+        "dorigo-1995"
+      ]
     },
     "domus-a-statio-type": {
       "coordinate": null,
       "drawn": false,
       "en": "A type, not a building. Its 30 and 42 Roman-foot heights set the masonry house heights of the block groups and of these palaces.",
-      "it": "Un tipo, non un edificio. Le sue altezze di 30 e 42 piedi romani fissano le altezze delle case in muratura dei gruppi di isolato e di questi palazzi."
+      "it": "Un tipo, non un edificio. Le sue altezze di 30 e 42 piedi romani fissano le altezze delle case in muratura dei gruppi di isolato e di questi palazzi.",
+      "sourceIds": [
+        "dorigo-1995"
+      ]
     }
   },
   "palaceType": {
-    "sourceIds": ["dorigo-1995"],
+    "sourceIds": [
+      "dorigo-1995"
+    ],
     "height": {
-      "en": "Dorigo gives the usual house height as 30 Roman feet, 18 for the portico and 12 for the loggia, or 42 with a second loggia: 8.88 m and 12.43 m at 0.296 m a foot. The height follows the loggias he records for this house.",
-      "it": "Dorigo indica l’altezza usuale della casa in 30 piedi romani, 18 di portico e 12 di loggia, o 42 con una seconda loggia: 8,88 m e 12,43 m a 0,296 m il piede. L’altezza segue le logge che egli registra per questa casa."
+      "en": "Dorigo gives the usual house height as 30 Roman feet, 18 for the portico and 12 for the loggia, or 42 with a further storey of 12: 8.88 m and 12.43 m at 0.296 m a foot. He records no further storey for these houses, and their second loggias are rear or side loggias of the T plan, so each takes 30 feet.",
+      "it": "Dorigo indica l’altezza usuale della casa in 30 piedi romani, 18 di portico e 12 di loggia, o 42 con un ulteriore piano di 12: 8,88 m e 12,43 m a 0,296 m il piede. Per queste case non registra alcun piano ulteriore, e le loro seconde logge sono logge posteriori o laterali della pianta a T, perciò ciascuna prende 30 piedi."
     },
     "roof": {
       "en": "Clay tile with a 22° gable along the 1500 ridge of the parcel. The covering and pitch are inferred.",
@@ -255,22 +601,89 @@
     }
   },
   "sources": {
-    "atlas-san-nicolo-lido": {"title": "Atlas model of the Romanesque basilica of San Nicolò al Lido, after Lazzaretto et al., San Nicolò del Lido (2025)", "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/src/early-san-nicolo.js"},
-    "itwiki-san-samuele": {"title": "Italian Wikipedia, ‘Chiesa di San Samuele’", "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Samuele"},
-    "itwiki-san-nicolo-mendicoli": {"title": "Italian Wikipedia, ‘Chiesa di San Nicolò dei Mendicoli’", "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Nicol%C3%B2_dei_Mendicoli"},
-    "itwiki-san-salvador": {"title": "Italian Wikipedia, ‘Chiesa di San Salvador’", "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Salvador"},
-    "itwiki-san-moise": {"title": "Italian Wikipedia, ‘Chiesa di San Moisè’", "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Mois%C3%A8"},
-    "itwiki-san-cassiano": {"title": "Italian Wikipedia, ‘Chiesa di San Cassiano (Venezia)’", "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Cassiano_(Venezia)"},
-    "itwiki-san-pietro-castello": {"title": "Italian Wikipedia, ‘Basilica di San Pietro di Castello’", "url": "https://it.wikipedia.org/wiki/Basilica_di_San_Pietro_di_Castello"},
-    "itwiki-angelo-raffaele": {"title": "Italian Wikipedia, ‘Chiesa dell’Angelo Raffaele’", "url": "https://it.wikipedia.org/wiki/Chiesa_dell%27Angelo_Raffaele"},
-    "itwiki-palazzo-barzizza": {"title": "Italian Wikipedia, ‘Palazzo Barzizza’: 45.436856, 12.332781", "url": "https://it.wikipedia.org/wiki/Palazzo_Barzizza"},
-    "itwiki-palazzo-giustinian-businello": {"title": "Italian Wikipedia, ‘Palazzo Giustinian Businello’: 45.436779, 12.332436", "url": "https://it.wikipedia.org/wiki/Palazzo_Giustinian_Businello"},
-    "itwiki-palazzo-dona-madonnetta": {"title": "Italian Wikipedia, ‘Palazzo Donà della Madonnetta’: 45.436495, 12.331345", "url": "https://it.wikipedia.org/wiki/Palazzo_Don%C3%A0_della_Madonnetta"},
-    "itwiki-palazzo-priuli-bon": {"title": "Italian Wikipedia, ‘Palazzo Priuli Bon’: 45.441657, 12.330533", "url": "https://it.wikipedia.org/wiki/Palazzo_Priuli_Bon"},
-    "itwiki-santo-sepolcro": {"title": "Italian Wikipedia, ‘Convento del Santo Sepolcro’: 45.433717, 12.346317", "url": "https://it.wikipedia.org/wiki/Convento_del_Santo_Sepolcro"},
-    "osm-caserma-cornoldi": {"title": "OpenStreetMap contributors, Caserma Aristide Cornoldi, relation 2291108 v6 (ODbL 1.0)", "url": "https://www.openstreetmap.org/relation/2291108/history/6"},
-    "osm-samuele-campanile": {"title": "OpenStreetMap contributors, bell tower in Campo San Samuele, way 813496211 v1: height 28, roof height 6 (ODbL 1.0)", "url": "https://www.openstreetmap.org/way/813496211/history/1"},
-    "osm-zaccaria-campanile": {"title": "OpenStreetMap contributors, bell tower in Campo San Zaccaria, way 138804526 v6: height 24, roof height 2 (ODbL 1.0)", "url": "https://www.openstreetmap.org/way/138804526/history/6"},
-    "osm-mendicoli-campanile": {"title": "OpenStreetMap contributors, bell tower part at San Nicolò dei Mendicoli, way 817945566 v1: height 27, roof height 1 (ODbL 1.0)", "url": "https://www.openstreetmap.org/way/817945566/history/1"}
+    "atlas-san-nicolo-lido": {
+      "title": "Atlas model of the Romanesque basilica of San Nicolò al Lido, after Lazzaretto et al., San Nicolò del Lido (2025)",
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/src/early-san-nicolo.js"
+    },
+    "blog-rio-novo-brusegan": {
+      "title": "Venezia Emilia (blog), ‘Rio di Ca’ Foscari e Rio Novo’ (November 2010), citing Brusegan, I palazzi di Venezia",
+      "url": "http://venezia-emilia.blogspot.com/2010/11/rio-di-ca-foscari-e-rio-novo.html"
+    },
+    "conoscerevenezia-palazzi": {
+      "title": "Conoscere Venezia, ‘Elenco dei palazzi di Venezia’",
+      "url": "https://www.conoscerevenezia.it/?p=2535"
+    },
+    "itwiki-angelo-raffaele": {
+      "title": "Italian Wikipedia, ‘Chiesa dell’Angelo Raffaele’",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_dell%27Angelo_Raffaele"
+    },
+    "itwiki-palazzo-barzizza": {
+      "title": "Italian Wikipedia, ‘Palazzo Barzizza’: 45.436856, 12.332781",
+      "url": "https://it.wikipedia.org/wiki/Palazzo_Barzizza"
+    },
+    "itwiki-palazzo-dona-madonnetta": {
+      "title": "Italian Wikipedia, ‘Palazzo Donà della Madonnetta’: 45.436495, 12.331345",
+      "url": "https://it.wikipedia.org/wiki/Palazzo_Don%C3%A0_della_Madonnetta"
+    },
+    "itwiki-palazzo-giustinian-businello": {
+      "title": "Italian Wikipedia, ‘Palazzo Giustinian Businello’: 45.436779, 12.332436",
+      "url": "https://it.wikipedia.org/wiki/Palazzo_Giustinian_Businello"
+    },
+    "itwiki-palazzo-priuli-bon": {
+      "title": "Italian Wikipedia, ‘Palazzo Priuli Bon’: 45.441657, 12.330533",
+      "url": "https://it.wikipedia.org/wiki/Palazzo_Priuli_Bon"
+    },
+    "itwiki-san-cassiano": {
+      "title": "Italian Wikipedia, ‘Chiesa di San Cassiano (Venezia)’",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Cassiano_(Venezia)"
+    },
+    "itwiki-san-moise": {
+      "title": "Italian Wikipedia, ‘Chiesa di San Moisè’",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Mois%C3%A8"
+    },
+    "itwiki-san-nicolo-mendicoli": {
+      "title": "Italian Wikipedia, ‘Chiesa di San Nicolò dei Mendicoli’",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Nicol%C3%B2_dei_Mendicoli"
+    },
+    "itwiki-san-pietro-castello": {
+      "title": "Italian Wikipedia, ‘Basilica di San Pietro di Castello’",
+      "url": "https://it.wikipedia.org/wiki/Basilica_di_San_Pietro_di_Castello"
+    },
+    "itwiki-san-polo": {
+      "title": "Italian Wikipedia, ‘Chiesa di San Polo (Venezia)’: campanile of 1362",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Polo_(Venezia)"
+    },
+    "itwiki-san-salvador": {
+      "title": "Italian Wikipedia, ‘Chiesa di San Salvador’",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Salvador"
+    },
+    "itwiki-san-samuele": {
+      "title": "Italian Wikipedia, ‘Chiesa di San Samuele’",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Samuele"
+    },
+    "itwiki-santo-sepolcro": {
+      "title": "Italian Wikipedia, ‘Convento del Santo Sepolcro’: 45.433717, 12.346317",
+      "url": "https://it.wikipedia.org/wiki/Convento_del_Santo_Sepolcro"
+    },
+    "osm-caserma-cornoldi": {
+      "title": "OpenStreetMap contributors, Caserma Aristide Cornoldi, relation 2291108 v6 (ODbL 1.0)",
+      "url": "https://www.openstreetmap.org/relation/2291108/history/6"
+    },
+    "osm-corte-tagiapiera": {
+      "title": "OpenStreetMap contributors, Corte del Tagiapiera, Dorsoduro, way 618298552 v5 (ODbL 1.0)",
+      "url": "https://www.openstreetmap.org/way/618298552/history/5"
+    },
+    "osm-mendicoli-campanile": {
+      "title": "OpenStreetMap contributors, bell tower part at San Nicolò dei Mendicoli, way 817945566 v1: height 27, roof height 1 (ODbL 1.0)",
+      "url": "https://www.openstreetmap.org/way/817945566/history/1"
+    },
+    "osm-samuele-campanile": {
+      "title": "OpenStreetMap contributors, bell tower in Campo San Samuele, way 813496211 v1: height 28, roof height 6 (ODbL 1.0)",
+      "url": "https://www.openstreetmap.org/way/813496211/history/1"
+    },
+    "osm-zaccaria-campanile": {
+      "title": "OpenStreetMap contributors, bell tower in Campo San Zaccaria, way 138804526 v6: height 24, roof height 2 (ODbL 1.0)",
+      "url": "https://www.openstreetmap.org/way/138804526/history/6"
+    }
   }
 }
