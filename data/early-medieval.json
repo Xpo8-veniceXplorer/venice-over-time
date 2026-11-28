@@ -957,7 +957,7 @@
         "height": 0,
         "label": {"en": "Giudecca channel · rivus vicanus", "it": "Canale della Giudecca · rivus vicanus"},
         "note": {"en": "The corridor separates Spinale and the southern edge of Dorsoduro. Its modeled width is illustrative.", "it": "Il corridoio separa Spinale dal margine meridionale di Dorsoduro. La larghezza rappresentata è indicativa."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
         "sourceIds": ["med-dorigo", "med-paolino", "med-barbari", "med-modern-map"],
         "site": "medieval-giudecca"
       }
@@ -977,7 +977,7 @@
         "height": 0,
         "label": {"en": "Spinale · Sant’Eufemia ground", "it": "Spinale · terreni di Sant’Eufemia"},
         "note": {"en": "The church of Sant’Eufemia marks a long-standing inhabited core on Spinale. This polygon is a settled-ground proxy around the church and its waterfront.", "it": "La chiesa di Sant’Eufemia identifica un nucleo abitato di lunga durata a Spinale. Il poligono indica a grandi linee il terreno abitato attorno alla chiesa e alla sua riva."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
         "sourceIds": ["med-dorigo", "med-paolino", "med-barbari", "med-modern-map"],
         "site": "medieval-giudecca"
       }
@@ -997,7 +997,7 @@
         "height": 0,
         "label": {"en": "Western Giudecca monastic ground", "it": "Terreno monastico alla Giudecca occidentale"},
         "note": {"en": "The convent adjoining Santi Biagio e Cataldo is dated to 1222 in the secondary account. Its 1346 setting is a small patch. The medieval shoreline is uncertain.", "it": "La fonte secondaria data al 1222 il monastero contiguo ai Santi Biagio e Cataldo. Una piccola area indica il contesto nel 1346. La riva medievale rimane incerta."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
         "sourceIds": ["med-giudecca-west", "med-barbari", "med-modern-map"],
         "site": "medieval-giudecca"
       }
@@ -1017,7 +1017,7 @@
         "height": 0,
         "label": {"en": "Low ground behind Spinale", "it": "Bassure alle spalle di Spinale"},
         "note": {"en": "Gardens and low ground extended behind the small occupied waterfront. The marsh patch illustrates the landward transition.", "it": "Orti e bassure si estendevano dietro la piccola riva abitata. La zona paludosa illustra la transizione verso l’interno."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
         "sourceIds": ["med-dorigo", "med-paolino", "med-modern-map"],
         "site": "medieval-giudecca"
       }
@@ -1037,7 +1037,7 @@
         "height": 0,
         "label": {"en": "Garden and reclaimed plots behind Spinale", "it": "Orti e bonifiche alle spalle di Spinale"},
         "note": {"en": "The increasingly inhabited shore retained garden ground. This small land patch illustrates an early fourteenth-century reclamation scenario.", "it": "La riva più abitata conservava terreni a orto. La piccola zona asciutta illustra un’ipotesi di bonifica del primo Trecento."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
         "sourceIds": ["med-dorigo", "med-paolino", "med-barbari", "med-modern-map"],
         "site": "medieval-giudecca"
       }

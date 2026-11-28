@@ -543,3 +543,12 @@ test('the Santa Croce ground has no roof and its c. 1346 locators draw no form',
     assert.match(note.it, /non disegna alcun edificio/, id)
   }
 })
+
+test('the Giudecca ground, marsh and channel patches of c. 1200 and c. 1346 have no roof', () => {
+  // Giudecca c. 1200 and c. 1346 final review: open ground, marsh and water take roof N.
+  for (const id of ['giudecca-channel', 'spinale-settled-core', 'giudecca-back-marsh', 'giudecca-back-fill', 'giudecca-west-convent-ground']) {
+    for (const era of get(id).properties.eras) {
+      assert.equal(earlySiteRecord('medieval-' + id, era).properties.grades.roof, 'N', `${era} ${id}`)
+    }
+  }
+})
