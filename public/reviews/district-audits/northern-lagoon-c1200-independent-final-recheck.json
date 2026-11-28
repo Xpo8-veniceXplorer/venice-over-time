@@ -1,0 +1,142 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c1200",
+  "key": "northern-lagoon/c1200",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final re-check · lagoon (Claude)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/northern-lagoon-c1200-independent-final-recheck.json",
+  "note": {
+    "en": "Torcello’s cathedral, campanile and Santa Fosca now carry drawn roofs instead of flat tops: a 22° nave gable over lean-to aisles, a pavilion cap on the tower, and a drum with a conical roof above Santa Fosca’s gable. Each roof is graded C, and its note cites the heritage catalogue and a photograph of the surviving building and states the inferred pitch and heights, which match the model. The final review’s terrain and Murano corrections still hold, and 10 of the row’s 29 terrain cells, about 69.6 km², still change class between low and high water.",
+    "it": "La cattedrale, il campanile e Santa Fosca di Torcello hanno ora coperture modellate al posto delle sommità piane: un tetto a due falde di 22° sulla navata centrale con tetti a una falda sulle navate laterali, una copertura a padiglione sulla torre e un tamburo con tetto conico sopra il tetto a due falde di Santa Fosca. Ogni copertura ha grado C, e la sua nota cita il catalogo dei beni culturali e una fotografia dell’edificio conservato e indica pendenza e quote dedotte, che corrispondono al modello. Restano valide le correzioni del terreno e di Murano della revisione finale, e 10 delle 29 unità di terreno della sezione, circa 69,6 km², cambiano ancora classe tra acqua bassa e alta."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November, by a Claude agent that built neither the row nor its fixes, on origin/main at 9410246c. Only the open item of the final review and features with the same cause were re-checked, with no fresh sample. The fix was viewed from the row’s fixed early cameras and closer views on a local release build, its grades and notes were checked against the cited sources, and the row’s cell counts and areas were recomputed from the shipped geometry.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, svolta da un agente Claude che non ha costruito né la sezione né le sue correzioni, su origin/main a 9410246c. Sono stati riverificati solo il punto aperto della revisione finale e gli elementi con la stessa causa, senza un nuovo campione. La correzione è stata osservata dalle inquadrature fisse della sezione e da viste ravvicinate su una build locale, i gradi e le note sono stati confrontati con le fonti citate, e il numero e le superfici delle unità della sezione sono stati ricalcolati dalla geometria pubblicata."
+  },
+  "reviewedHead": "9410246c4483ff1b6655ccc8f907bb5362f21820",
+  "rechecks": "/reviews/district-audits/northern-lagoon-c1200-independent-final.json",
+  "scope": "The final review’s modelCorrections for c. 1200: the flat tops of torcello-cathedral-orseolo, torcello-campanile and torcello-santa-fosca graded roof C. Any other detailed-site volume of the row with the same cause.",
+  "items": [
+    {
+      "id": "torcello-cathedral-orseolo",
+      "attribute": "roof",
+      "finding": "A flat top graded roof C.",
+      "fix": "PR #271",
+      "form": "basilica",
+      "rendered": "The model draws its own walls: a nave across the middle half of the 27.8 m width of the outline, with 14 m eaves and a 22° gable to a ridge at 16.80 m, and lean-to aisles from 10.50 m eaves. The flat extrusion is left out of the map style. The fixed Torcello camera and both closer views show the raised nave roof above the lower aisle roofs, with no flat cap and no floating parts.",
+      "graded": "Roof C holds. The heritage catalogue record 0500267157 reads “copertura a tetto a due falde in coppi” over a three-aisled basilica with a raised central front. The note gives the inferred pitch, eaves and ridge, and says they are inferred, not measured. The covering is clay roof tile, as the period-appearance record grades it (C).",
+      "decision": "holds"
+    },
+    {
+      "id": "torcello-campanile",
+      "attribute": "roof",
+      "finding": "A flat top graded roof C.",
+      "fix": "PR #271",
+      "form": "pyramid",
+      "rendered": "A four-sided pyramid caps the 55 m shaft at the 22° tile pitch, rising 1.72 m over the 8.5 m plan, at both levels of detail. The fixed Torcello camera and both closer views show the pointed cap.",
+      "graded": "Roof C holds. The regional record CRV-A_0001706 reads “copertura a padiglione in coppi”, and the 2016 photograph shows the low four-sided roof above the bell chamber of the standing tower. The note gives the 1.7 m rise and says the pitch is inferred.",
+      "decision": "holds"
+    },
+    {
+      "id": "torcello-santa-fosca",
+      "attribute": "roof",
+      "finding": "A flat top graded roof C.",
+      "fix": "PR #271",
+      "form": "drum",
+      "rendered": "A 22° gable covers the plan from the 9 m eaves to a 14.13 m ridge, every face at the pitch. A drum about 10.2 m across rises through it to 16.13 m under a cone that reaches 18.15 m. The note’s 14.1, 16.1 and 18.1 m and “about 10 m” match. All three views show the drum and cone above the lower roof.",
+      "graded": "Roof C holds. The heritage catalogue record 0500267161 reads “copertura in coppi” and “pianta a croce greca”, and Paolo Monti’s 1977 photograph shows the round drum with a low conical tiled roof above the gabled arms and the portico roof. The note states that the separate roofs of the arms and portico are not modelled and that carrying the drum back is an inference.",
+      "decision": "holds"
+    }
+  ],
+  "sameCause": {
+    "en": "No other volume of the row keeps a flat top in a detailed site. The other volumes with height are the Murano apse and houses, which are not in a detailed site and keep roof D. test/early-roof-forms.test.js requires a recorded roof form and a roof grade A–C or N for every detailed-site volume of c. 1200 and c. 1346, and passes on this head.",
+    "it": "Nessun altro volume della sezione in un sito di dettaglio conserva una sommità piana. Gli altri volumi con altezza sono l’abside e le case di Murano, che non sono in un sito di dettaglio e mantengono la copertura D. test/early-roof-forms.test.js richiede una forma di copertura registrata e un grado di copertura A–C o N per ogni volume dei siti di dettaglio del c. 1200 e del c. 1346, e passa su questa versione."
+  },
+  "readerFigures": {
+    "terrainCells": 29,
+    "changingCells": 10,
+    "changingAreaKm2": 69.61,
+    "edition": "Terrain polygons 78 and lagoon-wide sensitivity area 133.64 km², as the reader’s water panel and docs/early-work/polygon-audit.md state.",
+    "check": "Unchanged since the final review, which recorded 10 of 29 cells and about 69.6 km². Neither fix touched this row’s terrain. Every one of the 29 cells grades the roof N."
+  },
+  "originalFindings": [
+    {
+      "ids": [
+        "medieval-murano-donato-apse"
+      ],
+      "now": {
+        "position": "C",
+        "date": "C"
+      },
+      "holds": true
+    },
+    {
+      "ids": [
+        "medieval-murano-donato-blocks"
+      ],
+      "now": {
+        "footprint": "D",
+        "height": "D"
+      },
+      "holds": true
+    },
+    {
+      "ids": [
+        "medieval-murano-donato-channel"
+      ],
+      "now": {
+        "roof": "N"
+      },
+      "holds": true
+    },
+    {
+      "ids": [
+        "medieval-murano-donato-ground"
+      ],
+      "now": {
+        "height": "D"
+      },
+      "holds": true
+    },
+    {
+      "ids": [
+        "the 12 sampled terrain cells"
+      ],
+      "now": {
+        "roof": "N"
+      },
+      "holds": true
+    }
+  ],
+  "visibleErrors": 0,
+  "verdict": "passed",
+  "checksRun": [
+    "`npm test` on origin/main before the re-check: 743 pass.",
+    "`node scripts/audit-early-polygons.mjs`: no errors in c. 1200 or c. 1346. Terrain polygons 78 and 99, scenario-sensitive cells 36 and 50, sensitivity areas 133,638,604 m² and 134,740,698 m², as docs/early-work/polygon-audit.md and the reader’s water panel state.",
+    "Row membership from `earlyInventory()` in scripts/early-coverage.mjs, with cell areas on the builder’s local area reference and Shapely 2.2 for the land checks.",
+    "`scripts/review-cameras.mjs` `generateReviewGallery` with the plan filtered to the four lagoon rows, on a local release build of 9410246c in Chrome at 1280×800: the fixed overview, boundary and Torcello views, closer Torcello views from the south-west and north-west, and San Nicolò from above at low, working and high water and obliquely from the lagoon.",
+    "The three Torcello landmarks built at both levels of detail in Node from `earlySceneLandmarks`, and their eaves, ridges, drum and cone measured from the mesh vertices. The outlines’ long axes measured with `longAxis`.",
+    "`npm test`: test/early-roof-forms.test.js and test/detailed-site-grades.test.js pass."
+  ],
+  "sourcesOpened": [
+    "https://catalogo.beniculturali.it/detail/ArchitecturalOrLandscapeHeritage/0500267157",
+    "https://catalogo.beniculturali.it/detail/Veneto/ArchitecturalOrLandscapeHeritage/CRV-A_0001706",
+    "https://catalogo.beniculturali.it/detail/ArchitecturalOrLandscapeHeritage/0500267161",
+    "https://commons.wikimedia.org/wiki/File:Campanile_-_Santa_Maria_Assunta_(Torcello)_-_Venice_2016.jpg",
+    "https://commons.wikimedia.org/wiki/File:Paolo_Monti_-_Servizio_fotografico_(Venezia,_1977)_-_BEIC_6358102.jpg"
+  ],
+  "sourcesNote": "The three catalogue pages and the open-data endpoint at dati.beniculturali.it refused scripted access (HTTP 403 or a reset connection). The quoted phrases were confirmed in a search engine’s copy of each record. Both photographs were opened and viewed.",
+  "bakeCorrections": [],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final re-check · lagoon (Claude)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "Torcello’s cathedral, campanile and Santa Fosca now carry drawn roofs instead of flat tops: a 22° nave gable over lean-to aisles, a pavilion cap on the tower, and a drum with a conical roof above Santa Fosca’s gable. Each roof is graded C, and its note cites the heritage catalogue and a photograph of the surviving building and states the inferred pitch and heights, which match the model. The final review’s terrain and Murano corrections still hold, and 10 of the row’s 29 terrain cells, about 69.6 km², still change class between low and high water.",
+      "it": "La cattedrale, il campanile e Santa Fosca di Torcello hanno ora coperture modellate al posto delle sommità piane: un tetto a due falde di 22° sulla navata centrale con tetti a una falda sulle navate laterali, una copertura a padiglione sulla torre e un tamburo con tetto conico sopra il tetto a due falde di Santa Fosca. Ogni copertura ha grado C, e la sua nota cita il catalogo dei beni culturali e una fotografia dell’edificio conservato e indica pendenza e quote dedotte, che corrispondono al modello. Restano valide le correzioni del terreno e di Murano della revisione finale, e 10 delle 29 unità di terreno della sezione, circa 69,6 km², cambiano ancora classe tra acqua bassa e alta."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c1200-independent-final-recheck.json"
+  }
+}
