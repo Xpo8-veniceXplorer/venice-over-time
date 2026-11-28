@@ -1245,6 +1245,8 @@ def freeze_draws(buildings, classes, project):
                     replacements[edition].append((props['building_id'], make_valid(project(shape(item['geometry'])))))
     trees = {edition: STRtree([geometry for _, geometry in rows]) for edition, rows in replacements.items()}
     draws = json.loads(DRAWS.read_text())
+    market = json.loads((ROOT / 'data/district-work/san-polo-market-1997.json').read_text())
+    market_row = (market['editionIndex'], market['stockId'])
     frozen = 0
     for packet in draws['packets']:
         edition = eras.index(packet['eraId'])
@@ -1253,7 +1255,8 @@ def freeze_draws(buildings, classes, project):
             continue
         rows = {}
         for identifier, lng, lat, *_ in packet['ordinary']:
-            if edition in MODERN_EDITIONS and identifier in standing[edition]:
+            # The chooser resolves the 1997 market row to the two market roofs (src/app.js).
+            if edition in MODERN_EDITIONS and (identifier in standing[edition] or (edition, identifier) == market_row):
                 continue
             if edition not in MODERN_EDITIONS and classes[edition].get(identifier) != 'retired':
                 continue
