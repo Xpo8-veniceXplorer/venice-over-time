@@ -114,6 +114,8 @@ test('both market evidence cards keep the broad roof evidence and unresolved det
       // Six graded rows, one per attribute, matching the drawn walls and roof envelopes.
       const grades = [...card.matchAll(/<summary>([A-D]) · /g)].map(([, grade]) => grade).join('')
       assert.equal(grades, 'CDDCDA')
+      // Both records that bound the A date range are linked.
+      for (const url of ['lediliziamoderna10unse/page/n22', 'lediliziamoderna17unse/page/n14']) assert.ok(card.includes(url), url)
       for (const source of [...packet.aerials, ...packet.markets[id].sources]) assert.ok(card.includes(source.title[locale]))
       for (const era of ['c1886', '1913', 'today']) {
         assert.ok(!featureCard(era, 'ordinary-building', locale, properties).includes(packet.position[locale]))

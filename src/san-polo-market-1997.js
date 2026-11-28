@@ -1,9 +1,17 @@
 import packet from '../data/district-work/san-polo-market-1997.json' with { type: 'json' }
+import history from '../data/district-work/san-polo-market-1886-1913.json' with { type: 'json' }
 
 export const sanPoloMarket1997 = packet
 
 export function marketRoof1997(edition, id) {
   if (edition === packet.edition && Object.hasOwn(packet.markets, id)) return packet.markets[id]
+}
+
+const beltrami = history.sources['pescaria-beltrami-1901']
+/** The 1901 plan, which still shows the canopy, opens the date range on the date row. */
+export const marketPlan1901 = {
+  title: { en: beltrami.title, it: beltrami.title }, url: beltrami.url,
+  rights: { en: beltrami.rights, it: 'Pubblico dominio.' },
 }
 
 /** The report that dates the rebuilt market, cited on the date row. */
