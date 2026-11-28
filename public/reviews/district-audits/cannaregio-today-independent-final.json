@@ -8,8 +8,8 @@
  "date": "2026-11-28",
  "record": "/reviews/district-audits/cannaregio-today-independent-final.json",
  "note": {
-  "en": "Of 121 sampled attributes, six fail (5.0%): the three surveyed Capuzzine ranges end in flat caps with generic surfaces, graded D for roof and appearance, although the dated aerial shows their roof planes and every other Today wall takes an inferred roof and type façade at C. The fix needs the next bake. The 12 sampled walls, the Scalzi and Guglie bridges and the Ferrovia ferry platform hold their grades.",
-  "it": "Dei 121 attributi campionati, sei non superano la verifica (5,0%): i tre corpi rilevati alle Capuzzine terminano con coperture piane e superfici generiche, in D per copertura e aspetto, benché la ripresa aerea datata ne mostri le falde e ogni altro muro di oggi abbia tetto dedotto e facciata tipologica di grado C. La correzione richiede la prossima rigenerazione della città. I 12 muri campionati, i ponti degli Scalzi e delle Guglie e l’imbarcadero della Ferrovia confermano i gradi."
+  "en": "Of 121 sampled attributes, six fail (5.0%): the three surveyed Capuzzine ranges end in flat caps with generic surfaces, graded D for roof and appearance, although the dated aerial shows their roof planes and the other Today houses take an inferred roof and a type façade at C. The fix needs the next bake. The 12 sampled walls, the Scalzi and Guglie bridges and the Ferrovia ferry platform hold their grades.",
+  "it": "Dei 121 attributi campionati, sei non superano la verifica (5,0%): i tre corpi rilevati alle Capuzzine terminano con coperture piane e superfici generiche, in D per copertura e aspetto, benché la ripresa aerea datata ne mostri le falde e le altre abitazioni di oggi abbiano tetto dedotto e facciata tipologica di grado C. La correzione richiede la prossima rigenerazione della città. I 12 muri campionati, i ponti degli Scalzi e delle Guglie e l’imbarcadero della Ferrovia confermano i gradi."
  },
  "method": {
   "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row. It used the shipped geometry of the PR #265 bake, unchanged on the current head. A seeded draw of 12 ordinary features and every mandatory feature and dated event of the row were checked attribute by attribute against their cited sources and the source exports. The row was viewed from its fixed review cameras on a local release build in Chrome. Failed attributes that needed no re-bake were fixed and only those were re-checked.",
@@ -141,21 +141,21 @@
     "kind": "feature",
     "grades": "CCCDDB",
     "decision": "roof and appearance fail",
-    "check": "Surveyed Capuzzine range: CTRN outline and eaves hold position, footprint and height at C, and the WorldView-3 view of 30 March 2025 holds date B. Roof and appearance fail: the tile wall has no roof or ridge tier and no façade type (`gable_across_rise: 0`), so it ends in a flat cap with generic surfaces graded D. The cited aerial depicts the roof planes, and every other Today wall takes the roof bake’s inferred roof and a type façade at C."
+    "check": "Surveyed Capuzzine range: CTRN outline and eaves hold position, footprint and height at C, and the WorldView-3 view of 30 March 2025 holds date B. Roof and appearance fail: the tile wall has no roof or ridge tier and no façade type (`gable_across_rise: 0`), so it ends in a flat cap with generic surfaces graded D. The cited aerial depicts the roof planes, and the other Today houses take the roof bake’s inferred roof and a type façade at C."
    },
    {
     "id": "cannaregio-today-2829704",
     "kind": "feature",
     "grades": "CCCDDB",
     "decision": "roof and appearance fail",
-    "check": "Surveyed Capuzzine range: CTRN outline and eaves hold position, footprint and height at C, and the WorldView-3 view of 30 March 2025 holds date B. Roof and appearance fail: the tile wall has no roof or ridge tier and no façade type (`gable_across_rise: 0`), so it ends in a flat cap with generic surfaces graded D. The cited aerial depicts the roof planes, and every other Today wall takes the roof bake’s inferred roof and a type façade at C."
+    "check": "Surveyed Capuzzine range: CTRN outline and eaves hold position, footprint and height at C, and the WorldView-3 view of 30 March 2025 holds date B. Roof and appearance fail: the tile wall has no roof or ridge tier and no façade type (`gable_across_rise: 0`), so it ends in a flat cap with generic surfaces graded D. The cited aerial depicts the roof planes, and the other Today houses take the roof bake’s inferred roof and a type façade at C."
    },
    {
     "id": "cannaregio-today-2829705",
     "kind": "feature",
     "grades": "CCCDDB",
     "decision": "roof and appearance fail",
-    "check": "Surveyed Capuzzine range: CTRN outline and eaves hold position, footprint and height at C, and the WorldView-3 view of 30 March 2025 holds date B. Roof and appearance fail: the tile wall has no roof or ridge tier and no façade type (`gable_across_rise: 0`), so it ends in a flat cap with generic surfaces graded D. The cited aerial depicts the roof planes, and every other Today wall takes the roof bake’s inferred roof and a type façade at C."
+    "check": "Surveyed Capuzzine range: CTRN outline and eaves hold position, footprint and height at C, and the WorldView-3 view of 30 March 2025 holds date B. Roof and appearance fail: the tile wall has no roof or ridge tier and no façade type (`gable_across_rise: 0`), so it ends in a flat cap with generic surfaces graded D. The cited aerial depicts the roof planes, and the other Today houses take the roof bake’s inferred roof and a type façade at C."
    },
    {
     "id": "guglie-stone-replacement",
@@ -258,7 +258,7 @@
     "roof": "D",
     "appearance": "D"
    },
-   "finding": "The three surveyed Capuzzine ranges are ordinary buildings. Their tile walls carry no roof or ridge tier and no façade type, so they end in flat caps with generic surfaces graded D. The cited WorldView-3 view of 30 March 2025 shows their roof planes, and the roof bake and type façades give every other Today wall roof and appearance C. Under the owner’s rule D is not available here. The roofs were found by the PR reviewer in round 1; the façades share the cause.",
+   "finding": "The three surveyed Capuzzine ranges are ordinary buildings. Their tile walls carry no roof or ridge tier and no façade type, so they end in flat caps with generic surfaces graded D. The cited WorldView-3 view of 30 March 2025 shows their roof planes, and the roof bake and type façades give the other Today houses roof and appearance C. Under the owner’s rule D is not available here. The roofs were found by the PR reviewer in round 1; the façades share the cause.",
    "resolution": "Needs a re-bake. Recorded under bakeCorrections; the row stays corrections-required until the next bake."
   }
  ],
@@ -354,8 +354,8 @@
   "reviewer": "Independent final review · cannaregio (Claude)",
   "date": "2026-11-28",
   "note": {
-   "en": "Of 121 sampled attributes, six fail (5.0%): the three surveyed Capuzzine ranges end in flat caps with generic surfaces, graded D for roof and appearance, although the dated aerial shows their roof planes and every other Today wall takes an inferred roof and type façade at C. The fix needs the next bake. The 12 sampled walls, the Scalzi and Guglie bridges and the Ferrovia ferry platform hold their grades.",
-   "it": "Dei 121 attributi campionati, sei non superano la verifica (5,0%): i tre corpi rilevati alle Capuzzine terminano con coperture piane e superfici generiche, in D per copertura e aspetto, benché la ripresa aerea datata ne mostri le falde e ogni altro muro di oggi abbia tetto dedotto e facciata tipologica di grado C. La correzione richiede la prossima rigenerazione della città. I 12 muri campionati, i ponti degli Scalzi e delle Guglie e l’imbarcadero della Ferrovia confermano i gradi."
+   "en": "Of 121 sampled attributes, six fail (5.0%): the three surveyed Capuzzine ranges end in flat caps with generic surfaces, graded D for roof and appearance, although the dated aerial shows their roof planes and the other Today houses take an inferred roof and a type façade at C. The fix needs the next bake. The 12 sampled walls, the Scalzi and Guglie bridges and the Ferrovia ferry platform hold their grades.",
+   "it": "Dei 121 attributi campionati, sei non superano la verifica (5,0%): i tre corpi rilevati alle Capuzzine terminano con coperture piane e superfici generiche, in D per copertura e aspetto, benché la ripresa aerea datata ne mostri le falde e le altre abitazioni di oggi abbiano tetto dedotto e facciata tipologica di grado C. La correzione richiede la prossima rigenerazione della città. I 12 muri campionati, i ponti degli Scalzi e delle Guglie e l’imbarcadero della Ferrovia confermano i gradi."
   },
   "record": "/reviews/district-audits/cannaregio-today-independent-final.json"
  }
