@@ -379,7 +379,14 @@ for (const number of [0, 1, 2]) {
 revisions['rome-causeway'] = revision('santa-croce', 6, 7, 'Road causeway', 'Ponte stradale', ['1997', 'today'])
 revisions['rio-terra-san-leonardo'] = revision('cannaregio', 2, 7, 'Street over the former Rio di San Leonardo', 'Strada sopra l’ex Rio di San Leonardo', ['c1729', '1846', 'today'], [leonardo])
 revisions['via-eugenia'] = revision('castello', 2, 3, 'Via Eugenia', 'Via Eugenia', ['1846', 'c1863'], placeEvents['via-garibaldi'])
-revisions['via-garibaldi'] = revision('castello', 4, 7, 'Via Garibaldi', 'Via Garibaldi', ['c1886', 'today'], placeEvents['via-garibaldi'])
+// A paved street has no height or roof (accuracy standard, grade N).
+revisions['via-garibaldi'] = {
+  ...revision('castello', 4, 7, 'Via Garibaldi', 'Via Garibaldi', ['c1886', 'today'], placeEvents['via-garibaldi']),
+  grades: { position: 'C', footprint: 'C', height: 'N', roof: 'N', appearance: 'C', date: 'C' },
+  attributes: Object.fromEntries(['height', 'roof'].map(attribute => [attribute, { grade: 'N', sourceIds: [], note: bi(
+    'The street is open paving, so it has no height or roof.',
+    'La via è una superficie pavimentata all’aperto, quindi non ha altezza né copertura.') }])),
+}
 
 const monumentSources = [
   addReference('vittorio-emanuele-osm', 'Monumento a Vittorio Emanuele II', 'OpenStreetMap · way 555624958 v7',
@@ -420,7 +427,10 @@ export const modeledVolumes = {
     ...revision('castello', 5, 7, 'Monument to Vittorio Emanuele II', 'Monumento a Vittorio Emanuele II', monumentSources, [], bi(
       'Ettore Ferrari’s equestrian monument on the Riva degli Schiavoni was inaugurated in 1887. The roofless model shows a stepped stone plinth, horse and rider, and lower bronze groups. Dimensions are schematic.',
       'Il monumento equestre di Ettore Ferrari sulla Riva degli Schiavoni fu inaugurato nel 1887. Il modello a cielo aperto raffigura un basamento in pietra a gradini, cavallo e cavaliere e i gruppi bronzei inferiori. Le dimensioni sono schematiche.')),
-    grades: { position: 'B', footprint: 'C', height: 'D', roof: 'B', appearance: 'C', date: 'B' },
+    grades: { position: 'B', footprint: 'C', height: 'D', roof: 'N', appearance: 'C', date: 'B' },
+    attributes: { roof: { grade: 'N', sourceIds: [], note: bi(
+      'The monument is an open-air sculpture on a plinth, so it has no roof.',
+      'Il monumento è una scultura all’aperto su un basamento, quindi non ha copertura.') } },
   },
 }
 

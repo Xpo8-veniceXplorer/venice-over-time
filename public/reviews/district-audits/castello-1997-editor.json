@@ -1,0 +1,1048 @@
+{
+  "area": "castello",
+  "edition": "1997",
+  "key": "castello/1997",
+  "stage": "editor",
+  "status": "corrections-required",
+  "reviewer": "Atlas historical editor · Castello 1997 and Today (Claude)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/castello-1997-editor.json",
+  "note": {
+    "en": "A fixed draw of 63 from 1,251 ordinary buildings was checked against the August 1996 and July 1998 flights. Every height matches its stated source. Four façade types fail: three merged blocks of houses and a workshop hall are given palace fronts. The dated changes and the Arsenale gateway hold. Via Garibaldi and the monument’s roof are corrected here to N. The monument’s D height stays open. The 2015 Australian pavilion drawn in 1997 fails five attributes. 2.33% of checked attributes fail.",
+    "it": "Un’estrazione fissa di 63 edifici su 1.251 è stata confrontata con i voli dell’agosto 1996 e del luglio 1998. Tutte le altezze corrispondono alla fonte indicata. Quattro tipi di facciata sono errati: tre isolati di case accorpati e un capannone ricevono un fronte da palazzo. Le trasformazioni datate e la porta dell’Arsenale sono confermate. Via Garibaldi e la copertura del monumento sono qui corrette in N. L’altezza D del monumento resta da risolvere. Il padiglione australiano del 2015 disegnato nel 1997 è errato in cinque attributi. Il 2,33% degli attributi verificati non è confermato."
+  },
+  "provenance": {
+    "en": "Run by the audit agent for this branch. It made the one correction recorded here. Independence comes from the separate independent stage, run by a reviewer from another model family.",
+    "it": "Eseguito dall’agente di verifica di questo ramo, che ha apportato l’unica correzione qui registrata. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
+  },
+  "branch": "t3/audit-castello-1997-today-geometry",
+  "reviewedRevision": "c0246a4b338e871fcb53876a78bf10ad235c8851",
+  "reviewedFiles": {
+    "data/period-city/city-1997.geojson.gz": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654",
+    "data/period-city/today-heights.json.gz": "c4fef27018d397fb91eebbae6e4eb3e420bf3f3b573d0c40a952b72bdd9549e7",
+    "data/period-city/tile-evidence.json": "c2b04c8bd130deeb95eb8ca7134a76df2013b46750fb5f79a5b906917b344430",
+    "data/period-city/bake-overrides.json": "9b8099ba648b8f8c25904eeae878018a08e86f93b40476fdae17eb70653fe520",
+    "data/period-city/post-1997.json": "8fa33937450b976d9b8827f78e91209ee8a9ee378293f01c1c32804faad9a6d6",
+    "data/period-city/events.json": "9071d4ee3a939ca7c00e09a97029463f1d1b29a647a024409bf3801c99bd4252",
+    "data/period-city/osm-tags.json.gz": "33683d83fd81dc2d2b62875863e57f7e4505386eee81034449a4c6bedce0b8c6",
+    "data/period-city/1997-aerial-checks.json": "d613186be20501bf9196d9b91a67f5229b96f1f063ab6f4c0bb93785c24cbfd4",
+    "data/ctrn-venice.json.gz": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce",
+    "data/castello-today-ctrn.json": "442f8e3ceb09573cf1dc9648d2af8ac64e10b2309899fa7e2b3b1431264f448e",
+    "data/district-work/castello-1913-ordinary-review.json": "02cac92e169a02f7c950d18f43fbb8d9b19cd18de3a000762939228f5a4a33f1",
+    "public/city/tiles (git tree)": "684a6f12318404213554dca4545e966b6941b439"
+  },
+  "draw": {
+    "run": "castello-1997-wave2-c0246a4b",
+    "population": 1251,
+    "sampleSize": 63,
+    "mandatoryCount": 20,
+    "inventoryComplete": false,
+    "record": "/reviews/ordinary/castello-1997.json",
+    "command": "node scripts/city-audit-tiles.mjs | uv run --with shapely==2.2.0 python scripts/city-audit-inventory.py --area castello --era 1997 --run castello-1997-wave2-c0246a4b | node scripts/evidence-audit.mjs sample -"
+  },
+  "gradeScore": {
+    "ordinaryAttributes": 378,
+    "ordinaryFailed": 4,
+    "ordinaryFailurePercent": 1.06,
+    "ordinaryFailedByAttribute": {
+      "appearance": 4
+    },
+    "mandatoryApplicable": 51,
+    "mandatoryNotApplicable": 75,
+    "mandatoryFailedBeforeCorrection": 9,
+    "mandatoryFailedAfterCorrection": 6,
+    "combinedApplicable": 429,
+    "combinedFailedAfterCorrection": 10,
+    "combinedFailurePercentAfterCorrection": 2.33,
+    "threshold": 2
+  },
+  "toolScore": {
+    "status": "pending",
+    "checked": 498,
+    "failed": 8,
+    "failureRate": 0.01606,
+    "note": "scripts/evidence-audit.mjs score on the planned ordinary and mandatory IDs with inventoryComplete false. It counts the five non-date attributes of each event record as checked, scores the shipped state before this branch’s corrections, and leaves out the pavilion found by research, which is not in the plan."
+  },
+  "mandatoryFindings": [
+    {
+      "id": "arsenale",
+      "attribute": "position",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "Arsenale gateway record: OSM node 2189685759, the gates history and the dated views. C throughout, with reasoning in the site note; the August 1996 frame shows the gateway and both crossings."
+    },
+    {
+      "id": "arsenale",
+      "attribute": "footprint",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "Arsenale gateway record: OSM node 2189685759, the gates history and the dated views. C throughout, with reasoning in the site note; the August 1996 frame shows the gateway and both crossings."
+    },
+    {
+      "id": "arsenale",
+      "attribute": "height",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "Arsenale gateway record: OSM node 2189685759, the gates history and the dated views. C throughout, with reasoning in the site note; the August 1996 frame shows the gateway and both crossings."
+    },
+    {
+      "id": "arsenale",
+      "attribute": "roof",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "Arsenale gateway record: OSM node 2189685759, the gates history and the dated views. C throughout, with reasoning in the site note; the August 1996 frame shows the gateway and both crossings."
+    },
+    {
+      "id": "arsenale",
+      "attribute": "appearance",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "Arsenale gateway record: OSM node 2189685759, the gates history and the dated views. C throughout, with reasoning in the site note; the August 1996 frame shows the gateway and both crossings."
+    },
+    {
+      "id": "arsenale",
+      "attribute": "date",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "Arsenale gateway record: OSM node 2189685759, the gates history and the dated views. C throughout, with reasoning in the site note; the August 1996 frame shows the gateway and both crossings."
+    },
+    {
+      "id": "arsenale-1579",
+      "attribute": "position",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-1579",
+      "attribute": "footprint",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-1579",
+      "attribute": "height",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-1579",
+      "attribute": "roof",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-1579",
+      "attribute": "appearance",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-1579",
+      "attribute": "date",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "La Biennale venue history (record still needed)."
+    },
+    {
+      "id": "arsenale-1980",
+      "attribute": "position",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-1980",
+      "attribute": "footprint",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-1980",
+      "attribute": "height",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-1980",
+      "attribute": "roof",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-1980",
+      "attribute": "appearance",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-1980",
+      "attribute": "date",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "La Biennale venue history (record still needed)."
+    },
+    {
+      "id": "arsenale-both-crossings-aerial",
+      "attribute": "position",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-both-crossings-aerial",
+      "attribute": "footprint",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-both-crossings-aerial",
+      "attribute": "height",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-both-crossings-aerial",
+      "attribute": "roof",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-both-crossings-aerial",
+      "attribute": "appearance",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-both-crossings-aerial",
+      "attribute": "date",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "AIMA orthophoto, flight index August 1996."
+    },
+    {
+      "id": "arsenale-crossings-unresolved",
+      "attribute": "position",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-crossings-unresolved",
+      "attribute": "footprint",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-crossings-unresolved",
+      "attribute": "height",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-crossings-unresolved",
+      "attribute": "roof",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-crossings-unresolved",
+      "attribute": "appearance",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-crossings-unresolved",
+      "attribute": "date",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "The 1846 plan and Paoletti leave the crossings unresolved, as stated."
+    },
+    {
+      "id": "arsenale-early-gateway",
+      "attribute": "position",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-early-gateway",
+      "attribute": "footprint",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-early-gateway",
+      "attribute": "height",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-early-gateway",
+      "attribute": "roof",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-early-gateway",
+      "attribute": "appearance",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-early-gateway",
+      "attribute": "date",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "Dated depiction of 1500 (de’ Barbari)."
+    },
+    {
+      "id": "arsenale-inner-iron-photochrom",
+      "attribute": "position",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-inner-iron-photochrom",
+      "attribute": "footprint",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-inner-iron-photochrom",
+      "attribute": "height",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-inner-iron-photochrom",
+      "attribute": "roof",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-inner-iron-photochrom",
+      "attribute": "appearance",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-inner-iron-photochrom",
+      "attribute": "date",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "Photochrom and Naya photograph."
+    },
+    {
+      "id": "arsenale-inner-iron-ponti",
+      "attribute": "position",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-inner-iron-ponti",
+      "attribute": "footprint",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-inner-iron-ponti",
+      "attribute": "height",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-inner-iron-ponti",
+      "attribute": "roof",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-inner-iron-ponti",
+      "attribute": "appearance",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-inner-iron-ponti",
+      "attribute": "date",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "Ponti photograph, c. 1860–70."
+    },
+    {
+      "id": "arsenale-later-monuments",
+      "attribute": "position",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-later-monuments",
+      "attribute": "footprint",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-later-monuments",
+      "attribute": "height",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-later-monuments",
+      "attribute": "roof",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-later-monuments",
+      "attribute": "appearance",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-later-monuments",
+      "attribute": "date",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "Conoscere Venezia and Treccani date the portal additions (record still needed)."
+    },
+    {
+      "id": "arsenale-outer-iron-publication",
+      "attribute": "position",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-outer-iron-publication",
+      "attribute": "footprint",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-outer-iron-publication",
+      "attribute": "height",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-outer-iron-publication",
+      "attribute": "roof",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-outer-iron-publication",
+      "attribute": "appearance",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-outer-iron-publication",
+      "attribute": "date",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "Cotterill 1919, photochrom and Baedeker."
+    },
+    {
+      "id": "arsenale-outer-timber",
+      "attribute": "position",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-outer-timber",
+      "attribute": "footprint",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-outer-timber",
+      "attribute": "height",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-outer-timber",
+      "attribute": "roof",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-outer-timber",
+      "attribute": "appearance",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-outer-timber",
+      "attribute": "date",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "Carlevarijs and Canaletto views, 1703–1733."
+    },
+    {
+      "id": "arsenale-standing-crossings",
+      "attribute": "position",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-standing-crossings",
+      "attribute": "footprint",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-standing-crossings",
+      "attribute": "height",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-standing-crossings",
+      "attribute": "roof",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-standing-crossings",
+      "attribute": "appearance",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "arsenale-standing-crossings",
+      "attribute": "date",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "OSM ways 555838876 and 555839483 and two photographs."
+    },
+    {
+      "id": "giardini-della-biennale-1895",
+      "attribute": "position",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "giardini-della-biennale-1895",
+      "attribute": "footprint",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "giardini-della-biennale-1895",
+      "attribute": "height",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "giardini-della-biennale-1895",
+      "attribute": "roof",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "giardini-della-biennale-1895",
+      "attribute": "appearance",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "giardini-della-biennale-1895",
+      "attribute": "date",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "La Biennale venue history."
+    },
+    {
+      "id": "giardini-della-biennale-1907",
+      "attribute": "position",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "giardini-della-biennale-1907",
+      "attribute": "footprint",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "giardini-della-biennale-1907",
+      "attribute": "height",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "giardini-della-biennale-1907",
+      "attribute": "roof",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "giardini-della-biennale-1907",
+      "attribute": "appearance",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "giardini-della-biennale-1907",
+      "attribute": "date",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "La Biennale venue history."
+    },
+    {
+      "id": "osm-1388002230-a86c8f2c25ac6043",
+      "attribute": "position",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "AIMA Riva mosaic and OSM way 222465069 locate the pier (C)."
+    },
+    {
+      "id": "osm-1388002230-a86c8f2c25ac6043",
+      "attribute": "footprint",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "AIMA Riva mosaic and OSM way 222465069 locate the pier (C)."
+    },
+    {
+      "id": "osm-1388002230-a86c8f2c25ac6043",
+      "attribute": "height",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "D: nothing beyond the pontoon’s presence is known."
+    },
+    {
+      "id": "osm-1388002230-a86c8f2c25ac6043",
+      "attribute": "roof",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "D: nothing beyond the pontoon’s presence is known."
+    },
+    {
+      "id": "osm-1388002230-a86c8f2c25ac6043",
+      "attribute": "appearance",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "D: nothing beyond the pontoon’s presence is known."
+    },
+    {
+      "id": "osm-1388002230-a86c8f2c25ac6043",
+      "attribute": "date",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "AIMA Riva mosaic and OSM way 222465069 locate the pier (C)."
+    },
+    {
+      "id": "osm-19269730-0d122d1c31d0507a",
+      "attribute": "position",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "AIMA Riva mosaic and OSM way 267114651 locate the pier (C)."
+    },
+    {
+      "id": "osm-19269730-0d122d1c31d0507a",
+      "attribute": "footprint",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "AIMA Riva mosaic and OSM way 267114651 locate the pier (C)."
+    },
+    {
+      "id": "osm-19269730-0d122d1c31d0507a",
+      "attribute": "height",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "D: nothing beyond the pontoon’s presence is known."
+    },
+    {
+      "id": "osm-19269730-0d122d1c31d0507a",
+      "attribute": "roof",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "D: nothing beyond the pontoon’s presence is known."
+    },
+    {
+      "id": "osm-19269730-0d122d1c31d0507a",
+      "attribute": "appearance",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "D: nothing beyond the pontoon’s presence is known."
+    },
+    {
+      "id": "osm-19269730-0d122d1c31d0507a",
+      "attribute": "date",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "AIMA Riva mosaic and OSM way 267114651 locate the pier (C)."
+    },
+    {
+      "id": "via-garibaldi",
+      "attribute": "position",
+      "applicable": true,
+      "supportsGrade": true,
+      "correctedInThisBranch": false,
+      "record": "Revision traced from the c. 1886 plan and the modern base (C). The 1807 fill dates the street."
+    },
+    {
+      "id": "via-garibaldi",
+      "attribute": "footprint",
+      "applicable": true,
+      "supportsGrade": true,
+      "correctedInThisBranch": false,
+      "record": "Revision traced from the c. 1886 plan and the modern base (C). The 1807 fill dates the street."
+    },
+    {
+      "id": "via-garibaldi",
+      "attribute": "height",
+      "applicable": true,
+      "supportsGrade": false,
+      "correctedInThisBranch": true,
+      "record": "Recorded C, but a paved street has no height or roof. Corrected to N in this branch (src/evidence-revisions.js)."
+    },
+    {
+      "id": "via-garibaldi",
+      "attribute": "roof",
+      "applicable": true,
+      "supportsGrade": false,
+      "correctedInThisBranch": true,
+      "record": "Recorded C, but a paved street has no height or roof. Corrected to N in this branch (src/evidence-revisions.js)."
+    },
+    {
+      "id": "via-garibaldi",
+      "attribute": "appearance",
+      "applicable": true,
+      "supportsGrade": true,
+      "correctedInThisBranch": false,
+      "record": "Revision traced from the c. 1886 plan and the modern base (C). The 1807 fill dates the street."
+    },
+    {
+      "id": "via-garibaldi",
+      "attribute": "date",
+      "applicable": true,
+      "supportsGrade": true,
+      "correctedInThisBranch": false,
+      "record": "Revision traced from the c. 1886 plan and the modern base (C). The 1807 fill dates the street."
+    },
+    {
+      "id": "via-garibaldi-1807",
+      "attribute": "position",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "via-garibaldi-1807",
+      "attribute": "footprint",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "via-garibaldi-1807",
+      "attribute": "height",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "via-garibaldi-1807",
+      "attribute": "roof",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "via-garibaldi-1807",
+      "attribute": "appearance",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "via-garibaldi-1807",
+      "attribute": "date",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "Conoscere Venezia chronology (record still needed)."
+    },
+    {
+      "id": "via-garibaldi-1866",
+      "attribute": "position",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "via-garibaldi-1866",
+      "attribute": "footprint",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "via-garibaldi-1866",
+      "attribute": "height",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "via-garibaldi-1866",
+      "attribute": "roof",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "via-garibaldi-1866",
+      "attribute": "appearance",
+      "applicable": false,
+      "supportsGrade": true,
+      "record": "An event record has no geometry of its own. Its site is checked under the feature it dates."
+    },
+    {
+      "id": "via-garibaldi-1866",
+      "attribute": "date",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "Conoscere Venezia chronology (record still needed)."
+    },
+    {
+      "id": "vittorio-emanuele-ii-monument",
+      "attribute": "position",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "Supported by the OSM way, the photochrom, the 2022 photograph and Treccani (inauguration 1887)."
+    },
+    {
+      "id": "vittorio-emanuele-ii-monument",
+      "attribute": "footprint",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "Supported by the OSM way, the photochrom, the 2022 photograph and Treccani (inauguration 1887)."
+    },
+    {
+      "id": "vittorio-emanuele-ii-monument",
+      "attribute": "height",
+      "applicable": true,
+      "supportsGrade": false,
+      "record": "Recorded D. D is not permitted for a modeled landmark that two dated views show. The model reaches 8.73 m. Wikidata Q21141739 gives a 10.00 m total height on a 5.25 × 6.84 m base, imported from an uncited Italian Wikipedia infobox, so that figure is provisional."
+    },
+    {
+      "id": "vittorio-emanuele-ii-monument",
+      "attribute": "roof",
+      "applicable": true,
+      "supportsGrade": false,
+      "correctedInThisBranch": true,
+      "record": "Recorded B, but the monument is an open-air sculpture with no roof. Corrected to N in this branch (src/evidence-revisions.js)."
+    },
+    {
+      "id": "vittorio-emanuele-ii-monument",
+      "attribute": "appearance",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "Supported by the OSM way, the photochrom, the 2022 photograph and Treccani (inauguration 1887)."
+    },
+    {
+      "id": "vittorio-emanuele-ii-monument",
+      "attribute": "date",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "Supported by the OSM way, the photochrom, the 2022 photograph and Treccani (inauguration 1887)."
+    },
+    {
+      "id": "osm-19222710-6063f4898fab2e71",
+      "attribute": "position",
+      "applicable": true,
+      "supportsGrade": true,
+      "record": "The drawn envelope overlaps the site of the 1988 pavilion, which the 9 July 1998 frame shows as a white roof in its north-east part.",
+      "addedBy": "research: dated change missing from the event list"
+    },
+    {
+      "id": "osm-19222710-6063f4898fab2e71",
+      "attribute": "footprint",
+      "applicable": true,
+      "supportsGrade": false,
+      "record": "The 17 × 27 m envelope is the 2015 Denton Corker Marshall pavilion (OSM way 138800546 v8, IoU 0.84). In 1998 a smaller pale roof covers only its north-east part; trees cover the rest.",
+      "addedBy": "research: dated change missing from the event list"
+    },
+    {
+      "id": "osm-19222710-6063f4898fab2e71",
+      "attribute": "height",
+      "applicable": true,
+      "supportsGrade": false,
+      "record": "The 13.7 m type median describes a house, not the 1988 pavilion.",
+      "addedBy": "research: dated change missing from the event list"
+    },
+    {
+      "id": "osm-19222710-6063f4898fab2e71",
+      "attribute": "roof",
+      "applicable": true,
+      "supportsGrade": false,
+      "record": "The schematic roof follows the 2015 envelope.",
+      "addedBy": "research: dated change missing from the event list"
+    },
+    {
+      "id": "osm-19222710-6063f4898fab2e71",
+      "attribute": "appearance",
+      "applicable": true,
+      "supportsGrade": false,
+      "record": "A casa façade on an exhibition pavilion.",
+      "addedBy": "research: dated change missing from the event list"
+    },
+    {
+      "id": "osm-19222710-6063f4898fab2e71",
+      "attribute": "date",
+      "applicable": true,
+      "supportsGrade": false,
+      "record": "ArchDaily reports on 12 April 2015 that the new pavilion was completed and replaces Philip Cox’s 1988 structure, so it was completed by that date. The building drawn did not exist in 1997.",
+      "addedBy": "research: dated change missing from the event list"
+    }
+  ],
+  "resolvedCorrections": [
+    {
+      "id": "via-garibaldi",
+      "resolution": "Height and roof changed from C to N with a bilingual reason in src/evidence-revisions.js; test/city-evidence.test.js covers c. 1886 to Today."
+    },
+    {
+      "id": "vittorio-emanuele-ii-monument",
+      "attribute": "roof",
+      "resolution": "Roof changed from B to N with a bilingual reason in src/evidence-revisions.js (the model is an open-air sculpture); test/riva-monument.test.js covers 1913 to Today. src/review-style.js now colours an N-graded volume grey like revisions and landmarks; test/scene-review.test.js checks every per-building review colour."
+    }
+  ],
+  "openCorrections": [
+    {
+      "id": "vittorio-emanuele-ii-monument",
+      "attribute": "height",
+      "source": "https://www.wikidata.org/wiki/Q21141739",
+      "fix": "Find a cited measurement of the monument. Wikidata’s 10.00 m total and 5.25 × 6.84 m base come from an uncited Italian Wikipedia infobox and are provisional; the model in src/city-landmarks.js reaches 8.73 m. Then rescale if needed and grade the height C or better. It also affects 1913."
+    }
+  ],
+  "bakeCorrections": [
+    {
+      "ids": [
+        "osm-19222710-6063f4898fab2e71"
+      ],
+      "attribute": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "fix": "Omit the 2015 pavilion wall from slot 6 with a data/period-city/post-1997.json entry (action omit, completed by 12 April 2015, source https://www.archdaily.com/618303/denton-corker-marshall-completes-new-australian-pavilion-in-venice), and add the event to data/period-city/events.json (before 0–6, after 7). Draw the 1988 Cox pavilion in 1997 only once its outline is digitized from the 9 July 1998 frame or a Biennale plan; until then leave the site open."
+    },
+    {
+      "ids": [
+        "osm-8146217882-06325432c85e1012",
+        "osm-8149364012-4a716921fac5b7ba",
+        "osm-8201732402-19e65abfd80be860"
+      ],
+      "attribute": [
+        "height",
+        "appearance",
+        "date"
+      ],
+      "fix": "Keep the dome and bell-cap massing, but give these walls the 1997 pipeline evidence: evidence_id, the six grades (C) and height_source osm-height. Their tile heights already equal the OSM height tags (28, 35 and 34 m). Today the generic record gives appearance and date C, but the height stays D."
+    },
+    {
+      "ids": [
+        "osm-19269730-8d0259e77eb9c94d",
+        "osm-19269730-6568b2727dc9f9fe",
+        "osm-20716090-66b4b30539c60a49",
+        "osm-20716090-ad0b146137ef362e"
+      ],
+      "attribute": [
+        "appearance"
+      ],
+      "fix": "The size rule in scripts/period_city/modern.py facade_type() turns merged blocks of houses into palazzo and a multi-bay hall into palazzo. Use casa for merged house blocks (several roofs within one tile component) and industrial for the hall, or require a palace or historic tag before assigning palazzo to merged components."
+    }
+  ],
+  "imagery": {
+    "1996": "AIMA b/w, OI.ORTOIMMAGINI.1994.32, flight index August 1996",
+    "1998": "MASE colour, OI.ORTOIMMAGINI.2000.32, flight of 9 July 1998",
+    "method": "One 300 px crop per draw, 18 m beyond the drawn outline, with the shipped outline overlaid. Results: 55 consistent, 8 inconclusive under trees or courts, none contradicted."
+  },
+  "bilingual": "English and Italian notes of the six stage records and the Via Garibaldi reason were compared for sense.",
+  "visual": {
+    "method": "Release builds of origin/main c0246a4b and of this branch, served locally and captured in Chrome at 1280 × 800 from the fixed Castello overview and boundary cameras (src/review-cameras.js), in the normal view and the height, roof and footprint review views, for 1997 and Today. Images were compared pixel by pixel.",
+    "changed": [
+      "Height and roof review views, overview camera: the Via Garibaldi street line changes from the C colour to the grey used for N.",
+      "Roof review view, overview and boundary cameras: the Vittorio Emanuele II monument changes from the B blue to the N grey. Before the src/review-style.js fix the roof view never finished loading, because the per-building colour table had no colour for N."
+    ],
+    "unchanged": "The normal and footprint views are identical, apart from anti-aliasing in the timeline strip of one 1997 capture.",
+    "pageErrors": 0,
+    "e2e": "e2e/viewer.spec.js, e2e/reconstruction.spec.js, e2e/tracing-selection.spec.js, e2e/scene-interaction.spec.js and e2e/inspector-chunk.spec.js: 65 passed in Chrome"
+  },
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Atlas historical editor · Castello 1997 and Today (Claude)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "A fixed draw of 63 from 1,251 ordinary buildings was checked against the August 1996 and July 1998 flights. Every height matches its stated source. Four façade types fail: three merged blocks of houses and a workshop hall are given palace fronts. The dated changes and the Arsenale gateway hold. Via Garibaldi and the monument’s roof are corrected here to N. The monument’s D height stays open. The 2015 Australian pavilion drawn in 1997 fails five attributes. 2.33% of checked attributes fail.",
+      "it": "Un’estrazione fissa di 63 edifici su 1.251 è stata confrontata con i voli dell’agosto 1996 e del luglio 1998. Tutte le altezze corrispondono alla fonte indicata. Quattro tipi di facciata sono errati: tre isolati di case accorpati e un capannone ricevono un fronte da palazzo. Le trasformazioni datate e la porta dell’Arsenale sono confermate. Via Garibaldi e la copertura del monumento sono qui corrette in N. L’altezza D del monumento resta da risolvere. Il padiglione australiano del 2015 disegnato nel 1997 è errato in cinque attributi. Il 2,33% degli attributi verificati non è confermato."
+    },
+    "record": "/reviews/district-audits/castello-1997-editor.json"
+  }
+}

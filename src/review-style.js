@@ -12,7 +12,10 @@ export function applyReviewStyle(style, eraId, grade) {
   const buildingColor = gradeColors[evidenceGrade(eraId, 'ordinary-building', grade)]
   const auditedIds = eraId === '1846' ? ordinaryReviewIds(eraId) : []
   const volumeColors = Object.fromEntries([...inspectedBuildingIds(eraId), ...auditedIds]
-    .map(id => [id, gradeColors[evidenceGrade(eraId, id, grade)]]))
+    .map(id => {
+      const volumeGrade = evidenceGrade(eraId, id, grade)
+      return [id, volumeGrade === 'N' ? '#dedcd4' : gradeColors[volumeGrade]]
+    }))
   const auditedHeightColors = grade === 'height' && auditedIds.length
     ? Object.fromEntries(auditedIds.map(id => [id, volumeColors[id]])) : undefined
   const waterColor = gradeColors[evidenceGrade(eraId, 'modern-water', grade)]
