@@ -102,23 +102,23 @@ MODERN_FACADES = {'casa': 'casa', 'palazzo': 'palazzo', 'industrial': 'industria
                   'pavilion': 'none', 'church': 'none', 'tower': 'none'}
 TODAY_NOTES = {
     'arpav-ctrn-edifici': (
-        'A CTRN survey polygon that matches this outline supplies the eaves elevation. The survey dates from 2007 or earlier with later updates, so the measurement carried forward to Today is graded C.',
-        'Un poligono del rilievo CTRN corrispondente a questa sagoma fornisce la quota di gronda. Il rilievo risale al 2007 o prima, con aggiornamenti successivi: la misura riportata a oggi ha grado C.'),
+        'A CTRN survey record located inside this outline supplies the eaves elevation. The survey dates from 2007 or earlier with later updates, so the measurement carried forward to Today is graded C.',
+        'Un record del rilievo CTRN situato entro questa sagoma fornisce la quota di gronda. Il rilievo risale al 2007 o prima, con aggiornamenti successivi: la misura riportata a oggi ha grado C.'),
     'osm-height': (
         'An explicit OpenStreetMap height on a matching outline supplies the height. OpenStreetMap usually measures from the ground and can include the roof, so the value is graded C.',
         'Un’altezza esplicita di OpenStreetMap su una sagoma corrispondente fornisce l’altezza. OpenStreetMap misura di solito dal suolo e può includere il tetto: il valore ha grado C.'),
     'osm-levels': (
-        'The OpenStreetMap storey count is converted at 3.77 m per storey, calibrated on 134 surveyed buildings. Twenty-six held-out buildings give a mean error of 1.85 m.',
-        'Il numero di piani di OpenStreetMap è convertito a 3,77 m per piano, tarati su 134 edifici rilevati. Ventisei edifici di controllo danno un errore medio di 1,85 m.'),
+        'The OpenStreetMap storey count is converted at 3.71 m per storey, calibrated on 346 surveyed buildings. Seventy-six held-out buildings give a mean error of 2.53 m.',
+        'Il numero di piani di OpenStreetMap è convertito a 3,71 m per piano, tarati su 346 edifici rilevati. Settantasei edifici di controllo danno un errore medio di 2,53 m.'),
     'ctrn-block-median': (
         'The height is the median surveyed eaves of the matched neighbours in the same block.',
         'L’altezza è la mediana delle gronde rilevate degli edifici vicini dello stesso isolato.'),
     'ctrn-type-median': (
-        'No neighbour in the block has a survey match, so the height is the median surveyed eaves for this building type and area.',
-        'Nessun edificio dell’isolato ha un riscontro nel rilievo: l’altezza è la mediana delle gronde rilevate per questo tipo edilizio e questa zona.'),
+        'The height is the median surveyed eaves of this building type, in this area where available and otherwise citywide. Churches, towers, small structures and industrial buildings never take the housing median of their block.',
+        'L’altezza è la mediana delle gronde rilevate per questo tipo edilizio, nella stessa zona se disponibile, altrimenti in tutta la città. Chiese, torri, piccoli manufatti ed edifici industriali non ricevono mai la mediana abitativa del loro isolato.'),
     'osm-render-height': (
-        'The height pipeline has only a neighbourhood median for this tall component. The atlas keeps the height that the OpenStreetMap extract renders from its tags, capped at 38 m as in the earlier massing.',
-        'Per questo elemento alto la pipeline delle altezze dispone solo di una mediana di zona. L’atlante mantiene l’altezza che l’estratto OpenStreetMap ricava dai suoi attributi, limitata a 38 m come nel modello precedente.'),
+        'The height pipeline has only a neighbourhood median for this tall component, or it keeps its mapped silhouette. The atlas keeps the height that the OpenStreetMap extract renders from its tags.',
+        'Per questo elemento alto la pipeline delle altezze dispone solo di una mediana di zona, oppure l’elemento conserva la sua sagoma cartografata. L’atlante mantiene l’altezza che l’estratto OpenStreetMap ricava dai suoi attributi.'),
 }
 MEDIANS = ('ctrn-block-median', 'ctrn-type-median')
 
@@ -465,6 +465,58 @@ def restyle(buildings, plan):
     buildings[:] = revised
 
 
+# Kept 1997 and Today walls whose earlier massing gives way to the pipeline: listed domestic façades and the Rialto
+# pilot finishes follow the new height, and so does the stock with a dated first edition, which is ordinary by 1997.
+FOLLOWS_PIPELINE = (('domestic-facade:historic', 'domestic-facade:block', 'domestic-facade:rialto'), 'dated-stock')
+# Landmark silhouettes and domes keep their mapped massing and take the pipeline evidence for that height.
+SILHOUETTE = 'landmark-silhouette'
+# A kept wall whose massing agrees this closely with a measured or tagged estimate publishes that estimate's grade.
+AGREEMENT = 0.5
+# Treatments whose own reader record describes the wall. Such a wall takes only the agreeing height grade.
+OWN_RECORDS = ('evidence-record', 'card', 'frontage', 'appearance-record', 'roof-fitting', 'landmark-anchor',
+               'ordinary-review', 'giudecca-1913-disposition', 'grassi-garden-disposition')
+KEPT_NOTE = ('This wall keeps the massing that its own record is fitted to. The estimate below agrees with that height within 0.5 m. ',
+             'Questo muro conserva la volumetria a cui è adattata la sua scheda. La stima seguente concorda con quell’altezza entro 0,5 m. ')
+CARRIED_TO_1997 = {
+    'fallback': ('The 1997 pipeline has no entry for this component, so the Today estimate is carried back. ',
+                 'La pipeline del 1997 non contiene questo elemento: si riporta la stima odierna. '),
+    'tall': ('This tall component is carried back to 1997 from its modern outline, assuming it persisted. ',
+             'Questo elemento alto è riportato al 1997 dalla sua sagoma moderna, nell’ipotesi che sia rimasto. '),
+}
+
+
+def kept_reason_1997_today(identifier, edition, bespoke, reviewed, special, today):
+    """Why a 1997 or Today stock wall keeps its earlier massing, if it does."""
+    individual = [reason for reason in bespoke.get(edition, {}).get(identifier, [])
+                  if reason not in FOLLOWS_PIPELINE[0]]
+    if individual:
+        return 'individual:' + ','.join(individual)
+    # The 1997 pipeline supersedes the placeholder height of the signed reviews (docs/period-city.md).
+    if (edition, identifier) in reviewed and edition != 6:
+        return 'signed-review'
+    kind = special.get(edition, {}).get(identifier)
+    if kind and kind != FOLLOWS_PIPELINE[1]:
+        return 'special:' + kind
+    return 'no-today-estimate' if identifier not in today else None
+
+
+def agreeing_estimate(height, row, match, storey):
+    """The pipeline method whose estimate agrees with a kept height: the lookup row, or the matched OSM tags."""
+    tags = (match or {}).get('tags', {})
+    try:
+        levels = float(tags.get('building:levels', ''))
+    except ValueError:
+        levels = None
+    try:
+        tagged = float(tags.get('height', ''))
+    except ValueError:
+        tagged = None
+    for method, value in ((row and row['source'], row and row['height']), ('osm-height', tagged),
+                          ('osm-levels', levels and levels * storey)):
+        if method and value and abs(value - height) <= AGREEMENT:
+            return method
+
+
 def modern_heights(buildings, bespoke, reviewed, special, evidence):
     """Replace the placeholder heights of 1997 and Today with the pipeline values."""
     with gzip.open(DATA / 'city-1997.geojson.gz', 'rt') as source:
@@ -472,6 +524,9 @@ def modern_heights(buildings, bespoke, reviewed, special, evidence):
     city1997 = {item['id']: item['properties'] for item in collection['features']}
     with gzip.open(DATA / 'today-heights.json.gz', 'rt') as source:
         today = json.load(source)
+    with gzip.open(DATA / 'osm-tags.json.gz', 'rt') as source:
+        tags = json.load(source)
+    storey = json.loads((DATA / 'modern-summary.json').read_text())['calibration']['storeyHeightM']
     # The 1997 pipeline leaves out the stock that its post-1997 inventory dates after the edition.
     absent = {identifier: row['id'] for row in json.loads((DATA / 'post-1997.json').read_text())['entries']
               if row['action'] == 'omit' for identifier in row['buildingIds']}
@@ -485,47 +540,72 @@ def modern_heights(buildings, bespoke, reviewed, special, evidence):
         if props['tier'] != 'wall' or props.get('height_source') != STOCK_SOURCE or not identifier.startswith('osm-'):
             continue
         for edition in (6, 7):
-            # Listed domestic façades follow the new height. Other individual treatments keep theirs,
-            # including the Rialto pilot finishes with their roof textures and the audited Giudecca walls.
-            individual = [reason for reason in bespoke.get(edition, {}).get(identifier, [])
-                          if reason not in ('domestic-facade:historic', 'domestic-facade:block')]
             if not active(props, edition) or identifier in plans[edition]:
                 continue
             if edition == 6 and identifier in absent:
                 omitted[identifier] = absent[identifier]
                 continue
-            reason = ('individual:' + ','.join(individual) if individual else
-                      'signed-review' if (edition, identifier) in reviewed else
-                      'special:' + special[edition][identifier] if identifier in special.get(edition, {}) else
-                      'no-today-estimate' if identifier not in today else None)
-            if reason:
+            reason = kept_reason_1997_today(identifier, edition, bespoke, reviewed, special, today)
+            silhouette = reason == 'special:' + SILHOUETTE
+            if reason and not silhouette:
                 kept[edition][identifier] = reason
+                method = agreeing_estimate(props['height'], today.get(identifier), tags.get(identifier), storey)
+                if method:
+                    # The kept massing stays with the grade of the estimate it agrees with. A wall without its own
+                    # reader record also takes that estimate's evidence.
+                    survey = dict(height_source_id=today[identifier]['sourceId'], survey_eaves_m=props['height']) \
+                        if method == 'arpav-ctrn-edifici' and today[identifier].get('sourceId') else {}
+                    changes = dict(height_source=MODERN_SOURCES[edition], height_method=method, height_grade='C', **survey)
+                    if not any(treatment in reason for treatment in OWN_RECORDS):
+                        en, it = TODAY_NOTES[method]
+                        changes['evidence_id'] = evidence.key(
+                            't' if edition == 7 else 'y', 'city-today' if edition == 7 else 'city-1997',
+                            {'en': KEPT_NOTE[0] + en, 'it': KEPT_NOTE[1] + it}, {
+                                attribute: ['arpav-ctrn-edifici'] if attribute == 'height' and
+                                method.startswith(('arpav', 'ctrn')) else ['openstreetmap'] for attribute in ATTRIBUTES})
+                        changes.update(grades({attribute: 'C' for attribute in ATTRIBUTES},
+                                              **({'footprint': 'B'} if edition == 7 else {})))
+                    plans[edition][identifier] = (changes, props['height'])
+                    kept[edition][identifier] = f'{reason} (height C: {method})'
                 continue
             row = today_row(today, identifier, props['height'])
             tall_median = identifier in city1997 and city1997[identifier]['height_source'] in MEDIANS and \
                 row['source'] == 'osm-render-height'
-            if edition == 6 and identifier in city1997 and not tall_median:
+            if silhouette:
+                # The silhouette keeps its tagged massing, which the pipeline row states when it measured the same height.
+                row = row if abs(row['height'] - props['height']) <= 0.5 else dict(
+                    row, height=props['height'], source='osm-render-height')
+            if edition == 6 and identifier in city1997 and not tall_median and not silhouette:
                 record = city1997[identifier]
                 height = round(record['height'], 2)
                 values = grades(record['grades'], height='C')
                 key = evidence.key('y', 'city-1997', record['note'], record['sources'])
                 method, kind = record['height_source'], record['type']
+                source_id = record.get('height_source_id')
             else:
-                if edition == 6 and not tall_median:
-                    fallback.add(identifier)
                 height = round(row['height'], 2)
-                values = grades({attribute: 'C' for attribute in ATTRIBUTES})
+                # A Today outline is the mapped standing building (docs/period-city-modern.md).
+                values = grades({attribute: 'C' for attribute in ATTRIBUTES}, **({'footprint': 'B'} if edition == 7 else {}))
                 en, it = TODAY_NOTES[row['source']]
-                if edition == 6 and not tall_median:
-                    en = 'The 1997 pipeline has no entry for this component, so the Today estimate is carried back. ' + en
-                    it = 'La pipeline del 1997 non contiene questo elemento: si riporta la stima odierna. ' + it
+                if edition == 6:
+                    carried = 'tall' if tall_median or silhouette else 'fallback'
+                    if carried == 'fallback':
+                        fallback.add(identifier)
+                    en, it = CARRIED_TO_1997[carried][0] + en, CARRIED_TO_1997[carried][1] + it
                 surveyed = row['source'].startswith(('arpav', 'ctrn'))
-                key = evidence.key('t', 'city-today', {'en': en, 'it': it}, {
+                key = evidence.key('t' if edition == 7 else 'y', 'city-today' if edition == 7 else 'city-1997',
+                                   {'en': en, 'it': it}, {
                     attribute: ['arpav-ctrn-edifici'] if attribute == 'height' and surveyed else ['openstreetmap']
                     for attribute in ATTRIBUTES})
                 method, kind = row['source'], row['type']
+                source_id = row.get('sourceId')
+            survey = {}
+            # A CTRN height names the survey record that supplied it (scripts/check-sampled-eaves.mjs).
+            if method == 'arpav-ctrn-edifici' and source_id:
+                survey = dict(height_source_id=str(source_id), survey_eaves_m=height)
             plans[edition][identifier] = (dict(height_source=MODERN_SOURCES[edition], height_method=method,
-                                               facade_type=modern_facade(kind, method), evidence_id=key, **values), height)
+                                               facade_type='none' if silhouette else modern_facade(kind, method),
+                                               evidence_id=key, **survey, **values), height)
     for edition in (6, 7):
         restyle(buildings, {identifier: ({edition}, changes, height)
                             for identifier, (changes, height) in plans[edition].items()})
@@ -536,7 +616,10 @@ def modern_heights(buildings, bespoke, reviewed, special, evidence):
 
 
 GROUND = {'land', 'reclaimed', 'garden', 'rail', 'road', 'canopy-projection', 'deck'}
-CONSTRUCTIONS = {'macello-san-giobbe': (241097126, 492743857), 'ala-napoleonica-built': (410344936,)}
+CONSTRUCTIONS = {'macello-san-giobbe': (241097126, 492743857), 'ala-napoleonica-built': (410344936,),
+                 'cotonificio-veneziano': (138843454,), 'san-vio-chapel-built': (1131683701,),
+                 # The houses built over the demolished church stand from 1846 (data/period-city/events.json).
+                 'santa-marina-demolished': (491800818, 491800819)}
 DEMOLITION_SITES = {'granai-di-terranova-demolished': 180833795, 'santa-croce-church-demolished': 174476472,
                     'san-basilio-demolished': 172447978}
 # Where the present site polygon misses the demolished building, the 1808 Sommarioni name its parcels:
@@ -614,28 +697,34 @@ class Carryback:
         self.church_tree = STRtree([geometry for _, geometry in self.religious])
         self.parcel_tree = STRtree([geometry for _, geometry in self.parcels])
         self.sites = {event_id: union_all([context.way(way) for way in ways]) for event_id, ways in CONSTRUCTIONS.items()}
+        # Parcels removed by dated events, with the editions after each removal (set by integrate_parcels).
+        self.demolished = {}
 
     def kind(self, identifier, edition, footprint, stock_height, bespoke, extra, special):
         """The class of a stock wall in an edition with 1808 parcels or blocks."""
         context, today, parcels, religious = self.context, self.today, self.parcels, self.religious
         anchor = footprint.representative_point()
-        site = next((event_id for event_id, geometry in self.sites.items() if edition in context.slots(event_id, 'after')
-                     and footprint.intersection(geometry).area >= 0.5 * footprint.area), None)
+        site = next((event_id for event_id, geometry in self.sites.items()
+                     if footprint.intersection(geometry).area >= 0.5 * footprint.area), None)
         church = max(((footprint.intersection(religious[i][1]).area, i)
-                      for i in self.church_tree.query(footprint, predicate='intersects')), default=(0, None))
+                      for i in self.church_tree.query(footprint, predicate='intersects')
+                      if edition not in self.demolished.get(religious[i][0]['id'], ())), default=(0, None))
         host = max(((footprint.intersection(parcels[i][1]).area, i)
                     for i in self.parcel_tree.query(footprint, predicate='intersects')), default=(0, None))
         tall = identifier in today and today_row(today, identifier, stock_height)['height'] >= MONUMENT_HEIGHT
         if not context.coverage.contains(anchor):
             return 'outside-1808-coverage'
+        individual = identifier in bespoke.get(edition, {}) or (edition, identifier) in extra or \
+            identifier in special.get(edition, {})
+        # Stock inside a dated construction site stands from that date, and not before it, even on ground made after 1808.
+        if site and identifier in today and not individual:
+            return 'event:' + site if edition in context.slots(site, 'after') else 'retired'
         if context.register_share(footprint) < REGISTER_SHARE:
             return 'post-1808-ground'
         if identifier in bespoke.get(edition, {}) or (edition, identifier) in extra:
             return 'bespoke'
         if identifier in special.get(edition, {}):
             return 'special:' + special[edition][identifier]
-        if site and identifier in today:
-            return 'event:' + site
         if church[0] >= CHURCH_SHARE * footprint.area and identifier in today:
             return 'persisted:' + religious[church[1]][0]['id']
         if tall and footprint.area <= TOWER_AREA:
@@ -779,20 +868,46 @@ def integrate_parcels(buildings, periods, context, carryback, masks, omitted, be
     removals = defaultdict(list)
     for event_id, way in DEMOLITION_SITES.items():
         removals[event_id] = [context.way(way)]
-    for event_id in ('campo-manin-san-paternian', 'santa-lucia-church-demolished'):
-        removals[event_id] = [context.epfl[item['id']][1] for ref in context.events[event_id]['geometryRef']
-                              if ref['type'] == 'epfl-1808' for item in ref['features']]
+    # Demolitions that name the 1808 features they remove. A polygon cut from a registered outline clears only that
+    # part, so it cuts the parcels in the editions after the demolition, like a street.
+    cleared = {}
+    for event_id, event in context.events.items():
+        if event['kind'] != 'demolition':
+            continue
+        refs = [ref for ref in event.get('geometryRef', []) if ref.get('role') == 'before']
+        features = [context.epfl[item['id']][1] for ref in refs if ref['type'] == 'epfl-1808' for item in ref['features']]
+        if features:
+            removals[event_id] = features
+        parts = [context.project(Polygon(ref['coordinates'])) for ref in refs if ref['type'] == 'polygon']
+        if parts:
+            cleared[event_id] = union_all(parts)
     # The traced c. 1886 yard extent clears the houses for the first station. It has no building footprint.
     station, = (ref for ref in context.events['santa-lucia-first-station']['geometryRef'] if ref['type'] == 'repo')
     cannaregio = json.loads((ROOT / station['file']).read_text())['features']
     removals['santa-lucia-first-station'] = [project(shape(item['geometry'])) for item in cannaregio
                                              if item['properties']['id'] in station['ids']]
     for event_id in sites:
-        removals[event_id] = [sites[event_id]]
+        removals[event_id] = [*removals.get(event_id, []), sites[event_id]]
     cuts = {event_id: union_all([context.way(way).buffer(width, cap_style='flat') if width else context.way(way)
                                  for way, width in ways]) for event_id, ways in STREET_CUTS.items()}
+    cuts.update(cleared)
     for event_id in [*removals, *cuts]:
         evidence.event(context.events[event_id])
+
+    removed = defaultdict(set)
+    for event_id, geometries in removals.items():
+        site_tree = STRtree(geometries)
+        for props, geometry in parcels:
+            if any(geometry.intersection(geometries[i]).area >= 0.5 * geometry.area
+                   for i in site_tree.query(geometry, predicate='intersects')):
+                removed[props['id']].add(event_id)
+    for event_id, gids in DEMOLISHED_PARCELS.items():
+        for props, _ in parcels:
+            if geometry_id(props['id']) in gids:
+                removed[props['id']].add(event_id)
+    # A demolished church no longer carries the modern stock on its parcel back as the church.
+    carryback.demolished = {identifier: set().union(*(context.slots(event_id, 'after') for event_id in events))
+                            for identifier, events in removed.items()}
 
     pieces, others, stock_heights = stock_pieces(buildings, PARCEL_EDITIONS, project)
     classes = defaultdict(dict)
@@ -816,18 +931,6 @@ def integrate_parcels(buildings, periods, context, carryback, masks, omitted, be
         parts = [*others[edition], *kept, *omitted.get(edition, []), *street,
                  *cells(masks[edition]), *cells(edition_water(context, periods, edition))]
         cutters[edition] = STRtree([part for geometry in parts for part in polygons(make_valid(geometry))])
-
-    removed = defaultdict(set)
-    for event_id, geometries in removals.items():
-        site_tree = STRtree(geometries)
-        for props, geometry in parcels:
-            if any(geometry.intersection(geometries[i]).area >= 0.5 * geometry.area
-                   for i in site_tree.query(geometry, predicate='intersects')):
-                removed[props['id']].add(event_id)
-    for event_id, gids in DEMOLISHED_PARCELS.items():
-        for props, _ in parcels:
-            if geometry_id(props['id']) in gids:
-                removed[props['id']].add(event_id)
 
     emitted = defaultdict(int)
     for props, geometry in parcels:
@@ -1094,6 +1197,7 @@ def write_overrides(classes, blocks, parcels, bespoke, modern, carried_back, eve
         pipelineHeights={eras[edition]: count for edition, count in sorted(modern['applied'].items())},
         modernKept={eras[edition]: rows for edition, rows in sorted(modern['kept'].items())},
         omittedIn1997=modern['omitted'],
+        openAirOmitted=modern['openAir'],
         carriedBackTo1997=carried_back,
         parcelWalls=parcels['parcelRuns'],
         frozenDraws=frozen,
@@ -1110,15 +1214,32 @@ FROZEN_BLOCK_NOTE = {
     'it': 'Queste righe sono state estratte dalle tessere con le sagome moderne. In questa edizione le unità di tetto degli isolati, desunte dal catasto del 1808, ne hanno sostituito i muri: le righe restano come campioni storici congelati. Ciascuna rimanda al muro ora disegnato nel suo punto di riferimento, se esiste.',
 }
 
+# 1997 and Today rows whose wall no longer stands in that edition: a CTRN survey wall that gave way to the stock
+# outline carrying its eaves, or stock that the post-1997 inventory dates later.
+FROZEN_MODERN_NOTE = {
+    'en': 'These rows were drawn from earlier tiles. Their walls no longer stand in this edition: the CTRN survey walls gave way to the mapped outlines that now carry their eaves, and stock built after 1997 left the 1997 edition. The rows are frozen samples. Each maps to the wall now drawn at its anchor, where one exists.',
+    'it': 'Queste righe sono state estratte da tessere precedenti. I loro muri non compaiono più in questa edizione: i muri del rilievo CTRN hanno lasciato il posto alle sagome cartografate che ora ne portano le gronde, e gli edifici costruiti dopo il 1997 sono usciti dall’edizione del 1997. Le righe restano come campioni congelati. Ciascuna rimanda al muro ora disegnato nel suo punto di riferimento, se esiste.',
+}
+FROZEN_MODERN_LABEL = {'en': 'Frozen sample, wall no longer drawn', 'it': 'Campione congelato, muro non più disegnato'}
+MODERN_EDITIONS = (6, 7)
+
 
 def freeze_draws(buildings, classes, project):
     """Mark fixed draws whose stock wall the parcels or blocks retired, with the wall at each anchor as successor."""
     eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
     sources = {PARCEL_SOURCE: PARCEL_EDITIONS, BLOCK_SOURCE: BLOCK_EDITIONS}
     replacements = defaultdict(list)
+    standing = defaultdict(set)
     for item in buildings:
         props = item['properties']
-        if props['tier'] == 'wall' and props.get('height_source') in sources and props['base'] == 0:
+        if props['tier'] != 'wall':
+            continue
+        for edition in MODERN_EDITIONS:
+            if active(props, edition):
+                standing[edition].add(props['building_id'])
+                if props['base'] == 0:
+                    replacements[edition].append((props['building_id'], make_valid(project(shape(item['geometry'])))))
+        if props.get('height_source') in sources and props['base'] == 0:
             for edition in sources[props['height_source']]:
                 if props['first'] <= edition <= props['last']:
                     replacements[edition].append((props['building_id'], make_valid(project(shape(item['geometry'])))))
@@ -1128,17 +1249,22 @@ def freeze_draws(buildings, classes, project):
     for packet in draws['packets']:
         edition = eras.index(packet['eraId'])
         packet.pop('frozen', None)
-        if edition not in (*BLOCK_EDITIONS, *PARCEL_EDITIONS):
+        if edition not in (*BLOCK_EDITIONS, *PARCEL_EDITIONS, *MODERN_EDITIONS):
             continue
         rows = {}
         for identifier, lng, lat, *_ in packet['ordinary']:
-            if classes[edition].get(identifier) != 'retired':
+            if edition in MODERN_EDITIONS and identifier in standing[edition]:
+                continue
+            if edition not in MODERN_EDITIONS and classes[edition].get(identifier) != 'retired':
                 continue
             point = project(Point(lng, lat))
             hits = [replacements[edition][i][0] for i in trees[edition].query(point, predicate='intersects')]
             rows[identifier] = sorted(hits)[0] if hits else None
         if rows:
-            packet['frozen'] = dict(note=FROZEN_BLOCK_NOTE if edition in BLOCK_EDITIONS else FROZEN_NOTE, successors=rows)
+            note = FROZEN_BLOCK_NOTE if edition in BLOCK_EDITIONS else FROZEN_NOTE if edition in PARCEL_EDITIONS \
+                else FROZEN_MODERN_NOTE
+            packet['frozen'] = dict(note=note, successors=rows,
+                                    **({'label': FROZEN_MODERN_LABEL} if edition in MODERN_EDITIONS else {}))
             frozen += len(rows)
     DRAWS.write_text(json.dumps(draws, ensure_ascii=False, separators=(',', ':')) + '\n')
     return frozen
