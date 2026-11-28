@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import { VectorTile } from '@mapbox/vector-tile'
 import maplibregl from 'maplibre-gl'
 import Pbf from 'pbf'
-import { Scene, ShaderLib } from 'three'
+import { Color, Scene, ShaderLib } from 'three'
 import data from '../data/facade-types.json' with { type: 'json' }
 import santaCroce1913Audit from '../public/reviews/district-audits/santa-croce-1913.json' with { type: 'json' }
 import { domesticFacadeEditions, domesticFacadeFor } from '../src/domestic-facades.js'
@@ -19,6 +19,7 @@ import { attachOrdinaryFacades } from '../src/ordinary-facades.js'
 import { appearanceFor, periodAppearanceSources } from '../src/period-materials.js'
 import { featureCard } from '../src/review-reader.js'
 import { bayLayout, typeFacadeMaterial, typeFacades } from '../src/type-facades.js'
+import { trimTone } from '../src/city-tones.js'
 
 globalThis.location ??= new URL('https://example.com')
 
@@ -266,6 +267,23 @@ test('a building keeps the type it first draws with, whatever tiles load and in 
     const [[type]] = sessions
     assert.ok(type, id)
     for (const types of sessions) assert.deepEqual(types, [type, type, type], id)
+  }
+})
+
+test('each generated façade frames its openings in its building’s palette stone', () => {
+  const tiles = [35009, 35010].flatMap(x => buildingTile({ x, y: 23464, z: 16 }))
+  for (const eraId of ['1846', 'today']) {
+    const scene = new Scene()
+    const dispose = attachOrdinaryFacades(mapWith(tiles, new LngLatBounds([12.30, 45.40], [12.40, 45.46])), scene, eraId,
+      origin, scale, appearanceFor, typeFacades)
+    const { geometry } = scene.children.find(child => child.geometry.userData.typeFacades)
+    const stone = geometry.getAttribute('typeFacadeStone')
+    const drawn = new Set(Array.from({ length: stone.count }, (_, i) =>
+      new Color(stone.getX(i), stone.getY(i), stone.getZ(i)).getHexString()))
+    const expected = new Set(geometry.userData.typeFacades.buildings.map(id => trimTone(eraId, id).colour.slice(1)))
+    assert.deepEqual(drawn, expected, eraId)
+    assert.ok(drawn.size > 1, eraId)
+    dispose()
   }
 })
 

@@ -9,7 +9,7 @@ import { Color, Raycaster, Scene, ShaderLib, Vector3 } from 'three'
 import { cannaregioHouse } from '../src/cannaregio-c1863-facade.js'
 import { evidenceEditionIds } from '../src/city-evidence.js'
 import { cityStyle } from '../src/city-style.js'
-import { wallTone } from '../src/city-tones.js'
+import { trimTone, wallTone } from '../src/city-tones.js'
 import { domesticCohorts, domesticFacadeFor, domesticIdsFor } from '../src/domestic-facades.js'
 import { fregnanCourtyard, fregnanWallId, giudeccaFacadeWall } from '../src/giudecca-domestic-facades.js'
 import { attachFregnanCourtyard, attachOrdinaryFacades } from '../src/ordinary-facades.js'
@@ -159,9 +159,14 @@ test('complete canonical wall edges are rendered once through a buffered tile se
   assert.equal(geometry.attributes.position.count, 16)
   assert.equal(geometry.index.count, 24)
   const expectedLength = (right - left) / extent / scale
-  const { facadePosition, facadeLayout, facadeTrim, position, normal, color } = geometry.attributes
+  const { facadePosition, facadeLayout, facadeTrim, facadeStone, position, normal, color } = geometry.attributes
   const expectedColour = new Color('#c59f76')
   assert.ok(Math.abs(color.getX(0) - expectedColour.r) < 1e-6)
+  // The stone trim takes the building's tone from the 1500 palette.
+  const stone = new Color(trimTone('1500', 'osm-trial-house').colour).toArray()
+  for (let i = 0; i < facadeStone.count; i++) {
+    assert.ok([facadeStone.getX(i), facadeStone.getY(i), facadeStone.getZ(i)].every((value, c) => Math.abs(value - stone[c]) < 1e-6))
+  }
 
   const centre = MercatorCoordinate.fromLngLat(lngLat((left + right) / 2, (2900 + 3030) / 2))
   const centreX = (centre.x - origin.x) / scale
@@ -177,7 +182,6 @@ test('complete canonical wall edges are rendered once through a buffered tile se
   }
   const uniforms = compile(material)
   assert.ok(uniforms.facadePeriod.value.z > 0)
-  assert.ok(uniforms.facadeStone.value.equals(new Color(periodMaterials['istrian-stone'].baseColor)))
   const snapshot = wallLayouts(geometry)
   assert.equal(snapshot.filter(wall => wall.entrance).length, 1)
   dispose()
@@ -1113,13 +1117,13 @@ test('both shipped Fregnan polygons retain the city paint and only the courtyard
     assert.equal(face.visible, true)
     for (const { properties } of walls) {
       assert.equal(properties.height, fregnanCourtyard.height)
-      assert.equal(paint1997(properties, zoom), wallTone(periodAppearance('1997').colour.value, properties.building_id))
+      assert.equal(paint1997(properties, zoom), wallTone('1997', properties.building_id).colour)
     }
     for (const properties of [
       ...walls.map(wall => wall.properties),
       featureFor(features, fregnanWallId, 7, 'roof').properties,
       featureFor(features, 'osm-20804210-7fffe6c949b2c3d5', 7).properties, // Lot 2
-    ]) assert.equal(paint(properties, zoom), wallTone(periodAppearance('today').colour.value, properties.building_id))
+    ]) assert.equal(paint(properties, zoom), wallTone('today', properties.building_id).colour)
   }
   dispose()
   assert.equal(scene.children.length, 0)
@@ -1301,7 +1305,7 @@ test('the finish trial skips named non-house forms, roofs, outside walls and oth
     ['today', camerlenghi], ['today', rialtoFerry], ['1846', ordinary], ['1997', ordinary],
   ]) {
     assert.equal(periodAppearance(era, properties.building_id, properties).wall.illustrative, undefined)
-    assert.equal(paintFor(era)(properties, 17.5), wallTone(periodAppearance(era).colour.value, properties.building_id))
+    assert.equal(paintFor(era)(properties, 17.5), wallTone(era, properties.building_id).colour)
   }
   for (const [era, feature] of [['1500', sanBartolomeo], ['today', camerlenghi], ['today', rialtoFerry]]) {
     const scene = new Scene()

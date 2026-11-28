@@ -1,6 +1,7 @@
 import { BufferGeometry, Color, Float32BufferAttribute, Mesh, MeshStandardMaterial, Vector4 } from 'three'
 import { archFor, facadeTypeFor, facadeTypeIds, facadeTypeRule, trimWidth, typeFacadeEligible } from './facade-types.js'
 import { appearanceFor as ordinaryAppearance, periodMaterials } from './period-materials.js'
+import { hasPalette, trimTone } from './city-tones.js'
 
 /** @typedef {import('./facade-types.js').FacadeRule} FacadeRule */
 /** @typedef {[number, number]} Point */
@@ -86,7 +87,7 @@ export function typeFacadeGeometry(tiles, eraId, origin, scale, appearanceFor, b
     a.footprint.feature.properties.building_id.localeCompare(b.footprint.feature.properties.building_id))
 
   /** @type {Map<string, ExposedEdge & {id: string, height: number, resolved: ReturnType<typeof facadeTypeFor>, rule: FacadeRule,
-   *   colour: Color, polifora: number}>} */
+   *   colour: Color, trim: Color, polifora: number}>} */
   const edges = new Map()
   /** @type {Map<string, {key: string, length: number}>} */
   const doors = new Map()
@@ -110,7 +111,9 @@ export function typeFacadeGeometry(tiles, eraId, origin, scale, appearanceFor, b
       if (!edges.has(key)) {
         if (edges.size >= maxEdges) break
         const polifora = rule.polifora ? arches[archFor(rule.polifora.arch, id)] : 0
-        edges.set(key, { ...edge, id, height: properties.height, resolved, rule, colour, polifora })
+        // Each building's stone trim takes its tone from the edition palette.
+        const trim = hasPalette(eraId) ? new Color(trimTone(eraId, id).colour) : stone
+        edges.set(key, { ...edge, id, height: properties.height, resolved, rule, colour, trim, polifora })
       }
       // One entrance front per building, on its longest open edge.
       if (!complete || !edge.broad || edge.length < 4.8) continue
@@ -129,8 +132,9 @@ export function typeFacadeGeometry(tiles, eraId, origin, scale, appearanceFor, b
   const coordinates = []
   const layouts = []
   const types = []
+  const stones = []
   const indices = []
-  for (const [key, { start, end, length, flip, height, resolved, rule, colour, polifora }] of edges) {
+  for (const [key, { start, end, length, flip, height, resolved, rule, colour, trim, polifora }] of edges) {
     const type = facadeTypeIds.indexOf(resolved.type)
     const ax = (start[0] - originX) * metresPerUnit
     const ay = (originY - start[1]) * metresPerUnit
@@ -147,6 +151,7 @@ export function typeFacadeGeometry(tiles, eraId, origin, scale, appearanceFor, b
       colours.push(colour.r, colour.g, colour.b)
       layouts.push(layout.spacing, layout.bays, flags)
       types.push(type)
+      stones.push(trim.r, trim.g, trim.b)
     }
     if (flip) indices.push(offset, offset + 2, offset + 1, offset, offset + 3, offset + 2)
     else indices.push(offset, offset + 1, offset + 2, offset, offset + 2, offset + 3)
@@ -157,6 +162,7 @@ export function typeFacadeGeometry(tiles, eraId, origin, scale, appearanceFor, b
   geometry.setAttribute('typeFacadePosition', new Float32BufferAttribute(coordinates, 3))
   geometry.setAttribute('typeFacadeLayout', new Float32BufferAttribute(layouts, 3))
   geometry.setAttribute('typeFacadeType', new Float32BufferAttribute(types, 1))
+  geometry.setAttribute('typeFacadeStone', new Float32BufferAttribute(stones, 3))
   const drawnTypes = new Map([...edges.values()].map(({ id, resolved }) => [id, resolved]))
   geometry.userData.typeFacades = { buildings: [...drawnTypes.keys()], types: drawnTypes, edges: edges.size }
   geometry.setIndex(indices)
@@ -171,7 +177,7 @@ const fragment = `
   varying vec4 vTypeWindow;
   varying vec4 vTypePolifora;
   varying vec4 vTypeDoor;
-  uniform vec3 facadeStone;
+  varying vec3 vTypeFacadeStone;
   uniform float facadeFade;
 
   // Signed distance in metres to a flat, round or pointed (equilateral) opening.
@@ -263,7 +269,7 @@ const fragment = `
     float recess = inside * mix(0.46, 0.69, typeCoverage(opening + 0.08));
     float alpha = surround + recess;
     if (alpha * detail <= 0.0) discard;
-    return vec4((wall * 0.37 * recess + facadeStone * surround) / alpha, alpha * detail);
+    return vec4((wall * 0.37 * recess + vTypeFacadeStone * surround) / alpha, alpha * detail);
   }
 `
 
@@ -286,12 +292,12 @@ export function typeFacadeMaterial(eraId, fade) {
     transparent: true, depthWrite: false,
   })
   material.onBeforeCompile = (shader) => {
-    shader.uniforms.facadeStone = { value: stone }
     shader.uniforms.facadeFade = fade
     for (const [name, value] of Object.entries(uniforms)) shader.uniforms[name] = { value }
     shader.vertexShader = `attribute vec3 typeFacadePosition;
       attribute vec3 typeFacadeLayout;
       attribute float typeFacadeType;
+      attribute vec3 typeFacadeStone;
       uniform vec4 typeStoreys[${rules.length}];
       uniform vec4 typeWindows[${rules.length}];
       uniform vec4 typePolifora[${rules.length}];
@@ -302,6 +308,7 @@ export function typeFacadeMaterial(eraId, fade) {
       varying vec4 vTypeWindow;
       varying vec4 vTypePolifora;
       varying vec4 vTypeDoor;
+      varying vec3 vTypeFacadeStone;
       ${shader.vertexShader}`.replace('#include <project_vertex>', `#include <project_vertex>
       int facadeType = int(typeFacadeType + 0.5);
       vTypeFacadePosition = typeFacadePosition;
@@ -309,7 +316,8 @@ export function typeFacadeMaterial(eraId, fade) {
       vTypeStoreys = typeStoreys[facadeType];
       vTypeWindow = typeWindows[facadeType];
       vTypePolifora = typePolifora[facadeType];
-      vTypeDoor = typeDoors[facadeType];`)
+      vTypeDoor = typeDoors[facadeType];
+      vTypeFacadeStone = typeFacadeStone;`)
     shader.fragmentShader = (fragment + shader.fragmentShader).replace(
       '#include <color_fragment>',
       '#include <color_fragment>\n diffuseColor = typeFacadeColour(diffuseColor.rgb);',

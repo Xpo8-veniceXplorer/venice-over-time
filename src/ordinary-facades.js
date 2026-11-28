@@ -1,6 +1,7 @@
 import maplibregl from 'maplibre-gl'
 import { BufferGeometry, Color, Float32BufferAttribute, Mesh, MeshStandardMaterial, Vector4 } from 'three'
 import { appearanceFor as ordinaryAppearance, periodMaterials } from './period-materials.js'
+import { hasPalette, trimTone } from './city-tones.js'
 import { cannaregioHouse } from './cannaregio-c1863-facade.js'
 import { calleOrbiFrontage, calleOrbiMesh, containsCalleOrbiCorner, sameGridPoint } from './calle-orbi-c1863-frontage.js'
 import { castello5136Frontage, castello5136Meshes } from './castello-5136-1846-frontage.js'
@@ -71,7 +72,7 @@ const fregnanConcrete = new Color(fregnanWallSwatch)
 /** @typedef {typeof periods[number]} Period */
 /** @typedef {[number, number]} Point */
 /** @typedef {{feature: CanonicalWallFeature, rings: Point[][], minX: number, minY: number, maxX: number, maxY: number}} Footprint */
-/** @typedef {{start: Point, end: Point, length: number, flip: boolean, broad: boolean, height: number, colour: Color, trim: number, panels: boolean, canalHouse: boolean, parcelMatched: boolean, parcelFrontageId?: string, campoCorner: boolean, pairedWindows: boolean, santaCroceWindows: boolean, laneLayout: number}} Edge */
+/** @typedef {{start: Point, end: Point, length: number, flip: boolean, broad: boolean, height: number, colour: Color, stone: Color, trim: number, panels: boolean, canalHouse: boolean, parcelMatched: boolean, parcelFrontageId?: string, campoCorner: boolean, pairedWindows: boolean, santaCroceWindows: boolean, laneLayout: number}} Edge */
 /** @typedef {{minX: number, minY: number, maxX: number, maxY: number}} GridBounds */
 /** @typedef {'historic' | 'block' | 'giudecca'} Batch */
 
@@ -197,6 +198,7 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
   const coordinates = []
   const layouts = []
   const trims = []
+  const stones = []
   const indices = []
   let pairedWindowFace
   let laneFrontageFace
@@ -288,7 +290,9 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
           bx === edge.end[0] && by === edge.end[1]
         const santaCroceWindows = santaCroce && sameGridPoint(edge.start, santaCroceFrontage.start) &&
           sameGridPoint(edge.end, santaCroceFrontage.end)
-        edges.set(key, { ...edge, height, colour: panels ? fregnanConcrete : colour, trim, panels, canalHouse,
+        // Each building's stone trim takes its tone from the edition palette.
+        const stoneTone = hasPalette(eraId) ? new Color(trimTone(eraId, id).colour) : stone
+        edges.set(key, { ...edge, height, colour: panels ? fregnanConcrete : colour, stone: stoneTone, trim, panels, canalHouse,
           parcelMatched: Boolean(matched), parcelFrontageId, campoCorner, pairedWindows, santaCroceWindows, laneLayout: lane ? (lane.pointed ? 5 : 6) : 0 })
         drawn.add(id)
       }
@@ -308,7 +312,7 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
   const doorEdges = new Map([...doors.values()].map(door => [door.key, door]))
   /** @type {Record<number, string>} */
   const frontageFaces = {}
-  for (const [key, { start, end, length, flip, broad, height, colour, trim, panels, canalHouse, parcelMatched, parcelFrontageId, campoCorner, pairedWindows, santaCroceWindows, laneLayout }] of edges) {
+  for (const [key, { start, end, length, flip, broad, height, colour, stone: stoneTone, trim, panels, canalHouse, parcelMatched, parcelFrontageId, campoCorner, pairedWindows, santaCroceWindows, laneLayout }] of edges) {
     const ax = (start[0] - originX) * metresPerUnit
     const ay = (originY - start[1]) * metresPerUnit
     const bx = (end[0] - originX) * metresPerUnit
@@ -334,6 +338,7 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
       if (canalHouse) layouts.push(length, storey, 2, 3)
       else layouts.push(spacing, storey, bays, detail)
       trims.push(trim)
+      stones.push(stoneTone.r, stoneTone.g, stoneTone.b)
     }
     const frontageId = doorEdges.get(key)?.frontageId ?? parcelFrontageId
     if (frontageId) {
@@ -351,6 +356,7 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
   geometry.setAttribute('facadePosition', new Float32BufferAttribute(coordinates, 3))
   geometry.setAttribute('facadeLayout', new Float32BufferAttribute(layouts, 4))
   geometry.setAttribute('facadeTrim', new Float32BufferAttribute(trims, 1))
+  geometry.setAttribute('facadeStone', new Float32BufferAttribute(stones, 3))
   geometry.userData.domesticFacades = { buildings: [...drawn], edges: edges.size, batch }
   if (pairedWindowFace !== undefined) geometry.userData.pairedWindowFace = pairedWindowFace
   if (laneFrontageFace !== undefined) geometry.userData.laneFrontageFace = laneFrontageFace
@@ -364,8 +370,8 @@ const fragment = `
   varying vec3 vFacadePosition;
   varying vec4 vFacadeLayout;
   varying float vFacadeTrim;
+  varying vec3 vFacadeStone;
   uniform vec4 facadePeriod;
-  uniform vec3 facadeStone;
   uniform float facadeFade;
 
   // Signed distances in metres. The Gothic head tapers to a point.
@@ -487,7 +493,7 @@ const fragment = `
     #endif
     float alpha = surround + recess;
     if (alpha * detail == 0.0) discard;
-    return vec4((wall * 0.37 * recess + facadeStone * surround) / alpha, alpha * detail);
+    return vec4((wall * 0.37 * recess + vFacadeStone * surround) / alpha, alpha * detail);
   }
 `
 
@@ -502,18 +508,20 @@ function facadeMaterial(period, fade) {
   })
   material.onBeforeCompile = (shader) => {
     shader.uniforms.facadePeriod = { value: new Vector4(period.width, period.height, period.arch, period.door) }
-    shader.uniforms.facadeStone = { value: stone }
     shader.uniforms.facadeFade = fade
     shader.vertexShader = `attribute vec3 facadePosition;
       attribute vec4 facadeLayout;
       attribute float facadeTrim;
+      attribute vec3 facadeStone;
       varying vec3 vFacadePosition;
       varying vec4 vFacadeLayout;
       varying float vFacadeTrim;
+      varying vec3 vFacadeStone;
       ${shader.vertexShader}`.replace('#include <project_vertex>', `#include <project_vertex>
       vFacadePosition = facadePosition;
       vFacadeLayout = facadeLayout;
-      vFacadeTrim = facadeTrim;`)
+      vFacadeTrim = facadeTrim;
+      vFacadeStone = facadeStone;`)
     const definitions = period === giudeccaPeriod ? '#define GIUDECCA_PANELS\n'
       : hasCanalHouse ? '#define CANNAREGIO_HOUSE\n' : hasCastelloLane ? '#define CASTELLO_LANE\n' : ''
     shader.fragmentShader = (definitions + fragment + shader.fragmentShader).replace(

@@ -451,7 +451,7 @@
       "value": "lime-plaster",
       "grade": "C",
       "sourceIds": [
-        "doglioni-finishes"
+        "squassina-finishes"
       ],
       "note": {
         "en": "Illustrative edition palette. The material of this building remains unverified.",
@@ -473,7 +473,9 @@
       "value": "clay-roof-tile",
       "grade": "C",
       "sourceIds": [
-        "period-appearance-plan"
+        "period-appearance-plan",
+        "period-palette-samples",
+        "pcn-orthophoto-2000"
       ],
       "note": {
         "en": "Clay tiles illustrate the period palette. The covering of this individual roof in 1846 remains unverified.",
@@ -559,12 +561,12 @@
         "it": "Serie catastale austriaca, 1838–1846. Si vedano le condizioni d’uso dell’Archivio."
       }
     },
-    "doglioni-finishes": {
+    "squassina-finishes": {
       "title": {
-        "en": "Doglioni, Scappin, Squassina and Trovò, Conoscenza e restauro degli intonaci e delle superfici murarie esterne di Venezia (2017)",
-        "it": "Doglioni, Scappin, Squassina e Trovò, Conoscenza e restauro degli intonaci e delle superfici murarie esterne di Venezia (2017)"
+        "en": "Squassina, Venetian masonry and finishes (2011)",
+        "it": "Squassina, Murature e finiture veneziane (2011)"
       },
-      "url": "https://ilprato.com/libro/conoscenza-e-restauro-intonaci-di-venezia/"
+      "url": "https://air.iuav.it/retrieve/de164c2b-af34-60ee-e053-3a05fe0a7787/squassina%20murature%20e%20finiture%20veneziane%20AdA%20lt%201.2%20.pdf"
     },
     "lazzarini-istrian-stone": {
       "title": {
@@ -579,6 +581,24 @@
         "it": "Nota dell’atlante sull’aspetto storico di Venezia"
       },
       "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/bbed366/docs/period-appearance.md"
+    },
+    "period-palette-samples": {
+      "title": {
+        "en": "Venice atlas, sampled edition palettes",
+        "it": "Atlante di Venezia, tavolozze campionate per edizione"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/data/period-palette-samples.json"
+    },
+    "pcn-orthophoto-2000": {
+      "title": {
+        "en": "Geoportale Nazionale, colour orthophoto 2000, sheets flown 9 July 1998",
+        "it": "Geoportale Nazionale, ortofoto a colori 2000, fogli ripresi il 9 luglio 1998"
+      },
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities",
+      "rights": {
+        "en": "Viewing service of the Ministry of the Environment.",
+        "it": "Servizio di consultazione del Ministero dell’Ambiente."
+      }
     },
     "domestic-1808-sommarioni": {
       "title": {

@@ -38,6 +38,33 @@ const registeredFacadeWalls = new Map([
   [ramoQuintoTodayFrontage.id, ramoQuintoTodayFrontage.wallId],
 ])
 
+/**
+ * The library material a named landmark part is drawn in, or undefined when the part
+ * keeps the colour of its geometry. Recessed openings ('ink') keep their shadow colour.
+ * @param {string} part @param {string} eraId @param {string} id
+ * @returns {string | undefined}
+ */
+export function landmarkMaterialId(part, eraId, id) {
+  if (part === 'ink') return undefined
+  if (eraId === '1913' && id === alaNapoleonicaId && part === 'wall') return 'masonry'
+  if (part === 'facade') return giudeccaEarlyFrontage(eraId, id)?.appearance.wall.value
+  const appearance = appearanceFor(eraId, id)
+  const exact = appearanceFieldsFor(eraId, id)
+  const wall = appearance.wall.value
+  const early = ['421', 'c540', 'c700', 'c840'].includes(eraId)
+  const brick = early ? 'reused-roman-brick' : eraId === 'c1200' ? 'altinella-brick' : 'gothic-brick'
+  const trim = appearance.trim.value
+  // A generic timber trim never stands in for a monument's authored stone.
+  const authoredStone = exact.includes('trim') || trim !== 'timber' ? trim : undefined
+  const stoneWall = exact.includes('wall') && ['istrian-stone', 'euganean-stone', 'marble', 'verona-red-stone'].includes(wall)
+  return {
+    wood: 'timber', iron: 'iron', lead: 'lead', bronze: 'patinated-bronze', gilt: 'gilded-copper',
+    brick: exact.includes('wall') && wall.endsWith('-brick') ? wall : brick,
+    wall, foundation: appearance.foundation?.value, roof: appearance.roof.value, trim, stone: stoneWall ? wall : authoredStone,
+    tread: appearance.tread?.value,
+  }[part]
+}
+
 // The geometry names the physical part. Recessed openings keep their shadow colour.
 function landmarkFinish(material, eraId, id) {
   const part = material.name.replace('landmark-', '')
@@ -45,49 +72,28 @@ function landmarkFinish(material, eraId, id) {
     material.color.set('#393939')
     return
   }
+  const materialId = landmarkMaterialId(part, eraId, id)
+  const finish = periodMaterials[materialId]
+  if (!finish) return
   if (eraId === '1913' && id === alaNapoleonicaId && part === 'wall') {
     material.color.set(alaNapoleonicaStoneSwatch)
-    material.roughness = periodMaterials.masonry.roughness
-    return
-  }
-  // Gilded copper surfaces at medieval San Marco; hue is illustrative, not sampled.
-  if (part === 'gilt') {
-    material.color.set('#b49a58')
-    material.roughness = 0.62
-    material.metalness = 0.65
+    material.roughness = finish.roughness
     return
   }
   if (part === 'facade') {
-    const frontage = giudeccaEarlyFrontage(eraId, id)
-    if (frontage) {
-      const { wall, colour } = frontage.appearance
-      const { roughness, metalness } = periodMaterials[wall.value]
-      material.color.set(colour.value)
-      material.roughness = roughness
-      material.metalness = metalness
-    }
+    material.color.set(giudeccaEarlyFrontage(eraId, id).appearance.colour.value)
+    material.roughness = finish.roughness
+    material.metalness = finish.metalness
     return
   }
   const appearance = appearanceFor(eraId, id)
   const exact = appearanceFieldsFor(eraId, id)
   const wall = appearance.wall.value
-  const early = ['421', 'c540', 'c700', 'c840'].includes(eraId)
-  const brick = early ? 'reused-roman-brick' : eraId === 'c1200' ? 'altinella-brick' : 'gothic-brick'
-  // Generic house trim can be timber. Keep the authored stone of an early
-  // monument when its own masonry has no more specific identification.
-  const trim = exact.includes('trim') || appearance.trim.value !== 'timber' ? appearance.trim.value : undefined
   const stoneWall = exact.includes('wall') && ['istrian-stone', 'euganean-stone', 'marble', 'verona-red-stone'].includes(wall)
-  const materialId = {
-    wood: 'timber', iron: 'iron', lead: 'lead', bronze: 'patinated-bronze',
-    brick: exact.includes('wall') && wall.endsWith('-brick') ? wall : brick,
-    wall, foundation: appearance.foundation?.value, roof: appearance.roof.value, trim, stone: stoneWall ? wall : trim,
-  }[part]
-  const finish = periodMaterials[materialId]
-  if (!finish) return
   const useWallColour = exact.includes('colour') && materialId === wall &&
     (['wall', 'stone', 'brick', 'wood', 'iron'].includes(part) || (part === 'trim' && stoneWall))
   const surfaceColour = grandCanalMouthSurfaceColour(eraId, id, material.userData.surface)
-  const memberColour = part === 'foundation' ? appearance.foundationColour?.value : undefined
+  const memberColour = { foundation: appearance.foundationColour?.value, tread: appearance.treadColour?.value }[part]
   material.color.set(surfaceColour ?? memberColour ?? (useWallColour ? appearance.colour.value : finish.baseColor))
   material.roughness = finish.roughness
   material.metalness = finish.metalness

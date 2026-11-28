@@ -11,7 +11,7 @@ import { cityModelBounds, contextLand, contextWater, lagoonContextSource } from 
 import { railwayOpeningIds } from './railway-1846-evidence.js'
 import { dorsoduro1846Plan } from './dorsoduro-1846-ordinary.js'
 import { santaLucia1913Locator, santaLucia1913LocatorLayer, santaLuciaFrontageEvidence } from './santa-lucia-frontage-evidence.js'
-import { roofToneExpression, wallToneExpression } from './city-tones.js'
+import { hasPalette, roofToneExpression, wallToneExpression } from './city-tones.js'
 
 const editions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 // The normal render's palette, with the trachyte paving of the campi and calli.
@@ -49,8 +49,9 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
   // The helpers accept an expression wherever they place the period fallback.
   const asFallback = (/** @type {unknown} */ paint) => /** @type {string} */ (paint)
   const baseRoof = periodMaterials[appearance.roof.value].baseColor
-  const roofColour = ordinaryRoofColour(id, plain ? asFallback(roofToneExpression(baseRoof)) : baseRoof)
-  const wallColour = plain ? asFallback(wallToneExpression(appearance.colour.value)) : appearance.colour.value
+  const toned = plain && hasPalette(id)
+  const roofColour = ordinaryRoofColour(id, toned ? asFallback(roofToneExpression(id)) : baseRoof)
+  const wallColour = toned ? asFallback(wallToneExpression(id)) : appearance.colour.value
   /** @type {import('maplibre-gl').FilterSpecification} */
   const dated = ['all', ['<=', ['get', 'first'], edition], ['>=', ['get', 'last'], edition]]
   /** @type {import('maplibre-gl').FilterSpecification} */
