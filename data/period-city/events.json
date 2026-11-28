@@ -8329,6 +8329,1049 @@
       "repoEvidence": [
         "docs/city-landmarks.md"
       ]
+    },
+    {
+      "id": "corpus-domini-demolished",
+      "title": {
+        "en": "Corpus Domini church and convent demolished",
+        "it": "Demolizione della chiesa e del monastero del Corpus Domini"
+      },
+      "kind": "demolition",
+      "area": [
+        "cannaregio"
+      ],
+      "earliest": 1810,
+      "latest": 1846,
+      "primaryRecord": {
+        "title": "Austrian cadastre, Cannaregio sheet XI (ASVE_MA_003256), ASVe",
+        "url": "https://asve.arianna4.cloud/patrimonio/079a64de-0fb6-4dff-bb25-98386cfff5b0",
+        "note": "Read online for this list (IIIF scan). The former convent ground is one unbuilt parcel (1592) with the demolished walls only pencilled in, and the church front on the fondamenta is now the “Campo del Corpus Domini”. A long narrow range (about 8 × 135 m at the sheet scale) and an L-shaped house (1593) stand on part of the site; neither matches the 1808 church outline. The archive dates the city sheets 1838–1846.",
+        "inspected": true
+      },
+      "secondarySources": [
+        {
+          "title": "Giannantonio Moschini, Guida per la città di Venezia, vol. 2 (1815), p. 85, archive.org scan",
+          "url": "https://archive.org/details/guidaperlacittdi02mosc",
+          "note": "Contemporary guide: the large convent and the church of the Corpus Domini were already “quasi atterrati”, nearly razed."
+        },
+        {
+          "title": "Pianta della R. città di Venezia, 1846, Boston Public Library",
+          "url": "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636",
+          "note": "Garden beds over the convent ground; read on the registered tiles."
+        },
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “Corpus Domini (Campo, Fondamenta del)”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "pp. 216–217: secularized in 1810; says the church still stood “in questi ultimi anni” until the railway station. The Austrian sheet contradicts this for the 1808 church outline."
+        },
+        {
+          "title": "Wikipedia (it), Chiesa del Corpus Domini (Venezia)",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_del_Corpus_Domini_(Venezia)",
+          "note": "Closed 1810, demolished 1814; the remaining buildings went with the station in the 1840s."
+        },
+        {
+          "title": "Conoscere Venezia, Chiesa e Monastero del Corpus Domini",
+          "url": "https://www.conoscerevenezia.it/?p=2358",
+          "note": "Suppressed 1810 and demolished a few years later."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/18183",
+              "geometryId": 15871
+            },
+            {
+              "id": "way/18722",
+              "geometryId": 15871
+            },
+            {
+              "id": "relation/455",
+              "geometryId": 15872
+            },
+            {
+              "id": "relation/458",
+              "geometryId": 15872
+            }
+          ],
+          "note": "Church (parcel LE) and convent (parcel LF) buildings. The servants’ and rented houses of the convent (geometry 13986–13996) are not part of this event; the station events clear them later."
+        }
+      ],
+      "dateGrade": "B",
+      "dateNote": "Closed in 1810 and described as nearly razed in 1815. The dated Austrian sheet (1838–1846) and the 1846 plan show the site cleared, which brackets the end of the works.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "effectNote": "1846 falls inside the range. The Austrian sheet and the 1846 plan both show the convent ground open and the church front as a campo, so the default is after. The post-1808 range and house on the sheet are not in the 1808 parcels and stay unmodelled."
+    },
+    {
+      "id": "santa-maria-dei-servi-demolished",
+      "title": {
+        "en": "Santa Maria dei Servi church and convent demolished",
+        "it": "Demolizione della chiesa e del convento di Santa Maria dei Servi"
+      },
+      "kind": "demolition",
+      "area": [
+        "cannaregio"
+      ],
+      "earliest": 1812,
+      "latest": 1815,
+      "primaryRecord": {
+        "title": "Austrian cadastre, Cannaregio sheet VIII (ASVE_MA_003253), ASVe",
+        "url": "https://asve.arianna4.cloud/patrimonio/89d0412e-ed23-4d37-b936-6512ae747e1b",
+        "note": "Read online for this list (IIIF scan). Beside the “Campo dei Servi” the church, the main cloister and the east wing are unbuilt parcels (812, 814, 815, 817), with the apse traced as a curved line. Ranges still stand on the north fondamenta (819, 816) and in small parcels on the south fondamenta (811, 810, 809). Fitted against the 1808 vector at about 6.6 px/m, parcel 819 matches the convent’s north range (way/21334, 65 × 15 m).",
+        "inspected": true
+      },
+      "secondarySources": [
+        {
+          "title": "Giannantonio Moschini, Guida per la città di Venezia, vol. 2 (1815), p. 7, archive.org scan",
+          "url": "https://archive.org/details/guidaperlacittdi02mosc",
+          "note": "Contemporary guide: the church “ora pur troppo si è dietro ad adeguare al piano”."
+        },
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “Servi (Campo, Ponte, Fondamenta dei)”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "p. 672: the church was almost entirely demolished in 1813 with the convent; the Patronato for women released from prison was begun on its area on 30 June 1862."
+        },
+        {
+          "title": "Wikipedia (it), Chiesa di Santa Maria dei Servi (Venezia)",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Maria_dei_Servi_(Venezia)",
+          "note": "Cites N. Gietz in Baseggio, Franco and Molà (eds.), Viella 2023: demolition announced 12 May 1812, begun 4 June 1812; the Volto Santo chapel was ordered kept on 30 March 1815, after the convent and church had been dismantled. The lower façade with its Gothic portal, part of the apse and the chapel survive."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/21317",
+              "geometryId": 15879
+            },
+            {
+              "id": "relation/528",
+              "geometryId": 15878
+            },
+            {
+              "id": "way/22000",
+              "geometryId": 15878
+            }
+          ],
+          "note": "The church (parcel LN), the main cloister and the east wing of the convent (parcel LM). The north range (way/21334) and the north-east cloister (relation/527) are left standing because the Austrian sheet shows buildings on their fondamenta frontage. The surviving fragments, including the Volto Santo chapel, have no separate outline in OpenStreetMap."
+        }
+      ],
+      "dateGrade": "B",
+      "dateNote": "A study citing the dated orders gives works from 4 June 1812; Moschini (1815) saw the church being levelled and the chapel was kept by order of 30 March 1815. Tassini gives 1813.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "santa-marina-demolished",
+      "title": {
+        "en": "Santa Marina church demolished; houses built on its site",
+        "it": "Demolizione della chiesa di Santa Marina e case sul suo sedime"
+      },
+      "kind": "demolition",
+      "area": [
+        "castello"
+      ],
+      "earliest": 1810,
+      "latest": 1820,
+      "primaryRecord": {
+        "title": "Austrian cadastre, Castello sheet II (ASVE_MA_003236), ASVe",
+        "url": "https://asve.arianna4.cloud/patrimonio/e4853284-b19a-453d-bae9-ca39c805a4bc",
+        "note": "Read online for this list (IIIF scan). No church is marked at the Campo di Santa Marina, while San Lio and Santa Maria Formosa carry their church letters. A house block with a courtyard (parcel 585) stands on the west side of the campo.",
+        "inspected": true
+      },
+      "secondarySources": [
+        {
+          "title": "Conoscere Venezia, Chiesa di Santa Marina",
+          "url": "https://www.conoscerevenezia.it/?p=24705",
+          "note": "After Zangirolami (1962): a succursale from 1810, closed and destroyed in 1820, after use as an osteria; private houses were built in its place."
+        },
+        {
+          "title": "Wikipedia (it), Chiesa di Santa Marina (Venezia)",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Marina_(Venezia)",
+          "note": "Deconsecrated and made an osteria in 1818; demolished 1820."
+        },
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “S. Marina (Campo, Rio)”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "Closed and later destroyed; houses were built on its area, with a small altar bearing the saint’s image on one of them."
+        },
+        {
+          "title": "Giannantonio Moschini, Guida per la città di Venezia, vol. 2 (1815), p. 668, archive.org scan",
+          "url": "https://archive.org/details/guidaperlacittdi02mosc",
+          "note": "Calls Santa Marina “già atterrata” when recording the move of the Marcello monument to Santi Giovanni e Paolo. This conflicts with the 1820 date; Moschini also calls San Nicolò della Lattuga “atterrata”, which other accounts date to about 1830."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/12126",
+              "geometryId": 16017
+            },
+            {
+              "id": "way/13011",
+              "geometryId": 16017
+            }
+          ],
+          "note": "Church parcel YY."
+        },
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            491800818,
+            491800819
+          ],
+          "note": "Present buildings over about 73% of the 1808 church: the houses built on its area after the demolition, which stand from 1846. Not a removal footprint."
+        }
+      ],
+      "dateGrade": "B",
+      "dateNote": "Two independent accounts date the demolition to 1820; Moschini’s 1815 remark would place it earlier. Either way the dated Austrian sheet shows houses, not a church, before 1846.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-vio-demolished",
+      "title": {
+        "en": "San Vio church demolished",
+        "it": "Demolizione della chiesa di San Vio"
+      },
+      "kind": "demolition",
+      "area": [
+        "dorsoduro"
+      ],
+      "earliest": 1813,
+      "latest": 1813,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The demolition order was not located.",
+      "secondarySources": [
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “S. Vio (Rio terrà, Campo, Ponte)”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "Closed 1808 and wholly demolished in 1813. Gaspare Biondetti Crovato built a new chapel on the site in 1864 to a design by Giovanni Pividor."
+        },
+        {
+          "title": "Wikipedia (it), Chiesa di San Vio",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Vio",
+          "note": "Closed 1808, demolished 1813; a small chapel was later built at the old façade."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/1187",
+              "geometryId": 5295
+            }
+          ],
+          "note": "Register entry “Chiesa sopressa de SS.i Vito, e Modesto”."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "Both accounts give 1813. Tassini and the Wikipedia article agree, but the article may draw on Tassini, so they are not counted as independent. The 1864 chapel stands from c. 1886.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-mattio-demolished",
+      "title": {
+        "en": "San Mattio di Rialto demolished",
+        "it": "Demolizione di San Mattio di Rialto"
+      },
+      "kind": "demolition",
+      "area": [
+        "san-polo"
+      ],
+      "earliest": 1807,
+      "latest": 1818,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The demolition order was not located.",
+      "secondarySources": [
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “S. Matteo (Calle di) a Rialto”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "Closed 1807, then demolished and turned into a private dwelling."
+        },
+        {
+          "title": "Wikipedia (it), Chiesa di San Mattio di Rialto",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Mattio_di_Rialto",
+          "note": "Demolished 1818."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/16770",
+              "geometryId": 15907
+            }
+          ],
+          "note": "Register entry “Chiesa di San Matteo Appostolo Sussidiaria alla Parrocchiale di Sant’Apollinare”."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "Closed in 1807; one account gives the demolition year, 1818.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "santa-maria-in-broglio-demolished",
+      "title": {
+        "en": "Santa Maria in Broglio (the Ascensione) demolished",
+        "it": "Demolizione di Santa Maria in Broglio (l’Ascensione)"
+      },
+      "kind": "demolition",
+      "area": [
+        "san-marco"
+      ],
+      "earliest": 1810,
+      "latest": 1824,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The commissione d’ornato file cited by the secondary account was not located.",
+      "secondarySources": [
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “Ascension (Calle, Ramo Primo, Calle Seconda, Ramo Secondo dell’) a S. Marco”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "Closed in 1810 and used as a private warehouse until 1824, when it was entirely destroyed."
+        },
+        {
+          "title": "Wikipedia (it), Chiesa di Santa Maria in Broglio",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Maria_in_Broglio",
+          "note": "Destroyed between 1810 and 1823; the Albergo Luna was built and enlarged on the cleared ground."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/4672",
+              "geometryId": 15823
+            }
+          ],
+          "note": "Register entry “Chiesa dell’Asunsione”."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "Closed 1810; destroyed by 1823–1824. Tassini and the Wikipedia article agree, but the article may draw on Tassini, so they are not counted as independent.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "umilta-demolished",
+      "title": {
+        "en": "Santa Maria dell’Umiltà demolished for the Seminary garden",
+        "it": "Demolizione di Santa Maria dell’Umiltà per l’orto del Seminario"
+      },
+      "kind": "demolition",
+      "area": [
+        "dorsoduro"
+      ],
+      "earliest": 1821,
+      "latest": 1824,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The Seminary’s building files were not located.",
+      "secondarySources": [
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “Umiltà (Ponte della) alla Salute”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "In 1824 the church and convent were pulled down, with the nearby oratory of San Filippo Neri, to enlarge the Seminary garden."
+        },
+        {
+          "title": "Wikipedia (it), Chiesa di Santa Maria dell’Umiltà (Venezia)",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Maria_dell%27Umilt%C3%A0_(Venezia)",
+          "note": "Demolished in 1821, or 1824, for the seminarians’ open space."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/593",
+              "geometryId": 5763
+            }
+          ],
+          "note": "Register entry “Chiesa di S. Maria dell’Umiltà, ora ad uso di depositi”."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "1821 or 1824. Tassini and the Wikipedia article agree, but the article may draw on Tassini, so they are not counted as independent.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-boldo-demolished",
+      "title": {
+        "en": "San Boldo church demolished",
+        "it": "Demolizione della chiesa di San Boldo"
+      },
+      "kind": "demolition",
+      "area": [
+        "san-polo"
+      ],
+      "earliest": 1826,
+      "latest": 1830,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The demolition order was not located.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Boldo",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Boldo",
+          "note": "Stripped to its perimeter walls and finally demolished in 1826 or 1830."
+        },
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “S. Boldo (Campo, Ponte)”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "Closed 1808 and later demolished, leaving visible remains with those of the bell tower."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/16907",
+              "geometryId": 825
+            }
+          ],
+          "note": "Register entry “Chiesa soppressa de Santi Ubaldo, ed Agata, volgarmente detta di S. Boldo”. The surviving stump of the bell tower is not part of this parcel."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One account gives 1826 or 1830; Tassini confirms the demolition without a year.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-severo-demolished",
+      "title": {
+        "en": "San Severo church demolished; prisons built on its site",
+        "it": "Demolizione della chiesa di San Severo e carceri sul suo sedime"
+      },
+      "kind": "demolition",
+      "area": [
+        "castello"
+      ],
+      "earliest": 1829,
+      "latest": 1829,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The demolition order and the prison works file were not located.",
+      "secondarySources": [
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “S. Severo (Ponte, Rio, Fondamenta, Campo)”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "Closed 1808 and briefly a shelter for workers of the Casa d’industria; razed in 1829, and the political prisons were built on its area."
+        },
+        {
+          "title": "Wikipedia (it), Chiesa di San Severo (Venezia)",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Severo_(Venezia)",
+          "note": "A parish until its suppression in 1808; the article gives no demolition date."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/4147",
+              "geometryId": 8824
+            },
+            {
+              "id": "way/3782",
+              "geometryId": 8824
+            }
+          ],
+          "note": "Register entry “Chiesa sopressa di S. Severo”."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "A single secondary account gives 1829.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "incurabili-church-demolished",
+      "title": {
+        "en": "Church of the Incurabili demolished",
+        "it": "Demolizione della chiesa degli Incurabili"
+      },
+      "kind": "demolition",
+      "area": [
+        "dorsoduro"
+      ],
+      "earliest": 1831,
+      "latest": 1831,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The Genio militare files were not located.",
+      "secondarySources": [
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “Incurabili (Ramo dietro gli, Calle dietro gli …)”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "The hospital became a barracks in 1819; the church served as a depot of the Genio militare until, stripped of marbles, altars and paintings, it was wholly demolished in 1831."
+        },
+        {
+          "title": "Wikipedia (it), Chiesa dell’Ospedale degli Incurabili",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_dell%27Ospedale_degli_Incurabili",
+          "note": "Stripped, used as a warehouse and demolished in 1831."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/846",
+              "geometryId": 16010
+            },
+            {
+              "id": "way/855",
+              "geometryId": 16010
+            },
+            {
+              "id": "way/856",
+              "geometryId": 16010
+            }
+          ],
+          "note": "Register entry “Chiesa dell’ospitale suddetto” in the Incurabili courtyard."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "Both accounts give 1831. Tassini and the Wikipedia article agree, but the article may draw on Tassini, so they are not counted as independent.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "sant-angelo-demolished",
+      "title": {
+        "en": "Sant’Angelo church demolished",
+        "it": "Demolizione della chiesa di Sant’Angelo"
+      },
+      "kind": "demolition",
+      "area": [
+        "san-marco"
+      ],
+      "earliest": 1837,
+      "latest": 1838,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The demolition order was not located.",
+      "secondarySources": [
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “Angelo (Campo, Rio di)”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "Demolished in 1838; a stone set in the paving of the campo marks where it stood."
+        },
+        {
+          "title": "Wikipedia (it), Chiesa di San Michele Arcangelo (Venezia, San Marco)",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Michele_Arcangelo_(Venezia,_San_Marco)",
+          "note": "Closed in 1810 and joined to Santo Stefano; demolished in 1837."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/6501",
+              "geometryId": 15880
+            }
+          ],
+          "note": "Register entry “Chiesa Parrocchiale di S. Angelo, e locali sacri uniti”. The ground became part of the Campo Sant’Angelo."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "1837 or 1838. Tassini and the Wikipedia article agree on the decade, but the article may draw on Tassini, so they are not counted as independent.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "santa-ternita-demolished",
+      "title": {
+        "en": "Santa Ternita church demolished",
+        "it": "Demolizione della chiesa di Santa Ternita"
+      },
+      "kind": "demolition",
+      "area": [
+        "castello"
+      ],
+      "earliest": 1832,
+      "latest": 1832,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The demolition order was not located.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di Santa Ternita",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Ternita",
+          "note": "Closed 25 April 1810; demolished 1832. The bell tower, made a dwelling, stood until 1880."
+        },
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “S. Ternita (Campo, Ponte, Rio)”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "Closed 1810 and later demolished. The year is unreadable in the scan’s text layer."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/11206",
+              "geometryId": 15777
+            },
+            {
+              "id": "way/11205",
+              "geometryId": 15777
+            }
+          ],
+          "note": "Church parcel BV. The bell tower (parcel BU) has its own event."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "A single account gives the year, 1832.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "santa-maria-nova-campanile-demolished",
+      "title": {
+        "en": "Santa Maria Nova bell tower demolished",
+        "it": "Demolizione del campanile di Santa Maria Nova"
+      },
+      "kind": "demolition",
+      "area": [
+        "cannaregio"
+      ],
+      "earliest": 1839,
+      "latest": 1839,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The demolition order was not located.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di Santa Maria Nova (Venezia)",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Maria_Nova_(Venezia)",
+          "note": "The bell tower was demolished in 1839; the church followed in 1852."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/13206",
+              "geometryId": 7989
+            }
+          ],
+          "note": "Register entry “Campanile della sopressa Chiesa di S. Maria Nova”."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "A single secondary account.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-stin-demolished",
+      "title": {
+        "en": "San Stin church demolished",
+        "it": "Demolizione della chiesa di San Stin"
+      },
+      "kind": "demolition",
+      "area": [
+        "san-polo"
+      ],
+      "earliest": 1810,
+      "latest": 1846,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. Neither the demolition order nor the Austrian San Polo sheet was read.",
+      "secondarySources": [
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “S. Stin (Campo, Ponte, Rio)”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "Closed in 1810 and demolished a few years later."
+        },
+        {
+          "title": "Wikipedia (it), Chiesa di San Stin",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Stin",
+          "note": "Suppressed in 1810 and demolished a few years later."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/15551",
+              "geometryId": 15917
+            }
+          ],
+          "note": "Register entry “Chiesa di Santo Steffano Prete Sussidiaria alla Parrocchiale di San Tommaso”."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "Closed 1810, demolished “a few years later”, with no year. Tassini and the Wikipedia article agree, but the article may draw on Tassini, so they are not counted as independent.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "effectNote": "1846 falls inside the range. Both accounts place the demolition a few years after 1810, so the default is after. The Austrian San Polo sheet would settle it."
+    },
+    {
+      "id": "santa-maria-nova-demolished",
+      "title": {
+        "en": "Santa Maria Nova church demolished",
+        "it": "Demolizione della chiesa di Santa Maria Nova"
+      },
+      "kind": "demolition",
+      "area": [
+        "cannaregio"
+      ],
+      "earliest": 1852,
+      "latest": 1853,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The demolition order was not located.",
+      "secondarySources": [
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “S. Maria Nova (Campo)”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "Closed 1808 and used as a warehouse; entirely demolished in 1853."
+        },
+        {
+          "title": "Wikipedia (it), Chiesa di Santa Maria Nova (Venezia)",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Maria_Nova_(Venezia)",
+          "note": "Closed 1808 and used as a warehouse; demolished 1852."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/13336",
+              "geometryId": 7983
+            },
+            {
+              "id": "way/13337",
+              "geometryId": 7983
+            }
+          ],
+          "note": "Register entry “Chiesa sopressa di S. Maria Nova e loccali annessi”."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "1852 or 1853. Tassini and the Wikipedia article agree, but the article may draw on Tassini, so they are not counted as independent.",
+      "effect": {
+        "before": [
+          0,
+          1,
+          2
+        ],
+        "after": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "sant-agostin-demolished",
+      "title": {
+        "en": "Sant’Agostin church demolished",
+        "it": "Demolizione della chiesa di Sant’Agostin"
+      },
+      "kind": "demolition",
+      "area": [
+        "san-polo"
+      ],
+      "earliest": 1872,
+      "latest": 1873,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The municipal file was not located.",
+      "secondarySources": [
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “S. Agostino (Campo, Campiello)”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "Closed 1810 and used as a warehouse; “ed ora vassi atterrando”, it is being pulled down as the 1872 edition goes to press."
+        },
+        {
+          "title": "Wikipedia (it), Chiesa di Sant’Agostin",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_Sant%27Agostin",
+          "note": "A mill, then a depot; demolished in 1873 for housing and shops."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/15728",
+              "geometryId": 15920
+            }
+          ],
+          "note": "Register entry “Chiesa di Sant’Agostino sussidiaria alla Parrocchiale di San Polo”."
+        }
+      ],
+      "dateGrade": "B",
+      "dateNote": "Tassini reports the works under way in his dated 1872 edition, and a second account gives 1873.",
+      "effect": {
+        "before": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "after": [
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "santa-ternita-campanile-collapse",
+      "title": {
+        "en": "Santa Ternita bell tower collapses",
+        "it": "Crollo del campanile di Santa Ternita"
+      },
+      "kind": "demolition",
+      "area": [
+        "castello"
+      ],
+      "earliest": 1880,
+      "latest": 1880,
+      "primaryRecord": {
+        "title": "Gazzetta di Venezia, 15 December 1880, p. 2, city chronicle",
+        "url": "https://archive.org/details/GV1880-12/page/n55/mode/1up",
+        "note": "Read online for this list. The old bell tower, bought from the Demanio and made a family dwelling, collapsed “ieri” at about 4.10 pm after the municipal engineer Enrico Trevisanato cleared the area. The report gives the tower as 22 m tall with walls about 80 cm thick.",
+        "inspected": true
+      },
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di Santa Ternita",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Ternita",
+          "note": "The bell tower, used as a modest private dwelling, collapsed suddenly on 13 December 1880."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/11743",
+              "geometryId": 15776
+            }
+          ],
+          "note": "Bell tower parcel BU."
+        }
+      ],
+      "dateGrade": "A",
+      "dateNote": "The Gazzetta of 15 December reports the collapse the previous day; Wikipedia gives 13 December. Either way the year is 1880.",
+      "effect": {
+        "before": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "after": [
+          4,
+          5,
+          6,
+          7
+        ]
+      }
     }
   ]
 }
