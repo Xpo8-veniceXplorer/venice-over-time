@@ -1,4 +1,5 @@
 import { periodMaterials } from './period-materials.js'
+import { modernStockSources } from './stock-sources.js'
 
 /** @typedef {Partial<import('./period-materials.js').Appearance>} Evidence */
 
@@ -70,6 +71,6 @@ export function giudeccaFacadeWall(properties) {
       typeof height !== 'number' || height < 5.5 || height > 16 || !Number.isFinite(height) ||
       typeof first !== 'number' || !Number.isInteger(first) || first > todayEdition ||
       typeof last !== 'number' || !Number.isInteger(last) || last < todayEdition ||
-      source !== 'atlas-modern-massing') return
+      !modernStockSources.includes(String(source))) return
   return id === fregnanWallId ? fregnan : giudeccaFacadeEvidence('today', id)
 }

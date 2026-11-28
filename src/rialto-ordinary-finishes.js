@@ -1,4 +1,5 @@
 import { dieciSaviChimney } from './dieci-savi-chimney.js'
+import { modernStockSources, surveySource } from './stock-sources.js'
 
 // Same Rialto extent and dated house types as the close façade trial.
 export const rialtoFacadeBounds = { west: 12.3340, south: 45.4367, east: 12.3379, north: 45.4394 }
@@ -6,8 +7,6 @@ export const rialtoFacadeEditions = { '1500': 0, c1729: 1, today: 7 }
 
 const minHeight = 5.5
 const maxHeight = 24
-const osmMassing = 'atlas-modern-massing'
-const surveyMassing = 'arpav-ctrn-edifici'
 const rialtoPiers = new Set([
   'osm-19269730-b195092f8da1b1e1', 'osm-19269730-cb867f47dd06c397',
   'osm-1388002230-18500f85a49267fe', 'osm-1388002230-e809a20713e6e9e8',
@@ -85,7 +84,7 @@ export function isRialtoFacadeWall(properties, edition) {
     typeof first === 'number' && Number.isInteger(first) && first <= edition &&
     typeof last === 'number' && Number.isInteger(last) && last >= edition &&
     typeof id === 'string' && !isRialtoNonHouse(id) &&
-    ((source === osmMassing && id.startsWith('osm-')) || (source === surveyMassing && id.startsWith('ctrn-')))
+    ((modernStockSources.includes(String(source)) && id.startsWith('osm-')) || (source === surveySource && id.startsWith('ctrn-')))
 }
 
 /** @param {string} eraId @param {string | undefined} id @param {WallProperties} [properties] */
@@ -116,8 +115,8 @@ export function rialtoWallPaint(eraId, fallback, exactIds) {
     ['==', ['%', ['var', 'first'], 1], 0], ['==', ['%', ['var', 'last'], 1], 0],
     ['!', ['in', ['var', 'id'], ['literal', [...rialtoPiers, ...nonHouseWalls, ...exactIds]]]],
     ['any',
-      ['all', ['==', ['get', 'height_source'], osmMassing], ['==', ['slice', ['var', 'id'], 0, 4], 'osm-']],
-      ['all', ['==', ['get', 'height_source'], surveyMassing], ['==', ['slice', ['var', 'id'], 0, 5], 'ctrn-']],
+      ['all', ['in', ['get', 'height_source'], ['literal', modernStockSources]], ['==', ['slice', ['var', 'id'], 0, 4], 'osm-']],
+      ['all', ['==', ['get', 'height_source'], surveySource], ['==', ['slice', ['var', 'id'], 0, 5], 'ctrn-']],
     ],
   ]
   /** @type {Expression} */

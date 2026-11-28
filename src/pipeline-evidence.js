@@ -1,0 +1,56 @@
+// Evidence for walls baked from the citywide pipelines (scripts/period_city/bake.py).
+// Each wall carries its six attribute grades and an evidence key into data/period-city/tile-evidence.json.
+import table from '../data/period-city/tile-evidence.json' with { type: 'json' }
+import { evidenceAttributes } from './evidence-editions.js'
+import { addReference, bilingual as bi } from './evidence-sources.js'
+
+/** @typedef {{ en: string, it: string }} Localized */
+/** @typedef {{ kind: string, note: Localized, sources: Record<string, string[]> }} PipelineRecord */
+
+const records = /** @type {Record<string, PipelineRecord>} */ (table.records)
+for (const [id, { title, url }] of Object.entries(table.references)) {
+  addReference(id, title.en, '', url, { title: bi(title.en, title.it) })
+}
+const events = Object.fromEntries(Object.entries(table.events).map(([id, event]) => {
+  const sourceId = addReference('period-city-event-' + id, event.source.title, '', event.source.url)
+  const range = event.earliest === event.latest ? String(event.earliest) : `${event.earliest}–${event.latest}`
+  return [id, {
+    id: 'period-city-' + id, earliest: event.earliest, latest: event.latest, title: event.title, sourceIds: [sourceId],
+    status: event.dateGrade === 'A' ? 'contemporary-record' : 'lead',
+    note: bi(`The dated event list places this change in ${range}, with date grade ${event.dateGrade}. The atlas applies it to the editions after that date.`,
+      `L’elenco degli eventi datati colloca questa trasformazione nel ${range}, con grado della data ${event.dateGrade}. L’atlante la applica alle edizioni successive.`),
+  }]
+}))
+
+const forms = {
+  parcel: bi('Building from the 1808 cadastre', 'Edificio dal catasto del 1808'),
+  persisted: bi('Church, tower or large building carried back', 'Chiesa, torre o grande edificio riportato'),
+  event: bi('Building dated by an event', 'Edificio datato da un evento'),
+  'city-1997': bi('Ordinary building, September 1997', 'Edificio ordinario, settembre 1997'),
+  'city-today': bi('Ordinary building', 'Edificio ordinario'),
+}
+
+/**
+ * The reader record for a pipeline wall, built on the record the atlas would otherwise show.
+ * A signed ordinary review keeps its own grades except for the pipeline height.
+ * @template {{ form: Localized, note: Localized, attributes: Record<string, { grade: string, sourceIds: string[], note: Localized }>,
+ *   sourceIds: string[], events: unknown[], ordinaryReview?: boolean }} T
+ * @param {Record<string, unknown>} properties @param {T | undefined} base @returns {T | undefined}
+ */
+export function pipelineEvidence(properties, base) {
+  const key = properties?.evidence_id
+  const record = typeof key === 'string' && Object.hasOwn(records, key) ? records[key] : undefined
+  if (!record || !base) return base
+  const parcel = typeof properties.parcel_id === 'string' ? properties.parcel_id : undefined
+  const note = parcel ? bi(`${record.note.en} 1808 parcel: ${parcel}.`, `${record.note.it} Particella del 1808: ${parcel}.`) : record.note
+  const attributes = Object.fromEntries(evidenceAttributes.map(attribute => [attribute, {
+    grade: String(properties[attribute + '_grade'] ?? base.attributes[attribute].grade),
+    sourceIds: record.sources[attribute] ?? [], note,
+  }]))
+  if (base.ordinaryReview) return { ...base, attributes: { ...base.attributes, height: attributes.height } }
+  const dated = String(properties.event_ids ?? '').split(',').filter(id => Object.hasOwn(events, id)).map(id => events[id])
+  return {
+    ...base, form: forms[/** @type {keyof typeof forms} */ (record.kind)] ?? base.form, note, attributes,
+    sourceIds: [...new Set(Object.values(record.sources).flat())], events: [...base.events, ...dated],
+  }
+}

@@ -6,6 +6,8 @@ import sanPolo1913Audit from '../public/reviews/district-audits/san-polo-1913.js
 import tracingRightsIt from '../data/tracing-rights-it.json' with { type: 'json' }
 import { calleOrbiWallId, domesticFacadeFor, parcelFrontageRequiresHit } from './domestic-facades.js'
 import { typeFacadeFor } from './facade-types.js'
+import { pipelineEvidence } from './pipeline-evidence.js'
+import { ordinarySources } from './stock-sources.js'
 import { santaCroceFrontage } from './santa-croce-c1729-frontage.js'
 import { isRialtoNonHouse } from './rialto-ordinary-finishes.js'
 import { appearanceSection } from './appearance-reader.js'
@@ -391,7 +393,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     properties.tier === 'wall' && properties.building_id === botera1500Appearance.wallId &&
     properties.facade_id === botera1500Appearance.facadeId
     ? botera1500Appearance : undefined
-  const f = featureEvidence(eraId, properties.building_id) || featureEvidence(eraId, featureId)
+  const f = pipelineEvidence(properties, featureEvidence(eraId, properties.building_id) || featureEvidence(eraId, featureId))
   const measured = Boolean(properties.height_source_id)
   const genericMeasured = measured && f?.id === 'ordinary-building'
   if (!f) return ''
@@ -460,7 +462,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   } else if (featureId === 'ordinary-building' && f.id === 'ordinary-building' &&
       properties.tier === 'wall' && properties.base === 0 && properties.height > 0 &&
       !isRialtoNonHouse(properties.building_id) &&
-      ['atlas-modern-massing', 'arpav-ctrn-edifici'].includes(properties.height_source)) {
+      ordinarySources.includes(properties.height_source)) {
     const { wall, roof, colour } = appearanceFor(eraId, properties.building_id, properties)
     appearance = appearanceSection({
       wall: { ...wall, note: {

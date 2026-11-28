@@ -29,7 +29,9 @@ export function applyReviewStyle(style, eraId, grade) {
       /** @type {import('maplibre-gl').ExpressionSpecification} */
       const fallback = grade === 'height'
         ? ['match', ['get', 'height_grade'], 'A', gradeColors.A, 'B', gradeColors.B, 'C', gradeColors.C, 'D', gradeColors.D, buildingColor]
-        : ['coalesce', ['get', ['get', 'building_id'], ['literal', volumeColors]], buildingColor]
+        : ['coalesce', ['get', ['get', 'building_id'], ['literal', volumeColors]],
+          // Pipeline walls carry each attribute grade.
+          ['match', ['get', grade + '_grade'], 'A', gradeColors.A, 'B', gradeColors.B, 'C', gradeColors.C, 'D', gradeColors.D, buildingColor]]
       layer.paint['fill-extrusion-color'] = ['1913', '1997'].includes(eraId) ? ['case', ['has', 'ordinary_review'],
         ['match', ['get', grade + '_grade'], 'A', gradeColors.A, 'B', gradeColors.B, 'C', gradeColors.C, gradeColors.D],
         fallback] : fallback

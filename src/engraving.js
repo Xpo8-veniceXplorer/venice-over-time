@@ -27,6 +27,12 @@ import { santaCroceFrontage } from './santa-croce-c1729-frontage.js'
 import { hasSanLucaFrontage, sanLucaFrontage } from './san-luca-frontage.js'
 import { marketRoof1997 } from './san-polo-market-1997.js'
 
+/** The evidence key and attribute grades that a pipeline wall passes to its roof picks. @param {Record<string, any>} properties */
+function pipelineTags(properties) {
+  return Object.fromEntries(['evidence_id', 'position_grade', 'footprint_grade', 'height_grade', 'roof_grade',
+    'appearance_grade', 'date_grade'].filter(key => properties[key] !== undefined).map(key => [key, properties[key]]))
+}
+
 const registeredFacadeWalls = new Map([
   [fregnanCourtyard.id, fregnanWallId],
   [pontePiccoloFrontage.id, pontePiccoloFrontage.wallId],
@@ -516,19 +522,22 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
         hit.faceIndex >= range.start && hit.faceIndex < range.end)
       if (eraId === 'c1863' || !review) {
         // A neighbor can be first along the click ray behind the visible ridge.
-        const owner = review?.id ?? wallUnderRoof(hit, map)?.properties.building_id
+        const under = wallUnderRoof(hit, map)?.properties
+        const owner = review?.id ?? under?.building_id
+        // Pipeline roofs keep the evidence key and grades of the wall they cover.
+        const evidence = under && under.building_id === owner ? pipelineTags(under) : {}
         if (resolveOrdinaryRoof && eraId !== '1846') {
           if (!owner) {
             // Quantized eaves can project just outside the footprint. Use the visible vector roof.
             const vectorRoof = features.find(feature => ['city-roofs', 'city-ridges'].includes(feature.layer.id))
             if (vectorRoof?.properties.building_id) return { ...vectorRoof.properties, schematicRoof: true }
           }
-          return { building_id: owner, tier: 'roof', schematicRoof: true }
+          return { ...evidence, building_id: owner, tier: 'roof', schematicRoof: true }
         }
         const frontWall = features.find(feature => feature.layer.id === 'city-buildings')
         if (owner && (resolveOrdinaryRoof || owner === parcel2091WallId || frontWall?.properties.building_id === parcel2091WallId ||
             marketRoof1997(eraId, frontWall?.properties.building_id))) {
-          return { building_id: owner, tier: 'roof', schematicRoof: true }
+          return { ...evidence, building_id: owner, tier: 'roof', schematicRoof: true }
         }
       }
       if (eraId === 'c1886' && review?.id !== parcel2091WallId) return

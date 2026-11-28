@@ -7,6 +7,7 @@ import { featureEvidence } from './city-evidence.js'
 import { giudeccaFacadeWall } from './giudecca-domestic-facades.js'
 import { appearanceFieldsFor } from './period-materials.js'
 import { isRialtoFacadeWall, isRialtoNonHouse, rialtoFacadeBounds, rialtoFacadeEditions } from './rialto-ordinary-finishes.js'
+import { modernStockSources, surveySource } from './stock-sources.js'
 
 /** @typedef {import('./period-materials.js').Appearance} Appearance */
 /** @typedef {Appearance['facade']} Facade */
@@ -181,8 +182,8 @@ export function domesticFacadeFor(eraId, properties) {
       !Number.isFinite(height) || height < 5 || height > 24 || typeof first !== 'number' || !Number.isInteger(first) ||
       typeof last !== 'number' || !Number.isInteger(last) || edition < first || edition > last ||
       heldWalls.has(id) || isRialtoNonHouse(id) || appearanceFieldsFor(eraId, id).length ||
-      !((source === 'atlas-modern-massing' && id.startsWith('osm-')) ||
-        (source === 'arpav-ctrn-edifici' && id.startsWith('ctrn-')))) return
+      !((modernStockSources.includes(String(source)) && id.startsWith('osm-')) ||
+        (source === surveySource && id.startsWith('ctrn-')))) return
 
   if (height >= 5.5 && eraId === 'today' && giudeccaFacadeWall(properties)) return { variant: 'giudecca' }
   const evidence = featureEvidence(eraId, id)
@@ -246,8 +247,8 @@ export function domesticWallPaint(eraId, fallback) {
     ['!', ['all', ['>=', ['number', ['get', 'building_lon'], 0], west], ['<=', ['number', ['get', 'building_lon'], 0], east],
       ['>=', ['number', ['get', 'building_lat'], 0], south], ['<=', ['number', ['get', 'building_lat'], 0], north]]],
     ['any',
-      ['all', ['==', ['get', 'height_source'], 'atlas-modern-massing'], ['==', ['slice', ['get', 'building_id'], 0, 4], 'osm-']],
-      ['all', ['==', ['get', 'height_source'], 'arpav-ctrn-edifici'], ['==', ['slice', ['get', 'building_id'], 0, 5], 'ctrn-']],
+      ['all', ['in', ['get', 'height_source'], ['literal', modernStockSources]], ['==', ['slice', ['get', 'building_id'], 0, 4], 'osm-']],
+      ['all', ['==', ['get', 'height_source'], surveySource], ['==', ['slice', ['get', 'building_id'], 0, 5], 'ctrn-']],
     ],
   ], ['coalesce', ['get', ['get', 'building_id'], ['literal', colours]], previous], previous]
 }
