@@ -4,14 +4,20 @@
   "date": "2026-11-25",
   "reviewer": "Independent fixed-packet research",
   "status": "corrections-required",
-  "draw": {
+  "frozenDraw": {
     "run": "source-verification-8058ed684a30-1",
     "sha256": "094c3f54a1a5a0450ee890d22d7544a845eb8fbf57db9298ec14e66556a11bc0",
+    "source": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/9a7bbb29faa1124201f411c41f58fcf1e72e5876/public/reviews/building-draws.json",
+    "blob": "392968902afde7a5bbf26d7dae689d4388f7fc66",
     "recordHref": "../building-draws.json",
     "inventoryComplete": false,
     "population": 616,
     "ordinaryCount": 31,
-    "mandatoryCount": 14
+    "mandatoryCount": 14,
+    "note": {
+      "en": "This audit reviewed the draw as published before the 1808 parcels replaced the 1913 stock walls. The current packet keeps the same ordinary rows and adds the mandatory canal and ground records from the dated event list.",
+      "it": "Questa verifica ha esaminato l’estrazione pubblicata prima che i lotti del 1808 sostituissero i muri del 1913. Il campione attuale conserva le stesse righe ordinarie e aggiunge le schede obbligatorie di canali e terreni dall’elenco degli eventi datati."
+    }
   },
   "historicalScore": {
     "status": "pending",
