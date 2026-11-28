@@ -68,7 +68,14 @@
         "it": "Wikipedia in italiano attribuisce alla cattedrale ricostruita dopo l’incendio del 1120 tre navate, la facciata tripartita e absidi circolari."
       }
     },
-    "san-moise": {"dateIt": "Orti e vigne lungo il Canale nel 1144. Cippi di confine nel 1191."},
+    "san-moise": {
+      "dateIt": "Orti e vigne lungo il Canale nel 1144. Cippi di confine nel 1191.",
+      "campanileNotDrawn": {
+        "sourceIds": ["itwiki-san-moise"],
+        "en": "Italian Wikipedia calls the campanile the only surviving element of the medieval church, spared by the rebuilding of 1632 and raised in the sixteenth century, but gives no medieval date or height, so it is not drawn.",
+        "it": "Wikipedia in italiano indica il campanile come unico elemento superstite della chiesa medievale, risparmiato dalla ricostruzione del 1632 e sopraelevato nel Cinquecento, ma non ne dà la data medievale né l’altezza, perciò non è disegnato."
+      }
+    },
     "santa-maria-zobenigo": {"dateIt": "L’incendio del 976 distrusse 300 mansiones tra le cappelle ducali e Santa Maria Jubanico (Giovanni Diacono, tramite Dorigo). Un atto del febbraio 1199 descrive un edificio in legno coperto di coppi."},
     "san-salvador": {
       "dateIt": "Atto del 1153.",
@@ -252,6 +259,7 @@
     "itwiki-san-samuele": {"title": "Italian Wikipedia, ‘Chiesa di San Samuele’", "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Samuele"},
     "itwiki-san-nicolo-mendicoli": {"title": "Italian Wikipedia, ‘Chiesa di San Nicolò dei Mendicoli’", "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Nicol%C3%B2_dei_Mendicoli"},
     "itwiki-san-salvador": {"title": "Italian Wikipedia, ‘Chiesa di San Salvador’", "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Salvador"},
+    "itwiki-san-moise": {"title": "Italian Wikipedia, ‘Chiesa di San Moisè’", "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Mois%C3%A8"},
     "itwiki-san-cassiano": {"title": "Italian Wikipedia, ‘Chiesa di San Cassiano (Venezia)’", "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Cassiano_(Venezia)"},
     "itwiki-san-pietro-castello": {"title": "Italian Wikipedia, ‘Basilica di San Pietro di Castello’", "url": "https://it.wikipedia.org/wiki/Basilica_di_San_Pietro_di_Castello"},
     "itwiki-angelo-raffaele": {"title": "Italian Wikipedia, ‘Chiesa dell’Angelo Raffaele’", "url": "https://it.wikipedia.org/wiki/Chiesa_dell%27Angelo_Raffaele"},
