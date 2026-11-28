@@ -241,12 +241,11 @@
   ],
   "recheck": {
     "commits": [
-      "a738bbbc",
-      "44f6c2e4"
+      "a738bbbc"
     ],
     "scope": "Only the failed attributes above and the features with the same cause in this row.",
     "result": "Every terrain cell and every open-ground or water site feature of the row now grades the roof N. The Malamocco records agree between c. 1200 and c. 1346. Only the San Nicolò terrain remains open.",
-    "tests": "test/northern-lagoon-rows.test.js: three new tests failed before the fixes and pass after them."
+    "tests": "test/northern-lagoon-rows.test.js: the two new roof and Malamocco tests failed before the fix and pass after it."
   },
   "bakeCorrections": [
     {
