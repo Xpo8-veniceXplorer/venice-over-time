@@ -27,7 +27,8 @@ const grades = {
   position: 'C',
   footprint: 'D',
   height: 'D',
-  roof: 'D',
+  // Terrain has no roof in any edition.
+  roof: 'N',
   appearance: 'D',
   date: 'C',
 }

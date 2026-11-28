@@ -1,0 +1,612 @@
+{
+ "area": "dorsoduro",
+ "edition": "1997",
+ "key": "dorsoduro/1997",
+ "stage": "independent",
+ "status": "corrections-required",
+ "reviewer": "Independent final review · dorsoduro (Claude)",
+ "date": "2026-11-28",
+ "record": "/reviews/district-audits/dorsoduro-1997-independent-final.json",
+ "note": {
+  "en": "The corrections of PR #265 hold: churches, huts and industrial buildings take their own types, the Cubo court is closed and the bulk profiles take the pipeline grades. But the signed packet still grades 18 walls D where the 1997 pipeline records a C inference, and the Calle Gambara wall keeps D grades and a 5 m placeholder where the pipeline estimates 19.33 m from the surveyed eaves. A sampled wall fails on five attributes, 5.2% of those checked, so the row stays open until the next bake applies these corrections.",
+  "it": "Le correzioni della PR #265 reggono: chiese, capanni ed edifici industriali hanno i propri tipi, la corte del Cubo è chiusa e i profili generici seguono i gradi della pipeline. La scheda firmata assegna però ancora il grado D a 18 murature per cui la pipeline del 1997 registra un’inferenza di grado C, e il muro di calle Gambara conserva gradi D e un’altezza provvisoria di 5 m dove la pipeline stima 19,33 m dalle gronde rilevate. Un muro del campione non regge su cinque attributi, il 5,2% di quelli verificati, perciò il settore resta aperto finché la prossima elaborazione non applica queste correzioni."
+ },
+ "method": {
+  "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row, on the shipped tiles of origin/main 0beff464 (unchanged at 5464110d). Twelve ordinary walls were drawn from the decoded tiles with auditPlan’s hash order and run ID, and every mandatory ID from mandatoryAuditIds was added. Each attribute was traced to its reader card, its cited source and the tile geometry, and the row was viewed from its fixed district cameras and the Accademia and Salute approaches in Chrome.",
+  "it": "Un solo passaggio di revisione secondo le regole del proprietario del 28 novembre, svolto da un agente Claude che non ha costruito la sezione, sulle tessere pubblicate di origin/main 0beff464 (invariate in 5464110d). Dalle tessere decodificate sono state estratte dodici murature ordinarie secondo l’ordine di hash e l’identificativo di estrazione di auditPlan, e sono state aggiunte tutte le voci obbligatorie di mandatoryAuditIds. Ogni attributo è stato confrontato con la scheda del lettore, la fonte citata e la geometria delle tessere, e la sezione è stata osservata in Chrome dalle inquadrature fisse del sestiere e dagli accessi all’Accademia e alla Salute."
+ },
+ "reviewedHead": "0beff464057755c8d47dc1839b961dcab16b05ca",
+ "sample": {
+  "run": "dorsoduro-1997-final-0beff464",
+  "method": "auditPlan’s SHA-256 order over [area, edition, run, id] of the decoded tile inventory; the first 12 IDs are the sample.",
+  "population": 666,
+  "ordinary": [
+   "osm-1388437500-251656516714aac4",
+   "osm-1388414470-50da405386b67d73",
+   "osm-20901570-bf5073b52ef49174",
+   "osm-18047380-fbb9104cbe1fe16d",
+   "osm-18047380-dc956c194ac31259",
+   "osm-560545670-c07e0ee68eb5c3e7",
+   "osm-19269730-92881a9ff8c9ef6d",
+   "osm-23758130-f2edd4de6510847c",
+   "osm-19270040-fe4d9fbc854d19a0",
+   "osm-18047380-76dd9ba433adeffd",
+   "osm-19269730-fd2fdad04263f244",
+   "osm-18047380-c5dbe6d33c81a70a"
+  ],
+  "mandatory": [
+   "accademia-1986-structure",
+   "accademia-2017-2018-restoration",
+   "osm-19269730-97040a654017b1be",
+   "period-city-rio-dei-sechi-fill",
+   "ponte-dell-accademia",
+   "ponte-dell-accademia-1854",
+   "ponte-dell-accademia-1913",
+   "ponte-dell-accademia-1933",
+   "salute-landing-deck-1997",
+   "santa-maria-della-salute",
+   "santa-maria-della-salute-1630",
+   "santa-maria-della-salute-1687"
+  ]
+ },
+ "audit": {
+  "attributesChecked": 96,
+  "failed": 5,
+  "failureRate": 0.0521,
+  "threshold": 0.02,
+  "visibleErrors": 0,
+  "verdict": "corrections-required",
+  "ordinaryAttributes": 72,
+  "mandatoryFeatureAttributes": 24,
+  "mandatoryEvents": 8,
+  "ordinary": [
+   {
+    "id": "osm-1388437500-251656516714aac4",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "date": "C"
+    },
+    "tileGrades": "CCCCCC",
+    "sourceIds": [
+     "today"
+    ],
+    "check": "Tile wall 20 m (base 0 m), slots 6–6, evidence key y2, height source period-city-1997. Outline overlap with city-1997 0.995; source height 13.1 m.",
+    "decision": "holds"
+   },
+   {
+    "id": "osm-1388414470-50da405386b67d73",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "date": "C"
+    },
+    "tileGrades": "CCCCCC",
+    "sourceIds": [
+     "arpav-ctrn-edifici",
+     "today",
+     "trincanato-housing"
+    ],
+    "check": "Tile wall 8.8 m (base 0 m), slots 6–6, evidence key y1, height source period-city-1997. Outline overlap with city-1997 1.0; source height 8.8 m.",
+    "decision": "holds"
+   },
+   {
+    "id": "osm-20901570-bf5073b52ef49174",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "date": "C"
+    },
+    "tileGrades": "CCCCCC",
+    "sourceIds": [
+     "arpav-ctrn-edifici",
+     "today",
+     "trincanato-housing"
+    ],
+    "check": "Tile wall 7.04 m (base 0 m), slots 6–6, evidence key y5, height source period-city-1997. Outline overlap with city-1997 0.989; source height 7.04 m.",
+    "decision": "holds"
+   },
+   {
+    "id": "osm-18047380-fbb9104cbe1fe16d",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "date": "C"
+    },
+    "tileGrades": "CCCCCC",
+    "sourceIds": [
+     "arpav-ctrn-edifici",
+     "today",
+     "trincanato-housing"
+    ],
+    "check": "Tile wall 12.8 m (base 0 m), slots 6–6, evidence key y5, height source period-city-1997. Outline overlap with city-1997 0.999; source height 12.8 m.",
+    "decision": "holds"
+   },
+   {
+    "id": "osm-18047380-dc956c194ac31259",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "date": "C"
+    },
+    "tileGrades": "CCCCCC",
+    "sourceIds": [
+     "arpav-ctrn-edifici",
+     "today",
+     "trincanato-housing"
+    ],
+    "check": "Tile wall 9.86 m (base 0 m), slots 6–6, evidence key y1, height source period-city-1997. Outline overlap with city-1997 1.0; source height 9.86 m.",
+    "decision": "holds"
+   },
+   {
+    "id": "osm-560545670-c07e0ee68eb5c3e7",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "date": "C"
+    },
+    "tileGrades": "CCCCCC",
+    "sourceIds": [
+     "arpav-ctrn-edifici",
+     "today",
+     "trincanato-housing"
+    ],
+    "check": "Tile wall 7.55 m (base 0 m), slots 6–6, evidence key y1, height source period-city-1997. Outline overlap with city-1997 0.989; source height 7.55 m.",
+    "decision": "holds"
+   },
+   {
+    "id": "osm-19269730-92881a9ff8c9ef6d",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "date": "C"
+    },
+    "tileGrades": "CCCCCC",
+    "sourceIds": [
+     "arpav-ctrn-edifici",
+     "today",
+     "trincanato-housing"
+    ],
+    "check": "Tile wall 13.1 m (base 0 m), slots 6–6, evidence key y1, height source period-city-1997. Outline overlap with city-1997 1.0; source height 13.1 m.",
+    "decision": "holds"
+   },
+   {
+    "id": "osm-23758130-f2edd4de6510847c",
+    "grades": {
+     "position": "D",
+     "footprint": "D",
+     "height": "C",
+     "roof": "D",
+     "appearance": "D",
+     "date": "D"
+    },
+    "tileGrades": "DDCDDD",
+    "sourceIds": [
+     "1997",
+     "arpav-ctrn-edifici",
+     "atlas-modern-massing",
+     "dorsoduro-1997-iuav-1994",
+     "dorsoduro-1997-iuav-1999",
+     "dorsoduro-1997-national-colour",
+     "mase-orthophoto-1994-1998",
+     "today"
+    ],
+    "check": "Tile wall 17.51 m (base 0 m), slots 6–6, evidence key y5, height source period-city-1997. Outline overlap with city-1997 0.998; source height 17.51 m. The signed packet keeps D on position, footprint, roof, appearance and date (disposition “unlocated”). Its own research note locates the bar on the plan and the 2000 aerial at the Cotonificio boundary, and the 1997 pipeline records a C inference for each.",
+    "decision": "fails"
+   },
+   {
+    "id": "osm-19270040-fe4d9fbc854d19a0",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "date": "C"
+    },
+    "tileGrades": "CCCCCC",
+    "sourceIds": [
+     "arpav-ctrn-edifici",
+     "today",
+     "trincanato-housing"
+    ],
+    "check": "Tile wall 13.1 m (base 0 m), slots 6–6, evidence key y8, height source period-city-1997. Outline overlap with city-1997 0.995; source height 13.1 m.",
+    "decision": "holds"
+   },
+   {
+    "id": "osm-18047380-76dd9ba433adeffd",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "date": "C"
+    },
+    "tileGrades": "CCCCCC",
+    "sourceIds": [
+     "arpav-ctrn-edifici",
+     "today",
+     "trincanato-housing"
+    ],
+    "check": "Tile wall 13.16 m (base 0 m), slots 6–6, evidence key y5, height source period-city-1997. Outline overlap with city-1997 1.0; source height 13.16 m.",
+    "decision": "holds"
+   },
+   {
+    "id": "osm-19269730-fd2fdad04263f244",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "date": "C"
+    },
+    "tileGrades": "CCCCCC",
+    "sourceIds": [
+     "arpav-ctrn-edifici",
+     "today",
+     "trincanato-housing"
+    ],
+    "check": "Tile wall 4.66 m (base 0 m), slots 6–6, evidence key y5, height source period-city-1997. Outline overlap with city-1997 0.996; source height 4.66 m.",
+    "decision": "holds"
+   },
+   {
+    "id": "osm-18047380-c5dbe6d33c81a70a",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "date": "C"
+    },
+    "tileGrades": "CCCCCC",
+    "sourceIds": [
+     "arpav-ctrn-edifici",
+     "today",
+     "trincanato-housing"
+    ],
+    "check": "Tile wall 11.34 m (base 0 m), slots 6–6, evidence key y5, height source period-city-1997. Outline overlap with city-1997 1.0; source height 11.34 m.",
+    "decision": "holds"
+   }
+  ],
+  "mandatory": [
+   {
+    "id": "osm-19269730-97040a654017b1be",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "D",
+     "roof": "D",
+     "appearance": "D",
+     "date": "C"
+    },
+    "sourceIds": [
+     "osm-way-232457681",
+     "aima-landing-salute",
+     "ferry-platform-ledger",
+     "vantor-landing-salute",
+     "osm-way-175330376",
+     "osm-way-352859838",
+     "osm-way-1488125833"
+    ],
+    "decision": "holds",
+    "check": "Covered landing shelter documented from the AIMA mosaic, the ferry ledger, OpenStreetMap and the 2025 Vantor image. Height, roof and appearance D: the 5 m display height, flat cap and colours are unmeasured, as the earlier audits accepted. Not one of the eight detailed sites."
+   },
+   {
+    "id": "ponte-dell-accademia",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "N",
+     "appearance": "C",
+     "date": "C"
+    },
+    "sourceIds": [
+     "ponte-dell-accademia-osm",
+     "1997",
+     "ponte-dell-accademia-1854",
+     "1913",
+     "ponte-dell-accademia-1933",
+     "accademia-revellini"
+    ],
+    "decision": "holds",
+    "check": "Timber-clad arch in all three fixed cameras, after Miozzi’s design and the 1984–86 rebuild on steel arches. Height C, roof N, date C; no D."
+   },
+   {
+    "id": "salute-landing-deck-1997",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "D",
+     "roof": "N",
+     "appearance": "D",
+     "date": "C"
+    },
+    "sourceIds": [
+     "aima-landing-salute",
+     "ferry-platform-ledger",
+     "osm-way-232457681"
+    ],
+    "decision": "holds",
+    "check": "Open shore approach of the Salute landing from the AIMA mosaic, the ferry ledger and OpenStreetMap. Height and appearance D for an unmeasured deck, as the earlier audits accepted; roof N after #261."
+   },
+   {
+    "id": "santa-maria-della-salute",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "date": "C"
+    },
+    "sourceIds": [
+     "santa-maria-della-salute-osm",
+     "1997",
+     "salute-diedo-section",
+     "salute-diedo-full-section",
+     "santa-maria-della-salute-1630",
+     "santa-maria-della-salute-1687"
+    ],
+    "decision": "holds",
+    "check": "Both domes, drum and campanili in all three fixed cameras. Position and footprint C from the mapped outline and Diedo’s sections (Internet Archive), the rest C or B; no D."
+   },
+   {
+    "id": "accademia-1986-structure",
+    "dates": [
+     1986,
+     1986
+    ],
+    "status": "record-needed",
+    "decision": "holds",
+    "check": "The Accademia and Salute records list this dated change, and the fixed cameras show the state it implies at this edition."
+   },
+   {
+    "id": "accademia-2017-2018-restoration",
+    "dates": [
+     2017,
+     2018
+    ],
+    "status": "record-needed",
+    "decision": "holds",
+    "check": "The Accademia and Salute records list this dated change, and the fixed cameras show the state it implies at this edition."
+   },
+   {
+    "id": "period-city-rio-dei-sechi-fill",
+    "dates": [
+     1883,
+     1951
+    ],
+    "dateGrade": "C",
+    "decision": "holds",
+    "check": "Register dates 1883–1951, date grade C. The scene shows the after state at this edition, as the effect slots give."
+   },
+   {
+    "id": "ponte-dell-accademia-1854",
+    "dates": [
+     1854,
+     1854
+    ],
+    "status": "record-needed",
+    "decision": "holds",
+    "check": "The Accademia and Salute records list this dated change, and the fixed cameras show the state it implies at this edition."
+   },
+   {
+    "id": "ponte-dell-accademia-1913",
+    "dates": [
+     1913,
+     1913
+    ],
+    "status": "period-depiction",
+    "decision": "holds",
+    "check": "The Accademia and Salute records list this dated change, and the fixed cameras show the state it implies at this edition."
+   },
+   {
+    "id": "ponte-dell-accademia-1933",
+    "dates": [
+     1933,
+     1933
+    ],
+    "status": "record-needed",
+    "decision": "holds",
+    "check": "The Accademia and Salute records list this dated change, and the fixed cameras show the state it implies at this edition."
+   },
+   {
+    "id": "santa-maria-della-salute-1630",
+    "dates": [
+     1630,
+     1630
+    ],
+    "status": "record-needed",
+    "decision": "holds",
+    "check": "The Accademia and Salute records list this dated change, and the fixed cameras show the state it implies at this edition."
+   },
+   {
+    "id": "santa-maria-della-salute-1687",
+    "dates": [
+     1687,
+     1687
+    ],
+    "status": "record-needed",
+    "decision": "holds",
+    "check": "The Accademia and Salute records list this dated change, and the fixed cameras show the state it implies at this edition."
+   }
+  ],
+  "sources": {
+   "arpav-ctrn-edifici": "ARPAV CTRN Edifici layer (resolves)",
+   "today": "OpenStreetMap extract of 15 November 2026 (ODbL)",
+   "trincanato-housing": "Trincanato, Venezia minore (1948), Internet Archive record (resolves)"
+  }
+ },
+ "findings": [
+  {
+   "ids": [
+    "osm-23758130-f2edd4de6510847c"
+   ],
+   "attributes": [
+    "position",
+    "footprint",
+    "roof",
+    "appearance",
+    "date"
+   ],
+   "stated": {
+    "position": "D",
+    "footprint": "D",
+    "roof": "D",
+    "appearance": "D",
+    "date": "D"
+   },
+   "finding": "Under the owner’s rule of 27 November, an ordinary building takes D only when nothing beyond the presence of built land is known. The disposition’s own note locates the bar on the plan and the 2000 aerial, and the 1997 pipeline records a C inference for every attribute. The earlier editor scored the same packet grades fails-rule-d (dorsoduro-1997-editor.json, draw 14).",
+   "resolution": "Needs a re-bake: the packet is an input of scripts/ordinary_review.py and the tiles carry the D grades. See bakeCorrections."
+  },
+  {
+   "ids": [
+    "osm-19269730-c4878cc25064f2d5"
+   ],
+   "attributes": [
+    "position",
+    "footprint",
+    "height",
+    "roof",
+    "appearance",
+    "date"
+   ],
+   "stated": {
+    "position": "D",
+    "footprint": "D",
+    "height": "D",
+    "roof": "D",
+    "appearance": "D",
+    "date": "D"
+   },
+   "finding": "Re-check of the placeholderHeights correction from dorsoduro-1997-editor.json: 19 of the 20 walls now carry the pipeline height. The held Calle Gambara wall still draws 5 m with every grade D where the pipeline estimates 19.33 m from the surveyed eaves.",
+   "resolution": "Needs a re-bake. See bakeCorrections."
+  }
+ ],
+ "recheck": {
+  "scope": "Only the features of the earlier 1997 editor findings that PR #265 applied: retire-bulk-1997-profiles, church-components, osm-building-types, santa-marta-cubo-court and download-height-grade.",
+  "result": "Bulk profiles: 647 of the 666 walls draw the pipeline’s grades (643 at C throughout, four with a dated B). The other 19 keep packet grades: the 15 dispositions and three Formenti profiles with the pipeline height, and the held Gambara wall with its placeholder. Church components: all 62 draw facade_type none. Building types: 28 none, 17 institutional and 9 industrial among the 54. Cubo court: osm-23758150-0fbc4444c2cdf5fc has no inner ring and no pitched cap in 1997 and cites santa-marta-cubo-court-opened; the court is open in Today. Download: public/reviews/ordinary/dorsoduro-1997.json now lists the pipeline height grade per wall."
+ },
+ "bakeCorrections": [
+  {
+   "id": "dorsoduro-1997-signed-packet-d-grades",
+   "editions": [
+    "1997"
+   ],
+   "attributes": [
+    "position",
+    "footprint",
+    "roof",
+    "appearance",
+    "date"
+   ],
+   "problem": {
+    "en": "The 15 signed dispositions under the unlocated profile keep D on position, footprint, roof, appearance and date, and the three Formenti profiles keep D on roof and appearance, where the 1997 pipeline records a C inference with its reasoning. PR #265 gave them the pipeline height only.",
+    "it": "Le 15 disposizioni firmate del profilo unlocated mantengono il grado D per posizione, sagoma, copertura, aspetto e data, e i tre profili Formenti per copertura e aspetto, dove la pipeline del 1997 registra un’inferenza di grado C con il suo ragionamento. La PR #265 ha assegnato loro solo l’altezza della pipeline."
+   },
+   "fix": {
+    "en": "Let the pipeline’s grades and reasoning apply to every attribute the packet grades D, keeping each disposition’s research note and sources alongside, then re-bake 1997.",
+    "it": "Applicare i gradi e il ragionamento della pipeline a ogni attributo che la scheda classifica D, conservando accanto la nota di ricerca e le fonti di ciascuna disposizione, poi rielaborare il 1997."
+   },
+   "featureIds": {
+    "unlocatedDispositions": [
+     "osm-1388413090-117cfbc18c9d254c",
+     "osm-20804300-4e946e77c3432c3c",
+     "osm-20804300-53dc9ee65759e2ef",
+     "osm-20804300-54775d1d87447d9a",
+     "osm-20804300-79e53a76693123da",
+     "osm-20804300-be21bde23e8919f2",
+     "osm-20804300-c6dcfc52e02f8f33",
+     "osm-20804300-ce009909eb899176",
+     "osm-20804300-e4a96155c4b70345",
+     "osm-20901570-65e0f459f8cb15a5",
+     "osm-20901570-6a567a2e66a3b279",
+     "osm-20901570-8ce1f2ce68772606",
+     "osm-20901570-dfbdf4a2fa08b76a",
+     "osm-23758130-00a9a3bb9d2b181e",
+     "osm-23758130-f2edd4de6510847c"
+    ],
+    "formentiProfiles": [
+     "osm-20804300-16cd6fba9e7834f1",
+     "osm-20804300-22dc23d32e279751",
+     "osm-20804300-d25f92ec62ccd8de"
+    ]
+   }
+  },
+  {
+   "id": "dorsoduro-calle-gambara-placeholder",
+   "editions": [
+    "1997",
+    "today"
+   ],
+   "attributes": [
+    "position",
+    "footprint",
+    "height",
+    "roof",
+    "appearance",
+    "date"
+   ],
+   "problem": {
+    "en": "The held Calle Gambara wall osm-19269730-c4878cc25064f2d5 is drawn at a 5 m placeholder with all six grades D in 1997, and at 5 m with height D in Today, although the pipeline estimates 19.33 m: the lower median of the eaves of the 39 CTRN records located in the outline, which record 2833869 supplies (grade A in today-heights). The wall is a 3,860 m² courtyard block on the Grand Canal about 40 m west of the Accademia bridge foot, beside 9–14 m neighbours. The 1997 editor asked for the pipeline height (placeholderHeights); the re-bake kept the hold (docs/period-city.md, open items).",
+    "it": "Il muro di calle Gambara osm-19269730-c4878cc25064f2d5, in sospeso, è disegnato con un’altezza provvisoria di 5 m e tutti e sei i gradi D nel 1997, e con 5 m e altezza D in Oggi, benché la pipeline stimi 19,33 m: la mediana inferiore delle gronde dei 39 record CTRN che ricadono nella sagoma, fornita dal record 2833869 (grado A in today-heights). Il muro è un blocco a corte di 3.860 m² sul Canal Grande, circa 40 m a ovest dell’attacco del ponte dell’Accademia, accanto a edifici di 9–14 m. Il curatore del 1997 aveva chiesto l’altezza della pipeline; la rielaborazione ha mantenuto la sospensione (docs/period-city.md, questioni aperte)."
+   },
+   "fix": {
+    "en": "Scope the Calle Gambara entry of heldWalls (src/domestic-facades.js), which scripts/period-city-bespoke.mjs turns into the held reason in every edition, to 1500–1913, so that 1997 and Today take the pipeline height and grades. Apply it with the packet correction above and re-bake. The 1846 courtyard record is not affected.",
+    "it": "Limitare al 1500–1913 la voce di calle Gambara in heldWalls (src/domestic-facades.js), che scripts/period-city-bespoke.mjs traduce nel motivo held in ogni edizione, perché nel 1997 e in Oggi si applichino altezza e gradi della pipeline. Applicarla insieme alla correzione della scheda qui sopra e rielaborare. La scheda della corte del 1846 non cambia."
+   },
+   "featureIds": {
+    "1997": [
+     "osm-19269730-c4878cc25064f2d5"
+    ],
+    "today": [
+     "osm-19269730-c4878cc25064f2d5"
+    ]
+   }
+  }
+ ],
+ "followUps": [],
+ "checksRun": [
+  "node scripts/city-audit-tiles.mjs | uv run --with shapely==2.2.0 python scripts/city-audit-inventory.py --area dorsoduro --era <era> --run <run> | node scripts/evidence-audit.mjs sample -; the first 12 of the hashed order are the sample.",
+  "Reader cards from featureCard and pipelineEvidence for every sampled wall; outline overlap and height against blocks-1500, blocks-c1729, parcels-1846 or city-1997 (shapely 2.2.0, UTM 33N).",
+  "featureEvidence for every mandatory ID; detailed-site source URLs fetched (LOC and IUAV answer automated requests with 403; every other URL resolved).",
+  "Water check: no Dorsoduro wall overlaps a dated water surface of public/city/revisions.geojson by more than 2 m² in any edition.",
+  "Double-roof check: no two Dorsoduro walls overlap by more than 4 m² in 1500–1913; one 4.8 m² overlap between two stock components in 1997 and Today.",
+  "Fixed cameras: scripts/review-cameras.mjs (generateReviewGallery) on a local release build, Dorsoduro overview and boundary plus the Accademia and Salute first, second and third approaches, PLAYWRIGHT_CHROMIUM_CHANNEL=chrome."
+ ],
+ "registryEntry": {
+  "status": "corrections-required",
+  "reviewer": "Independent final review · dorsoduro (Claude)",
+  "date": "2026-11-28",
+  "note": {
+   "en": "The corrections of PR #265 hold: churches, huts and industrial buildings take their own types, the Cubo court is closed and the bulk profiles take the pipeline grades. But the signed packet still grades 18 walls D where the 1997 pipeline records a C inference, and the Calle Gambara wall keeps D grades and a 5 m placeholder where the pipeline estimates 19.33 m from the surveyed eaves. A sampled wall fails on five attributes, 5.2% of those checked, so the row stays open until the next bake applies these corrections.",
+   "it": "Le correzioni della PR #265 reggono: chiese, capanni ed edifici industriali hanno i propri tipi, la corte del Cubo è chiusa e i profili generici seguono i gradi della pipeline. La scheda firmata assegna però ancora il grado D a 18 murature per cui la pipeline del 1997 registra un’inferenza di grado C, e il muro di calle Gambara conserva gradi D e un’altezza provvisoria di 5 m dove la pipeline stima 19,33 m dalle gronde rilevate. Un muro del campione non regge su cinque attributi, il 5,2% di quelli verificati, perciò il settore resta aperto finché la prossima elaborazione non applica queste correzioni."
+  },
+  "record": "/reviews/district-audits/dorsoduro-1997-independent-final.json"
+ }
+}
