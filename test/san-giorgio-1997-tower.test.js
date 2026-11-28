@@ -147,5 +147,9 @@ test('the 1997 wall card discloses the survey transfer in English and Italian', 
       : ['69–70,5 m', '13,3–13,5 m', 'rialzo di 13,3 m', 'piano di campagna disegnato', 'copia in bronzo', 'rivestimento verde', 'balaustra']
     for (const text of ['56–57 m', '54–59 m', '66–73 m', '12–15 m', 'ZMPS', ...localized]) assert.ok(card.includes(text))
   }
-  assert.doesNotMatch(featureCard('today', 'ordinary-building', 'en', properties), /ZMPS/)
+  // Today carries the model forward with the same card, which says so. Other editions draw the stock parts.
+  const today = featureCard('today', 'ordinary-building', 'en', properties)
+  assert.match(today, /ZMPS/)
+  assert.match(today, /Today carries the same model forward/)
+  assert.doesNotMatch(featureCard('1913', 'ordinary-building', 'en', properties), /ZMPS/)
 })
