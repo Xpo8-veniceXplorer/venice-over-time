@@ -702,6 +702,12 @@ const riosaEvidenceNote = {
   ],
 }
 
+// The earlier Castello 1500 review's scene check: the final review does not repeat it.
+const castello1500SceneCheck = bi(
+  '26 November 2026. The normal 1500 scene shows open lagoon over the site of the later Piemonte dock and headland. The camera check after release #24 confirmed it in flat and 3D views. Today shows the dock, and its outline can appear on the modern reference map in Period Tracings.',
+  '26 novembre 2026. Nella scena ordinaria del 1500 la laguna aperta copre l’area del futuro bacino Piemonte e della penisola adiacente. Il controllo dopo l’aggiornamento n. 24 lo ha confermato nelle viste in pianta e in 3D. Il bacino compare nella scena Oggi e il suo contorno può apparire sulla carta moderna di riferimento dei Tracciati storici.',
+)
+
 const fixedPacketAudits = {
   'san-marco/1913': {
     record: '/reviews/district-audits/san-marco-1913.json',
@@ -759,6 +765,7 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
     const sourceIds = [...new Set([...geometry.sourceIds, ...(datedGap?.sources ?? []),
       ...[...detailed, ...relatedRevisions, ...activeVolumes, ...localWalls, ...localSurfaces].flatMap((id) => featureEvidence(eraId, id).sourceIds)])]
     const { review, status } = areaReview(areaId, eraId)
+    if (areaId === 'castello' && eraId === '1500') review.independent = { ...review.independent, followUp: castello1500SceneCheck }
     return {
       area: name, areaId, eraId, extent, owner: name,
       review, status,

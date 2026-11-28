@@ -58,7 +58,14 @@ function checkInventories(early, late, combined) {
     const registered = areaReview(row.areaId, row.eraId).review
     for (const [stage, { recordHref, ...decision }] of Object.entries(review)) {
       const { recordHref: lateHref, ...lateDecision } = lateReview[stage]
-      assert.deepEqual(decision, registered[stage])
+      if (row.areaId === 'castello' && row.eraId === '1500' && stage === 'independent') {
+        const { followUp, ...finalDecision } = decision
+        assert.deepEqual(finalDecision, registered.independent)
+        assert.match(followUp.en, /^26 November 2026\. The normal 1500 scene shows open lagoon/)
+        assert.match(followUp.it, /^26 novembre 2026\. Nella scena ordinaria del 1500 la laguna aperta/)
+      } else {
+        assert.deepEqual(decision, registered[stage])
+      }
       assert.deepEqual(lateDecision, decision)
       if (!decision.record?.startsWith('/reviews/')) {
         assert.equal(recordHref, undefined)
