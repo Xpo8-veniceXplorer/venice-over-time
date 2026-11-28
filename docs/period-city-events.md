@@ -77,7 +77,7 @@ The bake carries every 1808 parcel into 1846–1913 unless an event removes it. 
 
 - **Corpus Domini, Santa Maria dei Servi and Santa Marina (B).** The Austrian cadastre sheets Cannaregio XI, Cannaregio VIII and Castello II were read through the archive’s IIIF service.
   - **Corpus Domini.** Cannaregio XI shows the convent ground as one unbuilt parcel and the church front as the “Campo del Corpus Domini”.
-  - **Servi.** Cannaregio VIII shows the church nave, the west and east wings and most of both cloisters as open parcels. Buildings still stand on both fondamente: the north range, the north-east cloister’s frontage, a block north of the church’s north-west corner, and the south chapels. The sheet was fitted to the 1808 vector at three points with residuals under 1 m. The event records the cleared and the surviving parts as separate polygons cut from the 1808 outlines. Only the east wing is cleared whole, so a bake has to cut the other parcels.
+  - **Servi.** Cannaregio VIII shows the church nave, the west and east wings and most of both cloisters as open parcels. Buildings still stand on both fondamente: the north range, the north-east cloister’s frontage, a block north of the church’s north-west corner, the south chapels and a small building by the passage. The sheet was fitted to the 1808 vector at three points with residuals under 1 m. The event records the cleared and the surviving parts as separate polygons cut from the 1808 outlines. Only the east wing is cleared whole, so a bake has to cut the other parcels.
   - **Santa Marina.** Castello II shows houses, not a church.
 - **Sant’Agostin (B)**, demolished in 1872–73. Tassini’s 1872 edition reports the work in progress.
 - **The Santa Ternita bell tower (A).** The *Gazzetta di Venezia* of 15 December 1880 reports its collapse, and gives it as 22 m tall.
@@ -128,6 +128,7 @@ These visible changes were found but not entered, because no dated source was re
 - the Celestia church, demolished after 1810 on no dated source
 - the churches of San Daniele (demolished 1839) and the Santo Sepolcro, which the register folds into their convents’ large outlines (relation/59 and relation/96), so no church outline can be removed on its own
 - the replacement footprints and dates for San Severo’s prisons (after 1829) and the Albergo Luna on the Ascensione site
+- the Sant’Agostin bell tower, held: the 1808 parcel SH (geometry 15921) holds the tower, the cemetery and part of a rented house, and no source read dates the tower’s end, so the parcel stays standing
 - buildings that went up on the cleared Corpus Domini ground and have no footprint: a long range and a house on the Austrian sheet, the railway wax works (c. 1863), warehouses (c. 1886) and Direzione Compartimentale (1913)
 - the Patronato for women released from prison, begun on the Servi site on 30 June 1862, which OpenStreetMap maps only as part of larger blocks
 

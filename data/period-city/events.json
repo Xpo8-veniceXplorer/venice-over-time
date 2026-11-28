@@ -6396,7 +6396,7 @@
       "geometryRef": [
         {
           "type": "repo",
-          "role": "after",
+          "role": "site",
           "file": "data/district-work/castello.json",
           "ids": [
             "castello-palazzo-esposizione-site-1913"
@@ -8548,6 +8548,46 @@
           "role": "before",
           "coordinates": [
             [
+              12.3314223,
+              45.4446695
+            ],
+            [
+              12.3314001,
+              45.4446433
+            ],
+            [
+              12.3313495,
+              45.4445552
+            ],
+            [
+              12.3313251,
+              45.4445064
+            ],
+            [
+              12.3311532,
+              45.4445482
+            ],
+            [
+              12.3312652,
+              45.4445208
+            ],
+            [
+              12.3311397,
+              45.4442827
+            ],
+            [
+              12.3307873,
+              45.4443638
+            ],
+            [
+              12.3307665,
+              45.4443214
+            ],
+            [
+              12.3304253,
+              45.4443962
+            ],
+            [
               12.3303371,
               45.4441967
             ],
@@ -8636,75 +8676,55 @@
               45.4443064
             ],
             [
-              12.3318235,
-              45.4445651
+              12.331793,
+              45.4445229
             ],
             [
-              12.3317438,
-              45.4444549
+              12.3317376,
+              45.4445364
             ],
             [
-              12.3316956,
-              45.4444666
+              12.3317369,
+              45.4445314
             ],
             [
               12.3316229,
               45.4443525
             ],
             [
-              12.3313496,
-              45.4444383
+              12.331357,
+              45.444436
             ],
             [
-              12.3314636,
-              45.4446172
+              12.3313552,
+              45.4444324
             ],
             [
-              12.3314117,
-              45.4445358
+              12.3312954,
+              45.444447
             ],
             [
-              12.3313476,
-              45.4445514
+              12.3313094,
+              45.444475
             ],
             [
-              12.3313251,
-              45.4445064
+              12.3313644,
+              45.4444616
             ],
             [
-              12.3311532,
-              45.4445482
+              12.3314238,
+              45.4445547
             ],
             [
-              12.3312652,
-              45.4445208
+              12.3314718,
+              45.444656
             ],
             [
-              12.3311397,
-              45.4442827
-            ],
-            [
-              12.3307852,
-              45.4443643
-            ],
-            [
-              12.3307873,
-              45.4443638
-            ],
-            [
-              12.3307665,
-              45.4443214
-            ],
-            [
-              12.3304253,
-              45.4443962
-            ],
-            [
-              12.3303371,
-              45.4441967
+              12.3314223,
+              45.4446695
             ]
           ],
-          "derivation": "Cleared part of EPFL 1808 way/21317, way/21334, relation/527 and relation/528: the church nave and apse, the main cloister’s west, south and east arms, and the north-east cloister’s south part (open parcels 812, 814, 817 and 815). Austrian Cannaregio VIII was fitted to the EPFL 1808 vector by a similarity transform on three points (the island’s north-west and south-west corners and the apse curve; residuals ≤ 0.8 m). The cuts are straight lines in the 1808 geometry at the measured parcel edges, good to about 1–2 m. The outline is EPFL’s; the Austrian sheet is used only to compare."
+          "derivation": "Cleared part of EPFL 1808 way/21317, way/21334, relation/527 and relation/528: the church nave and apse, the main cloister’s west, south and east arms, and the north-east cloister’s west arm and south part (open parcels 812, 814, 817 and 815, and the passage west of 816). Austrian Cannaregio VIII was fitted to the EPFL 1808 vector by a similarity transform on three points (the island’s north-west and south-west corners and the apse curve; residuals ≤ 0.8 m). The cuts are straight lines in the 1808 geometry at the measured parcel edges, good to about 1–2 m. The outline is EPFL’s; the Austrian sheet is used only to compare."
         },
         {
           "type": "polygon",
@@ -8758,47 +8778,78 @@
               45.4446256
             ],
             [
-              12.3314223,
-              45.4446695
+              12.3314718,
+              45.444656
             ],
             [
-              12.3314001,
-              45.4446433
-            ],
-            [
-              12.3313476,
-              45.4445514
-            ],
-            [
-              12.3314117,
-              45.4445358
+              12.3314222,
+              45.4445551
             ],
             [
               12.3314636,
               45.4446172
             ],
             [
-              12.3317369,
-              45.4445314
+              12.3317354,
+              45.4445319
             ],
             [
-              12.3316956,
-              45.4444666
+              12.3317376,
+              45.4445364
             ],
             [
-              12.3317438,
-              45.4444549
+              12.331793,
+              45.4445229
             ],
             [
-              12.3318235,
-              45.4445651
+              12.3318105,
+              45.4445471
+            ],
+            [
+              12.33182,
+              45.4445665
             ],
             [
               12.3317424,
               45.4445981
             ]
           ],
-          "derivation": "Surviving part of the EPFL 1808 outline. The north-east cloister’s frontage, to 11 m from the fondamenta; Austrian parcel 816. Austrian Cannaregio VIII was fitted to the EPFL 1808 vector by a similarity transform on three points (the island’s north-west and south-west corners and the apse curve; residuals ≤ 0.8 m). The cuts are straight lines in the 1808 geometry at the measured parcel edges, good to about 1–2 m. The outline is EPFL’s; the Austrian sheet is used only to compare."
+          "derivation": "Surviving part of the EPFL 1808 outline. The north-east cloister’s north arm between the passage and the step in the back of Austrian parcel 816, about 70–99 m along the fondamenta. Parcel 816 also covers part of the former cloister court, which was not built in 1808 and is not modelled here. Austrian Cannaregio VIII was fitted to the EPFL 1808 vector by a similarity transform on three points (the island’s north-west and south-west corners and the apse curve; residuals ≤ 0.8 m). The cuts are straight lines in the 1808 geometry at the measured parcel edges, good to about 1–2 m. The outline is EPFL’s; the Austrian sheet is used only to compare."
+        },
+        {
+          "type": "polygon",
+          "role": "both",
+          "coordinates": [
+            [
+              12.3312954,
+              45.444447
+            ],
+            [
+              12.3313552,
+              45.4444324
+            ],
+            [
+              12.331357,
+              45.444436
+            ],
+            [
+              12.3313496,
+              45.4444383
+            ],
+            [
+              12.3313644,
+              45.4444616
+            ],
+            [
+              12.3313094,
+              45.444475
+            ],
+            [
+              12.3312954,
+              45.444447
+            ]
+          ],
+          "derivation": "Surviving part of the EPFL 1808 outline. A small building, about 4 × 3 m, on the north-east cloister’s west arm, drawn on the Austrian sheet beside the passage. Austrian Cannaregio VIII was fitted to the EPFL 1808 vector by a similarity transform on three points (the island’s north-west and south-west corners and the apse curve; residuals ≤ 0.8 m). The cuts are straight lines in the 1808 geometry at the measured parcel edges, good to about 1–2 m. The outline is EPFL’s; the Austrian sheet is used only to compare."
         },
         {
           "type": "polygon",
@@ -8966,8 +9017,8 @@
       "area": [
         "castello"
       ],
-      "earliest": 1810,
-      "latest": 1820,
+      "earliest": 1808,
+      "latest": 1846,
       "primaryRecord": {
         "title": "Austrian cadastre, Castello sheet II (ASVE_MA_003236), ASVe",
         "url": "https://asve.arianna4.cloud/patrimonio/e4853284-b19a-453d-bae9-ca39c805a4bc",
@@ -9023,7 +9074,7 @@
         }
       ],
       "dateGrade": "B",
-      "dateNote": "Conoscere Venezia, after Zangirolami (1962), dates the demolition to 1820, and the Wikipedia article cites it, so they are one account. Moschini’s 1815 remark would place it earlier. The grade rests on the bracket between the 1808 register, which records the church, and the dated Austrian sheet, which shows houses before 1846.",
+      "dateNote": "The 1808 register records the church and the dated Austrian sheet (1838–1846) shows houses, which gives the grade. Conoscere Venezia, after Zangirolami (1962), reports 1820, and the Wikipedia article cites it, so they are one account; Moschini’s 1815 remark would place it earlier.",
       "effect": {
         "before": [
           0,
@@ -9037,7 +9088,8 @@
           6,
           7
         ]
-      }
+      },
+      "effectNote": "1846 falls inside the range. The Austrian sheet shows houses, not the church, and both reported dates (1815, 1820) are earlier, so the default is after."
     },
     {
       "id": "san-vio-demolished",
@@ -9872,7 +9924,7 @@
               "geometryId": 15920
             }
           ],
-          "note": "Register entry “Chiesa di Sant’Agostino sussidiaria alla Parrocchiale di San Polo”."
+          "note": "Register entry “Chiesa di Sant’Agostino sussidiaria alla Parrocchiale di San Polo”. Held: the adjacent parcel SH (geometry 15921, way/16777), registered as the bell tower and cemetery with part of a rented house, is not removed because no source read dates the tower’s end."
         }
       ],
       "dateGrade": "B",
