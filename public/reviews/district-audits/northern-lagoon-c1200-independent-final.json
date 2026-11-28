@@ -1,0 +1,353 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c1200",
+  "key": "northern-lagoon/c1200",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final review · northern-lagoon (Claude)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/northern-lagoon-c1200-independent-final.json",
+  "note": {
+    "en": "Torcello’s cathedral, campanile and Santa Fosca stand in the right places, but their flat tops carry grade C for an inferred roof, and a detailed site may not use placeholder roofs after 900. Roof forms inferred from the surviving buildings must be modelled before this row passes. The terrain and Murano channel roof grades found in the sample audit are corrected.",
+    "it": "La cattedrale, il campanile e Santa Fosca di Torcello sono collocati correttamente, ma le loro sommità piane portano il grado C di una copertura ipotetica, e un sito di dettaglio non può usare coperture segnaposto dopo il 900. Prima dell’approvazione occorre modellare le coperture dedotte dagli edifici conservati. Sono corretti i gradi delle coperture del terreno e del canale di Murano emersi dal campione."
+  },
+  "method": {
+    "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row, on the shipped head. A seeded draw of 12 terrain cells and every site feature of the row were checked attribute by attribute against their cited sources, the derived water levels and the polygon audit. The row was viewed from its fixed review cameras and five closer views on a local release build. Failed attributes that needed no re-bake were fixed and only those were re-checked.",
+    "it": "Un solo passaggio di revisione secondo le regole del proprietario del 28 novembre, svolto da un agente Claude che non ha costruito la sezione, sulla versione pubblicata. Un’estrazione con seme fisso di 12 unità di terreno e tutti gli elementi di sito della sezione sono stati verificati attributo per attributo rispetto alle fonti citate, ai livelli idrici derivati e alla verifica dei poligoni. La sezione è stata osservata dalle inquadrature fisse di revisione e da cinque viste ravvicinate su una build locale. Gli attributi non conformi che non richiedevano una nuova elaborazione sono stati corretti, e solo questi sono stati riverificati."
+  },
+  "reviewedHead": "0beff464be0f2d1cd2b4a7dd4ca8e3c3a14ae80a",
+  "sample": {
+    "run": "northern-lagoon-c1200-final-0beff464",
+    "method": "Early rows have no ordinary buildings. The ordinary population is the row’s terrain cells from `node scripts/evidence-audit.mjs inventory --early`. They are ordered by the SHA-256 hash of [area, edition, run, id], as `auditPlan` orders an inventory, and the first 12 are drawn. `auditPlan` itself accepts only late coverage rows. Mandatory IDs are every site feature of the row, the early equivalent of `mandatoryAuditIds`.",
+    "population": 29,
+    "ordinary": [
+      "c1200-sant-erasmo-2",
+      "c1200-landward-marsh-4",
+      "c1200-san-francesco-marsh-1",
+      "c1200-lagoon-2",
+      "c1200-ammiana-motta-1",
+      "c1200-landward-marsh-3",
+      "c1200-lagoon-1",
+      "c1200-ammiana-1",
+      "c1200-lagoon-3",
+      "c1200-torcello-shore-1",
+      "c1200-treporti-flats-1",
+      "c1200-mainland-1"
+    ],
+    "mandatory": [
+      "ammiana-benedictine-site",
+      "medieval-murano-donato-apse",
+      "medieval-murano-donato-blocks",
+      "medieval-murano-donato-channel",
+      "medieval-murano-donato-ground",
+      "torcello-baptistery",
+      "torcello-campanile",
+      "torcello-cathedral-orseolo",
+      "torcello-santa-fosca"
+    ]
+  },
+  "audit": {
+    "attributesChecked": 126,
+    "failed": 16,
+    "failureRate": 0.127,
+    "threshold": 0.02,
+    "visibleErrors": 0,
+    "verdict": "corrections-required",
+    "ordinaryCells": "Position C (regional orientation from the cited basin and river studies), footprint, height and appearance D (schematic outline, ground level and tint) and date C (assignment of the cell to this edition, as the c. 1200 Cannaregio review reads it) hold. The class at each derived water level matches the polygon audit.",
+    "mandatory": [
+      {
+        "id": "ammiana-benedictine-site",
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The marker lies 5 m from the Wikidata location of San Lorenzo di Ammiana (Q3860494). The 1185 grant and the 2007 survey come from the cited Ca’ Foscari sources. Footprint, height, roof and appearance D are honest for a site marker outside the detailed sites."
+      },
+      {
+        "id": "medieval-murano-donato-apse",
+        "grades": {
+          "position": "B",
+          "footprint": "C",
+          "height": "C",
+          "roof": "D",
+          "appearance": "C",
+          "date": "B"
+        },
+        "decision": "holds",
+        "check": "Centred on OpenStreetMap way 142023249, Santi Maria e Donato. Ruskin’s record, the Ponti photograph and the 1141 pavement support position and date B and the fabric at C. Murano is not a detailed site, and the note calls the nave and roof schematic, so roof D holds."
+      },
+      {
+        "id": "medieval-murano-donato-blocks",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "Corrected in #146 for c. 1200: position, footprint, height and date C for the schematic group, roof and appearance D."
+      },
+      {
+        "id": "medieval-murano-donato-channel",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "fails",
+        "check": "The broad alignment beside the church holds at C."
+      },
+      {
+        "id": "medieval-murano-donato-ground",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "D",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "Corrected in #146 for c. 1200: C, C, N, N, D, C hold against the twelfth-century church and pavement."
+      },
+      {
+        "id": "torcello-baptistery",
+        "grades": {
+          "position": "C",
+          "footprint": "N",
+          "height": "N",
+          "roof": "N",
+          "appearance": "N",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "A label 5 m west of the cathedral’s west edge, in front of the façade where Forlati and Brunetti (1937) and Lorenzoni (2000) place the baptistery. Forlati and Brunetti record at least three remodellings, and Lorenzoni reads a circular plan with niches. Footprint, height, roof and appearance are N because only a label is drawn. Position and date C hold."
+      },
+      {
+        "id": "torcello-campanile",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "fails",
+        "check": "The footprint is OpenStreetMap way 176657543 exactly (74 m²). Published figures for the standing tower are about 50–55 m, and the bells were rebuilt after collapses and the 1640 lightning, so the approximate 55 m holds at C. Position, footprint, height, appearance and date hold."
+      },
+      {
+        "id": "torcello-cathedral-orseolo",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "fails",
+        "check": "The footprint is OpenStreetMap way 132937433 exactly (1,084 m²), carried back at C. Lorenzoni (2000) confirms the works from 1008 that raised the earlier church. Position, footprint, height, appearance and date hold at C."
+      },
+      {
+        "id": "torcello-santa-fosca",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "fails",
+        "check": "The footprint is OpenStreetMap way 175718783 exactly (535 m²). Forlati and Brunetti date the church to the end of the twelfth century, and Lorenzoni reports the traditional twelfth-century date and an argument for the Orseolo period, so its presence in c. 1200 holds at C. Position, footprint, height, appearance and date hold."
+      }
+    ],
+    "water": "Under the derived levels for c. 1200 (PR #234), 10 of the row’s 29 terrain cells, covering about 69.6 km², change class between low and high water. The polygon audit reports no geometry or class errors."
+  },
+  "findings": [
+    {
+      "ids": [
+        "medieval-murano-donato-channel"
+      ],
+      "attributes": [
+        "roof"
+      ],
+      "stated": {
+        "roof": "D"
+      },
+      "finding": "Water has no roof, so roof D should be N.",
+      "resolution": "Fixed in a738bbbc and re-checked."
+    },
+    {
+      "ids": [
+        "torcello-campanile"
+      ],
+      "attributes": [
+        "roof"
+      ],
+      "stated": {
+        "roof": "C"
+      },
+      "finding": "The model draws a flat top at the extrusion height. The regional heritage record describes a pavilion roof on the surviving eleventh-century tower. The project grades flat placeholder tops D (Ca’ Palmieri, Malamocco), and in a detailed site D is allowed only for features dated before 900, so roof C does not hold for the drawn form.",
+      "sources": [
+        "Catalogo generale dei beni culturali, CRV-A_0001706",
+        "https://catalogo.beniculturali.it/detail/Veneto/ArchitecturalOrLandscapeHeritage/CRV-A_0001706"
+      ],
+      "resolution": "Open: needs a modelled roof form, recorded under modelCorrections."
+    },
+    {
+      "ids": [
+        "torcello-cathedral-orseolo"
+      ],
+      "attributes": [
+        "roof"
+      ],
+      "stated": {
+        "roof": "C"
+      },
+      "finding": "The model draws a flat top at the extrusion height. The heritage catalogue records a two-pitched roof on the surviving cathedral. The project grades flat placeholder tops D (Ca’ Palmieri, Malamocco), and in a detailed site D is allowed only for features dated before 900, so roof C does not hold for the drawn form.",
+      "sources": [
+        "Catalogo generale dei beni culturali, 0500267157",
+        "https://catalogo.beniculturali.it/detail/ArchitecturalOrLandscapeHeritage/0500267157"
+      ],
+      "resolution": "Open: needs a modelled roof form, recorded under modelCorrections."
+    },
+    {
+      "ids": [
+        "torcello-santa-fosca"
+      ],
+      "attributes": [
+        "roof"
+      ],
+      "stated": {
+        "roof": "C"
+      },
+      "finding": "The model draws a flat top at the extrusion height. The heritage catalogue records a tiled roof on the surviving church, whose Greek-cross plan has a raised central space. The project grades flat placeholder tops D (Ca’ Palmieri, Malamocco), and in a detailed site D is allowed only for features dated before 900, so roof C does not hold for the drawn form.",
+      "sources": [
+        "Catalogo generale dei beni culturali, 0500267161",
+        "https://catalogo.beniculturali.it/detail/ArchitecturalOrLandscapeHeritage/0500267161"
+      ],
+      "resolution": "Open: needs a modelled roof form, recorded under modelCorrections."
+    },
+    {
+      "ids": [
+        "c1200-sant-erasmo-2",
+        "c1200-landward-marsh-4",
+        "c1200-san-francesco-marsh-1",
+        "c1200-lagoon-2",
+        "c1200-ammiana-motta-1",
+        "c1200-landward-marsh-3",
+        "c1200-lagoon-1",
+        "c1200-ammiana-1",
+        "c1200-lagoon-3",
+        "c1200-torcello-shore-1",
+        "c1200-treporti-flats-1",
+        "c1200-mainland-1"
+      ],
+      "attributes": [
+        "roof"
+      ],
+      "stated": {
+        "roof": "D"
+      },
+      "finding": "Terrain and water have no roof, so the attribute is not applicable (N), as in every accepted row from 421 to c. 840. Roof D states a placeholder roof.",
+      "resolution": "Fixed in a738bbbc for every northern and Lido terrain cell of c. 1200 and c. 1346, and re-checked."
+    }
+  ],
+  "recheck": {
+    "commit": "a738bbbc",
+    "scope": "Only the failed attributes above and the features with the same cause in this row.",
+    "result": "Every terrain cell and every open-ground or water site feature of the row now grades the roof N. The Murano records agree between c. 1200 and c. 1346. Only the Torcello roof forms remain open.",
+    "tests": "test/northern-lagoon-rows.test.js: two new tests failed before the fix and pass after it."
+  },
+  "bakeCorrections": [],
+  "modelCorrections": [
+    {
+      "ids": [
+        "torcello-cathedral-orseolo"
+      ],
+      "attribute": "roof",
+      "editions": [
+        "c1200",
+        "c1346"
+      ],
+      "change": "Replace the flat top with an inferred roof form (C) from the building type and the surviving church, which the heritage catalogue records with a two-pitched roof. Record the inferred pitch and ridge height in the note.",
+      "source": "https://catalogo.beniculturali.it/detail/ArchitecturalOrLandscapeHeritage/0500267157"
+    },
+    {
+      "ids": [
+        "torcello-campanile"
+      ],
+      "attribute": "roof",
+      "editions": [
+        "c1200",
+        "c1346"
+      ],
+      "change": "Replace the flat top with an inferred pavilion roof (C), as on the surviving tower, and record its rise in the note.",
+      "source": "https://catalogo.beniculturali.it/detail/Veneto/ArchitecturalOrLandscapeHeritage/CRV-A_0001706"
+    },
+    {
+      "ids": [
+        "torcello-santa-fosca"
+      ],
+      "attribute": "roof",
+      "editions": [
+        "c1200",
+        "c1346"
+      ],
+      "change": "Replace the flat top with an inferred roof form (C) over the raised central space and the arms of the surviving church, and record the inference in the note.",
+      "source": "https://catalogo.beniculturali.it/detail/ArchitecturalOrLandscapeHeritage/0500267161"
+    }
+  ],
+  "checksRun": [
+    "`node scripts/evidence-audit.mjs inventory --early` and the seeded draw described under sample.",
+    "`node scripts/audit-early-polygons.mjs`: no engineering errors in c. 1200 or c. 1346, before and after the fix.",
+    "OpenStreetMap API outlines compared with the drawn Torcello, Murano, San Francesco del Deserto and San Nicolò footprints. A point-in-polygon check placed every site feature on its terrain cells at the three water levels.",
+    "`scripts/review-cameras.mjs` with the plan filtered to the four lagoon rows, on a local release build of the shipped head in Chrome at 1280×800. The fixed overview, boundary and Torcello views were captured, with closer views of Murano, Torcello, San Francesco del Deserto, Ammiana, San Nicolò, Malamocco and Fusina.",
+    "`npm run lint`, `npm run typecheck`, `npm test` (728 pass) and `npm run build` on the fix commit."
+  ],
+  "sourcesOpened": [
+    "https://journals.openedition.org/geomorphologie/9815",
+    "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/D_Alpaos_ICPSM_L_evoluzione_morfologica_della_laguna_di_Venezia_2010.pdf",
+    "https://www.treccani.it/enciclopedia/torcello_(Enciclopedia-Italiana)/",
+    "https://www.treccani.it/enciclopedia/venezia_(Enciclopedia-dell'-Arte-Medievale)/",
+    "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/",
+    "https://www.treccani.it/enciclopedia/malamocco_%28Enciclopedia-Italiana%29/",
+    "https://www.sanfrancescodeldeserto.it/storia.html",
+    "https://doi.org/10.3280/oa-1430-c910",
+    "https://www.wikidata.org/wiki/Q3860494",
+    "https://www.openstreetmap.org/way/132937433",
+    "https://www.openstreetmap.org/way/176657543",
+    "https://www.openstreetmap.org/way/175718783",
+    "https://www.openstreetmap.org/way/142023249",
+    "https://www.openstreetmap.org/way/140950720",
+    "https://www.openstreetmap.org/way/75935317"
+  ],
+  "sourcesNotReached": [
+    "https://iris.unive.it/handle/10278/40762",
+    "https://iris.unive.it/handle/10278/3677671",
+    "https://unitesi.unive.it/retrieve/3703baf4-f8b2-461d-9277-d98cebe97af6/989193-1218175.pdf"
+  ],
+  "sourcesNotReachedNote": "These repositories refused scripted access (HTTP 403). The Ammiana and Torcello claims they support were checked against the other cited sources.",
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final review · northern-lagoon (Claude)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "Torcello’s cathedral, campanile and Santa Fosca stand in the right places, but their flat tops carry grade C for an inferred roof, and a detailed site may not use placeholder roofs after 900. Roof forms inferred from the surviving buildings must be modelled before this row passes. The terrain and Murano channel roof grades found in the sample audit are corrected.",
+      "it": "La cattedrale, il campanile e Santa Fosca di Torcello sono collocati correttamente, ma le loro sommità piane portano il grado C di una copertura ipotetica, e un sito di dettaglio non può usare coperture segnaposto dopo il 900. Prima dell’approvazione occorre modellare le coperture dedotte dagli edifici conservati. Sono corretti i gradi delle coperture del terreno e del canale di Murano emersi dal campione."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c1200-independent-final.json"
+  }
+}
