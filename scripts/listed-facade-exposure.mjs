@@ -156,7 +156,16 @@ export function listedEdgeExposure(edges = listedEdges(), rev = undefined) {
       [...exposedEdges(footprint, walls, metresPerUnit, narrowLane)].some(({ start, end }) =>
         [start, end].flat().join() === [ax, ay, bx, by].join() || [end, start].flat().join() === [ax, ay, bx, by].join())))
     if (drawn) return result('exposed')
-    const walls = copies.find(walls => walls.some(own))
+    // Diagnose on the copy that holds the edge farthest inside its buffer, so a clipped copy
+    // does not hide the neighbours beyond it.
+    const margin = (/** @type {string} */ key) => {
+      const [x, y] = key.split('/').map(Number)
+      return Math.min(...[ax, bx].flatMap(px => [px - x * extent, (x + 1) * extent - px]),
+        ...[ay, by].flatMap(py => [py - y * extent, (y + 1) * extent - py]))
+    }
+    const usable = keys.map((key, i) => ({ margin: margin(key), walls: copies[i] }))
+      .filter(({ walls }) => walls.some(own)).sort((a, b) => b.margin - a.margin)
+    const walls = usable[0]?.walls
     if (!walls) return result(copies.some(walls => walls.some(footprint => idOf(footprint) === listed.wall)) ? 'not-on-wall' : 'no-wall')
     const wall = /** @type {Footprint} */ (walls.find(own))
     const dx = bx - ax

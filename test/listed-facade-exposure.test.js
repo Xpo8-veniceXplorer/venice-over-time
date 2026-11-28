@@ -55,6 +55,10 @@ test('no listed edge in any edition lies inside the current geometry', () => {
   const [clipped] = listedEdgeExposure([{ kind: 'parcel', wall: 'osm-176512910-b8eaaf018f5ede51', edition: '1846',
     edge: [143417316, 96104452, 143417408, 96104422] }])
   assert.equal(clipped.status, 'not-drawn')
+  // Near a tile edge the diagnosis reads the copy that keeps the neighbour beyond the edge.
+  const [boundary] = listedEdgeExposure([{ kind: 'parcel', wall: 'epfl1808-1387', edition: '1846',
+    edge: [143409212, 96097270, 143409214, 96097201] }])
+  assert.deepEqual([boundary.status, boundary.coveredBy], ['interior', ['epfl1808-1385']])
 })
 
 test('the bake keep list still keeps every wall whose listed edges were retired', () => {
