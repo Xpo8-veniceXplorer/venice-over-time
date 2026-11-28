@@ -617,7 +617,7 @@
         "height": 0,
         "label": {"en": "Canaleclo", "it": "Canaleclo"},
         "note": {"en": "This approach met the Grand Canal at San Geremia. Its bends and width are generalized.", "it": "Il canale si immetteva nel Canal Grande presso San Geremia. Anse e larghezza sono indicative."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
         "sourceIds": ["med-dorigo", "med-paolino", "med-barbari", "med-modern-map"],
         "site": "medieval-cannaregio"
       }
@@ -717,7 +717,7 @@
         "height": 0,
         "label": {"en": "Northern Cannaregio marsh fringe", "it": "Margine paludoso di Cannaregio settentrionale"},
         "note": {"en": "Paolino’s northern fringe was broken by marsh and scattered occupation. The approximate band locates that transition away from the settled canal edge.", "it": "Sul margine settentrionale di Paolino si alternano paludi e insediamenti sparsi. La fascia indicativa colloca questa transizione oltre le rive abitate del canale."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
         "sourceIds": ["med-dorigo", "med-paolino", "med-misericordia", "med-modern-map"],
         "site": "medieval-cannaregio"
       }
@@ -757,7 +757,7 @@
         "height": 0,
         "label": {"en": "Misericordia reclaimed ground", "it": "Terreni bonificati della Misericordia"},
         "note": {"en": "A 1926 account places a 1332 filling near San Marziale and Misericordia. The edges and the duration of the work are uncertain.", "it": "Un resoconto del 1926 colloca nel 1332 un interramento presso San Marziale e la Misericordia. Margini e durata dei lavori sono incerti."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
         "sourceIds": ["med-dorigo", "med-paolino", "med-misericordia", "med-modern-map"],
         "site": "medieval-cannaregio"
       }
