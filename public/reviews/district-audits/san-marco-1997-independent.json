@@ -1,0 +1,81 @@
+{
+ "area": "san-marco",
+ "edition": "1997",
+ "key": "san-marco/1997",
+ "stage": "independent",
+ "status": "corrections-required",
+ "reviewer": "Independent atlas review · San Marco 1997 and Today (GPT Sol)",
+ "date": "2026-11-28",
+ "reviewedRevision": "f4817c439ed583e8879d2933e2519e2eb01fc005",
+ "record": "/reviews/district-audits/san-marco-1997-independent.json",
+ "note": {
+  "en": "Eight of 246 sampled attributes fail (3.25%). Four walls retain unsupported D grades for height and date, and the open-air Teatro Verde is drawn as a roofed block. Donghi confirms the 1902 collapse and 1912 inauguration of the Campanile, but the cards still need the citation. The citywide inventory also lacks the 1984–86 Accademia rebuild.",
+  "it": "Otto dei 246 attributi campionati non superano la verifica (3,25%). Quattro muri mantengono gradi D non giustificati per altezza e data, e il Teatro Verde, che è all’aperto, è rappresentato come un blocco coperto. Donghi conferma il crollo del 1902 e l’inaugurazione del campanile nel 1912, ma la citazione va ancora aggiunta alle schede. Nell’inventario cittadino manca anche la ricostruzione del ponte dell’Accademia del 1984–86."
+ },
+ "scope": "Independent area–edition review from the fixed cameras with the event list and the research, artist and editor records. The reviewer, a model of another family, did not produce the batch and made no edits.",
+ "reasons": [
+  "The sample exceeds the 2% threshold: the Zecca court roof, an Ala Napoleonica range, a tower and a Basilica dome publish height D and date D though the pipeline holds C heights and their presence is documented.",
+  "The San Giorgio bell tower follows the 1970 survey, but the complex’s public record keeps D for height, roof and appearance with a note about the 1500 scene.",
+  "The August 1996 and July 1998 frames show Teatro Verde’s open seating where the model draws a roofed block.",
+  "Five events lack a primary record or second independent source; the Campanile cards do not cite Donghi."
+ ],
+ "checked": {
+  "cameras": [
+   "districtCamera('san-marco', 'overview')",
+   "districtCamera('san-marco', 'boundary') at the Accademia landing",
+   "reviewCamera(campanile-di-san-marco, 'first')",
+   "reviewCamera(san-giorgio-maggiore, 'first')"
+  ],
+  "cameraSource": "src/review-cameras.js",
+  "method": "Round 1 projected the shipped tiles and landmark meshes offline through MapLibre’s camera transform for both editions. Round 2 used the checked-in records and the source documents. Live rendering and picking in the viewer were not verified by the reviewer; the audit agent captured the same cameras in Chrome.",
+  "languages": [
+   "en",
+   "it"
+  ],
+  "sourcesOpened": [
+   "MASE orthophotos: AIMA August 1996, colour 9 July 1998, colour 2012",
+   "Pinned CTRN snapshot (data/ctrn-venice.json.gz) and OpenStreetMap tag snapshot",
+   "Donghi 1913, Giornale del Genio Civile (Dati statistici, p. 362)",
+   "Mazzoleni 1970 survey sheets (Palladio Museum mediateca)",
+   "Bon, San Giorgio Maggiore, August 1997 (Wikimedia Commons)",
+   "Teatro La Fenice, La Fenice and Malibran history"
+  ],
+  "reproduced": "Both draws and their checksums, every sampled grade against the inspector cards, and the 1,204 Today triangle IDs against the CTRN snapshot.",
+  "unavailable": [
+   "Present survey heights",
+   "The regional 2024 orthophoto"
+  ]
+ },
+ "reviewRounds": [
+  {
+   "round": 1,
+   "head": "8dbfbb6bec033943f21b132a86a269682b5a67a6",
+   "verdict": "CHANGES",
+   "row": "corrections-required"
+  },
+  {
+   "round": 2,
+   "head": "32e3a970fade47ecc6059e168241509c3da9e7b6",
+   "verdict": "CHANGES",
+   "row": "corrections-required"
+  },
+  {
+   "round": 3,
+   "head": "f4817c439ed583e8879d2933e2519e2eb01fc005",
+   "verdict": "CHANGES",
+   "row": "corrections-required",
+   "note": "Kept both notes verbatim; reworded the first Today reason."
+  }
+ ],
+ "previousIndependent": "/reviews/district-audits/san-marco-1997.json (24 November 2026, corrections-required), which the registry still cites until the coordinator applies this record.",
+ "registryEntry": {
+  "status": "corrections-required",
+  "reviewer": "Independent atlas review · San Marco 1997 and Today (GPT Sol)",
+  "date": "2026-11-28",
+  "note": {
+   "en": "Eight of 246 sampled attributes fail (3.25%). Four walls retain unsupported D grades for height and date, and the open-air Teatro Verde is drawn as a roofed block. Donghi confirms the 1902 collapse and 1912 inauguration of the Campanile, but the cards still need the citation. The citywide inventory also lacks the 1984–86 Accademia rebuild.",
+   "it": "Otto dei 246 attributi campionati non superano la verifica (3,25%). Quattro muri mantengono gradi D non giustificati per altezza e data, e il Teatro Verde, che è all’aperto, è rappresentato come un blocco coperto. Donghi conferma il crollo del 1902 e l’inaugurazione del campanile nel 1912, ma la citazione va ancora aggiunta alle schede. Nell’inventario cittadino manca anche la ricostruzione del ponte dell’Accademia del 1984–86."
+  },
+  "record": "/reviews/district-audits/san-marco-1997-independent.json"
+ }
+}
