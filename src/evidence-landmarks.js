@@ -538,6 +538,16 @@ addReference('santa-lucia-vallot-jury-1935', 'Virgilio Vallot · Progetti per Ve
     limits: bi('The Archivio Progetti exhibition, curated by Sabina Carboni, quotes the jury’s report of 6 July 1935 on the competition for the new Santa Lucia passenger building: after sessions on 5 and 6 July the jury gave first place to Vallot’s project by four votes to three. It also shows his competition drawings, Solutions A and B, dated 1934.',
       'La mostra dell’Archivio Progetti, a cura di Sabina Carboni, cita la relazione della commissione del 6 luglio 1935 sul concorso per il nuovo fabbricato viaggiatori di Santa Lucia: dopo le sedute del 5 e 6 luglio la commissione assegnò il primo posto al progetto di Vallot con quattro voti contro tre. Mostra anche i disegni di concorso, Soluzioni A e B, datati 1934.'),
   })
+addReference('santa-lucia-santuario', 'Il Santuario', 'Santuario di Santa Lucia, San Geremia', 'https://www.santuariodilucia.it/en/project/sanctuary/', {
+  acquisition: 'inspected',
+  limits: bi('States that the church and convent were demolished in 1861–63 for the railway station, after the relics were moved to San Geremia on 11 July 1860.',
+    'Indica che chiesa e convento furono demoliti nel 1861–63 per la stazione ferroviaria, dopo la traslazione delle reliquie a San Geremia l’11 luglio 1860.'),
+})
+addReference('santa-lucia-tassini-1863', 'Curiosità veneziane, “S. Lucia”', 'Giuseppe Tassini · Venezia: Cecchini, 1863, pp. 332–333', 'https://archive.org/details/bub_gb_xDDJWqHXBpEC', {
+  publication: bi('1863', '1863'), acquisition: 'inspected',
+  limits: bi('Written while the station was being built: the church was destroyed in 1860, after the saint’s body was laid in the parish church.',
+    'Scritto mentre si costruiva la stazione: la chiesa fu distrutta nel 1860, dopo la deposizione del corpo della santa nella parrocchiale.'),
+})
 for (const [place, event, sourceId, status = 'corroborated'] of [
   ['san-stae', 'san-stae-1127', 'san-stae-veneziamuseo'],
   ['san-stae', 'san-stae-1709', 'san-stae-veneziamuseo'],
@@ -549,6 +559,8 @@ for (const [place, event, sourceId, status = 'corroborated'] of [
   ['san-giorgio-maggiore', 'san-giorgio-maggiore-1951', 'giorgio-cini-census'],
   // Registered with the early rail yard in evidence-revisions.js.
   ['santa-lucia', 'santa-lucia-1861', 'santa-lucia-tassini'],
+  ['santa-lucia', 'santa-lucia-1861', 'santa-lucia-santuario'],
+  ['santa-lucia', 'santa-lucia-1861', 'santa-lucia-tassini-1863'],
   ['santa-lucia', 'santa-lucia-1934', 'santa-lucia-vallot-jury-1935', 'contemporary-record'],
 ]) {
   const dated = placeEvents[place].find(({ id }) => id === event)
@@ -558,6 +570,8 @@ for (const [place, event, sourceId, status = 'corroborated'] of [
 }
 // The 1934 competition was decided by the jury on 6 July 1935.
 placeEvents['santa-lucia'].find(({ id }) => id === 'santa-lucia-1934').latest = 1935
+// Tassini (1863) dates the church's destruction to 1860 and the sanctuary to 1861–63.
+Object.assign(placeEvents['santa-lucia'].find(({ id }) => id === 'santa-lucia-1861'), { earliest: 1860, latest: 1863 })
 
 placeEvents['ponte-dell-accademia'].push(
   datedEvent('accademia-1986-structure', 1986, 1986, 'Wood-clad steel replaces the timber structure', 'L’acciaio rivestito in legno sostituisce la struttura lignea',

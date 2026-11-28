@@ -1,6 +1,6 @@
 # Dated events for the citywide rebuild
 
-[`data/period-city/events.json`](../data/period-city/events.json) lists 148 dated changes to land, water, block extents or building presence that a rooftop camera would see. The citywide pipelines use it to carry the 1808 cadastre forward to 1846–1913 and back to 1500 and c. 1729, and to take 1997 back from the CTRN survey. It answers step 3 of [Research before modeling](citywide-3d-delivery-plan.md#research-before-modeling). [`test/period-city-events.test.js`](../test/period-city-events.test.js) checks the schema.
+[`data/period-city/events.json`](../data/period-city/events.json) lists 153 dated changes to land, water, block extents or building presence that a rooftop camera would see. The citywide pipelines use it to carry the 1808 cadastre forward to 1846–1913 and back to 1500 and c. 1729, and to take 1997 back from the CTRN survey. It answers step 3 of [Research before modeling](citywide-3d-delivery-plan.md#research-before-modeling). [`test/period-city-events.test.js`](../test/period-city-events.test.js) checks the schema.
 
 ## Method
 
@@ -23,8 +23,8 @@ Three canals were checked differently. The Rio de Sant’Andrea was checked at i
 **Date grades.** These follow the plan's [accuracy standard](citywide-3d-delivery-plan.md#accuracy-standard):
 
 - **A:** a primary record read online fixes the dates. The test enforces this. There are 9: the railway bridge, the Strada Nova from Santi Apostoli to Santa Sofia, Campo Manin, the Arsenale dry docks and their 1887–90 extension, Via XXII Marzo, the first Molino Stucky, the 1901–08 Pescheria and the collapse of the Santa Ternita bell tower.
-- **B:** a dated depiction brackets the change, a study cites a specific dated record that was not read, or two independent secondary sources agree. There are 40.
-- **C:** a single secondary account, compiled lists from one author, or brackets between plans of unknown survey date. There are 99.
+- **B:** a dated depiction brackets the change, a study cites a specific dated record that was not read, or two independent secondary sources agree. There are 44.
+- **C:** a single secondary account, compiled lists from one author, or brackets between plans of unknown survey date. There are 100.
 
 Every canal fill taken from the two lists is C, because the Conoscere Venezia list and the Wikipedia list both come from Zucchetta and are not independent. Via Eugenia is B: a decree is cited and the 1808 survey agrees. Where the 1808 survey contradicts a listed year, the record says so and the range is narrowed.
 
@@ -43,24 +43,24 @@ Area rows count an event once in each area it names, so they sum to more than th
 | Area | 1500→1808 | 1808→1913 | 1913→1997 | After 1997 | Across | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cannaregio | 8 | 19 | 3 | 2 | 2 | 34 |
-| Castello | 4 | 12 | 3 | 0 | 6 | 25 |
-| Dorsoduro | 5 | 15 | 2 | 0 | 3 | 25 |
+| Castello | 4 | 12 | 4 | 1 | 6 | 27 |
+| Dorsoduro | 5 | 15 | 4 | 1 | 3 | 28 |
 | Giudecca | 2 | 7 | 4 | 2 | 1 | 16 |
-| San Marco | 12 | 12 | 3 | 0 | 2 | 29 |
+| San Marco | 12 | 12 | 4 | 0 | 2 | 30 |
 | San Polo | 4 | 9 | 0 | 0 | 1 | 14 |
 | Santa Croce | 0 | 5 | 8 | 1 | 1 | 15 |
-| All events | 32 | 76 | 20 | 4 | 16 | 148 |
+| All events | 32 | 76 | 23 | 6 | 16 | 153 |
 
 The 16 events that cross a boundary are:
 
 - seven that straddle 1808, mostly canal fills and the Napoleonic gardens
 - the San Giorgio harbour wall and the Santa Marta beach, which also straddle 1808 and are each bracketed between two depictions
 - the Rio Morto, the Rio dei Sechi, the Marittima western mole, the Junghans factory, the Piemonte dock and the later Sant’Elena fill, each of which crosses 1913
-- the Fenice reconstruction, which runs from 1996 to 2003
+- the Fenice reconstruction, which runs from 1996 to 2004
 
-By kind, there are 44 canal fills, 40 constructions, 30 demolitions, 13 reclamations, 9 bridges, 6 quays, 4 canal cuts and 2 street cuts.
+By kind, there are 44 canal fills, 44 constructions, 30 demolitions, 13 reclamations, 10 bridges, 6 quays, 4 canal cuts and 2 street cuts.
 
-Five events end after 17 September 1997: the Fenice reconstruction (1996–2003), the reopening of the Rio de la Crea, the Junghans conversion, the second ex-Fregnan lot and the Ponte della Costituzione. They are kept because 1997 comes from modern surveys, and these changes must be removed from them.
+Seven events end after 17 September 1997: the Fenice reconstruction (1996–2004), the reopening of the Rio de la Crea, the Junghans conversion, the second ex-Fregnan lot, the Ponte della Costituzione, the new Australian pavilion and the court in the Santa Marta Cubo. They are kept because 1997 comes from modern surveys, and these changes must be removed from them.
 
 ## What the 1808 check changed
 
@@ -93,6 +93,19 @@ Where houses or a public building replaced a church, the bake’s church rule ca
 - **First Santa Lucia station (1861).** No defensible building footprint was found. The guidebook plans merge the passenger building with the train shed and sit 35–40 m off at the Scalzi, and the building was replaced. Only the yard extent is traced.
 - **Palazzo dell’Esposizione (1895).** No defensible footprint was found. The palace reused Meduna’s Cavallerizza and the 1887 Palazzo dei Concerti and was enlarged until 1977, so today’s outline is not the 1895 one. Only the guidebook site mark is traced.
 
+## Gaps from the district audits
+
+The 1997 and Today district audits found six gaps. Five events were added and four records were corrected.
+
+- **Australian pavilion (Castello).** Philip Cox’s pavilion (1987–88) and its replacement by Denton Corker Marshall (2014–15) are separate events, so the 1997 scene must not show the 2015 building. The Cox outline is not digitized. OSM created way 138800546 in November 2011, before the replacement, but moved its vertices about 6 m in October 2015 and added one in 2022, so its history yields no Cox outline. The 9 July 1998 frame shows a smaller roof in the north-east part of the present outline, so the Cox event gives the site only.
+- **Santa Marta housing (Dorsoduro).** The IACP quarter, 1924–34, rests on De Battisti Besi’s reading of the ATER files, Conoscere Venezia and Bauwelt. Its 21 present blocks are the ones on Zorzi’s 1931 plan. The six houses on Calle de le Case Nove are left out (see [Not yet covered](#not-yet-covered)).
+- **The Cubo court (Dorsoduro).** The frames of 9 July 1998, 2006 and 30 May 2012 show a continuous roof with two light wells. OSM mapped the 421 m² court on 31 May 2024. A dated photograph shows the court open on 19 December 2019. The event ties the opening to the 2017–19 student-residence conversion at grade C, so 1997 keeps the roof whole.
+- **Accademia bridge (1984–86).** The designer’s project list, the Art Bonus page and the municipality date the rebuild, which kept Miozzi’s profile. The footprint does not change.
+- **La Fenice.** The event now ends at the final delivery of 8 May 2004. The theatre had reopened for its inaugural week on 14 December 2003.
+- **Santa Lucia.** Tassini, writing in 1863, dates the church’s destruction to 1860, and the sanctuary dates the demolition of church and convent to 1861–63. The demolition now spans 1860–63, and c. 1863 still shows the church gone. The *Dizionario Biografico degli Italiani* confirms the 1934–35 station competition. The Giacomelli photograph of the Rio Novo (cat. GN000217) was inspected in a reproduction, so the Rio Novo date keeps grade B.
+
+**For the next re-bake.** These events do not change the tiles by themselves: `scripts/period_city/blocks.py` skips constructions after 1809, and the 1997 pipeline drops stock only through [`post-1997.json`](../data/period-city/post-1997.json). Two actions follow. Remove wall `osm-19222710-6063f4898fab2e71`, the 2015 pavilion, from 1846–c. 1886, where it is carried back, and from 1997, keeping it in Today. Roof over the court of wall `osm-23758150-0fbc4444c2cdf5fc`, the Cubo, in 1997, keeping it open in Today.
+
 ## Defaults that need checking
 
 These are the slots where the evidence does not settle the state. Each record carries the default and the source that would settle it.
@@ -124,6 +137,7 @@ These visible changes were found but not entered, because no dated source was re
 - the date of the Campo di Marte reclamation in Dorsoduro
 - the Strada Nova from Santa Sofia to Santa Fosca, which the 1871 notice does not cover
 - the building-up of the Fondamente Nove lots, where the sales date only the land and Palazzo Donà (begun 1610) is the one dated building
+- the six houses on Calle de le Case Nove at Santa Marta, probably the railway workers’ houses that Fano already records behind the Magazzini Generali in 1920 (De Battisti Besi, p. 122)
 - San Provolo, made into houses in 1818, and San Giovanni Laterano, whose oratory went within a few years of the 1806 suppression: converted rather than cleanly demolished, with no dated outline of what was kept
 - the Celestia church, demolished after 1810 on no dated source
 - the churches of San Daniele (demolished 1839) and the Santo Sepolcro, which the register folds into their convents’ large outlines (relation/59 and relation/96), so no church outline can be removed on its own
@@ -143,7 +157,8 @@ Archive and reading-room work. No agent can do these, so they are recorded here 
 2. **ASVe, Prefettura dell’Adriatico.** B. 230, b. 307 fasc. 1 and b. 468 fasc. 10 (Napoleonic gardens, 1809–10). Also the *Bollettino delle leggi del Regno d’Italia*, 1807, part III, decree n. 261.
 3. **Archivio Municipale di Venezia.** 1890-1894, I/4/11 and Contratti C/2 n. 1862 (Sant’Elena, 1884–89). 1915-1920, I/4/10 (Sant’Elena, 1920). The municipal works files for each nineteenth-century canal fill.
 4. **The original Napoleonic cadastre sheets (ASVe, Censo stabile)**, unless a usable online copy turns up, at the canal banks where the vector edition gives an ambiguous or two-stage result: San Leonardo, Ballini, Sant’Isepo, Do Ponti and Gesù e Maria.
-5. **Printed sources not found online:** Società veneta (1881), pp. 56–78; Morolli (1994) on the Procuratie Nuove; Miozzi’s 1932 report on the Accademia bridge.
-6. **IUAV archives:** the Giacomelli photograph of 25 April 1933 (Rio Novo) and the Cappai–Mainardis construction photographs of the ex-Fregnan first lot.
+5. **Printed sources not found online:** Società veneta (1881), pp. 56–78; Morolli (1994) on the Procuratie Nuove; Miozzi’s 1932 report on the Accademia bridge; Ballio’s article on its 1984–86 rebuild in *L’Industria Italiana delle Costruzioni* no. 194 (December 1987).
+6. **IUAV archives:** the Cappai–Mainardis construction photographs of the ex-Fregnan first lot.
+7. **ATER Venezia archive.** Santa Marta, fald. 460 and 462 (the IACP estates, 1920–34), cited by De Battisti Besi.
 
 The independent research review of this list is recorded with its pull request.

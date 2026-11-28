@@ -5108,8 +5108,8 @@
       "area": [
         "cannaregio"
       ],
-      "earliest": 1861,
-      "latest": 1861,
+      "earliest": 1860,
+      "latest": 1863,
       "primaryRecord": {
         "title": "Sommarioni of the Napoleonic cadastre, parcel LG, “Chiesa sotto il titolo di Santa Lucia”",
         "url": "https://doi.org/10.5281/zenodo.16761169",
@@ -5117,6 +5117,16 @@
         "inspected": true
       },
       "secondarySources": [
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane (Venezia: Cecchini, 1863), pp. 332–333, “S. Lucia”",
+          "url": "https://archive.org/details/bub_gb_xDDJWqHXBpEC",
+          "note": "Written while the station was being built: on p. 333 (leaf 339 of the archive.org PDF) the church was “distrutta nel 1860” after the saint’s body was laid in the parish church, and “si sta costruendo la Stazione” on its site."
+        },
+        {
+          "title": "Santuario di Santa Lucia, Il Santuario",
+          "url": "https://www.santuariodilucia.it/en/project/sanctuary/",
+          "note": "The relics were moved to San Geremia on 11 July 1860; the church and convent were demolished in 1861–63 for the railway station."
+        },
         {
           "title": "Venice Tourism, San Geremia and Santa Lucia",
           "url": "https://www.venice-tourism.com/en/places/cannaregio-district/church-san-geremia-and-grave-santa-lucia"
@@ -5151,7 +5161,7 @@
         }
       ],
       "dateGrade": "B",
-      "dateNote": "Two secondary accounts agree on 1861.",
+      "dateNote": "Tassini, writing in 1863, says the church was destroyed in 1860, after the relics left on 11 July. The sanctuary dates the demolition of church and convent to 1861–63, and two later accounts give 1861.",
       "effect": {
         "before": [
           0,
@@ -5168,7 +5178,8 @@
       },
       "repoEvidence": [
         "docs/district-work/cannaregio.md"
-      ]
+      ],
+      "effectNote": "The c. 1863 edition shows the church gone: Tassini’s 1863 text already describes it as destroyed, with the station rising on its site."
     },
     {
       "id": "santa-lucia-first-station",
@@ -7061,6 +7072,91 @@
       }
     },
     {
+      "id": "santa-marta-housing-estates",
+      "title": {
+        "en": "Santa Marta housing estates replace the old quarter",
+        "it": "Le case popolari di Santa Marta sostituiscono il vecchio quartiere"
+      },
+      "kind": "construction",
+      "area": [
+        "dorsoduro"
+      ],
+      "earliest": 1924,
+      "latest": 1934,
+      "primaryRecord": {
+        "title": "IACP notice of the housing groups to be opened on 28 October 1934 (ATER Venezia archive, Santa Marta, fald. 460), with Il Gazzettino, 26 October 1934, p. 3",
+        "url": "https://www.anteferma.it/aob/index.php/antefermaopenbooks/catalog/download/PGV_DBB_o/33/180?inline=1#page=138",
+        "note": "Cited by De Battisti Besi (2024, p. 136, notes 37–38) for the seventh lot, 32 flats on Calle Ca’ Matta. The same study cites the first lot’s nulla osta of 1922 (fald. 462/3) and the IACP notice of September 1925 that the first lot was nearly finished. The archive files and the newspaper were not read.",
+        "inspected": false
+      },
+      "secondarySources": [
+        {
+          "title": "Vittorio De Battisti Besi, La Grande Venezia: le strategie dello Iacp-Ater e il progetto per la città (Anteferma, 2024), pp. 121–141",
+          "url": "https://www.anteferma.it/aob/index.php/antefermaopenbooks/catalog/download/PGV_DBB_o/33/180?inline=1#page=123",
+          "note": "From the ATER archive: land conveyed by the Cotonificio in 1920; first lot by Pasqualin & Vienna nearly finished in September 1925; 84 flats finished in 1926; works declared complete in April 1931 (Zorzi, Le Tre Venezie, 1931); a seventh lot opened on 28 October 1934. The old houses, 65 dwellings, were demolished as the new blocks were occupied. Fig. 52 reproduces Zorzi’s 1931 plan of the quarter."
+        },
+        {
+          "title": "Conoscere Venezia, Case dello IACP a Santa Marta, già quartieri “Benito Mussolini” e “SADE”",
+          "url": "https://www.conoscerevenezia.it/?p=43647",
+          "note": "Building began in 1924; 14 buildings with 148 flats were finished in 1928; a second phase of 365 flats followed the SADE grant reported on 16 July 1929."
+        },
+        {
+          "title": "Jannik Noeske, Die Neuerfindung der Lagunenstadt, Bauwelt 10.2018",
+          "url": "https://www.bauwelt.de/themen/betrifft/Die-Neuerfindung-der-Lagunenstadt-Venedig-Wohnungsbau-Faschismus-Moderne-Altstadt-3171903.html",
+          "note": "Building began in 1924; the last block was finished in 1934."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138841642,
+            138843742,
+            138841140,
+            138843658,
+            138841732,
+            138842127,
+            138843722,
+            138841816,
+            138841439,
+            138841533,
+            138842156,
+            138842975,
+            138843515,
+            138841189,
+            138842666,
+            138841868,
+            138842565,
+            138842229,
+            138842655,
+            138842375,
+            138842764
+          ],
+          "note": "Present residential blocks between Calle Larga Santa Marta, Calle Minestra, Calle de le Case Nuove and the Cubo, all drawn on Zorzi’s 1931 plan (De Battisti Besi, fig. 52). OSM API, 28 November 2026. The six detached blocks on Calle de le Case Nove are left out: they are probably the railway workers’ houses that Fano (1920, cited by De Battisti Besi, p. 122) already records behind the Magazzini Generali. Present outlines; later alterations were not checked."
+        }
+      ],
+      "dateGrade": "B",
+      "dateNote": "Conoscere Venezia and Bauwelt date the start of building to 1924, and Bauwelt dates the last block to 1934. The ATER files that De Battisti Besi cites agree: the first lot’s nulla osta of 1922, 84 flats in 1926, works declared complete in April 1931 and a seventh lot opened on 28 October 1934. The 1922 approval gave permission, not visible works, so the range starts in 1924.",
+      "effect": {
+        "before": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "after": [
+          6,
+          7
+        ]
+      },
+      "repoEvidence": [
+        "data/district-work/dorsoduro-1997-ordinary-review.json"
+      ]
+    },
+    {
       "id": "ponte-della-liberta",
       "title": {
         "en": "Road bridge to Venice (Ponte Littorio, now Ponte della Libertà)",
@@ -7249,8 +7345,8 @@
       "primaryRecord": {
         "title": "Giacomelli archive photograph of the inauguration crowd on the Tre Ponti, 25 April 1933",
         "url": "https://www.albumdivenezia.it/Archivi/AlbumVE/Files/ADV_TesiLaurea_ArchivioGiacomelli_FrancescoBarbieri.pdf",
-        "note": "Listed in the Ca’ Foscari thesis on the Giacomelli archive. The photograph itself was not viewed.",
-        "inspected": false
+        "note": "Fondo Giacomelli, cat. GN000217, reproduced as fig. F.07 (p. 33) of Francesco Barbieri’s Ca’ Foscari thesis (2009). The host refuses automated requests; the Wayback Machine capture of 2 October 2026 was read on 28 November 2026. The photograph shows the canal open, with a motorboat on it and a crowd on the Tre Ponti; the date is the archive catalogue’s.",
+        "inspected": true
       },
       "secondarySources": [
         {
@@ -7286,7 +7382,7 @@
         }
       ],
       "dateGrade": "B",
-      "dateNote": "Works from 1932; opened 25 April 1933. Buildings on the route were demolished.",
+      "dateNote": "Works from 1932; open by 25 April 1933, the date the Giacomelli catalogue gives the photograph. Buildings on the route were demolished.",
       "effect": {
         "before": [
           0,
@@ -7491,6 +7587,11 @@
           "title": "Wikipedia (it), Stazione di Venezia Santa Lucia",
           "url": "https://it.wikipedia.org/wiki/Stazione_di_Venezia_Santa_Lucia",
           "note": "Central part 1936–43; completed 1952 to Perilli’s design."
+        },
+        {
+          "title": "Alessandra Capanna, Mazzoni, Angiolo, Dizionario Biografico degli Italiani, vol. 72 (2008)",
+          "url": "https://www.treccani.it/enciclopedia/angiolo-mazzoni_(Dizionario-Biografico)/",
+          "note": "Mazzoni’s studies for the station ran from 1928 to 1943. The 1934–35 competition was won by Virgilio Vallot, with whom Mazzoni was then asked to work."
         }
       ],
       "geometryRef": [
@@ -7511,7 +7612,7 @@
         }
       ],
       "dateGrade": "C",
-      "dateNote": "The date the 1860s front was demolished is not stated.",
+      "dateNote": "The date the 1860s front was demolished is not stated. The 1934–35 competition, won by Vallot, came before the works (Grandi Stazioni and the Dizionario Biografico degli Italiani).",
       "effect": {
         "before": [
           0,
@@ -7937,6 +8038,131 @@
       ]
     },
     {
+      "id": "accademia-bridge-rebuilt",
+      "title": {
+        "en": "Accademia bridge rebuilt on its steel arches, clad in timber",
+        "it": "Ricostruzione del ponte dell’Accademia sugli archi in acciaio, con rivestimento in legno"
+      },
+      "kind": "bridge",
+      "area": [
+        "dorsoduro",
+        "san-marco"
+      ],
+      "earliest": 1984,
+      "latest": 1986,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The municipal works contract was not located, and Ballio’s article in L’Industria Italiana delle Costruzioni no. 194 (December 1987) was not found online.",
+      "secondarySources": [
+        {
+          "title": "Giulio Ballio, Progetti (the designer’s project list)",
+          "url": "https://www.slideshare.net/giulioballio/0004progetti",
+          "note": "“Ponte dell’Accademia a Venezia (1984)”: design and site direction of the restructuring of the bridge and its superstructure for the Comune, with Giuseppe Creazza, Luciano Jogna and Giancarlo Turrini."
+        },
+        {
+          "title": "Art Bonus, Ponte dell’Accademia",
+          "url": "https://artbonus.gov.it/ponte-dellaccademia.html",
+          "note": "In 1985 the lattice members joining the arches were replaced with metal ones. The main arches had been replaced in steel in 1948."
+        },
+        {
+          "title": "La Nuova di Venezia, Ponte Accademia, restauro al via lunedì, 30 September 2017",
+          "url": "https://nuovavenezia.gelocal.it/venezia/cronaca/2017/09/30/news/ponte-accademia-restauro-al-via-lunedi-1.15927097",
+          "note": "Quotes Francesca Zaccariotto, councillor for public works: of the earlier works on the bridge, “il più corposo nel 1986”. Read in the Wayback Machine capture of 15 December 2019."
+        },
+        {
+          "title": "Wikipedia (it), Ponte dell’Accademia",
+          "url": "https://it.wikipedia.org/wiki/Ponte_dell%27Accademia",
+          "note": "Rebuilt in 1984–86 to a design by Ballio, Creazza, Jogna and Turrini, in steel with timber cladding."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "both",
+          "ways": [
+            556239027
+          ],
+          "note": "Present bridge. The works kept the 1933 profile, so the footprint does not change."
+        }
+      ],
+      "dateGrade": "B",
+      "dateNote": "The designer dates the project to 1984, the Art Bonus page dates the bracing to 1985 and the municipality calls the 1986 works the largest. The reader event accademia-1986-structure cites Revellini for 1986. Since the arches were already steel from 1948, only the bracing and the timber changed.",
+      "effect": {
+        "before": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "after": [
+          6,
+          7
+        ]
+      },
+      "repoEvidence": [
+        "docs/city-landmarks.md"
+      ]
+    },
+    {
+      "id": "australian-pavilion-cox",
+      "title": {
+        "en": "Philip Cox’s Australian pavilion built in the Giardini",
+        "it": "Costruzione del padiglione australiano di Philip Cox ai Giardini"
+      },
+      "kind": "construction",
+      "area": [
+        "castello"
+      ],
+      "earliest": 1987,
+      "latest": 1988,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The Biennale building permit and the Australia Council’s pavilion files were not located.",
+      "secondarySources": [
+        {
+          "title": "Creative Australia, Australia at the Venice Biennale",
+          "url": "https://creative.gov.au/advocacy-and-research/events/australia-at-the-venice-biennale/",
+          "note": "“The original Australia Pavilion, designed by Philip Cox, opened in 1988.”"
+        },
+        {
+          "title": "Fred A. Bernstein, Australian Pavilion, Architectural Record, 16 July 2015",
+          "url": "https://www.architecturalrecord.com/articles/8000-australian-pavilion",
+          "note": "A white metal box designed by Philip Cox, assembled from a kit of parts in 1988 and classified as temporary."
+        },
+        {
+          "title": "Wikipedia (en), Australian pavilion",
+          "url": "https://en.wikipedia.org/wiki/Australian_pavilion",
+          "note": "Designed in 1987 and built by 1988, citing Volpi, Pavilions and Garden of Venice Biennale (2013)."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "site",
+          "ways": [
+            138800546
+          ],
+          "note": "Present pavilion. OSM created way 138800546 on 28 November 2011, before the replacement, moved its vertices about 6 m on 18 October 2015 (changeset 34720510) and added one in 2022, so its history yields no Cox outline. The MASE frame of 9 July 1998 shows a smaller pale roof in the north-east part of the present outline, with trees over the rest. The Cox outline is not digitized."
+        }
+      ],
+      "dateGrade": "B",
+      "dateNote": "Two independent accounts date the pavilion to 1988, and the institution gives 1988 as its opening year. It was designed in 1987.",
+      "effect": {
+        "before": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "after": [
+          6,
+          7
+        ]
+      }
+    },
+    {
       "id": "ex-fregnan-lot-1",
       "title": {
         "en": "Ex Fregnan housing, first lot, Sacca Fisola",
@@ -8057,10 +8283,15 @@
         "san-marco"
       ],
       "earliest": 1996,
-      "latest": 2003,
+      "latest": 2004,
       "primaryRecord": null,
-      "primaryRecordMissing": "Primary record not found. The reconstruction contract files were not consulted.",
+      "primaryRecordMissing": "Primary record not found. The handover and delivery records of 8 December 2003 and 8 May 2004 were not located; the theatre’s chronology reports both.",
       "secondarySources": [
+        {
+          "title": "Teatro La Fenice, La Fenice and Malibran history",
+          "url": "https://www.teatrolafenice.it/en/la-fenice-foundation/la-fenice-malibran-history/",
+          "note": "Call for bids 7 September 1996. The theatre was handed back to the Comune and the Foundation on 8 December 2003 for the inaugural week of 14–21 December. Sacaim resumed work on 8 January 2004, and final delivery was on 8 May 2004. Opera returned in November 2004 with La traviata."
+        },
         {
           "title": "Wikipedia (it), Teatro La Fenice",
           "url": "https://it.wikipedia.org/wiki/Teatro_La_Fenice",
@@ -8077,7 +8308,7 @@
         }
       ],
       "dateGrade": "B",
-      "dateNote": "Recorded because the 1997 edition must show the gutted shell.",
+      "dateNote": "The theatre reopened for its inaugural week on 14 December 2003, after the handover of 8 December. Work resumed in January 2004 and the theatre’s chronology gives final delivery on 8 May 2004. Recorded because the 1997 edition must show the gutted shell.",
       "effect": {
         "before": [
           0,
@@ -8354,6 +8585,160 @@
       "repoEvidence": [
         "docs/city-landmarks.md"
       ]
+    },
+    {
+      "id": "australian-pavilion-replaced",
+      "title": {
+        "en": "Australian pavilion rebuilt to Denton Corker Marshall’s design",
+        "it": "Ricostruzione del padiglione australiano su progetto di Denton Corker Marshall"
+      },
+      "kind": "construction",
+      "area": [
+        "castello"
+      ],
+      "earliest": 2014,
+      "latest": 2015,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The demolition and building permits for the Giardini site were not located.",
+      "secondarySources": [
+        {
+          "title": "UWA News, Unrealised projects to shine in Venice, 15 August 2013",
+          "url": "https://www.news.uwa.edu.au/archive/201308155963/september-2013/unrealised-projects-shine-venice/",
+          "note": "Quotes Simon Anderson: “The existing pavilion will be demolished next year to make way for a new pavilion”."
+        },
+        {
+          "title": "Stephen Neille, Reality check: Augmented Australia 1914–2014, ArchitectureAU, 1 August 2014",
+          "url": "https://architectureau.com/articles/augmented-australia-review/",
+          "note": "The 2014 exhibition was held “with Australia’s new pavilion at the Giardini under construction”."
+        },
+        {
+          "title": "ArchDaily, Denton Corker Marshall Completes New Australian Pavilion in Venice, 12 April 2015",
+          "url": "https://www.archdaily.com/618303/denton-corker-marshall-completes-new-australian-pavilion-in-venice",
+          "note": "Completed; it “replaces Philip Cox’s 1988 structure” and opens to visitors on 9 May 2015."
+        },
+        {
+          "title": "Fred A. Bernstein, Australian Pavilion, Architectural Record, 16 July 2015",
+          "url": "https://www.architecturalrecord.com/articles/8000-australian-pavilion",
+          "note": "Completion March 2015. The Cox pavilion’s temporary status allowed it to be taken down at the Australia Council’s request."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138800546
+          ],
+          "note": "Present pavilion, OSM way 138800546 version 8 (9 November 2025). The Cox outline it replaced is not digitized; see australian-pavilion-cox."
+        },
+        {
+          "type": "repo",
+          "file": "data/district-work/castello-1913-ordinary-review.json",
+          "ids": [
+            "osm-19222710-6063f4898fab2e71"
+          ],
+          "role": "after"
+        }
+      ],
+      "dateGrade": "B",
+      "dateNote": "Dated reports bracket the works: demolition planned for 2014 (August 2013), under construction on 1 August 2014, completed by 12 April 2015 and opened on 9 May 2015.",
+      "effect": {
+        "before": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "after": [
+          7
+        ]
+      }
+    },
+    {
+      "id": "santa-marta-cubo-court-opened",
+      "title": {
+        "en": "Court opened in the Santa Marta Cubo",
+        "it": "Apertura della corte nel Cubo di Santa Marta"
+      },
+      "kind": "construction",
+      "area": [
+        "dorsoduro"
+      ],
+      "earliest": 2017,
+      "latest": 2019,
+      "primaryRecord": {
+        "title": "Cassa Depositi e Prestiti, press release on the opening of the Camplus Venezia Santa Marta residence, 9 December 2019",
+        "url": "https://www.cdp.it/resources/cms/documents/CS_Inagurazione%20Santa%20Marta_2019-12-09.pdf",
+        "note": "Dates the opening on 9 December 2019 of the residence in three buildings known as the Cubo, the Parallelepipedo and the Edificio Sud. It says the works recovered early twentieth-century buildings that had served as warehouses for the adjacent Cotonificio, were awarded to CMB in 2017, lasted about two years and included demolition and rebuilding. It does not describe the court.",
+        "inspected": true
+      },
+      "secondarySources": [
+        {
+          "title": "CMB, Studentato di Santa Marta",
+          "url": "https://www.cmbcarpi.com/progetti/studentato-di-santa-marta",
+          "note": "Contract signed with Fabrica SGR on 20 February 2017; works from September 2017 to October 2019."
+        },
+        {
+          "title": "Patrizio Taormina, photograph of the open court of the Santa Marta residence, 19 December 2019",
+          "url": "https://static.wixstatic.com/media/c85242_930bb168de994ac090d14846c795b79c~mv2.jpg",
+          "note": "Shows the court open between the four-storey blocks. EXIF DateTimeOriginal 2019-12-19 08:39:53, read on 28 November 2026; the Dorsoduro Today audit cites it as the designers’ photograph."
+        },
+        {
+          "title": "MASE colour orthophotos of 9 July 1998, 2006 and 30 May 2012",
+          "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_12.map&service=WMS&request=GetCapabilities",
+          "note": "Each frame shows the Cubo under a continuous flat roof, with two light wells of about 30 m² inside the present court. Layers OI.ORTOIMMAGINI.2000, 2006 and 2012, viewed on 28 November 2026; the 2012 flight date is from OI.DATEVOLO.2012."
+        },
+        {
+          "title": "OpenStreetMap changeset 152080675, 31 May 2024",
+          "url": "https://www.openstreetmap.org/changeset/152080675",
+          "note": "Enlarged the inner ring of relation 2375847 (way 138842417) from about 32 m² to about 421 m² and deleted the second light well (way 138842660). Both rings came from the 2011 CTR Veneto import."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "before",
+          "ways": [
+            138842064
+          ],
+          "note": "Outer ring of the Cubo (relation 2375847). Until the conversion it was roofed except for the two light wells, ways 138842417 v2 and 138842660 v2."
+        },
+        {
+          "type": "osm",
+          "role": "after",
+          "relations": [
+            2375847
+          ],
+          "note": "The Cubo with its present court, the inner way 138842417 as changeset 152080675 left it."
+        },
+        {
+          "type": "repo",
+          "role": "site",
+          "file": "data/district-work/dorsoduro-1997-ordinary-review.json",
+          "ids": [
+            "osm-23758150-0fbc4444c2cdf5fc"
+          ]
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "The frames of 9 July 1998, 2006 and 30 May 2012 show the roof continuous, and a photograph of 19 December 2019 shows the court open. No record names the court, so tying its opening to the 2017–2019 conversion is an inference.",
+      "effect": {
+        "before": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "after": [
+          7
+        ]
+      }
     },
     {
       "id": "corpus-domini-demolished",
