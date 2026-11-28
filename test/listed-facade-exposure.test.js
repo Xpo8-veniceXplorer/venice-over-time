@@ -13,7 +13,7 @@ import periodEdges from '../data/domestic-period-edges.json' with { type: 'json'
 import retirements from '../data/domestic-facade-retirements.json' with { type: 'json' }
 import { domesticFacadeEditions, domesticFacadeFor, domesticParcelFacade } from '../src/domestic-facades.js'
 import { evidenceCards } from '../src/evidence-cards/index.js'
-import { hasBespokeFrontage, typeFacadeFor } from '../src/facade-types.js'
+import { hasBespokeFrontage } from '../src/facade-types.js'
 import { attachOrdinaryFacades } from '../src/ordinary-facades.js'
 import { appearanceFor } from '../src/period-materials.js'
 import { featureCard } from '../src/review-reader.js'
