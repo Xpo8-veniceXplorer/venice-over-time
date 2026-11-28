@@ -83,7 +83,9 @@ test('the northern 421 engineering audit carries the editor’s roof applicabili
   const revised = new Set(['altinum-city-wall', 'altinum-forum', 'altinum-theatre', 'altinum-odeon',
     'altinum-amphitheatre', 'altinum-canal-alignment', 'altinum-harbour-gate', 'altinum-episcopal-church-site'])
   // The grade D rule regraded these attributes after the review. The editor's other grades stand.
-  const regraded = { 'torcello-late-roman-occupation': { footprint: 'C', appearance: 'C' } }
+  const regraded = { 'torcello-late-roman-occupation': { footprint: 'C', appearance: 'C' },
+    // The timber tints carry their surface record's appearance grade.
+    'lio-piccolo-timber-building': { appearance: 'C' }, 'san-francesco-north-bank-palisades': { appearance: 'C' } }
   for (const { id, attributes } of editor.findings) {
     const record = records.get(id)
     if (revised.has(id)) {

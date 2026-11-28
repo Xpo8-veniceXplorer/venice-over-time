@@ -187,7 +187,7 @@ test('early surface paint and its bilingual record follow the same dated materia
       const globals = { zoom: 17 }
       assert.ok(featureFilter(fill.filter).filter(globals, feature), id)
       assert.equal(properties.height, 0, id)
-      assert.equal(properties.roof_grade, ['san-francesco-north-bank-palisades', 'ca-foscari-reclamation'].includes(id) ? 'N' : 'D', id)
+      assert.equal(properties.roof_grade, id === 'torcello-canal-housing-evidence' ? 'D' : 'N', id)
       assert.equal(properties.material_grade, surface.grade, id)
       assert.equal(properties.colour_grade, 'C', id)
       const actual = Color.parse(createExpression(fill.paint['fill-color']).value.evaluate(globals, feature))

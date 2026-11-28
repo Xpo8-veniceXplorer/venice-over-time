@@ -245,8 +245,9 @@ test('Ammiana’s first two editions show dated locators with source limits in b
   ]
   for (const [eraId, id, sourceIds, en, it] of phases) {
     const { properties, sources } = earlySiteRecord(id, eraId)
+    // The possible villa had a roof whose form is unknown. Reclaimed ground has none.
     assert.deepEqual(properties.grades, {
-      position: 'C', footprint: 'D', height: 'D', roof: 'D', appearance: 'D', date: 'C',
+      position: 'C', footprint: 'D', height: 'D', roof: eraId === '421' ? 'D' : 'N', appearance: 'D', date: 'C',
     })
     assert.deepEqual(appearanceFieldsFor(eraId, id), [])
     const eras = editions('en')
