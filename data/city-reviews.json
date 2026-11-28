@@ -73,14 +73,14 @@
   },
   "cannaregio/1846": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent atlas review 7dc37cd5",
-      "date": "2026-11-23",
+      "status": "passed",
+      "reviewer": "Independent final review · cannaregio (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "The 1846 evidence leaves the outline and continuity of all 181 sampled parcels unresolved. The corrected city fit gives a P90 of 23.0 m. Three neighbourhood checks give 7.74 m, with a 3.86 m offset at the only check inside the control area. The San Leonardo infill and the open campo at Ghetto Nuovo are supported. The station and railway geometry remain under review.",
-        "it": "Per tutte le 181 particelle campionate restano da verificare la sagoma e la continuità nel 1846. La registrazione corretta della pianta della città dà un P90 di 23,0 m. Tre riscontri di quartiere danno un P90 di 7,74 m, con uno scarto di 3,86 m nell’unico punto interno all’area di controllo. Le fonti attestano l’interramento a San Leonardo e lo spazio aperto del Campo di Ghetto Nuovo. Restano da verificare le geometrie della stazione e della ferrovia."
+        "en": "All 12 sampled 1808 parcels match the EPFL outlines and the pipeline heights with their C grades, and all 25 mandatory records hold, including the 1846 railway viaduct and the street over the Rio di San Leonardo. Where a parcel is cut short, the missing ground is water in the modern survey. Nothing visibly wrong appears from the fixed cameras.",
+        "it": "Le 12 particelle del 1808 campionate coincidono con le sagome EPFL e con le altezze della pipeline, con i gradi C, e le 25 schede obbligatorie sono confermate, compresi il ponte ferroviario del 1846 e la strada sul rio di San Leonardo. Dove una particella è ridotta, la parte mancante è acqua nel rilievo moderno. Dalle inquadrature fisse non emergono errori visibili."
       },
-      "record": "/reviews/district-audits/cannaregio-1846.json"
+      "record": "/reviews/district-audits/cannaregio-1846-independent-final.json"
     }
   },
   "giudecca/1997": {
@@ -833,14 +833,14 @@
   },
   "cannaregio/c1863": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent atlas review · Cannaregio c. 1863",
-      "date": "2026-11-24",
-      "record": "/reviews/district-audits/cannaregio-c1863.json",
+      "status": "passed",
+      "reviewer": "Independent final review · cannaregio (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "The c. 1863 scene retains the approximate railway approach and yard. The station walls and roofs are omitted. The dates and measured outlines of the two ranges shown by Ettling remain unresolved. All 181 sampled parcels are held for edition-specific modeling.",
-        "it": "La scena del 1863 circa conserva il tracciato ferroviario d’accesso e lo scalo in forma approssimativa. Le murature e le coperture della stazione sono omesse. Per i due corpi raffigurati da Ettling restano da verificare la datazione e i perimetri rilevati. Per tutte le 181 particelle campionate mancano i riscontri necessari per modellarle in questa edizione."
-      }
+        "en": "Of 155 sampled attributes, two fail (1.3%): a wall kept for its listed 1808 façade still has an 8 m placeholder, with height and date at D, although its parcel supports C. The same cause affects 61 walls of this row kept only for their listed façades, recorded for the next bake. The other 11 walls, the rail yard, the iron Scalzi bridge and the pinnacled Guglie hold their grades.",
+        "it": "Dei 155 attributi campionati, due non superano la verifica (1,3%): un muro conservato per la sua facciata del 1808 mantiene un volume provvisorio di 8 m, con altezza e data in D, benché la particella giustifichi il grado C. La stessa causa riguarda 61 muri di questa sezione conservati solo per la facciata, registrati per la prossima rigenerazione della città. Gli altri 11 muri, lo scalo ferroviario, il ponte in ferro degli Scalzi e il ponte delle Guglie con i pinnacoli confermano i gradi."
+      },
+      "record": "/reviews/district-audits/cannaregio-c1863-independent-final.json"
     }
   },
   "northern-lagoon/c700": {
@@ -986,13 +986,13 @@
   "cannaregio/today": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent Capuzzine evidence audit",
-      "date": "2026-11-24",
-      "record": "/reviews/district-audits/cannaregio-today.json",
+      "reviewer": "Independent final review · cannaregio (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "Three close-scale survey outlines and provisional eaves at Capuzzine are cleared for Today. Bridge comparisons leave wall positions approximate. Existing building mass remains in the southern court, where ground clearance and access remain uncertain. The two survey outlines crossing the mapped Calle Squero centerline remain on hold. The district review is open.",
-        "it": "Per l’edizione Oggi sono approvate tre sagome a grande scala e quote di gronda provvisorie presso le Capuzzine. I confronti presso i ponti lasciano approssimativa la posizione dei muri. Nella parte meridionale della corte rimane parte del volume esistente e restano incerti lo spazio libero a terra e l’accesso. Le due sagome di rilievo che attraversano l’asse cartografato di Calle Squero restano sospese. La revisione del sestiere è aperta."
-      }
+        "en": "Of 121 sampled attributes, six fail (5.0%): the three surveyed Capuzzine ranges end in flat caps with generic surfaces, graded D for roof and appearance, although the dated aerial shows their roof planes and the other Today houses take an inferred roof and a type façade at C. The fix needs the next bake. The 12 sampled walls, the Scalzi and Guglie bridges and the Ferrovia ferry platform hold their grades.",
+        "it": "Dei 121 attributi campionati, sei non superano la verifica (5,0%): i tre corpi rilevati alle Capuzzine terminano con coperture piane e superfici generiche, in D per copertura e aspetto, benché la ripresa aerea datata ne mostri le falde e le altre abitazioni di oggi abbiano tetto dedotto e facciata tipologica di grado C. La correzione richiede la prossima rigenerazione della città. I 12 muri campionati, i ponti degli Scalzi e delle Guglie e l’imbarcadero della Ferrovia confermano i gradi."
+      },
+      "record": "/reviews/district-audits/cannaregio-today-independent-final.json"
     }
   },
   "san-polo/c1729": {
@@ -1033,6 +1033,16 @@
         "en": "All 84 ordinary draws from 1,674 candidates and all 20 mandatory records were assessed. The 1911 photoplan supports roof-scale observations. Wall lines at ground level, heights, sections and finishes remain open. The released Santa Lucia upper locator supplies the position of the former station front. Cannaregio still requires corrections before independent historical sign-off.",
         "it": "La verifica comprende tutti gli 84 elementi ordinari del campione su 1.674 candidati e tutte le 20 voci obbligatorie. Il fotopiano del 1911 consente riscontri alla scala delle coperture. Restano da accertare i fili dei muri a terra, le altezze, le sezioni e le finiture. Il tracciato superiore pubblicato localizza il fronte della vecchia stazione di Santa Lucia. Per l’approvazione storica indipendente di Cannaregio servono ancora correzioni."
       }
+    },
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · cannaregio (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "All 12 sampled 1808 parcels match the EPFL outlines and the pipeline heights with their C grades, and all 24 mandatory records hold. The Baedeker plan shows the Rio Morto still open, as the bake draws it, which settles the documented 1851 or 1915 conflict for this edition. Nothing visibly wrong appears from the fixed cameras.",
+        "it": "Le 12 particelle del 1808 campionate coincidono con le sagome EPFL e con le altezze della pipeline, con i gradi C, e le 24 schede obbligatorie sono confermate. La pianta Baedeker mostra il rio Morto ancora aperto, come lo disegna la città, e risolve per questa edizione il conflitto documentato tra 1851 e 1915. Dalle inquadrature fisse non emergono errori visibili."
+      },
+      "record": "/reviews/district-audits/cannaregio-1913-independent-final.json"
     }
   },
   "dorsoduro/today": {
@@ -1463,6 +1473,126 @@
         "it": "Il campione di 12 muri su 1.592 e tutte le 20 voci obbligatorie danno 192 verifiche, di cui 2 non superate (1,04%): gli anni non confermati dell’interramento dei rii dell’Isola e di Sant’Andrea. Ogni muro del campione ricade su area edificata nella pianta di guida del 1913 georeferenziata, entro l’errore dichiarato, e ogni altezza segue la regola dei piani del 1808. Le viste fisse non mostrano volumi sospesi, in acqua o anacronistici."
       },
       "record": "/reviews/district-audits/santa-croce-1913-independent-final.json"
+    }
+  },
+  "cannaregio/c1200": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · cannaregio (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "A seeded draw of ten houses and two open plots and all 15 mandatory records hold their grades: three site features, the Santi Apostoli church and 11 reaches of canals filled later. Every house follows its 1500 roof unit and the storey, height and covering rules of the export, and every later fill is dated after 1200. Nothing visibly wrong appears from the fixed cameras.",
+        "it": "Un’estrazione con seme fisso di dieci case e due lotti liberi e tutte le 15 schede obbligatorie confermano i gradi: tre elementi di sito, la chiesa dei Santi Apostoli e 11 tratti di canali interrati in seguito. Ogni casa segue la sua unità di tetto del 1500 e le regole dell’esportazione per piani, altezze e coperture, e ogni interramento successivo è datato dopo il 1200. Dalle inquadrature fisse non emergono errori visibili."
+      },
+      "record": "/reviews/district-audits/cannaregio-c1200-independent-final.json"
+    }
+  },
+  "cannaregio/c1346": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · cannaregio (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Of 186 sampled attributes, three fail (1.6%): the Cannaregio channel, the northern marsh fringe and the Misericordia ground were graded D for a roof they cannot have. They now take N, as in c. 1200, and PR #270 did the same for the row’s terrain cells during this review. The houses, the three churches, the timber Guglie crossing and Ca’ da Mosto, whose flat cap stands for an unknown roof graded D, hold their grades.",
+        "it": "Dei 186 attributi campionati, tre non superano la verifica (1,6%): il canale di Cannaregio, il margine paludoso settentrionale e i terreni della Misericordia avevano il grado D per una copertura che non possono avere. Ora hanno N, come nel 1200 circa, e durante questa revisione la PR #270 ha fatto lo stesso per le unità di terreno della sezione. Le case, le tre chiese, il ponte in legno delle Guglie e Ca’ da Mosto, la cui copertura piana rappresenta un tetto ignoto di grado D, confermano i gradi."
+      },
+      "record": "/reviews/district-audits/cannaregio-c1346-independent-final.json"
+    }
+  },
+  "cannaregio/1500": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · cannaregio (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Of 147 sampled attributes, one fails (0.7%): the 100 m lagoon band behind the Fondamente Nove takes its extent from the 1500 woodcut, which its footprint does not cite. That source is recorded for the next bake. The 12 sampled roof units match the 1500 block export in outline, height and grades, the Guglie crossing is timber, and the Rio di San Leonardo and the canals filled later are open.",
+        "it": "Dei 147 attributi campionati, uno non supera la verifica (0,7%): la fascia lagunare di 100 m dietro le Fondamente Nove deriva la sua estensione dalla xilografia del 1500, che l’impronta non cita. La fonte è registrata per la prossima rigenerazione della città. Le 12 unità di tetto campionate coincidono con l’esportazione degli isolati del 1500 per sagoma, altezza e gradi, il ponte delle Guglie è in legno, e il rio di San Leonardo e i canali interrati in seguito sono aperti."
+      },
+      "record": "/reviews/district-audits/cannaregio-1500-independent-final.json"
+    }
+  },
+  "cannaregio/c1729": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · cannaregio (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The 12 sampled walls (ten roof units and two carried-back parts of the Santa Fosca and San Canciano churches) match their sources and grades, and all 25 mandatory records hold. A print of 1750 after Canaletto confirms the Guglie arch before its pinnacles. Nothing visibly wrong appears from the fixed cameras.",
+        "it": "I 12 muri campionati, cioè dieci unità di tetto e due parti riportate delle chiese di Santa Fosca e San Canciano, coincidono con le fonti e i gradi, e le 25 schede obbligatorie sono confermate. Una stampa del 1750 da Canaletto conferma l’arco delle Guglie ancora privo dei pinnacoli. Dalle inquadrature fisse non emergono errori visibili."
+      },
+      "record": "/reviews/district-audits/cannaregio-c1729-independent-final.json"
+    }
+  },
+  "cannaregio/c1886": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · cannaregio (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "All 12 sampled walls match their sources: 11 parcels, among them a Servi remnant that cites the demolition, and a tall component near Ca’ da Mosto carried back at C. All 24 mandatory records hold, and the modelled station front matches Bertoja’s 1866 photograph, with its seven wide arches and a taller end block. The Wagner & Debes plan shows the Rio Morto still open, as the bake draws it, and nothing visibly wrong appears from the fixed cameras.",
+        "it": "I 12 muri campionati coincidono con le fonti: 11 particelle, tra cui un residuo dei Servi che cita la demolizione, e un elemento alto presso Ca’ da Mosto riportato con grado C. Le 24 schede obbligatorie sono confermate, e il fronte della stazione modellato corrisponde alla fotografia di Bertoja del 1866, con le sette ampie arcate e un corpo terminale più alto. La pianta di Wagner & Debes mostra il rio Morto ancora aperto, come lo disegna la città, e dalle inquadrature fisse non emergono errori visibili."
+      },
+      "record": "/reviews/district-audits/cannaregio-c1886-independent-final.json"
+    }
+  },
+  "cannaregio/1997": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · cannaregio (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "All 12 sampled walls match the 1997 pipeline outlines and heights, nine from attached CTRN eaves, one from OSM storeys and two church and tower parts from OSM heights, published at C. All 15 mandatory records hold, including Miozzi’s stone Scalzi arch and the Guglie after the 1987 works. Nothing visibly wrong appears from the fixed cameras.",
+        "it": "I 12 muri campionati coincidono con le sagome e le altezze della pipeline del 1997: nove dalla gronda CTRN associata, uno dai piani OSM e due parti di chiesa e campanile dalle altezze OSM, pubblicate con grado C. Le 15 schede obbligatorie sono confermate, compresi l’arco in pietra di Miozzi agli Scalzi e il ponte delle Guglie dopo i lavori del 1987. Dalle inquadrature fisse non emergono errori visibili."
+      },
+      "record": "/reviews/district-audits/cannaregio-1997-independent-final.json"
+    }
+  },
+  "northern-lagoon/c1200": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final re-check · lagoon (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Torcello’s cathedral, campanile and Santa Fosca now carry drawn roofs instead of flat tops: a 22° nave gable over lean-to aisles, a pavilion cap on the tower, and a drum with a conical roof above Santa Fosca’s gable. Each roof is graded C, with a note that cites the heritage catalogue record of the surviving building, and for the campanile and Santa Fosca a photograph, and states the inferred pitch and heights, which match the model. The final review’s terrain and Murano corrections still hold, and 10 of the row’s 29 terrain cells, about 69.6 km², still change class between low and high water.",
+        "it": "La cattedrale, il campanile e Santa Fosca di Torcello hanno ora coperture modellate al posto delle sommità piane: un tetto a due falde di 22° sulla navata centrale con tetti a una falda sulle navate laterali, una copertura a padiglione sulla torre e un tamburo con tetto conico sopra il tetto a due falde di Santa Fosca. Ogni copertura ha grado C, con una nota che cita la scheda del catalogo dei beni culturali sull’edificio conservato, e per il campanile e Santa Fosca una fotografia, e indica pendenza e quote dedotte, che corrispondono al modello. Restano valide le correzioni del terreno e di Murano della revisione finale, e 10 delle 29 unità di terreno della sezione, circa 69,6 km², cambiano ancora classe tra acqua bassa e alta."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c1200-independent-final-recheck.json"
+    }
+  },
+  "northern-lagoon/c1346": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final re-check · lagoon (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Torcello’s cathedral, campanile and Santa Fosca now carry drawn roofs instead of flat tops: a 22° nave gable over lean-to aisles, a pavilion cap on the tower, and a drum with a conical roof above Santa Fosca’s gable. Each roof is graded C, with a note that cites the heritage catalogue record of the surviving building, and for the campanile and Santa Fosca a photograph, and states the inferred pitch and heights, which match the model. The final review’s terrain and Murano corrections still hold, and 12 of the row’s 31 terrain cells, about 71.5 km², still change class between low and high water.",
+        "it": "La cattedrale, il campanile e Santa Fosca di Torcello hanno ora coperture modellate al posto delle sommità piane: un tetto a due falde di 22° sulla navata centrale con tetti a una falda sulle navate laterali, una copertura a padiglione sulla torre e un tamburo con tetto conico sopra il tetto a due falde di Santa Fosca. Ogni copertura ha grado C, con una nota che cita la scheda del catalogo dei beni culturali sull’edificio conservato, e per il campanile e Santa Fosca una fotografia, e indica pendenza e quote dedotte, che corrispondono al modello. Restano valide le correzioni del terreno e di Murano della revisione finale, e 12 delle 31 unità di terreno della sezione, circa 71,5 km², cambiano ancora classe tra acqua bassa e alta."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c1346-independent-final-recheck.json"
+    }
+  },
+  "lido-mainland-edge/c1200": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final re-check · lagoon (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The San Nicolò precinct, its basilica ground and the basilica now stand on a new Lido shore cell at low, working and high water, about 14 m inside its edge, so the monastery no longer reads as an islet. The 71,847 m² cell is taken from the lagoon basin, is graded C for position and date and D for its schematic outline and level, and cites the 2025 survey, Merlo’s history and Villehardouin. The row now has 22 terrain cells, of which 9 still change class over about 100.1 km², and the final review’s Malamocco and roof corrections still hold.",
+        "it": "Il recinto di San Nicolò, il suolo della basilica e la basilica poggiano ora su una nuova cella di riva del Lido con acqua bassa, di lavoro e alta, a circa 14 m dal suo margine, e il monastero non appare più come un isolotto. La cella di 71.847 m² è sottratta al bacino lagunare, ha grado C per posizione e data e D per perimetro e quota schematici, e cita il rilievo del 2025, la storia di Merlo e Villehardouin. La sezione conta ora 22 unità di terreno, di cui 9 cambiano ancora classe su circa 100,1 km², e restano valide le correzioni di Malamocco e delle coperture della revisione finale."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c1200-independent-final-recheck.json"
+    }
+  },
+  "lido-mainland-edge/c1346": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final re-check · lagoon (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The San Nicolò precinct, its basilica ground and the basilica now stand on a new Lido shore cell at low, working and high water, about 14 m inside its edge, so the monastery no longer reads as an islet. The 71,847 m² cell is taken from the lagoon basin, is graded C for position and date and D for its schematic outline and level, and cites the 2025 survey, Merlo’s history and Villehardouin. The row now has 24 terrain cells, of which 10 still change class over about 99.6 km², and Malamocco’s grades and the final review’s roof corrections still hold.",
+        "it": "Il recinto di San Nicolò, il suolo della basilica e la basilica poggiano ora su una nuova cella di riva del Lido con acqua bassa, di lavoro e alta, a circa 14 m dal suo margine, e il monastero non appare più come un isolotto. La cella di 71.847 m² è sottratta al bacino lagunare, ha grado C per posizione e data e D per perimetro e quota schematici, e cita il rilievo del 2025, la storia di Merlo e Villehardouin. La sezione conta ora 24 unità di terreno, di cui 10 cambiano ancora classe su circa 99,6 km², e restano validi i gradi di Malamocco e le correzioni delle coperture della revisione finale."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c1346-independent-final-recheck.json"
     }
   }
 }
