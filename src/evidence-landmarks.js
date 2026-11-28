@@ -429,8 +429,16 @@ export function datedEvent(id, earliest, latest, en, it, note, sourceIds, status
   return { id, earliest, latest, title: bi(en, it), note, sourceIds, status }
 }
 
+addReference('campanile-sanudo-1513', 'I diarii di Marino Sanuto, vol. XVI (1886), col. 140', 'Getty Research Institute · Internet Archive',
+  'https://archive.org/details/idiariidimarinos16sanu/page/n81/mode/1up', {
+    record: 'col. 140, April 1513', publication: bi('1886', '1886'), acquisition: 'inspected',
+    limits: bi('Sanudo’s diary for April 1513 records a young patrician killed falling from the scaffolding of the San Marco campanile, “che si lavora la zima”, whose top was then being built. It does not date the 1489 lightning strike or the placing of the angel.',
+      'Il diario di Sanudo dell’aprile 1513 registra la morte di un giovane patrizio caduto dalle impalcature del campanile di San Marco, «che si lavora la zima», la cui sommità era allora in costruzione. Non data il fulmine del 1489 né la collocazione dell’angelo.'),
+  })
 placeEvents['campanile-di-san-marco'].unshift(datedEvent('campanile-cap-replacement', 1489, 1513, 'Timber cap and subsequent spire', 'Copertura lignea e cuspide successiva',
-  bi('Lightning tore off the spire in 1489. A plank roof covered the tower until restoration after the 1511 earthquake. The angel was placed on the new spire on 6 July 1513.', 'Un fulmine divelse la cuspide nel 1489. Un tetto di tavole coprì il campanile fino al restauro seguito al terremoto del 1511. L’angelo fu collocato sulla nuova cuspide il 6 luglio 1513.'), ['1500', 'campanile-cap']))
+  bi('Lightning tore off the spire in 1489. A plank roof covered the tower until restoration after the 1511 earthquake. The angel was placed on the new spire on 6 July 1513. Sanudo’s diary records work on the top of the tower in April 1513, which supports the end of the interval. The 1489 lightning strike and the day of the angel rest on the Procuratoria alone.',
+    'Un fulmine divelse la cuspide nel 1489. Un tetto di tavole coprì il campanile fino al restauro seguito al terremoto del 1511. L’angelo fu collocato sulla nuova cuspide il 6 luglio 1513. Il diario di Sanudo registra lavori alla sommità della torre nell’aprile 1513, il che conferma la fine dell’intervallo. Il fulmine del 1489 e il giorno dell’angelo si basano solo sulla Procuratoria.'),
+  ['1500', 'campanile-cap', 'campanile-sanudo-1513']))
 placeEvents['ponte-delle-guglie'].unshift(datedEvent('guglie-stone-replacement', 1580, 1580, 'Stone and brick crossing', 'Ponte in pietra e laterizio',
   bi('The stone crossing replaced the documented timber predecessor. Confirm the original works record.', 'Il ponte in pietra sostituì il precedente in legno documentato. Verificare il documento originale di cantiere.'), ['guglie-earlier', 'ponte-delle-guglie-1823']))
 export const arsenaleCrossings = {
@@ -477,9 +485,17 @@ positionSources['fondaco-dei-tedeschi'] = addReference('fondaco-dei-tedeschi-osm
   acquisition: 'atlas', rights: bi('ODbL 1.0', 'ODbL 1.0'),
 })
 addReference('fondaco-fire', 'Fondaco dei Tedeschi', 'Venice Tourism', 'https://www.venice-tourism.com/en/places/san-marco-district/fondaco-dei-tedeschi')
+addReference('fondaco-sanudo-1505', 'I diarii di Marino Sanuto, vol. VI (1881), col. 126', 'Getty Research Institute · Internet Archive',
+  'https://archive.org/details/idiariidimarinos06sanu/page/n70/mode/1up', {
+    record: 'col. 126, January 1505', publication: bi('1881', '1881'), acquisition: 'inspected',
+    limits: bi('Sanudo records that on the night before 28 January fire broke out “a Rialto nel fontego di todeschi” and burned it entirely. The page is headed January 1505 (1504 in the Venetian calendar). It gives no plan of the depot.',
+      'Sanudo registra che nella notte precedente il 28 gennaio scoppiò un incendio «a Rialto nel fontego di todeschi», che bruciò interamente. La pagina reca l’intestazione gennaio 1505 (1504 secondo il calendario veneziano). Non fornisce una pianta del fondaco.'),
+  })
 placeEvents['fondaco-dei-tedeschi'] = [
   datedEvent('fondaco-1505-fire', 1505, 1505, 'Fire destroys earlier depot', 'L’incendio distrugge il fondaco precedente',
-    bi('The exact geometry of the earlier depot is unresolved.', 'La geometria esatta del fondaco precedente resta incerta.'), ['fondaco-fire']),
+    bi('Marin Sanudo’s diary records the fire on the night of 27–28 January 1505. The exact geometry of the earlier depot is unresolved.',
+      'Il diario di Marin Sanudo registra l’incendio nella notte tra il 27 e il 28 gennaio 1505. La geometria esatta del fondaco precedente resta incerta.'),
+    ['fondaco-fire', 'fondaco-sanudo-1505'], 'contemporary-record'),
   datedEvent('fondaco-2016-intervention', 2016, 2016, 'Conversion and roof terrace', 'Riuso e terrazza in copertura',
     bi('The conservation dossier shows the terrace and renovated Grand Canal façade.', 'La documentazione del restauro mostra terrazza e facciata rinnovata sul Canal Grande.'), ['fondaco-oma']),
 ]
@@ -497,16 +513,46 @@ addReference('costituzione-conoscerevenezia', 'Ponte della Costituzione o Calatr
   acquisition: 'inspected',
   limits: bi('States that the bridge opened to pedestrians on the night of 11 September 2008.', 'Indica che il ponte fu aperto al transito pedonale la notte dell’11 settembre 2008.'),
 })
-for (const [place, event, sourceId] of [
+addReference('campanile-donghi-1913-statistics', 'La ricostruzione del Campanile di S. Marco a Venezia · Dati statistici', 'Daniele Donghi · Giornale del Genio Civile',
+  'https://elparondecasa.net/wp-content/uploads/2021/06/daniele-donghi-campanile-di-san-marco-el-paron-de-casa-venezia1600-download-pdf.pdf#page=43', {
+    record: 'p. 362', publication: bi('30 June 1913', '30 giugno 1913'), acquisition: 'inspected',
+    limits: bi('The report’s statistics list “Caduta del campanile, 14 luglio 1902” and “Inaugurazione del nuovo Campanile, 25 aprile 1912”.',
+      'I dati statistici della relazione riportano «Caduta del campanile, 14 luglio 1902» e «Inaugurazione del nuovo Campanile, 25 aprile 1912».'),
+  })
+addReference('san-giorgio-levi-1890', 'Cesare Augusto Levi · I campanili di Venezia (1890), §67, p. 42', 'Internet Archive',
+  'https://archive.org/details/icampanilidivene00levi/page/n43/mode/1up', {
+    record: '§67, p. 42', publication: bi('1890', '1890'), acquisition: 'inspected',
+    limits: bi('Levi records that the earlier bell tower fell on 27 February 1774 and that the present one, about 63 m high, to a design by Benedetto Buratti, was completed on 24 December 1791. He cites Zanotto and Gallicciolli.',
+      'Levi registra che il campanile precedente crollò il 27 febbraio 1774 e che quello attuale, alto circa 63 m, su disegno di Benedetto Buratti, fu compiuto il 24 dicembre 1791. Cita Zanotto e Gallicciolli.'),
+  })
+addReference('giorgio-cini-census', 'Teatro Verde · Censimento delle architetture italiane dal 1945 ad oggi', 'Ministero della cultura · DGCC',
+  'https://censimentoarchitetturecontemporanee.cultura.gov.it/scheda-opera?id=4627', {
+    acquisition: 'inspected',
+    limits: bi('States that Vittorio Cini established the Fondazione Giorgio Cini in 1951, that work on the Teatro Verde began in September 1952 and that the theatre was inaugurated on 11 July 1954.',
+      'Riferisce che Vittorio Cini istituì la Fondazione Giorgio Cini nel 1951, che i lavori del Teatro Verde iniziarono nel settembre 1952 e che il teatro fu inaugurato l’11 luglio 1954.'),
+  })
+addReference('santa-lucia-italia-1934', 'Stazione di Venezia Santa Lucia', 'Italia.it', 'https://www.italia.it/it/veneto/venezia/stazione-di-venezia-santa-lucia', {
+  acquisition: 'inspected',
+  limits: bi('States that in 1934 the architect Virgilio Vallot won a competition for the station, and that construction begun with Angiolo Mazzoni two years later ended only in 1952.',
+    'Riferisce che nel 1934 l’architetto Virgilio Vallot vinse un concorso per la stazione e che la costruzione, avviata con Angiolo Mazzoni due anni dopo, terminò solo nel 1952.'),
+})
+for (const [place, event, sourceId, status = 'corroborated'] of [
   ['san-stae', 'san-stae-1127', 'san-stae-veneziamuseo'],
   ['san-stae', 'san-stae-1709', 'san-stae-veneziamuseo'],
   ['ponte-della-costituzione', 'ponte-della-costituzione-2007', 'costituzione-archiportale-2007'],
   ['ponte-della-costituzione', 'ponte-della-costituzione-2008', 'costituzione-conoscerevenezia'],
+  ['campanile-di-san-marco', 'campanile-di-san-marco-1902', 'campanile-donghi-1913-statistics', 'contemporary-record'],
+  ['campanile-di-san-marco', 'campanile-di-san-marco-1912', 'campanile-donghi-1913-statistics', 'contemporary-record'],
+  ['san-giorgio-maggiore', 'san-giorgio-maggiore-1791', 'san-giorgio-levi-1890'],
+  ['san-giorgio-maggiore', 'san-giorgio-maggiore-1951', 'giorgio-cini-census'],
+  // Registered with the early rail yard in evidence-revisions.js.
+  ['santa-lucia', 'santa-lucia-1861', 'santa-lucia-tassini'],
+  ['santa-lucia', 'santa-lucia-1934', 'santa-lucia-italia-1934'],
 ]) {
   const dated = placeEvents[place].find(({ id }) => id === event)
   if (!dated) throw new Error('Missing dated event ' + event)
   dated.sourceIds.push(sourceId)
-  dated.status = 'corroborated'
+  dated.status = status
 }
 
 placeEvents['ponte-dell-accademia'].push(
