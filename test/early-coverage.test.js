@@ -115,10 +115,15 @@ async function checkFixedPacketAudits(origin, prefix, inventories, json) {
       const key = areaId + '/' + eraId
       const url = new URL(link.recordHref, origin + prefix + path)
       assert.equal(url.pathname, prefix + link.record)
-      if (key === 'san-marco/1913' || key === 'san-polo/1997') {
-        const { review } = inventory.rows.find(row => row.areaId === areaId && row.eraId === eraId)
+      const { review } = inventory.rows.find(row => row.areaId === areaId && row.eraId === eraId)
+      if (key === 'san-marco/1913') {
         assert.equal(review.research.status, 'corrections-required')
         assert.equal(new URL(review.research.recordHref, origin + prefix + path).pathname, url.pathname)
+      }
+      if (key === 'san-polo/1997') {
+        // The 28 November re-review (#248) rests research on its own record; the fixed packet stays linked.
+        assert.equal(new URL(review.research.recordHref, origin + prefix + path).pathname,
+          prefix + '/reviews/district-audits/san-polo-1997-research.json')
       }
       if (audits.has(key)) {
         assert.equal(url.pathname, audits.get(key).path)

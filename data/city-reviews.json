@@ -1067,14 +1067,44 @@
   },
   "san-polo/1997": {
     "research": {
-      "status": "corrections-required",
-      "reviewer": "San Polo September 1997 fixed-sample research",
-      "date": "2026-11-26",
-      "record": "/reviews/district-audits/san-polo-1997.json",
+      "status": "passed",
+      "reviewer": "Atlas research review · San Polo 1997 and Today (Claude Opus 5.5)",
+      "date": "2026-11-28",
       "note": {
-        "en": "The audit covers 30 ordinary and seven mandatory records. Aerial views from 1996 and 1998 support two market roofs and the open notch at draw 24. The precise finishes on 17 September 1997 remain unresolved.",
-        "it": "La verifica comprende 30 estrazioni ordinarie e sette voci obbligatorie. Le riprese aeree del 1996 e del 1998 documentano due coperture del mercato e il rientro aperto all’estrazione 24. Restano da verificare le finiture esatte del 17 settembre 1997."
-      }
+        "en": "The 1997 row rests on registered, dated sources: the 15 November 2026 map extract carried back, the CTRN eaves, the August 1996 and 9 July 1998 aerials and the 17 September 1997 Landsat scene. The event list has no San Polo change between 1913 and 1997, and an OpenStreetMap date query found none. The Rialto bridge’s dimensions still rest on a tourism page, and the IUAV survey remains to be acquired.",
+        "it": "La riga del 1997 si basa su fonti registrate e datate: l’estrazione cartografica del 15 novembre 2026 riportata indietro, le gronde CTRN, le ortofoto di agosto 1996 e del 9 luglio 1998 e la scena Landsat del 17 settembre 1997. L’elenco degli eventi non registra trasformazioni a San Polo tra il 1913 e il 1997 e una ricerca per data in OpenStreetMap non ne ha trovate. Le misure del ponte di Rialto si basano ancora su una pagina turistica e il rilievo IUAV resta da acquisire."
+      },
+      "record": "/reviews/district-audits/san-polo-1997-research.json"
+    },
+    "artist": {
+      "status": "corrections-required",
+      "reviewer": "Atlas artist check · San Polo 1997 and Today (Claude Opus 5.5)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "All 321 ordinary IDs render, and 1,176 of their 1,182 wall, roof and ridge picks open six graded attributes with sources. The two 1997 market roofs show a two-paragraph summary instead. Six church and bell-tower parts at the Frari, San Rocco and San Giovanni Elemosinario carry house or palazzo façades, and the Frari bell tower’s shaft is capped at 38 m. Thirteen tall components show the Today record without the 1997 carry-back.",
+        "it": "Tutti i 321 edifici ordinari sono visualizzati e 1.176 dei 1.182 elementi di muro, tetto e colmo aprono sei attributi graduati con le fonti. Le due coperture del mercato del 1997 mostrano invece un riepilogo in due paragrafi. Sei parti di chiese e campanili ai Frari, a San Rocco e a San Giovanni Elemosinario hanno facciate da casa o da palazzo e la canna del campanile dei Frari è limitata a 38 m. Tredici elementi alti mostrano la scheda dell’edizione attuale senza il riporto al 1997."
+      },
+      "record": "/reviews/district-audits/san-polo-1997-artist.json"
+    },
+    "editor": {
+      "status": "corrections-required",
+      "reviewer": "Atlas historical editor · San Polo 1997 and Today (Claude Opus 5.5)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The draw of 30 of 321 ordinary walls and 7 mandatory records gives 222 attribute checks, of which 5 fail (2.3%). The two dated market volumes, checked as supplementary records, add 8 failures in 12, for 13 in 234 (5.6%). Every sampled height traces to its tag, survey or median, and 29 of the 30 outlines match a roof in the 1996 and 1998 aerials. The failures are the San Rocco dome drawn as a house, the uncited Rialto roofs, two uncorroborated bridge dates, and market volumes drawn at 5 m with D footprints and heights where the 1913 records of the same buildings give C and 12 m.",
+        "it": "Il campione di 30 dei 321 muri ordinari e le 7 voci obbligatorie danno 222 verifiche, di cui 5 non superate (2,3%). I due volumi datati del mercato, verificati come voci aggiuntive, aggiungono 8 verifiche non superate su 12, per un totale di 13 su 234 (5,6%). Ogni altezza campionata risale al proprio attributo, rilievo o mediana, e 29 delle 30 sagome corrispondono a un tetto nelle ortofoto del 1996 e del 1998. Non superano la verifica la cupola di San Rocco disegnata come casa, i tetti del ponte di Rialto senza fonte, due date del ponte non confermate e i volumi del mercato disegnati a 5 m con sagome e altezze D dove le schede del 1913 degli stessi edifici indicano C e 12 m."
+      },
+      "record": "/reviews/district-audits/san-polo-1997-editor.json"
+    },
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent atlas review · San Polo 1997 and Today (GPT-6.2 Sol)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The standard draw fails 5 of 222 checks (2.3%), above the 2% threshold, and the supplementary market checks add eight failures for 13 of 234. Two Rialto dates lack corroboration, and the market walls fail on footprint, height, appearance and date. The fixed frames were checked from the published tiles, not the live scene.",
+        "it": "Il campione ordinario non supera 5 verifiche su 222 (2,3%), oltre la soglia del 2%, e le verifiche aggiuntive del mercato aggiungono otto esiti negativi, per 13 su 234. Due date del ponte di Rialto non sono confermate e i muri del mercato non superano le verifiche di sagoma, altezza, aspetto e data. Le inquadrature fisse sono state controllate sulle tessere pubblicate, non sulla scena dal vivo."
+      },
+      "record": "/reviews/district-audits/san-polo-1997-independent.json"
     }
   },
   "santa-croce/today": {
@@ -1117,6 +1147,48 @@
         "it": "Le tessere pubblicate mostrano muri triangolari o frammentati derivati da tutte le 34 sagome CTRN campionate. I ritagli CTRN sottraggono inoltre dal 16,1% al 66,8% della sagoma cartografata di 11 muri OSM del campione, e le coperture generate ne riprendono le deformazioni. Il punteggio aggiornato è di 93 verifiche non superate su 462 (20,13%), oltre la soglia del 2%."
       },
       "record": "/reviews/district-audits/santa-croce-today-independent-recheck.json"
+    }
+  },
+  "san-polo/today": {
+    "research": {
+      "status": "corrections-required",
+      "reviewer": "Atlas research review · San Polo 1997 and Today (Claude Opus 5.5)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The Today sources are registered and dated, but the CTRN outlines are not usable as footprints: the snapshot was read from the map service at coarse scales, and 617 of San Polo’s 642 survey units are stored as triangles. A close-scale reading failed on 28 November 2026 because the ARPAV server reset the connection. The regional 2024 orthophoto service also timed out, so 2012 remains the latest aerial comparator.",
+        "it": "Le fonti per l’edizione attuale sono registrate e datate, ma i contorni CTRN non sono utilizzabili come sagome: l’estratto è stato letto dal servizio cartografico a scale ridotte e 617 delle 642 unità rilevate a San Polo sono memorizzate come triangoli. Una lettura a scala ravvicinata non è riuscita il 28 novembre 2026 perché il server ARPAV ha interrotto la connessione. Anche il servizio regionale dell’ortofoto 2024 non ha risposto, per cui il confronto aereo più recente resta quello del 2012."
+      },
+      "record": "/reviews/district-audits/san-polo-today-research.json"
+    },
+    "artist": {
+      "status": "corrections-required",
+      "reviewer": "Atlas artist check · San Polo 1997 and Today (Claude Opus 5.5)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "All 3,375 wall, roof and ridge picks of the 950 ordinary IDs open six graded attributes with sources. 617 survey units come from three-vertex rings in a generalized snapshot and are drawn as those triangles or clipped remnants of them, with roofs that cross the real roof planes. The church and bell-tower façade types and the 38 m Frari shaft recur. Ten walls keep height D from their earlier massing, eight of them with a C estimate in the pipeline, and two survey units overlap stock walls by 50 and 21 m².",
+        "it": "Tutti i 3.375 elementi di muro, tetto e colmo dei 950 edifici ordinari aprono sei attributi graduati con le fonti. 617 unità di rilievo derivano da anelli di tre vertici di un estratto generalizzato e sono disegnate come quei triangoli o come loro residui ritagliati, con tetti che attraversano le falde reali. Si ripetono i tipi di facciata su chiese e campanili e la canna dei Frari a 38 m. Dieci muri mantengono l’altezza D delle masse precedenti, otto dei quali con una stima C nella pipeline, e due unità di rilievo si sovrappongono a muri esistenti per 50 e 21 m²."
+      },
+      "record": "/reviews/district-audits/san-polo-today-artist.json"
+    },
+    "editor": {
+      "status": "corrections-required",
+      "reviewer": "Atlas historical editor · San Polo 1997 and Today (Claude Opus 5.5)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The draw of 48 of 950 ordinary walls and 9 mandatory records gives 342 attribute checks, of which 78 fail (22.8%). All 35 sampled survey units derive from three-vertex rings, so their footprints and roofs fail. The San Giovanni Elemosinario bell tower carries a house façade, the Rialto roofs lack a source, two bridge dates are uncorroborated, and the Palazzo dei Dieci Savi and its neighbour keep height and appearance D although more is known.",
+        "it": "Il campione di 48 dei 950 muri ordinari e le 9 voci obbligatorie danno 342 verifiche, di cui 78 non superate (22,8%). Tutte le 35 unità di rilievo campionate derivano da anelli di tre vertici, perciò sagome e tetti non superano la verifica. Il campanile di San Giovanni Elemosinario ha una facciata da casa, i tetti del ponte di Rialto non hanno fonte, due date del ponte non sono confermate, e il Palazzo dei Dieci Savi e l’edificio vicino mantengono altezza e aspetto D benché se ne sappia di più."
+      },
+      "record": "/reviews/district-audits/san-polo-today-editor.json"
+    },
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent atlas review · San Polo 1997 and Today (GPT-6.2 Sol)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The audit fails 78 of 342 checks (22.8%). Generalized survey rings and their clipped remnants account for 70 footprint and roof failures across the 35 sampled survey walls, and both reviewed Rialto walls keep unsupported D grades. The fixed frames were checked from the published tiles, not the live scene.",
+        "it": "La verifica non supera 78 controlli su 342 (22,8%). Gli anelli di rilievo generalizzati e i loro residui ritagliati causano 70 esiti negativi di sagoma e tetto nei 35 muri di rilievo campionati, e i due muri rilevati presso Rialto mantengono gradi D non giustificati. Le inquadrature fisse sono state controllate sulle tessere pubblicate, non sulla scena dal vivo."
+      },
+      "record": "/reviews/district-audits/san-polo-today-independent.json"
     }
   }
 }
