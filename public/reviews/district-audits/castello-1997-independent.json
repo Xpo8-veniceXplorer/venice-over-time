@@ -1,0 +1,78 @@
+{
+  "area": "castello",
+  "edition": "1997",
+  "key": "castello/1997",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent atlas review · Castello 1997 and Today (GPT Sol)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/castello-1997-independent.json",
+  "note": {
+    "en": "The 1997 scene draws the Australian pavilion completed in 2015, four sampled façade types fail, and the monument’s height grade is unsupported. After this branch’s corrections 2.33% of checked attributes still fail.",
+    "it": "La scena del 1997 mostra il padiglione australiano completato nel 2015, quattro tipi di facciata del campione sono errati e il grado dell’altezza del monumento non è documentato. Dopo le correzioni di questo ramo il 2,33% degli attributi verificati resta non confermato."
+  },
+  "reasons": {
+    "en": "The replacement of Philip Cox’s 1988 pavilion is missing from the event list, and the 1998 frame shows a smaller roof at the site. Three kept dome and bell-cap walls carry height D although their OSM tags give 28, 35 and 34 m; the other 1,248 ordinary IDs carry an evidence key and six grades. Aerial overlays support rejecting the four palazzo façades on merged house blocks and a hall. The monument keeps height D against a provisional 10.00 m figure.",
+    "it": "La sostituzione del padiglione di Philip Cox del 1988 manca dall’elenco degli eventi, e il fotogramma del 1998 mostra nel sito una copertura più piccola. Tre muri di cupole e cuspidi conservati hanno altezza D benché gli attributi OSM indichino 28, 35 e 34 m; gli altri 1.248 edifici ordinari hanno una chiave di riscontro e sei gradi. Le sovrapposizioni aeree confermano il rifiuto delle quattro facciate da palazzo su isolati di case accorpati e su un capannone. Il monumento mantiene l’altezza D a fronte di un dato provvisorio di 10,00 m."
+  },
+  "scope": "Cross-model review (gpt-6.2-sol, high) of the row from the fixed cameras, the dated event list and the research, artist and editor records, in a separate checkout, by a reviewer who produced none of them.",
+  "method": "Rebuilt both tile populations and draws, recomputed sampled heights against the pinned sources, recomputed the CTRN overlaps in UTM 33N and the audit scores, checked the aerial overlays and event sources, verified the monument mesh (8.73 m) and the grade-N roof styling, and ran the gate.",
+  "camerasInspected": {
+    "en": "Castello district overview (12.3528, 45.4355, zoom 14.3, pitch 35, bearing 88) and boundary approach (12.3414, 45.43433, zoom 16.6, pitch 52, bearing 5), in 1997 and Today, on a local build in Chrome, with zero page errors.",
+    "it": "Veduta d’insieme di Castello (12,3528, 45,4355, zoom 14,3, inclinazione 35, orientamento 88) e accesso dal confine (12,3414, 45,43433, zoom 16,6, inclinazione 52, orientamento 5), nel 1997 e oggi, su una build locale in Chrome, senza errori di pagina."
+  },
+  "pullRequest": 250,
+  "reviewedRevision": "2d2d94176928f49baeba473523153abfa0d32984",
+  "rounds": [
+    {
+      "round": 1,
+      "head": "20dbb37cff1910c69d73b73af8b230e5190e2fb4",
+      "verdict": "CHANGES",
+      "findings": [
+        "[blocker] stock-wall cuts attributed to triangles alone (806/49 all survey walls, 727/45 triangles)",
+        "[should] monument roof passed at B; 10.00 m figure provisional",
+        "[nit] pavilion completed by 12 April 2015"
+      ]
+    },
+    {
+      "round": 2,
+      "head": "ac2929fffdc4f6c4c85ff513ef885ff3ceba0f26",
+      "verdict": "CHANGES",
+      "findings": [
+        "[should] draw 142 cited the 2012 frame without its inspection flag",
+        "[should] Today summary implied imagery checks for all 97 failing CTRN draws"
+      ]
+    },
+    {
+      "round": 3,
+      "head": "f9e235111d9245ff8a8f9bc0de652ee62c30d46d",
+      "verdict": "CHANGES",
+      "findings": [
+        "[should] “all cut across roofs” more specific than the evidence for draw 79",
+        "[nit] research records said 38 Today imagery draws"
+      ]
+    },
+    {
+      "round": "confirmation",
+      "head": "2d2d94176928f49baeba473523153abfa0d32984",
+      "verdict": "APPROVE",
+      "findings": []
+    }
+  ],
+  "records": {
+    "research": "/reviews/district-audits/castello-1997-research.json",
+    "artist": "/reviews/district-audits/castello-1997-artist.json",
+    "editor": "/reviews/district-audits/castello-1997-editor.json"
+  },
+  "supersedesIndependent": "/reviews/district-audits/castello-1997.json",
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent atlas review · Castello 1997 and Today (GPT Sol)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "The 1997 scene draws the Australian pavilion completed in 2015, four sampled façade types fail, and the monument’s height grade is unsupported. After this branch’s corrections 2.33% of checked attributes still fail.",
+      "it": "La scena del 1997 mostra il padiglione australiano completato nel 2015, quattro tipi di facciata del campione sono errati e il grado dell’altezza del monumento non è documentato. Dopo le correzioni di questo ramo il 2,33% degli attributi verificati resta non confermato."
+    },
+    "record": "/reviews/district-audits/castello-1997-independent.json"
+  }
+}

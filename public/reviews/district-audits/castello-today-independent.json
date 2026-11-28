@@ -1,0 +1,78 @@
+{
+  "area": "castello",
+  "edition": "today",
+  "key": "castello/today",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent atlas review · Castello 1997 and Today (GPT Sol)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/castello-today-independent.json",
+  "note": {
+    "en": "Generalized CTRN outlines, and the cuts they make into the map outlines, fail footprint and roof in 146 of 167 draws. 27.37% of checked attributes fail.",
+    "it": "Le sagome CTRN semplificate, e i tagli che producono nelle sagome cartografiche, rendono errate pianta e copertura in 146 delle 167 estrazioni. Il 27,37% degli attributi verificati non è confermato."
+  },
+  "reasons": {
+    "en": "The snapshot gives 1,897 of the 2,147 Castello CTRN walls a triangle outline, and all 18 failing units viewed on the 2012 orthophoto fail the comparison. All 2,147 CTRN walls lack a complete tile evidence record, and four OSM walls keep height D despite tag-based estimates. The event list omits the 2015 pavilion replacement, and the monument’s height remains open.",
+    "it": "L’estratto assegna a 1.897 dei 2.147 muri CTRN di Castello una sagoma triangolare, e tutte le 18 unità errate esaminate sull’ortofoto del 2012 risultano non conformi. Nessuno dei 2.147 muri CTRN ha un riscontro completo nei tasselli, e quattro muri OSM mantengono l’altezza D benché esistano stime dagli attributi. L’elenco degli eventi omette la sostituzione del padiglione nel 2015, e l’altezza del monumento resta da risolvere."
+  },
+  "scope": "Cross-model review (gpt-6.2-sol, high) of the row from the fixed cameras, the dated event list and the research, artist and editor records, in a separate checkout, by a reviewer who produced none of them.",
+  "method": "Rebuilt both tile populations and draws, recomputed sampled heights against the pinned sources, recomputed the CTRN overlaps in UTM 33N and the audit scores, checked the aerial overlays and event sources, verified the monument mesh (8.73 m) and the grade-N roof styling, and ran the gate.",
+  "camerasInspected": {
+    "en": "Castello district overview (12.3528, 45.4355, zoom 14.3, pitch 35, bearing 88) and boundary approach (12.3414, 45.43433, zoom 16.6, pitch 52, bearing 5), in 1997 and Today, on a local build in Chrome, with zero page errors.",
+    "it": "Veduta d’insieme di Castello (12,3528, 45,4355, zoom 14,3, inclinazione 35, orientamento 88) e accesso dal confine (12,3414, 45,43433, zoom 16,6, inclinazione 52, orientamento 5), nel 1997 e oggi, su una build locale in Chrome, senza errori di pagina."
+  },
+  "pullRequest": 250,
+  "reviewedRevision": "2d2d94176928f49baeba473523153abfa0d32984",
+  "rounds": [
+    {
+      "round": 1,
+      "head": "20dbb37cff1910c69d73b73af8b230e5190e2fb4",
+      "verdict": "CHANGES",
+      "findings": [
+        "[blocker] stock-wall cuts attributed to triangles alone (806/49 all survey walls, 727/45 triangles)",
+        "[should] monument roof passed at B; 10.00 m figure provisional",
+        "[nit] pavilion completed by 12 April 2015"
+      ]
+    },
+    {
+      "round": 2,
+      "head": "ac2929fffdc4f6c4c85ff513ef885ff3ceba0f26",
+      "verdict": "CHANGES",
+      "findings": [
+        "[should] draw 142 cited the 2012 frame without its inspection flag",
+        "[should] Today summary implied imagery checks for all 97 failing CTRN draws"
+      ]
+    },
+    {
+      "round": 3,
+      "head": "f9e235111d9245ff8a8f9bc0de652ee62c30d46d",
+      "verdict": "CHANGES",
+      "findings": [
+        "[should] “all cut across roofs” more specific than the evidence for draw 79",
+        "[nit] research records said 38 Today imagery draws"
+      ]
+    },
+    {
+      "round": "confirmation",
+      "head": "2d2d94176928f49baeba473523153abfa0d32984",
+      "verdict": "APPROVE",
+      "findings": []
+    }
+  ],
+  "records": {
+    "research": "/reviews/district-audits/castello-today-research.json",
+    "artist": "/reviews/district-audits/castello-today-artist.json",
+    "editor": "/reviews/district-audits/castello-today-editor.json"
+  },
+  "supersedesIndependent": "/reviews/district-audits/castello-today.json",
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent atlas review · Castello 1997 and Today (GPT Sol)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "Generalized CTRN outlines, and the cuts they make into the map outlines, fail footprint and roof in 146 of 167 draws. 27.37% of checked attributes fail.",
+      "it": "Le sagome CTRN semplificate, e i tagli che producono nelle sagome cartografiche, rendono errate pianta e copertura in 146 delle 167 estrazioni. Il 27,37% degli attributi verificati non è confermato."
+    },
+    "record": "/reviews/district-audits/castello-today-independent.json"
+  }
+}
