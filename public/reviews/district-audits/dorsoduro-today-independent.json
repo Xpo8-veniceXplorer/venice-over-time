@@ -1,0 +1,55 @@
+{
+ "area": "dorsoduro",
+ "edition": "today",
+ "key": "dorsoduro/today",
+ "stage": "independent",
+ "status": "corrections-required",
+ "reviewer": "Independent atlas review (GPT Sol)",
+ "date": "2026-11-28",
+ "record": "/reviews/district-audits/dorsoduro-today-independent.json",
+ "note": {
+  "en": "The fixed boundary view shows fragmented rooflines from triangular CTRN survey walls, which also cut the neighbouring stock walls. All 85 listed church components draw house façades. The editor score fails the 2% threshold, and the event list does not document the Cubo change between 1997 and Today. The row returns for a re-bake.",
+  "it": "L’inquadratura fissa sul confine mostra linee di copertura frammentate, dovute ai muri di rilievo CTRN triangolari, che tagliano anche i muri OSM vicini. Tutti gli 85 elementi di chiese elencati mostrano facciate domestiche. Il punteggio del curatore supera la soglia del 2%, e l’elenco degli eventi non documenta la trasformazione del Cubo tra il 1997 e Oggi. Il settore torna a una nuova elaborazione."
+ },
+ "method": {
+  "en": "Independent review by GPT Sol (gpt-6.2-sol, high reasoning effort), a different model family from the author, on PR #246 in 1 round(s). The reviewer reproduced both draws and mandatory sets, checked the CTRN snapshot, façade resolver and pipeline rows, viewed both fixed Dorsoduro cameras in 1997 and Today in Chrome, and ran the focused tests.",
+  "it": "Revisione indipendente di GPT Sol (gpt-6.2-sol, ragionamento elevato), di una famiglia di modelli diversa da quella dell’autore, sulla PR #246 in 1 tornata/e. Il revisore ha riprodotto le due estrazioni e le voci obbligatorie, ha verificato la copia CTRN, il risolutore delle facciate e le righe della pipeline, ha osservato in Chrome le due inquadrature fisse di Dorsoduro nel 1997 e in Oggi e ha eseguito i test mirati."
+ },
+ "pullRequest": 246,
+ "reviewedHead": "deba7a5207d56ca028145d84462005e4365f0b4b",
+ "reasons": [
+  "The fixed boundary view shows fragmented rooflines. CTRN record 2833203 is a genuine triangle whose 9.07 m eaves match the tile, and triangle survey walls take about 31% of draw 1’s 1997 outline.",
+  "All 85 listed church components resolve to generated house façades. The sampled San Trovaso component takes casa and a 14.29 m house median.",
+  "The editor score fails the 2% threshold, and the missing Cubo event leaves the change between editions undocumented."
+ ],
+ "openItems": [
+  "Re-acquire the CTRN outlines or draw matched OSM outlines at CTRN eaves, then re-bake Today and draw a fresh sample.",
+  "Apply the church and building-type corrections in the Today editor record."
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "head": "deba7a5207d56ca028145d84462005e4365f0b4b",
+   "verdict": "changes",
+   "rows": {
+    "1997": "corrections-required",
+    "today": "corrections-required"
+   }
+  }
+ ],
+ "stageRecords": {
+  "research": "/reviews/district-audits/dorsoduro-today-research.json",
+  "artist": "/reviews/district-audits/dorsoduro-today-artist.json",
+  "editor": "/reviews/district-audits/dorsoduro-today-editor.json"
+ },
+ "registryEntry": {
+  "status": "corrections-required",
+  "reviewer": "Independent atlas review (GPT Sol)",
+  "date": "2026-11-28",
+  "note": {
+   "en": "The fixed boundary view shows fragmented rooflines from triangular CTRN survey walls, which also cut the neighbouring stock walls. All 85 listed church components draw house façades. The editor score fails the 2% threshold, and the event list does not document the Cubo change between 1997 and Today. The row returns for a re-bake.",
+   "it": "L’inquadratura fissa sul confine mostra linee di copertura frammentate, dovute ai muri di rilievo CTRN triangolari, che tagliano anche i muri OSM vicini. Tutti gli 85 elementi di chiese elencati mostrano facciate domestiche. Il punteggio del curatore supera la soglia del 2%, e l’elenco degli eventi non documenta la trasformazione del Cubo tra il 1997 e Oggi. Il settore torna a una nuova elaborazione."
+  },
+  "record": "/reviews/district-audits/dorsoduro-today-independent.json"
+ }
+}

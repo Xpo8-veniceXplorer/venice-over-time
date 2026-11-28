@@ -8,8 +8,8 @@
  "date": "2026-11-28",
  "record": "/reviews/district-audits/dorsoduro-1997-editor.json",
  "note": {
-  "en": "A fresh draw of 34 of 666 walls and 12 mandatory records gave 236 applicable checks. Three overclaim: housing medians on a port shed and two huts. Another 158 fail the owner’s 27 November rule. They hold D although the 1997 pipeline records C reasoning that the August 1996 and July 1998 frames do not contradict. Heights trace to the pipeline. The 1997 scene also keeps the Cubo court of 2017–2019.",
-  "it": "Una nuova estrazione di 34 muri su 666 e 12 voci obbligatorie ha dato 236 verifiche applicabili. Tre attribuiscono troppo: mediane abitative su un magazzino portuale e su due capanni. Altre 158 non rispettano la regola del 27 novembre. Restano al grado D benché la pipeline del 1997 registri un ragionamento di grado C, non smentito dai fotogrammi dell’agosto 1996 e del luglio 1998. Le altezze corrispondono alla pipeline. La scena del 1997 mantiene anche la corte del Cubo del 2017–2019."
+  "en": "A fresh draw of 34 of 666 walls and 12 mandatory records gave 236 applicable checks. Three overclaim: housing medians on a port shed and two huts. Another 158 fail the owner’s 27 November rule. They hold D although the 1997 pipeline records C reasoning that the August 1996 and July 1998 frames do not contradict. The open Salute deck grades its roof D instead of N. Heights trace to the pipeline. The 1997 scene also keeps the Cubo court of 2017–2019.",
+  "it": "Una nuova estrazione di 34 muri su 666 e 12 voci obbligatorie ha dato 236 verifiche applicabili. Tre attribuiscono troppo: mediane abitative su un magazzino portuale e su due capanni. Altre 158 non rispettano la regola del 27 novembre. Restano al grado D benché la pipeline del 1997 registri un ragionamento di grado C, non smentito dai fotogrammi dell’agosto 1996 e del luglio 1998. La passerella scoperta della Salute ha la copertura al grado D anziché N. Le altezze corrispondono alla pipeline. La scena del 1997 mantiene anche la corte del Cubo del 2017–2019."
  },
  "provenance": {
   "en": "Run by the implementation agent that made this branch’s corrections. Independence comes from the separate independent stage, run by a reviewer from another model family.",
@@ -44,10 +44,11 @@
  },
  "gradeScore": {
   "applicableChecks": 236,
-  "failed": 161,
+  "failed": 162,
   "failedOverclaim": 3,
   "failedRuleD": 158,
-  "failurePercent": 68.22,
+  "failedApplicability": 1,
+  "failurePercent": 68.64,
   "overclaimPercent": 1.27,
   "thresholdPercent": 2,
   "byAttribute": {
@@ -65,7 +66,7 @@
    },
    "roof": {
     "checked": 38,
-    "failed": 26
+    "failed": 27
    },
    "appearance": {
     "checked": 38,
@@ -89,6 +90,10 @@
   "fails-rule-d": {
    "en": "The grade is D although the atlas holds recorded C evidence for this attribute (owner’s rule of 27 November 2026).",
    "it": "Il grado è D benché l’atlante disponga di riscontri di grado C registrati per questo attributo (regola del 27 novembre 2026)."
+  },
+  "fails-applicability": {
+   "en": "The feature has no such attribute, so the grade should be N. This branch corrects it.",
+   "it": "L’elemento non ha questo attributo, per cui il grado dovrebbe essere N. Questo ramo lo corregge."
   },
   "not-applicable": {
    "en": "An event has no form attributes. Its date and application are checked.",
@@ -236,7 +241,7 @@
     "position": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -246,7 +251,7 @@
     "footprint": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -399,7 +404,7 @@
     "position": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -409,7 +414,7 @@
     "footprint": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -482,7 +487,7 @@
     "position": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -492,7 +497,7 @@
     "footprint": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -558,25 +563,27 @@
    "facadeType": "casa",
    "imagery": {
     "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.332475,45.430553,12.333334,45.431156&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
-    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.332475,45.430553,12.333334,45.431156&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.332525,45.430603,12.333384,45.431206&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
    },
    "osmBuilding": "apartments",
    "attributes": {
     "position": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in August 1996. The 1998 frame returned a server error at this site.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames. The 1998 frame was requested with the box shifted by 0.00005° after the original box returned a server error.",
      "sourceIds": [
       "aima-1996",
+      "mase-1998",
       "period-city-1997"
      ]
     },
     "footprint": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in August 1996. The 1998 frame returned a server error at this site.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames. The 1998 frame was requested with the box shifted by 0.00005° after the original box returned a server error.",
      "sourceIds": [
       "aima-1996",
+      "mase-1998",
       "period-city-1997"
      ]
     },
@@ -586,6 +593,7 @@
      "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
      "sourceIds": [
       "aima-1996",
+      "mase-1998",
       "period-city-1997"
      ]
     },
@@ -604,6 +612,7 @@
      "basis": "The 1998 frame shows a pitched tile roof consistent with the housing type. The 1997 pipeline grades the generated roof C from the outline and Trincanato’s typology, so D understates the evidence under the 27 November rule.",
      "sourceIds": [
       "aima-1996",
+      "mase-1998",
       "period-city-1997",
       "trincanato-housing"
      ]
@@ -645,7 +654,7 @@
     "position": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -655,7 +664,7 @@
     "footprint": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -728,7 +737,7 @@
     "position": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -738,7 +747,7 @@
     "footprint": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -812,7 +821,7 @@
     "position": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -822,7 +831,7 @@
     "footprint": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -979,7 +988,7 @@
     "position": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -989,7 +998,7 @@
     "footprint": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -1062,7 +1071,7 @@
     "position": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -1072,7 +1081,7 @@
     "footprint": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -1145,7 +1154,7 @@
     "position": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -1155,7 +1164,7 @@
     "footprint": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -1229,7 +1238,7 @@
     "position": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -1239,7 +1248,7 @@
     "footprint": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -1312,7 +1321,7 @@
     "position": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -1322,7 +1331,7 @@
     "footprint": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -1397,7 +1406,7 @@
     "position": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -1407,7 +1416,7 @@
     "footprint": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -1478,7 +1487,7 @@
     "position": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -1488,7 +1497,7 @@
     "footprint": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -1561,7 +1570,7 @@
     "position": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -1571,7 +1580,7 @@
     "footprint": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -1724,7 +1733,7 @@
     "position": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -1734,7 +1743,7 @@
     "footprint": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -1807,7 +1816,7 @@
     "position": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -1817,7 +1826,7 @@
     "footprint": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -1890,7 +1899,7 @@
     "position": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -1900,7 +1909,7 @@
     "footprint": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -1973,7 +1982,7 @@
     "position": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -1983,7 +1992,7 @@
     "footprint": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -2056,7 +2065,7 @@
     "position": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -2066,7 +2075,7 @@
     "footprint": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -2220,7 +2229,7 @@
     "position": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -2230,7 +2239,7 @@
     "footprint": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -2303,7 +2312,7 @@
     "position": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -2313,7 +2322,7 @@
     "footprint": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -2469,7 +2478,7 @@
     "position": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -2479,7 +2488,7 @@
     "footprint": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -2553,7 +2562,7 @@
     "position": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -2563,7 +2572,7 @@
     "footprint": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -2636,7 +2645,7 @@
     "position": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -2646,7 +2655,7 @@
     "footprint": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -2719,7 +2728,7 @@
     "position": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -2729,7 +2738,7 @@
     "footprint": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -2800,7 +2809,7 @@
     "position": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -2810,7 +2819,7 @@
     "footprint": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -2883,7 +2892,7 @@
     "position": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -2893,7 +2902,7 @@
     "footprint": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
      "sourceIds": [
       "aima-1996",
       "mase-1998",
@@ -2959,25 +2968,27 @@
    "facadeType": "casa",
    "imagery": {
     "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.319487,45.431899,12.320436,45.432565&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
-    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.319487,45.431899,12.320436,45.432565&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.319537,45.431949,12.320486,45.432615&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
    },
    "osmBuilding": "yes",
    "attributes": {
     "position": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in August 1996. The 1998 frame returned a server error at this site.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames. The 1998 frame was requested with the box shifted by 0.00005° after the original box returned a server error.",
      "sourceIds": [
       "aima-1996",
+      "mase-1998",
       "period-city-1997"
      ]
     },
     "footprint": {
      "grade": "D",
      "outcome": "fails-rule-d",
-     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in August 1996. The 1998 frame returned a server error at this site.",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames. The 1998 frame was requested with the box shifted by 0.00005° after the original box returned a server error.",
      "sourceIds": [
       "aima-1996",
+      "mase-1998",
       "period-city-1997"
      ]
     },
@@ -2987,6 +2998,7 @@
      "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
      "sourceIds": [
       "aima-1996",
+      "mase-1998",
       "period-city-1997"
      ]
     },
@@ -3005,6 +3017,7 @@
      "basis": "The 1998 frame shows a pitched tile roof consistent with the housing type. The 1997 pipeline grades the generated roof C from the outline and Trincanato’s typology, so D understates the evidence under the 27 November rule.",
      "sourceIds": [
       "aima-1996",
+      "mase-1998",
       "period-city-1997",
       "trincanato-housing"
      ]
@@ -3087,7 +3100,7 @@
   {
    "id": "osm-19269730-97040a654017b1be",
    "kind": "feature",
-   "basis": "The AIMA 1996 frame shows a covered landing structure. Height, roof and appearance are schematic at D, and on main they cited no source. This branch cites the shelter way, the AIMA frame and the Vantor image for them.",
+   "basis": "The AIMA 1994–98 mosaic shows a covered landing structure. The ledger associates it with the August 1996 frame, whose coverage at the landing remains unverified. Height, roof and appearance are schematic at D, and on main they cited no source. This branch cites the shelter way, the AIMA mosaic and the Vantor image for them.",
    "attributes": {
     "position": {
      "grade": "C",
@@ -3118,7 +3131,7 @@
   {
    "id": "salute-landing-deck-1997",
    "kind": "feature",
-   "basis": "A schematic shore deck with three sources. Roof N would describe an open deck better than D. The repository uses D for flat schematic surfaces, so this is recorded as a note.",
+   "basis": "A schematic shore deck with three sources. An open deck has no roof, so roof D misapplies the grade. This branch grades it N with that reason.",
    "attributes": {
     "position": {
      "grade": "C",
@@ -3134,7 +3147,7 @@
     },
     "roof": {
      "grade": "D",
-     "outcome": "supported"
+     "outcome": "fails-applicability"
     },
     "appearance": {
      "grade": "D",

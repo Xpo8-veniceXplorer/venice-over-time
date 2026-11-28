@@ -1,0 +1,56 @@
+{
+ "area": "dorsoduro",
+ "edition": "1997",
+ "key": "dorsoduro/1997",
+ "stage": "independent",
+ "status": "corrections-required",
+ "reviewer": "Independent atlas review (GPT Sol)",
+ "date": "2026-11-28",
+ "record": "/reviews/district-audits/dorsoduro-1997-independent.json",
+ "note": {
+  "en": "The 1997 scene still shows the Santa Marta Cubo court of 2017–2019, and the event list lacks both that change and the Santa Marta estates from 1924. Under the 27 November rule the packet’s D grades fail where the pipeline records a C inference. A port shed and two huts carry housing median heights. The row returns for a re-bake.",
+  "it": "La scena del 1997 mostra ancora la corte del Cubo di Santa Marta del 2017–2019, e nell’elenco degli eventi mancano sia questa trasformazione sia le case di Santa Marta dal 1924. Secondo la regola del 27 novembre i gradi D della scheda non sono confermati dove la pipeline registra un’inferenza di grado C. Un magazzino portuale e due capanni hanno mediane abitative. Il settore torna a una nuova elaborazione."
+ },
+ "method": {
+  "en": "Independent review by GPT Sol (gpt-6.2-sol, high reasoning effort), a different model family from the author, on PR #246 in 1 round(s). The reviewer reproduced both draws and mandatory sets, checked the CTRN snapshot, façade resolver and pipeline rows, viewed both fixed Dorsoduro cameras in 1997 and Today in Chrome, and ran the focused tests.",
+  "it": "Revisione indipendente di GPT Sol (gpt-6.2-sol, ragionamento elevato), di una famiglia di modelli diversa da quella dell’autore, sulla PR #246 in 1 tornata/e. Il revisore ha riprodotto le due estrazioni e le voci obbligatorie, ha verificato la copia CTRN, il risolutore delle facciate e le righe della pipeline, ha osservato in Chrome le due inquadrature fisse di Dorsoduro nel 1997 e in Oggi e ha eseguito i test mirati."
+ },
+ "pullRequest": 246,
+ "reviewedHead": "deba7a5207d56ca028145d84462005e4365f0b4b",
+ "reasons": [
+  "The Cubo court is open in the rendered 1997 scene and in the slot-6 tile’s inner ring. The event list lacks the court opening and the Santa Marta housing estates.",
+  "Packet D grades count as failures under the 27 November rule where the evidence supports a specific C inference, for example draw 1, whose carried-back outline matches the 15.36 m pipeline wall.",
+  "The port shed and two huts still carry unsupported median heights."
+ ],
+ "openItems": [
+  "Apply the bakeCorrections in the 1997 editor record and draw a fresh sample after the re-bake.",
+  "Add santa-marta-cubo-court-opened and santa-marta-housing-estates to the dated event list with primary records."
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "head": "deba7a5207d56ca028145d84462005e4365f0b4b",
+   "verdict": "changes",
+   "rows": {
+    "1997": "corrections-required",
+    "today": "corrections-required"
+   }
+  }
+ ],
+ "stageRecords": {
+  "research": "/reviews/district-audits/dorsoduro-1997-research.json",
+  "artist": "/reviews/district-audits/dorsoduro-1997-artist.json",
+  "editor": "/reviews/district-audits/dorsoduro-1997-editor.json"
+ },
+ "supersedesIndependent": "/reviews/district-audits/dorsoduro-1997-ordinary-reaudit.json",
+ "registryEntry": {
+  "status": "corrections-required",
+  "reviewer": "Independent atlas review (GPT Sol)",
+  "date": "2026-11-28",
+  "note": {
+   "en": "The 1997 scene still shows the Santa Marta Cubo court of 2017–2019, and the event list lacks both that change and the Santa Marta estates from 1924. Under the 27 November rule the packet’s D grades fail where the pipeline records a C inference. A port shed and two huts carry housing median heights. The row returns for a re-bake.",
+   "it": "La scena del 1997 mostra ancora la corte del Cubo di Santa Marta del 2017–2019, e nell’elenco degli eventi mancano sia questa trasformazione sia le case di Santa Marta dal 1924. Secondo la regola del 27 novembre i gradi D della scheda non sono confermati dove la pipeline registra un’inferenza di grado C. Un magazzino portuale e due capanni hanno mediane abitative. Il settore torna a una nuova elaborazione."
+  },
+  "record": "/reviews/district-audits/dorsoduro-1997-independent.json"
+ }
+}

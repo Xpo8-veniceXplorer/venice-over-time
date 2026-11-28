@@ -8,8 +8,8 @@
  "date": "2026-11-28",
  "record": "/reviews/district-audits/dorsoduro-today-editor.json",
  "note": {
-  "en": "A fresh draw of 79 of 1,574 walls and 12 mandatory records gave 511 applicable checks. 150 fail (29.35%). The 41 survey walls are WMS triangles, and 24 stock walls are cut by them, so footprints and roofs fail. Five church components and six huts or non-house buildings take house types. All heights trace to the CTRN snapshot or pipeline, and no detailed site uses D.",
-  "it": "Una nuova estrazione di 79 muri su 1.574 e 12 voci obbligatorie ha dato 511 verifiche applicabili. 150 non sono confermate (29,35%). I 41 muri di rilievo sono triangoli WMS e 24 muri OSM ne sono tagliati, per cui sagome e coperture non sono confermate. Cinque elementi di chiese e sei capanni o edifici non abitativi ricevono tipi abitativi. Tutte le altezze corrispondono alla copia CTRN o alla pipeline, e nessun sito di dettaglio usa il grado D."
+  "en": "A fresh draw of 79 of 1,574 walls and 12 mandatory records gave 511 applicable checks. 152 fail (29.75%). The 41 survey walls are WMS triangles, and 24 stock walls are cut by them, so footprints and roofs fail. Five church components and six huts or non-house buildings take house types, and two open decks grade their roof D instead of N. All heights trace to the CTRN snapshot or pipeline, and no detailed site uses D.",
+  "it": "Una nuova estrazione di 79 muri su 1.574 e 12 voci obbligatorie ha dato 511 verifiche applicabili. 152 non sono confermate (29,75%). I 41 muri di rilievo sono triangoli WMS e 24 muri OSM ne sono tagliati, per cui sagome e coperture non sono confermate. Cinque elementi di chiese e sei capanni o edifici non abitativi ricevono tipi abitativi, e due passerelle scoperte hanno la copertura al grado D anziché N. Tutte le altezze corrispondono alla copia CTRN o alla pipeline, e nessun sito di dettaglio usa il grado D."
  },
  "provenance": {
   "en": "Run by the implementation agent that made this branch’s corrections. Independence comes from the separate independent stage, run by a reviewer from another model family.",
@@ -44,10 +44,11 @@
  },
  "gradeScore": {
   "applicableChecks": 511,
-  "failed": 150,
+  "failed": 152,
   "failedOverclaim": 150,
   "failedRuleD": 0,
-  "failurePercent": 29.35,
+  "failedApplicability": 2,
+  "failurePercent": 29.75,
   "overclaimPercent": 29.35,
   "thresholdPercent": 2,
   "byAttribute": {
@@ -65,7 +66,7 @@
    },
    "roof": {
     "checked": 84,
-    "failed": 68
+    "failed": 70
    },
    "appearance": {
     "checked": 84,
@@ -89,6 +90,10 @@
   "fails-rule-d": {
    "en": "The grade is D although the atlas holds recorded C evidence for this attribute (owner’s rule of 27 November 2026).",
    "it": "Il grado è D benché l’atlante disponga di riscontri di grado C registrati per questo attributo (regola del 27 novembre 2026)."
+  },
+  "fails-applicability": {
+   "en": "The feature has no such attribute, so the grade should be N. This branch corrects it.",
+   "it": "L’elemento non ha questo attributo, per cui il grado dovrebbe essere N. Questo ramo lo corregge."
   },
   "not-applicable": {
    "en": "An event has no form attributes. Its date and application are checked.",
@@ -6287,7 +6292,7 @@
   {
    "id": "osm-19269730-97040a654017b1be",
    "kind": "feature",
-   "basis": "The shelter keeps its 5 m schematic display height. The Today card repeats the 1997 sentence about the AIMA frame because one record serves both editions. This branch adds sources to the three D attributes.",
+   "basis": "The shelter keeps its 5 m schematic display height. The Today card repeats the 1997 sentence about the AIMA mosaic because one record serves both editions. This branch adds sources to the three D attributes.",
    "attributes": {
     "position": {
      "grade": "C",
@@ -6318,7 +6323,7 @@
   {
    "id": "salute-landing-deck-today",
    "kind": "feature",
-   "basis": "OSM footway centrelines and the 30 March 2025 image locate the deck. Roof N would fit an open deck.",
+   "basis": "OSM footway centrelines and the 30 March 2025 image locate the deck. An open deck has no roof, so roof D misapplies the grade. This branch grades it N with that reason.",
    "attributes": {
     "position": {
      "grade": "C",
@@ -6334,7 +6339,7 @@
     },
     "roof": {
      "grade": "D",
-     "outcome": "supported"
+     "outcome": "fails-applicability"
     },
     "appearance": {
      "grade": "D",
@@ -6349,7 +6354,7 @@
   {
    "id": "accademia-platform-connections",
    "kind": "feature",
-   "basis": "Mapped footway centrelines with estimated widths. Roof N would fit open footways.",
+   "basis": "Mapped footway centrelines with estimated widths. Open footways have no roof, so roof D misapplies the grade. This branch grades it N with that reason.",
    "attributes": {
     "position": {
      "grade": "C",
@@ -6365,7 +6370,7 @@
     },
     "roof": {
      "grade": "D",
-     "outcome": "supported"
+     "outcome": "fails-applicability"
     },
     "appearance": {
      "grade": "C",
@@ -6598,8 +6603,8 @@
     "roof"
    ],
    "problem": {
-    "en": "The pinned CTRN snapshot stores 30,299 of its 30,832 records as three-vertex polygons, because the WMS GetFeatureInfo response generalises geometry by map scale. In Dorsoduro, 917 of the 923 Today survey walls are triangles, and the triangles remove more than 5% of the 1997 outline from 369 of the 649 OSM stock walls that also stand in 1997.",
-    "it": "La copia fissata della CTRN conserva 30.299 dei 30.832 record come poligoni di tre vertici, perché la risposta WMS GetFeatureInfo generalizza la geometria secondo la scala. A Dorsoduro 917 dei 923 muri di rilievo di Oggi sono triangoli, e i triangoli sottraggono più del 5% della sagoma del 1997 a 369 dei 649 muri OSM presenti anche nel 1997."
+    "en": "The WMS GetFeatureInfo response generalises geometry by map scale. In the pinned CTRN snapshot, 30,299 of the 30,832 records keep only three vertices: 11,738 are triangles and 18,561 enclose no area. In Dorsoduro, 917 of the 923 Today survey walls come from the triangles. They remove more than 5% of the 1997 outline from 369 of the 649 OSM stock walls that also stand in 1997.",
+    "it": "La risposta WMS GetFeatureInfo generalizza la geometria secondo la scala. Nella copia fissata della CTRN 30.299 dei 30.832 record conservano solo tre vertici: 11.738 sono triangoli e 18.561 non racchiudono alcuna area. A Dorsoduro 917 dei 923 muri di rilievo di Oggi derivano dai triangoli. Questi sottraggono più del 5% della sagoma del 1997 a 369 dei 649 muri OSM presenti anche nel 1997."
    },
    "fix": {
     "en": "Re-acquire each CTRN outline at close scale, as scripts/ctrn-heights.py already does for five Arsenale records, or draw the matched OSM outline at the CTRN eaves. Then re-bake Today. The issue is citywide.",
