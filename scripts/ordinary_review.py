@@ -103,7 +103,7 @@ def mark_superseded(root, restyled, omitted_1997):
         path = directory / f'{key}.json'
         export = json.loads(path.read_text())
         superseded = {identifier: dict(height_source=source, height=height)
-                      for identifier, (editions, source, height) in sorted(restyled.items())
+                      for identifier, runs in sorted(restyled.items()) for editions, source, height in runs
                       if edition in editions and identifier in export['records']}
         omitted = {identifier: dict(post1997=entry) for identifier, entry in sorted(omitted_1997.items())
                    if edition == 6 and identifier in export['records']}

@@ -28,6 +28,9 @@ const forms = {
   event: bi('Building dated by an event', 'Edificio datato da un evento'),
   'city-1997': bi('Ordinary building, September 1997', 'Edificio ordinario, settembre 1997'),
   'city-today': bi('Ordinary building', 'Edificio ordinario'),
+  block: bi('Roof unit of a block carried back from the 1808 cadastre', 'Unità di tetto di un isolato desunto dal catasto del 1808'),
+  'block-group': bi('Block traced from a period source', 'Isolato da un tracciato d’epoca'),
+  typology: bi('Ordinary building, height from the storey rule', 'Edificio ordinario, altezza dalla regola dei piani'),
 }
 
 // A Today record's note explains only how the height was found. The other attributes rest on the mapped outline.

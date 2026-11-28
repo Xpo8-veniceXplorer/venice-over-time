@@ -161,9 +161,9 @@ test('listed, audited and bespoke walls keep their own treatment', () => {
   }
   assert.equal(typeFacadeEligible('c1729', { ...plain.properties, height_source: 'atlas-historic-market' }), false)
   // Tall houses qualify. Above 32 m (churches and bell towers at the 38 m massing cap) a wall
-  // waits for a type assigned by the city tiles.
+  // waits for a type assigned by the city tiles. The c. 1729 block roof units carry one.
   assert.equal(typeFacadeEligible('c1729', { ...plain.properties, height: 31.9 }), true)
-  assert.equal(typeFacadeEligible('c1729', { ...plain.properties, height: 38 }), false)
+  assert.equal(typeFacadeEligible('c1729', { ...plain.properties, height: 38, facade_type: undefined }), false)
   assert.equal(typeFacadeEligible('c1729', { ...plain.properties, height: 38, facade_type: 'institutional' }), true)
   for (const facade_type of ['church', '']) {
     assert.equal(typeFacadeEligible('c1729', { ...plain.properties, height: 38, facade_type }), false, facade_type)

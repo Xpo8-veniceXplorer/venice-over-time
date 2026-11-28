@@ -1,4 +1,4 @@
-// List the modern stock walls that carry their own treatment in 1846–Today.
+// List the modern stock walls that carry their own treatment in 1500–Today.
 // Run from scripts/period_city/bake.py: node scripts/period-city-bespoke.mjs <walls.json>
 // The input holds wall properties before the pipeline integration. The output maps each
 // edition to the wall IDs and the reasons the atlas treats them individually.
@@ -24,7 +24,7 @@ const keep = {}
 for (const properties of JSON.parse(readFileSync(argv[2], 'utf8'))) {
   const id = properties.building_id
   for (const variant of properties.ordinary_variants ?? [{ first: properties.first, last: properties.last }]) {
-    for (let edition = Math.max(2, variant.first); edition <= Math.min(7, variant.last); edition++) {
+    for (let edition = Math.max(0, variant.first); edition <= Math.min(7, variant.last); edition++) {
       const era = eras[edition]
       const wall = { ...properties, ...variant }
       const evidence = featureEvidence(era, id)

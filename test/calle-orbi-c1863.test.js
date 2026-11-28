@@ -7,6 +7,7 @@ import { evidenceEditionIds } from '../src/city-evidence.js'
 import { domesticFacadeFor } from '../src/domestic-facades.js'
 import { appearanceFieldsFor } from '../src/period-materials.js'
 import { featureCard } from '../src/review-reader.js'
+import { wallAt } from './support/tile-walls.js'
 
 const wallId = 'osm-19269730-cd36371d1833614f'
 const edition = 'c1863'
@@ -63,7 +64,9 @@ test('the c. 1863 note belongs to the selected ground wall in that edition alone
     assert.doesNotMatch(featureCard(edition, 'modern-water', locale, wall), section)
     for (const [index, era] of evidenceEditionIds.entries()) {
       if (era === edition) continue
-      const eraWall = house.find(part => part.tier === 'wall' && active(part, index))
+      // In 1500 and c. 1729 the block roof unit at the house anchor replaces the stock wall.
+      const eraWall = house.find(part => part.tier === 'wall' && active(part, index)) ??
+        (index <= 1 ? wallAt([wall.building_lon, wall.building_lat], index)?.properties : undefined)
       assert.ok(eraWall, era)
       assert.doesNotMatch(featureCard(era, 'ordinary-building', locale, eraWall), section, era)
     }

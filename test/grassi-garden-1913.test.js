@@ -38,8 +38,10 @@ test('draw 29 omits just the theatre wall, cap and ridge in 1913', () => {
     ]) {
       const tiers = properties.filter(p => p.building_id === id && p.first <= edition && edition <= p.last)
         .map(p => p.tier)
-      // The L-shaped parcel draws its inset ridge cap as two parts.
-      assert.deepEqual(id.startsWith('epfl1808-') ? [...new Set(tiers)] : tiers, expected, `tile zoom ${z}, edition ${edition}, ${id}`)
+      // The L-shaped parcel draws its inset ridge cap as two parts. The ridge layer draws from zoom 14.5,
+      // so the z12 and z13 tiles omit it.
+      assert.deepEqual(id.startsWith('epfl1808-') ? [...new Set(tiers)] : tiers,
+        expected.filter(tier => z >= 14 || tier !== 'ridge'), `tile zoom ${z}, edition ${edition}, ${id}`)
     }
   }
 })
@@ -67,7 +69,8 @@ test('the detailed roof mesh clears draw 29 in 1913 and retains the date and pal
   const index = JSON.parse(file('roofscape/index.json'))
   for (const edition of [0, 1, 2, 3, 4, 5, 6, 7]) {
     assert.equal(roofOver(anchor, edition, index, '-540_-540'), edition !== 5, `site slot ${edition}`)
-    assert.ok(roofOver(palace, edition, index, '-1080_-540'), `palace slot ${edition}`)
+    // Palazzo Grassi was built in 1748–72, so the 1500 and c. 1729 block roof units leave its site open.
+    assert.equal(roofOver(palace, edition, index, '-1080_-540'), edition >= 2, `palace slot ${edition}`)
   }
 })
 

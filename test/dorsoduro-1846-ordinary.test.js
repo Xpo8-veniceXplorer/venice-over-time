@@ -151,11 +151,12 @@ test('all six modern proxies clear the 1846 wall, roof and ridge tiles at every 
   for (const drawNumber of disputeDraws) {
     for (const zoom of [12, 13, 14, 15, 16]) {
       assert.deepEqual(tileParts(drawNumber, zoom), [], `draw ${drawNumber} at z${zoom}`)
-      // From c. 1863 the proxies return unless the 1808 parcels replace them (data/period-city/bake-overrides.json).
+      // In c. 1729 and from c. 1863 the proxies return unless the block roof units or the 1808 parcels
+      // replace them (data/period-city/bake-overrides.json).
       const [id] = draw.ordinary[drawNumber - 1]
       for (const edition of [editionIndex - 1, editionIndex + 1]) {
         const tiers = tileParts(drawNumber, zoom, edition).map(({ tier }) => tier)
-        const kept = edition < 2 || Boolean(keptClass(edition, id))
+        const kept = Boolean(keptClass(edition, id))
         assert.equal(tiers.includes('wall') && tiers.includes('roof'), kept, `draw ${drawNumber} at z${zoom} in edition ${edition}`)
         if (!kept) assert.deepEqual(tiers, [], `draw ${drawNumber} at z${zoom} in edition ${edition}`)
       }

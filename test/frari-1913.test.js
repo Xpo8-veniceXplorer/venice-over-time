@@ -35,9 +35,9 @@ test('the two 1913 stock parts leave source anchors but no overlapping extrusion
   for (const zoom of [14.8, 16, 18]) {
     assert.deepEqual(visible('1913', zoom, stock), [])
     assert.deepEqual(visible('1913', zoom, stock, { grade: 'height' }), [])
-    // 1500 keeps the capped massing. From 1846 the church parcel carries the components back with
-    // their Today heights: the tagged 61 m crown and the outer shaft at its extract height.
-    for (const [era, crown] of [['1500', 38], ['c1886', 61], ['1997', 61], ['today', 61]]) {
+    // From 1500 the church parcel carries the components back with their Today heights: the tagged
+    // 61 m crown and the outer shaft at its extract height.
+    for (const [era, crown] of [['1500', 61], ['c1886', 61], ['1997', 61], ['today', 61]]) {
       assert.deepEqual(visible(era, zoom, stock).map(({ properties: p }) => [p.building_id, p.tier, p.height]), [
         [frari1913Id, 'wall', crown], [outer, 'wall', 38], [frari1913Id, 'roof', crown + 0.95], [outer, 'roof', 38.95],
       ])

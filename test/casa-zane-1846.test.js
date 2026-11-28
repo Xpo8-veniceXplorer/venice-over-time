@@ -26,10 +26,10 @@ function active(part, era) {
 function partOfHouse(tier, era = '1846') {
   const part = records.find(part => active(part, era) &&
     part.properties.building_id === wallId && part.properties.tier === tier)
-  // After 1846 the 1808 parcel at the house anchor replaces the stock wall.
+  // After 1846 the 1808 parcel at the house anchor replaces the stock wall, and before 1846 the block roof unit.
   const anchor = records.find(part => active(part, '1846') && part.properties.building_id === wallId &&
     part.properties.tier === 'wall').properties
-  const successor = part ?? (tier === 'wall' && ['c1863', 'c1886', '1913'].includes(era)
+  const successor = part ?? (tier === 'wall' && ['1500', 'c1729', 'c1863', 'c1886', '1913'].includes(era)
     ? wallAt([anchor.building_lon, anchor.building_lat], evidenceEditionIds.indexOf(era)) : undefined)
   assert.ok(successor, `${era} ${tier}`)
   return successor

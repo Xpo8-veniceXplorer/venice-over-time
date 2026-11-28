@@ -20,6 +20,9 @@ import { dolfin1913 } from '../src/rialto-right-bank-1913.js'
 import { rialtoTodayFrontage } from '../src/rialto-today-frontage.js'
 import { ramoQuintoTodayFrontage } from '../src/ramo-quinto-today-frontage.js'
 import { campo1501Frontage } from '../src/santa-croce-campo-frontage.js'
+import { typeFacadeFor } from '../src/facade-types.js'
+import facadeTypes from '../data/facade-types.json' with { type: 'json' }
+import { wallAt } from './support/tile-walls.js'
 
 globalThis.location ??= new URL('https://example.com')
 
@@ -309,7 +312,8 @@ const dorsoduroTile = { x: 35011, y: 23462, z: 16 }
 test('Santa Margherita’s pointed pair replaces only the central upper bay of the 1500 canal-facing edge', () => {
   const features = buildingTile(dorsoduroTile)
   const house = featureFor(features, santaMargheritaWall, 0)
-  const neighbour = featureFor(features, 'osm-20804300-8dabc2798fe59aa9', 0)
+  // The block roof unit that replaced the neighbouring stock wall in 1500.
+  const neighbour = drawnAt(features, 'osm-20804300-8dabc2798fe59aa9', 0)
   const sanPantalon = featureFor(features, 'osm-20901570-91fafa324e975931', 0)
   const grid = ({ x, y }) => [Math.round(x * extent), Math.round(y * extent)]
   const wallRing = house.geometry.coordinates[0].map(point => grid(MercatorCoordinate.fromLngLat(point)))
@@ -359,7 +363,7 @@ test('Santa Margherita’s 1500 wall card links the comparison and keeps parcel 
   const features = buildingTile(dorsoduroTile)
   const wall = featureFor(features, santaMargheritaWall, 0)
   const controls = ['roof', 'ridge'].map(tier => featureFor(features, santaMargheritaWall, 0, tier))
-  controls.push(featureFor(features, 'osm-20804300-8dabc2798fe59aa9', 0),
+  controls.push(drawnAt(features, 'osm-20804300-8dabc2798fe59aa9', 0),
     featureFor(features, 'osm-20901570-91fafa324e975931', 0))
   for (const [locale, grade, pair, dimensions, roof] of [
     ['en', 'C · Inferred', 'paired pointed upper windows', 'window dimensions and spacing, doorway position', 'form and position of any chimney or altana'],
@@ -1000,6 +1004,14 @@ function featureFor(features, id, edition, tier = 'wall') {
   return feature
 }
 
+/** The wall drawn in an edition at the anchor of a stock wall that the block roof units or the 1808 parcels replaced. */
+function drawnAt(features, id, edition) {
+  const anchor = features.find(({ properties: p }) => p.building_id === id && p.tier === 'wall').properties
+  const successor = wallAt([anchor.building_lon, anchor.building_lat], edition)
+  assert.ok(successor, `${id} / ${edition}`)
+  return featureFor(features, successor.properties.building_id, edition)
+}
+
 test('Today Santa Croce 1501 draws only on the campo edge of the dated tile wall', () => {
   const { id, wallId, edge, wallHeight } = campo1501Frontage
   const tile = { x: 35012, y: 23461, z: 16 }
@@ -1294,7 +1306,7 @@ test('a real footprint keeps its finish across buffered tile fragments and lower
 
 test('the finish trial skips named non-house forms, roofs, outside walls and other editions', () => {
   const features = buildingTile(west)
-  const outside = featureFor(features, 'osm-20223010-34168c03afb53da1', 0)
+  const outside = drawnAt(features, 'osm-20223010-34168c03afb53da1', 0)
   const sanBartolomeo = featureFor(features, 'osm-1388006700-23c82af9fe860342', 0)
   const camerlenghi = featureFor(features, 'ctrn-2850058-e0d93454b513f347', 7)
   const rialtoFerry = featureFor(features, 'osm-1388002230-18500f85a49267fe', 7)
@@ -1325,8 +1337,11 @@ test('dated Castello façades use the same inference in the scene, card and grad
   const tile = { x: Math.floor(x * 2 ** 16), y: Math.floor(y * 2 ** 16), z: 16 }
   const features = buildingTile(tile)
   const id = 'osm-19269990-186390ab3cb28184'
-  const house = features.find(({ properties: p }) => p.building_id === id && p.tier === 'wall' && p.first === 0)
+  const house = features.find(({ properties: p }) => p.building_id === id && p.tier === 'wall' && p.first <= 1 && p.last >= 1)
   assert.ok(house)
+  // In 1500 a block roof unit stands at the house anchor. Only c. 1729 keeps the dated stock wall.
+  const unit = drawnAt(features, id, 0)
+  assert.equal(unit.properties.height_source, 'period-city-blocks')
   const map = mapWith(features, 18)
   map.bounds = new LngLatBounds([12.3432, 45.4366], [12.3453, 45.4382])
   const scene = new Scene()
@@ -1346,9 +1361,10 @@ test('dated Castello façades use the same inference in the scene, card and grad
   for (const [locale, grade, source] of [['en', 'C · Inferred', '1740 register'], ['it', 'C · Inferito', 'Catastici del 1740']]) {
     const html = featureCard('c1729', 'ordinary-building', locale, house.properties)
     assert.ok(html.includes(grade) && html.includes(source))
-    const early = featureCard('1500', 'ordinary-building', locale, house.properties)
+    const early = featureCard('1500', 'ordinary-building', locale, unit.properties)
     assert.doesNotMatch(early, /1740 register|Catastici del 1740/)
-    assert.match(early, /Small palace \(palazzetto\) · C · Inferred|Palazzetto · C · Inferito/)
+    const { value } = typeFacadeFor('1500', unit.properties)
+    assert.ok(early.includes(`${facadeTypes.types[value].label[locale]} · C · ${locale === 'it' ? 'Inferito' : 'Inferred'}`), locale)
   }
   const grade = paintFor('c1729', { grade: 'appearance' })
   assert.equal(grade(house.properties, 18), '#c69338')
@@ -1359,7 +1375,7 @@ test('the c. 1729 Castello doorway and sills are limited to the Salizada dei Gre
   const id = 'osm-18041640-1fdfa0129a69ae6f'
   const wall = featureFor(features, id, 1)
   const roof = featureFor(features, id, 1, 'roof')
-  const neighbour = featureFor(features, 'osm-20223010-441d38e403698df0', 1)
+  const neighbour = drawnAt(features, 'osm-20223010-441d38e403698df0', 1)
   const otherRange = featureFor(features, 'osm-20223010-4d073c9cbcd833a1', 1)
   const edge = [[143422956, 96101804], [143423068, 96101856]]
   const grid = ([lng, lat]) => {

@@ -60,9 +60,8 @@ test('Castello 6218 adds bilingual evidence to the ordinary 1846 ground-wall rec
       assert.doesNotMatch(featureCard('1846', 'ordinary-building', locale, part.properties), section)
     }
     for (const era of ['c1729', 'c1863', 'c1886']) {
-      // After 1846 the 1808 parcel at the house anchor replaces the stock wall.
-      const other = era === 'c1729' ? surface(era, 'wall')
-        : wallAt([wall.properties.building_lon, wall.properties.building_lat], evidenceEditionIds.indexOf(era))
+      // After 1846 the 1808 parcel at the house anchor replaces the stock wall, and in c. 1729 the block roof unit.
+      const other = wallAt([wall.properties.building_lon, wall.properties.building_lat], evidenceEditionIds.indexOf(era))
       assert.ok(other, era)
       assert.doesNotMatch(featureCard(era, 'ordinary-building', locale, other.properties), section, era)
     }
