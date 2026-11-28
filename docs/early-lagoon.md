@@ -235,6 +235,17 @@ The contested Treporti ridge appears under Contested readings below. No physical
 8. **Grade each polygon** by position, extent, elevation and date. A dated excavation surface is A for position and measured present depth; its height above the edition's water stays C. Extents before 1500 are C at best. In 1500 only features shown on the woodcut are B. Metamauco is a label only, no geometry.
 9. **Keep contested items separate.** Record hypotheses about local emersion, channel changes and the Treporti ridge with their citations. A separate water scenario requires evidence that distinguishes a lagoon-wide change from local geomorphology.
 
+### Built ground of the dated edges
+
+In c. 1200 and c. 1346 the [dated edges of built ground](period-city-medieval.md) take precedence over the regional proxies. [build.py](../data/early-lagoon/build.py) first partitions the proxies as for every edition. Inside each area's edge, it then lays a `built-ground-<area>` cell over every piece the proxies leave wet at working water, except under the dated waterways and marshes of the [site packet](../data/early-medieval.json) in the outline each edition draws: the Grand Canal, the Giudecca Canal, the Olivolo channel of the packet, the Arsenale basins and the dated marshes. Each cell takes the height of the Rivoalto tidal flats in its edition, +0.38 m above working water in c. 1200 and +0.45 m in c. 1346. It is land at low and working water and marsh at high water, and the houses on it [stand in the water](period-city-medieval-blocks.md#rendering) there. The sea levels are unchanged.
+
+| Edition | Cells | Area | Mainly replaces |
+| --- | ---: | ---: | --- |
+| c. 1200 | 10 | 20.2 ha | The Olivolo tidal channel in Castello (9.5 ha), the San Marco basin under San Giorgio and the Molo (9.1 ha), the western flats south of San Giorgio (1.4 ha) |
+| c. 1346 | 20 | 65.2 ha | The Olivolo channel (23.3 ha), the Giudecca flats on the island's built front (18.0 ha), the San Marco basin (9.9 ha), the lagoon off Castello (7.8 ha) and the western flats (5.1 ha) |
+
+On the Molo the edge places the quay 13–35 m in front of the drawn palace frontage, where the earlier proxy left about 13 m. The cores constrain the Piazza and Piazzetta, not the quay line, which stays a proxy. Outlines and heights of the cells are schematic (D). Their position follows the research edges (C).
+
 ### Giudecca in c. 1200 and c. 1346
 
 Dorigo locates Sant’Eufemia on Spinale (Spina Longa, Zueca by the late thirteenth century) and identifies the *rivus vicanus* as the precursor of the Giudecca Canal. The state archive’s institution record dates the consecration of Santi Biagio e Cataldo at the west end to 1188 and the adjoining monastery’s foundation to 1222. The c. 1200 terrain gives the western church a small dry pad. The c. 1346 edition uses the existing convent-ground outline. Both use the existing Sant’Eufemia and channel outlines, with the channel joined to the San Marco basin. [Dorigo](https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/) · [Archivio di Stato di Venezia](https://web.archive.org/web/20150518085402/http://www.archiviodistatovenezia.it/siasve/cgi-bin/pagina.pl?Chiave=710&Tipo=ente) · [Dated site packet](../data/early-medieval.json)
@@ -243,10 +254,10 @@ Castagnetti describes the elongated, serial layout of courtyard plots in late re
 
 | Edition | Working water (ZMPS) | Giudecca terrain cells | Cells changing class from low to high | Scenario-sensitive area |
 | --- | ---: | ---: | ---: | ---: |
-| c. 1200 | −0.62 m | 5 | 2 | 1,073,015 m² |
-| c. 1346 | −0.56 m | 6 | 2 | 1,047,186 m² |
+| c. 1200 | −0.62 m | 6 | 3 | 1,072,489 m² |
+| c. 1346 | −0.56 m | 15 | 11 | 1,049,265 m² |
 
-The areas include the modeled tidal flats south and west of Spinale, including the western canal approach, and the remaining back marsh. Each area is the sum of the cells whose class changes between the low and high scenarios, rounded to the nearest square metre. [Landform inputs](../data/early-lagoon/landforms.py)
+The areas include the modeled tidal flats south and west of Spinale, including the western canal approach, the remaining back marsh, and the built ground of the dated edges, which is marsh at high water (see [Built ground of the dated edges](#built-ground-of-the-dated-edges)). In c. 1346 the research edge makes the whole northern front of the island built ground, so seven such cells replace the flats there. Each area is the sum of the cells whose class changes between the low and high scenarios, rounded to the nearest square metre. [Landform inputs](../data/early-lagoon/landforms.py)
 
 ## Scene footprint
 

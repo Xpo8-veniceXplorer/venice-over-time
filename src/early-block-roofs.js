@@ -4,7 +4,7 @@
 // add lean-to aisle roofs, half-cone apses and pyramidal caps in meshes of their own.
 import maplibregl from 'maplibre-gl'
 import { BufferGeometry, DoubleSide, Float32BufferAttribute, Group, Mesh, MeshStandardMaterial, ShapeUtils, Vector2 } from 'three'
-import { loadEarlyBlocks, visibleEarlyBlocks } from './early-block-groups.js'
+import { loadEarlyBlocks } from './early-block-groups.js'
 import { gradeColors } from './grade-colors.js'
 import { periodMaterials } from './period-materials.js'
 
@@ -121,14 +121,13 @@ function mesh({ positions, owners }, ids, colour, roughness, name) {
 }
 
 /**
- * Build the edition's roofs for the visible units of a water scenario.
+ * Build the edition's roofs. Every house is drawn at every water level.
  * @param {import('./early-block-groups.js').EarlyBlocks} blocks
- * @param {'low' | 'working' | 'high'} water
  * @param {maplibregl.MercatorCoordinate} origin Scene origin.
  * @param {number} scale Mercator units per metre at the origin.
  * @param {string} [grade] Evidence attribute shown, if any.
  */
-export function earlyBlockRoofGroup(blocks, water, origin, scale, grade = '') {
+export function earlyBlockRoofGroup(blocks, origin, scale, grade = '') {
   // One mesh per material, or per grade when an evidence attribute is shown.
   /** @typedef {{positions: number[], owners: number[]}} Batch */
   /** @type {Map<string, Batch>} */
@@ -151,7 +150,7 @@ export function earlyBlockRoofGroup(blocks, water, origin, scale, grade = '') {
     const point = maplibregl.MercatorCoordinate.fromLngLat([lng, lat])
     return /** @type {[number, number]} */ ([(point.x - origin.x) / scale, (origin.y - point.y) / scale])
   }
-  for (const { geometry, properties } of visibleEarlyBlocks(blocks, water).features) {
+  for (const { geometry, properties } of blocks.parts) {
     const landmark = properties.kind === 'landmark-part'
     if (properties.kind !== 'roof-unit' && !landmark) continue
     const owner = ids.push(String(properties.id)) - 1
@@ -183,17 +182,17 @@ export function earlyBlockRoofGroup(blocks, water, origin, scale, grade = '') {
 
 /**
  * Attach the roofs to a period scene once the block groups load.
- * @param {{eraId: string, water?: 'low' | 'working' | 'high', grade?: string, onBusy?: (busy: boolean) => void}} options
+ * @param {{eraId: string, grade?: string, onBusy?: (busy: boolean) => void}} options
  * @returns {(map: import('maplibre-gl').Map, scene: import('three').Scene, origin: maplibregl.MercatorCoordinate, scale: number) => () => void}
  */
-export function earlyBlockRoofs({ eraId, water = 'working', grade = '', onBusy }) {
+export function earlyBlockRoofs({ eraId, grade = '', onBusy }) {
   return (map, scene, origin, scale) => {
     let disposed = false
     let group
     onBusy?.(true)
     loadEarlyBlocks(eraId).then(blocks => {
       if (disposed || !blocks) return
-      group = earlyBlockRoofGroup(blocks, water, origin, scale, grade)
+      group = earlyBlockRoofGroup(blocks, origin, scale, grade)
       scene.add(group)
       map.triggerRepaint()
     }).catch(error => console.error(error)).finally(() => { if (!disposed) onBusy?.(false) })

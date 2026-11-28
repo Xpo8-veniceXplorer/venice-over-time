@@ -315,6 +315,12 @@ const castello1346Terrain = {
   },
 }
 
+// The dated edges of built ground take precedence over the regional proxies (data/early-lagoon/build.py).
+const builtGroundNote = {
+  en: 'The dated research edge of built ground places houses here, where the regional proxy had channel water or tidal flat. The edge takes precedence, so this ground is dry at low and working water. Its height is that of the Rivoalto tidal flats in this edition, so at high water it reads as marsh and the houses stand in the water. The outline follows the edge and the proxy cells it replaces. Outline and height are schematic (D).',
+  it: 'Il limite datato del suolo edificato della ricerca pone qui delle case, dove il modello regionale aveva un canale o una piana di marea. Il limite prevale, perciò questo terreno è asciutto con acqua bassa e di riferimento. La quota è quella delle piane di marea di Rivoalto in questa edizione: con acqua alta il terreno appare come barena e le case stanno nell’acqua. Il perimetro segue il limite e le unità del modello che sostituisce. Perimetro e quota sono schematici (D).',
+}
+
 const rivoaltoEarlyZones = new Set([
   'dorsoduro-flats', 'olivolo', 'olivolo-channel', 'rivoalto-channel',
   'rivoalto-flats', 'rivoalto-north', 'rivoalto-south',
@@ -397,7 +403,10 @@ export function earlyLandscape(eraId, water = 'working') {
   return {
     type: 'FeatureCollection',
     features: (edition?.features ?? []).map(({ geometry, classes, ...properties }) => {
-      const castelloNote = castello1346Terrain[properties.id]
+      // The built ground splits the regional Olivolo channel; every remaining piece keeps its note.
+      const castelloNote = castello1346Terrain[eraId === 'c1346' && properties.zone === 'olivolo-channel'
+        ? 'c1346-olivolo-channel-1' : properties.id]
+      const builtGround = properties.zone.startsWith('built-ground-')
       const classification = classes[scenario]
       const uncertain = classes[0] !== classes[2]
       const rivoalto421 = isRivoalto421Terrain(eraId, properties.zone)
@@ -439,12 +448,14 @@ export function earlyLandscape(eraId, water = 'working') {
               ...(properties.sourceIds.includes('giudecca-settlement') ? { position: 'D', date: 'D' } : {}),
             } : {}),
             ...(castelloNote ? { roof: 'N', date: 'D',
-              ...(properties.id === 'c1346-olivolo-channel-1' ? { position: 'D' } : {}),
+              ...(properties.zone === 'olivolo-channel' ? { position: 'D' } : {}),
             } : {}),
+            ...(builtGround ? { roof: 'N' } : {}),
             ...(northScenario ? { date: 'D', ...(northScenarioChannels.has(properties.zone) ? { position: 'D' } : {}) } : {}),
           },
           basis: 'schematic',
           ...(castelloNote ? { note: castelloNote } : {}),
+          ...(builtGround ? { note: builtGroundNote } : {}),
           ...(medievalNote ? { note: medievalNote } : {}),
           ...(giudeccaNote ? { note: giudeccaNote } : {}),
           ...(rivoalto540 ? { note: rivoalto540Limit } : northScenario ? { note: northScenarioNote } : {}),

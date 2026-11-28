@@ -4,7 +4,7 @@ import test from 'node:test'
 import { gunzipSync } from 'node:zlib'
 import maplibregl from 'maplibre-gl'
 import { editions } from '../src/catalog.js'
-import { earlyBlockLayers, prepareEarlyBlocks, visibleEarlyBlocks } from '../src/early-block-groups.js'
+import { earlyBlockLayers, prepareEarlyBlocks } from '../src/early-block-groups.js'
 import { apexTriangles, earlyBlockRoofGroup, roofTriangles } from '../src/early-block-roofs.js'
 import { earlyBlockCard } from '../src/early-reader.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
@@ -151,7 +151,7 @@ test('landmark materials come from the period library, with no Istrian stone in 
     assert.ok(!used.has('istrian-stone') && !used.has('marble') && !used.has('marmorino'), era)
     const blocks = prepareEarlyBlocks(collections[era])
     const origin = maplibregl.MercatorCoordinate.fromLngLat([12.335, 45.435])
-    const group = earlyBlockRoofGroup(blocks, 'working', origin, origin.meterInMercatorCoordinateUnits())
+    const group = earlyBlockRoofGroup(blocks, origin, origin.meterInMercatorCoordinateUnits())
     const landmarkMeshes = group.children.filter(({ material }) => material.name.startsWith('early-landmark-'))
     assert.ok(landmarkMeshes.length >= 2 && group.children.length <= 10, `${era}: ${group.children.length} meshes`)
     for (const mesh of group.children) {
@@ -323,7 +323,7 @@ test('church and palace cards give grades, reasoning and sources in English and 
     }
     // Each roof triangle of a church names a part whose card opens.
     const origin = maplibregl.MercatorCoordinate.fromLngLat([12.335, 45.435])
-    const group = earlyBlockRoofGroup(blocks, 'working', origin, origin.meterInMercatorCoordinateUnits())
+    const group = earlyBlockRoofGroup(blocks, origin, origin.meterInMercatorCoordinateUnits())
     for (const mesh of group.children.filter(({ material }) => material.name.startsWith('early-landmark-'))) {
       const { ids, faces } = mesh.geometry.userData.faceRecords
       assert.ok(faces.every(face => blocks.records.get(ids[face])?.properties.kind === 'landmark-part'), mesh.material.name)
@@ -332,8 +332,8 @@ test('church and palace cards give grades, reasoning and sources in English and 
       mesh.material.dispose()
     }
     // The walls extrude with the houses, and the evidence views grade them.
-    assert.deepEqual(earlyBlockLayers({ flat: false, grade: '' })[1].filter, ['in', ['get', 'kind'], ['literal', ['roof-unit', 'landmark-part']]])
-    assert.ok(visibleEarlyBlocks(blocks, 'working').features.some(({ properties }) => properties.kind === 'landmark-part' && properties.date_grade))
+    assert.deepEqual(earlyBlockLayers({ flat: false, grade: '', water: '#5f9ea0' })[2].filter, ['in', ['get', 'kind'], ['literal', ['roof-unit', 'landmark-part']]])
+    assert.ok(blocks.collection.features.some(({ properties }) => properties.kind === 'landmark-part' && properties.date_grade))
   }
 })
 

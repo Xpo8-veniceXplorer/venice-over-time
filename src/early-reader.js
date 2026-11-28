@@ -545,7 +545,40 @@ function blockEvidence(profile, plot, documented) {
   }
 }
 
-/** The record of a house, open plot, block group, church or palace in the c. 1200 and c. 1346 block groups. */
+const canalWords = {
+  en: {
+    title: 'Canal reach',
+    filled: (title, from, to, grade) => `${title}. The register of dated changes places the fill ${from === to ? `in ${from}`
+      : `between ${from} and ${to}, the earliest and latest years its sources give`}. Date grade ${grade}.`,
+  },
+  it: {
+    title: 'Tratto di rio',
+    filled: (title, from, to, grade) => `${title}. Il registro dei cambiamenti datati colloca l’interramento ${from === to ? `nel ${from}`
+      : `tra il ${from} e il ${to}, il primo e l’ultimo anno indicati dalle sue fonti`}. Grado della data ${grade}.`,
+  },
+}
+
+/** The record of a reach of the c. 1200 or c. 1346 canal network. */
+function canalCard(f, blocks, era, locale) {
+  const rt = reviewWords(locale)
+  const profile = blocks.canals.profiles[f.reach]
+  const event = f.event ? blocks.canals.events[f.event] : undefined
+  const sourceIds = [...profile.sources, ...(f.epfl.length ? ['epfl-1808'] : []),
+    ...(f.osm ?? []).map(way => way === 'way/172200633' ? 'osm-maddalena' : 'osm-' + way.replace('/', '-'))]
+  return `<div class="review-panel"><h2>${h(rt.record)}</h2><section>
+    <h3 tabindex="-1">${h(canalWords[locale].title)} · ${h(profile.label[locale])}</h3>
+    <p>${h(era.label)}</p>
+    ${event ? `<p>${h(canalWords[locale].filled(event.title[locale], event.earliest, event.latest, event.dateGrade))}</p>` : ''}
+    ${event?.note ? `<p>${h(event.note[locale])}</p>` : ''}
+    <p class="record-id">${h(era.id)} / ${h(f.id)}</p>
+    <h4>${h(blockWords[locale].reasoning)}</h4>
+    <dl class="attribute-grades">${evidenceAttributes.map(attribute => `<div><dt>${h(attributeName(attribute, locale))}</dt><dd><b>${
+      h(f.grades[attribute] === 'N' ? rt.notApplicable : f.grades[attribute])}</b> · ${h(profile.reasoning[attribute][locale])}</dd></div>`).join('')}</dl>
+    <h4>${h(rt.sources)}</h4>${sourceList([...[...new Set(sourceIds)].map(key => blocks.sources[key]).filter(Boolean),
+      ...(event?.sources ?? [])], locale)}</section></div>`
+}
+
+/** The record of a house, open plot, block group, church, palace or canal reach in the c. 1200 and c. 1346 block groups. */
 export function earlyBlockCard(id, era, locale) {
   const t = blockWords[locale]
   const rt = reviewWords(locale)
@@ -554,6 +587,7 @@ export function earlyBlockCard(id, era, locale) {
   if (!record) return `<div class="review-panel"><h2>${h(rt.record)}</h2><p>${h(t.unavailable)}</p></div>`
   const f = record.properties
   if (f.kind === 'landmark-part') return landmarkCard(f, blocks, era, locale)
+  if (f.kind === 'canal') return canalCard(f, blocks, era, locale)
   const isGroup = f.kind === 'block-group'
   const g = blocks.groups.get(isGroup ? f.id : f.block_id)?.properties
   // A group's evidence is that of its houses and open plots, setting by setting.

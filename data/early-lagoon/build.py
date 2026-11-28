@@ -9,13 +9,17 @@ from shapely.geometry import LineString, Polygon, box, mapping, shape
 from shapely.ops import polygonize, unary_union
 from shapely.geometry.polygon import orient
 
-from landforms import BOUNDS, CASTELLO_EAST_SECTOR, CHANNELS, LAND_FORMS, LEVELS, MEDIEVAL_PACKET
+from landforms import (
+    BOUNDS, BUILT_GROUND, CASTELLO_EAST_SECTOR, CHANNELS, EDGES, EDITION_SITE_GEOMETRY, LAND_FORMS, LEVELS, MEDIEVAL_PACKET,
+)
 from reference_1500 import REFERENCE_CHANNELS, REFERENCE_LANDFORMS, REFERENCE_REPLACEMENTS
 
 EARTH_RADIUS_M = 6371008.8
 METRES_PER_DEGREE = math.pi * EARTH_RADIUS_M / 180
 METRES_PER_LONGITUDE = METRES_PER_DEGREE * math.cos(math.radians(45.445))
 PRECISION = 0.000001
+# About 4 m east–west and 5.5 m north–south: wider than the 3 m simplification of the edges.
+EDGE_REACH = 0.00005
 EXTENT = set_precision(box(*BOUNDS), PRECISION)
 OUTPUT = Path(__file__).with_name("geometry.json")
 
@@ -51,6 +55,48 @@ def classify(surface, water):
     return "channel"
 
 
+def partition(era, clipped):
+    """Assign each cell of the noded boundaries to the highest-priority zone covering it."""
+    # Node all boundaries together so adjacent polygons share identical edges.
+    boundaries = unary_union([zone[-1].boundary for zone in clipped])
+    cells = list(polygonize(boundaries))
+    if not unary_union(cells).equals(EXTENT):
+        raise ValueError(f"Unmodelled area in {era}")
+    assigned = {zone[0]: [] for zone in clipped}
+    for cell in cells:
+        point = cell.representative_point()
+        owner = next(zone[0] for zone in clipped if zone[-1].covers(point))
+        assigned[owner].append(cell)
+    return assigned
+
+
+def built_ground(era, clipped, assigned, working):
+    """Dated built ground that the proxies leave wet at working water, minus the dated waterways and marshes.
+
+    One piece per area. Each area takes the ground within EDGE_REACH of its own edge, in file order,
+    so the gaps between neighbouring edges join a neighbour instead of staying wet.
+    """
+    edges = {area: shape(EDGES["edges"][area][era]["geometry"]) for area in EDGES["areas"]}
+    outlines = EDITION_SITE_GEOMETRY[era]
+    dated = unary_union([shape(outlines.get(feature["properties"]["id"], feature["geometry"]))
+                         for feature in MEDIEVAL_PACKET["features"]
+                         if feature["properties"]["kind"] in {"water", "marsh"} and era in feature["properties"]["eras"]])
+    wet = unary_union([cell for zone in clipped if classify(working + zone[-2], working) != "land"
+                       for cell in assigned[zone[0]]])
+    remaining = set_precision(unary_union(list(edges.values())).difference(dated), PRECISION).intersection(wet)
+    # Keep the areas only: the intersection also returns the lines where the outlines touch.
+    remaining = unary_union(list(polygons(remaining)))
+    pieces = {}
+    for area, edge in edges.items():
+        piece = set_precision(unary_union(list(polygons(remaining.intersection(edge.buffer(EDGE_REACH))))), PRECISION)
+        remaining = remaining.difference(piece)
+        if not piece.is_empty:
+            pieces[area] = piece
+    if remaining.area:
+        raise ValueError(f"Built ground of {era} outside every area")
+    return pieces
+
+
 def edition(era, index, levels):
     low, working, high = levels
     zones = []
@@ -82,16 +128,13 @@ def edition(era, index, levels):
         geometry = set_precision(geometry, PRECISION).intersection(EXTENT)
         clipped.append((zone, en, it, refs, elevation, geometry))
 
-    # Node all boundaries together so adjacent polygons share identical edges.
-    boundaries = unary_union([zone[-1].boundary for zone in clipped])
-    cells = list(polygonize(boundaries))
-    if not unary_union(cells).equals(EXTENT):
-        raise ValueError(f"Unmodelled area in {era}")
-    assigned = {zone[0]: [] for zone in clipped}
-    for cell in cells:
-        point = cell.representative_point()
-        owner = next(zone[0] for zone in clipped if zone[-1].covers(point))
-        assigned[owner].append(cell)
+    assigned = partition(era, clipped)
+    zone, en, it, refs, elevations = BUILT_GROUND
+    if elevations[index] is not None:
+        # The dated edges of built ground win over the regional proxies, one cell per area.
+        clipped[:0] = [(f"{zone}-{area}", en, it, refs, elevations[index], piece)
+                       for area, piece in built_ground(era, clipped, assigned, working).items()]
+        assigned = partition(era, clipped)
 
     features = []
     uncertainty_area = 0

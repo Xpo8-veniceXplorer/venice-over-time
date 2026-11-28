@@ -103,6 +103,7 @@ const landscapeAreas = {
   'torcello-cathedral-ground': [north],
   'brenta-sant-ilario': [edge],
   'brenta-southern': [edge],
+  ...Object.fromEntries(city.map(area => ['built-ground-' + area, [area]])),
   'san-francesco-monastery-ground': [north],
 }
 
