@@ -8,6 +8,10 @@ BULK_PROFILES = {'unlocated', 'block', 'group', 'unverified'}
 # The 1997 height pipeline supersedes the signed placeholder height grade. The packets keep
 # their other attribute grades (docs/period-city.md).
 PIPELINE_HEIGHTS = {'period-city-1997', 'period-city-today'}
+# Bulk profiles that give way to the pipeline on its walls, which keep the pipeline's six grades and type façades
+# (public/reviews/district-audits/dorsoduro-1997-editor.json). The download lists each wall with its pipeline model.
+RETIRED_BULK = {'dorsoduro-1997'}
+PIPELINE_MODEL = ('height_grade', 'height_method', 'evidence_id')
 
 
 def named_reviews(root):
@@ -40,6 +44,8 @@ def apply_ordinary_reviews(root, buildings):
                 raise ValueError(f'Duplicate ordinary review membership: {identifier} / {edition}')
             actions[identifier][edition] = None, None, None, key
         packets.append((key, packet, records))
+    # Walls with a signed disposition keep their review, with the pipeline height.
+    signed = {key: set(packet.get('wallDispositions', {})) for key, packet, _ in packets}
 
     # Roof and ridge tiers follow their wall's height source.
     pipeline_walls = {(item['properties']['building_id'], item['properties']['first'], item['properties']['last'])
@@ -54,12 +60,14 @@ def apply_ordinary_reviews(root, buildings):
             continue
         variants = []
         start = props['first']
+        retired = applied = 0
         for edition, (profile, attributes, record, key) in sorted(reviews.items()):
             if not props['first'] <= edition <= props['last']:
                 continue
             if start < edition:
                 variants.append(dict(first=start, last=edition - 1))
             start = edition + 1
+            applied += 1
             if profile is None:
                 seen_omissions[key].add(identifier)
                 continue
@@ -69,9 +77,15 @@ def apply_ordinary_reviews(root, buildings):
             if props['tier'] not in record['tiers']:
                 record['tiers'].append(props['tier'])
             if props['tier'] == 'wall':
-                model = {key: props[key] for key in ('height', 'base', 'height_source', 'building_lon', 'building_lat')}
+                model = {name: props[name] for name in ('height', 'base', 'height_source', 'building_lon', 'building_lat',
+                                                         *(PIPELINE_MODEL if pipeline else ())) if name in props}
                 if model not in record['wallModels']:
                     record['wallModels'].append(model)
+            if pipeline and key in RETIRED_BULK and profile in BULK_PROFILES and identifier not in signed[key]:
+                record['retiredInBake'] = True
+                variants.append(dict(first=edition, last=edition))
+                retired += 1
+                continue
             wall_height = props['height'] if props['tier'] == 'wall' else props['base']
             if props['tier'] == 'ridge':
                 wall_height = round(wall_height - 0.95, 2)
@@ -79,7 +93,8 @@ def apply_ordinary_reviews(root, buildings):
             if pipeline:
                 grades['height_grade'] = props['height_grade']
             variants.append(dict(first=edition, last=edition, ordinary_review=profile, wall_height=wall_height, **grades))
-        if start == props['first']:
+        # A wall whose reviews all gave way to the pipeline keeps its single run.
+        if start == props['first'] or retired == applied:
             continue
         if start <= props['last']:
             variants.append(dict(first=start, last=props['last']))

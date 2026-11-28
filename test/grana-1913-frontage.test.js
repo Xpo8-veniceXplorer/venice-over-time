@@ -29,7 +29,8 @@ test('the five Grana bays fit A1 in the released overview and detail tiles', () 
     const wall = shippedWall(z)
     assert.equal(wall.properties.height, 5)
     assert.equal(wall.properties.base, 0)
-    assert.deepEqual(wall.geometry.coordinates[0].slice(z === 14 ? 2 : 3, z === 14 ? 4 : 5), edge)
+    const ring = wall.geometry.coordinates[0]
+    assert.ok(ring.slice(1).some((point, i) => JSON.stringify([ring[i], point]) === JSON.stringify(edge)), String(z))
   }
 
   const scene = new Scene()

@@ -410,7 +410,8 @@ for (const locale of ['en', 'it']) {
     await select(638, 366, lot1, true)
     await open(canal)
     await select(560, 350, lot1) // Detached polygon with the same id.
-    await select(525, 313, 'ctrn-2826089-50b43dfb8db4f620')
+    // The raised canal range is part of the same stock outline now that Today draws no CTRN survey walls.
+    await select(525, 313, lot1)
     await open(courtyard, '1997')
     await select(632, 369, 'giudecca-ex-fregnan-lot-1-ctrn-2826081-1997')
     await open('12.31679,45.42677,17.90,45,210', '1997', '&inspect=tracings')

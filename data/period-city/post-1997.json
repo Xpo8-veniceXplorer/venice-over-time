@@ -2,6 +2,21 @@
   "edition": "1997-09-17",
   "entries": [
     {
+      "id": "australian-pavilion-2015",
+      "action": "omit",
+      "date": {
+        "completed": "2015-04-12"
+      },
+      "sourceUrl": "https://www.archdaily.com/618303/denton-corker-marshall-completes-new-australian-pavilion-in-venice",
+      "buildingIds": [
+        "osm-19222710-6063f4898fab2e71"
+      ],
+      "note": {
+        "en": "Denton Corker Marshall’s Australian pavilion in the Giardini was completed by 12 April 2015. It replaced Philip Cox’s 1988 pavilion, whose outline is not traced, so the site stays open in 1997.",
+        "it": "Il padiglione australiano di Denton Corker Marshall ai Giardini era completato entro il 12 aprile 2015. Ha sostituito il padiglione di Philip Cox del 1988, la cui sagoma non è tracciata: nel 1997 il sito resta libero."
+      }
+    },
+    {
       "id": "ex-fregnan-lot-2",
       "action": "handled-by-bake",
       "date": {
@@ -224,6 +239,27 @@
       ]
     },
     {
+      "id": "piazzale-roma-government-building",
+      "action": "omit",
+      "date": {
+        "after": "1998-07-09",
+        "by": "2026-11-15"
+      },
+      "sourceUrl": "https://www.openstreetmap.org/way/138842832/history",
+      "buildingIds": [
+        "osm-1388417330-4464d93bd89ddd4f"
+      ],
+      "note": {
+        "en": "Between the municipal garage and the former tobacco factory, the August 1996 and 9 July 1998 frames show lit paving in the shadow of the buildings to the south, so no 16.5 m building stood on this 911 m² outline. OpenStreetMap first maps a building here on 29 November 2011.",
+        "it": "Tra l’autorimessa comunale e l’ex manifattura tabacchi, le riprese dell’agosto 1996 e del 9 luglio 1998 mostrano una pavimentazione illuminata nell’ombra degli edifici a sud: su questa sagoma di 911 m² non sorgeva un edificio di 16,5 m. OpenStreetMap vi cartografa un edificio per la prima volta il 29 novembre 2011."
+      },
+      "supportUrls": [
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.31620%2C45.43685%2C12.31780%2C45.43780&width=700&height=520&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.31620%2C45.43685%2C12.31780%2C45.43780&width=700&height=520&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32",
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_12.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.31620%2C45.43685%2C12.31780%2C45.43780&width=700&height=520&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2012.32"
+      ]
+    },
+    {
       "id": "ponte-della-costituzione",
       "action": "reference",
       "date": {
@@ -235,6 +271,35 @@
         "en": "The atlas landmark handles the bridge and leaves open water in 1997.",
         "it": "Il modello del monumento gestisce il ponte e lascia l’acqua libera nel 1997."
       }
+    },
+    {
+      "id": "terminal-103",
+      "action": "omit",
+      "date": {
+        "after": "1998-07-09",
+        "by": "2012-05-30"
+      },
+      "sourceUrl": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_12.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.31060%2C45.43800%2C12.31360%2C45.43960&width=700&height=520&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2012.32",
+      "buildingIds": [
+        "osm-8185499342-911fadc76c9494b7",
+        "osm-1388413080-662a7e38fd9e708b",
+        "osm-8180025942-8728ffe2b79fb461",
+        "osm-8180025942-f02ef8ec64f2759c",
+        "osm-8180025890-0fd858b1eafcb72e",
+        "osm-8180025890-f9a0f17bf1e78ee4",
+        "osm-20804400-36f3be06546839e5",
+        "osm-20804400-71e9f9fcfe024ffe",
+        "osm-23758150-4bb5aa9c45d8a3db"
+      ],
+      "note": {
+        "en": "The August 1996 and 9 July 1998 frames show open quay over the Cruise Terminal 103 outline (OSM relation 11223235, outline way 496166049). The AGEA frame of 30 May 2012 shows the building. No opening year is cited.",
+        "it": "Le riprese dell’agosto 1996 e del 9 luglio 1998 mostrano la banchina libera sulla sagoma del Terminal crociere 103 (relazione OSM 11223235, sagoma 496166049). La ripresa AGEA del 30 maggio 2012 mostra l’edificio. Non si cita un anno di apertura."
+      },
+      "supportUrls": [
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.31060%2C45.43800%2C12.31360%2C45.43960&width=700&height=520&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.31060%2C45.43800%2C12.31360%2C45.43960&width=700&height=520&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32",
+        "https://www.openstreetmap.org/relation/11223235"
+      ]
     },
     {
       "id": "terminal-isonzo",

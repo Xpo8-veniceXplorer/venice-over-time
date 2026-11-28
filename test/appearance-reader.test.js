@@ -43,8 +43,9 @@ test('ordinary building picks show localised materials, a swatch, façade and in
 })
 
 test('residential frontage and the edition palette disclose different evidence in both languages', () => {
-  const house = { ...wall, building_id: 'ctrn-2842401-c27021ffceb2bc52', base: 0, first: 7, last: 7,
-    height_source: 'arpav-ctrn-edifici' }
+  // The stock outline that carries CTRN 2842401's eaves in Today.
+  const house = { ...wall, building_id: 'osm-18041640-9432c0d4688148a9', base: 0, first: 7, last: 7,
+    height_source: 'period-city-today' }
   for (const [locale, type, analogy, date, palette] of [
     ['en', /Residential frontage · C · Inferred/, /The regular openings use Sacca Fisola as a comparison/,
       /construction date is unverified/, /Illustrative edition palette/],
@@ -55,7 +56,7 @@ test('residential frontage and the edition palette disclose different evidence i
     assert.match(card, type)
     assert.match(card, analogy)
     assert.match(card, date)
-    const buildingId = 'ctrn-unmatched-c8'
+    const buildingId = 'osm-unmatched-c8'
     const fallback = featureCard('today', 'ordinary-building', locale, { ...house, building_id: buildingId })
     assert.doesNotMatch(fallback, /Residential frontage|Fronte residenziale/)
     assert.match(fallback, /House \(casa\) · C · Inferred|Casa · C · Inferito/)
@@ -231,7 +232,7 @@ test('the Rialto civic roof card explains the two historical coppi finishes in b
       for (const id of roof.sourceIds) assert.ok(markup.includes(escape(periodAppearanceSources[id].url)))
     }
     assert.doesNotMatch(featureCard('1846', 'ordinary-building', locale, civic), section)
-    const neighbor = { ...civic, building_id: 'ctrn-2850052-e1360864bd22bc11' }
+    const neighbor = { ...civic, building_id: 'osm-19269730-0e239830214b33d2' }
     assert.doesNotMatch(featureCard('1500', 'ordinary-building', locale, neighbor), section)
   }
 })

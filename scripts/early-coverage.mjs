@@ -89,6 +89,7 @@ const landscapeAreas = {
   'san-marco-settlement-ground': ['san-marco'],
   'san-marco-tidal-basin': ['san-marco'],
   'san-nicolo-inlet': [edge],
+  'san-nicolo-shore': [edge],
   'sant-erasmo': [north],
   'sant-erasmo-inlet': [north],
   'sile-inflow': [north],
@@ -103,6 +104,7 @@ const landscapeAreas = {
   'torcello-cathedral-ground': [north],
   'brenta-sant-ilario': [edge],
   'brenta-southern': [edge],
+  ...Object.fromEntries(city.map(area => ['built-ground-' + area, [area]])),
   'san-francesco-monastery-ground': [north],
 }
 

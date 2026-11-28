@@ -1,0 +1,305 @@
+{
+  "area": "lido-mainland-edge",
+  "edition": "c1346",
+  "key": "lido-mainland-edge/c1346",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final review · lido-mainland-edge (Claude)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/lido-mainland-edge-c1346-independent-final.json",
+  "note": {
+    "en": "The San Nicolò monastery precinct stands at least 37 m off the modelled Lido and its basilica about 53 m, both over open channel water in all three water scenarios, so the monastery reads as an islet. The early terrain build must join the site to the Lido before this row passes. The terrain, Brenta, Fusina embankment and ground roof grades found in the sample audit are corrected.",
+    "it": "Il recinto del monastero di San Nicolò dista almeno 37 m dal Lido modellato e la basilica circa 53 m, entrambi su acque di canale in tutti e tre gli scenari, e il monastero appare come un isolotto. Prima dell’approvazione la ricostruzione del terreno deve collegare il sito al Lido. Sono corretti i gradi delle coperture del terreno, del Brenta, dell’argine di Fusina e dei suoli emersi dal campione."
+  },
+  "method": {
+    "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row, on the shipped head. A seeded draw of 12 terrain cells and every site feature of the row were checked attribute by attribute against their cited sources, the derived water levels and the polygon audit. The row was viewed from its fixed review cameras and five closer views on a local release build. Failed attributes that needed no re-bake were fixed and only those were re-checked.",
+    "it": "Un solo passaggio di revisione secondo le regole del proprietario del 28 novembre, svolto da un agente Claude che non ha costruito la sezione, sulla versione pubblicata. Un’estrazione con seme fisso di 12 unità di terreno e tutti gli elementi di sito della sezione sono stati verificati attributo per attributo rispetto alle fonti citate, ai livelli idrici derivati e alla verifica dei poligoni. La sezione è stata osservata dalle inquadrature fisse di revisione e da cinque viste ravvicinate su una build locale. Gli attributi non conformi che non richiedevano una nuova elaborazione sono stati corretti, e solo questi sono stati riverificati."
+  },
+  "reviewedHead": "0beff464057755c8d47dc1839b961dcab16b05ca",
+  "sample": {
+    "run": "lido-mainland-edge-c1346-final-0beff464",
+    "method": "Early rows have no ordinary buildings. The ordinary population is the row’s terrain cells from `node scripts/evidence-audit.mjs inventory --early`. They are ordered by the SHA-256 hash of [area, edition, run, id], as `auditPlan` orders an inventory, and the first 12 are drawn. `auditPlan` itself accepts only late coverage rows. Mandatory IDs are every site feature of the row, the early equivalent of `mandatoryAuditIds`.",
+    "population": 23,
+    "ordinary": [
+      "c1346-western-flats-3",
+      "c1346-lagoon-1",
+      "c1346-mainland-1",
+      "c1346-western-flats-1",
+      "c1346-adriatic-1",
+      "c1346-landward-marsh-4",
+      "c1346-lido-barrier-2",
+      "c1346-lagoon-3",
+      "c1346-lagoon-4",
+      "c1346-lagoon-2",
+      "c1346-lagoon-5",
+      "c1346-san-nicolo-inlet-1"
+    ],
+    "mandatory": [
+      "medieval-brenta-south-course",
+      "medieval-fusina-embankment",
+      "medieval-lido-san-nicolo-church",
+      "medieval-lido-san-nicolo-church-ground",
+      "medieval-lido-san-nicolo-precinct",
+      "medieval-new-malamocco-blocks",
+      "medieval-new-malamocco-ground"
+    ]
+  },
+  "audit": {
+    "attributesChecked": 114,
+    "failed": 16,
+    "failureRate": 0.1404,
+    "threshold": 0.02,
+    "visibleErrors": 1,
+    "verdict": "corrections-required",
+    "ordinaryCells": "Position C (regional orientation from the cited basin and river studies), footprint, height and appearance D (schematic outline, ground level and tint) and date C (assignment of the cell to this edition, as the c. 1200 Cannaregio review reads it) hold. The class at each derived water level matches the polygon audit.",
+    "mandatory": [
+      {
+        "id": "medieval-brenta-south-course",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "fails",
+        "check": "Bondesan and Furlanetto §14 confirm the 1324 turn of the mouth south through the Volpadego and the Resta d’aio. Position, footprint, appearance and date C hold."
+      },
+      {
+        "id": "medieval-fusina-embankment",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "fails",
+        "check": "D’Alpaos places the intestadura works in the fourteenth century, to turn the Brenta waters from Fusina to Bocca Lama. The note leaves the 1330 start unverified, and the extractable text of the monograph does not give it. Position, footprint, appearance and date C hold."
+      },
+      {
+        "id": "medieval-lido-san-nicolo-church",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "Lazzaretto et al. (2025) describe the eleventh-century basilica, the 1982 excavation, the surviving arcades and Romanesque windows about 9 m up. The modelled gable and three apses at 11 m hold at C."
+      },
+      {
+        "id": "medieval-lido-san-nicolo-church-ground",
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "decision": "fails",
+        "check": "Position and date C, footprint and appearance D hold."
+      },
+      {
+        "id": "medieval-lido-san-nicolo-precinct",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "fails",
+        "check": "Position, footprint, appearance and date C hold."
+      },
+      {
+        "id": "medieval-new-malamocco-blocks",
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "Corrected in #146 for c. 1346: C, D, D, D, D, C hold."
+      },
+      {
+        "id": "medieval-new-malamocco-ground",
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "N",
+          "appearance": "D",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "Corrected in #146 for c. 1346: C, D, D, N, D, C hold."
+      }
+    ],
+    "water": "Under the derived levels for c. 1346 (PR #234), 10 of the row’s 23 terrain cells, covering about 99.6 km², change class between low and high water. The polygon audit reports no geometry or class errors."
+  },
+  "findings": [
+    {
+      "ids": [
+        "medieval-brenta-south-course"
+      ],
+      "attributes": [
+        "roof"
+      ],
+      "stated": {
+        "roof": "D"
+      },
+      "finding": "Water has no roof, so roof D should be N.",
+      "resolution": "Fixed in a738bbbc and re-checked."
+    },
+    {
+      "ids": [
+        "medieval-fusina-embankment"
+      ],
+      "attributes": [
+        "roof"
+      ],
+      "stated": {
+        "roof": "D"
+      },
+      "finding": "An embankment of earth has no roof, so roof D should be N.",
+      "resolution": "Fixed in a738bbbc and re-checked."
+    },
+    {
+      "ids": [
+        "medieval-lido-san-nicolo-church-ground"
+      ],
+      "attributes": [
+        "roof"
+      ],
+      "stated": {
+        "roof": "D"
+      },
+      "finding": "Open ground has no roof, so roof D should be N.",
+      "resolution": "Fixed in a738bbbc and re-checked."
+    },
+    {
+      "ids": [
+        "medieval-lido-san-nicolo-precinct"
+      ],
+      "attributes": [
+        "roof"
+      ],
+      "stated": {
+        "roof": "D"
+      },
+      "finding": "Open ground has no roof, so roof D should be N.",
+      "resolution": "Fixed in a738bbbc and re-checked."
+    },
+    {
+      "ids": [
+        "c1346-western-flats-3",
+        "c1346-lagoon-1",
+        "c1346-mainland-1",
+        "c1346-western-flats-1",
+        "c1346-adriatic-1",
+        "c1346-landward-marsh-4",
+        "c1346-lido-barrier-2",
+        "c1346-lagoon-3",
+        "c1346-lagoon-4",
+        "c1346-lagoon-2",
+        "c1346-lagoon-5",
+        "c1346-san-nicolo-inlet-1"
+      ],
+      "attributes": [
+        "roof"
+      ],
+      "stated": {
+        "roof": "D"
+      },
+      "finding": "Terrain and water have no roof, so the attribute is not applicable (N), as in every accepted row from 421 to c. 840. Roof D states a placeholder roof.",
+      "resolution": "Fixed in a738bbbc for every northern and Lido terrain cell of c. 1200 and c. 1346, and re-checked."
+    },
+    {
+      "ids": [
+        "medieval-lido-san-nicolo-precinct",
+        "medieval-lido-san-nicolo-church-ground",
+        "medieval-lido-san-nicolo-church",
+        "c1346-lido-barrier-2",
+        "c1346-lagoon-1"
+      ],
+      "attributes": [
+        "visible"
+      ],
+      "finding": "The San Nicolò precinct, its basilica ground and the basilica stand over the open-channel cell in all three water scenarios. The precinct is at least 37 m and the basilica about 53 m from the nearest land cell of the Lido barrier, so the monastery reads as an islet. The precinct note places the monastery on the lagoon-facing side of the Lido.",
+      "resolution": "Open: needs the early terrain build, recorded under bakeCorrections."
+    }
+  ],
+  "recheck": {
+    "commits": [
+      "a738bbbc"
+    ],
+    "scope": "Only the failed attributes above and the features with the same cause in this row.",
+    "result": "Every terrain cell and every open-ground or water site feature of the row now grades the roof N. The Malamocco records agree between c. 1200 and c. 1346. Only the San Nicolò terrain remains open.",
+    "tests": "test/northern-lagoon-rows.test.js: the two new roof and Malamocco tests failed before the fix and pass after it."
+  },
+  "bakeCorrections": [
+    {
+      "pipeline": "Early lagoon terrain build: data/early-lagoon/landforms.py and build.py, output data/early-lagoon/geometry.json",
+      "ids": [
+        "c1346-lido-barrier-2",
+        "c1346-lagoon-1"
+      ],
+      "attribute": "footprint",
+      "change": "Join the San Nicolò monastery site (precinct ring 12.37985–12.38188 E, 45.42728–45.42854 N) to the Lido barrier so the precinct and basilica stand on land, or on the dated built ground, in the low, working and high scenarios. Then rerun the polygon audit and update any published sensitivity figures.",
+      "editions": [
+        "c1200",
+        "c1346"
+      ]
+    }
+  ],
+  "checksRun": [
+    "`node scripts/evidence-audit.mjs inventory --early` and the seeded draw described under sample.",
+    "`node scripts/audit-early-polygons.mjs`: no engineering errors in c. 1200 or c. 1346, before and after the fix.",
+    "OpenStreetMap API outlines compared with the drawn Torcello, Murano, San Francesco del Deserto and San Nicolò footprints. A point-in-polygon check placed every site feature on its terrain cells at the three water levels.",
+    "`scripts/review-cameras.mjs` with the plan filtered to the four lagoon rows, on a local release build of the shipped head in Chrome at 1280×800. The fixed overview, boundary and Torcello views were captured, with closer views of Murano, Torcello, San Francesco del Deserto, Ammiana, San Nicolò, Malamocco and Fusina.",
+    "`npm run lint`, `npm run typecheck`, `npm test` (729 pass) and `npm run build` after the fixes."
+  ],
+  "sourcesOpened": [
+    "https://journals.openedition.org/geomorphologie/9815",
+    "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/D_Alpaos_ICPSM_L_evoluzione_morfologica_della_laguna_di_Venezia_2010.pdf",
+    "https://www.treccani.it/enciclopedia/torcello_(Enciclopedia-Italiana)/",
+    "https://www.treccani.it/enciclopedia/venezia_(Enciclopedia-dell'-Arte-Medievale)/",
+    "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/",
+    "https://www.treccani.it/enciclopedia/malamocco_%28Enciclopedia-Italiana%29/",
+    "https://www.sanfrancescodeldeserto.it/storia.html",
+    "https://doi.org/10.3280/oa-1430-c910",
+    "https://www.wikidata.org/wiki/Q3860494",
+    "https://www.openstreetmap.org/way/132937433",
+    "https://www.openstreetmap.org/way/176657543",
+    "https://www.openstreetmap.org/way/175718783",
+    "https://www.openstreetmap.org/way/142023249",
+    "https://www.openstreetmap.org/way/140950720",
+    "https://www.openstreetmap.org/way/75935317"
+  ],
+  "sourcesNotReached": [
+    "https://iris.unive.it/handle/10278/40762",
+    "https://iris.unive.it/handle/10278/3677671",
+    "https://unitesi.unive.it/retrieve/3703baf4-f8b2-461d-9277-d98cebe97af6/989193-1218175.pdf"
+  ],
+  "sourcesNotReachedNote": "These repositories refused scripted access (HTTP 403). The Ammiana and Torcello claims they support were checked against the other cited sources.",
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final review · lido-mainland-edge (Claude)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "The San Nicolò monastery precinct stands at least 37 m off the modelled Lido and its basilica about 53 m, both over open channel water in all three water scenarios, so the monastery reads as an islet. The early terrain build must join the site to the Lido before this row passes. The terrain, Brenta, Fusina embankment and ground roof grades found in the sample audit are corrected.",
+      "it": "Il recinto del monastero di San Nicolò dista almeno 37 m dal Lido modellato e la basilica circa 53 m, entrambi su acque di canale in tutti e tre gli scenari, e il monastero appare come un isolotto. Prima dell’approvazione la ricostruzione del terreno deve collegare il sito al Lido. Sono corretti i gradi delle coperture del terreno, del Brenta, dell’argine di Fusina e dei suoli emersi dal campione."
+    },
+    "record": "/reviews/district-audits/lido-mainland-edge-c1346-independent-final.json"
+  }
+}

@@ -7,6 +7,8 @@ import { earlyCoverageRows } from './early-editions.js'
 import { earlyLandmarksForEra } from './early-landmark-history.js'
 import { earlyLandscape, earlyLandscapeSources, earlySeaLevels, isRivoalto421Terrain, isRivoalto540Terrain, rivoalto540Limit } from './early-landscape.js'
 import { earlyPiazzaFindings, earlyPiazzaId } from './early-piazza.js'
+import { earlyBlocksFor } from './early-block-groups.js'
+import { absorbedBlock } from './early-block-ids.js'
 import { earlySiteFeatures, earlySiteRecord, torcelloHouses } from './early-sites.js'
 import { appearanceFieldsFor, appearanceFor } from './period-materials.js'
 import { arcadeReading, arcadeRecord, arcadeView, farsetti, loredan, timberHouse } from './grand-canal-arcades.js'
@@ -441,7 +443,11 @@ export function earlyFeatureCard(id, eraId, reading, locale, arcades = '', inscr
     if (field === 'facade') return donatoBlocks1200
     return false
   })
-  return `<section><h3${terrain ? ' tabindex="-1"' : ''}>${h(f.label[locale])}</h3><p>${h(f.note[locale])}</p>${
+  const absorbed = absorbedBlock(eraId, id) ? {
+    en: 'The block groups of this edition now draw the houses here. This representative group is no longer drawn. Its record is kept for its sources.',
+    it: 'I gruppi di isolato di questa edizione disegnano ora le case di quest’area. Il gruppo esemplificativo non è più disegnato. La scheda resta per le sue fonti.',
+  }[locale] : ''
+  return `<section><h3${terrain ? ' tabindex="-1"' : ''}>${h(f.label[locale])}</h3>${absorbed ? `<p>${h(absorbed)}</p>` : ''}<p>${h(f.note[locale])}</p>${
     excavation ? `<p>${h(excavation.note[locale])}</p><p>${h(excavation.limit[locale])}</p>` : ''}
     ${'dateGrade' in f ? `<p><b>${h(f.date[locale])} · ${h(f.dateGrade)}</b></p>` : ''}
     <p class="record-id">${h(eraId)} / ${h(id)}</p>
@@ -456,6 +462,183 @@ export function earlyFeatureCard(id, eraId, reading, locale, arcades = '', inscr
         `<li><b>${h(grade)} · ${h(label[locale])}</b><p>${h(note[locale])}</p>${sourceLink(sources[sourceId], locale)}</li>`,
       ).join('')}</ul>` : ''}
     <h4>${h(rt.sources)}</h4>${sourceList(citations, locale)}</section>`
+}
+
+const blockWords = {
+  en: {
+    unit: 'House in a block group', plot: 'Open plot or garden', group: 'Block group',
+    unavailable: 'This block record is not loaded.',
+    describe: (wall, roof, storeys, height) =>
+      `${wall[0].toUpperCase() + wall.slice(1)} walls, ${roof} roof, ${storeys} ${storeys === 1 ? 'storey' : 'storeys'}, eaves at ${height} m.`,
+    plotNote: 'No house is drawn on this lot. The lot stays open as a plot, yard or garden.',
+    groupNote: (units, plots, from, to, source) => `${units} ${units === 1 ? 'house' : 'houses'} and ${plots} open ${plots === 1 ? 'plot' : 'plots'}. ${
+      from === to ? from : `${from}–${to}`} ${to === 1 ? 'storey' : 'storeys'}. Carried back from the 1500 group ${source}.`,
+    passage: 'A passage runs under the house, as in the 1500 group.',
+    replaces: 'Replaces the representative group',
+    reasoning: 'Grades and reasoning',
+    houses: 'houses', plots: 'open plots', groupLink: 'Block group record', replacedOption: 'replaced by the block groups',
+    breakdown: (setting, houses, plots) => `${setting}: ${houses} ${houses === 1 ? 'house' : 'houses'}, ${plots} open ${plots === 1 ? 'plot' : 'plots'}.`,
+  },
+  it: {
+    unit: 'Casa in un gruppo di isolato', plot: 'Lotto libero od orto', group: 'Gruppo di isolato',
+    unavailable: 'La scheda di questo isolato non è caricata.',
+    describe: (wall, roof, storeys, height) =>
+      `Pareti in ${wall}, tetto in ${roof}, ${storeys} ${storeys === 1 ? 'piano' : 'piani'}, gronda a ${height} m.`,
+    plotNote: 'Su questo lotto non è disegnata alcuna casa. Il lotto resta libero come terreno, corte od orto.',
+    groupNote: (units, plots, from, to, source) => `${units} ${units === 1 ? 'casa' : 'case'} e ${plots} ${plots === 1 ? 'lotto libero' : 'lotti liberi'}. ${
+      from === to ? from : `${from}–${to}`} ${to === 1 ? 'piano' : 'piani'}. Riportato dal gruppo del 1500 ${source}.`,
+    passage: 'Sotto la casa passa un sottoportico, come nel gruppo del 1500.',
+    replaces: 'Sostituisce il gruppo esemplificativo',
+    reasoning: 'Gradi e motivazioni',
+    houses: 'case', plots: 'lotti liberi', groupLink: 'Scheda del gruppo di isolato', replacedOption: 'sostituito dai gruppi di isolato',
+    breakdown: (setting, houses, plots) => `${setting}: ${houses} ${houses === 1 ? 'casa' : 'case'}, ${plots} ${plots === 1 ? 'lotto libero' : 'lotti liberi'}.`,
+  },
+}
+const blockMaterials = {
+  timber: { en: 'timber', it: 'legno' },
+  'altinella-brick': { en: 'altinella brick', it: 'mattoni altinelle' },
+  'gothic-brick': { en: 'Gothic brick', it: 'mattoni gotici' },
+  'clay-roof-tile': { en: 'clay tile', it: 'coppi' },
+  shingle: { en: 'shingle', it: 'scandole' },
+  'straw-thatch': { en: 'straw thatch', it: 'paglia' },
+}
+
+const gradeOrder = ['A', 'B', 'C', 'D']
+
+const landmarkWords = {
+  en: {
+    church: 'Parish church', palace: 'Palace', selected: 'Selected part',
+    parts: { nave: 'nave', 'aisle-left': 'aisle', 'aisle-right': 'aisle', apse: 'apse', 'apse-left': 'side apse',
+      'apse-right': 'side apse', campanile: 'campanile', body: 'palace' },
+  },
+  it: {
+    church: 'Chiesa parrocchiale', palace: 'Palazzo', selected: 'Parte selezionata',
+    parts: { nave: 'navata centrale', 'aisle-left': 'navata laterale', 'aisle-right': 'navata laterale', apse: 'abside',
+      'apse-left': 'absidiola', 'apse-right': 'absidiola', campanile: 'campanile', body: 'palazzo' },
+  },
+}
+
+/** The record of a church, campanile or palace drawn with the c. 1200 and c. 1346 block groups. */
+function landmarkCard(part, blocks, era, locale) {
+  const t = landmarkWords[locale]
+  const rt = reviewWords(locale)
+  const record = blocks.landmarks[part.landmark]
+  const sourceIds = [...new Set(Object.values(record.sources).flat())]
+  return `<div class="review-panel"><h2>${h(rt.record)}</h2><section>
+    <h3 tabindex="-1">${h(record.name[locale])} · ${h(t[record.kind])}</h3>
+    <p>${h(era.label)}</p>
+    <p>${h(record.description[locale])}</p>
+    <p>${h(t.selected)}: ${h(t.parts[part.part])}</p>
+    <p class="record-id">${h(era.id)} / ${h(record.id)}</p>
+    <h4>${h(blockWords[locale].reasoning)}</h4>
+    <dl class="attribute-grades">${evidenceAttributes.map(attribute => `<div><dt>${h(attributeName(attribute, locale))}</dt><dd><b>${
+      h(record.grades[attribute])}</b> · ${h(record.reasoning[attribute][locale])}</dd></div>`).join('')}</dl>
+    <h4>${h(rt.sources)}</h4>${sourceList(sourceIds.map(key => blocks.sources[key]).filter(Boolean), locale)}</section></div>`
+}
+
+/** Grades and reasoning of one setting's houses or open plots. An open plot has no walls or roof.
+ * A plot on documented open ground keeps the share it was drawn from. */
+function blockEvidence(profile, plot, documented) {
+  return {
+    grades: plot ? profile.plotGrades : profile.grades,
+    reasoning: plot ? { ...profile.reasoning, ...profile.plotReasoning, ...documented?.reasoning } : profile.reasoning,
+  }
+}
+
+const canalWords = {
+  en: {
+    title: 'Canal reach',
+    filled: (title, from, to, grade) => `${title}. The register of dated changes places the fill ${from === to ? `in ${from}`
+      : `between ${from} and ${to}, the earliest and latest years its sources give`}. Date grade ${grade}.`,
+  },
+  it: {
+    title: 'Tratto di rio',
+    filled: (title, from, to, grade) => `${title}. Il registro dei cambiamenti datati colloca l’interramento ${from === to ? `nel ${from}`
+      : `tra il ${from} e il ${to}, il primo e l’ultimo anno indicati dalle sue fonti`}. Grado della data ${grade}.`,
+  },
+}
+
+/** The record of a reach of the c. 1200 or c. 1346 canal network. */
+function canalCard(f, blocks, era, locale) {
+  const rt = reviewWords(locale)
+  const profile = blocks.canals.profiles[f.reach]
+  const event = f.event ? blocks.canals.events[f.event] : undefined
+  const sourceIds = [...profile.sources, ...(f.epfl.length ? ['epfl-1808'] : []),
+    ...(f.osm ?? []).map(way => way === 'way/172200633' ? 'osm-maddalena' : 'osm-' + way.replace('/', '-'))]
+  return `<div class="review-panel"><h2>${h(rt.record)}</h2><section>
+    <h3 tabindex="-1">${h(canalWords[locale].title)} · ${h(profile.label[locale])}</h3>
+    <p>${h(era.label)}</p>
+    ${event ? `<p>${h(canalWords[locale].filled(event.title[locale], event.earliest, event.latest, event.dateGrade))}</p>` : ''}
+    ${event?.note ? `<p>${h(event.note[locale])}</p>` : ''}
+    <p class="record-id">${h(era.id)} / ${h(f.id)}</p>
+    <h4>${h(blockWords[locale].reasoning)}</h4>
+    <dl class="attribute-grades">${evidenceAttributes.map(attribute => `<div><dt>${h(attributeName(attribute, locale))}</dt><dd><b>${
+      h(f.grades[attribute] === 'N' ? rt.notApplicable : f.grades[attribute])}</b> · ${h(profile.reasoning[attribute][locale])}</dd></div>`).join('')}</dl>
+    <h4>${h(rt.sources)}</h4>${sourceList([...[...new Set(sourceIds)].map(key => blocks.sources[key]).filter(Boolean),
+      ...(event?.sources ?? [])], locale)}</section></div>`
+}
+
+/** The record of a house, open plot, block group, church, palace or canal reach in the c. 1200 and c. 1346 block groups. */
+export function earlyBlockCard(id, era, locale) {
+  const t = blockWords[locale]
+  const rt = reviewWords(locale)
+  const blocks = earlyBlocksFor(era.id)
+  const record = blocks?.records.get(id)
+  if (!record) return `<div class="review-panel"><h2>${h(rt.record)}</h2><p>${h(t.unavailable)}</p></div>`
+  const f = record.properties
+  if (f.kind === 'landmark-part') return landmarkCard(f, blocks, era, locale)
+  if (f.kind === 'canal') return canalCard(f, blocks, era, locale)
+  const isGroup = f.kind === 'block-group'
+  const g = blocks.groups.get(isGroup ? f.id : f.block_id)?.properties
+  // A group's evidence is that of its houses and open plots, setting by setting.
+  const members = isGroup ? blocks.parts.filter(({ properties }) => properties.block_id === f.id).map(({ properties }) => properties) : [f]
+  const entries = []
+  for (const member of members) {
+    const plot = member.kind === 'open-plot'
+    const documented = plot && member.documented ? blocks.documented[member.documented] : undefined
+    const entry = entries.find(item => item.setting === member.setting && item.plot === plot && item.documented === documented)
+    if (entry) entry.count++
+    else entries.push({ setting: member.setting, plot, documented, count: 1, ...blockEvidence(blocks.profiles[member.setting], plot, documented) })
+  }
+  const label = entry => [blocks.profiles[entry.setting].label[locale], entry.plot ? t.plots : t.houses,
+    entry.documented?.label[locale]].filter(Boolean).join(' · ')
+  const grades = Object.fromEntries(evidenceAttributes.map(attribute => {
+    const values = entries.map(entry => entry.grades[attribute]).filter(grade => grade !== 'N')
+    return [attribute, values.length ? values.reduce((worst, grade) => gradeOrder.indexOf(grade) > gradeOrder.indexOf(worst) ? grade : worst) : 'N']
+  }))
+  const reasons = attribute => {
+    const applicable = entries.filter(entry => entry.grades[attribute] !== 'N')
+    const texts = [...new Set(applicable.map(entry => entry.reasoning[attribute][locale]))]
+    if (texts.length === 1) return h(texts[0])
+    return applicable.map(entry => `<br>${h(label(entry))}: ${h(entry.reasoning[attribute][locale])}`).join('')
+  }
+  const settings = [...new Set(entries.map(entry => entry.setting))]
+  const title = isGroup ? t.group : f.kind === 'open-plot' ? t.plot : t.unit
+  const material = key => blockMaterials[key][locale]
+  const sourceIds = [...new Set([...settings.flatMap(setting => Object.values(blocks.profiles[setting].sources).flat()),
+    ...(members.some(member => member.events?.length) || g?.events?.length ? ['citywide-dated-events', 'osm-maddalena'] : [])])]
+  const documented = [...new Set(members.map(member => member.documented).filter(Boolean))].map(key => blocks.documented[key])
+  return `<div class="review-panel"><h2>${h(rt.record)}</h2><section>
+    <h3 tabindex="-1">${h(title)}${settings.length === 1 ? ` · ${h(blocks.profiles[settings[0]].label[locale])}` : ''}</h3>
+    <p>${h(era.label)}</p>
+    ${f.kind === 'roof-unit' ? `<p>${h(t.describe(material(f.wall), material(f.roof), f.storeys,
+      new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(f.height)))}</p>` : ''}
+    ${f.kind === 'roof-unit' && f.base ? `<p>${h(t.passage)}</p>` : ''}
+    ${f.kind === 'open-plot' ? `<p>${h(t.plotNote)}</p>` : ''}
+    ${g ? `<p>${h(t.groupNote(g.units, g.open_plots, g.storeys[0], g.storeys[1], g.block_1500))}</p>` : ''}
+    ${isGroup ? `<ul>${settings.map(setting => `<li>${h(t.breakdown(blocks.profiles[setting].label[locale],
+      entries.find(entry => entry.setting === setting && !entry.plot)?.count ?? 0,
+      entries.find(entry => entry.setting === setting && entry.plot)?.count ?? 0))}</li>`).join('')}</ul>` : ''}
+    ${documented.map(note => `<p>${h(note[locale])}</p>`).join('')}
+    ${settings.map(setting => `<p>${h(blocks.profiles[setting].note[locale])}</p>`).join('')}
+    <p class="record-id">${h(era.id)} / ${h(id)}</p>
+    ${!isGroup && g ? `<button type="button" class="notes" data-early-block="${h(g.id)}">${h(t.groupLink)}</button>` : ''}
+    ${g?.absorbs?.length ? `<p>${h(t.replaces)}: ${g.absorbs.map(absorbed =>
+      `<button type="button" class="notes" data-review-feature="${h(absorbed)}">${h(earlySiteRecord(absorbed, era.id)?.properties.label[locale] ?? absorbed)}</button>`).join(' ')}</p>` : ''}
+    <h4>${h(t.reasoning)}</h4>
+    <dl class="attribute-grades">${evidenceAttributes.map(attribute => `<div><dt>${h(attributeName(attribute, locale))}</dt><dd><b>${
+      h(grades[attribute] === 'N' ? rt.notApplicable : grades[attribute])}</b>${grades[attribute] === 'N' ? '' : ` · ${reasons(attribute)}`}</dd></div>`).join('')}</dl>
+    <h4>${h(rt.sources)}</h4>${sourceList(sourceIds.map(key => blocks.sources[key]).filter(Boolean), locale)}</section></div>`
 }
 
 export function earlyLandscapeCard(id, era, { water, terrainReference }, locale) {
@@ -512,7 +695,9 @@ export function earlyReview(era, state, locale, featureId = '') {
     <h3>${h(t.features)}</h3>
     <label>${h(t.chooseFeature)}<select id="early-feature" data-early-feature>
       ${option('', '—', featureId)}
-      ${features.map(({ properties: f }) => option(f.id, f.label[locale], featureId)).join('')}</select></label>
+      ${features.map(({ properties: f }) => option(f.id, f.label[locale], featureId)).join('')}
+      ${earlySiteFeatures(era.id, state.reading, state.arcades ?? '', { absorbed: true }).features.map(({ properties: f }) =>
+        option(f.id, `${f.label[locale]} · ${blockWords[locale].replacedOption}`, featureId)).join('')}</select></label>
     <div id="early-feature-record" aria-live="polite">${earlyFeatureCard(featureId, era.id, state.reading, locale, alternativeReading(era.id, state), state.inscription)}</div>
     <details data-early-landmarks><summary>${h(t.landmarkHistory)} · ${h(era.label)}</summary>
       ${earlyLandmarksForEra(era.id).map(row => `<section data-landmark-id="${h(row.siteId)}">

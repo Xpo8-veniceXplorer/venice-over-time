@@ -1,0 +1,815 @@
+{
+  "area": "san-marco",
+  "edition": "1500",
+  "key": "san-marco/1500",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final review · san-marco (Claude)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/san-marco-1500-independent-final.json",
+  "note": {
+    "en": "The 1500 scene leaves the old south side of the Piazza and the Piazzetta front of the future Libreria as open ground, although the atlas dates their clearance to 1537–1591, so the row needs a traced footprint and a re-bake. In the sample, the parcel of the Teatro San Benedetto, built in 1755, is drawn as one 15.5 m block, and a modern shelter on San Giorgio claims C grades that the site record gives as D (6 of 125 attributes fail). The campanile under its timber cap and the medieval north arcade hold.",
+    "it": "Nella scena del 1500 il vecchio lato meridionale della Piazza e il fronte della Piazzetta dove sorgerà la Libreria restano spazi vuoti, benché l’atlante dati il loro sgombero al 1537–1591; la sezione richiede quindi il tracciato della pianta e una nuova elaborazione. Nel campione, la particella del Teatro San Benedetto, costruito nel 1755, è resa come un unico volume di 15,5 m e una tettoia moderna a San Giorgio riporta gradi C che la scheda del sito indica come D (6 attributi su 125 non conformi). Il campanile con la copertura provvisoria in legno e il porticato medievale sul lato nord risultano confermati."
+  },
+  "method": {
+    "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row, on the shipped head 0beff464 after the #265 re-bake; main has since moved to d4752b8f without touching the city tiles or these records. A seeded draw of 12 ordinary walls from the decoded tiles and every mandatory ID of the row were checked attribute by attribute against the reader card, the cited sources, the 1808 register and the tile geometry. The row was viewed from its fixed review cameras on a local release build. Failed attributes that needed no re-bake were fixed and only those were re-checked.",
+    "it": "Un solo passaggio di revisione secondo le regole del proprietario del 28 novembre, svolto da un agente Claude che non ha costruito la sezione, sulla versione pubblicata 0beff464 dopo la nuova elaborazione della #265; il ramo principale è poi passato a d4752b8f senza modificare le tessere della città né queste schede. Un’estrazione con seme fisso di 12 muri ordinari dalle tessere decodificate e tutti gli identificativi obbligatori della sezione sono stati verificati attributo per attributo rispetto alla scheda di lettura, alle fonti citate, al catasto del 1808 e alla geometria delle tessere. La sezione è stata osservata dalle inquadrature fisse di revisione su una build locale. Gli attributi non conformi che non richiedevano una nuova elaborazione sono stati corretti, e solo questi sono stati riverificati."
+  },
+  "reviewedHead": "0beff464057755c8d47dc1839b961dcab16b05ca",
+  "sample": {
+    "run": "san-marco-1500-final-0beff46",
+    "method": "`node scripts/city-audit-tiles.mjs | uv run --with 'shapely==2.2.0' python scripts/city-audit-inventory.py --area san-marco --era 1500 --run san-marco-1500-final-0beff46 | node scripts/evidence-audit.mjs sample -` orders the published ordinary walls by the SHA-256 hash of [area, edition, run, id]. The first 12 of that order are the sample, the brief’s draw of about 12 in place of the plan’s 5%. The mandatory IDs are `mandatoryAuditIds` for the row: its sites and revisions, and their dated events.",
+    "population": 2424,
+    "ordinary": [
+      "roof-epfl1808-8884-block-f6b2371e8a01585f",
+      "roof-epfl1808-9185-block-c15ec0defb6bb381",
+      "roof-epfl1808-7024-block-617cfcbff16e182e",
+      "roof-epfl1808-9129-block-0ad7fd206c31d897",
+      "roof-epfl1808-2403-block-354fef610494a145",
+      "roof-epfl1808-5255-block-726db0f0d19d0c20",
+      "roof-epfl1808-7006-block-cb275c5b34be25e6",
+      "roof-epfl1808-10710-block-e3c160b308f34407",
+      "osm-1388026500-84e91b3c4c279ddb",
+      "osm-20658830-696c4dce928bdc64",
+      "roof-epfl1808-7039-block-cb275c5b34be25e6",
+      "roof-epfl1808-3617-block-ca92da0e50a7d8f6"
+    ],
+    "mandatory": [
+      "campanile-di-san-marco",
+      "fenice-pre-theatre",
+      "fondaco-dei-tedeschi",
+      "rio-de-le-colonne-fill-before",
+      "san-giorgio-before-harbor-wall",
+      "san-giorgio-maggiore",
+      "san-marco-medieval-procuratie-north-1500",
+      "campanile-cap-replacement",
+      "campanile-di-san-marco-1902",
+      "campanile-di-san-marco-1912",
+      "fondaco-1505-fire",
+      "fondaco-2016-intervention",
+      "giorgio-harbor-wall-depictions",
+      "giorgio-palladian-church",
+      "giorgio-teatro-verde-1954",
+      "period-city-rio-de-le-colonne-fill",
+      "san-giorgio-maggiore-1791",
+      "san-giorgio-maggiore-1951"
+    ]
+  },
+  "audit": {
+    "attributesChecked": 125,
+    "failed": 6,
+    "failureRate": 0.048,
+    "threshold": 0.02,
+    "visibleErrors": 1,
+    "verdict": "corrections-required",
+    "countingRule": "Each ordinary record and each site or revision counts six attributes; each dated event counts one, its date and record, because events carry no per-attribute grades. An attribute fails when its cited source or the drawn geometry does not support the grade, or when it is D although the atlas itself holds evidence for a better grade (the owner’s D rule).",
+    "ordinary": "See `ordinaryRecords`: each sampled wall’s grades are read from its rendered card and checked against its evidence key, the drawn geometry and the cited sources.",
+    "mandatory": [
+      {
+        "id": "campanile-di-san-marco",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "B",
+          "appearance": "B",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The first-state woodcut (Cleveland 1949.565) shows the tower under its interim timber cap, which the model draws; roof and appearance B from the depiction and the other attributes C hold. No attribute of the detailed site is D."
+      },
+      {
+        "id": "fenice-pre-theatre",
+        "grades": {
+          "position": "B",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "decision": "holds",
+        "check": "The theatre’s building history dates the demolition of the San Fantin houses to April 1790 and the opening to 16 May 1792 (position and date B). The parcels, heights and roofs before the theatre are unknown, and D is allowed outside the detailed sites."
+      },
+      {
+        "id": "fondaco-dei-tedeschi",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The pre-1505 depot is drawn as a conjectural brick block on the site, which the note states; Sanudo dates the fire. C holds for an inferred predecessor outside the detailed sites."
+      },
+      {
+        "id": "rio-de-le-colonne-fill-before",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The 1808 register maps the reach as water and the event list fills it in 1837–1844, so the open canal and its N height and roof hold."
+      },
+      {
+        "id": "san-giorgio-before-harbor-wall",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "Ughi shows an open quay and the 1841 correction sheet the detached wall, so open water over the later wall holds at C."
+      },
+      {
+        "id": "san-giorgio-maggiore",
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The modern outlines stand in for the earlier complex that the woodcut shows; footprint, height, roof and appearance D state the proxy, and position and date C hold. San Giorgio is not one of the detailed sites, so D is allowed."
+      },
+      {
+        "id": "san-marco-medieval-procuratie-north-1500",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "C",
+          "appearance": "B",
+          "date": "B"
+        },
+        "decision": "holds",
+        "check": "Bellini (1496) and the woodcut show the arcade, upper loggia and merlons (appearance B); the clock tower opened in 1499 and demolition began in 1513 (date B). The schematic height D is allowed outside the detailed sites. The north-frontage camera shows the arcade."
+      }
+    ],
+    "events": [
+      {
+        "id": "campanile-cap-replacement",
+        "dates": "1489–1513",
+        "decision": "holds",
+        "check": "The first-state woodcut shows the interim cap; Sanudo’s diary (vol. XVI, col. 140) records work on the top of the tower in April 1513, which supports the end of the interval. The 1489 start rests on the Procuratoria, as the event states."
+      },
+      {
+        "id": "campanile-di-san-marco-1902",
+        "dates": "1902",
+        "decision": "holds",
+        "check": "Donghi 1913, “Dati statistici” (p. 362) lists “Caduta del campanile, 14 luglio 1902”."
+      },
+      {
+        "id": "campanile-di-san-marco-1912",
+        "dates": "1912",
+        "decision": "holds",
+        "check": "Donghi 1913, “Dati statistici” lists “Inaugurazione del nuovo Campanile, 25 aprile 1912”."
+      },
+      {
+        "id": "fondaco-1505-fire",
+        "dates": "1505",
+        "decision": "holds",
+        "check": "Sanudo’s diary (vol. VI, col. 126) records the fire of the night of 27–28 January 1505."
+      },
+      {
+        "id": "fondaco-2016-intervention",
+        "dates": "2016",
+        "decision": "holds",
+        "check": "OMA’s project page gives 2009–2016 and the completed conversion; the event stays a lead, as stated."
+      },
+      {
+        "id": "giorgio-harbor-wall-depictions",
+        "dates": "1729–1841",
+        "decision": "holds",
+        "check": "Ughi shows an open quay and the 1841 correction sheet the detached wall, which bracket its first appearance as the event states."
+      },
+      {
+        "id": "giorgio-palladian-church",
+        "dates": "1565–1611",
+        "decision": "holds",
+        "check": "The Palladio Museum entry supports the 1565 project and the façade of 1607–11; the event states that a primary record is still needed."
+      },
+      {
+        "id": "giorgio-teatro-verde-1954",
+        "dates": "1954",
+        "decision": "holds",
+        "check": "The census entry states that work began in September 1952 and the theatre opened on 11 July 1954."
+      },
+      {
+        "id": "period-city-rio-de-le-colonne-fill",
+        "dates": "1837–1844",
+        "decision": "holds",
+        "check": "The 1808 register maps the reach as water and the event list dates the fill 1837–1844 at grade C, so the canal stays open."
+      },
+      {
+        "id": "san-giorgio-maggiore-1791",
+        "dates": "1791",
+        "decision": "holds",
+        "check": "Levi (1890), §67, p. 42: the earlier tower fell on 27 February 1774 and Buratti’s tower was completed on 24 December 1791."
+      },
+      {
+        "id": "san-giorgio-maggiore-1951",
+        "dates": "1951",
+        "decision": "holds",
+        "check": "The Ministry’s census entry for Teatro Verde states that Vittorio Cini founded the foundation in 1951."
+      }
+    ],
+    "ordinaryRecords": [
+      {
+        "id": "roof-epfl1808-8884-block-f6b2371e8a01585f",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The drawn unit matches its 1808 parcel epfl1808-8884 (IoU 0.99), where the register records “Case d'affitto”. 6.2 m is 2 storeys of 3.1 m: one storey below the 1808 estimate of 3, as record b4 states. Position, footprint and date from the parcel and the edition plan, and height, roof and façade type from the typology studies, hold at C."
+      },
+      {
+        "id": "roof-epfl1808-9185-block-c15ec0defb6bb381",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "fails",
+        "failedAttributes": [
+          "footprint",
+          "height",
+          "appearance"
+        ],
+        "check": "The unit is the 1,141 m² 1808 parcel that the register describes as “Teatro di S. Benedetto, e locali annessi”. Italian Wikipedia (Teatro San Benedetto, revision 136716346) states that the theatre was built in 1755 for the Grimani, so its hall outline, its six-storey estimate less one (15.5 m) and the palazzo façade cannot stand for the 1500 fabric. Position and date C (built land in the woodcut) and the generic roof hold."
+      },
+      {
+        "id": "roof-epfl1808-7024-block-617cfcbff16e182e",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The drawn unit matches its 1808 parcel epfl1808-7024 (IoU 0.99), where the register records “Casa d'affitto”. 6.2 m is 2 storeys of 3.1 m: one storey below the 1808 estimate of 3, as record b4 states. Position, footprint and date from the parcel and the edition plan, and height, roof and façade type from the typology studies, hold at C."
+      },
+      {
+        "id": "roof-epfl1808-9129-block-0ad7fd206c31d897",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The drawn unit matches its 1808 parcel epfl1808-9129 (IoU 0.98), where the register records “Casa parte di propria abitazione e parte d'affitto”. 9.3 m is 3 storeys of 3.1 m: one storey below the 1808 estimate of 4, as record b4 states. Position, footprint and date from the parcel and the edition plan, and height, roof and façade type from the typology studies, hold at C."
+      },
+      {
+        "id": "roof-epfl1808-2403-block-354fef610494a145",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The drawn unit matches its 1808 parcel epfl1808-2403 (IoU 0.98), where the register records “Casa d'affitto”. 6.2 m is 2 storeys of 3.1 m: the 1808 estimate of 2 storeys kept, as for housing of two storeys or fewer. Position, footprint and date from the parcel and the edition plan, and height, roof and façade type from the typology studies, hold at C."
+      },
+      {
+        "id": "roof-epfl1808-5255-block-726db0f0d19d0c20",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The drawn unit matches its 1808 parcel epfl1808-5255 (IoU 0.99), where the register records “Casa d'affitto”. 6.2 m is 2 storeys of 3.1 m: one storey below the 1808 estimate of 3, as record b4 states. Position, footprint and date from the parcel and the edition plan, and height, roof and façade type from the typology studies, hold at C."
+      },
+      {
+        "id": "roof-epfl1808-7006-block-cb275c5b34be25e6",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The drawn unit matches its 1808 parcel epfl1808-7006 (IoU 0.98), where the register records “Porzione superiore d'affitto”; “Casa con 2. Botteghe d'affitto”. 6.2 m is 2 storeys of 3.1 m: the 1808 estimate of 2 storeys kept, as for housing of two storeys or fewer. Position, footprint and date from the parcel and the edition plan, and height, roof and façade type from the typology studies, hold at C."
+      },
+      {
+        "id": "roof-epfl1808-10710-block-e3c160b308f34407",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The drawn unit matches its 1808 parcel epfl1808-10710 (IoU 0.99), where the register records “Casa d'affitto”. 6.2 m is 2 storeys of 3.1 m: one storey below the 1808 estimate of 3, as record b4 states. Position, footprint and date from the parcel and the edition plan, and height, roof and façade type from the typology studies, hold at C."
+      },
+      {
+        "id": "osm-1388026500-84e91b3c4c279ddb",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "D"
+        },
+        "decision": "fails",
+        "failedAttributes": [
+          "footprint",
+          "height",
+          "roof"
+        ],
+        "check": "An open shelter on San Giorgio (OpenStreetMap way 138802650, building=roof, 3 m) kept from the modern map because the 1808 register does not cover the island, and drawn as a two-storey house. The San Giorgio record grades the 1500 proxy footprint, height and roof D; the wall card claims C for all three. Position C, appearance D and date D hold."
+      },
+      {
+        "id": "osm-20658830-696c4dce928bdc64",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "A historic building tagged 19.5 m (way 314323126) with CTRN eaves of 21.26 m, about 72% inside the 1808 parcel of a rental house at San Maurizio. Record c3 carries tall buildings inside one parcel back with their Today height, assuming they persisted; C holds."
+      },
+      {
+        "id": "roof-epfl1808-7039-block-cb275c5b34be25e6",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The drawn unit matches its 1808 parcel epfl1808-7039 (IoU 0.98), where the register records “Casa e bottega d'affitto a proprio uso”. 6.2 m is 2 storeys of 3.1 m: one storey below the 1808 estimate of 3, as record b4 states. Position, footprint and date from the parcel and the edition plan, and height, roof and façade type from the typology studies, hold at C."
+      },
+      {
+        "id": "roof-epfl1808-3617-block-ca92da0e50a7d8f6",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The drawn unit matches its 1808 parcel epfl1808-3617 (IoU 0.99), where the register records “Casa, e magazzini d'affitto”. 6.2 m is 2 storeys of 3.1 m: one storey below the 1808 estimate of 3, as record b4 states. Position, footprint and date from the parcel and the edition plan, and height, roof and façade type from the typology studies, hold at C."
+      }
+    ]
+  },
+  "findings": [
+    {
+      "ids": [
+        "roof-epfl1808-9185-block-c15ec0defb6bb381"
+      ],
+      "attributes": [
+        "footprint",
+        "height",
+        "appearance"
+      ],
+      "stated": {
+        "footprint": "C",
+        "height": "C",
+        "appearance": "C"
+      },
+      "finding": "The 1808 theatre parcel of 1755 stands for a 1500 building as a single 15.5 m palazzo.",
+      "resolution": "Needs a re-bake; listed under bakeCorrections with the other theatre halls."
+    },
+    {
+      "ids": [
+        "osm-1388026500-84e91b3c4c279ddb"
+      ],
+      "attributes": [
+        "footprint",
+        "height",
+        "roof"
+      ],
+      "stated": {
+        "footprint": "C",
+        "height": "C",
+        "roof": "C"
+      },
+      "finding": "Modern outlines on San Giorgio carried into 1500 by the storey rule claim C where the site record grades the proxy D.",
+      "resolution": "Needs a re-bake; listed under bakeCorrections with the 103 San Giorgio walls of 1500."
+    },
+    {
+      "ids": [
+        "procuratie-nuove-site-cleared",
+        "procuratie-nuove-built",
+        "libreria-sansoviniana-built"
+      ],
+      "attributes": [
+        "visible"
+      ],
+      "finding": "The campanile and north-frontage cameras show open ground over the whole south side of the Piazza and the west side of the Piazzetta. The event list records the old south side as standing until 1581–1591 and the inns and stalls of the Piazzetta until work on the Libreria began in 1537, but the bake masks both later footprints and draws nothing in their place (docs/period-city.md, “Stock that first stands in a later edition leaves its footprint open”).",
+      "resolution": "Needs a traced footprint and a re-bake; listed under bakeCorrections."
+    }
+  ],
+  "recheck": {
+    "pullRequest": 268,
+    "files": [
+      "src/evidence-landmarks.js",
+      "src/fondaco-1913-evidence.js"
+    ],
+    "scope": "Only the failed attributes fixed in data and the San Marco features with the same cause.",
+    "result": "The San Giorgio notes and Today height and the Fondaco heights now read as recorded above; the reader cards were re-rendered.",
+    "tests": "test/open-structure-roofs.test.js and test/city-evidence.test.js failed before the fixes and pass after them."
+  },
+  "visual": {
+    "cameras": [
+      "san-marco-1500-overview",
+      "san-marco-1500-boundary",
+      "san-marco-1500-piazza-north",
+      "campanile-di-san-marco-1500-first",
+      "campanile-di-san-marco-1500-second",
+      "campanile-di-san-marco-1500-third",
+      "san-giorgio-maggiore-1500-route",
+      "san-giorgio-maggiore-1500-first",
+      "fondaco-1500-rialto-first"
+    ],
+    "result": "One visible error: the open south side of the Piazza and west side of the Piazzetta. The campanile shows its flat timber cap, the north arcade stands, and the Procuratie Nuove and Libreria are correctly absent."
+  },
+  "checksRun": [
+    "The seeded draw above, with `scripts/city-audit-tiles.mjs` and `scripts/city-audit-inventory.py` on the shipped tiles.",
+    "Every sampled wall’s reader card rendered with `featureCard` from `src/review-reader.js`, and its tile properties and evidence key read from `public/city/tiles`.",
+    "Drawn outlines compared with the 1808 parcels of `data/period-city/parcels-1846.geojson.gz` and the 1500 and c. 1729 block exports (IoU), heights with the storey rule, the Today height table and its CTRN record, and parcel uses with the pinned 1808 register (`venice_1808_landregister_textual_entries.csv` at commit 15dafe2, SHA-256 846f009f…f21f31).",
+    "`scripts/review-cameras.mjs` with the plan filtered to San Marco: the district overview and boundary, the Piazza north frontage where defined, the campanile’s three approaches, three San Giorgio views and the Rialto view of the Fondaco, on a local release build of the shipped head in Chrome at 1280×800.",
+    "`npm run lint`, `npm run typecheck`, `npm test` and `npm run build`, and the Playwright specs listed in the PR."
+  ],
+  "bakeCorrections": [
+    {
+      "pipeline": "scripts/period_city/bake.py masks for `procuratie-nuove-built` and `libreria-sansoviniana-built`, and the 1500 block export",
+      "ids": [
+        "procuratie-nuove-site-cleared",
+        "procuratie-nuove-built",
+        "libreria-sansoviniana-built",
+        "way/138803888",
+        "way/206333242"
+      ],
+      "attribute": "presence and footprint",
+      "change": "Draw the old south side of the Piazza and the buildings on the Piazzetta before the Libreria from a footprint registered on the 1500 woodcut, graded honestly, instead of leaving the masked footprints open. Until a footprint is traced, the reader should state that buildings stood there.",
+      "editions": [
+        "1500"
+      ],
+      "blocking": true
+    },
+    {
+      "pipeline": "scripts/period_city/blocks (1500 export) and scripts/period_city/bake.py",
+      "ids": [
+        "roof-epfl1808-9185-block-c15ec0defb6bb381",
+        "roof-epfl1808-10055-block-f6026a77bfd4f6d6",
+        "roof-epfl1808-11623-block-1feeb00238e23d17",
+        "roof-epfl1808-14557-block-f07d4503ac5a4253",
+        "roof-epfl1808-4173-block-ec8143aac29a091f"
+      ],
+      "attribute": "footprint, height and appearance",
+      "change": "These roof units are the 1808 parcels the register names as theatres (San Benedetto, Sant’Angelo, San Samuele, San Moisè and the hall in Calle del Teatro). San Benedetto dates from 1755; check the construction date of each other hall and, where it postdates the edition, subdivide or mask the hall instead of carrying it back as one building.",
+      "editions": [
+        "1500"
+      ],
+      "blocking": true
+    },
+    {
+      "pipeline": "scripts/period_city/bake.py (typology and kept-tall stock outside 1808 coverage)",
+      "ids": [
+        "osm-1187146480-0a878c2f6c908a1f",
+        "osm-1187146480-1320550f31cff16c",
+        "osm-1187146480-35930d12207a5eec",
+        "osm-1187146480-3cd611b004b66675",
+        "osm-1187146480-3f47b7d834577f7d",
+        "osm-1187146480-7cae52a7d73eaf1f",
+        "osm-1187146480-b7e9fb1b0fe6ff1a",
+        "osm-1388004820-9ddbb8d06222b9a3",
+        "osm-1388006700-8b09422820375b29",
+        "osm-1388010420-19545d55ad051fda",
+        "osm-1388010420-4852178e3551f16d",
+        "osm-1388010420-935c08dde16fe0bd",
+        "osm-1388010420-bed10f55f7d8f152",
+        "osm-1388010420-c79a48f69bfc82b4",
+        "osm-1388010420-d072466c6ed3dbb0",
+        "osm-1388010670-f3dbf8b7e51607b8",
+        "osm-1388022540-60396958718d4058",
+        "osm-1388026500-84e91b3c4c279ddb",
+        "osm-1388416750-6b514aece62a07f7",
+        "osm-19269730-12032c29b7a141cd",
+        "osm-19269730-7732a2a3fb25eb14",
+        "osm-19269730-a5cefa7aa6d2f708",
+        "osm-19269850-bb8ff4f4f053c5a4",
+        "osm-19269850-d179f24274977cc1",
+        "osm-19269990-26219aa766fbef2b",
+        "osm-19269990-53ae2c75c09698f0",
+        "osm-19269990-dcf8751de319becd",
+        "osm-19270040-af8ec0097bbbd802",
+        "osm-19270230-401c52422c5eccab",
+        "osm-19270230-e0488ca1826dfc21",
+        "osm-20223010-043612784a9947bb",
+        "osm-20223010-16a3b9334e63e4d8",
+        "osm-20223010-55f0ef204619c799",
+        "osm-20717560-2857f2d69a0ff883",
+        "osm-20717560-3da07eb436e1d220",
+        "osm-20717560-6f2775fdeb106f53",
+        "osm-20717560-82b28af5d67eb65d",
+        "osm-20717560-90a0455bb0cfc8f8",
+        "osm-20717560-ab54434b8a757d26",
+        "osm-20717560-d14a48356b2af0cd",
+        "osm-20804210-42a850b4f44e7010",
+        "osm-20804210-6c249d44d76adf13",
+        "osm-20804210-af94b993515efbe4",
+        "osm-20804210-c27549b69bd68723",
+        "osm-20804210-e9d0130e12afd15c",
+        "osm-21069800-082cd0ce8502d9b4",
+        "osm-21069800-2d703463d6b33b75",
+        "osm-21069800-3e5420b3efe3afea",
+        "osm-21069800-48cb9d75a9833535",
+        "osm-21069800-9c224c5693bd4f1e",
+        "osm-21069800-a50f603bd44fb39b",
+        "osm-21069800-de9bc59829ab9bbc",
+        "osm-21069800-e734193749586f27",
+        "osm-21069800-f3b950f125753f8f",
+        "osm-23758100-a6baa2be25f3169e",
+        "osm-3321261780-1d22f60ff9c73dca",
+        "osm-3321261780-5cfbb9542e6e67ba",
+        "osm-3321261780-84b466979dde33fe",
+        "osm-340398512-7ee4f583e50cf4fd",
+        "osm-3978244572-8ab09659980134bc",
+        "osm-3978244582-ff984173b2dd1d17",
+        "osm-3978244592-6130e9187370a4aa",
+        "osm-4488438570-ebbdb7b9b3628475",
+        "osm-4492680980-a08051cdb38097a2",
+        "osm-66393180-3be27c61fcaeb058",
+        "osm-7772233822-b93d68e722cba9d2",
+        "osm-8136074570-2b8e16de1ce83d17",
+        "osm-8136074570-bbf79ace4d2bc86a",
+        "osm-8136074602-942f7fd35913417e",
+        "osm-8136074620-274cb794dee9ebe2",
+        "osm-8136074620-37c1bc75d17e1206",
+        "osm-8136074620-5c1b3bcba04f4b69",
+        "osm-8136074620-beb6535859b1644b",
+        "osm-8136074620-e6ce0923b88abd33",
+        "osm-8136074630-d73e6fadce7d70e3",
+        "osm-8136074632-33c2b8a4639a48fc",
+        "osm-8136074632-5e5380cbdfa68671",
+        "osm-8136074632-93395ba14997830e",
+        "osm-8136074632-c1565ce5798a3966",
+        "osm-8136074632-ca8bc0a673806c1d",
+        "osm-8136074632-d3ba657a37021230",
+        "osm-8136074632-de838c3123425417",
+        "osm-8136903510-258352ba4d03a915",
+        "osm-8136903510-2a3382cff14794a6",
+        "osm-8136903510-a105f13634df534a",
+        "osm-8136903540-07511e1f4284abcc",
+        "osm-8136903550-2047f7c006943929",
+        "osm-8136903550-234a3dc4230d5030",
+        "osm-8136903550-8e91ebdf3c17c766",
+        "osm-8136903550-d0a3b91c012a8f5f",
+        "osm-8136903582-759ebab5a96ade17",
+        "osm-8136903592-5906f57d7baed6b6",
+        "osm-8136903600-07f9bf814bdfcd0f",
+        "osm-8136903600-271f5ae519825cb0",
+        "osm-8136903602-b81b67e4325c4467",
+        "osm-8136903612-136750958116e98b",
+        "osm-8136903652-3adf5c71e8eb9c5b",
+        "osm-8136903792-1414087183a40d06",
+        "osm-8136903802-439170ec3c654828",
+        "osm-8137115582-6c1aa205622f55ff",
+        "osm-8138090052-c3a9e87b9d82705e",
+        "osm-8138090060-f589fe2159818c6a",
+        "osm-8139642472-8a8c02dcbd31dc34"
+      ],
+      "attribute": "footprint, height and roof",
+      "change": "The 103 modern outlines on San Giorgio grade footprint, height and roof C in 1500, but they stand in for an earlier complex whose footprints and heights the site record grades D. Give them the site’s grades, or a note that names the proxy.",
+      "editions": [
+        "1500"
+      ],
+      "blocking": true
+    },
+    {
+      "pipeline": "scripts/period_city/bake.py (kept stock walls, `keptStock` bespoke and special) and scripts/city-geography.py",
+      "idsByEdition": {
+        "1500": [
+          "osm-1388002230-d238095cd63288cf",
+          "osm-1388006700-3a08aae8e59214a9",
+          "osm-1388006700-48b7afe3943b91cb",
+          "osm-1388006700-6312205bd4e8d829",
+          "osm-1388006700-74c07fac4039184b",
+          "osm-1388006700-c2f9be3de178262b",
+          "osm-1388006700-e86dff427f983d72",
+          "osm-1388008450-2891396c0e54e114",
+          "osm-1388008450-50509cb743cca490",
+          "osm-1388008450-6d67746a153583fe",
+          "osm-1388008450-aec0f622e46888e4",
+          "osm-1388008450-b52eb875ebd85e5f",
+          "osm-1388008450-d1372ee27efcf2ea",
+          "osm-1388008450-f29bd634c3faea84",
+          "osm-1388009632-3065db9a0a19e3f5",
+          "osm-1388015090-7bd81f0e3d0466bb",
+          "osm-1388022190-95b07b2addc3ff60",
+          "osm-1388022190-dc6844bdc5aecf3c",
+          "osm-1388025550-89f7c35aea513853",
+          "osm-1388042432-75beac5546a6cbe5",
+          "osm-1388418100-47850dbcfb8310f5",
+          "osm-18041640-09ec7e1ae428fab3",
+          "osm-18041640-16ef569d0523cac2",
+          "osm-18041640-3d10a392a2aa0a9a",
+          "osm-18041640-3e6700a82d0badc8",
+          "osm-18041640-4a30bd9d6adef691",
+          "osm-18041640-658bf7b8c57bcc26",
+          "osm-18041640-7b2757eda19391af",
+          "osm-18041640-89bdd42dabf33371",
+          "osm-18041640-926a6e957c5591ab",
+          "osm-18041640-9e7eecd9ad1e32e6",
+          "osm-18041640-b4f2f6378e822b7f",
+          "osm-18041640-c2b4310f9b26c644",
+          "osm-18041640-e2009247f95c48dc",
+          "osm-18041640-e2969aa41c8d605a",
+          "osm-18041640-f0f719f16ce0ed28",
+          "osm-19269730-81d2e2beac69b1ba",
+          "osm-19269990-0a66cfcfbd881ba0",
+          "osm-19269990-1a0d264fe5a5e729",
+          "osm-19269990-33c56951cbbbeb7a",
+          "osm-19269990-7cb61851d9704e0f",
+          "osm-19269990-8062b30a66ef487f",
+          "osm-19269990-e3f6cac8d4bd645b",
+          "osm-19270040-6671b222b99f410b",
+          "osm-19270040-f716a94d3f50096e",
+          "osm-19270230-43096e47d52b94e3",
+          "osm-20223010-071b67fde5de4c46",
+          "osm-20223010-1575656dfd15f653",
+          "osm-20223010-1bb264d8757bf4cf",
+          "osm-20223010-1c5019a5e44d4f45",
+          "osm-20223010-4a7a58536bffeb4f",
+          "osm-20223010-75bfaafe51ea6852",
+          "osm-20223010-8a00b5f5d11384da",
+          "osm-20223010-8e464b17f92b02db",
+          "osm-20642493-83cb1df22e6f5bfa",
+          "osm-20658830-098f20bba8cb9b90",
+          "osm-20658830-43d310f9b869af3f",
+          "osm-20658830-443ce010d353ea18",
+          "osm-20658830-74cddffa6bf8ad69",
+          "osm-20658890-5025fab25706af2e",
+          "osm-20658890-95bb20094bc02a1d",
+          "osm-20658890-a59be3445516556b",
+          "osm-20658890-a5b09dd13e167507",
+          "osm-20658890-ab677ba54fab3973",
+          "osm-20658890-bc2f82c81eb07059",
+          "osm-20658890-d7383d50c54aab25",
+          "osm-20658890-e630563f14770746",
+          "osm-20658890-e99fc06af358a4aa",
+          "osm-20658890-f098128518a0a95e",
+          "osm-20658890-f4eb64c810a6f325",
+          "osm-20717560-4165b645027b2e9d",
+          "osm-20717560-7cc2d7664e555cf8",
+          "osm-23733090-e053b236b49e7cdc",
+          "osm-23733090-f351787831e82707",
+          "osm-4492680980-8d1baf0d97da2ceb",
+          "osm-4492680980-947a515720677736",
+          "osm-4492680980-e0fb09658d728c9d",
+          "osm-4492680980-eb4a5f752f6418f2",
+          "osm-4492680980-fc708c6f8b072ee7",
+          "osm-4494298920-31d0cd4733efcb23",
+          "osm-4494299100-a8d498bccbe0ec63",
+          "osm-4494299100-f5eb1193db61c8b7",
+          "osm-4494299170-a63e2f20400b0be8",
+          "osm-4500895082-be29f874d7693ca6",
+          "osm-4501127340-01e4168cbb179e9d",
+          "osm-4501127340-4340a69e5639052b",
+          "osm-4501127340-cb0c3c0598004a97",
+          "osm-4501127592-7b86f9da898c8391",
+          "osm-4514401832-205ddaa20226b4bb",
+          "osm-4514402302-5eb602e831130335",
+          "osm-4514402302-e898ad14579432d9",
+          "osm-4514402542-ae084c52ffc9c552",
+          "osm-4515722352-a82716c36e11a77e",
+          "osm-66393180-58d8ce47e9ae1a8e",
+          "osm-66393180-59c63bc21782c11b",
+          "osm-66393180-63f5fac1fb4d042f",
+          "osm-66393180-831f5e9d4131024f",
+          "osm-66393180-9a65257ebea2d9ba"
+        ]
+      },
+      "attributes": [
+        "height",
+        "appearance",
+        "date"
+      ],
+      "change": "These walls keep the modern placeholder massing (height_source atlas-modern-massing) with height D and no evidence key, so the card falls back to the district record with appearance and date D. Give them six grades and an evidence key, as #265 did for 1997 and Today: carry the Today height at C where the building persisted, or the 1808 estimate, and take the date from the 1808 register, the edition plan or the dated event that keeps them (for example `libreria-sansoviniana-built` and `procuratie-nuove-built`).",
+      "blocking": true
+    }
+  ],
+  "sourcesOpened": [
+    "https://apollo-magazine.com/oldest-drawing-venice-niccolo-da-poggibonsi/",
+    "https://archive.org/details/guidaartisticae00selvgoog/page/n59/mode/1up",
+    "https://archive.org/details/guidetovenetiand0000trin",
+    "https://archive.org/details/icampanilidivene00levi/page/n43/mode/1up",
+    "https://archive.org/details/idiariidimarinos06sanu/page/n70/mode/1up",
+    "https://archive.org/details/idiariidimarinos16sanu/page/n81/mode/1up",
+    "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636",
+    "https://ark.digitalcommonwealth.org/ark:/50959/k643h212m",
+    "https://asve.arianna4.cloud/patrimonio/e786c656-01dc-49ff-88e5-d41c6b7fd6b7",
+    "https://cdn.sanity.io/images/5azy6oei/production/1dc1c8ca86ae373bb5d8e0ea80b5b9a2d31a3b5b-1024x771.jpg",
+    "https://censimentoarchitetturecontemporanee.cultura.gov.it/scheda-opera?id=4627",
+    "https://commons.wikimedia.org/?curid=53761611",
+    "https://commons.wikimedia.org/wiki/File:Canale_grande_Venedig_2018-04-16_-_2_6.jpg",
+    "https://commons.wikimedia.org/wiki/File:Canaletto_(Venice_1697-Venice_1768)_-_Piazza_San_Marco_looking_East_towards_the_Basilica_and_the_Campanile_-_RCIN_405934_-_Royal_Collection.jpg",
+    "https://commons.wikimedia.org/wiki/File:Island_of_San_Giorgio_Maggiore_in_the_Venetian_Lagoon_(2023).jpg",
+    "https://commons.wikimedia.org/wiki/File:San_Alipio_facade_door_of_Saint_Mark%27s_Basilica_of_Venice_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Venedig,_Vedute_Erhard_Reuwichs_in_Peregrinationes_in_terram_sanctam,_Mainz_1486.jpg",
+    "https://commons.wikimedia.org/wiki/File:Venice_(178278658).jpg",
+    "https://commons.wikimedia.org/wiki/File:Venice_center_1913_map.jpg",
+    "https://cultura.gov.it/evento/rappresentare-il-mondo-ai-tempi-di-marco-polo-tesori-cartografici-dal-vaticano-a-confronto-con-fra-mauro",
+    "https://doi.org/10.3202/caa.reviews.2006.37",
+    "https://doi.org/10.5281/zenodo.16761169",
+    "https://elparondecasa.net/wp-content/uploads/2021/06/daniele-donghi-campanile-di-san-marco-el-paron-de-casa-venezia1600-download-pdf.pdf",
+    "https://elparondecasa.net/wp-content/uploads/2021/06/daniele-donghi-campanile-di-san-marco-el-paron-de-casa-venezia1600-download-pdf.pdf#page=43",
+    "https://en.wikipedia.org/wiki/Piazza_San_Marco#Pavement",
+    "https://it.wikipedia.org/wiki/Masegno#Storia",
+    "https://library.bc.edu/venetianart/exhibits/show/byzantine-venice--basilica-of-/plan",
+    "https://mediateca.palladiomuseum.org/palladio/immagine.php?id=8547",
+    "https://mediateca.palladiomuseum.org/palladio/immagine.php?id=8557",
+    "https://mediateca.palladiomuseum.org/palladio/opera.php?id=34",
+    "https://openlibrary.org/books/OL43748883M",
+    "https://palazzoducale.visitmuve.it/wp-content/uploads/sites/2/2025/07/Guida-Ducale-ENG.pdf",
+    "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LT05_L2SP_191029_19970917_02_T1",
+    "https://torreorologio.visitmuve.it/en/il-museo/building-and-history/",
+    "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities",
+    "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities",
+    "https://www.abbaziasangiorgio.it/comunita-benedettina/",
+    "https://www.basilicasanmarco.it/basilica/campanile-2/",
+    "https://www.basilicasanmarco.it/basilica/mosaici-2/il-patrimonio-musivo/le-cappelle/il-battistero/",
+    "https://www.basilicasanmarco.it/basilica/scultura-2/la-decorazione-delle-facciate/",
+    "https://www.basilicasanmarco.it/en/essential-chronology/",
+    "https://www.clevelandart.org/art/1949.565",
+    "https://www.conoscerevenezia.it/?p=1077",
+    "https://www.conoscerevenezia.it/?p=22584",
+    "https://www.conoscerevenezia.it/?p=51573",
+    "https://www.conoscerevenezia.it/?p=60253",
+    "https://www.electa.it/prodotto/il-fondaco-dei-tedeschi-a-venezia/",
+    "https://www.gallerieaccademia.it/opera/processione-in-piazza-san-marco/",
+    "https://www.oma.com/projects/il-fondaco-dei-tedeschi",
+    "https://www.openstreetmap.org/copyright",
+    "https://www.openstreetmap.org/node/7578687313",
+    "https://www.openstreetmap.org/way/138803475",
+    "https://www.openstreetmap.org/way/138804537",
+    "https://www.openstreetmap.org/way/813451645/history/3",
+    "https://www.openstreetmap.org/way/813824921/history/2",
+    "https://www.teatrolafenice.it/fondazione-teatro-la-fenice/storia/",
+    "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/",
+    "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/",
+    "https://www.venice-tourism.com/en/luoghi/dorsoduro-district/island-san-giorgio-maggiore"
+  ],
+  "sourcesNotReached": [
+    "https://doi.org/10.3390/heritage8020075",
+    "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+    "https://www.loc.gov/item/2001620482/",
+    "https://www.loc.gov/item/2002716890/",
+    "https://www.loc.gov/item/2006629148/"
+  ],
+  "sourcesNotReachedNote": "These hosts refused or timed out on scripted access (HTTP 403 for MDPI’s DOI resolver and the Library of Congress, a timeout for ARPAV’s GAIA). The claims they support were read through the atlas’s recorded limits and the other cited sources.",
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final review · san-marco (Claude)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "The 1500 scene leaves the old south side of the Piazza and the Piazzetta front of the future Libreria as open ground, although the atlas dates their clearance to 1537–1591, so the row needs a traced footprint and a re-bake. In the sample, the parcel of the Teatro San Benedetto, built in 1755, is drawn as one 15.5 m block, and a modern shelter on San Giorgio claims C grades that the site record gives as D (6 of 125 attributes fail). The campanile under its timber cap and the medieval north arcade hold.",
+      "it": "Nella scena del 1500 il vecchio lato meridionale della Piazza e il fronte della Piazzetta dove sorgerà la Libreria restano spazi vuoti, benché l’atlante dati il loro sgombero al 1537–1591; la sezione richiede quindi il tracciato della pianta e una nuova elaborazione. Nel campione, la particella del Teatro San Benedetto, costruito nel 1755, è resa come un unico volume di 15,5 m e una tettoia moderna a San Giorgio riporta gradi C che la scheda del sito indica come D (6 attributi su 125 non conformi). Il campanile con la copertura provvisoria in legno e il porticato medievale sul lato nord risultano confermati."
+    },
+    "record": "/reviews/district-audits/san-marco-1500-independent-final.json"
+  }
+}

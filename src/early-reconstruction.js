@@ -2,11 +2,15 @@ import maplibregl from 'maplibre-gl'
 import { BufferGeometry, ConeGeometry, ExtrudeGeometry, Float32BufferAttribute, Shape, ShapeUtils, Vector2 } from 'three'
 import { caDaMosto } from './ca-da-mosto.js'
 import { ordinaryEarlyRoof } from './early-appearance.js'
+import { earlyBlockEditions } from './early-block-groups.js'
+import { earlyBlockRoofs } from './early-block-roofs.js'
 import { earlyArcadeLandmarks } from './early-arcades.js'
 import { arsenaleMeshIds, earlyArsenaleLandmarks } from './early-arsenale.js'
 import { earlyDonatoLandmarks } from './early-donato.js'
 import { earlyDucalLandmarks } from './early-ducal.js'
 import { earlyPalmieriLandmarks, palmieriHouse, palmieriTowers } from './early-palmieri.js'
+import { drawsEarlyRoof } from './early-roof-forms.js'
+import { earlyRoofLandmarks } from './early-roof-meshes.js'
 import { sanNicoloAisles, sanNicoloApse, sanNicoloBearing, sanNicoloFront, sanNicoloId, sanNicoloLength } from './early-san-nicolo.js'
 import { earlySiteFeatures } from './early-sites.js'
 import { createPeriodSceneLayer as renderLandmarks } from './engraving.js'
@@ -172,10 +176,13 @@ export function earlySceneLandmarks(eraId, features, reading, arcades = '', wate
     ...earlyPalmieriLandmarks(features),
     ...earlyArsenaleLandmarks(features),
     ...earlyOrdinaryRoofs(eraId, features, water),
+    ...earlyRoofLandmarks(eraId, features),
   ]
 }
 
-export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', water = 'working' }) {
+/** @param {{eraId: string, grade?: string, reading?: string, arcades?: string, water?: 'low' | 'working' | 'high',
+ *   onBusy?: (busy: boolean) => void}} options */
+export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', water = 'working', onBusy = undefined }) {
   const { features } = earlySiteFeatures(eraId, reading, arcades)
   const grades = grade ? new Map(features.map(({ properties }) =>
     [properties.id, properties[grade + '_grade']])) : undefined
@@ -188,7 +195,7 @@ export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', wa
       if (grade !== 'material') return donatoAppearance.colour.grade
       return (tone === 'donato-marble' ? donatoAppearance.trim : donatoAppearance.wall).grade
     }
-    if ((id === sanNicoloId || arsenaleMeshIds.includes(id) || ordinaryEarlyRoof(eraId, id)) &&
+    if ((id === sanNicoloId || arsenaleMeshIds.includes(id) || ordinaryEarlyRoof(eraId, id) || drawsEarlyRoof(eraId, id)) &&
       (grade === 'material' || grade === 'colour')) {
       const appearance = appearanceFor(eraId, id)
       if (grade === 'colour') return appearance.colour.grade
@@ -205,5 +212,5 @@ export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', wa
       if (member) return member.grade
     }
     return grades.get(id) ?? 'D'
-  } : undefined, eraId)
+  } : undefined, eraId, earlyBlockEditions.includes(eraId) ? earlyBlockRoofs({ eraId, grade, onBusy }) : undefined)
 }

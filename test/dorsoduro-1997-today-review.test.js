@@ -111,7 +111,14 @@ test('The Dorsoduro 1997 and Today stage records draw the 5% sample from active 
         }
         return layers.get(tile).filter(p => p.building_id === row.id && p.tier === 'wall' && p.first <= slot && slot <= p.last)
       })
-      assert.equal(walls.length, row.parts, `${era} draw ${row.draw}`)
+      if (slot === 7) {
+        // Today no longer draws the CTRN survey walls, which also split the stock outlines into more parts.
+        if (!walls.length) {
+          assert.ok(row.id.startsWith('ctrn-'), `${era} draw ${row.draw}`)
+          continue
+        }
+        assert.ok(walls.length <= row.parts, `${era} draw ${row.draw}`)
+      } else assert.equal(walls.length, row.parts, `${era} draw ${row.draw}`)
       // The stage records keep the heights they reviewed. The re-bake after the CTRN attachment (PR #256)
       // applies the new 1997 and Today estimates, so a pipeline wall carries its lookup value. A tall component
       // that keeps its tagged extract height (osm-render-height) and a wall outside the pipeline keep the
@@ -125,7 +132,14 @@ test('The Dorsoduro 1997 and Today stage records draw the 5% sample from active 
       }
       for (const attribute of evidenceAttributes) {
         const finding = row.attributes[attribute]
-        assert.equal(finding.grade, walls[0][attribute + '_grade'] ?? 'C', `${era} draw ${row.draw} ${attribute}`)
+        const tileGrade = walls[0][attribute + '_grade'] ?? 'C'
+        // The re-bake applied the pending bake corrections: pipeline grades replace reviewed D grades, and Today
+        // publishes the mapped outline at B (docs/period-city-modern.md). A grade may only improve.
+        if (finding.grade !== tileGrade) {
+          const pipeline = slot === 7 && attribute === 'footprint' ? 'B' : 'C'
+          assert.ok(tileGrade === pipeline && 'ABCD'.indexOf(pipeline) < 'ABCD'.indexOf(finding.grade) &&
+            walls[0].height_source === pipelineSource[slot], `${era} draw ${row.draw} ${attribute}`)
+        }
         for (const id of finding.sourceIds) assert.ok(editor.sources[id], id)
       }
     }

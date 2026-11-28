@@ -1,9 +1,11 @@
 import medievalWaterwayBanks from '../data/early-lagoon/waterway-banks.json' with { type: 'json' }
+import { earlyBlockEditions, earlyBlockLayers } from './early-block-groups.js'
 import { earlyLandscape } from './early-landscape.js'
 import { earlyPiazzaId, earlyPiazzaPattern } from './early-piazza.js'
 import { sanNicoloId } from './early-san-nicolo.js'
 import { arsenaleMeshIds } from './early-arsenale-ids.js'
-import { castelloArsenaleBanks, earlySiteFeatures, santaCroceGround, santaCroceHousing } from './early-sites.js'
+import { roofMeshVolumes } from './early-roof-forms.js'
+import { castelloArsenaleBanks, earlySiteFeatures, santaCroceGround } from './early-sites.js'
 import { earlyTextureSprite, texture, texturesSupported } from './early-textures.js'
 import { gradeColors } from './grade-colors.js'
 import { arcadeModelsFor } from './grand-canal-arcades.js'
@@ -12,6 +14,7 @@ import { donatoBrickColour, donatoId } from './murano-donato.js'
 import { appearanceFieldsFor, appearanceFor, periodMaterials } from './period-materials.js'
 import { defaultChurchReading } from './state.js'
 
+export { attachEarlyBlocks } from './early-block-groups.js'
 export { northernLagoonSiteBounds } from './early-sites.js'
 
 // Each water scenario shifts the lagoon's tone: paler and siltier at low water,
@@ -28,7 +31,7 @@ const bankColor = '#56786f'
 // and the Rivoalto islands once the medieval city covers them.
 const settlementZones = ['san-marco-settlement-ground', 'torcello-cathedral-ground', 'torcello-port', 'san-francesco-monastery-ground']
 // The barrier islands between the lagoon and the sea read as dunes.
-const dunes = ['lido-barrier', 'east-barrier']
+const dunes = ['lido-barrier', 'east-barrier', 'san-nicolo-shore']
 const cityZones = ['rivoalto-north', 'rivoalto-south', 'rivoalto-flats', 'dorsoduro-flats', 'olivolo', 'rialto-east-bank', 'rialto-west-bank']
 
 /** Blend two hex colours. */
@@ -272,13 +275,8 @@ export function earlyStyle(eraId, {
           properties.material === 'brick' ? (eraId === 'c1346' ? 'gothic-brick' : 'altinella-brick') : undefined
         return {
           ...feature,
-          ...(properties.id === santaCroceHousing && water === 'high' && feature.geometry.type === 'MultiPolygon'
-            // Both western examples overlap terrain classified as marsh in this scenario.
-            ? { geometry: { ...feature.geometry, coordinates: feature.geometry.coordinates.slice(2) } } : {}),
           properties: {
             ...properties,
-            // The separately rendered gable carries the group's grade-C roof evidence.
-            ...(grade === 'roof' && properties.id === santaCroceHousing && { roof_grade: 'D' }),
             wall_colour: properties.id === donatoId ? donatoBrickColour :
               material && !exactColour ? periodMaterials[material].baseColor : colour.value,
             material_grade: surface?.grade ?? wall.grade,
@@ -399,11 +397,16 @@ export function earlyStyle(eraId, {
     id: 'early-site-waterway-banks', type: 'line', source: 'early-waterway-banks',
     filter: ['==', ['get', 'kind'], 'water'], paint: { 'line-color': bankColor, 'line-width': 1 },
   })
+  if (earlyBlockEditions.includes(eraId)) {
+    // The block groups arrive after the style loads. See attachEarlyBlocks.
+    style.sources['early-blocks'] = { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }
+    style.layers.push(...earlyBlockLayers({ flat, grade, water: channelColor }))
+  }
   if (!flat) style.layers.push({
     id: 'early-site-volume', type: 'fill-extrusion', source: 'early-sites',
     filter: ['all', ['==', ['geometry-type'], 'Polygon'], hasVolume,
       ['!', ['in', ['get', 'id'], ['literal', ['altinum-episcopal-church', donatoId, palmieriHouse, palmieriTowers, sanNicoloId,
-        ...arsenaleMeshIds, ...Object.keys(arcadeModelsFor(eraId))]]]]],
+        ...arsenaleMeshIds, ...roofMeshVolumes, ...Object.keys(arcadeModelsFor(eraId))]]]]],
     paint: {
       'fill-extrusion-color': siteColor,
       'fill-extrusion-height': ['number', ['get', 'upper_wall_base'], ['get', 'height'], 0],

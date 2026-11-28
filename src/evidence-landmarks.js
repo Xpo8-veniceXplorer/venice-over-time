@@ -141,16 +141,55 @@ const saluteWithPlates = (first, eraId) => form(first, 'present', 'Votive church
 const rebuiltCampanile = (first, grades) => form(first, 'present', 'Rebuilt campanile inaugurated in 1912', 'Campanile ricostruito, inaugurato nel 1912',
   grades, ['campanile-cap', 'campanile-donghi-1913'], 1)
 
+// The span readings disagree and none is a measured survey (lead rialto-iuav-survey).
+addReference('rialto-span-enwiki', 'Rialto Bridge · revision 1381445524', 'Wikipedia', 'https://en.wikipedia.org/w/index.php?title=Rialto_Bridge&oldid=1381445524', {
+  acquisition: 'inspected',
+  limits: bi('The infobox gives a longest span of 31.80 m with no reference on that value. Wikidata (Q52505) repeats 31.80 m without a reference. The page cites Structurae for the width, but the Structurae record refused access (HTTP 403) on 28 November 2026.',
+    'Il riquadro indica una luce massima di 31,80 m senza riferimento per quel valore. Wikidata (Q52505) ripete 31,80 m senza riferimento. La pagina cita Structurae per la larghezza, ma la scheda di Structurae ha negato l’accesso (HTTP 403) il 28 novembre 2026.'),
+})
+addReference('rialto-span-itwiki', 'Ponte di Rialto · revisione 152410314', 'Wikipedia', 'https://it.wikipedia.org/w/index.php?title=Ponte_di_Rialto&oldid=152410314', {
+  acquisition: 'inspected',
+  limits: bi('Gives a single span with a 28 m opening at the base and a 7.5 m rise, without a reference for either figure.',
+    'Indica un’unica campata con una luce di 28 m alla base e un’altezza di 7,5 m, senza riferimento per nessuna delle due misure.'),
+})
+const rialtoStone = bi(
+  'The stone arch uses published approximate dimensions. The model’s 31.8 m span follows the 31.80 m given by English Wikipedia and Wikidata, neither of which cites a measurement for it. Italian Wikipedia gives 28 m at the base. Until the IUAV survey or another measured drawing replaces both readings, the dimensions stay C.',
+  'L’arcata in pietra usa dimensioni approssimative pubblicate. La luce di 31,8 m del modello segue i 31,80 m indicati da Wikipedia in inglese e da Wikidata, che non citano una misura. Wikipedia in italiano indica 28 m alla base. Finché il rilievo IUAV o un altro disegno quotato non sostituirà le due letture, le dimensioni restano C.')
+
+addReference('san-giorgio-bon-1997', 'Venice (178278658)', 'Jerome Bon · Wikimedia Commons', 'https://commons.wikimedia.org/wiki/File:Venice_(178278658).jpg', {
+  title: bi('Bon · San Giorgio Maggiore, August 1997', 'Bon · San Giorgio Maggiore, agosto 1997'),
+  depiction: bi('August 1997', 'Agosto 1997'), rights: bi('CC BY 2.0', 'CC BY 2.0'), acquisition: 'inspected',
+  limits: bi('Taken from the Piazzetta, the photograph shows the white façade, the dome, the brick bell tower with its green cladding and the monastery’s pitched roofs. It is unscaled.',
+    'Scattata dalla Piazzetta, la fotografia mostra la facciata bianca, la cupola, il campanile in laterizio con il rivestimento verde e i tetti a falde del monastero. È priva di scala.'),
+})
+addReference('san-giorgio-photo-2023', 'Island of San Giorgio Maggiore in the Venetian Lagoon (2023)', 'Paul Colin Hennig · Wikimedia Commons',
+  'https://commons.wikimedia.org/wiki/File:Island_of_San_Giorgio_Maggiore_in_the_Venetian_Lagoon_(2023).jpg', {
+    depiction: bi('11 February 2023', '11 febbraio 2023'), rights: bi('CC BY-SA 4.0', 'CC BY-SA 4.0'), acquisition: 'inspected',
+    limits: bi('Taken from above, the photograph shows the façade, dome, bell tower, monastery ranges and their tiled roofs. It is unscaled.',
+      'Ripresa dall’alto, la fotografia mostra la facciata, la cupola, il campanile, i corpi del monastero e i loro tetti in coppi. È priva di scala.'),
+  })
+const giorgio1997 = bi(
+  'In 1997 the island holds Palladio’s church, the monastery ranges and the bell tower completed in 1791. The walls follow the modern outlines, which match the August 1996 and 9 July 1998 aerial frames over the whole island. The church and monastery take pipeline heights. The bell tower follows Silvio Mazzoleni’s 1970 survey, with its apex about 69 m above the drawn church grade. Jerome Bon’s photograph of August 1997 shows the façade, dome, tower and monastery roofs.',
+  'Nel 1997 l’isola comprende la chiesa di Palladio, i corpi del monastero e il campanile ultimato nel 1791. I muri seguono le sagome attuali, che corrispondono ai fotogrammi aerei dell’agosto 1996 e del 9 luglio 1998 sull’intera isola. Chiesa e monastero hanno altezze ricavate dalla pipeline. Il campanile segue il rilievo di Silvio Mazzoleni del 1970, con la punta a circa 69 m sopra il piano di campagna disegnato per la chiesa. La fotografia di Jerome Bon dell’agosto 1997 mostra facciata, cupola, campanile e tetti del monastero.')
+const giorgioToday = bi(
+  'Today the walls follow the current map. The church body takes its 22.1 m eaves from CTRN record 2813553, and the monastery ranges carry pipeline heights. The bell tower follows Silvio Mazzoleni’s 1970 survey, as in 1997, with its apex about 69 m above the drawn church grade. The photograph of 11 February 2023 shows the façade, dome, tower and roofs.',
+  'Oggi i muri seguono la cartografia attuale. Il corpo della chiesa ha la gronda a 22,1 m dalla scheda CTRN 2813553 e i corpi del monastero hanno altezze ricavate dalla pipeline. Il campanile segue il rilievo di Silvio Mazzoleni del 1970, come nel 1997, con la punta a circa 69 m sopra il piano di campagna disegnato per la chiesa. La fotografia dell’11 febbraio 2023 mostra facciata, cupola, campanile e tetti.')
+// c. 1729 to 1913 draw the modern outlines with their pipeline heights, not the 1500 proxy the shared note describes.
+const giorgioEarlier = bi(
+  'From c. 1729 to 1913 the island holds Palladio’s church, designed in 1565 with its façade of 1607–11, and the monastery. The walls are modern outlines carried back, with heights inferred from their type or kept from Today, so heights, roofs and appearance stay schematic. In 1913 the crossing dome has its own record. The bell tower is a placeholder block from the modern outline. Levi records that the earlier tower fell on 27 February 1774 and that the present one was completed on 24 December 1791. The harbor wall and the twentieth-century theatre have separate dated changes.',
+  'Dal 1729 circa al 1913 l’isola comprende la chiesa di Palladio, progettata nel 1565 e con la facciata del 1607–11, e il monastero. I muri sono sagome moderne riportate indietro, con altezze dedotte dalla tipologia o mantenute da Oggi, perciò altezze, coperture e aspetto restano schematici. Nel 1913 la cupola della crociera ha una scheda propria. Il campanile è un volume segnaposto ricavato dalla sagoma moderna. Levi registra che il campanile precedente crollò il 27 febbraio 1774 e che quello attuale fu compiuto il 24 dicembre 1791. La diga foranea e il teatro novecentesco hanno modifiche datate distinte.')
+
 export const sites = {
   'ponte-di-rialto': civil('san-polo', [
     form(0, 'present', 'Timber ramps and lifting leaves', 'Rampe e impalcato mobile in legno', 'CCCBBB', ['1500', 'carpaccio-rialto']),
-    form(1, 'present', 'Stone arch with shops', 'Arcata in pietra con botteghe', 'CCCCCC', ['rialto-size']),
-  ], bi('The timber supports and span clearances are inferred. The stone arch uses published approximate dimensions. Verify the survey or measured drawing.', 'Sostegni e luci del ponte ligneo sono ipotetici. Per l’arcata in pietra si usano dimensioni approssimative pubblicate. Verificare il rilievo o il disegno quotato.')),
+    { ...form(1, 'present', 'Stone arch with shops', 'Arcata in pietra con botteghe', 'CCCCCC', ['rialto-size', 'rialto-span-enwiki', 'rialto-span-itwiki']), note: rialtoStone },
+  ], bi('The timber supports and span clearances are inferred.', 'Sostegni e luci del ponte ligneo sono ipotetici.')),
+  // An open bridge deck has no roof, and an open channel has no height or roof (grade N).
   'ponte-dell-accademia': civil('dorsoduro', [
-    form(0, 'absent', 'Open channel before the first bridge', 'Canale aperto prima del primo ponte', 'CCCCBB'),
-    form(3, 'present', 'Neville’s iron crossing', 'Ponte in ferro di Neville', 'CCCCCC'),
-    form(6, 'present', 'Wood-clad arch following Miozzi’s design', 'Arcata rivestita in legno secondo il progetto di Miozzi', 'CCCCCC'),
-  ], bi('Historic landing positions follow the modern banks approximately. The 1986 works replaced the original timber load-bearing structure with wood-clad steel. The modeled deck and metalwork need dated drawings.', 'Gli approdi storici seguono approssimativamente le rive odierne. Nel 1986 la struttura portante lignea fu sostituita con acciaio rivestito in legno. Impalcato e opere metalliche del modello richiedono disegni datati.')),
+    form(0, 'absent', 'Open channel before the first bridge', 'Canale aperto prima del primo ponte', 'CCNNBB'),
+    form(3, 'present', 'Neville’s iron crossing', 'Ponte in ferro di Neville', 'CCCNCC'),
+    form(6, 'present', 'Wood-clad arch following Miozzi’s design', 'Arcata rivestita in legno secondo il progetto di Miozzi', 'CCCNCC'),
+  ],bi('Historic landing positions follow the modern banks approximately. The 1986 works replaced the original timber load-bearing structure with wood-clad steel. The modeled deck and metalwork need dated drawings.', 'Gli approdi storici seguono approssimativamente le rive odierne. Nel 1986 la struttura portante lignea fu sostituita con acciaio rivestito in legno. Impalcato e opere metalliche del modello richiedono disegni datati.')),
   'campanile-di-san-marco': civil('san-marco', [
     form(0, 'present', 'Earlier tower with temporary timber cap', 'Campanile precedente con copertura provvisoria in legno', 'CCCBBC', ['1500', 'campanile-cap']),
     form(1, 'present', 'Earlier tower with spire', 'Campanile precedente con cuspide', 'CCCCCC', ['campanile-cap']),
@@ -171,10 +210,10 @@ export const sites = {
     form(7, 'present', 'Rossi façade facing the Grand Canal', 'Facciata di Rossi sul Canal Grande', 'BCCCCC', [], 1),
   ], bi('The 1500 woodcut labels S. Stai beside a crenellated tower without a roof. Veneziamuseo reads the print as showing the old church with its façade on the salizada, its apse on the Rio de San Stae and its flank to the canal, and the rebuilding begun in 1678 turned it to face the canal. The 1500 model follows that reading and places the tower on the mapped bell-tower site. The five aisles are documented. Their widths, the heights, the roofs and the finishes are estimated, so those attributes stay C. From c. 1729 the model places the tower on that site, behind the rebuilt church against its chancel. The 1808 land register first locates it there, and the modern map agrees.', 'La xilografia del 1500 indica S. Stai accanto a una torre merlata senza tetto. Veneziamuseo legge nella stampa la chiesa antica con la facciata sulla salizada, l’abside sul Rio de San Stae e il fianco sul canale; la ricostruzione avviata nel 1678 la rivolse al canale. Il modello del 1500 segue questa lettura e colloca la torre sul sito cartografato del campanile. Le cinque navate sono documentate. Larghezze, altezze, coperture e finiture sono stimate, perciò questi attributi restano C. Dal 1729 circa il modello colloca la torre su quel sito, dietro la chiesa ricostruita e addossata al presbiterio. Il catasto del 1808 è la prima fonte che la localizza lì, e la cartografia odierna concorda.')),
   'ponte-delle-guglie': civil('cannaregio', [
-    form(0, 'inferred', 'Earlier timber crossing', 'Ponte precedente in legno', 'CCCCCC', ['guglie-earlier', 'guglie-accessibilita', '1500']),
-    form(1, 'present', 'Arch before the pinnacles', 'Arcata prima delle guglie', 'CCCCCC', ['guglie-earlier']),
-    form(2, 'present', 'Stone and brick arch with four pinnacles', 'Arcata in pietra e laterizio con quattro guglie', 'CCCCCC'),
-    form(6, 'present', 'Bridge after the 1987 intervention', 'Ponte dopo l’intervento del 1987', 'CCCCCC', ['guglie-accessibilita'], 2),
+    form(0, 'inferred', 'Earlier timber crossing', 'Ponte precedente in legno', 'CCCNCC', ['guglie-earlier', 'guglie-accessibilita', '1500']),
+    form(1, 'present', 'Arch before the pinnacles', 'Arcata prima delle guglie', 'CCCNCC', ['guglie-earlier']),
+    form(2, 'present', 'Stone and brick arch with four pinnacles', 'Arcata in pietra e laterizio con quattro guglie', 'CCCNCC'),
+    form(6, 'present', 'Bridge after the 1987 intervention', 'Ponte dopo l’intervento del 1987', 'CCCNCC', ['guglie-accessibilita'], 2),
   ], bi('The timber geometry is inferred. The model simplifies the approaches and the two ramps with assisted steps added in 1987.', 'La geometria del ponte ligneo è ipotetica. Il modello semplifica gli accessi e le due rampe a gradino agevolato aggiunte nel 1987.')),
   arsenale: civil('castello', [
     form(0, 'present', 'Porta Magna and the two water-gate towers', 'Porta Magna e le due torri dell’ingresso d’acqua', 'CCCCBB', ['1500', 'arsenale-gates']),
@@ -193,20 +232,97 @@ export const sites = {
   ], bi('The earlier depot is conjectural. Canaletto’s view supports the c. 1729 canal-front chimney caps. The courtyard is modeled open through c. 1886, with a schematic iron-and-glass cover in 1913. The 1997 roof is inferred from the August 1996 aerial image. Its first installation date and exact profile remain uncertain. Today’s edition shows the post-conversion roof terrace.', 'Il fondaco precedente è ipotetico. La veduta di Canaletto documenta i comignoli del prospetto sul canale per il 1729 circa. Il cortile è rappresentato scoperto fino al 1886 circa e con una copertura schematica in ferro e vetro nel 1913. La copertura del 1997 è dedotta dalla ripresa aerea dell’agosto 1996. Restano incerti la data della prima posa e il profilo esatto. L’edizione odierna mostra la terrazza sul tetto realizzata con la riconversione.')),
   'san-giorgio-maggiore': civil('san-marco', [
     form(0, 'proxy', 'Modern proxy for the earlier complex', 'Sagome moderne per il complesso precedente', 'CDDDDC', ['1500', 'giorgio-palladio-church']),
-    form(1, 'proxy', 'Schematic church and monastery massing', 'Volumi schematici della chiesa e del monastero', 'CCDDDC'),
-  ], bi('The 1500 woodcut shows the earlier church, tower and monastery. Their footprints and heights are unresolved. The ordinary modern outlines still stand in for the earlier complex in the 1500 scene. The later harbor wall and the twentieth-century theatre have separate dated changes.', 'La xilografia del 1500 raffigura la chiesa precedente, il campanile e il monastero. Le loro sagome e altezze restano incerte. Nella scena del 1500 il complesso precedente è ancora rappresentato da sagome edilizie moderne generiche. La diga foranea successiva e il teatro novecentesco hanno modifiche datate distinte.')),
+    { ...form(1, 'proxy', 'Schematic church and monastery massing', 'Volumi schematici della chiesa e del monastero', 'CCDDDC'), note: giorgioEarlier },
+    { ...form(6, 'present', 'Palladian church, monastery and bell tower', 'Chiesa palladiana, monastero e campanile', 'CCCCCC',
+      ['1997', 'san-giorgio-bon-1997', 'mase-orthophoto-1994-1998']), note: giorgio1997 },
+    { ...form(7, 'present', 'Palladian church, monastery and bell tower', 'Chiesa palladiana, monastero e campanile', 'CCCCCC',
+      ['today', 'arpav-ctrn-edifici', 'san-giorgio-photo-2023']), note: giorgioToday },
+  ],bi('The 1500 woodcut shows the earlier church, tower and monastery. Their footprints and heights are unresolved. The ordinary modern outlines still stand in for the earlier complex in the 1500 scene. The later harbor wall and the twentieth-century theatre have separate dated changes.', 'La xilografia del 1500 raffigura la chiesa precedente, il campanile e il monastero. Le loro sagome e altezze restano incerte. Nella scena del 1500 il complesso precedente è ancora rappresentato da sagome edilizie moderne generiche. La diga foranea successiva e il teatro novecentesco hanno modifiche datate distinte.')),
   'ponte-della-costituzione': civil('santa-croce', [
-    form(0, 'absent', 'Open channel before the fourth crossing', 'Canale aperto prima del quarto ponte', 'CCCCCC'),
-    form(7, 'present', 'Fourth Grand Canal crossing', 'Quarto ponte sul Canal Grande', 'CCCCCC'),
+    form(0, 'absent', 'Open channel before the fourth crossing', 'Canale aperto prima del quarto ponte', 'CCNNCC'),
+    form(7, 'present', 'Fourth Grand Canal crossing', 'Quarto ponte sul Canal Grande', 'CCCNCC'),
   ], bi('The modern deck width and surface treatment are simplified.', 'La larghezza dell’impalcato e il trattamento delle superfici moderne sono semplificati.')),
   'ponte-degli-scalzi': civil('cannaregio', [
-    form(0, 'absent', 'Open canal before the first crossing', 'Canale aperto prima del primo attraversamento', 'CCCCBB', ['1846']),
-    form(3, 'present', 'Neville’s low iron lattice bridge', 'Ponte ribassato in ferro a traliccio di Neville', 'CCCCBB', ['scalzi-iron-photo', 'scalzi-both-bridges', 'c1886', '1913']),
-    form(6, 'present', 'Miozzi’s single Istrian-stone arch', 'Arcata unica in pietra d’Istria di Miozzi', 'BBCCBB', ['scalzi-stone-span', 'scalzi-both-bridges', 'scalzi-stone-photo']),
+    form(0, 'absent', 'Open canal before the first crossing', 'Canale aperto prima del primo attraversamento', 'CCNNBB', ['1846']),
+    form(3, 'present', 'Neville’s low iron lattice bridge', 'Ponte ribassato in ferro a traliccio di Neville', 'CCCNBB', ['scalzi-iron-photo', 'scalzi-both-bridges', 'c1886', '1913']),
+    form(6, 'present', 'Miozzi’s single Istrian-stone arch', 'Arcata unica in pietra d’Istria di Miozzi', 'BBCNBB', ['scalzi-stone-span', 'scalzi-both-bridges', 'scalzi-stone-photo']),
   ], bi('The 1858 opening supports the c. 1863 edition. The crossing mark in Ettling is unclear. The 1934 photograph places Neville’s bridge closer to the station. Its offset, deck width, supports and stair details are estimated. Miozzi’s 40 m span and mapped plan guide the stone model. Its arch rise, quay levels, steps and ornament are approximate.', 'L’apertura del 1858 attesta la presenza nell’edizione del 1863 circa. Il segno del passaggio nella pianta di Ettling è ambiguo. La foto del 1934 colloca il ponte di Neville più vicino alla stazione. Distanza tra gli assi, larghezza dell’impalcato, sostegni e dettagli delle scale sono stimati. La luce di 40 m e la pianta attuale guidano il modello di Miozzi. Freccia, quote delle rive, gradini e ornamenti sono approssimativi.')),
 }
 
 export const detailedSiteIds = Object.keys(sites).slice(0, 8)
+
+const rialtoBbox = 'bbox=12.33540%2C45.43770%2C12.33650%2C45.43845&width=860&height=820&format=image%2Fpng&styles=&request=GetMap'
+const orthophotoRights = bi('WMS visual comparison. Frame redistribution terms remain unconfirmed.',
+  'Confronto visivo tramite WMS. Le condizioni per la ridistribuzione dei fotogrammi restano da verificare.')
+addReference('rialto-orthophoto-1998', 'Ponte di Rialto · colour orthophoto, sheet 128130', 'MASE Geoportale Nazionale',
+  `http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&${rialtoBbox}&layers=OI.ORTOIMMAGINI.2000.32`, {
+    title: bi('Ponte di Rialto · colour orthophoto, sheet 128130', 'Ponte di Rialto · ortofoto a colori, foglio 128130'),
+    record: 'OI.ORTOIMMAGINI.2000.32 · 128130', depiction: bi('9 July 1998, from the OI.DATEVOLO.2000 index', '9 luglio 1998, dall’indice OI.DATEVOLO.2000'),
+    acquisition: 'inspected', rights: orthophotoRights,
+    limits: bi('Shows in plan the two pale shop-row roofs either side of the central passage and the central roof across them. Pitches, levels and coverings are not legible at the frame’s resolution.',
+      'Mostra in pianta le due coperture chiare delle file di botteghe ai lati del passaggio centrale e la copertura centrale che le attraversa. Pendenze, quote e manti non sono leggibili alla risoluzione del fotogramma.'),
+  })
+addReference('rialto-orthophoto-1996', 'Ponte di Rialto · AIMA frame 128130w', 'AIMA · MASE Geoportale Nazionale',
+  `http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&${rialtoBbox}&layers=OI.ORTOIMMAGINI.1994.32`, {
+    title: bi('Ponte di Rialto · AIMA frame 128130w', 'Ponte di Rialto · fotogramma AIMA 128130w'),
+    record: 'OI.ORTOIMMAGINI.1994.32 · 128130w', depiction: bi('August 1996, from the OI.DATEVOLO.1994 index', 'Agosto 1996, dall’indice OI.DATEVOLO.1994'),
+    acquisition: 'inspected', rights: orthophotoRights,
+    limits: bi('The monochrome frame shows the same two roof bands across the canal. Roof detail is not legible.',
+      'Il fotogramma in bianco e nero mostra le stesse due fasce di copertura sul canale. I dettagli dei tetti non sono leggibili.'),
+  })
+addReference('rialto-roof-photo-2024', 'Rialto Bridge from roof terrace, Venice', 'Gerda Arendt · Wikimedia Commons',
+  'https://commons.wikimedia.org/wiki/File:Rialto_Bridge_from_roof_terrace,_Venice.jpg', {
+    depiction: bi('20 September 2024', '20 settembre 2024'), rights: bi('CC0 1.0', 'CC0 1.0'), acquisition: 'inspected',
+    limits: bi('Taken from the Fondaco dei Tedeschi terrace, the photograph shows the north shop row’s grey-covered roof stepping with the ramps and the gabled roof over the central arch. It is unscaled.',
+      'Scattata dalla terrazza del Fondaco dei Tedeschi, la fotografia mostra la copertura grigia della fila di botteghe a nord, che scende a gradoni con le rampe, e il tetto a capanna sopra l’arco centrale. È priva di scala.'),
+  })
+
+/** Edition-specific attribute evidence that replaces a site form's defaults. */
+export const siteEvidence = {
+  'ponte-di-rialto': {
+    1997: {
+      roof: { grade: 'C', sourceIds: ['rialto-orthophoto-1996', 'rialto-orthophoto-1998', 'rialto-roof-photo-2024'], note: bi(
+        'The August 1996 and 9 July 1998 frames bracket the edition and show the two shop-row roofs and the central roof in plan. Their profile is not legible there. The central gable follows the 2024 photograph, which shows continuous roofs stepping down the ramps; the model’s separate gable over each shop is schematic.',
+        'I fotogrammi dell’agosto 1996 e del 9 luglio 1998 precedono e seguono l’edizione e mostrano in pianta le coperture delle due file di botteghe e quella centrale. Il loro profilo non vi è leggibile. Il tetto a capanna centrale segue la fotografia del 2024, che mostra coperture continue a gradoni lungo le rampe; il tetto a capanna distinto per ogni bottega nel modello è schematico.') },
+    },
+    today: {
+      roof: { grade: 'C', sourceIds: ['rialto-roof-photo-2024'], note: bi(
+        'The photograph of 20 September 2024 shows the gabled roof over the central arch and the shop-row roofs as continuous slopes stepping down the ramps under a grey covering. The central gable and the general layout follow it. The model gives each shop its own gable, so the shop roofs are schematic and the roof stays C. Pitches and levels are estimated.',
+        'La fotografia del 20 settembre 2024 mostra il tetto a capanna sopra l’arco centrale e le coperture delle botteghe come falde continue che scendono a gradoni lungo le rampe sotto un manto grigio. Il tetto centrale e la disposizione generale la seguono. Il modello assegna a ogni bottega un proprio tetto a capanna, perciò le coperture delle botteghe sono schematiche e il tetto resta C. Pendenze e quote sono stimate.') },
+    },
+  },
+  'san-giorgio-maggiore': {
+    1997: {
+      height: { grade: 'C', sourceIds: ['san-giorgio-mazzoleni-south', 'san-giorgio-mazzoleni-transverse', '1997'], note: bi(
+        'The church and monastery take pipeline heights inferred from their type. The bell tower follows Mazzoleni’s 1970 survey, which puts the roof seat at about 56–57 m and the apex at about 69–70.5 m above the drawn church grade. The tower’s threshold and its tie to ZMPS are unknown, so the tower’s own wall card keeps a placeholder grade for that datum.',
+        'Chiesa e monastero hanno altezze dedotte dalla tipologia tramite la pipeline. Il campanile segue il rilievo di Mazzoleni del 1970, che colloca l’imposta della copertura a circa 56–57 m e la punta a circa 69–70,5 m sopra il piano di campagna disegnato per la chiesa. La soglia del campanile e il raccordo allo ZMPS restano ignoti, perciò la scheda del muro del campanile mantiene un grado segnaposto per quel riferimento.') },
+      roof: { grade: 'C', sourceIds: ['san-giorgio-bon-1997', 'mase-orthophoto-1994-1998'], note: bi(
+        'Bon’s photograph shows the dome, the tower’s green cladding and the monastery’s pitched roofs, and the August 1996 frame shows the roofs in plan. Pitches and coverings are inferred.',
+        'La fotografia di Bon mostra la cupola, il rivestimento verde del campanile e i tetti a falde del monastero; il fotogramma dell’agosto 1996 mostra i tetti in pianta. Pendenze e manti sono dedotti.') },
+      appearance: { grade: 'C', sourceIds: ['san-giorgio-bon-1997'], note: bi(
+        'Bon’s photograph depicts the white façade, the dome and the brick tower with its green cladding. The drawn walls use generic finishes, so the appearance stays C.',
+        'La fotografia di Bon raffigura la facciata bianca, la cupola e il campanile in laterizio con il rivestimento verde. I muri disegnati hanno finiture generiche, perciò l’aspetto resta C.') },
+    },
+    today: {
+      height: { grade: 'C', sourceIds: ['arpav-ctrn-edifici', 'san-giorgio-mazzoleni-south', 'san-giorgio-mazzoleni-transverse'], note: bi(
+        'The church body takes its CTRN eaves and the monastery ranges take pipeline heights inferred from their type. The bell tower follows Mazzoleni’s 1970 survey, as in 1997, which puts the roof seat at about 56–57 m and the apex at about 69–70.5 m above the drawn church grade. The tower’s threshold and its tie to ZMPS remain unknown.',
+        'Il corpo della chiesa ha la gronda CTRN e i corpi del monastero hanno altezze dedotte dalla tipologia tramite la pipeline. Il campanile segue il rilievo di Mazzoleni del 1970, come nel 1997, che colloca l’imposta della copertura a circa 56–57 m e la punta a circa 69–70,5 m sopra il piano di campagna disegnato per la chiesa. Restano ignoti la soglia del campanile e il raccordo allo ZMPS.') },
+      roof: { grade: 'C', sourceIds: ['san-giorgio-photo-2023'], note: bi(
+        'The 2023 photograph shows the dome, the tower’s green cladding and the monastery’s pitched tiled roofs. Pitches and coverings are inferred.',
+        'La fotografia del 2023 mostra la cupola, il rivestimento verde del campanile e i tetti a falde in coppi del monastero. Pendenze e manti sono dedotti.') },
+      appearance: { grade: 'C', sourceIds: ['san-giorgio-photo-2023'], note: bi(
+        'The 2023 photograph depicts the white façade, the dome and the brick tower with its green cladding. The drawn walls use generic finishes, so the appearance stays C.',
+        'La fotografia del 2023 raffigura la facciata bianca, la cupola e il campanile in laterizio con il rivestimento verde. I muri disegnati hanno finiture generiche, perciò l’aspetto resta C.') },
+    },
+  },
+  // The plans, views and photographs the forms cite cannot measure height; the CTRN survey of the standing building can.
+  // 1913 takes the same reading in src/fondaco-1913-evidence.js.
+  'fondaco-dei-tedeschi': Object.fromEntries(['c1729', '1846', 'c1863', 'c1886', '1997', 'today'].map((eraId) => [eraId, {
+    height: { grade: 'C', sourceIds: ['arpav-ctrn-edifici', 'fondaco-dei-tedeschi-osm'], note: bi(
+      'The walls keep the model’s 21.8 m eaves in every edition from c. 1729. CTRN record 2848228, wholly within the mapped outline, and record 2848960, about 87% within it, measure the standing building at 21.06 m and 20.08 m from foot to eaves. The building rebuilt after the 1505 fire still stands, so the height is carried to this edition at C. Window levels and arch heights are schematic.',
+      'I muri mantengono la gronda del modello a 21,8 m in tutte le edizioni dal 1729 circa. La scheda CTRN 2848228, interamente compresa nella sagoma cartografata, e la scheda 2848960, compresa per circa l’87%, misurano l’edificio esistente a 21,06 m e 20,08 m dal piede alla gronda. L’edificio ricostruito dopo l’incendio del 1505 è ancora in piedi, perciò l’altezza è riportata a questa edizione con grado C. Le quote delle finestre e delle arcate sono schematiche.') },
+  }])),
+}
 
 export const positionSources = Object.fromEntries(places.filter(({ id }) => sites[id]).map((place) => [
   place.id,
@@ -240,6 +356,16 @@ export const placeEvents = Object.fromEntries(places.filter(({ id }) => placesWi
 ]))
 
 addReference('rialto-size', 'Ponte di Rialto', 'Italia.it', 'https://www.italia.it/it/veneto/venezia/ponte-di-rialto')
+addReference('rialto-inscription-1591', 'Inscription Ponte Rialto', 'Abxbay · Wikimedia Commons', 'https://commons.wikimedia.org/wiki/File:Inscription_Ponte_Rialto.jpg', {
+  depiction: bi('Photographed 3 June 2011', 'Fotografata il 3 giugno 2011'), rights: bi('CC BY-SA 3.0', 'CC BY-SA 3.0'), acquisition: 'inspected',
+  limits: bi('The photograph shows a dedication slab on the bridge reading “Paschale Ciconia Venetiar. Duce anno Christi MDXCI urbis conditae MCLXX”, followed by the three procurators in charge. It dates the bridge to 1591 but not the opening to pedestrians or the completion of the shops.',
+    'La fotografia mostra una lapide dedicatoria sul ponte con la scritta «Paschale Ciconia Venetiar. Duce anno Christi MDXCI urbis conditae MCLXX», seguita dai nomi dei tre procuratori incaricati. Data il ponte al 1591, ma non l’apertura ai pedoni né il completamento delle botteghe.'),
+})
+// The 1590 and 1592 dates rest on Malgarotto alone. The inscription records the disagreement
+// without confirming either date, so both events still need a primary record.
+for (const event of placeEvents['ponte-di-rialto'].filter(({ earliest }) => earliest === 1590 || earliest === 1592)) {
+  event.sourceIds.push('rialto-inscription-1591')
+}
 addReference('campanile-cap', 'Campanile', 'Procuratoria di San Marco', 'https://www.basilicasanmarco.it/basilica/campanile-2/')
 addReference('guglie-earlier', 'Ponte di Cannaregio', 'Giuseppe Tassini / Conoscere Venezia', 'https://www.conoscerevenezia.it/?p=37190')
 addReference('guglie-accessibilita', 'Ponte delle Guglie · scheda 10', 'Valeria Tatano · Università Iuav di Venezia', 'https://hdl.handle.net/11578/274793', {
@@ -314,8 +440,16 @@ export function datedEvent(id, earliest, latest, en, it, note, sourceIds, status
   return { id, earliest, latest, title: bi(en, it), note, sourceIds, status }
 }
 
+addReference('campanile-sanudo-1513', 'I diarii di Marino Sanuto, vol. XVI (1886), col. 140', 'Getty Research Institute · Internet Archive',
+  'https://archive.org/details/idiariidimarinos16sanu/page/n81/mode/1up', {
+    record: 'col. 140, April 1513', publication: bi('1886', '1886'), acquisition: 'inspected',
+    limits: bi('Sanudo’s diary for April 1513 records a young patrician killed falling from the scaffolding of the San Marco campanile, “che si lavora la zima”, whose top was then being built. It does not date the 1489 lightning strike or the placing of the angel.',
+      'Il diario di Sanudo dell’aprile 1513 registra la morte di un giovane patrizio caduto dalle impalcature del campanile di San Marco, «che si lavora la zima», la cui sommità era allora in costruzione. Non data il fulmine del 1489 né la collocazione dell’angelo.'),
+  })
 placeEvents['campanile-di-san-marco'].unshift(datedEvent('campanile-cap-replacement', 1489, 1513, 'Timber cap and subsequent spire', 'Copertura lignea e cuspide successiva',
-  bi('Lightning tore off the spire in 1489. A plank roof covered the tower until restoration after the 1511 earthquake. The angel was placed on the new spire on 6 July 1513.', 'Un fulmine divelse la cuspide nel 1489. Un tetto di tavole coprì il campanile fino al restauro seguito al terremoto del 1511. L’angelo fu collocato sulla nuova cuspide il 6 luglio 1513.'), ['1500', 'campanile-cap']))
+  bi('Lightning tore off the spire in 1489. A plank roof covered the tower until restoration after the 1511 earthquake. The angel was placed on the new spire on 6 July 1513. Sanudo’s diary records work on the top of the tower in April 1513, which supports the end of the interval. The 1489 lightning strike and the day of the angel rest on the Procuratoria alone.',
+    'Un fulmine divelse la cuspide nel 1489. Un tetto di tavole coprì il campanile fino al restauro seguito al terremoto del 1511. L’angelo fu collocato sulla nuova cuspide il 6 luglio 1513. Il diario di Sanudo registra lavori alla sommità della torre nell’aprile 1513, il che conferma la fine dell’intervallo. Il fulmine del 1489 e il giorno dell’angelo si basano solo sulla Procuratoria.'),
+  ['1500', 'campanile-cap', 'campanile-sanudo-1513']))
 placeEvents['ponte-delle-guglie'].unshift(datedEvent('guglie-stone-replacement', 1580, 1580, 'Stone and brick crossing', 'Ponte in pietra e laterizio',
   bi('The stone crossing replaced the documented timber predecessor. Confirm the original works record.', 'Il ponte in pietra sostituì il precedente in legno documentato. Verificare il documento originale di cantiere.'), ['guglie-earlier', 'ponte-delle-guglie-1823']))
 export const arsenaleCrossings = {
@@ -362,9 +496,17 @@ positionSources['fondaco-dei-tedeschi'] = addReference('fondaco-dei-tedeschi-osm
   acquisition: 'atlas', rights: bi('ODbL 1.0', 'ODbL 1.0'),
 })
 addReference('fondaco-fire', 'Fondaco dei Tedeschi', 'Venice Tourism', 'https://www.venice-tourism.com/en/places/san-marco-district/fondaco-dei-tedeschi')
+addReference('fondaco-sanudo-1505', 'I diarii di Marino Sanuto, vol. VI (1881), col. 126', 'Getty Research Institute · Internet Archive',
+  'https://archive.org/details/idiariidimarinos06sanu/page/n70/mode/1up', {
+    record: 'col. 126, January 1505', publication: bi('1881', '1881'), acquisition: 'inspected',
+    limits: bi('Sanudo records that on the night before 28 January fire broke out “a Rialto nel fontego di todeschi” and burned it entirely. The page is headed January 1505 (1504 in the Venetian calendar). It gives no plan of the depot.',
+      'Sanudo registra che nella notte precedente il 28 gennaio scoppiò un incendio «a Rialto nel fontego di todeschi», che bruciò interamente. La pagina reca l’intestazione gennaio 1505 (1504 secondo il calendario veneziano). Non fornisce una pianta del fondaco.'),
+  })
 placeEvents['fondaco-dei-tedeschi'] = [
   datedEvent('fondaco-1505-fire', 1505, 1505, 'Fire destroys earlier depot', 'L’incendio distrugge il fondaco precedente',
-    bi('The exact geometry of the earlier depot is unresolved.', 'La geometria esatta del fondaco precedente resta incerta.'), ['fondaco-fire']),
+    bi('Marin Sanudo’s diary records the fire on the night of 27–28 January 1505. The exact geometry of the earlier depot is unresolved.',
+      'Il diario di Marin Sanudo registra l’incendio nella notte tra il 27 e il 28 gennaio 1505. La geometria esatta del fondaco precedente resta incerta.'),
+    ['fondaco-fire', 'fondaco-sanudo-1505'], 'contemporary-record'),
   datedEvent('fondaco-2016-intervention', 2016, 2016, 'Conversion and roof terrace', 'Riuso e terrazza in copertura',
     bi('The conservation dossier shows the terrace and renovated Grand Canal façade.', 'La documentazione del restauro mostra terrazza e facciata rinnovata sul Canal Grande.'), ['fondaco-oma']),
 ]
@@ -382,17 +524,65 @@ addReference('costituzione-conoscerevenezia', 'Ponte della Costituzione o Calatr
   acquisition: 'inspected',
   limits: bi('States that the bridge opened to pedestrians on the night of 11 September 2008.', 'Indica che il ponte fu aperto al transito pedonale la notte dell’11 settembre 2008.'),
 })
-for (const [place, event, sourceId] of [
+addReference('campanile-donghi-1913-statistics', 'La ricostruzione del Campanile di S. Marco a Venezia · Dati statistici', 'Daniele Donghi · Giornale del Genio Civile',
+  'https://elparondecasa.net/wp-content/uploads/2021/06/daniele-donghi-campanile-di-san-marco-el-paron-de-casa-venezia1600-download-pdf.pdf#page=43', {
+    record: 'p. 362', publication: bi('30 June 1913', '30 giugno 1913'), acquisition: 'inspected',
+    limits: bi('The report’s statistics list “Caduta del campanile, 14 luglio 1902” and “Inaugurazione del nuovo Campanile, 25 aprile 1912”.',
+      'I dati statistici della relazione riportano «Caduta del campanile, 14 luglio 1902» e «Inaugurazione del nuovo Campanile, 25 aprile 1912».'),
+  })
+addReference('san-giorgio-levi-1890', 'Cesare Augusto Levi · I campanili di Venezia (1890), §67, p. 42', 'Internet Archive',
+  'https://archive.org/details/icampanilidivene00levi/page/n43/mode/1up', {
+    record: '§67, p. 42', publication: bi('1890', '1890'), acquisition: 'inspected',
+    limits: bi('Levi records that the earlier bell tower fell on 27 February 1774 and that the present one, about 63 m high, to a design by Benedetto Buratti, was completed on 24 December 1791. He cites Zanotto and Gallicciolli.',
+      'Levi registra che il campanile precedente crollò il 27 febbraio 1774 e che quello attuale, alto circa 63 m, su disegno di Benedetto Buratti, fu compiuto il 24 dicembre 1791. Cita Zanotto e Gallicciolli.'),
+  })
+addReference('giorgio-cini-census', 'Teatro Verde · Censimento delle architetture italiane dal 1945 ad oggi', 'Ministero della cultura · DGCC',
+  'https://censimentoarchitetturecontemporanee.cultura.gov.it/scheda-opera?id=4627', {
+    acquisition: 'inspected',
+    limits: bi('States that Vittorio Cini established the Fondazione Giorgio Cini in 1951, that work on the Teatro Verde began in September 1952 and that the theatre was inaugurated on 11 July 1954.',
+      'Riferisce che Vittorio Cini istituì la Fondazione Giorgio Cini nel 1951, che i lavori del Teatro Verde iniziarono nel settembre 1952 e che il teatro fu inaugurato l’11 luglio 1954.'),
+  })
+addReference('santa-lucia-vallot-jury-1935', 'Virgilio Vallot · Progetti per Venezia', 'Università Iuav di Venezia · Archivio Progetti',
+  'https://web.archive.org/web/20240712155337/https://www5.iuav.it/homepage/webgraphics/IUAV-PAGINE.INTERNE/IUAV-MOSTREONLINE/VALLOT/vallot.htm', {
+    title: bi('Virgilio Vallot · Progetti per Venezia (Iuav online exhibition, archived 12 July 2024)', 'Virgilio Vallot · Progetti per Venezia (mostra online Iuav, copia del 12 luglio 2024)'),
+    record: 'Relazione [1. stesura], 6 luglio 1935', acquisition: 'inspected',
+    limits: bi('The Archivio Progetti exhibition, curated by Sabina Carboni, quotes the jury’s report of 6 July 1935 on the competition for the new Santa Lucia passenger building: after sessions on 5 and 6 July the jury gave first place to Vallot’s project by four votes to three. It also shows his competition drawings, Solutions A and B, dated 1934.',
+      'La mostra dell’Archivio Progetti, a cura di Sabina Carboni, cita la relazione della commissione del 6 luglio 1935 sul concorso per il nuovo fabbricato viaggiatori di Santa Lucia: dopo le sedute del 5 e 6 luglio la commissione assegnò il primo posto al progetto di Vallot con quattro voti contro tre. Mostra anche i disegni di concorso, Soluzioni A e B, datati 1934.'),
+  })
+addReference('santa-lucia-santuario', 'Il Santuario', 'Santuario di Santa Lucia, San Geremia', 'https://www.santuariodilucia.it/en/project/sanctuary/', {
+  acquisition: 'inspected',
+  limits: bi('States that the church and convent were demolished in 1861–63 for the railway station, after the relics were moved to San Geremia on 11 July 1860.',
+    'Indica che chiesa e convento furono demoliti nel 1861–63 per la stazione ferroviaria, dopo la traslazione delle reliquie a San Geremia l’11 luglio 1860.'),
+})
+addReference('santa-lucia-tassini-1863', 'Curiosità veneziane, “S. Lucia”', 'Giuseppe Tassini · Venezia: Cecchini, 1863, pp. 332–333', 'https://archive.org/details/bub_gb_xDDJWqHXBpEC', {
+  publication: bi('1863', '1863'), acquisition: 'inspected',
+  limits: bi('Written while the station was being built: the church was destroyed in 1860, after the saint’s body was laid in the parish church.',
+    'Scritto mentre si costruiva la stazione: la chiesa fu distrutta nel 1860, dopo la deposizione del corpo della santa nella parrocchiale.'),
+})
+for (const [place, event, sourceId, status = 'corroborated'] of [
   ['san-stae', 'san-stae-1127', 'san-stae-veneziamuseo'],
   ['san-stae', 'san-stae-1709', 'san-stae-veneziamuseo'],
   ['ponte-della-costituzione', 'ponte-della-costituzione-2007', 'costituzione-archiportale-2007'],
   ['ponte-della-costituzione', 'ponte-della-costituzione-2008', 'costituzione-conoscerevenezia'],
+  ['campanile-di-san-marco', 'campanile-di-san-marco-1902', 'campanile-donghi-1913-statistics', 'contemporary-record'],
+  ['campanile-di-san-marco', 'campanile-di-san-marco-1912', 'campanile-donghi-1913-statistics', 'contemporary-record'],
+  ['san-giorgio-maggiore', 'san-giorgio-maggiore-1791', 'san-giorgio-levi-1890'],
+  ['san-giorgio-maggiore', 'san-giorgio-maggiore-1951', 'giorgio-cini-census'],
+  // Registered with the early rail yard in evidence-revisions.js.
+  ['santa-lucia', 'santa-lucia-1861', 'santa-lucia-tassini'],
+  ['santa-lucia', 'santa-lucia-1861', 'santa-lucia-santuario'],
+  ['santa-lucia', 'santa-lucia-1861', 'santa-lucia-tassini-1863'],
+  ['santa-lucia', 'santa-lucia-1934', 'santa-lucia-vallot-jury-1935', 'contemporary-record'],
 ]) {
   const dated = placeEvents[place].find(({ id }) => id === event)
   if (!dated) throw new Error('Missing dated event ' + event)
   dated.sourceIds.push(sourceId)
-  dated.status = 'corroborated'
+  dated.status = status
 }
+// The 1934 competition was decided by the jury on 6 July 1935.
+placeEvents['santa-lucia'].find(({ id }) => id === 'santa-lucia-1934').latest = 1935
+// Tassini (1863) dates the church's destruction to 1860 and the sanctuary to 1861–63.
+Object.assign(placeEvents['santa-lucia'].find(({ id }) => id === 'santa-lucia-1861'), { earliest: 1860, latest: 1863 })
 
 placeEvents['ponte-dell-accademia'].push(
   datedEvent('accademia-1986-structure', 1986, 1986, 'Wood-clad steel replaces the timber structure', 'L’acciaio rivestito in legno sostituisce la struttura lignea',

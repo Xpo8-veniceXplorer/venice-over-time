@@ -84,7 +84,7 @@ export const sanNicoloPacket = {
         en: 'A narrow ground patch joins the surveyed basilica site to the schematic monastery ground. The historical ground level and the shape of the shore are unresolved.',
         it: 'Una stretta area di appoggio collega il sito rilevato della basilica al terreno schematico del monastero. La quota storica del suolo e il profilo della riva restano incerti.',
       },
-      grades: { position: 'C', footprint: 'D', height: 'D', roof: 'D', appearance: 'D', date: 'C' },
+      grades: { position: 'C', footprint: 'D', height: 'D', roof: 'N', appearance: 'D', date: 'C' },
       sourceIds: ['san-nicolo-survey', 'san-nicolo-registration'],
     },
   }, {

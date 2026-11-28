@@ -9,26 +9,26 @@
   },
   "attachment": {
     "city1997": {
-      "attached": 25321,
+      "attached": 25310,
       "componentsByGrade": {
-        "B": 2820,
-        "C": 1720
+        "B": 2818,
+        "C": 1716
       },
       "fullOutlineRecords": {
-        "largestOverlap": 460,
-        "mostlyOffStock": 39,
+        "largestOverlap": 457,
+        "mostlyOffStock": 42,
         "otherComponent": 5,
         "unattached": 30
       },
       "mixedComponents": {
-        "count": 2329,
-        "meanShiftM": 0.056,
+        "count": 2327,
+        "meanShiftM": 0.055,
         "p10ShiftM": -1.81,
         "p90ShiftM": 2.13
       },
-      "recordsUsed": 17843,
-      "unambiguous": 15414,
-      "unattached": 5510,
+      "recordsUsed": 17835,
+      "unambiguous": 15412,
+      "unattached": 5521,
       "validRecords": 30831
     },
     "method": "centroid within one stock component; unambiguous when every vertex lies within the tolerance",
@@ -123,17 +123,17 @@
       },
       "castello": {
         "byGrade": {
-          "B": 637,
+          "B": 636,
           "C": 615
         },
         "bySource": {
-          "arpav-ctrn-edifici": 1001,
+          "arpav-ctrn-edifici": 1000,
           "ctrn-block-median": 31,
           "ctrn-type-median": 155,
           "osm-height": 44,
           "osm-levels": 21
         },
-        "total": 1252
+        "total": 1251
       },
       "dorsoduro": {
         "byGrade": {
@@ -207,34 +207,34 @@
       },
       "santa-croce": {
         "byGrade": {
-          "B": 310,
-          "C": 423
+          "B": 309,
+          "C": 414
         },
         "bySource": {
-          "arpav-ctrn-edifici": 530,
+          "arpav-ctrn-edifici": 525,
           "ctrn-block-median": 31,
           "ctrn-type-median": 63,
-          "osm-height": 45,
+          "osm-height": 40,
           "osm-levels": 64
         },
-        "total": 733
+        "total": 723
       }
     },
     "byGrade": {
-      "B": 2820,
-      "C": 3393
+      "B": 2818,
+      "C": 3384
     },
     "bySource": {
-      "arpav-ctrn-edifici": 4540,
+      "arpav-ctrn-edifici": 4534,
       "ctrn-block-median": 251,
       "ctrn-type-median": 696,
-      "osm-height": 441,
+      "osm-height": 436,
       "osm-levels": 285
     },
-    "total": 6213
+    "total": 6202
   },
   "coverage": {
-    "city1997SurveyPercent": 73.07,
+    "city1997SurveyPercent": 73.11,
     "city1997WithSourcePercent": 100,
     "population": "candidate OSM stock footprint IDs",
     "todaySurveyPercent": 73.28,
@@ -250,18 +250,18 @@
     "bakeMaskStockOmitted": 35,
     "signed1997HeightGradeConflicts": {
       "data/district-work/dorsoduro-1997-ordinary-review.json": 666,
-      "data/district-work/santa-croce-1997-ordinary-review.json": 730
+      "data/district-work/santa-croce-1997-ordinary-review.json": 720
     }
   },
   "post1997": {
     "alsoInGiudeccaCutout": 10,
     "inventoryEntries": {
       "handled-by-bake": 7,
-      "omit": 4,
+      "omit": 7,
       "reference": 2,
       "unresolved": 3
     },
-    "stockOmitted": 10,
+    "stockOmitted": 21,
     "unresolvedRetained": 7
   },
   "today": {

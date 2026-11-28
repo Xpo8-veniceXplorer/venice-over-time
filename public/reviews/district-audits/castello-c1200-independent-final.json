@@ -1,0 +1,1622 @@
+{
+  "area": "castello",
+  "edition": "c1200",
+  "key": "castello/c1200",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final review · Castello (Claude)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/castello-c1200-independent-final.json",
+  "note": {
+    "en": "A seeded draw of 12 of 1,950 Castello roof units and open plots, with the medieval Arsenale, the Castello grounds and three parish churches, found five failed attributes: ground, marsh and channel patches graded D for a roof they do not have. They are now N, as in c. 1346, and the re-check of those five passes. Every sampled house follows the documented setting, storey, height and covering rules, and the fixed cameras show nothing wrong.",
+    "it": "Un’estrazione con seme fisso di 12 tra 1.950 unità di tetto e lotti liberi di Castello, con l’Arsenale medievale, i terreni di Castello e tre chiese parrocchiali, ha trovato cinque attributi errati: terreni, barene e un canale con grado D per una copertura che non hanno. Ora sono N, come nel 1346 circa, e la nuova verifica dei cinque è positiva. Ogni casa del campione segue le regole documentate di ambito, piani, altezza e copertura, e le inquadrature fisse non mostrano errori."
+  },
+  "reviewedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
+  "scope": "Final single-pass review under the owner’s rules of 28 November, after the last re-bake (PR #265), by a reviewer who built none of the row.",
+  "sample": {
+    "run": "castello-c1200-final-0beff464",
+    "population": 1950,
+    "ordinaryCount": 12,
+    "ordinary": [
+      "c1200-epfl1808-8955-block-30c35d3d62ea4d5d",
+      "c1200-epfl1808-7639-block-c853fcd7ac5a4731",
+      "c1200-epfl1808-7584-block-63613c696cbecd95",
+      "c1200-epfl1808-8553-block-a40301a353bd8bd6",
+      "c1200-epfl1808-9232-block-73046cdcd290ce08",
+      "c1200-epfl1808-9168-block-32598dceb36c8866",
+      "c1200-epfl1808-7674-block-06a04d80b9f1e215",
+      "c1200-epfl1808-14211-block-e27c826c30399d04",
+      "c1200-epfl1808-8547-block-e8a1283e5e295966",
+      "c1200-epfl1808-9339-block-6c89d49cdc3d6265",
+      "c1200-epfl1808-9115-way-11919-block-e62479f650889e81",
+      "c1200-epfl1808-7677-block-b42aa1ac0466bba2"
+    ],
+    "mandatory": [
+      "medieval-castello-parish-ground",
+      "medieval-castello-olivolo-approach",
+      "medieval-arsenale-yard-ground-early",
+      "medieval-zanipolo-marsh",
+      "medieval-arsenale-vecchio",
+      "medieval-san-daniele-lake",
+      "medieval-castello-olivolo-channel",
+      "medieval-olivolo-precinct",
+      "medieval-arsenale-old-sheds",
+      "medieval-arsenale-walls",
+      "medieval-arsenale-corner-towers",
+      "medieval-arsenale-water-gate",
+      "c1200-church-san-pietro-di-castello",
+      "c1200-church-san-zaccaria",
+      "c1200-church-santa-maria-formosa"
+    ],
+    "landscapeCheckedFromCameras": [
+      "c1200-built-ground-castello-1",
+      "c1200-built-ground-castello-2",
+      "c1200-built-ground-castello-3",
+      "c1200-built-ground-castello-4",
+      "c1200-built-ground-castello-5",
+      "c1200-built-ground-castello-6",
+      "c1200-olivolo-1",
+      "c1200-olivolo-channel-1",
+      "c1200-olivolo-channel-2",
+      "c1200-rivoalto-flats-1",
+      "c1200-rivoalto-flats-2",
+      "c1200-rivoalto-flats-3",
+      "c1200-rivoalto-flats-4",
+      "c1200-rivoalto-flats-5",
+      "c1200-rivoalto-flats-6",
+      "c1200-rivoalto-flats-7"
+    ],
+    "method": "Python: sort the Castello roof-unit and open-plot IDs of data/period-city/blocks-c1200.geojson.gz by hashlib.sha256(json.dumps([\"castello\", \"c1200\", run, id], ensure_ascii=False).encode()).hexdigest(), then ID; take the first 12"
+  },
+  "ordinaryChecks": "Each sampled house and plot was read from data/period-city/blocks-c1200.geojson.gz and checked against docs/period-city-medieval-blocks.md: setting, wall, covering, storeys within the setting range and no more than the 1500 storeys, masonry heights from Dorigo’s domus a statio (4.45, 8.88 and 12.43 m) and 3.1 m timber storeys, and the profile reasoning and grades. Plots carry height and roof N.",
+  "mandatoryChecks": "Every site feature and parish church record was read with its grades, reasoning and sources; the Arsenale features carry no D, as the detailed-site rule requires after 900.",
+  "score": {
+    "ordinaryAttributes": 64,
+    "ordinaryFailed": 0,
+    "mandatoryApplicable": 87,
+    "mandatoryFailed": 5,
+    "combinedApplicable": 151,
+    "combinedFailed": 5,
+    "failurePercent": 3.31,
+    "threshold": 2,
+    "basis": "Shipped state at the reviewed revision. Ordinary walls count six attributes, open plots four; mandatory features count their non-N attributes and each dated event its date.",
+    "afterCorrection": {
+      "combinedFailed": 0,
+      "failurePercent": 0.0,
+      "recheck": "Only the five fixed features were re-checked (owner rule 4); all five now carry roof N with the reason the accuracy standard gives."
+    }
+  },
+  "decisions": {
+    "ordinary": [
+      {
+        "id": "c1200-epfl1808-8955-block-30c35d3d62ea4d5d",
+        "kind": "roof-unit",
+        "setting": "outskirts",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1500 roof unit clipped to the dated built ground of this edition"
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1500 roof unit outline after the canal, site and precinct cuts"
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "outskirts, timber: 1 storeys (1500 estimate 3) gives 3.1 m by the rule"
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "straw-thatch by the covering rule for timber in the outskirts setting"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "timber drawn from the setting's material share"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Inside the dated edge of built ground for this edition"
+          }
+        }
+      },
+      {
+        "id": "c1200-epfl1808-7639-block-c853fcd7ac5a4731",
+        "kind": "open-plot",
+        "setting": "outskirts",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Open plot in the outskirts setting, drawn from the setting share (profile reasoning)"
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Open plot in the outskirts setting, drawn from the setting share (profile reasoning)"
+          },
+          "height": {
+            "grade": "N",
+            "supportsGrade": null,
+            "basis": "Open plot: no height"
+          },
+          "roof": {
+            "grade": "N",
+            "supportsGrade": null,
+            "basis": "Open plot: no roof"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Open plot in the outskirts setting, drawn from the setting share (profile reasoning)"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Open plot in the outskirts setting, drawn from the setting share (profile reasoning)"
+          }
+        }
+      },
+      {
+        "id": "c1200-epfl1808-7584-block-63613c696cbecd95",
+        "kind": "roof-unit",
+        "setting": "core",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1500 roof unit clipped to the dated built ground of this edition"
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1500 roof unit outline after the canal, site and precinct cuts"
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "core, timber: 1 storeys (1500 estimate 2) gives 3.1 m by the rule"
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "shingle by the covering rule for timber in the core setting"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "timber drawn from the setting's material share"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Inside the dated edge of built ground for this edition"
+          }
+        }
+      },
+      {
+        "id": "c1200-epfl1808-8553-block-a40301a353bd8bd6",
+        "kind": "roof-unit",
+        "setting": "outskirts",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1500 roof unit clipped to the dated built ground of this edition"
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1500 roof unit outline after the canal, site and precinct cuts"
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "outskirts, timber: 1 storeys (1500 estimate 2) gives 3.1 m by the rule"
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "straw-thatch by the covering rule for timber in the outskirts setting"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "timber drawn from the setting's material share"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Inside the dated edge of built ground for this edition"
+          }
+        }
+      },
+      {
+        "id": "c1200-epfl1808-9232-block-73046cdcd290ce08",
+        "kind": "roof-unit",
+        "setting": "outskirts",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1500 roof unit clipped to the dated built ground of this edition"
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1500 roof unit outline after the canal, site and precinct cuts"
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "outskirts, timber: 1 storeys (1500 estimate 2) gives 3.1 m by the rule"
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "straw-thatch by the covering rule for timber in the outskirts setting"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "timber drawn from the setting's material share"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Inside the dated edge of built ground for this edition"
+          }
+        }
+      },
+      {
+        "id": "c1200-epfl1808-9168-block-32598dceb36c8866",
+        "kind": "roof-unit",
+        "setting": "outskirts",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1500 roof unit clipped to the dated built ground of this edition"
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1500 roof unit outline after the canal, site and precinct cuts"
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "outskirts, timber: 1 storeys (1500 estimate 3) gives 3.1 m by the rule"
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "straw-thatch by the covering rule for timber in the outskirts setting"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "timber drawn from the setting's material share"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Inside the dated edge of built ground for this edition"
+          }
+        }
+      },
+      {
+        "id": "c1200-epfl1808-7674-block-06a04d80b9f1e215",
+        "kind": "roof-unit",
+        "setting": "outskirts",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1500 roof unit clipped to the dated built ground of this edition"
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1500 roof unit outline after the canal, site and precinct cuts"
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "outskirts, altinella-brick: 1 storeys (1500 estimate 4) gives 4.45 m by the rule"
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "shingle by the covering rule for altinella-brick in the outskirts setting"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "altinella-brick drawn from the setting's material share"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Inside the dated edge of built ground for this edition"
+          }
+        }
+      },
+      {
+        "id": "c1200-epfl1808-14211-block-e27c826c30399d04",
+        "kind": "roof-unit",
+        "setting": "outskirts",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1500 roof unit clipped to the dated built ground of this edition"
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1500 roof unit outline after the canal, site and precinct cuts"
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "outskirts, timber: 1 storeys (1500 estimate 2) gives 3.1 m by the rule"
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "straw-thatch by the covering rule for timber in the outskirts setting"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "timber drawn from the setting's material share"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Inside the dated edge of built ground for this edition"
+          }
+        }
+      },
+      {
+        "id": "c1200-epfl1808-8547-block-e8a1283e5e295966",
+        "kind": "open-plot",
+        "setting": "outskirts",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Open plot in the outskirts setting, drawn from the setting share (profile reasoning)"
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Open plot in the outskirts setting, drawn from the setting share (profile reasoning)"
+          },
+          "height": {
+            "grade": "N",
+            "supportsGrade": null,
+            "basis": "Open plot: no height"
+          },
+          "roof": {
+            "grade": "N",
+            "supportsGrade": null,
+            "basis": "Open plot: no roof"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Open plot in the outskirts setting, drawn from the setting share (profile reasoning)"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Open plot in the outskirts setting, drawn from the setting share (profile reasoning)"
+          }
+        }
+      },
+      {
+        "id": "c1200-epfl1808-9339-block-6c89d49cdc3d6265",
+        "kind": "roof-unit",
+        "setting": "core",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1500 roof unit clipped to the dated built ground of this edition"
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "1500 roof unit outline after the canal, site and precinct cuts"
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "core, timber: 1 storeys (1500 estimate 2) gives 3.1 m by the rule"
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "shingle by the covering rule for timber in the core setting"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "timber drawn from the setting's material share"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Inside the dated edge of built ground for this edition"
+          }
+        }
+      },
+      {
+        "id": "c1200-epfl1808-9115-way-11919-block-e62479f650889e81",
+        "kind": "open-plot",
+        "setting": "outskirts",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Open plot in the outskirts setting, drawn from the setting share (profile reasoning)"
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Open plot in the outskirts setting, drawn from the setting share (profile reasoning)"
+          },
+          "height": {
+            "grade": "N",
+            "supportsGrade": null,
+            "basis": "Open plot: no height"
+          },
+          "roof": {
+            "grade": "N",
+            "supportsGrade": null,
+            "basis": "Open plot: no roof"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Open plot in the outskirts setting, drawn from the setting share (profile reasoning)"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Open plot in the outskirts setting, drawn from the setting share (profile reasoning)"
+          }
+        }
+      },
+      {
+        "id": "c1200-epfl1808-7677-block-b42aa1ac0466bba2",
+        "kind": "open-plot",
+        "setting": "outskirts",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Open plot in the outskirts setting, drawn from the setting share (profile reasoning)"
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Open plot in the outskirts setting, drawn from the setting share (profile reasoning)"
+          },
+          "height": {
+            "grade": "N",
+            "supportsGrade": null,
+            "basis": "Open plot: no height"
+          },
+          "roof": {
+            "grade": "N",
+            "supportsGrade": null,
+            "basis": "Open plot: no roof"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Open plot in the outskirts setting, drawn from the setting share (profile reasoning)"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Open plot in the outskirts setting, drawn from the setting share (profile reasoning)"
+          }
+        }
+      }
+    ],
+    "mandatory": [
+      {
+        "id": "medieval-castello-parish-ground",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-paolino",
+              "med-barbari",
+              "med-modern-map"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-paolino",
+              "med-barbari",
+              "med-modern-map"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-paolino",
+              "med-barbari",
+              "med-modern-map"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "supportsGrade": false,
+            "sources": [
+              "med-dorigo",
+              "med-paolino",
+              "med-barbari",
+              "med-modern-map"
+            ],
+            "gradeAfterThisPR": "N"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-paolino",
+              "med-barbari",
+              "med-modern-map"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-paolino",
+              "med-barbari",
+              "med-modern-map"
+            ]
+          }
+        }
+      },
+      {
+        "id": "medieval-castello-olivolo-approach",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-olivolo",
+              "med-paolino",
+              "med-barbari",
+              "med-modern-map"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-olivolo",
+              "med-paolino",
+              "med-barbari",
+              "med-modern-map"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-olivolo",
+              "med-paolino",
+              "med-barbari",
+              "med-modern-map"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "supportsGrade": false,
+            "sources": [
+              "med-dorigo",
+              "med-olivolo",
+              "med-paolino",
+              "med-barbari",
+              "med-modern-map"
+            ],
+            "gradeAfterThisPR": "N"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-olivolo",
+              "med-paolino",
+              "med-barbari",
+              "med-modern-map"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-olivolo",
+              "med-paolino",
+              "med-barbari",
+              "med-modern-map"
+            ]
+          }
+        }
+      },
+      {
+        "id": "medieval-arsenale-yard-ground-early",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-commemoriali",
+              "med-dorigo",
+              "med-arsenale-osm",
+              "med-modern-map"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-commemoriali",
+              "med-dorigo",
+              "med-arsenale-osm",
+              "med-modern-map"
+            ]
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-commemoriali",
+              "med-dorigo",
+              "med-arsenale-osm",
+              "med-modern-map"
+            ]
+          },
+          "roof": {
+            "grade": "N",
+            "supportsGrade": null,
+            "sources": [
+              "med-commemoriali",
+              "med-dorigo",
+              "med-arsenale-osm",
+              "med-modern-map"
+            ]
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-commemoriali",
+              "med-dorigo",
+              "med-arsenale-osm",
+              "med-modern-map"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-commemoriali",
+              "med-dorigo",
+              "med-arsenale-osm",
+              "med-modern-map"
+            ]
+          }
+        }
+      },
+      {
+        "id": "medieval-zanipolo-marsh",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-zanipolo",
+              "med-modern-map"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-zanipolo",
+              "med-modern-map"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-zanipolo",
+              "med-modern-map"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "supportsGrade": false,
+            "sources": [
+              "med-dorigo",
+              "med-zanipolo",
+              "med-modern-map"
+            ],
+            "gradeAfterThisPR": "N"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-zanipolo",
+              "med-modern-map"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-zanipolo",
+              "med-modern-map"
+            ]
+          }
+        }
+      },
+      {
+        "id": "medieval-arsenale-vecchio",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-commemoriali",
+              "med-dorigo",
+              "med-dante",
+              "med-barbari",
+              "med-arsenale-osm",
+              "med-modern-map"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-commemoriali",
+              "med-dorigo",
+              "med-dante",
+              "med-barbari",
+              "med-arsenale-osm",
+              "med-modern-map"
+            ]
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-commemoriali",
+              "med-dorigo",
+              "med-dante",
+              "med-barbari",
+              "med-arsenale-osm",
+              "med-modern-map"
+            ]
+          },
+          "roof": {
+            "grade": "N",
+            "supportsGrade": null,
+            "sources": [
+              "med-commemoriali",
+              "med-dorigo",
+              "med-dante",
+              "med-barbari",
+              "med-arsenale-osm",
+              "med-modern-map"
+            ]
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-commemoriali",
+              "med-dorigo",
+              "med-dante",
+              "med-barbari",
+              "med-arsenale-osm",
+              "med-modern-map"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-commemoriali",
+              "med-dorigo",
+              "med-dante",
+              "med-barbari",
+              "med-arsenale-osm",
+              "med-modern-map"
+            ]
+          }
+        }
+      },
+      {
+        "id": "medieval-san-daniele-lake",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-commemoriali",
+              "med-dorigo",
+              "med-arsenale-comune",
+              "med-modern-map"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-commemoriali",
+              "med-dorigo",
+              "med-arsenale-comune",
+              "med-modern-map"
+            ]
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-commemoriali",
+              "med-dorigo",
+              "med-arsenale-comune",
+              "med-modern-map"
+            ]
+          },
+          "roof": {
+            "grade": "N",
+            "supportsGrade": null,
+            "sources": [
+              "med-commemoriali",
+              "med-dorigo",
+              "med-arsenale-comune",
+              "med-modern-map"
+            ]
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-commemoriali",
+              "med-dorigo",
+              "med-arsenale-comune",
+              "med-modern-map"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-commemoriali",
+              "med-dorigo",
+              "med-arsenale-comune",
+              "med-modern-map"
+            ]
+          }
+        }
+      },
+      {
+        "id": "medieval-castello-olivolo-channel",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-olivolo",
+              "med-paolino",
+              "med-barbari",
+              "med-modern-map"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-olivolo",
+              "med-paolino",
+              "med-barbari",
+              "med-modern-map"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-olivolo",
+              "med-paolino",
+              "med-barbari",
+              "med-modern-map"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "supportsGrade": false,
+            "sources": [
+              "med-dorigo",
+              "med-olivolo",
+              "med-paolino",
+              "med-barbari",
+              "med-modern-map"
+            ],
+            "gradeAfterThisPR": "N"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-olivolo",
+              "med-paolino",
+              "med-barbari",
+              "med-modern-map"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-olivolo",
+              "med-paolino",
+              "med-barbari",
+              "med-modern-map"
+            ]
+          }
+        }
+      },
+      {
+        "id": "medieval-olivolo-precinct",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-olivolo",
+              "med-paolino",
+              "med-barbari",
+              "med-modern-map"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-olivolo",
+              "med-paolino",
+              "med-barbari",
+              "med-modern-map"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-olivolo",
+              "med-paolino",
+              "med-barbari",
+              "med-modern-map"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "supportsGrade": false,
+            "sources": [
+              "med-dorigo",
+              "med-olivolo",
+              "med-paolino",
+              "med-barbari",
+              "med-modern-map"
+            ],
+            "gradeAfterThisPR": "N"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-olivolo",
+              "med-paolino",
+              "med-barbari",
+              "med-modern-map"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-olivolo",
+              "med-paolino",
+              "med-barbari",
+              "med-modern-map"
+            ]
+          }
+        }
+      },
+      {
+        "id": "medieval-arsenale-old-sheds",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-arsenale-comune",
+              "med-arsenale-menichelli",
+              "med-arsenale-ctrn",
+              "med-dante",
+              "med-barbari",
+              "med-arsenale-osm",
+              "med-modern-map"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-arsenale-comune",
+              "med-arsenale-menichelli",
+              "med-arsenale-ctrn",
+              "med-dante",
+              "med-barbari",
+              "med-arsenale-osm",
+              "med-modern-map"
+            ]
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-arsenale-comune",
+              "med-arsenale-menichelli",
+              "med-arsenale-ctrn",
+              "med-dante",
+              "med-barbari",
+              "med-arsenale-osm",
+              "med-modern-map"
+            ]
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-arsenale-comune",
+              "med-arsenale-menichelli",
+              "med-arsenale-ctrn",
+              "med-dante",
+              "med-barbari",
+              "med-arsenale-osm",
+              "med-modern-map"
+            ]
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-arsenale-comune",
+              "med-arsenale-menichelli",
+              "med-arsenale-ctrn",
+              "med-dante",
+              "med-barbari",
+              "med-arsenale-osm",
+              "med-modern-map"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-arsenale-comune",
+              "med-arsenale-menichelli",
+              "med-arsenale-ctrn",
+              "med-dante",
+              "med-barbari",
+              "med-arsenale-osm",
+              "med-modern-map"
+            ]
+          }
+        }
+      },
+      {
+        "id": "medieval-arsenale-walls",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-arsenale-ctrn",
+              "med-barbari",
+              "med-arsenale-osm",
+              "med-modern-map"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-arsenale-ctrn",
+              "med-barbari",
+              "med-arsenale-osm",
+              "med-modern-map"
+            ]
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-arsenale-ctrn",
+              "med-barbari",
+              "med-arsenale-osm",
+              "med-modern-map"
+            ]
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-arsenale-ctrn",
+              "med-barbari",
+              "med-arsenale-osm",
+              "med-modern-map"
+            ]
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-arsenale-ctrn",
+              "med-barbari",
+              "med-arsenale-osm",
+              "med-modern-map"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-arsenale-ctrn",
+              "med-barbari",
+              "med-arsenale-osm",
+              "med-modern-map"
+            ]
+          }
+        }
+      },
+      {
+        "id": "medieval-arsenale-corner-towers",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-barbari",
+              "med-modern-map"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-barbari",
+              "med-modern-map"
+            ]
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-barbari",
+              "med-modern-map"
+            ]
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-barbari",
+              "med-modern-map"
+            ]
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-barbari",
+              "med-modern-map"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-barbari",
+              "med-modern-map"
+            ]
+          }
+        }
+      },
+      {
+        "id": "medieval-arsenale-water-gate",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-arsenale-concina",
+              "med-barbari",
+              "med-arsenale-wikipedia",
+              "med-arsenale-ctrn",
+              "med-arsenale-osm",
+              "med-modern-map"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-arsenale-concina",
+              "med-barbari",
+              "med-arsenale-wikipedia",
+              "med-arsenale-ctrn",
+              "med-arsenale-osm",
+              "med-modern-map"
+            ]
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-arsenale-concina",
+              "med-barbari",
+              "med-arsenale-wikipedia",
+              "med-arsenale-ctrn",
+              "med-arsenale-osm",
+              "med-modern-map"
+            ]
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-arsenale-concina",
+              "med-barbari",
+              "med-arsenale-wikipedia",
+              "med-arsenale-ctrn",
+              "med-arsenale-osm",
+              "med-modern-map"
+            ]
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-arsenale-concina",
+              "med-barbari",
+              "med-arsenale-wikipedia",
+              "med-arsenale-ctrn",
+              "med-arsenale-osm",
+              "med-modern-map"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "med-dorigo",
+              "med-arsenale-concina",
+              "med-barbari",
+              "med-arsenale-wikipedia",
+              "med-arsenale-ctrn",
+              "med-arsenale-osm",
+              "med-modern-map"
+            ]
+          }
+        }
+      },
+      {
+        "id": "c1200-church-san-pietro-di-castello",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "medieval-edges",
+              "epfl-1808",
+              "osm-extract"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "dorigo-1995",
+              "atlas-san-nicolo-lido",
+              "epfl-1808",
+              "itwiki-san-pietro-castello"
+            ]
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "atlas-san-nicolo-lido"
+            ]
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "dorigo-1995"
+            ]
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "period-appearance",
+              "dorigo-1995"
+            ]
+          },
+          "date": {
+            "grade": "B",
+            "supportsGrade": true,
+            "sources": [
+              "dorigo-1995",
+              "osm-extract"
+            ]
+          }
+        }
+      },
+      {
+        "id": "c1200-church-san-zaccaria",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "medieval-edges",
+              "epfl-1808",
+              "osm-extract"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "dorigo-1995",
+              "atlas-san-nicolo-lido",
+              "epfl-1808"
+            ]
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "atlas-san-nicolo-lido"
+            ]
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "dorigo-1995"
+            ]
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "period-appearance",
+              "dorigo-1995"
+            ]
+          },
+          "date": {
+            "grade": "B",
+            "supportsGrade": true,
+            "sources": [
+              "dorigo-1995",
+              "osm-extract"
+            ]
+          }
+        }
+      },
+      {
+        "id": "c1200-church-santa-maria-formosa",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "medieval-edges",
+              "epfl-1808",
+              "osm-extract"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "dorigo-1995",
+              "atlas-san-nicolo-lido",
+              "epfl-1808"
+            ]
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "atlas-san-nicolo-lido"
+            ]
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "dorigo-1995"
+            ]
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "period-appearance",
+              "dorigo-1995"
+            ]
+          },
+          "date": {
+            "grade": "B",
+            "supportsGrade": true,
+            "sources": [
+              "dorigo-1995",
+              "osm-extract"
+            ]
+          }
+        }
+      }
+    ],
+    "events": [],
+    "basis": "supportsGrade is null for N attributes, which are not scored. Ordinary bases cite the decoded tile properties and the source rows named; mandatory features cite the record’s own sources for each attribute."
+  },
+  "visual": {
+    "cameras": [
+      "Castello district overview (12.3528, 45.4355, zoom 14.3, pitch 35, bearing 88)",
+      "Castello boundary approach (12.3414, 45.43433, zoom 16.6, pitch 52, bearing 5)"
+    ],
+    "build": "Release build of 0beff464 served by vite preview on 127.0.0.1, captured with scripts/review-cameras.mjs generateReviewGallery in Chrome at 1280 × 800, no capture errors.",
+    "observations": "Overview: the walled first Arsenale yard with its slips, the Olivolo channel and houses at San Pietro, timber and brick houses inside the dated edges; boundary: the ducal precinct and the Castello houses behind an open shore. Nothing floats or stands in water."
+  },
+  "findings": [
+    {
+      "type": "failure",
+      "id": "medieval-castello-parish-ground",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "fixed": true,
+      "record": "Open ground, marsh or water graded roof D. The accuracy standard grades the roof of open ground and water N, and the same patches already take N in c. 1346. Set to N in data/early-medieval.json; test/early-medieval.test.js checks both editions. Re-checked after the fix: passes."
+    },
+    {
+      "type": "failure",
+      "id": "medieval-castello-olivolo-approach",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "fixed": true,
+      "record": "Open ground, marsh or water graded roof D. The accuracy standard grades the roof of open ground and water N, and the same patches already take N in c. 1346. Set to N in data/early-medieval.json; test/early-medieval.test.js checks both editions. Re-checked after the fix: passes."
+    },
+    {
+      "type": "failure",
+      "id": "medieval-castello-olivolo-channel",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "fixed": true,
+      "record": "Open ground, marsh or water graded roof D. The accuracy standard grades the roof of open ground and water N, and the same patches already take N in c. 1346. Set to N in data/early-medieval.json; test/early-medieval.test.js checks both editions. Re-checked after the fix: passes."
+    },
+    {
+      "type": "failure",
+      "id": "medieval-olivolo-precinct",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "fixed": true,
+      "record": "Open ground, marsh or water graded roof D. The accuracy standard grades the roof of open ground and water N, and the same patches already take N in c. 1346. Set to N in data/early-medieval.json; test/early-medieval.test.js checks both editions. Re-checked after the fix: passes."
+    },
+    {
+      "type": "failure",
+      "id": "medieval-zanipolo-marsh",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "fixed": true,
+      "record": "Open ground, marsh or water graded roof D. The accuracy standard grades the roof of open ground and water N, and the same patches already take N in c. 1346. Set to N in data/early-medieval.json; test/early-medieval.test.js checks both editions. Re-checked after the fix: passes."
+    },
+    {
+      "type": "open-item",
+      "ids": [
+        "c1200-olivolo-1",
+        "c1200-olivolo-channel-1",
+        "c1200-olivolo-channel-2"
+      ],
+      "record": "Three early-landscape polygons also carry roof D. They belong to the shared lagoon landscape, outside the sampled site features, and are checked only from the cameras here. Recorded for the landscape owner."
+    },
+    {
+      "type": "observation",
+      "ids": [
+        "c1200-church-san-pietro-di-castello",
+        "c1200-church-san-zaccaria",
+        "c1200-church-santa-maria-formosa"
+      ],
+      "attribute": "footprint",
+      "record": "Dorigo’s 60 × 90-foot type probably understates the cathedral and San Zaccaria, as docs/period-city-medieval-blocks.md says. C holds with that reasoning."
+    }
+  ],
+  "bakeCorrections": []
+}

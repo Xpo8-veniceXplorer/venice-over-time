@@ -1,0 +1,150 @@
+{
+  "area": "santa-croce",
+  "edition": "1997",
+  "key": "santa-croce/1997",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final review · santa-croce (Claude)",
+  "date": "2026-11-28",
+  "reviewedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
+  "record": "/reviews/district-audits/santa-croce-1997-independent-final.json",
+  "note": {
+    "en": "Under the owner’s rule 4 this review re-checks only the 19 attributes that failed the editor audit and the walls of its bake corrections, and all now hold. Terminal 103 and the Piazzale Roma government building draw only in Today, and the Rio Novo date rests on the dated 1933 photograph, read in the archived thesis. The Santa Lucia dates have Tassini’s 1863 account and the 1935 jury report, and the causeway, deck and absent bridge have roof N.",
+    "it": "Secondo la regola 4 del committente, questa revisione ricontrolla solo i 19 attributi non superati nella verifica del curatore e i muri delle sue correzioni di calcolo, e ora risultano tutti sostenuti. Il Terminal 103 e l’edificio pubblico di Piazzale Roma compaiono solo in Oggi, e la data del Rio Novo poggia sulla fotografia datata del 1933, letta nella tesi archiviata. Le date di Santa Lucia hanno il resoconto di Tassini del 1863 e la relazione della giuria del 1935, e ponte stradale, passerella e ponte assente hanno copertura N."
+  },
+  "scope": "Owner rule 4 re-check after PR #265: the failed attributes of /reviews/district-audits/santa-croce-1997-editor.json and its bake corrections, which the independent review santa-croce-1997-independent.json also cited. No fresh sample was drawn.",
+  "sample": {
+    "run": "santa-croce-1997-final-0beff464 (re-check of santa-croce-1997-wave2-c0246a4b)",
+    "ordinary": [
+      "osm-1388417330-4464d93bd89ddd4f",
+      "osm-8185499342-911fadc76c9494b7",
+      "osm-1388413080-662a7e38fd9e708b",
+      "osm-8180025942-8728ffe2b79fb461",
+      "osm-8180025942-f02ef8ec64f2759c",
+      "osm-8180025890-0fd858b1eafcb72e",
+      "osm-8180025890-f9a0f17bf1e78ee4",
+      "osm-20804400-36f3be06546839e5",
+      "osm-20804400-71e9f9fcfe024ffe",
+      "osm-23758150-4bb5aa9c45d8a3db"
+    ],
+    "mandatory": [
+      "period-city-rio-novo-cut",
+      "ponte-della-costituzione",
+      "rome-causeway",
+      "san-stae-landing-deck-1997",
+      "santa-lucia-1861",
+      "santa-lucia-1934"
+    ]
+  },
+  "score": {
+    "expected": 19,
+    "checked": 19,
+    "failed": 0,
+    "failureRate": 0,
+    "threshold": 0.02,
+    "scope": "the 19 attributes failed by the editor audit; the eight further Terminal 103 walls were checked for presence"
+  },
+  "checks": [
+    {
+      "ids": [
+        "osm-1388417330-4464d93bd89ddd4f",
+        "osm-8185499342-911fadc76c9494b7",
+        "osm-1388413080-662a7e38fd9e708b",
+        "osm-8180025942-8728ffe2b79fb461",
+        "osm-8180025942-f02ef8ec64f2759c",
+        "osm-8180025890-0fd858b1eafcb72e",
+        "osm-8180025890-f9a0f17bf1e78ee4",
+        "osm-20804400-36f3be06546839e5",
+        "osm-20804400-71e9f9fcfe024ffe",
+        "osm-23758150-4bb5aa9c45d8a3db"
+      ],
+      "attribute": "all six (presence)",
+      "result": "supported",
+      "record": "Decoded z16 tiles: each wall now has first = last = 7 (Today only), from the omit entries terminal-103 and piazzale-roma-government-building in data/period-city/post-1997.json."
+    },
+    {
+      "ids": [
+        "period-city-rio-novo-cut"
+      ],
+      "attribute": "date",
+      "result": "supported",
+      "record": "Date B rests on Fondo Giacomelli fig. F.07, “Rio Novo, folla sui Tre Ponti per l’inaugurazione, 25 aprile 1933” (Barbieri thesis, list of figures p. 4 and commentary p. 32), read in the Wayback capture of 2 October 2026; IUAV and the Ordine degli Ingegneri support 1932–1933."
+    },
+    {
+      "ids": [
+        "ponte-della-costituzione"
+      ],
+      "attribute": "height, roof",
+      "result": "supported",
+      "record": "The absent form now grades height and roof N, with the open-channel note."
+    },
+    {
+      "ids": [
+        "rome-causeway"
+      ],
+      "attribute": "roof",
+      "result": "supported",
+      "record": "Roof N with the open-surface note."
+    },
+    {
+      "ids": [
+        "san-stae-landing-deck-1997"
+      ],
+      "attribute": "roof",
+      "result": "supported",
+      "record": "Roof N: the shore approach is an open deck."
+    },
+    {
+      "ids": [
+        "santa-lucia-1861"
+      ],
+      "attribute": "date",
+      "result": "supported",
+      "record": "Corroborated 1860–1863 by Tassini’s Curiosità veneziane (1863) and Edifici di Venezia (1885), the Santuario di Santa Lucia and Venice Tourism."
+    },
+    {
+      "ids": [
+        "santa-lucia-1934"
+      ],
+      "attribute": "date",
+      "result": "supported",
+      "record": "Contemporary record: the jury report of 6 July 1935 in the archived Iuav Vallot exhibition, with Grandi Stazioni."
+    }
+  ],
+  "findings": [],
+  "observations": [
+    {
+      "id": "fill-dates-isola-sant-andrea",
+      "ids": [
+        "period-city-rio-de-l-isola-san-giacomo-fill",
+        "period-city-rio-de-sant-andrea-piazzale-roma-fill"
+      ],
+      "attribute": "date",
+      "fix": "No re-bake: find a primary record (a council resolution, works contract or dated photograph) or a second source independent of Zucchetta for the Isola San Giacomo fill (1968) and the Piazzale Roma fills of the Rio de Sant’Andrea (1933 or 1949), add it to data/period-city/events.json, and cite the year’s sources on the late reader cards beside the 1808 cadastre.",
+      "note": {
+        "en": "Outside this re-check: the Isola San Giacomo and Sant’Andrea fill events are also mandatory in 1997. The 1996 and 1998 frames place both fills before this edition, but their years still need the corroboration recorded in the 1500–1913 audits.",
+        "it": "Fuori da questo ricontrollo: gli interramenti dell’Isola di San Giacomo e di Sant’Andrea sono voci obbligatorie anche nel 1997. Le riprese del 1996 e del 1998 collocano entrambi prima di questa edizione, ma i loro anni richiedono ancora la conferma annotata nelle verifiche dal 1500 al 1913."
+      }
+    },
+    {
+      "id": "ordinary-d-grades",
+      "note": {
+        "en": "Outside this re-check: the signed 1997 ordinary review grades position, footprint, roof, appearance and date D for walls it did not verify individually. That is conservative rather than overstated.",
+        "it": "Fuori da questo ricontrollo: la revisione firmata degli edifici ordinari del 1997 assegna D a posizione, sagoma, copertura, aspetto e data per i muri non verificati singolarmente. È un giudizio prudente, non sovrastimato."
+      }
+    }
+  ],
+  "bakeCorrections": [],
+  "cameras": {
+    "fixed": [
+      "santa-croce-1997-overview",
+      "santa-croce-1997-boundary",
+      "san-stae-1997-first",
+      "san-stae-1997-second",
+      "san-stae-1997-third",
+      "santa-lucia-1997-route",
+      "ponte-della-costituzione-1997-first"
+    ],
+    "tool": "scripts/review-cameras.mjs (generateReviewGallery) on the release build, Chrome 1280 × 800; images not committed"
+  }
+}

@@ -42,9 +42,12 @@ test('fixed row 24 resolves to two separate 1997 market envelopes at overview an
     for (const id of [stalon, wholesale]) {
       const market = features.filter(({ properties: p }) => p.building_id === id)
       assert.deepEqual(market.map(({ properties: p }) => p.tier), ['wall', 'roof', 'ridge'])
+      // The volumes carry the 1913 records' 12 m height at C.
       assert.ok(market.every(({ properties: p }) => p.first === 6 && p.last === 6 &&
-        p.roof_grade === 'C' && p.height_grade === 'D'))
-      assert.equal(market[0].properties.height, 5)
+        p.roof_grade === 'C' && p.height_grade === 'C'))
+      assert.equal(market[0].properties.height, 12)
+      assert.deepEqual(['position', 'footprint', 'appearance', 'date'].map(a => market[0].properties[a + '_grade']),
+        ['C', 'C', 'B', 'A'])
     }
     const checks = [
       [packet.markets[stalon].anchor, [stalon]],
@@ -77,7 +80,7 @@ test('the detailed market roof meshes carry date-specific owners and the two sup
     const [{ batch, ref }] = matches
     const [, faceStart, faceLength, ridgeStart, ridgeLength, , eaves] = ref
     assert.deepEqual(batch.slice(0, 2), [6, 6])
-    assert.equal(eaves, 5)
+    assert.equal(eaves, 12)
     assert.ok(faceLength >= 18)
     const lines = batch[4].slice(ridgeStart, ridgeStart + ridgeLength)
     const segments = Array.from({ length: lines.length / 6 }, (_, i) => lines.slice(i * 6, i * 6 + 6))
@@ -110,8 +113,12 @@ test('both market evidence cards keep the broad roof evidence and unresolved det
       assert.ok(card.includes(packet.markets[id].label[locale]))
       assert.ok(card.includes(packet.position[locale]))
       assert.ok(card.includes(packet.limits[locale]))
-      assert.match(card, /<strong>C ·/)
-      assert.match(card, /<strong>D ·/)
+      assert.ok(card.includes(packet.markets[id].form[locale]))
+      // Six graded rows, one per attribute, matching the drawn walls and roof envelopes.
+      const grades = [...card.matchAll(/<summary>([A-D]) · /g)].map(([, grade]) => grade).join('')
+      assert.equal(grades, 'CCCCBA')
+      // Both records that bound the A date range are linked.
+      for (const url of ['lediliziamoderna10unse/page/n22', 'lediliziamoderna17unse/page/n14']) assert.ok(card.includes(url), url)
       for (const source of [...packet.aerials, ...packet.markets[id].sources]) assert.ok(card.includes(source.title[locale]))
       for (const era of ['c1886', '1913', 'today']) {
         assert.ok(!featureCard(era, 'ordinary-building', locale, properties).includes(packet.position[locale]))
@@ -120,9 +127,9 @@ test('both market evidence cards keep the broad roof evidence and unresolved det
   }
 })
 
-test('the footprint inspector grades market ground walls D and roof envelopes C', () => {
+test('the footprint inspector grades the market walls, carried from 1913, and roof envelopes C', () => {
   const style = cityStyle('1997', { grade: 'footprint' })
-  for (const [layerId, grade] of [['city-buildings', 'D'], ['city-roofs', 'C']]) {
+  for (const [layerId, grade] of [['city-buildings', 'C'], ['city-roofs', 'C']]) {
     const paint = style.layers.find(layer => layer.id === layerId).paint['fill-extrusion-color']
     const expression = createPropertyExpression(paint, latest['paint_fill-extrusion']['fill-extrusion-color'])
     assert.equal(expression.result, 'success')

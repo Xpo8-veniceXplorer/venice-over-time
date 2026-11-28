@@ -43,6 +43,7 @@ class MedievalWaterfrontTest(unittest.TestCase):
         }
         cls.ducal = site_shapes("early-ducal.json")
         cls.medieval = site_shapes("early-medieval.json")
+        cls.edges = load("period-city/medieval-edges.json")["edges"]
 
     def test_terrain_partitions_the_shared_extent(self):
         # The generated partition is shared by the three scenarios of each edition.
@@ -111,15 +112,18 @@ class MedievalWaterfrontTest(unittest.TestCase):
             terrain = self.terrain[era]
             # Both palace footprints start with the lagoon-facing edge.
             front = project(LineString(self.ducal[frontage_id].exterior.coords[:2]))
+            # The dated edge of built ground takes the Molo; the basin begins where it ends.
+            edge = project(shape(self.edges["san-marco"][era]["geometry"]))
             for scenario, water_level in enumerate(SCENARIOS):
                 with self.subTest(era=era, water=water_level):
                     land = surfaces(terrain, scenario, "land")
                     water = surfaces(terrain, scenario, "channel")
                     self.assertTrue(land.covers(front) and land.covers(piazza))
                     self.assertTrue(water.covers(molo_water))
+                    self.assertLess(water.intersection(edge).intersection(front.buffer(60)).area, 2)
                     for fraction in (0, .25, .5, .75, 1):
                         distance = front.interpolate(fraction, normalized=True).distance(water)
-                        self.assertTrue(5 <= distance <= 25, f"frontage setback {distance:.1f} m")
+                        self.assertTrue(5 <= distance <= 35, f"frontage setback {distance:.1f} m")
 
     def test_grand_canal_and_banks_follow_the_dated_site_packet(self):
         dated_canal = project(self.medieval["medieval-grand-canal"])

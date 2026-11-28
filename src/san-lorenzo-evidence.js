@@ -2,9 +2,9 @@ import { addReference, bilingual as bi } from './evidence-sources.js'
 
 export const sanLorenzoDeck = {
   label: bi('Bridge roof', 'Copertura del ponte'),
-  grade: 'B',
-  note: bi('Bellini depicts the bridge deck open to the sky.',
-    'Nel dipinto di Bellini l’impalcato del ponte è a cielo aperto.'),
+  grade: 'N',
+  note: bi('The bridge is an open deck, so it has no roof. Bellini depicts the deck open to the sky.',
+    'Il ponte è un impalcato aperto e non ha copertura. Nel dipinto di Bellini l’impalcato è a cielo aperto.'),
 }
 
 export const sanLorenzo1500 = {

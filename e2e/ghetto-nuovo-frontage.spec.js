@@ -1,13 +1,13 @@
 import { expect, test } from '@playwright/test'
 
 const wall = 'osm-22985720-c726e98f86a3f8f3'
-const memorial = 'osm-918676790-613b6fd1ef402241'
 // The 1997 and Today height pipelines raise the house north of the wall into these views. With the CTRN
-// eaves attached (PR #256) the house rises above the memorial at the middle pick in 1997, not in Today.
+// eaves attached (PR #256) and no CTRN survey walls cutting its outline in Today, the house rises above
+// the memorial at the middle pick in both editions.
 const neighbour = 'osm-19269730-e7f7cb324a58f165'
 const camera = 'view=3d&place=ghetto-novo&cam=12.32656,45.44547,18.00,60,315'
 const picks = {
-  today: [[620, 278, wall], [683, 332, memorial], [591, 321, neighbour]],
+  today: [[620, 278, wall], [683, 332, neighbour], [591, 321, neighbour]],
   1997: [[632, 272, wall], [683, 332, neighbour], [591, 321, neighbour]],
 }
 

@@ -6,6 +6,7 @@ import { allPlaces, editions } from '../src/catalog.js'
 import { earlyPlaces } from '../src/early-editions.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { earlyDorsoduroRoofs, earlyOrdinaryRoofs } from '../src/early-reconstruction.js'
+import { rooflessEarlyVolume } from '../src/early-roof-forms.js'
 import { earlyFeatureCard, earlyReview } from '../src/early-reader.js'
 import { Box3 } from 'three'
 import { earlyStyle } from '../src/early-style.js'
@@ -71,7 +72,7 @@ test('medieval features have closed local geometry and bilingual evidence', () =
     assert.deepEqual(Object.keys(grades).sort(), attributes, id)
     assert.ok(Object.entries(grades).every(([attribute, grade]) =>
       /^[A-D]$/.test(grade) || (grade === 'N' && (kind === 'locator' ? !['position', 'date'].includes(attribute)
-        : attribute === 'roof' && height === 0))), id)
+        : attribute === 'roof' && (height === 0 || rooflessEarlyVolume(properties))))), id)
     assert.equal(grades.date, unresolvedShapes.has(id) ? 'D' : 'C', id)
     if (unresolvedShapes.has(id)) assert.equal(grades.footprint, 'D', id)
     assert.ok(Number.isFinite(height) && height >= 0 && Number.isFinite(base) && base >= 0 && base <= height, id)
@@ -131,7 +132,8 @@ test('c. 1346 Malamocco grades location and date at village scale in the map and
       assert.deepEqual([...card.matchAll(/<dd>(.*?)<\/dd>/g)].map(match => match[1]),
         grades.map(grade => grade === 'N' ? ['Not applicable', 'Non applicabile'][i] : grade))
     }
-    assert.deepEqual(earlySiteRecord(id, 'c1200').properties, byId.get(id).properties)
+    // The c. 1200 record grades the same schematic forms but keeps its own sources: the parish record of 1300 postdates it.
+    assert.deepEqual(earlySiteRecord(id, 'c1200').properties.sourceIds, byId.get(id).properties.sourceIds)
   }
 })
 
@@ -320,6 +322,17 @@ test('reclamation, construction and storage features use the correct edition', (
   assert.equal(get('misericordia-land').properties.kind, 'land')
 })
 
+test('San Marco ground and water features in c. 1200 and c. 1346 grade the roof not applicable', () => {
+  const roofless = ['medieval-rialto-east-bank', 'medieval-grand-canal', 'medieval-san-giorgio-monastic-ground']
+  for (const eraId of ['c1200', 'c1346']) {
+    for (const id of roofless) {
+      const { kind, grades } = earlySiteRecord(id, eraId).properties
+      assert.ok(['land', 'water'].includes(kind), `${eraId} ${id}`)
+      assert.equal(grades.roof, 'N', `${eraId} ${id}`)
+    }
+  }
+})
+
 test('c. 1346 Arsenale water records share an uninked edge and keep their external banks', () => {
   const basinIds = ['medieval-arsenale-vecchio', 'medieval-arsenale-nuovo']
   const zoom = { zoom: 17 }
@@ -356,7 +369,7 @@ test('c. 1346 Arsenale water records share an uninked edge and keep their extern
   }
 })
 
-test('Castello localities have scoped grades and one illustrative tile roof', () => {
+test('Castello localities have scoped grades and block groups replace the illustrative tile roof', () => {
   const id = 'medieval-castello-late'
   const markerIds = ['zanipolo-gothic-works', 'san-biagio-granary', 'sant-elena-site']
   const sites = earlySiteFeatures('c1346').features
@@ -372,11 +385,13 @@ test('Castello localities have scoped grades and one illustrative tile roof', ()
   assert.deepEqual([earlierSheds, laterSheds].map(f => [f.properties.kind, f.properties.height]), [['building', 6.4], ['building', 6.4]])
   assert.equal(earlierSheds.geometry.coordinates.length, 2)
   assert.equal(laterSheds.geometry.coordinates.length, 3)
-  const houses = sites.find(f => f.properties.id === id)
+  // The record stays readable. The c. 1346 block groups draw the houses instead.
+  const houses = earlySiteRecord(id, 'c1346')
   assert.equal(houses.properties.height, 6.5)
   assert.deepEqual(houses.properties.grades, { position: 'C', footprint: 'D', height: 'D', roof: 'D', appearance: 'D', date: 'C' })
+  assert.ok(!sites.some(f => f.properties.id === id))
   for (const water of ['low', 'working', 'high']) {
-    assert.equal(earlyOrdinaryRoofs('c1346', sites, water).filter(roof => roof.id === id).length, 1)
+    assert.ok(!earlyOrdinaryRoofs('c1346', sites, water).some(roof => roof.id === id))
   }
   for (const [locale, store, types] of [
     ['en', 'Public stores near San Biagio', 'wall and roof shades are illustrative'],
@@ -458,22 +473,23 @@ test('the San Gregorio cards distinguish parish records and the Saloni portico f
 })
 
 
-test('c. 1200 Cannaregio keeps regional position evidence and renders unassigned settlement forms', () => {
+test('c. 1200 Cannaregio keeps regional position evidence while block groups replace its settlement forms', () => {
   const era = 'c1200'
   const group = 'medieval-cannaregio-early'
   const { properties: massing } = earlySiteRecord(group, era)
   assert.deepEqual(massing.grades, {
     position: 'C', footprint: 'D', height: 'D', roof: 'D', appearance: 'D', date: 'D',
   })
+  const absorbed = earlySiteFeatures(era, undefined, undefined, { absorbed: true }).features
+  assert.equal(absorbed.find(feature => feature.properties.id === group).geometry.coordinates.length, 4)
   for (const water of ['low', 'working', 'high']) {
     const sites = earlySiteFeatures(era).features
-    assert.equal(sites.find(feature => feature.properties.id === group).geometry.coordinates.length, 4)
+    assert.ok(!sites.some(feature => feature.properties.id === group))
     assert.ok(!earlyOrdinaryRoofs(era, sites, water).some(roof => roof.id === group))
     const style = earlyStyle(era, { water })
-    const rendered = style.sources['early-sites'].data.features.find(feature => feature.properties.id === group).properties
-    assert.deepEqual([rendered.wall_colour, rendered.material_grade, rendered.colour_grade], ['#8b8277', 'D', 'D'])
+    assert.ok(!style.sources['early-sites'].data.features.some(feature => feature.properties.id === group))
   }
-  assert.ok(earlyOrdinaryRoofs('c1346', earlySiteFeatures('c1346').features).some(roof => roof.id === 'medieval-cannaregio-late'))
+  assert.ok(!earlyOrdinaryRoofs('c1346', earlySiteFeatures('c1346').features).some(roof => roof.id === 'medieval-cannaregio-late'))
   for (const locale of ['en', 'it']) {
     const featureCard = earlyFeatureCard(group, era, undefined, locale)
     assert.match(featureCard, /4 m/)
@@ -503,4 +519,27 @@ test('San Silvestro selection scopes the 1182 rooms to the c. 1200 palace', () =
   assert.ok(early.note.it.includes('portico della chiesa'))
   assert.ok(early.note.en.includes('shared vertical datum'))
   assert.ok(early.note.it.includes('riferimento altimetrico comune'))
+})
+
+test('the Castello ground, marsh and channel patches of c. 1200 have no roof', () => {
+  // Castello c. 1200 final review: open ground and water take roof N, as they already do in c. 1346.
+  for (const id of ['castello-parish-ground', 'castello-olivolo-approach', 'castello-olivolo-channel', 'olivolo-precinct', 'zanipolo-marsh']) {
+    for (const era of get(id).properties.eras) {
+      assert.equal(earlySiteRecord('medieval-' + id, era).properties.grades.roof, 'N', `${era} ${id}`)
+    }
+  }
+})
+
+test('the Santa Croce ground has no roof and its c. 1346 locators draw no form', () => {
+  // Santa Croce final review: open ground takes roof N, and a label draws no footprint, height, roof or appearance.
+  for (const era of ['c1200', 'c1346']) {
+    assert.equal(earlySiteRecord('medieval-santa-croce-parish-ground', era).properties.grades.roof, 'N', era)
+  }
+  for (const id of ['medieval-santa-croce-public-store', 'medieval-san-giacomo-dallorio', 'medieval-san-zan-degola']) {
+    const { kind, grades, note } = earlySiteRecord(id, 'c1346').properties
+    assert.equal(kind, 'locator', id)
+    assert.deepEqual(['footprint', 'height', 'roof', 'appearance'].map(attribute => grades[attribute]), ['N', 'N', 'N', 'N'], id)
+    assert.match(note.en, /draws no building/, id)
+    assert.match(note.it, /non disegna alcun edificio/, id)
+  }
 })

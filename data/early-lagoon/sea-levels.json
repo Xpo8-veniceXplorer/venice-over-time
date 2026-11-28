@@ -1,0 +1,235 @@
+{
+  "format": 1,
+  "ledger": "sea-level-index-points.json",
+  "method": "Weighted linear fit of the Venice-lagoon index points of the last 3,000 years, each converted to ZMPS by the middle of its datum group’s candidate ties. Working is the fitted mean at the edition year. Low and high are the wider of ±1σ (fit and datum-group uncertainty) and the range of working levels across the sensitivity cases. The levels are conditional on the linear model, independent point errors and the assumed conversion.",
+  "fit": {
+    "points": 24,
+    "rateMmPerYear": 0.43,
+    "reducedChiSquare": 0.43,
+    "datumGroups": {
+      "survey-crosswalk": {
+        "points": 9,
+        "candidateRangeM": [
+          -0.3,
+          0.33
+        ],
+        "offsetM": 0.015,
+        "sigmaM": 0.182
+      },
+      "unresolved": {
+        "points": 15,
+        "candidateRangeM": [
+          0,
+          0.33
+        ],
+        "offsetM": 0.165,
+        "sigmaM": 0.095
+      }
+    }
+  },
+  "north": {
+    "latitudeFrom": 45.46,
+    "offsetM": -0.25,
+    "sigmaM": 0.35,
+    "resolved": false
+  },
+  "editions": {
+    "421": {
+      "year": 421,
+      "low": -1.14,
+      "working": -0.95,
+      "high": -0.76,
+      "sigmaM": 0.18,
+      "twoSigma": [
+        -1.31,
+        -0.59
+      ],
+      "indexPointIds": [
+        "vacchi2016-row585",
+        "vacchi2016-row597",
+        "vacchi2016-row614"
+      ]
+    },
+    "c540": {
+      "year": 540,
+      "low": -1.09,
+      "working": -0.9,
+      "high": -0.71,
+      "sigmaM": 0.19,
+      "twoSigma": [
+        -1.27,
+        -0.53
+      ],
+      "indexPointIds": [
+        "vacchi2016-row585",
+        "vacchi2016-row597",
+        "vacchi2016-row616"
+      ]
+    },
+    "c700": {
+      "year": 700,
+      "low": -1.03,
+      "working": -0.83,
+      "high": -0.63,
+      "sigmaM": 0.2,
+      "twoSigma": [
+        -1.23,
+        -0.43
+      ],
+      "indexPointIds": [
+        "vacchi2016-row586",
+        "vacchi2016-row599",
+        "vacchi2016-row616"
+      ]
+    },
+    "c840": {
+      "year": 840,
+      "low": -0.99,
+      "working": -0.77,
+      "high": -0.56,
+      "sigmaM": 0.21,
+      "twoSigma": [
+        -1.2,
+        -0.34
+      ],
+      "indexPointIds": [
+        "vacchi2016-row586",
+        "vacchi2016-row599",
+        "vacchi2016-row600",
+        "vacchi2016-row616",
+        "vacchi2016-row618"
+      ]
+    },
+    "c1200": {
+      "year": 1200,
+      "low": -0.89,
+      "working": -0.62,
+      "high": -0.35,
+      "sigmaM": 0.27,
+      "twoSigma": [
+        -1.15,
+        -0.09
+      ],
+      "indexPointIds": [
+        "vacchi2016-row596",
+        "vacchi2016-row619"
+      ]
+    },
+    "c1346": {
+      "year": 1346,
+      "low": -0.85,
+      "working": -0.56,
+      "high": -0.27,
+      "sigmaM": 0.29,
+      "twoSigma": [
+        -1.14,
+        0.03
+      ],
+      "indexPointIds": [
+        "vacchi2016-row613"
+      ]
+    }
+  },
+  "sensitivity": {
+    "datumAtLowestTies": {
+      "421": -1.14,
+      "c540": -1.09,
+      "c700": -1.02,
+      "c840": -0.96,
+      "c1200": -0.81,
+      "c1346": -0.74
+    },
+    "datumAtHighestTies": {
+      "421": -0.76,
+      "c540": -0.71,
+      "c700": -0.64,
+      "c840": -0.58,
+      "c1200": -0.43,
+      "c1346": -0.37
+    },
+    "windowCalBP": {
+      "2500": {
+        "421": -0.81,
+        "c540": -0.8,
+        "c700": -0.8,
+        "c840": -0.79,
+        "c1200": -0.78,
+        "c1346": -0.78
+      },
+      "3000": {
+        "421": -0.95,
+        "c540": -0.9,
+        "c700": -0.83,
+        "c840": -0.77,
+        "c1200": -0.62,
+        "c1346": -0.56
+      },
+      "3500": {
+        "421": -0.95,
+        "c540": -0.9,
+        "c700": -0.83,
+        "c840": -0.77,
+        "c1200": -0.62,
+        "c1346": -0.56
+      },
+      "4000": {
+        "421": -0.96,
+        "c540": -0.9,
+        "c700": -0.83,
+        "c840": -0.76,
+        "c1200": -0.59,
+        "c1346": -0.52
+      },
+      "4500": {
+        "421": -0.95,
+        "c540": -0.91,
+        "c700": -0.85,
+        "c840": -0.79,
+        "c1200": -0.66,
+        "c1346": -0.6
+      }
+    },
+    "withoutReference": {
+      "Serandrei-Barbero et al., 2006": {
+        "421": -1.11,
+        "c540": -1.07,
+        "c700": -1.01,
+        "c840": -0.96,
+        "c1200": -0.83,
+        "c1346": -0.78
+      },
+      "Zoppi et al., 2001": {
+        "421": -1.04,
+        "c540": -0.99,
+        "c700": -0.91,
+        "c840": -0.85,
+        "c1200": -0.68,
+        "c1346": -0.61
+      },
+      "McClennen and Housley, 2006": {
+        "421": -0.85,
+        "c540": -0.8,
+        "c700": -0.73,
+        "c840": -0.67,
+        "c1200": -0.51,
+        "c1346": -0.44
+      },
+      "Madricardo and Donnici, 2015": {
+        "421": -0.89,
+        "c540": -0.86,
+        "c700": -0.82,
+        "c840": -0.79,
+        "c1200": -0.7,
+        "c1346": -0.66
+      },
+      "Mozzi et al. 2003": {
+        "421": -0.9,
+        "c540": -0.84,
+        "c700": -0.75,
+        "c840": -0.68,
+        "c1200": -0.49,
+        "c1346": -0.42
+      }
+    }
+  }
+}

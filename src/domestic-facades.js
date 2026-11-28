@@ -39,7 +39,6 @@ export const heldWalls = new Set([
   'osm-19269730-46761328914815a2', // Accademia proxy spanning two lots
   'osm-18041640-e2969aa41c8d605a', // San Gallo parcel boundary
   'osm-20804210-7fffe6c949b2c3d5', // Ex-Fregnan Lot 2
-  'ctrn-2826089-50b43dfb8db4f620', // Raised ex-Fregnan canal range
   'osm-20804210-f6726d0537930a01', // Stucky
   'osm-20804210-9012c7bd7c0d2a73', // Junghans
 ])

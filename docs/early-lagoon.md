@@ -4,16 +4,16 @@ This note covers the physical landscape and water for the six early editions (42
 
 ## The water and land at each date
 
-Water levels in this table are provisional lagoon-wide working scenarios. The spatial difference in relative sea level is unresolved for all editions.
+Water levels in this table are the working levels fitted to measured index points. The spatial difference in relative sea level is unresolved for all editions. [Water level by edition](#water-level-by-edition)
 
 | Edition | Water and land | Best grade |
 | --- | --- | --- |
-| 421 | Mean sea level about 1.8 m below ZMPS, 2.1 m below today's. The lagoon is already 5,000–6,000 years old. The northern shore runs along the Treporti channel, Lio Piccolo and Lio Maggiore. The landward belt of the northern lagoon is dry ground or fresh marsh. Altinum stands on a 2–3 m rise at the lagoon edge. Rialto is tidal flat, small marsh islands and meandering channels. | C |
-| c. 540 | About −1.7 m. A late-Roman transgression may have drowned the landward belt. A 6th-century Piave avulsion sends the Piave Vecchia into the northern lagoon. | C |
-| c. 700 | About −1.5 m. A contested reading has a brief 7th-century fall that exposed lagoon floors. | C |
-| c. 840 | About −1.35 m. Rivoalto is an archipelago of marsh islands. The ducal seat had moved from Metamauco to Rivoalto around 811. The old site of Metamauco remains unlocated. The Piave Vecchia probably still enters the northern lagoon. [Castagnetti](https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/) | C |
-| c. 1200 | About −0.95 m. After 1143 the Brenta enters at the S. Ilario delta and, at times, at Fusina. The Sile builds deltas toward Torcello. Old Metamauco is abandoned. | C |
-| c. 1346 | About −0.8 m. The Brenta mouth was turned south in 1324, and the mainland-edge embankment was begun in 1330. Surges were frequent in 1250–1350. S. Nicolò faces east and S. Erasmo is open. | C |
+| 421 | Mean sea level about 0.95 m below ZMPS, 1.3 m below today's. The lagoon is already 5,000–6,000 years old. The northern shore runs along the Treporti channel, Lio Piccolo and Lio Maggiore. The landward belt of the northern lagoon is dry ground or fresh marsh. Altinum stands on a 2–3 m rise at the lagoon edge. Rialto is tidal flat, small marsh islands and meandering channels. | C |
+| c. 540 | About −0.90 m. A late-Roman transgression may have drowned the landward belt. A 6th-century Piave avulsion sends the Piave Vecchia into the northern lagoon. | C |
+| c. 700 | About −0.83 m. A contested reading has a brief 7th-century fall that exposed lagoon floors. | C |
+| c. 840 | About −0.77 m. Rivoalto is an archipelago of marsh islands. The ducal seat had moved from Metamauco to Rivoalto around 811. The old site of Metamauco remains unlocated. The Piave Vecchia probably still enters the northern lagoon. [Castagnetti](https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/) | C |
+| c. 1200 | About −0.62 m. After 1143 the Brenta enters at the S. Ilario delta and, at times, at Fusina. The Sile builds deltas toward Torcello. Old Metamauco is abandoned. | C |
+| c. 1346 | About −0.56 m. The Brenta mouth was turned south in 1324, and the mainland-edge embankment was begun in 1330. Surges were frequent in 1250–1350. S. Nicolò faces east and S. Erasmo is open. | C |
 | 1500 | About −0.65 m. Fusina was closed in 1438–1439, and the Brenta was sent toward Malamocco in 1452. The Brenta Nova is under construction (1488–1507). The S. Nicolò channel bends south. The northern monasteries are being abandoned. | B where the woodcut shows it, C otherwise |
 
 Sources are given in the sections below.
@@ -36,6 +36,8 @@ Beltrame et al. cite a long-term rise of about 1.2–1.3 mm/yr for the northern 
 The early first-century northern estimate of about −2.5 m, labelled MSL without a documented tie, and the second-century reconstruction of about −2 m on ZMPS differ in both age and vertical reference. Their difference has no demonstrated sign or magnitude for the same date. The separate regional Roman estimate **−1.4 ± 0.7 m** represents a broader footprint. [Beltrame et al. 2025, p. 2](https://doi.org/10.1002/arp.70004) · [Ammerman et al. 2017](https://doi.org/10.15184/aqy.2017.164) · [Mozzi et al., comment of 11 April 2022](https://doi.org/10.1038/s41598-021-92939-w)
 
 ### Index points
+
+The table lists the observations read for the source review. The fitted points and the full ledger are under [Index-point derivation](#index-point-derivation).
 
 | Date | Place | Value | Datum | Kind | Source |
 | --- | --- | --- | --- | --- | --- |
@@ -61,21 +63,53 @@ The 39-point review found published vertical errors of roughly **0.5–1.2 m** p
 
 For 421 and c. 540 there is no dated central counterpart to the San Francesco observations. For c. 700 and c. 840 the northern walking surface and channel-bank deposits do not match the datum or indicative range of central reclamation and infill. Dated northern deposits around c. 1200 lack a central counterpart. The central water-stair series begins in 1350 and lacks a northern counterpart for c. 1346 or 1500. The reported rise of 125 ± 17 cm since 1350 has yet to be checked against the original stair table. Camuffo’s later fits yield about −1.19 to −1.23 m at 1350 relative to year 2000. That fit retains its own zero and is a later comparison for c. 1346. [Housley et al. 2004](https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf) · [Meadows et al. 2012](https://doi.org/10.1017/S0033822200047251) · [Camuffo et al. 2017](https://doi.org/10.1007/s10584-017-1991-3) · [Camuffo 2022, eqs. 7a–b](https://doi.org/10.21203/rs.3.rs-1073418/v1)
 
+### Index-point derivation
+
+[sea-level-index-points.json](../data/early-lagoon/sea-level-index-points.json) records every point with its source row or page, laboratory code, calibrated age range, sample altitude, indicative meaning, relative sea level, published error, datum and datum group. [early-sea-levels.mjs](../scripts/early-sea-levels.mjs) derives the levels from it and writes [sea-levels.json](../data/early-lagoon/sea-levels.json), which the terrain builder reads. The levels are conditional on a linear trend, independent point errors and the assumed datum conversion. The sensitivity table shows how far each choice moves them.
+
+- **Points fitted.** All 24 intercalated and basal index points in Vacchi et al. 2016, region 16, that lie inside the map and have a calibrated age midpoint in the last 3,000 years. They come from cores and an archaeological trench in the northern lagoon, at Mestre on the western edge and in the southern lagoon, dated between about 1100 BCE and AD 1424. None lies in the historic centre. Their published errors are 0.54–1.2 m. For most rows the error equals the indicative half-range and the listed terms combined in quadrature; rows 616–618 publish ±1.00 m where that combination gives ±1.10 m. [Vacchi et al. 2016, workbook rows 585–619](https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx) · [Fontana et al. 2017, p. 6, for the protocol](https://doi.org/10.1016/j.quaint.2016.12.038)
+- **Fit.** A weighted linear fit of relative sea level against time. The workbook states no confidence level, so treating each published error as one standard deviation is a modelling convention. Each calibrated range is read as 2σ, and its age error enters through the fitted rate. The fit treats the points as independent, although nine McClennen–Housley rows share one site and one pair of coordinates. The rate is 0.43 mm/yr and the reduced χ² 0.43: the points scatter less than their stated errors, so the fit error is not scaled down.
+- **Datum.** The compiled "MSL" names no benchmark, so each point joins a datum group that spans the ties that could apply. The nine McClennen–Housley rows span −0.30 to +0.33 m: their survey used ZMPS with a tide correction, but several compiled altitudes sit 0.21–0.30 m above it. The other 15 rows span 0 (ZMPS) to +0.33 m (mean sea level over the last fifteen years of ISPRA's series), with IGM 1942 at +0.2356 m between. Each group converts by the middle of its span, with a uniform uncertainty across it. No group could be tied to a single benchmark from the sources read. [ISPRA, p. 2](https://climadat.isprambiente.it/wp-content/uploads/2024/01/Indicatore-Lmm-a-Venezia.pdf) · [Comune di Venezia](https://www.comune.venezia.it/it/content/riferimenti-altimetrici) · [McClennen and Housley 2006, table 2](https://doi.org/10.2112/03-0113.1)
+- **Low, working and high.** Working is the fitted mean at the edition year. Low and high take the wider of two ranges: ±1σ, combining the fit and datum-group uncertainty, and the spread of working levels across the sensitivity cases below. The band widens after AD 1000 because the compilation has five points after AD 1000 and none after AD 1424.
+- **Northern lagoon.** With a common rate, the 17 points north of 45.46° N sit 0.25 ± 0.35 m below the seven points at Mestre and in the southern lagoon. The difference is under 1σ, so each edition keeps one plane and the spatial correction stays open.
+
+**Sensitivity of the working level (m ZMPS).** Each case changes one choice and keeps the others.
+
+| Edition | ±1σ | Every datum group at its lowest or highest tie | Age windows of 2,500–4,500 years | One source left out |
+| --- | --- | --- | --- | --- |
+| 421 | −1.13 to −0.77 | −1.14 to −0.76 | −0.96 to −0.81 | −1.11 to −0.85 |
+| c. 540 | −1.09 to −0.71 | −1.09 to −0.71 | −0.91 to −0.80 | −1.07 to −0.80 |
+| c. 700 | −1.03 to −0.63 | −1.02 to −0.64 | −0.85 to −0.80 | −1.01 to −0.73 |
+| c. 840 | −0.99 to −0.56 | −0.96 to −0.58 | −0.79 to −0.76 | −0.96 to −0.67 |
+| c. 1200 | −0.89 to −0.35 | −0.81 to −0.43 | −0.78 to −0.59 | −0.83 to −0.49 |
+| c. 1346 | −0.85 to −0.27 | −0.74 to −0.37 | −0.78 to −0.52 | −0.78 to −0.42 |
+
+The 2,500-year window drops the oldest five points and flattens the trend to about −0.8 m at every date. Windows of 3,000–4,500 years move each level by 0.04 m or less. Leaving out the McClennen–Housley rows raises the levels by 0.10–0.12 m; leaving out Serandrei-Barbero et al. 2006 lowers them by 0.16–0.22 m.
+
 ### Water level by edition
 
-The low, working and high values are **provisional lagoon-wide MSL scenarios on ZMPS**, grade C. Their bounds are editorial scenario choices. Use one mean level per scenario and record the spatial correction as unresolved. Local landform and circulation evidence can inform individual features.
+The levels are grade C: measured index points of grade A for position and age, combined through a regional fit, an indicative range and an unresolved datum tie. Use one mean level per scenario and record the spatial correction as unresolved. Local landform and circulation evidence can inform individual features.
 
-| Edition | Working MSL (m ZMPS) | Low to high scenario (m ZMPS) | Below modern comparison MSL | Research context |
-| --- | --- | --- | --- | --- |
-| 421 | −1.8 | −2.2 to −1.3 | 2.1 m | Ammerman; S. Francesco del Deserto; Cittanova |
-| c. 540 | −1.7 | −2.0 to −1.1 | 2.0 m | Interpolation; Cittanova |
-| c. 700 | −1.5 | −1.7 to −0.9 | 1.8 m | Ammerman 8th c.; Torcello |
-| c. 840 | −1.35 | −1.6 to −0.8 | 1.7 m | Editorial interpolation, with Cittanova as an external comparison |
-| c. 1200 | −0.95 | −1.1 to −0.6 | 1.3 m | Gap between dated comparisons |
-| c. 1346 | −0.8 | −1.1 to −0.5 | 1.1 m | Central water stairs from 1350 as a later comparison |
-| 1500 | −0.65 | −0.8 to −0.45 | 1.0 m | Algae-line evidence from 1571 as a later comparison |
+| Edition | Working MSL (m ZMPS) | Low to high (m ZMPS) | ±2σ for comparison (m ZMPS) | Below modern comparison MSL | Index points dated to the edition |
+| --- | --- | --- | --- | --- | --- |
+| 421 | −0.95 | −1.14 to −0.76 | −1.31 to −0.59 | 1.3 m | Vacchi rows 585, 597, 614 |
+| c. 540 | −0.90 | −1.09 to −0.71 | −1.27 to −0.53 | 1.2 m | Rows 585, 597, 616 |
+| c. 700 | −0.83 | −1.03 to −0.63 | −1.23 to −0.43 | 1.2 m | Rows 586, 599, 616 |
+| c. 840 | −0.77 | −0.99 to −0.56 | −1.20 to −0.34 | 1.1 m | Rows 586, 599, 600, 616, 618 |
+| c. 1200 | −0.62 | −0.89 to −0.35 | −1.15 to −0.09 | 1.0 m | Rows 596, 619 |
+| c. 1346 | −0.56 | −0.85 to −0.27 | −1.14 to +0.03 | 0.9 m | Row 613 |
+| 1500 | −0.65 | −0.8 to −0.45 | — | 1.0 m | Not derived. The reference keeps its back-calculation from later stair and algae-line evidence |
 
-The modern comparison uses +0.33 m ZMPS as a rounded reference. The Torcello horizon may constrain local ground after its levelling and indicative range are established. A 0.30 m allowance below the pavement is an assumed freeboard.
+A point is dated to the edition when its calibrated range contains the edition year. Every fitted point informs every level. The modern comparison uses +0.33 m ZMPS as a rounded reference. The 1500 reference rests on later evidence that the derivation does not use, so its working level sits 0.09 m below the c. 1346 working level, inside the c. 1346 band. The Torcello horizon may constrain local ground after its levelling and indicative range are established. A 0.30 m allowance below the pavement is an assumed freeboard.
+
+**Comparisons.** These observations stay in the ledger and outside the fit.
+
+- Ammerman et al. read about −2 m in the second century and −1.6 to −1.4 m by the eighth century from the 1999 curve. The fit gives −1.07 m at AD 150, with a 2σ band of −1.44 to −0.69 m, and −0.81 m at AD 750, with a 2σ band of −1.22 to −0.40 m. Both of Ammerman's values lie below those bands, by 0.56 m and 0.18–0.38 m. The 1999 curve and its points are not openly available, and p. 1625 gives no uncertainty. [Ammerman et al. 2017, p. 1625](https://doi.org/10.15184/aqy.2017.164) · [Ammerman et al. 1999](https://doi.org/10.1017/S0003598X00088268)
+- The canal-fill peach stones under San Marco at −2.75 to −2.77 m (AD 650–770) lie below every c. 700 level, as Ammerman et al. infer. [Ammerman et al. 2017, pp. 1623, 1626](https://doi.org/10.15184/aqy.2017.164)
+- At San Francesco del Deserto the boat at −1.67 m and the possible wharf at −1.80 m (AD 425–550) lie 0.8–0.9 m below the c. 540 working level. At San Lorenzo di Castello the AD 550–700 horizon at −1.9 m lies about 1.1 m below the c. 700 working level, and the ninth- or tenth-century pile tops at −0.8 m lie at about the c. 840 working level. Their working tides are unknown. Housley et al. give a building rule, not a measurement: floors stood at least 1 m above the mean sea level of their time. [Housley et al. 2004, pp. 142, 147–148](https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf)
+- Camuffo's two fits to the water-stair series give −1.187 and −1.231 m at 1350 relative to the year-2000 level. Converting them to ZMPS needs the year-2000 annual mean, which the sources read here do not tabulate. [Camuffo 2022, eqs. 7a–b](https://doi.org/10.21203/rs.3.rs-1073418/v1)
+- Cittanova, 33 km north-east, gives −1.30 ± 0.68 m for an early medieval salt-marsh layer (US-1064), and the Grado lagoon −1.1 ± 0.3 m around 50 BCE, both in a separate subsidence setting. [Fontana et al. 2017, pp. 8, 14, 17](https://doi.org/10.1016/j.quaint.2016.12.038)
+- Beltrame et al.'s northern estimate of about −2.5 m for the early first century and Serandrei Barbero et al.'s −2.15 m at San Francesco could not be re-read in this pass. The workbook gives the same San Francesco trench −0.6 to −1.0 m. [Beltrame et al. 2025](https://doi.org/10.1002/arp.70004)
 
 ### Tides and surges
 
@@ -163,12 +197,12 @@ The contested Treporti ridge appears under Contested readings below. No physical
 
 | Edition | MSL | Marsh top | Mudflat | Raised ground at least |
 | --- | --- | --- | --- | --- |
-| 421 | −1.8 | −1.8 to −1.5 | −2.3 to −1.8 | −0.8 |
-| c. 540 | −1.7 | −1.7 to −1.4 | −2.2 to −1.7 | −0.7 |
-| c. 700 | −1.5 | −1.5 to −1.2 | −2.0 to −1.5 | −0.5 |
-| c. 840 | −1.35 | −1.35 to −1.05 | −1.85 to −1.35 | −0.35 |
-| c. 1200 | −0.95 | −0.95 to −0.65 | −1.45 to −0.95 | +0.05 |
-| c. 1346 | −0.8 | −0.8 to −0.5 | −1.3 to −0.8 | +0.2 |
+| 421 | −0.95 | −0.95 to −0.65 | −1.45 to −0.95 | +0.05 |
+| c. 540 | −0.90 | −0.90 to −0.60 | −1.40 to −0.90 | +0.10 |
+| c. 700 | −0.83 | −0.83 to −0.53 | −1.33 to −0.83 | +0.17 |
+| c. 840 | −0.77 | −0.77 to −0.47 | −1.27 to −0.77 | +0.23 |
+| c. 1200 | −0.62 | −0.62 to −0.32 | −1.12 to −0.62 | +0.38 |
+| c. 1346 | −0.56 | −0.56 to −0.26 | −1.06 to −0.56 | +0.44 |
 | 1500 | −0.65 | −0.65 to −0.35 | −1.15 to −0.65 | +0.35 |
 
 **Dorigo versus Ammerman.** Dorigo (1983) argued that Venice and Chioggia stand on land centuriated and farmed in Roman times and flooded in the early Middle Ages, and read four drowned centuriations in their street axes. Schulz finds no plausible reason why drowned grids would guide later building. [Schulz 2010](https://www.cini.it/wp-content/uploads/2011/09/201003101300-1.pdf), p. 53 n. 61. Gelichi calls the book "documented (but questionable in its premise)". [Gelichi & Moine 2012](https://www.insegnadelgiglio.it/wp-content/uploads/2012/12/archeologia-medievale-XXXIX-anteprima.pdf), p. 9. Ammerman's lagoon cores date the lagoon base to 5,000–6,000 years ago, and the San Marco cores show canal infill beneath the centre. The thesis fits only the landward belt (inference), which the lagoon invaded at the end of the Roman period. **Model the centre as lagoon in every edition. Model the landward belt as dry ground or fresh marsh in 421, turning to lagoon by c. 540–c. 700.**
@@ -192,7 +226,7 @@ The contested Treporti ridge appears under Contested readings below. No physical
 ## Method for building each edition's land and water
 
 1. **Harmonise the datum.** Record the source value, benchmark and reference period. Convert to ZMPS when there is a documented tie. Keep unregistered heights in their source reference with their uncertainty.
-2. **Build three water surfaces per edition**, low, working and high, from the scenario table. Apply each mean level lagoon-wide. Modern tidal amplitudes may guide separate tide illustrations. Their applicability to historical dates remains open.
+2. **Build three water surfaces per edition**, low, working and high, from the index-point derivation. Apply each mean level lagoon-wide. Modern tidal amplitudes may guide separate tide illustrations. Their applicability to historical dates remains open.
 3. **Assemble anchor points.** Record each excavated surface, core and index point with its date, vertical reference and proxy function. Compare securely tied elevations to the edition’s water surface. Use occupation and flood evidence to constrain local surfaces where their tidal tolerance is known.
 4. **Draw base morphology.** For 1500, digitise the 1546 and 1556 Sabbadino maps (survey date recorded) and check against the 1611 reconstruction. Features the 1500 woodcut shows are grade B; features from Sabbadino's 1546–1557 maps alone are C. For earlier editions, carry that network back. Remove features made by later river works and inlet changes, and add dated buried channels. Grade the result C.
 5. **Classify by relative height.** In the current builder, land starts at 0.30 m above the selected mean, marsh lies between mean level and +0.30 m, mudflat extends down to −0.50 m, and lower areas are channel or deeper water. Do not flood the modern DTM inside the lagoon or on reclaimed land. Use modern terrain only for relict landforms such as the Altinum mound and fluvial or beach ridges, and record each use.
@@ -200,6 +234,17 @@ The contested Treporti ridge appears under Contested readings below. No physical
 7. **Run the scenarios.** Classify the same terrain with all three water surfaces. Report areas that change class as sensitive to the scenario. If a future study supports a spatial correction, tie terrain heights independently to the benchmark, then reclassify and recalculate sensitivity.
 8. **Grade each polygon** by position, extent, elevation and date. A dated excavation surface is A for position and measured present depth; its height above the edition's water stays C. Extents before 1500 are C at best. In 1500 only features shown on the woodcut are B. Metamauco is a label only, no geometry.
 9. **Keep contested items separate.** Record hypotheses about local emersion, channel changes and the Treporti ridge with their citations. A separate water scenario requires evidence that distinguishes a lagoon-wide change from local geomorphology.
+
+### Built ground of the dated edges
+
+In c. 1200 and c. 1346 the [dated edges of built ground](period-city-medieval.md) take precedence over the regional proxies. [build.py](../data/early-lagoon/build.py) first partitions the proxies as for every edition. Inside each area's edge, it then lays a `built-ground-<area>` cell over every piece the proxies leave wet at working water, except under the dated waterways and marshes of the [site packet](../data/early-medieval.json) in the outline each edition draws: the Grand Canal, the Giudecca Canal, the Olivolo channel of the packet, the Arsenale basins and the dated marshes. Each cell takes the height of the Rivoalto tidal flats in its edition, +0.38 m above working water in c. 1200 and +0.45 m in c. 1346. It is land at low and working water and marsh at high water, and the houses on it [stand in the water](period-city-medieval-blocks.md#rendering) there. The sea levels are unchanged.
+
+| Edition | Cells | Area | Mainly replaces |
+| --- | ---: | ---: | --- |
+| c. 1200 | 10 | 20.2 ha | The Olivolo tidal channel in Castello (9.5 ha), the San Marco basin under San Giorgio and the Molo (9.1 ha), the western flats south of San Giorgio (1.4 ha) |
+| c. 1346 | 20 | 65.2 ha | The Olivolo channel (23.3 ha), the Giudecca flats on the island's built front (18.0 ha), the San Marco basin (9.9 ha), the lagoon off Castello (7.8 ha) and the western flats (5.1 ha) |
+
+On the Molo the edge places the quay 13–35 m in front of the drawn palace frontage, where the earlier proxy left about 13 m. The cores constrain the Piazza and Piazzetta, not the quay line, which stays a proxy. Outlines and heights of the cells are schematic (D). Their position follows the research edges (C).
 
 ### Giudecca in c. 1200 and c. 1346
 
@@ -209,10 +254,18 @@ Castagnetti describes the elongated, serial layout of courtyard plots in late re
 
 | Edition | Working water (ZMPS) | Giudecca terrain cells | Cells changing class from low to high | Scenario-sensitive area |
 | --- | ---: | ---: | ---: | ---: |
-| c. 1200 | −0.95 m | 5 | 2 | 1,073,015 m² |
-| c. 1346 | −0.80 m | 6 | 2 | 1,047,186 m² |
+| c. 1200 | −0.62 m | 6 | 3 | 1,072,489 m² |
+| c. 1346 | −0.56 m | 15 | 11 | 1,049,265 m² |
 
-The areas include the modeled tidal flats south and west of Spinale, including the western canal approach, and the remaining back marsh. Each area is the sum of the cells whose class changes between the low and high scenarios, rounded to the nearest square metre. [Landform inputs](../data/early-lagoon/landforms.py)
+The areas include the modeled tidal flats south and west of Spinale, including the western canal approach, the remaining back marsh, and the built ground of the dated edges, which is marsh at high water (see [Built ground of the dated edges](#built-ground-of-the-dated-edges)). In c. 1346 the research edge makes the whole northern front of the island built ground, so seven such cells replace the flats there. Each area is the sum of the cells whose class changes between the low and high scenarios, rounded to the nearest square metre. [Landform inputs](../data/early-lagoon/landforms.py)
+
+### San Nicolò in c. 1200 and c. 1346
+
+The Benedictine monastery of San Nicolò was founded in 1053–1063 at the northern tip of the Lido, beside the port mouth of the same name. Parts of its eleventh-century basilica survive in the north wall of the later monastery. In 1202 the crusaders assembling at Venice "were lodged on an island which is called St. Nicholas in the port". Domenico Gallo's view of 1559 shows the walled precinct on the water's edge, with a landing in front of it. [Lazzaretto et al., pp. 2990, 2991 and 2993, fig. 1](https://doi.org/10.3280/oa-1430-c910) · [Bernardello and Merlo, pp. 67 and 69](https://ateneoveneto.org/wp-content/uploads/2023/06/Ateneo_Veneto_3_CCVIII_20_2_Bernardello-Merlo.pdf) · [Villehardouin, trans. Marzials](https://sourcebooks.fordham.edu/basis/villehardouin.asp)
+
+The schematic inner shore of the barrier ran 37–175 m south-east of the drawn precinct, so the monastery stood over open channel water in every scenario. A `san-nicolo-shore` cell carries that shore out to the precinct and basilica ground with a nominal 15 m margin, about 14 m after rounding. Its outline is the hull of those outlines and of two points on the barrier edge, 300 m south-west and 450 m north-east of the barrier's bend at 12.380 E, 45.426 N. In each edition it takes 71,847 m² from the lagoon basin and has the barrier's height, +1.45 m above working water, so it is land in all three scenarios and the scenario-sensitive areas are unchanged. Position and date are C, inferred from the monastery records. Footprint, height and appearance are D: the line of the medieval shore is unresolved, and the survey places the medieval nave well below the present cloister, with its foundations under later fill.
+
+Sabbadino's surveys of 1546–1557 are the earliest lagoon-wide maps, but their scans are not in hand (see [Gaps](#gaps-and-sources-to-acquire)), so the outline is not traced from them. The editions from 421 to c. 840 keep their barrier unchanged, because the monastery is later. The 1500 reference also keeps its barrier, as it draws no monastery.
 
 ## Scene footprint
 
@@ -241,7 +294,7 @@ The areas include the modeled tidal flats south and west of Spinale, including t
 
 | Question | Reading A | Reading B | Treatment |
 | --- | --- | --- | --- |
-| Path of sea level | Long-term estimate of 1.2–1.3 mm/yr ([Ammerman et al. 1999](https://doi.org/10.1017/S0003598X00088268), cited by [Beltrame et al. 2025](https://doi.org/10.1002/arp.70004)). Cittanova gives a separate local trajectory ([Fontana et al. 2017](https://doi.org/10.1016/j.quaint.2016.12.038)) | Roman emersion, late-Roman transgression, a brief 7th-century fall, a 9th–11th-century rise ([Favero & Serandrei Barbero 1983](https://caiscuola.cai.it/wp-content/uploads/2022/08/favero.pdf), pp. 95, 100) | Use lagoon-wide scenario means. Keep local emersion and flooding as alternate interpretations of the facies |
+| Path of sea level | Long-term estimate of 1.2–1.3 mm/yr ([Ammerman et al. 1999](https://doi.org/10.1017/S0003598X00088268), cited by [Beltrame et al. 2025](https://doi.org/10.1002/arp.70004)). The index points give 0.43 mm/yr over the last 3,000 years. Cittanova gives a separate local trajectory ([Fontana et al. 2017](https://doi.org/10.1016/j.quaint.2016.12.038)) | Roman emersion, late-Roman transgression, a brief 7th-century fall, a 9th–11th-century rise ([Favero & Serandrei Barbero 1983](https://caiscuola.cai.it/wp-content/uploads/2022/08/favero.pdf), pp. 95, 100) | Use the lagoon-wide index-point fit. Keep local emersion and flooding as alternate interpretations of the facies |
 | Roman level | −1.4 ± 0.7 m regional (2022 comment) | About −2.5 m in the northern lagoon ([Beltrame et al. 2025](https://doi.org/10.1002/arp.70004)) | Different periods, footprints and references. No spatial correction |
 | Treporti road and ridge | Roman road on an emergent beach ridge at 4.3–5.3 m depth ([Madricardo et al. 2021](https://doi.org/10.1038/s41598-021-92939-w)) | "Highly speculative"; needs 2.8–3.9 mm/yr subsidence; possibly tidal scours ([Mozzi et al., 11 April 2022](https://doi.org/10.1038/s41598-021-92939-w)) | Optional layer only |
 | Venice in Roman times | Centuriated dry land (Dorigo 1983) | Lagoon since 5–6 ka ([Ammerman et al. 2017](https://doi.org/10.15184/aqy.2017.164)) | Reading B for the centre; reading A only for the landward belt |
@@ -252,7 +305,8 @@ The −1.4 ± 0.7 m Roman figure is from the 2022 comment. Fontana et al. 2017 g
 
 ## Gaps and sources to acquire
 
-- **Ammerman et al. 1999, figs 2–3, and Ammerman 2005, fig. 13.2**, the central curve. *Antiquity*, paywalled.
+- **Ammerman et al. 1999, figs 2–3, and Ammerman 2005, fig. 13.2**, the central curve. *Antiquity*, paywalled. Its ZMPS-tied points would enter the index-point ledger once their indicative meaning is known.
+- **Vacchi et al. 2016, article text**, to confirm the confidence level of the workbook errors and ranges. Beltrame et al. 2025 and the San Francesco survey tables, to re-check the comparison values recorded from earlier readings.
 - **Ammerman et al. 1995, “More on the origins of Venice.”** The late-Roman elevation estimate still needs the original text. Housley et al. 2004 was inspected for the original ZMPS site heights.
 - **Serandrei Barbero et al. 1997**, *Palaeogeography, Palaeoclimatology, Palaeoecology* 136. Seek the original sections, levelling and indicative range underlying the −2.15 m San Francesco estimate. Seek the tide-gauge tie for the Torcello core as a separate check.
 - **Camuffo et al. 2017**, water-stair table, and **Enzi & Camuffo 1995**, surge list. Springer.

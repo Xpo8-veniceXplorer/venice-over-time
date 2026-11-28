@@ -5,6 +5,7 @@ import { editions } from '../src/catalog.js'
 import { earlyEditionIds } from '../src/early-editions.js'
 import { finishLandmarkMesh } from '../src/engraving.js'
 import { ordinaryEarlyRoof } from '../src/early-appearance.js'
+import { absorbedBlock } from '../src/early-block-ids.js'
 import { gradeColors } from '../src/grade-colors.js'
 import { earlyStyle } from '../src/early-style.js'
 import { earlyFeatureCard, earlyReview } from '../src/early-reader.js'
@@ -13,14 +14,16 @@ import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { appearanceFieldsFor, appearanceFor, periodAppearanceSources, periodMaterials } from '../src/period-materials.js'
 import { defaultChurchReading } from '../src/state.js'
 
-test('one representative roof per ordinary group uses the eaves, dated material and water gate', () => {
+test('one representative roof per remaining ordinary group uses the eaves, dated material and water gate', () => {
   for (const era of earlyEditionIds) {
     const { features } = earlySiteFeatures(era)
     const working = earlyOrdinaryRoofs(era, features)
     const high = earlyOrdinaryRoofs(era, features, 'high')
-    const count = { c1200: 7, c1346: 8 }[era] ?? 0
+    // Block groups replace the representative groups everywhere but Giudecca.
+    const count = { c1200: 1, c1346: 1 }[era] ?? 0
     assert.equal(working.length, count, era)
-    assert.equal(high.length, Math.max(0, count - 1), era)
+    assert.ok(working.every(({ id }) => id.startsWith('medieval-giudecca-') && !absorbedBlock(era, id)), era)
+    assert.deepEqual(high.map(({ id }) => id), working.filter(({ id }) => !ordinaryEarlyRoof(era, id).marshAtHigh).map(({ id }) => id), era)
     assert.deepEqual(earlyOrdinaryRoofs(era, features, 'low').map(m => m.id), working.map(m => m.id))
     for (const { id, pickable, build } of working) {
       const feature = features.find(f => f.properties.id === id)

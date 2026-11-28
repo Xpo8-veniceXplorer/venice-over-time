@@ -50,11 +50,13 @@ function wall(g, { west, south, east, north }, height) {
   g.box((west + east) / 2, (south + north) / 2, 0, east - west, north - south, walk, 'brick')
   const count = Math.floor(length / merlon.spacing)
   const first = (length - (count - 1) * merlon.spacing) / 2
+  const merlons = []
   for (let i = 0; i < count; i++) {
     const along = first + i * merlon.spacing
-    if (lengthwise) g.box(west + along, (south + north) / 2, walk, merlon.width, thickness, merlon.height, 'brick')
-    else g.box((west + east) / 2, south + along, walk, thickness, merlon.width, merlon.height, 'brick')
+    if (lengthwise) merlons.push([west + along, (south + north) / 2, walk, merlon.width, thickness, merlon.height])
+    else merlons.push([(west + east) / 2, south + along, walk, thickness, merlon.width, merlon.height])
   }
+  if (merlons.length) g.boxes(merlons, 'brick')
 }
 
 /** @param {LandmarkGeometry} g */
@@ -62,12 +64,14 @@ function tower(g, { west, south, east, north }, height) {
   const walk = height - merlon.height
   const [x, y, size] = [(west + east) / 2, (south + north) / 2, east - west]
   g.box(x, y, 0, size, north - south, walk, 'brick')
+  const merlons = []
   for (const offset of [-1, 0, 1]) {
     for (const side of [-1, 1]) {
-      g.box(x + offset * size / 3, y + side * (size / 2 - 0.3), walk, merlon.width, 0.6, merlon.height, 'brick')
-      g.box(x + side * (size / 2 - 0.3), y + offset * size / 3, walk, 0.6, merlon.width, merlon.height, 'brick')
+      merlons.push([x + offset * size / 3, y + side * (size / 2 - 0.3), walk, merlon.width, 0.6, merlon.height])
+      merlons.push([x + side * (size / 2 - 0.3), y + offset * size / 3, walk, 0.6, merlon.width, merlon.height])
     }
   }
+  g.boxes(merlons, 'brick')
 }
 
 // Plank roofs on posts run from the wall down to the basin. The ridges cross the row.

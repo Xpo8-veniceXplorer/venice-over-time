@@ -29,7 +29,8 @@ const [wall, roof, ridge] = ['wall', 'roof', 'ridge'].map(tier => host(tier))
 const retired = features.find(({ properties: p }) => p.building_id === 'osm-19269990-181421c05162c7ab' && p.tier === 'wall')
 const neighbors = [wallAt([retired.properties.building_lon, retired.properties.building_lat], 5).properties.building_id,
   'epfl1808-9205'].map(id => at1913.find(({ properties: p }) => p.building_id === id && p.tier === 'wall'))
-const survey = active(7).find(({ properties: p }) => p.building_id === 'ctrn-2853584-ecc1c509bd146356' && p.tier === 'wall')
+// Today draws the stock outline with CTRN 2853584's eaves.
+const survey = active(7).find(({ properties: p }) => p.building_id === wallId && p.tier === 'wall')
 const source = /IF56361/
 
 test('Fraterna appearance and attribution belong to one October 1912 fragment in both languages', () => {

@@ -53,6 +53,8 @@ The script rewrites only the zone geometries and the `edges` block, and a second
 3. Draw roof and wall shares from `materialMix.shares` for the setting and edition. These are modeling assumptions graded C, not sourced figures.
 4. Model the palaces with measured plans as individual forms. The five already modeled keep their medieval-packet IDs.
 
+[scripts/period_city/medieval_blocks.py](../scripts/period_city/medieval_blocks.py) follows these steps. [Block groups for c. 1200 and c. 1346](period-city-medieval-blocks.md)
+
 **Parish dates.** Each `firstSecureDate` is a range of years (`earliest`, `latest`) from the earliest record verified here, which is not the foundation. San Trovaso’s is unresolved. Where the range does not reach an edition, `editionBasis` gives the reason the church is listed. Usually that is Crouzet-Pavan’s statement that the parish network was complete in the twelfth century.
 
 ## Coverage by area–edition

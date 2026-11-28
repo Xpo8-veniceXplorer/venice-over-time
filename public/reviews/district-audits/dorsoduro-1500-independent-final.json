@@ -1,0 +1,684 @@
+{
+ "area": "dorsoduro",
+ "edition": "1500",
+ "key": "dorsoduro/1500",
+ "stage": "independent",
+ "status": "passed",
+ "reviewer": "Independent final review · dorsoduro (Claude)",
+ "date": "2026-11-28",
+ "record": "/reviews/district-audits/dorsoduro-1500-independent-final.json",
+ "note": {
+  "en": "Twelve sampled roof units match their 1500 block-group outlines and storey-rule heights at grade C. The Trinità precinct stands on the Salute site, the Grand Canal is open where the Accademia bridge will cross, and the seven canals filled later are open water. The fixed cameras show no floating, doubled or anachronistic buildings.",
+  "it": "Le dodici unità di tetto del campione corrispondono ai contorni degli isolati del 1500 e alle altezze della regola dei piani, al grado C. Sul sito della Salute sorge il recinto della Trinità, il Canal Grande è libero dove passerà il ponte dell’Accademia, e i sette rii interrati in seguito sono acqua. Le inquadrature fisse non mostrano edifici sospesi, doppi o anacronistici."
+ },
+ "method": {
+  "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row, on the shipped tiles of origin/main 0beff464 (unchanged at 5464110d). Twelve ordinary walls were drawn from the decoded tiles with auditPlan’s hash order and run ID, and every mandatory ID from mandatoryAuditIds was added. Each attribute was traced to its reader card, its cited source and the tile geometry, and the row was viewed from its fixed district cameras and the Accademia and Salute approaches in Chrome.",
+  "it": "Un solo passaggio di revisione secondo le regole del proprietario del 28 novembre, svolto da un agente Claude che non ha costruito la sezione, sulle tessere pubblicate di origin/main 0beff464 (invariate in 5464110d). Dalle tessere decodificate sono state estratte dodici murature ordinarie secondo l’ordine di hash e l’identificativo di estrazione di auditPlan, e sono state aggiunte tutte le voci obbligatorie di mandatoryAuditIds. Ogni attributo è stato confrontato con la scheda del lettore, la fonte citata e la geometria delle tessere, e la sezione è stata osservata in Chrome dalle inquadrature fisse del sestiere e dagli accessi all’Accademia e alla Salute."
+ },
+ "reviewedHead": "0beff464057755c8d47dc1839b961dcab16b05ca",
+ "sample": {
+  "run": "dorsoduro-1500-final-0beff464",
+  "method": "auditPlan’s SHA-256 order over [area, edition, run, id] of the decoded tile inventory; the first 12 IDs are the sample.",
+  "population": 2671,
+  "ordinary": [
+   "roof-epfl1808-5054-block-9a86fca2459341c2",
+   "roof-epfl1808-5721-block-32407bb7d861fa4c",
+   "roof-epfl1808-5298-block-062d37c5a05e27f4",
+   "roof-epfl1808-4350-block-8cd96d86396908a0",
+   "roof-epfl1808-3222-block-9efd5274d17dced2",
+   "roof-epfl1808-5673-block-32407bb7d861fa4c",
+   "roof-epfl1808-5141-block-eade412186d0e52f",
+   "roof-epfl1808-3855-block-4f9b24e1f251ccf8",
+   "roof-epfl1808-3931-block-566b1e7c647f8955",
+   "roof-epfl1808-3309-block-f6ea19d12e7ae56c",
+   "roof-epfl1808-4971-block-9a86fca2459341c2",
+   "roof-epfl1808-5119-way-1193-block-d0d0d859ec336d0a"
+  ],
+  "mandatory": [
+   "accademia-1986-structure",
+   "accademia-2017-2018-restoration",
+   "campo-di-marte-earlier-water",
+   "period-city-rielo-de-san-sebastian-fill",
+   "period-city-rio-de-ca-canal-fill",
+   "period-city-rio-de-la-carita-fill",
+   "period-city-rio-de-sant-agnese-south-fill",
+   "period-city-rio-dei-ognissanti-fill",
+   "period-city-rio-dei-saloni-fill",
+   "period-city-rio-dei-sechi-fill",
+   "ponte-dell-accademia",
+   "ponte-dell-accademia-1854",
+   "ponte-dell-accademia-1913",
+   "ponte-dell-accademia-1933",
+   "rielo-de-san-sebastian-fill-before",
+   "rio-de-ca-canal-fill-before",
+   "rio-de-la-carita-fill-before",
+   "rio-de-sant-agnese-south-fill-before",
+   "rio-dei-ognissanti-fill-before",
+   "rio-dei-saloni-fill-before",
+   "rio-dei-sechi-fill-before",
+   "santa-maria-della-salute",
+   "santa-maria-della-salute-1630",
+   "santa-maria-della-salute-1687"
+  ]
+ },
+ "audit": {
+  "attributesChecked": 132,
+  "failed": 0,
+  "failureRate": 0.0,
+  "threshold": 0.02,
+  "visibleErrors": 0,
+  "verdict": "passed",
+  "ordinaryAttributes": 72,
+  "mandatoryFeatureAttributes": 60,
+  "mandatoryEvents": 14,
+  "ordinary": [
+   {
+    "id": "roof-epfl1808-5054-block-9a86fca2459341c2",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "date": "C"
+    },
+    "tileGrades": "CCCCCC",
+    "sourceIds": [
+     "1500",
+     "arpav-ctrn-edifici",
+     "cadastre-1808",
+     "gianighian-pavanini-housing",
+     "trincanato-housing"
+    ],
+    "check": "Tile wall 6.2 m (base 0 m), slots 0–0, evidence key b3, height source period-city-blocks. Outline overlap with blocks-1500 0.987; source height 6.2 m.",
+    "decision": "holds"
+   },
+   {
+    "id": "roof-epfl1808-5721-block-32407bb7d861fa4c",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "date": "C"
+    },
+    "tileGrades": "CCCCCC",
+    "sourceIds": [
+     "1500",
+     "cadastre-1808",
+     "gianighian-pavanini-housing",
+     "trincanato-housing"
+    ],
+    "check": "Tile wall 9.3 m (base 0 m), slots 0–0, evidence key b4, height source period-city-blocks. Outline overlap with blocks-1500 0.995; source height 9.3 m.",
+    "decision": "holds"
+   },
+   {
+    "id": "roof-epfl1808-5298-block-062d37c5a05e27f4",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "date": "C"
+    },
+    "tileGrades": "CCCCCC",
+    "sourceIds": [
+     "1500",
+     "cadastre-1808",
+     "gianighian-pavanini-housing",
+     "trincanato-housing"
+    ],
+    "check": "Tile wall 6.2 m (base 3.1 m), slots 0–0, evidence key b4, height source period-city-blocks. Outline overlap with blocks-1500 0.984; source height 6.2 m.",
+    "decision": "holds"
+   },
+   {
+    "id": "roof-epfl1808-4350-block-8cd96d86396908a0",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "date": "C"
+    },
+    "tileGrades": "CCCCCC",
+    "sourceIds": [
+     "1500",
+     "cadastre-1808",
+     "gianighian-pavanini-housing",
+     "trincanato-housing"
+    ],
+    "check": "Tile wall 9.3 m (base 0 m), slots 0–0, evidence key b4, height source period-city-blocks. Outline overlap with blocks-1500 0.914; source height 9.3 m.",
+    "decision": "holds"
+   },
+   {
+    "id": "roof-epfl1808-3222-block-9efd5274d17dced2",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "date": "C"
+    },
+    "tileGrades": "CCCCCC",
+    "sourceIds": [
+     "1500",
+     "cadastre-1808",
+     "gianighian-pavanini-housing",
+     "trincanato-housing"
+    ],
+    "check": "Tile wall 6.2 m (base 0 m), slots 0–0, evidence key b4, height source period-city-blocks. Outline overlap with blocks-1500 0.992; source height 6.2 m.",
+    "decision": "holds"
+   },
+   {
+    "id": "roof-epfl1808-5673-block-32407bb7d861fa4c",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "date": "C"
+    },
+    "tileGrades": "CCCCCC",
+    "sourceIds": [
+     "1500",
+     "cadastre-1808",
+     "gianighian-pavanini-housing",
+     "trincanato-housing"
+    ],
+    "check": "Tile wall 6.2 m (base 0 m), slots 0–0, evidence key b4, height source period-city-blocks. Outline overlap with blocks-1500 0.99; source height 6.2 m.",
+    "decision": "holds"
+   },
+   {
+    "id": "roof-epfl1808-5141-block-eade412186d0e52f",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "date": "C"
+    },
+    "tileGrades": "CCCCCC",
+    "sourceIds": [
+     "1500",
+     "cadastre-1808",
+     "gianighian-pavanini-housing",
+     "trincanato-housing"
+    ],
+    "check": "Tile wall 6.2 m (base 0 m), slots 0–0, evidence key b4, height source period-city-blocks. Outline overlap with blocks-1500 0.988; source height 6.2 m.",
+    "decision": "holds"
+   },
+   {
+    "id": "roof-epfl1808-3855-block-4f9b24e1f251ccf8",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "date": "C"
+    },
+    "tileGrades": "CCCCCC",
+    "sourceIds": [
+     "1500",
+     "cadastre-1808",
+     "gianighian-pavanini-housing",
+     "trincanato-housing"
+    ],
+    "check": "Tile wall 6.2 m (base 0 m), slots 0–0, evidence key b4, height source period-city-blocks. Outline overlap with blocks-1500 0.992; source height 6.2 m.",
+    "decision": "holds"
+   },
+   {
+    "id": "roof-epfl1808-3931-block-566b1e7c647f8955",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "date": "C"
+    },
+    "tileGrades": "CCCCCC",
+    "sourceIds": [
+     "1500",
+     "arpav-ctrn-edifici",
+     "cadastre-1808",
+     "gianighian-pavanini-housing",
+     "trincanato-housing"
+    ],
+    "check": "Tile wall 6.2 m (base 0 m), slots 0–0, evidence key b3, height source period-city-blocks. Outline overlap with blocks-1500 0.993; source height 6.2 m.",
+    "decision": "holds"
+   },
+   {
+    "id": "roof-epfl1808-3309-block-f6ea19d12e7ae56c",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "date": "C"
+    },
+    "tileGrades": "CCCCCC",
+    "sourceIds": [
+     "1500",
+     "cadastre-1808",
+     "gianighian-pavanini-housing",
+     "trincanato-housing"
+    ],
+    "check": "Tile wall 6.2 m (base 0 m), slots 0–0, evidence key b4, height source period-city-blocks. Outline overlap with blocks-1500 0.992; source height 6.2 m.",
+    "decision": "holds"
+   },
+   {
+    "id": "roof-epfl1808-4971-block-9a86fca2459341c2",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "date": "C"
+    },
+    "tileGrades": "CCCCCC",
+    "sourceIds": [
+     "1500",
+     "cadastre-1808",
+     "gianighian-pavanini-housing",
+     "trincanato-housing"
+    ],
+    "check": "Tile wall 6.2 m (base 0 m), slots 0–0, evidence key b4, height source period-city-blocks. Outline overlap with blocks-1500 0.983; source height 6.2 m.",
+    "decision": "holds"
+   },
+   {
+    "id": "roof-epfl1808-5119-way-1193-block-d0d0d859ec336d0a",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "date": "C"
+    },
+    "tileGrades": "CCCCCC",
+    "sourceIds": [
+     "1500",
+     "arpav-ctrn-edifici",
+     "cadastre-1808",
+     "gianighian-pavanini-housing",
+     "trincanato-housing"
+    ],
+    "check": "Tile wall 6.2 m (base 0 m), slots 0–0, evidence key b37, height source period-city-blocks. Outline overlap with blocks-1500 0.992; source height 6.2 m.",
+    "decision": "holds"
+   }
+  ],
+  "mandatory": [
+   {
+    "id": "campo-di-marte-earlier-water",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "N",
+     "appearance": "C",
+     "date": "C"
+    },
+    "sourceIds": [
+     "c1729",
+     "1846"
+    ],
+    "decision": "holds",
+    "check": "Open water before the later fill at Campo di Marte; no wall stands in it (bake test and the water check of this review)."
+   },
+   {
+    "id": "ponte-dell-accademia",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "N",
+     "roof": "N",
+     "appearance": "B",
+     "date": "B"
+    },
+    "sourceIds": [
+     "ponte-dell-accademia-osm",
+     "1500",
+     "ponte-dell-accademia-1854",
+     "1913",
+     "ponte-dell-accademia-1933",
+     "accademia-revellini"
+    ],
+    "decision": "holds",
+    "check": "No bridge in the fixed cameras. Height and roof N for the open channel; appearance and date B from the dated view of the edition and the 1854 date (Revellini, IUAV handle, refuses automated requests with 403)."
+   },
+   {
+    "id": "rielo-de-san-sebastian-fill-before",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "N",
+     "roof": "N",
+     "appearance": "C",
+     "date": "C"
+    },
+    "sourceIds": [
+     "cadastre-1808",
+     "period-city-event-rielo-de-san-sebastian-fill"
+    ],
+    "decision": "holds",
+    "check": "Open water in this edition, from the 1808 water or the dated course; the register dates the fill after this edition. Height and roof N."
+   },
+   {
+    "id": "rio-de-ca-canal-fill-before",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "N",
+     "roof": "N",
+     "appearance": "C",
+     "date": "C"
+    },
+    "sourceIds": [
+     "cadastre-1808",
+     "period-city-event-rio-de-ca-canal-fill"
+    ],
+    "decision": "holds",
+    "check": "Open water in this edition, from the 1808 water or the dated course; the register dates the fill after this edition. Height and roof N."
+   },
+   {
+    "id": "rio-de-la-carita-fill-before",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "N",
+     "roof": "N",
+     "appearance": "C",
+     "date": "C"
+    },
+    "sourceIds": [
+     "cadastre-1808",
+     "period-city-event-rio-de-la-carita-fill"
+    ],
+    "decision": "holds",
+    "check": "Open water in this edition, from the 1808 water or the dated course; the register dates the fill after this edition. Height and roof N."
+   },
+   {
+    "id": "rio-de-sant-agnese-south-fill-before",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "N",
+     "roof": "N",
+     "appearance": "C",
+     "date": "C"
+    },
+    "sourceIds": [
+     "cadastre-1808",
+     "period-city-event-rio-de-sant-agnese-south-fill"
+    ],
+    "decision": "holds",
+    "check": "Open water in this edition, from the 1808 water or the dated course; the register dates the fill after this edition. Height and roof N."
+   },
+   {
+    "id": "rio-dei-ognissanti-fill-before",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "N",
+     "roof": "N",
+     "appearance": "C",
+     "date": "C"
+    },
+    "sourceIds": [
+     "cadastre-1808",
+     "period-city-event-rio-dei-ognissanti-fill"
+    ],
+    "decision": "holds",
+    "check": "Open water in this edition, from the 1808 water or the dated course; the register dates the fill after this edition. Height and roof N."
+   },
+   {
+    "id": "rio-dei-saloni-fill-before",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "N",
+     "roof": "N",
+     "appearance": "C",
+     "date": "C"
+    },
+    "sourceIds": [
+     "cadastre-1808",
+     "period-city-event-rio-dei-saloni-fill"
+    ],
+    "decision": "holds",
+    "check": "Open water in this edition, from the 1808 water or the dated course; the register dates the fill after this edition. Height and roof N."
+   },
+   {
+    "id": "rio-dei-sechi-fill-before",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "N",
+     "roof": "N",
+     "appearance": "C",
+     "date": "C"
+    },
+    "sourceIds": [
+     "cadastre-1808",
+     "period-city-event-rio-dei-sechi-fill"
+    ],
+    "decision": "holds",
+    "check": "Open water in this edition, from the 1808 water or the dated course; the register dates the fill after this edition. Height and roof N."
+   },
+   {
+    "id": "santa-maria-della-salute",
+    "grades": {
+     "position": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "date": "B"
+    },
+    "sourceIds": [
+     "santa-maria-della-salute-osm",
+     "1500",
+     "salute-trinita-history",
+     "salute-trinita-detail",
+     "salute-trinita-woodcut-1500"
+    ],
+    "decision": "holds",
+    "check": "The Trinità precinct, read from the 1500 woodcut (Cleveland; Commons detail), stands on the future site; no Salute. Date B from the woodcut and Corner’s 1631 clearance (Conoscere Venezia)."
+   },
+   {
+    "id": "accademia-1986-structure",
+    "dates": [
+     1986,
+     1986
+    ],
+    "status": "record-needed",
+    "decision": "holds",
+    "check": "The Accademia and Salute records list this dated change, and the fixed cameras show the state it implies at this edition."
+   },
+   {
+    "id": "accademia-2017-2018-restoration",
+    "dates": [
+     2017,
+     2018
+    ],
+    "status": "record-needed",
+    "decision": "holds",
+    "check": "The Accademia and Salute records list this dated change, and the fixed cameras show the state it implies at this edition."
+   },
+   {
+    "id": "period-city-rielo-de-san-sebastian-fill",
+    "dates": [
+     1773,
+     1830
+    ],
+    "dateGrade": "C",
+    "decision": "holds",
+    "check": "Register dates 1773–1830, date grade C. The scene shows the before state at this edition, as the effect slots give."
+   },
+   {
+    "id": "period-city-rio-de-ca-canal-fill",
+    "dates": [
+     1862,
+     1863
+    ],
+    "dateGrade": "C",
+    "decision": "holds",
+    "check": "Register dates 1862–1863, date grade C. The scene shows the before state at this edition, as the effect slots give."
+   },
+   {
+    "id": "period-city-rio-de-la-carita-fill",
+    "dates": [
+     1817,
+     1839
+    ],
+    "dateGrade": "C",
+    "decision": "holds",
+    "check": "Register dates 1817–1839, date grade C. The scene shows the before state at this edition, as the effect slots give."
+   },
+   {
+    "id": "period-city-rio-de-sant-agnese-south-fill",
+    "dates": [
+     1863,
+     1865
+    ],
+    "dateGrade": "C",
+    "decision": "holds",
+    "check": "Register dates 1863–1865, date grade C. The scene shows the before state at this edition, as the effect slots give."
+   },
+   {
+    "id": "period-city-rio-dei-ognissanti-fill",
+    "dates": [
+     1866,
+     1867
+    ],
+    "dateGrade": "C",
+    "decision": "holds",
+    "check": "Register dates 1866–1867, date grade C. The scene shows the before state at this edition, as the effect slots give."
+   },
+   {
+    "id": "period-city-rio-dei-saloni-fill",
+    "dates": [
+     1840,
+     1844
+    ],
+    "dateGrade": "C",
+    "decision": "holds",
+    "check": "Register dates 1840–1844, date grade C. The scene shows the before state at this edition, as the effect slots give."
+   },
+   {
+    "id": "period-city-rio-dei-sechi-fill",
+    "dates": [
+     1883,
+     1951
+    ],
+    "dateGrade": "C",
+    "decision": "holds",
+    "check": "Register dates 1883–1951, date grade C. The scene shows the before state at this edition, as the effect slots give."
+   },
+   {
+    "id": "ponte-dell-accademia-1854",
+    "dates": [
+     1854,
+     1854
+    ],
+    "status": "record-needed",
+    "decision": "holds",
+    "check": "The Accademia and Salute records list this dated change, and the fixed cameras show the state it implies at this edition."
+   },
+   {
+    "id": "ponte-dell-accademia-1913",
+    "dates": [
+     1913,
+     1913
+    ],
+    "status": "period-depiction",
+    "decision": "holds",
+    "check": "The Accademia and Salute records list this dated change, and the fixed cameras show the state it implies at this edition."
+   },
+   {
+    "id": "ponte-dell-accademia-1933",
+    "dates": [
+     1933,
+     1933
+    ],
+    "status": "record-needed",
+    "decision": "holds",
+    "check": "The Accademia and Salute records list this dated change, and the fixed cameras show the state it implies at this edition."
+   },
+   {
+    "id": "santa-maria-della-salute-1630",
+    "dates": [
+     1630,
+     1630
+    ],
+    "status": "record-needed",
+    "decision": "holds",
+    "check": "The Accademia and Salute records list this dated change, and the fixed cameras show the state it implies at this edition."
+   },
+   {
+    "id": "santa-maria-della-salute-1687",
+    "dates": [
+     1687,
+     1687
+    ],
+    "status": "record-needed",
+    "decision": "holds",
+    "check": "The Accademia and Salute records list this dated change, and the fixed cameras show the state it implies at this edition."
+   }
+  ],
+  "sources": {
+   "1500": "de’ Barbari, View of Venice (1500), Cleveland Museum of Art (resolves)",
+   "arpav-ctrn-edifici": "ARPAV CTRN Edifici layer (resolves)",
+   "cadastre-1808": "EPFL vector edition of the 1808 cadastre, doi:10.5281/zenodo.16761169 (resolves)",
+   "gianighian-pavanini-housing": "Gianighian and Pavanini, Dietro i palazzi (1984), Open Library record (resolves)",
+   "trincanato-housing": "Trincanato, Venezia minore (1948), Internet Archive record (resolves)"
+  }
+ },
+ "findings": [],
+ "bakeCorrections": [],
+ "followUps": [
+  {
+   "id": "kept-massing-placeholders",
+   "blocking": false,
+   "finding": "Outside the sample, 3 Dorsoduro walls in this edition keep a documented placeholder massing (atlas-modern-massing), and both the tile and the card grade their height D. The bake lists them as kept exceptions. Example: osm-19269730-92881a9ff8c9ef6d at 5 m in 1846–1913 (13.1 m in 1997). Under 0.1% of the row’s attributes.",
+   "change": "None required by this review. The Calle Gambara proxy below is the conspicuous one."
+  },
+  {
+   "id": "calle-gambara-proxy",
+   "blocking": false,
+   "ids": [
+    "osm-19269730-c4878cc25064f2d5"
+   ],
+   "attribute": "height",
+   "finding": "One of those walls is the Calle Gambara proxy, a 3,860 m² courtyard block on the Grand Canal about 40 m west of the Accademia bridge foot, kept at 5 m in every edition from 1500 to Today while its neighbours stand at 6–14 m. It is visible in the second Accademia approach as a low courtyard building. This review does not count it as a visible error (nothing floats, doubles or predates its date), but it is the most conspicuous height in the bridge’s setting.",
+   "change": "Optional here, where the 5 m massing is a documented approximation: at a later bake, replace the proxy with the units the edition otherwise draws (the 1500 and c. 1729 roof units, the 1808 parcels in 1846–1913 with the courtyard opening of parcel 14634). The required change for 1997 and Today is the bake correction of the same ID in those records."
+  }
+ ],
+ "checksRun": [
+  "node scripts/city-audit-tiles.mjs | uv run --with shapely==2.2.0 python scripts/city-audit-inventory.py --area dorsoduro --era <era> --run <run> | node scripts/evidence-audit.mjs sample -; the first 12 of the hashed order are the sample.",
+  "Reader cards from featureCard and pipelineEvidence for every sampled wall; outline overlap and height against blocks-1500, blocks-c1729, parcels-1846 or city-1997 (shapely 2.2.0, UTM 33N).",
+  "featureEvidence for every mandatory ID; detailed-site source URLs fetched (LOC and IUAV answer automated requests with 403; every other URL resolved).",
+  "Water check: no Dorsoduro wall overlaps a dated water surface of public/city/revisions.geojson by more than 2 m² in any edition.",
+  "Double-roof check: no two Dorsoduro walls overlap by more than 4 m² in 1500–1913; one 4.8 m² overlap between two stock components in 1997 and Today.",
+  "Fixed cameras: scripts/review-cameras.mjs (generateReviewGallery) on a local release build, Dorsoduro overview and boundary plus the Accademia and Salute first, second and third approaches, PLAYWRIGHT_CHROMIUM_CHANNEL=chrome."
+ ],
+ "registryEntry": {
+  "status": "passed",
+  "reviewer": "Independent final review · dorsoduro (Claude)",
+  "date": "2026-11-28",
+  "note": {
+   "en": "Twelve sampled roof units match their 1500 block-group outlines and storey-rule heights at grade C. The Trinità precinct stands on the Salute site, the Grand Canal is open where the Accademia bridge will cross, and the seven canals filled later are open water. The fixed cameras show no floating, doubled or anachronistic buildings.",
+   "it": "Le dodici unità di tetto del campione corrispondono ai contorni degli isolati del 1500 e alle altezze della regola dei piani, al grado C. Sul sito della Salute sorge il recinto della Trinità, il Canal Grande è libero dove passerà il ponte dell’Accademia, e i sette rii interrati in seguito sono acqua. Le inquadrature fisse non mostrano edifici sospesi, doppi o anacronistici."
+  },
+  "record": "/reviews/district-audits/dorsoduro-1500-independent-final.json"
+ }
+}

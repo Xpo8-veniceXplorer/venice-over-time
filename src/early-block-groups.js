@@ -1,0 +1,206 @@
+// The c. 1200 and c. 1346 block groups built by scripts/period_city/medieval_blocks.py, with the
+// parish churches, campanili and palaces of scripts/period_city/medieval_landmarks.py, and the canals
+// built by scripts/period_city/medieval_canals.py. MapLibre draws the canals, walls and open plots.
+// early-block-roofs.js adds the pitched roofs in 3D.
+import { gradeColors } from './grade-colors.js'
+import { periodMaterials } from './period-materials.js'
+
+const urls = {
+  c1200: new URL('../data/period-city/blocks-c1200.geojson.gz', import.meta.url),
+  c1346: new URL('../data/period-city/blocks-c1346.geojson.gz', import.meta.url),
+}
+const canalUrls = {
+  c1200: new URL('../data/period-city/canals-c1200.geojson.gz', import.meta.url),
+  c1346: new URL('../data/period-city/canals-c1346.geojson.gz', import.meta.url),
+}
+export const earlyBlockEditions = Object.keys(urls)
+const attributes = ['position', 'footprint', 'height', 'roof', 'appearance', 'date']
+export const plotColour = '#97976a'
+
+/** @typedef {{id: string, kind: 'roof-unit' | 'open-plot' | 'landmark-part' | 'canal', block_id?: string, area?: string, setting?: string,
+ *   wall?: string, roof?: string, storeys?: number, height?: number, base?: number, ridge?: number,
+ *   source_storeys?: number, documented?: string, events?: string[], landmark?: string, part?: string,
+ *   roof_form?: 'gable' | 'shed' | 'cone', shed?: number, apex?: [number, number], rise?: number, pitch?: number,
+ *   reach?: string, event?: string}} BlockProperties */
+/** @typedef {{id: string, kind: 'church' | 'palace', name: {en: string, it: string}, description: {en: string, it: string},
+ *   grades: Record<string, string>, reasoning: Record<string, {en: string, it: string}>, sources: Record<string, string[]>,
+ *   wall: string}} LandmarkRecord */
+/** @typedef {{profiles: Record<string, {label: {en: string, it: string}, sources: string[],
+ *   reasoning: Record<string, {en: string, it: string}>}>,
+ *   events: Record<string, {title: {en: string, it: string}, earliest: number, latest: number, dateGrade: string,
+ *     sources: {title: string, url: string}[], note?: {en: string, it: string}}>}} EarlyCanals */
+/** @typedef {{edition: string, profiles: Record<string, any>, sources: Record<string, {title: string, url: string}>,
+ *   documented: Record<string, {en: string, it: string, share: number}>, landmarks: Record<string, LandmarkRecord>,
+ *   groups: Map<string, GeoJSON.Feature>, records: Map<string, GeoJSON.Feature>,
+ *   parts: GeoJSON.Feature<GeoJSON.Polygon | GeoJSON.MultiPolygon, BlockProperties & Record<string, unknown>>[],
+ *   canals: EarlyCanals, collection: GeoJSON.FeatureCollection}} EarlyBlocks */
+
+/** @type {Map<string, Promise<EarlyBlocks | undefined>>} */
+const requests = new Map()
+/** @type {Map<string, EarlyBlocks>} */
+const ready = new Map()
+
+/**
+ * Index a generated collection and its canals for drawing and for the reader.
+ * @param {any} collection
+ * @param {any} [canals] The canal network of the same edition.
+ * @returns {EarlyBlocks}
+ */
+export function prepareEarlyBlocks(collection, canals = { features: [], sources: {}, profiles: {}, events: {} }) {
+  const { edition, profiles, documented } = collection
+  const sources = { ...canals.sources, ...collection.sources }
+  const groups = new Map()
+  const records = new Map()
+  const parts = []
+  for (const feature of canals.features) {
+    const { properties } = feature
+    records.set(properties.id, feature)
+    parts.push({
+      type: 'Feature', geometry: feature.geometry,
+      // Water has no material or colour of its own to grade.
+      properties: { ...properties, ...Object.fromEntries(attributes.map(attribute => [attribute + '_grade', properties.grades[attribute]])),
+        material_grade: 'N', colour_grade: 'N' },
+    })
+  }
+  for (const feature of collection.features) {
+    const { properties } = feature
+    records.set(properties.id, feature)
+    if (properties.kind === 'block-group') {
+      groups.set(properties.id, feature)
+      continue
+    }
+    const profile = profiles[properties.setting]
+    const plot = properties.kind === 'open-plot'
+    const grades = plot ? profile.plotGrades : profile.grades
+    parts.push({
+      type: 'Feature', geometry: feature.geometry,
+      properties: {
+        ...properties,
+        ...Object.fromEntries(attributes.map(attribute => [attribute + '_grade', grades[attribute]])),
+        material_grade: plot ? 'N' : grades.appearance,
+        colour_grade: plot ? 'N' : grades.appearance,
+        ...(!plot && {
+          wall_colour: periodMaterials[properties.wall].baseColor,
+          roof_colour: periodMaterials[properties.roof].baseColor,
+        }),
+      },
+    })
+  }
+  // Churches, campanili and palaces carry their own records and grades.
+  const landmarks = collection.landmarks?.records ?? {}
+  for (const feature of collection.landmarks?.features ?? []) {
+    const { properties } = feature
+    const { grades } = landmarks[properties.landmark]
+    records.set(properties.id, feature)
+    parts.push({
+      type: 'Feature', geometry: feature.geometry,
+      properties: {
+        ...properties,
+        ...Object.fromEntries(attributes.map(attribute => [attribute + '_grade', grades[attribute]])),
+        material_grade: grades.appearance, colour_grade: grades.appearance,
+        wall_colour: periodMaterials[properties.wall].baseColor,
+        roof_colour: periodMaterials[properties.roof].baseColor,
+      },
+    })
+  }
+  const blocks = {
+    edition, profiles, sources, documented, landmarks, groups, records, parts,
+    canals: { profiles: canals.profiles, events: canals.events },
+    collection: /** @type {GeoJSON.FeatureCollection} */ ({ type: 'FeatureCollection', features: parts }),
+  }
+  ready.set(edition, blocks)
+  return blocks
+}
+
+async function decode(response) {
+  const bytes = new Uint8Array(await response.arrayBuffer())
+  // Dev servers may send the file with Content-Encoding, so fetch has already decoded it.
+  if (bytes[0] !== 0x1f || bytes[1] !== 0x8b) return JSON.parse(new TextDecoder().decode(bytes))
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
+  return new Response(stream).json()
+}
+
+/** @param {URL} url */
+function fetchCollection(url) {
+  return fetch(url).then(response => {
+    if (!response.ok) throw new Error('Block groups unavailable')
+    return decode(response)
+  })
+}
+
+/** @param {string} eraId @returns {Promise<EarlyBlocks | undefined>} */
+export function loadEarlyBlocks(eraId) {
+  if (!Object.hasOwn(urls, eraId)) return Promise.resolve(undefined)
+  let request = requests.get(eraId)
+  if (!request) {
+    request = Promise.all([fetchCollection(urls[eraId]), fetchCollection(canalUrls[eraId])])
+      .then(([collection, canals]) => prepareEarlyBlocks(collection, canals))
+    request.catch(() => { if (requests.get(eraId) === request) requests.delete(eraId) })
+    requests.set(eraId, request)
+  }
+  return request
+}
+
+/** The loaded blocks of an edition, if any. @param {string} eraId */
+export function earlyBlocksFor(eraId) {
+  return ready.get(eraId)
+}
+
+/**
+ * Fill the edition's block source once its data arrives. A replaced style has a new source,
+ * so a late response for an old style is ignored.
+ * Houses inside the dated edges of built ground are drawn at every water level, standing in the
+ * water where the terrain floods.
+ * @param {import('maplibre-gl').Map} map
+ * @param {{eraId: string}} options
+ */
+export async function attachEarlyBlocks(map, { eraId }) {
+  const source = /** @type {import('maplibre-gl').GeoJSONSource | undefined} */ (map.getSource('early-blocks'))
+  if (!source) return
+  const blocks = await loadEarlyBlocks(eraId)
+  if (blocks && map.getSource('early-blocks') === source) source.setData(blocks.collection)
+}
+
+/** @param {string} grade @returns {import('maplibre-gl').ExpressionSpecification} */
+function gradeColour(grade) {
+  return ['match', ['get', grade + '_grade'], 'A', gradeColors.A, 'B', gradeColors.B, 'C', gradeColors.C, 'N', '#dedcd4', gradeColors.D]
+}
+
+/**
+ * Layers for the canals and block groups, drawn below the dated site volumes.
+ * @param {{flat: boolean, grade: string, water: string}} options `water` is the channel colour of the scenario.
+ * @returns {import('maplibre-gl').LayerSpecification[]}
+ */
+export function earlyBlockLayers({ flat, grade, water }) {
+  /** @type {import('maplibre-gl').ExpressionSpecification} */
+  const unit = ['in', ['get', 'kind'], ['literal', ['roof-unit', 'landmark-part']]]
+  /** @type {import('maplibre-gl').ExpressionSpecification} */
+  const plot = ['==', ['get', 'kind'], 'open-plot']
+  return [
+    {
+      id: 'early-block-canals', type: 'fill', source: 'early-blocks', filter: ['==', ['get', 'kind'], 'canal'],
+      paint: { 'fill-color': grade ? gradeColour(grade) : water },
+    },
+    {
+      id: 'early-block-plots', type: 'fill', source: 'early-blocks', filter: plot,
+      paint: grade
+        ? { 'fill-color': gradeColour(grade), 'fill-opacity': 0.55 }
+        : { 'fill-color': plotColour, 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 13, 0.25, 16, 0.6] },
+    },
+    flat ? {
+      id: 'early-block-footprint', type: 'fill', source: 'early-blocks', filter: unit,
+      // Seen from above, the roof covering is the house.
+      paint: { 'fill-color': grade ? gradeColour(grade) : ['get', 'roof_colour'] },
+    } : {
+      id: 'early-block-volume', type: 'fill-extrusion', source: 'early-blocks', filter: unit,
+      paint: {
+        'fill-extrusion-color': grade ? gradeColour(grade) : ['get', 'wall_colour'],
+        'fill-extrusion-height': ['get', 'height'],
+        'fill-extrusion-base': ['coalesce', ['get', 'base'], 0],
+        'fill-extrusion-vertical-gradient': !grade,
+      },
+    },
+  ]
+}
+
+export const earlyBlockLayerIds = ['early-block-volume', 'early-block-footprint', 'early-block-plots', 'early-block-canals']

@@ -5108,8 +5108,8 @@
       "area": [
         "cannaregio"
       ],
-      "earliest": 1861,
-      "latest": 1861,
+      "earliest": 1860,
+      "latest": 1863,
       "primaryRecord": {
         "title": "Sommarioni of the Napoleonic cadastre, parcel LG, “Chiesa sotto il titolo di Santa Lucia”",
         "url": "https://doi.org/10.5281/zenodo.16761169",
@@ -5117,6 +5117,16 @@
         "inspected": true
       },
       "secondarySources": [
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane (Venezia: Cecchini, 1863), pp. 332–333, “S. Lucia”",
+          "url": "https://archive.org/details/bub_gb_xDDJWqHXBpEC",
+          "note": "Written while the station was being built: on p. 333 (leaf 339 of the archive.org PDF) the church was “distrutta nel 1860” after the saint’s body was laid in the parish church, and “si sta costruendo la Stazione” on its site."
+        },
+        {
+          "title": "Santuario di Santa Lucia, Il Santuario",
+          "url": "https://www.santuariodilucia.it/en/project/sanctuary/",
+          "note": "The relics were moved to San Geremia on 11 July 1860; the church and convent were demolished in 1861–63 for the railway station."
+        },
         {
           "title": "Venice Tourism, San Geremia and Santa Lucia",
           "url": "https://www.venice-tourism.com/en/places/cannaregio-district/church-san-geremia-and-grave-santa-lucia"
@@ -5151,7 +5161,7 @@
         }
       ],
       "dateGrade": "B",
-      "dateNote": "Two secondary accounts agree on 1861.",
+      "dateNote": "Tassini, writing in 1863, says the church was destroyed in 1860, after the relics left on 11 July. The sanctuary dates the demolition of church and convent to 1861–63, and two later accounts give 1861.",
       "effect": {
         "before": [
           0,
@@ -5168,7 +5178,8 @@
       },
       "repoEvidence": [
         "docs/district-work/cannaregio.md"
-      ]
+      ],
+      "effectNote": "The c. 1863 edition shows the church gone: Tassini’s 1863 text already describes it as destroyed, with the station rising on its site."
     },
     {
       "id": "santa-lucia-first-station",
@@ -5202,7 +5213,8 @@
           "file": "data/district-work/cannaregio.json",
           "ids": [
             "cannaregio-santa-lucia-rail-yard-1886"
-          ]
+          ],
+          "note": "Yard extent only; no defensible footprint for the 1861 passenger building was found. Wagner & Debes (c. 1886) and Baedeker (1913) draw one terminal block on the Grand Canal between the Scalzi and the railway warehouses, merged at guidebook scale with the train shed, and the registered plans sit about 35–40 m off at the Scalzi and San Simeon Piccolo. The building was replaced by the present station (1936–1952), so no modern outline persists. No measured plan was found online; the Austrian correction sheets were not checked for it."
         }
       ],
       "dateGrade": "B",
@@ -5800,7 +5812,7 @@
         "dorsoduro"
       ],
       "earliest": 1882,
-      "latest": 1913,
+      "latest": 1886,
       "primaryRecord": null,
       "primaryRecordMissing": "Primary record not found. The company and municipal files were not located.",
       "secondarySources": [
@@ -5813,9 +5825,27 @@
           "title": "Martina Carraro, Il margine orientale, Insula Quaderni 17, pp. 56–62",
           "url": "https://www.insula.it/images/pdf/resource/quadernipdf/Q17-08.pdf",
           "note": "In 1882 the new company sought the Campo di Marte for its works."
+        },
+        {
+          "title": "Conoscere Venezia, Società Anonima Cotonificio Veneziano a Santa Marta",
+          "url": "https://www.conoscerevenezia.it/?p=45169",
+          "note": "Of four planned blocks only one was built, completed in 1883 along the Rio di San Nicolò; a smaller block followed later. An air raid in summer 1916 burned and brought down the whole north wing, rebuilt after the war. Restored for Ca’ Foscari and IUAV to a design by Gino Valle at the end of the 1980s."
+        },
+        {
+          "title": "Wagner & Debes, Venezia, c. 1886, Library of Congress",
+          "url": "https://www.loc.gov/item/2001620482/",
+          "note": "Labels the “Cotonificio Veneziano” and draws one long north–south block."
         }
       ],
       "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138843454
+          ],
+          "note": "Footprint, grade C by persistence. The IUAV Cotonificio (Dorsoduro 2196) is 186 × 37 m on a north–south axis. The c. 1886 and 1913 plans draw one block of the same proportions, about 184 × 28 m on the 1913 plan, east of the Magazzini Generali. On the registered plans it sits about 55 m east and 55 m south of this outline, the same offset as San Nicolò dei Mendicoli and the Terese beside it, so the shift is registration error. The 1916 north-wing rebuild may have changed the shell; no measured plan was found."
+        },
         {
           "type": "osm",
           "role": "after",
@@ -5826,23 +5856,23 @@
           "note": "Present IUAV Cotonificio; no footprint way is tagged with the name."
         }
       ],
-      "dateGrade": "C",
-      "dateNote": "Start 1882; the second mill is dated only to the turn of the century.",
+      "dateGrade": "B",
+      "dateNote": "The land was ceded in 1882; one account reports the first block completed in 1883. The c. 1886 plan is the first dated record of the mill standing.",
       "effect": {
         "before": [
           0,
           1,
           2,
-          3,
-          4
+          3
         ],
         "after": [
+          4,
           5,
           6,
           7
         ]
       },
-      "effectNote": "Unresolved for c. 1886: the default keeps the pre-mill state because the first mill’s completion is undated. 1913 shows the mills."
+      "effectNote": "c. 1886 falls inside the range. The Wagner & Debes plan that defines the c. 1886 edition labels the Cotonificio Veneziano and draws the block, so the default is after."
     },
     {
       "id": "molino-stucky-first-mill",
@@ -6368,16 +6398,22 @@
         {
           "title": "Baedeker, Northern Italy, 1913, plan of Venice (UT Austin scan)",
           "url": "https://maps.lib.utexas.edu/maps/historical/venezia_italy_1913.jpg"
+        },
+        {
+          "title": "Wikipedia (it), Padiglione Centrale (Biennale di Venezia)",
+          "url": "https://it.wikipedia.org/wiki/Padiglione_Centrale_(Biennale_di_Venezia)",
+          "note": "Built 1894–95 by Enrico Trevisanato, reusing earlier Giardini buildings; enlarged and refronted in 1905, 1914, 1928, 1932, 1968 and 1977."
         }
       ],
       "geometryRef": [
         {
           "type": "repo",
-          "role": "after",
+          "role": "site",
           "file": "data/district-work/castello.json",
           "ids": [
             "castello-palazzo-esposizione-site-1913"
-          ]
+          ],
+          "note": "Guidebook site mark only; no defensible 1895 footprint was found. The palace reused Tommaso Meduna’s Cavallerizza and the Palazzo dei Concerti of the 1887 exhibition, and was enlarged and refronted from 1905 to 1977. Today’s Padiglione Centrale, about 5,450 m², is not the 1895 outline. No measured plan of 1895 was found online; the Biennale’s ASAC drawings were not consulted."
         }
       ],
       "dateGrade": "B",
@@ -7036,6 +7072,91 @@
       }
     },
     {
+      "id": "santa-marta-housing-estates",
+      "title": {
+        "en": "Santa Marta housing estates replace the old quarter",
+        "it": "Le case popolari di Santa Marta sostituiscono il vecchio quartiere"
+      },
+      "kind": "construction",
+      "area": [
+        "dorsoduro"
+      ],
+      "earliest": 1924,
+      "latest": 1934,
+      "primaryRecord": {
+        "title": "IACP notice of the housing groups to be opened on 28 October 1934 (ATER Venezia archive, Santa Marta, fald. 460), with Il Gazzettino, 26 October 1934, p. 3",
+        "url": "https://www.anteferma.it/aob/index.php/antefermaopenbooks/catalog/download/PGV_DBB_o/33/180?inline=1#page=138",
+        "note": "Cited by De Battisti Besi (2024, p. 136, notes 37–38) for the seventh lot, 32 flats on Calle Ca’ Matta. The same study cites the first lot’s nulla osta of 1922 (fald. 462/3) and the IACP notice of September 1925 that the first lot was nearly finished. The archive files and the newspaper were not read.",
+        "inspected": false
+      },
+      "secondarySources": [
+        {
+          "title": "Vittorio De Battisti Besi, La Grande Venezia: le strategie dello Iacp-Ater e il progetto per la città (Anteferma, 2024), pp. 121–141",
+          "url": "https://www.anteferma.it/aob/index.php/antefermaopenbooks/catalog/download/PGV_DBB_o/33/180?inline=1#page=123",
+          "note": "From the ATER archive: land conveyed by the Cotonificio in 1920; first lot by Pasqualin & Vienna nearly finished in September 1925; 84 flats finished in 1926; works declared complete in April 1931 (Zorzi, Le Tre Venezie, 1931); a seventh lot opened on 28 October 1934. The old houses, 65 dwellings, were demolished as the new blocks were occupied. Fig. 52 reproduces Zorzi’s 1931 plan of the quarter."
+        },
+        {
+          "title": "Conoscere Venezia, Case dello IACP a Santa Marta, già quartieri “Benito Mussolini” e “SADE”",
+          "url": "https://www.conoscerevenezia.it/?p=43647",
+          "note": "Building began in 1924; 14 buildings with 148 flats were finished in 1928; a second phase of 365 flats followed the SADE grant reported on 16 July 1929."
+        },
+        {
+          "title": "Jannik Noeske, Die Neuerfindung der Lagunenstadt, Bauwelt 10.2018",
+          "url": "https://www.bauwelt.de/themen/betrifft/Die-Neuerfindung-der-Lagunenstadt-Venedig-Wohnungsbau-Faschismus-Moderne-Altstadt-3171903.html",
+          "note": "Building began in 1924; the last block was finished in 1934."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138841642,
+            138843742,
+            138841140,
+            138843658,
+            138841732,
+            138842127,
+            138843722,
+            138841816,
+            138841439,
+            138841533,
+            138842156,
+            138842975,
+            138843515,
+            138841189,
+            138842666,
+            138841868,
+            138842565,
+            138842229,
+            138842655,
+            138842375,
+            138842764
+          ],
+          "note": "Present residential blocks between Calle Larga Santa Marta, Calle Minestra, Calle de le Case Nuove and the Cubo, all drawn on Zorzi’s 1931 plan (De Battisti Besi, fig. 52). OSM API, 28 November 2026. The six detached blocks on Calle de le Case Nove are left out: they are probably the railway workers’ houses that Fano (1920, cited by De Battisti Besi, p. 122) already records behind the Magazzini Generali. Present outlines; later alterations were not checked."
+        }
+      ],
+      "dateGrade": "B",
+      "dateNote": "Conoscere Venezia and Bauwelt date the start of building to 1924, and Bauwelt dates the last block to 1934. The ATER files that De Battisti Besi cites agree: the first lot’s nulla osta of 1922, 84 flats in 1926, works declared complete in April 1931 and a seventh lot opened on 28 October 1934. The 1922 approval gave permission, not visible works, so the range starts in 1924.",
+      "effect": {
+        "before": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "after": [
+          6,
+          7
+        ]
+      },
+      "repoEvidence": [
+        "data/district-work/dorsoduro-1997-ordinary-review.json"
+      ]
+    },
+    {
       "id": "ponte-della-liberta",
       "title": {
         "en": "Road bridge to Venice (Ponte Littorio, now Ponte della Libertà)",
@@ -7224,8 +7345,8 @@
       "primaryRecord": {
         "title": "Giacomelli archive photograph of the inauguration crowd on the Tre Ponti, 25 April 1933",
         "url": "https://www.albumdivenezia.it/Archivi/AlbumVE/Files/ADV_TesiLaurea_ArchivioGiacomelli_FrancescoBarbieri.pdf",
-        "note": "Listed in the Ca’ Foscari thesis on the Giacomelli archive. The photograph itself was not viewed.",
-        "inspected": false
+        "note": "Fondo Giacomelli, cat. GN000217, reproduced as fig. F.07 (p. 33) of Francesco Barbieri’s Ca’ Foscari thesis (2009). The host refuses automated requests; the Wayback Machine capture of 2 October 2026 was read on 28 November 2026. The photograph shows the canal open, with a motorboat on it and a crowd on the Tre Ponti; the date is the archive catalogue’s.",
+        "inspected": true
       },
       "secondarySources": [
         {
@@ -7261,7 +7382,7 @@
         }
       ],
       "dateGrade": "B",
-      "dateNote": "Works from 1932; opened 25 April 1933. Buildings on the route were demolished.",
+      "dateNote": "Works from 1932; open by 25 April 1933, the date the Giacomelli catalogue gives the photograph. Buildings on the route were demolished.",
       "effect": {
         "before": [
           0,
@@ -7466,6 +7587,11 @@
           "title": "Wikipedia (it), Stazione di Venezia Santa Lucia",
           "url": "https://it.wikipedia.org/wiki/Stazione_di_Venezia_Santa_Lucia",
           "note": "Central part 1936–43; completed 1952 to Perilli’s design."
+        },
+        {
+          "title": "Alessandra Capanna, Mazzoni, Angiolo, Dizionario Biografico degli Italiani, vol. 72 (2008)",
+          "url": "https://www.treccani.it/enciclopedia/angiolo-mazzoni_(Dizionario-Biografico)/",
+          "note": "Mazzoni’s studies for the station ran from 1928 to 1943. The 1934–35 competition was won by Virgilio Vallot, with whom Mazzoni was then asked to work."
         }
       ],
       "geometryRef": [
@@ -7486,7 +7612,7 @@
         }
       ],
       "dateGrade": "C",
-      "dateNote": "The date the 1860s front was demolished is not stated.",
+      "dateNote": "The date the 1860s front was demolished is not stated. The 1934–35 competition, won by Vallot, came before the works (Grandi Stazioni and the Dizionario Biografico degli Italiani).",
       "effect": {
         "before": [
           0,
@@ -7912,6 +8038,131 @@
       ]
     },
     {
+      "id": "accademia-bridge-rebuilt",
+      "title": {
+        "en": "Accademia bridge rebuilt on its steel arches, clad in timber",
+        "it": "Ricostruzione del ponte dell’Accademia sugli archi in acciaio, con rivestimento in legno"
+      },
+      "kind": "bridge",
+      "area": [
+        "dorsoduro",
+        "san-marco"
+      ],
+      "earliest": 1984,
+      "latest": 1986,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The municipal works contract was not located, and Ballio’s article in L’Industria Italiana delle Costruzioni no. 194 (December 1987) was not found online.",
+      "secondarySources": [
+        {
+          "title": "Giulio Ballio, Progetti (the designer’s project list)",
+          "url": "https://www.slideshare.net/giulioballio/0004progetti",
+          "note": "“Ponte dell’Accademia a Venezia (1984)”: design and site direction of the restructuring of the bridge and its superstructure for the Comune, with Giuseppe Creazza, Luciano Jogna and Giancarlo Turrini."
+        },
+        {
+          "title": "Art Bonus, Ponte dell’Accademia",
+          "url": "https://artbonus.gov.it/ponte-dellaccademia.html",
+          "note": "In 1985 the lattice members joining the arches were replaced with metal ones. The main arches had been replaced in steel in 1948."
+        },
+        {
+          "title": "La Nuova di Venezia, Ponte Accademia, restauro al via lunedì, 30 September 2017",
+          "url": "https://nuovavenezia.gelocal.it/venezia/cronaca/2017/09/30/news/ponte-accademia-restauro-al-via-lunedi-1.15927097",
+          "note": "Quotes Francesca Zaccariotto, councillor for public works: of the earlier works on the bridge, “il più corposo nel 1986”. Read in the Wayback Machine capture of 15 December 2019."
+        },
+        {
+          "title": "Wikipedia (it), Ponte dell’Accademia",
+          "url": "https://it.wikipedia.org/wiki/Ponte_dell%27Accademia",
+          "note": "Rebuilt in 1984–86 to a design by Ballio, Creazza, Jogna and Turrini, in steel with timber cladding."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "both",
+          "ways": [
+            556239027
+          ],
+          "note": "Present bridge. The works kept the 1933 profile, so the footprint does not change."
+        }
+      ],
+      "dateGrade": "B",
+      "dateNote": "The designer dates the project to 1984, the Art Bonus page dates the bracing to 1985 and the municipality calls the 1986 works the largest. The reader event accademia-1986-structure cites Revellini for 1986. Since the arches were already steel from 1948, only the bracing and the timber changed.",
+      "effect": {
+        "before": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "after": [
+          6,
+          7
+        ]
+      },
+      "repoEvidence": [
+        "docs/city-landmarks.md"
+      ]
+    },
+    {
+      "id": "australian-pavilion-cox",
+      "title": {
+        "en": "Philip Cox’s Australian pavilion built in the Giardini",
+        "it": "Costruzione del padiglione australiano di Philip Cox ai Giardini"
+      },
+      "kind": "construction",
+      "area": [
+        "castello"
+      ],
+      "earliest": 1987,
+      "latest": 1988,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The Biennale building permit and the Australia Council’s pavilion files were not located.",
+      "secondarySources": [
+        {
+          "title": "Creative Australia, Australia at the Venice Biennale",
+          "url": "https://creative.gov.au/advocacy-and-research/events/australia-at-the-venice-biennale/",
+          "note": "“The original Australia Pavilion, designed by Philip Cox, opened in 1988.”"
+        },
+        {
+          "title": "Fred A. Bernstein, Australian Pavilion, Architectural Record, 16 July 2015",
+          "url": "https://www.architecturalrecord.com/articles/8000-australian-pavilion",
+          "note": "A white metal box designed by Philip Cox, assembled from a kit of parts in 1988 and classified as temporary."
+        },
+        {
+          "title": "Wikipedia (en), Australian pavilion",
+          "url": "https://en.wikipedia.org/wiki/Australian_pavilion",
+          "note": "Designed in 1987 and built by 1988, citing Volpi, Pavilions and Garden of Venice Biennale (2013)."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "site",
+          "ways": [
+            138800546
+          ],
+          "note": "Present pavilion. OSM created way 138800546 on 28 November 2011, before the replacement, moved its vertices about 6 m on 18 October 2015 (changeset 34720510) and added one in 2022, so its history yields no Cox outline. The MASE frame of 9 July 1998 shows a smaller pale roof in the north-east part of the present outline, with trees over the rest. The Cox outline is not digitized."
+        }
+      ],
+      "dateGrade": "B",
+      "dateNote": "Two independent accounts date the pavilion to 1988, and the institution gives 1988 as its opening year. It was designed in 1987.",
+      "effect": {
+        "before": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "after": [
+          6,
+          7
+        ]
+      }
+    },
+    {
       "id": "ex-fregnan-lot-1",
       "title": {
         "en": "Ex Fregnan housing, first lot, Sacca Fisola",
@@ -8032,10 +8283,15 @@
         "san-marco"
       ],
       "earliest": 1996,
-      "latest": 2003,
+      "latest": 2004,
       "primaryRecord": null,
-      "primaryRecordMissing": "Primary record not found. The reconstruction contract files were not consulted.",
+      "primaryRecordMissing": "Primary record not found. The handover and delivery records of 8 December 2003 and 8 May 2004 were not located; the theatre’s chronology reports both.",
       "secondarySources": [
+        {
+          "title": "Teatro La Fenice, La Fenice and Malibran history",
+          "url": "https://www.teatrolafenice.it/en/la-fenice-foundation/la-fenice-malibran-history/",
+          "note": "Call for bids 7 September 1996. The theatre was handed back to the Comune and the Foundation on 8 December 2003 for the inaugural week of 14–21 December. Sacaim resumed work on 8 January 2004, and final delivery was on 8 May 2004. Opera returned in November 2004 with La traviata."
+        },
         {
           "title": "Wikipedia (it), Teatro La Fenice",
           "url": "https://it.wikipedia.org/wiki/Teatro_La_Fenice",
@@ -8052,7 +8308,7 @@
         }
       ],
       "dateGrade": "B",
-      "dateNote": "Recorded because the 1997 edition must show the gutted shell.",
+      "dateNote": "The theatre reopened for its inaugural week on 14 December 2003, after the handover of 8 December. Work resumed in January 2004 and the theatre’s chronology gives final delivery on 8 May 2004. Recorded because the 1997 edition must show the gutted shell.",
       "effect": {
         "before": [
           0,
@@ -8329,6 +8585,1805 @@
       "repoEvidence": [
         "docs/city-landmarks.md"
       ]
+    },
+    {
+      "id": "australian-pavilion-replaced",
+      "title": {
+        "en": "Australian pavilion rebuilt to Denton Corker Marshall’s design",
+        "it": "Ricostruzione del padiglione australiano su progetto di Denton Corker Marshall"
+      },
+      "kind": "construction",
+      "area": [
+        "castello"
+      ],
+      "earliest": 2014,
+      "latest": 2015,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The demolition and building permits for the Giardini site were not located.",
+      "secondarySources": [
+        {
+          "title": "UWA News, Unrealised projects to shine in Venice, 15 August 2013",
+          "url": "https://www.news.uwa.edu.au/archive/201308155963/september-2013/unrealised-projects-shine-venice/",
+          "note": "Quotes Simon Anderson: “The existing pavilion will be demolished next year to make way for a new pavilion”."
+        },
+        {
+          "title": "Stephen Neille, Reality check: Augmented Australia 1914–2014, ArchitectureAU, 1 August 2014",
+          "url": "https://architectureau.com/articles/augmented-australia-review/",
+          "note": "The 2014 exhibition was held “with Australia’s new pavilion at the Giardini under construction”."
+        },
+        {
+          "title": "ArchDaily, Denton Corker Marshall Completes New Australian Pavilion in Venice, 12 April 2015",
+          "url": "https://www.archdaily.com/618303/denton-corker-marshall-completes-new-australian-pavilion-in-venice",
+          "note": "Completed; it “replaces Philip Cox’s 1988 structure” and opens to visitors on 9 May 2015."
+        },
+        {
+          "title": "Fred A. Bernstein, Australian Pavilion, Architectural Record, 16 July 2015",
+          "url": "https://www.architecturalrecord.com/articles/8000-australian-pavilion",
+          "note": "Completion March 2015. The Cox pavilion’s temporary status allowed it to be taken down at the Australia Council’s request."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138800546
+          ],
+          "note": "Present pavilion, OSM way 138800546 version 8 (9 November 2025). The Cox outline it replaced is not digitized; see australian-pavilion-cox."
+        },
+        {
+          "type": "repo",
+          "file": "data/district-work/castello-1913-ordinary-review.json",
+          "ids": [
+            "osm-19222710-6063f4898fab2e71"
+          ],
+          "role": "after"
+        }
+      ],
+      "dateGrade": "B",
+      "dateNote": "Dated reports bracket the works: demolition planned for 2014 (August 2013), under construction on 1 August 2014, completed by 12 April 2015 and opened on 9 May 2015.",
+      "effect": {
+        "before": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "after": [
+          7
+        ]
+      }
+    },
+    {
+      "id": "santa-marta-cubo-court-opened",
+      "title": {
+        "en": "Court opened in the Santa Marta Cubo",
+        "it": "Apertura della corte nel Cubo di Santa Marta"
+      },
+      "kind": "construction",
+      "area": [
+        "dorsoduro"
+      ],
+      "earliest": 2017,
+      "latest": 2019,
+      "primaryRecord": {
+        "title": "Cassa Depositi e Prestiti, press release on the opening of the Camplus Venezia Santa Marta residence, 9 December 2019",
+        "url": "https://www.cdp.it/resources/cms/documents/CS_Inagurazione%20Santa%20Marta_2019-12-09.pdf",
+        "note": "Dates the opening on 9 December 2019 of the residence in three buildings known as the Cubo, the Parallelepipedo and the Edificio Sud. It says the works recovered early twentieth-century buildings that had served as warehouses for the adjacent Cotonificio, were awarded to CMB in 2017, lasted about two years and included demolition and rebuilding. It does not describe the court.",
+        "inspected": true
+      },
+      "secondarySources": [
+        {
+          "title": "CMB, Studentato di Santa Marta",
+          "url": "https://www.cmbcarpi.com/progetti/studentato-di-santa-marta",
+          "note": "Contract signed with Fabrica SGR on 20 February 2017; works from September 2017 to October 2019."
+        },
+        {
+          "title": "Patrizio Taormina, photograph of the open court of the Santa Marta residence, 19 December 2019",
+          "url": "https://static.wixstatic.com/media/c85242_930bb168de994ac090d14846c795b79c~mv2.jpg",
+          "note": "Shows the court open between the four-storey blocks. EXIF DateTimeOriginal 2019-12-19 08:39:53, read on 28 November 2026; the Dorsoduro Today audit cites it as the designers’ photograph."
+        },
+        {
+          "title": "MASE colour orthophotos of 9 July 1998, 2006 and 30 May 2012",
+          "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_12.map&service=WMS&request=GetCapabilities",
+          "note": "Each frame shows the Cubo under a continuous flat roof, with two light wells of about 30 m² inside the present court. Layers OI.ORTOIMMAGINI.2000, 2006 and 2012, viewed on 28 November 2026; the 2012 flight date is from OI.DATEVOLO.2012."
+        },
+        {
+          "title": "OpenStreetMap changeset 152080675, 31 May 2024",
+          "url": "https://www.openstreetmap.org/changeset/152080675",
+          "note": "Enlarged the inner ring of relation 2375847 (way 138842417) from about 32 m² to about 421 m² and deleted the second light well (way 138842660). Both rings came from the 2011 CTR Veneto import."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "before",
+          "ways": [
+            138842064
+          ],
+          "note": "Outer ring of the Cubo (relation 2375847). Until the conversion it was roofed except for the two light wells, ways 138842417 v2 and 138842660 v2."
+        },
+        {
+          "type": "osm",
+          "role": "after",
+          "relations": [
+            2375847
+          ],
+          "note": "The Cubo with its present court, the inner way 138842417 as changeset 152080675 left it."
+        },
+        {
+          "type": "repo",
+          "role": "site",
+          "file": "data/district-work/dorsoduro-1997-ordinary-review.json",
+          "ids": [
+            "osm-23758150-0fbc4444c2cdf5fc"
+          ]
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "The frames of 9 July 1998, 2006 and 30 May 2012 show the roof continuous, and a photograph of 19 December 2019 shows the court open. No record names the court, so tying its opening to the 2017–2019 conversion is an inference.",
+      "effect": {
+        "before": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "after": [
+          7
+        ]
+      }
+    },
+    {
+      "id": "corpus-domini-demolished",
+      "title": {
+        "en": "Corpus Domini church and convent demolished",
+        "it": "Demolizione della chiesa e del monastero del Corpus Domini"
+      },
+      "kind": "demolition",
+      "area": [
+        "cannaregio"
+      ],
+      "earliest": 1810,
+      "latest": 1846,
+      "primaryRecord": {
+        "title": "Austrian cadastre, Cannaregio sheet XI (ASVE_MA_003256), ASVe",
+        "url": "https://asve.arianna4.cloud/patrimonio/079a64de-0fb6-4dff-bb25-98386cfff5b0",
+        "note": "Read online for this list (IIIF scan). The former convent ground is one unbuilt parcel (1592) with the demolished walls only pencilled in, and the church front on the fondamenta is now the “Campo del Corpus Domini”. A long narrow range (about 8 × 135 m at the sheet scale) and an L-shaped house (1593) stand on part of the site; neither matches the 1808 church outline. The archive dates the city sheets 1838–1846.",
+        "inspected": true
+      },
+      "secondarySources": [
+        {
+          "title": "Giannantonio Moschini, Guida per la città di Venezia, vol. 2 (1815), p. 85, archive.org scan",
+          "url": "https://archive.org/details/guidaperlacittdi02mosc",
+          "note": "Contemporary guide: the large convent and the church of the Corpus Domini were already “quasi atterrati”, nearly razed."
+        },
+        {
+          "title": "Pianta della R. città di Venezia, 1846, Boston Public Library",
+          "url": "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636",
+          "note": "Garden beds over the convent ground; read on the registered tiles."
+        },
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “Corpus Domini (Campo, Fondamenta del)”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "pp. 216–217: secularized in 1810; says the church still stood “in questi ultimi anni” until the railway station. The Austrian sheet contradicts this for the 1808 church outline."
+        },
+        {
+          "title": "Wikipedia (it), Chiesa del Corpus Domini (Venezia)",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_del_Corpus_Domini_(Venezia)",
+          "note": "Closed 1810, demolished 1814; the remaining buildings went with the station in the 1840s."
+        },
+        {
+          "title": "Conoscere Venezia, Chiesa e Monastero del Corpus Domini",
+          "url": "https://www.conoscerevenezia.it/?p=2358",
+          "note": "Suppressed 1810 and demolished a few years later."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/18183",
+              "geometryId": 15871
+            },
+            {
+              "id": "way/18722",
+              "geometryId": 15871
+            },
+            {
+              "id": "relation/455",
+              "geometryId": 15872
+            },
+            {
+              "id": "relation/458",
+              "geometryId": 15872
+            }
+          ],
+          "note": "Church (parcel LE) and convent (parcel LF) buildings. The servants’ and rented houses of the convent (geometry 13986–13996) are not part of this event; the station events clear them later."
+        }
+      ],
+      "dateGrade": "B",
+      "dateNote": "Closed in 1810 and described as nearly razed in 1815. The dated Austrian sheet (1838–1846) and the 1846 plan show the site cleared, which brackets the end of the works.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "effectNote": "1846 falls inside the range. The Austrian sheet and the 1846 plan both show the convent ground open and the church front as a campo, so the default is after. The post-1808 range and house on the sheet are not in the 1808 parcels and stay unmodelled."
+    },
+    {
+      "id": "santa-maria-dei-servi-demolished",
+      "title": {
+        "en": "Santa Maria dei Servi church and convent demolished",
+        "it": "Demolizione della chiesa e del convento di Santa Maria dei Servi"
+      },
+      "kind": "demolition",
+      "area": [
+        "cannaregio"
+      ],
+      "earliest": 1812,
+      "latest": 1815,
+      "primaryRecord": {
+        "title": "Austrian cadastre, Cannaregio sheet VIII (ASVE_MA_003253), ASVe",
+        "url": "https://asve.arianna4.cloud/patrimonio/89d0412e-ed23-4d37-b936-6512ae747e1b",
+        "note": "Read online for this list (IIIF scan). Beside the “Campo dei Servi” the church nave, the convent’s west wing and most of both cloisters are unbuilt parcels (812, 814, 815, 817, 818), with the apse traced as a curved line. Buildings still stand on the north fondamenta (819, 816), north of the church’s north-west corner (813) and over the church’s south chapels on the south fondamenta (811). Austrian Cannaregio VIII was fitted to the EPFL 1808 vector by a similarity transform on three points (the island’s north-west and south-west corners and the apse curve; residuals ≤ 0.8 m). The cuts are straight lines in the 1808 geometry at the measured parcel edges, good to about 1–2 m. The outline is EPFL’s; the Austrian sheet is used only to compare.",
+        "inspected": true
+      },
+      "secondarySources": [
+        {
+          "title": "Giannantonio Moschini, Guida per la città di Venezia, vol. 2 (1815), p. 7, archive.org scan",
+          "url": "https://archive.org/details/guidaperlacittdi02mosc",
+          "note": "Contemporary guide: the church “ora pur troppo si è dietro ad adeguare al piano”."
+        },
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “Servi (Campo, Ponte, Fondamenta dei)”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "p. 672: the church was almost entirely demolished in 1813 with the convent; the Patronato for women released from prison was begun on its area on 30 June 1862."
+        },
+        {
+          "title": "Wikipedia (it), Chiesa di Santa Maria dei Servi (Venezia)",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Maria_dei_Servi_(Venezia)",
+          "note": "Cites N. Gietz in Baseggio, Franco and Molà (eds.), Viella 2023: demolition announced 12 May 1812, begun 4 June 1812; the Volto Santo chapel was ordered kept on 30 March 1815, after the convent and church had been dismantled. The lower façade with its Gothic portal, part of the apse and the chapel survive."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "site",
+          "features": [
+            {
+              "id": "way/21317",
+              "geometryId": 15879
+            },
+            {
+              "id": "way/21334",
+              "geometryId": 15878
+            },
+            {
+              "id": "relation/527",
+              "geometryId": 15878
+            },
+            {
+              "id": "relation/528",
+              "geometryId": 15878
+            },
+            {
+              "id": "way/22000",
+              "geometryId": 15878
+            }
+          ],
+          "note": "The church (parcel LN) and convent (parcel LM) as registered. Only way/22000 is cleared whole; the other four are split below into cleared and surviving parts, so a bake must cut them rather than drop whole parcels."
+        },
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/22000",
+              "geometryId": 15878
+            }
+          ],
+          "note": "The convent’s east wing, open ground (815) on the Austrian sheet."
+        },
+        {
+          "type": "polygon",
+          "role": "before",
+          "coordinates": [
+            [
+              12.330624,
+              45.4444477
+            ],
+            [
+              12.3308047,
+              45.4444037
+            ],
+            [
+              12.3309063,
+              45.4446083
+            ],
+            [
+              12.3307123,
+              45.4446556
+            ],
+            [
+              12.330624,
+              45.4444477
+            ]
+          ],
+          "derivation": "Cleared part of EPFL 1808 way/21317, way/21334, relation/527 and relation/528: the convent’s west wing between the north range and the foot of the wing (open parcel 818). Austrian Cannaregio VIII was fitted to the EPFL 1808 vector by a similarity transform on three points (the island’s north-west and south-west corners and the apse curve; residuals ≤ 0.8 m). The cuts are straight lines in the 1808 geometry at the measured parcel edges, good to about 1–2 m. The outline is EPFL’s; the Austrian sheet is used only to compare."
+        },
+        {
+          "type": "polygon",
+          "role": "before",
+          "coordinates": [
+            [
+              12.3314223,
+              45.4446695
+            ],
+            [
+              12.3314001,
+              45.4446433
+            ],
+            [
+              12.3313495,
+              45.4445552
+            ],
+            [
+              12.3313251,
+              45.4445064
+            ],
+            [
+              12.3311532,
+              45.4445482
+            ],
+            [
+              12.3312652,
+              45.4445208
+            ],
+            [
+              12.3311397,
+              45.4442827
+            ],
+            [
+              12.3307873,
+              45.4443638
+            ],
+            [
+              12.3307665,
+              45.4443214
+            ],
+            [
+              12.3304253,
+              45.4443962
+            ],
+            [
+              12.3303371,
+              45.4441967
+            ],
+            [
+              12.3307198,
+              45.4441162
+            ],
+            [
+              12.3307213,
+              45.4441194
+            ],
+            [
+              12.3310553,
+              45.444038
+            ],
+            [
+              12.3310587,
+              45.4440442
+            ],
+            [
+              12.3310873,
+              45.4440347
+            ],
+            [
+              12.3311669,
+              45.4440171
+            ],
+            [
+              12.3312096,
+              45.4440245
+            ],
+            [
+              12.3312334,
+              45.4440635
+            ],
+            [
+              12.3312487,
+              45.4440586
+            ],
+            [
+              12.3312632,
+              45.444057
+            ],
+            [
+              12.3312896,
+              45.4440596
+            ],
+            [
+              12.3313104,
+              45.4440699
+            ],
+            [
+              12.331319,
+              45.4440771
+            ],
+            [
+              12.3313269,
+              45.4441017
+            ],
+            [
+              12.3313141,
+              45.4441221
+            ],
+            [
+              12.3313008,
+              45.4441323
+            ],
+            [
+              12.3312744,
+              45.4441399
+            ],
+            [
+              12.3313028,
+              45.4441984
+            ],
+            [
+              12.3311834,
+              45.4442231
+            ],
+            [
+              12.3312814,
+              45.4444191
+            ],
+            [
+              12.3316365,
+              45.4443064
+            ],
+            [
+              12.331793,
+              45.4445229
+            ],
+            [
+              12.3317376,
+              45.4445364
+            ],
+            [
+              12.3317369,
+              45.4445314
+            ],
+            [
+              12.3316229,
+              45.4443525
+            ],
+            [
+              12.331357,
+              45.444436
+            ],
+            [
+              12.3313552,
+              45.4444324
+            ],
+            [
+              12.3312954,
+              45.444447
+            ],
+            [
+              12.3313094,
+              45.444475
+            ],
+            [
+              12.3313644,
+              45.4444616
+            ],
+            [
+              12.3314238,
+              45.4445547
+            ],
+            [
+              12.3314718,
+              45.444656
+            ],
+            [
+              12.3314223,
+              45.4446695
+            ]
+          ],
+          "derivation": "Cleared part of EPFL 1808 way/21317, way/21334, relation/527 and relation/528: the church nave and apse, the main cloister’s west, south and east arms, and the north-east cloister’s west arm and south part (open parcels 812, 814, 817 and 815, and the passage west of 816). Austrian Cannaregio VIII was fitted to the EPFL 1808 vector by a similarity transform on three points (the island’s north-west and south-west corners and the apse curve; residuals ≤ 0.8 m). The cuts are straight lines in the 1808 geometry at the measured parcel edges, good to about 1–2 m. The outline is EPFL’s; the Austrian sheet is used only to compare."
+        },
+        {
+          "type": "polygon",
+          "role": "both",
+          "coordinates": [
+            [
+              12.3307123,
+              45.4446556
+            ],
+            [
+              12.3313251,
+              45.4445064
+            ],
+            [
+              12.3313495,
+              45.4445552
+            ],
+            [
+              12.3314001,
+              45.4446433
+            ],
+            [
+              12.3306131,
+              45.4448349
+            ],
+            [
+              12.3305556,
+              45.4447027
+            ],
+            [
+              12.3307179,
+              45.4446688
+            ],
+            [
+              12.3307123,
+              45.4446556
+            ]
+          ],
+          "derivation": "Surviving part of the EPFL 1808 outline. The convent’s north range and the main cloister’s north arm, to 16.3 m from the fondamenta, where the cloister court begins; Austrian parcel 819. Austrian Cannaregio VIII was fitted to the EPFL 1808 vector by a similarity transform on three points (the island’s north-west and south-west corners and the apse curve; residuals ≤ 0.8 m). The cuts are straight lines in the 1808 geometry at the measured parcel edges, good to about 1–2 m. The outline is EPFL’s; the Austrian sheet is used only to compare."
+        },
+        {
+          "type": "polygon",
+          "role": "both",
+          "coordinates": [
+            [
+              12.3317424,
+              45.4445981
+            ],
+            [
+              12.3315834,
+              45.4446256
+            ],
+            [
+              12.3314718,
+              45.444656
+            ],
+            [
+              12.3314222,
+              45.4445551
+            ],
+            [
+              12.3314636,
+              45.4446172
+            ],
+            [
+              12.3317354,
+              45.4445319
+            ],
+            [
+              12.3317376,
+              45.4445364
+            ],
+            [
+              12.331793,
+              45.4445229
+            ],
+            [
+              12.3318105,
+              45.4445471
+            ],
+            [
+              12.33182,
+              45.4445665
+            ],
+            [
+              12.3317424,
+              45.4445981
+            ]
+          ],
+          "derivation": "Surviving part of the EPFL 1808 outline. The north-east cloister’s north arm between the passage and the step in the back of Austrian parcel 816, about 70–99 m along the fondamenta. Parcel 816 also covers part of the former cloister court, which was not built in 1808 and is not modelled here. Austrian Cannaregio VIII was fitted to the EPFL 1808 vector by a similarity transform on three points (the island’s north-west and south-west corners and the apse curve; residuals ≤ 0.8 m). The cuts are straight lines in the 1808 geometry at the measured parcel edges, good to about 1–2 m. The outline is EPFL’s; the Austrian sheet is used only to compare."
+        },
+        {
+          "type": "polygon",
+          "role": "both",
+          "coordinates": [
+            [
+              12.3312954,
+              45.444447
+            ],
+            [
+              12.3313552,
+              45.4444324
+            ],
+            [
+              12.331357,
+              45.444436
+            ],
+            [
+              12.3313496,
+              45.4444383
+            ],
+            [
+              12.3313644,
+              45.4444616
+            ],
+            [
+              12.3313094,
+              45.444475
+            ],
+            [
+              12.3312954,
+              45.444447
+            ]
+          ],
+          "derivation": "Surviving part of the EPFL 1808 outline. A small building, about 4 × 3 m, on the north-east cloister’s west arm, drawn on the Austrian sheet beside the passage. Austrian Cannaregio VIII was fitted to the EPFL 1808 vector by a similarity transform on three points (the island’s north-west and south-west corners and the apse curve; residuals ≤ 0.8 m). The cuts are straight lines in the 1808 geometry at the measured parcel edges, good to about 1–2 m. The outline is EPFL’s; the Austrian sheet is used only to compare."
+        },
+        {
+          "type": "polygon",
+          "role": "both",
+          "coordinates": [
+            [
+              12.3306236,
+              45.4444467
+            ],
+            [
+              12.3304613,
+              45.4444806
+            ],
+            [
+              12.3304253,
+              45.4443962
+            ],
+            [
+              12.3307665,
+              45.4443214
+            ],
+            [
+              12.3308047,
+              45.4444037
+            ],
+            [
+              12.3306236,
+              45.4444467
+            ]
+          ],
+          "derivation": "Surviving part of the EPFL 1808 outline. The foot of the west wing and the main cloister’s south-west corner, north of the church; Austrian parcel 813. Austrian Cannaregio VIII was fitted to the EPFL 1808 vector by a similarity transform on three points (the island’s north-west and south-west corners and the apse curve; residuals ≤ 0.8 m). The cuts are straight lines in the 1808 geometry at the measured parcel edges, good to about 1–2 m. The outline is EPFL’s; the Austrian sheet is used only to compare."
+        },
+        {
+          "type": "polygon",
+          "role": "both",
+          "coordinates": [
+            [
+              12.3307335,
+              45.4441133
+            ],
+            [
+              12.3306977,
+              45.444034
+            ],
+            [
+              12.3307294,
+              45.4440263
+            ],
+            [
+              12.3307231,
+              45.4440178
+            ],
+            [
+              12.3307545,
+              45.4440115
+            ],
+            [
+              12.3307599,
+              45.4440191
+            ],
+            [
+              12.3308031,
+              45.4440088
+            ],
+            [
+              12.3307993,
+              45.4439989
+            ],
+            [
+              12.3308231,
+              45.443995
+            ],
+            [
+              12.3308299,
+              45.4440046
+            ],
+            [
+              12.3308695,
+              45.4439943
+            ],
+            [
+              12.3308657,
+              45.443984
+            ],
+            [
+              12.3308927,
+              45.443978
+            ],
+            [
+              12.3308987,
+              45.4439867
+            ],
+            [
+              12.3309282,
+              45.4439795
+            ],
+            [
+              12.3309228,
+              45.443972
+            ],
+            [
+              12.3309525,
+              45.4439635
+            ],
+            [
+              12.3309605,
+              45.4439722
+            ],
+            [
+              12.3309861,
+              45.4439655
+            ],
+            [
+              12.3309798,
+              45.4439563
+            ],
+            [
+              12.3310052,
+              45.4439497
+            ],
+            [
+              12.3310553,
+              45.444038
+            ],
+            [
+              12.3307213,
+              45.4441194
+            ],
+            [
+              12.3307198,
+              45.4441162
+            ],
+            [
+              12.3307335,
+              45.4441133
+            ]
+          ],
+          "derivation": "Surviving part of the EPFL 1808 outline. The church’s south chapels on the Fondamenta dei Servi; Austrian parcel 811. The surviving Volto Santo chapel and Gothic portal are reported on this side. Austrian Cannaregio VIII was fitted to the EPFL 1808 vector by a similarity transform on three points (the island’s north-west and south-west corners and the apse curve; residuals ≤ 0.8 m). The cuts are straight lines in the 1808 geometry at the measured parcel edges, good to about 1–2 m. The outline is EPFL’s; the Austrian sheet is used only to compare."
+        }
+      ],
+      "dateGrade": "B",
+      "dateNote": "A study citing the dated orders gives works from 4 June 1812; Moschini (1815) saw the church being levelled and the chapel was kept by order of 30 March 1815. Tassini gives 1813.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "santa-marina-demolished",
+      "title": {
+        "en": "Santa Marina church demolished; houses built on its site",
+        "it": "Demolizione della chiesa di Santa Marina e case sul suo sedime"
+      },
+      "kind": "demolition",
+      "area": [
+        "castello"
+      ],
+      "earliest": 1808,
+      "latest": 1846,
+      "primaryRecord": {
+        "title": "Austrian cadastre, Castello sheet II (ASVE_MA_003236), ASVe",
+        "url": "https://asve.arianna4.cloud/patrimonio/e4853284-b19a-453d-bae9-ca39c805a4bc",
+        "note": "Read online for this list (IIIF scan). No church is marked at the Campo di Santa Marina, while San Lio and Santa Maria Formosa carry their church letters. A house block with a courtyard (parcel 585) stands on the west side of the campo.",
+        "inspected": true
+      },
+      "secondarySources": [
+        {
+          "title": "Conoscere Venezia, Chiesa di Santa Marina",
+          "url": "https://www.conoscerevenezia.it/?p=24705",
+          "note": "After Zangirolami (1962): a succursale from 1810, closed and destroyed in 1820, after use as an osteria; private houses were built in its place."
+        },
+        {
+          "title": "Wikipedia (it), Chiesa di Santa Marina (Venezia)",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Marina_(Venezia)",
+          "note": "Deconsecrated and made an osteria in 1818; demolished 1820. Its note cites Conoscere Venezia."
+        },
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “S. Marina (Campo, Rio)”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "Closed and later destroyed; houses were built on its area, with a small altar bearing the saint’s image on one of them."
+        },
+        {
+          "title": "Giannantonio Moschini, Guida per la città di Venezia, vol. 2 (1815), p. 668, archive.org scan",
+          "url": "https://archive.org/details/guidaperlacittdi02mosc",
+          "note": "Calls Santa Marina “già atterrata” when recording the move of the Marcello monument to Santi Giovanni e Paolo. This conflicts with the 1820 date; Moschini also calls San Nicolò della Lattuga “atterrata”, which other accounts date to about 1830."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/12126",
+              "geometryId": 16017
+            },
+            {
+              "id": "way/13011",
+              "geometryId": 16017
+            }
+          ],
+          "note": "Church parcel YY."
+        },
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            491800818,
+            491800819
+          ],
+          "note": "Present buildings over about 73% of the 1808 church: the houses built on its area after the demolition, which stand from 1846. Not a removal footprint."
+        }
+      ],
+      "dateGrade": "B",
+      "dateNote": "The 1808 register records the church and the dated Austrian sheet (1838–1846) shows houses, which gives the grade. Conoscere Venezia, after Zangirolami (1962), reports 1820, and the Wikipedia article cites it, so they are one account; Moschini’s 1815 remark would place it earlier.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "effectNote": "1846 falls inside the range. The Austrian sheet shows houses, not the church, and both reported dates (1815, 1820) are earlier, so the default is after."
+    },
+    {
+      "id": "san-vio-demolished",
+      "title": {
+        "en": "San Vio church demolished",
+        "it": "Demolizione della chiesa di San Vio"
+      },
+      "kind": "demolition",
+      "area": [
+        "dorsoduro"
+      ],
+      "earliest": 1813,
+      "latest": 1813,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The demolition order was not located.",
+      "secondarySources": [
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “S. Vio (Rio terrà, Campo, Ponte)”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "Closed 1808 and wholly demolished in 1813. Gaspare Biondetti Crovato built a new chapel on the site in 1864 to a design by Giovanni Pividor."
+        },
+        {
+          "title": "Wikipedia (it), Chiesa di San Vio",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Vio",
+          "note": "Closed 1808, demolished 1813; a small chapel was later built at the old façade."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/1187",
+              "geometryId": 5295
+            }
+          ],
+          "note": "Register entry “Chiesa sopressa de SS.i Vito, e Modesto”."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "Both accounts give 1813. Tassini and the Wikipedia article agree, but the article may draw on Tassini, so they are not counted as independent. The 1864 chapel on the site has its own event.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-vio-chapel-built",
+      "title": {
+        "en": "Chapel built on the San Vio church site",
+        "it": "Costruzione della cappella sul sedime di San Vio"
+      },
+      "kind": "construction",
+      "area": [
+        "dorsoduro"
+      ],
+      "earliest": 1864,
+      "latest": 1872,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The building permit was not located.",
+      "secondarySources": [
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “S. Vio (Rio terrà, Campo, Ponte)”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "Gaspare Biondetti Crovato began the chapel in 1864 to a design by Giovanni Pividor, setting marble fragments of the old church in its door; the 1872 edition describes it built."
+        },
+        {
+          "title": "Wikipedia (it), Chiesa di San Vio",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Vio",
+          "note": "A small chapel was built at the old façade; it is now deconsecrated and a private dwelling."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            1131683701
+          ],
+          "note": "Cappella di San Vio. The present outline is taken as the 1864 chapel."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "Begun in 1864; standing by the 1872 edition. A single secondary account dates it.",
+      "effect": {
+        "before": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "after": [
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-mattio-demolished",
+      "title": {
+        "en": "San Mattio di Rialto demolished",
+        "it": "Demolizione di San Mattio di Rialto"
+      },
+      "kind": "demolition",
+      "area": [
+        "san-polo"
+      ],
+      "earliest": 1808,
+      "latest": 1818,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The demolition order was not located.",
+      "secondarySources": [
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “S. Matteo (Calle di) a Rialto”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "Closed 1807, then demolished and turned into a private dwelling."
+        },
+        {
+          "title": "Wikipedia (it), Chiesa di San Mattio di Rialto",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Mattio_di_Rialto",
+          "note": "Demolished 1818."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/16770",
+              "geometryId": 15907
+            }
+          ],
+          "note": "Register entry “Chiesa di San Matteo Appostolo Sussidiaria alla Parrocchiale di Sant’Apollinare”."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "Closed in 1807. The 1808–09 cadastre still records the church, so the range starts in 1808; one account gives the demolition year, 1818.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "santa-maria-in-broglio-demolished",
+      "title": {
+        "en": "Santa Maria in Broglio (the Ascensione) demolished",
+        "it": "Demolizione di Santa Maria in Broglio (l’Ascensione)"
+      },
+      "kind": "demolition",
+      "area": [
+        "san-marco"
+      ],
+      "earliest": 1810,
+      "latest": 1824,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The commissione d’ornato file cited by the secondary account was not located.",
+      "secondarySources": [
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “Ascension (Calle, Ramo Primo, Calle Seconda, Ramo Secondo dell’) a S. Marco”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "Closed in 1810 and used as a private warehouse until 1824, when it was entirely destroyed."
+        },
+        {
+          "title": "Wikipedia (it), Chiesa di Santa Maria in Broglio",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Maria_in_Broglio",
+          "note": "Destroyed between 1810 and 1823; the Albergo Luna was built and enlarged on the cleared ground."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/4672",
+              "geometryId": 15823
+            }
+          ],
+          "note": "Register entry “Chiesa dell’Asunsione”."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "Closed 1810; destroyed by 1823–1824. Tassini and the Wikipedia article agree, but the article may draw on Tassini, so they are not counted as independent.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "umilta-demolished",
+      "title": {
+        "en": "Santa Maria dell’Umiltà demolished for the Seminary garden",
+        "it": "Demolizione di Santa Maria dell’Umiltà per l’orto del Seminario"
+      },
+      "kind": "demolition",
+      "area": [
+        "dorsoduro"
+      ],
+      "earliest": 1821,
+      "latest": 1824,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The Seminary’s building files were not located.",
+      "secondarySources": [
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “Umiltà (Ponte della) alla Salute”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "In 1824 the church and convent were pulled down, with the nearby oratory of San Filippo Neri, to enlarge the Seminary garden."
+        },
+        {
+          "title": "Wikipedia (it), Chiesa di Santa Maria dell’Umiltà (Venezia)",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Maria_dell%27Umilt%C3%A0_(Venezia)",
+          "note": "Demolished in 1821, or 1824, for the seminarians’ open space."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/593",
+              "geometryId": 5763
+            }
+          ],
+          "note": "Register entry “Chiesa di S. Maria dell’Umiltà, ora ad uso di depositi”."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "1821 or 1824. Tassini and the Wikipedia article agree, but the article may draw on Tassini, so they are not counted as independent.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-boldo-demolished",
+      "title": {
+        "en": "San Boldo church demolished",
+        "it": "Demolizione della chiesa di San Boldo"
+      },
+      "kind": "demolition",
+      "area": [
+        "san-polo"
+      ],
+      "earliest": 1826,
+      "latest": 1830,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The demolition order was not located.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Boldo",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Boldo",
+          "note": "Stripped to its perimeter walls and finally demolished in 1826 or 1830."
+        },
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “S. Boldo (Campo, Ponte)”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "Closed 1808 and later demolished, leaving visible remains with those of the bell tower."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/16907",
+              "geometryId": 825
+            }
+          ],
+          "note": "Register entry “Chiesa soppressa de Santi Ubaldo, ed Agata, volgarmente detta di S. Boldo”. The surviving stump of the bell tower is not part of this parcel."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One account gives 1826 or 1830; Tassini confirms the demolition without a year.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-severo-demolished",
+      "title": {
+        "en": "San Severo church demolished; prisons built on its site",
+        "it": "Demolizione della chiesa di San Severo e carceri sul suo sedime"
+      },
+      "kind": "demolition",
+      "area": [
+        "castello"
+      ],
+      "earliest": 1829,
+      "latest": 1829,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The demolition order and the prison works file were not located.",
+      "secondarySources": [
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “S. Severo (Ponte, Rio, Fondamenta, Campo)”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "Closed 1808 and briefly a shelter for workers of the Casa d’industria; razed in 1829, and the political prisons were built on its area."
+        },
+        {
+          "title": "Wikipedia (it), Chiesa di San Severo (Venezia)",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Severo_(Venezia)",
+          "note": "A parish until its suppression in 1808; the article gives no demolition date."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/4147",
+              "geometryId": 8824
+            },
+            {
+              "id": "way/3782",
+              "geometryId": 8824
+            }
+          ],
+          "note": "Register entry “Chiesa sopressa di S. Severo”."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "A single secondary account gives 1829.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "incurabili-church-demolished",
+      "title": {
+        "en": "Church of the Incurabili demolished",
+        "it": "Demolizione della chiesa degli Incurabili"
+      },
+      "kind": "demolition",
+      "area": [
+        "dorsoduro"
+      ],
+      "earliest": 1831,
+      "latest": 1831,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The Genio militare files were not located.",
+      "secondarySources": [
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “Incurabili (Ramo dietro gli, Calle dietro gli …)”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "The hospital became a barracks in 1819; the church served as a depot of the Genio militare until, stripped of marbles, altars and paintings, it was wholly demolished in 1831."
+        },
+        {
+          "title": "Wikipedia (it), Chiesa dell’Ospedale degli Incurabili",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_dell%27Ospedale_degli_Incurabili",
+          "note": "Stripped, used as a warehouse and demolished in 1831."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/846",
+              "geometryId": 16010
+            },
+            {
+              "id": "way/855",
+              "geometryId": 16010
+            },
+            {
+              "id": "way/856",
+              "geometryId": 16010
+            }
+          ],
+          "note": "Register entry “Chiesa dell’ospitale suddetto” in the Incurabili courtyard."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "Both accounts give 1831. Tassini and the Wikipedia article agree, but the article may draw on Tassini, so they are not counted as independent.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "sant-angelo-demolished",
+      "title": {
+        "en": "Sant’Angelo church demolished",
+        "it": "Demolizione della chiesa di Sant’Angelo"
+      },
+      "kind": "demolition",
+      "area": [
+        "san-marco"
+      ],
+      "earliest": 1837,
+      "latest": 1838,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The demolition order was not located.",
+      "secondarySources": [
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “Angelo (Campo, Rio di)”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "Demolished in 1838; a stone set in the paving of the campo marks where it stood."
+        },
+        {
+          "title": "Wikipedia (it), Chiesa di San Michele Arcangelo (Venezia, San Marco)",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Michele_Arcangelo_(Venezia,_San_Marco)",
+          "note": "Closed in 1810 and joined to Santo Stefano; demolished in 1837."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/6501",
+              "geometryId": 15880
+            }
+          ],
+          "note": "Register entry “Chiesa Parrocchiale di S. Angelo, e locali sacri uniti”. The ground became part of the Campo Sant’Angelo."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "1837 or 1838. Tassini and the Wikipedia article agree on the decade, but the article may draw on Tassini, so they are not counted as independent.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "santa-ternita-demolished",
+      "title": {
+        "en": "Santa Ternita church demolished",
+        "it": "Demolizione della chiesa di Santa Ternita"
+      },
+      "kind": "demolition",
+      "area": [
+        "castello"
+      ],
+      "earliest": 1832,
+      "latest": 1832,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The demolition order was not located.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di Santa Ternita",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Ternita",
+          "note": "Closed 25 April 1810; demolished 1832. The bell tower, made a dwelling, stood until 1880."
+        },
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, p. 729, entry “S. Ternita (Campo, Ponte, Rio)”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "Closed in 1810 and demolished in 1832."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/11206",
+              "geometryId": 15777
+            },
+            {
+              "id": "way/11205",
+              "geometryId": 15777
+            }
+          ],
+          "note": "Church parcel BV. The bell tower (parcel BU) has its own event."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "Both accounts give 1832. Tassini and the Wikipedia article agree, but the article may draw on Tassini, so they are not counted as independent.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "santa-maria-nova-campanile-demolished",
+      "title": {
+        "en": "Santa Maria Nova bell tower demolished",
+        "it": "Demolizione del campanile di Santa Maria Nova"
+      },
+      "kind": "demolition",
+      "area": [
+        "cannaregio"
+      ],
+      "earliest": 1839,
+      "latest": 1839,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The demolition order was not located.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di Santa Maria Nova (Venezia)",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Maria_Nova_(Venezia)",
+          "note": "The bell tower was demolished in 1839; the church followed in 1852."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/13206",
+              "geometryId": 7989
+            }
+          ],
+          "note": "Register entry “Campanile della sopressa Chiesa di S. Maria Nova”."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "A single secondary account.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-stin-demolished",
+      "title": {
+        "en": "San Stin church demolished",
+        "it": "Demolizione della chiesa di San Stin"
+      },
+      "kind": "demolition",
+      "area": [
+        "san-polo"
+      ],
+      "earliest": 1810,
+      "latest": 1846,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. Neither the demolition order nor the Austrian San Polo sheet was read.",
+      "secondarySources": [
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “S. Stin (Campo, Ponte, Rio)”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "Closed in 1810 and demolished a few years later."
+        },
+        {
+          "title": "Wikipedia (it), Chiesa di San Stin",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Stin",
+          "note": "Suppressed in 1810 and demolished a few years later."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/15551",
+              "geometryId": 15917
+            }
+          ],
+          "note": "Register entry “Chiesa di Santo Steffano Prete Sussidiaria alla Parrocchiale di San Tommaso”."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "Closed 1810, demolished “a few years later”, with no year. Tassini and the Wikipedia article agree, but the article may draw on Tassini, so they are not counted as independent.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "effectNote": "1846 falls inside the range. Both accounts place the demolition a few years after 1810, so the default is after. The Austrian San Polo sheet would settle it."
+    },
+    {
+      "id": "santa-maria-nova-demolished",
+      "title": {
+        "en": "Santa Maria Nova church demolished",
+        "it": "Demolizione della chiesa di Santa Maria Nova"
+      },
+      "kind": "demolition",
+      "area": [
+        "cannaregio"
+      ],
+      "earliest": 1852,
+      "latest": 1853,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The demolition order was not located.",
+      "secondarySources": [
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “S. Maria Nova (Campo)”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "Closed 1808 and used as a warehouse; entirely demolished in 1853."
+        },
+        {
+          "title": "Wikipedia (it), Chiesa di Santa Maria Nova (Venezia)",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Maria_Nova_(Venezia)",
+          "note": "Closed 1808 and used as a warehouse; demolished 1852."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/13336",
+              "geometryId": 7983
+            },
+            {
+              "id": "way/13337",
+              "geometryId": 7983
+            }
+          ],
+          "note": "Register entry “Chiesa sopressa di S. Maria Nova e loccali annessi”."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "1852 or 1853. Tassini and the Wikipedia article agree, but the article may draw on Tassini, so they are not counted as independent.",
+      "effect": {
+        "before": [
+          0,
+          1,
+          2
+        ],
+        "after": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "anconetta-oratory-demolished",
+      "title": {
+        "en": "Anconetta oratory demolished",
+        "it": "Demolizione dell’oratorio dell’Anconetta"
+      },
+      "kind": "demolition",
+      "area": [
+        "cannaregio"
+      ],
+      "earliest": 1855,
+      "latest": 1855,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The municipal file for the widening was not located.",
+      "secondarySources": [
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, p. 26, entry “Anconetta”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "Closed early in the century and wholly razed in 1855 to widen the nearby street; a stone in the paving marks the site."
+        },
+        {
+          "title": "Wikipedia (it), Chiesa dell’Anconetta",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_dell%27Anconetta",
+          "note": "Demolished in 1855 with other buildings for the route from the station to Rialto, forming the Campiello dell’Anconetta."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/30940",
+              "geometryId": 12079
+            }
+          ],
+          "note": "Register entry “Locale altre volte ad uso di Chiesa dell’Anconetta” (parcel 6699), classed LOCALE rather than CHIESA."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "Both accounts give 1855. Tassini and the Wikipedia article agree, but the article may draw on Tassini, so they are not counted as independent.",
+      "effect": {
+        "before": [
+          0,
+          1,
+          2
+        ],
+        "after": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "sant-agostin-demolished",
+      "title": {
+        "en": "Sant’Agostin church demolished",
+        "it": "Demolizione della chiesa di Sant’Agostin"
+      },
+      "kind": "demolition",
+      "area": [
+        "san-polo"
+      ],
+      "earliest": 1872,
+      "latest": 1873,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The municipal file was not located.",
+      "secondarySources": [
+        {
+          "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “S. Agostino (Campo, Campiello)”",
+          "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+          "note": "Closed 1810 and used as a warehouse; “ed ora vassi atterrando”, it is being pulled down as the 1872 edition goes to press."
+        },
+        {
+          "title": "Wikipedia (it), Chiesa di Sant’Agostin",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_Sant%27Agostin",
+          "note": "A mill, then a depot; demolished in 1873 for housing and shops."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/15728",
+              "geometryId": 15920
+            }
+          ],
+          "note": "Register entry “Chiesa di Sant’Agostino sussidiaria alla Parrocchiale di San Polo”. Held: the adjacent parcel SH (geometry 15921, way/16777), registered as the bell tower and cemetery with part of a rented house, is not removed because no source read dates the tower’s end."
+        }
+      ],
+      "dateGrade": "B",
+      "dateNote": "Tassini reports the works under way in his dated 1872 edition, and a second account gives 1873.",
+      "effect": {
+        "before": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "after": [
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "santa-ternita-campanile-collapse",
+      "title": {
+        "en": "Santa Ternita bell tower collapses",
+        "it": "Crollo del campanile di Santa Ternita"
+      },
+      "kind": "demolition",
+      "area": [
+        "castello"
+      ],
+      "earliest": 1880,
+      "latest": 1880,
+      "primaryRecord": {
+        "title": "Gazzetta di Venezia, 15 December 1880, p. 2, city chronicle",
+        "url": "https://archive.org/details/GV1880-12/page/n55/mode/1up",
+        "note": "Read online for this list. The city news, datelined Venezia 14 dicembre, reports that the old bell tower, bought from the Demanio and made a family dwelling, collapsed “ieri”, 13 December, at about 4.10 pm, after the municipal engineer Enrico Trevisanato had the area cleared. It gives the tower as 22 m tall with walls about 80 cm thick.",
+        "inspected": true
+      },
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di Santa Ternita",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Ternita",
+          "note": "The bell tower, used as a modest private dwelling, collapsed suddenly on 13 December 1880."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/11743",
+              "geometryId": 15776
+            }
+          ],
+          "note": "Bell tower parcel BU."
+        }
+      ],
+      "dateGrade": "A",
+      "dateNote": "The Gazzetta’s report and Wikipedia agree on 13 December 1880.",
+      "effect": {
+        "before": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "after": [
+          4,
+          5,
+          6,
+          7
+        ]
+      }
     }
   ]
 }

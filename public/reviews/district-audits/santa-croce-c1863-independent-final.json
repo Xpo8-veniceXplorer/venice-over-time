@@ -1,0 +1,472 @@
+{
+  "area": "santa-croce",
+  "edition": "c1863",
+  "key": "santa-croce/c1863",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final review · santa-croce (Claude)",
+  "date": "2026-11-28",
+  "reviewedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
+  "record": "/reviews/district-audits/santa-croce-c1863-independent-final.json",
+  "note": {
+    "en": "The sample of 12 of 1,589 walls and all 20 mandatory records gives 192 attribute checks, of which 2 fail (1.04%): the uncorroborated fill years of the Isola and Sant’Andrea canals. Every sampled wall falls on built ground on the registered Ettling plan within its stated error, and each parcel height follows the 1808 storey rule, and San Simeon Grande’s nave keeps its CTRN eaves height of 8.93 m. The fixed views show no floating, water-borne or anachronistic geometry.",
+    "it": "Il campione di 12 muri su 1.589 e tutte le 20 voci obbligatorie danno 192 verifiche, di cui 2 non superate (1,04%): gli anni non confermati dell’interramento dei rii dell’Isola e di Sant’Andrea. Ogni muro del campione ricade su area edificata nella pianta di Ettling georeferenziata, entro l’errore dichiarato, e ogni altezza delle particelle segue la regola dei piani del 1808, mentre la navata di San Simeon Grande conserva la quota di gronda CTRN di 8,93 m. Le viste fisse non mostrano volumi sospesi, in acqua o anacronistici."
+  },
+  "scope": "Final independent sample audit after the last re-bake (PR #265), under the owner’s rules of 28 November: 12 ordinary walls drawn from the shipped tiles and every mandatory record, six attributes each, plus the fixed review cameras.",
+  "sample": {
+    "run": "santa-croce-c1863-final-0beff464",
+    "population": 1589,
+    "method": "scripts/city-audit-tiles.mjs and scripts/city-audit-inventory.py on the shipped z16 tiles, then auditPlan in scripts/evidence-audit.mjs; the first 12 IDs of its hash order are the ordinary sample. The mandatory IDs are mandatoryAuditIds.",
+    "ordinary": [
+      "epfl1808-1787",
+      "epfl1808-15956-way-17380",
+      "epfl1808-1645",
+      "epfl1808-394",
+      "epfl1808-1343-way-17298",
+      "epfl1808-2543",
+      "epfl1808-1325",
+      "osm-18047380-ea32abe17f9c736b",
+      "epfl1808-2845",
+      "epfl1808-2688",
+      "epfl1808-2509",
+      "epfl1808-895"
+    ],
+    "mandatory": [
+      "lagoon-railway-bridge",
+      "pedestrian-terminal-before-road",
+      "pensieri-fill",
+      "period-city-rio-de-gesu-e-maria-fill",
+      "period-city-rio-de-l-isola-san-giacomo-fill",
+      "period-city-rio-de-sant-andrea-piazzale-roma-fill",
+      "period-city-rio-novo-cut",
+      "ponte-della-costituzione",
+      "ponte-della-costituzione-2007",
+      "ponte-della-costituzione-2008",
+      "rio-de-l-isola-san-giacomo-fill-before",
+      "rio-de-sant-andrea-piazzale-roma-fill-before",
+      "rio-novo-cut-before",
+      "san-stae",
+      "san-stae-1127",
+      "san-stae-1709",
+      "santa-chiara",
+      "santa-lucia-1861",
+      "santa-lucia-1934",
+      "western-lagoon-before-port"
+    ]
+  },
+  "score": {
+    "expected": 192,
+    "checked": 192,
+    "failed": 2,
+    "failureRate": 0.0104,
+    "threshold": 0.02
+  },
+  "method": {
+    "en": "Each wall’s grades were read from the reader card in English and Italian and traced to its pipeline record and sources. Outlines were compared with the block or parcel export and the 1808 parcel, heights with the storey rule, and dates with the registered period plan. Every cited source URL was requested; hosts that refuse automated requests are listed under observations.",
+    "it": "I gradi di ogni muro sono stati letti nella scheda in inglese e in italiano e ricondotti alla voce della pipeline e alle sue fonti. Le sagome sono state confrontate con l’esportazione degli isolati o delle particelle e con la particella del 1808, le altezze con la regola dei piani e le date con la pianta d’epoca georeferenziata. Ogni fonte citata è stata richiesta in rete; i siti che rifiutano le richieste automatiche sono elencati tra le osservazioni."
+  },
+  "checks": {
+    "ordinary": [
+      {
+        "id": "epfl1808-1787",
+        "grades": "CCCCCC",
+        "iouWithExport": 0.992,
+        "parts": 1,
+        "heightM": 9.3,
+        "storeys": 3,
+        "result": "supported"
+      },
+      {
+        "id": "epfl1808-15956-way-17380",
+        "grades": "CCCCCC",
+        "iouWithExport": 0.9907,
+        "parts": 1,
+        "heightM": 12.4,
+        "storeys": 4,
+        "result": "supported"
+      },
+      {
+        "id": "epfl1808-1645",
+        "grades": "CCCCCC",
+        "iouWithExport": 0.9735,
+        "parts": 1,
+        "heightM": 6.2,
+        "storeys": 2,
+        "result": "supported"
+      },
+      {
+        "id": "epfl1808-394",
+        "grades": "CCCCCC",
+        "iouWithExport": 0.9932,
+        "parts": 1,
+        "heightM": 9.3,
+        "storeys": 3,
+        "result": "supported"
+      },
+      {
+        "id": "epfl1808-1343-way-17298",
+        "grades": "CCCCCC",
+        "iouWithExport": 0.9786,
+        "parts": 1,
+        "heightM": 6.2,
+        "storeys": 2,
+        "result": "supported"
+      },
+      {
+        "id": "epfl1808-2543",
+        "grades": "CCCCCC",
+        "iouWithExport": 0.9809,
+        "parts": 1,
+        "heightM": 6.2,
+        "storeys": 2,
+        "result": "supported"
+      },
+      {
+        "id": "epfl1808-1325",
+        "grades": "CCCCCC",
+        "iouWithExport": 0.9836,
+        "parts": 1,
+        "heightM": 6.2,
+        "storeys": 2,
+        "result": "supported"
+      },
+      {
+        "id": "osm-18047380-ea32abe17f9c736b",
+        "grades": "CCCCCC",
+        "iouWithTodayOutline": 1,
+        "parts": 1,
+        "heightM": 8.93,
+        "result": "supported"
+      },
+      {
+        "id": "epfl1808-2845",
+        "grades": "CCCCCC",
+        "iouWithExport": 0.9923,
+        "parts": 1,
+        "heightM": 9.3,
+        "storeys": 3,
+        "result": "supported"
+      },
+      {
+        "id": "epfl1808-2688",
+        "grades": "CCCCCC",
+        "iouWithExport": 0.9945,
+        "parts": 1,
+        "heightM": 9.3,
+        "storeys": 3,
+        "result": "supported"
+      },
+      {
+        "id": "epfl1808-2509",
+        "grades": "CCCCCC",
+        "iouWithExport": 0.9847,
+        "parts": 1,
+        "heightM": 6.2,
+        "storeys": 2,
+        "result": "supported"
+      },
+      {
+        "id": "epfl1808-895",
+        "grades": "CCCCCC",
+        "iouWithExport": 0.9938,
+        "parts": 1,
+        "heightM": 9.3,
+        "storeys": 3,
+        "result": "supported"
+      }
+    ],
+    "datePlan": "Each sampled outline was drawn over the registered Ettling (held-out P90 92 m) and falls on built ground within that error.",
+    "mandatory": [
+      {
+        "id": "lagoon-railway-bridge",
+        "kind": "dated change",
+        "host": "western-lagoon-before-port",
+        "years": "1846",
+        "status": "contemporary-record",
+        "sourceIds": [
+          "basso-opening-1846",
+          "combatti-railway-1846",
+          "1846",
+          "railway-1846",
+          "c1863"
+        ],
+        "result": "supported",
+        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. The date rests on the cited sources at the stated status."
+      },
+      {
+        "id": "pedestrian-terminal-before-road",
+        "kind": "present",
+        "grades": "CCCNCC",
+        "result": "supported"
+      },
+      {
+        "id": "pensieri-fill",
+        "kind": "dated change",
+        "host": "santa-croce-rio-tera-dei-pensieri-fill-1846",
+        "years": "1846",
+        "status": "period-depiction",
+        "sourceIds": [
+          "combatti-pensieri-1846",
+          "pensieri-fill-history"
+        ],
+        "result": "supported",
+        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. The date rests on the cited sources at the stated status."
+      },
+      {
+        "id": "period-city-rio-de-gesu-e-maria-fill",
+        "kind": "dated change",
+        "host": "rio-de-gesu-e-maria-fill-before",
+        "years": "1856",
+        "status": "lead",
+        "sourceIds": [
+          "period-city-event-rio-de-gesu-e-maria-fill"
+        ],
+        "result": "supported",
+        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. The date rests on the cited sources at the stated status."
+      },
+      {
+        "id": "period-city-rio-de-l-isola-san-giacomo-fill",
+        "kind": "dated change",
+        "host": "rio-de-l-isola-san-giacomo-fill-before",
+        "years": "1968",
+        "status": "lead",
+        "sourceIds": [
+          "period-city-event-rio-de-l-isola-san-giacomo-fill"
+        ],
+        "result": "failed: date",
+        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. Date C (1968) rests only on the Conoscere Venezia and Wikipedia lists, both from Zucchetta, so not on two independent sources; the card cites only the 1808 cadastre, which shows the reach open in 1808. The edition placement is bracketed (open in 1808; paved street in the 1996 and 1998 frames, per the 1997 editor audit) but the year is not corroborated."
+      },
+      {
+        "id": "period-city-rio-de-sant-andrea-piazzale-roma-fill",
+        "kind": "dated change",
+        "host": "rio-de-sant-andrea-piazzale-roma-fill-before",
+        "years": "1933–1949",
+        "status": "lead",
+        "sourceIds": [
+          "period-city-event-rio-de-sant-andrea-piazzale-roma-fill"
+        ],
+        "result": "failed: date",
+        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. Date C (1933–1949) rests only on the two Zucchetta-derived lists, which disagree on the year; the card cites only the 1808 cadastre. The placement between 1913 and 1997 is bracketed by the plans and the 1996 and 1998 frames, but no primary record or independent source dates the fill."
+      },
+      {
+        "id": "period-city-rio-novo-cut",
+        "kind": "dated change",
+        "host": "rio-novo-cut-before",
+        "years": "1932–1933",
+        "status": "lead",
+        "sourceIds": [
+          "period-city-event-rio-novo-cut"
+        ],
+        "result": "supported",
+        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. The date rests on the cited sources at the stated status."
+      },
+      {
+        "id": "ponte-della-costituzione",
+        "kind": "absent",
+        "grades": "CCNNCC",
+        "result": "supported"
+      },
+      {
+        "id": "ponte-della-costituzione-2007",
+        "kind": "dated change",
+        "host": "ponte-della-costituzione",
+        "years": "2007",
+        "status": "corroborated",
+        "sourceIds": [
+          "ponte-della-costituzione-2007",
+          "costituzione-archiportale-2007"
+        ],
+        "result": "supported",
+        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. The date rests on the cited sources at the stated status."
+      },
+      {
+        "id": "ponte-della-costituzione-2008",
+        "kind": "dated change",
+        "host": "ponte-della-costituzione",
+        "years": "2008",
+        "status": "corroborated",
+        "sourceIds": [
+          "ponte-della-costituzione-2008",
+          "costituzione-conoscerevenezia"
+        ],
+        "result": "supported",
+        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. The date rests on the cited sources at the stated status."
+      },
+      {
+        "id": "rio-de-l-isola-san-giacomo-fill-before",
+        "kind": "present",
+        "grades": "CCNNCC",
+        "result": "supported"
+      },
+      {
+        "id": "rio-de-sant-andrea-piazzale-roma-fill-before",
+        "kind": "present",
+        "grades": "CCNNCC",
+        "result": "supported"
+      },
+      {
+        "id": "rio-novo-cut-before",
+        "kind": "present",
+        "grades": "CCNNCB",
+        "result": "supported"
+      },
+      {
+        "id": "san-stae",
+        "kind": "present",
+        "grades": "CCCCCC",
+        "result": "supported"
+      },
+      {
+        "id": "san-stae-1127",
+        "kind": "dated change",
+        "host": "san-stae",
+        "years": "1127",
+        "status": "corroborated",
+        "sourceIds": [
+          "san-stae-1127",
+          "san-stae-veneziamuseo"
+        ],
+        "result": "supported",
+        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. The date rests on the cited sources at the stated status."
+      },
+      {
+        "id": "san-stae-1709",
+        "kind": "dated change",
+        "host": "san-stae",
+        "years": "1709",
+        "status": "corroborated",
+        "sourceIds": [
+          "san-stae-1709",
+          "san-stae-veneziamuseo"
+        ],
+        "result": "supported",
+        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. The date rests on the cited sources at the stated status."
+      },
+      {
+        "id": "santa-chiara",
+        "kind": "present",
+        "grades": "CCCNCC",
+        "result": "supported"
+      },
+      {
+        "id": "santa-lucia-1861",
+        "kind": "dated change",
+        "host": "western-lagoon-before-port",
+        "years": "1860–1863",
+        "status": "corroborated",
+        "sourceIds": [
+          "santa-lucia-1861",
+          "santa-lucia-tassini",
+          "santa-lucia-santuario",
+          "santa-lucia-tassini-1863"
+        ],
+        "result": "supported",
+        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. The date rests on the cited sources at the stated status."
+      },
+      {
+        "id": "santa-lucia-1934",
+        "kind": "dated change",
+        "host": "western-lagoon-before-port",
+        "years": "1934–1935",
+        "status": "contemporary-record",
+        "sourceIds": [
+          "santa-lucia-1934",
+          "santa-lucia-vallot-jury-1935"
+        ],
+        "result": "supported",
+        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. The date rests on the cited sources at the stated status."
+      },
+      {
+        "id": "western-lagoon-before-port",
+        "kind": "present",
+        "grades": "CCCNCC",
+        "result": "supported"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "period-city-rio-de-l-isola-san-giacomo-fill",
+      "attribute": "date",
+      "supportsGrade": false,
+      "record": "Date C (1968) rests only on the Conoscere Venezia and Wikipedia lists, both from Zucchetta, so not on two independent sources; the card cites only the 1808 cadastre, which shows the reach open in 1808. The edition placement is bracketed (open in 1808; paved street in the 1996 and 1998 frames, per the 1997 editor audit) but the year is not corroborated."
+    },
+    {
+      "id": "period-city-rio-de-sant-andrea-piazzale-roma-fill",
+      "attribute": "date",
+      "supportsGrade": false,
+      "record": "Date C (1933–1949) rests only on the two Zucchetta-derived lists, which disagree on the year; the card cites only the 1808 cadastre. The placement between 1913 and 1997 is bracketed by the plans and the 1996 and 1998 frames, but no primary record or independent source dates the fill."
+    }
+  ],
+  "observations": [
+    {
+      "id": "fill-event-year-source",
+      "ids": [
+        "period-city-rio-dei-pensieri-fill",
+        "period-city-rio-de-l-isola-san-giacomo-fill",
+        "period-city-rio-de-sant-andrea-piazzale-roma-fill"
+      ],
+      "note": {
+        "en": "The reader cards of these fills cite only the 1808 cadastre, which shows the canal open in 1808 but gives no fill year. The year comes from the Conoscere Venezia and Wikipedia lists (both from Zucchetta) in data/period-city/events.json, which the card does not link; the c. 1200 and c. 1346 canal cards already cite those lists. Combatti’s 1846 plan corroborates the Pensieri fill; the Isola and Sant’Andrea years are counted as date failures.",
+        "it": "Le schede di questi interramenti citano solo il catasto del 1808, che mostra il rio aperto nel 1808 ma non indica l’anno dell’interramento. L’anno proviene dagli elenchi di Conoscere Venezia e di Wikipedia (entrambi da Zucchetta) in data/period-city/events.json, che la scheda non collega; le schede dei rii del 1200 e del 1346 citano già quegli elenchi. La pianta di Combatti del 1846 conferma l’interramento dei Pensieri; gli anni dell’Isola e di Sant’Andrea sono conteggiati come date non sostenute."
+      }
+    },
+    {
+      "id": "source-hosts",
+      "note": {
+        "en": "All 87 cited source URLs were requested. The Library of Congress, Gallica, IUAV and Album di Venezia return 403 and ARPAV times out for automated requests; Veneziamuseo, Chorus and the archived Rio Novo thesis were read directly. The GitHub links to atlas data and docs resolve in this repository but return 404 to readers outside it, because the repository is private.",
+        "it": "Sono state richieste tutte le 87 fonti citate. Library of Congress, Gallica, IUAV e Album di Venezia rispondono 403 e ARPAV non risponde alle richieste automatiche; Veneziamuseo, Chorus e la tesi archiviata sul Rio Novo sono stati letti direttamente. I collegamenti GitHub a dati e documenti dell’atlante esistono in questo repository ma restituiscono 404 ai lettori esterni, perché il repository è privato."
+      }
+    }
+  ],
+  "bakeCorrections": [
+    {
+      "id": "santa-chiara-1808-parcel",
+      "buildingIds": [
+        "osm-18047380-c5d68a8680935ea5",
+        "epfl1808-2706",
+        "roof-epfl1808-2706-block-1193cb420592379f"
+      ],
+      "editions": [
+        "1500",
+        "c1729",
+        "1846",
+        "c1863"
+      ],
+      "attribute": "footprint, roof",
+      "fix": "In scripts/period_city/bake.py the stock class outside-1808-coverage tests the wall against the production areas named after the six sestieri. The Santa Chiara police headquarters outline (OSM relation 2284203) lies in the Stazione Marittima polygon, so it is kept with the storey rule in 1500–c. 1863 although 1808 parcels cover 79% of its 4,456 m² outline and 71% of parcel 2706 lies beneath it. Test 1808 coverage against the register itself, so that parcel 2706 stands whole in 1846–c. 1863 and its roof unit stands whole in 1500 and c. 1729, then re-bake.",
+      "evidence": {
+        "en": "In 1846 the 4,954 m² parcel draws as ten fragments totalling 1,323 m² (overlap with its export 27%); 3,520 m² of it lies under the kept 12.4 m modern outline. From the close camera the two read as one courtyard building, so the error is not visible from the fixed views.",
+        "it": "Nel 1846 la particella di 4.954 m² è disegnata in dieci frammenti per complessivi 1.323 m² (sovrapposizione con l’esportazione del 27%); 3.520 m² ricadono sotto la sagoma moderna di 12,4 m mantenuta dal calcolo. Dalla vista ravvicinata i due volumi si leggono come un unico edificio a corte, perciò l’errore non è visibile dalle viste fisse."
+      },
+      "see": "/reviews/district-audits/santa-croce-1846-independent-final.json",
+      "note": {
+        "en": "Same cause as the 1846 finding: parcel 2706 still draws as fragments under the kept modern outline. It is not in this row’s sample, so it does not enter the score.",
+        "it": "Stessa causa del rilievo del 1846: la particella 2706 è ancora disegnata in frammenti sotto la sagoma moderna mantenuta. Non fa parte del campione di questa riga e non entra nel punteggio."
+      }
+    }
+  ],
+  "otherCorrections": [
+    {
+      "id": "fill-dates-isola-sant-andrea",
+      "ids": [
+        "period-city-rio-de-l-isola-san-giacomo-fill",
+        "period-city-rio-de-sant-andrea-piazzale-roma-fill"
+      ],
+      "attribute": "date",
+      "fix": "No re-bake: find a primary record (a council resolution, works contract or dated photograph) or a second source independent of Zucchetta for the Isola San Giacomo fill (1968) and the Piazzale Roma fills of the Rio de Sant’Andrea (1933 or 1949), add it to data/period-city/events.json, and cite the year’s sources on the late reader cards beside the 1808 cadastre."
+    }
+  ],
+  "cameras": {
+    "fixed": [
+      "santa-croce-c1863-overview",
+      "santa-croce-c1863-boundary",
+      "san-stae-c1863-first",
+      "san-stae-c1863-second",
+      "san-stae-c1863-third",
+      "santa-lucia-c1863-route",
+      "ponte-della-costituzione-c1863-first"
+    ],
+    "tool": "scripts/review-cameras.mjs (generateReviewGallery) on the release build, Chrome 1280 × 800; images not committed"
+  }
+}

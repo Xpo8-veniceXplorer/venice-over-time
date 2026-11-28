@@ -1,0 +1,1354 @@
+{
+  "area": "castello",
+  "edition": "today",
+  "key": "castello/today",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final review · Castello (Claude)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/castello-today-independent-final.json",
+  "note": {
+    "en": "In the seeded sample of 12, one attribute fails: an 8,970 m² Arsenale component that OpenStreetMap maps as industrial takes a house façade. As in 1997, the Fondamente Nove and Sant’Elena ferry piers stand in the water as 11.56 m house blocks. Both causes lie in the modern pipeline’s building classes and need the next bake.",
+    "it": "Nel campione con seme fisso di 12 edifici un attributo non è confermato: un volume di 8.970 m² nell’Arsenale, che OpenStreetMap classifica come industriale, riceve una facciata da abitazione. Come nel 1997, i pontili delle Fondamente Nove e di Sant’Elena sorgono in acqua come blocchi abitativi di 11,56 m. Entrambe le cause risiedono nelle classi edilizie della pipeline moderna e richiedono la prossima rigenerazione dei tasselli."
+  },
+  "reviewedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
+  "scope": "Final single-pass review under the owner’s rules of 28 November, after the last re-bake (PR #265), by a reviewer who built none of the row.",
+  "sample": {
+    "run": "castello-today-final-0beff464",
+    "population": 1251,
+    "ordinaryCount": 12,
+    "ordinary": [
+      "osm-20716090-696cd096cc7d72d5",
+      "osm-19269990-d77be33f68a8365f",
+      "osm-20716090-a64e21280bd1afda",
+      "osm-19269990-e33e3f305a2454c2",
+      "osm-23733150-879d00a8bd24edf9",
+      "osm-19270040-0af22687848a3bc7",
+      "osm-19222710-97bacc9dcb5de56a",
+      "osm-19269730-4a0856c22477213f",
+      "osm-19269730-423bae535e02a825",
+      "osm-20716090-c91e6599171e6f42",
+      "osm-19269990-ab9d2e7edb021e2a",
+      "osm-8147253520-8a90301a449e7f14"
+    ],
+    "mandatory": [
+      "arsenale",
+      "arsenale-1579",
+      "arsenale-1980",
+      "arsenale-both-crossings-aerial",
+      "arsenale-crossings-unresolved",
+      "arsenale-early-gateway",
+      "arsenale-inner-iron-photochrom",
+      "arsenale-inner-iron-ponti",
+      "arsenale-later-monuments",
+      "arsenale-outer-iron-publication",
+      "arsenale-outer-timber",
+      "arsenale-standing-crossings",
+      "castello-wv3-2025-2855984",
+      "castello-wv3-2025-2857613",
+      "castello-wv3-2025-2857740",
+      "ctrn-2855984-f589220f2e2d7ee2",
+      "ctrn-2857613-70523b44da9f93bc",
+      "ctrn-2857740-0ab06e37dfd93415",
+      "osm-1388002230-a86c8f2c25ac6043",
+      "osm-19269730-0d122d1c31d0507a",
+      "osm-19269730-6e12ab3b56b3506c",
+      "osm-19269730-c6487c1d589c225d",
+      "via-garibaldi",
+      "via-garibaldi-1807",
+      "via-garibaldi-1866",
+      "vittorio-emanuele-ii-monument"
+    ],
+    "method": "node scripts/city-audit-tiles.mjs > walls.ndjson; uv run --with shapely==2.2.0 python scripts/city-audit-inventory.py --area castello --era today --run castello-today-final-0beff464 < walls.ndjson | node scripts/evidence-audit.mjs sample -; the first 12 IDs of `ordinary` (hash order)"
+  },
+  "ordinaryChecks": "Each sampled wall was decoded from public/city/tiles. CTRN heights equal the `gronda` reading of the named record in data/ctrn-venice.json.gz (the documented eaves elevation from the atlas water plane); OSM heights and levels equal their tags in data/period-city/osm-tags.json.gz; façade types were checked against the OSM classes and, for untagged components, the building at the anchor on the OpenStreetMap API.",
+  "mandatoryChecks": "Every mandatory feature record was read with its grades, notes and cited sources, its geometry located in the edition, and each dated event checked for a cited source and the edition’s before or after state. Sources spot-checked online on 28 November 2026 include conoscerevenezia.it/?p=38818 (Via Eugenia filled 1807, renamed after 1866) and labiennale.org/en/venues/arsenale (Corderie rebuilt 1579–85, first used by the Biennale in 1980).",
+  "score": {
+    "ordinaryAttributes": 72,
+    "ordinaryFailed": 1,
+    "mandatoryApplicable": 73,
+    "mandatoryFailed": 0,
+    "combinedApplicable": 145,
+    "combinedFailed": 1,
+    "failurePercent": 0.69,
+    "threshold": 2,
+    "basis": "Shipped state at the reviewed revision. Ordinary walls count six attributes, open plots four; mandatory features count their non-N attributes and each dated event its date."
+  },
+  "decisions": {
+    "ordinary": [
+      {
+        "id": "osm-20716090-696cd096cc7d72d5",
+        "evidenceId": "t1",
+        "heightSource": "period-city-today",
+        "anchor": [
+          12.354941,
+          45.434503
+        ],
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Modern outline (251.0 m²) mapped as the standing building"
+          },
+          "footprint": {
+            "grade": "B",
+            "supportsGrade": true,
+            "basis": "Modern outline (251.0 m²) mapped as the standing building"
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "CTRN 2856808 gronda 3.85 m equals the tile height (documented eaves elevation from the atlas water plane)"
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Inferred pitch; ridge on the frontage or longest edge, as the pipeline note states"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Façade type industrial from the pipeline's type rule, typology studies cited"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Persistence of the modern outline, as the evidence key states"
+          }
+        }
+      },
+      {
+        "id": "osm-19269990-d77be33f68a8365f",
+        "evidenceId": "t1",
+        "heightSource": "period-city-today",
+        "anchor": [
+          12.34568,
+          45.435521
+        ],
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Modern outline (80.9 m²) mapped as the standing building"
+          },
+          "footprint": {
+            "grade": "B",
+            "supportsGrade": true,
+            "basis": "Modern outline (80.9 m²) mapped as the standing building"
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "CTRN 2854603 gronda 9.94 m equals the tile height (documented eaves elevation from the atlas water plane)"
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Inferred pitch; ridge on the frontage or longest edge, as the pipeline note states"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Façade type casa from the pipeline's type rule, typology studies cited"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Persistence of the modern outline, as the evidence key states"
+          }
+        }
+      },
+      {
+        "id": "osm-20716090-a64e21280bd1afda",
+        "evidenceId": "t1",
+        "heightSource": "period-city-today",
+        "anchor": [
+          12.349007,
+          45.434349
+        ],
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Modern outline (43.5 m²) mapped as the standing building"
+          },
+          "footprint": {
+            "grade": "B",
+            "supportsGrade": true,
+            "basis": "Modern outline (43.5 m²) mapped as the standing building"
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "CTRN 2854819 gronda 8.56 m equals the tile height (documented eaves elevation from the atlas water plane)"
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Inferred pitch; ridge on the frontage or longest edge, as the pipeline note states"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Façade type casa from the pipeline's type rule, typology studies cited"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Persistence of the modern outline, as the evidence key states"
+          }
+        }
+      },
+      {
+        "id": "osm-19269990-e33e3f305a2454c2",
+        "evidenceId": "t1",
+        "heightSource": "period-city-today",
+        "anchor": [
+          12.341117,
+          45.436747
+        ],
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Modern outline (484.6 m²) mapped as the standing building"
+          },
+          "footprint": {
+            "grade": "B",
+            "supportsGrade": true,
+            "basis": "Modern outline (484.6 m²) mapped as the standing building"
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "CTRN 2849385 gronda 13.87 m equals the tile height (documented eaves elevation from the atlas water plane)"
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Inferred pitch; ridge on the frontage or longest edge, as the pipeline note states"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Façade type casa from the pipeline's type rule, typology studies cited"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Persistence of the modern outline, as the evidence key states"
+          }
+        }
+      },
+      {
+        "id": "osm-23733150-879d00a8bd24edf9",
+        "evidenceId": "t1",
+        "heightSource": "period-city-today",
+        "anchor": [
+          12.357779,
+          45.429978
+        ],
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Modern outline (637.8 m²) mapped as the standing building"
+          },
+          "footprint": {
+            "grade": "B",
+            "supportsGrade": true,
+            "basis": "Modern outline (637.8 m²) mapped as the standing building"
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "CTRN 2857724 gronda 11.58 m equals the tile height (documented eaves elevation from the atlas water plane)"
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Inferred pitch; ridge on the frontage or longest edge, as the pipeline note states"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Façade type casa from the pipeline's type rule, typology studies cited"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Persistence of the modern outline, as the evidence key states"
+          }
+        }
+      },
+      {
+        "id": "osm-19270040-0af22687848a3bc7",
+        "evidenceId": "t1",
+        "heightSource": "period-city-today",
+        "anchor": [
+          12.341115,
+          45.437138
+        ],
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Modern outline (49.8 m²) mapped as the standing building"
+          },
+          "footprint": {
+            "grade": "B",
+            "supportsGrade": true,
+            "basis": "Modern outline (49.8 m²) mapped as the standing building"
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "CTRN 2853681 gronda 8.79 m equals the tile height (documented eaves elevation from the atlas water plane)"
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Inferred pitch; ridge on the frontage or longest edge, as the pipeline note states"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "No house façade: the 1808 register or the OSM class marks a church, tower or small structure"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Persistence of the modern outline, as the evidence key states"
+          }
+        }
+      },
+      {
+        "id": "osm-19222710-97bacc9dcb5de56a",
+        "evidenceId": "t1",
+        "heightSource": "period-city-today",
+        "anchor": [
+          12.357956,
+          45.42873
+        ],
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Modern outline (401.8 m²) mapped as the standing building"
+          },
+          "footprint": {
+            "grade": "B",
+            "supportsGrade": true,
+            "basis": "Modern outline (401.8 m²) mapped as the standing building"
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "CTRN 2855800 gronda 7.77 m equals the tile height (documented eaves elevation from the atlas water plane)"
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Inferred pitch; ridge on the frontage or longest edge, as the pipeline note states"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Façade type casa from the pipeline's type rule, typology studies cited"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Persistence of the modern outline, as the evidence key states"
+          }
+        }
+      },
+      {
+        "id": "osm-19269730-4a0856c22477213f",
+        "evidenceId": "t1",
+        "heightSource": "period-city-today",
+        "anchor": [
+          12.348086,
+          45.434968
+        ],
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Modern outline (1316.2 m²) mapped as the standing building"
+          },
+          "footprint": {
+            "grade": "B",
+            "supportsGrade": true,
+            "basis": "Modern outline (1316.2 m²) mapped as the standing building"
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "CTRN 2854913 gronda 10.63 m equals the tile height (documented eaves elevation from the atlas water plane)"
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Inferred pitch; ridge on the frontage or longest edge, as the pipeline note states"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Façade type casa from the pipeline's type rule, typology studies cited"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Persistence of the modern outline, as the evidence key states"
+          }
+        }
+      },
+      {
+        "id": "osm-19269730-423bae535e02a825",
+        "evidenceId": "t1",
+        "heightSource": "period-city-today",
+        "anchor": [
+          12.342534,
+          45.438218
+        ],
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Modern outline (412.0 m²) mapped as the standing building"
+          },
+          "footprint": {
+            "grade": "B",
+            "supportsGrade": true,
+            "basis": "Modern outline (412.0 m²) mapped as the standing building"
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "CTRN 2853959 gronda 12.98 m equals the tile height (documented eaves elevation from the atlas water plane)"
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Inferred pitch; ridge on the frontage or longest edge, as the pipeline note states"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Façade type casa from the pipeline's type rule, typology studies cited"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Persistence of the modern outline, as the evidence key states"
+          }
+        }
+      },
+      {
+        "id": "osm-20716090-c91e6599171e6f42",
+        "evidenceId": "t1",
+        "heightSource": "period-city-today",
+        "anchor": [
+          12.35223,
+          45.4367
+        ],
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Modern outline (8970.1 m²) mapped as the standing building"
+          },
+          "footprint": {
+            "grade": "B",
+            "supportsGrade": true,
+            "basis": "Modern outline (8970.1 m²) mapped as the standing building"
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "CTRN 2859053 gronda 8.45 m equals the tile height (documented eaves elevation from the atlas water plane)"
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Inferred pitch; ridge on the frontage or longest edge, as the pipeline note states"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": false,
+            "basis": "Façade type casa from the pipeline's type rule, typology studies cited"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Persistence of the modern outline, as the evidence key states"
+          }
+        }
+      },
+      {
+        "id": "osm-19269990-ab9d2e7edb021e2a",
+        "evidenceId": "t1",
+        "heightSource": "period-city-today",
+        "anchor": [
+          12.343524,
+          45.437033
+        ],
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Modern outline (553.3 m²) mapped as the standing building"
+          },
+          "footprint": {
+            "grade": "B",
+            "supportsGrade": true,
+            "basis": "Modern outline (553.3 m²) mapped as the standing building"
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "CTRN 2854016 gronda 9.63 m equals the tile height (documented eaves elevation from the atlas water plane)"
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Inferred pitch; ridge on the frontage or longest edge, as the pipeline note states"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Façade type casa from the pipeline's type rule, typology studies cited"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Persistence of the modern outline, as the evidence key states"
+          }
+        }
+      },
+      {
+        "id": "osm-8147253520-8a90301a449e7f14",
+        "evidenceId": "t0",
+        "heightSource": "period-city-today",
+        "anchor": [
+          12.344968,
+          45.434281
+        ],
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Modern outline (146.8 m²) mapped as the standing building"
+          },
+          "footprint": {
+            "grade": "B",
+            "supportsGrade": true,
+            "basis": "Modern outline (146.8 m²) mapped as the standing building"
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "OSM height tag 23 m on way/814725373 equals the tile height"
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Inferred pitch; ridge on the frontage or longest edge, as the pipeline note states"
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "No house façade: the 1808 register or the OSM class marks a church, tower or small structure"
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "basis": "Persistence of the modern outline, as the evidence key states"
+          }
+        }
+      }
+    ],
+    "mandatory": [
+      {
+        "id": "arsenale",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "arsenale-osm",
+              "today"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "arsenale-osm",
+              "arsenale-gates"
+            ]
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "arsenale-gates"
+            ]
+          },
+          "roof": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "arsenale-gates"
+            ]
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "arsenale-gates"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "1500",
+              "arsenale-gates",
+              "arsenale-lions",
+              "arsenale-1579",
+              "arsenale-carlevarijs-bridge",
+              "arsenale-canaletto",
+              "arsenale-canaletto-painting",
+              "arsenale-carlevarijs",
+              "1846",
+              "arsenale-paoletti",
+              "arsenale-ponti",
+              "arsenale-photochrom",
+              "arsenale-naya",
+              "arsenale-cotterill",
+              "arsenale-baedeker",
+              "arsenale-1980",
+              "mase-orthophoto-1994-1998",
+              "arsenale-outer-photo",
+              "arsenale-inner-photo",
+              "arsenale-outer-osm",
+              "arsenale-inner-osm",
+              "arsenale-inner-gate-photo",
+              "arsenale-miozzi"
+            ]
+          }
+        }
+      },
+      {
+        "id": "via-garibaldi",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "c1886",
+              "today",
+              "via-garibaldi-1807",
+              "via-garibaldi-1866"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "c1886",
+              "today",
+              "via-garibaldi-1807",
+              "via-garibaldi-1866"
+            ]
+          },
+          "height": {
+            "grade": "N",
+            "supportsGrade": null,
+            "sources": []
+          },
+          "roof": {
+            "grade": "N",
+            "supportsGrade": null,
+            "sources": []
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "c1886",
+              "today",
+              "via-garibaldi-1807",
+              "via-garibaldi-1866"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "c1886",
+              "today",
+              "via-garibaldi-1807",
+              "via-garibaldi-1866"
+            ]
+          }
+        }
+      },
+      {
+        "id": "vittorio-emanuele-ii-monument",
+        "attributes": {
+          "position": {
+            "grade": "B",
+            "supportsGrade": true,
+            "sources": [
+              "vittorio-emanuele-osm",
+              "vittorio-emanuele-ferrari",
+              "vittorio-emanuele-photochrom",
+              "vittorio-emanuele-prieur",
+              "vittorio-emanuele-restoration-2011"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "vittorio-emanuele-osm",
+              "vittorio-emanuele-ferrari",
+              "vittorio-emanuele-photochrom",
+              "vittorio-emanuele-prieur",
+              "vittorio-emanuele-restoration-2011"
+            ]
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "vittorio-emanuele-restoration-2011",
+              "vittorio-emanuele-photochrom"
+            ]
+          },
+          "roof": {
+            "grade": "N",
+            "supportsGrade": null,
+            "sources": []
+          },
+          "appearance": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "vittorio-emanuele-osm",
+              "vittorio-emanuele-ferrari",
+              "vittorio-emanuele-photochrom",
+              "vittorio-emanuele-prieur",
+              "vittorio-emanuele-restoration-2011"
+            ]
+          },
+          "date": {
+            "grade": "B",
+            "supportsGrade": true,
+            "sources": [
+              "vittorio-emanuele-osm",
+              "vittorio-emanuele-ferrari",
+              "vittorio-emanuele-photochrom",
+              "vittorio-emanuele-prieur",
+              "vittorio-emanuele-restoration-2011"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-19269730-0d122d1c31d0507a",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "aima-riva-mosaic",
+              "osm-way-267114651"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "aima-riva-mosaic",
+              "osm-way-267114651"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "supportsGrade": true,
+            "sources": [
+              "aima-riva-mosaic",
+              "osm-way-267114651"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "supportsGrade": true,
+            "sources": [
+              "aima-riva-mosaic",
+              "osm-way-267114651"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "supportsGrade": true,
+            "sources": [
+              "aima-riva-mosaic",
+              "osm-way-267114651"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "aima-riva-mosaic",
+              "osm-way-267114651"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-1388002230-a86c8f2c25ac6043",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "aima-riva-mosaic",
+              "osm-way-222465069"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "aima-riva-mosaic",
+              "osm-way-222465069"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "supportsGrade": true,
+            "sources": [
+              "aima-riva-mosaic",
+              "osm-way-222465069"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "supportsGrade": true,
+            "sources": [
+              "aima-riva-mosaic",
+              "osm-way-222465069"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "supportsGrade": true,
+            "sources": [
+              "aima-riva-mosaic",
+              "osm-way-222465069"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "aima-riva-mosaic",
+              "osm-way-222465069"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-19269730-6e12ab3b56b3506c",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "osm-way-1561045445"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "osm-way-1561045445",
+              "vantor-riva-1561045445"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "supportsGrade": true,
+            "sources": []
+          },
+          "roof": {
+            "grade": "D",
+            "supportsGrade": true,
+            "sources": []
+          },
+          "appearance": {
+            "grade": "D",
+            "supportsGrade": true,
+            "sources": []
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "mase-riva-platforms-1994",
+              "mase-riva-platforms-2006",
+              "mase-riva-platforms-2012",
+              "vantor-riva-1561045445"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-19269730-c6487c1d589c225d",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "osm-way-1561045446"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "osm-way-1561045446",
+              "vantor-riva-1561045446"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "supportsGrade": true,
+            "sources": []
+          },
+          "roof": {
+            "grade": "D",
+            "supportsGrade": true,
+            "sources": []
+          },
+          "appearance": {
+            "grade": "D",
+            "supportsGrade": true,
+            "sources": []
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "mase-riva-platforms-1994",
+              "mase-riva-platforms-2006",
+              "mase-riva-platforms-2012",
+              "vantor-riva-1561045446"
+            ]
+          }
+        }
+      },
+      {
+        "id": "ctrn-2855984-f589220f2e2d7ee2",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "castello-ctrn-2855984",
+              "castello-wv3-2025"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "castello-ctrn-2855984",
+              "today",
+              "castello-wv3-2025"
+            ]
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "castello-ctrn-2855984"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "supportsGrade": true,
+            "sources": [
+              "castello-wv3-2025"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "supportsGrade": true,
+            "sources": []
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "castello-wv3-2025",
+              "castello-ctrn-2855984"
+            ]
+          }
+        }
+      },
+      {
+        "id": "ctrn-2857613-70523b44da9f93bc",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "castello-ctrn-2857613",
+              "castello-wv3-2025"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "castello-ctrn-2857613",
+              "today",
+              "castello-wv3-2025"
+            ]
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "castello-ctrn-2857613"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "supportsGrade": true,
+            "sources": [
+              "castello-wv3-2025"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "supportsGrade": true,
+            "sources": []
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "castello-wv3-2025",
+              "castello-ctrn-2857613"
+            ]
+          }
+        }
+      },
+      {
+        "id": "ctrn-2857740-0ab06e37dfd93415",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "castello-ctrn-2857740",
+              "castello-wv3-2025"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "castello-ctrn-2857740",
+              "today",
+              "castello-wv3-2025"
+            ]
+          },
+          "height": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "castello-ctrn-2857740"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "supportsGrade": true,
+            "sources": [
+              "castello-wv3-2025"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "supportsGrade": true,
+            "sources": []
+          },
+          "date": {
+            "grade": "C",
+            "supportsGrade": true,
+            "sources": [
+              "castello-wv3-2025",
+              "castello-ctrn-2857740"
+            ]
+          }
+        }
+      }
+    ],
+    "events": [
+      {
+        "id": "arsenale-1579",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "arsenale-1579"
+        ],
+        "earliest": 1579,
+        "latest": 1579
+      },
+      {
+        "id": "arsenale-1980",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "arsenale-1980"
+        ],
+        "earliest": 1980,
+        "latest": 1980
+      },
+      {
+        "id": "arsenale-both-crossings-aerial",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "mase-orthophoto-1994-1998",
+          "arsenale-outer-photo",
+          "arsenale-inner-photo"
+        ],
+        "earliest": 1996,
+        "latest": 1996
+      },
+      {
+        "id": "arsenale-crossings-unresolved",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "1846",
+          "arsenale-paoletti"
+        ],
+        "earliest": 1846,
+        "latest": 1846
+      },
+      {
+        "id": "arsenale-early-gateway",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "1500"
+        ],
+        "earliest": 1500,
+        "latest": 1500
+      },
+      {
+        "id": "arsenale-inner-iron-photochrom",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "arsenale-photochrom",
+          "arsenale-naya"
+        ],
+        "earliest": 1890,
+        "latest": 1900
+      },
+      {
+        "id": "arsenale-inner-iron-ponti",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "arsenale-ponti"
+        ],
+        "earliest": 1860,
+        "latest": 1870
+      },
+      {
+        "id": "arsenale-later-monuments",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "arsenale-gates",
+          "arsenale-lions"
+        ],
+        "earliest": 1571,
+        "latest": 1688
+      },
+      {
+        "id": "arsenale-outer-iron-publication",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "arsenale-cotterill",
+          "arsenale-photochrom",
+          "arsenale-baedeker"
+        ],
+        "earliest": 1919,
+        "latest": 1919
+      },
+      {
+        "id": "arsenale-outer-timber",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "arsenale-carlevarijs-bridge",
+          "arsenale-canaletto",
+          "arsenale-canaletto-painting",
+          "arsenale-carlevarijs"
+        ],
+        "earliest": 1703,
+        "latest": 1733
+      },
+      {
+        "id": "arsenale-standing-crossings",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "arsenale-outer-osm",
+          "arsenale-inner-osm",
+          "arsenale-outer-photo",
+          "arsenale-inner-photo",
+          "arsenale-inner-gate-photo",
+          "arsenale-miozzi"
+        ],
+        "earliest": 2026,
+        "latest": 2026
+      },
+      {
+        "id": "castello-wv3-2025-2855984",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "castello-wv3-2025"
+        ],
+        "earliest": 2025,
+        "latest": 2025
+      },
+      {
+        "id": "castello-wv3-2025-2857613",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "castello-wv3-2025"
+        ],
+        "earliest": 2025,
+        "latest": 2025
+      },
+      {
+        "id": "castello-wv3-2025-2857740",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "castello-wv3-2025"
+        ],
+        "earliest": 2025,
+        "latest": 2025
+      },
+      {
+        "id": "via-garibaldi-1807",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "via-garibaldi-1807"
+        ],
+        "earliest": 1807,
+        "latest": 1807
+      },
+      {
+        "id": "via-garibaldi-1866",
+        "attribute": "date",
+        "supportsGrade": true,
+        "sources": [
+          "via-garibaldi-1866"
+        ],
+        "earliest": 1866,
+        "latest": 1866
+      }
+    ],
+    "basis": "supportsGrade is null for N attributes, which are not scored. Ordinary bases cite the decoded tile properties and the source rows named; mandatory features cite the record’s own sources for each attribute."
+  },
+  "visual": {
+    "cameras": [
+      "Castello district overview (12.3528, 45.4355, zoom 14.3, pitch 35, bearing 88)",
+      "Castello boundary approach (12.3414, 45.43433, zoom 16.6, pitch 52, bearing 5)",
+      "Arsenale detailed-site approaches (first, second, third)"
+    ],
+    "build": "Release build of 0beff464 served by vite preview on 127.0.0.1, captured with scripts/review-cameras.mjs generateReviewGallery in Chrome at 1280 × 800, no capture errors.",
+    "observations": "As 1997, with the present piers west of San Zaccaria and the same 11.56 m block on the Fondamente Nove pier."
+  },
+  "findings": [
+    {
+      "type": "failure",
+      "id": "osm-20716090-c91e6599171e6f42",
+      "attribute": "appearance",
+      "supportsGrade": false,
+      "record": "Façade type casa on an 8,970 m² Arsenale component around the industrial way/438293972. The type rule’s reasoning is for houses. See bakeCorrections."
+    },
+    {
+      "type": "visible",
+      "ids": [
+        "osm-19269730-3579bc0a971fe158",
+        "osm-19222710-c4572d3abe091d58"
+      ],
+      "record": "As in 1997: the Fondamente Nove and Sant’Elena piers stand in the water as 11.56 m house blocks. Found by the PR review; see bakeCorrections."
+    },
+    {
+      "type": "resolved",
+      "ids": [
+        "ctrn-*"
+      ],
+      "record": "The re-bake stopped drawing the generalized CTRN survey walls; only the five reviewed close-scale units remain as volumes, three of them in Castello."
+    }
+  ],
+  "bakeCorrections": [
+    {
+      "ids": [
+        "osm-19269730-3579bc0a971fe158",
+        "osm-19222710-c4572d3abe091d58"
+      ],
+      "editions": [
+        "1997",
+        "today"
+      ],
+      "attribute": [
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "cause": "scripts/period_city/modern.py osm_class() ignores `man_made=pier` when the building tag is only `yes`, so the Fondamente Nove pier (osm-19269730-3579bc0a971fe158, 205 m²) and the Sant’Elena pier (osm-19222710-c4572d3abe091d58, 216 m²) become `casa` walls with the 11.56 m `ctrn-type-median` height, standing in the water. The Riva pontoons tagged `building=transportation` take their 3–4 m CTRN eaves.",
+      "fix": "Treat `man_made=pier` as a small structure (no house façade, the small-structure height) in osm_class(), then re-bake public/city/tiles. Also check osm-19269730-a73efd0caf1bc26f, a 60 m² `building=hut` near San Zaccaria that takes a 16.52 m CTRN eaves.",
+      "evidence": "Tile properties at the reviewed revision and data/period-city/osm-tags.json.gz (building=yes, man_made=pier)."
+    },
+    {
+      "ids": [
+        "osm-20716090-71004bbe9c51b817",
+        "osm-20716090-c91e6599171e6f42",
+        "osm-20716090-99b92ecc6e633c1b"
+      ],
+      "editions": [
+        "1997",
+        "today"
+      ],
+      "attribute": [
+        "appearance"
+      ],
+      "cause": "scripts/period_city/modern.py osm_class() types an unclassed component as `industrial` only inside `landuse=port` or `landuse=industrial`. OpenStreetMap maps the Arsenale as `landuse=military`, so untagged Arsenale workshops fall back to `casa` and draw a house façade. osm-20716090-71004bbe9c51b817 is the Lamierini workshop (way/138801197); osm-20716090-c91e6599171e6f42 is an 8,970 m² component around the industrial way/438293972; osm-20716090-99b92ecc6e633c1b covers the Galeazze sheds, which OpenStreetMap maps as `building=ruins`.",
+      "fix": "Type unclassed components inside the Arsenale precinct (`landuse=military` there, or a traced precinct) as `industrial`, and check the Galeazze ruins against a dated photograph before giving them a roof. Re-bake public/city/tiles. Other large unclassed walls in the precinct were not individually confirmed; find them with the same rule.",
+      "evidence": "OpenStreetMap API map calls of 28 November 2026 at the sampled anchors (https://api.openstreetmap.org/api/0.6/map); data/period-city/osm-tags.json.gz has no class for the three components."
+    }
+  ]
+}

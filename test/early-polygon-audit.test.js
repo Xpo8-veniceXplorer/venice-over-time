@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { earlyLandscape } from '../src/early-landscape.js'
+import { earlyLandscape, earlySeaLevels } from '../src/early-landscape.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
 import { earlyCoverageRows, earlyEditionIds } from '../src/early-editions.js'
 import { churchReadings, waterLevels } from '../src/state.js'
@@ -50,7 +50,8 @@ test('the before-900 audit reaches each delivered polygon and preserves unresolv
 test('the medieval terrain audit includes all Giudecca cells and their published sensitivity areas', () => {
   const report = auditEarlyPolygons()
   const docs = readFileSync(new URL('../docs/early-lagoon.md', import.meta.url), 'utf8')
-  for (const [eraId, count, areaM2] of [['c1200', 5, 1073015], ['c1346', 6, 1047186]]) {
+  // The cells include the built ground of the dated edges, which floods at high water.
+  for (const [eraId, count, changing, areaM2] of [['c1200', 6, 3, 1072489], ['c1346', 15, 11, 1049265]]) {
     const edition = report.editions.find(entry => entry.eraId === eraId)
     assert.equal(edition.siteAudit, false)
     assert.deepEqual(edition.errors, [])
@@ -59,15 +60,21 @@ test('the medieval terrain audit includes all Giudecca cells and their published
     const cells = edition.terrain.filter(record => record.areaIds.includes('giudecca'))
     assert.equal(cells.length, count)
     const sensitive = cells.filter(record => record.sensitive)
-    assert.equal(sensitive.length, 2)
+    assert.equal(sensitive.length, changing)
     assert.equal(Math.round(sensitive.flatMap(record => record.polygons).reduce((sum, part) => sum + part.areaM2, 0)), areaM2)
-    const suffix = `| ${count} | 2 | ${areaM2.toLocaleString('en-US')} m² |`
+    const suffix = `| ${count} | ${changing} | ${areaM2.toLocaleString('en-US')} m² |`
     assert.ok(docs.split('\n').some(line => line.startsWith(`| c. ${eraId.slice(1)} |`) && line.endsWith(suffix)))
     const { releaseNotes } = earlyCoverageRows.find(row => row.eraId === eraId && row.areaId === 'giudecca')
     const areaKm2 = (areaM2 / 1e6).toFixed(3)
     assert.ok(releaseNotes.some(note => note.en.includes(`${areaKm2} km²`) && note.it.includes(`${areaKm2.replace('.', ',')} km²`)))
   }
 })
+
+// The terrain classes relative to a water level, as in data/early-lagoon/build.py.
+function classify(surface, water) {
+  const relative = Math.round((surface - water) * 10000) / 10000
+  return relative >= 0.3 ? 'land' : relative >= 0 ? 'marsh' : relative >= -0.5 ? 'mudflat' : 'channel'
+}
 
 test('the northern stage audits record every current grade from 421 to c. 840', () => {
   const report = auditEarlyPolygons()
@@ -86,7 +93,17 @@ test('the northern stage audits record every current grade from 421 to c. 840', 
       for (const [name, { grade, outcome }] of Object.entries(attributes)) assert.equal(outcome === 'not-applicable', grade === 'N', `${id}/${name}`)
       assert.equal(record.placeholderAttributes.includes('roof'), record.grades.roof === 'D', id)
     }
-    assert.equal(editor.checks.sensitiveCells, north(edition.terrain).filter(record => record.sensitive).length, eraId)
+    // Each record counts sensitive cells at the water levels it states. Records
+    // made before the index-point levels keep their earlier levels, so classify
+    // the current surfaces at those levels.
+    const { low, working, high } = editor.checks.waterLevelsMZMPS
+    const shift = working - earlySeaLevels[eraId].working
+    const sensitiveAtRecordedLevels = north(edition.terrain).filter(({ surfaceM }) =>
+      classify(surfaceM + shift, low) !== classify(surfaceM + shift, high)).length
+    assert.equal(editor.checks.sensitiveCells, sensitiveAtRecordedLevels, eraId)
+    if (['low', 'working', 'high'].every(water => editor.checks.waterLevelsMZMPS[water] === earlySeaLevels[eraId][water])) {
+      assert.equal(editor.checks.sensitiveCells, north(edition.terrain).filter(record => record.sensitive).length, eraId)
+    }
   }
 })
 

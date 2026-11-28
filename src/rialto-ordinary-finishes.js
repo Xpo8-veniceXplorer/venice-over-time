@@ -14,27 +14,20 @@ const rialtoPiers = new Set([
 ])
 
 // Named forms in the massing extract. Use exact footprint IDs because an OSM
-// tile's numeric ID can also group unrelated buildings.
+// tile's numeric ID can also group unrelated buildings. Today draws these stock
+// outlines with their CTRN eaves instead of the earlier CTRN survey walls.
 const nonHouseWalls = new Set([
   dieciSaviChimney.featureId,
   // San Giacomo di Rialto and San Giovanni Elemosinario
-  'ctrn-2850018-d32e793499ca2ef0', 'osm-20223010-e052f24780c30191',
-  'ctrn-2848329-510007c64ce778f7', 'osm-19269730-88496c0519f0da8e',
+  'osm-20223010-e052f24780c30191', 'osm-19269730-88496c0519f0da8e',
   // San Bartolomeo and San Giovanni Grisostomo
   'osm-1388006700-23c82af9fe860342', 'osm-1388006700-514d81f0c66d720e',
   'osm-1388006700-7693dc95c7ec6d5b', 'osm-1388006700-df78b5f6d1228953',
-  'ctrn-2842514-a6e216618853bad8', 'osm-23733090-115d95f6213eccdd',
+  'osm-19270180-df9239d4917c6bc9', 'osm-23733090-115d95f6213eccdd',
   // Fabbriche Nuove, Fabbriche Vecchie and Palazzo dei Camerlenghi
-  'ctrn-2850052-e1360864bd22bc11', 'ctrn-2850053-9ce802a8e3eadab4',
-  'ctrn-2850051-ff58c0c9fd7d7826', 'osm-19269730-0e239830214b33d2',
-  'ctrn-2850050-3833ed987c422474', 'ctrn-2850049-6507d593eb8816e3',
-  'ctrn-2850048-787e4d20d1cdf398', 'ctrn-2850061-2b856f1df84141bf',
-  'ctrn-2850024-17dfa72292a5ba30', 'osm-19269990-4f68ea29cf443768',
-  'ctrn-2850058-e0d93454b513f347', 'osm-19269990-0f41ec2fda59daaa',
+  'osm-19269730-0e239830214b33d2', 'osm-19269990-4f68ea29cf443768', 'osm-19269990-0f41ec2fda59daaa',
   // Palazzo Bembo and Teatro Malibran
-  'ctrn-2847603-55052047af057de5', 'osm-3121113672-95575cf6b32e6158',
-  'ctrn-2850484-57fb192b74fb7d14', 'ctrn-2850486-c9a13b7439aea093',
-  'osm-19269730-49972d77581757b6',
+  'osm-3121113672-95575cf6b32e6158', 'osm-19269730-49972d77581757b6',
 ])
 
 const finishDigits = ['048c', '159d', '26ae', '37bf']

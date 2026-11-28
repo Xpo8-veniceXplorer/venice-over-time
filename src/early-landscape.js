@@ -6,12 +6,12 @@ export const earlyLandscapeBounds = model.bounds
 
 const waterDatum = 'm relative to 1897 Punta della Salute tide-gauge zero (ZMPS)'
 const waterSources = {
-  '421': ['datum', 'central1999', 'north2025', 'north1983'],
-  c540: ['datum', 'central1999', 'north2017', 'north2025', 'north1983'],
-  c700: ['datum', 'central2017', 'north2017', 'north1983'],
-  c840: ['datum', 'central2017', 'north2017', 'north1983'],
-  c1200: ['datum', 'central1999', 'north1983'],
-  c1346: ['datum', 'central1999', 'north1983', 'stairs'],
+  '421': ['datum', 'index2016', 'central1999', 'north2025', 'north1983'],
+  c540: ['datum', 'index2016', 'central1999', 'north2017', 'north2025', 'north1983'],
+  c700: ['datum', 'index2016', 'central2017', 'north2017', 'north1983'],
+  c840: ['datum', 'index2016', 'central2017', 'north2017', 'north1983'],
+  c1200: ['datum', 'index2016', 'central1999', 'north1983'],
+  c1346: ['datum', 'index2016', 'central1999', 'north1983', 'stairs'],
   '1500': ['datum', 'stairs'],
 }
 export const earlySeaLevels = Object.fromEntries(Object.entries(model.editions).map(([eraId, { levels }]) => [
@@ -27,7 +27,8 @@ const grades = {
   position: 'C',
   footprint: 'D',
   height: 'D',
-  roof: 'D',
+  // Terrain has no roof in any edition.
+  roof: 'N',
   appearance: 'D',
   date: 'C',
 }
@@ -295,6 +296,19 @@ const northScenarioZones = new Set([
 const northScenarioChannels = new Set([
   'piave-vecchia', 'sant-erasmo-inlet', 'sile-inflow', 'torcello-channel',
 ])
+// Terrain has no roof. The c. 1200 and c. 1346 northern and Lido cells follow the cells before 900.
+const medievalLagoonZones = new Set([
+  'adriatic', 'altinum', 'ammiana', 'ammiana-motta', 'brenta-sant-ilario', 'brenta-southern', 'costanziaco',
+  'costanziaco-la-cura', 'east-barrier', 'lagoon', 'landward-marsh', 'lido-barrier', 'mainland', 'malamocco-inlet',
+  'murano-flats', 'northern-margin', 'san-francesco-marsh', 'san-francesco-monastery-ground', 'san-nicolo-inlet',
+  'san-nicolo-shore', 'sant-erasmo', 'sant-erasmo-inlet', 'sile-inflow', 'torcello-cathedral-ground', 'torcello-channel',
+  'torcello-delta', 'torcello-shore', 'treporti-flats', 'western-flats',
+])
+// The barrier's lagoon front at the San Nicolò monastery (data/early-lagoon/landforms.py).
+const sanNicoloShoreNote = {
+  en: 'The Lido barrier reaches the lagoon front of the San Nicolò monastery, founded in 1053–1063 beside the port mouth. Remains of its basilica survive in place, the crusaders of 1202 camped on the island of St Nicholas in the port, and Gallo’s view of 1559 shows the walled precinct on the water’s edge. Position and date are inferred from these records (C). The outline is schematic (D): it carries the inner shore out to the precinct and basilica with a margin of about 15 m, and the line of the medieval shore is unresolved. The cell takes the barrier’s schematic height, and the survey places the medieval nave below the present cloister, with its foundations under later fill, so the ground level is unresolved too (D).',
+  it: 'Il cordone del Lido raggiunge il fronte lagunare del monastero di San Nicolò, fondato tra il 1053 e il 1063 accanto alla bocca di porto. Resti della sua basilica si conservano in situ, i crociati del 1202 si accamparono sull’isola di San Nicolò nel porto e la veduta di Gallo del 1559 mostra il recinto murato in riva all’acqua. Posizione e data sono dedotte da queste testimonianze (C). Il perimetro è schematico (D): porta la riva interna fino al recinto e alla basilica con un margine di circa 15 m, e il tracciato della riva medievale resta incerto. La cella assume la quota schematica del cordone, e il rilievo colloca la navata medievale sotto il piano del chiostro attuale, con le fondazioni coperte da interri successivi: anche la quota del suolo resta incerta (D).',
+}
 const northScenarioNote = {
   en: 'This cell is schematic. The exact boundary, ground level and date of the land or water class remain uncertain. The three water levels show how the model responds. The position of a named channel or inlet remains unresolved.',
   it: 'Questa cella è schematica. Restano incerti il confine, la quota del terreno e la datazione della classe di terra o acqua. I tre livelli del mare mostrano come varia il modello. Il tracciato dei canali o delle bocche citati resta incerto.',
@@ -315,6 +329,12 @@ const castello1346Terrain = {
   },
 }
 
+// The dated edges of built ground take precedence over the regional proxies (data/early-lagoon/build.py).
+const builtGroundNote = {
+  en: 'The dated research edge of built ground places houses here, where the regional proxy had channel water or tidal flat. The edge takes precedence, so this ground is dry at low and working water. Its height is that of the Rivoalto tidal flats in this edition, so at high water it reads as marsh and the houses stand in the water. The outline follows the edge and the proxy cells it replaces. Outline and height are schematic (D).',
+  it: 'Il limite datato del suolo edificato della ricerca pone qui delle case, dove il modello regionale aveva un canale o una piana di marea. Il limite prevale, perciò questo terreno è asciutto con acqua bassa e di riferimento. La quota è quella delle piane di marea di Rivoalto in questa edizione: con acqua alta il terreno appare come barena e le case stanno nell’acqua. Il perimetro segue il limite e le unità del modello che sostituisce. Perimetro e quota sono schematici (D).',
+}
+
 const rivoaltoEarlyZones = new Set([
   'dorsoduro-flats', 'olivolo', 'olivolo-channel', 'rivoalto-channel',
   'rivoalto-flats', 'rivoalto-north', 'rivoalto-south',
@@ -325,12 +345,12 @@ const cannaregio1200Terrain = {
     it: 'Il grado C per posizione e data riguarda il corso generale e la presenza del Canal Grande. Linee di sponda, larghezze, quota del fondo e rivestimenti sono schematici o ignoti.',
   },
   'rivoalto-north': {
-    en: 'The regional model assigns this cell a schematic surface of +0.10 m ZMPS and a land class in all three scenarios. Date grade C refers to the assignment of this cell to the c. 1200 edition. The local date of emergence or consolidation is grade D. Boundaries, elevations and wet pockets remain uncertain.',
-    it: 'Il modello regionale assegna a questa unità una quota schematica di +0,10 m ZMPS e la classifica come emersa nei tre scenari. Il grado C per la data riguarda l’attribuzione della cella all’edizione del 1200 circa. La data locale di emersione o consolidamento è di grado D. Restano incerti i limiti, le quote e le zone umide locali.',
+    en: 'The regional model assigns this cell a schematic surface of +0.43 m ZMPS and a land class in all three scenarios. Date grade C refers to the assignment of this cell to the c. 1200 edition. The local date of emergence or consolidation is grade D. Boundaries, elevations and wet pockets remain uncertain.',
+    it: 'Il modello regionale assegna a questa unità una quota schematica di +0,43 m ZMPS e la classifica come emersa nei tre scenari. Il grado C per la data riguarda l’attribuzione della cella all’edizione del 1200 circa. La data locale di emersione o consolidamento è di grado D. Restano incerti i limiti, le quote e le zone umide locali.',
   },
   'rivoalto-flats': {
-    en: 'The regional model sets this shared Rivoalto cell at −0.57 m ZMPS. It changes from land at low and working water to marsh at high water. The change shows model sensitivity. Date grade C refers to the assignment of this cell to the c. 1200 edition. The local date of emergence or reclamation is grade D. The cell boundary and local ground level remain uncertain.',
-    it: 'Il modello regionale assegna a questa unità condivisa di Rivoalto una quota di −0,57 m ZMPS. Passa da terreno emerso negli scenari basso e di riferimento a barena nello scenario alto. Il passaggio indica la sensibilità del modello. Il grado C per la data riguarda l’attribuzione della cella all’edizione del 1200 circa. La data locale di emersione o bonifica è di grado D. Restano incerti il limite dell’unità e la quota locale.',
+    en: 'The regional model sets this shared Rivoalto cell at −0.24 m ZMPS. It changes from land at low and working water to marsh at high water. The change shows model sensitivity. Date grade C refers to the assignment of this cell to the c. 1200 edition. The local date of emergence or reclamation is grade D. The cell boundary and local ground level remain uncertain.',
+    it: 'Il modello regionale assegna a questa unità condivisa di Rivoalto una quota di −0,24 m ZMPS. Passa da terreno emerso negli scenari basso e di riferimento a barena nello scenario alto. Il passaggio indica la sensibilità del modello. Il grado C per la data riguarda l’attribuzione della cella all’edizione del 1200 circa. La data locale di emersione o bonifica è di grado D. Restano incerti il limite dell’unità e la quota locale.',
   },
 }
 
@@ -397,7 +417,11 @@ export function earlyLandscape(eraId, water = 'working') {
   return {
     type: 'FeatureCollection',
     features: (edition?.features ?? []).map(({ geometry, classes, ...properties }) => {
-      const castelloNote = castello1346Terrain[properties.id]
+      // The built ground splits the regional Olivolo channel; every remaining piece keeps its note.
+      const castelloNote = castello1346Terrain[eraId === 'c1346' && properties.zone === 'olivolo-channel'
+        ? 'c1346-olivolo-channel-1' : properties.id]
+      const builtGround = properties.zone.startsWith('built-ground-')
+      const sanNicoloShore = properties.zone === 'san-nicolo-shore'
       const classification = classes[scenario]
       const uncertain = classes[0] !== classes[2]
       const rivoalto421 = isRivoalto421Terrain(eraId, properties.zone)
@@ -430,7 +454,8 @@ export function earlyLandscape(eraId, water = 'working') {
           grades: {
             ...featureGrades, ...lidoTerrainGrades[properties.id],
             // Terrain has no roof. Every Rivoalto, northern and Lido cell before 900 carries N.
-            ...(before900.has(eraId) ? { roof: 'N' } : {}),
+            ...(before900.has(eraId) ||
+              ((eraId === 'c1200' || eraId === 'c1346') && medievalLagoonZones.has(properties.zone)) ? { roof: 'N' } : {}),
             // Terrain has no roof, as in the 421 and c540 Rivoalto cells.
             ...(rivoaltoTerrainGrades[properties.id] ? { roof: 'N', ...rivoaltoTerrainGrades[properties.id] } : {}),
             ...(medievalGround ? { date: 'D' } : {}),
@@ -439,12 +464,15 @@ export function earlyLandscape(eraId, water = 'working') {
               ...(properties.sourceIds.includes('giudecca-settlement') ? { position: 'D', date: 'D' } : {}),
             } : {}),
             ...(castelloNote ? { roof: 'N', date: 'D',
-              ...(properties.id === 'c1346-olivolo-channel-1' ? { position: 'D' } : {}),
+              ...(properties.zone === 'olivolo-channel' ? { position: 'D' } : {}),
             } : {}),
+            ...(builtGround ? { roof: 'N' } : {}),
             ...(northScenario ? { date: 'D', ...(northScenarioChannels.has(properties.zone) ? { position: 'D' } : {}) } : {}),
           },
           basis: 'schematic',
           ...(castelloNote ? { note: castelloNote } : {}),
+          ...(builtGround ? { note: builtGroundNote } : {}),
+          ...(sanNicoloShore ? { note: sanNicoloShoreNote } : {}),
           ...(medievalNote ? { note: medievalNote } : {}),
           ...(giudeccaNote ? { note: giudeccaNote } : {}),
           ...(rivoalto540 ? { note: rivoalto540Limit } : northScenario ? { note: northScenarioNote } : {}),

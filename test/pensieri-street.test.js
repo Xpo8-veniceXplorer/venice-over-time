@@ -125,7 +125,7 @@ test('both visitor cards distinguish the documented street from the approximate 
   }
   const record = featureEvidence('1846', id)
   assert.deepEqual(Object.fromEntries(Object.entries(record.attributes).map(([key, { grade }]) => [key, grade])),
-    { position: 'C', footprint: 'C', height: 'D', roof: 'D', appearance: 'B', date: 'B' })
+    { position: 'C', footprint: 'C', height: 'D', roof: 'N', appearance: 'B', date: 'B' })
   assert.deepEqual(Object.fromEntries(Object.entries(record.attributes).map(([key, { sourceIds }]) => [key, sourceIds])), {
     position: ['pensieri-1808', 'combatti-pensieri-1846'],
     footprint: ['pensieri-1808'],

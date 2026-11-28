@@ -1,0 +1,74 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c540",
+  "key": "northern-lagoon/c540",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent atlas re-check · early rows (GPT Sol)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/northern-lagoon-c540-independent-recheck.json",
+  "note": {
+    "en": "The working terrain classes beneath all 15 site records stay the same, and the reader’s 16 sensitive cells covering about 67.5 km² match the audit. The San Francesco del Deserto boat and possible wharf lie 0.77 m and 0.90 m below the fitted working level, respectively.",
+    "it": "Le classi del terreno nello scenario di riferimento sotto tutte e 15 le evidenze rappresentate restano invariate. Le 16 unità sensibili indicate nella scheda, per circa 67,5 km², corrispondono alla verifica. L’imbarcazione e il possibile approdo di San Francesco del Deserto si trovano rispettivamente 0,77 m e 0,90 m sotto il livello di riferimento stimato."
+  },
+  "method": {
+    "en": "Independent re-check by GPT Sol (gpt-6.2-sol, high reasoning effort), a different model family from the author, in its own checkout of the branch head. It answered one question for each row: with the water levels derived from measured index points, does the row now pass, given that the earlier reviews found nothing else blocking? It read the scene data, the English and Italian reader text, the stage records and the sources listed below, and ran the checks listed below.",
+    "it": "Riverifica indipendente di GPT Sol (gpt-6.2-sol, ragionamento elevato), di una famiglia di modelli diversa da quella dell’autore, in una propria copia del ramo. Ha risposto a una sola domanda per ciascuna sezione: con i livelli dell’acqua ricavati da punti indice misurati, la sezione supera ora la revisione, dato che le revisioni precedenti non avevano trovato altri impedimenti? Ha letto i dati della scena, i testi in inglese e in italiano, le schede delle fasi e le fonti elencate qui sotto, ed eseguito le verifiche elencate qui sotto."
+  },
+  "scope": "Re-check of the one failed item, under the owner’s rule of 28 November: the editorial water levels, now derived in PR #234. No fresh sample and no full re-audit.",
+  "reviewedHead": "ec43003a5647e813f36140fc04d04d6980f54ac0",
+  "previousReview": {
+    "record": "/reviews/district-audits/northern-lagoon-c540-independent.json",
+    "status": "corrections-required"
+  },
+  "archaeologyRecord": "/reviews/district-audits/northern-lagoon-c540-archaeology-recheck.json",
+  "verdict": "APPROVE",
+  "findings": [
+    {
+      "id": 2,
+      "severity": "nit",
+      "rows": [
+        "northern-lagoon/421",
+        "northern-lagoon/c540",
+        "northern-lagoon/c700",
+        "northern-lagoon/c840"
+      ],
+      "finding": "The northern workpaper should say both stages checked the derived levels and areas, keep the benchmark tie open and call for a new area check if the tie changes the fit.",
+      "file": "docs/early-work/north.md",
+      "resolution": "Fixed after review in c0a8fe54."
+    },
+    {
+      "id": 4,
+      "severity": "nit",
+      "rows": [
+        "northern-lagoon/c540"
+      ],
+      "finding": "Call the c. 540 Sparesera marker the courtyard-foundation marker, not the timber marker.",
+      "file": "public/reviews/district-audits/northern-lagoon-c540-archaeology-recheck.json",
+      "resolution": "Fixed after review in c0a8fe54."
+    }
+  ],
+  "addressedAfterReview": "Nits fixed in c0a8fe54 without a further round, under the owner’s rule 5.",
+  "checksRun": [
+    "`node scripts/early-sea-levels.mjs` and `git diff --exit-code data/early-lagoon/sea-levels.json` reproduced the stored levels byte for byte; an in-memory run of the terrain builder with Shapely 2.2.0 reproduced geometry.json byte for byte.",
+    "`node scripts/audit-early-polygons.mjs` reported zero engineering errors. A comparison against a1ce11f6^1 verified all 235 terrain geometries and working classes across the four editions, all 12 row totals and sensitivity areas, and the scenario classes at the 58 recorded site cells.",
+    "Checked the reader figures, the bilingual water-source notes in the water panels and terrain cards, the Fusina catalogue entry and card rendering through Places, and the Sparesera marker classes.",
+    "Matched all 24 fitted points to the Vacchi et al. 2016 workbook and reproduced the Ammerman comparisons against the fit’s ±2σ bands. Housley et al. 2004 confirmed the four excavation heights and their 1897 reference.",
+    "`npm run lint`, `npm run typecheck`, `npm test` (693 pass) and `git diff --check 981d240b HEAD` passed; the tracked worktree was clean at ec43003a."
+  ],
+  "sourcesOpened": [
+    "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx",
+    "https://zenodo.org/records/14350090/files/fulltext.pdf",
+    "https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf"
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent atlas re-check · early rows (GPT Sol)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "The working terrain classes beneath all 15 site records stay the same, and the reader’s 16 sensitive cells covering about 67.5 km² match the audit. The San Francesco del Deserto boat and possible wharf lie 0.77 m and 0.90 m below the fitted working level, respectively.",
+      "it": "Le classi del terreno nello scenario di riferimento sotto tutte e 15 le evidenze rappresentate restano invariate. Le 16 unità sensibili indicate nella scheda, per circa 67,5 km², corrispondono alla verifica. L’imbarcazione e il possibile approdo di San Francesco del Deserto si trovano rispettivamente 0,77 m e 0,90 m sotto il livello di riferimento stimato."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c540-independent-recheck.json"
+  }
+}

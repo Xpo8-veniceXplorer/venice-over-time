@@ -149,7 +149,10 @@ function placeList() {
       .join('') || '<p>' + t.empty + '</p>'
 }
 function citations(observation) {
-  return `<a class="citation" href="${h(observation.url)}" target="_blank" rel="noopener">${icon('book')}<span>${h(observation.source)}</span><span aria-hidden="true">↗</span></a>`
+  const sources = [{ url: observation.url, title: observation.source },
+    ...(observation.citations ?? []).map(source => ({ url: source.url, title: source.title[locale] }))]
+  return sources.map(({ url, title }) =>
+    `<a class="citation" href="${h(url)}" target="_blank" rel="noopener">${icon('book')}<span>${h(title)}</span><span aria-hidden="true">↗</span></a>`).join('')
 }
 function positionReviewButton() {
   const story = $('story')
@@ -210,11 +213,11 @@ function renderStory() {
       ? '<div class="engraving">' + illustration('ill-rialto') + '</div>'
       : ''
   $('story').innerHTML =
-    header + `<section class="story-card">${hero}<div class="story-copy"><p class="evidence"><span>${closest.year}</span>${exact ? t.evidence : t.nearest}</p>
+    header + `<section class="story-card">${hero}<div class="story-copy"><p class="evidence"><span>${h(closest.dateLabel?.[locale] ?? closest.year)}</span>${exact ? t.evidence : t.nearest}</p>
     <h3>${h(closest.title[locale])}</h3><p>${h(closest.text[locale])}</p>${citations(closest)}</div></section>${rialto}
     ${model ? `<section class="model-note"><h3>${t.modelNotes}</h3><p>${h(model.place)}</p><a href="${h(model.url)}" target="_blank" rel="noopener">${h(model.credit)}</a>
       <div class="model-actions">${mouthView}<button class="notes" data-review>${h(rt.title)}</button><button class="notes" data-source>${icon('book')}${t.openSource}</button>${era.id === 'today' ? '' : `<button class="notes" data-compare-today>${icon('swap')}${t.compareToday}</button>`}</div></section>` : ''}
-    ${camerlenghi}<section class="across"><h3>${t.across}</h3>${p.observations.map((o) => `<details><summary><b>${o.year}</b><span>${h(o.title[locale])}</span></summary><p>${h(o.text[locale])}</p>${citations(o)}</details>`).join('')}</section>
+    ${camerlenghi}<section class="across"><h3>${t.across}</h3>${p.observations.map((o) => `<details><summary><b>${h(o.dateLabel?.[locale] ?? o.year)}</b><span>${h(o.title[locale])}</span></summary><p>${h(o.text[locale])}</p>${citations(o)}</details>`).join('')}</section>
     <button class="notes" data-info>${icon('info')}${t.notes}</button>`
   positionReviewButton()
 }
@@ -352,6 +355,7 @@ async function renderMap() {
       }
       const renderers = {
         earlyStyle: early ? earlyRenderer.earlyStyle : undefined,
+        attachEarlyBlocks: early && !state.terrainReference ? earlyRenderer.attachEarlyBlocks : undefined,
         northernLagoonSiteBounds: early ? earlyRenderer.northernLagoonSiteBounds : undefined,
         cityStyle: legacyCity ? reconstruction.cityStyle : undefined,
         createPeriodSceneLayer: legacyCity ? reconstruction.createPeriodSceneLayer
@@ -373,6 +377,7 @@ async function renderMap() {
         onInspect(layer, properties, opener) {
           if (layer === 'bovolo-courtyard') return openBovolo()
           if (layer === 'early-site') return openEarlyReview(properties.id)
+          if (layer === 'early-block') return showEarlyReader(reader => reader.earlyBlockCard(properties.id, findEra(), locale))
           if (layer === 'early-landscape') return openEarlyTerrain(properties.id)
           if (layer === 'district-traces') return showTrace(traceFromHits(properties), opener)
           const recordId = properties.building_id || properties.id
@@ -715,6 +720,7 @@ document.addEventListener('click', (event) => {
   })
   if (button.dataset.earlyTerrain) return openEarlyTerrain(button.dataset.earlyTerrain, true)
   if (button.dataset.reviewFeature) return openEarlyReview(button.dataset.reviewFeature, Boolean(button.closest('#info')))
+  if (button.dataset.earlyBlock) return showEarlyReader(reader => reader.earlyBlockCard(button.dataset.earlyBlock, findEra(), locale), '.review-panel h3')
   if (button.hasAttribute('data-review')) {
     if (findEra().mode === 'early') return openEarlyReview()
     return withInspector(({ reviewPanel }) => {
@@ -751,11 +757,12 @@ document.addEventListener('click', (event) => {
             const option = (id, lng, lat, label) =>
               `<option value="${h(id)}" data-lng="${h(lng)}" data-lat="${h(lat)}">${h(label)}</option>`
             const successors = p.frozen?.successors ?? {}
+            const frozenLabel = p.frozen?.label?.[locale] ?? rt.frozenSample
             const rows = p.ordinary.map(([id, lng, lat], index) => {
-              // The 1808 parcels replaced this stock wall. Open the wall now drawn at the sample anchor.
+              // A later bake replaced this wall. Open the wall now drawn at the sample anchor.
               if (Object.hasOwn(successors, id)) return successors[id]
-                ? option(successors[id], lng, lat, `${rt.frozenSample} · ${id} → ${successors[id]}`)
-                : option(id, lng, lat, `${rt.frozenSample} · ${id}`).replace('<option', '<option disabled')
+                ? option(successors[id], lng, lat, `${frozenLabel} · ${id} → ${successors[id]}`)
+                : option(id, lng, lat, `${frozenLabel} · ${id}`).replace('<option', '<option disabled')
               const site = sampleOmission(p.eraId, id)
               const target = giudecca1913Target(p.eraId, id)
               const giudeccaSite = giudecca1913Disposition(p.eraId, id)
