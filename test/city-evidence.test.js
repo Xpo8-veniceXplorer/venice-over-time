@@ -446,7 +446,7 @@ test('the Scalzi ferry card keeps its own Today sources and unresolved 1997 layo
   }
 })
 
-test('district release requires the sample audit and a reviewer independent of the producers', async () => {
+test('district release requires one final review by a reviewer independent of the producers', async () => {
   const { areaReview } = await import('../src/area-review.js')
   const passed = (reviewer) => ({ reviewer, status: 'passed', date: '2026-11-23', record: 'district report' })
   const batch = { research: passed('researcher'), artist: passed('artist'), editor: passed('editor') }
@@ -457,7 +457,10 @@ test('district release requires the sample audit and a reviewer independent of t
   assert.equal(checked.review.italian.status, 'pending')
   assert.equal(checked.review.specialist.status, 'pending')
   assert.throws(() => areaReview('san-polo', '1846', { ...batch, independent: passed('Artist') }), /independent reviewer/)
-  assert.equal(areaReview('san-polo', '1846', { research: batch.research, artist: batch.artist, independent }).status, 'open')
+  assert.equal(areaReview('san-polo', '1846', { independent }).status, 'reviewed')
+  assert.equal(areaReview('san-polo', '1846', { independent: { ...independent, status: 'corrections-required' } }).status, 'open')
+  assert.equal(areaReview('rivoalto', 'c700', { independent }, true).status, 'open')
+  assert.equal(areaReview('rivoalto', 'c700', { independent, archaeology: independent }, true).status, 'reviewed')
 })
 
 test('the documented San Polo gable is a Today-only roof observation in the district record', () => {

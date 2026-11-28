@@ -85,9 +85,9 @@ export function cadastreCredit() {
 export function areaReviewNotes(review, locale, { showNotes = true } = {}) {
   const it = locale === 'it'
   const labels = {
-    research: it ? 'Ricerca' : 'Research',
-    artist: it ? 'Verifica del modello' : 'Model review',
-    editor: it ? 'Verifica del campione' : 'Sample audit',
+    research: it ? 'Verifica precedente della ricerca' : 'Earlier research review',
+    artist: it ? 'Verifica precedente del modello' : 'Earlier model review',
+    editor: it ? 'Verifica precedente del campione' : 'Earlier sample audit',
     independent: words[locale].approvals,
     archaeology: it ? 'Revisione archeologica' : 'Archaeology review',
     specialist: it ? 'Revisione specialistica facoltativa' : 'Optional specialist review',
