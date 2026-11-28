@@ -4,6 +4,7 @@ import ducal from '../data/early-ducal.json' with { type: 'json' }
 import medieval from '../data/early-medieval.json' with { type: 'json' }
 import santaCroce from '../data/early-santa-croce.json' with { type: 'json' }
 import castello from '../data/early-castello-c1346.json' with { type: 'json' }
+import { absorbedBlock } from './early-block-ids.js'
 import { earlyPiazzaPacket } from './early-piazza.js'
 import { palmieriNotes } from './early-palmieri-evidence.js'
 import { sanNicoloPacket } from './early-san-nicolo.js'
@@ -126,11 +127,12 @@ export function earlySiteRecord(id, era, reading = defaultChurchReading, arcades
   }
 }
 
-/** @returns {GeoJSON.FeatureCollection} */
-export function earlySiteFeatures(era, reading = defaultChurchReading, arcades = undefined) {
+/** The block groups replace the absorbed representative groups unless `absorbed` asks for them.
+ * @returns {GeoJSON.FeatureCollection} */
+export function earlySiteFeatures(era, reading = defaultChurchReading, arcades = undefined, { absorbed = false } = {}) {
   const features = []
   for (const packet of packets) for (const { geometry, properties: stored } of packet.features) {
-    if (!visible(stored, era, reading, arcades)) continue
+    if (!visible(stored, era, reading, arcades) || absorbedBlock(era, stored.id) !== absorbed) continue
     const properties = propertiesForEra(stored, era)
     const grades = Object.fromEntries(Object.entries(properties.grades)
       .map(([attribute, grade]) => [attribute + '_grade', grade]))
