@@ -108,7 +108,7 @@
       "trinita-cleared-for-salute": 4,
       "via-eugenia-fill": 8
     },
-    "gzipBytes": 2489475,
+    "gzipBytes": 2489188,
     "roofUnits": 15857,
     "traceOverlap": {
       "cannaregio-ca-doro-site-1500": {
@@ -131,7 +131,8 @@
         "block-d0d0d859ec336d0a": 1.0
       },
       "dorsoduro-early-dogana-1500": {
-        "block-31abc285c7b83230-bcc121aa54ecc4af": 1.0
+        "block-31abc285c7b83230-bcc121aa54ecc4af": 1.0,
+        "block-before-dogana-da-mar-built": 1.0
       },
       "dorsoduro-fornase-saloni-sheds-1500": {
         "block-32407bb7d861fa4c": 0.882
@@ -161,7 +162,8 @@
       },
       "dorsoduro-trinity-1500": {
         "block-31abc285c7b83230-93525d7cd1852a19": 1.0,
-        "block-31abc285c7b83230-daa16fc809d3ce93": 0.955
+        "block-31abc285c7b83230-daa16fc809d3ce93": 0.955,
+        "block-before-trinita-cleared-for-salute": 1.0
       },
       "giudecca-san-biagio-east-frontage-block-1500": {
         "block-giudecca-san-biagio-east-frontage-block-1500": 1.0
@@ -292,7 +294,7 @@
       "santa-lucia-church-demolished": 1,
       "via-eugenia-fill": 8
     },
-    "gzipBytes": 2478355,
+    "gzipBytes": 2478059,
     "roofUnits": 15926,
     "traceOverlap": {
       "cannaregio-calle-ghetto-novo-bank-block-1729": {

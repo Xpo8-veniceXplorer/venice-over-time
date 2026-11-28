@@ -66,6 +66,9 @@ class PeriodBlocksTest(unittest.TestCase):
                    and match[1] in geometry_ids} for rows in self.collections]
         self.assertGreaterEqual(len(roofed[1]), 16)
         self.assertEqual(roofed[0], roofed[1])
+        for rows in self.collections:
+            tagged = {row['properties']['kind'] for row in rows if event['id'] in row['properties']['events']}
+            self.assertEqual(tagged, {'block-group'})
 
     def test_construction_restores_its_linked_predecessor_trace(self):
         repository, _ = load_packets({})
@@ -75,6 +78,8 @@ class PeriodBlocksTest(unittest.TestCase):
         groups = [row['properties'] for row in self.collections[0]
                   if row['properties']['id'] == 'block-before-dogana-da-mar-built']
         self.assertEqual([group['traces'] for group in groups], [['dorsoduro-early-dogana-1500']])
+        overlap = read(OUTPUT / 'blocks-summary.json')['1500']['traceOverlap']['dorsoduro-early-dogana-1500']
+        self.assertIn('block-before-dogana-da-mar-built', overlap)
 
     def test_ids_ignore_winding_and_start_vertex(self):
         a = box(1, 2, 3, 4)

@@ -33,7 +33,8 @@ CATASTICI = 'catastici-1740-study'
 EVENTS = 'citywide-dated-events'
 # These events date an enclosure, not the houses inside it (see each event's dateNote), so they annotate without masking.
 ENCLOSURES = {'ghetto-novissimo'}
-SOURCE_PAGE = 'https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/9fb47e09'
+# The build reads the register on main once this module merges; a branch SHA would not survive a rebase.
+SOURCE_PAGE = 'https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main'
 PERIOD_SOURCES = {
     WOODCUT: dict(title='Jacopo de’ Barbari, View of Venice (1500)', url='https://www.clevelandart.org/art/1949.565'),
     UGHI: dict(title='Lodovico Ughi, Iconografica Rappresentatione (c. 1729)', url='https://www.loc.gov/item/2006629148/'),
@@ -248,12 +249,15 @@ def roof_properties(block, parcel, ridge, facing):
     roof_en = 'The ridge follows the parcel or block frontage.' if facing else 'The longest exterior edge is the ridge proxy.'
     roof_it = 'Il colmo segue il fronte della particella o dell’isolato.' if facing else 'Il lato esterno più lungo suggerisce il colmo.'
     sources = {key: list(values) for key, values in parcel['sources'].items()}
-    footprint = [EPFL, *([EVENTS] if block['events'] else [])]
-    sources.update(position=footprint, footprint=footprint, date=block['sources']['date'])
+    # An enclosure annotates its group but dates no individual house.
+    events = [key for key in block['events'] if key not in ENCLOSURES]
+    footprint = [EPFL, *([EVENTS] if events else [])]
+    sources.update(position=footprint, footprint=footprint,
+                   date=[key for key in block['sources']['date'] if key != EVENTS or events])
     sources['height'] = sorted({*sources['height'], *TYPOLOGY})
     props = dict(id=f'roof-{parcel["id"]}-{identifier}', block_id=identifier, first=slot, last=slot,
                  kind='roof-unit', height=height, storeys=storeys - int(reduction), roof=parcel['roof'],
-                 ridge_deg=ridge, type=parcel['type'], area=block['area'], events=block['events'],
+                 ridge_deg=ridge, type=parcel['type'], area=block['area'], events=events,
                  grades=dict.fromkeys(ATTRIBUTES, 'C'), sources=sources,
                  note=dict(en=f'Roof subdivision follows 1808 parcels; period subdivision unknown. {basis[0]} {roof_en}',
                            it=f'Le unità di tetto seguono le particelle del 1808. La suddivisione storica è ignota. {basis[1]} {roof_it}'))
@@ -408,7 +412,10 @@ def build(epfl_features, parcel_features, sources, catastici):
                 height = matches[0][0]['height'] if matches else 2 * STOREY
                 props.update(height=height, storeys=round(height / STOREY), roof='pitched',
                              ridge_deg=frontage(geom, frontage_tree)[0])
-                props['sources']['height'] = sorted({*TYPOLOGY, *(key for _, ids in matches for key in ids)})
+                props['sources']['height'] = sorted({*TYPOLOGY, *(source for _, ids in matches for source in ids)})
+                for trace_props, _ in matches:
+                    overlaps[trace_props['id']][props['id']] = round(
+                        geom.intersection(predecessor).area / min(geom.area, predecessor.area), 3)
                 block_rows.append((geom, props))
                 by_area[area].update(blockGroups=1, traceMatches=bool(matches))
                 event_counts.update([key])
