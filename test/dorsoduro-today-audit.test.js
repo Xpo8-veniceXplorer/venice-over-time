@@ -12,6 +12,43 @@ import { escape as html } from '../src/template.js'
 import { gunzipSync } from 'node:zlib'
 
 const todayHeights = JSON.parse(gunzipSync(readFileSync(new URL('../data/period-city/today-heights.json.gz', import.meta.url))))
+// Pipeline heights the current tiles were baked with (today-heights at 182eec9f). The CTRN attachment
+// changed today-heights ahead of the re-bake, which replaces these with the values it applies.
+const bakedTodayHeights = {
+  'osm-20901570-b5e54512343b6fe7': 11.31,
+  'osm-18047380-76dd9ba433adeffd': 15.36,
+  'osm-1388418100-864005037bdb16e9': 9.5,
+  'osm-18047380-8da6cfc79333a1a2': 14.29,
+  'osm-18047380-73b22c00a4196bb6': 11.05,
+  'osm-19269730-c2048e57cbb75f68': 14.29,
+  'osm-23758150-0fbc4444c2cdf5fc': 9.8,
+  'osm-18047380-5c68508244977b8b': 15.36,
+  'osm-19269730-d1f9d46499b7d838': 4.02,
+  'osm-19269850-3e8a9a846e237de6': 11.14,
+  'osm-18047380-19b643fceb84c944': 15.36,
+  'osm-19269730-3e626733926143bf': 15.36,
+  'osm-20804400-d760197d1f806665': 7.54,
+  'osm-18047380-5c273b8b958380f1': 14.29,
+  'osm-18047380-8141bab32626263f': 14.29,
+  'osm-20804400-f5860ee19ae5e5c5': 7.54,
+  'osm-1388006700-979ba16b1c8111ed': 13.68,
+  'osm-20804300-ce009909eb899176': 15.08,
+  'osm-19269850-815914da96d82740': 14.29,
+  'osm-918676790-2f18f813e59bda8f': 3.36,
+  'osm-19269730-bf649da8be73868b': 10,
+  'osm-560545670-99c9ee0f780cf1bd': 14.29,
+  'osm-20804300-4e946e77c3432c3c': 15.08,
+  'osm-20804400-5650753b79d581ae': 7.03,
+  'osm-19269730-130a9657e88e7c10': 10,
+  'osm-20901570-34d3636b4141077c': 11.31,
+  'osm-18047380-51b18dfb2d0cbed9': 14.29,
+  'osm-20804400-33c3f168f391cf50': 7.54,
+  'osm-19269730-9f122f0162ee1a8d': 15.36,
+  'osm-560545670-2ea2b3ce36aeae39': 14.29,
+  'osm-20804210-35988d71ea00de34': 11.31,
+  'osm-4381631090-1756d37f46364c4a': 27,
+  'osm-23758210-43cd5fb222ca8127': 13.93
+}
 
 const packet = draws.packets.find(({ area, eraId }) => area === audit.area && eraId === audit.edition)
 
@@ -94,7 +131,8 @@ test('Dorsoduro Today anchor tiles retain 75 active IDs and the mapped Santa Mar
       // The Today height pipeline replaces the placeholder heights the audit recorded at grade D.
       if (p.height_source === 'period-city-today') {
         assert.equal(row.height.grade, 'D', `draw ${row.draw}`)
-        assert.equal(p.height, Math.round(todayHeights[row.id].height * 100) / 100, `draw ${row.draw}`)
+        assert.equal(p.height, bakedTodayHeights[row.id], `draw ${row.draw}`)
+        assert.ok(todayHeights[row.id], `draw ${row.draw}`)
         assert.equal(p.height_grade, 'C', `draw ${row.draw}`)
         continue
       }

@@ -13,7 +13,8 @@ from statistics import median
 from subprocess import check_output
 import sys
 
-from shapely import STRtree, make_valid, orient_polygons, set_precision, transform, union_all
+from shapely import STRtree, distance, get_coordinates, make_valid, orient_polygons, set_precision, transform, union_all
+from shapely import points as vertex_points
 from shapely.geometry import LineString, Polygon, box, mapping, shape
 from shapely.ops import polygonize
 
@@ -39,7 +40,27 @@ SOURCE_URLS = {
     AERIAL[0]: 'https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities',
     AERIAL[1]: 'https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities',
 }
-TAG_KEYS = ('building', 'building:part', 'building:levels', 'height', 'historic', 'man_made')
+TAG_KEYS = ('building', 'building:part', 'building:levels', 'height', 'historic', 'man_made',
+            'amenity', 'religion', 'tower:type', 'landuse')
+# OSM building classes (grade C). Worship buildings and towers draw no house façade, small
+# structures are single-volume pavilions, and none of these take a housing height.
+TOWERS = {'tower', 'bell_tower', 'campanile'}
+WORSHIP = {'church', 'cathedral', 'chapel', 'basilica', 'religious', 'synagogue', 'mosque', 'temple', 'shrine'}
+SMALL = {'hut', 'shed', 'kiosk', 'garage', 'garages', 'roof', 'carport', 'toilets', 'service',
+         'boathouse', 'greenhouse', 'cabin', 'container'}
+INDUSTRIAL = {'industrial', 'warehouse', 'hangar', 'factory', 'manufacture', 'parking'}
+PUBLIC = {'hotel', 'commercial', 'retail', 'transportation', 'terminal', 'train_station', 'school', 'university',
+          'college', 'kindergarten', 'office', 'hospital', 'public', 'civic', 'government', 'fire_station'}
+PUBLIC_AMENITIES = {'school', 'university', 'college', 'kindergarten', 'hospital', 'fire_station', 'townhall',
+                    'police', 'public_building'}
+HOUSES = {'apartments', 'residential', 'house', 'detached', 'semidetached_house', 'terrace'}
+# Types that never take the housing median of their block.
+NON_HOUSE = {'church', 'tower', 'pavilion', 'industrial'}
+# A component at least this share inside an OSM outline takes that outline's class.
+CLASS_SHARE = .5
+# A CTRN vertex this close to a stock outline counts as lying on it. CTRN and OSM
+# outlines of the same wall commonly differ by about a metre.
+VERTEX_TOLERANCE = 1.5
 
 
 def read_json(path):
@@ -113,7 +134,31 @@ def source_geometry(element):
     return Polygon()
 
 
+def osm_class(tags):
+    """The building class that OSM tags state, or None."""
+    kinds = {tags.get('building'), tags.get('building:part')}
+    if kinds & TOWERS or tags.get('man_made') in TOWERS or tags.get('tower:type') == 'bell_tower':
+        return 'tower'
+    if kinds & WORSHIP or tags.get('amenity') == 'place_of_worship' or tags.get('historic') in ('church', 'chapel'):
+        return 'church'
+    if kinds & SMALL:
+        return 'small'
+    if kinds & INDUSTRIAL or tags.get('amenity') == 'parking':
+        return 'industrial'
+    if kinds & PUBLIC or tags.get('amenity') in PUBLIC_AMENITIES:
+        return 'public'
+    if kinds & {'palace', 'castle'} or tags.get('historic') in ('palace', 'castle'):
+        return 'palace'
+    if kinds & HOUSES:
+        return 'house'
+    # Untagged buildings in the port and shipyards are sheds and depots.
+    if tags.get('landuse') in ('port', 'industrial'):
+        return 'industrial'
+    return None
+
+
 def match_osm_tags(buildings, elements):
+    """The strongest two-way OSM match of each component, and the smallest classed OSM outline containing it."""
     candidates = []
     for item in elements:
         tags = {key: item['tags'][key] for key in TAG_KEYS if key in item.get('tags', {})}
@@ -126,66 +171,91 @@ def match_osm_tags(buildings, elements):
     output = {}
     for key, footprint in buildings.items():
         best = (0, '')
+        container = None
         for index in spatial.query(footprint, predicate='intersects'):
             geometry, ref, tags = candidates[index]
             intersection = footprint.intersection(geometry).area
-            if intersection < .6 * max(footprint.area, geometry.area):
+            share = intersection / footprint.area
+            if share >= CLASS_SHARE and osm_class(tags) and (container is None or
+                                                             (geometry.area, ref) < container[0]):
+                container = ((geometry.area, ref), dict(ref=ref, tags=tags, share=round(share, 4)))
+            # Only building outlines supply the two-way match and its height tags.
+            if 'building' not in tags and 'building:part' not in tags or \
+                    intersection < .6 * max(footprint.area, geometry.area):
                 continue
             iou = intersection / (geometry.area + footprint.area - intersection)
             if (iou, ref) > best:
                 best = (iou, ref)
                 output[key] = dict(ref=ref, tags=tags, iou=round(iou, 4))
+        if container:
+            output.setdefault(key, {})['container'] = container[1]
     return output
 
 
-def survey_pieces(buildings, records):
-    geometry = list(buildings.values())
+def component_class(row):
+    """The class of the matched outline, else of the smallest classed outline containing the component."""
+    return osm_class(row.get('tags', {})) or osm_class(row.get('container', {}).get('tags', {}))
+
+
+def attach_records(buildings, records):
+    """Attach each CTRN record to the one stock component containing its centroid.
+
+    The WMS snapshot reduces most outlines to triangles, segments or points, so the record
+    supplies an eaves elevation and a location, not a footprint. A record is unambiguous
+    when every one of its vertices also lies within VERTEX_TOLERANCE of that component."""
     keys = list(buildings)
-    spatial = STRtree(geometry)
+    spatial = STRtree(list(buildings.values()))
+    attached = defaultdict(list)
     for survey, evidence in records:
-        for component in bake.features(survey, 'Polygon'):
-            if component.area < 18:
-                continue
-            hits = [(index, component.intersection(geometry[index]))
-                    for index in spatial.query(component, predicate='intersects')]
-            # Stock components are disjoint. Apply the bake's 75% fabric gate.
-            if sum(hit.area for _, hit in hits) < .75 * component.area:
-                continue
-            yield component, evidence, [(keys[index], hit) for index, hit in hits if hit.area > 0]
-
-
-def match_survey(buildings, pieces):
-    candidates = defaultdict(list)
-    for component, evidence, hits in pieces:
-        for key, hit in hits:
-            if hit.area >= .5 * component.area:
-                candidates[key].append((hit, component.area, evidence))
-    matched = {}
-    for key, rows in candidates.items():
-        target_area = buildings[key].area
-        support = union_all([hit for hit, _, _ in rows]).area / target_area
-        if support < .5:
+        centroid = survey.centroid
+        hits = spatial.query(centroid, predicate='within')
+        if len(hits) != 1:
             continue
-        # Some generalized stock IDs combine several surveyed buildings. Pick
-        # an actual eaves measurement at the area-weighted median of the
-        # nonoverlapping survey coverage. Give the strongest overlap first
-        # claim where surveys cover the same piece.
-        occupied = Polygon()
-        samples = []
-        for hit, area, row in sorted(rows, key=lambda item: (-item[0].area, item[2]['height_source_id'])):
-            weight = hit.difference(occupied).area
-            if weight > 0:
-                iou = hit.area / (area + target_area - hit.area)
-                samples.append((row['survey_eaves_m'], row['height_source_id'], weight, iou, row))
-                occupied = occupied.union(hit)
-        cumulative = 0
-        for _, _, weight, iou, row in sorted(samples, key=lambda item: item[:4]):
-            cumulative += weight
-            if cumulative >= occupied.area / 2:
-                matched[key] = dict(row, iou=round(iou, 4), surveyCover=round(support, 4),
-                                             surveyIds=sorted({str(sample[1]) for sample in samples}))
-                break
+        key = keys[hits[0]]
+        unambiguous = distance(buildings[key], vertex_points(get_coordinates(survey))).max() <= VERTEX_TOLERANCE
+        attached[key].append((evidence, bool(unambiguous)))
+    return attached
+
+
+def match_survey(attached):
+    """One observed eaves per component: the lower median of its unambiguous records, else of all its records."""
+    matched = {}
+    for key, rows in attached.items():
+        clear = [evidence for evidence, unambiguous in rows if unambiguous]
+        pool = sorted(clear or [evidence for evidence, _ in rows],
+                      key=lambda row: (row['survey_eaves_m'], str(row['height_source_id'])))
+        matched[key] = dict(pool[(len(pool) - 1) // 2], grade='A' if clear else 'B',
+                            surveyIds=sorted(str(row['height_source_id']) for row in pool))
     return matched
+
+
+def attachment_summary(buildings, records, attached, entries):
+    """Attachment counts, and a check against the records that keep a full survey outline."""
+    used = {ref for row in entries.values() if row['source'] == CTRN for ref in row['surveyIds']}
+    flags = [clear for rows in attached.values() for _, clear in rows]
+    where = {str(evidence['height_source_id']): key for key, rows in attached.items() for evidence, _ in rows}
+    keys = list(buildings)
+    spatial = STRtree(list(buildings.values()))
+    rings = Counter()
+    for survey, evidence in records:
+        if survey.area < 18 or len({tuple(xy) for xy in get_coordinates(survey).round(3)}) < 4:
+            continue
+        overlap, best = max(((buildings[keys[i]].intersection(survey).area, keys[i])
+                             for i in spatial.query(survey, predicate='intersects')), default=(0, None))
+        found = where.get(str(evidence['height_source_id']))
+        rings['mostlyOffStock' if overlap < .5 * survey.area else 'unattached' if found is None else
+              'largestOverlap' if found == best else 'otherComponent'] += 1
+    # Where a component holds both kinds of record, how far preferring the unambiguous ones moves its median.
+    shifts = sorted(median(eaves for eaves, clear in pairs if clear) - median(eaves for eaves, _ in pairs)
+                    for pairs in ([(row['survey_eaves_m'], clear) for row, clear in rows] for rows in attached.values())
+                    if 0 < sum(clear for _, clear in pairs) < len(pairs))
+    return dict(validRecords=len(records), attached=len(flags), unambiguous=sum(flags),
+                unattached=len(records) - len(flags), recordsUsed=len(used),
+                componentsByGrade=dict(Counter(row['grade'] for row in entries.values() if row['source'] == CTRN)),
+                fullOutlineRecords=dict(rings),
+                mixedComponents=dict(count=len(shifts), meanShiftM=round(sum(shifts) / len(shifts), 3),
+                                     p10ShiftM=round(shifts[len(shifts) // 10], 3),
+                                     p90ShiftM=round(shifts[9 * len(shifts) // 10], 3)))
 
 
 def tagged_height(value):
@@ -207,23 +277,18 @@ def tagged_levels(value):
 def calibrate(survey, osm):
     pairs = {}
     for key, measurement in survey.items():
-        row = osm.get(key, {})
-        levels = tagged_levels(row.get('tags', {}).get('building:levels'))
-        if levels is None or measurement['iou'] < .5:
+        levels = tagged_levels(osm.get(key, {}).get('tags', {}).get('building:levels'))
+        # Calibrate only on components that hold a single unambiguous survey record.
+        if levels is None or measurement['grade'] != 'A' or len(measurement['surveyIds']) != 1:
             continue
-        height = measurement['survey_eaves_m']
-        # A survey component provides at most one calibration row.
-        ref = measurement['height_source_id']
-        candidate = (measurement['iou'], key, height, levels)
-        if ref not in pairs or candidate > pairs[ref]:
-            pairs[ref] = candidate
-    calibration = sorted((height, levels) for _, _, height, levels in pairs.values())
+        pairs[measurement['height_source_id']] = (key, measurement['survey_eaves_m'], levels)
+    calibration = sorted((height, levels) for _, height, levels in pairs.values())
     if len(calibration) < 5:
         raise ValueError('Too few matched CTRN and OSM storey counts to calibrate')
     # Use the published pinned data to fit one citywide multiplier. A separate
     # deterministic fifth of survey IDs estimates error before the full fit.
-    train = [height / levels for ref, (_, _, height, levels) in pairs.items() if int(ref) % 5]
-    test = [(height, levels) for ref, (_, _, height, levels) in pairs.items() if int(ref) % 5 == 0]
+    train = [height / levels for ref, (_, height, levels) in pairs.items() if int(ref) % 5]
+    test = [(height, levels) for ref, (_, height, levels) in pairs.items() if int(ref) % 5 == 0]
     training_height = median(train)
     errors = [abs(height - levels * training_height) for height, levels in test]
     return dict(
@@ -236,21 +301,15 @@ def calibrate(survey, osm):
     )
 
 
-def facade_type(footprint, height, tags):
-    kind = tags.get('building', tags.get('building:part'))
-    if kind in ('industrial', 'warehouse', 'hangar', 'factory', 'shed'):
-        return 'industrial'
-    if kind in ('church', 'cathedral', 'chapel', 'religious'):
-        return 'church'
-    if kind == 'tower' or tags.get('man_made') == 'tower':
-        return 'tower'
-    if kind in ('roof', 'kiosk', 'hut'):
-        return 'pavilion'
-    if kind in ('palace', 'castle') or tags.get('historic') in ('palace', 'castle'):
-        return 'palazzo'
-    if kind in ('hotel', 'commercial', 'retail', 'transportation', 'terminal'):
-        return 'commercial'
-    if footprint.area >= 650 and height >= 10 and kind not in ('apartments', 'residential', 'house'):
+FACADE_CLASSES = {'tower': 'tower', 'church': 'church', 'small': 'pavilion', 'industrial': 'industrial',
+                  'public': 'commercial', 'palace': 'palazzo'}
+
+
+def facade_type(footprint, height, row):
+    kind = component_class(row)
+    if kind in FACADE_CLASSES:
+        return FACADE_CLASSES[kind]
+    if footprint.area >= 650 and height >= 10 and kind != 'house':
         return 'palazzo'
     if footprint.area <= 45 and height < 5:
         return 'pavilion'
@@ -281,9 +340,8 @@ def height_estimates(buildings, areas, survey, osm, storey_height):
     by_type = defaultdict(list)
     by_area = defaultdict(list)
     for key, row in survey.items():
-        tags = osm.get(key, {}).get('tags', {})
         height = row['survey_eaves_m']
-        kind = facade_type(buildings[key], height, tags)
+        kind = facade_type(buildings[key], height, osm.get(key, {}))
         areas_and_types[areas[key], kind].append(height)
         by_type[kind].append(height)
         by_area[areas[key]].append(height)
@@ -298,31 +356,35 @@ def height_estimates(buildings, areas, survey, osm, storey_height):
             tags = osm_row.get('tags', {})
             height = tagged_height(tags.get('height'))
             levels = tagged_levels(tags.get('building:levels'))
+            kind = facade_type(buildings[key], city_median, osm_row)
             if key in survey:
                 row = survey[key]
-                height, source, grade = row['survey_eaves_m'], CTRN, 'A'
+                height, source, grade = row['survey_eaves_m'], CTRN, row['grade']
                 source_id = str(row['height_source_id'])
             elif height is not None:
                 source, grade, source_id = 'osm-height', 'B', osm_row['ref']
             elif levels is not None:
                 height, source, grade = levels * storey_height, 'osm-levels', 'C'
                 source_id = osm_row['ref']
-            elif anchors:
+            elif anchors and kind not in NON_HOUSE:
                 height = median(value for _, value in anchors)
                 source, grade = 'ctrn-block-median', 'C'
             else:
-                kind = facade_type(buildings[key], city_median, tags)
-                pool = areas_and_types[areas[key], kind] or by_type[kind] or by_area[areas[key]]
+                # Churches, towers, small structures and industrial sheds take the surveyed
+                # eaves of their own type, never the housing median of their block or area.
+                pool = areas_and_types[areas[key], kind] or by_type[kind]
+                if not pool and kind not in NON_HOUSE:
+                    pool = by_area[areas[key]]
                 height = median(pool) if pool else city_median
                 source, grade = 'ctrn-type-median', 'C'
             entry = dict(height=round(height, 4), source=source, grade=grade, area=areas[key],
-                         type=facade_type(buildings[key], height, tags))
+                         type=facade_type(buildings[key], height, osm_row))
             if source_id is not None:
                 entry['sourceId'] = source_id
             if source == 'ctrn-block-median':
                 entry['surveyIds'] = [str(ref) for ref, _ in anchors]
             if source == CTRN:
-                entry.update(surveyOverlap=row['iou'], surveyCover=row['surveyCover'], surveyIds=row['surveyIds'])
+                entry['surveyIds'] = row['surveyIds']
             output[key] = entry
     return output
 
@@ -353,14 +415,18 @@ def giudecca_stock(buildings):
 
 
 def historical_feature(key, footprint, entry, check, unresolved):
-    grade = 'B' if entry['source'] == CTRN else 'C'
+    grade = entry['grade']
     height_sources = [CTRN] if entry['source'] not in ('osm-height', 'osm-levels') else [OSM_TAGS]
     if entry['source'] == 'osm-levels':
         height_sources.append(CTRN)
-    if grade == 'B':
+    if entry['source'] == CTRN and grade == 'B':
         height_note = dict(
             en='CTRN mapping based on surveys from 2007 or earlier supplies the nearest measured eaves. Persistence to 1997 is assumed.',
             it='La CTRN, basata su rilievi del 2007 o precedenti, fornisce la misura di gronda più vicina. Si presume la permanenza fino al 1997.')
+    elif entry['source'] == CTRN:
+        height_note = dict(
+            en='A CTRN eaves measurement from 2007 or earlier lies within this outline, but its survey points extend beyond it. Persistence to 1997 is assumed.',
+            it='Una misura di gronda CTRN del 2007 o precedente ricade in questa sagoma, ma i suoi punti di rilievo ne escono. Si presume la permanenza fino al 1997.')
     else:
         height_note = dict(
             en='Height is inferred from modern tags or surveyed comparables.',
@@ -388,8 +454,6 @@ def historical_feature(key, footprint, entry, check, unresolved):
                       note={lang: date_note[lang] + ' ' + height_note[lang] for lang in date_note},
                       height_source=entry['source'])
     feature = dict(type='Feature', id=key, geometry=mapping(geometry), properties=properties)
-    if 'surveyCover' in entry:
-        properties['surveyCover'] = entry['surveyCover']
     if 'surveyIds' in entry:
         properties['surveyIds'] = entry['surveyIds']
     if 'sourceId' in entry:
@@ -416,7 +480,8 @@ def build(extract, output=OUTPUT, overpass=None):
         write_json(tags_path, match_osm_tags(buildings, read_json(overpass)['elements']))
     osm = read_gzip(tags_path)
     records = list(bake.survey_records(bake.project))
-    survey = match_survey(buildings, survey_pieces(buildings, records))
+    attached = attach_records(buildings, records)
+    survey = match_survey(attached)
     calibration = calibrate(survey, osm)
     today = height_estimates(buildings, areas, survey, osm, calibration['storeyHeightM'])
 
@@ -447,12 +512,14 @@ def build(extract, output=OUTPUT, overpass=None):
     masked = prior - len(historical)
     if unknown := aerial.keys() - buildings.keys():
         raise ValueError(f'Aerial audit refers to missing stock: {sorted(unknown)}')
-    carry = match_survey(historical, survey_pieces(historical, records))
+    carried = attach_records(historical, records)
+    carry = match_survey(carried)
     carry = {key: row for key, row in carry.items()
              if key not in unresolved and aerial.get(key, {}).get('result') not in ('changed', 'inconclusive')}
     heights = height_estimates(historical, areas, carry, osm, calibration['storeyHeightM'])
     for key, entry in heights.items():
-        entry['grade'] = 'B' if key in carry else 'C'
+        # A carried-back measurement is B only where its attachment is unambiguous.
+        entry['grade'] = 'B' if carry.get(key, {}).get('grade') == 'A' else 'C'
     features = [historical_feature(key, footprint, heights[key], aerial.get(key), unresolved.get(key))
                 for key, footprint in historical.items()]
     source_urls = {**SOURCE_URLS, **{row['id']: row['sourceUrl'] for row in unresolved.values()}}
@@ -468,7 +535,16 @@ def build(extract, output=OUTPUT, overpass=None):
         ordinary_reviews[str(path.relative_to(ROOT))] = conflicting
     summary = dict(
         today=counts(today), city1997=counts(heights), calibration=calibration,
+        attachment=dict(
+            method='centroid within one stock component; unambiguous when every vertex lies within the tolerance',
+            vertexToleranceM=VERTEX_TOLERANCE,
+            today=attachment_summary(buildings, records, attached, today),
+            city1997=attachment_summary(historical, records, carried, heights)),
         baseline=dict(
+            overlapMethod=dict(population='candidate OSM stock footprint IDs with CTRN eaves before the attachment',
+                               sourceCommit='182eec9fcf0198e391d1808bb0c4a157f72f4b49',
+                               today=dict(components=575, total=6351, recordsUsed=1173),
+                               city1997=dict(components=547, total=6213, recordsUsed=1138)),
             briefToday=dict(population='assigned baked wall IDs', source='P4 implementation brief',
                             surveyWalls=7644, assignedWalls=13350, surveyPercent=57.26),
             publishedOsmWalls=dict(population='distinct OSM wall IDs in the pinned zoom-16 city tiles',

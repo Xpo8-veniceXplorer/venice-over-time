@@ -25,13 +25,13 @@ test('modern height lookup and 1997 stock have traceable, non-placeholder height
   for (const [id, entry] of Object.entries(today)) {
     assert.match(id, idPattern)
     assert.ok(Number.isFinite(entry.height) && entry.height > 0, id)
-    assert.equal(entry.grade, {
-      'arpav-ctrn-edifici': 'A',
-      'osm-height': 'B',
-      'osm-levels': 'C',
-      'ctrn-block-median': 'C',
-      'ctrn-type-median': 'C'
-    }[entry.source], id)
+    assert.ok({
+      'arpav-ctrn-edifici': ['A', 'B'],
+      'osm-height': ['B'],
+      'osm-levels': ['C'],
+      'ctrn-block-median': ['C'],
+      'ctrn-type-median': ['C']
+    }[entry.source].includes(entry.grade), id)
   }
 
   const attributes = ['appearance', 'date', 'footprint', 'height', 'position', 'roof']
@@ -56,7 +56,7 @@ test('modern height lookup and 1997 stock have traceable, non-placeholder height
       assert.ok(properties.sources[name].length > 0, id)
       assert.ok(properties.sources[name].every(source => historical.sources[source]), id)
     }
-    assert.equal(properties.grades.height, properties.height_source === 'arpav-ctrn-edifici' ? 'B' : 'C', id)
+    assert.ok((properties.height_source === 'arpav-ctrn-edifici' ? ['B', 'C'] : ['C']).includes(properties.grades.height), id)
     if (properties.height_source === 'ctrn-block-median') assert.ok(properties.surveyIds.length, id)
   }
 
@@ -77,7 +77,7 @@ test('modern height lookup and 1997 stock have traceable, non-placeholder height
   assert.ok(!features.has('osm-19269730-d1f9d46499b7d838'), 'Accademia platform')
 
   assert.ok(checks.buildings.length >= 40)
-  assert.ok(checks.buildings.filter(row => today[row.buildingId].grade === 'A').length >= 40)
+  assert.ok(checks.buildings.filter(row => today[row.buildingId].source === 'arpav-ctrn-edifici').length >= 40)
   assert.equal(new Set(checks.buildings.map(row => row.view)).size, 7)
   for (const row of checks.buildings) {
     const view = checks.views[row.view]
@@ -88,4 +88,34 @@ test('modern height lookup and 1997 stock have traceable, non-placeholder height
     assert.equal(grades.date, row.result === 'consistent' ? 'B' : 'C', row.buildingId)
     if (row.result !== 'consistent') assert.equal(grades.height, 'C', row.buildingId)
   }
+})
+
+test('each CTRN record supplies the eaves of at most one stock component', () => {
+  const summary = data('modern-summary.json')
+  for (const [name, rows] of [['today', Object.values(artifact('today-heights.json.gz'))],
+    ['city1997', artifact('city-1997.geojson.gz').features.map(({ properties }) => ({ ...properties, source: properties.height_source, sourceId: properties.height_source_id }))]]) {
+    const used = new Set()
+    for (const row of rows.filter(row => row.source === 'arpav-ctrn-edifici')) {
+      assert.ok(row.surveyIds.includes(row.sourceId), row.sourceId)
+      for (const id of row.surveyIds) {
+        assert.ok(!used.has(id), `${name} reuses CTRN ${id}`)
+        used.add(id)
+      }
+    }
+    assert.equal(used.size, summary.attachment[name].recordsUsed, name)
+  }
+})
+
+test('audited church components and small structures take non-house types and heights', () => {
+  const today = artifact('today-heights.json.gz')
+  const audit = JSON.parse(readFileSync(new URL('../public/reviews/district-audits/dorsoduro-today-editor.json', import.meta.url)))
+  const { 'church-components': churches, 'osm-building-types': types } = audit.bakeCorrections
+  const stock = ids => ids.filter(id => id.startsWith('osm-') && today[id])
+  assert.ok(stock(churches.featureIds.today).length >= 50)
+  for (const id of stock(churches.featureIds.today)) assert.equal(today[id].type, 'church', id)
+  for (const id of stock(types.featureIds.today)) assert.ok(!['casa', 'palazzo'].includes(today[id].type), id)
+  const inferred = Object.values(today).filter(row => row.type === 'pavilion' && row.source === 'ctrn-type-median')
+  assert.ok(inferred.length > 50)
+  // Small structures without their own measurement stay at single-storey height.
+  for (const row of inferred) assert.ok(row.height < 6, row.height)
 })
