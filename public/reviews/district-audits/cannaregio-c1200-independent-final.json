@@ -1,0 +1,326 @@
+{
+ "area": "cannaregio",
+ "edition": "c1200",
+ "key": "cannaregio/c1200",
+ "stage": "independent",
+ "status": "passed",
+ "reviewer": "Independent final review · cannaregio (Claude)",
+ "date": "2026-11-28",
+ "record": "/reviews/district-audits/cannaregio-c1200-independent-final.json",
+ "note": {
+  "en": "A seeded draw of ten houses and two open plots and all 15 mandatory records hold their grades: three site features, the Santi Apostoli church and 11 reaches of canals filled later. Every house follows its 1500 roof unit and the storey, height and covering rules of the export, and every later fill is dated after 1200. Nothing visibly wrong appears from the fixed cameras.",
+  "it": "Un’estrazione con seme fisso di dieci case e due lotti liberi e tutte le 15 schede obbligatorie confermano i gradi: tre elementi di sito, la chiesa dei Santi Apostoli e 11 tratti di canali interrati in seguito. Ogni casa segue la sua unità di tetto del 1500 e le regole dell’esportazione per piani, altezze e coperture, e ogni interramento successivo è datato dopo il 1200. Dalle inquadrature fisse non emergono errori visibili."
+ },
+ "method": {
+  "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row. It used the shipped geometry of the PR #265 bake, unchanged on the current head. A seeded draw of 12 ordinary features and every mandatory feature and dated event of the row were checked attribute by attribute against their cited sources and the source exports. The row was viewed from its fixed review cameras on a local release build in Chrome. Failed attributes that needed no re-bake were fixed and only those were re-checked.",
+  "it": "Un solo passaggio di revisione secondo le regole del proprietario del 28 novembre, svolto da un agente Claude che non ha costruito la sezione. Ha usato la geometria pubblicata con la rigenerazione della PR #265, invariata nella versione corrente. Un’estrazione con seme fisso di 12 elementi ordinari e tutti gli elementi obbligatori e gli eventi datati della sezione sono stati verificati attributo per attributo rispetto alle fonti citate e alle esportazioni d’origine. La sezione è stata osservata dalle inquadrature fisse di revisione su una build locale in Chrome. Gli attributi non conformi che non richiedevano una nuova rigenerazione sono stati corretti, e solo questi sono stati verificati di nuovo."
+ },
+ "reviewedHead": "9410246c4483ff1b6655ccc8f907bb5362f21820",
+ "bakeCommit": "0beff464057755c8d47dc1839b961dcab16b05ca",
+ "sample": {
+  "run": "cannaregio-c1200-final-0beff464",
+  "method": "The ordinary population is the row’s houses and open plots in the block export and the 1808 canal reaches of the canal export whose largest overlap is Cannaregio in `data/production-areas.geojson`. They are ordered by the SHA-256 hash of [area, edition, run, id], as `auditPlan` orders an inventory, and the first 12 are drawn; `auditPlan` itself accepts only the late rows. Mandatory IDs are the row’s site features from `earlyInventory()`, the churches and palaces whose parts lie in Cannaregio, and the canal reaches of fills dated after the edition.",
+  "population": 2439,
+  "ordinary": [
+   "c1200-epfl1808-13776-block-72ff050d7e2ed2e6",
+   "c1200-epfl1808-11388-block-ec7bae99a791ce7b",
+   "c1200-epfl1808-8280-block-dd138383ce364334",
+   "c1200-epfl1808-13337-block-8c25d4e836e0705b",
+   "c1200-epfl1808-7820-block-d32f8aaf950cf98d",
+   "c1200-epfl1808-13602-block-fa059b645c35bc75",
+   "c1200-epfl1808-12335-block-8d90a04be0bf0926",
+   "c1200-epfl1808-12974-block-f4ba7ebb2a942e32",
+   "c1200-epfl1808-12043-block-fbefdd972d86974c",
+   "c1200-epfl1808-8173-block-3c8caa94c389e5a8",
+   "c1200-epfl1808-10929-way-20868-block-3b85920295929157",
+   "c1200-epfl1808-10603-block-d796809f126e3d69"
+  ],
+  "mandatory": [
+   "medieval-cannaregio-channel",
+   "medieval-cannaregio-north-marsh",
+   "medieval-misericordia-marsh",
+   "c1200-church-santi-apostoli",
+   "c1200-canal-rielo-de-santi-apostoli",
+   "c1200-canal-rio-barba-frutariol",
+   "c1200-canal-rio-de-la-crea",
+   "c1200-canal-rio-de-la-maddalena",
+   "c1200-canal-rio-de-san-leonardo-east",
+   "c1200-canal-rio-de-san-leonardo-west",
+   "c1200-canal-rio-dei-do-ponti-cristo",
+   "c1200-canal-rio-dei-franceschi",
+   "c1200-canal-rio-del-bagatin",
+   "c1200-canal-rio-del-persemolo",
+   "c1200-canal-rio-morto-farsetti"
+  ]
+ },
+ "audit": {
+  "attributesChecked": 162,
+  "failed": 0,
+  "failureRate": 0,
+  "threshold": 0.02,
+  "visibleErrors": 0,
+  "verdict": "passed",
+  "countingRule": "Each sampled wall and each mandatory feature counts six attributes; each dated event counts one, its date. An attribute fails when its cited sources or the drawn geometry do not support the grade, or when an ordinary building keeps D although its own record or the pipeline of its edition supports C (the owner’s grade-D rule). In c. 1200 and c. 1346 a flat top that stands for an unknown roof outside the detailed sites keeps D, as test/early-roof-forms.test.js requires since PR #271. The schematic station volumes keep D for the same reason: no source gives their dimensions or roofs.",
+  "ordinary": [
+   {
+    "id": "c1200-epfl1808-13776-block-72ff050d7e2ed2e6",
+    "grades": "CCNNCC",
+    "decision": "holds",
+    "check": "Open plot in the outskirts setting, 89.3 m², 1.0 inside its 1500 unit; grades C with height and roof N, from the assumed open-plot share."
+   },
+   {
+    "id": "c1200-epfl1808-11388-block-ec7bae99a791ce7b",
+    "grades": "CCCCCC",
+    "decision": "holds",
+    "check": "timber house in the outskirts setting: 1 storey(s) within the research range 1 and the 1500 estimate of 3; 3.1 m by the timber 3.1 m storey rule; tile covering consistent with the covering rule; 1.0 of the house inside its 1500 unit. Six C grades as the profile states."
+   },
+   {
+    "id": "c1200-epfl1808-8280-block-dd138383ce364334",
+    "grades": "CCCCCC",
+    "decision": "holds",
+    "check": "timber house in the core setting: 1 storey(s) within the research range 1–2 and the 1500 estimate of 4; 3.1 m by the timber 3.1 m storey rule; tile covering consistent with the covering rule; 1.0 of the house inside its 1500 unit. Six C grades as the profile states."
+   },
+   {
+    "id": "c1200-epfl1808-13337-block-8c25d4e836e0705b",
+    "grades": "CCCCCC",
+    "decision": "holds",
+    "check": "timber house in the outskirts setting: 1 storey(s) within the research range 1 and the 1500 estimate of 2; 3.1 m by the timber 3.1 m storey rule; thatch covering consistent with the covering rule; 1.0 of the house inside its 1500 unit. Six C grades as the profile states."
+   },
+   {
+    "id": "c1200-epfl1808-7820-block-d32f8aaf950cf98d",
+    "grades": "CCNNCC",
+    "decision": "holds",
+    "check": "Open plot in the outskirts setting, 126.2 m², 1.0 inside its 1500 unit; grades C with height and roof N, from the assumed open-plot share."
+   },
+   {
+    "id": "c1200-epfl1808-13602-block-fa059b645c35bc75",
+    "grades": "CCCCCC",
+    "decision": "holds",
+    "check": "timber house in the outskirts setting: 1 storey(s) within the research range 1 and the 1500 estimate of 2; 3.1 m by the timber 3.1 m storey rule; thatch covering consistent with the covering rule; 0.999 of the house inside its 1500 unit. Six C grades as the profile states."
+   },
+   {
+    "id": "c1200-epfl1808-12335-block-8d90a04be0bf0926",
+    "grades": "CCCCCC",
+    "decision": "holds",
+    "check": "timber house in the outskirts setting: 1 storey(s) within the research range 1 and the 1500 estimate of 2; 3.1 m by the timber 3.1 m storey rule; thatch covering consistent with the covering rule; 0.999 of the house inside its 1500 unit. Six C grades as the profile states."
+   },
+   {
+    "id": "c1200-epfl1808-12974-block-f4ba7ebb2a942e32",
+    "grades": "CCCCCC",
+    "decision": "holds",
+    "check": "altinella-brick house in the outskirts setting: 1 storey(s) within the research range 1 and the 1500 estimate of 2; 4.45 m by the masonry domus a statio rule; shingle covering consistent with the covering rule; 0.999 of the house inside its 1500 unit. Six C grades as the profile states."
+   },
+   {
+    "id": "c1200-epfl1808-12043-block-fbefdd972d86974c",
+    "grades": "CCCCCC",
+    "decision": "holds",
+    "check": "timber house in the core setting: 1 storey(s) within the research range 1–2 and the 1500 estimate of 3; 3.1 m by the timber 3.1 m storey rule; tile covering consistent with the covering rule; 0.999 of the house inside its 1500 unit. Six C grades as the profile states."
+   },
+   {
+    "id": "c1200-epfl1808-8173-block-3c8caa94c389e5a8",
+    "grades": "CCCCCC",
+    "decision": "holds",
+    "check": "timber house in the outskirts setting: 1 storey(s) within the research range 1 and the 1500 estimate of 2; 3.1 m by the timber 3.1 m storey rule; tile covering consistent with the covering rule; 1.0 of the house inside its 1500 unit. Six C grades as the profile states."
+   },
+   {
+    "id": "c1200-epfl1808-10929-way-20868-block-3b85920295929157",
+    "grades": "CCCCCC",
+    "decision": "holds",
+    "check": "timber house in the outskirts setting: 1 storey(s) within the research range 1 and the 1500 estimate of 2; 3.1 m by the timber 3.1 m storey rule; thatch covering consistent with the covering rule; 1.0 of the house inside its 1500 unit. Six C grades as the profile states."
+   },
+   {
+    "id": "c1200-epfl1808-10603-block-d796809f126e3d69",
+    "grades": "CCCCCC",
+    "decision": "holds",
+    "check": "timber house in the outskirts setting: 1 storey(s) within the research range 1 and the 1500 estimate of 2; 3.1 m by the timber 3.1 m storey rule; thatch covering consistent with the covering rule; 1.0 of the house inside its 1500 unit. Six C grades as the profile states."
+   }
+  ],
+  "mandatory": [
+   {
+    "id": "medieval-cannaregio-channel",
+    "kind": "site",
+    "grades": "CDDNDC",
+    "decision": "holds",
+    "check": "Canaleclo per Dorigo and Temanza’s reading of Paolino; outlet at San Geremia inferred (position C, date C); outline, depth and appearance D; roof N."
+   },
+   {
+    "id": "medieval-cannaregio-north-marsh",
+    "kind": "site",
+    "grades": "CDDNDD",
+    "decision": "holds",
+    "check": "Schematic wet transition after Dorigo and Niero; position C, extent, level and date D; roof N."
+   },
+   {
+    "id": "medieval-misericordia-marsh",
+    "kind": "site",
+    "grades": "CDDNDD",
+    "decision": "holds",
+    "check": "Niero’s 1236 deed and Cecchetti’s 1335 grant locate wet ground near San Marziale; outline D; roof N."
+   },
+   {
+    "id": "c1200-church-santi-apostoli",
+    "kind": "church",
+    "grades": "CCCCCB",
+    "decision": "holds",
+    "check": "Parish church dated by Dorigo and the 1105 fire in Sanudo (date B); Dorigo’s 17.80 × 26.60 m type inside its 1808 parcel, 9 m nave and 6.75 m aisles from the atlas’s San Nicolò model (C)."
+   },
+   {
+    "id": "c1200-canal-rielo-de-santi-apostoli",
+    "kind": "canal",
+    "grades": "CCNNCC",
+    "decision": "holds",
+    "check": "Reach of a canal filled after the edition (1776–1806), from the 1808 water or the pinned street; date C from the register; height and roof N."
+   },
+   {
+    "id": "c1200-canal-rio-barba-frutariol",
+    "kind": "canal",
+    "grades": "CCNNCC",
+    "decision": "holds",
+    "check": "Reach of a canal filled after the edition (1808–1818), from the 1808 water or the pinned street; date C from the register; height and roof N."
+   },
+   {
+    "id": "c1200-canal-rio-de-la-crea",
+    "kind": "canal",
+    "grades": "CCNNCC",
+    "decision": "holds",
+    "check": "Reach of a canal filled after the edition (1834–1835), from the 1808 water or the pinned street; date C from the register; height and roof N."
+   },
+   {
+    "id": "c1200-canal-rio-de-la-maddalena",
+    "kind": "canal",
+    "grades": "CCNNCC",
+    "decision": "holds",
+    "check": "Reach of a canal filled after the edition (1398–1720, the two dates of the same compiler), from the 1808 water or the pinned street; date C from the register; height and roof N."
+   },
+   {
+    "id": "c1200-canal-rio-de-san-leonardo-east",
+    "kind": "canal",
+    "grades": "CCNNCC",
+    "decision": "holds",
+    "check": "Reach of a canal filled after the edition (1787–1809), from the 1808 water or the pinned street; date C from the register; height and roof N."
+   },
+   {
+    "id": "c1200-canal-rio-de-san-leonardo-west",
+    "kind": "canal",
+    "grades": "CCNNCC",
+    "decision": "holds",
+    "check": "Reach of a canal filled after the edition (1808–1818), from the 1808 water or the pinned street; date C from the register; height and roof N."
+   },
+   {
+    "id": "c1200-canal-rio-dei-do-ponti-cristo",
+    "kind": "canal",
+    "grades": "CCNNCC",
+    "decision": "holds",
+    "check": "Reach of a canal filled after the edition (1818–1850), from the 1808 water or the pinned street; date C from the register; height and roof N."
+   },
+   {
+    "id": "c1200-canal-rio-dei-franceschi",
+    "kind": "canal",
+    "grades": "CCNNCC",
+    "decision": "holds",
+    "check": "Reach of a canal filled after the edition (1806), from the 1808 water or the pinned street; date C from the register; height and roof N."
+   },
+   {
+    "id": "c1200-canal-rio-del-bagatin",
+    "kind": "canal",
+    "grades": "CCNNCC",
+    "decision": "holds",
+    "check": "Reach of a canal filled after the edition (1774–1786), from the 1808 water or the pinned street; date C from the register; height and roof N."
+   },
+   {
+    "id": "c1200-canal-rio-del-persemolo",
+    "kind": "canal",
+    "grades": "CCNNCC",
+    "decision": "holds",
+    "check": "Reach of a canal filled after the edition (1775), from the 1808 water or the pinned street; date C from the register; height and roof N."
+   },
+   {
+    "id": "c1200-canal-rio-morto-farsetti",
+    "kind": "canal",
+    "grades": "CCNNCC",
+    "decision": "holds",
+    "check": "Reach of a canal filled after the edition (1818–1915), from the 1808 water or the pinned street; date C from the register; height and roof N."
+   }
+  ]
+ },
+ "findings": [
+  {
+   "observation": true,
+   "ids": [
+    "c1200-rivoalto-*"
+   ],
+   "finding": "The row’s ten terrain cells already grade the roof N under the c. 1200 Cannaregio terrain note. Not sampled."
+  }
+ ],
+ "bakeCorrections": [],
+ "checksRun": [
+  "`node scripts/city-audit-tiles.mjs` and `scripts/city-audit-inventory.py` on the shipped tiles for the eight late populations; the seeded draws described under sample.",
+  "Every sampled wall’s tile properties decoded and compared with its source export (`parcels-1846`, `blocks-1500`, `blocks-c1729`, `city-1997`, `today-heights`) for outline (IoU in UTM 33N), height and the six grades, and with the cited CTRN record for measured eaves. Remainders of cut parcels were intersected with the modern water and the other walls of the edition.",
+  "Every sampled wall intersected with every other wall of its edition: no overlap above 1 m².",
+  "Every mandatory feature’s reader record from `featureEvidence` and every event’s dates and sources; the reader dialog opened in Chrome for three sampled walls to confirm the grades shown.",
+  "The medieval houses checked against the export rules: storeys by setting and wall, 3.1 m timber storeys, Dorigo’s 4.45, 8.88 and 12.43 m masonry heights, the covering rule and the 1500 unit each house is clipped from.",
+  "`scripts/review-cameras.mjs` with the plan filtered to the ten Cannaregio rows and the Ponte delle Guglie, on a local release build in Chrome at 1280×800, plus top-down views of the station front and the northern fringe in 1500–1913.",
+  "The registered Ughi, 1846, Ettling, Wagner & Debes and Baedeker plan tiles mosaicked with the Rio Terà Farsetti course, the station-front walls and the walls on ground made after 1808.",
+  "Every cited source URL requested; those that refused scripted access are listed under sourcesNotReached."
+ ],
+ "sourcesOpened": [
+  "https://archive.org/details/ArchivioVeneto27/page/15/mode/2up",
+  "https://archive.org/details/anticapiantadell00tema/page/78/mode/2up",
+  "https://archive.org/details/bub_gb_pXcnz0In69IC/page/139/mode/1up",
+  "https://archive.org/details/guidetovenetiand0000trin",
+  "https://books.google.ch/books?id=79Y4AQAAMAAJ&pg=PA125",
+  "https://commons.wikimedia.org/wiki/File:Palazzo_Ca%27_da_Mosto_Canal_Grande_Venezia.jpg",
+  "https://cultura.gov.it/evento/rappresentare-il-mondo-ai-tempi-di-marco-polo-tesori-cartografici-dal-vaticano-a-confronto-con-fra-mauro",
+  "https://it.wikipedia.org/wiki/Basilica_di_San_Pietro_di_Castello",
+  "https://it.wikipedia.org/wiki/Chiesa_dell%27Angelo_Raffaele",
+  "https://it.wikipedia.org/wiki/Chiesa_di_San_Giacomo_di_Rialto",
+  "https://it.wikipedia.org/wiki/Chiesa_di_San_Nicol%C3%B2_dei_Mendicoli",
+  "https://it.wikipedia.org/wiki/Chiesa_di_San_Salvador",
+  "https://it.wikipedia.org/wiki/Chiesa_di_San_Samuele",
+  "https://it.wikipedia.org/wiki/Palazzo_Barzizza",
+  "https://it.wikipedia.org/wiki/Palazzo_Don%C3%A0_della_Madonnetta",
+  "https://it.wikipedia.org/wiki/Palazzo_Giustinian_Businello",
+  "https://it.wikipedia.org/wiki/Palazzo_Priuli_Bon",
+  "https://openlibrary.org/books/OL43748883M",
+  "https://www.clevelandart.org/art/1949.565",
+  "https://www.conoscerevenezia.it/?p=120369",
+  "https://www.conoscerevenezia.it/?p=37830",
+  "https://www.conoscerevenezia.it/?p=38265",
+  "https://www.conoscerevenezia.it/?p=38281",
+  "https://www.conoscerevenezia.it/?p=50102",
+  "https://www.conoscerevenezia.it/?p=5053",
+  "https://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.243.14917&mode=all&teca=marciana",
+  "https://www.openstreetmap.org/copyright",
+  "https://www.openstreetmap.org/way/138804526/history/6",
+  "https://www.openstreetmap.org/way/172200633/history/12",
+  "https://www.openstreetmap.org/way/813496211/history/1",
+  "https://www.openstreetmap.org/way/817945566/history/1",
+  "https://www.treccani.it/enciclopedia/la-conquista-e-l-organizzazione-dello-spazio-urbano_(Storia-di-Venezia)/",
+  "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/",
+  "https://www.treccani.it/enciclopedia/sviluppo-e-articolazione-della-citta_(Storia-di-Venezia)/"
+ ],
+ "sourcesNotReached": [
+  "https://doi.org/10.5281/zenodo.16761169",
+  "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+  "https://www.loc.gov/item/2006629148/",
+  "https://www.loc.gov/item/2001620482/",
+  "https://www.loc.gov/pictures/item/2020684170/",
+  "https://gallica.bnf.fr/ark:/12148/btv1b53075148q/f1",
+  "https://hdl.handle.net/11578/274793",
+  "https://hdl.handle.net/11572/367845",
+  "https://iris.unive.it/bitstream/10579/5624/1/Def.%20EDILIZIAMINOREAVENEZIAXIIIXIVSECOLOMARINANIERO.pdf#page=179",
+  "https://doi.org/10.15184/aqy.2017.164",
+  "https://doi.org/10.1017/S0003598X00088268"
+ ],
+ "sourcesNotReachedNote": "These hosts refused scripted access (HTTP 403) or timed out. The EPFL record resolved at https://zenodo.org/records/16761169, the Ughi and Wagner & Debes plans were read from their registered tiles in public/maps, and the CTRN values from the pinned snapshot data/ctrn-venice.json.gz. Links to the atlas repository answer 404 without a login because it is private; the files exist on main.",
+ "registryEntry": {
+  "status": "passed",
+  "reviewer": "Independent final review · cannaregio (Claude)",
+  "date": "2026-11-28",
+  "note": {
+   "en": "A seeded draw of ten houses and two open plots and all 15 mandatory records hold their grades: three site features, the Santi Apostoli church and 11 reaches of canals filled later. Every house follows its 1500 roof unit and the storey, height and covering rules of the export, and every later fill is dated after 1200. Nothing visibly wrong appears from the fixed cameras.",
+   "it": "Un’estrazione con seme fisso di dieci case e due lotti liberi e tutte le 15 schede obbligatorie confermano i gradi: tre elementi di sito, la chiesa dei Santi Apostoli e 11 tratti di canali interrati in seguito. Ogni casa segue la sua unità di tetto del 1500 e le regole dell’esportazione per piani, altezze e coperture, e ogni interramento successivo è datato dopo il 1200. Dalle inquadrature fisse non emergono errori visibili."
+  },
+  "record": "/reviews/district-audits/cannaregio-c1200-independent-final.json"
+ }
+}
