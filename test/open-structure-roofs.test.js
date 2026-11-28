@@ -70,8 +70,8 @@ test('the stone Rialto cites its span readings and dated roof depictions', () =>
   assert.deepEqual(featureEvidence('1997', 'ponte-di-rialto').attributes.roof.sourceIds,
     ['rialto-orthophoto-1996', 'rialto-orthophoto-1998', 'rialto-roof-photo-2024'])
   assert.deepEqual(featureEvidence('today', 'ponte-di-rialto').attributes.roof.sourceIds, ['rialto-roof-photo-2024'])
-  // Petrecca's Dizionario Biografico entry corroborates the 1590 arch. The 1592 shop date rests on one account.
-  for (const [year, status] of [[1590, 'corroborated'], [1592, 'record-needed']]) {
+  // Petrecca dates the completed arch, not the 1590 crossing, so both events still need a primary record.
+  for (const [year, status] of [[1590, 'record-needed'], [1592, 'record-needed']]) {
     const event = featureEvidence('c1729', 'ponte-di-rialto').events.find(({ earliest }) => earliest === year)
     assert.ok(event.sourceIds.includes('rialto-inscription-1591'), String(year))
     assert.equal(event.status, status, String(year))

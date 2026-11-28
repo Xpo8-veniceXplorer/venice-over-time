@@ -277,22 +277,30 @@ addReference('rialto-roof-photo-2024', 'Rialto Bridge from roof terrace, Venice'
       'Scattata dalla terrazza del Fondaco dei Tedeschi, la fotografia mostra la copertura grigia della fila di botteghe a nord, che scende a gradoni con le rampe, e il tetto a capanna sopra l’arco centrale. È priva di scala.'),
   })
 // The two Library of Congress photochroms bracket c. 1886 and 1913. Their colours were added in printing.
+// No. 1185 shares Canaletto's viewpoint from the south, with Palazzo Dolfin-Manin's portico in front and the
+// crenellated Fondaco beyond. No. 1101 is taken from a quay on the other bank; its side is not asserted.
+const rialtoPrintViews = {
+  1185: bi('Taken from the south, as Canaletto’s view is, with the portico of Palazzo Dolfin-Manin in front and the crenellated Fondaco dei Tedeschi beyond, the print shows the pitched roof of the southern shop row stepping with the ramps and the gabled roof over the central arch.',
+    'Ripresa da sud, come la veduta di Canaletto, con il portico di Palazzo Dolfin-Manin in primo piano e il Fondaco dei Tedeschi merlato sullo sfondo, la stampa mostra il tetto a falde della fila di botteghe a sud, che scende a gradoni con le rampe, e il tetto a capanna sopra l’arco centrale.'),
+  1101: bi('Taken from a quay on the opposite bank to no. 1185, the print shows the pitched roof of the shop row facing the camera stepping with the ramps and the gabled roof over the central arch.',
+    'Ripresa da una riva sulla sponda opposta rispetto al n. 1185, la stampa mostra il tetto a falde della fila di botteghe rivolta all’obiettivo, che scende a gradoni con le rampe, e il tetto a capanna sopra l’arco centrale.'),
+}
 for (const [id, print, lccn] of [['rialto-photochrom-1185', '1185', '2001701016'], ['rialto-photochrom-1101', '1101', '2001701017']]) {
   addReference(id, `The Rialto Bridge, Venice, Italy · photochrom print no. ${print}`, 'Photochrom Print Collection, Library of Congress · Wikimedia Commons',
     `https://commons.wikimedia.org/wiki/File:The_Rialto_Bridge,_Venice,_Italy-LCCN${lccn}.jpg`, {
       title: bi(`The Rialto Bridge, Venice · photochrom no. ${print}`, `Il ponte di Rialto, Venezia · fotocromo n. ${print}`),
       record: `LCCN ${lccn}`, depiction: bi('Between 1890 and 1900', 'Tra il 1890 e il 1900'),
       rights: bi('Public domain', 'Pubblico dominio'), acquisition: 'inspected',
-      limits: bi('The print shows the pitched roofs of both shop rows stepping with the ramps and the gabled roof over the central arch. It is unscaled, and its colours were added in printing, so it supports the roof form but not its colour.',
-        'La stampa mostra i tetti a falde delle due file di botteghe, che scendono a gradoni con le rampe, e il tetto a capanna sopra l’arco centrale. È priva di scala e i colori furono aggiunti in stampa, perciò documenta la forma della copertura ma non il suo colore.'),
+      limits: bi(`${rialtoPrintViews[print].en} It is unscaled, and its colours were added in printing, so it supports the roof form but not its colour.`,
+        `${rialtoPrintViews[print].it} È priva di scala e i colori furono aggiunti in stampa, perciò documenta la forma della copertura ma non il suo colore.`),
     })
 }
 const rialtoPrintRoof = bi(
-  'The photochroms of about 1890–1900 show the pitched roofs of both shop rows stepping with the ramps and the gabled roof over the central arch. The central gable and the general layout follow them. The model gives each shop its own gable, so the shop roofs are schematic and the roof stays C. Pitches, levels and covering are estimated.',
-  'I fotocromi del 1890–1900 circa mostrano i tetti a falde delle due file di botteghe, che scendono a gradoni con le rampe, e il tetto a capanna sopra l’arco centrale. Il tetto centrale e la disposizione generale li seguono. Il modello assegna a ogni bottega un proprio tetto a capanna, perciò le coperture delle botteghe sono schematiche e il tetto resta C. Pendenze, quote e manto sono stimati.')
+  'Each of the two photochroms of about 1890–1900 shows the pitched roof of the shop row facing it, stepping with the ramps, and the gabled roof over the central arch; no. 1185 shows the southern row. The central gable and the general layout follow them, and the row a print does not show is inferred from the symmetric plan. The model gives each shop its own gable, so the shop roofs are schematic and the roof stays C. Pitches, levels and covering are estimated.',
+  'Ciascuno dei due fotocromi del 1890–1900 circa mostra il tetto a falde della fila di botteghe rivolta all’obiettivo, che scende a gradoni con le rampe, e il tetto a capanna sopra l’arco centrale; il n. 1185 mostra la fila a sud. Il tetto centrale e la disposizione generale li seguono, e la fila non visibile in una stampa è dedotta dalla pianta simmetrica. Il modello assegna a ogni bottega un proprio tetto a capanna, perciò le coperture delle botteghe sono schematiche e il tetto resta C. Pendenze, quote e manto sono stimati.')
 const rialtoCarriedRoof = bi(
-  'Canaletto’s view of the 1740s and the photochroms of about 1890–1900 both show the pitched roofs of the two shop rows and the gabled roof over the central arch, so that roof form is carried through this edition. The model gives each shop its own gable, so the shop roofs are schematic and the roof stays C. Pitches, levels and covering are estimated.',
-  'La veduta di Canaletto degli anni 1740 e i fotocromi del 1890–1900 circa mostrano entrambi i tetti a falde delle due file di botteghe e il tetto a capanna sopra l’arco centrale, perciò quella forma di copertura è riportata a questa edizione. Il modello assegna a ogni bottega un proprio tetto a capanna, perciò le coperture delle botteghe sono schematiche e il tetto resta C. Pendenze, quote e manto sono stimati.')
+  'Canaletto’s view of the 1740s, taken from the south, and the photochrom no. 1185 from the same side show the pitched roof of the southern shop row and the gabled roof over the central arch; photochrom no. 1101 shows the row facing its camera on the other bank. That roof form is carried between the dated views through this edition, and a row not shown is inferred from the symmetric plan. The model gives each shop its own gable, so the shop roofs are schematic and the roof stays C. Pitches, levels and covering are estimated.',
+  'La veduta di Canaletto degli anni 1740, ripresa da sud, e il fotocromo n. 1185 dallo stesso lato mostrano il tetto a falde della fila di botteghe a sud e il tetto a capanna sopra l’arco centrale; il fotocromo n. 1101 mostra la fila rivolta al suo obiettivo sull’altra sponda. Quella forma di copertura è riportata a questa edizione tra le vedute datate, e una fila non mostrata è dedotta dalla pianta simmetrica. Il modello assegna a ogni bottega un proprio tetto a capanna, perciò le coperture delle botteghe sono schematiche e il tetto resta C. Pendenze, quote e manto sono stimati.')
 const rialtoPrints = ['rialto-photochrom-1185', 'rialto-photochrom-1101']
 
 /** Edition-specific attribute evidence that replaces a site form's defaults. */
@@ -300,8 +308,8 @@ export const siteEvidence = {
   'ponte-di-rialto': {
     c1729: {
       roof: { grade: 'C', sourceIds: ['rialto-canaletto'], note: bi(
-        'Canaletto’s view of the 1740s shows the pitched roofs of the two shop rows and the gabled roof over the central arch. The central gable and the general layout follow it. The painted perspective is pictorial and the model gives each shop its own gable, so the shop roofs are schematic and the roof stays C. Pitches, levels and covering are estimated.',
-        'La veduta di Canaletto degli anni 1740 mostra i tetti a falde delle due file di botteghe e il tetto a capanna sopra l’arco centrale. Il tetto centrale e la disposizione generale la seguono. La prospettiva dipinta è pittorica e il modello assegna a ogni bottega un proprio tetto a capanna, perciò le coperture delle botteghe sono schematiche e il tetto resta C. Pendenze, quote e manto sono stimati.') },
+        'Canaletto’s view of the 1740s, taken from the south, shows the pitched roof of the southern shop row and the gabled roof over the central arch. The central gable and the general layout follow it, and the northern row is inferred from the symmetric plan. The painted perspective is pictorial and the model gives each shop its own gable, so the shop roofs are schematic and the roof stays C. Pitches, levels and covering are estimated.',
+        'La veduta di Canaletto degli anni 1740, ripresa da sud, mostra il tetto a falde della fila di botteghe a sud e il tetto a capanna sopra l’arco centrale. Il tetto centrale e la disposizione generale la seguono, e la fila a nord è dedotta dalla pianta simmetrica. La prospettiva dipinta è pittorica e il modello assegna a ogni bottega un proprio tetto a capanna, perciò le coperture delle botteghe sono schematiche e il tetto resta C. Pendenze, quote e manto sono stimati.') },
     },
     1846: { roof: { grade: 'C', sourceIds: ['rialto-canaletto', ...rialtoPrints], note: rialtoCarriedRoof } },
     c1863: { roof: { grade: 'C', sourceIds: ['rialto-canaletto', ...rialtoPrints], note: rialtoCarriedRoof } },
@@ -388,12 +396,13 @@ addReference('rialto-inscription-1591', 'Inscription Ponte Rialto', 'Abxbay · W
   limits: bi('The photograph shows a dedication slab on the bridge reading “Paschale Ciconia Venetiar. Duce anno Christi MDXCI urbis conditae MCLXX”, followed by the three procurators in charge. It dates the bridge to 1591 but not the opening to pedestrians or the completion of the shops.',
     'La fotografia mostra una lapide dedicatoria sul ponte con la scritta «Paschale Ciconia Venetiar. Duce anno Christi MDXCI urbis conditae MCLXX», seguita dai nomi dei tre procuratori incaricati. Data il ponte al 1591, ma non l’apertura ai pedoni né il completamento delle botteghe.'),
 })
-// The inscription records the disagreement over 1590 and 1592 without confirming either date.
-// The 1592 shop date rests on Malgarotto alone and still needs a primary record. Petrecca's
-// Dizionario Biografico entry independently dates the completed arch to 1590 (see below).
+// The 1590 and 1592 dates rest on Malgarotto alone. The inscription records the disagreement
+// without confirming either date, so both events still need a primary record. Petrecca dates only
+// the completed arch to 1590, not the pedestrian crossing, so he is cited as context.
 for (const event of placeEvents['ponte-di-rialto'].filter(({ earliest }) => earliest === 1590 || earliest === 1592)) {
   event.sourceIds.push('rialto-inscription-1591')
 }
+placeEvents['ponte-di-rialto'].find(({ earliest }) => earliest === 1590).sourceIds.push('rialto-dbi-da-ponte')
 addReference('rialto-dbi-da-ponte', 'Da Ponte, Antonio', 'Mauro Petrecca · Dizionario Biografico degli Italiani, vol. 32 (1986)',
   'https://www.treccani.it/enciclopedia/antonio-da-ponte_(Dizionario-Biografico)/', {
     publication: bi('1986', '1986'), acquisition: 'inspected',
@@ -607,8 +616,6 @@ for (const [place, event, sourceId, status = 'corroborated'] of [
   ['santa-lucia', 'santa-lucia-1861', 'santa-lucia-santuario'],
   ['santa-lucia', 'santa-lucia-1861', 'santa-lucia-tassini-1863'],
   ['santa-lucia', 'santa-lucia-1934', 'santa-lucia-vallot-jury-1935', 'contemporary-record'],
-  // The year of the completed arch rests on Malgarotto's chronicle and Petrecca. The month stays Malgarotto's.
-  ['ponte-di-rialto', 'ponte-di-rialto-1590', 'rialto-dbi-da-ponte'],
 ]) {
   const dated = placeEvents[place].find(({ id }) => id === event)
   if (!dated) throw new Error('Missing dated event ' + event)
