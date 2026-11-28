@@ -470,8 +470,8 @@ for (const packet of [fishMarket, arsenale]) {
     const { id, first, last, label, sourceIds, note, grades, height, kind } = properties
     if (packet === arsenale && height === 0) continue
     const registry = height > 0 ? modeledVolumes : revisions
-    // Open market ground has no roof (grade N).
-    registry[id] = { area: packet.area, first, last, label, sourceIds, note, grades: kind === 'land' ? { ...grades, roof: 'N' } : grades, events: [] }
+    // Open market ground is drawn flat and its note says it has no building height or roof (grade N).
+    registry[id] = { area: packet.area, first, last, label, sourceIds, note, grades: kind === 'land' ? { ...grades, height: 'N', roof: 'N' } : grades, events: [] }
   }
 }
 

@@ -315,9 +315,9 @@ test('each modeled fish-market feature keeps its dated trace grades and mandator
     }
     const record = featureEvidence(evidenceEditionIds[first], id)
     assert.deepEqual(record.sourceIds, sourceIds)
-    // Open market ground has no roof (grade N).
+    // Open market ground has no building height or roof (grade N).
     for (const attribute of evidenceAttributes) {
-      assert.equal(record.attributes[attribute].grade, attribute === 'roof' && kind === 'land' ? 'N' : grades[attribute])
+      assert.equal(record.attributes[attribute].grade, ['height', 'roof'].includes(attribute) && kind === 'land' ? 'N' : grades[attribute])
     }
   }
 })
