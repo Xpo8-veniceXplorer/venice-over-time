@@ -1,0 +1,3831 @@
+{
+ "area": "dorsoduro",
+ "edition": "1997",
+ "key": "dorsoduro/1997",
+ "stage": "editor",
+ "status": "corrections-required",
+ "reviewer": "Atlas historical editor · Dorsoduro 1997 and Today (Claude)",
+ "date": "2026-11-28",
+ "record": "/reviews/district-audits/dorsoduro-1997-editor.json",
+ "note": {
+  "en": "A fresh draw of 34 of 666 walls and 12 mandatory records gave 236 applicable checks. Three overclaim: housing medians on a port shed and two huts. Another 158 fail the owner’s 27 November rule. They hold D although the 1997 pipeline records C reasoning that the August 1996 and July 1998 frames do not contradict. The open Salute deck grades its roof D instead of N. Heights trace to the pipeline. The 1997 scene also keeps the Cubo court of 2017–2019.",
+  "it": "Una nuova estrazione di 34 muri su 666 e 12 voci obbligatorie ha dato 236 verifiche applicabili. Tre attribuiscono troppo: mediane abitative su un magazzino portuale e su due capanni. Altre 158 non rispettano la regola del 27 novembre. Restano al grado D benché la pipeline del 1997 registri un ragionamento di grado C, non smentito dai fotogrammi dell’agosto 1996 e del luglio 1998. La passerella scoperta della Salute ha la copertura al grado D anziché N. Le altezze corrispondono alla pipeline. La scena del 1997 mantiene anche la corte del Cubo del 2017–2019."
+ },
+ "provenance": {
+  "en": "Run by the implementation agent that made this branch’s corrections. Independence comes from the separate independent stage, run by a reviewer from another model family.",
+  "it": "Eseguito dall’agente che ha apportato le correzioni di questo ramo. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
+ },
+ "branch": "t3/reaudit-dorsoduro-1997-today",
+ "reviewedRevision": "aac86f4f8c83de37b573544e50619a20d1ef0ac3",
+ "reviewedFiles": {
+  "data/period-city/tile-evidence.json": "c2b04c8bd130deeb95eb8ca7134a76df2013b46750fb5f79a5b906917b344430",
+  "data/period-city/city-1997.geojson.gz": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654",
+  "data/period-city/today-heights.json.gz": "c4fef27018d397fb91eebbae6e4eb3e420bf3f3b573d0c40a952b72bdd9549e7",
+  "data/period-city/osm-tags.json.gz": "33683d83fd81dc2d2b62875863e57f7e4505386eee81034449a4c6bedce0b8c6",
+  "data/ctrn-venice.json.gz": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce",
+  "data/district-work/dorsoduro-1997-ordinary-review.json": "6b982db44e7bfe00f3921eaadc59101354b256caa11aaa5d6da048e1629d941f",
+  "public/reviews/ordinary/dorsoduro-1997.json": "6c0fdf5b90d620294d3ee03e50e40d03f3dcd1b403b28278b047136e8b0b0b1e",
+  "data/period-city/events.json": "9071d4ee3a939ca7c00e09a97029463f1d1b29a647a024409bf3801c99bd4252",
+  "data/period-city/post-1997.json": "8fa33937450b976d9b8827f78e91209ee8a9ee378293f01c1c32804faad9a6d6",
+  "data/period-city/bake-overrides.json": "9b8099ba648b8f8c25904eeae878018a08e86f93b40476fdae17eb70653fe520",
+  "public/reviews/building-draws.json": "3fc01e7e57ed6e04a895acd83aa6bca540ee3e4f19bd06d3a32967230a9934ca",
+  "public/reviews/district-audits/dorsoduro-today.json": "01d26217b21fc8bf67abaa03f157f8f968e2d501f72b875fb572267501e14325",
+  "public/city/tiles (path + content digest)": "68cc22742dd9c19e4c1b4c931a1bde3c28dc662d1728a10ba2f3721ae0191ded"
+ },
+ "sampling": {
+  "run": "dorsoduro-1997-wave2-c0246a4b",
+  "method": "scripts/evidence-audit.mjs auditPlan: random 5%, rounded up, minimum 30, hashed on area, edition, run and ID",
+  "command": "node scripts/city-audit-tiles.mjs | uv run --with 'shapely==2.2.0' python scripts/city-audit-inventory.py --area dorsoduro --era 1997 --run dorsoduro-1997-wave2-c0246a4b | node scripts/evidence-audit.mjs sample -",
+  "population": 666,
+  "ordinaryCount": 34,
+  "mandatoryCount": 12,
+  "inventoryComplete": false,
+  "tileDigest": "68cc22742dd9c19e4c1b4c931a1bde3c28dc662d1728a10ba2f3721ae0191ded"
+ },
+ "gradeScore": {
+  "applicableChecks": 236,
+  "failed": 162,
+  "failedOverclaim": 3,
+  "failedRuleD": 158,
+  "failedApplicability": 1,
+  "failurePercent": 68.64,
+  "overclaimPercent": 1.27,
+  "thresholdPercent": 2,
+  "byAttribute": {
+   "position": {
+    "checked": 38,
+    "failed": 34
+   },
+   "footprint": {
+    "checked": 38,
+    "failed": 34
+   },
+   "height": {
+    "checked": 38,
+    "failed": 4
+   },
+   "roof": {
+    "checked": 38,
+    "failed": 27
+   },
+   "appearance": {
+    "checked": 38,
+    "failed": 29
+   },
+   "date": {
+    "checked": 46,
+    "failed": 34
+   }
+  }
+ },
+ "outcomes": {
+  "supported": {
+   "en": "The traced source supports the stated grade.",
+   "it": "La fonte verificata sostiene il grado indicato."
+  },
+  "fails-overclaim": {
+   "en": "The stated grade claims more than the source supports.",
+   "it": "Il grado indicato attribuisce più di quanto la fonte sostenga."
+  },
+  "fails-rule-d": {
+   "en": "The grade is D although the atlas holds recorded C evidence for this attribute (owner’s rule of 27 November 2026).",
+   "it": "Il grado è D benché l’atlante disponga di riscontri di grado C registrati per questo attributo (regola del 27 novembre 2026)."
+  },
+  "fails-applicability": {
+   "en": "The feature has no such attribute, so the grade should be N. This branch corrects it.",
+   "it": "L’elemento non ha questo attributo, per cui il grado dovrebbe essere N. Questo ramo lo corregge."
+  },
+  "not-applicable": {
+   "en": "An event has no form attributes. Its date and application are checked.",
+   "it": "Un evento non ha attributi formali. Se ne verificano data e applicazione."
+  }
+ },
+ "sources": {
+  "aima-1996": {
+   "title": {
+    "en": "AIMA b/w orthophoto, frames 127160w and 128130w, August 1996",
+    "it": "Ortofoto AIMA in bianco e nero, fotogrammi 127160w e 128130w, agosto 1996"
+   },
+   "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities",
+   "layer": "OI.ORTOIMMAGINI.1994.32",
+   "flightIndex": "OI.DATEVOLO.1994",
+   "date": "1996-08"
+  },
+  "mase-1998": {
+   "title": {
+    "en": "MASE colour orthophoto, frames 127160 and 128130, 9 July 1998",
+    "it": "Ortofoto a colori MASE, fotogrammi 127160 e 128130, 9 luglio 1998"
+   },
+   "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities",
+   "layer": "OI.ORTOIMMAGINI.2000.32",
+   "flightIndex": "OI.DATEVOLO.2000",
+   "date": "1998-07-09"
+  },
+  "mase-2006": {
+   "title": {
+    "en": "MASE colour orthophoto, 2006 series",
+    "it": "Ortofoto a colori MASE, serie 2006"
+   },
+   "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_06.map&service=WMS&request=GetCapabilities",
+   "layer": "OI.ORTOIMMAGINI.2006.32",
+   "year": 2006
+  },
+  "worldview-2025": {
+   "title": {
+    "en": "Esri / Vantor WorldView-3, 30 March 2025, 0.31 m",
+    "it": "Esri / Vantor WorldView-3, 30 marzo 2025, 0,31 m"
+   },
+   "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/identify?f=json&geometry=12.32735,45.429769&geometryType=esriGeometryPoint&sr=4326&layers=all&tolerance=0&mapExtent=12.3269,45.4294,12.3278,45.4301&imageDisplay=400,400,96&returnGeometry=false",
+   "date": "2025-03-30"
+  },
+  "osm-overpass-2026-11-15": {
+   "title": {
+    "en": "OpenStreetMap building tags and outlines at 15 November 2026, 08:00 UTC (Overpass, ODbL)",
+    "it": "Attributi e sagome degli edifici OpenStreetMap al 15 novembre 2026, ore 08:00 UTC (Overpass, ODbL)"
+   },
+   "url": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Bdate%3A%222026-11-15T08%3A00%3A22Z%22%5D%3B%28way%5B%22building%22%5D%2845.4255%2C12.3050%2C45.4385%2C12.3380%29%3Brelation%5B%22building%22%5D%2845.4255%2C12.3050%2C45.4385%2C12.3380%29%3B%29%3Bout%20tags%20geom%3B"
+  },
+  "arpav-ctrn-snapshot": {
+   "title": {
+    "en": "ARPAV Edifici / CTRN, pinned snapshot data/ctrn-venice.json.gz (WMS GetFeatureInfo, CC BY 3.0)",
+    "it": "ARPAV Edifici / CTRN, copia fissata data/ctrn-venice.json.gz (WMS GetFeatureInfo, CC BY 3.0)"
+   },
+   "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+   "sha256": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce",
+   "note": {
+    "en": "The live service did not answer from the audit host on 28 November 2026. Values are traced to the pinned snapshot.",
+    "it": "Il servizio non ha risposto dall’host della verifica il 28 novembre 2026. I valori sono ricondotti alla copia fissata."
+   }
+  },
+  "period-city-1997": {
+   "title": {
+    "en": "1997 height pipeline rows, data/period-city/city-1997.geojson.gz",
+    "it": "Righe della pipeline delle altezze 1997, data/period-city/city-1997.geojson.gz"
+   },
+   "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/aac86f4f8c83de37b573544e50619a20d1ef0ac3/docs/period-city-modern.md",
+   "sha256": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654"
+  },
+  "period-city-today": {
+   "title": {
+    "en": "Today height pipeline rows, data/period-city/today-heights.json.gz",
+    "it": "Righe della pipeline delle altezze di Oggi, data/period-city/today-heights.json.gz"
+   },
+   "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/aac86f4f8c83de37b573544e50619a20d1ef0ac3/docs/period-city-modern.md",
+   "sha256": "c4fef27018d397fb91eebbae6e4eb3e420bf3f3b573d0c40a952b72bdd9549e7"
+  },
+  "trincanato-housing": {
+   "title": {
+    "en": "Trincanato, Venezia minore (1948), domestic typology",
+    "it": "Trincanato, Venezia minore (1948), tipologia domestica"
+   },
+   "url": "https://archive.org/details/guidetovenetiand0000trin"
+  },
+  "cmb-santa-marta": {
+   "title": {
+    "en": "CMB · Santa Marta student residence, conversion and works dates",
+    "it": "CMB · residenza universitaria di Santa Marta, trasformazione e date dei lavori"
+   },
+   "url": "https://www.cmbcarpi.com/progetti/studentato-di-santa-marta"
+  },
+  "cdp-2019-12-09": {
+   "title": {
+    "en": "CDP · Santa Marta residence inauguration, 9 December 2019",
+    "it": "CDP · inaugurazione della residenza di Santa Marta, 9 dicembre 2019"
+   },
+   "url": "https://www.cdp.it/resources/cms/documents/CS_Inagurazione%20Santa%20Marta_2019-12-09.pdf",
+   "date": "2019-12-09"
+  },
+  "osm-152080675": {
+   "title": {
+    "en": "OSM changeset 152080675, Cubo inner ring, 31 May 2024",
+    "it": "OSM changeset 152080675, anello interno del Cubo, 31 maggio 2024"
+   },
+   "url": "https://www.openstreetmap.org/changeset/152080675",
+   "date": "2024-05-31"
+  },
+  "santa-marta-estates": {
+   "title": {
+    "en": "Conoscere Venezia · Santa Marta housing estates from 1924 (lead)",
+    "it": "Conoscere Venezia · case popolari di Santa Marta dal 1924 (pista)"
+   },
+   "url": "https://www.conoscerevenezia.it/?p=43647"
+  }
+ },
+ "imageSheets": {
+  "en": "Each sampled wall was overlaid on the frames listed under imagery at the stated bounding box. The sheets are not committed. Each WMS URL requests the reviewed extent from the dated MASE series.",
+  "it": "Ogni muro campionato è stato sovrapposto ai fotogrammi elencati in imagery, entro il riquadro indicato. Le tavole non sono incluse nel repository. Ogni URL WMS richiede il riquadro esaminato dalla serie MASE datata."
+ },
+ "ordinary": [
+  {
+   "draw": 1,
+   "id": "osm-19269730-2d198b2d9acdc5ef",
+   "anchor": [
+    12.330479,
+    45.430795
+   ],
+   "tiles": [
+    "16/35012/23463"
+   ],
+   "parts": 1,
+   "profile": "unlocated",
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-type-median",
+   "tileHeightM": 15.36,
+   "facadeType": "palazzo",
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.329923,45.430423,12.331033,45.431202&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.329923,45.430423,12.331033,45.431202&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": "yes",
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "supported",
+     "basis": "Tile height 15.36 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the palazzo cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "sourceIds": [
+      "period-city-1997",
+      "arpav-ctrn-snapshot"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The 1998 frame shows a pitched tile roof consistent with the housing type. The 1997 pipeline grades the generated roof C from the outline and Trincanato’s typology, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The tile carries the pipeline’s palazzo type, which the atlas draws at C from Trincanato’s typology in the other districts’ 1997 walls. The signed packet suppresses it, so D understates what is known under the 27 November rule.",
+     "sourceIds": [
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    }
+   }
+  },
+  {
+   "draw": 2,
+   "id": "osm-1388006700-01534c03730679b8",
+   "anchor": [
+    12.32735,
+    45.429769
+   ],
+   "tiles": [
+    "16/35012/23463"
+   ],
+   "parts": 1,
+   "profile": "unlocated",
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-block-median",
+   "tileHeightM": 13.68,
+   "facadeType": "casa",
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.326966,45.429492,12.327734,45.430031&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.326966,45.429492,12.327734,45.430031&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": "church",
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Component inside the Gesuati roof.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Component inside the Gesuati roof.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "supported",
+     "basis": "Tile height 13.68 m equals the 1997 pipeline row (ctrn-block-median): median CTRN eaves of the matched block neighbour (13.68 m in the pinned snapshot). Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "sourceIds": [
+      "period-city-1997",
+      "arpav-ctrn-snapshot"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "supported",
+     "basis": "D is honest here: the generated cap and ridge do not describe this church component, and no roof evidence is modelled.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "supported",
+     "basis": "D is honest: no façade is drawn while the packet applies, and the pipeline’s type is wrong (church (Santa Maria del Rosario, OSM way 118714648) typed casa), so no C treatment is available.",
+     "sourceIds": [
+      "osm-overpass-2026-11-15"
+     ]
+    }
+   }
+  },
+  {
+   "draw": 3,
+   "id": "osm-23758130-f46e36f63fc2cce1",
+   "anchor": [
+    12.317046,
+    45.434042
+   ],
+   "tiles": [
+    "16/35010/23462"
+   ],
+   "parts": 1,
+   "profile": "unlocated",
+   "heightSource": "period-city-1997",
+   "heightMethod": "osm-height",
+   "tileHeightM": 12.69,
+   "facadeType": "casa",
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.316503,45.433669,12.317597,45.434436&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.316503,45.433669,12.317597,45.434436&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": "yes",
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "supported",
+     "basis": "Tile height 12.69 m equals the 1997 pipeline row (osm-height): OSM height tag 12.69 m on way/138841914. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "sourceIds": [
+      "period-city-1997",
+      "osm-overpass-2026-11-15"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The 1998 frame shows a pitched tile roof consistent with the housing type. The 1997 pipeline grades the generated roof C from the outline and Trincanato’s typology, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The tile carries the pipeline’s casa type, which the atlas draws at C from Trincanato’s typology in the other districts’ 1997 walls. The signed packet suppresses it, so D understates what is known under the 27 November rule.",
+     "sourceIds": [
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    }
+   }
+  },
+  {
+   "draw": 4,
+   "id": "osm-19269850-6cd3b953695e794a",
+   "anchor": [
+    12.332326,
+    45.428988
+   ],
+   "tiles": [
+    "16/35013/23464"
+   ],
+   "parts": 1,
+   "profile": "unlocated",
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-type-median",
+   "tileHeightM": 14.7,
+   "facadeType": "casa",
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.331941,45.428687,12.332709,45.429226&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.331941,45.428687,12.332709,45.429226&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": "yes",
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "supported",
+     "basis": "Tile height 14.7 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the casa cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "sourceIds": [
+      "period-city-1997",
+      "arpav-ctrn-snapshot"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The 1998 frame shows a pitched tile roof consistent with the housing type. The 1997 pipeline grades the generated roof C from the outline and Trincanato’s typology, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The tile carries the pipeline’s casa type, which the atlas draws at C from Trincanato’s typology in the other districts’ 1997 walls. The signed packet suppresses it, so D understates what is known under the 27 November rule.",
+     "sourceIds": [
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    }
+   }
+  },
+  {
+   "draw": 5,
+   "id": "osm-19269730-349ed34c8976764e",
+   "anchor": [
+    12.332908,
+    45.430859
+   ],
+   "tiles": [
+    "16/35013/23463"
+   ],
+   "parts": 1,
+   "profile": "unlocated",
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-type-median",
+   "tileHeightM": 14.7,
+   "facadeType": "casa",
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.332475,45.430553,12.333334,45.431156&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.332525,45.430603,12.333384,45.431206&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": "apartments",
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames. The 1998 frame was requested with the box shifted by 0.00005° after the original box returned a server error.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames. The 1998 frame was requested with the box shifted by 0.00005° after the original box returned a server error.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "supported",
+     "basis": "Tile height 14.7 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the casa cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "sourceIds": [
+      "period-city-1997",
+      "arpav-ctrn-snapshot"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The 1998 frame shows a pitched tile roof consistent with the housing type. The 1997 pipeline grades the generated roof C from the outline and Trincanato’s typology, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The tile carries the pipeline’s casa type, which the atlas draws at C from Trincanato’s typology in the other districts’ 1997 walls. The signed packet suppresses it, so D understates what is known under the 27 November rule.",
+     "sourceIds": [
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    }
+   }
+  },
+  {
+   "draw": 6,
+   "id": "osm-18047380-70a1040c6670f8ef",
+   "anchor": [
+    12.321326,
+    45.431763
+   ],
+   "tiles": [
+    "16/35010/23463",
+    "16/35011/23463"
+   ],
+   "parts": 2,
+   "profile": "unlocated",
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-type-median",
+   "tileHeightM": 14.7,
+   "facadeType": "casa",
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.320922,45.431457,12.321737,45.432028&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.320922,45.431457,12.321737,45.432028&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": "yes",
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "supported",
+     "basis": "Tile height 14.7 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the casa cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "sourceIds": [
+      "period-city-1997",
+      "arpav-ctrn-snapshot"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The 1998 frame shows a pitched tile roof consistent with the housing type. The 1997 pipeline grades the generated roof C from the outline and Trincanato’s typology, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The tile carries the pipeline’s casa type, which the atlas draws at C from Trincanato’s typology in the other districts’ 1997 walls. The signed packet suppresses it, so D understates what is known under the 27 November rule.",
+     "sourceIds": [
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    }
+   }
+  },
+  {
+   "draw": 7,
+   "id": "osm-18047380-065a686c04810aa2",
+   "anchor": [
+    12.322692,
+    45.432815
+   ],
+   "tiles": [
+    "16/35011/23463"
+   ],
+   "parts": 1,
+   "profile": "unlocated",
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-type-median",
+   "tileHeightM": 14.7,
+   "facadeType": "casa",
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.322308,45.432546,12.323076,45.433085&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.322308,45.432546,12.323076,45.433085&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": "yes",
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "supported",
+     "basis": "Tile height 14.7 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the casa cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "sourceIds": [
+      "period-city-1997",
+      "arpav-ctrn-snapshot"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The 1998 frame shows a pitched tile roof consistent with the housing type. The 1997 pipeline grades the generated roof C from the outline and Trincanato’s typology, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The tile carries the pipeline’s casa type, which the atlas draws at C from Trincanato’s typology in the other districts’ 1997 walls. The signed packet suppresses it, so D understates what is known under the 27 November rule.",
+     "sourceIds": [
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    }
+   }
+  },
+  {
+   "draw": 8,
+   "id": "osm-19269730-bf649da8be73868b",
+   "anchor": [
+    12.333625,
+    45.429446
+   ],
+   "tiles": [
+    "16/35013/23463",
+    "16/35013/23464"
+   ],
+   "parts": 2,
+   "profile": "unlocated",
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-block-median",
+   "tileHeightM": 10,
+   "facadeType": "casa",
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.333221,45.429152,12.334021,45.429713&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.333221,45.429152,12.334021,45.429713&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": "yes",
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "supported",
+     "basis": "Tile height 10 m equals the 1997 pipeline row (ctrn-block-median): median CTRN eaves of the matched block neighbour (10 m in the pinned snapshot). Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "sourceIds": [
+      "period-city-1997",
+      "arpav-ctrn-snapshot"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The 1998 frame shows a pitched tile roof consistent with the housing type. The 1997 pipeline grades the generated roof C from the outline and Trincanato’s typology, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The tile carries the pipeline’s casa type, which the atlas draws at C from Trincanato’s typology in the other districts’ 1997 walls. The signed packet suppresses it, so D understates what is known under the 27 November rule.",
+     "sourceIds": [
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    }
+   }
+  },
+  {
+   "draw": 9,
+   "id": "osm-18047380-9429874a4beb34d2",
+   "anchor": [
+    12.319795,
+    45.435194
+   ],
+   "tiles": [
+    "16/35010/23462"
+   ],
+   "parts": 1,
+   "profile": "unlocated",
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-block-median",
+   "tileHeightM": 14.29,
+   "facadeType": "casa",
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.319421,45.434926,12.320189,45.435465&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.319421,45.434926,12.320189,45.435465&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": "yes",
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Narrow strip within a roof run.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Narrow strip within a roof run.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "supported",
+     "basis": "Tile height 14.29 m equals the 1997 pipeline row (ctrn-block-median): median CTRN eaves of the matched block neighbour (14.29 m in the pinned snapshot). Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "sourceIds": [
+      "period-city-1997",
+      "arpav-ctrn-snapshot"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The 1998 frame shows a pitched tile roof consistent with the housing type. The 1997 pipeline grades the generated roof C from the outline and Trincanato’s typology, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The tile carries the pipeline’s casa type, which the atlas draws at C from Trincanato’s typology in the other districts’ 1997 walls. The signed packet suppresses it, so D understates what is known under the 27 November rule.",
+     "sourceIds": [
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    }
+   }
+  },
+  {
+   "draw": 10,
+   "id": "osm-18047380-3e4f258a880bc625",
+   "anchor": [
+    12.326537,
+    45.43197
+   ],
+   "tiles": [
+    "16/35011/23463",
+    "16/35012/23463"
+   ],
+   "parts": 2,
+   "profile": "unlocated",
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-type-median",
+   "tileHeightM": 15.36,
+   "facadeType": "palazzo",
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.325967,45.431438,12.327339,45.432401&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.325967,45.431438,12.327339,45.432401&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": "yes",
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "supported",
+     "basis": "Tile height 15.36 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the palazzo cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "sourceIds": [
+      "period-city-1997",
+      "arpav-ctrn-snapshot"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The 1998 frame shows a pitched tile roof consistent with the housing type. The 1997 pipeline grades the generated roof C from the outline and Trincanato’s typology, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The tile carries the pipeline’s palazzo type, which the atlas draws at C from Trincanato’s typology in the other districts’ 1997 walls. The signed packet suppresses it, so D understates what is known under the 27 November rule.",
+     "sourceIds": [
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    }
+   }
+  },
+  {
+   "draw": 11,
+   "id": "osm-20901570-a1c8e94ca43109b5",
+   "anchor": [
+    12.323715,
+    45.435262
+   ],
+   "tiles": [
+    "16/35011/23462"
+   ],
+   "parts": 1,
+   "profile": "unlocated",
+   "heightSource": "period-city-1997",
+   "heightMethod": "osm-levels",
+   "tileHeightM": 11.31,
+   "facadeType": "casa",
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.323241,45.434908,12.324313,45.435660&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.323241,45.434908,12.324313,45.435660&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": "apartments",
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "supported",
+     "basis": "Tile height 11.31 m equals the 1997 pipeline row (osm-levels): 3 OSM storeys on way/343543801 × 3.7692 m. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "sourceIds": [
+      "period-city-1997",
+      "osm-overpass-2026-11-15"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The 1998 frame shows a pitched tile roof consistent with the housing type. The 1997 pipeline grades the generated roof C from the outline and Trincanato’s typology, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The tile carries the pipeline’s casa type, which the atlas draws at C from Trincanato’s typology in the other districts’ 1997 walls. The signed packet suppresses it, so D understates what is known under the 27 November rule.",
+     "sourceIds": [
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    }
+   }
+  },
+  {
+   "draw": 12,
+   "id": "osm-19269730-7ec97fa79bbf6e55",
+   "anchor": [
+    12.330328,
+    45.429545
+   ],
+   "tiles": [
+    "16/35012/23463"
+   ],
+   "parts": 1,
+   "profile": "unlocated",
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-type-median",
+   "tileHeightM": 14.7,
+   "facadeType": "casa",
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.329944,45.429274,12.330712,45.429813&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.329944,45.429274,12.330712,45.429813&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": "yes",
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "supported",
+     "basis": "Tile height 14.7 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the casa cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "sourceIds": [
+      "period-city-1997",
+      "arpav-ctrn-snapshot"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The 1998 frame shows a pitched tile roof consistent with the housing type. The 1997 pipeline grades the generated roof C from the outline and Trincanato’s typology, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The tile carries the pipeline’s casa type, which the atlas draws at C from Trincanato’s typology in the other districts’ 1997 walls. The signed packet suppresses it, so D understates what is known under the 27 November rule.",
+     "sourceIds": [
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    }
+   }
+  },
+  {
+   "draw": 13,
+   "id": "osm-23757980-5394df174e5bdf75",
+   "anchor": [
+    12.312191,
+    45.433156
+   ],
+   "tiles": [
+    "16/35009/23462",
+    "16/35009/23463"
+   ],
+   "parts": 2,
+   "profile": "unlocated",
+   "heightSource": "period-city-1997",
+   "heightMethod": "osm-height",
+   "tileHeightM": 11.28,
+   "facadeType": "casa",
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.311756,45.432863,12.312598,45.433453&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.311756,45.432863,12.312598,45.433453&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": "apartments",
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "supported",
+     "basis": "Tile height 11.28 m equals the 1997 pipeline row (osm-height): OSM height tag 11.28 m on way/138841732. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "sourceIds": [
+      "period-city-1997",
+      "osm-overpass-2026-11-15"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The 1998 frame shows a pitched tile roof consistent with the housing type. The 1997 pipeline grades the generated roof C from the outline and Trincanato’s typology, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The tile carries the pipeline’s casa type, which the atlas draws at C from Trincanato’s typology in the other districts’ 1997 walls. The signed packet suppresses it, so D understates what is known under the 27 November rule.",
+     "sourceIds": [
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    }
+   }
+  },
+  {
+   "draw": 14,
+   "id": "osm-1388413090-117cfbc18c9d254c",
+   "anchor": [
+    12.316082,
+    45.43404
+   ],
+   "tiles": [
+    "16/35010/23462"
+   ],
+   "parts": 1,
+   "profile": "unlocated",
+   "heightSource": "atlas-modern-massing",
+   "heightMethod": null,
+   "tileHeightM": 7,
+   "facadeType": null,
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.315698,45.433771,12.316466,45.434310&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.315698,45.433771,12.316466,45.434310&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": "semidetached_house",
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The wall keeps its 7 m placeholder at D. The 1997 pipeline row gives 6.92 m from the OSM height of way 138842551, graded C.",
+     "sourceIds": [
+      "period-city-1997",
+      "osm-overpass-2026-11-15",
+      "aima-1996",
+      "mase-1998"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The 1998 frame shows a pitched tile roof consistent with the housing type. The 1997 pipeline grades the generated roof C from the outline and Trincanato’s typology, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The tile carries the pipeline’s None type, which the atlas draws at C from Trincanato’s typology in the other districts’ 1997 walls. The signed packet suppresses it, so D understates what is known under the 27 November rule.",
+     "sourceIds": [
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    }
+   }
+  },
+  {
+   "draw": 15,
+   "id": "osm-1388413090-d7c5822fe31f5874",
+   "anchor": [
+    12.31473,
+    45.434584
+   ],
+   "tiles": [
+    "16/35009/23462"
+   ],
+   "parts": 1,
+   "profile": "unlocated",
+   "heightSource": "period-city-1997",
+   "heightMethod": "osm-height",
+   "tileHeightM": 6.8,
+   "facadeType": "industrial",
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.314301,45.434285,12.315159,45.434887&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.314301,45.434285,12.315159,45.434887&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": "industrial",
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "supported",
+     "basis": "Tile height 6.8 m equals the 1997 pipeline row (osm-height): OSM height tag 6.8 m on way/306852759. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "sourceIds": [
+      "period-city-1997",
+      "osm-overpass-2026-11-15"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "supported",
+     "basis": "D is honest here: the generated cap and ridge do not describe this circular industrial structure, and no roof evidence is modelled.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The tile carries the pipeline’s industrial type, which the atlas draws at C from Trincanato’s typology in the other districts’ 1997 walls. The signed packet suppresses it, so D understates what is known under the 27 November rule.",
+     "sourceIds": [
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    }
+   }
+  },
+  {
+   "draw": 16,
+   "id": "osm-19269990-7e780554d6a58e98",
+   "anchor": [
+    12.330586,
+    45.43037
+   ],
+   "tiles": [
+    "16/35012/23463"
+   ],
+   "parts": 1,
+   "profile": "unlocated",
+   "heightSource": "period-city-1997",
+   "heightMethod": "osm-levels",
+   "tileHeightM": 11.31,
+   "facadeType": "palazzo",
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.329595,45.429925,12.330994,45.430907&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.329595,45.429925,12.330994,45.430907&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": null,
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "supported",
+     "basis": "Tile height 11.31 m equals the 1997 pipeline row (osm-levels): 3 OSM storeys on relation/1926999 × 3.7692 m. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "sourceIds": [
+      "period-city-1997",
+      "osm-overpass-2026-11-15"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The 1998 frame shows a pitched tile roof consistent with the housing type. The 1997 pipeline grades the generated roof C from the outline and Trincanato’s typology, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The tile carries the pipeline’s palazzo type, which the atlas draws at C from Trincanato’s typology in the other districts’ 1997 walls. The signed packet suppresses it, so D understates what is known under the 27 November rule.",
+     "sourceIds": [
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    }
+   }
+  },
+  {
+   "draw": 17,
+   "id": "osm-23758150-a19db583f0b2c72c",
+   "anchor": [
+    12.314006,
+    45.435002
+   ],
+   "tiles": [
+    "16/35009/23462"
+   ],
+   "parts": 1,
+   "profile": "unlocated",
+   "heightSource": "period-city-1997",
+   "heightMethod": "osm-height",
+   "tileHeightM": 9.01,
+   "facadeType": "industrial",
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.313586,45.434708,12.314427,45.435298&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.313586,45.434708,12.314427,45.435298&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": "industrial",
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "supported",
+     "basis": "Tile height 9.01 m equals the 1997 pipeline row (osm-height): OSM height tag 9.01 m on way/138842187. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "sourceIds": [
+      "period-city-1997",
+      "osm-overpass-2026-11-15"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "supported",
+     "basis": "D is honest here: the generated cap and ridge do not describe this industrial shed, and no roof evidence is modelled.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The tile carries the pipeline’s industrial type, which the atlas draws at C from Trincanato’s typology in the other districts’ 1997 walls. The signed packet suppresses it, so D understates what is known under the 27 November rule.",
+     "sourceIds": [
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    }
+   }
+  },
+  {
+   "draw": 18,
+   "id": "osm-18047380-4cf80dbc46fad67a",
+   "anchor": [
+    12.321509,
+    45.436201
+   ],
+   "tiles": [
+    "16/35011/23462"
+   ],
+   "parts": 1,
+   "profile": "unlocated",
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-type-median",
+   "tileHeightM": 14.7,
+   "facadeType": "casa",
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.321128,45.435930,12.321896,45.436469&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.321128,45.435930,12.321896,45.436469&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": "hut",
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Narrow strip, too small to separate.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Narrow strip, too small to separate.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "fails-overclaim",
+     "basis": "The 14.7 m type median for casa is applied to a 38 m² structure that OSM way 138842618 tags building=hut.",
+     "sourceIds": [
+      "period-city-1997",
+      "osm-overpass-2026-11-15",
+      "aima-1996",
+      "mase-1998"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "supported",
+     "basis": "D is honest here: the generated cap and ridge do not describe this building=hut, and no roof evidence is modelled.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "supported",
+     "basis": "D is honest: no façade is drawn while the packet applies, and the pipeline’s type is wrong (building=hut (OSM way 138842618, 38 m²) typed casa), so no C treatment is available.",
+     "sourceIds": [
+      "osm-overpass-2026-11-15"
+     ]
+    }
+   }
+  },
+  {
+   "draw": 19,
+   "id": "osm-19269730-37abf27fa2432bda",
+   "anchor": [
+    12.333487,
+    45.429717
+   ],
+   "tiles": [
+    "16/35013/23463"
+   ],
+   "parts": 1,
+   "profile": "unlocated",
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-block-median",
+   "tileHeightM": 10,
+   "facadeType": "palazzo",
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.332770,45.429298,12.333955,45.430130&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.332770,45.429298,12.333955,45.430130&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": "yes",
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "supported",
+     "basis": "Tile height 10 m equals the 1997 pipeline row (ctrn-block-median): median CTRN eaves of the matched block neighbour (10 m in the pinned snapshot). Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "sourceIds": [
+      "period-city-1997",
+      "arpav-ctrn-snapshot"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The 1998 frame shows a pitched tile roof consistent with the housing type. The 1997 pipeline grades the generated roof C from the outline and Trincanato’s typology, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The tile carries the pipeline’s palazzo type, which the atlas draws at C from Trincanato’s typology in the other districts’ 1997 walls. The signed packet suppresses it, so D understates what is known under the 27 November rule.",
+     "sourceIds": [
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    }
+   }
+  },
+  {
+   "draw": 20,
+   "id": "osm-19269730-ace87d110ed40b6b",
+   "anchor": [
+    12.329106,
+    45.430044
+   ],
+   "tiles": [
+    "16/35012/23463"
+   ],
+   "parts": 1,
+   "profile": "unlocated",
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-type-median",
+   "tileHeightM": 15.36,
+   "facadeType": "palazzo",
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.328570,45.429680,12.329664,45.430447&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.328570,45.429680,12.329664,45.430447&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": "yes",
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "supported",
+     "basis": "Tile height 15.36 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the palazzo cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "sourceIds": [
+      "period-city-1997",
+      "arpav-ctrn-snapshot"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The 1998 frame shows a pitched tile roof consistent with the housing type. The 1997 pipeline grades the generated roof C from the outline and Trincanato’s typology, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The tile carries the pipeline’s palazzo type, which the atlas draws at C from Trincanato’s typology in the other districts’ 1997 walls. The signed packet suppresses it, so D understates what is known under the 27 November rule.",
+     "sourceIds": [
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    }
+   }
+  },
+  {
+   "draw": 21,
+   "id": "osm-18047380-474d4bce3cc013d6",
+   "anchor": [
+    12.324521,
+    45.434033
+   ],
+   "tiles": [
+    "16/35011/23462"
+   ],
+   "parts": 1,
+   "profile": "unlocated",
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-type-median",
+   "tileHeightM": 15.36,
+   "facadeType": "palazzo",
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.324048,45.433629,12.325056,45.434336&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.324048,45.433629,12.325056,45.434336&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": "yes",
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "supported",
+     "basis": "Tile height 15.36 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the palazzo cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "sourceIds": [
+      "period-city-1997",
+      "arpav-ctrn-snapshot"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The 1998 frame shows a pitched tile roof consistent with the housing type. The 1997 pipeline grades the generated roof C from the outline and Trincanato’s typology, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The tile carries the pipeline’s palazzo type, which the atlas draws at C from Trincanato’s typology in the other districts’ 1997 walls. The signed packet suppresses it, so D understates what is known under the 27 November rule.",
+     "sourceIds": [
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    }
+   }
+  },
+  {
+   "draw": 22,
+   "id": "osm-18047380-6e34b5e4f769fb2d",
+   "anchor": [
+    12.318862,
+    45.43487
+   ],
+   "tiles": [
+    "16/35010/23462"
+   ],
+   "parts": 1,
+   "profile": "unlocated",
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-type-median",
+   "tileHeightM": 15.36,
+   "facadeType": "palazzo",
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.318276,45.434453,12.319450,45.435278&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.318276,45.434453,12.319450,45.435278&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": "yes",
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "supported",
+     "basis": "Tile height 15.36 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the palazzo cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "sourceIds": [
+      "period-city-1997",
+      "arpav-ctrn-snapshot"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The 1998 frame shows a pitched tile roof consistent with the housing type. The 1997 pipeline grades the generated roof C from the outline and Trincanato’s typology, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The tile carries the pipeline’s palazzo type, which the atlas draws at C from Trincanato’s typology in the other districts’ 1997 walls. The signed packet suppresses it, so D understates what is known under the 27 November rule.",
+     "sourceIds": [
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    }
+   }
+  },
+  {
+   "draw": 23,
+   "id": "osm-19269730-02ad7dbd0a2d3f96",
+   "anchor": [
+    12.330694,
+    45.429485
+   ],
+   "tiles": [
+    "16/35012/23463"
+   ],
+   "parts": 1,
+   "profile": "unlocated",
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-type-median",
+   "tileHeightM": 14.7,
+   "facadeType": "casa",
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.330310,45.429215,12.331078,45.429754&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.330310,45.429215,12.331078,45.429754&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": "yes",
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "supported",
+     "basis": "Tile height 14.7 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the casa cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "sourceIds": [
+      "period-city-1997",
+      "arpav-ctrn-snapshot"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The 1998 frame shows a pitched tile roof consistent with the housing type. The 1997 pipeline grades the generated roof C from the outline and Trincanato’s typology, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The tile carries the pipeline’s casa type, which the atlas draws at C from Trincanato’s typology in the other districts’ 1997 walls. The signed packet suppresses it, so D understates what is known under the 27 November rule.",
+     "sourceIds": [
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    }
+   }
+  },
+  {
+   "draw": 24,
+   "id": "osm-23758130-48bcfbc2f47cf6b5",
+   "anchor": [
+    12.325832,
+    45.430869
+   ],
+   "tiles": [
+    "16/35011/23463"
+   ],
+   "parts": 1,
+   "profile": "unlocated",
+   "heightSource": "period-city-1997",
+   "heightMethod": "osm-height",
+   "tileHeightM": 13,
+   "facadeType": "casa",
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.325447,45.430598,12.326216,45.431137&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.325447,45.430598,12.326216,45.431137&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": "church",
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Component inside the San Trovaso roof.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Component inside the San Trovaso roof.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "supported",
+     "basis": "Tile height 13 m equals the 1997 pipeline row (osm-height): OSM height tag 13 m on way/818383967. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "sourceIds": [
+      "period-city-1997",
+      "osm-overpass-2026-11-15"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "supported",
+     "basis": "D is honest here: the generated cap and ridge do not describe this church component, and no roof evidence is modelled.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "supported",
+     "basis": "D is honest: no façade is drawn while the packet applies, and the pipeline’s type is wrong (church (San Trovaso, OSM way 104686433) typed casa), so no C treatment is available.",
+     "sourceIds": [
+      "osm-overpass-2026-11-15"
+     ]
+    }
+   }
+  },
+  {
+   "draw": 25,
+   "id": "osm-19269730-3478a2a4553ed0a2",
+   "anchor": [
+    12.32983,
+    45.429233
+   ],
+   "tiles": [
+    "16/35012/23463",
+    "16/35012/23464"
+   ],
+   "parts": 2,
+   "profile": "unlocated",
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-type-median",
+   "tileHeightM": 14.7,
+   "facadeType": "casa",
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.329415,45.428948,12.330230,45.429519&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.329415,45.428948,12.330230,45.429519&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": "yes",
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "supported",
+     "basis": "Tile height 14.7 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the casa cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "sourceIds": [
+      "period-city-1997",
+      "arpav-ctrn-snapshot"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The 1998 frame shows a pitched tile roof consistent with the housing type. The 1997 pipeline grades the generated roof C from the outline and Trincanato’s typology, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The tile carries the pipeline’s casa type, which the atlas draws at C from Trincanato’s typology in the other districts’ 1997 walls. The signed packet suppresses it, so D understates what is known under the 27 November rule.",
+     "sourceIds": [
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    }
+   }
+  },
+  {
+   "draw": 26,
+   "id": "osm-18047380-1ee72adb1ee96585",
+   "anchor": [
+    12.324254,
+    45.431181
+   ],
+   "tiles": [
+    "16/35011/23463"
+   ],
+   "parts": 1,
+   "profile": "unlocated",
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-type-median",
+   "tileHeightM": 15.36,
+   "facadeType": "palazzo",
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.323526,45.430772,12.324700,45.431596&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.323526,45.430772,12.324700,45.431596&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": "yes",
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "supported",
+     "basis": "Tile height 15.36 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the palazzo cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "sourceIds": [
+      "period-city-1997",
+      "arpav-ctrn-snapshot"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The 1998 frame shows a pitched tile roof consistent with the housing type. The 1997 pipeline grades the generated roof C from the outline and Trincanato’s typology, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The tile carries the pipeline’s palazzo type, which the atlas draws at C from Trincanato’s typology in the other districts’ 1997 walls. The signed packet suppresses it, so D understates what is known under the 27 November rule.",
+     "sourceIds": [
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    }
+   }
+  },
+  {
+   "draw": 27,
+   "id": "osm-18047380-ccb37140d81e2cd5",
+   "anchor": [
+    12.321258,
+    45.436521
+   ],
+   "tiles": [
+    "16/35010/23462",
+    "16/35011/23462"
+   ],
+   "parts": 2,
+   "profile": "unlocated",
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-block-median",
+   "tileHeightM": 8.36,
+   "facadeType": "casa",
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.320864,45.436267,12.321632,45.436806&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.320864,45.436267,12.321632,45.436806&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": "hut",
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: About 27 m², too small to separate.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: About 27 m², too small to separate.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "fails-overclaim",
+     "basis": "The 8.36 m block median is applied to a 27 m² structure that OSM way 138842759 tags building=hut.",
+     "sourceIds": [
+      "period-city-1997",
+      "osm-overpass-2026-11-15",
+      "aima-1996",
+      "mase-1998"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "supported",
+     "basis": "D is honest here: the generated cap and ridge do not describe this building=hut, and no roof evidence is modelled.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "supported",
+     "basis": "D is honest: no façade is drawn while the packet applies, and the pipeline’s type is wrong (building=hut (OSM way 138842759, 27 m²) typed casa), so no C treatment is available.",
+     "sourceIds": [
+      "osm-overpass-2026-11-15"
+     ]
+    }
+   }
+  },
+  {
+   "draw": 28,
+   "id": "osm-18047380-89b1e2ad9d70bd4a",
+   "anchor": [
+    12.31359,
+    45.431424
+   ],
+   "tiles": [
+    "16/35009/23463"
+   ],
+   "parts": 1,
+   "profile": "unlocated",
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-type-median",
+   "tileHeightM": 15.36,
+   "facadeType": "palazzo",
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.312861,45.430928,12.314303,45.431941&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.312861,45.430928,12.314303,45.431941&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": "industrial",
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "fails-overclaim",
+     "basis": "The type median for palazzo (15.36 m) rests on the wrong type. OSM way 138841854 is building=industrial, both frames show a single-storey port shed, and the adjoining CTRN record 2826597 has 8.21 m eaves.",
+     "sourceIds": [
+      "period-city-1997",
+      "osm-overpass-2026-11-15",
+      "arpav-ctrn-snapshot",
+      "aima-1996",
+      "mase-1998"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "supported",
+     "basis": "D is honest here: the generated cap and ridge do not describe this ribbed port shed, and no roof evidence is modelled.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "supported",
+     "basis": "D is honest: no façade is drawn while the packet applies, and the pipeline’s type is wrong (building=industrial (OSM way 138841854) typed palazzo), so no C treatment is available.",
+     "sourceIds": [
+      "osm-overpass-2026-11-15"
+     ]
+    }
+   }
+  },
+  {
+   "draw": 29,
+   "id": "osm-18047380-8141bab32626263f",
+   "anchor": [
+    12.322865,
+    45.433086
+   ],
+   "tiles": [
+    "16/35011/23462",
+    "16/35011/23463"
+   ],
+   "parts": 2,
+   "profile": "unlocated",
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-type-median",
+   "tileHeightM": 14.7,
+   "facadeType": "casa",
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.322481,45.432813,12.323249,45.433352&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.322481,45.432813,12.323249,45.433352&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": "yes",
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "supported",
+     "basis": "Tile height 14.7 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the casa cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "sourceIds": [
+      "period-city-1997",
+      "arpav-ctrn-snapshot"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The 1998 frame shows a pitched tile roof consistent with the housing type. The 1997 pipeline grades the generated roof C from the outline and Trincanato’s typology, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The tile carries the pipeline’s casa type, which the atlas draws at C from Trincanato’s typology in the other districts’ 1997 walls. The signed packet suppresses it, so D understates what is known under the 27 November rule.",
+     "sourceIds": [
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    }
+   }
+  },
+  {
+   "draw": 30,
+   "id": "osm-18047380-e9822143a0b169b9",
+   "anchor": [
+    12.322259,
+    45.432085
+   ],
+   "tiles": [
+    "16/35011/23463"
+   ],
+   "parts": 1,
+   "profile": "unlocated",
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-type-median",
+   "tileHeightM": 14.7,
+   "facadeType": "casa",
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.321875,45.431813,12.322643,45.432352&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.321875,45.431813,12.322643,45.432352&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": "yes",
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "supported",
+     "basis": "Tile height 14.7 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the casa cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "sourceIds": [
+      "period-city-1997",
+      "arpav-ctrn-snapshot"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The 1998 frame shows a pitched tile roof consistent with the housing type. The 1997 pipeline grades the generated roof C from the outline and Trincanato’s typology, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The tile carries the pipeline’s casa type, which the atlas draws at C from Trincanato’s typology in the other districts’ 1997 walls. The signed packet suppresses it, so D understates what is known under the 27 November rule.",
+     "sourceIds": [
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    }
+   }
+  },
+  {
+   "draw": 31,
+   "id": "osm-18047380-a3733ec8b9db487e",
+   "anchor": [
+    12.314654,
+    45.435806
+   ],
+   "tiles": [
+    "16/35009/23462"
+   ],
+   "parts": 1,
+   "profile": "unlocated",
+   "heightSource": "period-city-1997",
+   "heightMethod": "osm-height",
+   "tileHeightM": 4.22,
+   "facadeType": "industrial",
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.314271,45.435538,12.315039,45.436077&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.314271,45.435538,12.315039,45.436077&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": "industrial",
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "supported",
+     "basis": "Tile height 4.22 m equals the 1997 pipeline row (osm-height): OSM height tag 4.22 m on way/138842233. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "sourceIds": [
+      "period-city-1997",
+      "osm-overpass-2026-11-15"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "supported",
+     "basis": "D is honest here: the generated cap and ridge do not describe this narrow industrial range, and no roof evidence is modelled.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The tile carries the pipeline’s industrial type, which the atlas draws at C from Trincanato’s typology in the other districts’ 1997 walls. The signed packet suppresses it, so D understates what is known under the 27 November rule.",
+     "sourceIds": [
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    }
+   }
+  },
+  {
+   "draw": 32,
+   "id": "osm-18047380-37fa8784defd7535",
+   "anchor": [
+    12.319456,
+    45.432779
+   ],
+   "tiles": [
+    "16/35010/23463"
+   ],
+   "parts": 1,
+   "profile": "unlocated",
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-type-median",
+   "tileHeightM": 14.7,
+   "facadeType": "casa",
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.318985,45.432455,12.319891,45.433091&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.318985,45.432455,12.319891,45.433091&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": "apartments",
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "supported",
+     "basis": "Tile height 14.7 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the casa cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "sourceIds": [
+      "period-city-1997",
+      "arpav-ctrn-snapshot"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The 1998 frame shows a pitched tile roof consistent with the housing type. The 1997 pipeline grades the generated roof C from the outline and Trincanato’s typology, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The tile carries the pipeline’s casa type, which the atlas draws at C from Trincanato’s typology in the other districts’ 1997 walls. The signed packet suppresses it, so D understates what is known under the 27 November rule.",
+     "sourceIds": [
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    }
+   }
+  },
+  {
+   "draw": 33,
+   "id": "osm-18047380-12a868aea2e4a0d3",
+   "anchor": [
+    12.322799,
+    45.435951
+   ],
+   "tiles": [
+    "16/35011/23462"
+   ],
+   "parts": 1,
+   "profile": "unlocated",
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-block-median",
+   "tileHeightM": 15.07,
+   "facadeType": "casa",
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.322372,45.435654,12.323140,45.436193&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.322372,45.435654,12.323140,45.436193&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": "yes",
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "supported",
+     "basis": "Tile height 15.07 m equals the 1997 pipeline row (ctrn-block-median): median CTRN eaves of the matched block neighbour (15.07 m in the pinned snapshot). Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "sourceIds": [
+      "period-city-1997",
+      "arpav-ctrn-snapshot"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The 1998 frame shows a pitched tile roof consistent with the housing type. The 1997 pipeline grades the generated roof C from the outline and Trincanato’s typology, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The tile carries the pipeline’s casa type, which the atlas draws at C from Trincanato’s typology in the other districts’ 1997 walls. The signed packet suppresses it, so D understates what is known under the 27 November rule.",
+     "sourceIds": [
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    }
+   }
+  },
+  {
+   "draw": 34,
+   "id": "osm-18047380-cd613229632a5511",
+   "anchor": [
+    12.319966,
+    45.432246
+   ],
+   "tiles": [
+    "16/35010/23463"
+   ],
+   "parts": 1,
+   "profile": "unlocated",
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-type-median",
+   "tileHeightM": 14.7,
+   "facadeType": "casa",
+   "imagery": {
+    "aima-1996": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.319487,45.431899,12.320436,45.432565&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+    "mase-1998": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.319537,45.431949,12.320486,45.432615&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+   },
+   "osmBuilding": "yes",
+   "attributes": {
+    "position": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames. The 1998 frame was requested with the box shifted by 0.00005° after the original box returned a server error.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "footprint": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Under the owner’s 27 November rule, D is for ordinary buildings where nothing beyond the presence of built land is known. The atlas holds C evidence: the 1997 pipeline carries the mapped outline back by persistence and records that reasoning. The bracketing August 1996 and 9 July 1998 frames do not contradict it. Image check: Roof present at the outline in both frames. The 1998 frame was requested with the box shifted by 0.00005° after the original box returned a server error.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "date": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "Both bracketing frames show built roofs at the site, and the persistence inference from the later survey is recorded in the 1997 pipeline. C is supported, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "supported",
+     "basis": "Tile height 14.7 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the casa cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "sourceIds": [
+      "period-city-1997",
+      "arpav-ctrn-snapshot"
+     ]
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The 1998 frame shows a pitched tile roof consistent with the housing type. The 1997 pipeline grades the generated roof C from the outline and Trincanato’s typology, so D understates the evidence under the 27 November rule.",
+     "sourceIds": [
+      "aima-1996",
+      "mase-1998",
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "fails-rule-d",
+     "basis": "The tile carries the pipeline’s casa type, which the atlas draws at C from Trincanato’s typology in the other districts’ 1997 walls. The signed packet suppresses it, so D understates what is known under the 27 November rule.",
+     "sourceIds": [
+      "period-city-1997",
+      "trincanato-housing"
+     ]
+    }
+   }
+  }
+ ],
+ "mandatory": [
+  {
+   "id": "ponte-dell-accademia",
+   "kind": "feature",
+   "basis": "Six C grades with sources. The 1997 form is the 1986 wood-clad steel successor (event accademia-1986-structure), which the note states. No D appears in this detailed site.",
+   "attributes": {
+    "position": {
+     "grade": "C",
+     "outcome": "supported"
+    },
+    "footprint": {
+     "grade": "C",
+     "outcome": "supported"
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "supported"
+    },
+    "roof": {
+     "grade": "C",
+     "outcome": "supported"
+    },
+    "appearance": {
+     "grade": "C",
+     "outcome": "supported"
+    },
+    "date": {
+     "grade": "C",
+     "outcome": "supported"
+    }
+   }
+  },
+  {
+   "id": "santa-maria-della-salute",
+   "kind": "feature",
+   "basis": "Six C grades with sources. Diedo’s plates corroborate the 58 m height. No D appears in this detailed site.",
+   "attributes": {
+    "position": {
+     "grade": "C",
+     "outcome": "supported"
+    },
+    "footprint": {
+     "grade": "C",
+     "outcome": "supported"
+    },
+    "height": {
+     "grade": "C",
+     "outcome": "supported"
+    },
+    "roof": {
+     "grade": "C",
+     "outcome": "supported"
+    },
+    "appearance": {
+     "grade": "C",
+     "outcome": "supported"
+    },
+    "date": {
+     "grade": "C",
+     "outcome": "supported"
+    }
+   }
+  },
+  {
+   "id": "osm-19269730-97040a654017b1be",
+   "kind": "feature",
+   "basis": "The AIMA 1994–98 mosaic shows a covered landing structure. The ledger associates it with the August 1996 frame, whose coverage at the landing remains unverified. Height, roof and appearance are schematic at D. At the audited revision they cited no source. PR #245 has since given them the shelter way.",
+   "attributes": {
+    "position": {
+     "grade": "C",
+     "outcome": "supported"
+    },
+    "footprint": {
+     "grade": "C",
+     "outcome": "supported"
+    },
+    "height": {
+     "grade": "D",
+     "outcome": "supported"
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "supported"
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "supported"
+    },
+    "date": {
+     "grade": "C",
+     "outcome": "supported"
+    }
+   }
+  },
+  {
+   "id": "salute-landing-deck-1997",
+   "kind": "feature",
+   "basis": "A schematic shore deck with three sources. An open deck has no roof, so roof D misapplies the grade. This branch grades it N with that reason.",
+   "attributes": {
+    "position": {
+     "grade": "C",
+     "outcome": "supported"
+    },
+    "footprint": {
+     "grade": "C",
+     "outcome": "supported"
+    },
+    "height": {
+     "grade": "D",
+     "outcome": "supported"
+    },
+    "roof": {
+     "grade": "D",
+     "outcome": "fails-applicability"
+    },
+    "appearance": {
+     "grade": "D",
+     "outcome": "supported"
+    },
+    "date": {
+     "grade": "C",
+     "outcome": "supported"
+    }
+   }
+  },
+  {
+   "id": "accademia-1986-structure",
+   "kind": "event",
+   "basis": "Before 1997. The 1997 bridge is the wood-clad steel successor.",
+   "attributes": {
+    "position": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "footprint": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "height": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "roof": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "appearance": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "date": {
+     "outcome": "supported"
+    }
+   }
+  },
+  {
+   "id": "accademia-2017-2018-restoration",
+   "kind": "event",
+   "basis": "After 1997. Not drawn in 1997. The reader lists it in the bridge’s history.",
+   "attributes": {
+    "position": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "footprint": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "height": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "roof": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "appearance": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "date": {
+     "outcome": "supported"
+    }
+   }
+  },
+  {
+   "id": "ponte-dell-accademia-1854",
+   "kind": "event",
+   "basis": "History only. Superseded by 1933.",
+   "attributes": {
+    "position": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "footprint": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "height": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "roof": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "appearance": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "date": {
+     "outcome": "supported"
+    }
+   }
+  },
+  {
+   "id": "ponte-dell-accademia-1913",
+   "kind": "event",
+   "basis": "History only.",
+   "attributes": {
+    "position": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "footprint": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "height": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "roof": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "appearance": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "date": {
+     "outcome": "supported"
+    }
+   }
+  },
+  {
+   "id": "ponte-dell-accademia-1933",
+   "kind": "event",
+   "basis": "History only. Superseded by 1986.",
+   "attributes": {
+    "position": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "footprint": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "height": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "roof": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "appearance": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "date": {
+     "outcome": "supported"
+    }
+   }
+  },
+  {
+   "id": "santa-maria-della-salute-1630",
+   "kind": "event",
+   "basis": "Before 1997. The church stands.",
+   "attributes": {
+    "position": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "footprint": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "height": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "roof": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "appearance": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "date": {
+     "outcome": "supported"
+    }
+   }
+  },
+  {
+   "id": "santa-maria-della-salute-1687",
+   "kind": "event",
+   "basis": "Before 1997. The church stands.",
+   "attributes": {
+    "position": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "footprint": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "height": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "roof": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "appearance": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "date": {
+     "outcome": "supported"
+    }
+   }
+  },
+  {
+   "id": "period-city-rio-dei-sechi-fill",
+   "kind": "event",
+   "basis": "The fill (1883–1951) precedes 1997. The dated water covers slots 2–5 only, so no canal is drawn in 1997.",
+   "attributes": {
+    "position": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "footprint": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "height": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "roof": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "appearance": {
+     "grade": "N",
+     "outcome": "not-applicable"
+    },
+    "date": {
+     "outcome": "supported"
+    }
+   }
+  }
+ ],
+ "bakeCorrections": {
+  "retire-bulk-1997-profiles": {
+   "editions": [
+    "1997"
+   ],
+   "attributes": [
+    "position",
+    "footprint",
+    "roof",
+    "appearance",
+    "date",
+    "height"
+   ],
+   "problem": {
+    "en": "The signed packet’s bulk unlocated (640) and group (23) profiles hold position, footprint, roof, appearance and date at D. Twenty walls with signed dispositions or named profiles also keep placeholder heights at D. The 1997 pipeline already records C reasoning and values for all of them, and the owner’s 27 November rule keeps D for ordinary buildings where nothing beyond built land is known.",
+    "it": "I profili generici unlocated (640) e group (23) della scheda firmata mantengono al grado D posizione, sagoma, copertura, aspetto e data. Venti muri con disposizioni firmate o profili nominativi conservano anche altezze provvisorie al grado D. La pipeline del 1997 registra già ragionamenti e valori di grado C per tutti, e la regola del 27 novembre riserva il grado D agli edifici ordinari di cui si conosce solo la presenza del costruito."
+   },
+   "fix": {
+    "en": "Retire the bulk profiles so the 1997 pipeline’s six grades and type façades apply, as PR #239 did for Castello 1913. Keep the three Formenti profiles and the 16 signed dispositions, and give them the pipeline height. Apply the church and building-type corrections in the same bake so no church or hut gains a house façade.",
+    "it": "Ritirare i profili generici perché si applichino i sei gradi e i tipi di facciata della pipeline del 1997, come ha fatto la PR #239 per Castello 1913. Mantenere i tre profili Formenti e le 16 disposizioni firmate, assegnando loro l’altezza della pipeline. Applicare nella stessa elaborazione le correzioni per chiese e tipi edilizi, perché nessuna chiesa o capanno riceva una facciata domestica."
+   },
+   "featureIds": {
+    "bulkProfiles": [
+     "unlocated",
+     "group"
+    ],
+    "placeholderHeights": [
+     "osm-1388413090-117cfbc18c9d254c",
+     "osm-19269730-c4878cc25064f2d5",
+     "osm-20804300-16cd6fba9e7834f1",
+     "osm-20804300-22dc23d32e279751",
+     "osm-20804300-4e946e77c3432c3c",
+     "osm-20804300-53dc9ee65759e2ef",
+     "osm-20804300-54775d1d87447d9a",
+     "osm-20804300-79e53a76693123da",
+     "osm-20804300-be21bde23e8919f2",
+     "osm-20804300-c6dcfc52e02f8f33",
+     "osm-20804300-ce009909eb899176",
+     "osm-20804300-d25f92ec62ccd8de",
+     "osm-20804300-e4a96155c4b70345",
+     "osm-20901570-65e0f459f8cb15a5",
+     "osm-20901570-6a567a2e66a3b279",
+     "osm-20901570-8ce1f2ce68772606",
+     "osm-20901570-dfbdf4a2fa08b76a",
+     "osm-23758130-00a9a3bb9d2b181e",
+     "osm-23758130-f2edd4de6510847c",
+     "osm-4310035210-6881c5498d26d78f"
+    ]
+   }
+  },
+  "church-components": {
+   "editions": [
+    "1997",
+    "today"
+   ],
+   "attributes": [
+    "appearance",
+    "height"
+   ],
+   "problem": {
+    "en": "Components lying mostly inside mapped church outlines carry a housing type. In Today, 85 of the 107 such walls in 19 church outlines draw a generated house façade (54 casa, 18 palazzo, 13 palazzetto). In 1997, 62 carry facade_type casa or palazzo. While the signed packet applies, 1997 draws no façade on them.",
+    "it": "Elementi che ricadono per lo più entro sagome di chiese cartografate hanno un tipo abitativo. In Oggi 85 dei 107 muri di questo tipo, in 19 chiese, mostrano una facciata domestica generata (54 casa, 18 palazzo, 13 palazzetto). Nel 1997 62 hanno facade_type casa o palazzo. Finché vale la scheda firmata, nel 1997 non vi si disegna alcuna facciata."
+   },
+   "fix": {
+    "en": "In the modern pipeline, give components that lie at least half inside an OSM building=church outline facade_type none, as the 1808 register rule does for 1846–1913. Use their tagged or surveyed height rather than a housing median.",
+    "it": "Nella pipeline moderna assegnare facade_type none agli elementi che ricadono almeno per metà in una sagoma OSM building=church, come fa la regola del catasto del 1808 per il 1846–1913. Usare l’altezza attribuita o rilevata invece della mediana abitativa."
+   },
+   "featureIds": {
+    "today": [
+     "ctrn-2826248-57c650fddff99b2e",
+     "ctrn-2828025-b81ced148c44855d",
+     "ctrn-2831129-88d16e0288804ec0",
+     "ctrn-2831715-a115e10d24c0fe7d",
+     "ctrn-2831719-5b22b8e4d238ab8f",
+     "ctrn-2831913-1ae1a3b590cc44b3",
+     "ctrn-2832029-62f2173064f4e574",
+     "ctrn-2832204-f9004d7f5584bb41",
+     "ctrn-2832211-279f3739941835d8",
+     "ctrn-2832212-0a9cbd87b1e5bd94",
+     "ctrn-2832680-a102cbc4c8008b9b",
+     "ctrn-2833199-a7d65a36ca2861fd",
+     "ctrn-2833404-68f0aab35aa7ad14",
+     "ctrn-2833407-c68cf5514eb71d85",
+     "ctrn-2833421-05554125097851a2",
+     "ctrn-2834214-3d0c8a1e48c37262",
+     "ctrn-2834763-26753a31539e33b1",
+     "ctrn-2834939-7cd8429568845ee3",
+     "ctrn-2834940-6f31486a28028ac7",
+     "ctrn-2834940-7359e5b7c9b6880b",
+     "ctrn-2834958-7e72d141b637b35a",
+     "ctrn-2835621-733f7a0de6a64d7c",
+     "ctrn-2835646-d895ebbd19958e0c",
+     "ctrn-2836402-174e8ab2808594c5",
+     "ctrn-2837585-c176df6316cf5487",
+     "ctrn-2837597-815b9b686bd69884",
+     "ctrn-2839742-78595ec18dcc675f",
+     "ctrn-2839744-cc59de2898226992",
+     "ctrn-2839746-946579012c6433cc",
+     "ctrn-2840075-0746a65520191569",
+     "ctrn-2840155-e9d46ed947a8f703",
+     "ctrn-2842214-cc6b744d0ab3956b",
+     "ctrn-2844915-bebec6ba0c79f290",
+     "osm-1388006700-01534c03730679b8",
+     "osm-1388006700-979ba16b1c8111ed",
+     "osm-1388006700-c4062ad48b74eeee",
+     "osm-1388413080-e3f38b66f8968a85",
+     "osm-1388414470-2015d24e14f4f43e",
+     "osm-1388414470-80e08a8fde85bbe1",
+     "osm-1388414470-9af35792af106c87",
+     "osm-1388417330-29882b6e1467be47",
+     "osm-1388418100-864005037bdb16e9",
+     "osm-1388420550-93c5b0973dbe69cd",
+     "osm-1388437500-c786234d63c64d5b",
+     "osm-1388438570-08f92d28b0e6a782",
+     "osm-1388438570-1a8c5905a2afa376",
+     "osm-1388438570-a80649499bea3733",
+     "osm-1388438570-ec16f7a33c05ef6b",
+     "osm-176512910-fc945a958ad8ede7",
+     "osm-18047380-bea3403cfe045797",
+     "osm-19270040-33930369ba740883",
+     "osm-19270040-37521743b9053f82",
+     "osm-19270040-fe4d9fbc854d19a0",
+     "osm-19270230-5a8284ab4d885893",
+     "osm-19270230-d7d4428881855ac4",
+     "osm-20804300-cbe90457eae56deb",
+     "osm-20804400-07ce97001972ba80",
+     "osm-20804400-37ef9226ef82f61b",
+     "osm-20804400-b84e226c69089e0b",
+     "osm-20901570-772a75566c814add",
+     "osm-20901590-0206aeeb9aa1545a",
+     "osm-20901590-4ba02a0ae5283bd9",
+     "osm-21069800-877598e71c7a2928",
+     "osm-23757980-591074ac5b8051e9",
+     "osm-23757980-9e366a6097606679",
+     "osm-23758130-48bcfbc2f47cf6b5",
+     "osm-23758130-b4c8c93a558a732b",
+     "osm-23758130-d763566ed40341dc",
+     "osm-23758130-ee15750019d1a7a5",
+     "osm-23758150-fcd3e555a06a1810",
+     "osm-23758210-037309a5f8820ed2",
+     "osm-23758210-738fc76e66233a2c",
+     "osm-23758210-8fcc7be92bcb35df",
+     "osm-23758210-c63174c2a885949d",
+     "osm-23758210-f91fb5c71ff3ee43",
+     "osm-42141070-e81d1202bd8a553a",
+     "osm-4310035210-6881c5498d26d78f",
+     "osm-4488438570-6010648f0e58670e",
+     "osm-560545670-2ea2b3ce36aeae39",
+     "osm-560545670-35b2a612232ec12f",
+     "osm-560545670-5f102920968e6354",
+     "osm-560545670-69cd943b6331cc0b",
+     "osm-560545670-c07e0ee68eb5c3e7",
+     "osm-560545670-fb5e90c9d534c4ec",
+     "osm-8169289030-492f893d1256874e"
+    ],
+    "1997": [
+     "osm-1388006700-01534c03730679b8",
+     "osm-1388006700-979ba16b1c8111ed",
+     "osm-1388006700-c4062ad48b74eeee",
+     "osm-1388015090-5091efac9d583dfd",
+     "osm-1388413080-cf51fa18b5a0f85b",
+     "osm-1388413080-e3f38b66f8968a85",
+     "osm-1388414470-2015d24e14f4f43e",
+     "osm-1388414470-80e08a8fde85bbe1",
+     "osm-1388414470-9af35792af106c87",
+     "osm-1388417330-29882b6e1467be47",
+     "osm-1388417330-61cf07eb7dbdb825",
+     "osm-1388418100-864005037bdb16e9",
+     "osm-1388420550-93c5b0973dbe69cd",
+     "osm-1388437500-c786234d63c64d5b",
+     "osm-1388437500-dd21cbd1034042b2",
+     "osm-1388438570-08f92d28b0e6a782",
+     "osm-1388438570-1a8c5905a2afa376",
+     "osm-1388438570-a80649499bea3733",
+     "osm-1388438570-ec16f7a33c05ef6b",
+     "osm-176512910-fc945a958ad8ede7",
+     "osm-18047380-081a88437850e6ac",
+     "osm-18047380-bea3403cfe045797",
+     "osm-19270040-33930369ba740883",
+     "osm-19270040-37521743b9053f82",
+     "osm-19270040-fe4d9fbc854d19a0",
+     "osm-19270180-60d6d8401cc9d848",
+     "osm-19270230-5a8284ab4d885893",
+     "osm-19270230-d7d4428881855ac4",
+     "osm-20804300-cbe90457eae56deb",
+     "osm-20804400-07ce97001972ba80",
+     "osm-20804400-37ef9226ef82f61b",
+     "osm-20804400-b84e226c69089e0b",
+     "osm-20901570-772a75566c814add",
+     "osm-20901590-0206aeeb9aa1545a",
+     "osm-20901590-4ba02a0ae5283bd9",
+     "osm-21069800-877598e71c7a2928",
+     "osm-23757980-591074ac5b8051e9",
+     "osm-23757980-9e366a6097606679",
+     "osm-23758130-48bcfbc2f47cf6b5",
+     "osm-23758130-b4c8c93a558a732b",
+     "osm-23758130-d763566ed40341dc",
+     "osm-23758130-ee15750019d1a7a5",
+     "osm-23758150-fcd3e555a06a1810",
+     "osm-23758210-037309a5f8820ed2",
+     "osm-23758210-03849a2de467bf7d",
+     "osm-23758210-62038d25704fc95a",
+     "osm-23758210-738fc76e66233a2c",
+     "osm-23758210-8fcc7be92bcb35df",
+     "osm-23758210-c63174c2a885949d",
+     "osm-23758210-f91fb5c71ff3ee43",
+     "osm-42141070-e81d1202bd8a553a",
+     "osm-4488438570-6010648f0e58670e",
+     "osm-560545670-0c1afabe981dc136",
+     "osm-560545670-2ea2b3ce36aeae39",
+     "osm-560545670-35b2a612232ec12f",
+     "osm-560545670-51f036daf61210a9",
+     "osm-560545670-5f102920968e6354",
+     "osm-560545670-69cd943b6331cc0b",
+     "osm-560545670-c07e0ee68eb5c3e7",
+     "osm-560545670-fb5e90c9d534c4ec",
+     "osm-8169289030-492f893d1256874e",
+     "osm-8183839752-b69c2c595f5e1506"
+    ]
+   }
+  },
+  "osm-building-types": {
+   "editions": [
+    "1997",
+    "today"
+   ],
+   "attributes": [
+    "height",
+    "appearance"
+   ],
+   "problem": {
+    "en": "The pipeline’s tag snapshot keeps only height, levels, historic, start_date and name, so the OSM building value is ignored. Walls tagged hut, roof, shed or kiosk (median about 41 m²) take housing medians of 8–15 m, and industrial, school, university, office and fire-station buildings take casa or palazzo types: 54 walls in 1997 and 53 in Today.",
+    "it": "La copia degli attributi della pipeline conserva solo altezza, piani, historic, start_date e nome, per cui il valore OSM building viene ignorato. I muri indicati come hut, roof, shed o kiosk (mediana di circa 41 m²) ricevono mediane abitative di 8–15 m, e gli edifici industriali, scolastici, universitari, per uffici o dei vigili del fuoco ricevono i tipi casa o palazzo: 54 muri nel 1997 e 53 in Oggi."
+   },
+   "fix": {
+    "en": "Add building to the Overpass key filter in scripts/period_city/modern.py. Map hut, shed, roof and kiosk to a single-storey cohort, industrial to the industrial type, and public uses to the institutional type. Then re-bake 1997 and Today.",
+    "it": "Aggiungere building al filtro Overpass in scripts/period_city/modern.py. Assegnare hut, shed, roof e kiosk a una coorte a un piano, industrial al tipo industriale e gli usi pubblici al tipo istituzionale. Poi rielaborare il 1997 e Oggi."
+   },
+   "featureIds": {
+    "1997": [
+     "osm-1388413090-4320b49ea28123c6",
+     "osm-1388413090-8089bb8fb4fe4e99",
+     "osm-18047380-087383836d2f3c8c",
+     "osm-18047380-0d31956532b3c7d0",
+     "osm-18047380-1985534345c648a1",
+     "osm-18047380-1f566428fbacc428",
+     "osm-18047380-205cd4a588d021b2",
+     "osm-18047380-23bf63e1ae8307da",
+     "osm-18047380-2752e5cbcd6280e5",
+     "osm-18047380-3626c2cf36872e4b",
+     "osm-18047380-3f16ea7ff1696d25",
+     "osm-18047380-404fbeb94bd2152e",
+     "osm-18047380-44ab6ccc865646b8",
+     "osm-18047380-4cf80dbc46fad67a",
+     "osm-18047380-4d64a6912edeeed5",
+     "osm-18047380-4fbc7abf35efefea",
+     "osm-18047380-56cc2819b70016ab",
+     "osm-18047380-694364293a665071",
+     "osm-18047380-69a146e7dbe2f01e",
+     "osm-18047380-6fcfa52ca095e804",
+     "osm-18047380-7251f71583b6facb",
+     "osm-18047380-73b22c00a4196bb6",
+     "osm-18047380-75e63621cfdd5aee",
+     "osm-18047380-77c6981302775ea7",
+     "osm-18047380-89b1e2ad9d70bd4a",
+     "osm-18047380-8ebd378827463971",
+     "osm-18047380-9145e2825cc002a2",
+     "osm-18047380-9172f72aa51e61f8",
+     "osm-18047380-92d9453b3c1acdb9",
+     "osm-18047380-a26ac1a5b480efc1",
+     "osm-18047380-b6d954d3aba96468",
+     "osm-18047380-bc349a8121f669c7",
+     "osm-18047380-c8ef1f6981c3e3cf",
+     "osm-18047380-ccb37140d81e2cd5",
+     "osm-18047380-d4360d1a1fa27488",
+     "osm-18047380-d53c3e894cd33c8f",
+     "osm-18047380-d54160f54e91e14c",
+     "osm-18047380-d6f360bbdc20e0f4",
+     "osm-18047380-f1128be99c73e7bb",
+     "osm-18047380-f375db24da6eebd1",
+     "osm-18047380-f3dcff12b6137440",
+     "osm-18047380-fb77a37f8f254cc3",
+     "osm-19269730-34a2ccfdba1d5e17",
+     "osm-19269730-e08018287eab2384",
+     "osm-19269730-e52c92362fe1a9c7",
+     "osm-19269730-eca80c440f4b9ff7",
+     "osm-19269730-f13dedfe1c58bef6",
+     "osm-20901570-44dd169d5e6cf2ed",
+     "osm-20901570-f7ab4bd7067806b7",
+     "osm-20901570-fac04152a0756bef",
+     "osm-20901590-90ff277b78c63318",
+     "osm-23758130-f865ff0d636fcdf3",
+     "osm-918676790-20960c3e38ad75ac",
+     "osm-918676790-9601a1e66e521c82"
+    ],
+    "today": [
+     "osm-1388413090-4320b49ea28123c6",
+     "osm-1388413090-8089bb8fb4fe4e99",
+     "osm-18047380-087383836d2f3c8c",
+     "osm-18047380-0d31956532b3c7d0",
+     "osm-18047380-1985534345c648a1",
+     "osm-18047380-1f566428fbacc428",
+     "osm-18047380-205cd4a588d021b2",
+     "osm-18047380-23bf63e1ae8307da",
+     "osm-18047380-2752e5cbcd6280e5",
+     "osm-18047380-3626c2cf36872e4b",
+     "osm-18047380-3f16ea7ff1696d25",
+     "osm-18047380-404fbeb94bd2152e",
+     "osm-18047380-44ab6ccc865646b8",
+     "osm-18047380-4cf80dbc46fad67a",
+     "osm-18047380-4d64a6912edeeed5",
+     "osm-18047380-4fbc7abf35efefea",
+     "osm-18047380-56cc2819b70016ab",
+     "osm-18047380-694364293a665071",
+     "osm-18047380-69a146e7dbe2f01e",
+     "osm-18047380-6fcfa52ca095e804",
+     "osm-18047380-7251f71583b6facb",
+     "osm-18047380-73b22c00a4196bb6",
+     "osm-18047380-75e63621cfdd5aee",
+     "osm-18047380-77c6981302775ea7",
+     "osm-18047380-89b1e2ad9d70bd4a",
+     "osm-18047380-8ebd378827463971",
+     "osm-18047380-9145e2825cc002a2",
+     "osm-18047380-9172f72aa51e61f8",
+     "osm-18047380-92d9453b3c1acdb9",
+     "osm-18047380-a26ac1a5b480efc1",
+     "osm-18047380-b6d954d3aba96468",
+     "osm-18047380-bc349a8121f669c7",
+     "osm-18047380-c8ef1f6981c3e3cf",
+     "osm-18047380-d4360d1a1fa27488",
+     "osm-18047380-d53c3e894cd33c8f",
+     "osm-18047380-d54160f54e91e14c",
+     "osm-18047380-d6f360bbdc20e0f4",
+     "osm-18047380-f1128be99c73e7bb",
+     "osm-18047380-f375db24da6eebd1",
+     "osm-18047380-f3dcff12b6137440",
+     "osm-18047380-fb77a37f8f254cc3",
+     "osm-19269730-34a2ccfdba1d5e17",
+     "osm-19269730-e08018287eab2384",
+     "osm-19269730-e52c92362fe1a9c7",
+     "osm-19269730-eca80c440f4b9ff7",
+     "osm-19269730-f13dedfe1c58bef6",
+     "osm-20901570-44dd169d5e6cf2ed",
+     "osm-20901570-f7ab4bd7067806b7",
+     "osm-20901570-fac04152a0756bef",
+     "osm-20901590-90ff277b78c63318",
+     "osm-23758130-f865ff0d636fcdf3",
+     "osm-918676790-20960c3e38ad75ac",
+     "osm-918676790-9601a1e66e521c82"
+    ]
+   }
+  },
+  "santa-marta-cubo-court": {
+   "editions": [
+    "1997"
+   ],
+   "attributes": [
+    "footprint",
+    "roof"
+   ],
+   "problem": {
+    "en": "The 1997 wall osm-23758150-0fbc4444c2cdf5fc keeps the open inner court of the Santa Marta student residence. The August 1996, 9 July 1998 and 2006 frames show a continuous flat roof with small light wells. The court belongs to the 2017–2019 conversion (CMB contract of 20 February 2017, CDP inauguration of 9 December 2019).",
+    "it": "Il muro del 1997 osm-23758150-0fbc4444c2cdf5fc mantiene la corte interna aperta della residenza universitaria di Santa Marta. I fotogrammi dell’agosto 1996, del 9 luglio 1998 e del 2006 mostrano una copertura piana continua con piccoli pozzi di luce. La corte risale alla trasformazione del 2017–2019 (contratto CMB del 20 febbraio 2017, inaugurazione CDP del 9 dicembre 2019)."
+   },
+   "fix": {
+    "en": "Add the event santa-marta-cubo-court-opened (2017–2019) and fill the inner ring in 1997. Draw the 1997 roof flat.",
+    "it": "Aggiungere l’evento santa-marta-cubo-court-opened (2017–2019) e chiudere l’anello interno nel 1997. Disegnare piana la copertura del 1997."
+   },
+   "featureIds": {
+    "1997": [
+     "osm-23758150-0fbc4444c2cdf5fc"
+    ]
+   },
+   "draftEvent": {
+    "id": "santa-marta-cubo-court-opened",
+    "kind": "construction",
+    "area": [
+     "dorsoduro"
+    ],
+    "earliest": 2017,
+    "latest": 2019,
+    "title": {
+     "en": "Court opened in the Santa Marta Cubo",
+     "it": "Apertura della corte nel Cubo di Santa Marta"
+    },
+    "sources": [
+     "aima-1996",
+     "mase-1998",
+     "mase-2006",
+     "cmb-santa-marta",
+     "cdp-2019-12-09",
+     "osm-152080675"
+    ],
+    "effect": {
+     "before": [
+      6
+     ],
+     "after": [
+      7
+     ]
+    },
+    "dateGrade": "C"
+   }
+  },
+  "download-height-grade": {
+   "editions": [
+    "1997"
+   ],
+   "attributes": [
+    "height"
+   ],
+   "problem": {
+    "en": "public/reviews/ordinary/dorsoduro-1997.json still gives every profile a height grade D with the note that the atlas reuses a modern mapped height. The tiles and the inspector show the pipeline height at C for 646 walls.",
+    "it": "public/reviews/ordinary/dorsoduro-1997.json assegna ancora a ogni profilo l’altezza di grado D, con la nota che l’atlante riusa un’altezza cartografata moderna. Le tessere e l’ispettore mostrano per 646 muri l’altezza della pipeline al grado C."
+   },
+   "fix": {
+    "en": "In scripts/ordinary_review.py, export the pipeline height grade, note and sources for pipeline walls, or list them under a separate key. The download is a bake output.",
+    "it": "In scripts/ordinary_review.py esportare grado, nota e fonti dell’altezza della pipeline per i muri interessati, oppure elencarli in una chiave separata. Il file scaricabile è un prodotto dell’elaborazione."
+   },
+   "featureIds": {
+    "1997": "all 646 walls with height_source period-city-1997"
+   }
+  }
+ },
+ "frozenRecords": [
+  "/reviews/district-audits/dorsoduro-1997.json",
+  "/reviews/district-audits/dorsoduro-1997-ordinary-reaudit.json"
+ ]
+}

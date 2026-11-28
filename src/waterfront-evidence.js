@@ -99,7 +99,9 @@ for (const [site, { buildingId, area, shelterWay, today }] of Object.entries(wat
         'Restano da verificare le quote delle passerelle, la data di posa e i dettagli costruttivi.')],
   ]) {
     waterfrontRevisions[`${site}-landing-deck-${edition}`] = {
-      area, first: index, last: index, sourceIds, events: [], grades,
+      area, first: index, last: index, sourceIds, events: [], grades: { ...grades, roof: 'N' },
+      attributes: { roof: { grade: 'N', sourceIds, note: bi('The shore approach is an open deck, so it has no roof.',
+        'L’accesso dalla riva è una passerella scoperta e non ha copertura.') } },
       label: bi(title.en + ' · shore approach', title.it + ' · accesso dalla riva'),
       note: bi(`${observation.en} ${limits.en}`, `${observation.it} ${limits.it}`),
     }

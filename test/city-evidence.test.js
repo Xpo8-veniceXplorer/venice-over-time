@@ -283,7 +283,7 @@ test('Accademia platform decks are scoped and sourced as an approximate Today su
     assert.equal(auditPlan({ eraId, area: 'dorsoduro', run: 'decks', ordinaryIds: [] }).mandatory.includes(id), active)
   }
   const evidence = featureEvidence('today', id)
-  assert.deepEqual(Object.values(evidence.attributes).map(attribute => attribute.grade), ['C', 'C', 'D', 'D', 'C', 'C'])
+  assert.deepEqual(Object.values(evidence.attributes).map(attribute => attribute.grade), ['C', 'C', 'D', 'N', 'C', 'C'])
   assert.deepEqual(evidence.sourceIds.map(sourceId => evidenceSources[sourceId].url), [
     'https://www.openstreetmap.org/way/136340702/history/5',
     'https://www.openstreetmap.org/way/352859826/history/4',
