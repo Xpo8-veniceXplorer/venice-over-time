@@ -233,6 +233,12 @@ test('no ordinary wall keeps a placeholder height in 1500–Today outside the do
     }
   }
   assert.deepEqual([...new Set(unexplained)], [])
+  // The held Giudecca walls keep their massing in every edition, and the bake records why.
+  for (const era of ['1500', 'c1729', '1846', 'c1886', '1913']) {
+    for (const id of ['osm-20804210-9012c7bd7c0d2a73', 'osm-20804210-f6726d0537930a01']) {
+      assert.equal(overrides.storeyRuleExceptions[era][id], 'held', `${era} ${id}`)
+    }
+  }
   // The pipeline heights replace every other placeholder in 1997 and Today.
   for (const era of ['1997', 'today']) assert.ok(overrides.pipelineHeights[era] > 5000, era)
   // The storey rule covers the stock outside the 1808 cadastre and on later ground in 1500–1913.
@@ -373,4 +379,25 @@ test('later reclamations and unfilled canals stay open water in 1500 and c. 1729
     }
   }
   assert.ok(lots > 20)
+})
+
+test('the 1579–85 Corderie leave their 1808 ropewalk open in 1500 and stand from c. 1729', () => {
+  const { features } = JSON.parse(readFileSync(new URL('../data/district-work/castello-c1886-arsenale.json', import.meta.url), 'utf8'))
+  const [outline] = features.find(({ properties }) => properties.id === 'castello-arsenale-corderie-c1886').geometry.coordinates
+  const ropewalk = 'roof-epfl1808-15821-block-78919b54f795e260'
+  assert.equal(overview.some(p => p.building_id === ropewalk && p.first <= 0), false)
+  assert.ok(overview.some(p => p.building_id === ropewalk && p.tier === 'wall' && p.first <= 1 && p.last >= 1))
+  // Sample the length of the ropewalk: nothing stands there in 1500, the unit does in c. 1729.
+  const xs = outline.map(([x]) => x)
+  const ys = outline.map(([, y]) => y)
+  let inside = 0
+  for (let x = Math.min(...xs); x <= Math.max(...xs); x += 0.00004) {
+    for (let y = Math.min(...ys); y <= Math.max(...ys); y += 0.00002) {
+      if (!insideRing([x, y], outline)) continue
+      inside++
+      assert.equal(wallAt([x, y], 0, 16, true), undefined, `1500 ${x} ${y}`)
+      assert.equal(wallAt([x, y], 1, 16, true)?.properties.building_id, ropewalk, `c1729 ${x} ${y}`)
+    }
+  }
+  assert.ok(inside > 30)
 })

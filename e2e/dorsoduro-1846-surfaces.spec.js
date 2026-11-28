@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test'
 // encloses each registered edge, so a click there opens the parcel's own record. Each pick gives
 // [x, y, bearing, owner, kind]: the enclosing parcel, a visible face or roof of the kept wall, and a neighbour.
 // The stock walls at 14822 and 12813 were kept only for those retired edges, so their parcels replace them
-// (data/domestic-facade-retirements.json) and the former roof picks open the parcel.
+// (data/domestic-facade-retirements.json) and the former roof picks open the parcel's roof.
 const parcels = [
   {
     parcel: '11920', id: 'osm-18047380-908f3e9ca01f1eef', center: '12.32694,45.43524',
@@ -13,12 +13,12 @@ const parcels = [
   },
   {
     parcel: '14822', id: 'osm-19269730-f79c2941a3fbb3e6', center: '12.32934,45.42917',
-    picks: [[654, 352, 195, 'epfl1808-5369', 'enclosing'], [640, 363, 195, 'epfl1808-5369', 'enclosing'],
+    picks: [[654, 352, 195, 'epfl1808-5369', 'enclosing'], [640, 363, 195, 'epfl1808-5369', 'roof'],
       [513, 327, 195, 'epfl1808-5380', 'neighbor']],
   },
   {
     parcel: '12813', id: 'osm-20901570-ccdcce7d0c35b5a6', center: '12.32307,45.43566',
-    picks: [[608, 351, 15, 'epfl1808-3131', 'enclosing'], [639, 341, 195, 'epfl1808-3131', 'enclosing'],
+    picks: [[608, 351, 15, 'epfl1808-3131', 'enclosing'], [639, 341, 195, 'epfl1808-3131', 'roof'],
       [641, 264, 195, 'epfl1808-3151', 'neighbor']],
   },
 ]

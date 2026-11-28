@@ -734,17 +734,22 @@ class Carryback:
         return changes, round(storeys * STOREY, 2)
 
 
-def kept_heights(carryback, classes, pieces, stock_heights, bespoke, extra, special, plan):
+def kept_reason(identifier, edition, bespoke, extra, special):
+    """Why a stock wall keeps its own massing, if it does."""
+    return (','.join(bespoke[edition][identifier]) if identifier in bespoke.get(edition, {}) else
+            'held' if (edition, identifier) in extra else
+            'special:' + special[edition][identifier] if identifier in special.get(edition, {}) else None)
+
+
+def kept_heights(carryback, classes, pieces, stock_heights, bespoke, extra, special, plan, exceptions=None):
     """Plan pipeline heights for the stock walls kept where no 1808 parcel or block exists. Walls with their own
     treatment keep their massing. Returns those exceptions by edition with the reason."""
-    exceptions = defaultdict(dict)
+    exceptions = exceptions or defaultdict(dict)
     for (identifier, edition), geometries in sorted(pieces.items()):
         kind = classes[edition].get(identifier)
         if kind not in STOREY_NOTES:
             continue
-        reason = (','.join(bespoke[edition][identifier]) if identifier in bespoke.get(edition, {}) else
-                  'held' if (edition, identifier) in extra else
-                  'special:' + special[edition][identifier] if identifier in special.get(edition, {}) else None)
+        reason = kept_reason(identifier, edition, bespoke, extra, special)
         if reason:
             exceptions[edition][identifier] = reason
             continue
@@ -909,12 +914,16 @@ def integrate_blocks(buildings, periods, context, carryback, masks, omitted, bes
     pieces, others, stock_heights = stock_pieces(buildings, BLOCK_EDITIONS, project)
     classes = defaultdict(dict)
     plan = defaultdict(dict)
+    exceptions = defaultdict(dict)
     for (identifier, edition), geometries in sorted(pieces.items()):
         footprint = union_all(geometries)
-        if identifier in bespoke.get(edition, {}) or (edition, identifier) in extra:
-            kind = 'bespoke'
-        elif identifier in special.get(edition, {}):
-            kind = 'special:' + special[edition][identifier]
+        if identifier in bespoke.get(edition, {}) or (edition, identifier) in extra or identifier in special.get(edition, {}):
+            kind = ('bespoke' if identifier in bespoke.get(edition, {}) or (edition, identifier) in extra
+                    else 'special:' + special[edition][identifier])
+            # Outside the cadastre and on later ground such a wall would otherwise take the storey rule.
+            if not context.coverage.contains(footprint.representative_point()) or \
+                    context.register_share(footprint) < REGISTER_SHARE:
+                exceptions[edition][identifier] = kept_reason(identifier, edition, bespoke, extra, special)
         elif footprint.intersection(traces[edition]).area >= 0.5 * footprint.area:
             # A traced group without roof units stands here, such as the Giudecca frontages.
             kind = 'retired'
@@ -929,7 +938,7 @@ def integrate_blocks(buildings, periods, context, carryback, masks, omitted, bes
         classes[edition][identifier] = kind
         if kind.startswith(('event:', 'persisted:')):
             plan[identifier][edition] = carryback.carried(kind, identifier, stock_heights[identifier])
-    exceptions = kept_heights(carryback, classes, pieces, stock_heights, bespoke, extra, special, plan)
+    exceptions = kept_heights(carryback, classes, pieces, stock_heights, bespoke, extra, special, plan, exceptions)
     retire(buildings, {identifier: {edition for edition in BLOCK_EDITIONS if classes[edition].get(identifier) == 'retired'}
                        for identifier in {i for rows in classes.values() for i, kind in rows.items() if kind == 'retired'}})
 

@@ -271,7 +271,7 @@ stock_only_masks = [
         (45.0987, 26.7992), (45.1347, 26.7758), (45.0836, 26.6761),
     ])),
     (0, 4, project(Point(12.31939, 45.42862)).buffer(100)),  # Molino Stucky
-    (0, 0, corderie := project(Point(12.3528, 45.4343)).buffer(106)),  # post-1500 Corderie
+    (0, 0, project(Point(12.3528, 45.4343)).buffer(106)),  # post-1500 Corderie
 ]
 build_masks.extend(stock_only_masks)
 
@@ -1242,8 +1242,11 @@ if __name__ == '__main__':
         if props['tier'] == 'wall' and props['building_id'] in special_stock[0]:
             for edition in range(props['first']):
                 omitted_footprints[edition].append(project(make_valid(shape(item['geometry']))))
-    # The Corderie were built in 1579–83. The register's later fabric must not stand there in 1500.
-    omitted_footprints[0].append(corderie)
+    # The Corderie were rebuilt in 1579–85. The 1808 outline of the ropewalk leaves the 1500 roof units open there.
+    corderie_1808, = (project(shape(item['geometry'])) for item in
+                      json.loads((ROOT / 'data/district-work/castello-c1886-arsenale.json').read_text())['features']
+                      if item['properties']['id'] == 'castello-arsenale-corderie-c1886')
+    omitted_footprints[0].append(corderie_1808.buffer(0.5, join_style='mitre'))
     blocks = bake.integrate_blocks(buildings, periods, pipelines, carryback, parcel_masks, omitted_footprints, bespoke,
                                    held_variants, special_stock, building, evidence)
     parcels = bake.integrate_parcels(buildings, periods, pipelines, carryback, parcel_masks, omitted_footprints, bespoke,
