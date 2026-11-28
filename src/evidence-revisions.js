@@ -188,7 +188,7 @@ function preDockWater(edition, sources, footprint, date, note) {
   return {
     ...revision('castello', edition, edition, 'Lagoon off the Arsenale before the dry docks',
       'Laguna davanti all’Arsenale prima dei bacini di carenaggio', [...sources, 'arsenale-works'], [docks], note),
-    grades: { position: 'C', footprint, height: 'D', roof: 'D', appearance: 'B', date },
+    grades: { position: 'C', footprint, height: 'D', roof: 'N', appearance: 'B', date },
   }
 }
 
@@ -280,7 +280,7 @@ export const revisions = {
       [pensieriGeometry, pensieriSurvey], [pensieriFill], bi(
         'The 1846 survey shows a street on the filled canal. This flat outline follows the 1808 channel and crossing. Paving, street level and the exact limits of the old mouth remain uncertain.',
         'Il rilievo del 1846 mostra una strada sul rio interrato. La sagoma piana segue il rio e l’attraversamento del 1808. Pavimentazione, quota stradale e limiti esatti dell’antica foce restano incerti.')),
-    grades: { position: 'C', footprint: 'C', height: 'D', roof: 'D', appearance: 'B', date: 'B' },
+    grades: { position: 'C', footprint: 'C', height: 'D', roof: 'N', appearance: 'B', date: 'B' },
     attributes: {
       position: { grade: 'C', sourceIds: [pensieriGeometry, pensieriSurvey], note: bi(
         'Combatti locates the filled corridor along the former canal.',
@@ -291,9 +291,9 @@ export const revisions = {
       height: { grade: 'D', sourceIds: [], note: bi(
         'The surface is flat in the model. The historical street level is unknown.',
         'Nel modello la superficie è piana. La quota storica della strada è sconosciuta.') },
-      roof: { grade: 'D', sourceIds: [], note: bi(
-        'The open street has no modeled roof.',
-        'La strada è all’aperto e il modello non prevede coperture.') },
+      roof: { grade: 'N', sourceIds: [], note: bi(
+        'The open street has no roof.',
+        'La strada è all’aperto e non ha copertura.') },
       appearance: { grade: 'B', sourceIds: [pensieriSurvey], note: bi(
         'The depiction supports the street class. The paving and its finish remain unknown.',
         'La pianta documenta la presenza della strada. Pavimentazione e finitura restano sconosciute.') },
@@ -330,8 +330,12 @@ export const revisions = {
   'santelena-parade-ground': revision('castello', 4, 5, 'Sant’Elena parade ground', 'Piazza d’armi di Sant’Elena', ['c1886', '1913']),
   'eastern-castello-before-gardens': revision('castello', 0, 1, 'Eastern Castello before the gardens', 'Castello orientale prima dei giardini', ['c1729', '1846']),
   giardini: revision('castello', 2, 5, 'Giardini waterfront', 'Fronte d’acqua dei Giardini', ['1846', '1913'], giardini),
-  'giardini-first-pavilions': revision('castello', 5, 5, 'First exhibition buildings', 'Primi edifici espositivi', ['1913'], giardini,
-    bi('The 1895 exhibition and 1907 pavilion establish early buildings. Check each footprint and roof against a dated pavilion record.', 'L’esposizione del 1895 e il padiglione del 1907 documentano i primi edifici. Verificare ogni pianta e copertura sui documenti datati dei padiglioni.')),
+  // The label and note describe the pavilions, whose roofs remain to be checked, so the roof keeps a grade.
+  'giardini-first-pavilions': {
+    ...revision('castello', 5, 5, 'First exhibition buildings', 'Primi edifici espositivi', ['1913'], giardini,
+      bi('The 1895 exhibition and 1907 pavilion establish early buildings. Check each footprint and roof against a dated pavilion record.', 'L’esposizione del 1895 e il padiglione del 1907 documentano i primi edifici. Verificare ogni pianta e copertura sui documenti datati dei padiglioni.')),
+    grades: { position: 'C', footprint: 'C', height: 'C', roof: 'C', appearance: 'C', date: 'C' },
+  },
   'arsenale-basin-divider': revision('castello', 0, 3, 'Divider between the Arsenale basins', 'Isola divisoria fra le darsene dell’Arsenale', ['c1863', 'arsenale-works'], [basin]),
   'arsenale-before-dry-docks': preDockWater(0, ['1500', 'c1729', 'today'], 'D', 'C', bi(
     'De’ Barbari shows open lagoon beyond the Arsenale enclosure. The map uses Ughi’s later bank as a schematic guide at the site of the future dry docks. The 1500 shoreline and openings remain uncertain. The revision joins the surrounding lagoon above San Pietro.',
@@ -350,7 +354,7 @@ export const revisions = {
       ['arsenale-works', 'c1886', 'today'], [], bi(
         'The 1880 and 1881 works plans show Maggiore and Minore with open water to the east. Piemonte belongs to the 1903–1917 expansion. The guidebook inset obscures the local shore. The scene uses a schematic edge between the paired docks and the later headland. Construction progress in 1913 remains uncertain.',
         'Le piante dei lavori del 1880 e del 1881 mostrano il Maggiore e il Minore con acque aperte a est. Il Piemonte appartiene all’ampliamento del 1903–1917. Il riquadro della guida nasconde la riva. La scena usa un margine schematico tra i due bacini e il promontorio successivo. Resta incerto lo stato dei lavori nel 1913.')),
-    grades: { position: 'C', footprint: 'D', height: 'D', roof: 'D', appearance: 'B', date: 'C' },
+    grades: { position: 'C', footprint: 'D', height: 'D', roof: 'N', appearance: 'B', date: 'C' },
   },
   'arsenale-darsena-channels': revision('castello', 0, 3, 'Arsenale channels before the basin works', 'Canali dell’Arsenale prima dei lavori alle darsene', ['c1863', 'arsenale-works'], [basin]),
   'san-giorgio-before-harbor-wall': revision('san-marco', 0, 1,
@@ -363,7 +367,7 @@ export const revisions = {
       ['1500', 'c1729', 'cadastre-1808', '1846', 'today'], placeEvents['via-garibaldi'], bi(
         'Ughi shows an open canal between two fondamente. In the c. 1729 scene the reconstructed reach connects at Calle Loredana to the eastern reach retained in the modern base map. The connection is schematic. Bridge dimensions, quay heights and exact bank lines remain uncertain. The western reach was filled in 1807, and the plan revised through 1846 labels the street Strada Eugenia.',
         'Ughi mostra un rio aperto fra due fondamenta. Nella ricostruzione del 1729 circa il tratto ricostruito si raccorda presso calle Loredana al tratto orientale conservato nella cartografia moderna. Il raccordo è schematico. Restano incerte le dimensioni dei ponti, le quote delle rive e l’allineamento esatto delle sponde. Il tratto occidentale fu interrato nel 1807 e la pianta aggiornata fino al 1846 indica la via come Strada Eugenia.')),
-    grades: { position: 'C', footprint: 'C', height: 'D', roof: 'D', appearance: 'B', date: 'B' },
+    grades: { position: 'C', footprint: 'C', height: 'D', roof: 'N', appearance: 'B', date: 'B' },
   },
 }
 
@@ -443,10 +447,11 @@ for (const packet of [fishMarket, arsenale]) {
     })
   }
   for (const { properties } of packet.features) {
-    const { id, first, last, label, sourceIds, note, grades, height } = properties
+    const { id, first, last, label, sourceIds, note, grades, height, kind } = properties
     if (packet === arsenale && height === 0) continue
     const registry = height > 0 ? modeledVolumes : revisions
-    registry[id] = { area: packet.area, first, last, label, sourceIds, note, grades, events: [] }
+    // Open market ground has no roof (grade N).
+    registry[id] = { area: packet.area, first, last, label, sourceIds, note, grades: kind === 'land' ? { ...grades, roof: 'N' } : grades, events: [] }
   }
 }
 

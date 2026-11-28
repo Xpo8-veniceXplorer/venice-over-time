@@ -22,7 +22,7 @@ const probes = new Map([
   ['giudecca-1846-palada-south-bank-east-range', [12.32788643, 45.42453233]],
 ])
 const expected = new Map([
-  ['giudecca-1846-san-biagio-garden', 'CBDDBB'],
+  ['giudecca-1846-san-biagio-garden', 'CBDNBB'],
   ['giudecca-1846-convertite-quay-courts', 'CBDDDB'],
   ['giudecca-1846-palada-south-bank-east-range', 'CBDDDB'],
 ])

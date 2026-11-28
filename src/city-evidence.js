@@ -85,6 +85,12 @@ const ordinaryNotes = [
   bi('Ordinary forms combine OpenStreetMap with ARPAV building outlines and eaves. Regional survey dates vary. Inspect an individual building to distinguish a reused measurement from estimated massing.', 'Le forme ordinarie combinano OpenStreetMap con sagome e quote di gronda ARPAV. Le date di rilievo variano. Selezionando un edificio si distinguono le misure riutilizzate dalle stime dei volumi.'),
 ]
 
+const openDeck = bi('The bridge deck is open, so it has no roof.', 'L’impalcato del ponte è scoperto e non ha copertura.')
+const openChannel = bi('The structure is absent in this edition, and the open channel has no height or roof.',
+  'In questa edizione la struttura è assente e il canale aperto non ha altezza né copertura.')
+const openSurface = bi('This revision is an open surface of water, ground, paving, deck or track, so it has no roof.',
+  'Questa revisione è una superficie scoperta d’acqua, di terreno, di pavimentazione, di passerella o di binari, perciò non ha copertura.')
+
 const gambaraWallId = 'osm-19269730-c4878cc25064f2d5'
 const feniceStageHouseId = 'osm-813451654'
 
@@ -376,8 +382,10 @@ export function featureEvidence(eraId, id) {
     const { area, first, last, label, note, events } = revision
     const sourceIds = [...new Set([...revision.sourceIds, ...events.flatMap(({ sourceIds }) => sourceIds)])]
     const state = edition >= first && edition <= last ? 'present' : 'outside-edition'
-    const grades = revision.grades ? evidenceAttributes.map(attribute => revision.grades[attribute]) : volume ? 'CCDDDC' : 'CCCCCC'
+    // Revisions are flat surfaces of water, ground, paving, decks or track, so by default they have no roof.
+    const grades = revision.grades ? evidenceAttributes.map(attribute => revision.grades[attribute]) : volume ? 'CCDDDC' : 'CCCNCC'
     const record = entry(id, area, state, label, grades, sourceIds, note, events)
+    if (!volume && record.attributes.roof.grade === 'N') record.attributes.roof.note = openSurface
     Object.assign(record.attributes, revision.attributes)
     return record
   }

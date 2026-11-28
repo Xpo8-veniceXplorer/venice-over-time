@@ -36,15 +36,16 @@ function surface(label, source, position, footprint, note, planted = false) {
   return {
     area: 'giudecca', first: 2, last: 2, label, note, events: [],
     sourceIds: [source, controls],
-    grades: { position: 'C', footprint: 'B', height: 'D', roof: 'D', appearance: planted ? 'B' : 'D', date: 'B' },
+    grades: { position: 'C', footprint: 'B', height: 'D', roof: planted ? 'N' : 'D', appearance: planted ? 'B' : 'D', date: 'B' },
     attributes: {
       position: { grade: 'C', sourceIds: [source, controls], note: position },
       footprint: { grade: 'B', sourceIds: [source], note: footprint },
       height: { grade: 'D', sourceIds: [source], note: bi(
         'The plan gives no heights. This surface is drawn at ground level.',
         'La pianta non riporta quote. La superficie è rappresentata al livello del suolo.') },
-      roof: { grade: 'D', sourceIds: [source], note: planted ? bi(
-        'The depicted ground is open.', 'La pianta mostra uno spazio aperto.') : bi(
+      // Open planted ground has no roof (grade N).
+      roof: { grade: planted ? 'N' : 'D', sourceIds: [source], note: planted ? bi(
+        'The depicted ground is open, so it has no roof.', 'La pianta mostra uno spazio aperto, che non ha copertura.') : bi(
         'The plan leaves roof shapes and coverings unresolved.', 'La pianta non permette di riconoscere la forma e i materiali delle coperture.') },
       appearance: { grade: planted ? 'B' : 'D', sourceIds: [source], note: colour },
       date: { grade: 'B', sourceIds: [source], note: bi(
