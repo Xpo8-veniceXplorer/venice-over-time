@@ -7,7 +7,6 @@
       "giardini-napoleonici-reclamation",
       "libreria-sansoviniana-built",
       "palazzo-grassi-built",
-      "piazzale-roma",
       "procuratie-nuove-built",
       "redentore-built",
       "rielo-de-la-lanza-fill",
@@ -72,7 +71,7 @@
       },
       "santa-croce": {
         "blockGroups": 105,
-        "roofUnits": 1577,
+        "roofUnits": 1580,
         "traceMatches": 0
       }
     },
@@ -84,7 +83,6 @@
       "giardini-napoleonici-reclamation": 5,
       "libreria-sansoviniana-built": 4,
       "palazzo-grassi-built": 2,
-      "piazzale-roma": 1,
       "procuratie-nuove-built": 4,
       "rielo-de-la-lanza-fill": 2,
       "rielo-de-san-sebastian-fill": 8,
@@ -108,8 +106,8 @@
       "trinita-cleared-for-salute": 4,
       "via-eugenia-fill": 8
     },
-    "gzipBytes": 2484984,
-    "roofUnits": 15857,
+    "gzipBytes": 2485427,
+    "roofUnits": 15860,
     "traceOverlap": {
       "cannaregio-ca-doro-site-1500": {
         "block-21530260538e325b": 1.0
@@ -182,6 +180,7 @@
       "fondamente-nove-sacche-filled",
       "giardini-napoleonici-demolitions",
       "granai-di-terranova-demolished",
+      "piazzale-roma",
       "procuratie-nuove-site-cleared",
       "sacca-fisola-completed",
       "san-basilio-demolished",
@@ -199,7 +198,6 @@
       "fenice-first-theatre",
       "giardini-napoleonici-reclamation",
       "palazzo-grassi-built",
-      "piazzale-roma",
       "rielo-de-la-lanza-fill",
       "rielo-de-san-sebastian-fill",
       "rielo-de-san-toma-fill",
@@ -259,7 +257,7 @@
       },
       "santa-croce": {
         "blockGroups": 105,
-        "roofUnits": 1577,
+        "roofUnits": 1580,
         "traceMatches": 3
       }
     },
@@ -271,7 +269,6 @@
       "giardini-napoleonici-reclamation": 5,
       "libreria-sansoviniana-built": 1,
       "palazzo-grassi-built": 2,
-      "piazzale-roma": 1,
       "procuratie-nuove-built": 1,
       "rielo-de-la-lanza-fill": 2,
       "rielo-de-san-sebastian-fill": 8,
@@ -294,8 +291,8 @@
       "santa-lucia-church-demolished": 1,
       "via-eugenia-fill": 8
     },
-    "gzipBytes": 2473005,
-    "roofUnits": 15926,
+    "gzipBytes": 2473392,
+    "roofUnits": 15929,
     "traceOverlap": {
       "cannaregio-calle-ghetto-novo-bank-block-1729": {
         "block-f4ba7ebb2a942e32": 0.687
@@ -379,6 +376,7 @@
     "unresolvedEvents": [
       "giardini-napoleonici-demolitions",
       "granai-di-terranova-demolished",
+      "piazzale-roma",
       "sacca-fisola-completed",
       "san-basilio-demolished",
       "san-geminiano-demolished",

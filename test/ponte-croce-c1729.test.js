@@ -5,6 +5,7 @@ import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
 import { evidenceEditionIds } from '../src/city-evidence.js'
 import { featureCard } from '../src/review-reader.js'
+import { tileFeatures, wallAt } from './support/tile-walls.js'
 
 const bridgeheadId = 'osm-20804300-2f35176fd10fb478'
 const eastWallId = 'osm-18047380-f9e49c6daa65d342'
@@ -41,7 +42,9 @@ test('both Ponte della Croce bridgehead tile fragments show the localized eviden
 
 test('the Ponte della Croce note is limited to the ordinary c. 1729 base wall', () => {
   const wall = wallInTile('35010/23461', bridgeheadId)
-  const eastWall = wallInTile('35011/23461', eastWallId)
+  // A c. 1729 block roof unit replaces the eastern stock wall. Take the wall drawn at its anchor.
+  const east = tileFeatures(16, 35011, 23461).find(({ properties: p }) => p.building_id === eastWallId && p.tier === 'wall')
+  const eastWall = wallAt([east.properties.building_lon, east.properties.building_lat], 1).properties
   const inlandWall = wallInTile('35011/23460', inlandWallId)
   for (const locale of ['en', 'it']) {
     for (const era of evidenceEditionIds.filter(id => id !== 'c1729')) {

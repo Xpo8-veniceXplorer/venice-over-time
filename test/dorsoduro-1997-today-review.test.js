@@ -8,6 +8,14 @@ import { featureEvidence } from '../src/city-evidence.js'
 import { featureCard } from '../src/review-reader.js'
 import { evidenceAttributes } from '../src/evidence-editions.js'
 import { escape as html } from '../src/template.js'
+import { gunzipSync } from 'node:zlib'
+
+const todayHeights = JSON.parse(gunzipSync(readFileSync(new URL('../data/period-city/today-heights.json.gz', import.meta.url))))
+const city1997 = Object.fromEntries(JSON.parse(gunzipSync(readFileSync(new URL('../data/period-city/city-1997.geojson.gz', import.meta.url))))
+  .features.map(({ id, properties }) => [id, properties]))
+// The pipeline value each edition's re-bake applies. A 1997 wall without a 1997 row carries the Today estimate back.
+const pipelineHeight = { 6: id => city1997[id]?.height ?? todayHeights[id]?.height, 7: id => todayHeights[id]?.height }
+const pipelineSource = { 6: 'period-city-1997', 7: 'period-city-today' }
 
 test('The Salute and San Stae landing shelters cite sources for every graded attribute', () => {
   for (const id of ['osm-19269730-97040a654017b1be', 'osm-19269730-4e070eaacc71335a']) {
@@ -104,7 +112,17 @@ test('The Dorsoduro 1997 and Today stage records draw the 5% sample from active 
         return layers.get(tile).filter(p => p.building_id === row.id && p.tier === 'wall' && p.first <= slot && slot <= p.last)
       })
       assert.equal(walls.length, row.parts, `${era} draw ${row.draw}`)
-      assert.equal(walls[0].height, row.tileHeightM, `${era} draw ${row.draw}`)
+      // The stage records keep the heights they reviewed. The re-bake after the CTRN attachment (PR #256)
+      // applies the new 1997 and Today estimates, so a pipeline wall carries its lookup value. A tall component
+      // that keeps its tagged extract height (osm-render-height) and a wall outside the pipeline keep the
+      // reviewed height.
+      for (const [part, wall] of walls.entries()) {
+        if (wall.height_source === pipelineSource[slot] && wall.height_method !== 'osm-render-height') {
+          assert.ok(Math.abs(wall.height - pipelineHeight[slot](row.id)) < 0.006, `${era} draw ${row.draw} part ${part}`)
+        } else {
+          assert.equal(wall.height, row.tileHeightM, `${era} draw ${row.draw} part ${part}`)
+        }
+      }
       for (const attribute of evidenceAttributes) {
         const finding = row.attributes[attribute]
         assert.equal(finding.grade, walls[0][attribute + '_grade'] ?? 'C', `${era} draw ${row.draw} ${attribute}`)

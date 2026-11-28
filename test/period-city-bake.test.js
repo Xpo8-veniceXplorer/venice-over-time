@@ -11,7 +11,7 @@ import { evidenceCards } from '../src/evidence-cards/index.js'
 import { facadeTypeFor, typeFacadeEligible } from '../src/facade-types.js'
 import { featureCard } from '../src/review-reader.js'
 import { roofscapeBuffers } from '../src/roofscape.js'
-import { noFacade, parcelSources } from '../src/stock-sources.js'
+import { blockSource, noFacade, parcelSources } from '../src/stock-sources.js'
 import { keptClass, overrides } from './support/bake-overrides.js'
 import { insideRing, tileFeatures, wallAt } from './support/tile-walls.js'
 
@@ -40,11 +40,12 @@ test('a parcel wall appears in 1846–1913 with the grades, height, type and not
     assert.deepEqual(tileEvidence.records[wall.evidence_id].note, record.note)
   }
   assert.deepEqual([...new Set(walls.map(wall => wall.position_grade + wall.footprint_grade))], ['BA'])
-  // Every parcel wall carries all six grades and a resolvable evidence key.
+  // Every parcel wall carries all six grades and a resolvable evidence key. Churches, towers and monuments
+  // are carried back to the 1500 and c. 1729 block roof units as well.
   for (const wall of overview.filter(p => p.tier === 'wall' && parcelSources.includes(p.height_source))) {
     for (const attribute of attributes) assert.match(wall[attribute + '_grade'], /^[ABC]$/, wall.building_id)
     assert.ok(Object.hasOwn(tileEvidence.records, wall.evidence_id), wall.building_id)
-    assert.ok(wall.first >= 2 && wall.last <= 5, wall.building_id)
+    assert.ok(wall.first >= (wall.height_source === 'period-city-persisted' ? 0 : 2) && wall.last <= 5, wall.building_id)
   }
 })
 
@@ -213,33 +214,61 @@ test('stock that the post-1997 inventory omits draws nothing in 1997 and stays i
   assert.ok(Object.keys(download.omittedInBake).length >= 2)
 })
 
-test('no ordinary wall keeps a placeholder height in 1846–Today outside the documented exceptions', () => {
+test('no ordinary wall keeps a placeholder height in 1500–Today outside the documented exceptions', () => {
   const unexplained = []
   for (const wall of overview) {
     if (wall.tier !== 'wall' || wall.height_source !== 'atlas-modern-massing' || wall.height_grade !== 'D') continue
-    for (let edition = Math.max(2, wall.first); edition <= Math.min(7, wall.last); edition++) {
-      const reason = edition <= 5 ? keptClass(edition, wall.building_id) : overrides.modernKept[eras[edition]][wall.building_id]
-      // Outside the six sestieri (Giudecca, San Giorgio, San Michele and the port) and on land made
-      // after 1808 no parcel exists. Individual and special walls keep their reviewed massing.
-      if (!reason || !/^(outside-1808-coverage|post-1808-ground|bespoke|special|individual|signed-review)/.test(reason)) {
+    for (let edition = wall.first; edition <= Math.min(7, wall.last); edition++) {
+      // The edition's own class first: in 1500 and c. 1729 a held wall outside the cadastre is classed as bespoke.
+      const groups = overrides.keptStock[String(edition)] ?? {}
+      const own = Object.keys(groups).find(group => Array.isArray(groups[group])
+        ? groups[group].includes(wall.building_id) : Object.hasOwn(groups[group], wall.building_id))
+      const reason = edition <= 5 ? own ?? keptClass(edition, wall.building_id) : overrides.modernKept[eras[edition]][wall.building_id]
+      // Individual and special walls keep their reviewed massing. Stock outside the six sestieri and on
+      // land made after 1808 takes the storey rule unless the bake records why it keeps its massing.
+      const exception = edition <= 5 && overrides.storeyRuleExceptions[eras[edition]]?.[wall.building_id]
+      if (!exception && (!reason || !/^(bespoke|special|individual|signed-review)/.test(reason))) {
         unexplained.push(`${eras[edition]}/${wall.building_id}`)
       }
     }
   }
   assert.deepEqual([...new Set(unexplained)], [])
+  // The held Giudecca walls keep their massing in every edition, and the bake records why.
+  for (const era of ['1500', 'c1729', '1846', 'c1886', '1913']) {
+    for (const id of ['osm-20804210-9012c7bd7c0d2a73', 'osm-20804210-f6726d0537930a01']) {
+      assert.equal(overrides.storeyRuleExceptions[era][id], 'held', `${era} ${id}`)
+    }
+  }
   // The pipeline heights replace every other placeholder in 1997 and Today.
   for (const era of ['1997', 'today']) assert.ok(overrides.pipelineHeights[era] > 5000, era)
+  // The storey rule covers the stock outside the 1808 cadastre and on later ground in 1500–1913.
+  const typology = overview.filter(p => p.tier === 'wall' && p.height_source === 'period-city-typology')
+  assert.ok(typology.some(p => p.first === 0) && typology.some(p => p.last === 5))
+  for (const wall of typology) {
+    assert.equal(wall.height_grade, 'C', wall.building_id)
+    assert.ok(wall.last <= 5, wall.building_id)
+    if (wall.height_method === 'footprint-area') assert.ok([2, 3, 4].map(n => n * 3.1).some(h => Math.abs(h - wall.height) < 0.01) ||
+      (wall.first === 0 && Math.abs(wall.height - 6.2) < 0.01), wall.building_id)
+  }
 })
 
-test('every 1846–1913 evidence card keeps its stock wall and still opens its card', () => {
+test('every 1500–1913 evidence card keeps its stock wall and still opens its card', () => {
   const cards = evidenceCards.flatMap(({ id, edition, match, slot }) => [edition].flat()
-    .filter(era => [2, 3, 4, 5].includes(eras.indexOf(era)))
+    .filter(era => [0, 1, 2, 3, 4, 5].includes(eras.indexOf(era)))
     .flatMap(era => [match.building ?? match.sample ?? []].flat()
       .filter(building => building.startsWith('osm-')).map(building => ({ id, era, building, slot }))))
   assert.ok(cards.length >= 10)
   for (const { era, building } of cards) {
     // Outside the six sestieri the stock stays as it was.
     assert.ok(['bespoke', 'outside-1808-coverage'].includes(keptClass(eras.indexOf(era), building)), `${era}/${building}`)
+  }
+  // The 1500 Santa Sofia frontage card and the c. 1729 Ponte della Croce chimney resolve on their kept walls.
+  for (const [era, building, marker] of [['1500', 'osm-19269730-6bc29ff16551f6c3', /Santa Sofia/],
+    ['c1729', 'osm-20804300-2f35176fd10fb478', /data-ponte-croce-chimney-evidence/]]) {
+    const edition = eras.indexOf(era)
+    const kept = overview.find(p => p.building_id === building && p.tier === 'wall' && p.first <= edition && p.last >= edition)
+    assert.equal(kept.height_source, 'atlas-modern-massing', era)
+    for (const locale of ['en', 'it']) assert.match(featureCard(era, 'ordinary-building', locale, kept), marker, `${era} ${locale}`)
   }
   // The 1913 Bragora frontage card still resolves on its baked wall.
   const wall = overview.find(p => p.building_id === 'osm-19269730-85198f5bbbd31cdc' && p.tier === 'wall' &&
@@ -262,4 +291,113 @@ test('churches, towers and other non-houses carry the no-façade type and draw n
   assert.equal(typeFacadeEligible('1846', { ...house, facade_type: 'palazzetto' }), true)
   assert.deepEqual(facadeTypeFor({ ...house, facade_type: 'palazzetto' }), { type: 'palazzetto', basis: 'tiles' })
   assert.equal(typeFacadeEligible('1846', { ...house, facade_type: noFacade }), false)
+})
+
+const blockRecords = Object.fromEntries(['1500', 'c1729'].map(era => [era, new Map(JSON.parse(gunzipSync(readFileSync(
+  new URL(`../data/period-city/blocks-${era}.geojson.gz`, import.meta.url)))).features.map(({ properties }) => [properties.id, properties]))]))
+
+test('block roof units stand in 1500 and c. 1729 with the grades, height, type and events of their export record', () => {
+  for (const [edition, era] of [[0, '1500'], [1, 'c1729']]) {
+    const walls = overview.filter(p => p.tier === 'wall' && p.height_source === blockSource && p.first <= edition && p.last >= edition)
+    assert.ok(new Set(walls.map(p => p.building_id)).size > 14000, era)
+    for (const wall of walls) {
+      const record = blockRecords[era].get(wall.building_id)
+      assert.ok(record, wall.building_id)
+      assert.deepEqual([wall.first, wall.last], [edition, edition], wall.building_id)
+      assert.deepEqual(attributes.map(attribute => wall[attribute + '_grade']), attributes.map(attribute => record.grades[attribute]))
+      assert.ok(tileEvidence.records[wall.evidence_id].note.en.startsWith(record.note.en), wall.building_id)
+      assert.equal(String(wall.event_ids ?? ''), [...record.events].sort().join(','), wall.building_id)
+      // A group outline is drawn only where the group has no roof units. It takes the height fallback for its type.
+      if (record.kind === 'block-group') assert.equal(wall.facade_type, undefined, wall.building_id)
+      else assert.ok([record.type, noFacade].includes(wall.facade_type), wall.building_id)
+      // In 1500 a church, tower or chapel keeps the 1808 estimate that the storey reduction for housing lowered.
+      assert.ok(wall.height === record.height || (edition === 0 && wall.facade_type === noFacade && wall.height > record.height),
+        wall.building_id)
+    }
+    // Only the Giudecca traces and the restored predecessors draw a group outline.
+    const groups = new Set(walls.filter(p => blockRecords[era].get(p.building_id).kind === 'block-group').map(p => p.building_id))
+    assert.ok([...groups].every(id => id.startsWith('block-giudecca-') || id.startsWith('block-before-')), era)
+  }
+})
+
+test('the inspector shows a block roof unit with its period source in English and Italian', () => {
+  for (const [era, edition, period] of [['1500', 0, 'clevelandart.org/art/1949.565'], ['c1729', 1, 'loc.gov/item/2006629148']]) {
+    const wall = overview.find(p => p.tier === 'wall' && p.height_source === blockSource && p.first === edition &&
+      p.building_id.startsWith('roof-epfl1808-') && !p.event_ids && p.facade_type === 'casa')
+    assert.ok(wall, era)
+    for (const [locale, form] of [['en', 'Roof unit of a block carried back from the 1808 cadastre'],
+      ['it', 'Unità di tetto di un isolato desunto dal catasto del 1808']]) {
+      const card = featureCard(era, 'ordinary-building', locale, wall)
+      assert.ok(card.includes(form), `${era} ${locale}`)
+      assert.ok(card.includes(`${era} / ${wall.building_id}`), `${era} ${locale}`)
+      const grades = [...card.matchAll(/<summary>([A-D]) · /g)].slice(0, 6).map(([, grade]) => grade)
+      assert.deepEqual(grades, ['C', 'C', 'C', 'C', 'C', 'C'], `${era} ${locale}`)
+      assert.ok(card.includes(period) && card.includes('zenodo.16761169'), `${era} ${locale}`)
+    }
+  }
+})
+
+test('Santa Lucia stands in 1500 and c. 1729 and cites the demolition that clears it', () => {
+  for (const edition of [0, 1]) {
+    // The event names the two 1808 polygons of the church, way/18307 and way/18308 (geometry 15873).
+    const church = overview.filter(p => p.tier === 'wall' && p.first <= edition && p.last >= edition &&
+      /^roof-epfl1808-15873-way-1830[78]-/.test(p.building_id))
+    assert.ok(church.length, eras[edition])
+    for (const wall of church) {
+      assert.equal(wall.facade_type, noFacade)
+      assert.ok(String(wall.event_ids).split(',').includes('santa-lucia-church-demolished'))
+    }
+  }
+  const { effect } = events.events.find(({ id }) => id === 'santa-lucia-church-demolished')
+  assert.ok(effect.before.includes(1) && effect.after.includes(3))
+})
+
+test('later reclamations and unfilled canals stay open water in 1500 and c. 1729', () => {
+  const { features } = JSON.parse(readFileSync(new URL('../public/city/revisions.geojson', import.meta.url), 'utf8'))
+  const waters = features.filter(({ geometry, properties: p }) => p.kind === 'water' && p.first <= 1 &&
+    ['Polygon', 'MultiPolygon'].includes(geometry.type))
+  for (const id of ['fondamente-nove-sacche-filled-before', 'eastern-castello-before-gardens', 'campo-di-marte-earlier-water',
+    'santelena-modern-reclamation', 'rio-dei-ognissanti-fill-before']) {
+    assert.ok(waters.some(({ properties }) => properties.id === id), id)
+  }
+  const inside = (point, geometry) => (geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates)
+    .some(([outline, ...holes]) => insideRing(point, outline) && !holes.some(hole => insideRing(point, hole)))
+  for (const wall of overview.filter(p => p.tier === 'wall' && p.height_source === blockSource)) {
+    for (const { geometry, properties } of waters) {
+      if (properties.first > wall.last || properties.last < wall.first) continue
+      assert.ok(!inside([wall.building_lon, wall.building_lat], geometry), `${properties.id} / ${wall.building_id}`)
+    }
+  }
+  // The Fondamente Nove lots behind the 1588–1607 quay draw nothing in 1500 and stand in c. 1729.
+  const band = features.find(({ properties }) => properties.id === 'fondamente-nove-sacche-filled-before')
+  let lots = 0
+  for (let lng = 12.3372; lng < 12.3455; lng += 0.0003) {
+    for (let lat = 45.4398; lat < 45.4452; lat += 0.0002) {
+      if (!inside([lng, lat], band.geometry)) continue
+      assert.equal(wallAt([lng, lat], 0, 16, true), undefined, `1500 ${lng} ${lat}`)
+      if (wallAt([lng, lat], 1, 16, true)) lots++
+    }
+  }
+  assert.ok(lots > 20)
+})
+
+test('the 1579–85 Corderie leave their 1808 ropewalk open in 1500 and stand from c. 1729', () => {
+  const { features } = JSON.parse(readFileSync(new URL('../data/district-work/castello-c1886-arsenale.json', import.meta.url), 'utf8'))
+  const [outline] = features.find(({ properties }) => properties.id === 'castello-arsenale-corderie-c1886').geometry.coordinates
+  const ropewalk = 'roof-epfl1808-15821-block-78919b54f795e260'
+  assert.equal(overview.some(p => p.building_id === ropewalk && p.first <= 0), false)
+  assert.ok(overview.some(p => p.building_id === ropewalk && p.tier === 'wall' && p.first <= 1 && p.last >= 1))
+  // Sample the length of the ropewalk: nothing stands there in 1500, the unit does in c. 1729.
+  const xs = outline.map(([x]) => x)
+  const ys = outline.map(([, y]) => y)
+  let inside = 0
+  for (let x = Math.min(...xs); x <= Math.max(...xs); x += 0.00004) {
+    for (let y = Math.min(...ys); y <= Math.max(...ys); y += 0.00002) {
+      if (!insideRing([x, y], outline)) continue
+      inside++
+      assert.equal(wallAt([x, y], 0, 16, true), undefined, `1500 ${x} ${y}`)
+      assert.equal(wallAt([x, y], 1, 16, true)?.properties.building_id, ropewalk, `c1729 ${x} ${y}`)
+    }
+  }
+  assert.ok(inside > 30)
 })

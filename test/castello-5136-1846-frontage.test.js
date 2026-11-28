@@ -9,20 +9,29 @@ import { Matrix4, OrthographicCamera, Vector3 } from 'three'
 import { castello5136Frontage } from '../src/castello-5136-1846-frontage.js'
 import { featureCard } from '../src/review-reader.js'
 import { installSceneDoubles } from './support/scene-entry.js'
+import { wallAt } from './support/tile-walls.js'
 
 const { id, wallId, edge } = castello5136Frontage
 const tile = { x: 35014, y: 23461, z: 16 }
 const buildings = new VectorTile(new Pbf(readFileSync(new URL(
   '../public/city/tiles/16/35014/23461.pbf', import.meta.url,
 )))).layers.buildings
-const features = Array.from({ length: buildings.length }, (_, i) => ({
+const editions = Array.from({ length: buildings.length }, (_, i) => ({
   ...buildings.feature(i).toGeoJSON(tile.x, tile.y, tile.z), tile,
-})).filter(({ properties: p }) => p.first <= 2 && p.last >= 2)
+}))
+const features = editions.filter(({ properties: p }) => p.first <= 2 && p.last >= 2)
+// The stock walls kept only for listed edges that are retired in 1846 give way to the 1808 parcel at their anchor
+// (data/domestic-facade-retirements.json).
+const drawnAt = stockId => {
+  const { properties } = editions.find(({ properties: p }) => p.building_id === stockId && p.tier === 'wall')
+  const parcel = wallAt([properties.building_lon, properties.building_lat], 2).properties.building_id
+  return features.find(({ properties: p }) => p.building_id === parcel && p.tier === 'wall')
+}
 const wall = features.find(({ properties: p }) => p.building_id === wallId && p.tier === 'wall')
 const roof = features.find(({ properties: p }) => p.building_id === wallId && p.tier === 'roof')
 const ridge = features.filter(({ properties: p }) => p.building_id === wallId && p.tier === 'ridge').at(-1)
-const neighbour = features.find(({ properties: p }) => p.building_id === 'osm-20223010-0fb0d360b3947015' && p.tier === 'wall')
-const house5002 = features.find(({ properties: p }) => p.building_id === 'osm-19269730-20c9d67ae4972b2f' && p.tier === 'wall')
+const neighbour = drawnAt('osm-20223010-0fb0d360b3947015')
+const house5002 = drawnAt('osm-19269730-20c9d67ae4972b2f')
 
 const { MercatorCoordinate } = maplibregl
 const origin = MercatorCoordinate.fromLngLat([12.335, 45.435])

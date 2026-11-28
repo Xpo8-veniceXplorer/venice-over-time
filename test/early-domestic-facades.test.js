@@ -13,6 +13,7 @@ import { attachOrdinaryFacades } from '../src/ordinary-facades.js'
 import { appearanceFor } from '../src/period-materials.js'
 import { featureCard } from '../src/review-reader.js'
 import { wallTone } from '../src/city-tones.js'
+import { wallAt } from './support/tile-walls.js'
 
 globalThis.location ??= new URL('https://example.org')
 const colourProperty = latest['paint_fill-extrusion']['fill-extrusion-color']
@@ -92,8 +93,11 @@ test('Cannaregio pairs one upper bay on the 1500 canal edge in the normal façad
   }
   const parts = tileFeatures.map(({ properties }) => properties).filter(p => p.building_id === tileWall.building_id)
   const wall = parts.find(p => p.tier === 'wall' && p.first === 0)
-  const neighbor = tileFeatures.find(({ properties: p }) =>
-    p.building_id === 'osm-20804300-e73ed44ea20169ab' && p.tier === 'wall' && p.first === 0).properties
+  // The block roof unit that replaced the neighbouring stock wall in 1500.
+  const anchor = tileFeatures.find(({ properties: p }) =>
+    p.building_id === 'osm-20804300-e73ed44ea20169ab' && p.tier === 'wall').properties
+  const neighbor = wallAt([anchor.building_lon, anchor.building_lat], 0).properties
+  assert.equal(neighbor.height_source, 'period-city-blocks')
   const pairEdge = [143407796, 96092696, 143407956, 96092820]
   assert.deepEqual(domesticFacadeFor('1500', wall).pairedWindows, pairEdge)
   const grid = (position, i) => [
@@ -147,7 +151,7 @@ test('Santa Croce pairs windows only on the registered c. 1729 south edge', () =
   const id = 'osm-20804300-e914268fea54670d'
   const controlId = 'osm-20804400-2e3b1cd5c3a6febf'
   const { properties } = tileFeatures.find(({ properties }) =>
-    properties.building_id === id && properties.tier === 'wall' && properties.first === 0)
+    properties.building_id === id && properties.tier === 'wall' && properties.first <= 1 && properties.last >= 1)
   const toGrid = (position, i) => [
     Math.round((origin.x + position.getX(i) * scale) * 2 ** 28),
     Math.round((origin.y - position.getY(i) * scale) * 2 ** 28),

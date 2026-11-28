@@ -68,7 +68,8 @@ for (const path of ['/', '/it/']) {
       await expect(map).toHaveAttribute('aria-busy', 'false')
       const canvas = map.locator('canvas')
       const { width, height } = await canvas.boundingBox()
-      await canvas.click({ position: { x: width / 2 - 13, y: height / 2 + 23 } })
+      // In c. 1729 a taller block roof unit stands in front of the face's lower part, so pick it higher up.
+      await canvas.click({ position: { x: width / 2 - 16, y: height / 2 + 15 } })
       const dialog = page.locator('#info[open]')
       await expect(dialog.locator('.record-id')).toHaveText(`${era} / ${wallId}`)
       const appearance = dialog.locator('[data-appearance-evidence]')

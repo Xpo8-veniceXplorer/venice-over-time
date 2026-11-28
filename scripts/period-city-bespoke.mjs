@@ -1,4 +1,4 @@
-// List the modern stock walls that carry their own treatment in 1846–Today.
+// List the modern stock walls that carry their own treatment in 1500–Today.
 // Run from scripts/period_city/bake.py: node scripts/period-city-bespoke.mjs <walls.json>
 // The input holds wall properties before the pipeline integration. The output maps each
 // edition to the wall IDs and the reasons the atlas treats them individually.
@@ -12,29 +12,36 @@ import { grassiGardenDisposition } from '../src/grassi-garden-1913.js'
 import { appearanceFieldsFor } from '../src/period-materials.js'
 import { featureEvidence } from '../src/city-evidence.js'
 import { evidenceCards } from '../src/evidence-cards/index.js'
+import { dieciSaviChimney } from '../src/dieci-savi-chimney.js'
+import { carpaccioChimneys } from '../src/roof-fitting-evidence.js'
 
 const eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 // Bulk review profiles cover whole districts of placeholder massing. Named profiles are individual.
 const bulkProfiles = new Set(['unlocated', 'block', 'group', 'unverified'])
 const cards = new Set(evidenceCards.flatMap(({ edition, match }) => [edition].flat().flatMap(era =>
   [match.building ?? match.sample ?? []].flat().map(id => era + '/' + id))))
+// Depicted and documented chimneys stand on the roof of the wall they name.
+const fittings = new Set([...carpaccioChimneys, dieciSaviChimney].flatMap(({ featureId, editions }) =>
+  editions.map(era => era + '/' + featureId)))
 
 /** @type {Record<string, Record<string, string[]>>} */
 const keep = {}
 for (const properties of JSON.parse(readFileSync(argv[2], 'utf8'))) {
   const id = properties.building_id
   for (const variant of properties.ordinary_variants ?? [{ first: properties.first, last: properties.last }]) {
-    for (let edition = Math.max(2, variant.first); edition <= Math.min(7, variant.last); edition++) {
+    for (let edition = Math.max(0, variant.first); edition <= Math.min(7, variant.last); edition++) {
       const era = eras[edition]
       const wall = { ...properties, ...variant }
       const evidence = featureEvidence(era, id)
-      // Retiring a listed edge leaves its wall in the tiles, so the keep list still counts it.
-      const domestic = domesticFacadeFor(era, wall, true)
+      // A wall kept only for listed edges that are all retired in this edition (data/domestic-facade-retirements.json)
+      // gives way to the 1808 parcel or block roof unit that covers them.
+      const domestic = domesticFacadeFor(era, wall)
       const reasons = [
         wall.landmark_anchor && 'landmark-anchor',
         wall.ordinary_review && !bulkProfiles.has(wall.ordinary_review) && 'ordinary-review:' + wall.ordinary_review,
         hasBespokeFrontage(era, id) && 'frontage',
         cards.has(era + '/' + id) && 'card',
+        fittings.has(era + '/' + id) && 'roof-fitting',
         heldWalls.has(id) && 'held',
         giudecca1913Disposition(era, id) && 'giudecca-1913-disposition',
         grassiGardenDisposition(era, id) && 'grassi-garden-disposition',

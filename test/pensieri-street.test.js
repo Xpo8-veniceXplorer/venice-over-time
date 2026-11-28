@@ -54,7 +54,9 @@ function featuresAt(directory, name, zoom, coordinate) {
 
 test('the revision bakes the joined Pensieri extent from the 1846 source without rounding or a separate seam', () => {
   const source = JSON.parse(read('data/district-work/santa-croce-pensieri-1846.geojson'))
-  assert.deepEqual(revisions.features.filter(feature => feature.properties.id.includes('pensieri')), [source])
+  // The 1808 water of the rio, filled in 1845–46, is a separate surface in 1500 and c. 1729.
+  assert.deepEqual(revisions.features.filter(feature => feature.properties.id.includes('pensieri') &&
+    feature.properties.kind !== 'water'), [source])
   assert.deepEqual(source.properties, { id, kind: 'street-fill', first: 2, last: 2 })
   assert.equal(source.geometry.type, 'Polygon')
   const [ring] = source.geometry.coordinates
@@ -112,7 +114,8 @@ test('both adjacent waters survive and the proxy wall clears the 1846 street edg
     .map(feature => feature.properties)
     .filter(props => props.tier === 'wall' && props.building_id === proxy)
     .flatMap(({ first, last }) => Array.from({ length: last - first + 1 }, (_, n) => first + n))
-  assert.deepEqual(wallEditions(eastEdge), [0, 1, 3, 4, 5, 6, 7])
+  // In 1500 and c. 1729 the rio is still open water.
+  assert.deepEqual(wallEditions(eastEdge), [3, 4, 5, 6, 7])
   assert.ok(wallEditions(retainedWall).includes(2))
 })
 

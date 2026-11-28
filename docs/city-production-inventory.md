@@ -30,17 +30,17 @@ These are counts of distinct ordinary IDs in each edition. Historical totals des
 
 | Area | 1500 | c. 1729 | 1846 | c. 1863 | c. 1886 | 1913 | 1997 | Today |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Cannaregio | 1,666 | 1,666 | 4,147 | 4,087 | 4,083 | 4,082 | 1,726 | 3,198 |
-| Castello | 1,038 | 1,039 | 3,128 | 3,149 | 3,176 | 3,160 | 1,251 | 3,332 |
-| Dorsoduro | 584 | 583 | 2,697 | 2,702 | 2,704 | 2,697 | 666 | 1,574 |
-| San Marco | 781 | 797 | 2,591 | 2,591 | 2,567 | 2,566 | 813 | 2,097 |
-| San Polo | 317 | 315 | 1,925 | 1,925 | 1,913 | 1,894 | 321 | 950 |
-| Santa Croce | 604 | 604 | 1,532 | 1,541 | 1,554 | 1,549 | 730 | 1,343 |
-| Giudecca | 369 | 369 | 366 | 363 | 369 | 363 | 377 | 842 |
-| Outside mapped areas | 254 | 254 | 256 | 256 | 256 | 256 | 308 | 353 |
-| Cross-boundary, included above | 19 | 19 | 5 | 5 | 5 | 5 | 20 | 33 |
+| Cannaregio | 3,918 | 4,078 | 4,132 | 4,072 | 4,068 | 4,067 | 1,726 | 3,198 |
+| Castello | 3,034 | 3,098 | 3,117 | 3,138 | 3,165 | 3,147 | 1,251 | 3,332 |
+| Dorsoduro | 2,672 | 2,669 | 2,701 | 2,706 | 2,706 | 2,699 | 666 | 1,574 |
+| San Marco | 2,425 | 2,461 | 2,582 | 2,582 | 2,558 | 2,557 | 813 | 2,097 |
+| San Polo | 1,598 | 1,599 | 1,918 | 1,918 | 1,906 | 1,888 | 321 | 950 |
+| Santa Croce | 1,575 | 1,579 | 1,581 | 1,590 | 1,599 | 1,595 | 730 | 1,343 |
+| Giudecca | 367 | 366 | 366 | 363 | 369 | 363 | 377 | 842 |
+| Outside mapped areas | 253 | 254 | 256 | 256 | 256 | 256 | 308 | 353 |
+| Cross-boundary, included above | 4 | 4 | 5 | 5 | 5 | 5 | 20 | 33 |
 
-The inventory contains 95,373 assigned ordinary feature–edition entries. From 1846 to 1913 most entries are 1808 parcel walls, which are smaller units than the modern outlines they replace. [Building parcels in the city bake](period-city.md#in-the-city-bake) It reports 56 open area–edition reviews, 15 distinct modeled principal forms across 64 site–edition reviews, and 62 distinct dated evidence records. Rialto’s pilot covers three editions and two modeled forms, and Accademia’s pilot covers eight editions and two modeled forms plus open-water states. The difficult cases each record three geometry IDs. Sacca Fisola has three dated evidence records and the Arsenale basin has two.
+The inventory contains 116,112 assigned ordinary feature–edition entries. In 1500 and c. 1729 most entries are block roof units, and from 1846 to 1913 1808 parcel walls. Both are smaller units than the modern outlines they replace. [Building parcels in the city bake](period-city.md#in-the-city-bake) It reports 56 open area–edition reviews, 16 distinct modeled principal forms across 64 site–edition reviews, and 89 distinct dated evidence records. Rialto’s pilot covers three editions and two modeled forms, and Accademia’s pilot covers eight editions and two modeled forms plus open-water states. The difficult cases each record three geometry IDs. Sacca Fisola has three dated evidence records and the Arsenale basin has two.
 
 The fixed draw `source-verification-8058ed684a30-1` covers 2,784 ordinary samples and 862 mandatory record appearances in 56 packets. Palazzo Balbi enters the mandatory set for c. 1729 in Dorsoduro. The seven surveyed Today walls in Cannaregio, Castello and Giudecca have mandatory records. Removing the nine later theatre proxies reduces the ordinary San Marco samples from 41 to 40 in both 1500 and c. 1729. Today’s Dorsoduro packet adds the mapped Accademia boarding connections to its mandatory review. The San Polo 1846 packet draws 30 of 317 ordinary IDs alongside seven mandatory records. All 56 review rows remain open. Specialist approval and the complete source and field review are pending. [Current draw](../public/reviews/building-draws.json) · [Ordinary audit findings](district-work/ordinary-audit-findings.md)
 

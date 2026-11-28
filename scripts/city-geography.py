@@ -65,12 +65,26 @@ def feature(geometry, *, coordinate_decimals=6, **properties):
 
 periods = []
 build_masks = []
+masked_surfaces = {}
 
 
 def surface(name, kind, first, last, geometry, exclude_buildings=False):
     periods.append(feature(geometry, id=name, kind=kind, first=first, last=last))
     if exclude_buildings:
         build_masks.append((first, last, geometry))
+        masked_surfaces[name] = geometry
+
+
+def trim_to_register(name, land):
+    """Keep a schematic lagoon trace as water, and as a building mask, only where the 1808 register maps no land.
+    Returns the area removed in square metres."""
+    item, = (item for item in periods if item['properties']['id'] == name)
+    geometry = masked_surfaces[name]
+    trimmed = geometry.difference(land)
+    item['geometry'] = feature(trimmed)['geometry']
+    build_masks[:] = [(first, last, trimmed if mask is geometry else mask) for first, last, mask in build_masks]
+    masked_surfaces[name] = trimmed
+    return round(geometry.intersection(land).area)
 
 
 # 0 = 1500, 1 = c1729, 2 = 1846, 3 = c1863, 4 = c1886, 5 = 1913, 6 = 1997, 7 = today.
@@ -137,10 +151,11 @@ surface('santelena-modern-reclamation', 'water', 0, 5, polygon([
     (70.9, 24.6), (57.1, 24.55), (56.55, 25.87), (57.85, 26.94),
     (58.95, 28.11), (59.39, 29.2), (59.53, 30.52),
 ]), True)
-surface('historic-santelena-islet', 'land', 0, 5, polygon([
-    (61.14, 25.97), (61.9, 26.31), (62.62, 26.15), (62.9, 25.74),
-    (62.49, 25.34), (61.62, 25.41),
-]))
+# The monastery islet of Sant’Elena. No registered edition plan reaches it: the five sheets end west of
+# 12.3622° E and the 1808 cadastre does not cover the island. The 1500 woodcut fit locates the monastery at
+# the church, OSM way 138800732 (ODbL), so the islet is a schematic 70 m disc around the church centre, as in
+# data/period-city/medieval-edges.json. Its shoreline is unknown. The earlier trace lay 312 m to the WSW.
+surface('historic-santelena-islet', 'land', 0, 5, project(Point(12.3656505, 45.4271246)).buffer(70, quad_segs=8))
 surface('santelena-parade-ground', 'reclaimed', 4, 5, polygon([
     (59.09, 30.48), (61.5, 30.66), (63.51, 30.56), (64.16, 29.59),
     (64.11, 27.97), (62.62, 26.6), (59.24, 27.21), (58.8, 27.55),
@@ -780,6 +795,9 @@ def san_polo_market_stock():
         if props['building_id'] not in stock or not props['first'] <= 1 <= props['last']:
             revised.append(item)
             continue
+        # The omitted footprint masks the c. 1729 block roof units under the market model.
+        if props['tier'] == 'wall':
+            omitted_footprints[1].append(project(make_valid(shape(item['geometry']))))
         # Split every wall, roof and ridge run around the one affected edition.
         if props['first'] < 1:
             revised.append(dict(item, properties=dict(props, last=0)))
@@ -1105,6 +1123,10 @@ if __name__ == '__main__':
     # The dated event water masks the stock as well as the parcels, so it is added before extraction.
     pipelines = bake.Context(project, geographic)
     event_water = bake.event_surfaces(pipelines, surface)
+    # The registered c. 1729 and 1846 plans draw built ground and gardens where these two schematic lagoon
+    # traces overlap land that the 1808 register maps (docs/period-city.md), so the register wins there.
+    trimmed_traces = {name: trim_to_register(name, pipelines.register_land)
+                      for name in ('pedestrian-terminal-before-road', 'western-lagoon-before-port')}
     extract_buildings(extract)
     cannaregio_today_volumes()
     # Representative volumes reflect location and use on their documented date. Their
@@ -1144,9 +1166,11 @@ if __name__ == '__main__':
     bespoke = bake.bespoke_walls(buildings)
     # Stock walls that carry a dated first edition or support a landmark keep their massing.
     special_stock = defaultdict(dict)
-    for edition in range(2, 8):
+    for edition in range(8):
         special_stock[edition].update({identifier: 'dated-stock' for identifier in
                                        [*san_marco_first_editions, *marciana_footprints, *FENICE_THEATRE]})
+    # The c. 1729 Dogana belvedere stands on the 5 m warehouse proxy (src/dogana-c1729.js).
+    special_stock[1]['osm-19269730-6bfe1bc016e5b557'] = 'dogana-c1729-base'
     special_stock[2]['osm-1388414470-b4e983193cce910a'] = 'carmini-1846-church'
     special_stock[3]['osm-19269730-ce80a21211d73f72'] = 'fondaco-dei-turchi-c1863-relief'
     special_stock[5]['osm-19269990-0f41ec2fda59daaa'] = 'camerlenghi-1913-frontage'
@@ -1210,16 +1234,38 @@ if __name__ == '__main__':
     # Keep the c. 1886 draw ID and omit only its later roof part, across all tiers.
     omit_stock({'osm-8108088212-fff9be87f88c691c'}, 4)
     held_variants.update((edition, identifier) for edition, identifier in named_reviews(ROOT) if edition in range(2, 6))
-    parcels = bake.integrate_parcels(buildings, periods, pipelines, parcel_masks, omitted_footprints, bespoke,
+    carryback = bake.Carryback(pipelines, evidence)
+    # Stock that first appears in a later edition leaves its footprint open for a landmark model or an
+    # unresolved earlier frontage, such as the 1500 Procuratie and Clock Tower or the c. 1729 San Geminiano front.
+    for item in buildings:
+        props = item['properties']
+        if props['tier'] == 'wall' and props['building_id'] in special_stock[0]:
+            for edition in range(props['first']):
+                omitted_footprints[edition].append(project(make_valid(shape(item['geometry']))))
+    # The Corderie were rebuilt in 1579–85. The 1808 outline of the ropewalk leaves the 1500 roof units open there.
+    corderie_1808, = (project(shape(item['geometry'])) for item in
+                      json.loads((ROOT / 'data/district-work/castello-c1886-arsenale.json').read_text())['features']
+                      if item['properties']['id'] == 'castello-arsenale-corderie-c1886')
+    omitted_footprints[0].append(corderie_1808.buffer(0.5, join_style='mitre'))
+    blocks = bake.integrate_blocks(buildings, periods, pipelines, carryback, parcel_masks, omitted_footprints, bespoke,
+                                   held_variants, special_stock, building, evidence)
+    parcels = bake.integrate_parcels(buildings, periods, pipelines, carryback, parcel_masks, omitted_footprints, bespoke,
                                      held_variants, special_stock, building, evidence)
     with gzip.open(ROOT / 'data/period-city/parcels-1846.geojson.gz', 'rt') as source:
         parcel_sources = json.load(source)['sources']
-    evidence.write({**modern_sources, **parcel_sources})
-    parcels['frozenDraws'] = bake.freeze_draws(buildings, parcels.pop('byEdition'), project)
-    mark_superseded(ROOT, parcels.pop('restyled'), modern['omitted'])
-    bake.write_overrides(parcels, bespoke, modern, carried_back, event_water,
+    evidence.write({**modern_sources, **blocks.pop('sources'), **parcel_sources})
+    classes = {**blocks.pop('byEdition'), **parcels.pop('byEdition')}
+    frozen = bake.freeze_draws(buildings, classes, project)
+    # One pass gives the carried-back and storey-rule walls their values in 1500–1913, so equal runs stay joined.
+    plan = defaultdict(dict)
+    for rows in (blocks.pop('plan'), parcels.pop('plan')):
+        for identifier, editions in rows.items():
+            plan[identifier].update(editions)
+    bake.restyle(buildings, plan)
+    mark_superseded(ROOT, bake.restyled_runs(plan), modern['omitted'])
+    bake.write_overrides(classes, blocks, parcels, bespoke, modern, carried_back, event_water,
                          {edition: len(footprints) for edition, footprints in omitted_footprints.items()},
-                         sorted(held_variants))
+                         sorted(held_variants), frozen, trimmed_traces)
     intermediate = ROOT / '.city-buildings.geojson'
     persist(intermediate, buildings, bbox=BOUNDS)
     try:

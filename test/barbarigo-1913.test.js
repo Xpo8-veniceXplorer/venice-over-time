@@ -56,7 +56,10 @@ test('the 1913 Barbarigo card confines the depicted evidence to the lower Rio di
 })
 
 test('the Barbarigo note stays off nearby walls, roof and ridge picks, inactive picks and other editions', () => {
-  const inland = parts.find(part => part.building_id === inlandId && part.tier === 'wall' && active(part, editionIndex))
+  // The CTRN eaves now measure the inland stock wall below 20 m, so from 1846 its 1808 parcel stands there.
+  const stock = parts.find(part => part.building_id === inlandId && part.tier === 'wall')
+  const inland = wallAt([stock.building_lon, stock.building_lat], editionIndex)?.properties
+  assert.match(inland.building_id, /^epfl1808-/)
   const upper = dated.filter(part => part.tier !== 'wall')
   const inactive = palace.filter(part => !active(part, editionIndex))
   assert.ok(inland)
