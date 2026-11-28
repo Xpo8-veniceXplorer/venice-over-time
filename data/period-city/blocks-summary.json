@@ -34,14 +34,21 @@
       "san-giorgio-maggiore-church",
       "sant-elena-1920s-reclamation",
       "sant-elena-first-reclamation",
+      "teatro-san-benedetto-built",
+      "teatro-san-cassiano-rebuilt",
+      "teatro-san-giovanni-grisostomo-built",
+      "teatro-san-luca-built",
+      "teatro-san-moise-built",
+      "teatro-san-samuele-built",
+      "teatro-sant-angelo-built",
       "via-eugenia-fill",
       "zitelle-built"
     ],
-    "blockGroups": 1226,
+    "blockGroups": 1233,
     "byArea": {
       "cannaregio": {
-        "blockGroups": 295,
-        "roofUnits": 4086,
+        "blockGroups": 296,
+        "roofUnits": 4085,
         "traceMatches": 4
       },
       "castello": {
@@ -60,8 +67,8 @@
         "traceMatches": 2
       },
       "san-marco": {
-        "blockGroups": 244,
-        "roofUnits": 2453,
+        "blockGroups": 249,
+        "roofUnits": 2446,
         "traceMatches": 0
       },
       "san-polo": {
@@ -70,17 +77,20 @@
         "traceMatches": 2
       },
       "santa-croce": {
-        "blockGroups": 105,
-        "roofUnits": 1580,
+        "blockGroups": 106,
+        "roofUnits": 1579,
         "traceMatches": 0
       }
     },
     "events": {
+      "anconetta-oratory-demolished": 1,
       "campo-manin-san-paternian": 1,
+      "corpus-domini-demolished": 1,
       "dogana-da-mar-built": 8,
       "fenice-first-theatre": 2,
       "ghetto-novissimo": 1,
       "giardini-napoleonici-reclamation": 5,
+      "incurabili-church-demolished": 1,
       "libreria-sansoviniana-built": 4,
       "palazzo-grassi-built": 2,
       "procuratie-nuove-built": 4,
@@ -101,13 +111,35 @@
       "rio-del-parucheta-fill": 3,
       "rio-del-persemolo-fill": 3,
       "salute-built": 7,
+      "san-boldo-demolished": 1,
+      "san-mattio-demolished": 1,
+      "san-severo-demolished": 1,
+      "san-stin-demolished": 1,
+      "san-vio-demolished": 1,
+      "sant-agostin-demolished": 1,
+      "sant-angelo-demolished": 1,
       "sant-elena-first-reclamation": 3,
       "santa-lucia-church-demolished": 1,
+      "santa-maria-dei-servi-demolished": 1,
+      "santa-maria-in-broglio-demolished": 1,
+      "santa-maria-nova-campanile-demolished": 1,
+      "santa-maria-nova-demolished": 1,
+      "santa-marina-demolished": 1,
+      "santa-ternita-campanile-collapse": 1,
+      "santa-ternita-demolished": 1,
+      "teatro-san-benedetto-built": 2,
+      "teatro-san-cassiano-rebuilt": 2,
+      "teatro-san-giovanni-grisostomo-built": 2,
+      "teatro-san-luca-built": 2,
+      "teatro-san-moise-built": 2,
+      "teatro-san-samuele-built": 2,
+      "teatro-sant-angelo-built": 2,
       "trinita-cleared-for-salute": 4,
+      "umilta-demolished": 1,
       "via-eugenia-fill": 8
     },
-    "gzipBytes": 2485427,
-    "roofUnits": 15860,
+    "gzipBytes": 2490850,
+    "roofUnits": 15851,
     "traceOverlap": {
       "cannaregio-ca-doro-site-1500": {
         "block-21530260538e325b": 1.0
@@ -177,19 +209,26 @@
       }
     },
     "unresolvedEvents": [
+      "ca-pesaro-built",
       "fondamente-nove-sacche-filled",
       "giardini-napoleonici-demolitions",
       "granai-di-terranova-demolished",
       "piazzale-roma",
       "procuratie-nuove-site-cleared",
+      "procuratie-vecchie-rebuilt",
       "sacca-fisola-completed",
       "san-basilio-demolished",
       "san-geminiano-demolished",
+      "san-geminiano-rebuilt",
+      "san-nicola-da-tolentino-built",
+      "san-simeon-piccolo-rebuilt",
       "santa-croce-church-demolished",
       "santa-lucia-rail-yard",
       "santa-marta-beach-enlarged",
       "stazione-marittima-first-basin",
-      "tronchetto-reclaimed"
+      "tronchetto-reclaimed",
+      "zecca-rebuilt",
+      "zitelle-church-built"
     ]
   },
   "c1729": {
@@ -221,9 +260,11 @@
       "sacca-san-biagio-reclaimed",
       "sant-elena-1920s-reclamation",
       "sant-elena-first-reclamation",
+      "teatro-san-benedetto-built",
+      "teatro-san-cassiano-rebuilt",
       "via-eugenia-fill"
     ],
-    "blockGroups": 1215,
+    "blockGroups": 1217,
     "byArea": {
       "cannaregio": {
         "blockGroups": 295,
@@ -246,8 +287,8 @@
         "traceMatches": 2
       },
       "san-marco": {
-        "blockGroups": 241,
-        "roofUnits": 2528,
+        "blockGroups": 242,
+        "roofUnits": 2527,
         "traceMatches": 2
       },
       "san-polo": {
@@ -256,17 +297,20 @@
         "traceMatches": 11
       },
       "santa-croce": {
-        "blockGroups": 105,
-        "roofUnits": 1580,
+        "blockGroups": 106,
+        "roofUnits": 1579,
         "traceMatches": 3
       }
     },
     "events": {
+      "anconetta-oratory-demolished": 1,
       "campo-manin-san-paternian": 1,
+      "corpus-domini-demolished": 1,
       "dogana-da-mar-built": 1,
       "fenice-first-theatre": 2,
       "ghetto-novissimo": 1,
       "giardini-napoleonici-reclamation": 5,
+      "incurabili-church-demolished": 1,
       "libreria-sansoviniana-built": 1,
       "palazzo-grassi-built": 2,
       "procuratie-nuove-built": 1,
@@ -287,12 +331,34 @@
       "rio-del-parucheta-fill": 3,
       "rio-del-persemolo-fill": 3,
       "salute-built": 1,
+      "san-boldo-demolished": 1,
+      "san-mattio-demolished": 1,
+      "san-severo-demolished": 1,
+      "san-stin-demolished": 1,
+      "san-vio-demolished": 1,
+      "sant-agostin-demolished": 1,
+      "sant-angelo-demolished": 1,
       "sant-elena-first-reclamation": 3,
       "santa-lucia-church-demolished": 1,
+      "santa-maria-dei-servi-demolished": 1,
+      "santa-maria-in-broglio-demolished": 1,
+      "santa-maria-nova-campanile-demolished": 1,
+      "santa-maria-nova-demolished": 1,
+      "santa-marina-demolished": 1,
+      "santa-ternita-campanile-collapse": 1,
+      "santa-ternita-demolished": 1,
+      "teatro-san-benedetto-built": 2,
+      "teatro-san-cassiano-rebuilt": 2,
+      "teatro-san-giovanni-grisostomo-built": 1,
+      "teatro-san-luca-built": 1,
+      "teatro-san-moise-built": 1,
+      "teatro-san-samuele-built": 1,
+      "teatro-sant-angelo-built": 1,
+      "umilta-demolished": 1,
       "via-eugenia-fill": 8
     },
-    "gzipBytes": 2473392,
-    "roofUnits": 15929,
+    "gzipBytes": 2479988,
+    "roofUnits": 15927,
     "traceOverlap": {
       "cannaregio-calle-ghetto-novo-bank-block-1729": {
         "block-f4ba7ebb2a942e32": 0.687
@@ -380,6 +446,7 @@
       "sacca-fisola-completed",
       "san-basilio-demolished",
       "san-geminiano-demolished",
+      "san-simeon-piccolo-rebuilt",
       "santa-croce-church-demolished",
       "santa-lucia-rail-yard",
       "santa-marta-beach-enlarged",
