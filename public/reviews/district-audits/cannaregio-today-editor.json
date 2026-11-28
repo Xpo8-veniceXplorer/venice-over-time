@@ -1,0 +1,1529 @@
+{
+  "area": "cannaregio",
+  "edition": "today",
+  "key": "cannaregio/today",
+  "stage": "editor",
+  "status": "corrections-required",
+  "reviewer": "Atlas historical editor · Cannaregio 1997 and Today (Claude Opus 5.5)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/cannaregio-today-editor.json",
+  "reviewedRevision": "f2b4b73c660e11af21ccd4fcef30c172f8f4a289",
+  "note": {
+    "en": "The draw of 160 of 3,198 ordinary walls and all 14 mandatory records gives 1,044 attribute checks, of which 237 fail (22.7%). Every sampled height traces to its survey eaves or pipeline row. But 65 of the 74 sampled survey walls are triangles from the generalized CTRN snapshot, and 49 of the 86 sampled map outlines are remnants cut by those triangles; their footprints and roofs fail. A Ferrovia pontoon is drawn as a house, five dated changes rest on one source and two bridge roofs should be not applicable.",
+    "it": "Il campione di 160 dei 3.198 muri ordinari e tutte le 14 voci obbligatorie danno 1.044 verifiche di attributo, di cui 237 non superate (22,7%). Ogni altezza campionata risale alla sua gronda di rilievo o alla voce della pipeline. Ma 65 dei 74 muri di rilievo campionati sono triangoli dell’estrazione CTRN semplificata, e 49 delle 86 sagome cartografiche campionate sono resti ritagliati da quei triangoli: sagome e coperture non superano la verifica. Un pontile della Ferrovia è disegnato come una casa, cinque trasformazioni datate poggiano su una sola fonte e due coperture di ponti dovrebbero essere non applicabili."
+  },
+  "scope": "Editor sample audit: 160 ordinary walls drawn by auditPlan and all 14 mandatory records, six attributes each, traced to their sources.",
+  "run": "cannaregio-today-wave2-c0246a4b",
+  "drawFile": "/reviews/ordinary/cannaregio-today-draws.json",
+  "method": {
+    "en": "Heights were traced from the tile to the pipeline row and from there to the CTRN eaves, OSM tags, storey multiplier or neighbour median. Every sampled outline was drawn over dated orthophotos: in 1997 the AIMA 1996 and MASE 1998 frames, in Today the 2012 colour orthophoto. Outline shape was measured from the tiles (vertex count, mean width, area kept from 1997). Dated changes were checked against the plan’s rule of one primary record or two independent sources.",
+    "it": "Le altezze sono state ricondotte dalla tessera alla voce della pipeline e da questa alle gronde CTRN, agli attributi OSM, al moltiplicatore per piano o alla mediana dei vicini. Ogni sagoma campionata è stata sovrapposta a ortofoto datate: per il 1997 i fotogrammi AIMA 1996 e MASE 1998, per Oggi l’ortofoto a colori del 2012. La forma delle sagome è stata misurata sulle tessere (numero di vertici, larghezza media, area conservata rispetto al 1997). Le trasformazioni datate sono state verificate con la regola del piano: un documento primario o due fonti indipendenti."
+  },
+  "thresholdFailedAttributeFraction": 0.02,
+  "score": {
+    "expected": 1044,
+    "checked": 1044,
+    "failed": 237,
+    "failureRate": 0.227
+  },
+  "failures": [
+    {
+      "id": "osm-19269730-1a10a662df76dd3f",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 1, footprint C: the Today outline keeps 78% of the stock outline drawn in 1997, and survey walls cover 99% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-19269730-1a10a662df76dd3f",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 1, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "ctrn-2851492-7e27d12b96c5576a",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 2, footprint C: the drawn outline is a three-vertex triangle of 81.0 m2 from the WMS-generalized CTRN snapshot (record 2851492), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2851492-7e27d12b96c5576a",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 2, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2822921-8b9ec9e0f296f728",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 3, footprint C: the drawn outline is a three-vertex triangle of 199.5 m2 from the WMS-generalized CTRN snapshot (record 2822921), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2822921-8b9ec9e0f296f728",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 3, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "osm-20901570-4464b15839f8d7fa",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 7, footprint C: the Today outline keeps 61% of the stock outline drawn in 1997, and survey walls cover 100% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-20901570-4464b15839f8d7fa",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 7, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "ctrn-2826981-a7fe492f7cedbec7",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 10, footprint C: the drawn outline is a three-vertex triangle of 50.1 m2 from the WMS-generalized CTRN snapshot (record 2826981), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2826981-a7fe492f7cedbec7",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 10, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2851185-e281fc19790b4ad2",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 12, footprint C: the drawn outline is a three-vertex triangle of 49.6 m2 from the WMS-generalized CTRN snapshot (record 2851185), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2851185-e281fc19790b4ad2",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 12, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "osm-19225260-221281b1dd3dbfc1",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 13, footprint C: the Today outline keeps 80% of the stock outline drawn in 1997, and survey walls cover 99% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-19225260-221281b1dd3dbfc1",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 13, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "ctrn-2828653-bcc15c937c2873d8",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 14, footprint C: the drawn outline is a three-vertex triangle of 149.9 m2 from the WMS-generalized CTRN snapshot (record 2828653), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2828653-bcc15c937c2873d8",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 14, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2854381-585ecc625fa14e17",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 16, footprint C: the drawn outline is a three-vertex triangle of 50.1 m2 from the WMS-generalized CTRN snapshot (record 2854381), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2854381-585ecc625fa14e17",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 16, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2848896-5138d0c1dfe3f8e3",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 17, footprint C: the drawn outline is a three-vertex triangle of 100.2 m2 from the WMS-generalized CTRN snapshot (record 2848896), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2848896-5138d0c1dfe3f8e3",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 17, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "osm-4486533472-f1ad97846c6ddf2d",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 18, footprint C: the Today outline keeps 35% of the stock outline drawn in 1997, and survey walls cover 86% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-4486533472-f1ad97846c6ddf2d",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 18, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "ctrn-2859683-0d0d01f46f5866ca",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 20, footprint C: the drawn outline is a three-vertex triangle of 51.2 m2 from the WMS-generalized CTRN snapshot (record 2859683), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2859683-0d0d01f46f5866ca",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 20, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2830179-ab0f05952afb340a",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 21, footprint C: the drawn outline is a three-vertex triangle of 599.7 m2 from the WMS-generalized CTRN snapshot (record 2830179), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2830179-ab0f05952afb340a",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 21, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "osm-23257520-1390efda569dd6e1",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 22, footprint C: the Today outline keeps 76% of the stock outline drawn in 1997, and survey walls cover 100% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-23257520-1390efda569dd6e1",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 22, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "ctrn-2852542-7f128c9b44afc858",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 23, footprint C: the drawn outline is a three-vertex triangle of 99.7 m2 from the WMS-generalized CTRN snapshot (record 2852542), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2852542-7f128c9b44afc858",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 23, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2826407-3e46f4961d616d3e",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 24, footprint C: the drawn outline is a three-vertex triangle of 49.1 m2 from the WMS-generalized CTRN snapshot (record 2826407), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2826407-3e46f4961d616d3e",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 24, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "osm-23257450-a5ec4a46cd4bf942",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 25, footprint C: the Today outline keeps 55% of the stock outline drawn in 1997, and survey walls cover 90% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-23257450-a5ec4a46cd4bf942",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 25, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "osm-19269730-c8e1a8dcfce39c03",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 28, footprint C: the Today outline keeps 73% of the stock outline drawn in 1997, and survey walls cover 99% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-19269730-c8e1a8dcfce39c03",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 28, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "ctrn-2826620-965044d10a2bb98c",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 29, footprint C: the drawn outline is a three-vertex triangle of 249.6 m2 from the WMS-generalized CTRN snapshot (record 2826620), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2826620-965044d10a2bb98c",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 29, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "osm-20804300-7d3ef07a4d5a1a2d",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 30, footprint C: the Today outline keeps 82% of the stock outline drawn in 1997, and survey walls cover 99% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-20804300-7d3ef07a4d5a1a2d",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 30, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "ctrn-2852878-c6e681a48d35b567",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 31, footprint C: the drawn outline is a three-vertex triangle of 99.7 m2 from the WMS-generalized CTRN snapshot (record 2852878), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2852878-c6e681a48d35b567",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 31, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "osm-20223010-63890ed9425c018b",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 32, footprint C: the Today outline keeps 88% of the stock outline drawn in 1997, and survey walls cover 99% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-20223010-63890ed9425c018b",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 32, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "osm-66393180-73546b8ac0ccd297",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 33, footprint C: the Today outline keeps 63% of the stock outline drawn in 1997, and survey walls cover 98% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-66393180-73546b8ac0ccd297",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 33, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "ctrn-2850977-94dc92776ba63ed0",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 34, footprint C: the drawn outline is a three-vertex triangle of 72.2 m2 from the WMS-generalized CTRN snapshot (record 2850977), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2850977-94dc92776ba63ed0",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 34, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2830603-80c96b936967bfc3",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 35, footprint C: the drawn outline is a three-vertex triangle of 99.2 m2 from the WMS-generalized CTRN snapshot (record 2830603), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2830603-80c96b936967bfc3",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 35, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2855953-1a99a0b064e1b9f8",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 36, footprint C: the drawn outline is a three-vertex triangle of 49.1 m2 from the WMS-generalized CTRN snapshot (record 2855953), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2855953-1a99a0b064e1b9f8",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 36, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "osm-18047380-39e96c11ecb27d5f",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 38, footprint C: the Today outline keeps 88% of the stock outline drawn in 1997, and survey walls cover 97% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-18047380-39e96c11ecb27d5f",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 38, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "osm-19269730-dee1b605ce044666",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 39, footprint C: the Today outline keeps 82% of the stock outline drawn in 1997, and survey walls cover 99% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-19269730-dee1b605ce044666",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 39, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "ctrn-2832558-67208dbcd7106e79",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 41, footprint C: the drawn outline is a three-vertex triangle of 49.6 m2 from the WMS-generalized CTRN snapshot (record 2832558), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2832558-67208dbcd7106e79",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 41, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2850717-f8450ca05a0873c2",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 42, footprint C: the drawn outline is a three-vertex triangle of 49.6 m2 from the WMS-generalized CTRN snapshot (record 2850717), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2850717-f8450ca05a0873c2",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 42, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2831449-ace20b6d2d390805",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 44, footprint C: the drawn outline is a three-vertex triangle of 50.6 m2 from the WMS-generalized CTRN snapshot (record 2831449), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2831449-ace20b6d2d390805",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 44, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "osm-66393180-454fd248409176bc",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 45, footprint C: the Today outline keeps 58% of the stock outline drawn in 1997, and survey walls cover 83% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-66393180-454fd248409176bc",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 45, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "osm-23257520-1c9360b0165eda94",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 47, footprint C: the Today outline keeps 80% of the stock outline drawn in 1997, and survey walls cover 100% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-23257520-1c9360b0165eda94",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 47, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "ctrn-2851967-d5a2c68f84c78ae4",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 48, footprint C: the drawn outline is a three-vertex triangle of 100.3 m2 from the WMS-generalized CTRN snapshot (record 2851967), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2851967-d5a2c68f84c78ae4",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 48, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2831991-380526af4a2119b1",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 50, footprint C: the drawn outline is a three-vertex triangle of 25.1 m2 from the WMS-generalized CTRN snapshot (record 2831991), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2831991-380526af4a2119b1",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 50, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2859807-9f5cac3bc9fe0aa4",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 52, footprint C: the drawn outline is a three-vertex triangle of 50.1 m2 from the WMS-generalized CTRN snapshot (record 2859807), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2859807-9f5cac3bc9fe0aa4",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 52, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2831453-3cbb5ae773d238a6",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 56, footprint C: the drawn outline is a three-vertex triangle of 49.6 m2 from the WMS-generalized CTRN snapshot (record 2831453), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2831453-3cbb5ae773d238a6",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 56, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2827177-7d085807090f84cf",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 58, footprint C: the drawn outline is a three-vertex triangle of 49.6 m2 from the WMS-generalized CTRN snapshot (record 2827177), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2827177-7d085807090f84cf",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 58, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "osm-19269990-758f8c9fe567d0d2",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 59, footprint C: the Today outline keeps 69% of the stock outline drawn in 1997, and survey walls cover 99% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-19269990-758f8c9fe567d0d2",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 59, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "osm-22910980-b10796923694c7f7",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 60, footprint C: the Today outline keeps 68% of the stock outline drawn in 1997, and survey walls cover 99% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-22910980-b10796923694c7f7",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 60, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "ctrn-2831024-dba8fe780cabf1ad",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 61, footprint C: the drawn outline is a three-vertex triangle of 98.7 m2 from the WMS-generalized CTRN snapshot (record 2831024), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2831024-dba8fe780cabf1ad",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 61, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2856239-1b641979ebaed891",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 62, footprint C: the drawn outline is a three-vertex triangle of 49.6 m2 from the WMS-generalized CTRN snapshot (record 2856239), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2856239-1b641979ebaed891",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 62, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "osm-66393180-9a43308597f555ed",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 63, footprint C: the Today outline keeps 90% of the stock outline drawn in 1997, and survey walls cover 63% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-66393180-9a43308597f555ed",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 63, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "ctrn-2826741-b87b171046698779",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 64, footprint C: the drawn outline is a three-vertex triangle of 51.2 m2 from the WMS-generalized CTRN snapshot (record 2826741), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2826741-b87b171046698779",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 64, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "osm-19225260-5770eecda3ce2c8a",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 65, footprint C: the Today outline keeps 85% of the stock outline drawn in 1997, and survey walls cover 98% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-19225260-5770eecda3ce2c8a",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 65, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "osm-20804300-5badfa857b08a3a7",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 66, footprint C: the Today outline keeps 72% of the stock outline drawn in 1997, and survey walls cover 100% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-20804300-5badfa857b08a3a7",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 66, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "osm-19269730-766c20cec567ec57",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 67, footprint C: the Today outline keeps 68% of the stock outline drawn in 1997, and survey walls cover 88% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-19269730-766c20cec567ec57",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 67, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "osm-22910980-f907595e01fba351",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 69, footprint C: the Today outline keeps 87% of the stock outline drawn in 1997, and survey walls cover 100% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-22910980-f907595e01fba351",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 69, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "osm-1388038462-9f3abff04a0deeea",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 71, footprint C: the Today outline keeps 79% of the stock outline drawn in 1997, and survey walls cover 99% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-1388038462-9f3abff04a0deeea",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 71, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "ctrn-2830721-41557ab103df9683",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 72, footprint C: the drawn outline is a three-vertex triangle of 200.9 m2 from the WMS-generalized CTRN snapshot (record 2830721), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2830721-41557ab103df9683",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 72, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "osm-19269990-fb2be4c0d6a39d02",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 73, footprint C: the Today outline keeps 74% of the stock outline drawn in 1997, and survey walls cover 91% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-19269990-fb2be4c0d6a39d02",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 73, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "osm-20223010-f057e8b853180123",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 75, footprint C: the Today outline keeps 74% of the stock outline drawn in 1997, and survey walls cover 100% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-20223010-f057e8b853180123",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 75, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "ctrn-2829735-092f36463ec6cb54",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 76, footprint C: the drawn outline is a three-vertex triangle of 200.6 m2 from the WMS-generalized CTRN snapshot (record 2829735), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2829735-092f36463ec6cb54",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 76, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "osm-4486533152-b57e139b3035a9ca",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 78, footprint C: the Today outline keeps 37% of the stock outline drawn in 1997, and survey walls cover 90% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-4486533152-b57e139b3035a9ca",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 78, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "ctrn-2831030-685921470e2c94cf",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 79, footprint C: the drawn outline is a three-vertex triangle of 99.7 m2 from the WMS-generalized CTRN snapshot (record 2831030), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2831030-685921470e2c94cf",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 79, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "osm-19269730-9d946215784d601e",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 81, footprint C: the Today outline keeps 56% of the stock outline drawn in 1997, and survey walls cover 100% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-19269730-9d946215784d601e",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 81, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "ctrn-2827160-00feabf4ac3c8e80",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 82, footprint C: the drawn outline is a three-vertex triangle of 50.6 m2 from the WMS-generalized CTRN snapshot (record 2827160), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2827160-00feabf4ac3c8e80",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 82, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2851913-b4fc90ce91c5d35f",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 84, footprint C: the drawn outline is a three-vertex triangle of 99.2 m2 from the WMS-generalized CTRN snapshot (record 2851913), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2851913-b4fc90ce91c5d35f",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 84, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "osm-19269730-f21806466c2851c2",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 87, footprint C: the Today outline keeps 39% of the stock outline drawn in 1997, and survey walls cover 82% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-19269730-f21806466c2851c2",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 87, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "ctrn-2827343-36d77b2963b6750b",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 88, footprint C: the drawn outline is a three-vertex triangle of 50.6 m2 from the WMS-generalized CTRN snapshot (record 2827343), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2827343-36d77b2963b6750b",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 88, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "osm-19269730-aa64f39f26870834",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 89, footprint C: the Today outline keeps 69% of the stock outline drawn in 1997, and survey walls cover 99% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-19269730-aa64f39f26870834",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 89, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "ctrn-2848976-c4aeff9361aa8cdd",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 90, footprint C: the drawn outline is a three-vertex triangle of 21.2 m2 from the WMS-generalized CTRN snapshot (record 2848976), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2848976-c4aeff9361aa8cdd",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 90, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "osm-19269730-6a80db7b313d4719",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 91, footprint C: the Today outline keeps 51% of the stock outline drawn in 1997, and survey walls cover 83% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-19269730-6a80db7b313d4719",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 91, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "osm-918676790-43f988531c6efa10",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 92, roof C: A floating ACTV boarding pontoon on the Grand Canal at Ferrovia in the 2012 orthophoto (OSM way 138842379). A pitched roof from the domestic type does not fit its flat shelter. Fails."
+    },
+    {
+      "id": "osm-918676790-43f988531c6efa10",
+      "attribute": "appearance",
+      "supportsGrade": false,
+      "record": "Draw 92, appearance C: A floating ACTV boarding pontoon on the Grand Canal at Ferrovia in the 2012 orthophoto (OSM way 138842379). The casa facade type does not fit a pontoon. Fails."
+    },
+    {
+      "id": "ctrn-2828667-8b1780564e09b558",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 96, footprint C: the drawn outline is a three-vertex triangle of 49.1 m2 from the WMS-generalized CTRN snapshot (record 2828667), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2828667-8b1780564e09b558",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 96, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "osm-19269730-68fcdf2185adb8bc",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 97, footprint C: the Today outline keeps 53% of the stock outline drawn in 1997, and survey walls cover 92% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-19269730-68fcdf2185adb8bc",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 97, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "ctrn-2826658-802d6e9b500f864c",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 99, footprint C: the drawn outline is a three-vertex triangle of 49.1 m2 from the WMS-generalized CTRN snapshot (record 2826658), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2826658-802d6e9b500f864c",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 99, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2848001-9ece79581624e610",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 100, footprint C: the drawn outline is a three-vertex triangle of 50.1 m2 from the WMS-generalized CTRN snapshot (record 2848001), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2848001-9ece79581624e610",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 100, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "osm-18047380-5683d680696d89c1",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 101, footprint C: the Today outline keeps 86% of the stock outline drawn in 1997, and survey walls cover 100% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-18047380-5683d680696d89c1",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 101, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "ctrn-2831860-c823f2d203178855",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 103, footprint C: the drawn outline is a three-vertex triangle of 499.6 m2 from the WMS-generalized CTRN snapshot (record 2831860), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2831860-c823f2d203178855",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 103, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2827581-e6b1ed633a2936c5",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 105, footprint C: the drawn outline is a three-vertex triangle of 249.5 m2 from the WMS-generalized CTRN snapshot (record 2827581), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2827581-e6b1ed633a2936c5",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 105, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "osm-19225260-20c636c8e82093f3",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 108, footprint C: the Today outline keeps 67% of the stock outline drawn in 1997, and survey walls cover 100% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-19225260-20c636c8e82093f3",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 108, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "osm-19225260-3b0183baaff22e06",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 109, footprint C: the Today outline keeps 86% of the stock outline drawn in 1997, and survey walls cover 93% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-19225260-3b0183baaff22e06",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 109, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "osm-19269730-d2d4cf8877bed01b",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 110, footprint C: the Today outline keeps 69% of the stock outline drawn in 1997, and survey walls cover 99% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-19269730-d2d4cf8877bed01b",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 110, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "ctrn-2830115-2397ef4290346e0b",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 111, footprint C: the drawn outline is a three-vertex triangle of 247.4 m2 from the WMS-generalized CTRN snapshot (record 2830115), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2830115-2397ef4290346e0b",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 111, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "osm-18047380-8cc7c34775b43392",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 112, footprint C: the Today outline keeps 56% of the stock outline drawn in 1997, and survey walls cover 100% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-18047380-8cc7c34775b43392",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 112, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "osm-20804300-c8725dbdf0ea6383",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 113, footprint C: the Today outline keeps 40% of the stock outline drawn in 1997, and survey walls cover 93% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-20804300-c8725dbdf0ea6383",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 113, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "osm-19269990-8f2060afe26ec0fa",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 114, footprint C: the Today outline keeps 77% of the stock outline drawn in 1997, and survey walls cover 93% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-19269990-8f2060afe26ec0fa",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 114, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "ctrn-2832622-cea8f2db9e5e68d8",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 115, footprint C: the drawn outline is a three-vertex triangle of 49.1 m2 from the WMS-generalized CTRN snapshot (record 2832622), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2832622-cea8f2db9e5e68d8",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 115, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "osm-23257450-843e99a777c9f480",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 116, footprint C: the Today outline keeps 10% of the stock outline drawn in 1997, and survey walls cover 84% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-23257450-843e99a777c9f480",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 116, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "ctrn-2850687-f9d69a30ba44ddca",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 117, footprint C: the drawn outline is a three-vertex triangle of 49.6 m2 from the WMS-generalized CTRN snapshot (record 2850687), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2850687-f9d69a30ba44ddca",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 117, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2850471-13150f8ad9a31ec9",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 118, footprint C: the drawn outline is a three-vertex triangle of 49.6 m2 from the WMS-generalized CTRN snapshot (record 2850471), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2850471-13150f8ad9a31ec9",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 118, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "osm-18041640-c47fe0638c8a2c1f",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 121, footprint C: the Today outline keeps 75% of the stock outline drawn in 1997, and survey walls cover 99% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-18041640-c47fe0638c8a2c1f",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 121, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "ctrn-2851190-f7e94a81d2c3d1c8",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 122, footprint C: the drawn outline is a three-vertex triangle of 50.6 m2 from the WMS-generalized CTRN snapshot (record 2851190), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2851190-f7e94a81d2c3d1c8",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 122, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2827669-2b9e0cebb4e1a540",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 123, footprint C: the drawn outline is a three-vertex triangle of 200.0 m2 from the WMS-generalized CTRN snapshot (record 2827669), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2827669-2b9e0cebb4e1a540",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 123, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2828799-ae9efc94e7b0c387",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 124, footprint C: the drawn outline is a three-vertex triangle of 50.6 m2 from the WMS-generalized CTRN snapshot (record 2828799), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2828799-ae9efc94e7b0c387",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 124, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2827500-395c5465a24d9713",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 125, footprint C: the drawn outline is a three-vertex triangle of 50.1 m2 from the WMS-generalized CTRN snapshot (record 2827500), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2827500-395c5465a24d9713",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 125, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "osm-66393180-b530612a733a1885",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 126, footprint C: the Today outline keeps 29% of the stock outline drawn in 1997, and survey walls cover 75% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-66393180-b530612a733a1885",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 126, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "ctrn-2852635-18c60b931dc5ce9d",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 129, footprint C: the drawn outline is a three-vertex triangle of 50.1 m2 from the WMS-generalized CTRN snapshot (record 2852635), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2852635-18c60b931dc5ce9d",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 129, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "osm-19269730-88370964e1395a10",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 130, footprint C: the Today outline keeps 72% of the stock outline drawn in 1997, and survey walls cover 100% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-19269730-88370964e1395a10",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 130, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "ctrn-2854252-02d9fbaef00aa002",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 131, footprint C: the drawn outline is a three-vertex triangle of 99.7 m2 from the WMS-generalized CTRN snapshot (record 2854252), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2854252-02d9fbaef00aa002",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 131, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2830163-6d1c9b41b6dbfbce",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 132, footprint C: the drawn outline is a three-vertex triangle of 149.3 m2 from the WMS-generalized CTRN snapshot (record 2830163), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2830163-6d1c9b41b6dbfbce",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 132, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2829691-fc1b9ea49b10fdec",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 133, footprint C: the drawn outline is a three-vertex triangle of 50.1 m2 from the WMS-generalized CTRN snapshot (record 2829691), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2829691-fc1b9ea49b10fdec",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 133, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "osm-19269730-5328c405456438f4",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 135, footprint C: the Today outline keeps 63% of the stock outline drawn in 1997, and survey walls cover 100% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-19269730-5328c405456438f4",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 135, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "ctrn-2828629-0a648a21683f0513",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 136, footprint C: the drawn outline is a three-vertex triangle of 149.3 m2 from the WMS-generalized CTRN snapshot (record 2828629), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2828629-0a648a21683f0513",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 136, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "osm-8159542872-8693fe6edb315330",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 137, footprint C: the Today outline keeps 40% of the stock outline drawn in 1997, and survey walls cover 60% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-8159542872-8693fe6edb315330",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 137, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "osm-19225260-e37e8a10b45ba9b7",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 138, footprint C: the Today outline keeps 81% of the stock outline drawn in 1997, and survey walls cover 98% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-19225260-e37e8a10b45ba9b7",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 138, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "osm-22910980-41351e2fda2960bc",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 139, footprint C: the Today outline keeps 42% of the stock outline drawn in 1997, and survey walls cover 100% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-22910980-41351e2fda2960bc",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 139, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "ctrn-2830919-d04d331beeb7c407",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 140, footprint C: the drawn outline is a three-vertex triangle of 98.7 m2 from the WMS-generalized CTRN snapshot (record 2830919), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2830919-d04d331beeb7c407",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 140, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2829153-a5bbf3ef2bd3e8a4",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 142, footprint C: the drawn outline is a three-vertex triangle of 50.1 m2 from the WMS-generalized CTRN snapshot (record 2829153), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2829153-a5bbf3ef2bd3e8a4",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 142, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2828585-d1bef14af31c7761",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 143, footprint C: the drawn outline is a three-vertex triangle of 100.7 m2 from the WMS-generalized CTRN snapshot (record 2828585), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2828585-d1bef14af31c7761",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 143, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "osm-18041640-8190a9f3167c9a8f",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 144, footprint C: the Today outline keeps 49% of the stock outline drawn in 1997, and survey walls cover 98% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-18041640-8190a9f3167c9a8f",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 144, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "ctrn-2850193-80f155d5b4a92a86",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 146, footprint C: the drawn outline is a three-vertex triangle of 98.7 m2 from the WMS-generalized CTRN snapshot (record 2850193), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2850193-80f155d5b4a92a86",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 146, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2827179-835b08929cb68e29",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 147, footprint C: the drawn outline is a three-vertex triangle of 50.1 m2 from the WMS-generalized CTRN snapshot (record 2827179), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2827179-835b08929cb68e29",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 147, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2826733-2f870e9db4879fa1",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 148, footprint C: the drawn outline is a three-vertex triangle of 49.1 m2 from the WMS-generalized CTRN snapshot (record 2826733), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2826733-2f870e9db4879fa1",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 148, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2826642-6c8d17cee14bea73",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 149, footprint C: the drawn outline is a three-vertex triangle of 50.1 m2 from the WMS-generalized CTRN snapshot (record 2826642), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2826642-6c8d17cee14bea73",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 149, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2852857-3097a92c92633622",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 150, footprint C: the drawn outline is a three-vertex triangle of 198.9 m2 from the WMS-generalized CTRN snapshot (record 2852857), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2852857-3097a92c92633622",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 150, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2852397-f974444841421473",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 151, footprint C: the drawn outline is a three-vertex triangle of 50.1 m2 from the WMS-generalized CTRN snapshot (record 2852397), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2852397-f974444841421473",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 151, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2851227-541ff9ee6e9ee9c9",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 152, footprint C: the drawn outline is a three-vertex triangle of 298.2 m2 from the WMS-generalized CTRN snapshot (record 2851227), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2851227-541ff9ee6e9ee9c9",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 152, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2826278-9425fb3321b725cb",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 153, footprint C: the drawn outline is a three-vertex triangle of 50.6 m2 from the WMS-generalized CTRN snapshot (record 2826278), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2826278-9425fb3321b725cb",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 153, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "osm-20804300-ee2e40e905edddeb",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 155, footprint C: the Today outline keeps 66% of the stock outline drawn in 1997, and survey walls cover 100% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-20804300-ee2e40e905edddeb",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 155, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "ctrn-2852288-b3ecff7f896ff1e1",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 156, footprint C: the drawn outline is a three-vertex triangle of 50.1 m2 from the WMS-generalized CTRN snapshot (record 2852288), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2852288-b3ecff7f896ff1e1",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 156, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "ctrn-2830707-06019065cb267d0d",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 157, footprint C: the drawn outline is a three-vertex triangle of 50.1 m2 from the WMS-generalized CTRN snapshot (record 2830707), not the survey outline; the 2012 orthophoto shows the building extending beyond it. Fails."
+    },
+    {
+      "id": "ctrn-2830707-06019065cb267d0d",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 157, roof C: the generated roof sits on the triangle, so its form and extent do not follow the building. Fails."
+    },
+    {
+      "id": "osm-1388002230-09623d7477e4b9dc",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 158, footprint C: the Today outline keeps 72% of the stock outline drawn in 1997, and survey walls cover 99% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-1388002230-09623d7477e4b9dc",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 158, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "osm-1388437500-98525b76e1f941d3",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 160, footprint C: the Today outline keeps 74% of the stock outline drawn in 1997, and survey walls cover 95% of the removed area. The drawn footprint is a remnant of the mapped outline, cut by survey triangles. Fails."
+    },
+    {
+      "id": "osm-1388437500-98525b76e1f941d3",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 160, roof C: the generated roof follows the cut remnant, not the building. Fails."
+    },
+    {
+      "id": "leonardo-fill",
+      "attribute": "date",
+      "supportsGrade": false,
+      "record": "leonardo-fill, date: The 1818 fill date rests on one local history (Conoscere Venezia); Ughi only shows the open channel before it. The plan needs a primary record or two independent sources."
+    },
+    {
+      "id": "ponte-degli-scalzi",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "ponte-degli-scalzi, Roof C, but the bridge deck has no roof; the standard asks for N. The civil-bridge form grades in src/evidence-landmarks.js give bridge roofs C citywide."
+    },
+    {
+      "id": "ponte-degli-scalzi-1858",
+      "attribute": "date",
+      "supportsGrade": false,
+      "record": "ponte-degli-scalzi-1858, date: The 1858 opening rests on one source (Rosada and Travaini, Canal Grande di Venezia). The plan needs a primary record or two independent sources."
+    },
+    {
+      "id": "ponte-degli-scalzi-1934",
+      "attribute": "date",
+      "supportsGrade": false,
+      "record": "ponte-degli-scalzi-1934, date: The 28 October 1934 opening rests on one source (Rosada and Travaini). The 1934 photograph dates the bridge’s presence, not the opening. The plan needs a primary record or two independent sources."
+    },
+    {
+      "id": "ponte-delle-guglie",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "ponte-delle-guglie, Roof C, but the bridge deck has no roof; the standard asks for N. The civil-bridge form grades in src/evidence-landmarks.js give bridge roofs C citywide."
+    },
+    {
+      "id": "ponte-delle-guglie-1823",
+      "attribute": "date",
+      "supportsGrade": false,
+      "record": "ponte-delle-guglie-1823, date: The 1823 pinnacles rest on one guide page (Venice Tourism). The plan needs a primary record or two independent sources."
+    },
+    {
+      "id": "ponte-delle-guglie-1987",
+      "attribute": "date",
+      "supportsGrade": false,
+      "record": "ponte-delle-guglie-1987, date: The 1987 ramps rest on one secondary source (Tatano, Atlante dell’accessibilità urbana a Venezia). The plan needs a primary record or two independent sources."
+    }
+  ],
+  "inventoryComplete": true,
+  "outlineMeasure": {
+    "en": "Of the 1,537 survey walls drawn in Cannaregio Today, 1,314 are triangles only; of the 1,657 map outlines that also stand in 1997, 810 keep less than 90% of their 1997 area, and survey walls cover at least 60% of the removed area in every sampled case.",
+    "it": "Dei 1.537 muri di rilievo disegnati a Cannaregio oggi, 1.314 sono solo triangoli; delle 1.657 sagome cartografiche presenti anche nel 1997, 810 conservano meno del 90% dell’area del 1997, e i muri di rilievo coprono almeno il 60% dell’area sottratta in ogni caso campionato."
+  },
+  "bakeCorrections": [
+    {
+      "buildingIds": "all ctrn-* walls in Today (1,314 triangle-only in Cannaregio; 527 in Santa Croce, 1,537 in Castello, 956 in San Marco, 787 in Dorsoduro, 515 in San Polo, 318 on Giudecca)",
+      "attribute": "footprint, roof (and the footprints and roofs of the map outlines they cut)",
+      "fix": "Re-acquire the CTRN outlines at close scale and re-bake, or until then draw the map outlines whole and take the survey eaves onto them as the 1997 pipeline does, instead of drawing the generalized survey triangles as walls."
+    },
+    {
+      "buildingIds": [
+        "osm-918676790-72dbd811a44a2ebd",
+        "osm-918676790-43f988531c6efa10"
+      ],
+      "attribute": "appearance, roof",
+      "fix": "Treat the Ferrovia ACTV pontoons (OSM ways 352872851 and 138842379) as ferry landings, not houses: list them with the other landings (data/ferry-pier-evidence.json or data/waterfront-landings.json), facade_type none and a flat shelter roof, in 1997 and Today."
+    },
+    {
+      "buildingIds": "30 walls in data/period-city/bake-overrides.json modernKept.today within Cannaregio (28 Rialto pilot facades, the Ghetto Nuovo card wall, a landmark silhouette)",
+      "attribute": "height",
+      "fix": "They keep earlier massing at height D while the Today pipeline has a C height (for example osm-66393180-454fd248409176bc: 7.54 m from osm-levels against 8 m drawn). Use the pipeline height."
+    }
+  ],
+  "otherCorrections": [
+    {
+      "ids": [
+        "ponte-delle-guglie-1823",
+        "ponte-delle-guglie-1987",
+        "ponte-degli-scalzi-1858",
+        "ponte-degli-scalzi-1934",
+        "leonardo-fill"
+      ],
+      "attribute": "date",
+      "fix": "Add a primary record or a second independent source to each event (src/evidence-landmarks.js place events and the Santa Lucia events in src/evidence-revisions.js)."
+    },
+    {
+      "ids": [
+        "ponte-delle-guglie",
+        "ponte-degli-scalzi"
+      ],
+      "attribute": "roof",
+      "fix": "Grade the bridge roofs N with a reason. The civil-bridge form grades in src/evidence-landmarks.js give every bridge roof C, so the fix is citywide (also raised by the Santa Croce audit)."
+    },
+    {
+      "ids": [
+        "osm-918676790-688a86f8f30d2e0f",
+        "cannaregio-today-2829703",
+        "cannaregio-today-2829704",
+        "cannaregio-today-2829705"
+      ],
+      "attribute": "height, roof, appearance",
+      "fix": "These carry D where more is known: OSM way 175849763 tags the Ferrovia platform with one level and a flat roof, and the 2012 orthophoto shows the Capuzzine roofs. Raise them to C from those sources."
+    }
+  ],
+  "fixedInThisPR": [
+    {
+      "ids": [
+        "rio-terra-san-leonardo"
+      ],
+      "attribute": "height, roof",
+      "before": "Roof C and height C with only the traced-extent note; 2 failed checks in each draw.",
+      "after": "Roof N (an open street, citing the mapped street) and height C with its reason. Both checks now pass."
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Atlas historical editor · Cannaregio 1997 and Today (Claude Opus 5.5)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "The draw of 160 of 3,198 ordinary walls and all 14 mandatory records gives 1,044 attribute checks, of which 237 fail (22.7%). Every sampled height traces to its survey eaves or pipeline row. But 65 of the 74 sampled survey walls are triangles from the generalized CTRN snapshot, and 49 of the 86 sampled map outlines are remnants cut by those triangles; their footprints and roofs fail. A Ferrovia pontoon is drawn as a house, five dated changes rest on one source and two bridge roofs should be not applicable.",
+      "it": "Il campione di 160 dei 3.198 muri ordinari e tutte le 14 voci obbligatorie danno 1.044 verifiche di attributo, di cui 237 non superate (22,7%). Ogni altezza campionata risale alla sua gronda di rilievo o alla voce della pipeline. Ma 65 dei 74 muri di rilievo campionati sono triangoli dell’estrazione CTRN semplificata, e 49 delle 86 sagome cartografiche campionate sono resti ritagliati da quei triangoli: sagome e coperture non superano la verifica. Un pontile della Ferrovia è disegnato come una casa, cinque trasformazioni datate poggiano su una sola fonte e due coperture di ponti dovrebbero essere non applicabili."
+    },
+    "record": "/reviews/district-audits/cannaregio-today-editor.json"
+  }
+}

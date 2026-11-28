@@ -1,0 +1,251 @@
+{
+  "area": "cannaregio",
+  "edition": "1997",
+  "key": "cannaregio/1997",
+  "stage": "research",
+  "status": "corrections-required",
+  "reviewer": "Atlas research review · Cannaregio 1997 and Today (Claude Opus 5.5)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/cannaregio-1997-research.json",
+  "reviewedRevision": "f2b4b73c660e11af21ccd4fcef30c172f8f4a289",
+  "note": {
+    "en": "The dated sources for 17 September 1997 are registered: Landsat of that day, the AIMA flight of August 1996, the MASE colour flight of 9 July 1998, the CTRN eaves and the 2026 map extract. They place built land and roofs, not wall lines. The post-1997 inventory has no Cannaregio construction, yet three walls of the second ex-Saffa phase (1998–2001) are drawn in 1997 on ground that is wooded in 1996 and a building site in 1998. The San Giobbe campus works still need screening. Seven of eleven dated changes rest on one secondary source each.",
+    "it": "Le fonti datate per il 17 settembre 1997 sono registrate: Landsat di quel giorno, il volo AIMA dell’agosto 1996, il volo a colori MASE del 9 luglio 1998, le gronde CTRN e l’estratto cartografico del 2026. Documentano terreni edificati e coperture, non il tracciato dei muri. L’inventario successivo al 1997 non contiene costruzioni di Cannaregio, eppure tre muri della seconda fase dell’ex Saffa (1998–2001) compaiono nel 1997 su un terreno alberato nel 1996 e in cantiere nel 1998. I lavori del campus di San Giobbe vanno ancora verificati. Sette delle undici trasformazioni datate poggiano su una sola fonte secondaria."
+  },
+  "scope": "Source register, dated event list (data/period-city/events.json and the place events) and post-1997 inventory for the Cannaregio production area in the 17 September 1997 edition.",
+  "sources": [
+    {
+      "id": "today",
+      "title": "OpenFreeMap extract of OpenStreetMap, pinned 15 November 2026",
+      "url": "https://www.openstreetmap.org/copyright",
+      "role": "Stock outlines in both editions",
+      "assessment": "Registered with ODbL terms. Adequate for modern outlines at C."
+    },
+    {
+      "id": "osm-tags",
+      "title": "OSM tag snapshot data/period-city/osm-tags.json.gz",
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/f2b4b73c660e11af21ccd4fcef30c172f8f4a289/data/period-city/osm-tags.json.gz",
+      "role": "Storeys, height tags and facade hints",
+      "assessment": "Pinned to the extract date. Adequate for the levels and height methods at C."
+    },
+    {
+      "id": "arpav-ctrn-edifici",
+      "title": "ARPAV CTRN Edifici, snapshot data/ctrn-venice.json.gz",
+      "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "role": "Eaves for heights; survey outlines drawn as walls in Today",
+      "assessment": "Eaves values are adequate at C. The outlines are not: the snapshot came from WMS GetFeatureInfo at map scales where the server simplifies geometry, and 30,299 of its 30,832 records are triangles (scripts/ctrn-heights.py notes this only for five Arsenale records)."
+    },
+    {
+      "id": "trincanato-housing",
+      "title": "Trincanato, Venetian domestic architecture",
+      "url": "https://archive.org/details/guidetovenetiand0000trin",
+      "role": "Roof and facade type reasoning",
+      "assessment": "Cited for type inference at C. Restricted access; not read page by page."
+    },
+    {
+      "id": "a96",
+      "title": "AIMA monochrome orthophoto, flight index 8/1996",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities",
+      "date": "1996-08",
+      "role": "Near-date roof presence",
+      "assessment": "Registered in the earlier Cannaregio 1997 audit; roof presence only."
+    },
+    {
+      "id": "c98",
+      "title": "MASE colour orthophoto, flight index 09/07/98",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities",
+      "date": "1998-07-09",
+      "role": "Near-date roof presence",
+      "assessment": "Registered; roof presence only. The service intermittently fails to read its tile index; retries succeed."
+    },
+    {
+      "id": "1997",
+      "title": "Landsat 5 TM LT05_L2SP_191029_19970917_02_T1",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LT05_L2SP_191029_19970917_02_T1",
+      "date": "1997-09-17",
+      "role": "Land and water at 30 m",
+      "assessment": "Registered. No building-scale information."
+    },
+    {
+      "id": "post-1997",
+      "title": "Post-1997 inventory data/period-city/post-1997.json",
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/f2b4b73c660e11af21ccd4fcef30c172f8f4a289/data/period-city/post-1997.json",
+      "role": "Omits stock built after the edition",
+      "assessment": "Has no Cannaregio construction row; misses the ex-Saffa second phase and the San Giobbe residence."
+    }
+  ],
+  "events": [
+    {
+      "id": "guglie-stone-replacement",
+      "dates": "1580",
+      "sources": "Conoscere Venezia; Venice Tourism",
+      "assessment": "Two accounts; independence not established. Works record still sought."
+    },
+    {
+      "id": "ponte-delle-guglie-1823",
+      "dates": "1823",
+      "sources": "Venice Tourism",
+      "assessment": "One guide page. Needs a primary record or a second independent source."
+    },
+    {
+      "id": "ponte-delle-guglie-1987",
+      "dates": "1987",
+      "sources": "Tatano, Atlante dell’accessibilità urbana a Venezia",
+      "assessment": "One secondary source. Needs a works record or a second source."
+    },
+    {
+      "id": "ponte-degli-scalzi-1858",
+      "dates": "1858",
+      "sources": "Rosada and Travaini, Canal Grande di Venezia",
+      "assessment": "One source. Needs a primary record or a second independent source."
+    },
+    {
+      "id": "ponte-degli-scalzi-1934",
+      "dates": "1934-10-28",
+      "sources": "Rosada and Travaini; the 1934 photograph dates presence only",
+      "assessment": "One dating source. Needs a primary record or a second independent source."
+    },
+    {
+      "id": "period-city-rio-morto-farsetti-fill",
+      "dates": "1818–1915",
+      "sources": "1808 cadastre (EPFL); Conoscere Venezia list; Wikipedia list",
+      "assessment": "Range covers the recorded 1851/1915 conflict. Adequate at C."
+    },
+    {
+      "id": "period-city-rio-de-la-crea-reopened",
+      "dates": "1998–2012",
+      "sources": "Conoscere Venezia; OSM history of way 172380675",
+      "assessment": "Two independent sources. Adequate at C."
+    },
+    {
+      "id": "lagoon-railway-bridge",
+      "dates": "1846",
+      "sources": "Basso 1846 (contemporary); Combatti 1846",
+      "assessment": "Contemporary record. Adequate."
+    },
+    {
+      "id": "santa-lucia-1861",
+      "dates": "1861",
+      "sources": "Venice Tourism",
+      "assessment": "One guide page. Needs a primary record or a second independent source."
+    },
+    {
+      "id": "santa-lucia-1934",
+      "dates": "1934",
+      "sources": "Grandi Stazioni",
+      "assessment": "One source for a design milestone. Needs a primary record or a second independent source."
+    },
+    {
+      "id": "leonardo-fill",
+      "dates": "1818",
+      "sources": "Conoscere Venezia; Ughi shows the channel before",
+      "assessment": "One dating source. Needs a primary record or a second independent source."
+    }
+  ],
+  "missingFromPost1997Inventory": [
+    {
+      "id": "ex-saffa-second-phase",
+      "buildingIds": [
+        "osm-18047380-35c6abe618c448c8",
+        "osm-18047380-2e6c5f6a285bb1dd",
+        "osm-18047380-108de6121bf017e4"
+      ],
+      "state": {
+        "after": "1996-08",
+        "phase": "1998–2001"
+      },
+      "evidence": {
+        "en": "At Campo Saffa (12.3206–12.3216 E, 45.4431–45.4438 N) the AIMA frame of August 1996 shows trees and open ground under these three outlines, and the MASE frame of 9 July 1998 shows a building site with a pale rectangular structure and a site hut. The 2012 orthophoto shows the finished buildings. Conoscere Venezia dates the municipal housing on the former SAFFA works, designed by Vittorio Gregotti, to two phases, 1981/1985 and 1998/2001; the Ministry census gives 1981–2002, six buildings and 192 flats. The long range along Calle Saffa (osm-18047380-ec0b52440a22f43c) stands in both frames and belongs to the first phase.",
+        "it": "In Campo Saffa (12,3206–12,3216 E, 45,4431–45,4438 N) il fotogramma AIMA dell’agosto 1996 mostra alberi e terreno libero sotto queste tre sagome, e il fotogramma MASE del 9 luglio 1998 un cantiere con una struttura rettangolare chiara e una baracca. L’ortofoto del 2012 mostra gli edifici finiti. Conoscere Venezia data le case comunali sull’area dell’ex SAFFA, progettate da Vittorio Gregotti, a due fasi, 1981/1985 e 1998/2001; il censimento del Ministero indica 1981–2002, sei edifici e 192 alloggi. Il lungo corpo su Calle Saffa (osm-18047380-ec0b52440a22f43c) compare in entrambi i fotogrammi e appartiene alla prima fase."
+      },
+      "sources": [
+        {
+          "title": "Conoscere Venezia, Case del Comune di Venezia, area ex SAFFA",
+          "url": "https://www.conoscerevenezia.it/?p=5252"
+        },
+        {
+          "title": "Ministero della Cultura, Censimento delle architetture italiane dal 1945, Abitazioni area ex Saffa",
+          "url": "https://censimentoarchitetturecontemporanee.cultura.gov.it/scheda-opera?id=2213"
+        },
+        {
+          "title": "AIMA 1994–96 monochrome orthophoto WMS",
+          "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities"
+        },
+        {
+          "title": "MASE colour orthophoto WMS, flight 9 July 1998",
+          "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities"
+        }
+      ]
+    }
+  ],
+  "toScreen": [
+    {
+      "id": "san-giobbe-mulini-passuello",
+      "dates": "2015-10-16",
+      "kind": "conversion",
+      "sources": [
+        {
+          "title": "ANSA, Università: si amplia campus Ca’ Foscari, 16 October 2015",
+          "url": "http://www.ansa.it/veneto/notizie/2015/10/16/universita-si-amplia-campus-ca-foscari_7fe16c13-d375-4ed0-97e7-4e5bd8c93244.html"
+        }
+      ],
+      "note": {
+        "en": "The restored former Mulini Passuello opened as part of the San Giobbe economics campus on 16 October 2015; ANSA says the former slaughterhouse was already in use. A restoration may keep the 1997 envelope; screen it against the 1996 and 1998 frames.",
+        "it": "Gli ex Mulini Passuello restaurati sono stati inaugurati nel campus economico di San Giobbe il 16 ottobre 2015; secondo l’ANSA l’ex macello era già in uso. Un restauro può conservare l’ingombro del 1997; verificarlo sui fotogrammi del 1996 e del 1998."
+      }
+    },
+    {
+      "id": "san-giobbe-residence",
+      "dates": "2021-09",
+      "kind": "construction",
+      "sources": [
+        {
+          "title": "Ca’ Foscari, Apre a settembre la residenza di San Giobbe, 6 July 2021",
+          "url": "https://www.unive.it/pag/14024/?tx_news_pi1%5Bnews%5D=10850"
+        }
+      ],
+      "note": {
+        "en": "Ca’ Foscari describes a new residence of seven buildings and 229 beds in the San Giobbe area, opening in September 2021, with some older parts kept. Identify its stock IDs and the parts that stood in 1997.",
+        "it": "Ca’ Foscari descrive una nuova residenza di sette edifici e 229 posti letto nell’area di San Giobbe, aperta a settembre 2021, con alcune parti esistenti conservate. Identificarne gli ID e le parti già presenti nel 1997."
+      }
+    }
+  ],
+  "eventsNotOnTheRow": [
+    {
+      "id": "santa-lucia-new-station",
+      "dates": "1936–1952",
+      "note": {
+        "en": "In data/period-city/events.json but not on the Cannaregio 1997 row. The present station building defines the 1997 rail front.",
+        "it": "Presente in data/period-city/events.json ma non nella riga di Cannaregio 1997. L’attuale fabbricato viaggiatori definisce il fronte ferroviario del 1997."
+      }
+    },
+    {
+      "id": "railway-bridge-four-tracks",
+      "dates": "1975–1984",
+      "note": {
+        "en": "In data/period-city/events.json but not on the row.",
+        "it": "Presente in data/period-city/events.json ma non nella riga."
+      }
+    }
+  ],
+  "corrections": [
+    {
+      "en": "Give each single-source dated change a primary record or a second independent source: ponte-delle-guglie-1823, ponte-delle-guglie-1987, ponte-degli-scalzi-1858, ponte-degli-scalzi-1934, santa-lucia-1861, santa-lucia-1934, leonardo-fill.",
+      "it": "Dare a ogni trasformazione con una sola fonte un documento primario o una seconda fonte indipendente: ponte-delle-guglie-1823, ponte-delle-guglie-1987, ponte-degli-scalzi-1858, ponte-degli-scalzi-1934, santa-lucia-1861, santa-lucia-1934, leonardo-fill."
+    },
+    {
+      "en": "Add the ex-Saffa second phase and the San Giobbe residence to data/period-city/events.json, and the three ex-Saffa walls as an omit row in data/period-city/post-1997.json, with the next re-bake (editor record, bakeCorrections).",
+      "it": "Aggiungere la seconda fase dell’ex Saffa e la residenza di San Giobbe a data/period-city/events.json, e i tre muri dell’ex Saffa come voce omit in data/period-city/post-1997.json, con il prossimo ricalcolo (rapporto redazionale, bakeCorrections)."
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Atlas research review · Cannaregio 1997 and Today (Claude Opus 5.5)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "The dated sources for 17 September 1997 are registered: Landsat of that day, the AIMA flight of August 1996, the MASE colour flight of 9 July 1998, the CTRN eaves and the 2026 map extract. They place built land and roofs, not wall lines. The post-1997 inventory has no Cannaregio construction, yet three walls of the second ex-Saffa phase (1998–2001) are drawn in 1997 on ground that is wooded in 1996 and a building site in 1998. The San Giobbe campus works still need screening. Seven of eleven dated changes rest on one secondary source each.",
+      "it": "Le fonti datate per il 17 settembre 1997 sono registrate: Landsat di quel giorno, il volo AIMA dell’agosto 1996, il volo a colori MASE del 9 luglio 1998, le gronde CTRN e l’estratto cartografico del 2026. Documentano terreni edificati e coperture, non il tracciato dei muri. L’inventario successivo al 1997 non contiene costruzioni di Cannaregio, eppure tre muri della seconda fase dell’ex Saffa (1998–2001) compaiono nel 1997 su un terreno alberato nel 1996 e in cantiere nel 1998. I lavori del campus di San Giobbe vanno ancora verificati. Sette delle undici trasformazioni datate poggiano su una sola fonte secondaria."
+    },
+    "record": "/reviews/district-audits/cannaregio-1997-research.json"
+  }
+}

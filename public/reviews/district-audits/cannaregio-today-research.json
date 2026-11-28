@@ -1,0 +1,164 @@
+{
+  "area": "cannaregio",
+  "edition": "today",
+  "key": "cannaregio/today",
+  "stage": "research",
+  "status": "corrections-required",
+  "reviewer": "Atlas research review · Cannaregio 1997 and Today (Claude Opus 5.5)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/cannaregio-today-research.json",
+  "reviewedRevision": "f2b4b73c660e11af21ccd4fcef30c172f8f4a289",
+  "note": {
+    "en": "The Today sources are registered: the 2026 map extract, its tag snapshot and the CTRN survey. The CTRN snapshot is not adequate for outlines: it was taken from the map service at scales where the server simplifies geometry, and 1,314 of the 1,537 survey walls drawn in Cannaregio come out as triangles. The eaves values themselves are usable. Five of seven dated changes rest on one secondary source each, and the changes since 1997 at the ex-Saffa site and the San Giobbe campus are missing from the event list.",
+    "it": "Le fonti per Oggi sono registrate: l’estratto cartografico del 2026, il relativo archivio di attributi e il rilievo CTRN. L’estrazione CTRN non è adeguata per le sagome: è stata ottenuta dal servizio cartografico a scale in cui il server semplifica le geometrie, e 1.314 dei 1.537 muri di rilievo disegnati a Cannaregio risultano triangoli. Le quote di gronda restano utilizzabili. Cinque delle sette trasformazioni datate poggiano su una sola fonte secondaria, e mancano nell’elenco degli eventi i cambiamenti successivi al 1997 all’ex Saffa e al campus di San Giobbe."
+  },
+  "scope": "Source register, dated event list (data/period-city/events.json and the place events) and post-1997 inventory for the Cannaregio production area in the Today edition.",
+  "sources": [
+    {
+      "id": "today",
+      "title": "OpenFreeMap extract of OpenStreetMap, pinned 15 November 2026",
+      "url": "https://www.openstreetmap.org/copyright",
+      "role": "Stock outlines in both editions",
+      "assessment": "Registered with ODbL terms. Adequate for modern outlines at C."
+    },
+    {
+      "id": "osm-tags",
+      "title": "OSM tag snapshot data/period-city/osm-tags.json.gz",
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/f2b4b73c660e11af21ccd4fcef30c172f8f4a289/data/period-city/osm-tags.json.gz",
+      "role": "Storeys, height tags and facade hints",
+      "assessment": "Pinned to the extract date. Adequate for the levels and height methods at C."
+    },
+    {
+      "id": "arpav-ctrn-edifici",
+      "title": "ARPAV CTRN Edifici, snapshot data/ctrn-venice.json.gz",
+      "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "role": "Eaves for heights; survey outlines drawn as walls in Today",
+      "assessment": "Eaves values are adequate at C. The outlines are not: the snapshot came from WMS GetFeatureInfo at map scales where the server simplifies geometry, and 30,299 of its 30,832 records are triangles (scripts/ctrn-heights.py notes this only for five Arsenale records)."
+    },
+    {
+      "id": "trincanato-housing",
+      "title": "Trincanato, Venetian domestic architecture",
+      "url": "https://archive.org/details/guidetovenetiand0000trin",
+      "role": "Roof and facade type reasoning",
+      "assessment": "Cited for type inference at C. Restricted access; not read page by page."
+    },
+    {
+      "id": "c12",
+      "title": "Geoportale Nazionale colour orthophoto 2012",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_12.map&service=WMS&request=GetCapabilities",
+      "date": "2012",
+      "role": "Recent roof check",
+      "assessment": "Fourteen years before the edition; used only to find contradictions."
+    }
+  ],
+  "events": [
+    {
+      "id": "guglie-stone-replacement",
+      "dates": "1580",
+      "sources": "Conoscere Venezia; Venice Tourism",
+      "assessment": "Two accounts; independence not established. Works record still sought."
+    },
+    {
+      "id": "ponte-delle-guglie-1823",
+      "dates": "1823",
+      "sources": "Venice Tourism",
+      "assessment": "One guide page. Needs a primary record or a second independent source."
+    },
+    {
+      "id": "ponte-delle-guglie-1987",
+      "dates": "1987",
+      "sources": "Tatano, Atlante dell’accessibilità urbana a Venezia",
+      "assessment": "One secondary source. Needs a works record or a second source."
+    },
+    {
+      "id": "ponte-degli-scalzi-1858",
+      "dates": "1858",
+      "sources": "Rosada and Travaini, Canal Grande di Venezia",
+      "assessment": "One source. Needs a primary record or a second independent source."
+    },
+    {
+      "id": "ponte-degli-scalzi-1934",
+      "dates": "1934-10-28",
+      "sources": "Rosada and Travaini; the 1934 photograph dates presence only",
+      "assessment": "One dating source. Needs a primary record or a second independent source."
+    },
+    {
+      "id": "period-city-rio-de-la-crea-reopened",
+      "dates": "1998–2012",
+      "sources": "Conoscere Venezia; OSM history of way 172380675",
+      "assessment": "Two independent sources. Adequate at C."
+    },
+    {
+      "id": "leonardo-fill",
+      "dates": "1818",
+      "sources": "Conoscere Venezia; Ughi shows the channel before",
+      "assessment": "One dating source. Needs a primary record or a second independent source."
+    }
+  ],
+  "missingEvents": [
+    {
+      "id": "ex-saffa-second-phase",
+      "dates": "1998–2001",
+      "sources": [
+        {
+          "title": "Conoscere Venezia, Case del Comune di Venezia, area ex SAFFA",
+          "url": "https://www.conoscerevenezia.it/?p=5252"
+        },
+        {
+          "title": "Ministero della Cultura, Censimento delle architetture italiane dal 1945, Abitazioni area ex Saffa",
+          "url": "https://censimentoarchitetturecontemporanee.cultura.gov.it/scheda-opera?id=2213"
+        }
+      ]
+    },
+    {
+      "id": "san-giobbe-mulini-passuello",
+      "dates": "2015-10-16",
+      "kind": "conversion",
+      "sources": [
+        {
+          "title": "ANSA, Università: si amplia campus Ca’ Foscari, 16 October 2015",
+          "url": "http://www.ansa.it/veneto/notizie/2015/10/16/universita-si-amplia-campus-ca-foscari_7fe16c13-d375-4ed0-97e7-4e5bd8c93244.html"
+        }
+      ]
+    },
+    {
+      "id": "san-giobbe-residence",
+      "dates": "2021-09",
+      "kind": "construction",
+      "sources": [
+        {
+          "title": "Ca’ Foscari, Apre a settembre la residenza di San Giobbe, 6 July 2021",
+          "url": "https://www.unive.it/pag/14024/?tx_news_pi1%5Bnews%5D=10850"
+        }
+      ]
+    }
+  ],
+  "ctrnSnapshot": {
+    "en": "scripts/ctrn-heights.py snapshots v_edifici through WMS GetFeatureInfo because the advertised WFS reports an unknown feature type. At the sector scales it uses, GeoServer returns simplified geometry; only five Arsenale records were re-requested at close scale. Re-acquire the outlines at close scale (or from a WFS or download) before drawing survey walls.",
+    "it": "scripts/ctrn-heights.py estrae v_edifici con WMS GetFeatureInfo perché il WFS dichiarato segnala un tipo di oggetto sconosciuto. Alle scale di settore usate, GeoServer restituisce geometrie semplificate; solo cinque edifici dell’Arsenale sono stati richiesti a grande scala. Riacquisire le sagome a grande scala (o da un WFS o da uno scaricamento) prima di disegnare i muri di rilievo."
+  },
+  "corrections": [
+    {
+      "en": "Give each single-source dated change a primary record or a second independent source: ponte-delle-guglie-1823, ponte-delle-guglie-1987, ponte-degli-scalzi-1858, ponte-degli-scalzi-1934, leonardo-fill.",
+      "it": "Dare a ogni trasformazione con una sola fonte un documento primario o una seconda fonte indipendente: ponte-delle-guglie-1823, ponte-delle-guglie-1987, ponte-degli-scalzi-1858, ponte-degli-scalzi-1934, leonardo-fill."
+    },
+    {
+      "en": "Add the ex-Saffa second phase and the San Giobbe residence to data/period-city/events.json, and the three ex-Saffa walls as an omit row in data/period-city/post-1997.json, with the next re-bake (editor record, bakeCorrections).",
+      "it": "Aggiungere la seconda fase dell’ex Saffa e la residenza di San Giobbe a data/period-city/events.json, e i tre muri dell’ex Saffa come voce omit in data/period-city/post-1997.json, con il prossimo ricalcolo (rapporto redazionale, bakeCorrections)."
+    },
+    {
+      "en": "Re-acquire the CTRN outlines at close scale before the survey walls are drawn again.",
+      "it": "Riacquisire a grande scala le sagome CTRN prima di ridisegnare i muri di rilievo."
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Atlas research review · Cannaregio 1997 and Today (Claude Opus 5.5)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "The Today sources are registered: the 2026 map extract, its tag snapshot and the CTRN survey. The CTRN snapshot is not adequate for outlines: it was taken from the map service at scales where the server simplifies geometry, and 1,314 of the 1,537 survey walls drawn in Cannaregio come out as triangles. The eaves values themselves are usable. Five of seven dated changes rest on one secondary source each, and the changes since 1997 at the ex-Saffa site and the San Giobbe campus are missing from the event list.",
+      "it": "Le fonti per Oggi sono registrate: l’estratto cartografico del 2026, il relativo archivio di attributi e il rilievo CTRN. L’estrazione CTRN non è adeguata per le sagome: è stata ottenuta dal servizio cartografico a scale in cui il server semplifica le geometrie, e 1.314 dei 1.537 muri di rilievo disegnati a Cannaregio risultano triangoli. Le quote di gronda restano utilizzabili. Cinque delle sette trasformazioni datate poggiano su una sola fonte secondaria, e mancano nell’elenco degli eventi i cambiamenti successivi al 1997 all’ex Saffa e al campus di San Giobbe."
+    },
+    "record": "/reviews/district-audits/cannaregio-today-research.json"
+  }
+}

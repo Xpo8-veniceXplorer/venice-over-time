@@ -1,0 +1,234 @@
+{
+  "area": "cannaregio",
+  "edition": "1997",
+  "key": "cannaregio/1997",
+  "stage": "editor",
+  "status": "corrections-required",
+  "reviewer": "Atlas historical editor · Cannaregio 1997 and Today (Claude Opus 5.5)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/cannaregio-1997-editor.json",
+  "reviewedRevision": "f2b4b73c660e11af21ccd4fcef30c172f8f4a289",
+  "note": {
+    "en": "The draw of 87 of 1,726 ordinary walls and all 15 mandatory records gives 612 attribute checks, of which 19 fail (3.1%). Every sampled height traces to its pipeline row. Over the 1996 and 1998 frames 53 outlines sit on roofs, 25 on parts of larger roofs, 6 are inconclusive and 3 are wrong: a cut sliver at the Maddalena, the Ferrovia pontoon and the Gesuiti facade drawn as houses. Seven dated changes rest on one source and two bridge roofs should be not applicable. Outside the draw, three ex-Saffa walls stand in 1997 before they were built.",
+    "it": "Il campione di 87 dei 1.726 muri ordinari e tutte le 15 voci obbligatorie danno 612 verifiche di attributo, di cui 19 non superate (3,1%). Ogni altezza campionata risale alla sua voce della pipeline. Sui fotogrammi del 1996 e del 1998 53 sagome cadono su coperture, 25 su parti di coperture più ampie, 6 restano incerte e 3 sono errate: un ritaglio residuo alla Maddalena, il pontile della Ferrovia e la facciata dei Gesuiti disegnati come case. Sette trasformazioni datate poggiano su una sola fonte e due coperture di ponti dovrebbero essere non applicabili. Fuori campione, tre muri dell’ex Saffa compaiono nel 1997 prima della costruzione."
+  },
+  "scope": "Editor sample audit: 87 ordinary walls drawn by auditPlan and all 15 mandatory records, six attributes each, traced to their sources.",
+  "run": "cannaregio-1997-wave2-c0246a4b",
+  "drawFile": "/reviews/ordinary/cannaregio-1997-draws.json",
+  "method": {
+    "en": "Heights were traced from the tile to the pipeline row and from there to the CTRN eaves, OSM tags, storey multiplier or neighbour median. Every sampled outline was drawn over dated orthophotos: in 1997 the AIMA 1996 and MASE 1998 frames, in Today the 2012 colour orthophoto. Outline shape was measured from the tiles (vertex count, mean width, area kept from 1997). Dated changes were checked against the plan’s rule of one primary record or two independent sources.",
+    "it": "Le altezze sono state ricondotte dalla tessera alla voce della pipeline e da questa alle gronde CTRN, agli attributi OSM, al moltiplicatore per piano o alla mediana dei vicini. Ogni sagoma campionata è stata sovrapposta a ortofoto datate: per il 1997 i fotogrammi AIMA 1996 e MASE 1998, per Oggi l’ortofoto a colori del 2012. La forma delle sagome è stata misurata sulle tessere (numero di vertici, larghezza media, area conservata rispetto al 1997). Le trasformazioni datate sono state verificate con la regola del piano: un documento primario o due fonti indipendenti."
+  },
+  "thresholdFailedAttributeFraction": 0.02,
+  "score": {
+    "expected": 612,
+    "checked": 612,
+    "failed": 19,
+    "failureRate": 0.031
+  },
+  "failures": [
+    {
+      "id": "osm-21069800-a32ee333138d3c06",
+      "attribute": "position",
+      "supportsGrade": false,
+      "record": "Draw 63, position C: A sliver about 1 m wide on the edge of Santa Maria Maddalena (mean width 0.96 m, 37.8 m2, perimeter 79 m). No OSM building matches it. Both frames and the 2012 orthophoto show the church perimeter there, not a building. The feature is a cut remnant, not a building, so no attribute of an ordinary building is supported."
+    },
+    {
+      "id": "osm-21069800-a32ee333138d3c06",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 63, footprint C: A sliver about 1 m wide on the edge of Santa Maria Maddalena (mean width 0.96 m, 37.8 m2, perimeter 79 m). No OSM building matches it. Both frames and the 2012 orthophoto show the church perimeter there, not a building. The feature is a cut remnant, not a building, so no attribute of an ordinary building is supported."
+    },
+    {
+      "id": "osm-21069800-a32ee333138d3c06",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Draw 63, height C: A sliver about 1 m wide on the edge of Santa Maria Maddalena (mean width 0.96 m, 37.8 m2, perimeter 79 m). No OSM building matches it. Both frames and the 2012 orthophoto show the church perimeter there, not a building. The feature is a cut remnant, not a building, so no attribute of an ordinary building is supported."
+    },
+    {
+      "id": "osm-21069800-a32ee333138d3c06",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 63, roof C: A sliver about 1 m wide on the edge of Santa Maria Maddalena (mean width 0.96 m, 37.8 m2, perimeter 79 m). No OSM building matches it. Both frames and the 2012 orthophoto show the church perimeter there, not a building. The feature is a cut remnant, not a building, so no attribute of an ordinary building is supported."
+    },
+    {
+      "id": "osm-21069800-a32ee333138d3c06",
+      "attribute": "appearance",
+      "supportsGrade": false,
+      "record": "Draw 63, appearance C: A sliver about 1 m wide on the edge of Santa Maria Maddalena (mean width 0.96 m, 37.8 m2, perimeter 79 m). No OSM building matches it. Both frames and the 2012 orthophoto show the church perimeter there, not a building. The feature is a cut remnant, not a building, so no attribute of an ordinary building is supported."
+    },
+    {
+      "id": "osm-21069800-a32ee333138d3c06",
+      "attribute": "date",
+      "supportsGrade": false,
+      "record": "Draw 63, date C: A sliver about 1 m wide on the edge of Santa Maria Maddalena (mean width 0.96 m, 37.8 m2, perimeter 79 m). No OSM building matches it. Both frames and the 2012 orthophoto show the church perimeter there, not a building. The feature is a cut remnant, not a building, so no attribute of an ordinary building is supported."
+    },
+    {
+      "id": "osm-918676790-72dbd811a44a2ebd",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 81, roof C: The ACTV Ferrovia boarding pontoon on the Grand Canal (OSM way 352872851, man_made=pier, public_transport=platform, roof:shape=flat). Both frames show a floating pontoon at the outline. A pitched roof inferred from the domestic type does not fit a ferry pontoon with a flat shelter roof. Fails."
+    },
+    {
+      "id": "osm-918676790-72dbd811a44a2ebd",
+      "attribute": "appearance",
+      "supportsGrade": false,
+      "record": "Draw 81, appearance C: The ACTV Ferrovia boarding pontoon on the Grand Canal (OSM way 352872851, man_made=pier, public_transport=platform, roof:shape=flat). Both frames show a floating pontoon at the outline. The wall carries the casa facade type, which does not fit a ferry pontoon. Fails."
+    },
+    {
+      "id": "osm-4310037190-7faa8d4df7436bb2",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 87, roof C: The white marble facade of the Gesuiti church (OSM way 815888379, building:part, height 28.5 m, material marble): a 1.2 m wide slab drawn as a house with a generated roof. A pitched roof inferred from the domestic type does not fit a church facade part. Fails."
+    },
+    {
+      "id": "osm-4310037190-7faa8d4df7436bb2",
+      "attribute": "appearance",
+      "supportsGrade": false,
+      "record": "Draw 87, appearance C: The white marble facade of the Gesuiti church (OSM way 815888379, building:part, height 28.5 m, material marble): a 1.2 m wide slab drawn as a house with a generated roof. The wall carries the casa facade type, which does not fit a church facade part. Fails."
+    },
+    {
+      "id": "leonardo-fill",
+      "attribute": "date",
+      "supportsGrade": false,
+      "record": "leonardo-fill, date: The 1818 fill date rests on one local history (Conoscere Venezia); Ughi only shows the open channel before it. The plan needs a primary record or two independent sources."
+    },
+    {
+      "id": "ponte-degli-scalzi",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "ponte-degli-scalzi, Roof C, but the bridge deck has no roof; the standard asks for N. The civil-bridge form grades in src/evidence-landmarks.js give bridge roofs C citywide."
+    },
+    {
+      "id": "ponte-degli-scalzi-1858",
+      "attribute": "date",
+      "supportsGrade": false,
+      "record": "ponte-degli-scalzi-1858, date: The 1858 opening rests on one source (Rosada and Travaini, Canal Grande di Venezia). The plan needs a primary record or two independent sources."
+    },
+    {
+      "id": "ponte-degli-scalzi-1934",
+      "attribute": "date",
+      "supportsGrade": false,
+      "record": "ponte-degli-scalzi-1934, date: The 28 October 1934 opening rests on one source (Rosada and Travaini). The 1934 photograph dates the bridge’s presence, not the opening. The plan needs a primary record or two independent sources."
+    },
+    {
+      "id": "ponte-delle-guglie",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "ponte-delle-guglie, Roof C, but the bridge deck has no roof; the standard asks for N. The civil-bridge form grades in src/evidence-landmarks.js give bridge roofs C citywide."
+    },
+    {
+      "id": "ponte-delle-guglie-1823",
+      "attribute": "date",
+      "supportsGrade": false,
+      "record": "ponte-delle-guglie-1823, date: The 1823 pinnacles rest on one guide page (Venice Tourism). The plan needs a primary record or two independent sources."
+    },
+    {
+      "id": "ponte-delle-guglie-1987",
+      "attribute": "date",
+      "supportsGrade": false,
+      "record": "ponte-delle-guglie-1987, date: The 1987 ramps rest on one secondary source (Tatano, Atlante dell’accessibilità urbana a Venezia). The plan needs a primary record or two independent sources."
+    },
+    {
+      "id": "santa-lucia-1861",
+      "attribute": "date",
+      "supportsGrade": false,
+      "record": "santa-lucia-1861, date: The demolition of Santa Lucia rests on one guide page (Venice Tourism). The plan needs a primary record or two independent sources."
+    },
+    {
+      "id": "santa-lucia-1934",
+      "attribute": "date",
+      "supportsGrade": false,
+      "record": "santa-lucia-1934, date: The 1934 station competition rests on one source (Grandi Stazioni). The plan needs a primary record or two independent sources."
+    }
+  ],
+  "inventoryComplete": true,
+  "aerialSheets": {
+    "en": "All 87 sampled outlines were drawn over both frames. 53 sit on roofs, 25 on parts of larger roofs or roofs with courts, 6 are inconclusive and 3 are contradicted (draws 63, 81 and 87).",
+    "it": "Tutte le 87 sagome campionate sono state sovrapposte a entrambi i fotogrammi. 53 cadono su coperture, 25 su parti di coperture più ampie o su coperture con corti, 6 restano incerte e 3 sono smentite (estrazioni 63, 81 e 87)."
+  },
+  "bakeCorrections": [
+    {
+      "buildingIds": [
+        "osm-18047380-35c6abe618c448c8",
+        "osm-18047380-2e6c5f6a285bb1dd",
+        "osm-18047380-108de6121bf017e4"
+      ],
+      "attribute": "all six (presence)",
+      "fix": "Add an omit row ex-saffa-second-phase to data/period-city/post-1997.json (after 1996-08; built 1998–2001) and re-bake. Evidence in the research record."
+    },
+    {
+      "buildingIds": [
+        "osm-21069800-a32ee333138d3c06"
+      ],
+      "attribute": "all six",
+      "fix": "Drop the 1 m sliver left on the edge of Santa Maria Maddalena in every edition it appears (0–7). A citywide rule would drop stock parts whose mean width (area / half perimeter) is under 1.5 m after the cutouts."
+    },
+    {
+      "buildingIds": [
+        "osm-4310037190-7faa8d4df7436bb2"
+      ],
+      "attribute": "appearance, roof",
+      "fix": "The Gesuiti facade (OSM way 815888379, building:part, marble, 28.5 m) should take facade_type none and no generated roof, as the register churches do in 1846–1913."
+    },
+    {
+      "buildingIds": [
+        "osm-918676790-72dbd811a44a2ebd",
+        "osm-918676790-43f988531c6efa10"
+      ],
+      "attribute": "appearance, roof",
+      "fix": "Treat the Ferrovia ACTV pontoons (OSM ways 352872851 and 138842379) as ferry landings, not houses: list them with the other landings (data/ferry-pier-evidence.json or data/waterfront-landings.json), facade_type none and a flat shelter roof, in 1997 and Today."
+    },
+    {
+      "buildingIds": [
+        "osm-22985720-c726e98f86a3f8f3",
+        "osm-8158546642-a39f496389bde33d"
+      ],
+      "attribute": "height",
+      "fix": "Both walls keep their earlier massing at height D while the 1997 pipeline has 15.08 m (osm-levels) and 35.0 m (osm-height). Use the pipeline height under the card and the landmark silhouette."
+    }
+  ],
+  "otherCorrections": [
+    {
+      "ids": [
+        "ponte-delle-guglie-1823",
+        "ponte-delle-guglie-1987",
+        "ponte-degli-scalzi-1858",
+        "ponte-degli-scalzi-1934",
+        "santa-lucia-1861",
+        "santa-lucia-1934",
+        "leonardo-fill"
+      ],
+      "attribute": "date",
+      "fix": "Add a primary record or a second independent source to each event (src/evidence-landmarks.js place events and the Santa Lucia events in src/evidence-revisions.js)."
+    },
+    {
+      "ids": [
+        "ponte-delle-guglie",
+        "ponte-degli-scalzi"
+      ],
+      "attribute": "roof",
+      "fix": "Grade the bridge roofs N with a reason. The civil-bridge form grades in src/evidence-landmarks.js give every bridge roof C, so the fix is citywide (also raised by the Santa Croce audit)."
+    }
+  ],
+  "fixedInThisPR": [
+    {
+      "ids": [
+        "rio-terra-san-leonardo"
+      ],
+      "attribute": "height, roof",
+      "before": "Roof C and height C with only the traced-extent note; 2 failed checks in each draw.",
+      "after": "Roof N (an open street, citing the mapped street) and height C with its reason. Both checks now pass."
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Atlas historical editor · Cannaregio 1997 and Today (Claude Opus 5.5)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "The draw of 87 of 1,726 ordinary walls and all 15 mandatory records gives 612 attribute checks, of which 19 fail (3.1%). Every sampled height traces to its pipeline row. Over the 1996 and 1998 frames 53 outlines sit on roofs, 25 on parts of larger roofs, 6 are inconclusive and 3 are wrong: a cut sliver at the Maddalena, the Ferrovia pontoon and the Gesuiti facade drawn as houses. Seven dated changes rest on one source and two bridge roofs should be not applicable. Outside the draw, three ex-Saffa walls stand in 1997 before they were built.",
+      "it": "Il campione di 87 dei 1.726 muri ordinari e tutte le 15 voci obbligatorie danno 612 verifiche di attributo, di cui 19 non superate (3,1%). Ogni altezza campionata risale alla sua voce della pipeline. Sui fotogrammi del 1996 e del 1998 53 sagome cadono su coperture, 25 su parti di coperture più ampie, 6 restano incerte e 3 sono errate: un ritaglio residuo alla Maddalena, il pontile della Ferrovia e la facciata dei Gesuiti disegnati come case. Sette trasformazioni datate poggiano su una sola fonte e due coperture di ponti dovrebbero essere non applicabili. Fuori campione, tre muri dell’ex Saffa compaiono nel 1997 prima della costruzione."
+    },
+    "record": "/reviews/district-audits/cannaregio-1997-editor.json"
+  }
+}

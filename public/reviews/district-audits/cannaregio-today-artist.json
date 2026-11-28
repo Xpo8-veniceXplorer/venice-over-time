@@ -1,0 +1,72 @@
+{
+  "area": "cannaregio",
+  "edition": "today",
+  "key": "cannaregio/today",
+  "stage": "artist",
+  "status": "passed",
+  "reviewer": "Atlas artist check · Cannaregio 1997 and Today (Claude Opus 5.5)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/cannaregio-today-artist.json",
+  "reviewedRevision": "f2b4b73c660e11af21ccd4fcef30c172f8f4a289",
+  "note": {
+    "en": "All 4,471 wall features and 6,419 roof and ridge tiers of the 3,198 ordinary IDs open a record with six graded attributes, notes and source links in English and Italian. Tile grades match the reader. Every attribute of every mandatory feature cites a source. Grade D appears only on the height of walls kept with earlier massing.",
+    "it": "Tutti i 4.471 muri e i 6.419 elementi di tetto e di colmo dei 3.198 edifici ordinari aprono una scheda con sei attributi graduati, note e collegamenti alle fonti in inglese e in italiano. I gradi delle tessere coincidono con quelli della scheda. Ogni attributo di ogni voce obbligatoria cita una fonte. Il grado D compare solo nell’altezza dei muri che conservano i volumi precedenti."
+  },
+  "scope": "Mechanical check of every rendered Cannaregio wall, roof and ridge feature at the highest tile zoom, through the reader card itself (featureCard) in English and Italian, plus every mandatory feature through featureEvidence.",
+  "method": "scripts/city-audit-tiles.mjs | scripts/city-audit-inventory.py --area cannaregio --era today; each tile feature active in the edition rendered with featureCard(era, \"ordinary-building\", locale, properties) and parsed for six attribute rows, each with a grade, a non-empty note and a source link or the inferred facade section.",
+  "ordinaryIds": 3198,
+  "wallFeatures": 4471,
+  "roofAndRidgeTiers": 6419,
+  "cardFailures": 0,
+  "tileReaderGradeMismatches": 0,
+  "readerGrades": {
+    "position": {
+      "C": 4471
+    },
+    "footprint": {
+      "C": 4471
+    },
+    "height": {
+      "C": 4421,
+      "D": 50
+    },
+    "roof": {
+      "C": 4471
+    },
+    "appearance": {
+      "C": 4471
+    },
+    "date": {
+      "C": 4471
+    }
+  },
+  "appearanceFromListedFacade": 39,
+  "gradeD": {
+    "walls": "30 walls kept with earlier massing, 28 of them Rialto pilot facades (data/period-city/bake-overrides.json, modernKept)",
+    "note": {
+      "en": "These walls keep their earlier massing while the pipeline has a C height for them; the editor record lists the correction.",
+      "it": "Questi muri conservano i volumi precedenti mentre la pipeline dispone per loro di un’altezza di grado C; il rapporto redazionale riporta la correzione."
+    }
+  },
+  "mandatoryFeatures": "Every attribute of every mandatory feature cites at least one resolvable source (test/cannaregio-1997-today-audit.test.js).",
+  "fixedInThisPR": [
+    {
+      "en": "rio-terra-san-leonardo graded its roof C and its height C with only the traced-extent note. The roof is now N (an open street) and the height C states its reason.",
+      "it": "rio-terra-san-leonardo attribuiva alla copertura il grado C e all’altezza il grado C con la sola nota sull’estensione tracciata. Ora la copertura è N (strada all’aperto) e l’altezza C ne indica il motivo."
+    },
+    {
+      "en": "The Ponte delle Guglie note called the 1997 and Today bridge timber; it now separates the inferred timber predecessor from the masonry arch.",
+      "it": "La nota del Ponte delle Guglie definiva ligneo il ponte del 1997 e di oggi; ora distingue il precedente ligneo ipotetico dall’arcata in muratura."
+    }
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Atlas artist check · Cannaregio 1997 and Today (Claude Opus 5.5)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "All 4,471 wall features and 6,419 roof and ridge tiers of the 3,198 ordinary IDs open a record with six graded attributes, notes and source links in English and Italian. Tile grades match the reader. Every attribute of every mandatory feature cites a source. Grade D appears only on the height of walls kept with earlier massing.",
+      "it": "Tutti i 4.471 muri e i 6.419 elementi di tetto e di colmo dei 3.198 edifici ordinari aprono una scheda con sei attributi graduati, note e collegamenti alle fonti in inglese e in italiano. I gradi delle tessere coincidono con quelli della scheda. Ogni attributo di ogni voce obbligatoria cita una fonte. Il grado D compare solo nell’altezza dei muri che conservano i volumi precedenti."
+    },
+    "record": "/reviews/district-audits/cannaregio-today-artist.json"
+  }
+}
