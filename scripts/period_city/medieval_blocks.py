@@ -16,16 +16,20 @@ import json
 from math import atan2, cos, degrees, radians, sin
 from pathlib import Path
 from subprocess import check_output
+from types import SimpleNamespace
 
 from pyproj import Transformer
 from shapely import STRtree, make_valid, normalize, orient_polygons, prepare, set_precision, transform, union_all
 from shapely.geometry import LineString, MultiPolygon, Point, Polygon, mapping, shape
+
+from .medieval_landmarks import build_landmarks, landmark_sources, palace_status
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / 'data' / 'period-city'
 BLOCKS_1500 = DATA / 'blocks-1500.geojson.gz'
 EDGES = DATA / 'medieval-edges.json'
 EVENTS = DATA / 'events.json'
+LANDMARKS = DATA / 'medieval-landmarks.json'
 SITES_SCRIPT = ROOT / 'scripts' / 'period_city' / 'early_sites.mjs'
 SOURCE_PAGE = 'https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main'
 TO_METRIC = Transformer.from_crs(4326, 32633, always_xy=True).transform
@@ -316,7 +320,7 @@ def setting_profiles(edition, mix):
     return profiles
 
 
-def build(blocks, edges, events, exported):
+def build(blocks, edges, events, exported, landmark_data):
     zones = [(zone, metric(shape(zone['geometry']))) for zone in edges['zones']]
     units_1500 = sorted((f for f in blocks['features'] if f['properties']['kind'] == 'roof-unit'),
                         key=lambda f: f['properties']['id'])
@@ -327,6 +331,8 @@ def build(blocks, edges, events, exported):
     unit_shapes = {f['properties']['id']: metric(shape(f['geometry'])) for f in units_1500}
     group_shapes = {key: metric(shape(f['geometry'])) for key, f in groups_1500.items()}
     cores_by_id = {core['id']: core for core in edges['parishCores']}
+    unit_pairs = [(f['properties'], unit_shapes[f['properties']['id']]) for f in units_1500]
+    geo = SimpleNamespace(metric=metric, lonlat=lonlat, true_bearing=true_bearing, TO_GEOGRAPHIC=TO_GEOGRAPHIC)
 
     collections, summary = {}, {}
     for edition, year in EDITIONS.items():
@@ -358,6 +364,17 @@ def build(blocks, edges, events, exported):
                  if zone['id'] in INSTITUTION_ZONES and zone['states'].get(edition) in {'built', 'reclaimed'}]
         channels = [(channel['id'], metric(shape(channel['geometry']))) for channel in exported[edition]['channels']]
         masks = event_masks(events['events'], year)
+        # Churches, campanili and palaces keep clear of the site structures and waterways, and the
+        # houses are cut around them.
+        kinds = {site['id']: site['kind'] for site in sites}
+        blocked = union_all([geometry for identifier, geometry in cuts if kinds.get(identifier) in CUT_KINDS] +
+                            [geometry for _, geometry in channels + masks])
+        water = union_all([geometry for identifier, geometry in cuts if kinds.get(identifier) == 'water'] +
+                          [geometry for _, geometry in channels])
+        landmarks, footprints, landmark_summary = build_landmarks(
+            edition, year, landmark_data, edges, unit_pairs, geo, land, blocked, water)
+        site_cuts = list(cuts)
+        cuts += footprints
         removed = union_all([geometry for _, geometry in cuts + channels + masks])
         allowed = land.difference(removed)
         prepare(allowed)
@@ -524,12 +541,14 @@ def build(blocks, edges, events, exported):
             area_units = [f for f in roofed if f['properties']['block_id'] in {g['properties']['id'] for g in area_groups}]
             by_area[area] = dict(blockGroups=len(area_groups), roofUnits=len(area_units),
                                  openPlots=sum(g['properties']['open_plots'] for g in area_groups))
-        cut_areas = {identifier: round(geometry.intersection(land).area) for identifier, geometry in cuts + channels + masks
+        cut_areas = {identifier: round(geometry.intersection(land).area) for identifier, geometry in site_cuts + channels + masks
                      if geometry.intersects(land)}
         all_features = sorted(group_features + features, key=lambda f: f['properties']['id'])
         collections[edition] = dict(
             type='FeatureCollection', edition=edition, method='docs/period-city-medieval-blocks.md',
-            sources=source_catalogue(blocks, edges), profiles=profiles,
+            sources=dict(sorted({**source_catalogue(blocks, edges),
+                                 **landmark_sources(landmark_data, edges, landmarks['records'])}.items())),
+            profiles=profiles, landmarks=landmarks,
             documented={rule['core']: documented_record(rule, cores_by_id[rule['core']]['name']) for rule, _ in documented},
             features=all_features)
         summary[edition] = dict(
@@ -537,7 +556,7 @@ def build(blocks, edges, events, exported):
             dropped=dict(sorted(dropped.items())), bySetting=by_setting, byArea=by_area,
             removedM2=dict(sorted(cut_areas.items())), absorbed=dict(sorted(absorbed.items())),
             outlineOnly1500Groups=sorted(key for key in groups_1500 if not children[key]),
-            churchSites=dict(sorted(church_sites.items())))
+            churchSites=dict(sorted(church_sites.items())), landmarks=landmark_summary)
     return collections, summary
 
 
@@ -559,15 +578,21 @@ def source_catalogue(blocks, edges):
     }.items()))
 
 
-def palace_rows(edges, exported):
+def palace_rows(edges, exported, landmark_data, collections):
     rows = []
     for palace in edges['palaces']:
         row = dict(id=palace['id'], editions=palace['editions'])
         feature = palace.get('featureId')
+        located = palace_status(landmark_data, palace)
         if feature:
             row['featureId'] = feature
             row['modeled'] = {edition: any(site['id'] == feature for site in exported[edition]['sites'])
                               for edition in palace['editions']}
+        elif located:
+            row.update(located)
+            if located['status'] == 'drawn':
+                row['modeled'] = {edition: f'{edition}-palace-{palace["id"]}' in collections[edition]['landmarks']['records']
+                                  for edition in palace['editions']}
         else:
             row['status'] = 'not located against the 1808 parcels; listed without geometry'
         rows.append(row)
@@ -579,9 +604,9 @@ def main():
     parser.add_argument('--output', type=Path, default=DATA, help='Directory for the generated exports')
     args = parser.parse_args()
     blocks = json.loads(gzip.decompress(BLOCKS_1500.read_bytes()))
-    edges, events = read(EDGES), read(EVENTS)
+    edges, events, landmark_data = read(EDGES), read(EVENTS), read(LANDMARKS)
     exported = export_sites()
-    collections, summary = build(blocks, edges, events, exported)
+    collections, summary = build(blocks, edges, events, exported, landmark_data)
     args.output.mkdir(parents=True, exist_ok=True)
     for edition, collection in collections.items():
         encoded = json.dumps(collection, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode('utf-8')
@@ -590,11 +615,12 @@ def main():
         summary[edition]['gzipBytes'] = len(compressed)
         print(f'{edition}: {summary[edition]["blockGroups"]:,} groups, {summary[edition]["roofUnits"]:,} roof units, '
               f'{summary[edition]["openPlots"]:,} open plots, {len(compressed):,} gzip bytes')
-    summary['palaces'] = palace_rows(edges, exported)
+    summary['palaces'] = palace_rows(edges, exported, landmark_data, collections)
     summary['inputs'] = {
         'blocks-1500.geojson.gz': sha256(BLOCKS_1500.read_bytes()).hexdigest(),
         'medieval-edges.json': sha256(EDGES.read_bytes()).hexdigest(),
         'events.json': sha256(EVENTS.read_bytes()).hexdigest(),
+        'medieval-landmarks.json': sha256(LANDMARKS.read_bytes()).hexdigest(),
         'earlySites': sha256(json.dumps(exported, sort_keys=True).encode()).hexdigest(),
     }
     (args.output / 'medieval-blocks-summary.json').write_text(
