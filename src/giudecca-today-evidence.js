@@ -1,4 +1,5 @@
 import packet from '../data/district-work/giudecca-today-junghans.json' with { type: 'json' }
+import { finalRegrade } from './final-review-regrades.js'
 
 const bi = (en, it) => ({ en, it })
 const records = new Map(packet.features.map(({ properties }) => [properties.id, properties]))
@@ -17,9 +18,10 @@ export const giudeccaTodaySources = Object.fromEntries(Object.entries(packet.sou
 export function giudeccaTodayEvidence(id) {
   const p = records.get(id)
   if (!p) return undefined
-  const attributes = Object.fromEntries(Object.entries(p.evidence).map(([name, value]) => [name, {
-    grade: value.grade, sourceIds: value.sourceIds, note: value.reason,
-  }]))
+  const attributes = Object.fromEntries(Object.entries(p.evidence).map(([name, value]) => {
+    const regrade = finalRegrade(id, name)
+    return [name, { grade: regrade?.grade ?? value.grade, sourceIds: value.sourceIds, note: regrade?.reason ?? value.reason }]
+  }))
   return { id, area: 'giudecca', state: 'present', form: p.label, note: p.note, attributes,
     sourceIds: [...p.sourceIds, 'giudecca-today-osm'], events: [] }
 }

@@ -48,7 +48,8 @@ function faceKey(values, offset, scale) {
 export function rialtoCoppiCoordinates(positions, batches, eraId, edition, quantization) {
   const planes = new Map()
   const anchors = new Set()
-  for (const keys of eraId === 'today' ? faceGroups.today : faceGroups.historic) {
+  // Each edition keys its own triangles: the walls' heights differ between 1500 and c. 1729.
+  for (const keys of faceGroups[eraId === 'today' || eraId === 'c1729' ? eraId : '1500']) {
     const plane = planeBasis(keys[0])
     for (const key of keys) {
       planes.set(key, plane)

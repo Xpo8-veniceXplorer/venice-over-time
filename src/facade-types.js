@@ -4,7 +4,8 @@ import santaCroce1913Audit from '../public/reviews/district-audits/santa-croce-1
 import { bovolo } from './bovolo.js'
 import { cannaregioHouse } from './cannaregio-c1863-facade.js'
 import { botera1500Appearance, featureEvidence } from './city-evidence.js'
-import { domesticFacadeEditions, domesticFacadeFor, heldWalls } from './domestic-facades.js'
+import { cannaregioTypeFacadeIds } from './cannaregio-today-evidence.js'
+import { domesticFacadeEditions, domesticFacadeFor, isHeldWall } from './domestic-facades.js'
 import { evidenceCards } from './evidence-cards/index.js'
 import { giudecca1913Disposition } from './giudecca-1913-audit.js'
 import { giustinianRecanatiGate } from './giustinian-recanati-1913.js'
@@ -103,8 +104,9 @@ export function typeFacadeEligible(eraId, properties) {
     Number.isInteger(first) && Number.isInteger(last) && Number(first) <= edition && edition <= Number(last) &&
     ordinarySources.includes(String(source)) && properties.facade_type !== noFacade && !Object.hasOwn(properties, 'landmark_anchor') &&
     !Object.hasOwn(properties, 'ordinary_review') && !isRialtoNonHouse(id) && !bespokeFrontages.has(eraId + '/' + id) &&
-    !heldWalls.has(id) && !giudecca1913Disposition(eraId, id) && !grassiGardenDisposition(eraId, id) &&
-    !appearanceFieldsFor(eraId, id).length && !featureEvidence(eraId, id) && !domesticFacadeFor(eraId, properties)
+    !isHeldWall(eraId, id) && !giudecca1913Disposition(eraId, id) && !grassiGardenDisposition(eraId, id) &&
+    !appearanceFieldsFor(eraId, id).length && (!featureEvidence(eraId, id) || cannaregioTypeFacadeIds.has(id)) &&
+    !domesticFacadeFor(eraId, properties)
 }
 
 const basisNotes = {

@@ -400,13 +400,15 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     properties.tier === 'wall' && properties.building_id === botera1500Appearance.wallId &&
     properties.facade_id === botera1500Appearance.facadeId
     ? botera1500Appearance : undefined
-  const f = pipelineEvidence(properties, featureEvidence(eraId, properties.building_id) || featureEvidence(eraId, featureId))
+  const base = featureEvidence(eraId, properties.building_id) || featureEvidence(eraId, featureId)
+  const f = pipelineEvidence(properties, base)
   // A CTRN survey volume. A pipeline wall names its survey record too, but its evidence comes from the pipeline.
   const measured = Boolean(properties.height_source_id) && properties.height_source === 'arpav-ctrn-edifici'
   const genericMeasured = measured && f?.id === 'ordinary-building'
   if (!f) return ''
   let appearance = ''
-  const domestic = featureId === 'ordinary-building' && (f.id === 'ordinary-building' || f.ordinaryReview)
+  // A district review that gave way to the pipeline leaves the wall's listed façade.
+  const domestic = featureId === 'ordinary-building' && (f.id === 'ordinary-building' || f.ordinaryReview || base?.ordinaryReview)
     ? domesticFacadeFor(eraId, properties) : undefined
   const giudeccaFacade = domestic?.variant === 'giudecca' ? giudeccaFacadeEvidence(eraId,
     properties.building_id === fregnanWallId ? properties.facade_id : properties.building_id) : undefined

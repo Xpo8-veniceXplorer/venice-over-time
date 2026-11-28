@@ -28,18 +28,21 @@ export function applyReviewStyle(style, eraId, grade) {
   for (const layer of style.layers) {
     if (layer.type === 'fill-extrusion' && layer.source === 'buildings') {
       delete layer.paint['fill-extrusion-pattern']
+      // Pipeline walls carry each attribute grade. A pipeline wall with its evidence key shows those grades even where
+      // a district audit of its earlier placeholder exists, as its card does (src/pipeline-evidence.js).
+      /** @type {import('maplibre-gl').ExpressionSpecification} */
+      const tileGrade = ['match', ['get', grade + '_grade'],
+        'A', gradeColors.A, 'B', gradeColors.B, 'C', gradeColors.C, 'D', gradeColors.D, buildingColor]
       /** @type {import('maplibre-gl').ExpressionSpecification} */
       const fallback = grade === 'height'
         ? ['match', ['get', 'height_grade'], 'A', gradeColors.A, 'B', gradeColors.B, 'C', gradeColors.C, 'D', gradeColors.D, buildingColor]
-        : ['coalesce', ['get', ['get', 'building_id'], ['literal', volumeColors]],
-          // Pipeline walls carry each attribute grade.
-          ['match', ['get', grade + '_grade'], 'A', gradeColors.A, 'B', gradeColors.B, 'C', gradeColors.C, 'D', gradeColors.D, buildingColor]]
+        : ['case', ['has', 'evidence_id'], tileGrade, ['coalesce', ['get', ['get', 'building_id'], ['literal', volumeColors]], tileGrade]]
       layer.paint['fill-extrusion-color'] = ['1913', '1997'].includes(eraId) ? ['case', ['has', 'ordinary_review'],
         ['match', ['get', grade + '_grade'], 'A', gradeColors.A, 'B', gradeColors.B, 'C', gradeColors.C, gradeColors.D],
         fallback] : fallback
       if (auditedHeightColors) {
-        layer.paint['fill-extrusion-color'] = ['coalesce',
-          ['get', ['get', 'building_id'], ['literal', auditedHeightColors]], fallback]
+        layer.paint['fill-extrusion-color'] = ['case', ['has', 'evidence_id'], fallback, ['coalesce',
+          ['get', ['get', 'building_id'], ['literal', auditedHeightColors]], fallback]]
       }
       if (layer.id === 'city-buildings' && domestic.length) {
         layer.paint['fill-extrusion-color'] = ['case',

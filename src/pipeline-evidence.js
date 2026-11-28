@@ -5,7 +5,7 @@ import { evidenceAttributes } from './evidence-editions.js'
 import { addReference, bilingual as bi } from './evidence-sources.js'
 
 /** @typedef {{ en: string, it: string }} Localized */
-/** @typedef {{ kind: string, note: Localized, sources: Record<string, string[]> }} PipelineRecord */
+/** @typedef {{ kind: string, note: Localized, sources: Record<string, string[]>, notes?: Record<string, Localized> }} PipelineRecord */
 
 const records = /** @type {Record<string, PipelineRecord>} */ (table.records)
 for (const [id, { title, url }] of Object.entries(table.references)) {
@@ -32,6 +32,7 @@ const forms = {
   'block-group': bi('Block traced from a period source', 'Isolato da un tracciato d’epoca'),
   typology: bi('Ordinary building, height from the storey rule', 'Edificio ordinario, altezza dalla regola dei piani'),
   'kept-tall': bi('Church, tower or tall building kept from the modern outline', 'Chiesa, torre o edificio alto dalla sagoma moderna'),
+  traced: bi('Lost building traced from period sources', 'Edificio scomparso ricostruito da fonti d’epoca'),
 }
 
 // A Today record's note explains only how the height was found. The other attributes rest on the mapped outline.
@@ -41,7 +42,8 @@ const todayOutline = bi(
 
 /**
  * The reader record for a pipeline wall, built on the record the atlas would otherwise show.
- * A review still drawn on the wall keeps its own grades except for the pipeline height. A district
+ * A review still drawn on the wall keeps its own grades except for the pipeline height and, where the bake gave
+ * the wall the pipeline grade, each attribute the review graded D. A district
  * review of the earlier placeholder, which the bake removed from the wall, gives way to the pipeline.
  * @template {{ form: Localized, note: Localized, attributes: Record<string, { grade: string, sourceIds: string[], note: Localized }>,
  *   sourceIds: string[], events: unknown[], ordinaryReview?: boolean }} T
@@ -56,9 +58,21 @@ export function pipelineEvidence(properties, base) {
   const today = properties.height_source === 'period-city-today'
   const attributes = Object.fromEntries(evidenceAttributes.map(attribute => [attribute, {
     grade: String(properties[attribute + '_grade'] ?? base.attributes[attribute].grade),
-    sourceIds: record.sources[attribute] ?? [], note: today && attribute !== 'height' ? todayOutline : note,
+    sourceIds: record.sources[attribute] ?? [],
+    note: record.notes?.[attribute] ?? (today && attribute !== 'height' ? todayOutline : note),
   }]))
-  if (base.ordinaryReview && properties.ordinary_review) return { ...base, attributes: { ...base.attributes, height: attributes.height } }
+  if (base.ordinaryReview && properties.ordinary_review) {
+    // Where the bake gave a reviewed wall the pipeline's grade in place of the review's D, the pipeline's reasoning
+    // leads and the review's note and sources stay alongside (scripts/ordinary_review.py).
+    const reviewed = Object.fromEntries(evidenceAttributes.map(attribute => {
+      const review = base.attributes[attribute]
+      if (attribute === 'height' || review.grade !== 'D' || attributes[attribute].grade === 'D') return [attribute, review]
+      const pipeline = attributes[attribute]
+      return [attribute, { grade: pipeline.grade, sourceIds: [...new Set([...pipeline.sourceIds, ...review.sourceIds])],
+        note: bi(`${pipeline.note.en} ${review.note.en}`, `${pipeline.note.it} ${review.note.it}`) }]
+    }))
+    return { ...base, attributes: { ...reviewed, height: attributes.height } }
+  }
   const dated = String(properties.event_ids ?? '').split(',').filter(id => Object.hasOwn(events, id)).map(id => events[id])
   return {
     ...base, ordinaryReview: false, form: forms[/** @type {keyof typeof forms} */ (record.kind)] ?? base.form, note, attributes,

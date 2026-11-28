@@ -7,6 +7,7 @@ import { giudecca1846Revisions } from './giudecca-1846-evidence.js'
 import { giudecca1863Revisions } from './giudecca-1863-evidence.js'
 import { cadastre1808 } from './cadastre-1808.js'
 import { addReference, bilingual as bi } from './evidence-sources.js'
+import { finalRegrade, openRoof } from './final-review-regrades.js'
 import { datedEvent, placeEvents } from './evidence-landmarks.js'
 import { waterfrontRevisions, waterfrontVolumes } from './waterfront-evidence.js'
 
@@ -232,8 +233,13 @@ const eventRevisions = Object.fromEntries(eventSurfaces.map(row => {
     note: bi(`The dated event list places this change in ${range}, with date grade ${row.dateGrade}.`,
       `L’elenco degli eventi datati colloca questa trasformazione nel ${range}, con grado della data ${row.dateGrade}.`) }
   return [row.id, {
-    ...revision(row.area, row.first, row.last, row.title.en, row.title.it, ['cadastre-1808', sourceId], [event], bi(row.note.en, row.note.it)),
-    grades: { position: 'C', footprint: 'C', height: 'N', roof: 'N', appearance: 'C', date: row.dateGrade },
+    // A surface whose footprint rests on a further source, such as the 1500 woodcut for the Fondamente Nove band, cites it.
+    ...revision(row.area, row.first, row.last, row.title.en, row.title.it, ['cadastre-1808', sourceId,
+      .../** @type {string[]} */ ('footprintSourceIds' in row ? row.footprintSourceIds : [])],
+      [event], bi(row.note.en, row.note.it)),
+    // A theatre site states its own grades: no source shows what stood there before the hall.
+    grades: 'grades' in row ? /** @type {Record<string, string>} */ (row.grades)
+      : { position: 'C', footprint: 'C', height: 'N', roof: 'N', appearance: 'C', date: row.dateGrade },
   }]
 }))
 
@@ -473,9 +479,16 @@ for (const packet of [fishMarket, arsenale]) {
     })
   }
   for (const { properties } of packet.features) {
-    const { id, first, last, label, sourceIds, note, grades, height, kind } = properties
+    const { id, first, last, label, sourceIds, grades: packetGrades, height, kind } = properties
     if (packet === arsenale && height === 0) continue
     const registry = height > 0 ? modeledVolumes : revisions
+    // The final reviews' corrections to the published packet records carry their reasoning in the note.
+    const corrections = [...Object.keys(packetGrades).map(attribute => finalRegrade(id, attribute)), openRoof(id)]
+      .filter(row => row !== undefined)
+    const grades = Object.fromEntries(Object.entries(packetGrades).map(([attribute, grade]) =>
+      [attribute, finalRegrade(id, attribute)?.grade ?? grade]))
+    const note = bi([properties.note.en, ...corrections.map(row => row.reason.en)].join(' '),
+      [properties.note.it, ...corrections.map(row => row.reason.it)].join(' '))
     // Open market ground is drawn flat and its note says it has no building height or roof (grade N).
     registry[id] = { area: packet.area, first, last, label, sourceIds, note, grades: kind === 'land' ? { ...grades, height: 'N', roof: 'N' } : grades, events: [] }
   }
