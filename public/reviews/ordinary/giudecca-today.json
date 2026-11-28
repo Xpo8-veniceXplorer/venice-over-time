@@ -4,11 +4,11 @@
   "edition": "today",
   "editionIndex": 7,
   "run": "giudecca-today-wave2-c0246a4",
-  "reviewedRevision": "f2b4b73c660e11af21ccd4fcef30c172f8f4a289",
+  "reviewedRevision": "2404562e5003f7270cb90ae431ef596353dea717",
   "inventoryComplete": false,
   "note": {
-    "en": "Ordinary building draw for the Giudecca stage audit. Findings use the scripts/evidence-audit.mjs format, so the score command can recompute them against the same inventory and run.",
-    "it": "Estrazione degli edifici ordinari per la verifica per fasi della Giudecca. I riscontri usano il formato di scripts/evidence-audit.mjs, così il comando score può ricalcolarli sullo stesso inventario e sulla stessa estrazione."
+    "en": "Ordinary building draw for the Giudecca stage audit. Findings use the scripts/evidence-audit.mjs format, so the score command can recompute them against the same inventory and run. Unresolved checks are left out, so the score stays pending.",
+    "it": "Estrazione degli edifici ordinari per la verifica per fasi della Giudecca. I riscontri usano il formato di scripts/evidence-audit.mjs, così il comando score può ricalcolarli sullo stesso inventario e sulla stessa estrazione. Le verifiche aperte sono escluse, perciò il punteggio resta in sospeso."
   },
   "plan": {
     "areaId": "giudecca",
@@ -917,1703 +917,1469 @@
   "findings": [
     {
       "id": "ctrn-2826133-fe318a29ebe9ac1a",
-      "attribute": "position",
-      "supportsGrade": true,
-      "record": "Low surveyed structure beside the lane; not contradicted."
-    },
-    {
-      "id": "ctrn-2826133-fe318a29ebe9ac1a",
-      "attribute": "footprint",
-      "supportsGrade": true,
-      "record": "Low surveyed structure beside the lane; not contradicted."
-    },
-    {
-      "id": "ctrn-2826133-fe318a29ebe9ac1a",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "CTRN 2826133: gronda 4.81 m, piede 1.71 m, altezza 3.10 m (pinned snapshot)"
-    },
-    {
-      "id": "ctrn-2826133-fe318a29ebe9ac1a",
-      "attribute": "roof",
-      "supportsGrade": true,
-      "record": "Low surveyed structure beside the lane; not contradicted."
-    },
-    {
-      "id": "ctrn-2826133-fe318a29ebe9ac1a",
-      "attribute": "appearance",
-      "supportsGrade": true,
-      "record": "Low surveyed structure beside the lane; not contradicted."
-    },
-    {
-      "id": "ctrn-2826133-fe318a29ebe9ac1a",
-      "attribute": "date",
-      "supportsGrade": true,
-      "record": "Low surveyed structure beside the lane; not contradicted."
+      "record": "CTRN 2826133: gronda 4.81 m in the pinned snapshot, piede 1.71 m, altezza 3.10 m; the tile height equals the gronda elevation"
     },
     {
       "id": "osm-20804210-fd31522eb9e7241f",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Present in 2025."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "osm-20804210-fd31522eb9e7241f",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Present in 2025."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-20804210-fd31522eb9e7241f",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 138843726: building:levels=3 × 3.7692 m = 11.31 m"
+      "record": "OSM way 138843726: building:levels=3 × 3.7692 m = 11.31 m (pipeline row and OSM tag snapshot agree)"
     },
     {
       "id": "osm-20804210-fd31522eb9e7241f",
       "attribute": "roof",
       "supportsGrade": false,
-      "record": "WorldView-3 shows a grey flat roof with skylights. The tiles draw a tiled roof with a ridge."
+      "record": "The 2025 view shows a grey flat roof with skylights; the tiles draw a tiled roof with a ridge."
     },
     {
       "id": "osm-20804210-fd31522eb9e7241f",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Present in 2025."
+      "record": "The tags and the visible residential setting are domestic, matching the generated house type façade (Trincanato typology)."
     },
     {
       "id": "osm-20804210-fd31522eb9e7241f",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Present in 2025."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "ctrn-2812760-b3787ac12a8f8d79",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "On the canal-side tiled roofs."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "ctrn-2812760-b3787ac12a8f8d79",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "On the canal-side tiled roofs."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "ctrn-2812760-b3787ac12a8f8d79",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "CTRN 2812760: gronda 7.36 m"
+      "record": "CTRN 2812760: gronda 7.36 m in the pinned snapshot; the tile height equals the gronda elevation"
     },
     {
       "id": "ctrn-2812760-b3787ac12a8f8d79",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "On the canal-side tiled roofs."
+      "record": "A pitched tiled roof is visible in the 30 March 2025 WorldView-3 view, consistent with the generated roof."
     },
     {
       "id": "ctrn-2812760-b3787ac12a8f8d79",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "On the canal-side tiled roofs."
+      "record": "Untagged, in residential fabric; the house type façade follows the type rule (Trincanato typology)."
     },
     {
       "id": "ctrn-2812760-b3787ac12a8f8d79",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "On the canal-side tiled roofs."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "ctrn-2813499-6245153cc52dffb1",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "On the convent roofs south of the Redentore dome."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "ctrn-2813499-6245153cc52dffb1",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "On the convent roofs south of the Redentore dome."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "ctrn-2813499-6245153cc52dffb1",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "CTRN 2813499: gronda 11.09 m"
+      "record": "CTRN 2813499: gronda 11.09 m in the pinned snapshot; the tile height equals the gronda elevation"
     },
     {
       "id": "ctrn-2813499-6245153cc52dffb1",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "On the convent roofs south of the Redentore dome."
-    },
-    {
-      "id": "ctrn-2813499-6245153cc52dffb1",
-      "attribute": "appearance",
-      "supportsGrade": true,
-      "record": "On the convent roofs south of the Redentore dome."
+      "record": "A pitched tiled roof is visible in the 30 March 2025 WorldView-3 view, consistent with the generated roof."
     },
     {
       "id": "ctrn-2813499-6245153cc52dffb1",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "On the convent roofs south of the Redentore dome."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "osm-23828290-856c7cc374c76c7e",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Present in 2025."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "osm-23828290-856c7cc374c76c7e",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Present in 2025."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-23828290-856c7cc374c76c7e",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 138800846: building=commercial, building:levels=2 × 3.7692 m = 7.54 m"
+      "record": "OSM way 138800846 (building=commercial): building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree)"
     },
     {
       "id": "osm-23828290-856c7cc374c76c7e",
       "attribute": "roof",
       "supportsGrade": false,
-      "record": "WorldView-3 shows a flat roof with rooftop plant. The tiles draw a ridge."
+      "record": "The 2025 view shows a flat roof with rooftop plant; the tiles draw a ridge."
     },
     {
       "id": "osm-23828290-856c7cc374c76c7e",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Present in 2025."
+      "record": "Tagged commercial and drawn with a non-domestic type façade."
     },
     {
       "id": "osm-23828290-856c7cc374c76c7e",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Present in 2025."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "ctrn-2812729-def71f23010cd764",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "On tiled roofs."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "ctrn-2812729-def71f23010cd764",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "On tiled roofs."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "ctrn-2812729-def71f23010cd764",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "CTRN 2812729: gronda 8.86 m"
+      "record": "CTRN 2812729: gronda 8.86 m in the pinned snapshot; the tile height equals the gronda elevation"
     },
     {
       "id": "ctrn-2812729-def71f23010cd764",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "On tiled roofs."
+      "record": "A pitched tiled roof is visible in the 30 March 2025 WorldView-3 view, consistent with the generated roof."
     },
     {
       "id": "ctrn-2812729-def71f23010cd764",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "On tiled roofs."
+      "record": "Untagged, in residential fabric; the house type façade follows the type rule (Trincanato typology)."
     },
     {
       "id": "ctrn-2812729-def71f23010cd764",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "On tiled roofs."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "osm-20804210-551c89824717785b",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "On the long range."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "osm-20804210-551c89824717785b",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "On the long range."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-20804210-551c89824717785b",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "CTRN block median 14.62 m (survey 2813524)"
+      "record": "The pipeline row gives the CTRN block median 14.62 m (survey 2813524)"
     },
     {
       "id": "osm-20804210-551c89824717785b",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "On the long range."
+      "record": "A pitched tiled roof is visible in the 30 March 2025 WorldView-3 view, consistent with the generated roof."
     },
     {
       "id": "osm-20804210-551c89824717785b",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "On the long range."
+      "record": "Long residential range; the palazzo type façade follows the type rule."
     },
     {
       "id": "osm-20804210-551c89824717785b",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "On the long range."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "osm-20804210-9f897cea2108ae8f",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Waterfront group present in 2025."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "osm-20804210-9f897cea2108ae8f",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Waterfront group present in 2025."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-20804210-9f897cea2108ae8f",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 138803639: building:levels=3 × 3.7692 m = 11.31 m"
+      "record": "OSM way 138803639: building:levels=3 × 3.7692 m = 11.31 m (pipeline row and OSM tag snapshot agree)"
     },
     {
       "id": "osm-20804210-9f897cea2108ae8f",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "Waterfront group present in 2025."
+      "record": "A pitched tiled roof is visible in the 30 March 2025 WorldView-3 view, consistent with the generated roof."
     },
     {
       "id": "osm-20804210-9f897cea2108ae8f",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Waterfront group present in 2025."
+      "record": "The tags and the visible residential setting are domestic, matching the generated house type façade (Trincanato typology)."
     },
     {
       "id": "osm-20804210-9f897cea2108ae8f",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Waterfront group present in 2025."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "ctrn-2826067-d98f986f7be2a22a",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "On the boatyard shed roof."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "ctrn-2826067-d98f986f7be2a22a",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "On the boatyard shed roof."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "ctrn-2826067-d98f986f7be2a22a",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "CTRN 2826067: gronda 7.89 m"
-    },
-    {
-      "id": "ctrn-2826067-d98f986f7be2a22a",
-      "attribute": "roof",
-      "supportsGrade": true,
-      "record": "On the boatyard shed roof."
+      "record": "CTRN 2826067: gronda 7.89 m in the pinned snapshot; the tile height equals the gronda elevation"
     },
     {
       "id": "ctrn-2826067-d98f986f7be2a22a",
       "attribute": "appearance",
-      "supportsGrade": true,
-      "record": "On the boatyard shed roof."
+      "supportsGrade": false,
+      "record": "The survey wall has no assigned type, so it draws a house façade inferred from its height; the 2025 view shows a boatyard shed or hall."
     },
     {
       "id": "ctrn-2826067-d98f986f7be2a22a",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "On the boatyard shed roof."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "osm-490573610-d221b6c858b5463b",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Block present in 2025."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "osm-490573610-d221b6c858b5463b",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Block present in 2025."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-490573610-d221b6c858b5463b",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 791404716: building:levels=4 × 3.7692 m = 15.08 m"
+      "record": "OSM way 791404716: building:levels=4 × 3.7692 m = 15.08 m (pipeline row and OSM tag snapshot agree)"
     },
     {
       "id": "osm-490573610-d221b6c858b5463b",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "Block present in 2025."
+      "record": "A pitched tiled roof is visible in the 30 March 2025 WorldView-3 view, consistent with the generated roof."
     },
     {
       "id": "osm-490573610-d221b6c858b5463b",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Block present in 2025."
+      "record": "The tags and the visible residential setting are domestic, matching the generated house type façade (Trincanato typology)."
     },
     {
       "id": "osm-490573610-d221b6c858b5463b",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Block present in 2025."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "ctrn-2811327-86ba704c09c5144d",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "On the long striped shed roof."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "ctrn-2811327-86ba704c09c5144d",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "On the long striped shed roof."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "ctrn-2811327-86ba704c09c5144d",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "CTRN 2811327: gronda 7.22 m"
-    },
-    {
-      "id": "ctrn-2811327-86ba704c09c5144d",
-      "attribute": "roof",
-      "supportsGrade": true,
-      "record": "On the long striped shed roof."
+      "record": "CTRN 2811327: gronda 7.22 m in the pinned snapshot; the tile height equals the gronda elevation"
     },
     {
       "id": "ctrn-2811327-86ba704c09c5144d",
       "attribute": "appearance",
-      "supportsGrade": true,
-      "record": "On the long striped shed roof."
+      "supportsGrade": false,
+      "record": "The survey wall has no assigned type, so it draws a house façade inferred from its height; the 2025 view shows a boatyard shed or hall."
     },
     {
       "id": "ctrn-2811327-86ba704c09c5144d",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "On the long striped shed roof."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "osm-20804210-37c1471ceb986023",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "On a tiled range."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "osm-20804210-37c1471ceb986023",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "On a tiled range."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-20804210-37c1471ceb986023",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "CTRN 2813203 eaves 12.23 m"
+      "record": "The pipeline row gives CTRN 2813203 eaves 12.23 m (OSM building:levels=3 on way 138802319)"
     },
     {
       "id": "osm-20804210-37c1471ceb986023",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "On a tiled range."
+      "record": "A pitched tiled roof is visible in the 30 March 2025 WorldView-3 view, consistent with the generated roof."
     },
     {
       "id": "osm-20804210-37c1471ceb986023",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "On a tiled range."
+      "record": "The tags and the visible residential setting are domestic, matching the generated house type façade (Trincanato typology)."
     },
     {
       "id": "osm-20804210-37c1471ceb986023",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "On a tiled range."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "osm-1388415380-3b75a7741535f183",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Long tiled range present in 2025."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "osm-1388415380-3b75a7741535f183",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Long tiled range present in 2025."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-1388415380-3b75a7741535f183",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "No OSM height tags; CTRN type median for casa, 12.32 m"
+      "record": "No OSM height tags; the pipeline row gives the CTRN type median for casa, 12.32 m"
     },
     {
       "id": "osm-1388415380-3b75a7741535f183",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "Long tiled range present in 2025."
+      "record": "A pitched tiled roof is visible in the 30 March 2025 WorldView-3 view, consistent with the generated roof."
     },
     {
       "id": "osm-1388415380-3b75a7741535f183",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Long tiled range present in 2025."
+      "record": "Untagged, in residential fabric; the house type façade follows the type rule (Trincanato typology)."
     },
     {
       "id": "osm-1388415380-3b75a7741535f183",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Long tiled range present in 2025."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "ctrn-2810600-ad8685648743cf4f",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "On roofs by the quay."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "ctrn-2810600-ad8685648743cf4f",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "On roofs by the quay."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "ctrn-2810600-ad8685648743cf4f",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "CTRN 2810600: gronda 5.48 m"
+      "record": "CTRN 2810600: gronda 5.48 m in the pinned snapshot; the tile height equals the gronda elevation"
     },
     {
       "id": "ctrn-2810600-ad8685648743cf4f",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "On roofs by the quay."
-    },
-    {
-      "id": "ctrn-2810600-ad8685648743cf4f",
-      "attribute": "appearance",
-      "supportsGrade": true,
-      "record": "On roofs by the quay."
+      "record": "Pitched tiled and flat parts are visible in the 30 March 2025 WorldView-3 view; the generated roof matches the main parts."
     },
     {
       "id": "ctrn-2810600-ad8685648743cf4f",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "On roofs by the quay."
-    },
-    {
-      "id": "ctrn-2812704-d6112ef5313297e1",
-      "attribute": "position",
-      "supportsGrade": true,
-      "record": "Partly under tree canopy; not contradicted."
-    },
-    {
-      "id": "ctrn-2812704-d6112ef5313297e1",
-      "attribute": "footprint",
-      "supportsGrade": true,
-      "record": "Partly under tree canopy; not contradicted."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "ctrn-2812704-d6112ef5313297e1",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "CTRN 2812704: gronda 7.88 m"
-    },
-    {
-      "id": "ctrn-2812704-d6112ef5313297e1",
-      "attribute": "roof",
-      "supportsGrade": true,
-      "record": "Partly under tree canopy; not contradicted."
-    },
-    {
-      "id": "ctrn-2812704-d6112ef5313297e1",
-      "attribute": "appearance",
-      "supportsGrade": true,
-      "record": "Partly under tree canopy; not contradicted."
-    },
-    {
-      "id": "ctrn-2812704-d6112ef5313297e1",
-      "attribute": "date",
-      "supportsGrade": true,
-      "record": "Partly under tree canopy; not contradicted."
+      "record": "CTRN 2812704: gronda 7.88 m in the pinned snapshot; the tile height equals the gronda elevation"
     },
     {
       "id": "ctrn-2812932-977e78254744d1f2",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "On the large shed roof."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "ctrn-2812932-977e78254744d1f2",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "On the large shed roof."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "ctrn-2812932-977e78254744d1f2",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "CTRN 2812932: gronda 11.82 m"
-    },
-    {
-      "id": "ctrn-2812932-977e78254744d1f2",
-      "attribute": "roof",
-      "supportsGrade": true,
-      "record": "On the large shed roof."
+      "record": "CTRN 2812932: gronda 11.82 m in the pinned snapshot; the tile height equals the gronda elevation"
     },
     {
       "id": "ctrn-2812932-977e78254744d1f2",
       "attribute": "appearance",
-      "supportsGrade": true,
-      "record": "On the large shed roof."
+      "supportsGrade": false,
+      "record": "The survey wall has no assigned type, so it draws a house façade inferred from its height; the 2025 view shows a boatyard shed or hall."
     },
     {
       "id": "ctrn-2812932-977e78254744d1f2",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "On the large shed roof."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "osm-1388427242-59c79305fb31fd45",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Present in 2025."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "osm-1388427242-59c79305fb31fd45",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Present in 2025."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-1388427242-59c79305fb31fd45",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "CTRN 2810719 eaves 8.95 m (OSM height=9)"
+      "record": "The pipeline row gives CTRN 2810719 eaves 8.95 m (OSM height=9)"
     },
     {
       "id": "osm-1388427242-59c79305fb31fd45",
       "attribute": "roof",
       "supportsGrade": false,
-      "record": "WorldView-3 shows a flat roof with rooftop units. The tiles draw a ridge."
+      "record": "The 2025 view shows a flat roof with rooftop units; the tiles draw a ridge."
     },
     {
       "id": "osm-1388427242-59c79305fb31fd45",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Present in 2025."
+      "record": "Tagged industrial and drawn with the industrial type façade."
     },
     {
       "id": "osm-1388427242-59c79305fb31fd45",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Present in 2025."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "osm-1388412270-bea4812774e62a61",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Canal-side house present in 2025."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "osm-1388412270-bea4812774e62a61",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Canal-side house present in 2025."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-1388412270-bea4812774e62a61",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 791786704: building:levels=2 × 3.7692 m = 7.54 m"
+      "record": "OSM way 791786704: building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree)"
     },
     {
       "id": "osm-1388412270-bea4812774e62a61",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "Canal-side house present in 2025."
+      "record": "A pitched tiled roof is visible in the 30 March 2025 WorldView-3 view, consistent with the generated roof."
     },
     {
       "id": "osm-1388412270-bea4812774e62a61",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Canal-side house present in 2025."
+      "record": "The tags and the visible residential setting are domestic, matching the generated house type façade (Trincanato typology)."
     },
     {
       "id": "osm-1388412270-bea4812774e62a61",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Canal-side house present in 2025."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "ctrn-2811794-86b6a469e0570d5e",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "On the hall roof."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "ctrn-2811794-86b6a469e0570d5e",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "On the hall roof."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "ctrn-2811794-86b6a469e0570d5e",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "CTRN 2811794: gronda 8.00 m"
-    },
-    {
-      "id": "ctrn-2811794-86b6a469e0570d5e",
-      "attribute": "roof",
-      "supportsGrade": true,
-      "record": "On the hall roof."
+      "record": "CTRN 2811794: gronda 8.0 m in the pinned snapshot; the tile height equals the gronda elevation"
     },
     {
       "id": "ctrn-2811794-86b6a469e0570d5e",
       "attribute": "appearance",
-      "supportsGrade": true,
-      "record": "On the hall roof."
+      "supportsGrade": false,
+      "record": "The survey wall has no assigned type, so it draws a house façade inferred from its height; the 2025 view shows a boatyard shed or hall."
     },
     {
       "id": "ctrn-2811794-86b6a469e0570d5e",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "On the hall roof."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "osm-23828290-ba67c136cd577d96",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Corner house on the quay."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "osm-23828290-ba67c136cd577d96",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Corner house on the quay."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-23828290-ba67c136cd577d96",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 138800789: building:levels=2 × 3.7692 m = 7.54 m"
+      "record": "OSM way 138800789: building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree)"
     },
     {
       "id": "osm-23828290-ba67c136cd577d96",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "Corner house on the quay."
+      "record": "A pitched tiled roof is visible in the 30 March 2025 WorldView-3 view, consistent with the generated roof."
     },
     {
       "id": "osm-23828290-ba67c136cd577d96",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Corner house on the quay."
+      "record": "The tags and the visible residential setting are domestic, matching the generated house type façade (Trincanato typology)."
     },
     {
       "id": "osm-23828290-ba67c136cd577d96",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Corner house on the quay."
-    },
-    {
-      "id": "osm-1388010670-eb99e82f0e45662b",
-      "attribute": "position",
-      "supportsGrade": true,
-      "record": "Low structure; not contradicted."
-    },
-    {
-      "id": "osm-1388010670-eb99e82f0e45662b",
-      "attribute": "footprint",
-      "supportsGrade": true,
-      "record": "Low structure; not contradicted."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "osm-1388010670-eb99e82f0e45662b",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 791931462: building:levels=1 × 3.7692 m = 3.77 m"
-    },
-    {
-      "id": "osm-1388010670-eb99e82f0e45662b",
-      "attribute": "roof",
-      "supportsGrade": true,
-      "record": "Low structure; not contradicted."
-    },
-    {
-      "id": "osm-1388010670-eb99e82f0e45662b",
-      "attribute": "appearance",
-      "supportsGrade": true,
-      "record": "Low structure; not contradicted."
-    },
-    {
-      "id": "osm-1388010670-eb99e82f0e45662b",
-      "attribute": "date",
-      "supportsGrade": true,
-      "record": "Low structure; not contradicted."
+      "record": "OSM way 791931462: building:levels=1 × 3.7692 m = 3.77 m (pipeline row and OSM tag snapshot agree)"
     },
     {
       "id": "ctrn-2812245-3e4b1f44a4cd5a57",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "On tiled roofs."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "ctrn-2812245-3e4b1f44a4cd5a57",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "On tiled roofs."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "ctrn-2812245-3e4b1f44a4cd5a57",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "CTRN 2812245: gronda 6.78 m"
+      "record": "CTRN 2812245: gronda 6.78 m in the pinned snapshot; the tile height equals the gronda elevation"
     },
     {
       "id": "ctrn-2812245-3e4b1f44a4cd5a57",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "On tiled roofs."
+      "record": "A pitched tiled roof is visible in the 30 March 2025 WorldView-3 view, consistent with the generated roof."
     },
     {
       "id": "ctrn-2812245-3e4b1f44a4cd5a57",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "On tiled roofs."
+      "record": "Untagged, in residential fabric; the house type façade follows the type rule (Trincanato typology)."
     },
     {
       "id": "ctrn-2812245-3e4b1f44a4cd5a57",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "On tiled roofs."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "ctrn-2811613-b55655b5c5d7792a",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "On tiled roofs by the canal."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "ctrn-2811613-b55655b5c5d7792a",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "On tiled roofs by the canal."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "ctrn-2811613-b55655b5c5d7792a",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "CTRN 2811613: gronda 5.25 m"
+      "record": "CTRN 2811613: gronda 5.25 m in the pinned snapshot; the tile height equals the gronda elevation"
     },
     {
       "id": "ctrn-2811613-b55655b5c5d7792a",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "On tiled roofs by the canal."
+      "record": "A pitched tiled roof is visible in the 30 March 2025 WorldView-3 view, consistent with the generated roof."
     },
     {
       "id": "ctrn-2811613-b55655b5c5d7792a",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "On tiled roofs by the canal."
+      "record": "Untagged, in residential fabric; the house type façade follows the type rule (Trincanato typology)."
     },
     {
       "id": "ctrn-2811613-b55655b5c5d7792a",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "On tiled roofs by the canal."
-    },
-    {
-      "id": "ctrn-2811959-6019c010af6d6102",
-      "attribute": "position",
-      "supportsGrade": true,
-      "record": "Over roof and court edge; not contradicted."
-    },
-    {
-      "id": "ctrn-2811959-6019c010af6d6102",
-      "attribute": "footprint",
-      "supportsGrade": true,
-      "record": "Over roof and court edge; not contradicted."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "ctrn-2811959-6019c010af6d6102",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "CTRN 2811959: gronda 7.90 m"
-    },
-    {
-      "id": "ctrn-2811959-6019c010af6d6102",
-      "attribute": "roof",
-      "supportsGrade": true,
-      "record": "Over roof and court edge; not contradicted."
+      "record": "CTRN 2811959: gronda 7.9 m in the pinned snapshot; the tile height equals the gronda elevation"
     },
     {
       "id": "ctrn-2811959-6019c010af6d6102",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Over roof and court edge; not contradicted."
+      "record": "Untagged, in residential fabric; the house type façade follows the type rule (Trincanato typology)."
     },
     {
       "id": "ctrn-2811959-6019c010af6d6102",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Over roof and court edge; not contradicted."
+      "record": "The surveyed building stands in the 2025 view."
     },
     {
       "id": "osm-19269850-86b0cafc196305d0",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Small structure present."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "osm-19269850-86b0cafc196305d0",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Small structure present."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-19269850-86b0cafc196305d0",
       "attribute": "height",
       "supportsGrade": false,
-      "record": "A kiosk-sized square at the canal end by the bridge. WorldView-3 shows no tall form or shadow."
-    },
-    {
-      "id": "osm-19269850-86b0cafc196305d0",
-      "attribute": "roof",
-      "supportsGrade": true,
-      "record": "Small structure present."
-    },
-    {
-      "id": "osm-19269850-86b0cafc196305d0",
-      "attribute": "appearance",
-      "supportsGrade": true,
-      "record": "Small structure present."
+      "record": "A kiosk-sized square at the canal end by the bridge; the 2025 view shows no tall form or shadow."
     },
     {
       "id": "osm-19269850-86b0cafc196305d0",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Small structure present."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "osm-20804210-7afd397979786661",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "House by the garden present in 2025."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "osm-20804210-7afd397979786661",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "House by the garden present in 2025."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-20804210-7afd397979786661",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 138841106: building:levels=3 × 3.7692 m = 11.31 m"
+      "record": "OSM way 138841106: building:levels=3 × 3.7692 m = 11.31 m (pipeline row and OSM tag snapshot agree)"
     },
     {
       "id": "osm-20804210-7afd397979786661",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "House by the garden present in 2025."
+      "record": "A pitched tiled roof is visible in the 30 March 2025 WorldView-3 view, consistent with the generated roof."
     },
     {
       "id": "osm-20804210-7afd397979786661",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "House by the garden present in 2025."
+      "record": "The tags and the visible residential setting are domestic, matching the generated house type façade (Trincanato typology)."
     },
     {
       "id": "osm-20804210-7afd397979786661",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "House by the garden present in 2025."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "ctrn-2812086-f1aae23f41a04d51",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Along a tiled range."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "ctrn-2812086-f1aae23f41a04d51",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Along a tiled range."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "ctrn-2812086-f1aae23f41a04d51",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "CTRN 2812086: gronda 13.81 m"
+      "record": "CTRN 2812086: gronda 13.81 m in the pinned snapshot; the tile height equals the gronda elevation"
     },
     {
       "id": "ctrn-2812086-f1aae23f41a04d51",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "Along a tiled range."
+      "record": "A pitched tiled roof is visible in the 30 March 2025 WorldView-3 view, consistent with the generated roof."
     },
     {
       "id": "ctrn-2812086-f1aae23f41a04d51",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Along a tiled range."
+      "record": "Untagged, in residential fabric; the house type façade follows the type rule (Trincanato typology)."
     },
     {
       "id": "ctrn-2812086-f1aae23f41a04d51",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Along a tiled range."
-    },
-    {
-      "id": "ctrn-2811587-b83daf27133a58fb",
-      "attribute": "position",
-      "supportsGrade": true,
-      "record": "On roof and court edge; not contradicted."
-    },
-    {
-      "id": "ctrn-2811587-b83daf27133a58fb",
-      "attribute": "footprint",
-      "supportsGrade": true,
-      "record": "On roof and court edge; not contradicted."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "ctrn-2811587-b83daf27133a58fb",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "CTRN 2811587: gronda 9.60 m"
-    },
-    {
-      "id": "ctrn-2811587-b83daf27133a58fb",
-      "attribute": "roof",
-      "supportsGrade": true,
-      "record": "On roof and court edge; not contradicted."
+      "record": "CTRN 2811587: gronda 9.6 m in the pinned snapshot; the tile height equals the gronda elevation"
     },
     {
       "id": "ctrn-2811587-b83daf27133a58fb",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "On roof and court edge; not contradicted."
+      "record": "Untagged, in residential fabric; the house type façade follows the type rule (Trincanato typology)."
     },
     {
       "id": "ctrn-2811587-b83daf27133a58fb",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "On roof and court edge; not contradicted."
+      "record": "The surveyed building stands in the 2025 view."
     },
     {
       "id": "osm-23827960-9938428a0a23efb6",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Small building by the bridge."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "osm-23827960-9938428a0a23efb6",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Small building by the bridge."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-23827960-9938428a0a23efb6",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 138843383: building=industrial, height=5 m"
+      "record": "OSM way 138843383: building=industrial, height=5 m (pipeline row and tag snapshot agree)"
     },
     {
       "id": "osm-23827960-9938428a0a23efb6",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "Small building by the bridge."
+      "record": "A pitched tiled roof is visible in the 30 March 2025 WorldView-3 view, consistent with the generated roof."
     },
     {
       "id": "osm-23827960-9938428a0a23efb6",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Small building by the bridge."
+      "record": "Tagged industrial and drawn with the industrial type façade."
     },
     {
       "id": "osm-23827960-9938428a0a23efb6",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Small building by the bridge."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "osm-1388413220-abcc979252f7b05f",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Long tiled building; not contradicted."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "osm-1388413220-abcc979252f7b05f",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Long tiled building; not contradicted."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-1388413220-abcc979252f7b05f",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 791786675: building=industrial, building:levels=1 × 3.7692 m = 3.77 m"
+      "record": "OSM way 791786675 (building=industrial): building:levels=1 × 3.7692 m = 3.77 m (pipeline row and OSM tag snapshot agree)"
     },
     {
       "id": "osm-1388413220-abcc979252f7b05f",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "Long tiled building; not contradicted."
+      "record": "A pitched tiled roof is visible in the 30 March 2025 WorldView-3 view, consistent with the generated roof."
     },
     {
       "id": "osm-1388413220-abcc979252f7b05f",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Long tiled building; not contradicted."
+      "record": "Tagged industrial and drawn with the industrial type façade."
     },
     {
       "id": "osm-1388413220-abcc979252f7b05f",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Long tiled building; not contradicted."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "ctrn-2810717-4b0c13732e7c9bfe",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "On a tall range."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "ctrn-2810717-4b0c13732e7c9bfe",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "On a tall range."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "ctrn-2810717-4b0c13732e7c9bfe",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "CTRN 2810717: gronda 16.62 m"
+      "record": "CTRN 2810717: gronda 16.62 m in the pinned snapshot; the tile height equals the gronda elevation"
     },
     {
       "id": "ctrn-2810717-4b0c13732e7c9bfe",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "On a tall range."
+      "record": "A pitched tiled roof is visible in the 30 March 2025 WorldView-3 view, consistent with the generated roof."
     },
     {
       "id": "ctrn-2810717-4b0c13732e7c9bfe",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "On a tall range."
+      "record": "Untagged, in residential fabric; the house type façade follows the type rule (Trincanato typology)."
     },
     {
       "id": "ctrn-2810717-4b0c13732e7c9bfe",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "On a tall range."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "osm-23758100-61af48834b612b13",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Mixed hipped and flat roofs; not contradicted."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "osm-23758100-61af48834b612b13",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Mixed hipped and flat roofs; not contradicted."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-23758100-61af48834b612b13",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 138801031: building:levels=4 × 3.7692 m = 15.08 m"
+      "record": "OSM way 138801031: building:levels=4 × 3.7692 m = 15.08 m (pipeline row and OSM tag snapshot agree)"
     },
     {
       "id": "osm-23758100-61af48834b612b13",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "Mixed hipped and flat roofs; not contradicted."
+      "record": "Pitched tiled and flat parts are visible in the 30 March 2025 WorldView-3 view; the generated roof matches the main parts."
     },
     {
       "id": "osm-23758100-61af48834b612b13",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Mixed hipped and flat roofs; not contradicted."
+      "record": "The tags and the visible residential setting are domestic, matching the generated house type façade (Trincanato typology)."
     },
     {
       "id": "osm-23758100-61af48834b612b13",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Mixed hipped and flat roofs; not contradicted."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "osm-20804210-d2ca03e92c64bbb8",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Row building present in 2025."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "osm-20804210-d2ca03e92c64bbb8",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Row building present in 2025."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-20804210-d2ca03e92c64bbb8",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "CTRN 2811232 eaves 11.76 m"
+      "record": "The pipeline row gives CTRN 2811232 eaves 11.76 m (OSM building:levels=3 on way 138842239)"
     },
     {
       "id": "osm-20804210-d2ca03e92c64bbb8",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "Row building present in 2025."
+      "record": "A pitched tiled roof is visible in the 30 March 2025 WorldView-3 view, consistent with the generated roof."
     },
     {
       "id": "osm-20804210-d2ca03e92c64bbb8",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Row building present in 2025."
+      "record": "The tags and the visible residential setting are domestic, matching the generated house type façade (Trincanato typology)."
     },
     {
       "id": "osm-20804210-d2ca03e92c64bbb8",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Row building present in 2025."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "osm-1388412270-21e4392cd49e949a",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Long tiled building."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "osm-1388412270-21e4392cd49e949a",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Long tiled building."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-1388412270-21e4392cd49e949a",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 791786717: building=industrial, building:levels=2 × 3.7692 m = 7.54 m"
+      "record": "OSM way 791786717 (building=industrial): building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree)"
     },
     {
       "id": "osm-1388412270-21e4392cd49e949a",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "Long tiled building."
+      "record": "A pitched tiled roof is visible in the 30 March 2025 WorldView-3 view, consistent with the generated roof."
     },
     {
       "id": "osm-1388412270-21e4392cd49e949a",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Long tiled building."
+      "record": "Tagged industrial and drawn with the industrial type façade."
     },
     {
       "id": "osm-1388412270-21e4392cd49e949a",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Long tiled building."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "osm-7917867120-57ee1f84c611cefc",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Present in 2025."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "osm-7917867120-57ee1f84c611cefc",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Present in 2025."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-7917867120-57ee1f84c611cefc",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 791786713: building=greenhouse, height=3 m"
-    },
-    {
-      "id": "osm-7917867120-57ee1f84c611cefc",
-      "attribute": "roof",
-      "supportsGrade": true,
-      "record": "Present in 2025."
+      "record": "OSM way 791786713: height=3 m (pipeline row and tag snapshot agree)"
     },
     {
       "id": "osm-7917867120-57ee1f84c611cefc",
       "attribute": "appearance",
       "supportsGrade": false,
-      "record": "The tags say building=greenhouse, and WorldView-3 shows a glazed house. facade_type has no greenhouse rule, so the wall draws a domestic casa façade."
+      "record": "The tags say building=greenhouse and the 2025 view shows a glazed house; facade_type has no greenhouse rule, so the wall draws a domestic casa façade."
     },
     {
       "id": "osm-7917867120-57ee1f84c611cefc",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Present in 2025."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "ctrn-2810999-02fbc501d068f51c",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "On the large shed roof."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "ctrn-2810999-02fbc501d068f51c",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "On the large shed roof."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "ctrn-2810999-02fbc501d068f51c",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "CTRN 2810999: gronda 13.44 m"
-    },
-    {
-      "id": "ctrn-2810999-02fbc501d068f51c",
-      "attribute": "roof",
-      "supportsGrade": true,
-      "record": "On the large shed roof."
+      "record": "CTRN 2810999: gronda 13.44 m in the pinned snapshot; the tile height equals the gronda elevation"
     },
     {
       "id": "ctrn-2810999-02fbc501d068f51c",
       "attribute": "appearance",
-      "supportsGrade": true,
-      "record": "On the large shed roof."
+      "supportsGrade": false,
+      "record": "The survey wall has no assigned type, so it draws a house façade inferred from its height; the 2025 view shows a boatyard shed or hall."
     },
     {
       "id": "ctrn-2810999-02fbc501d068f51c",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "On the large shed roof."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "ctrn-2811597-3bd35f52b6cd3a17",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "On tiled roofs."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "ctrn-2811597-3bd35f52b6cd3a17",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "On tiled roofs."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "ctrn-2811597-3bd35f52b6cd3a17",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "CTRN 2811597: gronda 9.15 m"
+      "record": "CTRN 2811597: gronda 9.15 m in the pinned snapshot; the tile height equals the gronda elevation"
     },
     {
       "id": "ctrn-2811597-3bd35f52b6cd3a17",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "On tiled roofs."
+      "record": "A pitched tiled roof is visible in the 30 March 2025 WorldView-3 view, consistent with the generated roof."
     },
     {
       "id": "ctrn-2811597-3bd35f52b6cd3a17",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "On tiled roofs."
+      "record": "Untagged, in residential fabric; the house type façade follows the type rule (Trincanato typology)."
     },
     {
       "id": "ctrn-2811597-3bd35f52b6cd3a17",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "On tiled roofs."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "ctrn-2811730-563b171b935d632f",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "On a grey roof."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "ctrn-2811730-563b171b935d632f",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "On a grey roof."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "ctrn-2811730-563b171b935d632f",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "CTRN 2811730: gronda 10.93 m"
-    },
-    {
-      "id": "ctrn-2811730-563b171b935d632f",
-      "attribute": "roof",
-      "supportsGrade": true,
-      "record": "On a grey roof."
-    },
-    {
-      "id": "ctrn-2811730-563b171b935d632f",
-      "attribute": "appearance",
-      "supportsGrade": true,
-      "record": "On a grey roof."
+      "record": "CTRN 2811730: gronda 10.93 m in the pinned snapshot; the tile height equals the gronda elevation"
     },
     {
       "id": "ctrn-2811730-563b171b935d632f",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "On a grey roof."
-    },
-    {
-      "id": "ctrn-2824929-1a9ae5aaf8747aa4",
-      "attribute": "position",
-      "supportsGrade": true,
-      "record": "At the corner of a tall building; image lean, not contradicted."
-    },
-    {
-      "id": "ctrn-2824929-1a9ae5aaf8747aa4",
-      "attribute": "footprint",
-      "supportsGrade": true,
-      "record": "At the corner of a tall building; image lean, not contradicted."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "ctrn-2824929-1a9ae5aaf8747aa4",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "CTRN 2824929: gronda 18.31 m, piede 5.61 m"
-    },
-    {
-      "id": "ctrn-2824929-1a9ae5aaf8747aa4",
-      "attribute": "roof",
-      "supportsGrade": true,
-      "record": "At the corner of a tall building; image lean, not contradicted."
+      "record": "CTRN 2824929: gronda 18.31 m in the pinned snapshot, piede 5.61 m; the tile height equals the gronda elevation"
     },
     {
       "id": "ctrn-2824929-1a9ae5aaf8747aa4",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "At the corner of a tall building; image lean, not contradicted."
+      "record": "Untagged, in residential fabric; the house type façade follows the type rule (Trincanato typology)."
     },
     {
       "id": "ctrn-2824929-1a9ae5aaf8747aa4",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "At the corner of a tall building; image lean, not contradicted."
+      "record": "The surveyed building stands in the 2025 view."
     },
     {
       "id": "ctrn-2811338-b8847895699e279e",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "On a dark flat roof."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "ctrn-2811338-b8847895699e279e",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "On a dark flat roof."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "ctrn-2811338-b8847895699e279e",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "CTRN 2811338: gronda 6.80 m"
-    },
-    {
-      "id": "ctrn-2811338-b8847895699e279e",
-      "attribute": "roof",
-      "supportsGrade": true,
-      "record": "On a dark flat roof."
-    },
-    {
-      "id": "ctrn-2811338-b8847895699e279e",
-      "attribute": "appearance",
-      "supportsGrade": true,
-      "record": "On a dark flat roof."
+      "record": "CTRN 2811338: gronda 6.8 m in the pinned snapshot; the tile height equals the gronda elevation"
     },
     {
       "id": "ctrn-2811338-b8847895699e279e",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "On a dark flat roof."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "osm-23828290-f0543250e4ca58f3",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Boatyard shed present in 2025."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "osm-23828290-f0543250e4ca58f3",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Boatyard shed present in 2025."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-23828290-f0543250e4ca58f3",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 140873398: building=industrial, building:levels=2 × 3.7692 m = 7.54 m"
+      "record": "OSM way 140873398 (building=industrial): building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree)"
     },
     {
       "id": "osm-23828290-f0543250e4ca58f3",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "Boatyard shed present in 2025."
+      "record": "A pitched tiled roof is visible in the 30 March 2025 WorldView-3 view, consistent with the generated roof."
     },
     {
       "id": "osm-23828290-f0543250e4ca58f3",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Boatyard shed present in 2025."
+      "record": "Tagged industrial and drawn with the industrial type façade."
     },
     {
       "id": "osm-23828290-f0543250e4ca58f3",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Boatyard shed present in 2025."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "ctrn-2810757-2705af8a57fcc34b",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "On tiled roofs."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "ctrn-2810757-2705af8a57fcc34b",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "On tiled roofs."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "ctrn-2810757-2705af8a57fcc34b",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "CTRN 2810757: gronda 6.00 m"
+      "record": "CTRN 2810757: gronda 6.0 m in the pinned snapshot; the tile height equals the gronda elevation"
     },
     {
       "id": "ctrn-2810757-2705af8a57fcc34b",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "On tiled roofs."
+      "record": "A pitched tiled roof is visible in the 30 March 2025 WorldView-3 view, consistent with the generated roof."
     },
     {
       "id": "ctrn-2810757-2705af8a57fcc34b",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "On tiled roofs."
+      "record": "Untagged, in residential fabric; the house type façade follows the type rule (Trincanato typology)."
     },
     {
       "id": "ctrn-2810757-2705af8a57fcc34b",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "On tiled roofs."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "ctrn-2812057-8439cdc6eba8736b",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "On tiled roofs."
+      "record": "The outline sits on the roofed envelope visible in the 30 March 2025 WorldView-3 view."
     },
     {
       "id": "ctrn-2812057-8439cdc6eba8736b",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "On tiled roofs."
+      "record": "The envelope matches the visible roof outline in the 30 March 2025 WorldView-3 view, within the approximate envelope that grade C claims."
     },
     {
       "id": "ctrn-2812057-8439cdc6eba8736b",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "CTRN 2812057: gronda 7.33 m"
+      "record": "CTRN 2812057: gronda 7.33 m in the pinned snapshot; the tile height equals the gronda elevation"
     },
     {
       "id": "ctrn-2812057-8439cdc6eba8736b",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "On tiled roofs."
+      "record": "A pitched tiled roof is visible in the 30 March 2025 WorldView-3 view, consistent with the generated roof."
     },
     {
       "id": "ctrn-2812057-8439cdc6eba8736b",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "On tiled roofs."
+      "record": "Untagged, in residential fabric; the house type façade follows the type rule (Trincanato typology)."
     },
     {
       "id": "ctrn-2812057-8439cdc6eba8736b",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "On tiled roofs."
+      "record": "The building stands in the 2025 view and in the 15 November 2026 extract or the CTRN survey."
     },
     {
       "id": "il-redentore",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Landmark church as in 1997."
+      "record": "The OSM footprint (il-redentore-osm) matches the church in the 2025 view."
     },
     {
       "id": "il-redentore",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Landmark church as in 1997."
-    },
-    {
-      "id": "il-redentore",
-      "attribute": "height",
-      "supportsGrade": true,
-      "record": "Landmark church as in 1997."
-    },
-    {
-      "id": "il-redentore",
-      "attribute": "roof",
-      "supportsGrade": true,
-      "record": "Landmark church as in 1997."
-    },
-    {
-      "id": "il-redentore",
-      "attribute": "appearance",
-      "supportsGrade": true,
-      "record": "Landmark church as in 1997."
+      "record": "The CISA 1:100 plan of July 1961 corroborates width and length."
     },
     {
       "id": "il-redentore",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Landmark church as in 1997."
+      "record": "Begun 1577 and consecrated 1592 (il-redentore-1577, il-redentore-1592)."
     },
     {
       "id": "ctrn-2810851-4bb65067ed8aee12",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Ponte de le Scuole building; CTRN geometry and eaves match the pinned correction; opening checked by review 9094824b. D grades are understated, not overstated (artist stage)."
+      "record": "CTRN geometry matches the pinned correction in data/district-work/giudecca-today-ponte-scuole.json."
     },
     {
       "id": "ctrn-2810851-4bb65067ed8aee12",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Ponte de le Scuole building; CTRN geometry and eaves match the pinned correction; opening checked by review 9094824b. D grades are understated, not overstated (artist stage)."
+      "record": "The opening was checked by review 9094824b (about 2.54 m in the source, 2.50 m in the tiles)."
     },
     {
       "id": "ctrn-2810851-4bb65067ed8aee12",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "Ponte de le Scuole building; CTRN geometry and eaves match the pinned correction; opening checked by review 9094824b. D grades are understated, not overstated (artist stage)."
+      "record": "The CTRN eaves match the pinned correction."
     },
     {
       "id": "ctrn-2810851-4bb65067ed8aee12",
       "attribute": "roof",
-      "supportsGrade": true,
-      "record": "Ponte de le Scuole building; CTRN geometry and eaves match the pinned correction; opening checked by review 9094824b. D grades are understated, not overstated (artist stage)."
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. The 2025 view shows the roof."
     },
     {
       "id": "ctrn-2810851-4bb65067ed8aee12",
       "attribute": "appearance",
-      "supportsGrade": true,
-      "record": "Ponte de le Scuole building; CTRN geometry and eaves match the pinned correction; opening checked by review 9094824b. D grades are understated, not overstated (artist stage)."
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. The 2025 view and current photographs show the building."
     },
     {
       "id": "ctrn-2810851-4bb65067ed8aee12",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Ponte de le Scuole building; CTRN geometry and eaves match the pinned correction; opening checked by review 9094824b. D grades are understated, not overstated (artist stage)."
+      "record": "Present in the CTRN survey and the 2025 view."
     },
     {
       "id": "giudecca-junghans-a2-a3-ctrn-2826137-today",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Junghans A2–A3 ground vector; CTRN 2826137 with the WorldView-3 roof group and the Cino Zucchi chronology (1998–2002)."
+      "record": "CTRN 2826137 ground component agrees with the 2025 roof group (review 9094824b)."
     },
     {
       "id": "giudecca-junghans-a2-a3-ctrn-2826137-today",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Junghans A2–A3 ground vector; CTRN 2826137 with the WorldView-3 roof group and the Cino Zucchi chronology (1998–2002)."
+      "record": "Ground vector accepted by review 9094824b."
     },
     {
       "id": "giudecca-junghans-a2-a3-ctrn-2826137-today",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "Junghans A2–A3 ground vector; CTRN 2826137 with the WorldView-3 roof group and the Cino Zucchi chronology (1998–2002)."
+      "record": "The 11.47 m height follows the CTRN record cited in the packet."
     },
     {
       "id": "giudecca-junghans-a2-a3-ctrn-2826137-today",
       "attribute": "roof",
-      "supportsGrade": true,
-      "record": "Junghans A2–A3 ground vector; CTRN 2826137 with the WorldView-3 roof group and the Cino Zucchi chronology (1998–2002)."
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. The 2025 view shows the roof group; only the raised parts and canopy lack dimensions."
     },
     {
       "id": "giudecca-junghans-a2-a3-ctrn-2826137-today",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Junghans A2–A3 ground vector; CTRN 2826137 with the WorldView-3 roof group and the Cino Zucchi chronology (1998–2002)."
+      "record": "B from the 2025 view and the Cino Zucchi project documentation."
     },
     {
       "id": "giudecca-junghans-a2-a3-ctrn-2826137-today",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Junghans A2–A3 ground vector; CTRN 2826137 with the WorldView-3 roof group and the Cino Zucchi chronology (1998–2002)."
+      "record": "The conversion of 1998–2002 is documented by Cino Zucchi Architetti; present in 2025."
     },
     {
       "id": "giudecca-junghans-a2-a3-ctrn-2826139-today",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "As 2826137."
+      "record": "CTRN 2826139 ground component agrees with the 2025 roof group (review 9094824b)."
     },
     {
       "id": "giudecca-junghans-a2-a3-ctrn-2826139-today",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "As 2826137."
+      "record": "Ground vector accepted by review 9094824b."
     },
     {
       "id": "giudecca-junghans-a2-a3-ctrn-2826139-today",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "As 2826137."
+      "record": "The 11.47 m height follows the CTRN record cited in the packet."
     },
     {
       "id": "giudecca-junghans-a2-a3-ctrn-2826139-today",
       "attribute": "roof",
-      "supportsGrade": true,
-      "record": "As 2826137."
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. The 2025 view shows the roof group; only the raised parts and canopy lack dimensions."
     },
     {
       "id": "giudecca-junghans-a2-a3-ctrn-2826139-today",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "As 2826137."
+      "record": "B from the 2025 view and the Cino Zucchi project documentation."
     },
     {
       "id": "giudecca-junghans-a2-a3-ctrn-2826139-today",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "As 2826137."
+      "record": "The conversion of 1998–2002 is documented by Cino Zucchi Architetti; present in 2025."
+    },
+    {
+      "id": "il-redentore-1577",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Begun 1577 (source il-redentore-1577)."
+    },
+    {
+      "id": "il-redentore-1592",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Consecrated 1592 (source il-redentore-1592)."
     }
   ],
   "score": {
     "status": "pending",
     "expected": 294,
-    "checked": 282,
-    "failed": 5,
-    "failureRate": 0.01773049645390071
+    "checked": 243,
+    "failed": 14,
+    "failureRate": 0.05761316872427984
   },
   "stageRecord": "/reviews/district-audits/giudecca-today-editor.json"
 }

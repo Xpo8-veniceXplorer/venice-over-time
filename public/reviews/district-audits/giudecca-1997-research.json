@@ -16,7 +16,7 @@
     "it": "Eseguito dall’agente che ha estratto e verificato questo campione. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
   },
   "branch": "t3/audit-giudecca-1997-today",
-  "reviewedRevision": "f2b4b73c660e11af21ccd4fcef30c172f8f4a289",
+  "reviewedRevision": "2404562e5003f7270cb90ae431ef596353dea717",
   "reviewedFiles": {
     "data/giudecca-1997.json": "b6818b9b30040ae77a23caed2873f83dc6e93f2c23d09a3acef7e9bdb87377c2",
     "data/giudecca-1997-stock-cutouts.json": "f6d2cd950f976e9342688b0285d793efcffd62bc9794980da3d121d458863b49",
@@ -67,7 +67,7 @@
     "cca-campo-di-marte": {
       "title": "Rafael Moneo, “The Giudecca Project”, CCA, note 1",
       "url": "https://www.cca.qc.ca/en/articles/issues/25/a-history-of-references/51243/the-giudecca-project",
-      "access": "Read: “Aymonino’s and Rossi’s buildings were ultimately completed in 2004; after another delay, Siza’s was realized in 2016.” Moneo’s building is unbuilt"
+      "access": "Read: “Aymonino’s and Rossi’s buildings were ultimately completed in 2004; after another delay, Siza’s was realized in 2016.” The same note says Moneo’s building had yet to be built"
     },
     "sacca-housing": {
       "title": "Conoscere Venezia, Sacca Fisola housing and reclamation, citing Vianello 1987",
@@ -103,8 +103,8 @@
       "sources": [
         "cca-campo-di-marte"
       ],
-      "en": "Campo di Marte social housing is missing from the event list and the post-1997 inventory. CCA dates Aymonino’s and Rossi’s buildings to 2004 and Siza’s to 2016; Moneo’s is unbuilt. Whether the 1997 stock draws any of them is unverified. The rows at Calle del Campo di Marte that were checked stand in the August 1996 frame.",
-      "it": "Le case popolari del Campo di Marte mancano dall’elenco degli eventi e dall’inventario successivo al 1997. Il CCA data al 2004 gli edifici di Aymonino e di Rossi e al 2016 quello di Siza; quello di Moneo non è stato costruito. Non è verificato se il tessuto del 1997 ne disegni qualcuno. I corpi controllati in calle del Campo di Marte compaiono già nel fotogramma dell’agosto 1996."
+      "en": "Campo di Marte social housing is missing from the event list and the post-1997 inventory. CCA dates Aymonino’s and Rossi’s buildings to 2004 and Siza’s to 2016; Moneo’s was unbuilt when CCA published the note. Whether the 1997 stock draws any of them is unverified. The rows at Calle del Campo di Marte that were checked stand in the August 1996 frame.",
+      "it": "Le case popolari del Campo di Marte mancano dall’elenco degli eventi e dall’inventario successivo al 1997. Il CCA data al 2004 gli edifici di Aymonino e di Rossi e al 2016 quello di Siza; quello di Moneo non era stato costruito alla data della nota. Non è verificato se il tessuto del 1997 ne disegni qualcuno. I corpi controllati in calle del Campo di Marte compaiono già nel fotogramma dell’agosto 1996."
     },
     {
       "id": "san-biagio-range",

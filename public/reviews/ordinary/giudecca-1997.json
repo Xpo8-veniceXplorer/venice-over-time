@@ -4,11 +4,11 @@
   "edition": "1997",
   "editionIndex": 6,
   "run": "giudecca-1997-wave2-c0246a4",
-  "reviewedRevision": "f2b4b73c660e11af21ccd4fcef30c172f8f4a289",
+  "reviewedRevision": "2404562e5003f7270cb90ae431ef596353dea717",
   "inventoryComplete": false,
   "note": {
-    "en": "Ordinary building draw for the Giudecca stage audit. Findings use the scripts/evidence-audit.mjs format, so the score command can recompute them against the same inventory and run.",
-    "it": "Estrazione degli edifici ordinari per la verifica per fasi della Giudecca. I riscontri usano il formato di scripts/evidence-audit.mjs, così il comando score può ricalcolarli sullo stesso inventario e sulla stessa estrazione."
+    "en": "Ordinary building draw for the Giudecca stage audit. Findings use the scripts/evidence-audit.mjs format, so the score command can recompute them against the same inventory and run. Unresolved checks are left out, so the score stays pending.",
+    "it": "Estrazione degli edifici ordinari per la verifica per fasi della Giudecca. I riscontri usano il formato di scripts/evidence-audit.mjs, così il comando score può ricalcolarli sullo stesso inventario e sulla stessa estrazione. Le verifiche aperte sono escluse, perciò il punteggio resta in sospeso."
   },
   "plan": {
     "areaId": "giudecca",
@@ -559,175 +559,169 @@
       "id": "osm-23828290-103473736392c1dd",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Long range on the south bank visible in 1996; red tiled roof in 1998."
+      "record": "The outline sits on the roofed envelope visible in the August 1996 AIMA and 9 July 1998 MASE frames."
     },
     {
       "id": "osm-23828290-103473736392c1dd",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Long range on the south bank visible in 1996; red tiled roof in 1998."
+      "record": "The envelope matches the visible roof outline in the August 1996 AIMA and 9 July 1998 MASE frames, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-23828290-103473736392c1dd",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 141985254: building=kindergarten, building:levels=2 × 3.7692 m = 7.54 m"
+      "record": "OSM way 141985254: building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree)"
     },
     {
       "id": "osm-23828290-103473736392c1dd",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "Long range on the south bank visible in 1996; red tiled roof in 1998."
+      "record": "A pitched tiled roof is visible in the August 1996 AIMA and 9 July 1998 MASE frames, consistent with the generated roof."
     },
     {
       "id": "osm-23828290-103473736392c1dd",
       "attribute": "appearance",
       "supportsGrade": false,
-      "record": "The tags say building=kindergarten. facade_type in scripts/period_city/modern.py has no school rule, so the wall draws a domestic casa façade."
+      "record": "The tags say building=kindergarten; facade_type has no school rule, so the wall draws a domestic casa façade."
     },
     {
       "id": "osm-23828290-103473736392c1dd",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Long range on the south bank visible in 1996; red tiled roof in 1998."
+      "record": "The building stands in both 1990s frames, so persistence to September 1997 is supported."
     },
     {
       "id": "osm-20804210-cdd173e091ef0d2b",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Square block in the courtyard housing visible in 1996 and 1998."
+      "record": "The outline sits on the roofed envelope visible in the August 1996 AIMA and 9 July 1998 MASE frames."
     },
     {
       "id": "osm-20804210-cdd173e091ef0d2b",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Square block in the courtyard housing visible in 1996 and 1998."
+      "record": "The envelope matches the visible roof outline in the August 1996 AIMA and 9 July 1998 MASE frames, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-20804210-cdd173e091ef0d2b",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 791404713: building:levels=3 × 3.7692 m = 11.31 m"
-    },
-    {
-      "id": "osm-20804210-cdd173e091ef0d2b",
-      "attribute": "roof",
-      "supportsGrade": true,
-      "record": "Square block in the courtyard housing visible in 1996 and 1998."
+      "record": "OSM way 791404713: building:levels=3 × 3.7692 m = 11.31 m (pipeline row and OSM tag snapshot agree)"
     },
     {
       "id": "osm-20804210-cdd173e091ef0d2b",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Square block in the courtyard housing visible in 1996 and 1998."
+      "record": "The tags and the visible residential setting are domestic, matching the generated house type façade (Trincanato typology)."
     },
     {
       "id": "osm-20804210-cdd173e091ef0d2b",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Square block in the courtyard housing visible in 1996 and 1998."
+      "record": "The building stands in both 1990s frames, so persistence to September 1997 is supported."
     },
     {
       "id": "osm-23827960-26e0e838faae7372",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Short range between two longer ranges, roofed in 1996, 1998 and 2025."
+      "record": "The outline sits on the roofed envelope visible in the August 1996 AIMA and 9 July 1998 MASE frames."
     },
     {
       "id": "osm-23827960-26e0e838faae7372",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Short range between two longer ranges, roofed in 1996, 1998 and 2025."
+      "record": "The envelope matches the visible roof outline in the August 1996 AIMA and 9 July 1998 MASE frames, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-23827960-26e0e838faae7372",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "No OSM height tags; CTRN type median for casa, 12.23 m"
+      "record": "No OSM height tags; the pipeline row gives the CTRN type median for casa, 12.23 m"
     },
     {
       "id": "osm-23827960-26e0e838faae7372",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "Short range between two longer ranges, roofed in 1996, 1998 and 2025."
+      "record": "A pitched tiled roof is visible in the August 1996 AIMA and 9 July 1998 MASE frames, consistent with the generated roof."
     },
     {
       "id": "osm-23827960-26e0e838faae7372",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Short range between two longer ranges, roofed in 1996, 1998 and 2025."
+      "record": "Untagged, in residential fabric; the house type façade follows the type rule (Trincanato typology)."
     },
     {
       "id": "osm-23827960-26e0e838faae7372",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Short range between two longer ranges, roofed in 1996, 1998 and 2025."
+      "record": "The building stands in both 1990s frames, so persistence to September 1997 is supported."
     },
     {
       "id": "osm-23758100-1936dda893efba2c",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Courtyard block with matching roof envelope in 1996 and 1998."
+      "record": "The outline sits on the roofed envelope visible in the August 1996 AIMA and 9 July 1998 MASE frames."
     },
     {
       "id": "osm-23758100-1936dda893efba2c",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Courtyard block with matching roof envelope in 1996 and 1998."
+      "record": "The envelope matches the visible roof outline in the August 1996 AIMA and 9 July 1998 MASE frames, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-23758100-1936dda893efba2c",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM relation 20517136: building:levels=4 × 3.7692 m = 15.08 m"
+      "record": "OSM relation 20517136: building:levels=4 × 3.7692 m = 15.08 m (pipeline row and OSM tag snapshot agree)"
     },
     {
       "id": "osm-23758100-1936dda893efba2c",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "Courtyard block with matching roof envelope in 1996 and 1998."
+      "record": "A pitched tiled roof is visible in the August 1996 AIMA and 9 July 1998 MASE frames, consistent with the generated roof."
     },
     {
       "id": "osm-23758100-1936dda893efba2c",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Courtyard block with matching roof envelope in 1996 and 1998."
+      "record": "The tags and the visible residential setting are domestic, matching the generated house type façade (Trincanato typology)."
     },
     {
       "id": "osm-23758100-1936dda893efba2c",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Courtyard block with matching roof envelope in 1996 and 1998."
+      "record": "The building stands in both 1990s frames, so persistence to September 1997 is supported."
     },
     {
       "id": "osm-23827960-070a460089f3ab14",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "The outline marks a real wall line, so its position is supported."
+      "record": "The outline lies on the garden wall that OSM maps, so the position of the mapped feature is right."
     },
     {
       "id": "osm-23827960-070a460089f3ab14",
       "attribute": "footprint",
       "supportsGrade": false,
-      "record": "The thin L-shaped outline follows the garden wall on the lagoon quay. No roofed structure appears in 1996, 1998 or 2025."
+      "record": "The thin L-shaped outline follows the garden wall on the lagoon quay; no roofed structure appears in 1996, 1998 or 2025."
     },
     {
       "id": "osm-23827960-070a460089f3ab14",
       "attribute": "height",
       "supportsGrade": false,
-      "record": "A 12.23 m volume is drawn where the three flights show no building and no shadow."
+      "record": "A volume is drawn where the 1990s frames show no building and no shadow."
     },
     {
       "id": "osm-23827960-070a460089f3ab14",
       "attribute": "roof",
       "supportsGrade": false,
-      "record": "There is no roof to infer."
+      "record": "There is no roof in the 1990s frames."
     },
     {
       "id": "osm-23827960-070a460089f3ab14",
       "attribute": "appearance",
       "supportsGrade": false,
-      "record": "A domestic façade is drawn on a garden wall."
+      "record": "A façade is drawn where no building stands."
     },
     {
       "id": "osm-23827960-070a460089f3ab14",
@@ -739,79 +733,73 @@
       "id": "osm-490573610-1cc7b45760f85e8d",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Small block in a row, visible in 1996 and 1998."
+      "record": "The outline sits on the roofed envelope visible in the August 1996 AIMA and 9 July 1998 MASE frames."
     },
     {
       "id": "osm-490573610-1cc7b45760f85e8d",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Small block in a row, visible in 1996 and 1998."
+      "record": "The envelope matches the visible roof outline in the August 1996 AIMA and 9 July 1998 MASE frames, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-490573610-1cc7b45760f85e8d",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 791425530: building:levels=4 × 3.7692 m = 15.08 m"
+      "record": "OSM way 791425530: building:levels=4 × 3.7692 m = 15.08 m (pipeline row and OSM tag snapshot agree)"
     },
     {
       "id": "osm-490573610-1cc7b45760f85e8d",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "Small block in a row, visible in 1996 and 1998."
+      "record": "A pitched tiled roof is visible in the August 1996 AIMA and 9 July 1998 MASE frames, consistent with the generated roof."
     },
     {
       "id": "osm-490573610-1cc7b45760f85e8d",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Small block in a row, visible in 1996 and 1998."
+      "record": "The tags and the visible residential setting are domestic, matching the generated house type façade (Trincanato typology)."
     },
     {
       "id": "osm-490573610-1cc7b45760f85e8d",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Small block in a row, visible in 1996 and 1998."
+      "record": "The building stands in both 1990s frames, so persistence to September 1997 is supported."
     },
     {
       "id": "osm-1388022540-c132b2663d314ff8",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Small structure by the pool garden visible in 1996 and 1998."
+      "record": "The outline sits on the roofed envelope visible in the August 1996 AIMA and 9 July 1998 MASE frames."
     },
     {
       "id": "osm-1388022540-c132b2663d314ff8",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Small structure by the pool garden visible in 1996 and 1998."
+      "record": "The envelope matches the visible roof outline in the August 1996 AIMA and 9 July 1998 MASE frames, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-1388022540-c132b2663d314ff8",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 138802516: height=2 m; pavilion, no façade"
-    },
-    {
-      "id": "osm-1388022540-c132b2663d314ff8",
-      "attribute": "roof",
-      "supportsGrade": true,
-      "record": "Small structure by the pool garden visible in 1996 and 1998."
+      "record": "OSM way 138802516: height=2 m (pipeline row and tag snapshot agree)"
     },
     {
       "id": "osm-1388022540-c132b2663d314ff8",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Small structure by the pool garden visible in 1996 and 1998."
+      "record": "A pavilion with no façade is drawn, which claims no façade detail."
     },
     {
       "id": "osm-1388022540-c132b2663d314ff8",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Small structure by the pool garden visible in 1996 and 1998."
+      "record": "The building stands in both 1990s frames, so persistence to September 1997 is supported."
     },
     {
       "id": "osm-20804210-551c89824717785b",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "The long range stands in 1996 and 1998."
+      "record": "The outline sits on the roofed envelope visible in the August 1996 AIMA and 9 July 1998 MASE frames."
     },
     {
       "id": "osm-20804210-551c89824717785b",
@@ -823,787 +811,679 @@
       "id": "osm-20804210-551c89824717785b",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "No 1997 pipeline row; Today CTRN block median 14.62 m (survey 2813524) carried back, as the t8 note says"
+      "record": "No 1997 pipeline row; the Today CTRN block median 14.62 m (survey 2813524) is carried back, as the t8 note says"
     },
     {
       "id": "osm-20804210-551c89824717785b",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "The long range stands in 1996 and 1998."
+      "record": "A pitched tiled roof is visible in the August 1996 AIMA and 9 July 1998 MASE frames, consistent with the generated roof."
     },
     {
       "id": "osm-20804210-551c89824717785b",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "The long range stands in 1996 and 1998."
+      "record": "Long residential range; the palazzo type façade follows the type rule."
     },
     {
       "id": "osm-20804210-551c89824717785b",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "The long range stands in 1996 and 1998."
+      "record": "The building stands in both 1990s frames, so persistence to September 1997 is supported."
     },
     {
       "id": "osm-490573610-e93a154c8f76d39a",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Block visible in 1996 and 1998."
+      "record": "The outline sits on the roofed envelope visible in the August 1996 AIMA and 9 July 1998 MASE frames."
     },
     {
       "id": "osm-490573610-e93a154c8f76d39a",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Block visible in 1996 and 1998."
+      "record": "The envelope matches the visible roof outline in the August 1996 AIMA and 9 July 1998 MASE frames, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-490573610-e93a154c8f76d39a",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 791404728: building:levels=4 × 3.7692 m = 15.08 m"
+      "record": "OSM way 791404728: building:levels=4 × 3.7692 m = 15.08 m (pipeline row and OSM tag snapshot agree)"
     },
     {
       "id": "osm-490573610-e93a154c8f76d39a",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "Block visible in 1996 and 1998."
+      "record": "A pitched tiled roof is visible in the August 1996 AIMA and 9 July 1998 MASE frames, consistent with the generated roof."
     },
     {
       "id": "osm-490573610-e93a154c8f76d39a",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Block visible in 1996 and 1998."
+      "record": "The tags and the visible residential setting are domestic, matching the generated house type façade (Trincanato typology)."
     },
     {
       "id": "osm-490573610-e93a154c8f76d39a",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Block visible in 1996 and 1998."
+      "record": "The building stands in both 1990s frames, so persistence to September 1997 is supported."
     },
     {
       "id": "osm-23827960-30615ea699c8742d",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Villa in a garden, roofed in 1996 and 1998."
+      "record": "The outline sits on the roofed envelope visible in the August 1996 AIMA and 9 July 1998 MASE frames."
     },
     {
       "id": "osm-23827960-30615ea699c8742d",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Villa in a garden, roofed in 1996 and 1998."
+      "record": "The envelope matches the visible roof outline in the August 1996 AIMA and 9 July 1998 MASE frames, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-23827960-30615ea699c8742d",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "No OSM height tags; CTRN type median for casa, 12.23 m"
+      "record": "No OSM height tags; the pipeline row gives the CTRN type median for casa, 12.23 m"
     },
     {
       "id": "osm-23827960-30615ea699c8742d",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "Villa in a garden, roofed in 1996 and 1998."
+      "record": "A pitched tiled roof is visible in the August 1996 AIMA and 9 July 1998 MASE frames, consistent with the generated roof."
     },
     {
       "id": "osm-23827960-30615ea699c8742d",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Villa in a garden, roofed in 1996 and 1998."
+      "record": "Untagged, in residential fabric; the house type façade follows the type rule (Trincanato typology)."
     },
     {
       "id": "osm-23827960-30615ea699c8742d",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Villa in a garden, roofed in 1996 and 1998."
+      "record": "The building stands in both 1990s frames, so persistence to September 1997 is supported."
     },
     {
       "id": "osm-23827960-6d88ee3ff5e8025d",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Small annex in dense fabric, roofed in 1996 and 1998; the shadows cannot be separated."
+      "record": "The outline sits on the roofed envelope visible in the August 1996 AIMA and 9 July 1998 MASE frames."
     },
     {
       "id": "osm-23827960-6d88ee3ff5e8025d",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Small annex in dense fabric, roofed in 1996 and 1998; the shadows cannot be separated."
+      "record": "The envelope matches the visible roof outline in the August 1996 AIMA and 9 July 1998 MASE frames, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-23827960-6d88ee3ff5e8025d",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "No OSM height tags; CTRN type median for casa, 12.23 m"
-    },
-    {
-      "id": "osm-23827960-6d88ee3ff5e8025d",
-      "attribute": "roof",
-      "supportsGrade": true,
-      "record": "Small annex in dense fabric, roofed in 1996 and 1998; the shadows cannot be separated."
+      "record": "No OSM height tags; the pipeline row gives the CTRN type median for casa, 12.23 m"
     },
     {
       "id": "osm-23827960-6d88ee3ff5e8025d",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Small annex in dense fabric, roofed in 1996 and 1998; the shadows cannot be separated."
+      "record": "Untagged, in residential fabric; the house type façade follows the type rule (Trincanato typology)."
     },
     {
       "id": "osm-23827960-6d88ee3ff5e8025d",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Small annex in dense fabric, roofed in 1996 and 1998; the shadows cannot be separated."
+      "record": "The building stands in both 1990s frames, so persistence to September 1997 is supported."
     },
     {
       "id": "osm-23828290-f0543250e4ca58f3",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Boatyard shed roofed in 1996 and 1998."
+      "record": "The outline sits on the roofed envelope visible in the August 1996 AIMA and 9 July 1998 MASE frames."
     },
     {
       "id": "osm-23828290-f0543250e4ca58f3",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Boatyard shed roofed in 1996 and 1998."
+      "record": "The envelope matches the visible roof outline in the August 1996 AIMA and 9 July 1998 MASE frames, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-23828290-f0543250e4ca58f3",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 140873398: building=industrial, building:levels=2 × 3.7692 m = 7.54 m"
+      "record": "OSM way 140873398 (building=industrial): building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree)"
     },
     {
       "id": "osm-23828290-f0543250e4ca58f3",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "Boatyard shed roofed in 1996 and 1998."
+      "record": "A pitched tiled roof is visible in the August 1996 AIMA and 9 July 1998 MASE frames, consistent with the generated roof."
     },
     {
       "id": "osm-23828290-f0543250e4ca58f3",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Boatyard shed roofed in 1996 and 1998."
+      "record": "Tagged industrial and drawn with the industrial type façade."
     },
     {
       "id": "osm-23828290-f0543250e4ca58f3",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Boatyard shed roofed in 1996 and 1998."
+      "record": "The building stands in both 1990s frames, so persistence to September 1997 is supported."
     },
     {
       "id": "osm-23828290-7cea0b67a44e8363",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Canal-side house roofed in 1996 and 1998."
+      "record": "The outline sits on the roofed envelope visible in the August 1996 AIMA and 9 July 1998 MASE frames."
     },
     {
       "id": "osm-23828290-7cea0b67a44e8363",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Canal-side house roofed in 1996 and 1998."
+      "record": "The envelope matches the visible roof outline in the August 1996 AIMA and 9 July 1998 MASE frames, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-23828290-7cea0b67a44e8363",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 1501700373: building:levels=2 × 3.7692 m = 7.54 m"
+      "record": "OSM way 1501700373: building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree)"
     },
     {
       "id": "osm-23828290-7cea0b67a44e8363",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "Canal-side house roofed in 1996 and 1998."
+      "record": "A pitched tiled roof is visible in the August 1996 AIMA and 9 July 1998 MASE frames, consistent with the generated roof."
     },
     {
       "id": "osm-23828290-7cea0b67a44e8363",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Canal-side house roofed in 1996 and 1998."
+      "record": "The tags and the visible residential setting are domestic, matching the generated house type façade (Trincanato typology)."
     },
     {
       "id": "osm-23828290-7cea0b67a44e8363",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Canal-side house roofed in 1996 and 1998."
+      "record": "The building stands in both 1990s frames, so persistence to September 1997 is supported."
     },
     {
       "id": "osm-1388412270-f17c4cb851aa0d92",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "The outline matches the present range, so its position is supported."
+      "record": "The outline matches the present range, so its position is right."
     },
     {
       "id": "osm-1388412270-f17c4cb851aa0d92",
       "attribute": "footprint",
       "supportsGrade": false,
-      "record": "Garden or dark ground lies inside the outline in 1996 and 1998. A dormered red-tiled range stands there in 2025."
+      "record": "Garden or dark ground lies inside the outline in 1996 and 1998; a dormered red-tiled range stands there in 2025. Probably built after July 1998."
     },
     {
       "id": "osm-1388412270-f17c4cb851aa0d92",
       "attribute": "height",
       "supportsGrade": false,
-      "record": "The carried-back survey eaves assume persistence, which both 1990s flights contradict."
+      "record": "A volume is drawn where the 1990s frames show no building and no shadow."
     },
     {
       "id": "osm-1388412270-f17c4cb851aa0d92",
       "attribute": "roof",
       "supportsGrade": false,
-      "record": "No roof is visible inside the outline in 1996 or 1998."
+      "record": "There is no roof in the 1990s frames."
     },
     {
       "id": "osm-1388412270-f17c4cb851aa0d92",
       "attribute": "appearance",
       "supportsGrade": false,
-      "record": "No building is visible to carry a façade in 1996 or 1998."
+      "record": "A façade is drawn where no building stands."
     },
     {
       "id": "osm-1388412270-f17c4cb851aa0d92",
       "attribute": "date",
       "supportsGrade": false,
-      "record": "Probably built after July 1998. The post-1997 inventory does not list it. The IUAV 1999 frame would settle it."
+      "record": "No building stands here in August 1996 or July 1998, so persistence to 1997 is contradicted."
     },
     {
       "id": "osm-1388412270-d25080c743c0a497",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "House visible in 1996 and 1998."
+      "record": "The outline sits on the roofed envelope visible in the August 1996 AIMA and 9 July 1998 MASE frames."
     },
     {
       "id": "osm-1388412270-d25080c743c0a497",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "House visible in 1996 and 1998."
+      "record": "The envelope matches the visible roof outline in the August 1996 AIMA and 9 July 1998 MASE frames, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-1388412270-d25080c743c0a497",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 791786726: building:levels=2 × 3.7692 m = 7.54 m"
+      "record": "OSM way 791786726: building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree)"
     },
     {
       "id": "osm-1388412270-d25080c743c0a497",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "House visible in 1996 and 1998."
+      "record": "A pitched tiled roof is visible in the August 1996 AIMA and 9 July 1998 MASE frames, consistent with the generated roof."
     },
     {
       "id": "osm-1388412270-d25080c743c0a497",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "House visible in 1996 and 1998."
+      "record": "The tags and the visible residential setting are domestic, matching the generated house type façade (Trincanato typology)."
     },
     {
       "id": "osm-1388412270-d25080c743c0a497",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "House visible in 1996 and 1998."
+      "record": "The building stands in both 1990s frames, so persistence to September 1997 is supported."
     },
     {
       "id": "osm-1388412270-9038261e05ddc275",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Hall present in 1996 and 1998."
+      "record": "The outline sits on the roofed envelope visible in the August 1996 AIMA and 9 July 1998 MASE frames."
     },
     {
       "id": "osm-1388412270-9038261e05ddc275",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Hall present in 1996 and 1998."
+      "record": "The envelope matches the visible roof outline in the August 1996 AIMA and 9 July 1998 MASE frames, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-1388412270-9038261e05ddc275",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 138842035: height=8 m"
+      "record": "OSM way 138842035: height=8 m (pipeline row and tag snapshot agree)"
     },
     {
       "id": "osm-1388412270-9038261e05ddc275",
       "attribute": "roof",
       "supportsGrade": false,
-      "record": "The large hall in the Sacca Fisola sports ground has a flat grey roof in 1996, 1998 and 2025. The tiles draw a ridge."
+      "record": "The hall in the Sacca Fisola sports ground has a flat grey roof in 1996, 1998 and 2025; the tiles draw a ridge."
     },
     {
       "id": "osm-1388412270-9038261e05ddc275",
       "attribute": "appearance",
       "supportsGrade": false,
-      "record": "The only tag is building=yes, so the sports hall draws a domestic casa façade."
+      "record": "The only tag is building=yes, so the large sports hall draws a domestic casa façade."
     },
     {
       "id": "osm-1388412270-9038261e05ddc275",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Hall present in 1996 and 1998."
+      "record": "The building stands in both 1990s frames, so persistence to September 1997 is supported."
     },
     {
       "id": "osm-23827960-2b437a600a3d5ba0",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "House roof visible in 1996 and 1998."
+      "record": "The outline sits on the roofed envelope visible in the August 1996 AIMA and 9 July 1998 MASE frames."
     },
     {
       "id": "osm-23827960-2b437a600a3d5ba0",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "House roof visible in 1996 and 1998."
+      "record": "The envelope matches the visible roof outline in the August 1996 AIMA and 9 July 1998 MASE frames, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-23827960-2b437a600a3d5ba0",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 791786730: height=5 m"
-    },
-    {
-      "id": "osm-23827960-2b437a600a3d5ba0",
-      "attribute": "roof",
-      "supportsGrade": true,
-      "record": "House roof visible in 1996 and 1998."
+      "record": "OSM way 791786730: height=5 m (pipeline row and tag snapshot agree)"
     },
     {
       "id": "osm-23827960-2b437a600a3d5ba0",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "House roof visible in 1996 and 1998."
+      "record": "The tags and the visible residential setting are domestic, matching the generated house type façade (Trincanato typology)."
     },
     {
       "id": "osm-23827960-2b437a600a3d5ba0",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "House roof visible in 1996 and 1998."
-    },
-    {
-      "id": "osm-1388412270-84f558935e9f0597",
-      "attribute": "position",
-      "supportsGrade": true,
-      "record": "Not contradicted, but unconfirmed. The outline is dark in 1996 and holds a light surface in 1998. In 2025 a flat-roofed pavilion stands there. The IUAV 1999 frame would settle the date."
-    },
-    {
-      "id": "osm-1388412270-84f558935e9f0597",
-      "attribute": "footprint",
-      "supportsGrade": true,
-      "record": "Not contradicted, but unconfirmed. The outline is dark in 1996 and holds a light surface in 1998. In 2025 a flat-roofed pavilion stands there. The IUAV 1999 frame would settle the date."
+      "record": "The building stands in both 1990s frames, so persistence to September 1997 is supported."
     },
     {
       "id": "osm-1388412270-84f558935e9f0597",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 583681367: building=commercial, building:levels=2 × 3.7692 m = 7.54 m"
-    },
-    {
-      "id": "osm-1388412270-84f558935e9f0597",
-      "attribute": "roof",
-      "supportsGrade": true,
-      "record": "Not contradicted, but unconfirmed. The outline is dark in 1996 and holds a light surface in 1998. In 2025 a flat-roofed pavilion stands there. The IUAV 1999 frame would settle the date."
-    },
-    {
-      "id": "osm-1388412270-84f558935e9f0597",
-      "attribute": "appearance",
-      "supportsGrade": true,
-      "record": "Not contradicted, but unconfirmed. The outline is dark in 1996 and holds a light surface in 1998. In 2025 a flat-roofed pavilion stands there. The IUAV 1999 frame would settle the date."
-    },
-    {
-      "id": "osm-1388412270-84f558935e9f0597",
-      "attribute": "date",
-      "supportsGrade": true,
-      "record": "Not contradicted, but unconfirmed. The outline is dark in 1996 and holds a light surface in 1998. In 2025 a flat-roofed pavilion stands there. The IUAV 1999 frame would settle the date."
+      "record": "OSM way 583681367 (building=commercial): building:levels=2 × 3.7692 m = 7.54 m (pipeline row and OSM tag snapshot agree)"
     },
     {
       "id": "osm-23827960-9532d3b88e822d5d",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "The outline lies where OSM maps it, so its position is supported."
+      "record": "The outline lies where OSM maps a feature."
     },
     {
       "id": "osm-23827960-9532d3b88e822d5d",
       "attribute": "footprint",
       "supportsGrade": false,
-      "record": "Open paved ground, with no roof or shadow, lies inside the outline in 1996. Tree canopy covers it in 1998 and 2025."
+      "record": "Open paved ground, with no roof or shadow, lies inside the outline in 1996; tree canopy covers it in 1998 and 2025."
     },
     {
       "id": "osm-23827960-9532d3b88e822d5d",
       "attribute": "height",
       "supportsGrade": false,
-      "record": "A 12.23 m volume would cast a clear shadow in the 1996 frame, and none appears."
+      "record": "A volume is drawn where the 1990s frames show no building and no shadow."
     },
     {
       "id": "osm-23827960-9532d3b88e822d5d",
       "attribute": "roof",
       "supportsGrade": false,
-      "record": "No roof is visible in 1996."
+      "record": "There is no roof in the 1990s frames."
     },
     {
       "id": "osm-23827960-9532d3b88e822d5d",
       "attribute": "appearance",
       "supportsGrade": false,
-      "record": "No building is visible to carry a façade in 1996."
+      "record": "A façade is drawn where no building stands."
     },
     {
       "id": "osm-23827960-9532d3b88e822d5d",
       "attribute": "date",
       "supportsGrade": false,
-      "record": "Nothing stands here in August 1996, so persistence to 1997 is contradicted."
-    },
-    {
-      "id": "osm-1388425500-b1e3041b2c2ded6c",
-      "attribute": "position",
-      "supportsGrade": true,
-      "record": "Small structure under trees; not contradicted."
-    },
-    {
-      "id": "osm-1388425500-b1e3041b2c2ded6c",
-      "attribute": "footprint",
-      "supportsGrade": true,
-      "record": "Small structure under trees; not contradicted."
+      "record": "No building stands here in August 1996 or July 1998, so persistence to 1997 is contradicted."
     },
     {
       "id": "osm-1388425500-b1e3041b2c2ded6c",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 138842550: building=industrial, height=3 m"
-    },
-    {
-      "id": "osm-1388425500-b1e3041b2c2ded6c",
-      "attribute": "roof",
-      "supportsGrade": true,
-      "record": "Small structure under trees; not contradicted."
+      "record": "OSM way 138842550: height=3 m (pipeline row and tag snapshot agree)"
     },
     {
       "id": "osm-1388425500-b1e3041b2c2ded6c",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Small structure under trees; not contradicted."
-    },
-    {
-      "id": "osm-1388425500-b1e3041b2c2ded6c",
-      "attribute": "date",
-      "supportsGrade": true,
-      "record": "Small structure under trees; not contradicted."
-    },
-    {
-      "id": "osm-23827960-31b75c5990c49be0",
-      "attribute": "position",
-      "supportsGrade": true,
-      "record": "Small structure under garden trees; presence not contradicted."
-    },
-    {
-      "id": "osm-23827960-31b75c5990c49be0",
-      "attribute": "footprint",
-      "supportsGrade": true,
-      "record": "Small structure under garden trees; presence not contradicted."
+      "record": "Tagged industrial and drawn with the industrial type façade."
     },
     {
       "id": "osm-23827960-31b75c5990c49be0",
       "attribute": "height",
       "supportsGrade": false,
-      "record": "No tall form or shadow appears in the garden in 1996, 1998 or 2025. The type median suits a house, not a structure of this size."
-    },
-    {
-      "id": "osm-23827960-31b75c5990c49be0",
-      "attribute": "roof",
-      "supportsGrade": true,
-      "record": "Small structure under garden trees; presence not contradicted."
-    },
-    {
-      "id": "osm-23827960-31b75c5990c49be0",
-      "attribute": "appearance",
-      "supportsGrade": true,
-      "record": "Small structure under garden trees; presence not contradicted."
-    },
-    {
-      "id": "osm-23827960-31b75c5990c49be0",
-      "attribute": "date",
-      "supportsGrade": true,
-      "record": "Small structure under garden trees; presence not contradicted."
+      "record": "No tall form or shadow appears in the garden in 1996, 1998 or 2025; the house median does not fit a structure of 18 m²."
     },
     {
       "id": "osm-23827960-170f2f22ebdb29ec",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "L-shaped block roofed in 1996 and 1998."
+      "record": "The outline sits on the roofed envelope visible in the August 1996 AIMA and 9 July 1998 MASE frames."
     },
     {
       "id": "osm-23827960-170f2f22ebdb29ec",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "L-shaped block roofed in 1996 and 1998."
+      "record": "The envelope matches the visible roof outline in the August 1996 AIMA and 9 July 1998 MASE frames, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-23827960-170f2f22ebdb29ec",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "No OSM height tags; CTRN type median for casa, 12.23 m"
-    },
-    {
-      "id": "osm-23827960-170f2f22ebdb29ec",
-      "attribute": "roof",
-      "supportsGrade": true,
-      "record": "L-shaped block roofed in 1996 and 1998."
+      "record": "No OSM height tags; the pipeline row gives the CTRN type median for casa, 12.23 m"
     },
     {
       "id": "osm-23827960-170f2f22ebdb29ec",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "L-shaped block roofed in 1996 and 1998."
+      "record": "Untagged, in residential fabric; the house type façade follows the type rule (Trincanato typology)."
     },
     {
       "id": "osm-23827960-170f2f22ebdb29ec",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "L-shaped block roofed in 1996 and 1998."
+      "record": "The building stands in both 1990s frames, so persistence to September 1997 is supported."
     },
     {
       "id": "osm-1388415380-d190991a0a2d198b",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Block in a row, visible in 1996 and 1998."
+      "record": "The outline sits on the roofed envelope visible in the August 1996 AIMA and 9 July 1998 MASE frames."
     },
     {
       "id": "osm-1388415380-d190991a0a2d198b",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Block in a row, visible in 1996 and 1998."
+      "record": "The envelope matches the visible roof outline in the August 1996 AIMA and 9 July 1998 MASE frames, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-1388415380-d190991a0a2d198b",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 791425528: building:levels=5 × 3.7692 m = 18.85 m"
+      "record": "OSM way 791425528: building:levels=5 × 3.7692 m = 18.85 m (pipeline row and OSM tag snapshot agree)"
     },
     {
       "id": "osm-1388415380-d190991a0a2d198b",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "Block in a row, visible in 1996 and 1998."
+      "record": "A pitched tiled roof is visible in the August 1996 AIMA and 9 July 1998 MASE frames, consistent with the generated roof."
     },
     {
       "id": "osm-1388415380-d190991a0a2d198b",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Block in a row, visible in 1996 and 1998."
+      "record": "The tags and the visible residential setting are domestic, matching the generated house type façade (Trincanato typology)."
     },
     {
       "id": "osm-1388415380-d190991a0a2d198b",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Block in a row, visible in 1996 and 1998."
+      "record": "The building stands in both 1990s frames, so persistence to September 1997 is supported."
     },
     {
       "id": "osm-20804210-a687bdcaea51c0fb",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Courtyard housing complex with its grid of patios in 1996 and 1998."
+      "record": "The outline sits on the roofed envelope visible in the August 1996 AIMA and 9 July 1998 MASE frames."
     },
     {
       "id": "osm-20804210-a687bdcaea51c0fb",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Courtyard housing complex with its grid of patios in 1996 and 1998."
+      "record": "The envelope matches the visible roof outline in the August 1996 AIMA and 9 July 1998 MASE frames, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-20804210-a687bdcaea51c0fb",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM relation 2382782: building:levels=3 × 3.7692 m = 11.31 m"
+      "record": "OSM relation 2382782: building:levels=3 × 3.7692 m = 11.31 m (pipeline row and OSM tag snapshot agree)"
     },
     {
       "id": "osm-20804210-a687bdcaea51c0fb",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "Courtyard housing complex with its grid of patios in 1996 and 1998."
+      "record": "A pitched tiled roof is visible in the August 1996 AIMA and 9 July 1998 MASE frames, consistent with the generated roof."
     },
     {
       "id": "osm-20804210-a687bdcaea51c0fb",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Courtyard housing complex with its grid of patios in 1996 and 1998."
+      "record": "The tags and the visible residential setting are domestic, matching the generated house type façade (Trincanato typology)."
     },
     {
       "id": "osm-20804210-a687bdcaea51c0fb",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Courtyard housing complex with its grid of patios in 1996 and 1998."
+      "record": "The building stands in both 1990s frames, so persistence to September 1997 is supported."
     },
     {
       "id": "osm-1388413220-0b93c7858fcb3909",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Small house in dense fabric, visible in 1996 and 1998."
+      "record": "The outline sits on the roofed envelope visible in the August 1996 AIMA and 9 July 1998 MASE frames."
     },
     {
       "id": "osm-1388413220-0b93c7858fcb3909",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Small house in dense fabric, visible in 1996 and 1998."
+      "record": "The envelope matches the visible roof outline in the August 1996 AIMA and 9 July 1998 MASE frames, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-1388413220-0b93c7858fcb3909",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 138842409: building:levels=1 × 3.7692 m = 3.77 m"
+      "record": "OSM way 138842409: building:levels=1 × 3.7692 m = 3.77 m (pipeline row and OSM tag snapshot agree)"
     },
     {
       "id": "osm-1388413220-0b93c7858fcb3909",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "Small house in dense fabric, visible in 1996 and 1998."
+      "record": "A pitched tiled roof is visible in the August 1996 AIMA and 9 July 1998 MASE frames, consistent with the generated roof."
     },
     {
       "id": "osm-1388413220-0b93c7858fcb3909",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Small house in dense fabric, visible in 1996 and 1998."
+      "record": "The tags and the visible residential setting are domestic, matching the generated house type façade (Trincanato typology)."
     },
     {
       "id": "osm-1388413220-0b93c7858fcb3909",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Small house in dense fabric, visible in 1996 and 1998."
+      "record": "The building stands in both 1990s frames, so persistence to September 1997 is supported."
     },
     {
       "id": "osm-20804210-820ee1cc4019c7e5",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Canal-side row, roofed in 1996 and 1998."
+      "record": "The outline sits on the roofed envelope visible in the August 1996 AIMA and 9 July 1998 MASE frames."
     },
     {
       "id": "osm-20804210-820ee1cc4019c7e5",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Canal-side row, roofed in 1996 and 1998."
+      "record": "The envelope matches the visible roof outline in the August 1996 AIMA and 9 July 1998 MASE frames, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-20804210-820ee1cc4019c7e5",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 791786720: building:levels=3 × 3.7692 m = 11.31 m"
+      "record": "OSM way 791786720: building:levels=3 × 3.7692 m = 11.31 m (pipeline row and OSM tag snapshot agree)"
     },
     {
       "id": "osm-20804210-820ee1cc4019c7e5",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "Canal-side row, roofed in 1996 and 1998."
+      "record": "A pitched tiled roof is visible in the August 1996 AIMA and 9 July 1998 MASE frames, consistent with the generated roof."
     },
     {
       "id": "osm-20804210-820ee1cc4019c7e5",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Canal-side row, roofed in 1996 and 1998."
+      "record": "The tags and the visible residential setting are domestic, matching the generated house type façade (Trincanato typology)."
     },
     {
       "id": "osm-20804210-820ee1cc4019c7e5",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Canal-side row, roofed in 1996 and 1998."
+      "record": "The building stands in both 1990s frames, so persistence to September 1997 is supported."
     },
     {
       "id": "osm-23758100-621e59d089cb903a",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "L-shaped range of a courtyard block, visible in 1996 and 1998."
+      "record": "The outline sits on the roofed envelope visible in the August 1996 AIMA and 9 July 1998 MASE frames."
     },
     {
       "id": "osm-23758100-621e59d089cb903a",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "L-shaped range of a courtyard block, visible in 1996 and 1998."
+      "record": "The envelope matches the visible roof outline in the August 1996 AIMA and 9 July 1998 MASE frames, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-23758100-621e59d089cb903a",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 138801010: building:levels=4 × 3.7692 m = 15.08 m"
+      "record": "OSM way 138801010: building:levels=4 × 3.7692 m = 15.08 m (pipeline row and OSM tag snapshot agree)"
     },
     {
       "id": "osm-23758100-621e59d089cb903a",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "L-shaped range of a courtyard block, visible in 1996 and 1998."
+      "record": "A pitched tiled roof is visible in the August 1996 AIMA and 9 July 1998 MASE frames, consistent with the generated roof."
     },
     {
       "id": "osm-23758100-621e59d089cb903a",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "L-shaped range of a courtyard block, visible in 1996 and 1998."
+      "record": "The tags and the visible residential setting are domestic, matching the generated house type façade (Trincanato typology)."
     },
     {
       "id": "osm-23758100-621e59d089cb903a",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "L-shaped range of a courtyard block, visible in 1996 and 1998."
+      "record": "The building stands in both 1990s frames, so persistence to September 1997 is supported."
     },
     {
       "id": "osm-23827960-32ea7c4e179a6845",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Industrial complex roofed in 1996 and 1998."
+      "record": "The outline sits on the roofed envelope visible in the August 1996 AIMA and 9 July 1998 MASE frames."
     },
     {
       "id": "osm-23827960-32ea7c4e179a6845",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Industrial complex roofed in 1996 and 1998."
+      "record": "The envelope matches the visible roof outline in the August 1996 AIMA and 9 July 1998 MASE frames, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-23827960-32ea7c4e179a6845",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "OSM way 138843114: building=industrial, height=5 m"
+      "record": "OSM way 138843114: building=industrial, height=5 m (pipeline row and tag snapshot agree)"
     },
     {
       "id": "osm-23827960-32ea7c4e179a6845",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "Industrial complex roofed in 1996 and 1998."
+      "record": "A pitched tiled roof is visible in the August 1996 AIMA and 9 July 1998 MASE frames, consistent with the generated roof."
     },
     {
       "id": "osm-23827960-32ea7c4e179a6845",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Industrial complex roofed in 1996 and 1998."
+      "record": "Tagged industrial and drawn with the industrial type façade."
     },
     {
       "id": "osm-23827960-32ea7c4e179a6845",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Industrial complex roofed in 1996 and 1998."
+      "record": "The building stands in both 1990s frames, so persistence to September 1997 is supported."
     },
     {
       "id": "osm-19269850-34c2fe9d9ecd434e",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Narrow part of the convent range, roofed in 1996, 1998 and 2025."
+      "record": "The outline sits on the roofed envelope visible in the August 1996 AIMA and 9 July 1998 MASE frames."
     },
     {
       "id": "osm-19269850-34c2fe9d9ecd434e",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Narrow part of the convent range, roofed in 1996, 1998 and 2025."
+      "record": "The envelope matches the visible roof outline in the August 1996 AIMA and 9 July 1998 MASE frames, within the approximate envelope that grade C claims."
     },
     {
       "id": "osm-19269850-34c2fe9d9ecd434e",
       "attribute": "height",
       "supportsGrade": true,
-      "record": "No OSM height tags; CTRN type median for casa, 12.23 m"
+      "record": "No OSM height tags; the pipeline row gives the CTRN type median for casa, 12.23 m"
     },
     {
       "id": "osm-19269850-34c2fe9d9ecd434e",
       "attribute": "roof",
       "supportsGrade": true,
-      "record": "Narrow part of the convent range, roofed in 1996, 1998 and 2025."
-    },
-    {
-      "id": "osm-19269850-34c2fe9d9ecd434e",
-      "attribute": "appearance",
-      "supportsGrade": true,
-      "record": "Narrow part of the convent range, roofed in 1996, 1998 and 2025."
+      "record": "A pitched tiled roof is visible in the August 1996 AIMA and 9 July 1998 MASE frames, consistent with the generated roof."
     },
     {
       "id": "osm-19269850-34c2fe9d9ecd434e",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Narrow part of the convent range, roofed in 1996, 1998 and 2025."
+      "record": "The building stands in both 1990s frames, so persistence to September 1997 is supported."
     },
     {
       "id": "osm-19269850-badec63fdbc05b9a",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "The outline lies where OSM maps the court, so its position is supported."
+      "record": "The outline lies where OSM maps the court."
     },
     {
       "id": "osm-19269850-badec63fdbc05b9a",
@@ -1615,213 +1495,1293 @@
       "id": "osm-19269850-badec63fdbc05b9a",
       "attribute": "height",
       "supportsGrade": false,
-      "record": "A 12.23 m block fills an open court."
+      "record": "A volume is drawn where the 1990s frames show no building and no shadow."
     },
     {
       "id": "osm-19269850-badec63fdbc05b9a",
       "attribute": "roof",
       "supportsGrade": false,
-      "record": "The court has no roof."
+      "record": "There is no roof in the 1990s frames."
     },
     {
       "id": "osm-19269850-badec63fdbc05b9a",
       "attribute": "appearance",
       "supportsGrade": false,
-      "record": "A domestic façade is drawn inside an open court."
+      "record": "A façade is drawn where no building stands."
     },
     {
       "id": "osm-19269850-badec63fdbc05b9a",
       "attribute": "date",
       "supportsGrade": false,
-      "record": "The court is open on both 1990s flights."
+      "record": "No building stands here in August 1996 or July 1998, so persistence to 1997 is contradicted."
     },
     {
       "id": "il-redentore",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Landmark church. Dates 1577 and 1592 from the il-redentore-1577 and il-redentore-1592 sources. The CISA 1961 survey plan corroborates width and length (28.8 m and 71.3 m in the model)."
+      "record": "The OSM footprint (il-redentore-osm) matches the church in the 1996 frame."
     },
     {
       "id": "il-redentore",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Landmark church. Dates 1577 and 1592 from the il-redentore-1577 and il-redentore-1592 sources. The CISA 1961 survey plan corroborates width and length (28.8 m and 71.3 m in the model)."
-    },
-    {
-      "id": "il-redentore",
-      "attribute": "height",
-      "supportsGrade": true,
-      "record": "Landmark church. Dates 1577 and 1592 from the il-redentore-1577 and il-redentore-1592 sources. The CISA 1961 survey plan corroborates width and length (28.8 m and 71.3 m in the model)."
-    },
-    {
-      "id": "il-redentore",
-      "attribute": "roof",
-      "supportsGrade": true,
-      "record": "Landmark church. Dates 1577 and 1592 from the il-redentore-1577 and il-redentore-1592 sources. The CISA 1961 survey plan corroborates width and length (28.8 m and 71.3 m in the model)."
-    },
-    {
-      "id": "il-redentore",
-      "attribute": "appearance",
-      "supportsGrade": true,
-      "record": "Landmark church. Dates 1577 and 1592 from the il-redentore-1577 and il-redentore-1592 sources. The CISA 1961 survey plan corroborates width and length (28.8 m and 71.3 m in the model)."
+      "record": "The CISA 1:100 plan of July 1961 gives 28.4–29.5 m by 71–73 m against 28.8 m by 71.3 m in the model."
     },
     {
       "id": "il-redentore",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Landmark church. Dates 1577 and 1592 from the il-redentore-1577 and il-redentore-1592 sources. The CISA 1961 survey plan corroborates width and length (28.8 m and 71.3 m in the model)."
+      "record": "Begun 1577 and consecrated 1592 (il-redentore-1577, il-redentore-1592); C understates nothing claimed."
     },
     {
       "id": "giudecca-ex-fregnan-lot-1-ctrn-2826073-1997",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "Flat ex Fregnan lot 1 range, approved by review 58088618; date B from the 1989 completion and the 1996 frame. Height and roof D are the same rule issue as the other flat footprints."
+      "record": "CTRN 2826073 ground component, approved by review 58088618 against the 1996 frame."
     },
     {
       "id": "giudecca-ex-fregnan-lot-1-ctrn-2826073-1997",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "Flat ex Fregnan lot 1 range, approved by review 58088618; date B from the 1989 completion and the 1996 frame. Height and roof D are the same rule issue as the other flat footprints."
+      "record": "Approved by review 58088618; geometry unchanged since commit e832835b."
     },
     {
       "id": "giudecca-ex-fregnan-lot-1-ctrn-2826073-1997",
       "attribute": "height",
-      "supportsGrade": true,
-      "record": "Flat ex Fregnan lot 1 range, approved by review 58088618; date B from the 1989 completion and the 1996 frame. Height and roof D are the same rule issue as the other flat footprints."
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. CTRN 2826073 records the eaves, and the lot stands in the 1996 frame."
     },
     {
       "id": "giudecca-ex-fregnan-lot-1-ctrn-2826073-1997",
       "attribute": "roof",
-      "supportsGrade": true,
-      "record": "Flat ex Fregnan lot 1 range, approved by review 58088618; date B from the 1989 completion and the 1996 frame. Height and roof D are the same rule issue as the other flat footprints."
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. The 1998 colour frame shows the roofs."
     },
     {
       "id": "giudecca-ex-fregnan-lot-1-ctrn-2826073-1997",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "Flat ex Fregnan lot 1 range, approved by review 58088618; date B from the 1989 completion and the 1996 frame. Height and roof D are the same rule issue as the other flat footprints."
+      "record": "Approved by review 58088618 from the 1996 frame and Maranelli."
     },
     {
       "id": "giudecca-ex-fregnan-lot-1-ctrn-2826073-1997",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "Flat ex Fregnan lot 1 range, approved by review 58088618; date B from the 1989 completion and the 1996 frame. Height and roof D are the same rule issue as the other flat footprints."
+      "record": "Completed in 1989 (giudecca-fregnan-history) and visible in the 1996 frame."
     },
     {
       "id": "giudecca-ex-fregnan-lot-1-ctrn-2826081-1997",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "As 2826073."
+      "record": "CTRN 2826081 ground component, approved by review 58088618 against the 1996 frame."
     },
     {
       "id": "giudecca-ex-fregnan-lot-1-ctrn-2826081-1997",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "As 2826073."
+      "record": "Approved by review 58088618; geometry unchanged since commit e832835b."
     },
     {
       "id": "giudecca-ex-fregnan-lot-1-ctrn-2826081-1997",
       "attribute": "height",
-      "supportsGrade": true,
-      "record": "As 2826073."
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. CTRN 2826081 records the eaves, and the lot stands in the 1996 frame."
     },
     {
       "id": "giudecca-ex-fregnan-lot-1-ctrn-2826081-1997",
       "attribute": "roof",
-      "supportsGrade": true,
-      "record": "As 2826073."
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. The 1998 colour frame shows the roofs."
     },
     {
       "id": "giudecca-ex-fregnan-lot-1-ctrn-2826081-1997",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "As 2826073."
+      "record": "Approved by review 58088618 from the 1996 frame and Maranelli."
     },
     {
       "id": "giudecca-ex-fregnan-lot-1-ctrn-2826081-1997",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "As 2826073."
+      "record": "Completed in 1989 (giudecca-fregnan-history) and visible in the 1996 frame."
     },
     {
       "id": "giudecca-ex-fregnan-lot-1-ctrn-2826083-1997",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "As 2826073."
+      "record": "CTRN 2826083 ground component, approved by review 58088618 against the 1996 frame."
     },
     {
       "id": "giudecca-ex-fregnan-lot-1-ctrn-2826083-1997",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "As 2826073."
+      "record": "Approved by review 58088618; geometry unchanged since commit e832835b."
     },
     {
       "id": "giudecca-ex-fregnan-lot-1-ctrn-2826083-1997",
       "attribute": "height",
-      "supportsGrade": true,
-      "record": "As 2826073."
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. CTRN 2826083 records the eaves, and the lot stands in the 1996 frame."
     },
     {
       "id": "giudecca-ex-fregnan-lot-1-ctrn-2826083-1997",
       "attribute": "roof",
-      "supportsGrade": true,
-      "record": "As 2826073."
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. The 1998 colour frame shows the roofs."
     },
     {
       "id": "giudecca-ex-fregnan-lot-1-ctrn-2826083-1997",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "As 2826073."
+      "record": "Approved by review 58088618 from the 1996 frame and Maranelli."
     },
     {
       "id": "giudecca-ex-fregnan-lot-1-ctrn-2826083-1997",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "As 2826073."
+      "record": "Completed in 1989 (giudecca-fregnan-history) and visible in the 1996 frame."
     },
     {
       "id": "giudecca-ex-fregnan-lot-1-ctrn-2826089-1997",
       "attribute": "position",
       "supportsGrade": true,
-      "record": "As 2826073."
+      "record": "CTRN 2826089 ground component, approved by review 58088618 against the 1996 frame."
     },
     {
       "id": "giudecca-ex-fregnan-lot-1-ctrn-2826089-1997",
       "attribute": "footprint",
       "supportsGrade": true,
-      "record": "As 2826073."
+      "record": "Approved by review 58088618; geometry unchanged since commit e832835b."
     },
     {
       "id": "giudecca-ex-fregnan-lot-1-ctrn-2826089-1997",
       "attribute": "height",
-      "supportsGrade": true,
-      "record": "As 2826073."
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. CTRN 2826089 records the eaves, and the lot stands in the 1996 frame."
     },
     {
       "id": "giudecca-ex-fregnan-lot-1-ctrn-2826089-1997",
       "attribute": "roof",
-      "supportsGrade": true,
-      "record": "As 2826073."
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. The 1998 colour frame shows the roofs."
     },
     {
       "id": "giudecca-ex-fregnan-lot-1-ctrn-2826089-1997",
       "attribute": "appearance",
       "supportsGrade": true,
-      "record": "As 2826073."
+      "record": "Approved by review 58088618 from the 1996 frame and Maranelli."
     },
     {
       "id": "giudecca-ex-fregnan-lot-1-ctrn-2826089-1997",
       "attribute": "date",
       "supportsGrade": true,
-      "record": "As 2826073."
+      "record": "Completed in 1989 (giudecca-fregnan-history) and visible in the 1996 frame."
+    },
+    {
+      "id": "il-redentore-1577",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Begun 1577 (source il-redentore-1577)."
+    },
+    {
+      "id": "il-redentore-1592",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "Consecrated 1592 (source il-redentore-1592)."
+    },
+    {
+      "id": "sacca-fisola-housing-construction",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "IACP construction 1960–74 from one secondary history (sacca-fisola-1956); C, as a reported date."
+    },
+    {
+      "id": "sacca-fisola-1886",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "The c. 1886 plan dates the first patch as a depiction; C."
+    },
+    {
+      "id": "sacca-fisola-1956",
+      "attribute": "date",
+      "supportsGrade": true,
+      "record": "The 1956 housing proposal date is reported by the local history; C."
+    },
+    {
+      "id": "giudecca-building-osm-138841106",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138841106",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138841111",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138841111",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138841433",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138841433",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138842239",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138842239",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138843150",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138843150",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404706",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404706",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404707",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404707",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404708",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404708",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404709",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404709",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404711",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404711",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404714",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404714",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404715",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404715",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404716",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404716",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404717",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404717",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404719",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404719",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404721",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404721",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404722",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404722",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404724",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404724",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404733",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404733",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404734",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404734",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404735",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404735",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404738",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404738",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404745",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404745",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404746",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404746",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404749",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404749",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-88078531",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-88078531",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138841882",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138841882",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404718",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791404718",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138843345",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138843345",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138843483",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138843483",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791786673",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791786673",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791786674",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791786674",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791786727",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791786727",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138841240",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138841240",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138841795",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138841795",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138841875",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138841875",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138841880",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138841880",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-410344929",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-410344929",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791786675",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791786675",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791786679",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791786679",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791786680",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791786680",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791786681",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791786681",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791786684",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791786684",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791786685",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791786685",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791786686",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791786686",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791786691",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791786691",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791786692",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791786692",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791786693",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791786693",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791786694",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791786694",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791786704",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791786704",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791786721",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791786721",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138841401",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138841401",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138841925",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138841925",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138841932",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138841932",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138842903",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138842903",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138841293",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138841293",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138841295",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138841295",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138841918",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138841918",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138842426",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138842426",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138800846",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138800846",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138800860",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138800860",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138801142",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138801142",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138801988",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138801988",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138803429",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138803429",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138804160",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138804160",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138804234",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138804234",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138804274",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138804274",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138804331",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138804331",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-141986583",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-141986583",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-141987828",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-141987828",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-141988229",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-141988229",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-141988654",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-141988654",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-141988730",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-141988730",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-141989567",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-141989567",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138800450",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138800450",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138802674",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138802674",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138802723",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138802723",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138803055",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138803055",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138803063",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138803063",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138804156",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138804156",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138804169",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138804169",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138804209",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138804209",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138804237",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-138804237",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-141982581",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-141982581",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-141988146",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-141988146",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-166648900",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-166648900",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-166648902",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-166648902",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-178848007",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-178848007",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791931463",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
+    },
+    {
+      "id": "giudecca-building-osm-791931463",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Grade D is used where the evidence shows more than built land, which the owner’s rule for ordinary buildings forbids. Review 58088618 confirmed the building in the August 1996 frame."
     }
   ],
   "score": {
     "status": "pending",
     "expected": 924,
-    "checked": 210,
-    "failed": 25,
-    "failureRate": 0.11904761904761904
+    "checked": 370,
+    "failed": 211,
+    "failureRate": 0.5702702702702702
   },
   "stageRecord": "/reviews/district-audits/giudecca-1997-editor.json"
 }
