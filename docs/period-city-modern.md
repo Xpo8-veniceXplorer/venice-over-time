@@ -3,8 +3,10 @@
 Run the standalone pipeline from the repository root after `npm ci`.
 
 ```sh
-PYTHONDONTWRITEBYTECODE=1 uv run --with 'shapely==2.2.0' python -m scripts.period_city.modern
+PYTHONDONTWRITEBYTECODE=1 uv run --python 3.13 --with 'shapely==2.2.0' python -m scripts.period_city.modern
 ```
+
+Pin Python 3.13: the gzip header of the compressed outputs differs between Python versions.
 
 The outputs are `data/period-city/today-heights.json.gz`, `city-1997.geojson.gz` and `modern-summary.json`. Both compressed outputs use sorted JSON keys and zero gzip modification time. Today is a lookup by `osm-<id>-<digest>`. The 1997 GeoJSON uses the same IDs, slots `first: 6` and `last: 6`, six attribute grades and their source IDs, and English and Italian evidence notes. CTRN supplies heights only. Every outline comes from the OSM stock. [Coverage and provenance counts](../data/period-city/modern-summary.json)
 
@@ -34,17 +36,19 @@ The OSM class of a stock component comes from the building outline matched in ru
 | House | `apartments`, `residential`, `house`, `detached`, `semidetached_house`, `terrace` | `casa` | casa |
 | Port or shipyard | no building class, inside `landuse=port` or `landuse=industrial` | `industrial` | industrial |
 
-Components tagged as houses are always `casa`. Components without a class keep the earlier size rule. Those of at least 650 m² and 10 m become `palazzo`, those of at most 45 m² and under 5 m become `pavilion`, and the rest become `casa`. A component's own CTRN eaves, OSM height or OSM storeys always take precedence. A hut without them takes the median surveyed eaves of small structures, about 4 m, instead of its block's housing median. The 52 audited Dorsoduro church components now type `church`. All 53 audited non-house walls leave `casa` and `palazzo`. [Dorsoduro Today editor audit](../public/reviews/district-audits/dorsoduro-today-editor.json)
+Components tagged as houses are always `casa`. A building part tagged at least 20 m high on less than 150 m² is the upper stage of a tower or campanile and becomes `tower`. Other components without a class become `casa`, except those of at most 45 m² and under 5 m, which become `pavilion`. Size alone no longer gives `palazzo`: a large untagged component often merges a block of houses, as the Castello audit found, so only palace and castle tags give it. [Castello 1997 editor audit](../public/reviews/district-audits/castello-1997-editor.json) A component's own CTRN eaves, OSM height or OSM storeys always take precedence. A hut without them takes the median surveyed eaves of small structures, about 4 m, instead of its block's housing median. The 52 audited Dorsoduro church components now type `church`. All 53 audited non-house walls leave `casa` and `palazzo`. [Dorsoduro Today editor audit](../public/reviews/district-audits/dorsoduro-today-editor.json)
 
-| Today type | Before | After |
-| --- | ---: | ---: |
-| `casa` | 5,076 | 4,300 |
-| `palazzo` | 929 | 585 |
-| `church` | 24 | 614 |
-| `pavilion` | 162 | 376 |
-| `industrial` | 87 | 225 |
-| `commercial` | 61 | 216 |
-| `tower` | 12 | 35 |
+| Today type | Before the OSM classes | With the OSM classes | Without the size rule for palaces |
+| --- | ---: | ---: | ---: |
+| `casa` | 5,076 | 4,300 | 4,857 |
+| `palazzo` | 929 | 585 | 9 |
+| `church` | 24 | 614 | 614 |
+| `pavilion` | 162 | 376 | 376 |
+| `industrial` | 87 | 225 | 225 |
+| `commercial` | 61 | 216 | 216 |
+| `tower` | 12 | 35 | 54 |
+
+The change of type moves 193 Today type-cohort heights by 0.51 m on average.
 
 The tile's `render_height` preserves the bake's overlap order. Explicit height, levels and building classes come from the compact `osm-tags.json.gz` snapshot. For each stock component it stores the strongest two-way building match (reference, tags and overlap) and, under `container`, the smallest classed outline covering at least half of it (reference, tags and share). The source snapshot uses the same nominal timestamp as the tiles. The 28 November 2026 refresh fetched every `building` and `building:part` way and relation in the bounds, with the port and industrial land use, at that timestamp: 8,611 elements. The earlier query fetched only buildings that carried a height, levels, `historic`, date or name tag. It therefore missed most huts, sheds and churches. To refresh it, save a dated Overpass response in a local staging directory and pass the file via `--osm-overpass`.
 
@@ -52,7 +56,7 @@ The tile's `render_height` preserves the bake's overlap order. Explicit height, 
 curl -fsSL -A 'atlas-pipeline/1.0' -G 'https://overpass-api.de/api/interpreter' \
   --data-urlencode 'data=[out:json][timeout:300][date:"2026-11-15T08:00:22Z"];(way["building"](45.419,12.303,45.453,12.377);relation["building"](45.419,12.303,45.453,12.377);way["building:part"](45.419,12.303,45.453,12.377);relation["building:part"](45.419,12.303,45.453,12.377);way["landuse"~"^(port|industrial)$"](45.419,12.303,45.453,12.377);relation["landuse"~"^(port|industrial)$"](45.419,12.303,45.453,12.377););out geom;' \
   -o .worktrees/modern-osm.json
-PYTHONDONTWRITEBYTECODE=1 uv run --with 'shapely==2.2.0' python -m scripts.period_city.modern \
+PYTHONDONTWRITEBYTECODE=1 uv run --python 3.13 --with 'shapely==2.2.0' python -m scripts.period_city.modern \
   --osm-overpass .worktrees/modern-osm.json
 ```
 
@@ -98,18 +102,14 @@ Stock components with CTRN eaves, by method:
 
 Of the 30,831 records with valid measurements, 25,656 attach to a Today component and 15,583 of those are unambiguous. Today grades 2,871 components A and 1,783 B. The 1997 stock carries back 2,820 at B and 1,720 at C. The overlap method needed a survey polygon with area, so it could not use the 18,551 records with at most two vertices. [Before: commit 182eec9f](https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/182eec9fcf0198e391d1808bb0c4a157f72f4b49/data/period-city/modern-summary.json)
 
-## Bake changes for the next re-bake
+## Bake integration
 
-The committed tiles still draw the CTRN triangles. These changes need the bake owner, `scripts/city-geography.py` and `scripts/period_city/bake.py`.
+The city bake (`scripts/city-geography.py` and `scripts/period_city/bake.py`) applies these heights in 1997 and Today. [Building parcels in the city bake](period-city.md#1997-and-today-after-the-district-audits)
 
-1. **Today: stop drawing CTRN outlines.** In `modern_volumes`, `survey_footprints(modern, bounds, survey_mask)` draws a `ctrn-<idedi>-<digest>` wall for each survey polygon. Each Today stock fragment is then cut by those walls (`fragment.difference(overlapping_geometry(survey_tree, surveyed, fragment))`). Draw no survey walls, so every Today stock wall keeps its full OSM outline. `bake.modern_heights` already gives every `osm-` stock wall its `today-heights` height, with the attached CTRN eaves. Keep the Fondaco strip clear with a Today build mask of the footprint that survey wall `ctrn-2848960-9fb03bdf3b7a56b3` covers.
-2. **Keep the reviewed close-scale CTRN volumes.** `data/castello-today-ctrn.json` (3 records) and `data/district-work/giudecca-today-ponte-scuole.json` (1 record) carry full close-scale outlines that `ctrn_survey.survey_records` substitutes. `src/castello-today-evidence.js` and `src/state.js` refer to their walls. Draw them as packet volumes, as `junghans_volumes` and `cannaregio_today_volumes` do, and mask the stock under them.
-3. **Today grades.** Publish the Today stock footprint at B, an OSM outline of the standing building. Keep the published Today height at C (a CTRN value from 2007 or earlier carried forward). The `today-heights` grade separates unambiguous (A) from ambiguous (B) attachments.
-4. **Notes in `TODAY_NOTES`.**
-   - `arpav-ctrn-edifici`: replace "A CTRN survey polygon that matches this outline" with "A CTRN survey record located inside this outline", and "Un poligono del rilievo CTRN corrispondente a questa sagoma" with "Un record del rilievo CTRN situato entro questa sagoma".
-   - `osm-levels`: 3.71 m per storey, calibrated on 346 surveyed buildings; 76 held-out buildings give a mean error of 2.53 m (3,71 m per piano, 346 edifici, 76 di controllo, 2,53 m).
-   - `ctrn-type-median`: the type cohort is now also used where the block has surveyed neighbours but the building is a church, tower, small structure or industrial building, and it can be citywide. Use "The height is the median surveyed eaves of this building type, in this area where available and otherwise citywide. Churches, towers, small structures and industrial buildings never take the housing median of their block." / "L’altezza è la mediana delle gronde rilevate per questo tipo edilizio, nella stessa zona se disponibile, altrimenti in tutta la città. Chiese, torri, piccoli manufatti ed edifici industriali non ricevono mai la mediana abitativa del loro isolato."
-5. **Carry the selected survey ID.** A wall whose height comes from CTRN takes its `height_source_id` (a CTRN `idedi`) and `survey_eaves_m` from the row that supplied that height. In Today that is the `today-heights` entry (`sourceId`). In 1997 it is the `city-1997.geojson.gz` feature (`height_source_id`) where `bake.modern_heights` uses that feature, and the `today-heights` entry where it falls back to the Today estimate. Eight components select different records in the two editions. Copy the ID only for `arpav-ctrn-edifici` rows; for other sources it is an OSM way or relation. `scripts/check-sampled-eaves.mjs` should then select stock walls whose `height_method` is `arpav-ctrn-edifici` and compare each with the record named by `height_source_id`, in both editions.
-6. **The 1846–1913 monument rule reads Today heights.** `integrate_parcels` keeps a modern component as `persisted:tower` or as a parcel monument when its Today height, through `today_row`, is at least 20 m. With these heights, 122 stock components fall below 20 m and 84 rise above it. Of the components of at most 160 m², 56 fall and 30 rise. No `tower` falls below 20 m, because tagged towers and building parts of 20 m or more keep their OSM height. Review the `persisted:` classes for 1846–1913 after the re-bake.
-7. **Types need no bake change.** `modern_facade` already maps `church`, `tower` and `pavilion` to no façade, `industrial` to industrial and `commercial` to institutional.
-8. **Fixtures to refresh after the re-bake.** These tests check the committed tiles: `bakedTodayHeights` in `test/dorsoduro-today-audit.test.js` (compare with `today-heights` again), the Today survey-wall test in `test/city-geography.test.js`, and the Today CTRN-wall counts in the district audits. `scripts/check-sampled-eaves.mjs` and `scripts/check-1997-footprints.py` compare against CTRN walls and need the same change.
+1. **Today draws no CTRN outlines.** Every Today stock wall keeps its OSM outline with the attached eaves of `today-heights`. A Today mask covers the strip of survey record 2848960, which overlaps the separately modeled Fondaco dei Tedeschi.
+2. **Five CTRN volumes.** The three close-scale Castello units (`data/castello-today-ctrn.json`), the Ponte de le Scuole unit (`data/district-work/giudecca-today-ponte-scuole.json`) and the four-vertex Rialto bridge-facing unit keep their outlines and eaves as their own Today volumes. The stock gives way to them.
+3. **Grades.** The Today footprint is B, the mapped outline of the standing building. The published height stays C in both editions.
+4. **Notes.** The `TODAY_NOTES` describe a CTRN record located inside the outline, the 3.71 m storey calibration with its 76 held-out buildings, and the citywide type cohort.
+5. **Survey IDs.** A wall whose height comes from CTRN carries `height_source_id` (the record's `idedi`) and `survey_eaves_m`, from the `city-1997.geojson.gz` feature in 1997 and from the `today-heights` entry in Today and in the 1997 fallback. `scripts/check-sampled-eaves.mjs` follows frozen draws to their successors and compares each such wall with its named record: the 818 sampled walls with CTRN heights, 232 in 1997 and 586 in Today, match their records exactly. `scripts/check-1997-footprints.py` reports the named record beside its footprint score.
+6. **1846–1913.** The monument rule already read these heights in the previous bake. This bake changes the 1846–1913 classes only through the post-1997 removals, the dated sites and the demolitions (see [Stock kept in 1846–1913](period-city.md#stock-kept-in-18461913)).
+7. **Fixtures.** The tests that read the committed tiles now expect the stock outlines, the frozen survey-wall draws and the Today pipeline heights. `test/dorsoduro-today-audit.test.js` compares the tiles with `today-heights`.
