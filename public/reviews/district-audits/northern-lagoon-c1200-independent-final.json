@@ -8,14 +8,14 @@
   "date": "2026-11-28",
   "record": "/reviews/district-audits/northern-lagoon-c1200-independent-final.json",
   "note": {
-    "en": "Torcello’s cathedral, campanile and Santa Fosca stand in the right places, but their flat tops carry grade C for an inferred roof, and a detailed site may not use placeholder roofs after 900. Roof forms inferred from the surviving buildings must be modelled before this row passes. The terrain and Murano channel roof grades found in the sample audit are corrected.",
-    "it": "La cattedrale, il campanile e Santa Fosca di Torcello sono collocati correttamente, ma le loro sommità piane portano il grado C di una copertura ipotetica, e un sito di dettaglio non può usare coperture segnaposto dopo il 900. Prima dell’approvazione occorre modellare le coperture dedotte dagli edifici conservati. Sono corretti i gradi delle coperture del terreno e del canale di Murano emersi dal campione."
+    "en": "Torcello’s cathedral, campanile and Santa Fosca stand in the right places, but their flat tops carry grade C for an inferred roof, and a detailed site may not use placeholder roofs after 900. Roof forms inferred from the surviving buildings must be modelled before this row passes. The terrain and Murano channel roof grades and the Murano apse, housing and ground grades found in the audit are corrected.",
+    "it": "La cattedrale, il campanile e Santa Fosca di Torcello sono collocati correttamente, ma le loro sommità piane portano il grado C di una copertura ipotetica, e un sito di dettaglio non può usare coperture segnaposto dopo il 900. Prima dell’approvazione occorre modellare le coperture dedotte dagli edifici conservati. Sono corretti i gradi delle coperture del terreno e del canale di Murano e quelli dell’abside, delle case e del suolo di Murano emersi dalla verifica."
   },
   "method": {
     "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row, on the shipped head. A seeded draw of 12 terrain cells and every site feature of the row were checked attribute by attribute against their cited sources, the derived water levels and the polygon audit. The row was viewed from its fixed review cameras and five closer views on a local release build. Failed attributes that needed no re-bake were fixed and only those were re-checked.",
     "it": "Un solo passaggio di revisione secondo le regole del proprietario del 28 novembre, svolto da un agente Claude che non ha costruito la sezione, sulla versione pubblicata. Un’estrazione con seme fisso di 12 unità di terreno e tutti gli elementi di sito della sezione sono stati verificati attributo per attributo rispetto alle fonti citate, ai livelli idrici derivati e alla verifica dei poligoni. La sezione è stata osservata dalle inquadrature fisse di revisione e da cinque viste ravvicinate su una build locale. Gli attributi non conformi che non richiedevano una nuova elaborazione sono stati corretti, e solo questi sono stati riverificati."
   },
-  "reviewedHead": "0beff464be0f2d1cd2b4a7dd4ca8e3c3a14ae80a",
+  "reviewedHead": "0beff464057755c8d47dc1839b961dcab16b05ca",
   "sample": {
     "run": "northern-lagoon-c1200-final-0beff464",
     "method": "Early rows have no ordinary buildings. The ordinary population is the row’s terrain cells from `node scripts/evidence-audit.mjs inventory --early`. They are ordered by the SHA-256 hash of [area, edition, run, id], as `auditPlan` orders an inventory, and the first 12 are drawn. `auditPlan` itself accepts only late coverage rows. Mandatory IDs are every site feature of the row, the early equivalent of `mandatoryAuditIds`.",
@@ -48,8 +48,8 @@
   },
   "audit": {
     "attributesChecked": 126,
-    "failed": 16,
-    "failureRate": 0.127,
+    "failed": 21,
+    "failureRate": 0.1667,
     "threshold": 0.02,
     "visibleErrors": 0,
     "verdict": "corrections-required",
@@ -78,8 +78,8 @@
           "appearance": "C",
           "date": "B"
         },
-        "decision": "holds",
-        "check": "Centred on OpenStreetMap way 142023249, Santi Maria e Donato. Ruskin’s record, the Ponti photograph and the 1141 pavement support position and date B and the fabric at C. Murano is not a detailed site, and the note calls the nave and roof schematic, so roof D holds."
+        "decision": "fails",
+        "check": "Centred on OpenStreetMap way 142023249, Santi Maria e Donato. Ruskin’s record and the Ponti photograph support the fabric at C. Murano is not a detailed site, and the note calls the nave and roof schematic, so roof D holds."
       },
       {
         "id": "medieval-murano-donato-blocks",
@@ -91,8 +91,8 @@
           "appearance": "D",
           "date": "C"
         },
-        "decision": "holds",
-        "check": "Corrected in #146 for c. 1200: position, footprint, height and date C for the schematic group, roof and appearance D."
+        "decision": "fails",
+        "check": "Position and date C hold for the settlement as a whole. Roof and appearance D hold."
       },
       {
         "id": "medieval-murano-donato-channel",
@@ -117,8 +117,8 @@
           "appearance": "D",
           "date": "C"
         },
-        "decision": "holds",
-        "check": "Corrected in #146 for c. 1200: C, C, N, N, D, C hold against the twelfth-century church and pavement."
+        "decision": "fails",
+        "check": "Position, footprint and date C hold against the twelfth-century church and pavement. Roof N and appearance D hold."
       },
       {
         "id": "torcello-baptistery",
@@ -178,6 +178,36 @@
   "findings": [
     {
       "ids": [
+        "medieval-murano-donato-apse"
+      ],
+      "attributes": [
+        "position",
+        "date"
+      ],
+      "stated": {
+        "position": "B",
+        "date": "B"
+      },
+      "finding": "Position and date were graded B, but no dated depiction shows the apse around 1200 or 1346. The outline is carried back from the standing church and the date follows Dorigo’s architectural reading, so both are inferences (C). The 1141 inscription dates the pavement, not the apse. Found by the PR reviewer in round 1.",
+      "resolution": "Fixed in 44f6c2e4 and re-checked."
+    },
+    {
+      "ids": [
+        "medieval-murano-donato-blocks"
+      ],
+      "attributes": [
+        "footprint",
+        "height"
+      ],
+      "stated": {
+        "footprint": "C",
+        "height": "C"
+      },
+      "finding": "Dorigo’s reading of Fra Paolino’s plan supports houses along Murano’s banks, not the outlines or the 4.5 m height of the two volumes, and no comparison is recorded for them. They are schematic (D), as for Malamocco. Found by the PR reviewer in round 1.",
+      "resolution": "Fixed in 44f6c2e4 and re-checked."
+    },
+    {
+      "ids": [
         "medieval-murano-donato-channel"
       ],
       "attributes": [
@@ -188,6 +218,19 @@
       },
       "finding": "Water has no roof, so roof D should be N.",
       "resolution": "Fixed in a738bbbc and re-checked."
+    },
+    {
+      "ids": [
+        "medieval-murano-donato-ground"
+      ],
+      "attributes": [
+        "height"
+      ],
+      "stated": {
+        "height": "N"
+      },
+      "finding": "Height N states that the attribute does not apply, but the note leaves the ground level unknown. The level is schematic (D), as for the Malamocco ground and the terrain. Found by the PR reviewer in round 1.",
+      "resolution": "Fixed in 44f6c2e4 and re-checked."
     },
     {
       "ids": [
@@ -266,10 +309,13 @@
     }
   ],
   "recheck": {
-    "commit": "a738bbbc",
+    "commits": [
+      "a738bbbc",
+      "44f6c2e4"
+    ],
     "scope": "Only the failed attributes above and the features with the same cause in this row.",
     "result": "Every terrain cell and every open-ground or water site feature of the row now grades the roof N. The Murano records agree between c. 1200 and c. 1346. Only the Torcello roof forms remain open.",
-    "tests": "test/northern-lagoon-rows.test.js: two new tests failed before the fix and pass after it."
+    "tests": "test/northern-lagoon-rows.test.js: three new tests failed before the fixes and pass after them."
   },
   "bakeCorrections": [],
   "modelCorrections": [
@@ -315,7 +361,7 @@
     "`node scripts/audit-early-polygons.mjs`: no engineering errors in c. 1200 or c. 1346, before and after the fix.",
     "OpenStreetMap API outlines compared with the drawn Torcello, Murano, San Francesco del Deserto and San Nicolò footprints. A point-in-polygon check placed every site feature on its terrain cells at the three water levels.",
     "`scripts/review-cameras.mjs` with the plan filtered to the four lagoon rows, on a local release build of the shipped head in Chrome at 1280×800. The fixed overview, boundary and Torcello views were captured, with closer views of Murano, Torcello, San Francesco del Deserto, Ammiana, San Nicolò, Malamocco and Fusina.",
-    "`npm run lint`, `npm run typecheck`, `npm test` (728 pass) and `npm run build` on the fix commit."
+    "`npm run lint`, `npm run typecheck`, `npm test` (729 pass) and `npm run build` after the fixes."
   ],
   "sourcesOpened": [
     "https://journals.openedition.org/geomorphologie/9815",
@@ -345,8 +391,8 @@
     "reviewer": "Independent final review · northern-lagoon (Claude)",
     "date": "2026-11-28",
     "note": {
-      "en": "Torcello’s cathedral, campanile and Santa Fosca stand in the right places, but their flat tops carry grade C for an inferred roof, and a detailed site may not use placeholder roofs after 900. Roof forms inferred from the surviving buildings must be modelled before this row passes. The terrain and Murano channel roof grades found in the sample audit are corrected.",
-      "it": "La cattedrale, il campanile e Santa Fosca di Torcello sono collocati correttamente, ma le loro sommità piane portano il grado C di una copertura ipotetica, e un sito di dettaglio non può usare coperture segnaposto dopo il 900. Prima dell’approvazione occorre modellare le coperture dedotte dagli edifici conservati. Sono corretti i gradi delle coperture del terreno e del canale di Murano emersi dal campione."
+      "en": "Torcello’s cathedral, campanile and Santa Fosca stand in the right places, but their flat tops carry grade C for an inferred roof, and a detailed site may not use placeholder roofs after 900. Roof forms inferred from the surviving buildings must be modelled before this row passes. The terrain and Murano channel roof grades and the Murano apse, housing and ground grades found in the audit are corrected.",
+      "it": "La cattedrale, il campanile e Santa Fosca di Torcello sono collocati correttamente, ma le loro sommità piane portano il grado C di una copertura ipotetica, e un sito di dettaglio non può usare coperture segnaposto dopo il 900. Prima dell’approvazione occorre modellare le coperture dedotte dagli edifici conservati. Sono corretti i gradi delle coperture del terreno e del canale di Murano e quelli dell’abside, delle case e del suolo di Murano emersi dalla verifica."
     },
     "record": "/reviews/district-audits/northern-lagoon-c1200-independent-final.json"
   }
