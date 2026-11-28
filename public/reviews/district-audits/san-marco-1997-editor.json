@@ -18,8 +18,8 @@
  "branch": "t3/audit-san-marco-1997-today",
  "reviewedRevision": "c0246a4b338e871fcb53876a78bf10ad235c8851",
  "recheckedAt": {
-  "revision": "182eec9fcf0198e391d1808bb0c4a157f72f4b49",
-  "basis": "No tile, pipeline output or CTRN record changed after the audited revision. PR #246 changed the Today pipeline card notes (non-height attributes now cite the mapped outline) and added the 1986 Accademia event. Every card was re-rendered on this revision with identical grades."
+  "revision": "f7d9abd8b611b9bfeff2ace55587689dbc1774ed",
+  "basis": "No audited input changed between 182eec9f and this revision. No tile, pipeline output or CTRN record changed after the audited revision. PR #246 changed the Today pipeline card notes (non-height attributes now cite the mapped outline) and added the 1986 Accademia event. Every card was re-rendered on this revision with identical grades."
  },
  "reviewedFiles": {
   "data/period-city/city-1997.geojson.gz": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654",
@@ -43,6 +43,7 @@
   "mandatory": 14,
   "recordHref": "../ordinary/san-marco-1997.json",
   "drawSHA256": "9a7410e1974a0a21b798b166b3be2e812f007639357847e9229907da2512cbb0",
+  "drawSHA256Covers": "SHA-256 of the sampled IDs in draw order, serialised as Python json.dumps(list) with its default separators (\", \").",
   "command": "node scripts/city-audit-tiles.mjs | uv run --with 'shapely==2.2.0' python scripts/city-audit-inventory.py --area san-marco --era 1997 --run san-marco-1997-wave2-c0246a4 | node scripts/evidence-audit.mjs sample -"
  },
  "gradeScore": {

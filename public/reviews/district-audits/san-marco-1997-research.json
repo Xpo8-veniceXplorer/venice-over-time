@@ -18,8 +18,8 @@
  "branch": "t3/audit-san-marco-1997-today",
  "reviewedRevision": "c0246a4b338e871fcb53876a78bf10ad235c8851",
  "recheckedAt": {
-  "revision": "182eec9fcf0198e391d1808bb0c4a157f72f4b49",
-  "basis": "No tile, pipeline output or CTRN record changed after the audited revision. PR #246 changed the Today pipeline card notes (non-height attributes now cite the mapped outline) and added the 1986 Accademia event. Every card was re-rendered on this revision with identical grades."
+  "revision": "f7d9abd8b611b9bfeff2ace55587689dbc1774ed",
+  "basis": "No audited input changed between 182eec9f and this revision. No tile, pipeline output or CTRN record changed after the audited revision. PR #246 changed the Today pipeline card notes (non-height attributes now cite the mapped outline) and added the 1986 Accademia event. Every card was re-rendered on this revision with identical grades."
  },
  "reviewedFiles": {
   "data/period-city/city-1997.geojson.gz": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654",
@@ -416,7 +416,7 @@
     "audit": "interval"
    }
   ],
-  "slotCheck": "Every San Marco inventory event lists this edition in its after slots, matching the drawn state."
+  "slotCheck": "26 of 27 San Marco inventory events list this edition in their after slots. The exception is fenice-reconstruction, which applies from slot 7, so 1997 correctly shows the burned shell. This check verifies timing only. The geometry of the drawn forms is judged in intervalEvents and the editor findings."
  },
  "missingSources": [
   "A primary record or second independent source for the five events marked fail in eventList, and the Donghi 1913 citation on the two Campanile cards. Places observations hold one source each, so adding a second needs a schema change in data/places.json.",

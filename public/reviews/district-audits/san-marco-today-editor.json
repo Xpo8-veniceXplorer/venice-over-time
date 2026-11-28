@@ -18,8 +18,8 @@
  "branch": "t3/audit-san-marco-1997-today",
  "reviewedRevision": "c0246a4b338e871fcb53876a78bf10ad235c8851",
  "recheckedAt": {
-  "revision": "182eec9fcf0198e391d1808bb0c4a157f72f4b49",
-  "basis": "No tile, pipeline output or CTRN record changed after the audited revision. PR #246 changed the Today pipeline card notes (non-height attributes now cite the mapped outline) and added the 1986 Accademia event. Every card was re-rendered on this revision with identical grades."
+  "revision": "f7d9abd8b611b9bfeff2ace55587689dbc1774ed",
+  "basis": "No audited input changed between 182eec9f and this revision. No tile, pipeline output or CTRN record changed after the audited revision. PR #246 changed the Today pipeline card notes (non-height attributes now cite the mapped outline) and added the 1986 Accademia event. Every card was re-rendered on this revision with identical grades."
  },
  "reviewedFiles": {
   "data/period-city/city-1997.geojson.gz": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654",
@@ -43,7 +43,9 @@
   "mandatory": 14,
   "recordHref": "../ordinary/san-marco-today.json",
   "drawSHA256": "3f6ed3b549da5326676d636ce42bc1962ca6d96ba3d58e7eaaf98dc96b26c93e",
-  "command": "node scripts/city-audit-tiles.mjs | uv run --with 'shapely==2.2.0' python scripts/city-audit-inventory.py --area san-marco --era today --run san-marco-today-wave2-c0246a4 | node scripts/evidence-audit.mjs sample -"
+  "drawSHA256Covers": "SHA-256 of the sampled IDs in draw order, serialised as Python json.dumps(list) with its default separators (\", \").",
+  "command": "node scripts/city-audit-tiles.mjs | uv run --with 'shapely==2.2.0' python scripts/city-audit-inventory.py --area san-marco --era today --run san-marco-today-wave2-c0246a4 | node -e \"let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const j=JSON.parse(s);j.ordinaryIds=j.ordinaryIds.filter(i=>i!=='osm-813451654');process.stdout.write(JSON.stringify(j))})\" | node scripts/evidence-audit.mjs sample -",
+  "commandNote": "The node filter removes the La Fenice stage house from the ordinary IDs, so the output reports population 2,096 and the row’s 13 mandatory IDs. The audit adds the stage house as a 14th mandatory record. Without the filter the same command returns 2,097 and the same 105 sampled IDs."
  },
  "gradeScore": {
   "ordinary": {
@@ -61,7 +63,7 @@
    "recordDefects": 0
   },
   "events": {
-   "checked": 11,
+   "checked": 12,
    "failed": 5,
    "recordDefects": 3,
    "geometryFailed": 0,
@@ -263,6 +265,13 @@
    "dates": "1996–2003",
    "outcome": "record-defect",
    "basis": "Only Italian Wikipedia is cited, and the event ends in 2003. Teatro La Fenice, La Fenice and Malibran history (https://www.teatrolafenice.it/en/la-fenice-foundation/la-fenice-malibran-history/), read on 28 November 2026 gives final delivery on 8 May 2004. The Today stage house is audited in mandatoryFindings."
+  },
+  {
+   "id": "accademia-2017-2018-restoration",
+   "dates": "2017–2018",
+   "source": "reader event on ponte-dell-accademia (added by PR #246); not in the citywide inventory",
+   "outcome": "pass",
+   "basis": "The Dorsoduro Today editor record (public/reviews/district-audits/dorsoduro-today-editor.json) marks the date supported and finds that the restoration kept the bridge form. The same holds at the San Marco landing: the Today crossing and its northern landing keep the 1997 profile, and San Marco’s own records draw no change there. Caveat carried from Dorsoduro: the appearance B photograph of 9 May 2015 predates the restoration."
   }
  ],
  "missingEvents": [

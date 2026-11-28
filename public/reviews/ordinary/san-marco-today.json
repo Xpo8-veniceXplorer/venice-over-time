@@ -28,8 +28,10 @@
    "reason": "The La Fenice stage house has its own record in src/city-evidence.js, so it is audited with the mandatory records. scripts/city-audit-inventory.py still counts it (2,097); without it the draw keeps the same 105 IDs."
   }
  ],
- "drawCommand": "node scripts/city-audit-tiles.mjs | uv run --with 'shapely==2.2.0' python scripts/city-audit-inventory.py --area san-marco --era today --run san-marco-today-wave2-c0246a4 | node scripts/evidence-audit.mjs sample -",
+ "drawCommand": "node scripts/city-audit-tiles.mjs | uv run --with 'shapely==2.2.0' python scripts/city-audit-inventory.py --area san-marco --era today --run san-marco-today-wave2-c0246a4 | node -e \"let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const j=JSON.parse(s);j.ordinaryIds=j.ordinaryIds.filter(i=>i!=='osm-813451654');process.stdout.write(JSON.stringify(j))})\" | node scripts/evidence-audit.mjs sample -",
+ "drawCommandNote": "The node filter removes the La Fenice stage house from the ordinary IDs, so the output reports population 2,096 and the row’s 13 mandatory IDs. The audit adds the stage house as a 14th mandatory record. Without the filter the same command returns 2,097 and the same 105 sampled IDs.",
  "drawSHA256": "3f6ed3b549da5326676d636ce42bc1962ca6d96ba3d58e7eaaf98dc96b26c93e",
+ "drawSHA256Covers": "SHA-256 of the sampled IDs in draw order, serialised as Python json.dumps(list) with its default separators (\", \").",
  "aerialFrames": [
   "MASE colour, 30 May and 16 June 2012 (ortofoto_colore_12)"
  ],

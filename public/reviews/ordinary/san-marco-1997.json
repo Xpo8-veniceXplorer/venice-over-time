@@ -24,6 +24,7 @@
  ],
  "drawCommand": "node scripts/city-audit-tiles.mjs | uv run --with 'shapely==2.2.0' python scripts/city-audit-inventory.py --area san-marco --era 1997 --run san-marco-1997-wave2-c0246a4 | node scripts/evidence-audit.mjs sample -",
  "drawSHA256": "9a7410e1974a0a21b798b166b3be2e812f007639357847e9229907da2512cbb0",
+ "drawSHA256Covers": "SHA-256 of the sampled IDs in draw order, serialised as Python json.dumps(list) with its default separators (\", \").",
  "aerialFrames": [
   "AIMA August 1996, frames 128130w and 127160w (ortofoto_bn_94)",
   "MASE colour, 9 July 1998, frames 128130 and 127160 (ortofoto_colore_00)"
