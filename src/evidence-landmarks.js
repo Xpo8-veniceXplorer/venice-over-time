@@ -396,19 +396,40 @@ addReference('rialto-inscription-1591', 'Inscription Ponte Rialto', 'Abxbay · W
   limits: bi('The photograph shows a dedication slab on the bridge reading “Paschale Ciconia Venetiar. Duce anno Christi MDXCI urbis conditae MCLXX”, followed by the three procurators in charge. It dates the bridge to 1591 but not the opening to pedestrians or the completion of the shops.',
     'La fotografia mostra una lapide dedicatoria sul ponte con la scritta «Paschale Ciconia Venetiar. Duce anno Christi MDXCI urbis conditae MCLXX», seguita dai nomi dei tre procuratori incaricati. Data il ponte al 1591, ma non l’apertura ai pedoni né il completamento delle botteghe.'),
 })
-// The 1590 and 1592 dates rest on Malgarotto alone. The inscription records the disagreement
-// without confirming either date, so both events still need a primary record. Petrecca dates only
-// the completed arch to 1590, not the pedestrian crossing, so he is cited as context.
-for (const event of placeEvents['ponte-di-rialto'].filter(({ earliest }) => earliest === 1590 || earliest === 1592)) {
-  event.sourceIds.push('rialto-inscription-1591')
-}
-placeEvents['ponte-di-rialto'].find(({ earliest }) => earliest === 1590).sourceIds.push('rialto-dbi-da-ponte')
+// Petrecca and, separately, Malgarotto's chronicle date the closed arch to 1590; the August crossing rests on Malgarotto alone.
+// Morosini's history, Stringa's eyewitness description and the inscription date the completed bridge and shops to 1591.
+const rialtoArch = placeEvents['ponte-di-rialto'].find(({ earliest }) => earliest === 1590)
+rialtoArch.sourceIds.push('rialto-dbi-da-ponte')
+rialtoArch.status = 'corroborated'
+const rialtoCompleted = placeEvents['ponte-di-rialto'].find(({ earliest }) => earliest === 1591)
+// The San Polo review records and building draws list this event as ponte-di-rialto-1592, its earlier date.
+rialtoCompleted.id = 'ponte-di-rialto-1592'
+rialtoCompleted.sourceIds.push('rialto-stringa-1604', 'rialto-inscription-1591', 'rialto-malgarotto-1592')
+rialtoCompleted.status = 'contemporary-record'
 addReference('rialto-dbi-da-ponte', 'Da Ponte, Antonio', 'Mauro Petrecca · Dizionario Biografico degli Italiani, vol. 32 (1986)',
   'https://www.treccani.it/enciclopedia/antonio-da-ponte_(Dizionario-Biografico)/', {
     publication: bi('1986', '1986'), acquisition: 'inspected',
     limits: bi('States that the vault of the bridge was completed in the course of 1590 and that the shops were then begun on Da Ponte’s design. It gives neither the month nor the date pedestrians first crossed, nor the completion of the shops.',
       'Afferma che nel corso del 1590 fu completata la volta del ponte e che si iniziarono quindi le botteghe su progetto di Da Ponte. Non indica il mese, né la data del primo passaggio dei pedoni, né il completamento delle botteghe.'),
   })
+Object.assign(evidenceSources['ponte-di-rialto-1591'], {
+  archive: 'Internet Archive', record: 'Degl’istorici delle cose veneziane, vol. VII (Venice: Lovisa, 1720), pp. 144–145',
+  publication: bi('This edition 1720', 'Edizione del 1720'), acquisition: 'inspected', rights: bi('Public domain', 'Pubblico dominio'),
+  limits: bi('Under 1591, Morosini records that the building of the Rialto bridge was brought to completion, in stone after the Senate’s decision of 1587, with one arch, three streets and two rows of shops. He gives no month.',
+    'Sotto il 1591 Morosini registra che la costruzione del ponte di Rialto fu portata a termine, in pietra dopo la decisione del Senato del 1587, con un solo arco, tre vie e due file di botteghe. Non indica il mese.'),
+})
+addReference('rialto-stringa-1604', 'Venetia città nobilissima et singolare, ed. Giovanni Stringa · Ponte nuovo di Rialto', 'Internet Archive',
+  'https://archive.org/details/bub_gb_quW_I_UcAEQC/page/n610/mode/1up', {
+    record: 'Venice: Salicato, 1604 · book VIII, f. 254r–v', publication: bi('1604', '1604'), acquisition: 'inspected',
+    rights: bi('Public domain', 'Pubblico dominio'),
+    limits: bi('Stringa, who saw the foundations himself, gives the first stone as 9 June 1588 and the work as finished a little under three years later. He describes the twenty-four shops and transcribes the 1591 inscription. He gives no month for the completion.',
+      'Stringa, che vide di persona le fondamenta, data la prima pietra al 9 giugno 1588 e il compimento dell’opera a poco meno di tre anni dopo. Descrive le ventiquattro botteghe e trascrive l’iscrizione del 1591. Non indica il mese del compimento.'),
+  })
+addReference('rialto-malgarotto-1592', 'Giovanni Malgarotto · Il ponte di Rialto', 'Conoscere Venezia', 'https://www.conoscerevenezia.it/?p=22584', {
+  publication: bi('Il Gazzettino, 25 September 1925 and 20 April 1931', 'Il Gazzettino, 25 settembre 1925 e 20 aprile 1931'), acquisition: 'inspected',
+  limits: bi('Malgarotto writes that the twenty-four shops were not finished until 1592. He cites no record for that year.',
+    'Malgarotto scrive che le ventiquattro botteghe furono finite soltanto nel 1592. Non cita alcun documento per quell’anno.'),
+})
 addReference('campanile-cap', 'Campanile', 'Procuratoria di San Marco', 'https://www.basilicasanmarco.it/basilica/campanile-2/')
 addReference('guglie-earlier', 'Ponte di Cannaregio', 'Giuseppe Tassini / Conoscere Venezia', 'https://www.conoscerevenezia.it/?p=37190')
 addReference('guglie-accessibilita', 'Ponte delle Guglie · scheda 10', 'Valeria Tatano · Università Iuav di Venezia', 'https://hdl.handle.net/11578/274793', {

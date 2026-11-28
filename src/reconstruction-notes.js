@@ -70,9 +70,9 @@ const landmarks = {
       en: 'Ughi’s plan records the stairs and passages between the shop blocks. The stone arch and shop fronts are simplified in the model.',
       it: 'La pianta di Ughi documenta le scale e i percorsi tra i blocchi di botteghe. L’arcata in pietra e le facciate sono semplificate.',
     },
-    { from: 1846, sourceYear: 1592,
-      en: 'The bridge’s inscription is dated 1591. One account has pedestrians crossing the stone arch in August 1590 and the shops completed in 1592. The model shows the completed shop rows with simplified façades.',
-      it: 'L’iscrizione sul ponte è datata 1591. Secondo un resoconto i pedoni attraversavano l’arcata in pietra già nell’agosto 1590 e le botteghe furono completate nel 1592. Il modello mostra le file di botteghe completate, con facciate semplificate.',
+    { from: 1846, sourceYear: 1591,
+      en: 'Morosini’s history, Stringa’s description of 1604 and the bridge’s inscription date the completed bridge and its shops to 1591. One later account has the shops finished in 1592. The model shows the completed shop rows with simplified façades.',
+      it: 'La storia di Morosini, la descrizione di Stringa del 1604 e l’iscrizione sul ponte datano al 1591 il ponte compiuto con le sue botteghe. Un resoconto successivo pone la fine delle botteghe nel 1592. Il modello mostra le file di botteghe completate, con facciate semplificate.',
     },
   ],
   'campanile-di-san-marco': [
