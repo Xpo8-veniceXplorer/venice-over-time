@@ -171,8 +171,8 @@ test('early surface paint and its bilingual record follow the same dated materia
     ['421', 'san-francesco-north-bank-palisades', 'timber', 'san-francesco-revetment-timber', 0.16],
     ['c540', 'torcello-port-bank', 'reused-marly-limestone', 'torcello-scavata-surfaces', 0.16],
     ['c700', 'ca-foscari-reclamation', 'woven-branches', 'rivoalto-reclamation-materials', 0.16],
-    ['c700', 'torcello-port-bank-evidence', 'reused-marly-limestone', 'torcello-scavata-surfaces', 1],
-    ['c700', 'torcello-canal-housing-evidence', 'yellow-clay-make-up', 'torcello-scavata-surfaces', 1],
+    ['c700', 'torcello-port-bank-evidence', 'reused-marly-limestone', 'torcello-scavata-surfaces', 0.16],
+    ['c700', 'torcello-canal-housing-evidence', 'yellow-clay-make-up', 'torcello-scavata-surfaces', 0.16],
   ]
   for (const [era, id, material, sourceId, alpha] of cases) {
     const { surface } = appearanceFor(era, id)

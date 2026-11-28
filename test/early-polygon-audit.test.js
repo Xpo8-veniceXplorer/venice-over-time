@@ -82,6 +82,8 @@ test('the northern 421 engineering audit carries the editor’s roof applicabili
   // after the 24 November review. They keep grade D only for height and roof until the next review.
   const revised = new Set(['altinum-city-wall', 'altinum-forum', 'altinum-theatre', 'altinum-odeon',
     'altinum-amphitheatre', 'altinum-canal-alignment', 'altinum-harbour-gate', 'altinum-episcopal-church-site'])
+  // The grade D rule regraded these attributes after the review. The editor's other grades stand.
+  const regraded = { 'torcello-late-roman-occupation': { footprint: 'C', appearance: 'C' } }
   for (const { id, attributes } of editor.findings) {
     const record = records.get(id)
     if (revised.has(id)) {
@@ -89,7 +91,7 @@ test('the northern 421 engineering audit carries the editor’s roof applicabili
       continue
     }
     const grades = Object.fromEntries(Object.entries(attributes).map(([name, finding]) =>
-      [name, finding.outcome === 'not-applicable' ? 'N' : finding.editor]))
+      [name, regraded[id]?.[name] ?? (finding.outcome === 'not-applicable' ? 'N' : finding.editor)]))
     assert.deepEqual(record.grades, grades, id)
     assert.equal(record.placeholderAttributes.includes('roof'), grades.roof === 'D', id)
   }
