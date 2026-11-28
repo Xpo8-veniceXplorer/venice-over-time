@@ -64,7 +64,7 @@ export const salute1913DrumEvidence = {
 art('rialto-canaletto', 'The Grand Canal from the Palazzo Dolfin-Manin to the Rialto Bridge', 'Wallace Collection', 'P511',
   'https://commons.wikimedia.org/wiki/File:Canaletto_(1697-1768)_-_Venice,_the_Grand_Canal_from_the_Palazzo_Dolfin-Manin_to_the_Rialto_Bridge_-_P511_-_The_Wallace_Collection.jpg',
   bi('Canaletto, 1740s', 'Canaletto, anni 1740'), publicDomain,
-  bi('The single arch and roofed shop rows are visible. The perspective is pictorial.', 'L’arcata unica e le file di botteghe coperte sono visibili. La prospettiva è pittorica.'))
+  bi('Seen from the south, the single arch and the roofed southern shop row are visible. The perspective is pictorial.', 'Vista da sud, sono visibili l’arcata unica e la fila di botteghe coperta a sud. La prospettiva è pittorica.'))
 art('campanile-canaletto', 'Piazza San Marco looking East towards the Basilica and the Campanile', 'Royal Collection', 'RCIN 405934',
   'https://commons.wikimedia.org/wiki/File:Canaletto_(Venice_1697-Venice_1768)_-_Piazza_San_Marco_looking_East_towards_the_Basilica_and_the_Campanile_-_RCIN_405934_-_Royal_Collection.jpg',
   bi('Canaletto, 1720s', 'Canaletto, anni 1720'), publicDomain,
