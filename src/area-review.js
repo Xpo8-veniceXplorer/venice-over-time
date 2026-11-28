@@ -1,9 +1,11 @@
 import reviewRecords from '../data/city-reviews.json' with { type: 'json' }
 
-const required = ['research', 'artist', 'editor', 'independent']
+// AGENTS.md: one final review accepts an area–edition. Research, artist and
+// editor records stay displayable but no longer gate acceptance.
+const required = ['independent']
 // AGENTS.md: from 421 to c. 840 an area–edition also needs a passed archaeology stage.
 const archaeologyEras = new Set(['421', 'c540', 'c700', 'c840'])
-export const reviewStages = [...required, 'specialist', 'italian']
+export const reviewStages = ['research', 'artist', 'editor', ...required, 'specialist', 'italian']
 
 function documentedReview(record) {
   if (record === undefined) return pendingReview()
