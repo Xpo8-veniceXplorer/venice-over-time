@@ -28,7 +28,8 @@ for (const properties of JSON.parse(readFileSync(argv[2], 'utf8'))) {
       const era = eras[edition]
       const wall = { ...properties, ...variant }
       const evidence = featureEvidence(era, id)
-      const domestic = domesticFacadeFor(era, wall)
+      // Retiring a listed edge leaves its wall in the tiles, so the keep list still counts it.
+      const domestic = domesticFacadeFor(era, wall, true)
       const reasons = [
         wall.landmark_anchor && 'landmark-anchor',
         wall.ordinary_review && !bulkProfiles.has(wall.ordinary_review) && 'ordinary-review:' + wall.ordinary_review,
