@@ -13,7 +13,8 @@ import { wallAt } from './support/tile-walls.js'
 const wallId = 'osm-19269730-13c6cad667f24749'
 // The 1808 parcel that replaced the opposite stock wall osm-19269730-6568b2727dc9f9fe from 1846.
 const oppositeId = 'epfl1808-8531'
-const surveyId = 'ctrn-2853917-2bd6f316c1fc91d8'
+// The stock outline that carries CTRN 2853917's eaves in Today.
+const surveyId = 'osm-19269730-13c6cad667f24749'
 const section = /<details data-castello-6218-evidence open>[\s\S]*?<\/details>/
 const tile = new URL('../public/city/tiles/16/35014/23461.pbf', import.meta.url)
 const buildings = new VectorTile(new Pbf(readFileSync(tile))).layers.buildings

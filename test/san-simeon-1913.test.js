@@ -26,6 +26,15 @@ const buildings = tile.layers.buildings
 const features = Array.from({ length: buildings.length }, (_, i) => buildings.feature(i))
 const active = features.filter(({ properties: { first, last } }) => first <= edition && last >= edition)
 
+/** A closed ring rotated to start at the given vertex. The bake may start an unchanged ring at another vertex. */
+function startAt(ring, equals) {
+  const open = ring.slice(0, -1)
+  const index = open.findIndex(equals)
+  assert.ok(index >= 0)
+  return [...open.slice(index), ...open.slice(0, index), open[index]]
+}
+const firstVertices = { [portico]: [772, 496], [rotunda]: [1016, 620] }
+
 test('the two church wall controls resolve to distinct bilingual 1913 inspector records', () => {
   for (const [id, modelHeight, firstEdge] of [
     [portico, 15, [[772, 496], [868, 416]]],
@@ -34,7 +43,8 @@ test('the two church wall controls resolve to distinct bilingual 1913 inspector 
     const matches = active.filter(({ properties }) => properties.tier === 'wall' && properties.building_id === id)
     assert.equal(matches.length, 1)
     const [wall] = matches
-    assert.deepEqual(wall.loadGeometry()[0].slice(0, 2).map(({ x, y }) => [x, y]), firstEdge)
+    const outline = startAt(wall.loadGeometry()[0], ({ x, y }) => x === firstEdge[0][0] && y === firstEdge[0][1])
+    assert.deepEqual(outline.slice(0, 2).map(({ x, y }) => [x, y]), firstEdge)
     assert.equal(wall.properties.height_source, 'atlas-modern-massing')
     assert.equal(wall.properties.height_grade, 'D')
     assert.equal(wall.properties.height, modelHeight)
@@ -93,7 +103,11 @@ test('the close 1913 face mesh follows the photographed wall segments of the pro
 
     const wall = id => active.find(({ properties }) => properties.building_id === id && properties.tier === 'wall')
     function ring(feature) {
-      return feature.toGeoJSON(35011, 23461, 16).geometry.coordinates[0].map(point => {
+      const coordinates = feature.toGeoJSON(35011, 23461, 16).geometry.coordinates[0]
+      const first = feature.properties.tier === 'wall' && firstVertices[feature.properties.building_id]
+      const tile = feature.loadGeometry()[0]
+      const start = first ? tile.findIndex(({ x, y }) => x === first[0] && y === first[1]) : 0
+      return startAt(coordinates, (_, index) => index === start).map(point => {
         const p = maplibregl.MercatorCoordinate.fromLngLat(point)
         return new Vector3((p.x - origin.x) / scale, (origin.y - p.y) / scale)
       })

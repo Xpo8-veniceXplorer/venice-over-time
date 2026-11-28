@@ -54,8 +54,14 @@ test('every mandatory Santa Croce 1997 and Today feature cites a source for each
 })
 
 test('a Today pipeline wall explains its outline apart from its height method in both languages', () => {
+  // Evidence keys are numbered by the bake, so find them by their notes.
+  const { records } = JSON.parse(readFileSync(new URL('../data/period-city/tile-evidence.json', import.meta.url), 'utf8'))
+  const keyFor = (kind, phrase) => Object.keys(records).find(key => records[key].kind === kind && records[key].note.en.startsWith(phrase))
+  const blockMedian = keyFor('city-today', 'The height is the median surveyed eaves of the matched neighbours')
+  const carriedBack = keyFor('city-1997', 'The 1997 pipeline has no entry for this component')
+  assert.ok(blockMedian && carriedBack)
   const wall = {
-    building_id: 'osm-18047380-fcd088c4f80a6ff0', tier: 'wall', evidence_id: 't6', height_source: 'period-city-today',
+    building_id: 'osm-18047380-fcd088c4f80a6ff0', tier: 'wall', evidence_id: blockMedian, height_source: 'period-city-today',
     position_grade: 'C', footprint_grade: 'C', height_grade: 'C', roof_grade: 'C', appearance_grade: 'C', date_grade: 'C',
   }
   const { attributes } = pipelineEvidence(wall, featureEvidence('today', 'ordinary-building'))
@@ -67,7 +73,7 @@ test('a Today pipeline wall explains its outline apart from its height method in
     }
   }
   // A 1997 wall that carries the Today estimate back keeps its own note, which says so.
-  const carried = pipelineEvidence({ ...wall, evidence_id: 't8', height_source: 'period-city-1997' }, featureEvidence('1997', 'ordinary-building'))
+  const carried = pipelineEvidence({ ...wall, evidence_id: carriedBack, height_source: 'period-city-1997' }, featureEvidence('1997', 'ordinary-building'))
   assert.equal(carried.attributes.position.note, carried.attributes.height.note)
 })
 

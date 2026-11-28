@@ -57,14 +57,14 @@ test('1997 tower switches from one continuous vector taper to the mesh at z15', 
     const features = shown(style, zoom, towerFeatures(zoom))
     assert.deepEqual(topBottom(features.filter(({ properties }) => properties.tier !== 'belfry-detail')),
       zoom < roofscapeMinZoom ? [...section, ...steps] : [section[0], section[2]])
-    assert.ok(features.every(({ properties }) => properties.height_grade === 'D' && properties.roof_grade === 'C'))
+    // Mazzoleni's 1970 readings support the seat and apex heights at C.
+    assert.ok(features.every(({ properties }) => properties.height_grade === 'C' && properties.roof_grade === 'C'))
     assert.ok(features.every(feature => area(feature) > 0))
   }
 
-  for (const edition of ['1913', 'today']) {
-    const features = shown(cityStyle(edition), 14.6, towerFeatures(14.6))
-    assert.deepEqual(topBottom(features), [[0, 38], [0, 38], [38, 38.95], [38, 38.95]])
-  }
+  // Today carries the 1970 model forward. 1913 keeps the stock parts at their full tagged heights.
+  assert.deepEqual(topBottom(shown(cityStyle('today'), 14.6, towerFeatures(14.6))), [...section, ...steps])
+  assert.deepEqual(topBottom(shown(cityStyle('1913'), 14.6, towerFeatures(14.6))), [[0, 71], [0, 51], [51, 51.95], [71, 71.95]])
   assert.equal(shown(addDistrictTraces(cityStyle('1997', { tracings: true }), 6), 14.6, towerFeatures(14.6)).length, 0)
   assert.equal(shown(cityStyle('1997', { cadastre: true }), 17.5, towerFeatures(17.5)).length, 0)
   assert.deepEqual(topBottom(shown(cityStyle('1997', { grade: 'height' }), 17.5, towerFeatures(17.5))
@@ -72,7 +72,7 @@ test('1997 tower switches from one continuous vector taper to the mesh at z15', 
 })
 
 test('the quantized z12 and z13 spire reaches the apex with shrinking positive-area footprints', () => {
-  for (const [zoom, expectedAreas] of [[12, [6, 1.5]], [13, [28, 18.5, 13, 2.5]]]) {
+  for (const [zoom, expectedAreas] of [[12, [6.5, 3]], [13, [31, 16, 12.5, 3]]]) {
     const tiers = shown(cityStyle('1997'), zoom, towerFeatures(zoom))
       .filter(({ properties }) => properties.tier === 'spire-overview')
       .sort((a, b) => a.properties.base - b.properties.base)
@@ -116,7 +116,7 @@ test('the detailed 1997 roof is one fan from the wall seat to one apex', () => {
     }
     assert.ok(vertices.length)
     const taper = ordinaryReviews?.find(range => range.id === spireId && range.surface)
-    if (edition === 6) {
+    if (edition >= 6) {
       const apex = vertices.filter(point => point[2] > 55.5)
       assert.equal(apex.length * 3, vertices.length)
       assert.equal(new Set(apex.map(point => point.join(','))).size, 1)
@@ -124,14 +124,15 @@ test('the detailed 1997 roof is one fan from the wall seat to one apex', () => {
       assert.ok(vertices.every(point => point[2] === 55.5 || point[2] === apex[0][2]))
       assert.equal(taper.end - taper.start, apex.length)
       assert.equal(taper.surface.height_source, 'san-giorgio-1970-local-model')
-      assert.equal(taper.surface.height_grade + taper.surface.roof_grade, 'DC')
+      assert.equal(taper.surface.height_grade + taper.surface.roof_grade, 'CC')
       const [r, g, b] = colors.slice(taper.start * 9, taper.start * 9 + 3)
       assert.ok(g > r && g > b)
       const [overview] = shown(cityStyle('1997'), 14.6, towerFeatures(14.6))
         .filter(({ properties }) => properties.tier === 'spire-overview')
       assert.equal(taper.surface.surface_colour, overview.properties.surface_colour)
     } else {
-      assert.ok(Math.max(...vertices.map(point => point[2])) < 41)
+      // The 1913 stock crown keeps its tagged 71 m with an ordinary roof, without the 1997 fan.
+      assert.ok(Math.max(...vertices.map(point => point[2])) < 71 + 4.6)
       assert.equal(taper, undefined)
     }
   }

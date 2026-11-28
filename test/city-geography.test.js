@@ -145,27 +145,31 @@ test('the pre-dock Arsenale editions show open lagoon at the later dock mouths',
   }
 })
 
-test('survey eaves reach Today wall tiles with auditable measurements and edition bounds', () => {
+test('Today stock walls carry the CTRN eaves record that supplied their height', () => {
   const zoom = 16
   const point = maplibregl.MercatorCoordinate.fromLngLat([12.339, 45.437])
   const x = Math.floor(point.x * 2 ** zoom)
   const y = Math.floor(point.y * 2 ** zoom)
   const path = new URL(`../public/city/tiles/${zoom}/${x}/${y}.pbf`, import.meta.url)
   const layer = new VectorTile(new Pbf(Uint8Array.from(readFileSync(path)))).layers.buildings
+  const today = JSON.parse(gunzipSync(readFileSync(new URL('../data/period-city/today-heights.json.gz', import.meta.url))))
   const surveyIds = new Set()
   for (let i = 0; i < layer.length; i++) {
     const properties = layer.feature(i).properties
     assert.equal(typeof properties.building_id, 'string')
-    assert.ok(['C', 'D'].includes(properties.height_grade))
-    if (properties.building_id.startsWith('ctrn-')) assert.equal(properties.height_grade, 'C')
-    if (properties.tier !== 'wall' || properties.height_source !== 'arpav-ctrn-edifici') continue
-    surveyIds.add(properties.height_source_id)
-    assert.equal(properties.first, 7)
-    assert.equal(properties.last, 7)
-    assert.equal(properties.height_grade, 'C')
+    assert.ok(['B', 'C', 'D'].includes(properties.height_grade))
+    // The degenerate CTRN outlines no longer draw walls here (docs/period-city-modern.md).
+    assert.ok(!properties.building_id.startsWith('ctrn-'), properties.building_id)
+    if (properties.tier !== 'wall' || properties.height_method !== 'arpav-ctrn-edifici' ||
+        !['period-city-1997', 'period-city-today'].includes(properties.height_source)) continue
     assert.equal(properties.height, properties.survey_eaves_m)
-    assert.ok(Math.abs(properties.survey_eaves_m - properties.survey_foot_m - properties.survey_height_m) <= 0.15)
-    assert.ok(properties.survey_cover >= 0.75 && properties.survey_cover <= 1)
+    assert.equal(properties.height_grade, 'C')
+    if (properties.first === 7) {
+      assert.equal(properties.height_source, 'period-city-today')
+      assert.equal(properties.footprint_grade, 'B')
+      assert.equal(properties.height_source_id, today[properties.building_id].sourceId, properties.building_id)
+      surveyIds.add(properties.height_source_id)
+    }
   }
   assert.ok(surveyIds.size >= 10)
 })
@@ -180,12 +184,12 @@ test('Today leaves the five Fondaco canal bays clear and keeps the adjoining sur
   const y = 23461
   const path = new URL(`../public/city/tiles/16/${x}/${y}.pbf`, import.meta.url)
   const layer = new VectorTile(new Pbf(Uint8Array.from(readFileSync(path)))).layers.buildings
-  const surveyWalls = new Set()
+  const surveyWalls = new Map()
   for (let i = 0; i < layer.length; i++) {
     const feature = layer.feature(i)
     const properties = feature.properties
     if (properties.last !== 7 || properties.tier !== 'wall') continue
-    surveyWalls.add(properties.height_source_id)
+    surveyWalls.set(properties.height_source_id, properties.building_id)
     const { geometry } = feature.toGeoJSON(x, y, 16)
     const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
     for (const bay of bays) {
@@ -193,9 +197,9 @@ test('Today leaves the five Fondaco canal bays clear and keeps the adjoining sur
         !holes.some(hole => insideRing(bay, hole))), `${properties.building_id} in front of Fondaco bay at ${bay}`)
     }
   }
+  // The Fondaco strip's survey record draws nothing. The adjoining stock outline carries CTRN 2847782's eaves.
   assert.ok(!surveyWalls.has('2848960'))
-  assert.ok(surveyWalls.has('2847782'))
-  assert.ok(surveyWalls.has('2848963'))
+  assert.equal(surveyWalls.get('2847782'), 'osm-20658890-e99fc06af358a4aa')
 })
 
 test('Today retains the five San Marco dome masses and adjacent surveyed eaves', () => {
@@ -215,27 +219,32 @@ test('Today retains the five San Marco dome masses and adjacent surveyed eaves',
       return polygons.some(([outline, ...holes]) => insideRing(point, outline) &&
         !holes.some(hole => insideRing(point, hole)))
     }).map(({ properties }) => properties)
+    // The drums keep their full mapped heights (41 and 45 m), no longer capped at 38 m, with pipeline evidence.
     const wall = tiers.find(({ tier }) => tier === 'wall')
-    assert.equal(wall?.height_source, 'atlas-modern-massing', String(point))
-    assert.ok(wall.first <= 6 && wall.height === 38, String(point))
+    assert.equal(wall?.height_source, 'period-city-today', String(point))
+    assert.equal(wall.height_method, 'osm-height', String(point))
+    assert.equal(wall.height_grade, 'C', String(point))
+    assert.ok(wall.height > 38, String(point))
     assert.ok(tiers.some(({ tier, building_id }) => tier === 'roof' && building_id === wall.building_id), String(point))
   }
-  // Keep the survey provenance for the lower west front and the adjoining Doge’s Palace.
-  for (const id of ['2848191', '2848375']) {
-    const wall = today.map(({ properties }) => properties)
-      .find(({ tier, height_source_id }) => tier === 'wall' && height_source_id === id)
-    assert.equal(wall?.height_source, 'arpav-ctrn-edifici', id)
-    assert.equal(wall.height, wall.survey_eaves_m, id)
+  // CTRN 2848191 and 2848375 attach to no stock component, so the lower west front and the adjoining
+  // Doge’s Palace take their tagged OSM heights.
+  for (const [id, height] of [['osm-4310036192-c08fc67cd3272692', 26], ['osm-4310037262-9a9c323a96cad073', 28]]) {
+    const wall = today.map(({ properties }) => properties).find(({ tier, building_id }) => tier === 'wall' && building_id === id)
+    assert.equal(wall?.height_method, 'osm-height', id)
+    assert.equal(wall.height, height, id)
   }
 })
 
 test('Today preserves mapped landmark silhouettes with adjacent survey eaves', () => {
+  // Silhouette, kept height (the San Giorgio dome is no longer capped at 38 m), anchor, the adjoining
+  // stock wall's height method and height, and its anchor.
   const landmarks = [
-    ['osm-3978244582-ff984173b2dd1d17', 38, [12.343204, 45.429437], '2813553', 22.11, [12.3432514, 45.4295475]],
-    ['osm-8158546642-a39f496389bde33d', 35, [12.325403, 45.442645], '2832823', 25.2, [12.325162, 45.4426521]],
-    ['osm-8146217882-06325432c85e1012', 28, [12.344782, 45.435428], '2852014', 18.73, [12.3446606, 45.4354556]],
-    ['osm-8149364012-4a716921fac5b7ba', 35, [12.359965, 45.434547], '2859379', 24.5, [12.360099, 45.434568]],
-    ['osm-8201732402-19e65abfd80be860', 34, [12.357677, 45.430615], '2857770', 17.36, [12.3576114, 45.4306493]],
+    ['osm-3978244582-ff984173b2dd1d17', 40, [12.343204, 45.429437], 'osm-render-height', 20, [12.3432514, 45.4295475]],
+    ['osm-8158546642-a39f496389bde33d', 35, [12.325403, 45.442645], 'ctrn-type-median', 11.46, [12.325162, 45.4426521]],
+    ['osm-8146217882-06325432c85e1012', 28, [12.344782, 45.435428], 'osm-height', 21, [12.3446606, 45.4354556]],
+    ['osm-8149364012-4a716921fac5b7ba', 35, [12.359965, 45.434547], 'arpav-ctrn-edifici', 14.91, [12.360099, 45.434568]],
+    ['osm-8201732402-19e65abfd80be860', 34, [12.357677, 45.430615], 'arpav-ctrn-edifici', 17.36, [12.3576114, 45.4306493]],
   ]
   const roofRoot = new URL('../public/roofscape/', import.meta.url)
   const { origin, quantization, chunks } = JSON.parse(readFileSync(new URL('index.json', roofRoot), 'utf8'))
@@ -285,26 +294,28 @@ test('Today preserves mapped landmark silhouettes with adjacent survey eaves', (
     return { walls, roofs }
   }
 
-  for (const [id, height, point, surveyId, eaves, adjacent] of landmarks) {
+  for (const [id, height, point, method, adjacentHeight, adjacent] of landmarks) {
     const { walls, roofs } = sample(point)
-    for (const edition of [6, 7]) {
+    for (const [edition, source] of [[6, 'period-city-1997'], [7, 'period-city-today']]) {
       const wall = walls.find(wall => wall.first <= edition && edition <= wall.last)
       assert.equal(wall?.building_id, id, `${id} on edition ${edition}`)
       assert.equal(wall.height, height)
-      assert.equal(wall.height_source, 'atlas-modern-massing')
-      assert.equal(wall.height_grade, 'D')
+      assert.equal(wall.height_source, source)
+      assert.equal(wall.height_grade, 'C')
+      assert.equal(wall.facade_type, 'none')
       assert.ok(roofs[edition - 6] > height && roofs[edition - 6] <= height + 4.6, id)
     }
     assert.ok(Math.abs(roofs[0] - roofs[1]) < 0.08, id)
 
     const control = sample(adjacent)
-    const survey = control.walls.find(({ last }) => last === 7)
-    assert.equal(survey?.height_source_id, surveyId)
-    assert.equal(survey.height_source, 'arpav-ctrn-edifici')
-    assert.equal(survey.height_grade, 'C')
-    assert.equal(survey.survey_eaves_m, eaves)
-    assert.equal(survey.height, eaves)
-    assert.ok(control.roofs[1] > eaves && control.roofs[1] <= eaves + 4.6, surveyId)
+    const neighbour = control.walls.find(({ last }) => last === 7)
+    assert.notEqual(neighbour?.building_id, id)
+    assert.equal(neighbour.height_source, 'period-city-today')
+    assert.equal(neighbour.height_method, method)
+    assert.equal(neighbour.height_grade, 'C')
+    assert.equal(neighbour.height, adjacentHeight)
+    if (method === 'arpav-ctrn-edifici') assert.equal(neighbour.survey_eaves_m, adjacentHeight)
+    assert.ok(control.roofs[1] > adjacentHeight && control.roofs[1] <= adjacentHeight + 4.6, id)
   }
 
   const feniceId = 'osm-813451654'
@@ -319,11 +330,13 @@ test('Today preserves mapped landmark silhouettes with adjacent survey eaves', (
     assert.ok(shoulder.walls.some(({ building_id }) => building_id === feniceId), String(slope))
     assert.ok(Math.abs(shoulder.roofs[1] - 30.52) < 0.09, String(slope))
   }
+  // The adjoining west stage range takes its tagged OSM height in Today.
   const feniceControl = sample([12.3330470, 45.4333819])
-  const feniceSurvey = feniceControl.walls.find(({ last }) => last === 7)
-  assert.equal(feniceSurvey?.height_source_id, '2845128')
-  assert.equal(feniceSurvey.height, 28.63)
-  assert.ok(Math.abs(feniceControl.roofs[1] - 32.44) < 0.09)
+  const feniceRange = feniceControl.walls.find(({ last }) => last === 7)
+  assert.equal(feniceRange?.building_id, 'osm-4500894290-2f718d4352430e7a')
+  assert.equal(feniceRange.height_method, 'osm-height')
+  assert.equal(feniceRange.height, 31.4)
+  assert.ok(feniceControl.roofs[1] > 31.4 && feniceControl.roofs[1] <= 31.4 + 4.6)
 })
 
 test('La Fenice omits the burned volumes in 1997 and keeps the Today stage-house gable', () => {
@@ -342,8 +355,12 @@ test('La Fenice omits the burned volumes in 1997 and keeps the Today stage-house
       assert.ok(historical.every(({ first, last }) => first === 2 && last === 5), tile)
     }
     assert.ok(records.every(({ building_id, last }) => building_id !== tower || last < 7), tile)
-    assert.ok(records.some(({ building_id, tier, first, last }) =>
-      building_id === entrance && tier === 'wall' && first === 2 && last >= 6), tile)
+    // The entrance stands from 1846 and takes the pipeline heights in 1997 and Today.
+    for (const edition of [2, 6, 7]) {
+      assert.ok(records.some(({ building_id, tier, first, last }) =>
+        building_id === entrance && tier === 'wall' && first <= edition && edition <= last), `${tile} ${edition}`)
+    }
+    assert.ok(records.some(({ building_id, tier, first }) => building_id === entrance && tier === 'wall' && first === 2), tile)
     assert.ok(records.some(({ building_id, tier, first, last }) =>
       building_id === gable && tier === 'wall' && first === 7 && last === 7), tile)
   }

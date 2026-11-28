@@ -75,10 +75,12 @@ test('Dorsoduro Today presents the revised Cubo chronology and one district summ
   }
 })
 
-test('Dorsoduro Today anchor tiles retain 75 active IDs and the mapped Santa Marta court', () => {
+test('Dorsoduro Today anchor tiles keep the 33 stock IDs, freeze the 42 survey walls and map the Santa Marta court', () => {
   const layers = new Map()
+  const successors = packet.frozen.successors
   let parts = 0
   let survey = 0
+  let frozen = 0
   for (const row of audit.ordinary) {
     const { tile } = row.wall
     if (!layers.has(tile)) {
@@ -87,9 +89,25 @@ test('Dorsoduro Today anchor tiles retain 75 active IDs and the mapped Santa Mar
     }
     const active = layers.get(tile).filter(({ properties: p }) => p.building_id === row.id && p.first <= 7 && p.last >= 7)
     const walls = active.filter(({ properties: p }) => p.tier === 'wall')
-    assert.equal(walls.length, row.wall.parts, `draw ${row.draw}`)
-    parts += walls.length
     if (row.height.grade === 'C') survey++
+    // The CTRN survey walls gave way to the stock outlines that carry their eaves. The frozen draw opens the
+    // wall now drawn at the anchor, which takes its Today pipeline height unless it keeps its own massing.
+    if (Object.hasOwn(successors, row.id)) {
+      assert.ok(row.id.startsWith('ctrn-'), `draw ${row.draw}`)
+      assert.equal(walls.length, 0, `draw ${row.draw}`)
+      const successor = layers.get(tile).find(({ properties: p }) => p.building_id === successors[row.id] &&
+        p.tier === 'wall' && p.first <= 7 && p.last >= 7)
+      assert.ok(successor?.properties.building_id.startsWith('osm-'), `draw ${row.draw}`)
+      // A kept wall publishes a pipeline height only where it agrees within 0.5 m (scripts/period_city/bake.py).
+      if (successor.properties.height_source === 'period-city-today' && successor.properties.height_method !== 'osm-render-height') {
+        assert.ok(Math.abs(successor.properties.height - todayHeights[successors[row.id]].height) <= 0.5, `draw ${row.draw}`)
+      }
+      frozen++
+      continue
+    }
+    // The audit counted the parts that CTRN survey walls cut. The whole outline now draws in fewer.
+    assert.ok(walls.length >= 1 && walls.length <= row.wall.parts, `draw ${row.draw}`)
+    parts += walls.length
     for (const { properties: p } of walls) {
       // The Today height pipeline replaces the placeholder heights the audit recorded at grade D.
       if (p.height_source === 'period-city-today') {
@@ -112,7 +130,8 @@ test('Dorsoduro Today anchor tiles retain 75 active IDs and the mapped Santa Mar
       for (const tier of active) assert.equal(tier.toGeoJSON(x, y, z).geometry.coordinates.length, 2)
     }
   }
-  assert.equal(parts, 99)
+  assert.equal(parts, 33)
   assert.equal(layers.size, 12)
   assert.equal(survey, 42)
+  assert.equal(frozen, 42)
 })

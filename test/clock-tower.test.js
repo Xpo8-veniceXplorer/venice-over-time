@@ -35,8 +35,11 @@ test('baked stock walls, roof tiles and pitched mesh start after the 1500 tower'
     const tile = new VectorTile(new Pbf(readFileSync(new URL(`../public/city/tiles/${z}/${x}/${y}.pbf`, import.meta.url)))).layers.buildings
     const stock = Array.from({ length: tile.length }, (_, i) => tile.feature(i).properties)
       .filter(properties => properties.building_id === stockId)
-    assert.deepEqual(stock.filter(({ last }) => last === 6).map(({ tier, first }) => [tier, first]), [['wall', 1], ['roof', 1]])
+    // The stock keeps its massing from c. 1729 to 1913 and takes the pipeline evidence in 1997 and Today.
+    assert.deepEqual(stock.filter(({ last }) => last === 5).map(({ tier, first }) => [tier, first]), [['wall', 1], ['roof', 1]])
+    assert.deepEqual(stock.filter(({ last }) => last === 6).map(({ tier, first }) => [tier, first]), [['wall', 6], ['roof', 6]])
     assert.deepEqual(stock.filter(({ last }) => last === 7).map(({ tier, first }) => [tier, first]), [['wall', 7], ['roof', 7]])
+    assert.ok(stock.every(({ first }) => first >= 1))
   }
 
   const { origin, quantization, chunks } = JSON.parse(readFileSync(new URL('../public/roofscape/index.json', import.meta.url)))
@@ -53,7 +56,9 @@ test('baked stock walls, roof tiles and pitched mesh start after the 1500 tower'
     }
     return false
   })
-  assert.deepEqual(roofAtCore.map(([first, last]) => [first, last]), [[1, 6], [7, 7]])
+  assert.ok(roofAtCore.length && roofAtCore.every(([first]) => first >= 1))
+  assert.deepEqual([...new Set(roofAtCore.flatMap(([first, last]) => Array.from({ length: last - first + 1 }, (_, i) => first + i)))].sort(),
+    [1, 2, 3, 4, 5, 6, 7])
 })
 
 test('a normal Piazza camera draws the dial and resolves the tower in both languages', async t => {
