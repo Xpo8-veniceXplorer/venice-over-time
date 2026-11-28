@@ -44,11 +44,26 @@ def components(geometry, kind):
             yield from components(item, kind)
 
 
-def roof_planes(polygon, gable_across_rise=None, roof_outline=None, *, gable_along=False):
+def aligned_rectangle(polygon, bearing):
+    """The bounding rectangle whose first edge runs along a true bearing (clockwise from north)."""
+    ux, uy = math.sin(math.radians(bearing)), math.cos(math.radians(bearing))
+    along = [x * ux + y * uy for x, y in polygon.exterior.coords]
+    across = [y * ux - x * uy for x, y in polygon.exterior.coords]
+    corners = [(min(along), min(across)), (max(along), min(across)), (max(along), max(across)), (min(along), max(across))]
+    return Polygon([(s * ux - t * uy, s * uy + t * ux) for s, t in corners])
+
+
+def roof_planes(polygon, gable_across_rise=None, roof_outline=None, *, gable_along=False, ridge_bearing=None):
     reference = polygon if roof_outline is None else roof_outline
-    rectangle = reference.minimum_rotated_rectangle
-    vertices = list(rectangle.exterior.coords)[:4]
-    length, index = max((math.dist(vertices[i], vertices[(i + 1) % 4]), i) for i in range(4))
+    if ridge_bearing is None:
+        rectangle = reference.minimum_rotated_rectangle
+        vertices = list(rectangle.exterior.coords)[:4]
+        length, index = max((math.dist(vertices[i], vertices[(i + 1) % 4]), i) for i in range(4))
+    else:
+        # The parcel pipeline sets the ridge parallel to the main street or water frontage.
+        rectangle = aligned_rectangle(reference, ridge_bearing)
+        vertices = list(rectangle.exterior.coords)[:4]
+        length, index = max(math.dist(vertices[0], vertices[1]), 0.01), 0
     width = math.dist(vertices[index - 1], vertices[index])
     if gable_across_rise is not None:
         index = (index + 1) % 4
@@ -84,7 +99,8 @@ def roof_planes(polygon, gable_across_rise=None, roof_outline=None, *, gable_alo
             yield outline.intersection(face), outline.boundary, world, lambda x, y: max(0, rise * (half_x - abs(x)) / (half_x - ridge))
 
 
-def roof_mesh(polygon, eaves, offset_x, offset_y, gable_across_rise=None, roof_outline=None, *, gable_along=False):
+def roof_mesh(polygon, eaves, offset_x, offset_y, gable_across_rise=None, roof_outline=None, *, gable_along=False,
+              ridge_bearing=None):
     faces = []
     strokes = []
     eaves += 0.13
@@ -93,7 +109,8 @@ def roof_mesh(polygon, eaves, offset_x, offset_y, gable_across_rise=None, roof_o
         x, y = world(x, y)
         return [round(value * QUANTIZATION) for value in (x - offset_x, y - offset_y, z)]
 
-    for clipped, rim, world, rise in roof_planes(polygon, gable_across_rise, roof_outline, gable_along=gable_along):
+    for clipped, rim, world, rise in roof_planes(polygon, gable_across_rise, roof_outline, gable_along=gable_along,
+                                                 ridge_bearing=ridge_bearing):
         for panel in components(clipped, 'Polygon'):
             if panel.area < 0.025:
                 continue
@@ -174,7 +191,8 @@ def main():
                 positions, strokes = tapered_roof(polygon, props['height'], props['taper_rise'], cx, cy)
             else:
                 positions, strokes = roof_mesh(polygon, props['height'], cx, cy,
-                                               props.get('gable_across_rise'), roof_outline, gable_along=gable_along)
+                                               props.get('gable_across_rise'), roof_outline, gable_along=gable_along,
+                                               ridge_bearing=props.get('ridge_deg'))
             if market_roof:
                 # Keep the principal ridge, ending the stroke at the hip junctions.
                 strokes = [coordinate for i in range(0, len(strokes), 6)

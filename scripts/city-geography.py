@@ -1,6 +1,8 @@
 """Bake the dated city surfaces and modeled roof tiers from the local tile extract."""
 
+from collections import defaultdict
 from hashlib import sha256
+import gzip
 import json
 from math import cos, radians, sin
 from pathlib import Path
@@ -13,7 +15,8 @@ from shapely.ops import unary_union
 
 from ctrn_survey import survey_records
 from giudecca_1997 import bake_base_water, dated_surfaces, trim_stock
-from ordinary_review import apply_ordinary_reviews
+from ordinary_review import apply_ordinary_reviews, named_reviews
+from period_city import bake
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'public' / 'city'
@@ -228,8 +231,9 @@ build_masks.append((2, 2, project(Polygon([
 
 
 # Physical landings and vehicles are suppressed in earlier footprints where today's
-# building extract otherwise reveals later neighborhoods.
-build_masks.extend([
+# building extract otherwise reveals later neighborhoods. These masks apply to the modern
+# stock only. The 1846–1913 parcels come from the 1808 register, not the modern extract.
+stock_only_masks = [
     # Present ACTV boarding platforms, OSM ways 138842420 and 138842534.
     # Their roof footprints must not become houses in the historical canal.
     (0, 6, project(Polygon([(12.3286455, 45.4316724), (12.3287760, 45.4316053),
@@ -253,7 +257,8 @@ build_masks.extend([
     ])),
     (0, 4, project(Point(12.31939, 45.42862)).buffer(100)),  # Molino Stucky
     (0, 0, project(Point(12.3528, 45.4343)).buffer(106)),  # post-1500 Corderie
-])
+]
+build_masks.extend(stock_only_masks)
 
 
 # Roof footprints matched to OSM ferry platforms and the Rialto ticket pier.
@@ -381,11 +386,15 @@ waterfront = json.loads((ROOT / 'data/waterfront-landings.json').read_text())
 waterfront_shelters = {row['buildingId']: row for row in waterfront['landings'].values()}
 
 
-def building(first, last, footprint, height, tone, building_id, anchor, *, wall_decimals=6, flat_cap=False, **evidence):
+def building(first, last, footprint, height, tone, building_id, anchor, *, wall_decimals=6, flat_cap=False, base=0, **evidence):
     lng, lat = geographic(anchor.x, anchor.y)
     body = dict(first=first, last=last, tone=tone, building_id=building_id, roof_grade=evidence.pop('roof_grade', 'C'),
                 height_grade=evidence.pop('height_grade'))
-    buildings.append(feature(footprint, coordinate_decimals=wall_decimals, tier='wall', base=0, height=height, **body,
+    # Pipeline roofs and ridges resolve to the same evidence and grades as their wall.
+    if 'evidence_id' in evidence:
+        body.update({key: evidence.pop(key) for key in ('evidence_id', 'position_grade', 'footprint_grade',
+                                                        'appearance_grade', 'date_grade')})
+    buildings.append(feature(footprint, coordinate_decimals=wall_decimals, tier='wall', base=base, height=height, **body,
                              building_lon=round(lng, 6), building_lat=round(lat, 6), **evidence))
     if flat_cap:
         return
@@ -724,22 +733,24 @@ def redentore_1500_fragment(identifier, geometry):
     )
 
 
+# Match the theatre components, not the extract IDs shared with nearby buildings.
+FENICE_THEATRE = {
+    'osm-8134516540-da53e793ec184949',  # Stage tower
+    'osm-4500894290-2f718d4352430e7a',  # West stage range
+    'osm-1388013470-5134baa0d6344681',  # Auditorium
+    'osm-1388013470-c4a4dd6cefccd1fa',  # Inner Apollinee
+    'osm-1388025550-ad30c53bedd0b2e9',  # Northwest wing
+    'osm-1388025550-a5990fdd7724038e',  # Campo entrance
+    'osm-20658830-dbf990945bd22d33',  # Auditorium perimeter
+    'osm-1388006700-0c0262ed8e4aa500',  # South service range
+    'osm-1388003650-8ede0ec5631879f3',  # East service fragment
+}
+
+
 def fenice_pre_theatre():
-    # Match the theatre components, not the extract IDs shared with nearby buildings.
-    theatre = {
-        'osm-8134516540-da53e793ec184949',  # Stage tower
-        'osm-4500894290-2f718d4352430e7a',  # West stage range
-        'osm-1388013470-5134baa0d6344681',  # Auditorium
-        'osm-1388013470-c4a4dd6cefccd1fa',  # Inner Apollinee
-        'osm-1388025550-ad30c53bedd0b2e9',  # Northwest wing
-        'osm-1388025550-a5990fdd7724038e',  # Campo entrance
-        'osm-20658830-dbf990945bd22d33',  # Auditorium perimeter
-        'osm-1388006700-0c0262ed8e4aa500',  # South service range
-        'osm-1388003650-8ede0ec5631879f3',  # East service fragment
-    }
     for item in buildings:
         props = item['properties']
-        if props['building_id'] in theatre and props['first'] < 2:
+        if props['building_id'] in FENICE_THEATRE and props['first'] < 2:
             props['first'] = 2  # 1846 is the first atlas edition after the 1792 opening.
 
     # Locator only. The modern perimeter comes from OSM way 813451645 v3 (ODbL).
@@ -808,6 +819,10 @@ def extract_buildings(extract):
     masks = [unary_union([geometry for first, last, geometry in build_masks if first <= index <= last] +
                         [geometry for first, geometry in cutouts if first <= index])
              for index in range(8)]
+    # The 1846–1913 parcels take the dated masks and landmark cutouts, but not the stock-only masks.
+    parcel_masks[:] = [unary_union([geometry for first, last, geometry in build_masks if first <= index <= last and
+                                    not any(geometry is mask for _, _, mask in stock_only_masks)] +
+                                   [geometry for first, geometry in cutouts if first <= index]) for index in range(8)]
     # Building parts with credible heights take precedence over their parent outlines
     # so roofs are built once per patch. Many untagged records carry a fallback of 1 m.
     records = sorted(union_by_id(extract['building']),
@@ -859,6 +874,8 @@ def extract_buildings(extract):
             # Keep the restored Today part in its own run so earlier roof batches
             # retain their geometry and draw order.
             today_silhouette = identifier in silhouettes and silhouettes[identifier].covers(anchor)
+            if identifier in silhouette_parts or identifier in landmark_parts or dome_mask.intersects(footprint):
+                today_silhouettes.add(building_id)
             footprint = footprint.simplify(0.4)
             inferred = 7.2 + (index % 5) * 1.1
             listed = record.get('height', 0)
@@ -932,6 +949,15 @@ def pensieri_street():
     buildings[:] = revised
 
 
+# Footprints omitted from the stock in an edition mask the 1846–1913 parcels there. A wall
+# variant keeps its stock wall, so the parcels are cut around it instead.
+parcel_masks = []
+omitted_footprints = defaultdict(list)
+held_variants = set()
+# Mapped landmark silhouettes and domes that keep their modern massing in 1997 and Today.
+today_silhouettes = set()
+
+
 def omit_stock(ids, edition, *, wall_variant=None):
     seen = set()
     for item in buildings:
@@ -939,6 +965,12 @@ def omit_stock(ids, edition, *, wall_variant=None):
         identifier = props['building_id']
         if identifier not in ids:
             continue
+        if props['tier'] == 'wall' and any(variant['first'] <= edition <= variant['last'] for variant in
+                                           props.get('ordinary_variants', [props])):
+            if wall_variant:
+                held_variants.add((edition, identifier))
+            else:
+                omitted_footprints[edition].append(project(make_valid(shape(item['geometry']))))
         variants = []
         for variant in props.get('ordinary_variants', [{'first': props['first'], 'last': props['last']}]):
             if not variant['first'] <= edition <= variant['last']:
@@ -1098,6 +1130,8 @@ if __name__ == '__main__':
     for scene in giudecca_scenes.values():
         periods.extend(scene['features'])
     surface('redentore-pre-church-site', 'site-locator', 0, 0, project(Point(12.332519, 45.425252)))
+    pipelines = bake.Context(project, geographic)
+    event_water = bake.event_surfaces(pipelines, surface)
     persist(OUT / 'revisions.geojson', periods)
     persist(OUT / 'giudecca-1997.geojson', dated_surfaces(), edition='1997-09-17', attribution=[
         {'credit': '© OpenStreetMap contributors', 'licence': 'https://opendatacommons.org/licenses/odbl/1-0/'},
@@ -1106,7 +1140,39 @@ if __name__ == '__main__':
     ])
     trim_stock(buildings, project, geographic, features)
     san_giorgio_1997()
+    bespoke = bake.bespoke_walls(buildings)
+    # Stock walls that carry a dated first edition or support a landmark keep their massing.
+    special_stock = defaultdict(dict)
+    for edition in range(2, 8):
+        special_stock[edition].update({identifier: 'dated-stock' for identifier in
+                                       [*san_marco_first_editions, *marciana_footprints, *FENICE_THEATRE]})
+    special_stock[2]['osm-1388414470-b4e983193cce910a'] = 'carmini-1846-church'
+    special_stock[3]['osm-19269730-ce80a21211d73f72'] = 'fondaco-dei-turchi-c1863-relief'
+    special_stock[5]['osm-19269990-0f41ec2fda59daaa'] = 'camerlenghi-1913-frontage'
+    market_1997 = json.loads((ROOT / 'data/district-work/san-polo-market-1997.json').read_text())
+    # The market walls carry the stock display height beside the separate 1997 roofs and the Today survey.
+    for edition in (6, 7):
+        special_stock[edition][market_1997['stockId']] = 'san-polo-market'
+    # Pick rules in src/geography.js and the San Giorgio tower model key on these walls.
+    special_stock[6]['osm-4492680980-d07a8da04fae4d6d'] = 'parcel-2091-lane-roof'
+    special_stock[7]['osm-20804300-22dc23d32e279751'] = 'formenti-south-today'
+    for edition in (6, 7):
+        # The ex-Fregnan courtyard face is built to the 11 m envelope.
+        special_stock[edition]['osm-20804210-d6f167d0264d1558'] = 'ex-fregnan-envelope'
+    for identifier in ('osm-3978244592-6130e9187370a4aa', 'osm-7772233822-b93d68e722cba9d2'):
+        special_stock[7][identifier] = 'san-giorgio-1997-tower'
+    for edition in (6, 7):
+        special_stock[edition].update({identifier: 'landmark-silhouette' for identifier in today_silhouettes})
+    evidence = bake.Evidence()
+    modern, carried_back, modern_sources = bake.modern_heights(buildings, bespoke, named_reviews(ROOT), special_stock,
+                                                               evidence)
     apply_ordinary_reviews(ROOT, buildings)
+    # Ordinary-review omissions in 1913 mask the parcels like omit_stock.
+    castello_review = json.loads((ROOT / 'data/district-work/castello-1913-ordinary-review.json').read_text())
+    omitted_footprints[5].extend(project(make_valid(shape(item['geometry']))) for item in buildings
+                                 if item['properties']['building_id'] in castello_review['omissions']
+                                 and item['properties']['tier'] == 'wall'
+                                 and item['properties']['first'] <= 5 <= item['properties']['last'])
     san_polo_market_stock()
     pescheria_1997()
     # Frozen San Marco 1913 draw 29. The theatre replaced the garden in the 1950s.
@@ -1140,6 +1206,16 @@ if __name__ == '__main__':
     # Frati (1909), pp. 8 and 52: the Zecca court became the Marciana's reading room.
     # Keep the c. 1886 draw ID and omit only its later roof part, across all tiers.
     omit_stock({'osm-8108088212-fff9be87f88c691c'}, 4)
+    held_variants.update((edition, identifier) for edition, identifier in named_reviews(ROOT) if edition in range(2, 6))
+    parcels = bake.integrate_parcels(buildings, periods, pipelines, parcel_masks, omitted_footprints, bespoke,
+                                     held_variants, special_stock, building, evidence)
+    with gzip.open(ROOT / 'data/period-city/parcels-1846.geojson.gz', 'rt') as source:
+        parcel_sources = json.load(source)['sources']
+    evidence.write({**modern_sources, **parcel_sources})
+    parcels['frozenDraws'] = bake.freeze_draws(buildings, parcels.pop('byEdition'), project)
+    bake.write_overrides(parcels, bespoke, modern, carried_back, event_water,
+                         {edition: len(footprints) for edition, footprints in omitted_footprints.items()},
+                         sorted(held_variants))
     intermediate = ROOT / '.city-buildings.geojson'
     persist(intermediate, buildings, bbox=BOUNDS)
     try:

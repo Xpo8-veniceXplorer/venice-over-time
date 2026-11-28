@@ -3,6 +3,23 @@ from collections import defaultdict
 import json
 
 PACKETS = ((5, 'castello-1913'), (6, 'dorsoduro-1997'), (6, 'santa-croce-1997'))
+# District-wide profiles of placeholder massing. Named profiles describe individual walls.
+BULK_PROFILES = {'unlocated', 'block', 'group', 'unverified'}
+# The 1997 height pipeline supersedes the signed placeholder height grade. The packets keep
+# their other attribute grades (docs/period-city.md).
+PIPELINE_HEIGHTS = {'period-city-1997', 'period-city-today'}
+
+
+def named_reviews(root):
+    """(edition, wall ID) pairs reviewed individually rather than as district massing."""
+    named = set()
+    for edition, key in PACKETS:
+        packet = json.loads((root / 'data' / 'district-work' / f'{key}-ordinary-review.json').read_text())
+        named.update((edition, identifier) for profile, group in packet['profiles'].items()
+                     if profile not in BULK_PROFILES for identifier in group['ids'])
+        # Walls with a signed disposition, such as a later photograph, are individual too.
+        named.update((edition, identifier) for identifier in packet.get('wallDispositions', {}))
+    return named
 
 
 def apply_ordinary_reviews(root, buildings):
@@ -24,6 +41,10 @@ def apply_ordinary_reviews(root, buildings):
             actions[identifier][edition] = None, None, None, key
         packets.append((key, packet, records))
 
+    # Roof and ridge tiers follow their wall's height source.
+    pipeline_walls = {(item['properties']['building_id'], item['properties']['first'], item['properties']['last'])
+                      for item in buildings if item['properties']['tier'] == 'wall'
+                      and item['properties'].get('height_source') in PIPELINE_HEIGHTS}
     seen_omissions = defaultdict(set)
     for item in buildings:
         props = item['properties']
@@ -42,7 +63,8 @@ def apply_ordinary_reviews(root, buildings):
             if profile is None:
                 seen_omissions[key].add(identifier)
                 continue
-            if props['height_grade'] != attributes['height']['grade']:
+            pipeline = (identifier, props['first'], props['last']) in pipeline_walls
+            if props['height_grade'] != attributes['height']['grade'] and not pipeline:
                 raise ValueError(f'Unexpected ordinary height grade: {identifier} / {edition}')
             if props['tier'] not in record['tiers']:
                 record['tiers'].append(props['tier'])
@@ -53,8 +75,10 @@ def apply_ordinary_reviews(root, buildings):
             wall_height = props['height'] if props['tier'] == 'wall' else props['base']
             if props['tier'] == 'ridge':
                 wall_height = round(wall_height - 0.95, 2)
-            variants.append(dict(first=edition, last=edition, ordinary_review=profile, wall_height=wall_height,
-                                 **{f'{attribute}_grade': row['grade'] for attribute, row in attributes.items()}))
+            grades = {f'{attribute}_grade': row['grade'] for attribute, row in attributes.items()}
+            if pipeline:
+                grades['height_grade'] = props['height_grade']
+            variants.append(dict(first=edition, last=edition, ordinary_review=profile, wall_height=wall_height, **grades))
         if start == props['first']:
             continue
         if start <= props['last']:

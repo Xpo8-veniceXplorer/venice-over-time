@@ -55,7 +55,9 @@ try {
         // Resolve dated evidence after clipping so an edition split leaves
         // the spatial index and simplification of every other wall intact.
         const features = tile.features.flatMap(feature => {
-          const { ordinary_variants, spire_apex, ...tags } = feature.tags
+          // The roof bake reads the ridge bearing. The tiles do not need it.
+          // eslint-disable-next-line no-unused-vars
+          const { ordinary_variants, spire_apex, ridge_deg, ...tags } = feature.tags
           if (spire_apex !== undefined && heights) {
             if (!heights.has(feature)) return []
             tags.height = heights.get(feature)
