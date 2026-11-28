@@ -1,0 +1,386 @@
+{
+  "area": "san-polo",
+  "edition": "1500",
+  "key": "san-polo/1500",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final review · San Polo (Claude)",
+  "date": "2026-11-28",
+  "auditedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
+  "reviewedRevision": "9410246c4483ff1b6655ccc8f907bb5362f21820",
+  "record": "/reviews/district-audits/san-polo-1500-independent-final.json",
+  "note": {
+    "en": "The 12 sampled roof units and 15 mandatory records fail 4 of 104 applicable checks (3.8%). Two houses are drawn two storeys lower than the floors the 1808 register records, a citywide cause that needs a re-bake, and the 1590 and 1592 Rialto dates each rested on one account; this PR corroborates 1590, while 1592 still needs a primary record. The fixed views show no floating, doubled or anachronistic forms.",
+    "it": "Le 12 unità di tetto estratte e i 15 elementi obbligatori non superano 4 verifiche applicabili su 104 (3,8%). Due case sono disegnate due piani più basse dei piani registrati dal catasto del 1808, una causa che riguarda tutta la città e richiede un nuovo bake, e le date del ponte di Rialto del 1590 e del 1592 si basavano ciascuna su un solo resoconto; questa PR conferma il 1590, mentre il 1592 richiede ancora una fonte primaria. Le inquadrature fisse non mostrano forme sospese, doppie o anacronistiche."
+  },
+  "method": {
+    "en": "Twelve ordinary walls were drawn from the published tiles by hashing each stable ID with the run ID (the auditPlan order of scripts/evidence-audit.mjs), and every mandatory feature and dated change of the coverage row was added. Each wall was compared with the pinned EPFL 1808 parcels and their register entries, the block exports or parcels-1846, the CTRN records and, for 1997, the August 1996 and 9 July 1998 orthophotos. The reader card of every sampled feature was rendered, its cited links opened, and the row viewed from its fixed cameras.",
+    "it": "Dodici muri ordinari sono stati estratti dalle tessere pubblicate con l’hash di ciascun identificativo stabile e dell’identificativo della verifica (l’ordine di auditPlan in scripts/evidence-audit.mjs), e vi sono stati aggiunti tutti gli elementi obbligatori e i cambiamenti datati della riga. Ogni muro è stato confrontato con le particelle EPFL del 1808 e le loro voci di catasto, le esportazioni a isolati o parcels-1846, le schede CTRN e, per il 1997, le ortofoto dell’agosto 1996 e del 9 luglio 1998. Per ogni elemento estratto è stata generata la scheda del lettore, aperti i collegamenti citati e osservata la riga dalle inquadrature fisse."
+  },
+  "sample": {
+    "run": "san-polo-1500-final-0beff464",
+    "drawnAt": "0beff464057755c8d47dc1839b961dcab16b05ca",
+    "population": 1598,
+    "drawMethod": "auditPlan order of scripts/evidence-audit.mjs (SHA-256 of [area, era, run, id]); the first 12 IDs. Population from scripts/city-audit-tiles.mjs piped to scripts/city-audit-inventory.py --area san-polo.",
+    "ordinary": [
+      "roof-epfl1808-15373-block-5781d920e4a4a7cc",
+      "roof-epfl1808-825-block-ae64c3c8fd5f5aab",
+      "roof-epfl1808-15650-block-38cb18a9285e26a7",
+      "roof-epfl1808-626-block-20592a840753c7ee",
+      "roof-epfl1808-2006-block-94516943ca7ec4a7",
+      "osm-21069800-aeeb8ce835197d92",
+      "roof-epfl1808-250-block-1d986288daf57f9d",
+      "roof-epfl1808-1898-block-577cb208c5b9024e",
+      "roof-epfl1808-105-block-5e479b7d47d903ea",
+      "roof-epfl1808-2128-block-d0cd743688853465",
+      "roof-epfl1808-100-block-b06a2282ed4e0849",
+      "roof-epfl1808-15531-block-46903590f6589556"
+    ],
+    "mandatory": [
+      "period-city-rio-de-le-carampane-fill",
+      "period-city-rio-de-san-silvestro-fill",
+      "period-city-rio-de-sant-aponal-fill",
+      "period-city-rio-dei-nomboli-fill",
+      "ponte-di-rialto",
+      "ponte-di-rialto-1500",
+      "ponte-di-rialto-1588",
+      "ponte-di-rialto-1590",
+      "ponte-di-rialto-1592",
+      "ponte-di-rialto-1729",
+      "ponte-di-rialto-2016",
+      "rio-de-le-carampane-fill-before",
+      "rio-de-san-silvestro-fill-before",
+      "rio-de-sant-aponal-fill-before",
+      "rio-dei-nomboli-fill-before"
+    ]
+  },
+  "score": {
+    "applicable": 104,
+    "failed": 4,
+    "failurePercent": 3.85,
+    "threshold": 2,
+    "status": "corrections-required",
+    "basis": "Ordinary walls and houses count six attributes and open plots four; mandatory features count their grades other than N on the audited revision, and each dated event its date."
+  },
+  "findings": [
+    {
+      "id": "roof-epfl1808-626-block-20592a840753c7ee",
+      "attribute": "height",
+      "grade": "C",
+      "supportsGrade": false,
+      "record": "The 1808 register records floors up to the fourth, so the 1808 building had at least 5 levels and the edition’s own rule gives 4; the drawn 6.2 m is 2 storeys lower.",
+      "resolution": "needs a re-bake (bakeCorrections register-floor-heights)"
+    },
+    {
+      "id": "roof-epfl1808-15531-block-46903590f6589556",
+      "attribute": "height",
+      "grade": "C",
+      "supportsGrade": false,
+      "record": "The 1808 register records floors up to the fourth, so the 1808 building had at least 5 levels and the edition’s own rule gives 4; the drawn 6.2 m is 2 storeys lower.",
+      "resolution": "needs a re-bake (bakeCorrections register-floor-heights)"
+    },
+    {
+      "id": "ponte-di-rialto-1590",
+      "attribute": "date",
+      "grade": "C",
+      "supportsGrade": false,
+      "record": "One account (Malgarotto) for the 1590 crossing.",
+      "resolution": "fixed in this PR: Petrecca, Dizionario Biografico vol. 32 (1986), corroborates the 1590 arch; re-checked"
+    },
+    {
+      "id": "ponte-di-rialto-1592",
+      "attribute": "date",
+      "grade": "C",
+      "supportsGrade": false,
+      "record": "One account (Malgarotto) for the 1592 shops; the 1591 inscription and other accounts disagree.",
+      "resolution": "open: a primary record is needed (human archive item)"
+    }
+  ],
+  "checks": [
+    {
+      "draw": 1,
+      "id": "roof-epfl1808-15373-block-5781d920e4a4a7cc",
+      "result": "holds",
+      "record": "wall matches 1808 parcel epfl1808-15373 (building, register: “Casa con bottega d'affitto; Porzione di casa d'affitto al secondo, e terzo piano unita al N° 9675”): IoU 0.986, 99% inside, Hausdorff 0.06 m; block unit IoU 0.986. Height 6.2 m (base 0 m) against the 1808 estimate 6.2 m, following the rule that housing over two storeys is one storey lower in 1500; façade casa-a-schiera. The register’s floors (4 levels in 1808) stay within one storey of the rule. All six grades hold."
+    },
+    {
+      "draw": 2,
+      "id": "roof-epfl1808-825-block-ae64c3c8fd5f5aab",
+      "result": "holds",
+      "record": "wall matches 1808 parcel epfl1808-825 (building, register: “Porzione di casa d'affitto al primo, e secondo paino unita al N° 10741; Chiesa soppressa de Santi Ubaldo, ed Agata, volgarmente detta di S. Boldo”): IoU 0.984, 100% inside, Hausdorff 1.09 m; block unit IoU 0.983. Height 12.4 m (base 0 m) against the 1808 estimate 12.4 m, following the rule that housing over two storeys is one storey lower in 1500; façade none. The register’s floors (3 levels in 1808) stay within one storey of the rule. The register lists the suppressed church of Santi Ubaldo e Agata (San Boldo), so the unit keeps the 1808 estimate and draws no house façade, as its note says. All six grades hold."
+    },
+    {
+      "draw": 3,
+      "id": "roof-epfl1808-15650-block-38cb18a9285e26a7",
+      "result": "holds",
+      "record": "wall matches 1808 parcel epfl1808-15650 (building, register: “Porzione di casa d'affitto  al primo, secondo, e terzo piano unita al N° 9921; Bottega d'affitto”): IoU 0.982, 99% inside, Hausdorff 0.07 m; block unit IoU 0.982. Height 9.3 m (base 0 m) against the 1808 estimate 12.4 m, following the rule that housing over two storeys is one storey lower in 1500; façade casa-a-schiera. The register’s floors (4 levels in 1808) stay within one storey of the rule. All six grades hold."
+    },
+    {
+      "draw": 4,
+      "id": "roof-epfl1808-626-block-20592a840753c7ee",
+      "result": "fails",
+      "record": "wall matches 1808 parcel epfl1808-626 (building, register: “Porzione di casa d'affitto al terzo, e quarto piano unita al sub.o 1 del N° 10560; Magazino d'affitto con casa al primo e secondo piano unita al sub.o 2 del N°10560”): IoU 0.99, 100% inside, Hausdorff 0.04 m; block unit IoU 0.991. Height 6.2 m (base 0 m) against the 1808 estimate 9.3 m, following the rule that housing over two storeys is one storey lower in 1500; façade casa. Height fails: the 1808 register records floors up to the fourth, so the 1808 building had at least 5 levels and the edition’s own rule gives 4; the drawn 6.2 m is 2 storeys lower. The other five grades hold."
+    },
+    {
+      "draw": 5,
+      "id": "roof-epfl1808-2006-block-94516943ca7ec4a7",
+      "result": "holds",
+      "record": "wall matches 1808 parcel epfl1808-2006 (building, register: “Casa, e corte d'affitto”): IoU 0.996, 100% inside, Hausdorff 0.06 m; block unit IoU 0.996. Height 9.3 m (base 0 m) against the 1808 estimate 12.4 m, following the rule that housing over two storeys is one storey lower in 1500; façade palazzo. All six grades hold."
+    },
+    {
+      "draw": 6,
+      "id": "osm-21069800-aeeb8ce835197d92",
+      "result": "holds",
+      "record": "Carried-back modern component (c0) on 1808 parcel epfl1808-15914 (CHURCH): 100% inside the parcel; height 13.31 m is the Today estimate kept on its persistence; façade none. All six grades hold at C."
+    },
+    {
+      "draw": 7,
+      "id": "roof-epfl1808-250-block-1d986288daf57f9d",
+      "result": "holds",
+      "record": "wall matches 1808 parcel epfl1808-250 (building, register: “Casa d'affitto”): IoU 0.991, 100% inside, Hausdorff 0.06 m; block unit IoU 0.992. Height 9.3 m (base 0 m) against the 1808 estimate 12.4 m, following the rule that housing over two storeys is one storey lower in 1500; façade casa. All six grades hold."
+    },
+    {
+      "draw": 8,
+      "id": "roof-epfl1808-1898-block-577cb208c5b9024e",
+      "result": "holds",
+      "record": "wall matches 1808 parcel epfl1808-1898 (building, register: “Giardino”): IoU 0.984, 99% inside, Hausdorff 0.06 m; block unit IoU 0.984. Height 6.2 m (base 0 m) against the 1808 estimate 6.2 m, following the rule that housing over two storeys is one storey lower in 1500; façade casa. The register lists parcel 11705 as a garden; EPFL maps a 49 m² built structure inside it, which this unit draws. All six grades hold."
+    },
+    {
+      "draw": 9,
+      "id": "roof-epfl1808-105-block-5e479b7d47d903ea",
+      "result": "holds",
+      "record": "wall matches 1808 parcel epfl1808-105 (building, register: “Bottega d'affitto”): IoU 0.967, 97% inside, Hausdorff 0.06 m; block unit IoU 0.969. Height 6.2 m (base 0 m) against the 1808 estimate 6.2 m, following the rule that housing over two storeys is one storey lower in 1500; façade casa-a-schiera. All six grades hold."
+    },
+    {
+      "draw": 10,
+      "id": "roof-epfl1808-2128-block-d0cd743688853465",
+      "result": "holds",
+      "record": "wall matches 1808 parcel epfl1808-2128 (building, register: “Porzione di casa d'affitto unita al sub.o 1 del N° 11911; Casa, e corte d'affitto”): IoU 0.989, 99% inside, Hausdorff 0.07 m; block unit IoU 0.988. Height 9.3 m (base 0 m) against the 1808 estimate 12.4 m, following the rule that housing over two storeys is one storey lower in 1500; façade palazzetto. All six grades hold."
+    },
+    {
+      "draw": 11,
+      "id": "roof-epfl1808-100-block-b06a2282ed4e0849",
+      "result": "holds",
+      "record": "wall matches 1808 parcel epfl1808-100 (building, register: “Casa con bottega d'affitto”): IoU 0.991, 100% inside, Hausdorff 0.06 m; block unit IoU 0.99. Height 6.2 m (base 0 m) against the 1808 estimate 9.3 m, following the rule that housing over two storeys is one storey lower in 1500; façade casa. All six grades hold."
+    },
+    {
+      "draw": 12,
+      "id": "roof-epfl1808-15531-block-46903590f6589556",
+      "result": "fails",
+      "record": "wall matches 1808 parcel epfl1808-15531 (building, register: “Casa d'affitto; Porzione di casa d'affitto al secondo, terzo, e quarto piano unita al N° 9817”): IoU 0.988, 99% inside, Hausdorff 0.05 m; block unit IoU 0.987. Height 6.2 m (base 0 m) against the 1808 estimate 9.3 m, following the rule that housing over two storeys is one storey lower in 1500; façade casa. Height fails: the 1808 register records floors up to the fourth, so the 1808 building had at least 5 levels and the edition’s own rule gives 4; the drawn 6.2 m is 2 storeys lower. The other five grades hold."
+    },
+    {
+      "id": "ponte-di-rialto",
+      "result": "holds",
+      "record": "Detailed site, timber form. Position and footprint C follow the OSM crossing and the woodcut; height C is inferred. Roof, appearance and date B: de’ Barbari’s woodcut (1500) and Carpaccio’s Miracle at the Rialto (c. 1496) show the timber ramps, the roofed shops along them and the raised leaves drawn in the fixed views. All six grades hold."
+    },
+    {
+      "id": "period-city-rio-de-le-carampane-fill",
+      "result": "holds",
+      "record": "Dated event rio-de-le-carampane-fill: the 1808 register (EPFL vectors, pinned commit 15dafe2) maps the reach as water, a primary record that brackets the fill, and the year comes from Zucchetta’s lists (Conoscere Venezia; Wikipedia, which derives from the same author). Date C holds; the event note states the conflict where the lists disagree. A dated event has no position, outline, height, roof or appearance of its own; the bridge or reach record carries them. Grade N holds."
+    },
+    {
+      "id": "period-city-rio-de-san-silvestro-fill",
+      "result": "holds",
+      "record": "Dated event rio-de-san-silvestro-fill: the 1808 register (EPFL vectors, pinned commit 15dafe2) maps the reach as water, a primary record that brackets the fill, and the year comes from Zucchetta’s lists (Conoscere Venezia; Wikipedia, which derives from the same author). Date C holds; the event note states the conflict where the lists disagree. A dated event has no position, outline, height, roof or appearance of its own; the bridge or reach record carries them. Grade N holds."
+    },
+    {
+      "id": "period-city-rio-de-sant-aponal-fill",
+      "result": "holds",
+      "record": "Dated event rio-de-sant-aponal-fill: the 1808 register (EPFL vectors, pinned commit 15dafe2) maps the reach as water, a primary record that brackets the fill, and the year comes from Zucchetta’s lists (Conoscere Venezia; Wikipedia, which derives from the same author). Date C holds; the event note states the conflict where the lists disagree. A dated event has no position, outline, height, roof or appearance of its own; the bridge or reach record carries them. Grade N holds."
+    },
+    {
+      "id": "period-city-rio-dei-nomboli-fill",
+      "result": "holds",
+      "record": "Dated event rio-dei-nomboli-fill: the 1808 register (EPFL vectors, pinned commit 15dafe2) maps the reach as water, a primary record that brackets the fill, and the year comes from Zucchetta’s lists (Conoscere Venezia; Wikipedia, which derives from the same author). Date C holds; the event note states the conflict where the lists disagree. A dated event has no position, outline, height, roof or appearance of its own; the bridge or reach record carries them. Grade N holds."
+    },
+    {
+      "id": "ponte-di-rialto-1500",
+      "result": "holds",
+      "record": "Date B: Jacopo de’ Barbari’s woodcut, dated 1500 (Cleveland Museum of Art 1949.565, CC0), shows the timber crossing. A dated event has no position, outline, height, roof or appearance of its own; the bridge or reach record carries them. Grade N holds."
+    },
+    {
+      "id": "ponte-di-rialto-1588",
+      "result": "holds",
+      "record": "Date C: Italia.it and Conoscere Venezia give 1588, and Petrecca’s Dizionario Biografico entry (vol. 32, 1986) records the Senate decision of 20 January 1588 and the first piling in February. Status record-needed is honest; no archival record is read. A dated event has no position, outline, height, roof or appearance of its own; the bridge or reach record carries them. Grade N holds."
+    },
+    {
+      "id": "ponte-di-rialto-1590",
+      "result": "fails",
+      "fixed": true,
+      "record": "Date C failed the date standard on the audited revision: only the chronicle cited by Malgarotto (Conoscere Venezia) dated the crossing to 1590, and the 1591 inscription does not confirm it. Fixed in this PR: Petrecca’s Dizionario Biografico entry independently states that the vault was completed in the course of 1590, so the year rests on two accounts that do not derive from each other and the event is marked corroborated. The month stays Malgarotto’s alone, as the note says. Re-checked: holds. A dated event has no position, outline, height, roof or appearance of its own; the bridge or reach record carries them. Grade N holds."
+    },
+    {
+      "id": "ponte-di-rialto-1592",
+      "result": "fails",
+      "record": "Date C fails the date standard and stays open: the completion of the 24 shops in 1592 rests on Malgarotto alone. Petrecca dates only the start of the shops (1590), the inscription reads 1591, and the secondary accounts found (Evenice, rialto-bridge.com, Wikipedia) give 1591 or 1592 without a cited record. A primary record, such as the accounts of the Provveditori sopra la fabbrica del ponte, is needed. A dated event has no position, outline, height, roof or appearance of its own; the bridge or reach record carries them. Grade N holds."
+    },
+    {
+      "id": "ponte-di-rialto-1729",
+      "result": "holds",
+      "record": "Date B: Ughi’s plan of c. 1729 (Library of Congress 2006629148) labels the Ponte di Rialto with its shop blocks. A dated event has no position, outline, height, roof or appearance of its own; the bridge or reach record carries them. Grade N holds."
+    },
+    {
+      "id": "ponte-di-rialto-2016",
+      "result": "holds",
+      "record": "Date C: the OTB Foundation, which funded the works, states that the restoration was completed in the second half of 2016. Status record-needed is honest. A dated event has no position, outline, height, roof or appearance of its own; the bridge or reach record carries them. Grade N holds."
+    },
+    {
+      "id": "rio-de-le-carampane-fill-before",
+      "result": "holds",
+      "record": "Open canal before its fill: position and footprint C follow the 1808 water polygon carried back on the canal’s persistence, height and roof N with the reason, appearance C as open water, date C from the fill event. All six grades hold."
+    },
+    {
+      "id": "rio-de-san-silvestro-fill-before",
+      "result": "holds",
+      "record": "Open canal before its fill: position and footprint C follow the 1808 water polygon carried back on the canal’s persistence, height and roof N with the reason, appearance C as open water, date C from the fill event. All six grades hold."
+    },
+    {
+      "id": "rio-de-sant-aponal-fill-before",
+      "result": "holds",
+      "record": "Open canal before its fill: position and footprint C follow the 1808 water polygon carried back on the canal’s persistence, height and roof N with the reason, appearance C as open water, date C from the fill event. All six grades hold."
+    },
+    {
+      "id": "rio-dei-nomboli-fill-before",
+      "result": "holds",
+      "record": "Open canal before its fill: position and footprint C follow the 1808 water polygon carried back on the canal’s persistence, height and roof N with the reason, appearance C as open water, date C from the fill event. All six grades hold."
+    }
+  ],
+  "flags": [
+    {
+      "id": "repository-citations",
+      "record": "The atlas’s own citations that link to GitHub (the event register, palette samples, block exports, the period-appearance note) return 404 to the public while the repository is private. The files ship with the release and were read here; the links need a public home before deployment. Not scored."
+    },
+    {
+      "id": "roof-epfl1808-15373-block-5781d920e4a4a7cc",
+      "record": "The register records floors up to the third (four levels in 1808), so the 1500 rule gives three; the drawn two storeys are within one storey and hold. It joins the re-bake list only if the corrected 1808 estimate changes it."
+    }
+  ],
+  "bakeCorrections": [
+    {
+      "id": "register-floor-heights",
+      "attribute": "height",
+      "ids": [
+        "roof-epfl1808-15054-block-125449642613b844",
+        "roof-epfl1808-15278-block-f3ce57914129e59e",
+        "roof-epfl1808-15280-block-f3ce57914129e59e",
+        "roof-epfl1808-15281-block-f3ce57914129e59e",
+        "roof-epfl1808-15316-block-d84a1e8a07155107",
+        "roof-epfl1808-15317-block-d84a1e8a07155107",
+        "roof-epfl1808-15350-block-526e88d8275580fc",
+        "roof-epfl1808-15353-block-526e88d8275580fc",
+        "roof-epfl1808-15354-block-526e88d8275580fc",
+        "roof-epfl1808-15360-block-526e88d8275580fc",
+        "roof-epfl1808-15362-block-526e88d8275580fc",
+        "roof-epfl1808-15363-block-526e88d8275580fc",
+        "roof-epfl1808-15369-block-526e88d8275580fc",
+        "roof-epfl1808-15380-block-c187711fd45614c2",
+        "roof-epfl1808-15381-block-c187711fd45614c2",
+        "roof-epfl1808-15429-block-7e864f83034888ff",
+        "roof-epfl1808-15430-block-7e864f83034888ff",
+        "roof-epfl1808-15455-block-7c42ae3c063bf15d",
+        "roof-epfl1808-15456-block-7c42ae3c063bf15d",
+        "roof-epfl1808-15470-block-7c42ae3c063bf15d",
+        "roof-epfl1808-15471-block-7c42ae3c063bf15d",
+        "roof-epfl1808-15472-block-7c42ae3c063bf15d",
+        "roof-epfl1808-15497-block-46903590f6589556",
+        "roof-epfl1808-15503-block-46903590f6589556",
+        "roof-epfl1808-15508-block-46903590f6589556",
+        "roof-epfl1808-15531-block-46903590f6589556",
+        "roof-epfl1808-15565-block-46903590f6589556",
+        "roof-epfl1808-15566-block-46903590f6589556",
+        "roof-epfl1808-15578-block-553bef1b771dffe5",
+        "roof-epfl1808-15579-block-553bef1b771dffe5",
+        "roof-epfl1808-15595-block-926fb179f0917d46",
+        "roof-epfl1808-15596-block-926fb179f0917d46",
+        "roof-epfl1808-15611-block-8d43f0759eabe0c8",
+        "roof-epfl1808-15615-block-8d43f0759eabe0c8",
+        "roof-epfl1808-15620-block-b82a58e2160c87d1",
+        "roof-epfl1808-15621-block-b82a58e2160c87d1",
+        "roof-epfl1808-15666-block-719e83791120ed95",
+        "roof-epfl1808-15668-block-719e83791120ed95",
+        "roof-epfl1808-15671-block-719e83791120ed95",
+        "roof-epfl1808-15675-block-735a185b35a216ab",
+        "roof-epfl1808-15678-block-735a185b35a216ab",
+        "roof-epfl1808-15679-block-735a185b35a216ab",
+        "roof-epfl1808-2088-block-a69e196e303b1418",
+        "roof-epfl1808-211-block-1d986288daf57f9d",
+        "roof-epfl1808-212-block-1d986288daf57f9d",
+        "roof-epfl1808-215-block-1d986288daf57f9d",
+        "roof-epfl1808-216-block-1d986288daf57f9d",
+        "roof-epfl1808-218-block-1d986288daf57f9d",
+        "roof-epfl1808-223-block-1d986288daf57f9d",
+        "roof-epfl1808-223-way-16198-block-1d986288daf57f9d",
+        "roof-epfl1808-226-block-1d986288daf57f9d",
+        "roof-epfl1808-227-block-1d986288daf57f9d",
+        "roof-epfl1808-243-block-1d986288daf57f9d",
+        "roof-epfl1808-251-block-1d986288daf57f9d",
+        "roof-epfl1808-253-block-1d986288daf57f9d",
+        "roof-epfl1808-254-block-1d986288daf57f9d",
+        "roof-epfl1808-257-block-1d986288daf57f9d",
+        "roof-epfl1808-260-block-1d986288daf57f9d",
+        "roof-epfl1808-260-way-16041-block-1d986288daf57f9d",
+        "roof-epfl1808-295-block-6032ab8fed086b67",
+        "roof-epfl1808-510-block-f14bf780009951b5",
+        "roof-epfl1808-530-block-fd5d16ef0eb9533c",
+        "roof-epfl1808-625-block-20592a840753c7ee",
+        "roof-epfl1808-626-block-20592a840753c7ee",
+        "roof-epfl1808-627-block-20592a840753c7ee",
+        "roof-epfl1808-648-block-cfbfbf820d8a5e79",
+        "roof-epfl1808-688-way-15483-block-c896f184745a11c3",
+        "roof-epfl1808-693-block-c896f184745a11c3",
+        "roof-epfl1808-694-block-c896f184745a11c3",
+        "roof-epfl1808-695-block-c896f184745a11c3",
+        "roof-epfl1808-71-block-da4885b2ab791570",
+        "roof-epfl1808-72-block-da4885b2ab791570",
+        "roof-epfl1808-73-block-da4885b2ab791570",
+        "roof-epfl1808-74-block-da4885b2ab791570",
+        "roof-epfl1808-99-block-b06a2282ed4e0849"
+      ],
+      "count": 75,
+      "source": {
+        "title": "EPFL, Venice 1808 land register, textual entries (Sommarioni), pinned commit 15dafe2",
+        "url": "https://raw.githubusercontent.com/epfl-timemachine/venice-1808-landregister/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717/venice_1808_landregister_textual_entries.csv",
+        "sha256": "846f009f02493807ab504acd0ffc239cc7ceb0127beccf412ac1aa9828021f31"
+      },
+      "fix": {
+        "en": "scripts/period_city/parcels_1846.py infers storeys from footprint area and ignores the floors the 1808 Sommarioni record. Where an entry of the parcel names floors (for example “porzione di casa d’affitto al secondo, e terzo piano”), take at least the highest named floor plus one as the levels, counting the public passage as the ground level under a sottoportico. Checked against 75 persisted parcels with a CTRN unit inside, the register’s count never exceeds the measured storeys by two or more. Re-bake 1846–1913, then the 1500 and c. 1729 block exports (one storey lower in 1500 for housing over two storeys, as now), the city tiles and the roofscape. Citywide, 740 parcels are two or more storeys below their register.",
+        "it": "scripts/period_city/parcels_1846.py desume i piani dalla superficie in pianta e ignora i piani registrati nei Sommarioni del 1808. Dove una voce della particella nomina i piani (per esempio «porzione di casa d’affitto al secondo, e terzo piano»), assumere almeno il piano più alto nominato più uno come numero di livelli, contando il passaggio pubblico come piano terra sotto un sottoportico. Verificato su 75 particelle persistenti con un’unità CTRN interna, il conteggio del catasto non supera mai di due o più i piani misurati. Rifare il bake del 1846–1913, poi delle esportazioni a isolati del 1500 e del 1729 circa (un piano in meno nel 1500 per le abitazioni oltre i due piani, come ora), delle tessere e delle coperture. In tutta la città 740 particelle sono di due o più piani sotto il catasto."
+      }
+    }
+  ],
+  "otherCorrections": [
+    {
+      "id": "rialto-1592-primary-record",
+      "ids": [
+        "ponte-di-rialto-1592"
+      ],
+      "fix": {
+        "en": "Read the accounts of the Provveditori sopra la fabbrica del ponte di Rialto (Archivio di Stato di Venezia) or Cessi and Alberti’s Rialto (1934) for the completion of the shops, then grade the date from that record.",
+        "it": "Consultare i conti dei Provveditori sopra la fabbrica del ponte di Rialto (Archivio di Stato di Venezia) o il Rialto di Cessi e Alberti (1934) per il completamento delle botteghe, quindi graduare la data in base a quel documento."
+      },
+      "needsPeople": true
+    }
+  ],
+  "visual": {
+    "method": "Fixed cameras from scripts/review-cameras.mjs (src/review-cameras.js) on a local build of the reviewed revision, 1280 × 800, Chrome",
+    "files": [
+      "san-polo-1500-overview",
+      "san-polo-1500-boundary",
+      "ponte-di-rialto-1500-first",
+      "ponte-di-rialto-1500-second",
+      "ponte-di-rialto-1500-third"
+    ],
+    "observation": "The timber Rialto shows its ramps, boarded shop ranges and raised leaves; the Rialto market keeps its open ground; no wall stands in water, no roof is doubled and no later form appears."
+  },
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final review · San Polo (Claude)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "The 12 sampled roof units and 15 mandatory records fail 4 of 104 applicable checks (3.8%). Two houses are drawn two storeys lower than the floors the 1808 register records, a citywide cause that needs a re-bake, and the 1590 and 1592 Rialto dates each rested on one account; this PR corroborates 1590, while 1592 still needs a primary record. The fixed views show no floating, doubled or anachronistic forms.",
+      "it": "Le 12 unità di tetto estratte e i 15 elementi obbligatori non superano 4 verifiche applicabili su 104 (3,8%). Due case sono disegnate due piani più basse dei piani registrati dal catasto del 1808, una causa che riguarda tutta la città e richiede un nuovo bake, e le date del ponte di Rialto del 1590 e del 1592 si basavano ciascuna su un solo resoconto; questa PR conferma il 1590, mentre il 1592 richiede ancora una fonte primaria. Le inquadrature fisse non mostrano forme sospese, doppie o anacronistiche."
+    },
+    "record": "/reviews/district-audits/san-polo-1500-independent-final.json"
+  }
+}

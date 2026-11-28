@@ -1,0 +1,329 @@
+{
+  "area": "san-polo",
+  "edition": "1997",
+  "key": "san-polo/1997",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final review · San Polo (Claude)",
+  "date": "2026-11-28",
+  "auditedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
+  "reviewedRevision": "9410246c4483ff1b6655ccc8f907bb5362f21820",
+  "record": "/reviews/district-audits/san-polo-1997-independent-final.json",
+  "note": {
+    "en": "The sample fails 2 of 84 applicable checks (2.4%): the 1590 date, corroborated in this PR, and the 1592 shop date, which still needs a primary record, so after the fix the sample is within the threshold. The re-check of the earlier editor findings finds two still open, both needing a re-bake: the San Rocco dome drum keeps a flat schematic cap instead of its mapped dome, and the two market volumes keep appearance B while drawn as plain walls, the cause found in 1913.",
+    "it": "Il campione non supera 2 verifiche applicabili su 84 (2,4%): la data del 1590, confermata in questa PR, e la data del 1592 delle botteghe, che richiede ancora una fonte primaria, perciò dopo la correzione il campione rientra nella soglia. La nuova verifica dei rilievi precedenti dei redattori ne trova due ancora aperti, entrambi da risolvere con un nuovo bake: il tamburo della cupola di San Rocco ha ancora una copertura piana schematica invece della cupola cartografata, e i due volumi del mercato mantengono l’aspetto B pur essendo disegnati come muri semplici, la causa riscontrata nel 1913."
+  },
+  "method": {
+    "en": "Twelve ordinary walls were drawn from the published tiles by hashing each stable ID with the run ID (the auditPlan order of scripts/evidence-audit.mjs), and every mandatory feature and dated change of the coverage row was added. Each wall was compared with the pinned EPFL 1808 parcels and their register entries, the block exports or parcels-1846, the CTRN records and, for 1997, the August 1996 and 9 July 1998 orthophotos. The reader card of every sampled feature was rendered, its cited links opened, and the row viewed from its fixed cameras.",
+    "it": "Dodici muri ordinari sono stati estratti dalle tessere pubblicate con l’hash di ciascun identificativo stabile e dell’identificativo della verifica (l’ordine di auditPlan in scripts/evidence-audit.mjs), e vi sono stati aggiunti tutti gli elementi obbligatori e i cambiamenti datati della riga. Ogni muro è stato confrontato con le particelle EPFL del 1808 e le loro voci di catasto, le esportazioni a isolati o parcels-1846, le schede CTRN e, per il 1997, le ortofoto dell’agosto 1996 e del 9 luglio 1998. Per ogni elemento estratto è stata generata la scheda del lettore, aperti i collegamenti citati e osservata la riga dalle inquadrature fisse."
+  },
+  "sample": {
+    "run": "san-polo-1997-final-0beff464",
+    "drawnAt": "0beff464057755c8d47dc1839b961dcab16b05ca",
+    "population": 321,
+    "drawMethod": "auditPlan order of scripts/evidence-audit.mjs (SHA-256 of [area, era, run, id]); the first 12 IDs. Population from scripts/city-audit-tiles.mjs piped to scripts/city-audit-inventory.py --area san-polo.",
+    "ordinary": [
+      "osm-19269730-f58b779338acbdc7",
+      "osm-19269730-d8f07d422f19b6ce",
+      "osm-19269730-fc6c4d5b391891ad",
+      "osm-1388437500-3d67f76079bec580",
+      "osm-19269730-559c051b8b12c53e",
+      "osm-19269730-9274534fe0fdf8fe",
+      "osm-19269730-4557db946d683b72",
+      "osm-19270230-1b4206e05e4392df",
+      "osm-20804300-bbcb52c30cc7b14a",
+      "osm-19269730-d151a21da5abcd13",
+      "osm-1388418192-0bb877bd5dd0eb53",
+      "osm-19269730-63e86b461f5813f8"
+    ],
+    "mandatory": [
+      "ponte-di-rialto",
+      "ponte-di-rialto-1500",
+      "ponte-di-rialto-1588",
+      "ponte-di-rialto-1590",
+      "ponte-di-rialto-1592",
+      "ponte-di-rialto-1729",
+      "ponte-di-rialto-2016"
+    ]
+  },
+  "score": {
+    "applicable": 84,
+    "failed": 2,
+    "failurePercent": 2.38,
+    "threshold": 2,
+    "status": "corrections-required",
+    "basis": "Ordinary walls and houses count six attributes and open plots four; mandatory features count their grades other than N on the audited revision, and each dated event its date."
+  },
+  "findings": [
+    {
+      "id": "ponte-di-rialto-1590",
+      "attribute": "date",
+      "grade": "C",
+      "supportsGrade": false,
+      "record": "One account (Malgarotto) for the 1590 crossing.",
+      "resolution": "fixed in this PR: Petrecca, Dizionario Biografico vol. 32 (1986), corroborates the 1590 arch; re-checked"
+    },
+    {
+      "id": "ponte-di-rialto-1592",
+      "attribute": "date",
+      "grade": "C",
+      "supportsGrade": false,
+      "record": "One account (Malgarotto) for the 1592 shops; the 1591 inscription and other accounts disagree.",
+      "resolution": "open: a primary record is needed (human archive item)"
+    }
+  ],
+  "checks": [
+    {
+      "draw": 1,
+      "id": "osm-19269730-f58b779338acbdc7",
+      "result": "holds",
+      "record": "OSM stock outline (y5, 886.7 m²); façade casa; its roof sits on the wall top. Height 13.67 m equals the eaves of CTRN record 2841209 (13.67 m), whose centre lies inside the outline. Overlaid on the August 1996 and 9 July 1998 frames, the outline sits on a built roof in both, so persistence to 1997 holds. All six grades hold."
+    },
+    {
+      "draw": 2,
+      "id": "osm-19269730-d8f07d422f19b6ce",
+      "result": "holds",
+      "record": "OSM stock outline (y8, 42.8 m²); façade casa; its roof sits on the wall top. Height 12.74 m from ctrn-block-median. Overlaid on the August 1996 and 9 July 1998 frames, the outline sits on a built roof in both, so persistence to 1997 holds. All six grades hold."
+    },
+    {
+      "draw": 3,
+      "id": "osm-19269730-fc6c4d5b391891ad",
+      "result": "holds",
+      "record": "OSM stock outline (y5, 360.4 m²); façade casa; its roof sits on the wall top. Height 15.52 m equals the eaves of CTRN record 2840820 (15.52 m), whose centre lies inside the outline. Overlaid on the August 1996 and 9 July 1998 frames, the outline sits on a built roof in both, so persistence to 1997 holds. All six grades hold."
+    },
+    {
+      "draw": 4,
+      "id": "osm-1388437500-3d67f76079bec580",
+      "result": "holds",
+      "record": "OSM stock outline (y2, 32.3 m²); façade none; its roof sits on the wall top. Height 20 m from osm-render-height. Overlaid on the August 1996 and 9 July 1998 frames, the outline sits on a built roof in both, so persistence to 1997 holds. All six grades hold."
+    },
+    {
+      "draw": 5,
+      "id": "osm-19269730-559c051b8b12c53e",
+      "result": "holds",
+      "record": "OSM stock outline (y5, 418.8 m²); façade casa; its roof sits on the wall top. Height 10.33 m equals the eaves of CTRN record 2839997 (10.33 m), whose centre lies inside the outline. Overlaid on the August 1996 and 9 July 1998 frames, the outline sits on a built roof in both, so persistence to 1997 holds. All six grades hold."
+    },
+    {
+      "draw": 6,
+      "id": "osm-19269730-9274534fe0fdf8fe",
+      "result": "holds",
+      "record": "OSM stock outline (y8, 234.5 m²); façade casa; its roof sits on the wall top. Height 13.06 m from ctrn-type-median. Overlaid on the August 1996 and 9 July 1998 frames, the outline sits on a built roof in both, so persistence to 1997 holds. All six grades hold."
+    },
+    {
+      "draw": 7,
+      "id": "osm-19269730-4557db946d683b72",
+      "result": "holds",
+      "record": "OSM stock outline (y5, 1044.9 m²); façade casa; its roof sits on the wall top. Height 16.24 m equals the eaves of CTRN record 2846985 (16.24 m), whose centre lies inside the outline. Overlaid on the August 1996 and 9 July 1998 frames, the outline sits on a built roof in both, so persistence to 1997 holds. All six grades hold."
+    },
+    {
+      "draw": 8,
+      "id": "osm-19270230-1b4206e05e4392df",
+      "result": "holds",
+      "record": "OSM stock outline (y1, 436.1 m²); façade none; its roof sits on the wall top. Height 10.57 m equals the eaves of CTRN record 2841185 (10.57 m), whose centre lies inside the outline. Overlaid on the August 1996 and 9 July 1998 frames, the outline sits on a built roof in both, so persistence to 1997 holds. All six grades hold."
+    },
+    {
+      "draw": 9,
+      "id": "osm-20804300-bbcb52c30cc7b14a",
+      "result": "holds",
+      "record": "OSM stock outline (y5, 794.1 m²); façade casa; its roof sits on the wall top. Height 11.87 m equals the eaves of CTRN record 2837068 (11.87 m), whose centre lies inside the outline. Overlaid on the August 1996 and 9 July 1998 frames, the outline sits on a built roof in both, so persistence to 1997 holds. All six grades hold."
+    },
+    {
+      "draw": 10,
+      "id": "osm-19269730-d151a21da5abcd13",
+      "result": "holds",
+      "record": "OSM stock outline (y5, 1239.1 m²); façade casa; its roof sits on the wall top. Height 14.87 m equals the eaves of CTRN record 2840558 (14.87 m), whose centre lies inside the outline. Overlaid on the August 1996 and 9 July 1998 frames, the outline sits on a built roof in both, so persistence to 1997 holds. All six grades hold."
+    },
+    {
+      "draw": 11,
+      "id": "osm-1388418192-0bb877bd5dd0eb53",
+      "result": "holds",
+      "record": "OSM stock outline (y5, 620.5 m²); façade none; its roof sits on the wall top. Height 15.26 m equals the eaves of CTRN record 2840400 (15.26 m), whose centre lies inside the outline. Overlaid on the August 1996 and 9 July 1998 frames, the outline sits on a built roof in both, so persistence to 1997 holds. All six grades hold."
+    },
+    {
+      "draw": 12,
+      "id": "osm-19269730-63e86b461f5813f8",
+      "result": "holds",
+      "record": "OSM stock outline (y5, 1091.6 m²); façade casa; its roof sits on the wall top. Height 14.12 m equals the eaves of CTRN record 2843433 (14.12 m), whose centre lies inside the outline. Overlaid on the August 1996 and 9 July 1998 frames, the outline sits on a built roof in both, so persistence to 1997 holds. All six grades hold."
+    },
+    {
+      "id": "ponte-di-rialto",
+      "result": "holds",
+      "record": "Detailed site, stone form. Position C (OSM relation 2289364 and the edition’s plan); footprint and height C from published approximate dimensions, with the 31.80 m and 28 m span readings both stated; appearance C (Istrian stone and metal roofs in the materials section, from Italia.it and the 2024 photograph); date C from the events below. Roof C cites the August 1996 and 9 July 1998 frames and the 2024 photograph, as PR #261 corrected. All six grades hold."
+    },
+    {
+      "id": "ponte-di-rialto-1500",
+      "result": "holds",
+      "record": "Date B: Jacopo de’ Barbari’s woodcut, dated 1500 (Cleveland Museum of Art 1949.565, CC0), shows the timber crossing. A dated event has no position, outline, height, roof or appearance of its own; the bridge or reach record carries them. Grade N holds."
+    },
+    {
+      "id": "ponte-di-rialto-1588",
+      "result": "holds",
+      "record": "Date C: Italia.it and Conoscere Venezia give 1588, and Petrecca’s Dizionario Biografico entry (vol. 32, 1986) records the Senate decision of 20 January 1588 and the first piling in February. Status record-needed is honest; no archival record is read. A dated event has no position, outline, height, roof or appearance of its own; the bridge or reach record carries them. Grade N holds."
+    },
+    {
+      "id": "ponte-di-rialto-1590",
+      "result": "fails",
+      "fixed": true,
+      "record": "Date C failed the date standard on the audited revision: only the chronicle cited by Malgarotto (Conoscere Venezia) dated the crossing to 1590, and the 1591 inscription does not confirm it. Fixed in this PR: Petrecca’s Dizionario Biografico entry independently states that the vault was completed in the course of 1590, so the year rests on two accounts that do not derive from each other and the event is marked corroborated. The month stays Malgarotto’s alone, as the note says. Re-checked: holds. A dated event has no position, outline, height, roof or appearance of its own; the bridge or reach record carries them. Grade N holds."
+    },
+    {
+      "id": "ponte-di-rialto-1592",
+      "result": "fails",
+      "record": "Date C fails the date standard and stays open: the completion of the 24 shops in 1592 rests on Malgarotto alone. Petrecca dates only the start of the shops (1590), the inscription reads 1591, and the secondary accounts found (Evenice, rialto-bridge.com, Wikipedia) give 1591 or 1592 without a cited record. A primary record, such as the accounts of the Provveditori sopra la fabbrica del ponte, is needed. A dated event has no position, outline, height, roof or appearance of its own; the bridge or reach record carries them. Grade N holds."
+    },
+    {
+      "id": "ponte-di-rialto-1729",
+      "result": "holds",
+      "record": "Date B: Ughi’s plan of c. 1729 (Library of Congress 2006629148) labels the Ponte di Rialto with its shop blocks. A dated event has no position, outline, height, roof or appearance of its own; the bridge or reach record carries them. Grade N holds."
+    },
+    {
+      "id": "ponte-di-rialto-2016",
+      "result": "holds",
+      "record": "Date C: the OTB Foundation, which funded the works, states that the restoration was completed in the second half of 2016. Status record-needed is honest. A dated event has no position, outline, height, roof or appearance of its own; the bridge or reach record carries them. Grade N holds."
+    }
+  ],
+  "flags": [
+    {
+      "id": "repository-citations",
+      "record": "The atlas’s own citations that link to GitHub (the event register, palette samples, block exports, the period-appearance note) return 404 to the public while the repository is private. The files ship with the release and were read here; the links need a public home before deployment. Not scored."
+    }
+  ],
+  "bakeCorrections": [
+    {
+      "id": "san-rocco-dome",
+      "attribute": "roof",
+      "ids": [
+        "osm-1388430950-e98c7e7b8d7dc461"
+      ],
+      "editions": [
+        "1997",
+        "today"
+      ],
+      "fix": {
+        "en": "Add OSM way 815455016 to the dome silhouettes the bake keeps (scripts/city-geography.py silhouette_parts), or draw its 4.5 m metal dome from the OSM tags, so the San Rocco drum is no longer capped with a flat schematic roof. This was the roof part of the editors’ church-part correction.",
+        "it": "Aggiungere la via OSM 815455016 alle sagome di cupola mantenute dal bake (silhouette_parts in scripts/city-geography.py), oppure disegnarne la cupola metallica di 4,5 m dagli attributi OSM, così che il tamburo di San Rocco non abbia più una copertura piana schematica. Era la parte relativa alla copertura della correzione dei redattori sulle parti di chiese."
+      }
+    },
+    {
+      "id": "market-volume-appearance",
+      "attribute": "appearance",
+      "ids": [
+        {
+          "id": "san-polo-pescaria-stalon-1913",
+          "file": "data/district-work/san-polo-market-1886-1913.json"
+        },
+        {
+          "id": "san-polo-pescaria-wholesale-loggia-1913",
+          "file": "data/district-work/san-polo-market-1886-1913.json"
+        },
+        {
+          "id": "san-polo-pescaria-stalon-1997",
+          "file": "tile appearance_grade and src/san-polo-market-1997.js"
+        },
+        {
+          "id": "san-polo-pescaria-wholesale-loggia-1997",
+          "file": "tile appearance_grade and src/san-polo-market-1997.js"
+        }
+      ],
+      "fix": {
+        "en": "The four market volumes are drawn as plain 12 m walls in the palette, without the arches, loggia or openings that the 1908 photographs show, and those black-and-white photographs cannot grade colour. Grade their appearance C, citing the photographs for form, or draw the photographed openings. The 1997 volumes carry the grade in their tiles, so this waits for the next bake.",
+        "it": "I quattro volumi del mercato sono disegnati come muri semplici di 12 m nella tavolozza, senza gli archi, la loggia e le aperture mostrati dalle fotografie del 1908, e quelle fotografie in bianco e nero non possono dare un grado al colore. Assegnare all’aspetto il grado C, citando le fotografie per la forma, oppure disegnare le aperture fotografate. I volumi del 1997 portano il grado nelle tessere, perciò la correzione attende il prossimo bake."
+      }
+    }
+  ],
+  "otherCorrections": [
+    {
+      "id": "rialto-1592-primary-record",
+      "ids": [
+        "ponte-di-rialto-1592"
+      ],
+      "fix": {
+        "en": "Read the accounts of the Provveditori sopra la fabbrica del ponte di Rialto (Archivio di Stato di Venezia) or Cessi and Alberti’s Rialto (1934) for the completion of the shops, then grade the date from that record.",
+        "it": "Consultare i conti dei Provveditori sopra la fabbrica del ponte di Rialto (Archivio di Stato di Venezia) o il Rialto di Cessi e Alberti (1934) per il completamento delle botteghe, quindi graduare la data in base a quel documento."
+      },
+      "needsPeople": true
+    }
+  ],
+  "recheck": [
+    {
+      "id": "market-volumes-1997",
+      "ids": [
+        "san-polo-pescaria-stalon-1997",
+        "san-polo-pescaria-wholesale-loggia-1997"
+      ],
+      "result": "partly resolved",
+      "record": "Both volumes are 12 m with footprint, height and roof C and date A from the 1901 plan and Breda’s 1908 report, as prescribed. Appearance B, carried from the 1913 records, has the cause found in the 1913 sample: the volumes draw no openings or finishes and the photographs are black and white. The grade sits in the tiles, so it waits for the next bake (1913 record, market-volume-appearance)."
+    },
+    {
+      "id": "osm-1388430950-e98c7e7b8d7dc461",
+      "attribute": "roof",
+      "result": "unresolved",
+      "record": "The San Rocco dome drum (OSM way 815455016, roof:shape dome, roof:material metal) still carries a 0.95 m schematic cap over its 26 m wall in 1997 and Today; the bake keeps mapped dome massing only for its listed silhouettes (San Giorgio, Santi Geremia e Lucia, San Giorgio dei Greci, San Pietro di Castello). Its appearance is resolved: no house façade is drawn."
+    },
+    {
+      "id": "church-part-facade-types",
+      "ids": [
+        "osm-8154422202-d4c62db875f9a624",
+        "osm-8154422150-0217af1ded36a8b9",
+        "osm-8154550122-d49104f3144d64fa",
+        "osm-1388437500-a4595043605d1312",
+        "osm-8156214902-98e771def32ff67f"
+      ],
+      "result": "resolved",
+      "record": "All church and bell-tower parts now carry façade type none."
+    },
+    {
+      "id": "frari-bell-tower-massing",
+      "ids": [
+        "osm-1575710792-f6fa751025c864d2",
+        "osm-8154422202-d4c62db875f9a624"
+      ],
+      "result": "resolved",
+      "record": "The 38 m cap is gone: the shaft part is 55 m and the top part 61 m. The top part still rises from the ground rather than from its 55 m min_height, but it does not overlap the 23 m² shaft part, so drawing it whole avoids a floating block; the 70 m overall height the basilica gives stays an open measurement."
+    },
+    {
+      "id": "1997-walls-with-today-record",
+      "result": "resolved",
+      "record": "The 1997 walls now carry 1997 evidence keys (y2 and y5) instead of the Today record."
+    },
+    {
+      "id": "market-roof-cards-1997",
+      "result": "resolved",
+      "record": "The market cards show six graded rows with linked sources."
+    },
+    {
+      "id": "rialto-roof-source / rialto-span / rialto-stone-note",
+      "ids": [
+        "ponte-di-rialto"
+      ],
+      "result": "resolved",
+      "record": "The 1997 roof cites the 1996 and 1998 frames and the 2024 photograph, the span note gives both readings, and the stone editions no longer open with the timber sentence."
+    },
+    {
+      "id": "ponte-di-rialto-1590 / ponte-di-rialto-1592",
+      "result": "1590 resolved in this PR; 1592 open",
+      "record": "See the event checks."
+    }
+  ],
+  "visual": {
+    "method": "Fixed cameras from scripts/review-cameras.mjs (src/review-cameras.js) on a local build of the reviewed revision, 1280 × 800, Chrome",
+    "files": [
+      "san-polo-1997-overview",
+      "san-polo-1997-boundary",
+      "ponte-di-rialto-1997-first",
+      "ponte-di-rialto-1997-second",
+      "ponte-di-rialto-1997-third"
+    ],
+    "observation": "Outlines and heights read correctly over the 1996 and 1998 frames; the Rialto shows its pale stone and grey shop roofs; no floating or doubled forms."
+  },
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final review · San Polo (Claude)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "The sample fails 2 of 84 applicable checks (2.4%): the 1590 date, corroborated in this PR, and the 1592 shop date, which still needs a primary record, so after the fix the sample is within the threshold. The re-check of the earlier editor findings finds two still open, both needing a re-bake: the San Rocco dome drum keeps a flat schematic cap instead of its mapped dome, and the two market volumes keep appearance B while drawn as plain walls, the cause found in 1913.",
+      "it": "Il campione non supera 2 verifiche applicabili su 84 (2,4%): la data del 1590, confermata in questa PR, e la data del 1592 delle botteghe, che richiede ancora una fonte primaria, perciò dopo la correzione il campione rientra nella soglia. La nuova verifica dei rilievi precedenti dei redattori ne trova due ancora aperti, entrambi da risolvere con un nuovo bake: il tamburo della cupola di San Rocco ha ancora una copertura piana schematica invece della cupola cartografata, e i due volumi del mercato mantengono l’aspetto B pur essendo disegnati come muri semplici, la causa riscontrata nel 1913."
+    },
+    "record": "/reviews/district-audits/san-polo-1997-independent-final.json"
+  }
+}

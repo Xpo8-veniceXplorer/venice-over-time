@@ -1,0 +1,360 @@
+{
+  "area": "san-polo",
+  "edition": "c1200",
+  "key": "san-polo/c1200",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final review · San Polo (Claude)",
+  "date": "2026-11-28",
+  "auditedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
+  "reviewedRevision": "9410246c4483ff1b6655ccc8f907bb5362f21820",
+  "record": "/reviews/district-audits/san-polo-c1200-independent-final.json",
+  "note": {
+    "en": "The sample fails 7 of 169 applicable checks (4.1%). Three open ground and marsh features and the boat crossing carried a roof grade where none applies, now N in this PR and PR #271, and Ca’ Barzizza, Ca’ Businello and Ca’ Donà-Dolcetti, which Dorigo dates to the early thirteenth century, stand in c. 1200 although the same research keeps comparable dates out of the edition. Removing them, or recording why they stand, needs the medieval landmark records and block export rebuilt.",
+    "it": "Il campione non supera 7 verifiche applicabili su 169 (4,1%). Tre elementi di terreno aperto e palude e il passaggio su barche avevano un grado di copertura dove la copertura non esiste, ora N con questa PR e con la PR #271, e Ca’ Barzizza, Ca’ Businello e Ca’ Donà-Dolcetti, che Dorigo data all’inizio del Duecento, compaiono nel 1200 circa benché la stessa ricerca escluda dall’edizione date analoghe. Toglierli, o motivarne la presenza, richiede di rigenerare le schede dei monumenti medievali e l’esportazione a isolati."
+  },
+  "method": {
+    "en": "Twelve houses and open plots were drawn from the San Polo units of the block export by the same hash of area, edition, run and ID. The mandatory set adds every early site feature of the row, the parish churches and palaces of the landmark records and the reaches of canals filled after the edition. Each unit’s setting was recomputed from the parish cores and spine, and its walls, storeys, height and covering checked against the method in docs/period-city-medieval-blocks.md; the row was viewed from its fixed cameras at working water.",
+    "it": "Dodici case e lotti liberi sono stati estratti dalle unità di San Polo dell’esportazione a isolati con lo stesso hash di zona, edizione, verifica e identificativo. L’insieme obbligatorio aggiunge tutti gli elementi dei siti antichi della riga, le chiese parrocchiali e i palazzi delle schede dei monumenti e i tratti dei rii interrati dopo l’edizione. Per ogni unità sono stati ricalcolati l’ambito, dai nuclei parrocchiali e dall’asse, e verificati muri, piani, altezza e copertura rispetto al metodo di docs/period-city-medieval-blocks.md; la riga è stata osservata dalle inquadrature fisse al livello idrico di riferimento."
+  },
+  "sample": {
+    "run": "san-polo-c1200-final-0beff464",
+    "drawnAt": "0beff464057755c8d47dc1839b961dcab16b05ca",
+    "population": 1436,
+    "drawMethod": "SHA-256 of [area, era, run, id] over the San Polo roof units and open plots of data/period-city/blocks-c1200.geojson.gz, ascending; the first 12 IDs.",
+    "ordinary": [
+      "c1200-epfl1808-15656-block-38cb18a9285e26a7",
+      "c1200-epfl1808-76-way-13243-block-da4885b2ab791570",
+      "c1200-epfl1808-15086-block-125449642613b844",
+      "c1200-epfl1808-584-block-0cb92696d637f4ee",
+      "c1200-epfl1808-14971-block-cbeb7e870fb4b0da",
+      "c1200-epfl1808-15322-block-d84a1e8a07155107",
+      "c1200-epfl1808-582-block-0cb92696d637f4ee",
+      "c1200-epfl1808-792-block-bc5e2fd94afc0da5",
+      "c1200-epfl1808-71-block-da4885b2ab791570",
+      "c1200-epfl1808-2122-block-d0cd743688853465",
+      "c1200-epfl1808-15189-block-f15d632176f8af9f",
+      "c1200-epfl1808-751-block-30584c2d122bfce7"
+    ],
+    "mandatory": [
+      "medieval-rialto-west-bank",
+      "medieval-grand-canal",
+      "medieval-rialto-market-open",
+      "medieval-badoer-low-ground",
+      "medieval-rialto-boats",
+      "medieval-san-silvestro-palace",
+      "c1200-church-san-cassiano",
+      "c1200-church-san-giacomo-di-rialto",
+      "c1200-church-san-silvestro",
+      "c1200-church-san-toma",
+      "c1200-palace-ca-barzizza",
+      "c1200-palace-ca-businello",
+      "c1200-palace-ca-dona-dolcetti",
+      "c1200-canal-rio-de-la-pergola",
+      "c1200-canal-rio-de-le-carampane",
+      "c1200-canal-rio-de-san-silvestro",
+      "c1200-canal-rio-de-sant-aponal",
+      "c1200-canal-rio-dei-nomboli",
+      "c1200-canal-rio-del-parucheta"
+    ],
+    "openPlots": [
+      "c1200-epfl1808-15322-block-d84a1e8a07155107",
+      "c1200-epfl1808-76-way-13243-block-da4885b2ab791570"
+    ]
+  },
+  "score": {
+    "applicable": 169,
+    "failed": 7,
+    "failurePercent": 4.14,
+    "threshold": 2,
+    "status": "corrections-required",
+    "basis": "Ordinary walls and houses count six attributes and open plots four; mandatory features count their grades other than N on the audited revision, and each dated event its date."
+  },
+  "findings": [
+    {
+      "id": "medieval-rialto-west-bank",
+      "attribute": "roof",
+      "grade": "D",
+      "supportsGrade": false,
+      "record": "Placeholder roof on open ground, marsh or water.",
+      "resolution": "fixed in this PR (data/early-medieval.json); re-checked"
+    },
+    {
+      "id": "medieval-rialto-market-open",
+      "attribute": "roof",
+      "grade": "D",
+      "supportsGrade": false,
+      "record": "Placeholder roof on open ground, marsh or water.",
+      "resolution": "fixed in this PR (data/early-medieval.json); re-checked"
+    },
+    {
+      "id": "medieval-badoer-low-ground",
+      "attribute": "roof",
+      "grade": "D",
+      "supportsGrade": false,
+      "record": "Placeholder roof on open ground, marsh or water.",
+      "resolution": "fixed in this PR (data/early-medieval.json); re-checked"
+    },
+    {
+      "id": "medieval-rialto-boats",
+      "attribute": "roof",
+      "grade": "C",
+      "supportsGrade": false,
+      "record": "Roof grade on an open crossing, which has no roof.",
+      "resolution": "fixed by PR #271 (merged); re-checked"
+    },
+    {
+      "id": "c1200-palace-ca-barzizza",
+      "attribute": "date",
+      "grade": "C",
+      "supportsGrade": false,
+      "record": "Dated by Dorigo to the early thirteenth century, after the edition.",
+      "resolution": "needs the c. 1200 landmark records rebuilt (bakeCorrections early-thirteenth-century-palaces)"
+    },
+    {
+      "id": "c1200-palace-ca-businello",
+      "attribute": "date",
+      "grade": "C",
+      "supportsGrade": false,
+      "record": "Dated by Dorigo to the early thirteenth century, after the edition.",
+      "resolution": "needs the c. 1200 landmark records rebuilt (bakeCorrections early-thirteenth-century-palaces)"
+    },
+    {
+      "id": "c1200-palace-ca-dona-dolcetti",
+      "attribute": "date",
+      "grade": "C",
+      "supportsGrade": false,
+      "record": "Dated by Dorigo to the early thirteenth century, after the edition.",
+      "resolution": "needs the c. 1200 landmark records rebuilt (bakeCorrections early-thirteenth-century-palaces)"
+    }
+  ],
+  "checks": [
+    {
+      "draw": 1,
+      "id": "c1200-epfl1808-15656-block-38cb18a9285e26a7",
+      "result": "holds",
+      "record": "House, outskirts (101 m from san giacomo di rialto, 159 m from the Rialto–San Marco spine): timber, 1 storey, 3.1 m, straw-thatch, 1500 estimate 2 storeys. The height follows the method (3.1 m timber storeys) and the bottom of the setting’s storey range, capped by the 1500 estimate; the covering follows the rule for its wall and setting; the wall material is the edition’s (altinella brick for masonry). All six grades hold at C with the reasoning recorded."
+    },
+    {
+      "draw": 2,
+      "id": "c1200-epfl1808-76-way-13243-block-da4885b2ab791570",
+      "result": "holds",
+      "record": "Open plot, outskirts (100 m from san giacomo di rialto, 163 m from the Rialto–San Marco spine). Position, footprint, appearance and date C with the plot reasoning; height and roof N. All six grades hold."
+    },
+    {
+      "draw": 3,
+      "id": "c1200-epfl1808-15086-block-125449642613b844",
+      "result": "holds",
+      "record": "House, outskirts (117 m from san giacomo di rialto, 164 m from the Rialto–San Marco spine): timber, 1 storey, 3.1 m, straw-thatch, 1500 estimate 4 storeys. The height follows the method (3.1 m timber storeys) and the bottom of the setting’s storey range, capped by the 1500 estimate; the covering follows the rule for its wall and setting; the wall material is the edition’s (altinella brick for masonry). All six grades hold at C with the reasoning recorded."
+    },
+    {
+      "draw": 4,
+      "id": "c1200-epfl1808-584-block-0cb92696d637f4ee",
+      "result": "holds",
+      "record": "House, core (97 m from san polo, 594 m from the Rialto–San Marco spine): altinella-brick, 2 storeys, 8.88 m, shingle, 1500 estimate 2 storeys. The height follows the method (Dorigo’s domus a statio) and the top of the setting’s storey range, capped by the 1500 estimate; the covering follows the rule for its wall and setting; the wall material is the edition’s (altinella brick for masonry). All six grades hold at C with the reasoning recorded."
+    },
+    {
+      "draw": 5,
+      "id": "c1200-epfl1808-14971-block-cbeb7e870fb4b0da",
+      "result": "holds",
+      "record": "House, core (79 m from san silvestro, 156 m from the Rialto–San Marco spine): timber, 1 storey, 3.1 m, shingle, 1500 estimate 4 storeys. The height follows the method (3.1 m timber storeys) and the bottom of the setting’s storey range, capped by the 1500 estimate; the covering follows the rule for its wall and setting; the wall material is the edition’s (altinella brick for masonry). All six grades hold at C with the reasoning recorded."
+    },
+    {
+      "draw": 6,
+      "id": "c1200-epfl1808-15322-block-d84a1e8a07155107",
+      "result": "holds",
+      "record": "Open plot, outskirts (139 m from san polo, 363 m from the Rialto–San Marco spine). Position, footprint, appearance and date C with the plot reasoning; height and roof N. All six grades hold."
+    },
+    {
+      "draw": 7,
+      "id": "c1200-epfl1808-582-block-0cb92696d637f4ee",
+      "result": "holds",
+      "record": "House, core (97 m from san polo, 592 m from the Rialto–San Marco spine): timber, 1 storey, 3.1 m, shingle, 1500 estimate 3 storeys. The height follows the method (3.1 m timber storeys) and the bottom of the setting’s storey range, capped by the 1500 estimate; the covering follows the rule for its wall and setting; the wall material is the edition’s (altinella brick for masonry). All six grades hold at C with the reasoning recorded."
+    },
+    {
+      "draw": 8,
+      "id": "c1200-epfl1808-792-block-bc5e2fd94afc0da5",
+      "result": "holds",
+      "record": "House, core (29 m from sant agostin, 555 m from the Rialto–San Marco spine): timber, 1 storey, 3.1 m, shingle, 1500 estimate 2 storeys. The height follows the method (3.1 m timber storeys) and the bottom of the setting’s storey range, capped by the 1500 estimate; the covering follows the rule for its wall and setting; the wall material is the edition’s (altinella brick for masonry). All six grades hold at C with the reasoning recorded."
+    },
+    {
+      "draw": 9,
+      "id": "c1200-epfl1808-71-block-da4885b2ab791570",
+      "result": "holds",
+      "record": "House, core (98 m from san giacomo di rialto, 160 m from the Rialto–San Marco spine): timber, 1 storey, 3.1 m, shingle, 1500 estimate 2 storeys. The height follows the method (3.1 m timber storeys) and the bottom of the setting’s storey range, capped by the 1500 estimate; the covering follows the rule for its wall and setting; the wall material is the edition’s (altinella brick for masonry). All six grades hold at C with the reasoning recorded."
+    },
+    {
+      "draw": 10,
+      "id": "c1200-epfl1808-2122-block-d0cd743688853465",
+      "result": "holds",
+      "record": "House, core (51 m from san toma, 728 m from the Rialto–San Marco spine): timber, 1 storey, 3.1 m, clay-roof-tile, 1500 estimate 2 storeys. The height follows the method (3.1 m timber storeys) and the bottom of the setting’s storey range, capped by the 1500 estimate; the covering follows the rule for its wall and setting; the wall material is the edition’s (altinella brick for masonry). All six grades hold at C with the reasoning recorded."
+    },
+    {
+      "draw": 11,
+      "id": "c1200-epfl1808-15189-block-f15d632176f8af9f",
+      "result": "holds",
+      "record": "House, core (63 m from san silvestro, 265 m from the Rialto–San Marco spine): timber, 1 storey, 3.1 m, shingle, 1500 estimate 2 storeys. The height follows the method (3.1 m timber storeys) and the bottom of the setting’s storey range, capped by the 1500 estimate; the covering follows the rule for its wall and setting; the wall material is the edition’s (altinella brick for masonry). All six grades hold at C with the reasoning recorded."
+    },
+    {
+      "draw": 12,
+      "id": "c1200-epfl1808-751-block-30584c2d122bfce7",
+      "result": "holds",
+      "record": "House, core (28 m from san stin, 685 m from the Rialto–San Marco spine): altinella-brick, 2 storeys, 8.88 m, shingle, 1500 estimate 2 storeys. The height follows the method (Dorigo’s domus a statio) and the top of the setting’s storey range, capped by the 1500 estimate; the covering follows the rule for its wall and setting; the wall material is the edition’s (altinella brick for masonry). All six grades hold at C with the reasoning recorded."
+    },
+    {
+      "id": "medieval-rialto-west-bank",
+      "result": "fails",
+      "fixed": true,
+      "record": "Roof D failed: the feature is open ground drawn flat, and the accuracy standard reserves N for the roof of open ground, water or paving, as PRs #266 and #267 applied to the same kind of feature elsewhere. Fixed in this PR (data/early-medieval.json): roof N. Re-checked: holds. The other grades hold; the ground or water height stays D, which the note’s unresolved level supports."
+    },
+    {
+      "id": "medieval-grand-canal",
+      "result": "holds",
+      "record": "Water. Position and footprint C for the broad route; height D for the unresolved bed and level; roof N; date C. Appearance D holds as a conservative grade, but see the flag on its inconsistency with c. 1346."
+    },
+    {
+      "id": "medieval-rialto-market-open",
+      "result": "fails",
+      "fixed": true,
+      "record": "Roof D failed: the feature is open ground drawn flat, and the accuracy standard reserves N for the roof of open ground, water or paving, as PRs #266 and #267 applied to the same kind of feature elsewhere. Fixed in this PR (data/early-medieval.json): roof N. Re-checked: holds. The other grades hold; the ground or water height stays D, which the note’s unresolved level supports."
+    },
+    {
+      "id": "medieval-badoer-low-ground",
+      "result": "fails",
+      "fixed": true,
+      "record": "Roof D failed: the feature is open marsh drawn flat, and the accuracy standard reserves N for the roof of open ground, water or paving, as PRs #266 and #267 applied to the same kind of feature elsewhere. Fixed in this PR (data/early-medieval.json): roof N. Re-checked: holds. The other grades hold; the ground or water height stays D, which the note’s unresolved level supports."
+    },
+    {
+      "id": "medieval-rialto-boats",
+      "result": "fails",
+      "fixed": true,
+      "record": "Detailed-site feature (Ponte di Rialto). Position, footprint, height, appearance and date C hold, with the crossing on boats documented for the late twelfth century. Roof C failed on the audited revision: the open crossing has no roof, and the note applied the grade to the deck. PR #271, merged before this review’s PR, grades it N with that reason. Re-checked: holds; no grade D."
+    },
+    {
+      "id": "medieval-san-silvestro-palace",
+      "result": "holds",
+      "record": "The 1164 palatium record and the 1182 grant (Corner, via Dorigo) date the palace; the volume is illustrative and graded C throughout."
+    },
+    {
+      "id": "c1200-church-san-cassiano",
+      "result": "holds",
+      "record": "Parish church. Position C on the 1808 parcel holding the parish point; footprint, height and roof C from Dorigo’s recurrent plan and the San Nicolò al Lido model; appearance C (altinella brick, no stone); date C from the research layer’s first secure date, which precedes the edition. All six grades hold."
+    },
+    {
+      "id": "c1200-church-san-giacomo-di-rialto",
+      "result": "holds",
+      "record": "Parish church. Position C on the 1808 parcel holding the parish point; footprint, height and roof C from Dorigo’s recurrent plan and the San Nicolò al Lido model; appearance C (altinella brick, no stone); date C from the research layer’s first secure date, which precedes the edition. All six grades hold."
+    },
+    {
+      "id": "c1200-church-san-silvestro",
+      "result": "holds",
+      "record": "Parish church. Position C on the 1808 parcel holding the parish point; footprint, height and roof C from Dorigo’s recurrent plan and the San Nicolò al Lido model; appearance C (altinella brick, no stone); date B from the research layer’s first secure date, which precedes the edition. All six grades hold."
+    },
+    {
+      "id": "c1200-church-san-toma",
+      "result": "holds",
+      "record": "Parish church. Position C on the 1808 parcel holding the parish point; footprint, height and roof C from Dorigo’s recurrent plan and the San Nicolò al Lido model; appearance C (altinella brick, no stone); date B from the research layer’s first secure date, which precedes the edition. All six grades hold."
+    },
+    {
+      "id": "c1200-palace-ca-barzizza",
+      "result": "fails",
+      "attribute": "date",
+      "record": "Palace. Position, footprint, height, roof and appearance C hold. Date C fails: the record gives only Dorigo’s date, ‘Early thirteenth century, with interventions over about 150 years.’, which does not support the building standing by c. 1200. The same research layer keeps Ca’ Foscolo (first half of the thirteenth century), Ca’ Palmieri-Pesaro (about 1225) and the church of San Polo (first secure date 1224) out of c. 1200."
+    },
+    {
+      "id": "c1200-palace-ca-businello",
+      "result": "fails",
+      "attribute": "date",
+      "record": "Palace. Position, footprint, height, roof and appearance C hold. Date C fails: the record gives only Dorigo’s date, ‘Early thirteenth century.’, which does not support the building standing by c. 1200. The same research layer keeps Ca’ Foscolo (first half of the thirteenth century), Ca’ Palmieri-Pesaro (about 1225) and the church of San Polo (first secure date 1224) out of c. 1200."
+    },
+    {
+      "id": "c1200-palace-ca-dona-dolcetti",
+      "result": "fails",
+      "attribute": "date",
+      "record": "Palace. Position, footprint, height, roof and appearance C hold. Date C fails: the record gives only Dorigo’s date, ‘Early thirteenth century. The portico was gone before 1500.’, which does not support the building standing by c. 1200. The same research layer keeps Ca’ Foscolo (first half of the thirteenth century), Ca’ Palmieri-Pesaro (about 1225) and the church of San Polo (first secure date 1224) out of c. 1200."
+    },
+    {
+      "id": "c1200-canal-rio-de-la-pergola",
+      "result": "holds",
+      "record": "Reach of a canal filled after the edition (rio-de-la-pergola-fill). Position and footprint C on the register’s course, height and roof N with the reason, appearance C as open water, date C from the register. All six grades hold."
+    },
+    {
+      "id": "c1200-canal-rio-de-le-carampane",
+      "result": "holds",
+      "record": "Reach of a canal filled after the edition (rio-de-le-carampane-fill). Position and footprint C on the register’s course, height and roof N with the reason, appearance C as open water, date C from the register. All six grades hold."
+    },
+    {
+      "id": "c1200-canal-rio-de-san-silvestro",
+      "result": "holds",
+      "record": "Reach of a canal filled after the edition (rio-de-san-silvestro-fill). Position and footprint C on the register’s course, height and roof N with the reason, appearance C as open water, date C from the register. All six grades hold."
+    },
+    {
+      "id": "c1200-canal-rio-de-sant-aponal",
+      "result": "holds",
+      "record": "Reach of a canal filled after the edition (rio-de-sant-aponal-fill). Position and footprint C on the register’s course, height and roof N with the reason, appearance C as open water, date C from the register. All six grades hold."
+    },
+    {
+      "id": "c1200-canal-rio-dei-nomboli",
+      "result": "holds",
+      "record": "Reach of a canal filled after the edition (rio-dei-nomboli-fill). Position and footprint C on the register’s course, height and roof N with the reason, appearance C as open water, date C from the register. All six grades hold."
+    },
+    {
+      "id": "c1200-canal-rio-del-parucheta",
+      "result": "holds",
+      "record": "Reach of a canal filled after the edition (rio-del-parucheta-fill). Position and footprint C on the register’s course, height and roof N with the reason, appearance C as open water, date C from the register. All six grades hold."
+    }
+  ],
+  "flags": [
+    {
+      "id": "c1200-parish-core-san-polo",
+      "ids": [
+        "c1200-epfl1808-584-block-0cb92696d637f4ee",
+        "c1200-epfl1808-582-block-0cb92696d637f4ee"
+      ],
+      "record": "These units are core houses because they lie within 100 m of San Polo, which the research lists for c. 1200 although its first secure date is 1224 and the landmark module therefore draws no church there. The two modules use different rules; the setting still holds at C."
+    },
+    {
+      "id": "medieval-grand-canal",
+      "record": "Appearance D in c. 1200 against C in c. 1346 for the same water, and C for every canal reach; a conservative grade, not scored."
+    }
+  ],
+  "bakeCorrections": [
+    {
+      "id": "early-thirteenth-century-palaces",
+      "attribute": "date",
+      "ids": [
+        "c1200-palace-ca-barzizza",
+        "c1200-palace-ca-businello",
+        "c1200-palace-ca-dona-dolcetti"
+      ],
+      "files": [
+        "data/period-city/medieval-edges.json",
+        "scripts/period_city/medieval_landmarks.py",
+        "data/period-city/blocks-c1200.geojson.gz"
+      ],
+      "fix": {
+        "en": "Give the three palaces c1346 only in medieval-edges.json, as for Ca’ Foscolo and Ca’ Palmieri-Pesaro, and rebuild the c. 1200 landmarks and block export; or cite a source that dates their fabric before about 1200 and state it in the date reasoning.",
+        "it": "Assegnare ai tre palazzi la sola edizione c1346 in medieval-edges.json, come per Ca’ Foscolo e Ca’ Palmieri-Pesaro, e rigenerare i monumenti e l’esportazione a isolati del 1200 circa; oppure citare una fonte che dati le loro murature a prima del 1200 circa e indicarla nella motivazione della data."
+      }
+    }
+  ],
+  "otherCorrections": [],
+  "visual": {
+    "method": "Fixed cameras from scripts/review-cameras.mjs (src/review-cameras.js) on a local build of the reviewed revision, 1280 × 800, Chrome",
+    "files": [
+      "san-polo-c1200-overview",
+      "san-polo-c1200-boundary"
+    ],
+    "observation": "The houses, plots and canals read at working water; the Rialto crossing on boats and the open market ground show; no house stands in a canal and no later form appears."
+  },
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final review · San Polo (Claude)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "The sample fails 7 of 169 applicable checks (4.1%). Three open ground and marsh features and the boat crossing carried a roof grade where none applies, now N in this PR and PR #271, and Ca’ Barzizza, Ca’ Businello and Ca’ Donà-Dolcetti, which Dorigo dates to the early thirteenth century, stand in c. 1200 although the same research keeps comparable dates out of the edition. Removing them, or recording why they stand, needs the medieval landmark records and block export rebuilt.",
+      "it": "Il campione non supera 7 verifiche applicabili su 169 (4,1%). Tre elementi di terreno aperto e palude e il passaggio su barche avevano un grado di copertura dove la copertura non esiste, ora N con questa PR e con la PR #271, e Ca’ Barzizza, Ca’ Businello e Ca’ Donà-Dolcetti, che Dorigo data all’inizio del Duecento, compaiono nel 1200 circa benché la stessa ricerca escluda dall’edizione date analoghe. Toglierli, o motivarne la presenza, richiede di rigenerare le schede dei monumenti medievali e l’esportazione a isolati."
+    },
+    "record": "/reviews/district-audits/san-polo-c1200-independent-final.json"
+  }
+}
