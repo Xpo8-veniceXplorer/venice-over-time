@@ -212,8 +212,8 @@
   }
  },
  "imageSheets": {
-  "en": "Each sampled wall was overlaid on the frames listed under imagery at the stated bounding box. The sheets are not committed. Each WMS or export URL reproduces the frame.",
-  "it": "Ogni muro campionato è stato sovrapposto ai fotogrammi elencati in imagery, entro il riquadro indicato. Le tavole non sono incluse nel repository. Ogni URL WMS o di esportazione riproduce il fotogramma."
+  "en": "Each sampled wall was overlaid on the frames listed under imagery at the stated bounding box. The sheets are not committed. Each WMS URL requests the reviewed extent from the dated MASE series.",
+  "it": "Ogni muro campionato è stato sovrapposto ai fotogrammi elencati in imagery, entro il riquadro indicato. Le tavole non sono incluse nel repository. Ogni URL WMS richiede il riquadro esaminato dalla serie MASE datata."
  },
  "ordinary": [
   {

@@ -8,8 +8,8 @@
  "date": "2026-11-28",
  "record": "/reviews/district-audits/dorsoduro-today-research.json",
  "note": {
-  "en": "Sources for Today are registered and dated: the 15 November 2026 extract, the 30 March 2025 WorldView-3 image and the CTRN eaves. The pinned CTRN snapshot is not adequate for outlines. Of its 30,832 records, 30,299 keep only three vertices: 11,738 are triangles and 18,561 enclose no area. 917 of the 923 Dorsoduro survey walls are drawn from the triangles. The event list lacks the 2017–2019 opening of the Cubo court that separates Today from 1997.",
-  "it": "Le fonti per Oggi sono registrate e datate: l’estratto del 15 novembre 2026, l’immagine WorldView-3 del 30 marzo 2025 e le gronde CTRN. La copia fissata della CTRN non è adeguata per le sagome. Dei suoi 30.832 record, 30.299 conservano solo tre vertici: 11.738 sono triangoli e 18.561 non racchiudono alcuna area. 917 dei 923 muri di rilievo di Dorsoduro derivano dai triangoli. Nell’elenco degli eventi manca l’apertura della corte del Cubo nel 2017–2019, che distingue Oggi dal 1997."
+  "en": "Sources for Today are registered and dated: the 15 November 2026 extract, the 30 March 2025 WorldView-3 image and the CTRN eaves. The pinned CTRN snapshot is not adequate for outlines. Of its 30,832 records, 30,299 keep only three vertices: 11,695 are triangles and 18,604 enclose no area. 917 of the 923 Dorsoduro survey walls are drawn from the triangles. The event list lacks the 2017–2019 opening of the Cubo court that separates Today from 1997.",
+  "it": "Le fonti per Oggi sono registrate e datate: l’estratto del 15 novembre 2026, l’immagine WorldView-3 del 30 marzo 2025 e le gronde CTRN. La copia fissata della CTRN non è adeguata per le sagome. Dei suoi 30.832 record, 30.299 conservano solo tre vertici: 11.695 sono triangoli e 18.604 non racchiudono alcuna area. 917 dei 923 muri di rilievo di Dorsoduro derivano dai triangoli. Nell’elenco degli eventi manca l’apertura della corte del Cubo nel 2017–2019, che distingue Oggi dal 1997."
  },
  "provenance": {
   "en": "Run by the implementation agent that made this branch’s corrections. Independence comes from the separate independent stage, run by a reviewer from another model family.",
@@ -231,8 +231,8 @@
  },
  "adequacy": {
   "ctrnGeometry": {
-   "en": "The CTRN eaves values trace exactly for every sampled survey wall. The snapshot geometry keeps three vertices for 30,299 records (11,738 triangles and 18,561 with no area), so it cannot support outlines.",
-   "it": "Le quote di gronda CTRN corrispondono per ogni muro di rilievo campionato. La geometria della copia conserva tre vertici per 30.299 record (11.738 triangoli e 18.561 senza area), per cui non può sostenere le sagome."
+   "en": "The CTRN eaves values trace exactly for every sampled survey wall. The snapshot geometry keeps three vertices for 30,299 records (11,695 triangles and 18,604 with no area), so it cannot support outlines.",
+   "it": "Le quote di gronda CTRN corrispondono per ogni muro di rilievo campionato. La geometria della copia conserva tre vertici per 30.299 record (11.695 triangoli e 18.604 senza area), per cui non può sostenere le sagome."
   },
   "osmTags": {
    "en": "The pipeline’s OSM tag snapshot omits the building value, so church, hut and industrial outlines are typed as housing.",

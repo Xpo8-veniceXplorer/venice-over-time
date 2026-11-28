@@ -245,8 +245,8 @@
  },
  "adequacy": {
   "ctrnGeometry": {
-   "en": "The CTRN eaves values trace exactly for every sampled survey wall. The snapshot geometry keeps three vertices for 30,299 records (11,738 triangles and 18,561 with no area), so it cannot support outlines.",
-   "it": "Le quote di gronda CTRN corrispondono per ogni muro di rilievo campionato. La geometria della copia conserva tre vertici per 30.299 record (11.738 triangoli e 18.561 senza area), per cui non può sostenere le sagome."
+   "en": "The CTRN eaves values trace exactly for every sampled survey wall. The snapshot geometry keeps three vertices for 30,299 records (11,695 triangles and 18,604 with no area), so it cannot support outlines.",
+   "it": "Le quote di gronda CTRN corrispondono per ogni muro di rilievo campionato. La geometria della copia conserva tre vertici per 30.299 record (11.695 triangoli e 18.604 senza area), per cui non può sostenere le sagome."
   },
   "osmTags": {
    "en": "The pipeline’s OSM tag snapshot omits the building value, so church, hut and industrial outlines are typed as housing.",

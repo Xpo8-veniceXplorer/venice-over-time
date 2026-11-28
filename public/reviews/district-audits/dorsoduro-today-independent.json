@@ -12,11 +12,11 @@
   "it": "L’inquadratura fissa sul confine mostra linee di copertura frammentate, dovute ai muri di rilievo CTRN triangolari, che tagliano anche i muri OSM vicini. Tutti gli 85 elementi di chiese elencati mostrano facciate domestiche. Il punteggio del curatore supera la soglia del 2%, e l’elenco degli eventi non documenta la trasformazione del Cubo tra il 1997 e Oggi. Il settore torna a una nuova elaborazione."
  },
  "method": {
-  "en": "Independent review by GPT Sol (gpt-6.2-sol, high reasoning effort), a different model family from the author, on PR #246 in 2 round(s). The reviewer reproduced both draws and mandatory sets, checked the CTRN snapshot, façade resolver and pipeline rows, viewed both fixed Dorsoduro cameras in 1997 and Today in Chrome, and ran the focused tests.",
-  "it": "Revisione indipendente di GPT Sol (gpt-6.2-sol, ragionamento elevato), di una famiglia di modelli diversa da quella dell’autore, sulla PR #246 in 2 tornata/e. Il revisore ha riprodotto le due estrazioni e le voci obbligatorie, ha verificato la copia CTRN, il risolutore delle facciate e le righe della pipeline, ha osservato in Chrome le due inquadrature fisse di Dorsoduro nel 1997 e in Oggi e ha eseguito i test mirati."
+  "en": "Independent review by GPT Sol (gpt-6.2-sol, high reasoning effort), a different model family from the author, on PR #246 in 3 rounds. The reviewer reproduced both draws and mandatory sets, checked the CTRN snapshot, façade resolver and pipeline rows, viewed both fixed Dorsoduro cameras in 1997 and Today in Chrome, and ran the focused tests.",
+  "it": "Revisione indipendente di GPT Sol (gpt-6.2-sol, ragionamento elevato), di una famiglia di modelli diversa da quella dell’autore, sulla PR #246 in 3 tornate. Il revisore ha riprodotto le due estrazioni e le voci obbligatorie, ha verificato la copia CTRN, il risolutore delle facciate e le righe della pipeline, ha osservato in Chrome le due inquadrature fisse di Dorsoduro nel 1997 e in Oggi e ha eseguito i test mirati."
  },
  "pullRequest": 246,
- "reviewedHead": "ffe10ed8104a81cdb22ab4426388655fb9ec5cda",
+ "reviewedHead": "02df50c778d90ba168acaf5d2953500c5787e1a0",
  "reasons": [
   {
    "en": "The fixed boundary view shows fragmented rooflines. CTRN record 2833203 is a genuine triangle whose 9.07 m eaves match the tile, and triangle survey walls take about 31% of draw 1’s 1997 outline.",
@@ -34,7 +34,7 @@
  "openItems": [
   {
    "en": "Re-acquire the CTRN outlines or draw matched OSM outlines at CTRN eaves, then re-bake Today and draw a fresh sample.",
-   "it": "Riacquisire le sagome CTRN oppure disegnare le sagome OSM corrispondenti alla gronda CTRN, poi rielaborare Oggi ed estrarre un nuovo campione."
+   "it": "Riacquisire le sagome CTRN oppure disegnare le sagome OSM corrispondenti alla quota di gronda CTRN, poi rielaborare Oggi ed estrarre un nuovo campione."
   },
   {
    "en": "Apply the church and building-type corrections in the Today editor record.",
@@ -54,6 +54,15 @@
   {
    "round": 2,
    "head": "ffe10ed8104a81cdb22ab4426388655fb9ec5cda",
+   "verdict": "changes",
+   "rows": {
+    "1997": "corrections-required",
+    "today": "corrections-required"
+   }
+  },
+  {
+   "round": 3,
+   "head": "02df50c778d90ba168acaf5d2953500c5787e1a0",
    "verdict": "changes",
    "rows": {
     "1997": "corrections-required",

@@ -212,8 +212,8 @@
   }
  },
  "imageSheets": {
-  "en": "Each sampled wall was overlaid on the frames listed under imagery at the stated bounding box. The sheets are not committed. Each WMS or export URL reproduces the frame.",
-  "it": "Ogni muro campionato è stato sovrapposto ai fotogrammi elencati in imagery, entro il riquadro indicato. Le tavole non sono incluse nel repository. Ogni URL WMS o di esportazione riproduce il fotogramma."
+  "en": "Each sampled wall was overlaid on the image listed under imagery at the stated bounding box. The sheets are not committed. Each Esri export URL reopens the reviewed extent, but it serves the current World Imagery, which may change after the 30 March 2025 capture reviewed here.",
+  "it": "Ogni muro campionato è stato sovrapposto all’immagine elencata in imagery, entro il riquadro indicato. Le tavole non sono incluse nel repository. Ogni URL di esportazione Esri riapre il riquadro esaminato, ma restituisce le immagini World Imagery correnti, che possono cambiare rispetto alla ripresa del 30 marzo 2025 esaminata qui."
  },
  "ordinary": [
   {
@@ -6603,8 +6603,8 @@
     "roof"
    ],
    "problem": {
-    "en": "The WMS GetFeatureInfo response generalises geometry by map scale. In the pinned CTRN snapshot, 30,299 of the 30,832 records keep only three vertices: 11,738 are triangles and 18,561 enclose no area. In Dorsoduro, 917 of the 923 Today survey walls come from the triangles. They remove more than 5% of the 1997 outline from 369 of the 649 OSM stock walls that also stand in 1997.",
-    "it": "La risposta WMS GetFeatureInfo generalizza la geometria secondo la scala. Nella copia fissata della CTRN 30.299 dei 30.832 record conservano solo tre vertici: 11.738 sono triangoli e 18.561 non racchiudono alcuna area. A Dorsoduro 917 dei 923 muri di rilievo di Oggi derivano dai triangoli. Questi sottraggono più del 5% della sagoma del 1997 a 369 dei 649 muri OSM presenti anche nel 1997."
+    "en": "The WMS GetFeatureInfo response generalises geometry by map scale. In the pinned CTRN snapshot, 30,299 of the 30,832 records keep only three vertices: 11,695 are triangles and 18,604 enclose no area. In Dorsoduro, 917 of the 923 Today survey walls come from the triangles. They remove more than 5% of the 1997 outline from 369 of the 649 OSM stock walls that also stand in 1997.",
+    "it": "La risposta WMS GetFeatureInfo generalizza la geometria secondo la scala. Nella copia fissata della CTRN 30.299 dei 30.832 record conservano solo tre vertici: 11.695 sono triangoli e 18.604 non racchiudono alcuna area. A Dorsoduro 917 dei 923 muri di rilievo di Oggi derivano dai triangoli. Questi sottraggono più del 5% della sagoma del 1997 a 369 dei 649 muri OSM presenti anche nel 1997."
    },
    "fix": {
     "en": "Re-acquire each CTRN outline at close scale, as scripts/ctrn-heights.py already does for five Arsenale records, or draw the matched OSM outline at the CTRN eaves. Then re-bake Today. The issue is citywide.",
