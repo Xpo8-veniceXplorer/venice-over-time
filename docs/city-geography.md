@@ -1,6 +1,6 @@
 # Rebuilding the dated geography
 
-The eight scenes use a shared OpenStreetMap extract for schematic building fabric. From 1846 to 1913 the EPFL 1808 parcel volumes replace it inside the six sestieri, and 1997 and Today take the pipeline heights. [Integration, overrides and dated events](period-city.md#in-the-city-bake) The generator joins outlines across source tile boundaries, preserves taller overlapping building parts, and clips ordinary buildings around separately modeled sites and period water. Today uses individual ARPAV survey footprints and eaves where the outlines agree with the modern building fabric. Dated polygons and lines describe selected earlier canals, basins, reclaimed islands and railway works. See the [survey evidence](city-survey-evidence.md) and [edition sources](city-sources.md).
+The eight scenes use a shared OpenStreetMap extract for schematic building fabric. In 1500 and c. 1729 the block-group roof units carried back from the 1808 cadastre replace it inside the six sestieri, from 1846 to 1913 the EPFL 1808 parcel volumes do, and 1997 and Today take the pipeline heights. Elsewhere it takes the parcel pipeline's storey rule up to 1913. [Integration, overrides and dated events](period-city.md#in-the-city-bake) The generator joins outlines across source tile boundaries, preserves taller overlapping building parts, and clips ordinary buildings around separately modeled sites and period water. Today uses individual ARPAV survey footprints and eaves where the outlines agree with the modern building fabric. Dated polygons and lines describe selected earlier canals, basins, reclaimed islands and railway works. See the [survey evidence](city-survey-evidence.md) and [edition sources](city-sources.md).
 
 The two rectangular roofs west of the Accademia crossing are present-day ACTV boarding platforms. The source extract grouped their roofs with buildings, which produced two houses in the 1846 open-channel view. The city and roof bake excludes these two footprints from historical masonry across the seven historical editions. The August 1996 orthophoto shows waterfront activity, but the precise configurations and heights of both contemporary shelters in the historical editions remain unverified. The Today view retains their schematic volumes. [Western platform](https://www.openstreetmap.org/way/138842534) · [Eastern platform](https://www.openstreetmap.org/way/138842420)
 
@@ -17,11 +17,14 @@ uv run --with 'shapely==2.2.0' python scripts/city-geography.py --keep-buildings
 uv run --with 'shapely==2.2.0' python scripts/roofscape-build.py
 node scripts/shore-tiles.mjs
 node scripts/period-city-draws.mjs
+node scripts/listed-facade-exposure.mjs --write
 rm .city-buildings.geojson
 npm test
 ```
 
-Commit the revised surface file, shore lines and building tiles under `public/city/` together with the affected roof chunks and index under `public/roofscape/`. Commit the bake records under `data/period-city/` (`bake-overrides.json`, `tile-evidence.json` and `event-surfaces.json`), the ordinary review downloads, and the fixed draws in `public/reviews/building-draws.json` with the district audit pins that the last command updates. The temporary GeoJSON is only needed for the bake. The running atlas loads the resulting assets from its own static host.
+The listed façade record feeds the bake's keep list, so repeat the five commands until `--write` leaves `data/domestic-facade-retirements.json` unchanged. The [block export](period-city-blocks.md) reads `public/city/revisions.geojson`. If a bake changes a revision that an event names there, such as a lagoon trace, rebuild the export with the command in that page and bake again.
+
+Commit the revised surface file, shore lines and building tiles under `public/city/` together with the affected roof chunks and index under `public/roofscape/`. Commit the bake records under `data/period-city/` (`bake-overrides.json`, `tile-evidence.json` and `event-surfaces.json`), the listed façade record, the ordinary review downloads, and the fixed draws in `public/reviews/building-draws.json` with the district audit pins that `period-city-draws.mjs` updates. The z12 and z13 tiles omit the ridge tier, which the map draws only from zoom 14.5 to 15. The temporary GeoJSON is only needed for the bake. The running atlas loads the resulting assets from its own static host.
 
 The checked-in ARPAV snapshot makes the city bake independent of the live service. These commands refresh the snapshot and the aerial flight-date checks.
 
