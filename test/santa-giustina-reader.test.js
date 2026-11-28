@@ -69,11 +69,14 @@ test('the reader keeps other Castello walls and earlier and later editions outsi
   assert.equal(westBank34[0], 'osm-66393180-f754c59b5e1a2824')
   const roof = features.find(feature => feature.properties.building_id === wallId &&
     feature.properties.tier === 'roof' && active(edition, feature))
+  // The 1808 parcels replace both drawn stock walls in c. 1886, as the frozen draw records, and the
+  // Santa Giustina stock wall in the other 1846–1913 editions.
+  assert.deepEqual([westBank7, westBank34].map(([id]) => draw.frozen.successors[id]), ['epfl1808-9182', 'epfl1808-9160'])
   const controls = [
-    ...[westBank7, westBank34].map(([id, ...point]) => [edition, wallAt(edition, point, id)]),
+    ...[westBank7, westBank34].map(([id, ...point]) => [edition, wallAt(edition, point, draw.frozen.successors[id])]),
     [edition, roof.properties],
-    ['c1863', wallAt('c1863', wing, wallId)],
-    ['1913', wallAt('1913', wing, wallId)],
+    ['c1863', wallAt('c1863', wing, 'epfl1808-15778')],
+    ['1913', wallAt('1913', wing, 'epfl1808-15778')],
     ['today', wallAt('today', wing, wallId)],
     ['today', wallAt('today', west, 'ctrn-2855144-a41552e70e166b21')],
   ]

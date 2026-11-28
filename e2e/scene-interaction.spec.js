@@ -60,9 +60,10 @@ for (const [path, wallY, roofY, ridgeY] of [['/', 354, 318, 284], ['/it/', 354, 
 test('c. 1863 overview roofs open the frontmost building and its roof evidence', async ({ page }) => {
   const dialog = page.getByRole('dialog')
   const roofNote = 'The slope, ridge and covering of this individual roof remain unverified.'
-  for (const [bearing, x, owner] of [
-    [160, 645, 'osm-18041640-cc04045c71c55f0d'],
-    [270, 647, 'osm-19269730-0eb783a5bfcc2ff4'],
+  // From 1846 the 1808 parcels are the frontmost roofs at these pixels.
+  for (const [bearing, x, y, owner] of [
+    [160, 645, 369, 'epfl1808-8604'],
+    [270, 647, 366, 'epfl1808-8599'],
   ]) {
     await page.goto(`/?era=c1863&view=3d&cam=12.34165,45.43714,14.6,55,${bearing}`)
     await expect(map(page)).toHaveAttribute('aria-busy', 'false')
@@ -70,7 +71,7 @@ test('c. 1863 overview roofs open the frontmost building and its roof evidence',
     await page.addStyleTag({ content: '#geography { width: 1280px; height: 576px; }' })
     const canvas = map(page).locator('canvas').first()
     await expect(canvas).toHaveAttribute('height', '576')
-    await page.mouse.click(x, 369)
+    await page.mouse.click(x, y)
     await expect(dialog.locator('.record-id')).toHaveText(`c1863 / ${owner}`)
     await expect(dialog.getByText(roofNote)).toHaveCount(1)
     await expect(dialog.locator('a[href$="/GEO0002960"]')).toHaveCount(0)
@@ -78,9 +79,9 @@ test('c. 1863 overview roofs open the frontmost building and its roof evidence',
     await expect(dialog).toBeHidden()
   }
 
-  // An exposed wall on the second building still opens that building's wall card.
-  await page.mouse.click(651, 372)
-  await expect(dialog.locator('.record-id')).toHaveText('c1863 / osm-19269730-0eb783a5bfcc2ff4')
+  // An exposed wall on the second building, now its 1808 parcel, still opens that building's wall card.
+  await page.mouse.click(652, 374)
+  await expect(dialog.locator('.record-id')).toHaveText('c1863 / epfl1808-8596')
   await expect(dialog.getByText(roofNote)).toHaveCount(0)
   await page.keyboard.press('Escape')
   await expect(dialog).toBeHidden()
@@ -189,7 +190,9 @@ for (const era of ['1846', 'c1863', 'c1886', '1913', '1997']) {
       await page.goto(`${path}?era=${era}&view=3d&cam=12.33739,45.43659,18,60,44`)
       await expect(map(page)).toHaveAttribute('aria-busy', 'false')
       const dialog = page.getByRole('dialog')
-      for (const [x, y, wall] of [[627, 350, true], [640, roofY, false], [ridgeX, ridgeY, false]]) {
+      // In 1997 the height pipeline raises the house in front of the lane face, so only the roof picks remain in view.
+      const picks = [[627, 350, true], [640, roofY, false], [ridgeX, ridgeY, false]].filter(([, , wall]) => era !== '1997' || !wall)
+      for (const [x, y, wall] of picks) {
         await page.mouse.click(x, y)
         await expect(dialog.locator('.record-id')).toHaveText(`${era} / osm-4492680980-d07a8da04fae4d6d`)
         const note = dialog.getByText(/Ramo Calle de Mezo/)

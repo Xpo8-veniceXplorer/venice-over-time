@@ -8,6 +8,9 @@ import draws from '../public/reviews/building-draws.json' with { type: 'json' }
 import { editions, places } from '../src/catalog.js'
 import { featureCard, reviewPanel } from '../src/review-reader.js'
 import { escape as html } from '../src/template.js'
+import { gunzipSync } from 'node:zlib'
+
+const todayHeights = JSON.parse(gunzipSync(readFileSync(new URL('../data/period-city/today-heights.json.gz', import.meta.url))))
 
 const packet = draws.packets.find(({ area, eraId }) => area === audit.area && eraId === audit.edition)
 
@@ -86,10 +89,17 @@ test('Dorsoduro Today anchor tiles retain 75 active IDs and the mapped Santa Mar
     parts += walls.length
     if (row.height.grade === 'C') survey++
     for (const { properties: p } of walls) {
+      // The Today height pipeline replaces the placeholder heights the audit recorded at grade D.
+      if (p.height_source === 'period-city-today') {
+        assert.equal(row.height.grade, 'D', `draw ${row.draw}`)
+        assert.equal(p.height, Math.round(todayHeights[row.id].height * 100) / 100, `draw ${row.draw}`)
+        assert.equal(p.height_grade, 'C', `draw ${row.draw}`)
+        continue
+      }
       assert.equal(p.height, row.height.wallTopM, `draw ${row.draw}`)
       if (row.height.grade === 'C') assert.equal(Number(p.height_source_id), row.height.idedi)
     }
-    if (row.frozenTiersM) {
+    if (row.frozenTiersM && walls.every(({ properties: p }) => p.height_source !== 'period-city-today')) {
       const tiers = Object.fromEntries(active.map(({ properties: p }) => [p.tier, Number(p.height.toFixed(4))]))
       assert.deepEqual(tiers, row.frozenTiersM)
     }

@@ -180,7 +180,7 @@ test('a sampled building reopens at its recorded camera with a readable feature 
   await page.goto('/?era=1846&view=3d')
   await page.locator('[data-review]').click()
   await page.locator('#sample-chooser summary').click()
-  const sample = page.locator('#sample-form option').first()
+  const sample = page.locator('#sample-form option:not([disabled])').first()
   await expect(sample).toBeAttached()
   const id = await sample.getAttribute('value')
   await page.locator('#sample-form button').click()

@@ -11,7 +11,8 @@ import { evidenceEditionIds } from '../src/city-evidence.js'
 import { featureCard } from '../src/review-reader.js'
 
 const wallId = 'osm-19269730-85198f5bbbd31cdc'
-const palaceId = 'osm-19269730-eafcd965bbf33646'
+// The 1808 parcel that replaced the neighbouring stock palace osm-19269730-eafcd965bbf33646 from 1846.
+const palaceId = 'epfl1808-9491'
 const marker = /data-bragora-frontage-evidence/
 const edition = evidenceEditionIds.indexOf('1913')
 const tile = new VectorTile(new Pbf(readFileSync(new URL('../public/city/tiles/16/35015/23462.pbf', import.meta.url))))

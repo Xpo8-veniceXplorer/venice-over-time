@@ -8,6 +8,7 @@ import Pbf from 'pbf'
 import { grassiGarden1913 as garden } from '../src/grassi-garden-1913.js'
 import { featureCard, fixedSampleDisposition } from '../src/review-reader.js'
 import { roofscapeBuffers } from '../src/roofscape.js'
+import { wallAt } from './support/tile-walls.js'
 
 const file = path => readFileSync(new URL('../public/' + path, import.meta.url))
 const anchor = [12.328372, 45.434016]
@@ -22,15 +23,23 @@ test('draw 29 omits just the theatre wall, cap and ridge in 1913', () => {
     const tile = file(`city/tiles/${z}/${Math.floor(x * 2 ** z)}/${Math.floor(y * 2 ** z)}.pbf`)
     const { buildings } = new VectorTile(new Pbf(Uint8Array.from(tile))).layers
     const properties = Array.from({ length: buildings.length }, (_, i) => buildings.feature(i).properties)
+    // From 1846 the 1808 parcel epfl1808-11055 stands on the later theatre site. The 1913 omission
+    // of draw 29 also cuts the parcel, so the garden at the draw anchor stays open.
+    if (z === 16) {
+      assert.equal(wallAt(anchor, 4, z, true)?.properties.building_id, 'epfl1808-11055')
+      assert.equal(wallAt(anchor, 5, z, true), undefined)
+    }
     for (const [id, edition, expected] of [
-      [garden.id, 4, ['wall', 'roof', 'ridge']],
+      [garden.id, 4, []],
+      ['epfl1808-11055', 4, ['wall', 'roof', 'ridge']],
       [garden.id, 5, []],
       [garden.id, 6, ['wall', 'roof', 'ridge']],
       ['osm-19269730-3bc6cc183926c8f5', 5, ['wall', 'roof', 'ridge']],
     ]) {
       const tiers = properties.filter(p => p.building_id === id && p.first <= edition && edition <= p.last)
         .map(p => p.tier)
-      assert.deepEqual(tiers, expected, `tile zoom ${z}, edition ${edition}, ${id}`)
+      // The L-shaped parcel draws its inset ridge cap as two parts.
+      assert.deepEqual(id.startsWith('epfl1808-') ? [...new Set(tiers)] : tiers, expected, `tile zoom ${z}, edition ${edition}, ${id}`)
     }
   }
 })

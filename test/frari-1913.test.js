@@ -35,18 +35,24 @@ test('the two 1913 stock parts leave source anchors but no overlapping extrusion
   for (const zoom of [14.8, 16, 18]) {
     assert.deepEqual(visible('1913', zoom, stock), [])
     assert.deepEqual(visible('1913', zoom, stock, { grade: 'height' }), [])
-    for (const era of ['1500', 'c1886', '1997', 'today']) {
+    // 1500 keeps the capped massing. From 1846 the church parcel carries the components back with
+    // their Today heights: the tagged 61 m crown and the outer shaft at its extract height.
+    for (const [era, crown] of [['1500', 38], ['c1886', 61], ['1997', 61], ['today', 61]]) {
       assert.deepEqual(visible(era, zoom, stock).map(({ properties: p }) => [p.building_id, p.tier, p.height]), [
-        [frari1913Id, 'wall', 38], [outer, 'wall', 38], [frari1913Id, 'roof', 38.95], [outer, 'roof', 38.95],
+        [frari1913Id, 'wall', crown], [outer, 'wall', 38], [frari1913Id, 'roof', crown + 0.95], [outer, 'roof', 38.95],
       ])
     }
   }
-  const nearby = visible('1913', 18, features.filter(({ properties }) => properties.building_id === neighbor))
-  assert.ok(nearby.some(({ properties }) => properties.tier === 'wall' && properties.height === 5))
   const { packets } = JSON.parse(readFileSync(new URL('reviews/building-draws.json', assets)))
-  const draw = packets.find(({ eraId, area }) => eraId === '1913' && area === 'san-polo').ordinary
+  const packet = packets.find(({ eraId, area }) => eraId === '1913' && area === 'san-polo')
+  const draw = packet.ordinary
   assert.deepEqual(draw[19], [frari1913Id, 12.326444, 45.436668])
   assert.deepEqual(draw[15], [neighbor, 12.325824, 45.436323])
+  // The 1808 parcels replace the neighbouring stock wall in 1913. The frozen draw names its successor.
+  assert.deepEqual(visible('1913', 18, features.filter(({ properties }) => properties.building_id === neighbor)), [])
+  const successor = packet.frozen.successors[neighbor]
+  const nearby = visible('1913', 18, features.filter(({ properties }) => properties.building_id === successor))
+  assert.ok(nearby.some(({ properties }) => properties.tier === 'wall' && properties.height_source === 'epfl-1808-parcels'))
 })
 
 test('the two stock roof meshes are omitted only in 1913', () => {

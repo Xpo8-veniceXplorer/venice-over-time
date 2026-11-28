@@ -1,0 +1,135 @@
+import assert from 'node:assert/strict'
+import { readFileSync, readdirSync } from 'node:fs'
+import test from 'node:test'
+import { gunzipSync } from 'node:zlib'
+import tileEvidence from '../data/period-city/tile-evidence.json' with { type: 'json' }
+import events from '../data/period-city/events.json' with { type: 'json' }
+import eventWays from '../data/period-city/event-ways.json' with { type: 'json' }
+import { evidenceCards } from '../src/evidence-cards/index.js'
+import { facadeTypeFor, typeFacadeEligible } from '../src/facade-types.js'
+import { featureCard } from '../src/review-reader.js'
+import { noFacade, parcelSources } from '../src/stock-sources.js'
+import { keptClass, overrides } from './support/bake-overrides.js'
+import { tileFeatures, wallAt } from './support/tile-walls.js'
+
+globalThis.location ??= new URL('https://example.org')
+const eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
+const parcels = JSON.parse(gunzipSync(readFileSync(new URL('../data/period-city/parcels-1846.geojson.gz', import.meta.url))))
+const parcel = id => parcels.features.find(({ properties }) => properties.id === id).properties
+const attributes = ['position', 'footprint', 'height', 'roof', 'appearance', 'date']
+
+// Every feature of the z14 tiles, which hold each wall of the city at least once.
+const overview = readdirSync(new URL('../public/city/tiles/14/', import.meta.url)).flatMap(x =>
+  readdirSync(new URL(`../public/city/tiles/14/${x}/`, import.meta.url)).map(file =>
+    tileFeatures(14, Number(x), Number(file.slice(0, -4))))).flat().map(({ properties }) => properties)
+
+test('a parcel wall appears in 1846–1913 with the grades, height, type and note of its 1808 record', () => {
+  // San Marco II concordance: footprint A and position B (docs/period-city.md).
+  const record = parcel('epfl1808-6639')
+  const walls = overview.filter(p => p.building_id === 'epfl1808-6639' && p.tier === 'wall')
+  assert.ok(walls.length)
+  for (const wall of walls) {
+    assert.equal(wall.height_source, 'epfl-1808-parcels')
+    assert.ok(wall.first >= 2 && wall.last <= 5)
+    assert.equal(wall.height, record.height)
+    assert.equal(wall.facade_type, record.type)
+    assert.deepEqual(attributes.map(attribute => wall[attribute + '_grade']), attributes.map(attribute => record.grades[attribute]))
+    assert.deepEqual(tileEvidence.records[wall.evidence_id].note, record.note)
+  }
+  assert.deepEqual([...new Set(walls.map(wall => wall.position_grade + wall.footprint_grade))], ['BA'])
+  // Every parcel wall carries all six grades and a resolvable evidence key.
+  for (const wall of overview.filter(p => p.tier === 'wall' && parcelSources.includes(p.height_source))) {
+    for (const attribute of attributes) assert.match(wall[attribute + '_grade'], /^[ABC]$/, wall.building_id)
+    assert.ok(Object.hasOwn(tileEvidence.records, wall.evidence_id), wall.building_id)
+    assert.ok(wall.first >= 2 && wall.last <= 5, wall.building_id)
+  }
+})
+
+test('the inspector shows the parcel grades and its pipeline note in English and Italian', () => {
+  const wall = overview.find(p => p.building_id === 'epfl1808-6639' && p.tier === 'wall')
+  const record = parcel('epfl1808-6639')
+  for (const [locale, form, position] of [['en', 'Building from the 1808 cadastre', 'B · Depicted'],
+    ['it', 'Edificio dal catasto del 1808', 'B · Raffigurato']]) {
+    const card = featureCard(eras[wall.first], 'ordinary-building', locale, wall)
+    assert.ok(card.includes(form), locale)
+    assert.ok(card.includes(`${eras[wall.first]} / epfl1808-6639`), locale)
+    assert.ok(card.includes(record.note[locale].replaceAll('’', '&#39;').split('. ')[0]) ||
+      card.includes(record.note[locale].split('. ')[0]), locale)
+    const grades = [...card.matchAll(/<summary>([A-D]) · /g)].slice(0, 6).map(([, grade]) => grade)
+    assert.deepEqual(grades, attributes.map(attribute => record.grades[attribute]), locale)
+    assert.ok(card.includes(position), locale)
+    assert.ok(card.includes('https://doi.org/10.5281/zenodo.16761169'), locale)
+  }
+})
+
+test('the Strada Nova parcels stand in 1846 and the 1871 cut opens the street from c. 1886', () => {
+  const { effect } = events.events.find(({ id }) => id === 'strada-nova-cut')
+  const course = eventWays.ways['163084742'].geometry.coordinates
+  const points = course.slice(1).map(([lng, lat], i) => [(lng + course[i][0]) / 2, (lat + course[i][1]) / 2])
+  for (const edition of [2, 3, 4, 5]) {
+    const hits = points.map(point => wallAt(point, edition, 16, true)?.properties)
+    if (effect.before.includes(edition)) {
+      // The cut follows existing calli and campi in places. Elsewhere the 1808 houses stand across it.
+      assert.ok(hits.filter(Boolean).length >= points.length / 3, eras[edition])
+      assert.ok(hits.filter(Boolean).every(p => p.height_source === 'epfl-1808-parcels'), eras[edition])
+    } else {
+      assert.deepEqual(hits.filter(Boolean), [], eras[edition])
+    }
+  }
+  const cited = overview.filter(p => p.tier === 'wall' && String(p.event_ids).split(',').includes('strada-nova-cut'))
+  assert.ok(cited.length > 20)
+  assert.ok(cited.every(p => p.height_source === 'epfl-1808-parcels'))
+  assert.ok(cited.some(p => effect.after.includes(p.first)))
+  assert.ok(Object.hasOwn(tileEvidence.events, 'strada-nova-cut'))
+})
+
+test('no ordinary wall keeps a placeholder height in 1846–Today outside the documented exceptions', () => {
+  const unexplained = []
+  for (const wall of overview) {
+    if (wall.tier !== 'wall' || wall.height_source !== 'atlas-modern-massing' || wall.height_grade !== 'D') continue
+    for (let edition = Math.max(2, wall.first); edition <= Math.min(7, wall.last); edition++) {
+      const reason = edition <= 5 ? keptClass(edition, wall.building_id) : overrides.modernKept[eras[edition]][wall.building_id]
+      // Outside the six sestieri (Giudecca, San Giorgio, San Michele and the port) and on land made
+      // after 1808 no parcel exists. Individual and special walls keep their reviewed massing.
+      if (!reason || !/^(outside-1808-coverage|post-1808-ground|bespoke|special|individual|signed-review)/.test(reason)) {
+        unexplained.push(`${eras[edition]}/${wall.building_id}`)
+      }
+    }
+  }
+  assert.deepEqual([...new Set(unexplained)], [])
+  // The pipeline heights replace every other placeholder in 1997 and Today.
+  for (const era of ['1997', 'today']) assert.ok(overrides.pipelineHeights[era] > 5000, era)
+})
+
+test('every 1846–1913 evidence card keeps its stock wall and still opens its card', () => {
+  const cards = evidenceCards.flatMap(({ id, edition, match, slot }) => [edition].flat()
+    .filter(era => [2, 3, 4, 5].includes(eras.indexOf(era)))
+    .flatMap(era => [match.building ?? match.sample ?? []].flat()
+      .filter(building => building.startsWith('osm-')).map(building => ({ id, era, building, slot }))))
+  assert.ok(cards.length >= 10)
+  for (const { era, building } of cards) {
+    // Outside the six sestieri the stock stays as it was.
+    assert.ok(['bespoke', 'outside-1808-coverage'].includes(keptClass(eras.indexOf(era), building)), `${era}/${building}`)
+  }
+  // The 1913 Bragora frontage card still resolves on its baked wall.
+  const wall = overview.find(p => p.building_id === 'osm-19269730-85198f5bbbd31cdc' && p.tier === 'wall' &&
+    p.first <= 5 && p.last >= 5)
+  assert.equal(wall.height_source, 'atlas-modern-massing')
+  for (const locale of ['en', 'it']) {
+    assert.match(featureCard('1913', 'ordinary-building', locale, { ...wall, facade_id: 'castello-bragora-1913' }), /data-bragora-frontage-evidence/)
+  }
+})
+
+test('churches, towers and other non-houses carry the no-façade type and draw no type façade', () => {
+  const none = overview.filter(p => p.tier === 'wall' && p.facade_type === noFacade)
+  assert.ok(none.some(p => p.height_source === 'epfl-1808-parcels'))
+  assert.ok(none.some(p => p.height_source === 'period-city-persisted'))
+  assert.ok(none.some(p => p.height_source === 'period-city-today'))
+  for (const wall of none.slice(0, 200)) {
+    assert.equal(typeFacadeEligible(eras[wall.first], wall), false, wall.building_id)
+  }
+  const house = { building_id: 'test-house', tier: 'wall', base: 0, height: 12, first: 2, last: 5, height_source: 'epfl-1808-parcels' }
+  assert.equal(typeFacadeEligible('1846', { ...house, facade_type: 'palazzetto' }), true)
+  assert.deepEqual(facadeTypeFor({ ...house, facade_type: 'palazzetto' }), { type: 'palazzetto', basis: 'tiles' })
+  assert.equal(typeFacadeEligible('1846', { ...house, facade_type: noFacade }), false)
+})

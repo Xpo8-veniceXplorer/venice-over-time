@@ -5,6 +5,7 @@ import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
 import { evidenceEditionIds } from '../src/city-evidence.js'
 import { featureCard } from '../src/review-reader.js'
+import { wallAt } from './support/tile-walls.js'
 
 const wallId = 'osm-19269730-b2739173ca103e06'
 const inlandId = 'osm-19269730-3da0fd2de4db98aa'
@@ -68,7 +69,9 @@ test('the Barbarigo note stays off nearby walls, roof and ridge picks, inactive 
     assert.doesNotMatch(featureCard(edition, 'modern-water', locale, wall), section)
     for (const [index, era] of evidenceEditionIds.entries()) {
       if (era === edition) continue
-      const eraWall = palace.find(part => part.tier === 'wall' && active(part, index))
+      // In 1846–c. 1886 the 1808 parcel at the palace anchor replaces the stock wall.
+      const eraWall = palace.find(part => part.tier === 'wall' && active(part, index)) ??
+        wallAt([wall.building_lon, wall.building_lat], index)?.properties
       assert.ok(eraWall, era)
       assert.doesNotMatch(featureCard(era, 'ordinary-building', locale, eraWall), section, era)
     }

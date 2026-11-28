@@ -8,6 +8,7 @@ import { evidenceEditionIds } from '../src/city-evidence.js'
 import { domesticFacadeFor } from '../src/domestic-facades.js'
 import { featureCard } from '../src/review-reader.js'
 import { installSceneDoubles } from './support/scene-entry.js'
+import { wallAt } from './support/tile-walls.js'
 
 const wallId = 'osm-20223010-e6d950de06605680'
 const marker = /data-casa-zane-1846-evidence/
@@ -25,8 +26,13 @@ function active(part, era) {
 function partOfHouse(tier, era = '1846') {
   const part = records.find(part => active(part, era) &&
     part.properties.building_id === wallId && part.properties.tier === tier)
-  assert.ok(part, `${era} ${tier}`)
-  return part
+  // After 1846 the 1808 parcel at the house anchor replaces the stock wall.
+  const anchor = records.find(part => active(part, '1846') && part.properties.building_id === wallId &&
+    part.properties.tier === 'wall').properties
+  const successor = part ?? (tier === 'wall' && ['c1863', 'c1886', '1913'].includes(era)
+    ? wallAt([anchor.building_lon, anchor.building_lat], evidenceEditionIds.indexOf(era)) : undefined)
+  assert.ok(successor, `${era} ${tier}`)
+  return successor
 }
 
 test('Casa degli Zane grades the photographed forms, 1846 continuity and placement separately in both languages', () => {

@@ -2,7 +2,8 @@ import { expect, test } from '@playwright/test'
 
 const mosto = 'osm-19269730-c711f427fe6cb9bd'
 const dolfin = 'osm-19269730-821931ceb79590b1'
-const zago = 'osm-19269730-cb6b657f785ee5e4'
+// From 1846 the 1808 parcel stands in place of the Ca’ Zago stock wall osm-19269730-cb6b657f785ee5e4.
+const zago = 'epfl1808-7874'
 const canalView = '12.33583,45.43970,18,60,57'
 const rearView = '12.33592,45.43976,18,60,236'
 
@@ -48,7 +49,8 @@ for (const [path, shift, mostoTitle, dolfinTitle, heightLimit, roofLimit] of [
     await close()
 
     await open('1913', rearView)
-    await pick(625, 418, '1913', mosto)
+    // From 1846 the 1808 parcel behind the house hides the former rear pick.
+    await pick(635, 410, '1913', mosto)
     await expect(evidence).toHaveCount(0)
     await close()
 
