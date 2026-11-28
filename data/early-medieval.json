@@ -477,7 +477,7 @@
         "height": 0,
         "label": {"en": "Rialto bank by San Bartolomeo", "it": "Riva di Rialto verso San Bartolomeo"},
         "note": {"en": "The bank links San Bartolomeo and the Rialto approach to the canal-front houses. Its overall outline is schematic.", "it": "La riva collega San Bartolomeo e l’accesso a Rialto alle case sul canale. Il contorno generale è indicativo."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
         "sourceIds": ["med-dorigo", "med-paolino", "med-barbari", "med-modern-map"],
         "site": "medieval-rialto"
       }
@@ -597,7 +597,7 @@
         "height": 0,
         "label": {"en": "Grand Canal · rivus altus", "it": "Canal Grande · rivus altus"},
         "note": {"en": "The principal bends link the two Rialto banks, the Cannaregio mouth and the south entrance. The ribbon gives connectivity and an illustrative width.", "it": "Le anse principali collegano le due rive di Rialto, lo sbocco di Cannaregio e l’imbocco meridionale. La fascia indica la continuità del corso e una larghezza indicativa."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
         "sourceIds": ["med-dorigo", "med-paolino", "med-barbari", "med-modern-map"],
         "site": "medieval-rialto"
       }
@@ -1057,7 +1057,7 @@
         "height": 0,
         "label": {"en": "San Giorgio Maggiore abbey site", "it": "Sito abbaziale di San Giorgio Maggiore"},
         "note": {"en": "The abbey’s 982 grant names a church, a vineyard and reclaimable ground. The patch suggests the extent of the precinct in the two later editions. Its boundaries and pre-Palladian buildings are unresolved.", "it": "La donazione del 982 cita una chiesa, una vigna e terre bonificabili. L’area suggerisce l’estensione del complesso nelle due edizioni successive. I confini e gli edifici precedenti a Palladio rimangono incerti."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
         "sourceIds": ["med-san-giorgio", "med-dorigo", "med-barbari", "med-modern-map"],
         "site": "medieval-san-marco-mercatoria"
       }
