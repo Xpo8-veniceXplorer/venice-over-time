@@ -67,23 +67,26 @@ test('ordinary map selection opens both layers of c. 1200 Rialto evidence', asyn
       app.get('info').close()
     }
 
-    const parish = hit('early-sites', 'early-site-volume', 'medieval-san-polo-early')
+    // Block groups replace the representative San Polo volumes. Units whose centre the terrain
+    // puts on marsh at high water are not drawn in that scenario.
+    await waitFor(() => map.getSource('early-blocks').data.features.length > 0)
     const flats = hit('early-landscape', 'early-landscape', 'c1200-rivoalto-flats-1')
     const stableGround = hit('early-landscape', 'early-landscape', 'c1200-rivoalto-north-2')
-    const classify = coordinate => [flats, stableGround].find(({ geometry: { coordinates: [outer, ...holes] } }) =>
-      insideFootprint(coordinate, outer) && holes.every(hole => !insideFootprint(coordinate, hole)))?.properties
-    assert.deepEqual(parish.geometry.coordinates.map(([ring]) => {
+    const on = (ground, { geometry: { coordinates: [ring] } }) => {
       const vertices = ring.slice(0, -1)
       const centre = [0, 1].map(axis => vertices.reduce((sum, p) => sum + p[axis], 0) / vertices.length)
-      const { id, classification } = classify(centre)
-      return [id, classification]
-    }), [
-      ...Array(3).fill([flats.id, water === 'high' ? 'marsh' : 'land']),
-      [stableGround.id, 'land'],
-    ])
-    map.foreground = [parish, flats]
+      const [outer, ...holes] = ground.geometry.coordinates
+      return insideFootprint(centre, outer) && holes.every(hole => !insideFootprint(centre, hole))
+    }
+    const units = map.getSource('early-blocks').data.features
+      .filter(({ properties }) => properties.area === 'san-polo' && properties.kind === 'roof-unit')
+    assert.equal(units.some(unit => on(flats, unit)), water !== 'high')
+    const unit = units.find(unit => on(stableGround, unit))
+    assert.ok(unit, 'a San Polo unit on stable ground')
+    map.foreground = [{ ...unit, source: 'early-blocks', layer: map.getLayer('early-block-volume') }, stableGround]
     map.fire('click', { point: app.click, lngLat: map.getCenter() })
-    await waitFor(() => dialog.innerHTML.includes('c1200 / medieval-san-polo-early'))
+    await waitFor(() => dialog.innerHTML.includes('c1200 / ' + unit.properties.id))
+    assert.ok(dialog.innerHTML.includes('House in a block group'))
     app.get('info').close()
 
     for (const fragment of [flats, hit('early-landscape', 'early-landscape', 'c1200-rivoalto-flats-2')]) {

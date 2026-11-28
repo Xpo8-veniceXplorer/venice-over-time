@@ -93,6 +93,7 @@ export function mountMap(
   let firstLoadMs
   let lastSwitchMs
   let roofsBusy = false
+  let blocksBusy = false
   let sceneLoading = false
   /** @type {ReturnType<typeof import('./engraving.js').createPeriodSceneLayer> | undefined} */
   let periodLayer
@@ -175,6 +176,16 @@ export function mountMap(
     const image = cityPavingImage(id) ?? earlyPiazzaImage(id)
     if (image) primary.addImage(id, image)
   })
+  primary.on('style.load', () => {
+    if (!renderers.attachEarlyBlocks || current.mode !== 'early') return
+    const load = renderers.attachEarlyBlocks(primary, { eraId: current.id, water })
+    blocksBusy = true
+    host.setAttribute('aria-busy', 'true')
+    load.catch(error => console.error(error)).finally(() => {
+      blocksBusy = false
+      primary.triggerRepaint()
+    })
+  })
   if (city) {
     primary.on('style.load', () => {
       if (!renderers.createPeriodSceneLayer || primaryContextLost || pendingStyle || primary.getLayer('period-scene')) return
@@ -207,7 +218,8 @@ export function mountMap(
   primary.on('click', event => {
     if (sceneLoading || primaryContextLost || !primary.isStyleLoaded()) return
     if (current.mode === 'early') {
-      const layers = ['early-site-locator', 'early-site-roof-cap', 'early-site-upper-wall', 'early-site-volume', 'early-site-outline', 'early-site', 'early-landscape-uncertainty',
+      const layers = ['early-site-locator', 'early-site-roof-cap', 'early-site-upper-wall', 'early-site-volume', 'early-site-outline',
+        'early-block-volume', 'early-block-footprint', 'early-block-plots', 'early-site', 'early-landscape-uncertainty',
         'early-landscape-ink', 'early-landscape'].filter(id => primary.getLayer(id))
       if (!layers.length) return
       const features = primary.queryRenderedFeatures(event.point, { layers })
@@ -216,7 +228,8 @@ export function mountMap(
       const landmark = periodLayer?.pickLandmark(event.point, primary.getCanvas(), features)
       if (landmark) return onInspect('early-site', { id: landmark })
 
-      const site = features.find(feature => feature.source === 'early-sites' && feature.properties.id)
+      const site = features.find(feature => ['early-sites', 'early-blocks'].includes(feature.source) && feature.properties.id)
+      if (site?.source === 'early-blocks') return onInspect('early-block', { id: site.properties.id })
       if (current.id === 'c1346' && water === 'high' && site?.properties.terrainOverlay) {
         const marsh = features.find(feature => feature.layer.id === 'early-landscape' && feature.properties.classification === 'marsh')
         if (marsh) return onInspect('early-landscape', { id: marsh.properties.id })
@@ -291,7 +304,7 @@ export function mountMap(
     }
   })
   primary.on('idle', () => {
-    if (sceneLoading || roofsBusy || primaryContextLost || !(city || current.mode === 'early')) return
+    if (sceneLoading || roofsBusy || blocksBusy || primaryContextLost || !(city || current.mode === 'early')) return
     host.setAttribute('aria-busy', 'false')
     if (styleStarted !== undefined && !baseFailed) {
       const ms = Math.round(performance.now() - styleStarted)

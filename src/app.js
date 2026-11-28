@@ -352,6 +352,7 @@ async function renderMap() {
       }
       const renderers = {
         earlyStyle: early ? earlyRenderer.earlyStyle : undefined,
+        attachEarlyBlocks: early && !state.terrainReference ? earlyRenderer.attachEarlyBlocks : undefined,
         northernLagoonSiteBounds: early ? earlyRenderer.northernLagoonSiteBounds : undefined,
         cityStyle: legacyCity ? reconstruction.cityStyle : undefined,
         createPeriodSceneLayer: legacyCity ? reconstruction.createPeriodSceneLayer
@@ -373,6 +374,7 @@ async function renderMap() {
         onInspect(layer, properties, opener) {
           if (layer === 'bovolo-courtyard') return openBovolo()
           if (layer === 'early-site') return openEarlyReview(properties.id)
+          if (layer === 'early-block') return showEarlyReader(reader => reader.earlyBlockCard(properties.id, findEra(), locale))
           if (layer === 'early-landscape') return openEarlyTerrain(properties.id)
           if (layer === 'district-traces') return showTrace(traceFromHits(properties), opener)
           const recordId = properties.building_id || properties.id

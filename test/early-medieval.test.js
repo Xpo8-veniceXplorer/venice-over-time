@@ -356,7 +356,7 @@ test('c. 1346 Arsenale water records share an uninked edge and keep their extern
   }
 })
 
-test('Castello localities have scoped grades and one illustrative tile roof', () => {
+test('Castello localities have scoped grades and block groups replace the illustrative tile roof', () => {
   const id = 'medieval-castello-late'
   const markerIds = ['zanipolo-gothic-works', 'san-biagio-granary', 'sant-elena-site']
   const sites = earlySiteFeatures('c1346').features
@@ -372,11 +372,13 @@ test('Castello localities have scoped grades and one illustrative tile roof', ()
   assert.deepEqual([earlierSheds, laterSheds].map(f => [f.properties.kind, f.properties.height]), [['building', 6.4], ['building', 6.4]])
   assert.equal(earlierSheds.geometry.coordinates.length, 2)
   assert.equal(laterSheds.geometry.coordinates.length, 3)
-  const houses = sites.find(f => f.properties.id === id)
+  // The record stays readable. The c. 1346 block groups draw the houses instead.
+  const houses = earlySiteRecord(id, 'c1346')
   assert.equal(houses.properties.height, 6.5)
   assert.deepEqual(houses.properties.grades, { position: 'C', footprint: 'D', height: 'D', roof: 'D', appearance: 'D', date: 'C' })
+  assert.ok(!sites.some(f => f.properties.id === id))
   for (const water of ['low', 'working', 'high']) {
-    assert.equal(earlyOrdinaryRoofs('c1346', sites, water).filter(roof => roof.id === id).length, 1)
+    assert.ok(!earlyOrdinaryRoofs('c1346', sites, water).some(roof => roof.id === id))
   }
   for (const [locale, store, types] of [
     ['en', 'Public stores near San Biagio', 'wall and roof shades are illustrative'],
@@ -458,22 +460,23 @@ test('the San Gregorio cards distinguish parish records and the Saloni portico f
 })
 
 
-test('c. 1200 Cannaregio keeps regional position evidence and renders unassigned settlement forms', () => {
+test('c. 1200 Cannaregio keeps regional position evidence while block groups replace its settlement forms', () => {
   const era = 'c1200'
   const group = 'medieval-cannaregio-early'
   const { properties: massing } = earlySiteRecord(group, era)
   assert.deepEqual(massing.grades, {
     position: 'C', footprint: 'D', height: 'D', roof: 'D', appearance: 'D', date: 'D',
   })
+  const absorbed = earlySiteFeatures(era, undefined, undefined, { absorbed: true }).features
+  assert.equal(absorbed.find(feature => feature.properties.id === group).geometry.coordinates.length, 4)
   for (const water of ['low', 'working', 'high']) {
     const sites = earlySiteFeatures(era).features
-    assert.equal(sites.find(feature => feature.properties.id === group).geometry.coordinates.length, 4)
+    assert.ok(!sites.some(feature => feature.properties.id === group))
     assert.ok(!earlyOrdinaryRoofs(era, sites, water).some(roof => roof.id === group))
     const style = earlyStyle(era, { water })
-    const rendered = style.sources['early-sites'].data.features.find(feature => feature.properties.id === group).properties
-    assert.deepEqual([rendered.wall_colour, rendered.material_grade, rendered.colour_grade], ['#8b8277', 'D', 'D'])
+    assert.ok(!style.sources['early-sites'].data.features.some(feature => feature.properties.id === group))
   }
-  assert.ok(earlyOrdinaryRoofs('c1346', earlySiteFeatures('c1346').features).some(roof => roof.id === 'medieval-cannaregio-late'))
+  assert.ok(!earlyOrdinaryRoofs('c1346', earlySiteFeatures('c1346').features).some(roof => roof.id === 'medieval-cannaregio-late'))
   for (const locale of ['en', 'it']) {
     const featureCard = earlyFeatureCard(group, era, undefined, locale)
     assert.match(featureCard, /4 m/)

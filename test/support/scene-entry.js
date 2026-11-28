@@ -64,7 +64,12 @@ class TestMap {
   }
 
   getCanvas() { return canvas }
-  getSource(id) { return this.style.sources[id] }
+  getSource(id) {
+    const source = this.style.sources[id]
+    // GeoJSON sources filled after the style loads, such as the early block groups.
+    if (source?.type === 'geojson') source.setData ??= data => { source.data = data }
+    return source
+  }
   getLayer(id) { return this.layers.get(id) ?? this.style.layers.find(layer => layer.id === id) }
   addImage(id, image) { this.images.set(id, image) }
   isStyleLoaded() { return true }
@@ -153,7 +158,8 @@ export function installSceneDoubles() {
     history: { replaceState: (_, __, url) => setURL(url), pushState: (_, __, url) => setURL(url) },
     ResizeObserver: class { observe() {} disconnect() {} },
     MutationObserver: class { observe() {} disconnect() {} },
-    fetch: async path => new Response(await readFile(new URL(path.slice(1), publicRoot))),
+    // Module assets such as the early block groups resolve to file URLs beside the sources.
+    fetch: async path => new Response(await readFile(path instanceof URL ? path : new URL(path.slice(1), publicRoot))),
     sceneEntryDoubles: {
       maplibre: { ...maplibregl, Map: class extends TestMap {
         constructor(options) { super(options); maps.push(this) }
