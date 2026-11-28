@@ -307,6 +307,38 @@ test('a footprint mostly on wet ground is hidden, measured over the footprint', 
   assert.ok(wetShare(footprintSamples(house(3)), ground) >= 0.5 && wetShare(footprintSamples(house(7)), ground) < 0.5)
 })
 
+test('a channel across the middle of a footprint hides it even when its corners are dry', () => {
+  const era = 'c1200'
+  const ground = wetGround(era, 'working')
+  const wet = point => wetShare([point], ground) === 1
+  // Find a crossing of the Grand Canal near Rialto: a wet run between dry banks along one parallel.
+  const step = 2 / 78100
+  let crossing
+  for (let lat = 45.4360; lat < 45.4400 && !crossing; lat += 0.0002) {
+    let start
+    for (let lng = 12.3300; lng < 12.3400; lng += step) {
+      if (wet([lng, lat]) && start === undefined && !wet([lng - step, lat])) start = lng
+      if (start !== undefined && !wet([lng, lat])) {
+        const width = lng - start
+        // The channel covers the middle 60% of a 4 m deep house reaching a third of its width onto each bank.
+        const [west, east] = [start - width / 3, lng + width / 3]
+        const [south, north] = [lat - 2 / 111100, lat + 2 / 111100]
+        const corners = [[west, south], [east, south], [east, north], [west, north]]
+        if (width > 15 / 78100 && corners.every(corner => !wet(corner))) crossing = { corners, bank: [west, south, start - width / 12, north] }
+        start = undefined
+      }
+    }
+  }
+  assert.ok(crossing, 'a Grand Canal crossing with dry banks')
+  const house = (coordinates, id) => ({ type: 'Feature', geometry: { type: 'Polygon', coordinates: [[...coordinates, coordinates[0]]] }, properties: { id } })
+  const [west, south, bankEast, north] = crossing.bank
+  const blocks = /** @type {any} */ ({ edition: era, visible: new Map(), parts: [
+    house(crossing.corners, 'across-the-canal'),
+    house([[west, south], [bankEast, south], [bankEast, north], [west, north]], 'on-the-bank'),
+  ] })
+  assert.deepEqual(visibleEarlyBlocks(blocks, 'working').features.map(({ properties }) => properties.id), ['on-the-bank'])
+})
+
 test('houses on wet ground in a water scenario are not drawn', () => {
   // An independent, offset sample: no drawn footprint is more than 60% wet.
   const fine = rings => {
@@ -417,6 +449,18 @@ test('block cards give grades, reasoning and sources in English and Italian', ()
       // The replaced records stay in the evidence selector.
       const review = earlyReview(edition, { reading: undefined, arcades: '', inspection: '' }, locale)
       for (const id of absorbedBlockIds[era]) assert.ok(review.includes(`<option value="${id}"`), `${era}: ${id} in the selector`)
+    }
+    // A plot on documented open ground gives the share it was drawn from, not the setting's.
+    const documented = parts(era).find(({ properties }) => properties.kind === 'open-plot' && properties.documented)?.properties
+    assert.ok(documented, `${era}: a documented open plot`)
+    const rule = blocks.documented[documented.documented]
+    for (const locale of ['en', 'it']) {
+      const card = earlyBlockCard(documented.id, editions(locale).find(({ id }) => id === era), locale)
+      const share = new Intl.NumberFormat(locale).format(rule.share * 100)
+      assert.ok(card.includes(locale === 'en' ? `assumed share of ${share}% for documented open ground` : `quota ipotizzata del ${share}% per i terreni liberi documentati`), `${era} / ${locale}`)
+      assert.ok(card.includes(rule.label[locale]))
+      const setting = blocks.profiles[documented.setting].shares.open * 100
+      if (setting !== rule.share * 100) assert.ok(!card.includes(locale === 'en' ? `assumed share of ${setting}% for this setting` : `del ${setting}% per questo ambito`))
     }
     // Groups that replace a representative group link to its record.
     const replacing = [...blocks.groups.values()].find(({ properties }) => properties.absorbs?.length).properties

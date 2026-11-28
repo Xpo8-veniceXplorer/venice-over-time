@@ -505,11 +505,12 @@ const blockMaterials = {
 
 const gradeOrder = ['A', 'B', 'C', 'D']
 
-/** Grades and reasoning of one setting's houses or open plots. An open plot has no walls or roof. */
-function blockEvidence(profile, plot) {
+/** Grades and reasoning of one setting's houses or open plots. An open plot has no walls or roof.
+ * A plot on documented open ground keeps the share it was drawn from. */
+function blockEvidence(profile, plot, documented) {
   return {
     grades: plot ? profile.plotGrades : profile.grades,
-    reasoning: plot ? { ...profile.reasoning, ...profile.plotReasoning } : profile.reasoning,
+    reasoning: plot ? { ...profile.reasoning, ...profile.plotReasoning, ...documented?.reasoning } : profile.reasoning,
   }
 }
 
@@ -528,11 +529,13 @@ export function earlyBlockCard(id, era, locale) {
   const entries = []
   for (const member of members) {
     const plot = member.kind === 'open-plot'
-    const entry = entries.find(item => item.setting === member.setting && item.plot === plot)
+    const documented = plot && member.documented ? blocks.documented[member.documented] : undefined
+    const entry = entries.find(item => item.setting === member.setting && item.plot === plot && item.documented === documented)
     if (entry) entry.count++
-    else entries.push({ setting: member.setting, plot, count: 1, ...blockEvidence(blocks.profiles[member.setting], plot) })
+    else entries.push({ setting: member.setting, plot, documented, count: 1, ...blockEvidence(blocks.profiles[member.setting], plot, documented) })
   }
-  const label = entry => `${blocks.profiles[entry.setting].label[locale]} · ${entry.plot ? t.plots : t.houses}`
+  const label = entry => [blocks.profiles[entry.setting].label[locale], entry.plot ? t.plots : t.houses,
+    entry.documented?.label[locale]].filter(Boolean).join(' · ')
   const grades = Object.fromEntries(evidenceAttributes.map(attribute => {
     const values = entries.map(entry => entry.grades[attribute]).filter(grade => grade !== 'N')
     return [attribute, values.length ? values.reduce((worst, grade) => gradeOrder.indexOf(grade) > gradeOrder.indexOf(worst) ? grade : worst) : 'N']

@@ -137,6 +137,73 @@ export function wetGround(eraId, water) {
   })
 }
 
+const edgeCell = 0.0005
+
+/** @param {[number, number][]} points @returns {[number, number, number, number]} */
+function boundingBox(points) {
+  const xs = points.map(([x]) => x), ys = points.map(([, y]) => y)
+  return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]
+}
+
+/**
+ * The wet-ground boundary edges, filed by grid cell. A long edge is filed by the cells along it.
+ * @param {ReturnType<typeof wetGround>} ground @returns {Map<string, number[][]>}
+ */
+function edgeIndex(ground) {
+  const index = new Map()
+  const file = (x, y, edge) => {
+    const key = Math.floor(x / edgeCell) + ',' + Math.floor(y / edgeCell)
+    if (!index.has(key)) index.set(key, [])
+    index.get(key).push(edge)
+  }
+  for (const { rings } of ground) for (const ring of rings) {
+    for (let i = 1; i < ring.length; i++) {
+      const edge = [...ring[i - 1], ...ring[i]]
+      const steps = Math.ceil(Math.hypot(edge[2] - edge[0], edge[3] - edge[1]) / (edgeCell / 2)) || 1
+      const cells = new Set()
+      for (let step = 0; step <= steps; step++) {
+        const x = edge[0] + (edge[2] - edge[0]) * step / steps, y = edge[1] + (edge[3] - edge[1]) * step / steps
+        // The neighbouring cells catch an edge that clips a cell corner between samples.
+        for (const dx of [-1, 0, 1]) for (const dy of [-1, 0, 1]) cells.add(`${Math.floor(x / edgeCell) + dx},${Math.floor(y / edgeCell) + dy}`)
+      }
+      for (const key of cells) {
+        const [cx, cy] = key.split(',').map(Number)
+        file((cx + 0.5) * edgeCell, (cy + 0.5) * edgeCell, edge)
+      }
+    }
+  }
+  return index
+}
+
+/** Whether a segment meets an axis-aligned box (Liang–Barsky).
+ * @param {number[]} edge @param {[number, number, number, number]} box */
+function segmentInBox(edge, [west, south, east, north]) {
+  const [x1, y1, x2, y2] = edge
+  let low = 0, high = 1
+  const dx = x2 - x1, dy = y2 - y1
+  for (const [p, q] of [[-dx, x1 - west], [dx, east - x1], [-dy, y1 - south], [dy, north - y1]]) {
+    if (p === 0) {
+      if (q < 0) return false
+    } else {
+      const t = q / p
+      if (p < 0) low = Math.max(low, t)
+      else high = Math.min(high, t)
+      if (low > high) return false
+    }
+  }
+  return true
+}
+
+/** @param {[number, number, number, number]} box @param {Map<string, number[][]>} index */
+function boundaryInBox(box, index) {
+  for (let cx = Math.floor(box[0] / edgeCell); cx <= Math.floor(box[2] / edgeCell); cx++) {
+    for (let cy = Math.floor(box[1] / edgeCell); cy <= Math.floor(box[3] / edgeCell); cy++) {
+      if (index.get(cx + ',' + cy)?.some(edge => segmentInBox(edge, box))) return true
+    }
+  }
+  return false
+}
+
 /**
  * The share of a footprint's sample points on wet ground.
  * @param {[number, number][]} samples @param {ReturnType<typeof wetGround>} ground
@@ -160,11 +227,11 @@ export function visibleEarlyBlocks(blocks, water) {
   let visible = blocks.visible.get(water)
   if (visible) return visible
   const ground = wetGround(blocks.edition, water)
+  const edges = edgeIndex(ground)
   visible = { type: 'FeatureCollection', features: blocks.parts.filter(({ geometry }) => {
-    // Most footprints lie wholly on one class. Only a footprint whose corners disagree is sampled across.
     const corners = geometry.coordinates[0].slice(0, -1).map(([x, y]) => /** @type {[number, number]} */ ([x, y]))
-    const wet = corners.filter(point => onWetGround(point, ground)).length
-    if (wet === 0 || wet === corners.length) return wet === 0
+    // With no wet-ground boundary inside its box, a footprint lies wholly on one class.
+    if (!boundaryInBox(boundingBox(corners), edges)) return !onWetGround(corners[0], ground)
     return wetShare(footprintSamples(geometry.coordinates), ground) < 0.5
   }) }
   blocks.visible.set(water, visible)

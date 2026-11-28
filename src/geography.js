@@ -94,6 +94,13 @@ export function mountMap(
   let lastSwitchMs
   let roofsBusy = false
   let blocksBusy = false
+  // Only the request of the current style may clear the busy state or report a failure.
+  let blocksRequest = 0
+  // Replacing or removing the style retires its block request.
+  function retireBlocks() {
+    blocksRequest++
+    blocksBusy = false
+  }
   let sceneLoading = false
   /** @type {ReturnType<typeof import('./engraving.js').createPeriodSceneLayer> | undefined} */
   let periodLayer
@@ -176,11 +183,9 @@ export function mountMap(
     const image = cityPavingImage(id) ?? earlyPiazzaImage(id)
     if (image) primary.addImage(id, image)
   })
-  // Only the request of the current style may clear the busy state or report a failure.
-  let blocksRequest = 0
   primary.on('style.load', () => {
-    const request = ++blocksRequest
-    blocksBusy = false
+    retireBlocks()
+    const request = blocksRequest
     if (!renderers.attachEarlyBlocks || current.mode !== 'early') return
     blocksBusy = true
     host.setAttribute('aria-busy', 'true')
@@ -405,6 +410,7 @@ export function mountMap(
         // A style lost before its first frame has no snapshot to restore.
         if (pendingStyle || !primary.style) {
           pendingStyle = false
+          retireBlocks()
           primary.setStyle(style(), { diff: false })
         }
         if (fittingNorthern) fitNorthern()
@@ -614,6 +620,7 @@ export function mountMap(
         if (city || early || wasEarly || view === 'historic' || previous === 'historic') {
           removePeriodScene()
           roofsBusy = false
+          retireBlocks()
           styleStarted = performance.now()
           baseFailed = false
           if (city || early) host.setAttribute('aria-busy', 'true')
@@ -704,6 +711,7 @@ export function mountMap(
       observer.disconnect()
       comparison?.remove()
       removePeriodScene()
+      retireBlocks()
       primary.remove()
       host.replaceChildren()
       host.removeAttribute('aria-busy')

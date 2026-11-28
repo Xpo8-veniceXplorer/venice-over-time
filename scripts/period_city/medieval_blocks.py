@@ -232,6 +232,19 @@ def italian(number):
     return number.replace('.', ',')
 
 
+def documented_record(rule, name):
+    """The documented open ground near a parish church, with the share its plots were drawn from."""
+    share = percent(rule['share'])
+    return dict(
+        en=rule['en'], it=rule['it'], share=rule['share'], label=dict(en=name, it=name),
+        reasoning=dict(appearance=dict(
+            en=f'Within {PARISH_RADIUS_M} m of {name} the lot is drawn as an open plot, yard or garden from an assumed share '
+               f'of {share}% for documented open ground. {rule["en"]} No source gives the share, so it is a modeling assumption.',
+            it=f'Entro {PARISH_RADIUS_M} m da {name} il lotto è disegnato libero, come terreno, corte od orto, secondo una quota '
+               f'ipotizzata del {italian(share)}% per i terreni liberi documentati. {rule["it"]} Nessuna fonte indica la quota, '
+               'che è quindi un’ipotesi di modello.')))
+
+
 def setting_profiles(edition, mix):
     brick_en, brick_it = MATERIAL_LABELS[BRICK[edition]]
     profiles = {}
@@ -287,8 +300,8 @@ def setting_profiles(edition, mix):
                     en='The 1808 parcel stands in for a medieval lot. Dorigo’s deeds describe small plots of 15 to 30 feet a side and domus lots of 60 by 90 Roman feet, the same scale as the parcels. No survey of this date exists.',
                     it='La particella del 1808 sostituisce un lotto medievale. Gli atti citati da Dorigo descrivono piccoli lotti di 15–30 piedi di lato e lotti di domus di 60 per 90 piedi romani, alla stessa scala delle particelle. Non esiste un rilievo di questa data.'),
                 height=dict(
-                    en=f'The research gives these storeys for this setting: “{shares["storeys"]["en"]}” Masonry houses take the top of that range and timber houses the bottom. No unit has more storeys than its 1500 estimate, so a few fall below the range. Masonry houses take Dorigo’s domus a statio heights: 4.45 m for one storey, 30 Roman feet (8.9 m) for two and 42 feet (12.4 m) for three. These storeys are taller than the 3.1 m typology storey of the 1500 massing, so a masonry house can stand higher than its 1500 unit. Timber houses take the 3.1 m storey.',
-                    it=f'La ricerca indica per questo ambito: “{shares["storeys"]["it"]}” Le case in muratura prendono il valore più alto dell’intervallo e quelle in legno il più basso. Nessuna unità ha più piani della stima del 1500, perciò alcune restano sotto l’intervallo. Le case in muratura prendono le altezze della domus a statio di Dorigo: 4,45 m per un piano, 30 piedi romani (8,9 m) per due e 42 piedi (12,4 m) per tre. Questi piani sono più alti del piano tipologico di 3,1 m del volume del 1500, perciò una casa in muratura può superare la sua unità del 1500. Le case in legno prendono il piano di 3,1 m.'),
+                    en=f'The research gives these storeys for this setting: “{shares["storeys"]["en"]}” Masonry houses take the top of that range and timber houses the bottom. No unit has more storeys than its 1500 estimate, so a few fall below the range. Masonry houses take Dorigo’s domus a statio heights: 30 Roman feet (8.9 m) for two storeys and 42 feet (12.4 m) for three. One masonry storey is modeled as 4.45 m, half the two-storey height, which is an assumption. These storeys are taller than the 3.1 m typology storey of the 1500 massing, so a masonry house can stand higher than its 1500 unit. Timber houses take the 3.1 m storey.',
+                    it=f'La ricerca indica per questo ambito: “{shares["storeys"]["it"]}” Le case in muratura prendono il valore più alto dell’intervallo e quelle in legno il più basso. Nessuna unità ha più piani della stima del 1500, perciò alcune restano sotto l’intervallo. Le case in muratura prendono le altezze della domus a statio di Dorigo: 30 piedi romani (8,9 m) per due piani e 42 piedi (12,4 m) per tre. Un piano in muratura è modellato a 4,45 m, metà dell’altezza di due piani, come ipotesi. Questi piani sono più alti del piano tipologico di 3,1 m del volume del 1500, perciò una casa in muratura può superare la sua unità del 1500. Le case in legno prendono il piano di 3,1 m.'),
                 roof=dict(
                     en=f'The covering is drawn for each unit from the research share for this setting: {tile}% clay tile. Untiled masonry houses, and untiled timber houses in the parish cores, take shingle, as on the masonry house roofed with shingle at San Marco in 1161. Other timber houses take straw thatch. The ridge follows the 1500 frontage. The pitch is inferred from the covering.',
                     it=f'Il manto è estratto per ogni unità dalla quota della ricerca per questo ambito: {italian(tile)}% in coppi. Le case in muratura senza coppi, e quelle in legno dei nuclei parrocchiali, hanno scandole, come la casa in muratura coperta di scandole a San Marco nel 1161. Le altre case in legno hanno tetti di paglia. Il colmo segue il fronte del 1500. La pendenza è desunta dal manto.'),
@@ -517,8 +530,7 @@ def build(blocks, edges, events, exported):
         collections[edition] = dict(
             type='FeatureCollection', edition=edition, method='docs/period-city-medieval-blocks.md',
             sources=source_catalogue(blocks, edges), profiles=profiles,
-            documented={rule['core']: dict(en=rule['en'], it=rule['it'], share=rule['share'])
-                        for rule, _ in documented},
+            documented={rule['core']: documented_record(rule, cores_by_id[rule['core']]['name']) for rule, _ in documented},
             features=all_features)
         summary[edition] = dict(
             blockGroups=len(group_features), roofUnits=len(roofed), openPlots=len(open_plots),
