@@ -209,5 +209,5 @@ export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', wa
       if (member) return member.grade
     }
     return grades.get(id) ?? 'D'
-  } : undefined, eraId, earlyBlockEditions.includes(eraId) ? earlyBlockRoofs({ eraId, water, grade, onBusy }) : undefined)
+  } : undefined, eraId, earlyBlockEditions.includes(eraId) ? earlyBlockRoofs({ eraId, grade, onBusy }) : undefined)
 }

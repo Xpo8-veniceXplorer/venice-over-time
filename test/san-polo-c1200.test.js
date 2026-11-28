@@ -69,7 +69,7 @@ test('ordinary map selection opens both layers of c. 1200 Rialto evidence', asyn
     }
 
     // Block groups replace the representative San Polo volumes. Units the terrain puts wholly
-    // on marsh at high water are not drawn in that scenario.
+    // on marsh at high water stay drawn, standing in the water.
     await waitFor(() => map.getSource('early-blocks').data.features.length > 0)
     const flats = hit('early-landscape', 'early-landscape', 'c1200-rivoalto-flats-1')
     const stableGround = hit('early-landscape', 'early-landscape', 'c1200-rivoalto-north-2')
@@ -85,8 +85,7 @@ test('ordinary map selection opens both layers of c. 1200 Rialto evidence', asyn
       const [outer, ...holes] = ground.geometry.coordinates
       return ring.every(point => insideFootprint(point, outer) && holes.every(hole => !insideFootprint(point, hole)))
     }
-    if (water === 'high') assert.ok(!units.some(unit => wholly(flats, unit)))
-    else assert.ok(units.some(unit => wholly(flats, unit)))
+    assert.ok(units.some(unit => wholly(flats, unit)))
     const unit = units.find(unit => on(stableGround, unit))
     assert.ok(unit, 'a San Polo unit on stable ground')
     map.foreground = [{ ...unit, source: 'early-blocks', layer: map.getLayer('early-block-volume') }, stableGround]

@@ -2,8 +2,9 @@
 
 Each 1500 roof unit is clipped to the edge of built ground of its edition, minus the detailed
 sites, dated waterways and open precincts the early editions already model, the working-water
-channels of the early landscape, and the canals filled between the edition and 1500. Every
-surviving unit is placed in a parish core, on reclaimed ground or in the outskirts. Its walls,
+channels of the early landscape, the canals filled between the edition and 1500, and the canal
+network of medieval_canals.py. Every surviving unit is placed in a parish core, on reclaimed
+ground or in the outskirts. Its walls,
 covering, storeys and any open plot are drawn deterministically from the research shares for
 that setting. See docs/period-city-medieval-blocks.md.
 """
@@ -36,6 +37,8 @@ TO_METRIC = Transformer.from_crs(4326, 32633, always_xy=True).transform
 TO_GEOGRAPHIC = Transformer.from_crs(32633, 4326, always_xy=True).transform
 
 EDITIONS = {'c1200': 1200, 'c1346': 1346}
+# Written by scripts/period_city/medieval_canals.py, which runs first.
+CANALS = {edition: DATA / f'canals-{edition}.geojson.gz' for edition in EDITIONS}
 ATTRIBUTES = ('position', 'footprint', 'height', 'roof', 'appearance', 'date')
 GRID = 0.01
 # The published edges are simplified by 3 m. Widening them by the same amount keeps the
@@ -320,7 +323,7 @@ def setting_profiles(edition, mix):
     return profiles
 
 
-def build(blocks, edges, events, exported, landmark_data):
+def build(blocks, edges, events, exported, landmark_data, canals):
     zones = [(zone, metric(shape(zone['geometry']))) for zone in edges['zones']]
     units_1500 = sorted((f for f in blocks['features'] if f['properties']['kind'] == 'roof-unit'),
                         key=lambda f: f['properties']['id'])
@@ -367,15 +370,18 @@ def build(blocks, edges, events, exported, landmark_data):
         # Churches, campanili and palaces keep clear of the site structures and waterways, and the
         # houses are cut around them.
         kinds = {site['id']: site['kind'] for site in sites}
+        # Clear the exported canals by the simplification, so a simplified house cannot reach into one.
+        network = [('medieval-canals', union_all([metric(shape(f['geometry'])) for f in canals[edition]['features']])
+                    .buffer(SIMPLIFY))]
         blocked = union_all([geometry for identifier, geometry in cuts if kinds.get(identifier) in CUT_KINDS] +
-                            [geometry for _, geometry in channels + masks])
+                            [geometry for _, geometry in channels + masks + network])
         water = union_all([geometry for identifier, geometry in cuts if kinds.get(identifier) == 'water'] +
                           [geometry for _, geometry in channels])
         landmarks, footprints, landmark_summary = build_landmarks(
             edition, year, landmark_data, edges, unit_pairs, geo, land, blocked, water)
         site_cuts = list(cuts)
         cuts += footprints
-        removed = union_all([geometry for _, geometry in cuts + channels + masks])
+        removed = union_all([geometry for _, geometry in cuts + channels + masks + network])
         allowed = land.difference(removed)
         prepare(allowed)
         prepare(removed)
@@ -541,7 +547,7 @@ def build(blocks, edges, events, exported, landmark_data):
             area_units = [f for f in roofed if f['properties']['block_id'] in {g['properties']['id'] for g in area_groups}]
             by_area[area] = dict(blockGroups=len(area_groups), roofUnits=len(area_units),
                                  openPlots=sum(g['properties']['open_plots'] for g in area_groups))
-        cut_areas = {identifier: round(geometry.intersection(land).area) for identifier, geometry in site_cuts + channels + masks
+        cut_areas = {identifier: round(geometry.intersection(land).area) for identifier, geometry in site_cuts + channels + masks + network
                      if geometry.intersects(land)}
         all_features = sorted(group_features + features, key=lambda f: f['properties']['id'])
         collections[edition] = dict(
@@ -606,7 +612,8 @@ def main():
     blocks = json.loads(gzip.decompress(BLOCKS_1500.read_bytes()))
     edges, events, landmark_data = read(EDGES), read(EVENTS), read(LANDMARKS)
     exported = export_sites()
-    collections, summary = build(blocks, edges, events, exported, landmark_data)
+    canals = {edition: json.loads(gzip.decompress(path.read_bytes())) for edition, path in CANALS.items()}
+    collections, summary = build(blocks, edges, events, exported, landmark_data, canals)
     args.output.mkdir(parents=True, exist_ok=True)
     for edition, collection in collections.items():
         encoded = json.dumps(collection, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode('utf-8')
@@ -622,6 +629,7 @@ def main():
         'events.json': sha256(EVENTS.read_bytes()).hexdigest(),
         'medieval-landmarks.json': sha256(LANDMARKS.read_bytes()).hexdigest(),
         'earlySites': sha256(json.dumps(exported, sort_keys=True).encode()).hexdigest(),
+        **{path.name: sha256(path.read_bytes()).hexdigest() for path in CANALS.values()},
     }
     (args.output / 'medieval-blocks-summary.json').write_text(
         json.dumps(summary, sort_keys=True, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')

@@ -9,22 +9,22 @@
       "medieval-san-polo-early": 1.0,
       "medieval-santa-croce-early": 1.0
     },
-    "blockGroups": 945,
+    "blockGroups": 952,
     "byArea": {
       "cannaregio": {
-        "blockGroups": 186,
-        "openPlots": 558,
-        "roofUnits": 1853
+        "blockGroups": 185,
+        "openPlots": 559,
+        "roofUnits": 1852
       },
       "castello": {
-        "blockGroups": 155,
-        "openPlots": 368,
-        "roofUnits": 1383
+        "blockGroups": 163,
+        "openPlots": 397,
+        "roofUnits": 1553
       },
       "dorsoduro": {
         "blockGroups": 156,
         "openPlots": 443,
-        "roofUnits": 1434
+        "roofUnits": 1433
       },
       "giudecca": {
         "blockGroups": 0,
@@ -49,14 +49,14 @@
     },
     "bySetting": {
       "core": {
-        "masonryShare": 0.3064,
+        "masonryShare": 0.3069,
         "openPlots": 177,
-        "openShare": 0.0444,
-        "roofUnits": 3812,
-        "shingleShare": 0.5456,
+        "openShare": 0.0434,
+        "roofUnits": 3903,
+        "shingleShare": 0.5452,
         "storeys": {
-          "1": 2644,
-          "2": 1168
+          "1": 2705,
+          "2": 1198
         },
         "strawShare": 0.0,
         "target": {
@@ -72,18 +72,18 @@
             60
           ]
         },
-        "tileShare": 0.4544
+        "tileShare": 0.4548
       },
       "outskirts": {
-        "masonryShare": 0.0523,
-        "openPlots": 2123,
-        "openShare": 0.3067,
-        "roofUnits": 4798,
-        "shingleShare": 0.0446,
+        "masonryShare": 0.0519,
+        "openPlots": 2153,
+        "openShare": 0.3063,
+        "roofUnits": 4875,
+        "shingleShare": 0.0443,
         "storeys": {
-          "1": 4798
+          "1": 4875
         },
-        "strawShare": 0.8283,
+        "strawShare": 0.8289,
         "target": {
           "masonry": 0.05,
           "masonryRange": [
@@ -97,7 +97,7 @@
             20
           ]
         },
-        "tileShare": 0.1271
+        "tileShare": 0.1268
       }
     },
     "churchSites": {
@@ -137,11 +137,11 @@
       "churchSite": 31,
       "edgeBand": 2,
       "institutional": 13,
-      "openPassage": 274,
-      "outsideOrCut": 3663,
-      "sliver": 967
+      "openPassage": 273,
+      "outsideOrCut": 3447,
+      "sliver": 986
     },
-    "gzipBytes": 730566,
+    "gzipBytes": 742620,
     "landmarks": {
       "campanili": [
         "san-samuele"
@@ -227,7 +227,7 @@
         "ca-dona-dolcetti"
       ]
     },
-    "openPlots": 2300,
+    "openPlots": 2330,
     "outlineOnly1500Groups": [
       "block-before-dogana-da-mar-built",
       "block-before-trinita-cleared-for-salute",
@@ -237,10 +237,13 @@
     "removedM2": {
       "arsenale-vecchio-ground": 18881,
       "c1200-giudecca-channel-1": 2044,
-      "c1200-lagoon-1": 1465,
+      "c1200-lagoon-1": 1084,
       "c1200-medieval-grand-canal-1": 6871,
-      "c1200-olivolo-channel-1": 97919,
-      "c1200-san-marco-basin-1": 95574,
+      "c1200-olivolo-channel-1": 2421,
+      "c1200-olivolo-channel-2": 1,
+      "c1200-san-marco-basin-1": 4644,
+      "c1200-san-marco-basin-2": 0,
+      "c1200-san-marco-basin-3": 0,
       "crociferi-islet": 2763,
       "ducal-basilica": 2929,
       "ducal-basilica-west": 197,
@@ -258,6 +261,7 @@
       "medieval-badoer-low-ground": 3812,
       "medieval-ca-farsetti": 698,
       "medieval-ca-loredan": 618,
+      "medieval-canals": 228426,
       "medieval-cannaregio-channel": 5143,
       "medieval-cannaregio-north-marsh": 1214,
       "medieval-castello-olivolo-channel": 2406,
@@ -277,34 +281,34 @@
       "rio-de-la-maddalena-fill": 534,
       "santa-lucia-church": 5032
     },
-    "roofUnits": 8610
+    "roofUnits": 8778
   },
   "c1346": {
     "absorbed": {
       "medieval-cannaregio-late": 0.871,
-      "medieval-castello-late": 0.696,
+      "medieval-castello-late": 0.97,
       "medieval-dorsoduro-late": 0.884,
       "medieval-rialto-market-late": 1.0,
       "medieval-san-marco-mercatoria-late": 1.0,
       "medieval-san-polo-late": 1.0,
       "medieval-santa-croce-late": 0.995
     },
-    "blockGroups": 1076,
+    "blockGroups": 1109,
     "byArea": {
       "cannaregio": {
-        "blockGroups": 234,
-        "openPlots": 468,
-        "roofUnits": 2479
+        "blockGroups": 233,
+        "openPlots": 469,
+        "roofUnits": 2478
       },
       "castello": {
-        "blockGroups": 184,
-        "openPlots": 296,
-        "roofUnits": 1710
+        "blockGroups": 218,
+        "openPlots": 507,
+        "roofUnits": 2172
       },
       "dorsoduro": {
         "blockGroups": 197,
         "openPlots": 413,
-        "roofUnits": 1975
+        "roofUnits": 1974
       },
       "giudecca": {
         "blockGroups": 0,
@@ -324,19 +328,19 @@
       "santa-croce": {
         "blockGroups": 100,
         "openPlots": 115,
-        "roofUnits": 1214
+        "roofUnits": 1213
       }
     },
     "bySetting": {
       "core": {
-        "masonryShare": 0.6614,
+        "masonryShare": 0.6612,
         "openPlots": 87,
-        "openShare": 0.0196,
-        "roofUnits": 4356,
-        "shingleShare": 0.1258,
+        "openShare": 0.0191,
+        "roofUnits": 4474,
+        "shingleShare": 0.1261,
         "storeys": {
-          "2": 3377,
-          "3": 979
+          "2": 3476,
+          "3": 998
         },
         "strawShare": 0.0,
         "target": {
@@ -352,17 +356,17 @@
             95
           ]
         },
-        "tileShare": 0.8742
+        "tileShare": 0.8739
       },
       "outskirts": {
-        "masonryShare": 0.3782,
-        "openPlots": 1097,
-        "openShare": 0.1613,
-        "roofUnits": 5704,
-        "shingleShare": 0.1336,
+        "masonryShare": 0.3786,
+        "openPlots": 1120,
+        "openShare": 0.1623,
+        "roofUnits": 5782,
+        "shingleShare": 0.1346,
         "storeys": {
-          "1": 3564,
-          "2": 2140
+          "1": 3610,
+          "2": 2172
         },
         "strawShare": 0.2113,
         "target": {
@@ -378,19 +382,19 @@
             80
           ]
         },
-        "tileShare": 0.6552
+        "tileShare": 0.6541
       },
       "reclaimed": {
-        "masonryShare": 0.217,
-        "openPlots": 529,
-        "openShare": 0.4162,
-        "roofUnits": 742,
-        "shingleShare": 0.1065,
+        "masonryShare": 0.2229,
+        "openPlots": 718,
+        "openShare": 0.4167,
+        "roofUnits": 1005,
+        "shingleShare": 0.1025,
         "storeys": {
-          "1": 581,
-          "2": 161
+          "1": 781,
+          "2": 224
         },
-        "strawShare": 0.3477,
+        "strawShare": 0.3483,
         "target": {
           "masonry": 0.225,
           "masonryRange": [
@@ -404,7 +408,7 @@
             70
           ]
         },
-        "tileShare": 0.5458
+        "tileShare": 0.5493
       }
     },
     "churchSites": {
@@ -446,11 +450,11 @@
       "churchSite": 33,
       "edgeBand": 5,
       "institutional": 13,
-      "openPassage": 304,
-      "outsideOrCut": 1963,
-      "sliver": 1027
+      "openPassage": 310,
+      "outsideOrCut": 1251,
+      "sliver": 1062
     },
-    "gzipBytes": 849628,
+    "gzipBytes": 888588,
     "landmarks": {
       "campanili": [
         "san-nicolo-dei-mendicoli",
@@ -539,7 +543,7 @@
         "ca-priuli-bon"
       ]
     },
-    "openPlots": 1713,
+    "openPlots": 1925,
     "outlineOnly1500Groups": [
       "block-before-dogana-da-mar-built",
       "block-before-trinita-cleared-for-salute",
@@ -550,11 +554,19 @@
       "arsenale-nuovo-ground": 51646,
       "bake-santa-chiara": 3538,
       "c1346-giudecca-channel-1": 37283,
-      "c1346-lagoon-1": 79543,
-      "c1346-lagoon-2": 2884,
+      "c1346-lagoon-1": 3931,
+      "c1346-lagoon-2": 1,
+      "c1346-lagoon-3": 327,
       "c1346-medieval-grand-canal-1": 6871,
-      "c1346-olivolo-channel-1": 240421,
-      "c1346-san-marco-basin-1": 115147,
+      "c1346-olivolo-channel-1": 681,
+      "c1346-olivolo-channel-2": 5826,
+      "c1346-olivolo-channel-3": 1,
+      "c1346-olivolo-channel-4": 234,
+      "c1346-olivolo-channel-5": 12,
+      "c1346-olivolo-channel-6": 355,
+      "c1346-san-marco-basin-1": 15983,
+      "c1346-san-marco-basin-2": 0,
+      "c1346-san-marco-basin-3": 21,
       "ducal-baptistery-works": 153,
       "ducal-basilica": 2929,
       "ducal-basilica-narthex-turns": 219,
@@ -580,6 +592,7 @@
       "medieval-ca-loredan": 618,
       "medieval-ca-palmieri-pesaro": 1075,
       "medieval-ca-palmieri-towers": 98,
+      "medieval-canals": 289056,
       "medieval-cannaregio-channel": 5288,
       "medieval-cannaregio-north-marsh": 20819,
       "medieval-castello-olivolo-channel": 9386,
@@ -615,11 +628,13 @@
       "zanipolo-grant": 26120,
       "zirada-hospital": 1964
     },
-    "roofUnits": 10802
+    "roofUnits": 11261
   },
   "inputs": {
     "blocks-1500.geojson.gz": "e5580848ce9416b428b83bf62bd0bbecf39a0b3c4f4aa84f4f04f0d736c4140c",
-    "earlySites": "0b15fd726f90b4db34dc2b649c83592ce933ada954655fa4561552de8afba135",
+    "canals-c1200.geojson.gz": "44468f17a951c992266d3c2770b00ed0893ef56137d79e6bc8c4de5c74259dff",
+    "canals-c1346.geojson.gz": "38159bb0e4a404cdb3cbb8f088fba016d34139fcdcd302b78cddb1c255e9ec46",
+    "earlySites": "6f8bccfddc018a71ef0d241f1ab2e124dc776862accf3190a4b3e0cc5431a1c1",
     "events.json": "c48a179051dcfaf8704d4963bd48c118a4cf9a32d0181ed69e484cf3631c5f05",
     "medieval-edges.json": "f7242012d6d03893ed398bf88e37430b55ee1f61eb1dfa8d5deccdd713f56da0",
     "medieval-landmarks.json": "8c97eca8ef36f2f43bd032c429b473f820a561c62bb20c7542557a2e4b46afc3"

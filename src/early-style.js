@@ -399,7 +399,7 @@ export function earlyStyle(eraId, {
   if (earlyBlockEditions.includes(eraId)) {
     // The block groups arrive after the style loads. See attachEarlyBlocks.
     style.sources['early-blocks'] = { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }
-    style.layers.push(...earlyBlockLayers({ flat, grade }))
+    style.layers.push(...earlyBlockLayers({ flat, grade, water: channelColor }))
   }
   if (!flat) style.layers.push({
     id: 'early-site-volume', type: 'fill-extrusion', source: 'early-sites',

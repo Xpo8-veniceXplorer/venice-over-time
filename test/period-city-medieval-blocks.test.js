@@ -6,7 +6,7 @@ import maplibregl from 'maplibre-gl'
 import { Box3 } from 'three'
 import { editions } from '../src/catalog.js'
 import { absorbedBlockIds } from '../src/early-block-ids.js'
-import { earlyBlockLayers, footprintSamples, prepareEarlyBlocks, visibleEarlyBlocks, wetGround, wetShare } from '../src/early-block-groups.js'
+import { earlyBlockLayers, prepareEarlyBlocks } from '../src/early-block-groups.js'
 import { earlyBlockRoofGroup, roofPitch, roofTriangles } from '../src/early-block-roofs.js'
 import { earlyBlockCard, earlyReview } from '../src/early-reader.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
@@ -224,7 +224,7 @@ test('c. 1200 has no Istrian stone and neither edition has marmorino or later br
     assert.ok(!used.has('istrian-stone') && !used.has('marmorino'), era)
     const blocks = prepareEarlyBlocks(collections[era])
     const origin = maplibregl.MercatorCoordinate.fromLngLat([12.335, 45.435])
-    const roofs = earlyBlockRoofGroup(blocks, 'working', origin, origin.meterInMercatorCoordinateUnits())
+    const roofs = earlyBlockRoofGroup(blocks, origin, origin.meterInMercatorCoordinateUnits())
     // The churches and palaces have their own meshes and materials: see period-city-medieval-landmarks.test.js.
     for (const mesh of roofs.children.filter(({ material }) => material.name.startsWith('early-block-'))) {
       assert.doesNotMatch(mesh.material.name, /istrian|marmorino/, era)
@@ -255,7 +255,7 @@ test('detailed sites stay in place and the block groups leave them clear', () =>
     for (const id of kept[era]) assert.ok(sites.some(({ properties }) => properties.id === id), `${era}: ${id}`)
     for (const id of absorbedBlockIds[era]) {
       assert.ok(earlySiteRecord(id, era), `${era}: ${id} record`)
-      // What the groups leave uncovered lies in the landscape's Olivolo channel or on reserved church parcels.
+      // What the groups leave uncovered lies outside the dated edge, in the landscape's Olivolo channel, or on reserved church parcels.
       assert.ok(summary[era].absorbed[id] >= 0.65, `${era}: ${id} covered`)
     }
     const cut = shapes({
@@ -296,81 +296,6 @@ test('each house has one roof: no house centre lies inside another house', () =>
   }
 })
 
-test('a footprint mostly on wet ground is hidden, measured over the footprint', () => {
-  // A 10 m square of wet ground, and two houses crossing its east shore.
-  const square = [[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]].map(([x, y]) => [12.33 + x / 78100, 45.43 + y / 111100])
-  const ground = [{ rings: [square], box: [square[0][0], square[0][1], square[2][0], square[2][1]] }]
-  const house = from => [[[from, 2], [from + 10, 2], [from + 10, 8], [from, 8], [from, 2]]
-    .map(([x, y]) => [12.33 + x / 78100, 45.43 + y / 111100])]
-  // The vertex mean of both lies on dry ground or the shore, so a centre test would show both.
-  assert.ok(Math.abs(wetShare(footprintSamples(house(3)), ground) - 0.7) < 0.11)
-  assert.ok(Math.abs(wetShare(footprintSamples(house(7)), ground) - 0.3) < 0.11)
-  assert.ok(wetShare(footprintSamples(house(3)), ground) >= 0.5 && wetShare(footprintSamples(house(7)), ground) < 0.5)
-})
-
-test('a channel across the middle of a footprint hides it even when its corners are dry', () => {
-  const era = 'c1200'
-  const ground = wetGround(era, 'working')
-  const wet = point => wetShare([point], ground) === 1
-  // Find a crossing of the Grand Canal near Rialto: a wet run between dry banks along one parallel.
-  const step = 2 / 78100
-  let crossing
-  for (let lat = 45.4360; lat < 45.4400 && !crossing; lat += 0.0002) {
-    let start
-    for (let lng = 12.3300; lng < 12.3400; lng += step) {
-      if (wet([lng, lat]) && start === undefined && !wet([lng - step, lat])) start = lng
-      if (start !== undefined && !wet([lng, lat])) {
-        const width = lng - start
-        // The channel covers the middle 60% of a 4 m deep house reaching a third of its width onto each bank.
-        const [west, east] = [start - width / 3, lng + width / 3]
-        const [south, north] = [lat - 2 / 111100, lat + 2 / 111100]
-        const corners = [[west, south], [east, south], [east, north], [west, north]]
-        if (width > 15 / 78100 && corners.every(corner => !wet(corner))) crossing = { corners, bank: [west, south, start - width / 12, north] }
-        start = undefined
-      }
-    }
-  }
-  assert.ok(crossing, 'a Grand Canal crossing with dry banks')
-  const house = (coordinates, id) => ({ type: 'Feature', geometry: { type: 'Polygon', coordinates: [[...coordinates, coordinates[0]]] }, properties: { id } })
-  const [west, south, bankEast, north] = crossing.bank
-  const blocks = /** @type {any} */ ({ edition: era, visible: new Map(), parts: [
-    house(crossing.corners, 'across-the-canal'),
-    house([[west, south], [bankEast, south], [bankEast, north], [west, north]], 'on-the-bank'),
-  ] })
-  assert.deepEqual(visibleEarlyBlocks(blocks, 'working').features.map(({ properties }) => properties.id), ['on-the-bank'])
-})
-
-test('houses on wet ground in a water scenario are not drawn', () => {
-  // An independent, offset sample: no drawn footprint is more than 60% wet.
-  const fine = rings => {
-    const xs = rings[0].map(([x]) => x), ys = rings[0].map(([, y]) => y)
-    const points = []
-    for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) {
-      const point = [Math.min(...xs) + (Math.max(...xs) - Math.min(...xs)) * (i + 0.3 + 0.4 * (j % 2)) / 8,
-        Math.min(...ys) + (Math.max(...ys) - Math.min(...ys)) * (j + 0.5) / 8]
-      if (inRing(point, rings[0]) && !rings.slice(1).some(ring => inRing(point, ring))) points.push(point)
-    }
-    return points
-  }
-  for (const era of eras) {
-    const blocks = prepareEarlyBlocks(collections[era])
-    const counts = {}
-    for (const water of /** @type {const} */ (['low', 'working', 'high'])) {
-      const ground = wetGround(era, water)
-      const visible = visibleEarlyBlocks(blocks, water).features
-      counts[water] = visible.length
-      // Low water only shrinks the wet ground of working water, so the two wetter scenarios are sampled.
-      if (water !== 'low') for (const { geometry, properties } of visible) {
-        const points = fine(geometry.coordinates)
-        if (points.length >= 12) assert.ok(wetShare(points, ground) <= 0.6, `${era} / ${water} / ${properties.id}`)
-      }
-      assert.ok(visible.every(({ properties }) => properties[properties.kind === 'open-plot' ? 'height_grade' : 'roof_grade']))
-    }
-    assert.ok(counts.low >= counts.working && counts.working > counts.high, `${era}: ${JSON.stringify(counts)}`)
-    assert.ok(counts.working > 0.95 * blocks.parts.length, `${era}: ${counts.working} of ${blocks.parts.length}`)
-  }
-})
-
 test('roofs rise from the eaves to a ridge along the bearing and close their gables', () => {
   // A 10 m by 6 m house with its ridge running east–west.
   const rectangle = [[[0, 0], [10, 0], [10, 6], [0, 6], [0, 0]]]
@@ -389,7 +314,7 @@ test('roofs rise from the eaves to a ridge along the bearing and close their gab
   for (const era of eras) {
     const blocks = prepareEarlyBlocks(collections[era])
     const origin = maplibregl.MercatorCoordinate.fromLngLat([12.335, 45.435])
-    const group = earlyBlockRoofGroup(blocks, 'working', origin, origin.meterInMercatorCoordinateUnits())
+    const group = earlyBlockRoofGroup(blocks, origin, origin.meterInMercatorCoordinateUnits())
     const box = new Box3()
     for (const mesh of group.children) if (mesh.material.name.startsWith('early-block-')) box.expandByObject(mesh)
     assert.ok(box.min.z > 3 && box.max.z <= 12.43 + 4.5 + 1e-6, `${era}: ${box.min.z}–${box.max.z} m`)
@@ -471,13 +396,20 @@ test('block cards give grades, reasoning and sources in English and Italian', ()
   }
 })
 
-test('the block layers draw walls in 3D, roofs from above in plan and open plots in both', () => {
-  const scene = earlyBlockLayers({ flat: false, grade: '' })
-  const plan = earlyBlockLayers({ flat: true, grade: '' })
-  assert.deepEqual(scene.map(({ id, type }) => [id, type]), [['early-block-plots', 'fill'], ['early-block-volume', 'fill-extrusion']])
-  assert.deepEqual(plan.map(({ id, type }) => [id, type]), [['early-block-plots', 'fill'], ['early-block-footprint', 'fill']])
-  assert.deepEqual(plan[1].paint['fill-color'], ['get', 'roof_colour'])
-  assert.deepEqual(scene[1].paint['fill-extrusion-color'], ['get', 'wall_colour'])
-  const graded = earlyBlockLayers({ flat: false, grade: 'roof' })
-  assert.deepEqual(graded[1].paint['fill-extrusion-color'].slice(0, 2), ['match', ['get', 'roof_grade']])
+test('the block layers draw canals as water, walls in 3D, roofs from above in plan and open plots in both', () => {
+  const scene = earlyBlockLayers({ flat: false, grade: '', water: '#5f9ea0' })
+  const plan = earlyBlockLayers({ flat: true, grade: '', water: '#5f9ea0' })
+  assert.deepEqual(scene.map(({ id, type }) => [id, type]),
+    [['early-block-canals', 'fill'], ['early-block-plots', 'fill'], ['early-block-volume', 'fill-extrusion']])
+  assert.deepEqual(plan.map(({ id, type }) => [id, type]),
+    [['early-block-canals', 'fill'], ['early-block-plots', 'fill'], ['early-block-footprint', 'fill']])
+  for (const layers of [scene, plan]) {
+    assert.deepEqual(layers[0].filter, ['==', ['get', 'kind'], 'canal'])
+    assert.equal(layers[0].paint['fill-color'], '#5f9ea0')
+  }
+  assert.deepEqual(plan[2].paint['fill-color'], ['get', 'roof_colour'])
+  assert.deepEqual(scene[2].paint['fill-extrusion-color'], ['get', 'wall_colour'])
+  const graded = earlyBlockLayers({ flat: false, grade: 'roof', water: '#5f9ea0' })
+  assert.deepEqual(graded[0].paint['fill-color'].slice(0, 2), ['match', ['get', 'roof_grade']])
+  assert.deepEqual(graded[2].paint['fill-extrusion-color'].slice(0, 2), ['match', ['get', 'roof_grade']])
 })

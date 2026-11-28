@@ -236,6 +236,25 @@ LAND_FORMS = [
      (None,None,None,None,-1.35,-1.35,None), MEDIEVAL_SURFACES["medieval-grand-canal"][0]),
 ]
 
+# Ground inside the dated edges of built ground (data/period-city/medieval-edges.json)
+# that the proxies above leave wet at working water. The edges take precedence, so
+# build.py lays this cell over that ground, leaving the dated waterways and marshes
+# of the site packet. Its height is that of the Rivoalto tidal flats in the same
+# edition: land at low and working water, marsh at high water.
+BUILT_GROUND = ("built-ground", "Built ground of the dated edge", "Suolo edificato del limite datato",
+                "medieval-edges central2017 central1999", (None,None,None,None,.38,.45,None))
+EDGES = json.loads(
+    (Path(__file__).resolve().parents[1] / "period-city" / "medieval-edges.json").read_text(encoding="utf-8")
+)
+# The site outlines each edition draws where they differ from the packet, as in src/early-sites.js.
+CASTELLO_1346 = json.loads(
+    (Path(__file__).resolve().parents[1] / "early-castello-c1346.json").read_text(encoding="utf-8")
+)
+EDITION_SITE_GEOMETRY = {
+    "c1200": MEDIEVAL_PACKET["c1200SiteGeometry"],
+    "c1346": {key: value["geometry"] for key, value in CASTELLO_1346["overrides"].items() if "geometry" in value},
+}
+
 # Uncertainty sector within the broad Olivolo proxy, north of the episcopal
 # precinct. The mask sets the scope of this model change, rather than a bank.
 CASTELLO_EAST_SECTOR = [
