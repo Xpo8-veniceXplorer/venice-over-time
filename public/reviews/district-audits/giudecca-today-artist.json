@@ -16,7 +16,7 @@
     "it": "Eseguito dall’agente che ha estratto e verificato questo campione. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
   },
   "branch": "t3/audit-giudecca-1997-today",
-  "reviewedRevision": "c0246a4b338e871fcb53876a78bf10ad235c8851",
+  "reviewedRevision": "f2b4b73c660e11af21ccd4fcef30c172f8f4a289",
   "reviewedFiles": {
     "data/giudecca-1997.json": "b6818b9b30040ae77a23caed2873f83dc6e93f2c23d09a3acef7e9bdb87377c2",
     "data/giudecca-1997-stock-cutouts.json": "f6d2cd950f976e9342688b0285d793efcffd62bc9794980da3d121d458863b49",
@@ -36,7 +36,7 @@
     "src/giudecca-evidence.js": "cf26b8a48e1c4ddc43c2c204464b8ac413ffc263cc020e34f1defb62b8c6f469",
     "src/giudecca-today-evidence.js": "85fd8337ae0cd8a4e378cb5e45948fbb5f83c54cbe2c906d848ee339f7c66775",
     "src/city-evidence.js": "a6a5cd2cb55ecb632bc65bad14c6e4dd5b9d8c74eb1fcb26cddefc178cc87ba2",
-    "src/pipeline-evidence.js": "2f0620cd2ee6170ee2deb7c3ebfa9159ea9216e8f7c9ddb676b83f77cef9b31d"
+    "src/pipeline-evidence.js": "a70b12fa4ac36b72c1261fbac0b686ab4bbdb0b38b934ba96425f0d1c7a61f42"
   },
   "method": {
     "en": "Every building-layer feature in the highest-zoom city tiles whose ID is in the area–edition inventory or mandatory list was resolved through featureEvidence and pipelineEvidence, the path the inspector uses. The check counts six grades and nonempty source IDs per feature and compares the tile grades with the reader grades.",
@@ -109,7 +109,7 @@
     }
   ],
   "visual": {
-    "method": "Release build of c0246a4b served on 127.0.0.1 and captured in Chrome at 1280 × 800 from the fixed Giudecca overview and boundary cameras and the Redentore and Sacca Fisola route stops, in 1913, 1997 and Today. Screenshots are not committed.",
+    "method": "Release build of c0246a4b (city tiles identical at the reviewed revision) served on 127.0.0.1 and captured in Chrome at 1280 × 800 from the fixed Giudecca overview and boundary cameras and the Redentore and Sacca Fisola route stops, in 1913, 1997 and Today. Screenshots are not committed.",
     "cameras": {
       "overview": {
         "center": [
