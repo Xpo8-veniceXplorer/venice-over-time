@@ -319,8 +319,8 @@ export const siteEvidence = {
   // 1913 takes the same reading in src/fondaco-1913-evidence.js.
   'fondaco-dei-tedeschi': Object.fromEntries(['c1729', '1846', 'c1863', 'c1886', '1997', 'today'].map((eraId) => [eraId, {
     height: { grade: 'C', sourceIds: ['arpav-ctrn-edifici', 'fondaco-dei-tedeschi-osm'], note: bi(
-      'The walls keep the model’s 21.8 m eaves in every edition from c. 1729. CTRN records 2848228 and 2848960, which lie within the mapped outline, measure the standing building at 21.06 m and 20.08 m from foot to eaves. The building rebuilt after the 1505 fire still stands, so the height is carried to this edition at C. Window levels and arch heights are schematic.',
-      'I muri mantengono la gronda del modello a 21,8 m in tutte le edizioni dal 1729 circa. Le schede CTRN 2848228 e 2848960, comprese nella sagoma cartografata, misurano l’edificio esistente a 21,06 m e 20,08 m dal piede alla gronda. L’edificio ricostruito dopo l’incendio del 1505 è ancora in piedi, perciò l’altezza è riportata a questa edizione con grado C. Le quote delle finestre e delle arcate sono schematiche.') },
+      'The walls keep the model’s 21.8 m eaves in every edition from c. 1729. CTRN record 2848228, wholly within the mapped outline, and record 2848960, about 87% within it, measure the standing building at 21.06 m and 20.08 m from foot to eaves. The building rebuilt after the 1505 fire still stands, so the height is carried to this edition at C. Window levels and arch heights are schematic.',
+      'I muri mantengono la gronda del modello a 21,8 m in tutte le edizioni dal 1729 circa. La scheda CTRN 2848228, interamente compresa nella sagoma cartografata, e la scheda 2848960, compresa per circa l’87%, misurano l’edificio esistente a 21,06 m e 20,08 m dal piede alla gronda. L’edificio ricostruito dopo l’incendio del 1505 è ancora in piedi, perciò l’altezza è riportata a questa edizione con grado C. Le quote delle finestre e delle arcate sono schematiche.') },
   }])),
 }
 

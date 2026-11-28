@@ -167,8 +167,8 @@ test('Fondaco appearance applies dated evidence to the corresponding editions', 
     const { height } = fondaco(era).attributes
     assert.equal(height.grade, 'C', era)
     assert.equal(height.sourceIds[0], 'arpav-ctrn-edifici', era)
-    assert.match(height.note.en, /2848228 and 2848960/, era)
-    assert.match(height.note.it, /2848228 e 2848960/, era)
+    assert.match(height.note.en, /record 2848228, wholly within the mapped outline, and record 2848960, about 87% within it/, era)
+    assert.match(height.note.it, /scheda CTRN 2848228, interamente compresa .* scheda 2848960, compresa per circa l’87%/, era)
   }
   assert.deepEqual(fondaco('today').attributes.appearance.sourceIds, ['fondaco-oma'])
 

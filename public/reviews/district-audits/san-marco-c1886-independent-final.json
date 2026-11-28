@@ -533,7 +533,7 @@
       "blocking": false
     }
   ],
-  "bakeCorrectionsNote": "Entries with blocking false are failures below the 2% threshold, or causes found in another San Marco row, that the next bake should also correct. They do not hold this row at corrections-required.",
+  "bakeCorrectionsNote": "Entries with blocking false are failures at or below the 2% threshold, or causes found in another San Marco row, that the next bake should also correct. They do not hold this row at corrections-required.",
   "sourcesOpened": [
     "https://apollo-magazine.com/oldest-drawing-venice-niccolo-da-poggibonsi/",
     "https://archive.org/details/guidaartisticae00selvgoog/page/n59/mode/1up",
