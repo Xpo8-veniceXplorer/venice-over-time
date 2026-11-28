@@ -13,7 +13,7 @@
   },
   "reviewedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
   "rebasedOnto": {
-    "revision": "aa595b0153ac",
+    "revision": "317cd94a7b7f",
     "note": "Between the reviewed revision and this base, #271 gave the c. 1200 and c. 1346 Giudecca houses and convent ranges their roof forms and grades; those features were re-checked on this base. Apart from #271 and e2ad638c, which set the default roof of every c. 1200 and c. 1346 terrain cell to N, no commit in that range changes a Giudecca tile, scene or early feature."
   },
   "method": "The early inventory (scripts/evidence-audit.mjs inventory --early) gives the row’s site and landscape features. The sample is drawn with the auditPlan hash order (sha256 of area, edition, run and ID) over the ordinary features; in c. 1346 the dated Santi Biagio e Cataldo convent, its ground and the later settlement blocks are mandatory and excluded from that population. Each attribute grade was checked against its cited source records and the early evidence card, and the row was viewed from its fixed cameras.",
