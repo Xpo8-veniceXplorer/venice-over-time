@@ -185,14 +185,6 @@
           "11920",
           143409276,
           96102280,
-          143409340,
-          96102176
-        ],
-        [
-          60,
-          "11920",
-          143409276,
-          96102280,
           143409408,
           96102312
         ]
@@ -259,31 +251,7 @@
       }
     },
     "osm-19269730-f79c2941a3fbb3e6": {
-      "profile": "block",
-      "facade": {
-        "value": "nineteenth-century-domestic-frontage",
-        "grade": "C",
-        "sourceIds": [
-          "domestic-1808-sommarioni",
-          "domestic-1846-plan",
-          "domestic-morse",
-          "period-appearance-plan"
-        ],
-        "note": {
-          "en": "The 1808 Sommarioni records housing at parcel reference 14822. Its boundary aligns with an exterior edge of the atlas wall. Housing continuity to this edition is inferred. The model places illustrative windows along the matched edge. Window positions, storey count, height and finishes at this date remain unverified.",
-          "it": "I Sommarioni del 1808 registrano l’uso abitativo alla particella di riferimento 14822. Il confine corrisponde a un tratto esterno del muro dell’atlante. La continuità dell’uso abitativo fino alla data rappresentata è ipotizzata. Il modello dispone finestre indicative lungo il tratto corrispondente. Restano da verificare la posizione delle aperture, il numero di piani, l’altezza e le finiture a questa data."
-        }
-      },
-      "parcelEdges": [
-        [
-          60,
-          "14822",
-          143411112,
-          96108712,
-          143411136,
-          96108644
-        ]
-      ]
+      "profile": "block"
     },
     "osm-18047380-bc349a8121f669c7": {
       "profile": "block"
@@ -364,31 +332,7 @@
       "profile": "block"
     },
     "osm-20901570-ccdcce7d0c35b5a6": {
-      "profile": "block",
-      "facade": {
-        "value": "nineteenth-century-domestic-frontage",
-        "grade": "C",
-        "sourceIds": [
-          "domestic-1808-sommarioni",
-          "domestic-1846-plan",
-          "domestic-morse",
-          "period-appearance-plan"
-        ],
-        "note": {
-          "en": "The 1808 Sommarioni records housing at parcel reference 12813. Its boundary aligns with an exterior edge of the atlas wall. Housing continuity to this edition is inferred. The model places illustrative windows along the matched edge. Window positions, storey count, height and finishes at this date remain unverified.",
-          "it": "I Sommarioni del 1808 registrano l’uso abitativo alla particella di riferimento 12813. Il confine corrisponde a un tratto esterno del muro dell’atlante. La continuità dell’uso abitativo fino alla data rappresentata è ipotizzata. Il modello dispone finestre indicative lungo il tratto corrispondente. Restano da verificare la posizione delle aperture, il numero di piani, l’altezza e le finiture a questa data."
-        }
-      },
-      "parcelEdges": [
-        [
-          60,
-          "12813",
-          143406408,
-          96101831,
-          143406424,
-          96101712
-        ]
-      ]
+      "profile": "block"
     },
     "osm-18047380-30acb77f76b7abb8": {
       "profile": "block"

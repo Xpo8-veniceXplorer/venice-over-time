@@ -1,4 +1,5 @@
 import periodEdges from '../data/domestic-period-edges.json' with { type: 'json' }
+import retirements from '../data/domestic-facade-retirements.json' with { type: 'json' }
 import { paradisoHouse } from './paradiso-house.js'
 import data from '../data/domestic-facades.json' with { type: 'json' }
 import { cannaregioHouse } from './cannaregio-c1863-facade.js'
@@ -27,6 +28,9 @@ export const domesticFacadeEditions = ['1500', 'c1729', '1846', 'c1863', 'c1886'
 export const domesticCohorts = /** @type {Record<string, Cohort[]>} */ (/** @type {unknown} */ (data))
 
 const domesticPeriodEdges = /** @type {Record<string, ParcelEdge[]>} */ (/** @type {unknown} */ (periodEdges))
+// Parcel edges that no longer face open ground in an edition's tiles (scripts/listed-facade-exposure.mjs).
+const retiredEdges = new Set(retirements.retired.flatMap(({ wall, edge, editions }) =>
+  editions.map(eraId => [eraId, wall, ...edge].join('/'))))
 export const parcel2091WallId = 'osm-4492680980-d07a8da04fae4d6d'
 const reservedFrontages = new Set([paradisoHouse.wallId, cannaregioHouse.id, 'osm-19269730-85198f5bbbd31cdc'])
 
@@ -152,10 +156,12 @@ function parcel2091Facade(edition) {
   }
 }
 
-/** @param {number} edition @param {string} id */
-export function domesticParcelFacade(edition, id) {
+/** @param {number} edition @param {string} id @param {boolean} [keepRetired] */
+export function domesticParcelFacade(edition, id, keepRetired = false) {
+  const eraId = domesticFacadeEditions[edition]
   const edges = Object.hasOwn(domesticPeriodEdges, id)
-    ? domesticPeriodEdges[id].filter(([mask]) => mask & (1 << edition))
+    ? domesticPeriodEdges[id].filter(([mask, , ...edge]) => mask & (1 << edition) &&
+      (keepRetired || !retiredEdges.has([eraId, id, ...edge].join('/'))))
     : undefined
   if (!edges?.length) return
   // The sole registered edge of parcel 2091 fronts a documented narrow lane.
@@ -173,9 +179,10 @@ export function parcelFrontageRequiresHit(eraId, edges) {
  * Use the same dated wall identity for the normal draw and its evidence card.
  * @param {string} eraId
  * @param {Record<string, unknown>} properties
+ * @param {boolean} [keepRetired] Include parcel edges retired since the tiles were baked.
  * @returns {DomesticFacade | undefined}
  */
-export function domesticFacadeFor(eraId, properties) {
+export function domesticFacadeFor(eraId, properties, keepRetired = false) {
   const edition = domesticFacadeEditions.indexOf(eraId)
   const { building_id: id, tier, height, base, first, last, height_source: source } = properties
   if (edition < 0 || tier !== 'wall' || base !== 0 || typeof id !== 'string' || typeof height !== 'number' ||
@@ -194,7 +201,7 @@ export function domesticFacadeFor(eraId, properties) {
     // comparison where the audit corroborates the block position.
     const blockLocated = evidence?.ordinaryReview && evidence.attributes.position.grade === 'C' &&
       evidence.attributes.appearance.grade === 'D'
-    const parcel = (!evidence || blockLocated) && domesticParcelFacade(edition, id)
+    const parcel = (!evidence || blockLocated) && domesticParcelFacade(edition, id, keepRetired)
     if (parcel) return { variant: 'historic', ...parcel }
   }
   if (height < 5.5 || evidence) return

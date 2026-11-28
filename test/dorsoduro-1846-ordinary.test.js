@@ -91,7 +91,8 @@ test('normal cards and grade colors agree for the released wall, roof and ridge 
 })
 
 test('matched wall edges keep the grade-C domestic comparison and roof cards show only contextual clay tiles', () => {
-  for (const [drawNumber, parcels] of [[5, ['11920', '11920']], [10, ['14822']], [19, ['12813']]]) {
+  // Draw 5 keeps its exposed 11920 edge. The 1808 parcels now cover the other matched edges.
+  for (const [drawNumber, parcels] of [[5, ['11920']]]) {
     const parts = tileParts(drawNumber)
     const wall = parts.find(properties => properties.tier === 'wall')
     const { facade, parcelEdges } = domesticFacadeFor(edition, wall)
@@ -114,6 +115,21 @@ test('matched wall edges keep the grade-C domestic comparison and roof cards sho
   }
   assert.deepEqual(Object.values(report.contextualPalette).map(row => [row.value, row.grade]),
     [['lime-plaster', 'C'], ['istrian-stone', 'C'], ['clay-roof-tile', 'C']])
+})
+
+test('retired parcel edges leave the wall without a listed façade card or download record', () => {
+  for (const [drawNumber, parcel] of [[10, '14822'], [19, '12813']]) {
+    const wall = tileParts(drawNumber).find(properties => properties.tier === 'wall')
+    assert.equal(domesticFacadeFor(edition, wall), undefined)
+    // The bake still keeps the wall for its recorded edge.
+    assert.equal(domesticFacadeFor(edition, wall, true)?.parcelEdges?.[0][1], parcel)
+    assert.deepEqual(report.records[wall.building_id], { profile: 'block' })
+    for (const locale of ['en', 'it']) {
+      const card = featureCard(edition, 'ordinary-building', locale, { ...wall, facade_id: wall.building_id })
+      assert.doesNotMatch(card, /(?:19th-century domestic frontage|Fronte residenziale ottocentesco)/)
+      assert.ok(!card.includes(parcel))
+    }
+  }
 })
 
 test('attributable 1846 site and courtyard evidence and other editions keep their roof grades', () => {

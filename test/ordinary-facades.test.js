@@ -1575,11 +1575,11 @@ test('a cadastral edge adds only its windows and keeps Castello’s whole-wall a
 })
 
 test('a matched edge on an unaudited wall keeps the extrusion tone and whole-wall grade and omits trim', () => {
-  const properties = { building_id: 'osm-19269730-0e7f27eed43ce3fc', tier: 'wall',
+  const properties = { building_id: 'osm-19269730-c484ce7b8d4ff34b', tier: 'wall',
     first: 0, last: 7, height: 5, base: 0, height_source: 'atlas-modern-massing' }
   const house = featureFor(buildingTile({ x: 35013, y: 23462, z: 16 }), properties.building_id, 2)
   const map = mapWith([house], 18)
-  map.bounds = new LngLatBounds([12.3365, 45.4365], [12.3375, 45.4375])
+  map.bounds = new LngLatBounds([12.3367, 45.4347], [12.3377, 45.4356])
   const scene = new Scene()
   const dispose = attachOrdinaryFacades(map, scene, '1846', origin, scale, periodAppearance)
   assert.equal(scene.children.length, 1)
@@ -1597,7 +1597,7 @@ test('a matched edge on an unaudited wall keeps the extrusion tone and whole-wal
     const materials = card.split('data-appearance-evidence>')[1].split('</dl>')[0]
     assert.deepEqual(materials.match(/<dt>[^<]+/g), ['<dt>' + field])
     assert.match(materials, /C · (Inferred|Inferito)/)
-    assert.ok(materials.includes('2050'))
+    assert.ok(materials.includes('1736'))
   }
 })
 
