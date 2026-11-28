@@ -47,7 +47,7 @@ test('fixed row 24 resolves to two separate 1997 market envelopes at overview an
         p.roof_grade === 'C' && p.height_grade === 'C'))
       assert.equal(market[0].properties.height, 12)
       assert.deepEqual(['position', 'footprint', 'appearance', 'date'].map(a => market[0].properties[a + '_grade']),
-        ['C', 'C', 'B', 'A'])
+        ['C', 'C', 'C', 'A'])
     }
     const checks = [
       [packet.markets[stalon].anchor, [stalon]],
@@ -116,7 +116,8 @@ test('both market evidence cards keep the broad roof evidence and unresolved det
       assert.ok(card.includes(packet.markets[id].form[locale]))
       // Six graded rows, one per attribute, matching the drawn walls and roof envelopes.
       const grades = [...card.matchAll(/<summary>([A-D]) · /g)].map(([, grade]) => grade).join('')
-      assert.equal(grades, 'CCCCBA')
+      // The plain envelopes draw none of the photographed openings, so appearance is C (san-polo-1997 final review).
+      assert.equal(grades, 'CCCCCA')
       // Both records that bound the A date range are linked.
       for (const url of ['lediliziamoderna10unse/page/n22', 'lediliziamoderna17unse/page/n14']) assert.ok(card.includes(url), url)
       for (const source of [...packet.aerials, ...packet.markets[id].sources]) assert.ok(card.includes(source.title[locale]))

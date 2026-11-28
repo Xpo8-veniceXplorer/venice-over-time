@@ -73,15 +73,18 @@ test('normal cards and grade colors agree for the released wall, roof and ridge 
   assert.deepEqual(tileParts(1), [])
   assert.equal(draw.frozen.successors[frozenId], 'epfl1808-16009')
   for (const drawNumber of [5]) {
-    const expected = 'CDDDDD'
+    // Draw 5's wall is kept for its listed façade and takes the height and grades of the 1808 parcel beneath it,
+    // which replace the district review of its placeholder massing (bake-i2-corrections.json).
+    const expected = 'CCCCCC'
     const parts = tileParts(drawNumber)
     assert.ok(parts.some(properties => properties.tier === 'wall'))
     assert.ok(parts.some(properties => properties.tier === 'roof'))
     for (const properties of parts) {
+      assert.equal(properties.evidence_id, parts[0].evidence_id)
       for (const locale of ['en', 'it']) {
         const card = featureCard(edition, 'ordinary-building', locale, properties)
         assert.equal(gradesIn(card), expected)
-        assert.ok(card.includes(downloadPath))
+        assert.ok(!card.includes(downloadPath))
       }
       for (const [i, attribute] of evidenceAttributes.entries()) {
         assert.deepEqual(gradeColour(edition, attribute, properties), Color.parse(gradeColors[expected[i]]))
@@ -106,10 +109,10 @@ test('matched wall edges keep the grade-C domestic comparison and roof cards sho
       assert.doesNotMatch(unmatchedWall, /(?:19th-century domestic frontage|Fronte residenziale ottocentesco)/)
       assert.match(wallCard, /(?:19th-century domestic frontage|Fronte residenziale ottocentesco) · C ·/)
       assert.ok(wallCard.includes(parcels[0]))
+      // The roof tiers follow the wall's pipeline record, not the review's contextual palette.
       for (const roof of parts.filter(properties => properties.tier !== 'wall')) {
         const card = featureCard(edition, 'ordinary-building', locale, roof)
-        assert.match(card, /(?:Clay roof tiles|Coppi in cotto) · C ·/)
-        assert.ok(card.includes(report.contextualPalette.roof.note[locale]))
+        assert.ok(!card.includes(report.contextualPalette.roof.note[locale]))
         assert.doesNotMatch(card, /(?:19th-century domestic frontage|Fronte residenziale ottocentesco)/)
       }
     }
@@ -137,9 +140,11 @@ test('attributable 1846 site and courtyard evidence and other editions keep thei
   assert.equal(gradesIn(featureCard(edition, 'ordinary-building', 'en', { building_id: gambara })), 'CCDDDD')
   const roof = tileParts(5).find(properties => properties.tier === 'roof')
   assert.equal(featureEvidence('c1863', roof.building_id), undefined)
-  assert.equal(gradesIn(featureCard('c1863', 'ordinary-building', 'en', roof)), 'CCDCDD')
+  // The kept wall's roof carries the parcel pipeline record in every edition it stands.
+  assert.equal(gradesIn(featureCard('c1863', 'ordinary-building', 'en', roof)), 'CCCCCC')
   assert.deepEqual(gradeColour('c1863', 'roof', roof), Color.parse(gradeColors.C))
-  const generic = { ...roof, building_id: 'unreviewed-wall' }
+  // An unreviewed roof of placeholder massing keeps the generic record's grades.
+  const generic = { ...roof, evidence_id: undefined, building_id: 'unreviewed-wall', height_grade: 'D' }
   assert.equal(gradesIn(featureCard(edition, 'ordinary-building', 'en', generic)), 'CCDCDD')
   assert.deepEqual(gradeColour(edition, 'roof', generic), Color.parse(gradeColors.C))
 })

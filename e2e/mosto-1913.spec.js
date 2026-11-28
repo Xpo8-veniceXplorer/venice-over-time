@@ -49,8 +49,8 @@ for (const [path, shift, mostoTitle, dolfinTitle, heightLimit, roofLimit] of [
     await close()
 
     await open('1913', rearView)
-    // From 1846 the 1808 parcel behind the house hides the former rear pick.
-    await pick(635, 410, '1913', mosto)
+    // From 1846 the 1808 parcels behind the house, at the floors the register names, hide the lower rear picks.
+    await pick(635, 370, '1913', mosto)
     await expect(evidence).toHaveCount(0)
     await close()
 

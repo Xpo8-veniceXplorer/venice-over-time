@@ -70,7 +70,10 @@ test('the 1846 parcel export is traceable and reconciles to its summary', () => 
     }
     increment(byArea, area)
     increment(byPersistence, persistence)
-    increment(byHeightSource, surveyed ? (heightSources.length === 1 ? 'ctrn' : 'neighbor') : 'typology')
+    // The floors that the 1808 register names set a minimum above the area or neighbour estimate.
+    const register = heightSources[0] === 'epfl-1808'
+    if (register) assert.match(note.en, /^The 1808 register names the (first|second|third|fourth|fifth|sixth|seventh) floor of this parcel/)
+    increment(byHeightSource, register ? 'register' : surveyed ? (heightSources.length === 1 ? 'ctrn' : 'neighbor') : 'typology')
   }
 
   assert.equal(passages, cadastre.counts.sottoportico)

@@ -306,7 +306,9 @@ test('church and palace cards give grades, reasoning and sources in English and 
   for (const era of eras) {
     const blocks = prepareEarlyBlocks(collections[era])
     const tower = blocks.parts.find(({ properties }) => properties.part === 'campanile').properties
-    const palace = blocks.parts.find(({ properties }) => properties.part === 'body').properties
+    // Dorigo dates the located palaces to the thirteenth century or later, so they stand only in c. 1346.
+    const palace = blocks.parts.find(({ properties }) => properties.part === 'body')?.properties
+    assert.equal(Boolean(palace), era === 'c1346', era)
     for (const locale of ['en', 'it']) {
       const edition = editions(locale).find(({ id }) => id === era)
       const card = earlyBlockCard(tower.id, edition, locale)
@@ -317,6 +319,7 @@ test('church and palace cards give grades, reasoning and sources in English and 
       assert.match(card, locale === 'en' ? /60 × 90 Roman feet.*OpenStreetMap/s : /60 × 90 piedi romani.*OpenStreetMap/s)
       assert.equal((card.match(/<dd><b>[ABC]<\/b>/g) ?? []).length, 6)
       for (const id of record.sources.date) assert.ok(card.includes(`href="${blocks.sources[id].url.replaceAll('&', '&amp;')}"`), id)
+      if (!palace) continue
       const palaceCard = earlyBlockCard(palace.id, edition, locale)
       assert.match(palaceCard, locale === 'en' ? /· Palace<\/h3>/ : /· Palazzo<\/h3>/)
       assert.match(palaceCard, locale === 'en' ? /Dorigo’s date/ : /Datazione di Dorigo/)

@@ -11,12 +11,12 @@ import { attachSanSimeonFrontage } from '../src/san-simeon-frontage.js'
 
 const portico = 'osm-20804300-0bbe2e9068a1bad4'
 const rotunda = 'osm-8154422150-df3a776b84ba4d50'
-// From 1846 the bell tower is carried back as a persisted component and the 1808 parcels replace
-// the stock walls osm-20804300-466aa400f2779f56, osm-1388417330-5e41a04c513e187e and osm-18047380-a35b6bb4fae52b1c.
+// From 1846 the drum stands as dated stock of the 1718–38 rebuilding, whose site also clears the 1808 church parcel
+// epfl1808-15932, and the 1808 parcels replace the stock walls osm-20804300-466aa400f2779f56,
+// osm-1388417330-5e41a04c513e187e and osm-18047380-a35b6bb4fae52b1c.
 const excluded = [
   'osm-1388427630-ad93f98f5abd95ec',
   'epfl1808-1755',
-  'epfl1808-15932',
   'epfl1808-1760',
 ]
 const marker = /data-san-simeon-1913-evidence/

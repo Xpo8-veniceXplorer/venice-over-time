@@ -15,7 +15,7 @@ const { quantization } = index
 const batches = JSON.parse(gunzipSync(await readFile(new URL('0_0.json.gz', directory))))
 
 test('edition faces share slope coordinates within each roof plane and require clay tile', () => {
-  for (const [eraId, edition, groups] of [['1500', 0, panels.historic], ['c1729', 1, panels.historic], ['today', 7, panels.today]]) {
+  for (const [eraId, edition, groups] of [['1500', 0, panels['1500']], ['c1729', 1, panels.c1729], ['today', 7, panels.today]]) {
     assert.ok(hasRialtoCoppi(eraId))
     const { positions } = roofscapeBuffers(batches, edition, quantization)
     const coordinates = rialtoCoppiCoordinates(positions, batches, eraId, edition, quantization)

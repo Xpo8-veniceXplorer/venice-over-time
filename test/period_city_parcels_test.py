@@ -11,8 +11,8 @@ from shapely import STRtree
 from shapely.geometry import box, mapping, shape
 
 from scripts.period_city.parcels_1846 import (
-    frontage, inferred_storeys, modern_summary, osm_footprints, overlap_join, parcel_ids, persistence,
-    project, read_epfl, records, tile_core,
+    feature, frontage, inferred_storeys, modern_summary, named_floor, osm_footprints, overlap_join, parcel_ids,
+    persistence, project, read_epfl, records, tile_core,
 )
 
 
@@ -80,6 +80,27 @@ class PeriodCityParcelsTest(unittest.TestCase):
         neighbors = STRtree([geometry, box(6, 0, 11, 10), box(12, 0, 50, 50), box(60, 0, 65, 10)])
         self.assertEqual(inferred_storeys(geometry, neighbors, [6.2, 12.4, 18.6, 6.2], 3.1), (3, 1))
         self.assertEqual(inferred_storeys(geometry, STRtree([]), [], 0), (3, 0))
+
+    def test_register_entries_name_their_highest_floor(self):
+        for quality, floor in [("Porzione di casa d'affitto al secondo, e terzo piano", 3),
+                               ("Porzione di casa d'affitto al primo piano, e secondo, e terzo di propria abitazione", 3),
+                               ("Casa d'affitto al primo. 2° e 3° piano", 3), ("Porzione di casa d'affitto al terzo paino", 3),
+                               ("Appartamento di proprio uso al sesto piano e d'affitto al settimo", 7),
+                               ('Casa in pian terreno e corte', 0), ('Casa goduta dal Primo Prete', 0), ('Bottega', 0)]:
+            self.assertEqual(named_floor(quality), floor, quality)
+
+    def test_a_named_floor_raises_the_estimate_and_counts_the_passage_as_ground(self):
+        empty = STRtree([])
+        props = dict(id='way/1', geometry_type='building')
+        for floor, storeys, height in [(None, 3, 9.3), (1, 3, 9.3), (3, 4, 12.4)]:
+            item = feature('epfl1808-1', box(0, 0, 10, 10), props, 'san-polo', 'modified', None, empty, [], empty, None, floor)
+            self.assertEqual((item['properties']['storeys'], item['properties']['height']), (storeys, height), floor)
+        raised = feature('epfl1808-1', box(0, 0, 10, 10), props, 'san-polo', 'modified', None, empty, [], empty, None, 3)
+        self.assertEqual(raised['properties']['sources']['height'][0], 'epfl-1808')
+        self.assertTrue(raised['properties']['note']['en'].startswith('The 1808 register names the third floor'))
+        passage = feature('epfl1808-2', box(0, 0, 10, 10), dict(props, geometry_type='sottoportico'), 'san-polo',
+                          'modified', None, empty, [], empty, None, 3)
+        self.assertEqual((passage['properties']['storeys'], passage['properties']['height']), (3, 12.4))
 
     def test_ids_preserve_nonunique_and_missing_source_geometry_ids(self):
         def parcel(source_id, geometry_id, category, width):

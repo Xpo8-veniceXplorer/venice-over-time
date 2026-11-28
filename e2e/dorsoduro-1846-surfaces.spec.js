@@ -18,7 +18,8 @@ const parcels = [
   },
   {
     parcel: '12813', id: 'osm-20901570-ccdcce7d0c35b5a6', center: '12.32307,45.43566',
-    picks: [[608, 351, 15, 'epfl1808-3131', 'enclosing'], [639, 341, 195, 'epfl1808-3131', 'roof'],
+    // The neighbouring parcel 3152, at the floors the register names, covers the lower part of the face.
+    picks: [[608, 338, 15, 'epfl1808-3131', 'enclosing'], [639, 341, 195, 'epfl1808-3131', 'roof'],
       [641, 264, 195, 'epfl1808-3151', 'neighbor']],
   },
 ]

@@ -13,8 +13,8 @@ from shapely.geometry import Polygon
 
 SCRIPTS = Path(__file__).resolve().parents[1] / 'scripts'
 sys.path.insert(0, str(SCRIPTS))
-from period_city.bake import (Carryback, Evidence, agreeing_estimate, kept_reason_1997_today, retire, restyle,  # noqa: E402
-                              ridge_bearing)
+from period_city.bake import (Carryback, Evidence, agreeing_estimate, follows_pipeline, kept_reason_1997_today,  # noqa: E402
+                              retire, restyle, ridge_bearing, roof_only, small_structure)
 
 spec = spec_from_file_location('roofscape_build', SCRIPTS / 'roofscape-build.py')
 roofscape = module_from_spec(spec)
@@ -95,6 +95,27 @@ class KeptWalls(unittest.TestCase):
         self.assertIsNone(agreeing_estimate(15, None, {'tags': {'height': 'tall'}}, 3.7112))
 
 
+class KeptClasses(unittest.TestCase):
+    def test_piers_small_structures_and_modern_works_are_not_carried_back_as_housing(self):
+        for tags in ({'building': 'yes', 'man_made': 'pier'}, {'building': 'roof'}, {'building': 'boathouse'},
+                     {'building': 'yes', 'man_made': 'storage_tank'}):
+            self.assertTrue(small_structure({'tags': tags}), tags)
+        self.assertTrue(small_structure({'container': {'tags': {'building': 'greenhouse'}}}))
+        for row in ({'tags': {'building': 'house'}}, {'tags': {'building': 'church'}}, {}):
+            self.assertFalse(small_structure(row), row)
+
+    def test_only_listed_or_pilot_facades_and_dated_stock_follow_the_pipeline_before_1997(self):
+        bespoke = {0: {'a': ['domestic-facade:rialto'], 'b': ['domestic-facade:block', 'frontage'], 'c': ['held']}}
+        special = {0: {'d': 'dated-stock', 'e': 'dogana-c1729-base'}}
+        self.assertEqual([follows_pipeline(i, 0, bespoke, special) for i in 'abcde'], [True, False, False, True, False])
+
+    def test_an_outline_tagged_as_a_roof_stands_on_open_supports(self):
+        self.assertTrue(roof_only({'tags': {'building': 'roof', 'man_made': 'pier'}}))
+        self.assertTrue(roof_only({'container': {'tags': {'building': 'roof'}}}))
+        self.assertTrue(roof_only({'tags': {'building:part': 'roof'}}))
+        self.assertFalse(roof_only({'tags': {'building': 'yes'}, 'container': {'tags': {'building': 'roof'}}}))
+
+
 def square(side):
     return Polygon([(0, 0), (side, 0), (side, side), (0, side)])
 
@@ -108,7 +129,7 @@ class StoreyRule(unittest.TestCase):
     def test_footprint_area_sets_the_storeys_and_1500_lowers_housing_by_one(self):
         carryback = self.rule()
         for side, edition, height in [(6, 2, 6.2), (10, 2, 9.3), (20, 2, 12.4), (6, 0, 6.2), (20, 0, 9.3), (30, 0, 12.4)]:
-            changes, value = carryback.storey_rule('outside-1808-coverage', 'osm-1-a', edition, square(side), 10)
+            changes, value = carryback.storey_estimate('outside-1808-coverage', 'osm-1-a', edition, square(side), 10)
             self.assertEqual(value, height, (side, edition))
             self.assertEqual((changes['height_source'], changes['height_method'], changes['height_grade']),
                              ('period-city-typology', 'footprint-area', 'C'))
@@ -117,9 +138,9 @@ class StoreyRule(unittest.TestCase):
     def test_a_church_or_tall_component_keeps_its_today_height_without_a_house_facade(self):
         carryback = self.rule({'osm-1-a': dict(height=31.2, source='osm-height', type='church'),
                                'osm-2-b': dict(height=8.4, source='ctrn-type-median', type='casa')})
-        changes, value = carryback.storey_rule('post-1808-ground', 'osm-1-a', 0, square(20), 10)
+        changes, value = carryback.storey_estimate('post-1808-ground', 'osm-1-a', 0, square(20), 10)
         self.assertEqual((value, changes['facade_type'], changes['height_method']), (31.2, 'none', 'osm-height'))
-        changes, value = carryback.storey_rule('post-1808-ground', 'osm-2-b', 3, square(10), 10)
+        changes, value = carryback.storey_estimate('post-1808-ground', 'osm-2-b', 3, square(10), 10)
         self.assertEqual((value, changes['facade_type']), (9.3, 'casa'))
         self.assertEqual(changes['date_grade'], 'D')
 
