@@ -6,14 +6,15 @@ export const pontePiccoloFrontage = {
   id: 'giudecca-ponte-piccolo-317-upper',
   edition: 'today',
   wallId: 'osm-20804210-023678542676b5e3',
-  // The north edge of the continuous atlas block, z16/35012/23464.
+  // The north edge of the continuous atlas block, z16/35012/23464. Today draws the whole stock outline,
+  // so the edge runs on past the lower house to the block's east corner.
   edge: /** @type {[[number, number], [number, number]]} */ ([
     [12.327808141708374, 45.42607983185829],
-    [12.328024059534073, 45.42603371177154],
+    [12.32814610004425, 45.42600829864642],
   ]),
   // Register the no. 317 frontage between the brick front of no. 319 and
   // the lower house to its east. The seams are estimates from the photograph.
-  span: [.39, .91],
+  span: [.249, .582],
   wallHeight: 11,
 }
 

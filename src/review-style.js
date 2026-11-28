@@ -4,7 +4,6 @@ import { gradeColors } from './grade-colors.js'
 import { cannaregioHouse } from './cannaregio-c1863-facade.js'
 import { domesticIdsFor } from './domestic-facades.js'
 import { ordinaryReviewIds } from './ordinary-review.js'
-import { sanPoloMarket1997 } from './san-polo-market-1997.js'
 export { gradeColors }
 
 /** @param {import('maplibre-gl').StyleSpecification} style */
@@ -52,12 +51,6 @@ export function applyReviewStyle(style, eraId, grade) {
         layer.paint['fill-extrusion-color'] = ['case',
           ['all', ['==', ['get', 'building_id'], cannaregioHouse.id], ['==', ['get', 'base'], 0]],
           gradeColors[cannaregioHouse.appearance.facade.grade], layer.paint['fill-extrusion-color']]
-      }
-      if (layer.id === 'city-buildings' && eraId === sanPoloMarket1997.edition && grade === 'footprint') {
-        // The roof envelopes are supported. The ground-wall lines are unresolved.
-        layer.paint['fill-extrusion-color'] = ['case',
-          ['in', ['get', 'building_id'], ['literal', Object.keys(sanPoloMarket1997.markets)]],
-          gradeColors.D, layer.paint['fill-extrusion-color']]
       }
       if (layer.id === 'city-roofs') layer.paint['fill-extrusion-height'] = ['get', 'height']
     } else if (layer.type === 'fill' || layer.type === 'line') {

@@ -401,7 +401,8 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     properties.facade_id === botera1500Appearance.facadeId
     ? botera1500Appearance : undefined
   const f = pipelineEvidence(properties, featureEvidence(eraId, properties.building_id) || featureEvidence(eraId, featureId))
-  const measured = Boolean(properties.height_source_id)
+  // A CTRN survey volume. A pipeline wall names its survey record too, but its evidence comes from the pipeline.
+  const measured = Boolean(properties.height_source_id) && properties.height_source === 'arpav-ctrn-edifici'
   const genericMeasured = measured && f?.id === 'ordinary-building'
   if (!f) return ''
   let appearance = ''
@@ -553,7 +554,8 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     ${dorsoduroTodayDraw ? dorsoduroTodayRoofCard(dorsoduroTodayDraw, locale) : ''}
     ${intro?.sources?.length ? `<ul>${cardSourceLinks(intro.sources, locale)}</ul>` : ''}
     ${ordinaryDownload ? `<p>${Number.isFinite(modelHeight) ? h(modelLabel) + ' · ' + h(new Intl.NumberFormat(locale).format(modelHeight)) + ' m · ' : ''}<a href="${h(releasePath(ordinaryDownload))}" download>${h(downloadLabel)}</a></p>` : ''}
-    ${properties.height_source_id ? `<p>${h(t.survey)} · ${h([properties.survey_foot_m, properties.survey_eaves_m, properties.survey_height_m].join(' / '))}<br>ARPAV · ${h(properties.height_source_id)}</p>` : ''}
+    ${measured ? `<p>${h(t.survey)} · ${h([properties.survey_foot_m, properties.survey_eaves_m, properties.survey_height_m].join(' / '))}<br>ARPAV · ${h(properties.height_source_id)}</p>` : ''}
+    ${!measured && properties.height_source_id ? `<p>${h(t.survey)} · ${h(properties.survey_eaves_m)}<br>ARPAV · ${h(properties.height_source_id)}</p>` : ''}
     <dl class="attribute-grades">${evidenceAttributes.map((attr, index) => {
       const inferred = attr === 'appearance' && !botera && !f.ordinaryReview && !domestic?.parcelEdges
         ? (domestic?.canalHouse?.appearance.facade ?? inferredFacade) : undefined
