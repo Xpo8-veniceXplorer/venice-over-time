@@ -1,0 +1,252 @@
+{
+  "area": "santa-croce",
+  "edition": "1997",
+  "key": "santa-croce/1997",
+  "stage": "research",
+  "status": "corrections-required",
+  "reviewer": "Atlas research review · Santa Croce 1997 and Today (Claude Opus 5.5)",
+  "date": "2026-11-28",
+  "reviewedRevision": "c0246a4b338e871fcb53876a78bf10ad235c8851",
+  "note": {
+    "en": "The dated sources for September 1997 are registered: Landsat of 17 September 1997, the AIMA flight of August 1996, the MASE colour flight of 9 July 1998, the IUAV frames of 1994 and 1999, the CTRN survey and the 2026 map extract. They place built land and roofs, not wall lines. The post-1997 inventory misses Cruise Terminal 103 and a government building at Piazzale Roma, which the 1996 and 1998 frames show as open ground. The Santa Lucia demolition and station competition each rest on one source, and the Rio Novo date grade B rests on a photograph that has not been inspected.",
+    "it": "Le fonti datate per il settembre 1997 sono registrate: Landsat del 17 settembre 1997, il volo AIMA dell’agosto 1996, il volo a colori MASE del 9 luglio 1998, i fotogrammi IUAV del 1994 e del 1999, il rilievo CTRN e l’estrazione cartografica del 2026. Localizzano il costruito e le coperture, non i fili dei muri. L’inventario delle trasformazioni successive al 1997 non comprende il Terminal Crociere 103 né un edificio pubblico a Piazzale Roma, che i fotogrammi del 1996 e del 1998 mostrano come aree libere. La demolizione di Santa Lucia e il concorso per la stazione poggiano ciascuno su una sola fonte, e il grado B della data del Rio Novo poggia su una fotografia non ancora esaminata."
+  },
+  "scope": "Source register, dated event list (data/period-city/events.json and the place events) and post-1997 inventory (data/period-city/post-1997.json) for the Santa Croce production area in the 17 September 1997 edition.",
+  "sources": [
+    {
+      "id": "today",
+      "title": "OpenFreeMap extract of OpenStreetMap, pinned 15 November 2026",
+      "date": "2026-11-15",
+      "role": "Stock outlines in both editions",
+      "url": "https://www.openstreetmap.org/copyright",
+      "assessment": "Registered in src/evidence-sources.js with ODbL terms; the extract is pinned in public/modern/CREDITS.txt. Adequate for modern outlines at C."
+    },
+    {
+      "id": "osm-2026-11-15-tags",
+      "title": "OSM tag snapshot data/period-city/osm-tags.json.gz",
+      "date": "2026-11-15",
+      "role": "Explicit heights and storey counts",
+      "url": "https://wiki.openstreetmap.org/wiki/Key:height",
+      "assessment": "Stores the matched way, tags and overlap per component; every sampled tag height was traced to it."
+    },
+    {
+      "id": "arpav-ctrn-edifici",
+      "title": "ARPAV CTRN Edifici",
+      "date": "base mapping 2007 or earlier, database date 2020-05-16",
+      "role": "Eaves elevations and survey outlines",
+      "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "assessment": "CC BY 3.0. The individual survey dates are unknown, so carried values stay C in both editions."
+    },
+    {
+      "id": "trincanato-housing",
+      "title": "Trincanato, Venezia minore (1948), and Maretto (1986), façade typology",
+      "date": "1948, 1986",
+      "role": "Façade types",
+      "url": "https://opac.sbn.it/bid/RAV0233192",
+      "assessment": "Typology for illustrative façades; no individual frontage is dated by it."
+    },
+    {
+      "id": "1997",
+      "title": "Landsat 5 scene LT05_L2SP_191029_19970917",
+      "date": "1997-09-17",
+      "role": "Edition date, broad land and water",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LT05_L2SP_191029_19970917_02_T1",
+      "assessment": "30 m pixels: dates the edition and land extent, not buildings."
+    },
+    {
+      "id": "sc97-aima",
+      "title": "AIMA orthophoto, MASE layer OI.ORTOIMMAGINI.1994.32",
+      "date": "August 1996 at Venice (frames 127160w, 128130w)",
+      "role": "Built presence and roofs before the edition",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities",
+      "assessment": "About 1 m, monochrome. Used in this audit for all 37 sampled walls and the screened terminals."
+    },
+    {
+      "id": "sc97-mase-2000",
+      "title": "MASE colour orthophoto, layer OI.ORTOIMMAGINI.2000.32",
+      "date": "9 July 1998 at Venice",
+      "role": "Built presence and roofs after the edition",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities",
+      "assessment": "Brackets the edition with the 1996 flight. Shows roofs, not wall lines or eaves."
+    },
+    {
+      "id": "sc97-iuav-1994",
+      "title": "IUAV CIRCE, Volo Venezia 08_282",
+      "date": "1994-04-29",
+      "role": "Neighbourhood context",
+      "url": "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/72524?f=pjson",
+      "assessment": "Catalogue preview; reuse terms unresolved, as the signed packet records."
+    },
+    {
+      "id": "agea-2012",
+      "title": "AGEA colour orthophoto, layer OI.ORTOIMMAGINI.2012.32",
+      "date": "30 May and 16 June 2012",
+      "role": "Later state for dating omissions",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_12.map&service=WMS&request=GetCapabilities",
+      "assessment": "Shows Cruise Terminal 103 built."
+    }
+  ],
+  "events": [
+    {
+      "id": "san-stae-1127",
+      "dates": "1127",
+      "sources": [
+        "Venice Tourism",
+        "Veneziamuseo (Bonifazio da Molin deed)"
+      ],
+      "assessment": "Two independent accounts after this PR."
+    },
+    {
+      "id": "san-stae-1709",
+      "dates": "1709–1710",
+      "sources": [
+        "Venice Tourism",
+        "Veneziamuseo (Mocenigo bequest, twelve designs, finished 1710)"
+      ],
+      "assessment": "Two independent accounts after this PR. Chorus Venezia also gives 1709–1710."
+    },
+    {
+      "id": "ponte-della-costituzione-2007",
+      "dates": "2007",
+      "sources": [
+        "Venice Tourism",
+        "Archiportale, 29 August 2007"
+      ],
+      "assessment": "Two independent accounts after this PR; Archiportale is contemporary trade press."
+    },
+    {
+      "id": "ponte-della-costituzione-2008",
+      "dates": "2008",
+      "sources": [
+        "Venice Tourism",
+        "Conoscere Venezia"
+      ],
+      "assessment": "Two independent accounts after this PR (opening on the night of 11 September 2008)."
+    },
+    {
+      "id": "lagoon-railway-bridge",
+      "dates": "1846",
+      "sources": [
+        "Basso 1846 ode",
+        "Combatti plan",
+        "1846 edition sources"
+      ],
+      "assessment": "Contemporary record. Adequate."
+    },
+    {
+      "id": "period-city-rio-novo-cut",
+      "dates": "1932–1933, grade B",
+      "sources": [
+        "Giacomelli photograph of 25 April 1933 (not inspected)",
+        "IUAV",
+        "Ordine degli Ingegneri di Venezia",
+        "Conoscere Venezia"
+      ],
+      "assessment": "Dates supported at C by two accounts and the 1996 and 1998 frames; grade B needs the photograph inspected (its host returned 403 to this audit)."
+    },
+    {
+      "id": "period-city-rio-de-l-isola-san-giacomo-fill",
+      "dates": "1968, grade C",
+      "sources": [
+        "Conoscere Venezia list",
+        "Wikipedia list",
+        "1808 cadastre"
+      ],
+      "assessment": "The two lists both derive from Zucchetta. The 1996 and 1998 frames show the paved course, so the 1997 state is supported at C."
+    },
+    {
+      "id": "period-city-rio-de-sant-andrea-piazzale-roma-fill",
+      "dates": "1933–1949, grade C",
+      "sources": [
+        "Conoscere Venezia list",
+        "Wikipedia list",
+        "1808 cadastre"
+      ],
+      "assessment": "The lists disagree on the year; the 1996 and 1998 frames show the bus apron over the reach. Supported at C."
+    },
+    {
+      "id": "santa-lucia-1861",
+      "dates": "1861",
+      "sources": [
+        "Venice Tourism"
+      ],
+      "assessment": "One guide page. Needs a primary record or a second independent source."
+    },
+    {
+      "id": "santa-lucia-1934",
+      "dates": "1934",
+      "sources": [
+        "Grandi Stazioni"
+      ],
+      "assessment": "One operator page. Needs a primary record or a second independent source."
+    }
+  ],
+  "missingFromPost1997Inventory": [
+    {
+      "id": "terminal-103",
+      "buildingIds": [
+        "osm-8185499342-911fadc76c9494b7",
+        "osm-1388413080-662a7e38fd9e708b",
+        "osm-8180025942-8728ffe2b79fb461",
+        "osm-8180025942-f02ef8ec64f2759c",
+        "osm-8180025890-0fd858b1eafcb72e",
+        "osm-8180025890-f9a0f17bf1e78ee4",
+        "osm-20804400-36f3be06546839e5",
+        "osm-20804400-71e9f9fcfe024ffe",
+        "osm-23758150-4bb5aa9c45d8a3db"
+      ],
+      "state": {
+        "after": "1998-07-09",
+        "by": "2012-06-16"
+      },
+      "evidence": {
+        "en": "The AIMA 1996 and MASE 1998 frames show open quay over the Cruise Terminal 103 outline (OSM relation 11223235, outline way 496166049); the AGEA 2012 frame shows the building. Search results attribute 2003 to the operator VTP, but its Terminal 103 page returned 404 on 28 November 2026, so that year is unverified.",
+        "it": "I fotogrammi AIMA del 1996 e MASE del 1998 mostrano la banchina libera sulla sagoma del Terminal Crociere 103 (relazione OSM 11223235, elemento 496166049); il fotogramma AGEA del 2012 mostra l’edificio. I risultati di ricerca attribuiscono al gestore VTP la data del 2003, ma la sua pagina sul Terminal 103 ha restituito 404 il 28 novembre 2026, perciò quell’anno resta da verificare."
+      },
+      "urls": [
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.31060%2C45.43800%2C12.31360%2C45.43960&width=700&height=520&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.31060%2C45.43800%2C12.31360%2C45.43960&width=700&height=520&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32",
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_12.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.31060%2C45.43800%2C12.31360%2C45.43960&width=700&height=520&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2012.32",
+        "https://www.openstreetmap.org/relation/11223235"
+      ]
+    },
+    {
+      "id": "piazzale-roma-government-building",
+      "buildingIds": [
+        "osm-1388417330-4464d93bd89ddd4f"
+      ],
+      "state": {
+        "after": "1998-07-09",
+        "by": "2026-11-15"
+      },
+      "evidence": {
+        "en": "Between the municipal garage and the former tobacco factory, both frames show lit paving in the shadow of the buildings to its south, so no 16.5 m building stood on this 911 m² outline. OSM way 138842832 first maps a building here on 29 November 2011.",
+        "it": "Tra l’autorimessa comunale e l’ex Manifattura Tabacchi entrambi i fotogrammi mostrano una pavimentazione chiara nell’ombra degli edifici a sud, perciò su questa sagoma di 911 m² non sorgeva un edificio alto 16,5 m. L’elemento OSM 138842832 vi registra per la prima volta un edificio il 29 novembre 2011."
+      },
+      "urls": [
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.31620%2C45.43685%2C12.31780%2C45.43780&width=700&height=520&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.31620%2C45.43685%2C12.31780%2C45.43780&width=700&height=520&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32",
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_12.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.31620%2C45.43685%2C12.31780%2C45.43780&width=700&height=520&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2012.32",
+        "https://www.openstreetmap.org/way/138842832/history"
+      ]
+    }
+  ],
+  "screenedPresent": {
+    "en": "Screened against the 1996 and 1998 frames, the three terminal-tagged sheds (osm-20804300-c81369939bad9b76, osm-20901570-75cd3625de6ed664, osm-23758210-e3bd5b8e6110a45b) and two other government buildings (osm-1388413080-654870f43ae310b4, osm-1388413282-ed0ec7c6d7c3fdf8) stand in both frames and are correct in 1997. The three People Mover IDs at Piazzale Roma stay unresolved as post-1997.json records.",
+    "it": "Nel confronto con i fotogrammi del 1996 e del 1998, i tre capannoni indicati come terminal (osm-20804300-c81369939bad9b76, osm-20901570-75cd3625de6ed664, osm-23758210-e3bd5b8e6110a45b) e altri due edifici pubblici (osm-1388413080-654870f43ae310b4, osm-1388413282-ed0ec7c6d7c3fdf8) sono presenti in entrambi e sono corretti nel 1997. I tre elementi del People Mover a Piazzale Roma restano incerti, come registra post-1997.json."
+  },
+  "corrections": [
+    {
+      "en": "Add the two missing omissions to data/period-city/post-1997.json and re-bake (see the editor record, bakeCorrections).",
+      "it": "Aggiungere le due omissioni mancanti a data/period-city/post-1997.json e ricalcolare (vedi il rapporto redazionale, bakeCorrections)."
+    },
+    {
+      "en": "Give santa-lucia-1861 and santa-lucia-1934 a primary record or a second independent source (Cannaregio place events).",
+      "it": "Dare a santa-lucia-1861 e santa-lucia-1934 un documento primario o una seconda fonte indipendente (eventi del luogo, Cannaregio)."
+    },
+    {
+      "en": "Inspect the Giacomelli photograph of 25 April 1933 or publish the Rio Novo date at C.",
+      "it": "Esaminare la fotografia Giacomelli del 25 aprile 1933 o pubblicare la data del Rio Novo con grado C."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "area": "santa-croce",
+  "edition": "today",
+  "key": "santa-croce/today",
+  "stage": "artist",
+  "status": "passed",
+  "reviewer": "Atlas artist check · Santa Croce 1997 and Today (Claude Opus 5.5)",
+  "date": "2026-11-28",
+  "reviewedRevision": "c0246a4b338e871fcb53876a78bf10ad235c8851",
+  "note": {
+    "en": "All 1,952 wall features and 2,875 roof and ridge tiers of the 1,343 ordinary IDs open a record with six graded attributes, notes and source links in English and Italian. After this PR, Today pipeline walls state the basis of their outline, roof and façade instead of repeating the height method, and every mandatory feature cites a source for each attribute.",
+    "it": "Tutti i 1.952 muri e i 2.875 elementi di tetto e di colmo dei 1.343 edifici ordinari aprono una scheda con sei attributi graduati, note e collegamenti alle fonti in inglese e in italiano. Con questa modifica i muri della pipeline attuale indicano l’origine di sagoma, tetto e facciata invece di ripetere il metodo dell’altezza, e ogni elemento obbligatorio cita una fonte per ciascun attributo."
+  },
+  "scope": "Mechanical check of every rendered Santa Croce wall, roof and ridge feature at the highest tile zoom, through the reader card itself (featureCard) in English and Italian, plus every mandatory feature through featureEvidence.",
+  "method": "scripts/city-audit-tiles.mjs | scripts/city-audit-inventory.py --area santa-croce --era today; each tile feature active in the edition rendered with featureCard(era, \"ordinary-building\", locale, properties) and parsed for six attribute rows, each with a grade, a non-empty note and a source link or the inferred façade section.",
+  "ordinaryIds": 1343,
+  "wallFeatures": 1952,
+  "roofAndRidgeTiers": 2875,
+  "cardFailures": 0,
+  "tileReaderGradeMismatches": 0,
+  "readerGrades": {
+    "position": {
+      "C": 1952
+    },
+    "footprint": {
+      "C": 1952
+    },
+    "height": {
+      "C": 1950,
+      "D": 2
+    },
+    "roof": {
+      "C": 1952
+    },
+    "appearance": {
+      "C": 1952
+    },
+    "date": {
+      "C": 1952
+    }
+  },
+  "mandatoryFeatures": "Every attribute of every mandatory feature cites at least one resolvable source (test/santa-croce-1997-today-audit.test.js).",
+  "fixedInThisPR": [
+    {
+      "en": "The San Stae landing shelter (osm-19269730-4e070eaacc71335a) cited no source under height, roof and appearance; it now cites the mapped shelter way. The Salute landing shares the code and gains the same.",
+      "it": "La pensilina dell’approdo di San Stae (osm-19269730-4e070eaacc71335a) non citava fonti per altezza, tetto e aspetto; ora cita l’elemento cartografato della pensilina. L’approdo della Salute condivide il codice e riceve la stessa correzione."
+    },
+    {
+      "en": "Today pipeline walls repeated the height method under position, outline, roof, façade and date; those rows now state the mapped outline and the generated roof and façade.",
+      "it": "I muri della pipeline attuale ripetevano il metodo dell’altezza sotto posizione, sagoma, tetto, facciata e data; quelle righe indicano ora la sagoma cartografata e il tetto e la facciata generati."
+    }
+  ]
+}

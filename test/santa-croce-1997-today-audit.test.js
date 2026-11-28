@@ -1,5 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { auditPlan, auditResult } from '../scripts/evidence-audit.mjs'
 import { coverageFor, evidenceAttributes, featureEvidence } from '../src/city-evidence.js'
 import { evidenceSources } from '../src/evidence-sources.js'
 import { pipelineEvidence } from '../src/pipeline-evidence.js'
@@ -45,4 +48,26 @@ test('a Today pipeline wall explains its outline apart from its height method in
   // A 1997 wall that carries the Today estimate back keeps its own note, which says so.
   const carried = pipelineEvidence({ ...wall, evidence_id: 't8', height_source: 'period-city-1997' }, featureEvidence('1997', 'ordinary-building'))
   assert.equal(carried.attributes.position.note, carried.attributes.height.note)
+})
+
+test('the Santa Croce 1997 and Today editor draws reproduce from their populations and match their records', () => {
+  const read = path => JSON.parse(readFileSync(new URL('../public' + path, import.meta.url), 'utf8'))
+  for (const [era, file, status] of [
+    ['1997', '/reviews/ordinary/santa-croce-1997-draws.json', 'corrections-required'],
+    ['today', '/reviews/ordinary/santa-croce-today.json', 'passed'],
+  ]) {
+    const { draw, record } = read(file)
+    const { populationIds: ordinaryIds, run, inventoryComplete } = draw
+    assert.equal(createHash('sha256').update(JSON.stringify(ordinaryIds)).digest('hex'), draw.populationSha256)
+    const plan = auditPlan({ eraId: era, area: 'santa-croce', run, ordinaryIds, inventoryComplete })
+    assert.deepEqual([plan.ordinary, plan.mandatory, plan.population], [draw.ordinary, draw.mandatory, draw.population], era)
+    const score = auditResult(plan, draw.findings)
+    assert.deepEqual([score.checked, score.failed], [draw.score.checked, draw.score.failed], era)
+    // A tile inventory that still holds later buildings stays incomplete, so the script leaves 1997 pending.
+    assert.equal(score.status, era === 'today' ? 'passed' : 'pending')
+    assert.equal(score.failureRate > 0.02, status !== 'passed')
+    const editor = read(record)
+    assert.deepEqual([editor.stage, editor.status, editor.score.failed], ['editor', status, score.failed], era)
+    assert.deepEqual(editor.failures, draw.findings.filter(finding => !finding.supportsGrade))
+  }
 })
