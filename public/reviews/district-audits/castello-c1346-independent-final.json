@@ -1,0 +1,137 @@
+{
+  "area": "castello",
+  "edition": "c1346",
+  "key": "castello/c1346",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final review · Castello (Claude)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/castello-c1346-independent-final.json",
+  "note": {
+    "en": "A seeded draw of 12 of 2,679 Castello roof units and open plots, with the walled Arsenale Vecchio and Nuovo, the Santi Giovanni e Paolo works, the Castello grounds and five parish churches, found no attribute that fails its stated grade. Every sampled house follows the documented setting, storey, height and covering rules, and the fixed cameras show no floating, water-borne or anachronistic form. The schematic Zanipolo works, the San Biagio stores and the church type remain the documented approximations.",
+    "it": "Un’estrazione con seme fisso di 12 tra 2.679 unità di tetto e lotti liberi di Castello, con l’Arsenale Vecchio e Nuovo murati, il cantiere dei Santi Giovanni e Paolo, i terreni di Castello e cinque chiese parrocchiali, non ha trovato alcun attributo in contrasto con il grado dichiarato. Ogni casa del campione segue le regole documentate di ambito, piani, altezza e copertura, e le inquadrature fisse non mostrano forme sospese, sull’acqua o anacronistiche. Il cantiere schematico dei Santi Giovanni e Paolo, i magazzini di San Biagio e il tipo delle chiese restano le approssimazioni documentate."
+  },
+  "reviewedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
+  "scope": "Final single-pass review under the owner’s rules of 28 November, after the last re-bake (PR #265), by a reviewer who built none of the row.",
+  "sample": {
+    "run": "castello-c1346-final-0beff464",
+    "population": 2679,
+    "ordinaryCount": 12,
+    "ordinary": [
+      "c1346-epfl1808-9394-block-1006622cfc3e69aa",
+      "c1346-epfl1808-9812-block-211fe7eb92271002",
+      "c1346-epfl1808-14531-block-139cc0156ca5767d",
+      "c1346-epfl1808-7359-block-4262abd1f1dc4ec6",
+      "c1346-epfl1808-7440-block-eacd7be8f8c80e87",
+      "c1346-epfl1808-7621-block-a27839fab5180e5b",
+      "c1346-epfl1808-7432-block-eacd7be8f8c80e87",
+      "c1346-epfl1808-9688-block-808fd400efd7d339",
+      "c1346-epfl1808-7764-block-7e4dbbe7bc9d5b19",
+      "c1346-epfl1808-15931-block-c853fcd7ac5a4731",
+      "c1346-epfl1808-9405-block-1006622cfc3e69aa",
+      "c1346-epfl1808-9977-block-6d08bfe82307c1c1"
+    ],
+    "mandatory": [
+      "medieval-castello-parish-ground",
+      "medieval-castello-olivolo-approach",
+      "medieval-arsenale-yard-ground-late",
+      "medieval-zanipolo-site",
+      "medieval-arsenale-vecchio",
+      "medieval-arsenale-nuovo",
+      "medieval-castello-olivolo-channel",
+      "medieval-olivolo-precinct",
+      "medieval-riva-schiavoni-early-quay",
+      "medieval-zanipolo-gothic-works",
+      "medieval-arsenale-old-sheds",
+      "medieval-arsenale-new-yards",
+      "medieval-arsenale-gorne-wall",
+      "medieval-arsenale-north-wall",
+      "medieval-arsenale-walls",
+      "medieval-arsenale-corner-towers",
+      "medieval-arsenale-water-gate",
+      "medieval-san-biagio-granary",
+      "medieval-sant-elena-site",
+      "c1346-church-san-biagio",
+      "c1346-church-san-giovanni-in-bragora",
+      "c1346-church-san-pietro-di-castello",
+      "c1346-church-san-zaccaria",
+      "c1346-church-santa-maria-formosa"
+    ],
+    "landscapeCheckedFromCameras": [
+      "c1346-built-ground-castello-1",
+      "c1346-built-ground-castello-10",
+      "c1346-built-ground-castello-2",
+      "c1346-built-ground-castello-3",
+      "c1346-built-ground-castello-4",
+      "c1346-built-ground-castello-5",
+      "c1346-built-ground-castello-6",
+      "c1346-built-ground-castello-7",
+      "c1346-built-ground-castello-8",
+      "c1346-built-ground-castello-9",
+      "c1346-olivolo-1",
+      "c1346-olivolo-channel-1",
+      "c1346-olivolo-channel-2",
+      "c1346-olivolo-channel-3",
+      "c1346-olivolo-channel-4",
+      "c1346-olivolo-channel-5",
+      "c1346-olivolo-channel-6",
+      "c1346-olivolo-east-flats-1",
+      "c1346-rivoalto-flats-1",
+      "c1346-rivoalto-flats-2",
+      "c1346-rivoalto-flats-3",
+      "c1346-rivoalto-flats-4",
+      "c1346-rivoalto-flats-5",
+      "c1346-rivoalto-flats-6",
+      "c1346-rivoalto-flats-7"
+    ],
+    "method": "Python: sort the Castello roof-unit and open-plot IDs of data/period-city/blocks-c1346.geojson.gz by hashlib.sha256(json.dumps([\"castello\", \"c1346\", run, id], ensure_ascii=False).encode()).hexdigest(), then ID; take the first 12"
+  },
+  "ordinaryChecks": "Each sampled house and plot was read from data/period-city/blocks-c1346.geojson.gz and checked against docs/period-city-medieval-blocks.md: setting, wall, covering, storeys within the setting range and no more than the 1500 storeys, masonry heights from Dorigo’s domus a statio (4.45, 8.88 and 12.43 m) and 3.1 m timber storeys, and the profile reasoning and grades. Plots carry height and roof N.",
+  "mandatoryChecks": "Every site feature and parish church record was read with its grades, reasoning and sources; the Arsenale features carry no D, as the detailed-site rule requires after 900.",
+  "score": {
+    "ordinaryAttributes": 66,
+    "ordinaryFailed": 0,
+    "mandatoryApplicable": 134,
+    "mandatoryFailed": 0,
+    "combinedApplicable": 200,
+    "combinedFailed": 0,
+    "failurePercent": 0.0,
+    "threshold": 2,
+    "basis": "Shipped state at the reviewed revision. Ordinary walls count six attributes, open plots four; mandatory features count their non-N attributes and each dated event its date."
+  },
+  "visual": {
+    "cameras": [
+      "Castello district overview (12.3528, 45.4355, zoom 14.3, pitch 35, bearing 88)",
+      "Castello boundary approach (12.3414, 45.43433, zoom 16.6, pitch 52, bearing 5)"
+    ],
+    "build": "Release build of 0beff464 served by vite preview on 127.0.0.1, captured with scripts/review-cameras.mjs generateReviewGallery in Chrome at 1280 × 800, no capture errors.",
+    "observations": "Overview: the Arsenale Nuovo basin with the Isolotto slips, denser brick and tile houses, the Sant’Elena site mark; boundary: as c. 1200 with the early Riva access. Nothing floats or stands in water."
+  },
+  "findings": [
+    {
+      "type": "observation",
+      "ids": [
+        "medieval-zanipolo-gothic-works",
+        "medieval-san-biagio-granary"
+      ],
+      "attribute": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "record": "Graded D. Neither is a detailed site, and their notes state what is unresolved, so D holds."
+    },
+    {
+      "type": "observation",
+      "ids": [
+        "medieval-arsenale-new-yards",
+        "medieval-arsenale-north-wall",
+        "medieval-arsenale-gorne-wall"
+      ],
+      "attribute": "all",
+      "record": "C throughout, with Dorigo, Menichelli, the Soprintendenza Isolotto record and the CTRN slip eaves cited. No D in the detailed site."
+    }
+  ],
+  "bakeCorrections": []
+}

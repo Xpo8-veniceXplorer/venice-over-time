@@ -1,0 +1,215 @@
+{
+  "area": "castello",
+  "edition": "c1886",
+  "key": "castello/c1886",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final review · Castello (Claude)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/castello-c1886-independent-final.json",
+  "note": {
+    "en": "The 12 sampled parcel walls and the mandatory records, including the Corderie and the Sant’Elena parade ground, hold their grades. The boundary camera shows the modern pontoons and pier roofs drawn as 6–12 m buildings in the water, eight in all with a boathouse in the Arsenale, and the church-parcel remainders found in 1846 recur here. Both corrections need the next bake.",
+    "it": "I 12 muri particellari del campione e le schede obbligatorie, comprese le Corderie e la piazza d’armi di Sant’Elena, confermano i propri gradi. L’inquadratura del confine mostra i pontili e le coperture di imbarcaderi moderni disegnati come edifici di 6–12 m in acqua, otto in tutto con una rimessa per barche nell’Arsenale, e qui ricorrono i residui delle particelle di chiese rilevati nel 1846. Entrambe le correzioni richiedono la prossima rigenerazione dei tasselli."
+  },
+  "reviewedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
+  "scope": "Final single-pass review under the owner’s rules of 28 November, after the last re-bake (PR #265), by a reviewer who built none of the row.",
+  "sample": {
+    "run": "castello-c1886-final-0beff464",
+    "population": 3157,
+    "ordinaryCount": 12,
+    "ordinary": [
+      "epfl1808-7707",
+      "epfl1808-9390",
+      "epfl1808-9482",
+      "epfl1808-7370",
+      "epfl1808-9103",
+      "epfl1808-14233",
+      "epfl1808-8623",
+      "epfl1808-7459",
+      "epfl1808-9939",
+      "epfl1808-8551",
+      "epfl1808-5925",
+      "epfl1808-9540-way-4288"
+    ],
+    "mandatory": [
+      "arsenale",
+      "arsenale-1579",
+      "arsenale-1980",
+      "arsenale-both-crossings-aerial",
+      "arsenale-crossings-unresolved",
+      "arsenale-early-gateway",
+      "arsenale-inner-iron-photochrom",
+      "arsenale-inner-iron-ponti",
+      "arsenale-later-monuments",
+      "arsenale-north-docks",
+      "arsenale-outer-iron-publication",
+      "arsenale-outer-timber",
+      "arsenale-piemonte-before-expansion",
+      "arsenale-standing-crossings",
+      "castello-arsenale-corderie-c1886",
+      "giardini",
+      "giardini-della-biennale-1895",
+      "giardini-della-biennale-1907",
+      "historic-santelena-islet",
+      "join-darsena-grande",
+      "santelena-modern-reclamation",
+      "santelena-parade-ground",
+      "via-garibaldi",
+      "via-garibaldi-1807",
+      "via-garibaldi-1866"
+    ],
+    "method": "node scripts/city-audit-tiles.mjs > walls.ndjson; uv run --with shapely==2.2.0 python scripts/city-audit-inventory.py --area castello --era c1886 --run castello-c1886-final-0beff464 < walls.ndjson | node scripts/evidence-audit.mjs sample -; the first 12 IDs of `ordinary` (hash order)"
+  },
+  "ordinaryChecks": "Each sampled wall was decoded from public/city/tiles and compared in UTM 33N with its 1808 parcel; heights against the parcel export and its stated method (footprint area, surveyed neighbours or CTRN carry-back); carried-back church components against their OSM height tags and 1808 register entry; evidence keys resolved in data/period-city/tile-evidence.json.",
+  "mandatoryChecks": "Every mandatory feature record was read with its grades, notes and cited sources, its geometry located in the edition, and each dated event checked for a cited source and the edition’s before or after state. Sources spot-checked online on 28 November 2026 include conoscerevenezia.it/?p=38818 (Via Eugenia filled 1807, renamed after 1866) and labiennale.org/en/venues/arsenale (Corderie rebuilt 1579–85, first used by the Biennale in 1980).",
+  "score": {
+    "ordinaryAttributes": 72,
+    "ordinaryFailed": 0,
+    "mandatoryApplicable": 58,
+    "mandatoryFailed": 0,
+    "combinedApplicable": 130,
+    "combinedFailed": 0,
+    "failurePercent": 0.0,
+    "threshold": 2,
+    "basis": "Shipped state at the reviewed revision. Ordinary walls count six attributes, open plots four; mandatory features count their non-N attributes and each dated event its date."
+  },
+  "visual": {
+    "cameras": [
+      "Castello district overview (12.3528, 45.4355, zoom 14.3, pitch 35, bearing 88)",
+      "Castello boundary approach (12.3414, 45.43433, zoom 16.6, pitch 52, bearing 5)",
+      "Arsenale detailed-site approaches (first, second, third)"
+    ],
+    "build": "Release build of 0beff464 served by vite preview on 127.0.0.1, captured with scripts/review-cameras.mjs generateReviewGallery in Chrome at 1280 × 800, no capture errors.",
+    "observations": "Overview: the Sant’Elena parade ground, the Giardini and the joined Darsena Grande. Boundary: the same pontoon blocks in the water off the Riva."
+  },
+  "findings": [
+    {
+      "type": "visible",
+      "ids": [
+        "osm-1388002230-b3768a21c19ed056",
+        "osm-1388002230-b8b16b8eef092bf8",
+        "osm-19269730-aa0ff18a724f16e9",
+        "osm-19269730-e57bb8435e1368e2",
+        "osm-19269730-f1a33fcdf3641c3a",
+        "osm-19269730-3579bc0a971fe158",
+        "osm-19269730-4f4e3379c344e451",
+        "osm-1388010550-aa8db0cb9af801a4"
+      ],
+      "record": "Boundary camera: the Riva pontoons and pier roofs stand in the water as 6.2–12.4 m blocks; the boathouse is 12.4 m. See bakeCorrections."
+    },
+    {
+      "type": "same-cause",
+      "ids": [
+        "epfl1808-15742",
+        "epfl1808-15744",
+        "epfl1808-15744-relation-285",
+        "epfl1808-15747",
+        "epfl1808-15747-way-10980",
+        "epfl1808-15747-way-11519",
+        "epfl1808-15752",
+        "epfl1808-15754",
+        "epfl1808-15754-way-3138",
+        "epfl1808-15761",
+        "epfl1808-15762",
+        "epfl1808-15774",
+        "epfl1808-15780-way-2183",
+        "epfl1808-15781",
+        "epfl1808-15783",
+        "epfl1808-15788",
+        "epfl1808-15789",
+        "epfl1808-15793",
+        "epfl1808-15805",
+        "epfl1808-15814",
+        "epfl1808-15905",
+        "epfl1808-15957",
+        "epfl1808-16870",
+        "epfl1808-9588",
+        "epfl1808-15779",
+        "epfl1808-15779-way-11028"
+      ],
+      "record": "The church-parcel remainders found in the 1846 and c. 1863 samples stand in this edition too, with two more on parcel 15779. Not in this sample; listed for the same fix."
+    },
+    {
+      "type": "observation",
+      "id": "castello-arsenale-corderie-c1886",
+      "record": "Footprint B from the 1808 cadastre and the 1881 works plan, height C from the Biennale’s 12.10 m eaves of the surviving building, roof and appearance D with the reason stated. The Corderie is not part of the detailed-site record, so D is allowed."
+    }
+  ],
+  "bakeCorrections": [
+    {
+      "ids": [
+        "osm-1388002230-b3768a21c19ed056",
+        "osm-1388002230-b8b16b8eef092bf8",
+        "osm-19269730-aa0ff18a724f16e9",
+        "osm-19269730-e57bb8435e1368e2",
+        "osm-19269730-f1a33fcdf3641c3a",
+        "osm-19269730-3579bc0a971fe158",
+        "osm-19269730-4f4e3379c344e451",
+        "osm-1388010550-aa8db0cb9af801a4"
+      ],
+      "editions": [
+        "1500",
+        "c1729",
+        "1846",
+        "c1863",
+        "c1886",
+        "1913"
+      ],
+      "attribute": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "cause": "Modern stock that OpenStreetMap tags as a pier (`man_made=pier`, `building=transportation`) or a small structure (`building=roof`, `boathouse`) lies off the 1808 register land, so the bake gives it the housing storey rule (`period-city-typology`, 6.2–12.4 m) in 1500–1913. The Riva and Fondamente Nove pontoons stand in the water as two- to four-storey blocks; 1997 and Today draw the same outlines at their 3–4 m CTRN eaves.",
+      "fix": "In scripts/period_city/bake.py, do not carry stock with a pier or small-structure OSM class back into 1500–1913 under the storey rule: omit it before 1881, when the steam ferry service and its pontoons began, and in c. 1886 and 1913 draw a pontoon only where a dated photograph or plan shows one, at pontoon height. Re-bake public/city/tiles and public/roofscape.",
+      "evidence": "OSM tags from data/period-city/osm-tags.json.gz: way/265934995 and way/222465068 (building=transportation, man_made=pier), way/138804300, way/138803710 and way/138803561 (building=roof); the 1913 and 1500 boundary cameras show the blocks in the water."
+    },
+    {
+      "ids": [
+        "epfl1808-15742",
+        "epfl1808-15744",
+        "epfl1808-15744-relation-285",
+        "epfl1808-15747",
+        "epfl1808-15747-way-10980",
+        "epfl1808-15747-way-11519",
+        "epfl1808-15752",
+        "epfl1808-15754",
+        "epfl1808-15754-way-3138",
+        "epfl1808-15761",
+        "epfl1808-15762",
+        "epfl1808-15774",
+        "epfl1808-15780-way-2183",
+        "epfl1808-15781",
+        "epfl1808-15783",
+        "epfl1808-15788",
+        "epfl1808-15789",
+        "epfl1808-15793",
+        "epfl1808-15805",
+        "epfl1808-15814",
+        "epfl1808-15905",
+        "epfl1808-15957",
+        "epfl1808-16870",
+        "epfl1808-9588",
+        "epfl1808-15779",
+        "epfl1808-15779-way-11028"
+      ],
+      "editions": [
+        "1846",
+        "c1863",
+        "c1886",
+        "1913"
+      ],
+      "attribute": [
+        "footprint",
+        "height",
+        "roof"
+      ],
+      "sampled": [],
+      "cause": "Where a carried-back church or bell-tower component covers most of its 1808 church, bell-tower or chapel parcel, the uncovered remainder of the parcel still stands as its own wall with the housing storey rule or the parcel’s carried-back eaves. These remainders are registration offsets between the 1808 outline and the modern component. They range from a 1.0 × 31.8 m strip 24.07 m tall beside San Francesco della Vigna (epfl1808-15761) to a 7.9 m square 9.3 m stub against the San Pietro di Castello campanile (epfl1808-15780-way-2183). The storey rule describes housing, as docs/period-city.md says for the carried-back church components themselves.",
+      "fix": "In scripts/period_city/bake.py, drop the remainder of an 1808 church, bell-tower or chapel parcel when a carried-back church or tower component covers at least half of the parcel, or merge it into that component’s height. At least drop remainders narrower than 3 m (epfl1808-15761 in 1846–1913 and epfl1808-15779-way-11028 in c. 1886). Re-bake public/city/tiles and public/roofscape.",
+      "evidence": "Wall area against parcel area in UTM 33N from the decoded tiles and data/period-city/parcels-1846.geojson.gz; the tile-evidence notes p78 and p86 name the register entry as church and bell tower."
+    }
+  ]
+}

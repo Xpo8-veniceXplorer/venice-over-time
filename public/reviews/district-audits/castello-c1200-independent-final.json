@@ -1,0 +1,117 @@
+{
+  "area": "castello",
+  "edition": "c1200",
+  "key": "castello/c1200",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final review · Castello (Claude)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/castello-c1200-independent-final.json",
+  "note": {
+    "en": "A seeded draw of 12 of 1,950 Castello roof units and open plots, with the medieval Arsenale, the Olivolo and Castello grounds and the three parish churches, found no attribute that fails its stated grade. Every sampled house follows the documented setting, storey, height and covering rules, and the fixed cameras show no floating, water-borne or anachronistic form. The D roofs of the ground patches and the church sizes from Dorigo’s type remain the documented approximations.",
+    "it": "Un’estrazione con seme fisso di 12 tra 1.950 unità di tetto e lotti liberi di Castello, con l’Arsenale medievale, i terreni di Olivolo e di Castello e le tre chiese parrocchiali, non ha trovato alcun attributo in contrasto con il grado dichiarato. Ogni casa del campione segue le regole documentate di ambito, piani, altezza e copertura, e le inquadrature fisse non mostrano forme sospese, sull’acqua o anacronistiche. Le coperture D dei terreni e le dimensioni delle chiese ricavate dal tipo di Dorigo restano le approssimazioni documentate."
+  },
+  "reviewedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
+  "scope": "Final single-pass review under the owner’s rules of 28 November, after the last re-bake (PR #265), by a reviewer who built none of the row.",
+  "sample": {
+    "run": "castello-c1200-final-0beff464",
+    "population": 1950,
+    "ordinaryCount": 12,
+    "ordinary": [
+      "c1200-epfl1808-8955-block-30c35d3d62ea4d5d",
+      "c1200-epfl1808-7639-block-c853fcd7ac5a4731",
+      "c1200-epfl1808-7584-block-63613c696cbecd95",
+      "c1200-epfl1808-8553-block-a40301a353bd8bd6",
+      "c1200-epfl1808-9232-block-73046cdcd290ce08",
+      "c1200-epfl1808-9168-block-32598dceb36c8866",
+      "c1200-epfl1808-7674-block-06a04d80b9f1e215",
+      "c1200-epfl1808-14211-block-e27c826c30399d04",
+      "c1200-epfl1808-8547-block-e8a1283e5e295966",
+      "c1200-epfl1808-9339-block-6c89d49cdc3d6265",
+      "c1200-epfl1808-9115-way-11919-block-e62479f650889e81",
+      "c1200-epfl1808-7677-block-b42aa1ac0466bba2"
+    ],
+    "mandatory": [
+      "medieval-castello-parish-ground",
+      "medieval-castello-olivolo-approach",
+      "medieval-arsenale-yard-ground-early",
+      "medieval-zanipolo-marsh",
+      "medieval-arsenale-vecchio",
+      "medieval-san-daniele-lake",
+      "medieval-castello-olivolo-channel",
+      "medieval-olivolo-precinct",
+      "medieval-arsenale-old-sheds",
+      "medieval-arsenale-walls",
+      "medieval-arsenale-corner-towers",
+      "medieval-arsenale-water-gate",
+      "c1200-church-san-pietro-di-castello",
+      "c1200-church-san-zaccaria",
+      "c1200-church-santa-maria-formosa"
+    ],
+    "landscapeCheckedFromCameras": [
+      "c1200-built-ground-castello-1",
+      "c1200-built-ground-castello-2",
+      "c1200-built-ground-castello-3",
+      "c1200-built-ground-castello-4",
+      "c1200-built-ground-castello-5",
+      "c1200-built-ground-castello-6",
+      "c1200-olivolo-1",
+      "c1200-olivolo-channel-1",
+      "c1200-olivolo-channel-2",
+      "c1200-rivoalto-flats-1",
+      "c1200-rivoalto-flats-2",
+      "c1200-rivoalto-flats-3",
+      "c1200-rivoalto-flats-4",
+      "c1200-rivoalto-flats-5",
+      "c1200-rivoalto-flats-6",
+      "c1200-rivoalto-flats-7"
+    ],
+    "method": "Python: sort the Castello roof-unit and open-plot IDs of data/period-city/blocks-c1200.geojson.gz by hashlib.sha256(json.dumps([\"castello\", \"c1200\", run, id], ensure_ascii=False).encode()).hexdigest(), then ID; take the first 12"
+  },
+  "ordinaryChecks": "Each sampled house and plot was read from data/period-city/blocks-c1200.geojson.gz and checked against docs/period-city-medieval-blocks.md: setting, wall, covering, storeys within the setting range and no more than the 1500 storeys, masonry heights from Dorigo’s domus a statio (4.45, 8.88 and 12.43 m) and 3.1 m timber storeys, and the profile reasoning and grades. Plots carry height and roof N.",
+  "mandatoryChecks": "Every site feature and parish church record was read with its grades, reasoning and sources; the Arsenale features carry no D, as the detailed-site rule requires after 900.",
+  "score": {
+    "ordinaryAttributes": 64,
+    "ordinaryFailed": 0,
+    "mandatoryApplicable": 87,
+    "mandatoryFailed": 0,
+    "combinedApplicable": 151,
+    "combinedFailed": 0,
+    "failurePercent": 0.0,
+    "threshold": 2,
+    "basis": "Shipped state at the reviewed revision. Ordinary walls count six attributes, open plots four; mandatory features count their non-N attributes and each dated event its date."
+  },
+  "visual": {
+    "cameras": [
+      "Castello district overview (12.3528, 45.4355, zoom 14.3, pitch 35, bearing 88)",
+      "Castello boundary approach (12.3414, 45.43433, zoom 16.6, pitch 52, bearing 5)"
+    ],
+    "build": "Release build of 0beff464 served by vite preview on 127.0.0.1, captured with scripts/review-cameras.mjs generateReviewGallery in Chrome at 1280 × 800, no capture errors.",
+    "observations": "Overview: the walled first Arsenale yard with its slips, the Olivolo channel and houses at San Pietro, timber and brick houses inside the dated edges; boundary: the ducal precinct and the Castello houses behind an open shore. Nothing floats or stands in water."
+  },
+  "findings": [
+    {
+      "type": "observation",
+      "ids": [
+        "medieval-castello-parish-ground",
+        "medieval-castello-olivolo-approach",
+        "medieval-castello-olivolo-channel",
+        "medieval-castello-olivolo-precinct",
+        "medieval-zanipolo-marsh"
+      ],
+      "attribute": "roof",
+      "record": "Ground surfaces carry roof D in c. 1200 and N in c. 1346. D claims nothing, so it does not fail; N would match the accuracy standard for open ground."
+    },
+    {
+      "type": "observation",
+      "ids": [
+        "c1200-church-san-pietro-di-castello",
+        "c1200-church-san-zaccaria",
+        "c1200-church-santa-maria-formosa"
+      ],
+      "attribute": "footprint",
+      "record": "Dorigo’s 60 × 90-foot type probably understates the cathedral and San Zaccaria, as docs/period-city-medieval-blocks.md says. C holds with that reasoning."
+    }
+  ],
+  "bakeCorrections": []
+}

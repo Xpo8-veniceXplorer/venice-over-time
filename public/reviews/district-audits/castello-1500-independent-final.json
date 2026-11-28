@@ -1,0 +1,151 @@
+{
+  "area": "castello",
+  "edition": "1500",
+  "key": "castello/1500",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final review · Castello (Claude)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/castello-1500-independent-final.json",
+  "note": {
+    "en": "The 12 sampled roof units match their 1808 parcels and the 1500 storey rule, and the one failed attribute, the San Lorenzo bridge roof graded B, is now N. The boundary camera shows five modern vaporetto pontoons and pier roofs on the Riva drawn as 6–12 m buildings standing in the water. Removing them needs the next bake.",
+    "it": "Le 12 unità di tetto del campione corrispondono alle particelle del 1808 e alla regola dei piani del 1500, e l’unico attributo errato, la copertura del ponte di San Lorenzo con grado B, è ora N. L’inquadratura del confine mostra cinque pontili moderni dei vaporetti e coperture di imbarcaderi sulla Riva, disegnati come edifici di 6–12 m in acqua. Per rimuoverli serve la prossima rigenerazione dei tasselli."
+  },
+  "reviewedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
+  "scope": "Final single-pass review under the owner’s rules of 28 November, after the last re-bake (PR #265), by a reviewer who built none of the row.",
+  "sample": {
+    "run": "castello-1500-final-0beff464",
+    "population": 3033,
+    "ordinaryCount": 12,
+    "ordinary": [
+      "roof-epfl1808-8803-block-f7f7c747be40aa53",
+      "roof-epfl1808-10030-block-95b9d7bfac9175a5",
+      "roof-epfl1808-8620-way-13923-block-39d5b2c55f746ee1",
+      "roof-epfl1808-7542-block-fef56665703d8332",
+      "roof-epfl1808-9644-block-27406854f5eaa240",
+      "roof-epfl1808-8598-block-39d5b2c55f746ee1",
+      "roof-epfl1808-7651-block-27b145819ac6f9f3",
+      "roof-epfl1808-7421-block-f5bd2c1e5acd5ae8",
+      "roof-epfl1808-5972-block-ff1fa645af32e145",
+      "roof-epfl1808-8987-block-34830df3c304faab",
+      "roof-epfl1808-8770-block-64994fc2085a4c97",
+      "roof-epfl1808-14451-block-5c10f720797ef7ac"
+    ],
+    "mandatory": [
+      "arsenale",
+      "arsenale-1579",
+      "arsenale-1980",
+      "arsenale-basin-divider",
+      "arsenale-before-dry-docks",
+      "arsenale-both-crossings-aerial",
+      "arsenale-crossings-unresolved",
+      "arsenale-darsena-channels",
+      "arsenale-early-gateway",
+      "arsenale-inner-iron-photochrom",
+      "arsenale-inner-iron-ponti",
+      "arsenale-later-monuments",
+      "arsenale-north-docks",
+      "arsenale-outer-iron-publication",
+      "arsenale-outer-timber",
+      "arsenale-standing-crossings",
+      "eastern-castello-before-gardens",
+      "historic-santelena-islet",
+      "join-darsena-grande",
+      "period-city-rielo-del-forner-fill",
+      "period-city-rio-de-sant-isepo-fill",
+      "period-city-via-eugenia-fill",
+      "ponte-san-lorenzo-1500",
+      "rielo-del-forner-fill-before",
+      "rio-de-castelo",
+      "rio-de-sant-isepo-fill-before",
+      "santelena-modern-reclamation",
+      "via-eugenia-fill-before",
+      "via-garibaldi-1807",
+      "via-garibaldi-1866"
+    ],
+    "method": "node scripts/city-audit-tiles.mjs > walls.ndjson; uv run --with shapely==2.2.0 python scripts/city-audit-inventory.py --area castello --era 1500 --run castello-1500-final-0beff464 < walls.ndjson | node scripts/evidence-audit.mjs sample -; the first 12 IDs of `ordinary` (hash order)"
+  },
+  "ordinaryChecks": "Each sampled roof unit was decoded from public/city/tiles and compared in UTM 33N with its 1808 parcel in data/period-city/parcels-1846.geojson.gz (98–100% of each wall lies inside its parcel; cut units follow the kept-wall cuts). Heights were recomputed from the 1808 estimate with the edition rule, façade types from the block export, and the evidence keys resolved in data/period-city/tile-evidence.json.",
+  "mandatoryChecks": "Every mandatory feature record was read with its grades, notes and cited sources, its geometry located in the edition, and each dated event checked for a cited source and the edition’s before or after state. Sources spot-checked online on 28 November 2026 include conoscerevenezia.it/?p=38818 (Via Eugenia filled 1807, renamed after 1866) and labiennale.org/en/venues/arsenale (Corderie rebuilt 1579–85, first used by the Biennale in 1980).",
+  "score": {
+    "ordinaryAttributes": 72,
+    "ordinaryFailed": 0,
+    "mandatoryApplicable": 77,
+    "mandatoryFailed": 1,
+    "combinedApplicable": 149,
+    "combinedFailed": 1,
+    "failurePercent": 0.67,
+    "threshold": 2,
+    "basis": "Shipped state at the reviewed revision. Ordinary walls count six attributes, open plots four; mandatory features count their non-N attributes and each dated event its date."
+  },
+  "visual": {
+    "cameras": [
+      "Castello district overview (12.3528, 45.4355, zoom 14.3, pitch 35, bearing 88)",
+      "Castello boundary approach (12.3414, 45.43433, zoom 16.6, pitch 52, bearing 5)",
+      "Arsenale detailed-site approaches (first, second, third)"
+    ],
+    "build": "Release build of 0beff464 served by vite preview on 127.0.0.1, captured with scripts/review-cameras.mjs generateReviewGallery in Chrome at 1280 × 800, no capture errors.",
+    "observations": "Overview: Arsenale basins, San Pietro, the eastern tip as 1808-register ground. Boundary: five modern pontoons and pier roofs stand in the water off the Riva as 6–12 m blocks. Arsenale approaches: Porta Magna and the two crenellated water-gate towers, no bridges, as the woodcut shows."
+  },
+  "findings": [
+    {
+      "type": "failure",
+      "id": "ponte-san-lorenzo-1500",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Graded B for an open deck. The accuracy standard and test/open-structure-roofs.test.js give open bridges roof N. Fixed in this PR (src/san-lorenzo-evidence.js, test/san-lorenzo-1500.test.js).",
+      "fixed": true
+    },
+    {
+      "type": "visible",
+      "ids": [
+        "osm-1388002230-b3768a21c19ed056",
+        "osm-1388002230-b8b16b8eef092bf8",
+        "osm-19269730-aa0ff18a724f16e9",
+        "osm-19269730-e57bb8435e1368e2",
+        "osm-19269730-f1a33fcdf3641c3a"
+      ],
+      "record": "Boundary camera: five blocks 6.2–12.4 m tall stand in the water off the Riva degli Schiavoni. They are modern ACTV pontoons and pier roofs carried back under the storey rule. See bakeCorrections."
+    },
+    {
+      "type": "open-item",
+      "id": "eastern-castello-before-gardens",
+      "record": "The eastern tip follows the 1808 register, which postdates the first clearances for the Napoleonic gardens. Of 9,675 m² of 1808 buildings inside the later garden site, 4,996 m² stand in 1500. The convents de’ Barbari shows there are not traced (docs/period-city.md, open items). Not counted as a sampled failure."
+    },
+    {
+      "type": "observation",
+      "id": "rio-de-castelo",
+      "attribute": "height",
+      "record": "Height D on an open canal. D claims nothing, so it does not fail; N would match via-eugenia-fill-before."
+    }
+  ],
+  "bakeCorrections": [
+    {
+      "ids": [
+        "osm-1388002230-b3768a21c19ed056",
+        "osm-1388002230-b8b16b8eef092bf8",
+        "osm-19269730-aa0ff18a724f16e9",
+        "osm-19269730-e57bb8435e1368e2",
+        "osm-19269730-f1a33fcdf3641c3a"
+      ],
+      "editions": [
+        "1500",
+        "c1729",
+        "1846",
+        "c1863",
+        "c1886",
+        "1913"
+      ],
+      "attribute": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "cause": "Modern stock that OpenStreetMap tags as a pier (`man_made=pier`, `building=transportation`) or a small structure (`building=roof`, `boathouse`) lies off the 1808 register land, so the bake gives it the housing storey rule (`period-city-typology`, 6.2–12.4 m) in 1500–1913. The Riva and Fondamente Nove pontoons stand in the water as two- to four-storey blocks; 1997 and Today draw the same outlines at their 3–4 m CTRN eaves.",
+      "fix": "In scripts/period_city/bake.py, do not carry stock with a pier or small-structure OSM class back into 1500–1913 under the storey rule: omit it before 1881, when the steam ferry service and its pontoons began, and in c. 1886 and 1913 draw a pontoon only where a dated photograph or plan shows one, at pontoon height. Re-bake public/city/tiles and public/roofscape.",
+      "evidence": "OSM tags from data/period-city/osm-tags.json.gz: way/265934995 and way/222465068 (building=transportation, man_made=pier), way/138804300, way/138803710 and way/138803561 (building=roof); the 1913 and 1500 boundary cameras show the blocks in the water."
+    }
+  ]
+}

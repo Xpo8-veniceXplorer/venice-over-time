@@ -1,0 +1,122 @@
+{
+  "area": "castello",
+  "edition": "today",
+  "key": "castello/today",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final review · Castello (Claude)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/castello-today-independent-final.json",
+  "note": {
+    "en": "In the seeded sample of 12, one attribute fails: an 8,970 m² Arsenale component that OpenStreetMap maps as industrial takes a house façade. With the mandatory records 0.69% of checked attributes fail, and the fixed cameras show nothing wrong. The workshop type is listed for the next bake.",
+    "it": "Nel campione con seme fisso di 12 edifici un attributo non è confermato: un volume di 8.970 m² nell’Arsenale, che OpenStreetMap classifica come industriale, riceve una facciata da abitazione. Con le schede obbligatorie non è confermato lo 0,69% degli attributi verificati, e le inquadrature fisse non mostrano errori. Il tipo dell’officina è indicato per la prossima rigenerazione dei tasselli."
+  },
+  "reviewedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
+  "scope": "Final single-pass review under the owner’s rules of 28 November, after the last re-bake (PR #265), by a reviewer who built none of the row.",
+  "sample": {
+    "run": "castello-today-final-0beff464",
+    "population": 1251,
+    "ordinaryCount": 12,
+    "ordinary": [
+      "osm-20716090-696cd096cc7d72d5",
+      "osm-19269990-d77be33f68a8365f",
+      "osm-20716090-a64e21280bd1afda",
+      "osm-19269990-e33e3f305a2454c2",
+      "osm-23733150-879d00a8bd24edf9",
+      "osm-19270040-0af22687848a3bc7",
+      "osm-19222710-97bacc9dcb5de56a",
+      "osm-19269730-4a0856c22477213f",
+      "osm-19269730-423bae535e02a825",
+      "osm-20716090-c91e6599171e6f42",
+      "osm-19269990-ab9d2e7edb021e2a",
+      "osm-8147253520-8a90301a449e7f14"
+    ],
+    "mandatory": [
+      "arsenale",
+      "arsenale-1579",
+      "arsenale-1980",
+      "arsenale-both-crossings-aerial",
+      "arsenale-crossings-unresolved",
+      "arsenale-early-gateway",
+      "arsenale-inner-iron-photochrom",
+      "arsenale-inner-iron-ponti",
+      "arsenale-later-monuments",
+      "arsenale-outer-iron-publication",
+      "arsenale-outer-timber",
+      "arsenale-standing-crossings",
+      "castello-wv3-2025-2855984",
+      "castello-wv3-2025-2857613",
+      "castello-wv3-2025-2857740",
+      "ctrn-2855984-f589220f2e2d7ee2",
+      "ctrn-2857613-70523b44da9f93bc",
+      "ctrn-2857740-0ab06e37dfd93415",
+      "osm-1388002230-a86c8f2c25ac6043",
+      "osm-19269730-0d122d1c31d0507a",
+      "osm-19269730-6e12ab3b56b3506c",
+      "osm-19269730-c6487c1d589c225d",
+      "via-garibaldi",
+      "via-garibaldi-1807",
+      "via-garibaldi-1866",
+      "vittorio-emanuele-ii-monument"
+    ],
+    "method": "node scripts/city-audit-tiles.mjs > walls.ndjson; uv run --with shapely==2.2.0 python scripts/city-audit-inventory.py --area castello --era today --run castello-today-final-0beff464 < walls.ndjson | node scripts/evidence-audit.mjs sample -; the first 12 IDs of `ordinary` (hash order)"
+  },
+  "ordinaryChecks": "Each sampled wall was decoded from public/city/tiles. CTRN heights equal the `gronda` reading of the named record in data/ctrn-venice.json.gz (the documented eaves elevation from the atlas water plane); OSM heights and levels equal their tags in data/period-city/osm-tags.json.gz; façade types were checked against the OSM classes and, for untagged components, the building at the anchor on the OpenStreetMap API.",
+  "mandatoryChecks": "Every mandatory feature record was read with its grades, notes and cited sources, its geometry located in the edition, and each dated event checked for a cited source and the edition’s before or after state. Sources spot-checked online on 28 November 2026 include conoscerevenezia.it/?p=38818 (Via Eugenia filled 1807, renamed after 1866) and labiennale.org/en/venues/arsenale (Corderie rebuilt 1579–85, first used by the Biennale in 1980).",
+  "score": {
+    "ordinaryAttributes": 72,
+    "ordinaryFailed": 1,
+    "mandatoryApplicable": 73,
+    "mandatoryFailed": 0,
+    "combinedApplicable": 145,
+    "combinedFailed": 1,
+    "failurePercent": 0.69,
+    "threshold": 2,
+    "basis": "Shipped state at the reviewed revision. Ordinary walls count six attributes, open plots four; mandatory features count their non-N attributes and each dated event its date."
+  },
+  "visual": {
+    "cameras": [
+      "Castello district overview (12.3528, 45.4355, zoom 14.3, pitch 35, bearing 88)",
+      "Castello boundary approach (12.3414, 45.43433, zoom 16.6, pitch 52, bearing 5)",
+      "Arsenale detailed-site approaches (first, second, third)"
+    ],
+    "build": "Release build of 0beff464 served by vite preview on 127.0.0.1, captured with scripts/review-cameras.mjs generateReviewGallery in Chrome at 1280 × 800, no capture errors.",
+    "observations": "As 1997, with the present piers west of San Zaccaria. Nothing floats, stands in water or predates the edition."
+  },
+  "findings": [
+    {
+      "type": "failure",
+      "id": "osm-20716090-c91e6599171e6f42",
+      "attribute": "appearance",
+      "supportsGrade": false,
+      "record": "Façade type casa on an 8,970 m² Arsenale component around the industrial way/438293972. The type rule’s reasoning is for houses. See bakeCorrections (does not block the verdict)."
+    },
+    {
+      "type": "resolved",
+      "ids": [
+        "ctrn-*"
+      ],
+      "record": "The re-bake stopped drawing the generalized CTRN survey walls; only the five reviewed close-scale units remain as volumes, three of them in Castello."
+    }
+  ],
+  "bakeCorrections": [
+    {
+      "ids": [
+        "osm-20716090-71004bbe9c51b817",
+        "osm-20716090-c91e6599171e6f42",
+        "osm-20716090-99b92ecc6e633c1b"
+      ],
+      "editions": [
+        "1997",
+        "today"
+      ],
+      "attribute": [
+        "appearance"
+      ],
+      "blocksVerdict": false,
+      "cause": "scripts/period_city/modern.py osm_class() types an unclassed component as `industrial` only inside `landuse=port` or `landuse=industrial`. OpenStreetMap maps the Arsenale as `landuse=military`, so untagged Arsenale workshops fall back to `casa` and draw a house façade. osm-20716090-71004bbe9c51b817 is the Lamierini workshop (way/138801197); osm-20716090-c91e6599171e6f42 is an 8,970 m² component around the industrial way/438293972; osm-20716090-99b92ecc6e633c1b covers the Galeazze sheds, which OpenStreetMap maps as `building=ruins`.",
+      "fix": "Type unclassed components inside the Arsenale precinct (`landuse=military` there, or a traced precinct) as `industrial`, and check the Galeazze ruins against a dated photograph before giving them a roof. Re-bake public/city/tiles. Other large unclassed walls in the precinct were not individually confirmed; find them with the same rule.",
+      "evidence": "OpenStreetMap API map calls of 28 November 2026 at the sampled anchors (https://api.openstreetmap.org/api/0.6/map); data/period-city/osm-tags.json.gz has no class for the three components."
+    }
+  ]
+}
