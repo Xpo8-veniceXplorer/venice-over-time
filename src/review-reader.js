@@ -32,7 +32,7 @@ import { condulmer1997, dorsoduroLaterPhoto, ordinaryReviewAreas, ordinaryReview
 import { earlyDomesticFacade } from './early-domestic-facades.js'
 import { sanLucaFrontage } from './san-luca-frontage.js'
 import { dorsoduro1846Disposition, dorsoduro1846Palette } from './dorsoduro-1846-ordinary.js'
-import { marketRoof1997, sanPoloMarket1997 } from './san-polo-market-1997.js'
+import { marketGrades1997, marketReport1908, marketRoof1997, sanPoloMarket1997 } from './san-polo-market-1997.js'
 import { grassiGardenDisposition } from './grassi-garden-1913.js'
 
 export { areaReviewNotes, attributeName, cadastreCredit, gradeLegend }
@@ -326,11 +326,15 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   const marketId = properties.building_id
   const market = featureId === 'ordinary-building' && marketRoof1997(eraId, marketId)
   if (market) {
-    const { grades, sources: sourceHeading } = words[locale]
+    const { attrs, grades, sources: sourceHeading } = words[locale]
+    const rows = marketGrades1997(market)
     return `<h3>${h(market.label[locale])}</h3><p class="record-id">${h(eraId)} / ${h(marketId)}</p>
-      <p><strong>C · ${h(grades[2])}</strong> · ${h(sanPoloMarket1997.position[locale])} ${h(market.form[locale])}</p>
-      <p><strong>D · ${h(grades[3])}</strong> · ${h(sanPoloMarket1997.limits[locale])}</p>
-      <h3>${h(sourceHeading)}</h3><ul>${[...sanPoloMarket1997.aerials, ...market.sources].map(source =>
+      <p>${h(sanPoloMarket1997.limits[locale])}</p>
+      <dl class="attribute-grades">${evidenceAttributes.map((attribute, index) => {
+        const { grade, note } = rows[attribute]
+        return `<div><dt>${h(attrs[index])}</dt><dd><details><summary>${h(grade)} · ${h(grades['ABCD'.indexOf(grade)])}</summary><p>${h(note[locale])}</p></details></dd></div>`
+      }).join('')}</dl>
+      <h3>${h(sourceHeading)}</h3><ul>${[...sanPoloMarket1997.aerials, ...market.sources, marketReport1908].map(source =>
         sourceLink(source, locale)).join('')}</ul>`
   }
   const record = evidenceCardsFor('card', eraId, { feature: featureId, properties })[0]
