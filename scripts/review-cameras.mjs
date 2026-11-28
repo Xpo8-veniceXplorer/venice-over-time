@@ -51,7 +51,7 @@ const comparisonCameras = {
   ammiana: {center:[12.46167,45.50336], zoom:17.4, pitch:25, bearing:0},
   ducal: {center:[12.3402,45.43367], zoom:16.8, pitch:45, bearing:345},
 }
-const altinumMarkers = 'Seven overview markers locate evidence of Roman features approximately. Their shapes are schematic.'
+const altinumMarkers = 'Traced outlines follow the registered 2007 aerial survey plan. The forum follows the registered archaeological map.'
 const marsh = 'Dashed outlines mark areas where the low and high water models give different land or water classifications.'
 const legendaryMarsh = 'The 421 founding date comes from later chronicles. The tidal channels and uncertain marsh are a schematic reconstruction from physical evidence.'
 
@@ -143,7 +143,7 @@ function earlyRecord(row, era) {
     if (era.year <= 540) {
       const church = eraId === '421'
         ? 'A separate marker locates the possible episcopal church near Via Sant’Eliodoro.'
-        : 'The episcopal hall uses excavated dimensions at an approximate location. A separate marker locates Campo Rialto.'
+        : 'The episcopal hall uses excavated dimensions at an approximate location. A shaded area marks the Ghiacciaia survey locality, east of Campo Rialto.'
       add('altinum', comparisonCameras.altinum, `${altinumMarkers} ${church}`, { place:'early-altinum' })
     }
     if (eraId === 'c700' || eraId === 'c840') {

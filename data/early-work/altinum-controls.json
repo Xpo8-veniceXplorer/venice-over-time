@@ -1,0 +1,661 @@
+{
+  "purpose": "Registration of two published Altinum plans to modern map features, with held-out residuals, and the pixel outlines traced from them for the 421 and c. 540 site records.",
+  "datum": {
+    "wgs84Order": ["longitude","latitude"],
+    "localOrigin": [12.395,45.548],
+    "localMetresPerDegree": [77958.67,111143.66],
+    "imageOrigin": "Top-left corner of the complete embedded figure image. Pixel (x, y) covers x to x + 1 and y to y + 1.",
+    "transform": "Affine, image pixels to local east and north metres, least squares on the fit points only.",
+    "percentile": "P90 is the nearest-rank 90th percentile of the held-out errors."
+  },
+  "sheets": [
+    {
+      "id": "ninfo-aerial-plan",
+      "source": {
+        "title": "Cipriano, La ricognizione di superficie, in Sperti, Tirelli and Cipriano (eds), Prima dello scavo. Il survey 2012 ad Altino (2018), p. 19, fig. 3",
+        "figure": "Pianta di Altino desunta dal telerilevamento, after Mozzi et al. 2011, tav. 1, modified from Ninfo, Fontana, Mozzi and Ferrarese 2009, Science 325, 577",
+        "url": "https://doi.org/10.30687/978-88-6969-284-0",
+        "pdf": "https://edizionicafoscari.unive.it/media/pdf/books/978-88-6969-285-7/978-88-6969-285-7_3hnPLiL.pdf",
+        "pdfPage": 21,
+        "imageSizePx": [993,821],
+        "imageSha256": "65e433c27f31ee188925ffdd1e2fa378944584a181fec832a630dfa2dab4eb45",
+        "rights": "Book CC BY-NC-SA 4.0. The figure reproduces the 2007 aerial survey plan; its own reuse terms are not asserted. The dataset records pixel readings and derived outlines only, with no image.",
+        "surveyDate": "Aerial photographs of July 2007, published 2009"
+      },
+      "reading": "Modern roads (grey), watercourses (blue bands) and drains (thin pale blue lines) drawn on the plan are matched to OpenStreetMap. The top of the plan faces about 27.6° east of north. Its scale bar reads 1.52 m per pixel, but the fit gives about 1.95 m per pixel, so the bar was not rescaled with the figure and is not used.",
+      "points": [
+        {
+          "id": "siloncello-corner",
+          "name": "Canale Siloncello turns east beside Via Sant’Eliodoro",
+          "pixel": [602.5,287],
+          "coordinate": [12.4013664,45.5474801],
+          "group": "fit",
+          "reading": "Centre line of the canal band where it leaves the road",
+          "location": ["https://www.openstreetmap.org/way/106599522"]
+        },
+        {
+          "id": "ss14-siloncello",
+          "name": "Via Triestina (SS14) crosses Canale Siloncello",
+          "pixel": [925,302.5],
+          "coordinate": [12.4081085,45.5446596],
+          "group": "fit",
+          "reading": "Road centre line across the canal band centre",
+          "location": ["https://www.openstreetmap.org/way/43590237","https://www.openstreetmap.org/way/106599522"]
+        },
+        {
+          "id": "ss14-santa-maria",
+          "name": "Via Triestina (SS14) crosses Canale Santa Maria",
+          "pixel": [798.5,792.5],
+          "coordinate": [12.3997173,45.5380433],
+          "group": "fit",
+          "reading": "Road centre line across the river band centre",
+          "location": ["https://www.openstreetmap.org/way/47858748","https://www.openstreetmap.org/way/105225735"]
+        },
+        {
+          "id": "drain-west-apex",
+          "name": "Westernmost bend of the Collettore principale di Altino",
+          "pixel": [38.5,332.5],
+          "coordinate": [12.3882195,45.5513852],
+          "group": "fit",
+          "reading": "Apex of the thin modern drain line west of the walls",
+          "location": ["https://www.openstreetmap.org/way/245199806","https://www.openstreetmap.org/way/245199808"]
+        },
+        {
+          "id": "drain-nw-corner",
+          "name": "Collettore principale di Altino turns north",
+          "pixel": [220.5,220.5],
+          "coordinate": [12.3934663,45.5516461],
+          "group": "fit",
+          "reading": "Junction of the drain lines north of the walls; OSM corner from the two straight reaches",
+          "location": ["https://www.openstreetmap.org/way/245199806"]
+        },
+        {
+          "id": "track-drain-crossing",
+          "name": "Field track crosses the Collettore principale di Altino",
+          "pixel": [405.5,644.5],
+          "coordinate": [12.3927582,45.5435487],
+          "group": "fit",
+          "reading": "Road centre line across the drain line; OSM point is the mean of three crossing nodes",
+          "location": ["https://www.openstreetmap.org/way/1206935775","https://www.openstreetmap.org/way/245199805"]
+        },
+        {
+          "id": "drain-track-crossing-sw",
+          "name": "Collettore principale di Altino crosses the southern field track",
+          "pixel": [130,549],
+          "coordinate": [12.3877488,45.5472529],
+          "group": "fit",
+          "reading": "Drain line across the road centre line",
+          "location": ["https://www.openstreetmap.org/way/777762916","https://www.openstreetmap.org/way/245199808"]
+        },
+        {
+          "id": "vse-santa-maria",
+          "name": "Via Sant’Eliodoro crosses Canale Santa Maria",
+          "pixel": [649,767],
+          "coordinate": [12.3967189,45.539697],
+          "group": "check",
+          "reading": "Road centre line across the river band centre at the roadside canal confluence",
+          "location": ["https://www.openstreetmap.org/way/43586970","https://www.openstreetmap.org/way/105225735"]
+        },
+        {
+          "id": "vse-service-junction",
+          "name": "Service road leaves Via Sant’Eliodoro westward",
+          "pixel": [595.5,457.5],
+          "coordinate": [12.3991288,45.5449152],
+          "group": "check",
+          "reading": "Intersection of the two road centre lines",
+          "location": ["https://www.openstreetmap.org/way/777762920","https://www.openstreetmap.org/way/1518645680"]
+        },
+        {
+          "id": "drain-nw-bend",
+          "name": "Collettore principale di Altino bends west of the northern walls",
+          "pixel": [135,220],
+          "coordinate": [12.3915561,45.552327],
+          "group": "check",
+          "reading": "Intersection of the straight reaches either side of the bend",
+          "location": ["https://www.openstreetmap.org/way/245199806"]
+        },
+        {
+          "id": "drain-south-bend",
+          "name": "Collettore principale di Altino bends south of the canal",
+          "pixel": [510,572],
+          "coordinate": [12.3958202,45.5438886],
+          "group": "check",
+          "reading": "Intersection of the straight reaches either side of the bend",
+          "location": ["https://www.openstreetmap.org/way/245199805"]
+        },
+        {
+          "id": "ss14-bend",
+          "name": "Via Triestina (SS14) bends northeast",
+          "pixel": [845,432],
+          "coordinate": [12.4050779,45.5434096],
+          "group": "check",
+          "reading": "Intersection of the straight reaches either side of the bend; the curve is generalized on the plan",
+          "location": ["https://www.openstreetmap.org/way/47858739","https://www.openstreetmap.org/way/43590238"]
+        }
+      ]
+    },
+    {
+      "id": "altino-archaeological-map",
+      "source": {
+        "title": "Tirelli, Le indagini precedenti in località Ghiacciaia, in Prima dello scavo (2018), p. 11, fig. 3",
+        "figure": "Particolare della carta archeologica di Altino, elaborazione A. Paveggio",
+        "url": "https://doi.org/10.30687/978-88-6969-284-0",
+        "pdf": "https://edizionicafoscari.unive.it/media/pdf/books/978-88-6969-285-7/978-88-6969-285-7_3hnPLiL.pdf",
+        "pdfPage": 13,
+        "imageSizePx": [978,765],
+        "imageSha256": "bff443f89707ba23f056fb52d63665ebb4c3690ebd738f167f50cb283de9a10b",
+        "rights": "Book CC BY-NC-SA 4.0. The dataset records pixel readings and the derived forum outline only, with no image."
+      },
+      "reading": "Modern buildings drawn in grey are matched to OpenStreetMap building outlines by centroid and area. Every third building in west-to-east order is held out. All controls lie in and around the modern village, east of the forum.",
+      "points": [
+        {
+          "id": "building-187303679",
+          "name": "Modern building centroid",
+          "pixel": [544.6,590.15],
+          "coordinate": [12.395495,45.5459116],
+          "group": "fit",
+          "reading": "Area centroid of the grey building fill on the map and of the OpenStreetMap outline",
+          "location": ["https://www.openstreetmap.org/way/187303679"]
+        },
+        {
+          "id": "building-187303804",
+          "name": "Modern building centroid",
+          "pixel": [557.52,561.02],
+          "coordinate": [12.3957067,45.5461867],
+          "group": "fit",
+          "reading": "Area centroid of the grey building fill on the map and of the OpenStreetMap outline",
+          "location": ["https://www.openstreetmap.org/way/187303804"]
+        },
+        {
+          "id": "building-187303743",
+          "name": "Modern building centroid",
+          "pixel": [564.21,640.06],
+          "coordinate": [12.3956875,45.5454001],
+          "group": "check",
+          "reading": "Area centroid of the grey building fill on the map and of the OpenStreetMap outline",
+          "location": ["https://www.openstreetmap.org/way/187303743"]
+        },
+        {
+          "id": "building-187303881",
+          "name": "Modern building centroid",
+          "pixel": [575,637.61],
+          "coordinate": [12.395916,45.5454068],
+          "group": "fit",
+          "reading": "Area centroid of the grey building fill on the map and of the OpenStreetMap outline",
+          "location": ["https://www.openstreetmap.org/way/187303881"]
+        },
+        {
+          "id": "building-187303605",
+          "name": "Modern building centroid",
+          "pixel": [580.7,567.03],
+          "coordinate": [12.3960355,45.5461026],
+          "group": "fit",
+          "reading": "Area centroid of the grey building fill on the map and of the OpenStreetMap outline",
+          "location": ["https://www.openstreetmap.org/way/187303605"]
+        },
+        {
+          "id": "building-187303760",
+          "name": "Modern building centroid",
+          "pixel": [591.35,588.99],
+          "coordinate": [12.3961858,45.5459047],
+          "group": "check",
+          "reading": "Area centroid of the grey building fill on the map and of the OpenStreetMap outline",
+          "location": ["https://www.openstreetmap.org/way/187303760"]
+        },
+        {
+          "id": "building-187303708",
+          "name": "Modern building centroid",
+          "pixel": [677.06,592.04],
+          "coordinate": [12.3974417,45.5458354],
+          "group": "fit",
+          "reading": "Area centroid of the grey building fill on the map and of the OpenStreetMap outline",
+          "location": ["https://www.openstreetmap.org/way/187303708"]
+        },
+        {
+          "id": "building-187303640",
+          "name": "Modern building centroid",
+          "pixel": [703.01,602.36],
+          "coordinate": [12.3978192,45.5457162],
+          "group": "fit",
+          "reading": "Area centroid of the grey building fill on the map and of the OpenStreetMap outline",
+          "location": ["https://www.openstreetmap.org/way/187303640"]
+        },
+        {
+          "id": "building-187303802",
+          "name": "Modern building centroid",
+          "pixel": [726.07,609.87],
+          "coordinate": [12.3981605,45.5456227],
+          "group": "check",
+          "reading": "Area centroid of the grey building fill on the map and of the OpenStreetMap outline",
+          "location": ["https://www.openstreetmap.org/way/187303802"]
+        },
+        {
+          "id": "building-187303866",
+          "name": "Modern building centroid",
+          "pixel": [746.3,746.51],
+          "coordinate": [12.3983641,45.544203],
+          "group": "fit",
+          "reading": "Area centroid of the grey building fill on the map and of the OpenStreetMap outline",
+          "location": ["https://www.openstreetmap.org/way/187303866"]
+        },
+        {
+          "id": "building-187303563",
+          "name": "Modern building centroid",
+          "pixel": [763.8,531.11],
+          "coordinate": [12.3988065,45.5464157],
+          "group": "fit",
+          "reading": "Area centroid of the grey building fill on the map and of the OpenStreetMap outline",
+          "location": ["https://www.openstreetmap.org/way/187303563"]
+        },
+        {
+          "id": "building-187303856",
+          "name": "Modern building centroid",
+          "pixel": [788.17,623.05],
+          "coordinate": [12.3990596,45.5454609],
+          "group": "check",
+          "reading": "Area centroid of the grey building fill on the map and of the OpenStreetMap outline",
+          "location": ["https://www.openstreetmap.org/way/187303856"]
+        },
+        {
+          "id": "building-187303806",
+          "name": "Modern building centroid",
+          "pixel": [796.28,563.53],
+          "coordinate": [12.3992138,45.5460794],
+          "group": "fit",
+          "reading": "Area centroid of the grey building fill on the map and of the OpenStreetMap outline",
+          "location": ["https://www.openstreetmap.org/way/187303806"]
+        },
+        {
+          "id": "building-187303789",
+          "name": "Modern building centroid",
+          "pixel": [812.55,525.23],
+          "coordinate": [12.3995638,45.5464865],
+          "group": "fit",
+          "reading": "Area centroid of the grey building fill on the map and of the OpenStreetMap outline",
+          "location": ["https://www.openstreetmap.org/way/187303789"]
+        },
+        {
+          "id": "building-187303858",
+          "name": "Modern building centroid",
+          "pixel": [867.46,378.64],
+          "coordinate": [12.4004093,45.5479912],
+          "group": "check",
+          "reading": "Area centroid of the grey building fill on the map and of the OpenStreetMap outline",
+          "location": ["https://www.openstreetmap.org/way/187303858"]
+        },
+        {
+          "id": "building-187303763",
+          "name": "Modern building centroid",
+          "pixel": [884.75,327.08],
+          "coordinate": [12.4006665,45.5484899],
+          "group": "fit",
+          "reading": "Area centroid of the grey building fill on the map and of the OpenStreetMap outline",
+          "location": ["https://www.openstreetmap.org/way/187303763"]
+        },
+        {
+          "id": "building-187435598",
+          "name": "Modern building centroid",
+          "pixel": [902.39,178.5],
+          "coordinate": [12.401017,45.5500004],
+          "group": "fit",
+          "reading": "Area centroid of the grey building fill on the map and of the OpenStreetMap outline",
+          "location": ["https://www.openstreetmap.org/way/187435598"]
+        },
+        {
+          "id": "building-187435712",
+          "name": "Modern building centroid",
+          "pixel": [959.34,133.31],
+          "coordinate": [12.4018847,45.550445],
+          "group": "check",
+          "reading": "Area centroid of the grey building fill on the map and of the OpenStreetMap outline",
+          "location": ["https://www.openstreetmap.org/way/187435712"]
+        }
+      ]
+    }
+  ],
+  "crossChecks": [
+    {
+      "id": "amphitheatre-centre",
+      "reading": "Centre of an algebraic ellipse fit to the amphitheatre rings on each sheet",
+      "pixels": {
+        "ninfo-aerial-plan": [523.8,221.5],
+        "altino-archaeological-map": [844.9,261.3]
+      }
+    },
+    {
+      "id": "odeon-centre",
+      "reading": "Centre of a circle fit to the odeon marks on the aerial plan and to the odeon outline on the archaeological map",
+      "pixels": {
+        "ninfo-aerial-plan": [269,277.3],
+        "altino-archaeological-map": [411.8,162.5]
+      }
+    },
+    {
+      "id": "theatre-centre",
+      "reading": "Centre of a circle fit to the theatre marks on the aerial plan and to the cavea arc on the archaeological map. The two fits define the centre differently, so this check is approximate",
+      "pixels": {
+        "ninfo-aerial-plan": [185,282.7],
+        "altino-archaeological-map": [289.2,122.5]
+      }
+    }
+  ],
+  "anchors": {
+    "altinum-harbour-gate": {
+      "sheet": "ninfo-aerial-plan",
+      "pixel": [566,294],
+      "reading": "On the ancient canal just west of Via Sant’Eliodoro, where the AltCA3D version of the same plan (Delpozzo and Balletti 2023, fig. 4) marks the gate excavation with a star inside a red circle. Transferred by eye between the two figures, so the position is grade C."
+    }
+  },
+  "traces": {
+    "altinum-city-wall": {
+      "sheet": "ninfo-aerial-plan",
+      "method": "Pixels of crop-mark colour that stand out from the local background inside the stated window: light marks along the outer northern and western circuit, pieces under 12 pixels dropped, simplified at 0.75 pixel",
+      "pixelPolygons": [
+        [[[78,322],[78,339],[79,339],[79,344],[81,344],[82,340],[81,340],[81,331],[80,331],[81,323],[80,322],[78,322]]],
+        [[[87,331],[89,331],[90,324],[87,324],[87,331]]],
+        [[[89,336],[88,354],[89,354],[89,360],[91,360],[92,352],[91,352],[90,342],[91,342],[91,340],[93,340],[94,326],[95,326],[96,322],[99,321],[99,316],[101,316],[101,314],[108,308],[108,306],[110,304],[112,304],[113,300],[110,300],[102,308],[102,310],[99,312],[99,314],[94,316],[94,318],[93,318],[93,325],[92,325],[92,328],[91,328],[91,332],[90,332],[90,336],[89,336]]],
+        [[[80,346],[80,351],[81,351],[82,373],[84,373],[84,360],[83,360],[82,346],[80,346]]],
+        [[[91,315],[93,315],[98,310],[98,308],[112,294],[113,290],[111,290],[110,293],[108,293],[105,296],[105,298],[98,303],[97,307],[95,307],[91,311],[91,315]]],
+        [[[91,370],[93,370],[92,361],[90,361],[91,370]]],
+        [[[90,379],[94,386],[95,386],[95,390],[97,391],[97,394],[99,396],[100,408],[105,407],[105,403],[104,403],[103,397],[101,395],[99,384],[97,383],[97,380],[96,380],[95,376],[90,376],[90,379]]],
+        [[[101,283],[104,283],[106,281],[106,279],[101,281],[101,283]]],
+        [[[102,410],[102,413],[103,413],[104,419],[105,419],[105,423],[107,425],[107,428],[108,428],[108,431],[109,431],[109,433],[111,435],[111,438],[116,437],[116,434],[114,432],[114,429],[112,428],[112,424],[110,422],[110,419],[109,419],[109,416],[108,416],[106,408],[104,408],[102,410]]],
+        [[[120,281],[115,286],[115,288],[117,288],[120,285],[120,283],[122,283],[122,281],[127,276],[129,276],[130,274],[138,273],[140,271],[147,270],[147,269],[149,269],[149,268],[151,268],[151,267],[153,267],[155,265],[158,265],[160,263],[166,263],[166,262],[171,261],[171,260],[173,260],[175,258],[180,258],[180,257],[187,256],[187,255],[191,254],[192,252],[194,252],[194,249],[200,250],[200,244],[197,244],[196,247],[187,247],[188,251],[180,253],[180,254],[177,254],[176,256],[172,256],[172,257],[167,258],[167,259],[162,260],[162,261],[157,261],[157,262],[155,262],[153,264],[150,264],[148,266],[145,266],[143,268],[134,270],[134,271],[132,271],[130,273],[126,273],[126,274],[124,274],[122,276],[122,278],[120,278],[120,281]]],
+        [[[126,284],[113,297],[113,299],[116,299],[117,296],[129,285],[130,280],[128,280],[126,282],[126,284]]],
+        [[[114,438],[113,439],[113,442],[114,442],[115,448],[116,448],[118,454],[120,454],[122,452],[122,450],[121,450],[121,448],[119,446],[117,438],[114,438]]],
+        [[[125,290],[120,295],[120,297],[122,297],[124,294],[126,294],[127,290],[125,290]]],
+        [[[127,448],[126,450],[124,450],[124,452],[127,452],[128,450],[132,449],[133,446],[130,446],[130,447],[127,448]]],
+        [[[123,461],[131,468],[132,471],[136,471],[137,470],[137,468],[129,461],[128,458],[126,458],[126,456],[122,457],[123,461]]],
+        [[[133,278],[130,278],[130,280],[137,280],[137,279],[142,278],[144,276],[153,274],[155,272],[155,270],[153,270],[151,272],[148,272],[148,273],[145,273],[145,274],[140,275],[140,276],[133,277],[133,278]]],
+        [[[139,282],[144,281],[144,280],[148,280],[148,279],[150,279],[150,277],[141,279],[141,280],[139,280],[139,282]]],
+        [[[130,288],[130,286],[128,286],[128,288],[130,288]]],
+        [[[188,260],[181,261],[181,263],[186,263],[186,262],[193,261],[193,260],[196,260],[196,259],[204,258],[204,255],[198,256],[196,258],[188,259],[188,260]]],
+        [[[225,252],[228,250],[230,250],[230,249],[234,250],[234,246],[226,248],[226,250],[225,250],[225,252]]],
+        [[[215,252],[215,253],[212,253],[212,255],[220,254],[220,252],[215,252]]],
+        [[[229,254],[223,256],[223,258],[219,259],[219,261],[228,260],[228,256],[231,256],[232,253],[229,253],[229,254]]],
+        [[[207,260],[207,261],[202,261],[202,263],[213,262],[213,260],[207,260]]],
+        [[[245,245],[242,246],[242,248],[245,248],[245,249],[253,249],[253,250],[261,250],[261,251],[277,251],[277,252],[299,253],[298,249],[290,250],[290,249],[278,249],[278,248],[255,248],[255,247],[250,246],[250,245],[245,245]]],
+        [[[246,259],[233,258],[233,262],[241,261],[241,262],[261,262],[261,263],[288,263],[288,262],[293,262],[295,264],[299,264],[300,263],[300,258],[299,257],[295,257],[293,260],[284,260],[284,259],[256,259],[256,258],[246,259]]],
+        [[[307,258],[319,258],[319,259],[337,260],[337,258],[335,258],[335,257],[307,256],[307,258]]],
+        [[[330,261],[308,260],[308,263],[330,263],[330,261]]]
+      ]
+    },
+    "altinum-theatre": {
+      "sheet": "ninfo-aerial-plan",
+      "method": "Pixels of crop-mark colour that stand out from the local background inside the stated window: convex hull of the light marks within 24 pixels of (186, 285) and below the wall marks",
+      "pixelPolygons": [
+        [[[175,263],[168,268],[162,289],[171,305],[186,310],[196,308],[203,303],[207,289],[208,273],[198,263],[175,263]]]
+      ]
+    },
+    "altinum-odeon": {
+      "sheet": "ninfo-aerial-plan",
+      "method": "Pixels of crop-mark colour that stand out from the local background inside the stated window: convex hull of the light marks within 18 pixels of (269, 280) and below the wall marks",
+      "pixelPolygons": [
+        [[[265,264],[256,266],[252,272],[251,276],[255,293],[257,295],[270,299],[283,293],[286,289],[287,277],[281,265],[279,264],[265,264]]]
+      ]
+    },
+    "altinum-amphitheatre": {
+      "sheet": "ninfo-aerial-plan",
+      "method": "Pixels of crop-mark colour that stand out from the local background inside the stated window: convex hull of the light marks inside a 42 × 27.5 pixel ellipse centred on (522.5, 221.5)",
+      "pixelPolygons": [
+        [[[524,194],[501,200],[493,205],[486,214],[484,220],[484,225],[486,232],[495,242],[502,246],[512,249],[532,249],[536,248],[550,241],[554,237],[558,230],[559,220],[552,201],[530,194],[524,194]]]
+      ]
+    },
+    "altinum-canal-alignment": {
+      "sheet": "ninfo-aerial-plan",
+      "method": "Pixels of the artificial-canal and dark-mark colours along the central west–east channel, closed by one pixel, simplified at 0.75 pixel",
+      "pixelPolygons": [
+        [[[152,465],[149,466],[147,469],[139,472],[141,475],[143,475],[143,478],[144,478],[144,476],[147,476],[146,481],[152,481],[153,479],[155,479],[156,477],[160,476],[163,473],[166,473],[166,472],[170,473],[171,471],[174,471],[174,470],[182,470],[182,469],[188,468],[188,467],[190,467],[190,466],[192,466],[194,464],[197,464],[199,462],[208,461],[210,459],[221,459],[221,458],[228,457],[228,456],[235,456],[235,455],[237,455],[237,454],[239,454],[241,452],[251,451],[251,450],[253,450],[253,449],[255,449],[257,447],[269,444],[270,442],[273,442],[273,441],[275,441],[275,440],[277,440],[277,439],[279,439],[281,437],[284,437],[284,436],[292,436],[292,435],[298,434],[300,432],[303,432],[304,439],[306,439],[305,438],[305,430],[307,430],[309,428],[313,428],[316,425],[318,425],[317,416],[315,415],[314,411],[309,411],[309,412],[303,413],[302,415],[299,415],[299,416],[297,416],[295,418],[288,419],[288,420],[283,421],[283,422],[281,422],[281,423],[279,423],[279,424],[277,424],[275,426],[269,427],[266,430],[262,430],[262,431],[253,433],[253,434],[251,434],[249,436],[246,436],[246,437],[240,439],[239,441],[233,442],[231,444],[220,444],[220,443],[217,443],[216,445],[210,446],[209,449],[200,449],[200,450],[196,450],[196,451],[192,450],[192,457],[189,457],[189,452],[184,452],[184,453],[176,454],[176,455],[173,455],[173,456],[166,456],[161,461],[159,461],[159,462],[157,462],[155,464],[152,464],[152,465]]],
+        [[[319,410],[319,416],[321,417],[321,419],[323,420],[324,423],[330,422],[330,421],[339,420],[339,419],[344,419],[344,418],[355,417],[355,416],[375,415],[375,414],[405,415],[405,416],[415,416],[415,417],[421,417],[421,418],[429,418],[429,419],[434,419],[434,420],[438,420],[438,421],[442,421],[442,422],[449,422],[449,423],[456,423],[456,424],[461,423],[463,425],[475,426],[475,429],[483,432],[484,434],[492,437],[493,439],[496,439],[497,441],[498,441],[499,428],[500,428],[500,424],[498,424],[498,421],[499,421],[500,416],[501,416],[501,415],[498,416],[496,424],[495,424],[495,427],[494,428],[490,428],[490,427],[488,427],[488,426],[486,426],[484,424],[478,423],[477,421],[474,421],[474,420],[472,420],[472,419],[470,419],[470,418],[468,418],[466,416],[463,416],[463,415],[461,415],[459,413],[455,413],[455,412],[451,412],[451,411],[447,411],[447,410],[441,410],[439,408],[436,408],[436,407],[428,405],[428,404],[411,403],[411,402],[400,402],[400,401],[356,402],[356,403],[350,403],[350,404],[346,404],[346,405],[342,405],[342,406],[338,406],[338,407],[322,409],[322,410],[319,410]]]
+      ]
+    },
+    "altinum-campo-rialto-late": {
+      "sheet": "ninfo-aerial-plan",
+      "method": "Ellipse fitted to the black outline with which the source marks the Ghiacciaia area, 32 segments",
+      "pixelPolygons": [
+        [[[443.5,394.8],[455.91,393.85],[467.85,391.03],[478.86,386.46],[488.5,380.3],[496.41,372.81],[502.29,364.25],[505.91,354.97],[507.13,345.32],[505.91,335.67],[502.28,326.39],[496.4,317.84],[488.48,310.35],[478.83,304.2],[467.83,299.63],[455.89,296.82],[443.47,295.87],[431.05,296.83],[419.11,299.64],[408.11,304.22],[398.47,310.37],[390.55,317.87],[384.67,326.42],[381.05,335.7],[379.83,345.36],[381.06,355.01],[384.68,364.28],[390.57,372.83],[398.49,380.33],[408.13,386.48],[419.14,391.05],[431.08,393.86],[443.5,394.8]]]
+      ]
+    },
+    "altinum-forum": {
+      "sheet": "altino-archaeological-map",
+      "method": "Area inside the black forum outline, filled and shrunk to the centre of the 4 pixel stroke, simplified at 1.5 pixels. The separate rectangle to the southwest is excluded",
+      "pixelPolygons": [
+        [[[236,183],[230,195],[249,205],[249,210],[238,229],[239,232],[393,308],[396,308],[404,290],[409,290],[429,300],[443,268],[422,257],[425,244],[314,189],[310,189],[277,171],[269,171],[259,190],[253,190],[239,182],[236,183]]]
+      ]
+    }
+  },
+  "results": {
+    "sheets": {
+      "ninfo-aerial-plan": {
+        "fit": {
+          "count": 7,
+          "rmsM": 5.4,
+          "p90M": 11.6,
+          "maxM": 11.6
+        },
+        "heldOut": {
+          "count": 5,
+          "rmsM": 10.4,
+          "p90M": 19.2,
+          "maxM": 19.2
+        },
+        "metresPerPixel": [1.946,1.949],
+        "imageXAxisBearingDeg": 27.6,
+        "points": [
+          {
+            "id": "siloncello-corner",
+            "group": "fit",
+            "errorM": 11.6,
+            "eastNorthResidualM": [-11.3,2.8]
+          },
+          {
+            "id": "ss14-siloncello",
+            "group": "fit",
+            "errorM": 5.6,
+            "eastNorthResidualM": [5.4,-1.6]
+          },
+          {
+            "id": "ss14-santa-maria",
+            "group": "fit",
+            "errorM": 1.3,
+            "eastNorthResidualM": [1.3,0.2]
+          },
+          {
+            "id": "drain-west-apex",
+            "group": "fit",
+            "errorM": 1.1,
+            "eastNorthResidualM": [0.1,-1]
+          },
+          {
+            "id": "drain-nw-corner",
+            "group": "fit",
+            "errorM": 5.5,
+            "eastNorthResidualM": [5.5,-0.5]
+          },
+          {
+            "id": "track-drain-crossing",
+            "group": "fit",
+            "errorM": 1.5,
+            "eastNorthResidualM": [-1.1,-1]
+          },
+          {
+            "id": "drain-track-crossing-sw",
+            "group": "fit",
+            "errorM": 1.1,
+            "eastNorthResidualM": [0.1,1.1]
+          },
+          {
+            "id": "vse-santa-maria",
+            "group": "check",
+            "errorM": 4.6,
+            "eastNorthResidualM": [0.1,-4.6]
+          },
+          {
+            "id": "vse-service-junction",
+            "group": "check",
+            "errorM": 2.2,
+            "eastNorthResidualM": [-2.1,-0.8]
+          },
+          {
+            "id": "drain-nw-bend",
+            "group": "check",
+            "errorM": 7.7,
+            "eastNorthResidualM": [7.4,1.8]
+          },
+          {
+            "id": "drain-south-bend",
+            "group": "check",
+            "errorM": 9.5,
+            "eastNorthResidualM": [5.6,-7.6]
+          },
+          {
+            "id": "ss14-bend",
+            "group": "check",
+            "errorM": 19.2,
+            "eastNorthResidualM": [-12.6,-14.5]
+          }
+        ]
+      },
+      "altino-archaeological-map": {
+        "fit": {
+          "count": 12,
+          "rmsM": 2.3,
+          "p90M": 2.8,
+          "maxM": 5.4
+        },
+        "heldOut": {
+          "count": 6,
+          "rmsM": 3.1,
+          "p90M": 5.8,
+          "maxM": 5.8
+        },
+        "metresPerPixel": [1.155,1.145],
+        "imageXAxisBearingDeg": 2,
+        "points": [
+          {
+            "id": "building-187303679",
+            "group": "fit",
+            "errorM": 1.6,
+            "eastNorthResidualM": [-0.2,-1.6]
+          },
+          {
+            "id": "building-187303804",
+            "group": "fit",
+            "errorM": 0.8,
+            "eastNorthResidualM": [-0.5,0.6]
+          },
+          {
+            "id": "building-187303743",
+            "group": "check",
+            "errorM": 5.8,
+            "eastNorthResidualM": [5.2,-2.7]
+          },
+          {
+            "id": "building-187303881",
+            "group": "fit",
+            "errorM": 1,
+            "eastNorthResidualM": [0,-1]
+          },
+          {
+            "id": "building-187303605",
+            "group": "fit",
+            "errorM": 2.2,
+            "eastNorthResidualM": [0.4,2.2]
+          },
+          {
+            "id": "building-187303760",
+            "group": "check",
+            "errorM": 1.4,
+            "eastNorthResidualM": [0,-1.4]
+          },
+          {
+            "id": "building-187303708",
+            "group": "fit",
+            "errorM": 1.1,
+            "eastNorthResidualM": [0.9,-0.6]
+          },
+          {
+            "id": "building-187303640",
+            "group": "fit",
+            "errorM": 1,
+            "eastNorthResidualM": [1,-0.2]
+          },
+          {
+            "id": "building-187303802",
+            "group": "check",
+            "errorM": 0.9,
+            "eastNorthResidualM": [0.7,0.7]
+          },
+          {
+            "id": "building-187303866",
+            "group": "fit",
+            "errorM": 2.4,
+            "eastNorthResidualM": [2,1.3]
+          },
+          {
+            "id": "building-187303563",
+            "group": "fit",
+            "errorM": 2.8,
+            "eastNorthResidualM": [-2.6,1.2]
+          },
+          {
+            "id": "building-187303856",
+            "group": "check",
+            "errorM": 2,
+            "eastNorthResidualM": [1.7,1.1]
+          },
+          {
+            "id": "building-187303806",
+            "group": "fit",
+            "errorM": 1.7,
+            "eastNorthResidualM": [1.7,0.1]
+          },
+          {
+            "id": "building-187303789",
+            "group": "fit",
+            "errorM": 5.4,
+            "eastNorthResidualM": [-5.1,-1.9]
+          },
+          {
+            "id": "building-187303858",
+            "group": "check",
+            "errorM": 3.7,
+            "eastNorthResidualM": [-1,-3.6]
+          },
+          {
+            "id": "building-187303763",
+            "group": "fit",
+            "errorM": 1.5,
+            "eastNorthResidualM": [1.3,-0.7]
+          },
+          {
+            "id": "building-187435598",
+            "group": "fit",
+            "errorM": 1.3,
+            "eastNorthResidualM": [1,0.8]
+          },
+          {
+            "id": "building-187435712",
+            "group": "check",
+            "errorM": 1.4,
+            "eastNorthResidualM": [1.2,0.8]
+          }
+        ]
+      }
+    },
+    "crossChecks": [
+      {
+        "id": "amphitheatre-centre",
+        "separationM": 8.3
+      },
+      {
+        "id": "odeon-centre",
+        "separationM": 14.3
+      },
+      {
+        "id": "theatre-centre",
+        "separationM": 18
+      }
+    ]
+  }
+}

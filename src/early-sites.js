@@ -41,14 +41,14 @@ const packets = [north, rivoalto, ducal, medievalPacket, castelloPacket, earlyPi
 }]
 
 // Scope these historical-editor corrections to 421; later editions retain their grades.
+// The Altinum monuments keep their stored date grade in 421: each note gives the evidence
+// that dates the monument's presence then.
 const site421Grades = {
-  'altinum-city-wall': { roof: 'N', date: 'D' },
-  'altinum-forum': { roof: 'N', date: 'D' },
-  'altinum-theatre': { roof: 'N', date: 'D' },
-  'altinum-odeon': { date: 'D' },
-  'altinum-amphitheatre': { roof: 'N', date: 'D' },
-  'altinum-canal-alignment': { roof: 'N', date: 'D' },
-  'altinum-harbour-gate': { date: 'D' },
+  'altinum-city-wall': { roof: 'N' },
+  'altinum-forum': { roof: 'N' },
+  'altinum-theatre': { roof: 'N' },
+  'altinum-amphitheatre': { roof: 'N' },
+  'altinum-canal-alignment': { roof: 'N' },
   'lio-piccolo-timber-building': { appearance: 'D' },
   'torcello-late-roman-occupation': { roof: 'N' },
   'san-francesco-north-bank-palisades': { roof: 'N' },
@@ -194,8 +194,9 @@ export function northernLagoonSiteBounds() {
   let east = -Infinity
   let north = -Infinity
   for (const { geometry } of earlySiteFeatures('421').features) {
-    if (geometry.type !== 'Polygon') continue
-    for (const [lng, lat] of geometry.coordinates.flat()) {
+    const rings = geometry.type === 'Polygon' ? geometry.coordinates
+      : geometry.type === 'MultiPolygon' ? geometry.coordinates.flat() : []
+    for (const [lng, lat] of rings.flat()) {
       west = Math.min(west, lng)
       south = Math.min(south, lat)
       east = Math.max(east, lng)

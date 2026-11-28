@@ -34,28 +34,13 @@ const altinumMonuments = ['altinum-city-wall', 'altinum-forum', 'altinum-theatre
 // Grade D attributes that other agents are fixing. Remove an entry when its grade changes.
 const pending = [
   {
-    owner: 'L2',
-    reason: 'Altinum footprints and appearance wait for the georeferenced plan of the city.',
-    keys: [
-      ...keys(['421', 'c540'], altinumMonuments, ['footprint', 'appearance']),
-      ...keys(['421'], ['altinum-episcopal-church-site'], ['footprint', 'appearance']),
-      ...keys(['c540'], ['altinum-campo-rialto-late'], ['footprint', 'appearance']),
-      ...keys(['c540'], ['altinum-episcopal-church'], ['appearance', 'appearance.wall', 'appearance.colour', 'appearance.floor']),
-    ],
+    owner: 'unassigned',
+    reason: 'site540Grades in src/early-sites.js sets these dates to D because identifying a Roman monument does not show it survived to c. 540. Regrade from a survival source or drop the monument from the edition.',
+    keys: keys(['c540'], altinumMonuments, ['date']),
   },
   {
     owner: 'unassigned',
-    reason: 'site421Grades and site540Grades in src/early-sites.js set these dates to D because identifying a Roman monument does not show it survived to the edition. Regrade from a survival source or drop the monument from the edition.',
-    keys: keys(['421', 'c540'], altinumMonuments, ['date']),
-  },
-  {
-    owner: 'L2',
-    reason: 'Torcello church and baptistery footprints before 900.',
-    keys: keys(['c700', 'c840'], ['torcello-cathedral-first', 'torcello-baptistery-first'], ['footprint']),
-  },
-  {
-    owner: 'L2',
-    reason: 'The rest of Torcello’s grade D: the excavation markers before 900, the first baptistery’s appearance, and after 900 the baptistery’s height and roof and the roof coverings of the cathedral, campanile and Santa Fosca.',
+    reason: 'The rest of Torcello’s grade D, outside L2’s brief: the excavation markers before 900, the first baptistery’s appearance, and after 900 the baptistery’s height and roof and the roof coverings of the cathedral, campanile and Santa Fosca.',
     keys: [
       ...keys(['421'], ['torcello-late-roman-occupation'], ['footprint', 'appearance']),
       ...keys(['c700'], ['torcello-port-bank-evidence', 'torcello-canal-housing-evidence'], ['footprint', 'date']),

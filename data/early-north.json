@@ -6,9 +6,9 @@
       "rights": "Interpretive discussion cited; no figure reuse permission asserted."
     },
     "altca3d-2023": {
-      "title": "E. Delpozzo and C. Balletti, Bridging the Gap: An Open-Source GIS+BIM System for Archaeological Data. The Case Study of Altinum, Italy (2023), fig. 5",
+      "title": "E. Delpozzo and C. Balletti, Bridging the Gap: An Open-Source GIS+BIM System for Archaeological Data. The Case Study of Altinum, Italy (2023), figs. 4–5",
       "url": "https://doi.org/10.5194/isprs-archives-XLVIII-M-2-2023-491-2023",
-      "rights": "CC BY 4.0. The atlas generalizes the relative layout in fig. 5 into hand-placed overview markers near modern landmarks. Figure 4 is cited for archaeological context.",
+      "rights": "CC BY 4.0. Fig. 4, after Ninfo et al. 2009, marks the gate excavation with a star in a red circle; the atlas transfers that mark to the registered aerial survey plan. Fig. 5 is cited for archaeological context.",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
     },
     "altinum-survey-2018": {
@@ -81,11 +81,11 @@
       "rights": "Fasti Online excavation report. Cited for the levelling fill (pp. 5–7, 17), road surfaces (pp. 7, 14) and final stripping (pp. 16–19)."
     },
     "osm-altino": {
-      "title": "OpenStreetMap, waterways and roads at Altino",
+      "title": "OpenStreetMap, roads, waterways and buildings at Altino",
       "url": "https://www.openstreetmap.org/#map=15/45.5464/12.3989",
       "rights": {
-        "en": "© OpenStreetMap contributors, ODbL 1.0. Modern orientation for the Altinum overview and an approximate road tie at Via Sant’Eliodoro (way 1518645681).",
-        "it": "© OpenStreetMap contributors, ODbL 1.0. Riferimenti attuali per orientarsi nella vista d’insieme di Altino e per localizzare approssimativamente via Sant’Eliodoro (way 1518645681)."
+        "en": "© OpenStreetMap contributors, ODbL 1.0. Modern roads, canals, drains and buildings used as control and check points for the two registered Altinum plans, and the road tie at Via Sant’Eliodoro (way 1518645681).",
+        "it": "© OpenStreetMap contributors, ODbL 1.0. Strade, canali, scoli ed edifici attuali usati come punti di controllo e di verifica per le due piante georeferenziate di Altino, e riferimento stradale di via Sant’Eliodoro (way 1518645681)."
       },
       "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
     },
@@ -224,12 +224,6 @@
       "rights": "© OpenStreetMap contributors, ODbL 1.0. The present church provides the modern anchor for the two site locations.",
       "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
     },
-    "osm-altino-gate": {
-      "title": "OpenStreetMap, Altino ruins at the Porta-Approdo (node 1322407187)",
-      "url": "https://www.openstreetmap.org/node/1322407187",
-      "rights": "© OpenStreetMap contributors, ODbL 1.0. Rounded modern site anchor for the Porta-Approdo locator.",
-      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
-    },
     "altinum-gate-survey": {
       "title": "Balletti and Delpozzo, The Roman harbour gate of Altinum (2021), 2020 survey",
       "url": "https://hdl.handle.net/10278/5012301",
@@ -322,24 +316,567 @@
         "en": "Interpretation of the excavated plans and uncertainty around the proposed church and the eastern structure.",
         "it": "Lettura delle planimetrie di scavo e incertezze sull’identificazione della chiesa e della struttura orientale."
       }
+    },
+    "altinum-aerial-plan": {
+      "title": "S. Cipriano, La ricognizione di superficie, in Prima dello scavo. Il survey 2012 ad Altino (2018), p. 19, fig. 3: plan of Altinum from remote sensing, after Mozzi et al. 2011 and Ninfo et al. 2009",
+      "url": "https://doi.org/10.30687/978-88-6969-284-0",
+      "rights": {
+        "en": "Book CC BY-NC-SA 4.0. The figure reproduces the plan from the July 2007 aerial survey; its own reuse terms are not asserted. The atlas publishes control readings, residuals and traced outlines, not the image (data/early-work/altinum-controls.json).",
+        "it": "Volume CC BY-NC-SA 4.0. La figura riproduce la pianta del rilievo aereo del luglio 2007; i suoi termini di riuso non sono dichiarati. L’atlante pubblica letture dei punti di controllo, scarti e contorni ricalcati, non l’immagine (data/early-work/altinum-controls.json)."
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    },
+    "altinum-archaeological-map": {
+      "title": "M. Tirelli, Le indagini precedenti in località Ghiacciaia, in Prima dello scavo. Il survey 2012 ad Altino (2018), p. 11, fig. 3: archaeological map of Altino, drawn by A. Paveggio",
+      "url": "https://doi.org/10.30687/978-88-6969-284-0",
+      "rights": {
+        "en": "Book CC BY-NC-SA 4.0. The atlas publishes control readings, residuals and the traced forum outline, not the image (data/early-work/altinum-controls.json).",
+        "it": "Volume CC BY-NC-SA 4.0. L’atlante pubblica letture dei punti di controllo, scarti e il contorno ricalcato del foro, non l’immagine (data/early-work/altinum-controls.json)."
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    },
+    "altinum-forum-excavation-2026": {
+      "title": "L. Bison, Altino forum excavation, first campaign, VeneziaToday (4 June 2026)",
+      "url": "https://www.veneziatoday.it/cultura/scavi-altino-prima-campagna-foro-scoperte.html",
+      "rights": {
+        "en": "Press report of the excavators’ findings. Cited for the remains of the forum, its shops, the basilica and the theatre, and for stripping that began in the seventh century without a secure date.",
+        "it": "Resoconto giornalistico dei risultati dello scavo. Citato per i resti del foro, delle botteghe, della basilica e del teatro e per la spoliazione iniziata nel VII secolo, non ancora datata con certezza."
+      }
+    },
+    "torcello-port-2018": {
+      "title": "Ca’ Foscari, the 2018 Torcello excavation, reported by Phys.org (2 October 2018)",
+      "url": "https://phys.org/news/2018-10-eighth-century-skeleton-torcello.html",
+      "rights": {
+        "en": "University press release cited for warehouses active from AD 500 to 600 and built of reused Roman brick, which supports a sixth-century start rather than the late fifth century.",
+        "it": "Comunicato universitario citato per i magazzini attivi tra il 500 e il 600 d.C. e costruiti con laterizi romani di reimpiego, a sostegno di un impianto nel VI secolo e non alla fine del V."
+      }
     }
   },
   "features": [
     {
       "type": "Feature",
       "geometry": {
-        "type": "Polygon",
+        "type": "MultiPolygon",
         "coordinates": [
           [
-            [12.39041, 45.55],
-            [12.39029, 45.550204],
-            [12.39, 45.550288],
-            [12.38971, 45.550204],
-            [12.38959, 45.55],
-            [12.38971, 45.549796],
-            [12.39, 45.549712],
-            [12.39029, 45.549796],
-            [12.39041, 45.55]
+            [
+              [12.389215, 45.551219],
+              [12.389019, 45.550954],
+              [12.389042, 45.550946],
+              [12.388984, 45.550868],
+              [12.389028, 45.550852],
+              [12.389096, 45.550906],
+              [12.389074, 45.550914],
+              [12.389178, 45.551054],
+              [12.389156, 45.551062],
+              [12.38927, 45.551179],
+              [12.389259, 45.551202],
+              [12.389215, 45.551219]
+            ]
+          ],
+          [
+            [
+              [12.389311, 45.551005],
+              [12.389355, 45.550989],
+              [12.389458, 45.55109],
+              [12.389391, 45.551114],
+              [12.389311, 45.551005]
+            ]
+          ],
+          [
+            [
+              [12.389297, 45.550911],
+              [12.389068, 45.550639],
+              [12.38909, 45.550631],
+              [12.389021, 45.550538],
+              [12.389065, 45.550522],
+              [12.389179, 45.550638],
+              [12.389157, 45.550646],
+              [12.38925, 45.55081],
+              [12.389272, 45.550802],
+              [12.389295, 45.550833],
+              [12.38934, 45.550817],
+              [12.389523, 45.551026],
+              [12.389545, 45.551018],
+              [12.389613, 45.551072],
+              [12.389691, 45.551064],
+              [12.389749, 45.551141],
+              [12.389793, 45.551125],
+              [12.389816, 45.551156],
+              [12.39004, 45.551193],
+              [12.390063, 45.551224],
+              [12.390131, 45.551239],
+              [12.390175, 45.551223],
+              [12.390243, 45.551277],
+              [12.390177, 45.551301],
+              [12.389908, 45.551242],
+              [12.389884, 45.551211],
+              [12.389795, 45.551204],
+              [12.389772, 45.551173],
+              [12.389638, 45.551182],
+              [12.389615, 45.551151],
+              [12.389593, 45.551159],
+              [12.389513, 45.55105],
+              [12.38949, 45.551058],
+              [12.389456, 45.551012],
+              [12.389434, 45.55102],
+              [12.389388, 45.550957],
+              [12.389366, 45.550965],
+              [12.389319, 45.550903],
+              [12.389297, 45.550911]
+            ]
+          ],
+          [
+            [
+              [12.388983, 45.550829],
+              [12.388925, 45.550751],
+              [12.388947, 45.550743],
+              [12.388716, 45.550392],
+              [12.38876, 45.550376],
+              [12.38891, 45.550578],
+              [12.388888, 45.550586],
+              [12.389027, 45.550813],
+              [12.388983, 45.550829]
+            ]
+          ],
+          [
+            [
+              [12.389583, 45.551222],
+              [12.389628, 45.551206],
+              [12.389796, 45.551243],
+              [12.389819, 45.551274],
+              [12.39029, 45.551378],
+              [12.390358, 45.551433],
+              [12.390314, 45.551449],
+              [12.390257, 45.55141],
+              [12.390213, 45.551426],
+              [12.390112, 45.551404],
+              [12.390089, 45.551373],
+              [12.389877, 45.551352],
+              [12.389808, 45.551298],
+              [12.389764, 45.551314],
+              [12.38963, 45.551284],
+              [12.389583, 45.551222]
+            ]
+          ],
+          [
+            [
+              [12.38895, 45.550366],
+              [12.388994, 45.55035],
+              [12.389076, 45.550498],
+              [12.389031, 45.550514],
+              [12.38895, 45.550366]
+            ]
+          ],
+          [
+            [
+              [12.388824, 45.550234],
+              [12.388832, 45.550092],
+              [12.388854, 45.550084],
+              [12.388808, 45.550022],
+              [12.388841, 45.54999],
+              [12.388806, 45.549944],
+              [12.388827, 45.549896],
+              [12.388711, 45.549701],
+              [12.388833, 45.549676],
+              [12.388879, 45.549739],
+              [12.388857, 45.549747],
+              [12.388904, 45.549848],
+              [12.388883, 45.549896],
+              [12.388965, 45.550083],
+              [12.388933, 45.550115],
+              [12.388967, 45.550161],
+              [12.388945, 45.55017],
+              [12.388969, 45.55024],
+              [12.388859, 45.550281],
+              [12.388824, 45.550234]
+            ]
+          ],
+          [
+            [
+              [12.390173, 45.551639],
+              [12.39024, 45.551615],
+              [12.390307, 45.551629],
+              [12.39033, 45.551661],
+              [12.390196, 45.55167],
+              [12.390173, 45.551639]
+            ]
+          ],
+          [
+            [
+              [12.388732, 45.549654],
+              [12.388698, 45.549607],
+              [12.38872, 45.549599],
+              [12.388673, 45.549498],
+              [12.388695, 45.549489],
+              [12.388649, 45.549427],
+              [12.38867, 45.54938],
+              [12.388635, 45.549333],
+              [12.388658, 45.549325],
+              [12.388623, 45.549278],
+              [12.388645, 45.54927],
+              [12.388622, 45.549239],
+              [12.388643, 45.549192],
+              [12.388609, 45.549145],
+              [12.388731, 45.54912],
+              [12.388765, 45.549167],
+              [12.388744, 45.549214],
+              [12.388779, 45.549261],
+              [12.388746, 45.549293],
+              [12.388792, 45.549355],
+              [12.388771, 45.549402],
+              [12.388806, 45.549449],
+              [12.388783, 45.549457],
+              [12.388818, 45.549504],
+              [12.388796, 45.549512],
+              [12.388844, 45.549653],
+              [12.3888, 45.549669],
+              [12.388732, 45.549654]
+            ]
+          ],
+          [
+            [
+              [12.390617, 45.551516],
+              [12.390449, 45.551479],
+              [12.390426, 45.551447],
+              [12.39047, 45.551431],
+              [12.390571, 45.551454],
+              [12.390594, 45.551485],
+              [12.390638, 45.551468],
+              [12.390661, 45.5515],
+              [12.390829, 45.551537],
+              [12.390874, 45.551521],
+              [12.390919, 45.551544],
+              [12.391107, 45.551494],
+              [12.391174, 45.551509],
+              [12.391341, 45.551468],
+              [12.391352, 45.551483],
+              [12.391397, 45.551467],
+              [12.391408, 45.551483],
+              [12.391452, 45.551466],
+              [12.391464, 45.551482],
+              [12.391508, 45.551466],
+              [12.391575, 45.551481],
+              [12.391642, 45.551456],
+              [12.391709, 45.551471],
+              [12.391842, 45.551423],
+              [12.391853, 45.551438],
+              [12.391975, 45.551413],
+              [12.391987, 45.551429],
+              [12.392031, 45.551412],
+              [12.392099, 45.551427],
+              [12.392209, 45.551387],
+              [12.392221, 45.551402],
+              [12.392387, 45.551361],
+              [12.392399, 45.551377],
+              [12.392499, 45.55136],
+              [12.392544, 45.551383],
+              [12.392588, 45.551366],
+              [12.392623, 45.551413],
+              [12.392744, 45.551349],
+              [12.392813, 45.551442],
+              [12.392747, 45.551467],
+              [12.39269, 45.551428],
+              [12.392491, 45.551501],
+              [12.392467, 45.551431],
+              [12.392267, 45.551465],
+              [12.392255, 45.551449],
+              [12.392189, 45.551473],
+              [12.392144, 45.55145],
+              [12.392055, 45.551483],
+              [12.392044, 45.551467],
+              [12.391922, 45.551492],
+              [12.39191, 45.551477],
+              [12.391788, 45.551502],
+              [12.391776, 45.551486],
+              [12.391666, 45.551527],
+              [12.391654, 45.551511],
+              [12.39161, 45.551527],
+              [12.391543, 45.551513],
+              [12.391476, 45.551537],
+              [12.391409, 45.551522],
+              [12.391343, 45.551546],
+              [12.391275, 45.551531],
+              [12.391053, 45.551573],
+              [12.391042, 45.551558],
+              [12.390997, 45.551574],
+              [12.39093, 45.551559],
+              [12.390842, 45.551592],
+              [12.39083, 45.551576],
+              [12.390786, 45.551592],
+              [12.390719, 45.551577],
+              [12.390696, 45.551546],
+              [12.390651, 45.551563],
+              [12.390617, 45.551516]
+            ]
+          ],
+          [
+            [
+              [12.390715, 45.55142],
+              [12.390278, 45.551324],
+              [12.390255, 45.551292],
+              [12.390321, 45.551268],
+              [12.390378, 45.551307],
+              [12.39077, 45.55138],
+              [12.39085, 45.55145],
+              [12.390805, 45.551466],
+              [12.390738, 45.551452],
+              [12.390715, 45.55142]
+            ]
+          ],
+          [
+            [
+              [12.388675, 45.549121],
+              [12.388641, 45.549113],
+              [12.388607, 45.549066],
+              [12.388629, 45.549058],
+              [12.388582, 45.548957],
+              [12.388604, 45.548949],
+              [12.388579, 45.548839],
+              [12.388624, 45.548823],
+              [12.388691, 45.548838],
+              [12.388714, 45.548869],
+              [12.388692, 45.548877],
+              [12.388715, 45.548908],
+              [12.388694, 45.548956],
+              [12.388741, 45.549096],
+              [12.388675, 45.549121]
+            ]
+          ],
+          [
+            [
+              [12.390624, 45.551335],
+              [12.390455, 45.551298],
+              [12.390432, 45.551267],
+              [12.390477, 45.551251],
+              [12.390556, 45.551281],
+              [12.3906, 45.551265],
+              [12.390668, 45.551319],
+              [12.390624, 45.551335]
+            ]
+          ],
+          [
+            [
+              [12.388847, 45.548859],
+              [12.388802, 45.548836],
+              [12.388758, 45.548853],
+              [12.388735, 45.548822],
+              [12.388801, 45.548797],
+              [12.388847, 45.54882],
+              [12.388947, 45.548803],
+              [12.389003, 45.548842],
+              [12.388937, 45.548866],
+              [12.388925, 45.548851],
+              [12.388847, 45.548859]
+            ]
+          ],
+          [
+            [
+              [12.388609, 45.54869],
+              [12.388706, 45.548516],
+              [12.388693, 45.548461],
+              [12.388782, 45.548428],
+              [12.388815, 45.548436],
+              [12.388838, 45.548467],
+              [12.388742, 45.548641],
+              [12.388754, 45.548696],
+              [12.38871, 45.548712],
+              [12.388733, 45.548743],
+              [12.388633, 45.54876],
+              [12.388609, 45.54869]
+            ]
+          ],
+          [
+            [
+              [12.390939, 45.551457],
+              [12.390873, 45.551481],
+              [12.39085, 45.55145],
+              [12.391004, 45.551393],
+              [12.391016, 45.551409],
+              [12.391138, 45.551384],
+              [12.391205, 45.551399],
+              [12.391427, 45.551357],
+              [12.391495, 45.551372],
+              [12.391518, 45.551403],
+              [12.391474, 45.551419],
+              [12.391406, 45.551404],
+              [12.39134, 45.551429],
+              [12.391328, 45.551413],
+              [12.391262, 45.551437],
+              [12.391251, 45.551422],
+              [12.391128, 45.551447],
+              [12.391117, 45.551431],
+              [12.39095, 45.551473],
+              [12.390939, 45.551457]
+            ]
+          ],
+          [
+            [
+              [12.391026, 45.551346],
+              [12.391148, 45.551321],
+              [12.391159, 45.551337],
+              [12.391248, 45.551304],
+              [12.391259, 45.55132],
+              [12.391304, 45.551303],
+              [12.391327, 45.551335],
+              [12.391104, 45.551376],
+              [12.391093, 45.551361],
+              [12.391049, 45.551377],
+              [12.391026, 45.551346]
+            ]
+          ],
+          [
+            [
+              [12.390757, 45.551326],
+              [12.39078, 45.551357],
+              [12.390736, 45.551373],
+              [12.390713, 45.551342],
+              [12.390757, 45.551326]
+            ]
+          ],
+          [
+            [
+              [12.392363, 45.551291],
+              [12.392197, 45.551332],
+              [12.392174, 45.551301],
+              [12.392284, 45.55126],
+              [12.392296, 45.551276],
+              [12.392462, 45.551234],
+              [12.392474, 45.55125],
+              [12.39254, 45.551226],
+              [12.392552, 45.551241],
+              [12.39274, 45.551192],
+              [12.392775, 45.551239],
+              [12.39263, 45.551272],
+              [12.392563, 45.551257],
+              [12.392375, 45.551306],
+              [12.392363, 45.551291]
+            ]
+          ],
+          [
+            [
+              [12.393274, 45.551115],
+              [12.393363, 45.551122],
+              [12.393407, 45.551105],
+              [12.393419, 45.551121],
+              [12.393496, 45.551073],
+              [12.393542, 45.551135],
+              [12.393342, 45.551169],
+              [12.393319, 45.551138],
+              [12.393297, 45.551146],
+              [12.393274, 45.551115]
+            ]
+          ],
+          [
+            [
+              [12.393053, 45.551196],
+              [12.393041, 45.55118],
+              [12.392975, 45.551205],
+              [12.392952, 45.551174],
+              [12.39314, 45.551124],
+              [12.393163, 45.551155],
+              [12.393053, 45.551196]
+            ]
+          ],
+          [
+            [
+              [12.393339, 45.551051],
+              [12.393183, 45.551069],
+              [12.39316, 45.551038],
+              [12.39306, 45.551055],
+              [12.393037, 45.551023],
+              [12.393248, 45.550966],
+              [12.393294, 45.551028],
+              [12.39336, 45.551004],
+              [12.393417, 45.551042],
+              [12.393351, 45.551067],
+              [12.393339, 45.551051]
+            ]
+          ],
+          [
+            [
+              [12.392783, 45.551136],
+              [12.392772, 45.551121],
+              [12.392661, 45.551161],
+              [12.392638, 45.55113],
+              [12.392893, 45.551057],
+              [12.392916, 45.551088],
+              [12.392783, 45.551136]
+            ]
+          ],
+          [
+            [
+              [12.393797, 45.551061],
+              [12.393719, 45.55107],
+              [12.393696, 45.551039],
+              [12.393762, 45.551015],
+              [12.393751, 45.550999],
+              [12.393928, 45.550934],
+              [12.393916, 45.550919],
+              [12.394093, 45.550854],
+              [12.394082, 45.550838],
+              [12.394436, 45.550708],
+              [12.394424, 45.550693],
+              [12.394899, 45.550498],
+              [12.394923, 45.550569],
+              [12.394735, 45.550618],
+              [12.394746, 45.550634],
+              [12.394481, 45.550731],
+              [12.394492, 45.550747],
+              [12.393984, 45.550933],
+              [12.393995, 45.550949],
+              [12.393896, 45.551005],
+              [12.393908, 45.551021],
+              [12.393797, 45.551061]
+            ]
+          ],
+          [
+            [
+              [12.393658, 45.550835],
+              [12.393382, 45.550956],
+              [12.393336, 45.550894],
+              [12.393524, 45.550845],
+              [12.393513, 45.550829],
+              [12.393955, 45.550667],
+              [12.393943, 45.550651],
+              [12.394541, 45.550432],
+              [12.394552, 45.550448],
+              [12.394663, 45.550407],
+              [12.394684, 45.55036],
+              [12.394773, 45.550327],
+              [12.394806, 45.550335],
+              [12.394864, 45.550412],
+              [12.394853, 45.550436],
+              [12.394765, 45.550469],
+              [12.394686, 45.550438],
+              [12.394487, 45.550511],
+              [12.394498, 45.550527],
+              [12.393879, 45.550754],
+              [12.39389, 45.55077],
+              [12.393658, 45.550835]
+            ]
+          ],
+          [
+            [
+              [12.395019, 45.550356],
+              [12.395284, 45.550258],
+              [12.395273, 45.550243],
+              [12.395659, 45.550081],
+              [12.395682, 45.550112],
+              [12.395638, 45.550128],
+              [12.39565, 45.550144],
+              [12.395042, 45.550387],
+              [12.395019, 45.550356]
+            ]
+          ],
+          [
+            [
+              [12.395493, 45.550122],
+              [12.395018, 45.550316],
+              [12.394983, 45.55027],
+              [12.39547, 45.550091],
+              [12.395493, 45.550122]
+            ]
           ]
         ]
       },
@@ -356,21 +893,21 @@
           "it": "Altino · Testimonianze della cinta romana"
         },
         "note": {
-          "en": "The marker locates evidence for the northwestern arc of the Roman wall at overview scale. How much of the wall still stood in either edition is uncertain.",
-          "it": "Il simbolo localizza a grandi linee le testimonianze del tratto nord-occidentale della cinta romana. Quanto della cinta fosse ancora in piedi nelle due edizioni resta incerto."
+          "en": "Light crop marks on the 2007 aerial survey plan trace the northern and western circuit. The outline follows those marks on the registered plan (held-out error 10.4 m RMS, 19.2 m at the 90th percentile). The band width is the drawn mark, not the wall’s thickness. At the harbour gate the circuit was rebuilt with reused material in the third or fourth century, so the wall’s presence in 421 is inferred. How much of it stood around 540 is unresolved. The neutral tint marks buried footings. The gate’s sandstone foundations and the reused late wall suggest stone and brick, but the crop marks record no material.",
+          "it": "Le tracce chiare della pianta del rilievo aereo del 2007 delineano il circuito settentrionale e occidentale. Il contorno segue quelle tracce sulla pianta georeferenziata (errore sui punti di verifica 10,4 m in media quadratica, 19,2 m al 90° percentile). La larghezza della fascia è quella del segno disegnato, non lo spessore del muro. Presso la porta-approdo la cinta fu ricostruita con materiali di spoglio tra il III e il IV secolo, perciò la presenza delle mura nel 421 è dedotta. Resta incerto quanto ne restasse in piedi intorno al 540. La tinta neutra indica fondazioni sepolte. Le fondazioni in arenaria della porta e la cinta tarda di reimpiego suggeriscono pietra e laterizi, ma le tracce non documentano il materiale."
         },
         "grades": {
-          "position": "C",
-          "footprint": "D",
+          "position": "A",
+          "footprint": "A",
           "height": "D",
           "roof": "D",
-          "appearance": "D",
+          "appearance": "C",
           "date": "C"
         },
         "sourceIds": [
-          "altca3d-2023",
+          "altinum-aerial-plan",
           "osm-altino",
-          "altinum-campo-rialto"
+          "altinum-gate"
         ],
         "site": "altinum"
       }
@@ -381,15 +918,28 @@
         "type": "Polygon",
         "coordinates": [
           [
-            [12.39241, 45.55],
-            [12.39229, 45.550204],
-            [12.392, 45.550288],
-            [12.39171, 45.550204],
-            [12.39159, 45.55],
-            [12.39171, 45.549796],
-            [12.392, 45.549712],
-            [12.39229, 45.549796],
-            [12.39241, 45.55]
+            [12.391158, 45.550201],
+            [12.391062, 45.550079],
+            [12.391337, 45.549969],
+            [12.391335, 45.549918],
+            [12.391161, 45.549726],
+            [12.391174, 45.549695],
+            [12.393411, 45.548857],
+            [12.393455, 45.548856],
+            [12.393584, 45.549038],
+            [12.393658, 45.549037],
+            [12.393948, 45.548926],
+            [12.394174, 45.549251],
+            [12.39387, 45.549372],
+            [12.393922, 45.549505],
+            [12.392309, 45.550111],
+            [12.39225, 45.550112],
+            [12.391772, 45.55031],
+            [12.391653, 45.550312],
+            [12.391494, 45.55012],
+            [12.391405, 45.550123],
+            [12.391203, 45.55021],
+            [12.391158, 45.550201]
           ]
         ]
       },
@@ -406,22 +956,22 @@
           "it": "Altino · Area del foro"
         },
         "note": {
-          "en": "The marker gives the approximate location of the forum in the monumental quarter crossed by the Via Annia. The forum’s extent and the sequence of dismantling remain uncertain.",
-          "it": "Il simbolo indica la posizione approssimativa del foro nel quartiere monumentale attraversato dalla via Annia. Estensione del foro e sequenza delle spoliazioni restano incerte."
+          "en": "The outline follows the forum drawn on the Altino archaeological map. That map is registered on modern buildings (held-out error 3.1 m RMS, 5.8 m maximum), but its controls lie east of the forum. Its amphitheatre, odeon and theatre fall 8–18 m from the same monuments on the registered aerial survey plan. The 2007 survey images the forum quarter without a single outline, so position and footprint are interpreted. The 2025–26 excavation found the forum, its shops and the basilica. The excavators place the start of the stripping in the seventh century without a secure date, so the forum’s presence in 421 is inferred. The neutral tint marks buried paving and footings.",
+          "it": "Il contorno segue il foro disegnato sulla carta archeologica di Altino. La carta è georeferenziata sugli edifici attuali (errore sui punti di verifica 3,1 m in media quadratica, 5,8 m al massimo), ma i punti di controllo si trovano a est del foro. Anfiteatro, odeon e teatro della carta cadono a 8–18 m dagli stessi monumenti sulla pianta del rilievo aereo georeferenziata. Il rilievo del 2007 restituisce il quartiere del foro senza un contorno unico, perciò posizione e sagoma sono interpretate. Lo scavo del 2025–26 ha rinvenuto il foro, le botteghe e la basilica. Gli archeologi fanno iniziare la spoliazione nel VII secolo, senza una datazione sicura, perciò la presenza del foro nel 421 è dedotta. La tinta neutra indica pavimentazioni e fondazioni sepolte."
         },
         "grades": {
           "position": "C",
-          "footprint": "D",
+          "footprint": "C",
           "height": "D",
           "roof": "D",
-          "appearance": "D",
+          "appearance": "C",
           "date": "C"
         },
         "sourceIds": [
-          "altca3d-2023",
+          "altinum-archaeological-map",
+          "altinum-aerial-plan",
           "osm-altino",
-          "altinum-campo-rialto",
-          "altinum-survey-2018"
+          "altinum-forum-excavation-2026"
         ],
         "site": "altinum"
       }
@@ -432,15 +982,17 @@
         "type": "Polygon",
         "coordinates": [
           [
-            [12.39241, 45.551],
-            [12.39229, 45.551204],
-            [12.392, 45.551288],
-            [12.39171, 45.551204],
-            [12.39159, 45.551],
-            [12.39171, 45.550796],
-            [12.392, 45.550712],
-            [12.39229, 45.550796],
-            [12.39241, 45.551]
+            [12.392041, 45.551349],
+            [12.391828, 45.551328],
+            [12.391454, 45.55105],
+            [12.391469, 45.550728],
+            [12.391743, 45.550529],
+            [12.391987, 45.550479],
+            [12.392199, 45.5505],
+            [12.392449, 45.550685],
+            [12.392656, 45.550926],
+            [12.39255, 45.551163],
+            [12.392041, 45.551349]
           ]
         ]
       },
@@ -457,21 +1009,21 @@
           "it": "Altino · Sito del teatro"
         },
         "note": {
-          "en": "Remote sensing and the archaeological GIS identify the larger Roman theatre. The marker gives its approximate location. Its standing form and survival in these editions are uncertain.",
-          "it": "Il telerilevamento e il GIS archeologico individuano il teatro romano più grande. Il simbolo ne indica la posizione approssimativa. L’alzato e la conservazione in queste edizioni restano incerti."
+          "en": "Light crop marks on the 2007 aerial survey plan show the larger theatre’s cavea. The outline is the hull of those marks on the registered plan (held-out error 10.4 m RMS, 19.2 m at the 90th percentile). The 2025–26 forum excavation found the theatre’s remains a little further on and places the start of the stripping in the seventh century without a secure date. The theatre’s presence in 421 is therefore inferred. Its standing form is unknown. The neutral tint marks buried footings.",
+          "it": "Le tracce chiare della pianta del rilievo aereo del 2007 mostrano la cavea del teatro maggiore. Il contorno è l’inviluppo di quelle tracce sulla pianta georeferenziata (errore sui punti di verifica 10,4 m in media quadratica, 19,2 m al 90° percentile). Lo scavo del foro del 2025–26 ne ha rinvenuto i resti poco più in là e fa iniziare la spoliazione nel VII secolo, senza una datazione sicura. La presenza del teatro nel 421 è perciò dedotta. L’alzato resta ignoto. La tinta neutra indica fondazioni sepolte."
         },
         "grades": {
-          "position": "C",
-          "footprint": "D",
+          "position": "A",
+          "footprint": "A",
           "height": "D",
           "roof": "D",
-          "appearance": "D",
+          "appearance": "C",
           "date": "C"
         },
         "sourceIds": [
-          "altca3d-2023",
+          "altinum-aerial-plan",
           "osm-altino",
-          "altinum-campo-rialto"
+          "altinum-forum-excavation-2026"
         ],
         "site": "altinum"
       }
@@ -482,15 +1034,19 @@
         "type": "Polygon",
         "coordinates": [
           [
-            [12.39441, 45.551],
-            [12.39429, 45.551204],
-            [12.394, 45.551288],
-            [12.39371, 45.551204],
-            [12.39359, 45.551],
-            [12.39371, 45.550796],
-            [12.394, 45.550712],
-            [12.39429, 45.550796],
-            [12.39441, 45.551]
+            [12.39402, 45.550603],
+            [12.393798, 45.550645],
+            [12.393641, 45.550584],
+            [12.393572, 45.55053],
+            [12.393465, 45.550233],
+            [12.393486, 45.550186],
+            [12.393728, 45.550018],
+            [12.394085, 45.550006],
+            [12.394197, 45.550044],
+            [12.394357, 45.550222],
+            [12.394363, 45.550458],
+            [12.39433, 45.55049],
+            [12.39402, 45.550603]
           ]
         ]
       },
@@ -507,21 +1063,22 @@
           "it": "Altino · Sito del possibile odeon"
         },
         "note": {
-          "en": "Remote sensing and the archaeological GIS locate a smaller performance building, tentatively identified as an odeon. The marker gives its approximate location. Its standing form and survival in these editions are uncertain.",
-          "it": "Il telerilevamento e il GIS archeologico localizzano un edificio per spettacoli più piccolo, interpretato in via ipotetica come odeon. Il simbolo ne indica la posizione approssimativa. L’alzato e la conservazione in queste edizioni restano incerti."
+          "en": "Light crop marks on the 2007 aerial survey plan show a smaller performance building, tentatively identified as an odeon, facing the theatre across the Via Annia. The outline is the hull of those marks on the registered plan (held-out error 10.4 m RMS, 19.2 m at the 90th percentile). No excavation dates it. The excavators place the stripping of the neighbouring forum from the seventh century, so the odeon’s presence in 421 is inferred from its quarter. Whether it was still in use is unknown. Its standing form is unknown. The neutral tint marks buried footings.",
+          "it": "Le tracce chiare della pianta del rilievo aereo del 2007 mostrano un edificio per spettacoli più piccolo, identificato in via ipotetica come odeon, di fronte al teatro oltre la via Annia. Il contorno è l’inviluppo di quelle tracce sulla pianta georeferenziata (errore sui punti di verifica 10,4 m in media quadratica, 19,2 m al 90° percentile). Nessuno scavo lo data. Gli archeologi fanno iniziare nel VII secolo la spoliazione del vicino foro, perciò la presenza dell’odeon nel 421 è dedotta da quella del suo quartiere. Resta ignoto se fosse ancora in uso. L’alzato resta ignoto. La tinta neutra indica fondazioni sepolte."
         },
         "grades": {
-          "position": "C",
-          "footprint": "D",
+          "position": "A",
+          "footprint": "A",
           "height": "D",
           "roof": "D",
-          "appearance": "D",
+          "appearance": "C",
           "date": "C"
         },
         "sourceIds": [
-          "altca3d-2023",
+          "altinum-aerial-plan",
           "osm-altino",
-          "altinum-campo-rialto"
+          "altinum-survey-2018",
+          "altinum-forum-excavation-2026"
         ],
         "site": "altinum"
       }
@@ -532,15 +1089,25 @@
         "type": "Polygon",
         "coordinates": [
           [
-            [12.40041, 45.549],
-            [12.40029, 45.549204],
-            [12.4, 45.549288],
-            [12.39971, 45.549204],
-            [12.39959, 45.549],
-            [12.39971, 45.548796],
-            [12.4, 45.548712],
-            [12.40029, 45.548796],
-            [12.40041, 45.549]
+            [12.400557, 45.54959],
+            [12.399979, 45.549683],
+            [12.399744, 45.549671],
+            [12.399486, 45.549587],
+            [12.399372, 45.54951],
+            [12.399315, 45.549432],
+            [12.399278, 45.549307],
+            [12.399362, 45.549078],
+            [12.399471, 45.548959],
+            [12.399658, 45.548831],
+            [12.4001, 45.548669],
+            [12.4002, 45.548652],
+            [12.40059, 45.548647],
+            [12.400725, 45.548677],
+            [12.400894, 45.548754],
+            [12.401031, 45.548901],
+            [12.401096, 45.549254],
+            [12.400689, 45.549541],
+            [12.400557, 45.54959]
           ]
         ]
       },
@@ -557,21 +1124,22 @@
           "it": "Altino · Sito dell’anfiteatro"
         },
         "note": {
-          "en": "Remote sensing and the archaeological GIS identify the Roman amphitheatre. The marker gives its approximate location. Its standing form and survival in these editions are uncertain.",
-          "it": "Il telerilevamento e il GIS archeologico individuano l’anfiteatro romano. Il simbolo ne indica la posizione approssimativa. L’alzato e la conservazione in queste edizioni restano incerti."
+          "en": "The 2007 aerial survey plan shows the amphitheatre’s elliptical rings north of the walls. The outline is the hull of those marks on the registered plan (held-out error 10.4 m RMS, 19.2 m at the 90th percentile). The same monument on the registered archaeological map lies 8.3 m away. No excavation dates its abandonment or stripping. It is a known Roman monument of a city still occupied around 421, when the episcopal church was being founded, so its presence is inferred. Whether it was still in use is unknown. The neutral tint marks buried footings.",
+          "it": "La pianta del rilievo aereo del 2007 mostra gli anelli ellittici dell’anfiteatro a nord delle mura. Il contorno è l’inviluppo di quelle tracce sulla pianta georeferenziata (errore sui punti di verifica 10,4 m in media quadratica, 19,2 m al 90° percentile). Lo stesso monumento sulla carta archeologica georeferenziata dista 8,3 m. Nessuno scavo ne data l’abbandono o la spoliazione. È un monumento romano noto di una città ancora abitata intorno al 421, quando si fondava la chiesa episcopale, perciò la sua presenza è dedotta. Resta ignoto se fosse ancora in uso. La tinta neutra indica fondazioni sepolte."
         },
         "grades": {
-          "position": "C",
-          "footprint": "D",
+          "position": "A",
+          "footprint": "A",
           "height": "D",
           "roof": "D",
-          "appearance": "D",
+          "appearance": "C",
           "date": "C"
         },
         "sourceIds": [
-          "altca3d-2023",
+          "altinum-aerial-plan",
           "osm-altino",
-          "altinum-campo-rialto"
+          "altinum-archaeological-map",
+          "altinum-late-church"
         ],
         "site": "altinum"
       }
@@ -579,18 +1147,263 @@
     {
       "type": "Feature",
       "geometry": {
-        "type": "Polygon",
+        "type": "MultiPolygon",
         "coordinates": [
           [
-            [12.39141, 45.548],
-            [12.39129, 45.548204],
-            [12.391, 45.548288],
-            [12.39071, 45.548204],
-            [12.39059, 45.548],
-            [12.39071, 45.547796],
-            [12.391, 45.547712],
-            [12.39129, 45.547796],
-            [12.39141, 45.548]
+            [
+              [12.389205, 45.548392],
+              [12.389127, 45.548401],
+              [12.389048, 45.54837],
+              [12.388836, 45.548388],
+              [12.388846, 45.548325],
+              [12.38889, 45.548309],
+              [12.388856, 45.548263],
+              [12.388878, 45.548254],
+              [12.388901, 45.548286],
+              [12.388967, 45.548261],
+              [12.388888, 45.548192],
+              [12.38902, 45.548143],
+              [12.389065, 45.548166],
+              [12.38911, 45.54815],
+              [12.389155, 45.548173],
+              [12.389255, 45.548156],
+              [12.389356, 45.548178],
+              [12.389422, 45.548154],
+              [12.389434, 45.548169],
+              [12.389511, 45.548121],
+              [12.389556, 45.548144],
+              [12.389622, 45.54812],
+              [12.389634, 45.548135],
+              [12.389811, 45.54807],
+              [12.389822, 45.548086],
+              [12.389967, 45.548053],
+              [12.389978, 45.548068],
+              [12.390022, 45.548052],
+              [12.390034, 45.548068],
+              [12.390078, 45.548052],
+              [12.390145, 45.548066],
+              [12.390212, 45.548042],
+              [12.390279, 45.548057],
+              [12.39049, 45.547999],
+              [12.390557, 45.548014],
+              [12.3908, 45.547925],
+              [12.390812, 45.547941],
+              [12.390978, 45.547899],
+              [12.39099, 45.547915],
+              [12.391145, 45.547858],
+              [12.391156, 45.547874],
+              [12.3912, 45.547857],
+              [12.391212, 45.547873],
+              [12.391256, 45.547857],
+              [12.391323, 45.547872],
+              [12.391556, 45.547806],
+              [12.391568, 45.547822],
+              [12.391612, 45.547805],
+              [12.391623, 45.547821],
+              [12.391668, 45.547805],
+              [12.391735, 45.54782],
+              [12.392035, 45.547769],
+              [12.39208, 45.547792],
+              [12.392147, 45.547768],
+              [12.392158, 45.547783],
+              [12.392202, 45.547767],
+              [12.392214, 45.547782],
+              [12.392258, 45.547766],
+              [12.39227, 45.547782],
+              [12.392314, 45.547766],
+              [12.392381, 45.54778],
+              [12.392447, 45.547756],
+              [12.392459, 45.547772],
+              [12.392636, 45.547707],
+              [12.392647, 45.547722],
+              [12.392792, 45.547689],
+              [12.392859, 45.547704],
+              [12.392925, 45.54768],
+              [12.392867, 45.547563],
+              [12.392911, 45.547546],
+              [12.392901, 45.54757],
+              [12.392993, 45.547695],
+              [12.393037, 45.547678],
+              [12.393104, 45.547693],
+              [12.393193, 45.547661],
+              [12.393294, 45.547683],
+              [12.393338, 45.547667],
+              [12.393419, 45.547815],
+              [12.393387, 45.547847],
+              [12.393411, 45.547917],
+              [12.3933, 45.547958],
+              [12.393289, 45.547942],
+              [12.393144, 45.547975],
+              [12.393099, 45.547952],
+              [12.393033, 45.547977],
+              [12.393021, 45.547961],
+              [12.392977, 45.547977],
+              [12.39291, 45.547963],
+              [12.392743, 45.548004],
+              [12.392732, 45.547988],
+              [12.39261, 45.548013],
+              [12.392598, 45.547998],
+              [12.392554, 45.548014],
+              [12.392542, 45.547998],
+              [12.392498, 45.548015],
+              [12.392487, 45.547999],
+              [12.392442, 45.548015],
+              [12.392375, 45.548],
+              [12.392231, 45.548033],
+              [12.39213, 45.548011],
+              [12.392041, 45.548044],
+              [12.39203, 45.548028],
+              [12.391808, 45.54807],
+              [12.391796, 45.548054],
+              [12.391752, 45.548071],
+              [12.391685, 45.548056],
+              [12.391618, 45.54808],
+              [12.391607, 45.548065],
+              [12.391451, 45.548082],
+              [12.391406, 45.548059],
+              [12.391262, 45.548092],
+              [12.391194, 45.548077],
+              [12.390951, 45.548167],
+              [12.390963, 45.548182],
+              [12.390896, 45.548207],
+              [12.390851, 45.548184],
+              [12.390707, 45.548217],
+              [12.39065, 45.548178],
+              [12.390451, 45.548251],
+              [12.390439, 45.548236],
+              [12.390351, 45.548268],
+              [12.390339, 45.548253],
+              [12.390262, 45.548301],
+              [12.390182, 45.548192],
+              [12.390115, 45.548216],
+              [12.390173, 45.548294],
+              [12.390062, 45.548334],
+              [12.390051, 45.548319],
+              [12.389862, 45.548368],
+              [12.389851, 45.548353],
+              [12.389784, 45.548377],
+              [12.389773, 45.548361],
+              [12.389618, 45.548418],
+              [12.38945, 45.548381],
+              [12.389406, 45.548397],
+              [12.389394, 45.548382],
+              [12.38935, 45.548398],
+              [12.389283, 45.548383],
+              [12.389216, 45.548407],
+              [12.389205, 45.548392]
+            ]
+          ],
+          [
+            [
+              [12.393533, 45.547892],
+              [12.393464, 45.547799],
+              [12.393496, 45.547767],
+              [12.393473, 45.547736],
+              [12.393506, 45.547704],
+              [12.393494, 45.547649],
+              [12.393638, 45.547616],
+              [12.393649, 45.547632],
+              [12.39386, 45.547574],
+              [12.393872, 45.54759],
+              [12.393982, 45.547549],
+              [12.393994, 45.547565],
+              [12.394249, 45.547491],
+              [12.39426, 45.547507],
+              [12.394714, 45.54736],
+              [12.394726, 45.547375],
+              [12.395378, 45.547116],
+              [12.395366, 45.547101],
+              [12.395587, 45.547019],
+              [12.395576, 45.547004],
+              [12.395709, 45.546955],
+              [12.395697, 45.54694],
+              [12.395874, 45.546875],
+              [12.395863, 45.546859],
+              [12.395973, 45.546818],
+              [12.395962, 45.546803],
+              [12.39605, 45.54677],
+              [12.396039, 45.546755],
+              [12.396127, 45.546722],
+              [12.396116, 45.546707],
+              [12.396271, 45.54665],
+              [12.396259, 45.546634],
+              [12.396414, 45.546578],
+              [12.396402, 45.546562],
+              [12.396524, 45.546537],
+              [12.396546, 45.54649],
+              [12.3968, 45.546377],
+              [12.396765, 45.54633],
+              [12.396907, 45.546218],
+              [12.396907, 45.546179],
+              [12.397049, 45.546067],
+              [12.397048, 45.546028],
+              [12.397114, 45.546004],
+              [12.397113, 45.545965],
+              [12.397136, 45.545956],
+              [12.397308, 45.546151],
+              [12.39733, 45.546143],
+              [12.397376, 45.546205],
+              [12.397331, 45.546221],
+              [12.397366, 45.546268],
+              [12.397388, 45.54626],
+              [12.397468, 45.546329],
+              [12.39749, 45.546321],
+              [12.397502, 45.546337],
+              [12.397424, 45.546346],
+              [12.397287, 45.546237],
+              [12.397265, 45.546245],
+              [12.397231, 45.546199],
+              [12.397197, 45.546191],
+              [12.397108, 45.546224],
+              [12.39712, 45.546239],
+              [12.397076, 45.546256],
+              [12.397087, 45.546271],
+              [12.397043, 45.546287],
+              [12.397022, 45.546335],
+              [12.396901, 45.546399],
+              [12.396901, 45.546438],
+              [12.396835, 45.546463],
+              [12.396847, 45.546478],
+              [12.396802, 45.546494],
+              [12.396814, 45.54651],
+              [12.39677, 45.546526],
+              [12.396781, 45.546542],
+              [12.396737, 45.546558],
+              [12.396716, 45.546605],
+              [12.396649, 45.54663],
+              [12.396661, 45.546645],
+              [12.396617, 45.546662],
+              [12.396595, 45.546709],
+              [12.396507, 45.546741],
+              [12.396518, 45.546757],
+              [12.39643, 45.546789],
+              [12.396442, 45.546805],
+              [12.396353, 45.546837],
+              [12.396365, 45.546853],
+              [12.396232, 45.546902],
+              [12.396211, 45.546949],
+              [12.396144, 45.546973],
+              [12.396156, 45.546989],
+              [12.396002, 45.547085],
+              [12.396013, 45.547101],
+              [12.395649, 45.547254],
+              [12.39566, 45.54727],
+              [12.395417, 45.547359],
+              [12.395428, 45.547375],
+              [12.394444, 45.547716],
+              [12.394432, 45.547701],
+              [12.394299, 45.547749],
+              [12.394288, 45.547734],
+              [12.394199, 45.547766],
+              [12.394188, 45.547751],
+              [12.394099, 45.547783],
+              [12.394088, 45.547768],
+              [12.393999, 45.5478],
+              [12.393988, 45.547785],
+              [12.393611, 45.547883],
+              [12.393599, 45.547868],
+              [12.393533, 45.547892]
+            ]
           ]
         ]
       },
@@ -607,22 +1420,23 @@
           "it": "Altino · Testimonianze del canale romano"
         },
         "note": {
-          "en": "The marker locates buried evidence of the central Roman canal. Late antique infilling is documented for several Altinum channels, including the gate reach. When this central stretch filled and whether it was open in either edition remain uncertain.",
-          "it": "Il simbolo localizza le testimonianze sepolte del canale romano centrale. Il riempimento tardoantico è documentato per diversi canali di Altino, compreso quello della porta-approdo. Restano incerti il momento del riempimento di questo tratto e la sua eventuale apertura nelle due edizioni."
+          "en": "The 2007 aerial survey plan draws the central canal across the walled city from west to east, with dark marks along its banks. The outline follows the canal and the dark marks on the registered plan (held-out error 10.4 m RMS, 19.2 m at the 90th percentile). Late antique infilling is documented for several Altinum channels, and a fifth-century bank shows activity along the gate reach. The central canal is inferred to survive in 421 as part of a city still occupied then. When this stretch filled and whether it was open in either edition remain uncertain. The neutral tint marks the buried channel.",
+          "it": "La pianta del rilievo aereo del 2007 disegna il canale centrale che attraversava da ovest a est la città murata, con tracce scure lungo le sponde. Il contorno segue il canale e le tracce scure sulla pianta georeferenziata (errore sui punti di verifica 10,4 m in media quadratica, 19,2 m al 90° percentile). Il riempimento tardoantico è documentato per diversi canali di Altino e una banchina del V secolo attesta attività lungo il tratto della porta-approdo. Si deduce che il canale centrale esistesse ancora nel 421, come parte di una città allora abitata. Restano incerti il momento del riempimento di questo tratto e la sua eventuale apertura nelle due edizioni. La tinta neutra indica l’alveo sepolto."
         },
         "grades": {
-          "position": "C",
-          "footprint": "D",
+          "position": "A",
+          "footprint": "A",
           "height": "D",
           "roof": "D",
-          "appearance": "D",
+          "appearance": "C",
           "date": "C"
         },
         "sourceIds": [
-          "altca3d-2023",
+          "altinum-aerial-plan",
           "osm-altino",
           "calaon-2019",
-          "altinum-gate"
+          "altinum-gate",
+          "altinum-waterways"
         ],
         "site": "altinum"
       }
@@ -633,15 +1447,15 @@
         "type": "Polygon",
         "coordinates": [
           [
-            [12.40021, 45.5472],
-            [12.40009, 45.547404],
-            [12.3998, 45.547488],
-            [12.39951, 45.547404],
-            [12.39939, 45.5472],
-            [12.39951, 45.546996],
-            [12.3998, 45.546912],
-            [12.40009, 45.546996],
-            [12.40021, 45.5472]
+            [12.40019, 45.547728],
+            [12.400477, 45.547657],
+            [12.400446, 45.547594],
+            [12.400356, 45.547616],
+            [12.400349, 45.547603],
+            [12.400241, 45.54763],
+            [12.400247, 45.547643],
+            [12.400158, 45.547666],
+            [12.40019, 45.547728]
           ]
         ]
       },
@@ -658,20 +1472,20 @@
           "it": "Altino · Sito della porta-approdo"
         },
         "note": {
-          "en": "The marker locates the former Roman harbour gate. The preserved western tower measures 7.4 m on a side. The port district was remodelled in late antiquity, and a fifth-century bank suggests continued use of a nearby canal reach. The towers’ height and state of survival are uncertain.",
-          "it": "Il simbolo localizza l’antica porta-approdo romana. Il torrione occidentale conservato misura 7,4 m di lato. Il quartiere portuale fu riorganizzato in età tardoantica e una banchina del V secolo suggerisce l’uso prolungato di un tratto di canale vicino. Altezza e conservazione dei torrioni restano incerte."
+          "en": "The gate stood on the ancient canal just west of Via Sant’Eliodoro, where the AltCA3D version of the aerial survey plan marks its excavation. The atlas transfers that mark by eye to the registered plan, so the position is inferred. The footprint follows the excavated dimensions: two towers with square bases of 7.4 m on the northern front and a square inner court of 9 m. Their arrangement and the alignment with the canal are inferred. The gate dates from the late first century BC or early first century AD. In the third or fourth century a lime kiln, workshops and a rebuilt circuit changed the area, and a fifth-century bank shows activity along a nearby canal reach. The gate’s presence in 421 is inferred from that continued activity. Whether it still served as a gate is unknown. The towers’ height and state of survival are uncertain. The tint stands for the sandstone foundation blocks.",
+          "it": "La porta sorgeva sul canale antico poco a ovest di via Sant’Eliodoro, dove la versione AltCA3D della pianta del rilievo aereo ne segnala lo scavo. L’atlante riporta a vista quel segno sulla pianta georeferenziata, perciò la posizione è dedotta. La sagoma segue le misure di scavo: due torri a base quadrata di 7,4 m di lato sul fronte settentrionale e un cortile interno quadrato di 9 m. La loro disposizione e l’allineamento al canale sono dedotti. La porta risale alla fine del I secolo a.C. o all’inizio del I secolo d.C. Tra il III e il IV secolo una fornace da calce, vani produttivi e una cinta ricostruita trasformarono l’area, e una banchina del V secolo attesta attività lungo un vicino tratto di canale. La presenza della porta nel 421 è dedotta da questa continuità. Resta ignoto se servisse ancora da porta. Altezza e conservazione delle torri restano incerte. La tinta rimanda ai blocchi di arenaria delle fondazioni."
         },
         "grades": {
           "position": "C",
-          "footprint": "D",
+          "footprint": "C",
           "height": "D",
           "roof": "D",
-          "appearance": "D",
+          "appearance": "C",
           "date": "C"
         },
         "sourceIds": [
           "altca3d-2023",
-          "osm-altino-gate",
+          "altinum-aerial-plan",
           "altinum-gate",
           "altinum-gate-survey",
           "altinum-waterways"
@@ -685,15 +1499,39 @@
         "type": "Polygon",
         "coordinates": [
           [
-            [12.39741, 45.548],
-            [12.39729, 45.548204],
-            [12.397, 45.548288],
-            [12.39671, 45.548204],
-            [12.39659, 45.548],
-            [12.39671, 45.547796],
-            [12.397, 45.547712],
-            [12.39729, 45.547796],
-            [12.39741, 45.548]
+            [12.396462, 45.547118],
+            [12.396748, 45.547032],
+            [12.397044, 45.546979],
+            [12.397341, 45.546961],
+            [12.397625, 45.546978],
+            [12.397886, 45.547031],
+            [12.398115, 45.547116],
+            [12.398302, 45.547231],
+            [12.39844, 45.547372],
+            [12.398524, 45.547532],
+            [12.398551, 45.547706],
+            [12.398519, 45.547887],
+            [12.39843, 45.548067],
+            [12.398288, 45.548241],
+            [12.398097, 45.548402],
+            [12.397865, 45.548543],
+            [12.397601, 45.548658],
+            [12.397316, 45.548744],
+            [12.397019, 45.548797],
+            [12.396723, 45.548815],
+            [12.396439, 45.548798],
+            [12.396177, 45.548745],
+            [12.395949, 45.54866],
+            [12.395762, 45.548545],
+            [12.395623, 45.548405],
+            [12.395539, 45.548244],
+            [12.395513, 45.548071],
+            [12.395544, 45.54789],
+            [12.395633, 45.547709],
+            [12.395776, 45.547535],
+            [12.395967, 45.547374],
+            [12.396198, 45.547233],
+            [12.396462, 45.547118]
           ]
         ]
       },
@@ -705,22 +1543,24 @@
         "kind": "block",
         "height": 0,
         "label": {
-          "en": "Altinum · Late occupation at Campo Rialto",
-          "it": "Altino · Frequentazione tarda a Campo Rialto"
+          "en": "Altinum · Ghiacciaia survey area",
+          "it": "Altino · Area della ricognizione alla Ghiacciaia"
         },
         "note": {
-          "en": "The marker locates Ghiacciaia/Campo Rialto east of the monumental quarter. Excavators recorded stone paving blocks and compact clay beside the road. A drain made of brick fragments belonged to an earlier phase. From the second half of the fifth into the sixth century, stripping took out the apsed building and the road. Painted wall plaster and marble fragments came from the stripping fills. The excavators suggest that the road may have remained in use into the sixth century. Its condition around 540 remains uncertain.",
-          "it": "Il simbolo localizza Ghiacciaia/Campo Rialto a est del quartiere monumentale. Gli scavatori hanno documentato basoli e argilla compatta ai lati della strada. Una canaletta in frammenti di laterizio apparteneva a una fase precedente. Dalla seconda metà del V al VI secolo la spoliazione rimosse l’edificio absidato e la strada. Dai riempimenti delle trincee di spoliazione provengono intonaci parietali dipinti e frammenti di marmo. Secondo gli scavatori, la strada potrebbe essere stata ancora in uso nel VI secolo. Il suo stato attorno al 540 resta incerto."
+          "en": "The ellipse marks the approximate Ghiacciaia survey locality, as drawn on the registered aerial survey plan. It is the source’s placement of the field, not a measured outline. The 2012 surface survey there collected material from the Neolithic to late antiquity, including African tableware of the fifth and sixth centuries and coins mostly of the fourth and fifth. These finds suggest activity around 540, but where the late finds lay within the field is unresolved. The neutral tint claims no surface. West of Ghiacciaia, at Campo Rialto in the monumental quarter, excavators recorded stone paving blocks and compact clay beside a Roman road. A drain made of brick fragments belonged to an earlier phase. From the second half of the fifth into the sixth century, stripping took out the apsed building and the road. Painted wall plaster and marble fragments came from the stripping fills. The excavators suggest that the road may have remained in use into the sixth century. That trench is not located on the plan, and its condition around 540 remains uncertain.",
+          "it": "L’ellisse indica in modo approssimativo la località Ghiacciaia oggetto della ricognizione, come disegnata sulla pianta del rilievo aereo georeferenziata. È la collocazione del campo data dalla fonte, non un contorno misurato. La ricognizione di superficie del 2012 vi ha raccolto materiali dal Neolitico all’età tardoantica, tra cui ceramica fine africana del V e VI secolo e monete per lo più del IV e V secolo. Questi reperti suggeriscono una frequentazione intorno al 540, ma resta incerto in quale parte del campo si trovassero i reperti tardi. La tinta neutra non indica alcuna superficie. A ovest della Ghiacciaia, a Campo Rialto nel quartiere monumentale, gli scavatori hanno documentato basoli e argilla compatta ai lati di una strada romana. Una canaletta in frammenti di laterizio apparteneva a una fase precedente. Dalla seconda metà del V al VI secolo la spoliazione rimosse l’edificio absidato e la strada. Dai riempimenti delle trincee di spoliazione provengono intonaci parietali dipinti e frammenti di marmo. Secondo gli scavatori, la strada potrebbe essere stata ancora in uso nel VI secolo. Quel saggio non è localizzato sulla pianta e il suo stato attorno al 540 resta incerto."
         },
         "grades": {
           "position": "C",
-          "footprint": "D",
+          "footprint": "C",
           "height": "D",
           "roof": "D",
-          "appearance": "D",
+          "appearance": "C",
           "date": "C"
         },
         "sourceIds": [
+          "altinum-aerial-plan",
+          "altinum-survey-2018",
           "altinum-campo-rialto",
           "osm-altino"
         ],
@@ -733,15 +1573,11 @@
         "type": "Polygon",
         "coordinates": [
           [
-            [12.400025, 45.54632],
-            [12.399965, 45.546422],
-            [12.39982, 45.546464],
-            [12.399675, 45.546422],
-            [12.399615, 45.54632],
-            [12.399675, 45.546218],
-            [12.39982, 45.546176],
-            [12.399965, 45.546218],
-            [12.400025, 45.54632]
+            [12.399628, 45.54641],
+            [12.399628, 45.54623],
+            [12.400012, 45.54623],
+            [12.400012, 45.54641],
+            [12.399628, 45.54641]
           ]
         ]
       },
@@ -757,15 +1593,15 @@
           "it": "Altino · Possibile sito della chiesa episcopale nel 421"
         },
         "note": {
-          "en": "The 2025–26 excavations near Via Sant’Eliodoro identified a 30 × 20 m east-facing hall. Its foundation interval spans 421, when the church may still have been under construction. The marker gives the approximate site.",
-          "it": "Gli scavi del 2025–26 presso via Sant’Eliodoro hanno individuato un’aula di 30 × 20 m orientata a est. L’intervallo proposto per la sua fondazione comprende il 421, quando la chiesa poteva essere ancora in costruzione. Il simbolo indica la posizione approssimativa del sito."
+          "en": "The 2025–26 excavations near Via Sant’Eliodoro identified a 30 × 20 m east-facing hall. Its foundation interval spans 421, when the church may still have been under construction. The footprint uses the reported dimensions on an east–west axis, centred approximately where the road crosses the site. The tint marks the foundations, which reuse Roman trachyte paving laid upside down. The state of the walls in 421 is unknown.",
+          "it": "Gli scavi del 2025–26 presso via Sant’Eliodoro hanno individuato un’aula di 30 × 20 m orientata a est. L’intervallo proposto per la sua fondazione comprende il 421, quando la chiesa poteva essere ancora in costruzione. La sagoma riprende le dimensioni di scavo su un asse est-ovest, centrato in modo approssimativo dove la strada attraversa il sito. La tinta indica le fondazioni, che reimpiegano basoli romani in trachite posati capovolti. Lo stato delle murature nel 421 è ignoto."
         },
         "grades": {
           "position": "C",
-          "footprint": "D",
+          "footprint": "C",
           "height": "D",
           "roof": "D",
-          "appearance": "D",
+          "appearance": "C",
           "date": "C"
         },
         "sourceIds": [
@@ -802,15 +1638,15 @@
           "it": "Altino · Chiesa episcopale"
         },
         "note": {
-          "en": "The 2025–26 excavations identified a 30 × 20 m east-facing hall, approximately centred here at Via Sant’Eliodoro. The 2025 trench exposed reused Roman paving blocks at the southwest foundation. The model marks that corner with a schematic band. The hall floor and upper wall fabric remain unknown. Comparable halls at Aquileia and Poreč inform the two-pitched roof. The 7 m eaves and 3 m rise are illustrative. The exterior covering remains unresolved. The illustrative terracotta finish draws on reused tile fragments from the wider Altino survey, without a demonstrated association with this hall. The excavators propose dismantling in the first half of the seventh century.",
-          "it": "Gli scavi del 2025–26 hanno individuato un’aula di 30 × 20 m orientata a est, qui centrata in modo approssimativo su via Sant’Eliodoro. Il saggio del 2025 ha messo in luce basoli romani di reimpiego nella fondazione sud-occidentale. Una fascia schematica evidenzia quell’angolo nel modello. Il pavimento dell’aula e la muratura in elevato restano ignoti. Il tetto a due falde si ispira alle aule di Aquileia e Parenzo. I 7 m alla gronda e i 3 m di rialzo sono indicativi. Il manto di copertura esterno resta incerto. La finitura illustrativa in terracotta si basa su frammenti di tegole reimpiegate dalla ricognizione più ampia di Altino, senza un’associazione dimostrata con questa aula. Gli scavatori propongono uno smantellamento nella prima metà del VII secolo."
+          "en": "The 2025–26 excavations identified a 30 × 20 m east-facing hall, approximately centred here at Via Sant’Eliodoro. The 2025 trench exposed reused Roman paving blocks at the southwest foundation. The model marks that corner with a schematic band. The walls are drawn as masonry, and the floor material is inferred to be mosaic, after the Aquileia halls that the excavators compare. Their fabric and pattern remain unknown. Comparable halls at Aquileia and Poreč inform the two-pitched roof. The 7 m eaves and 3 m rise are illustrative. The exterior covering remains unresolved. The illustrative terracotta finish draws on reused tile fragments from the wider Altino survey, without a demonstrated association with this hall. The excavators propose dismantling in the first half of the seventh century.",
+          "it": "Gli scavi del 2025–26 hanno individuato un’aula di 30 × 20 m orientata a est, qui centrata in modo approssimativo su via Sant’Eliodoro. Il saggio del 2025 ha messo in luce basoli romani di reimpiego nella fondazione sud-occidentale. Una fascia schematica evidenzia quell’angolo nel modello. I muri sono resi in muratura e per il pavimento si ipotizza un mosaico, sul modello delle aule di Aquileia richiamate dagli scavatori. Tessitura e disegno restano ignoti. Il tetto a due falde si ispira alle aule di Aquileia e Parenzo. I 7 m alla gronda e i 3 m di rialzo sono indicativi. Il manto di copertura esterno resta incerto. La finitura illustrativa in terracotta si basa su frammenti di tegole reimpiegate dalla ricognizione più ampia di Altino, senza un’associazione dimostrata con questa aula. Gli scavatori propongono uno smantellamento nella prima metà del VII secolo."
         },
         "grades": {
           "position": "C",
           "footprint": "C",
           "height": "C",
           "roof": "C",
-          "appearance": "D",
+          "appearance": "C",
           "date": "C"
         },
         "sourceIds": [
@@ -831,15 +1667,11 @@
         "type": "Polygon",
         "coordinates": [
           [
-            [12.400025, 45.54632],
-            [12.399965, 45.546422],
-            [12.39982, 45.546464],
-            [12.399675, 45.546422],
-            [12.399615, 45.54632],
-            [12.399675, 45.546218],
-            [12.39982, 45.546176],
-            [12.399965, 45.546218],
-            [12.400025, 45.54632]
+            [12.399628, 45.54641],
+            [12.399628, 45.54623],
+            [12.400012, 45.54623],
+            [12.400012, 45.54641],
+            [12.399628, 45.54641]
           ]
         ]
       },
@@ -855,12 +1687,12 @@
           "it": "Altino · Sito dell’antica chiesa episcopale"
         },
         "note": {
-          "en": "Excavators report stripping trenches for the walls near Via Sant’Eliodoro and propose dismantling in the first half of the seventh century. The proposal partly relies on the disputed link with the 639 inscription. Dating work on the associated burials continues. The ground marker locates the former hall approximately. The date refers to this building.",
-          "it": "Gli scavatori segnalano fosse di spoliazione delle murature presso via Sant’Eliodoro e propongono uno smantellamento nella prima metà del VII secolo. La proposta si basa in parte sul collegamento discusso con l’epigrafe del 639. La datazione delle sepolture associate è ancora in corso. Il simbolo a terra indica approssimativamente il sito dell’antica aula. La datazione riguarda questo edificio."
+          "en": "Excavators report stripping trenches for the walls near Via Sant’Eliodoro and propose dismantling in the first half of the seventh century. The proposal partly relies on the disputed link with the 639 inscription. Dating work on the associated burials continues. The ground outline uses the hall’s reported 30 × 20 m at its approximate position. The date refers to this building.",
+          "it": "Gli scavatori segnalano fosse di spoliazione delle murature presso via Sant’Eliodoro e propongono uno smantellamento nella prima metà del VII secolo. La proposta si basa in parte sul collegamento discusso con l’epigrafe del 639. La datazione delle sepolture associate è ancora in corso. Il contorno a terra riprende le misure riportate di 30 × 20 m dell’antica aula, in posizione approssimativa. La datazione riguarda questo edificio."
         },
         "grades": {
           "position": "C",
-          "footprint": "D",
+          "footprint": "C",
           "height": "D",
           "roof": "D",
           "appearance": "D",
@@ -961,7 +1793,8 @@
           "calaon-2019",
           "calaon-2021",
           "torcello-warehouse-context",
-          "osm-torcello"
+          "osm-torcello",
+          "torcello-port-2018"
         ],
         "site": "torcello"
       }
@@ -1195,12 +2028,12 @@
           "it": "Torcello · Pavimento della prima chiesa episcopale"
         },
         "note": {
-          "en": "Excavations identified a cocciopesto floor. Calaon places the early church and the first baptistery in the late seventh or early eighth century, so their presence around 700 is tentative. A smaller, rectangular basilica with three aisles has been proposed at the later cathedral site. The coloured area indicates the material within a schematic 31 × 17 m envelope. The building’s exact plan, elevation and roof are unresolved. Lazzarini and Pertusi read the 639 inscription as a local foundation. Cessi proposed reuse from Cittanova, and Gelichi questioned the stone’s origin and authenticity and proposed a later episcopal transfer. The later floor attributed to 864–867 follows both editions.",
-          "it": "Gli scavi hanno individuato un pavimento in cocciopesto. Calaon colloca la prima chiesa e il primo battistero tra la fine del VII e l’inizio dell’VIII secolo. La loro presenza intorno al 700 resta quindi ipotetica. Nell’area della cattedrale successiva è stata ipotizzata una basilica più piccola, rettangolare e a tre navate. L’area colorata indica il materiale entro un ingombro schematico di 31 × 17 m. Pianta esatta, alzati e copertura restano incerti. Lazzarini e Pertusi lessero l’epigrafe del 639 come attestazione di una fondazione locale. Cessi propose un reimpiego da Cittanova e Gelichi mise in dubbio l’origine e l’autenticità della pietra e ipotizzò un trasferimento della sede vescovile più tardo. Il pavimento successivo, attribuito al periodo 864–867, è posteriore a entrambe le edizioni."
+          "en": "Excavations identified a cocciopesto floor. Calaon places the early church and the first baptistery in the late seventh or early eighth century, so their presence around 700 is tentative. A smaller, rectangular basilica with three aisles has been proposed at the later cathedral site. The coloured area indicates the material within a 31 × 17 m envelope that follows this proposal: a rectangle inside the later cathedral, on its axis (C). The excavation plans (Leciejewicz, Tabaczyńska and Tabaczyński 1977; De Min 2000–2001) could not be consulted online, so the walls and exact extent remain unresolved. The building’s exact plan, elevation and roof are unresolved. Lazzarini and Pertusi read the 639 inscription as a local foundation. Cessi proposed reuse from Cittanova, and Gelichi questioned the stone’s origin and authenticity and proposed a later episcopal transfer. The later floor attributed to 864–867 follows both editions.",
+          "it": "Gli scavi hanno individuato un pavimento in cocciopesto. Calaon colloca la prima chiesa e il primo battistero tra la fine del VII e l’inizio dell’VIII secolo. La loro presenza intorno al 700 resta quindi ipotetica. Nell’area della cattedrale successiva è stata ipotizzata una basilica più piccola, rettangolare e a tre navate. L’area colorata indica il materiale entro un ingombro di 31 × 17 m che segue questa ipotesi: un rettangolo interno alla cattedrale successiva e allineato al suo asse (C). Non è stato possibile consultare online le piante di scavo (Leciejewicz, Tabaczyńska e Tabaczyński 1977; De Min 2000–2001), perciò murature ed estensione esatta restano incerte. Pianta esatta, alzati e copertura restano incerti. Lazzarini e Pertusi lessero l’epigrafe del 639 come attestazione di una fondazione locale. Cessi propose un reimpiego da Cittanova e Gelichi mise in dubbio l’origine e l’autenticità della pietra e ipotizzò un trasferimento della sede vescovile più tardo. Il pavimento successivo, attribuito al periodo 864–867, è posteriore a entrambe le edizioni."
         },
         "grades": {
           "position": "C",
-          "footprint": "D",
+          "footprint": "C",
           "height": "D",
           "roof": "D",
           "appearance": "C",
@@ -1298,12 +2131,12 @@
           "it": "Torcello · Sito del primo battistero"
         },
         "note": {
-          "en": "Excavations date the first baptistery to the late seventh or early eighth century, so its presence around 700 is tentative. A few eastern remains survive in front of the church. The octagon marks their vicinity and represents one proposed exterior form. Exact early corners, dimensions and roof are unresolved.",
-          "it": "Gli scavi datano il primo battistero tra la fine del VII e l’inizio dell’VIII secolo. La sua presenza intorno al 700 è quindi ipotetica. Davanti alla chiesa si conservano pochi resti sul lato orientale. L’ottagono ne indica i dintorni e rappresenta una delle forme esterne proposte. Vertici, dimensioni e copertura della prima fase restano incerti."
+          "en": "Excavations date the first baptistery to the late seventh or early eighth century, so its presence around 700 is tentative. A few eastern remains survive in front of the church. The octagon is a simplified envelope centred on and sized to the mapped remains, and an octagonal exterior is one proposed form (C). The excavation plans could not be consulted online, so the exact early corners, dimensions and roof are unresolved.",
+          "it": "Gli scavi datano il primo battistero tra la fine del VII e l’inizio dell’VIII secolo. La sua presenza intorno al 700 è quindi ipotetica. Davanti alla chiesa si conservano pochi resti sul lato orientale. L’ottagono è un ingombro semplificato, centrato sui resti cartografati e commisurato a essi; un perimetro esterno ottagonale è una delle forme proposte (C). Non è stato possibile consultare online le piante di scavo, perciò vertici, dimensioni e copertura della prima fase restano incerti."
         },
         "grades": {
           "position": "C",
-          "footprint": "D",
+          "footprint": "C",
           "height": "D",
           "roof": "D",
           "appearance": "D",

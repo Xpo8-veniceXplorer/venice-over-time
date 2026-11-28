@@ -356,17 +356,18 @@ test('the 421 Altinum place card shows the Campo Rialto evidence and excavation 
   assert.ok(!earlySiteFeatures('421').features.some(({ properties }) => properties.id.includes('campo-rialto')))
 })
 
-test('the c. 540 Campo Rialto card distinguishes road fabric, stripping and possible continued use', () => {
+test('the c. 540 Ghiacciaia card places Campo Rialto to the west and keeps its road fabric, stripping and possible continued use', () => {
   const id = 'altinum-campo-rialto-late'
   const { sources } = earlySiteRecord(id, 'c540')
   for (const [locale, road, stripping, swatch] of [
-    ['en', 'The excavators suggest that the road may have remained in use into the sixth century.', /Painted wall plaster and marble fragments came from the stripping fills/, /Roman stone paving · C · Inferred/],
-    ['it', 'Secondo gli scavatori, la strada potrebbe essere stata ancora in uso nel VI secolo.', /Dai riempimenti delle trincee di spoliazione provengono intonaci parietali dipinti e frammenti di marmo/, /Basolato romano · C · Inferito/],
+    ['en', 'The excavators suggest that the road may have remained in use into the sixth century.', /Painted wall plaster and marble fragments came from the stripping fills/, /West of Ghiacciaia, at Campo Rialto in the monumental quarter/],
+    ['it', 'Secondo gli scavatori, la strada potrebbe essere stata ancora in uso nel VI secolo.', /Dai riempimenti delle trincee di spoliazione provengono intonaci parietali dipinti e frammenti di marmo/, /A ovest della Ghiacciaia, a Campo Rialto nel quartiere monumentale/],
   ]) {
     const markup = earlyFeatureCard(id, 'c540', 'forlati', locale)
     assert.ok(markup.includes(road))
     assert.match(markup, stripping)
     assert.match(markup, swatch)
+    assert.doesNotMatch(markup, /Roman stone paving|Basolato romano/)
     assert.ok(markup.includes(`href="${sources['altinum-campo-rialto'].url}"`))
   }
 })

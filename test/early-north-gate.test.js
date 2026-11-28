@@ -5,6 +5,7 @@ import { finishLandmarkMesh } from '../src/engraving.js'
 import north from '../data/early-north.json' with { type: 'json' }
 import { earlyAltinumLandmarks } from '../src/early-reconstruction.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
+import { anchorCoordinate, readControls, traceGeometry } from '../scripts/altinum-registration.mjs'
 
 function visibleFeature(id, era) {
   const feature = earlySiteFeatures(era).features.find(({ properties }) => properties.id === id)
@@ -30,40 +31,66 @@ function assertLocator(feature, [lon, lat], radius) {
   }
 }
 
-test('the northern packet publishes one overview marker per Roman site in 421 and c. 540', () => {
-  const centres = {
-    'altinum-city-wall': [12.390, 45.550],
-    'altinum-forum': [12.392, 45.550],
-    'altinum-theatre': [12.392, 45.551],
-    'altinum-odeon': [12.394, 45.551],
-    'altinum-amphitheatre': [12.400, 45.549],
-    'altinum-canal-alignment': [12.391, 45.548],
-    'altinum-harbour-gate': [12.3998, 45.5472],
-  }
+// The stored outline is the traced pixel outline carried through the sheet's fitted transform.
+function assertTraced(feature) {
+  const { coordinates } = traceGeometry(readControls(), feature.properties.id)
+  const stored = feature.geometry.type === 'Polygon' ? [feature.geometry.coordinates] : feature.geometry.coordinates
+  assert.equal(stored.length, coordinates.length, feature.properties.id)
+  stored.flat(2).forEach(([lon, lat], i) => {
+    const [x, y] = coordinates.flat(2)[i]
+    assert.ok(Math.abs(lon - x) < 1e-6 && Math.abs(lat - y) < 1e-6, feature.properties.id)
+  })
+}
+
+test('the northern packet traces the Roman monuments from the registered plans in 421 and c. 540', () => {
+  const traced = ['altinum-city-wall', 'altinum-forum', 'altinum-theatre', 'altinum-odeon',
+    'altinum-amphitheatre', 'altinum-canal-alignment']
   const altinum = north.features.filter(({ properties }) => properties.site === 'altinum')
-  assert.equal(altinum.length, Object.keys(centres).length + 4)
+  assert.equal(altinum.length, traced.length + 5)
   assert.equal(altinum.filter(({ properties }) => properties.height > 0).length, 1)
-  for (const [id, centre] of Object.entries(centres)) {
+  for (const id of [...traced, 'altinum-harbour-gate']) {
     const feature = visibleFeature(id, '421')
     assert.deepEqual(feature.properties.eras, ['421', 'c540'], id)
-    assertLocator(feature, centre, 32)
+    assert.equal(feature.properties.kind, 'block', id)
+    assert.equal(feature.properties.height, 0, id)
+    if (traced.includes(id)) assertTraced(feature)
   }
   const { properties, sources } = earlySiteRecord('altinum-odeon', '421')
   assert.match(properties.label.en, /possible odeon/i)
   assert.match(properties.label.it, /possibile odeon/i)
-  assert.ok(properties.sourceIds.includes('altca3d-2023'))
+  assert.ok(properties.sourceIds.includes('altinum-aerial-plan'))
+  assert.equal(sources['altinum-aerial-plan'].url, 'https://doi.org/10.30687/978-88-6969-284-0')
+  assert.ok(earlySiteRecord('altinum-harbour-gate', '421').properties.sourceIds.includes('altca3d-2023'))
   assert.equal(sources['altca3d-2023'].licenseUrl, 'https://creativecommons.org/licenses/by/4.0/')
+})
+
+test('the harbour gate follows the excavated tower and court dimensions at the plan’s gate mark', () => {
+  const { geometry } = visibleFeature('altinum-harbour-gate', '421')
+  const [ring] = geometry.coordinates
+  const [lon0, lat0] = ring[0]
+  const local = ring.map(([lon, lat]) => [(lon - lon0) * 111319.5 * Math.cos(lat0 * Math.PI / 180), (lat - lat0) * 111132])
+  const side = (a, b) => Math.hypot(local[b][0] - local[a][0], local[b][1] - local[a][1])
+  assert.ok(Math.abs(side(0, 1) - 23.8) < 0.1)
+  assert.ok(Math.abs(side(1, 2) - 7.4) < 0.1)
+  assert.ok(Math.abs(side(4, 5) - 9) < 0.1)
+  // The northern front's midpoint is the gate mark carried through the aerial plan's registration.
+  const [lon, lat] = anchorCoordinate(readControls(), 'altinum-harbour-gate')
+  assert.ok(Math.abs((ring[0][0] + ring[1][0]) / 2 - lon) < 2e-6 && Math.abs((ring[0][1] + ring[1][1]) / 2 - lat) < 2e-6)
 })
 
 test('the episcopal hall is a volume only in c. 540', () => {
   const centre = [12.39982, 45.54632]
   const first = visibleFeature('altinum-episcopal-church-site', '421')
-  assertLocator(first, centre, 16)
+  assert.equal(first.properties.height, 0)
+  assert.equal(first.properties.grades.footprint, 'C')
   assert.deepEqual(first.properties.eras, ['421'])
   const hall = visibleFeature('altinum-episcopal-church', 'c540')
   assert.equal(hall.properties.height, 7)
   assert.equal(hall.properties.grades.footprint, 'C')
   assert.deepEqual(hall.properties.eras, ['c540'])
+  assert.deepEqual(first.geometry, hall.geometry)
+  const [west, , east] = hall.geometry.coordinates[0].slice(1)
+  assert.ok(Math.abs((west[0] + east[0]) / 2 - centre[0]) < 1e-6 && Math.abs((west[1] + east[1]) / 2 - centre[1]) < 1e-6)
   const former = visibleFeature('altinum-episcopal-spoliation', 'c700')
   assert.deepEqual(former.geometry, first.geometry)
   assert.deepEqual(former.properties.eras, ['c700'])
@@ -113,7 +140,8 @@ test('the inferred episcopal gable fits the c. 540 hall and appears only in that
 test('the north packet uses generalized locations for Campo Rialto and Sparesera', () => {
   assert.equal(north.sources['gna-excavations'], undefined)
   const campo = visibleFeature('altinum-campo-rialto-late', 'c540')
-  assertLocator(campo, [12.397, 45.548], 32)
+  assertTraced(campo)
+  assert.equal(campo.properties.grades.footprint, 'C')
   assert.deepEqual(campo.properties.eras, ['c540'])
   const strip = visibleFeature('lio-piccolo-timber-building', '421')
   const walls = visibleFeature('lio-piccolo-brick-courtyard', 'c540')

@@ -199,11 +199,11 @@ test('Accademia shows dated bridge materials and keeps the colour swatch inferre
   }
 })
 
-test('the Altinum card confines observed trachyte to the foundation and presents unknown floor and walls', () => {
+test('the Altinum card confines observed trachyte to the foundation and infers the floor and walls', () => {
   const id = 'altinum-episcopal-church'
-  for (const [locale, foundation, colour, floor, wall, unknown, observed, schematic] of [
-    ['en', 'Southwest foundation material', 'Foundation display colour', 'Hall floor material', 'Wall material', 'Unknown material · D', 'Observed', /4 m corner patch and 0\.45 m display band are schematic/],
-    ['it', 'Materiale della fondazione sud-occidentale', 'Tinta illustrativa della fondazione', 'Materiale del pavimento dell’aula', 'Materiale dei muri', 'Materiale ignoto · D', 'Osservato', /riquadro di 4 m e la fascia di 0,45 m sono schematici/],
+  for (const [locale, foundation, colour, floor, wall, mosaic, masonry, observed, schematic] of [
+    ['en', 'Southwest foundation material', 'Foundation display colour', 'Hall floor material', 'Wall material', 'Mosaic · C', 'Masonry · C', 'Observed', /4 m corner patch and 0\.45 m display band are schematic/],
+    ['it', 'Materiale della fondazione sud-occidentale', 'Tinta illustrativa della fondazione', 'Materiale del pavimento dell’aula', 'Materiale dei muri', 'Mosaico · C', 'Muratura · C', 'Osservato', /riquadro di 4 m e la fascia di 0,45 m sono schematici/],
   ]) {
     const markup = earlyFeatureCard(id, 'c540', 'forlati', locale)
     assert.match(row(markup, foundation), /trachyt|trachit/)
@@ -211,9 +211,10 @@ test('the Altinum card confines observed trachyte to the foundation and presents
     assert.match(row(markup, foundation), schematic)
     assert.equal((markup.match(/ · A · /g) ?? []).length, 1)
     assert.match(row(markup, colour), /#645f59.* · C · /)
-    assert.ok(row(markup, wall).includes(unknown))
-    assert.ok(row(markup, floor).includes(unknown))
+    assert.ok(row(markup, wall).includes(masonry), row(markup, wall))
+    assert.ok(row(markup, floor).includes(mosaic), row(markup, floor))
     assert.match(row(markup, floor), /3001060\.htm/)
+    assert.match(row(markup, floor), /90695/)
   }
 })
 
