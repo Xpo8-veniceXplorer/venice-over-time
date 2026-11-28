@@ -82,11 +82,12 @@ for (const [site, { buildingId, area, shelterWay, today }] of Object.entries(wat
   waterfrontVolumes[buildingId] = {
     area, first: 6, last: 7, label: title, sourceIds: [shelter, aima, ledger, vantage, ...approaches], events: [], grades,
     attributes: {
-      height: { grade: 'D', sourceIds: [], note: bi('The retained 5 m display height is unmeasured.',
+      // The mapped shelter shows a covered landing stands here; nothing measures its height, roof or finish.
+      height: { grade: 'D', sourceIds: [shelter], note: bi('The retained 5 m display height is unmeasured.',
         'L’altezza di 5 m mantenuta nel modello non è stata misurata.') },
-      roof: { grade: 'D', sourceIds: [], note: bi('The model uses a flat cap. The roof profile is unverified.',
+      roof: { grade: 'D', sourceIds: [shelter], note: bi('The model uses a flat cap. The roof profile is unverified.',
         'Il modello usa una copertura piana. Resta da verificare il profilo della copertura.') },
-      appearance: { grade: 'D', sourceIds: [], note: bi('The shelter colours and finishes are unverified.',
+      appearance: { grade: 'D', sourceIds: [shelter], note: bi('The shelter colours and finishes are unverified.',
         'Restano da verificare i colori e le finiture dell’approdo.') },
     },
     note: bi(`${historical.en} ${modern.en} ${formLimits.en}`, `${historical.it} ${modern.it} ${formLimits.it}`),
@@ -98,7 +99,9 @@ for (const [site, { buildingId, area, shelterWay, today }] of Object.entries(wat
         'Restano da verificare le quote delle passerelle, la data di posa e i dettagli costruttivi.')],
   ]) {
     waterfrontRevisions[`${site}-landing-deck-${edition}`] = {
-      area, first: index, last: index, sourceIds, events: [], grades,
+      area, first: index, last: index, sourceIds, events: [], grades: { ...grades, roof: 'N' },
+      attributes: { roof: { grade: 'N', sourceIds, note: bi('The shore approach is an open deck, so it has no roof.',
+        'L’accesso dalla riva è una passerella scoperta e non ha copertura.') } },
       label: bi(title.en + ' · shore approach', title.it + ' · accesso dalla riva'),
       note: bi(`${observation.en} ${limits.en}`, `${observation.it} ${limits.it}`),
     }

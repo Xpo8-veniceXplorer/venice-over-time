@@ -1,0 +1,220 @@
+{
+  "overrides": {
+    "medieval-castello-parish-ground": {
+      "properties": {
+        "note": {
+          "en": "The Bragora and Santa Ternita parish cores were inhabited. This patch marks the sector in broad terms. Its perimeter, fill level and surface are schematic. The wet spaces and routes between settlement groups remain unlocated.",
+          "it": "I nuclei parrocchiali della Bragora e di Santa Ternita erano abitati. Il poligono indica il settore in termini generali. Il perimetro, la quota dei riporti e il piano di calpestio sono schematici. Restano da localizzare gli spazi umidi e i percorsi tra i gruppi di abitazioni."
+        },
+        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "N", "appearance": "D", "date": "C"}
+      }
+    },
+    "medieval-castello-olivolo-approach": {
+      "properties": {
+        "note": {
+          "en": "The sources place an approach on the Castello side opposite Olivolo. The illustrated patch and its gap to the channel are schematic. The local bank, extent of firm ground and precise approach remain unknown.",
+          "it": "Le fonti indicano un accesso dalla parte di Castello, di fronte a Olivolo. L’area disegnata e la sua distanza dal canale sono schematiche. Restano ignoti la sponda locale, l’estensione del terreno stabile e il tracciato preciso dell’accesso."
+        },
+        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "N", "appearance": "D", "date": "C"}
+      }
+    },
+    "medieval-zanipolo-site": {
+      "properties": {
+        "note": {
+          "en": "The Dominican grant identifies the precinct. Its perimeter, fill height and adjoining bank remain uncertain. The patch marks the precinct across all three water scenarios, including where the regional model shows marsh at high water.",
+          "it": "La concessione ai domenicani individua la sede del complesso. Restano incerti il perimetro, la quota dei riporti e la sponda adiacente. Il poligono indica il sito in tutti e tre gli scenari, anche dove il modello regionale mostra una barena con il livello alto."
+        },
+        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "N", "appearance": "D", "date": "C"}
+      }
+    },
+    "medieval-arsenale-vecchio": {
+      "properties": {
+        "note": {
+          "en": "The old basin persists. Between 1303 and 1325 the canale delle Stoppare was opened towards the San Daniele lake, which became the new basin. The cut follows the southern arm of the present Darsena Vecchia, where it still meets the Darsena Grande, and passes through the east wall. Its width, banks and date of completion are inferred.",
+          "it": "Il bacino antico rimane. Tra il 1303 e il 1325 fu aperto il canale delle Stoppare verso il lago di San Daniele, divenuto la nuova darsena. Il varco segue il braccio meridionale dell’attuale Darsena Vecchia, dove ancora incontra la Darsena Grande, e attraversa il muro est. Larghezza, sponde e data di completamento sono ipotetiche."
+        },
+        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "N", "appearance": "C", "date": "C"},
+        "separateBankLine": true,
+        "sourceIds": [
+          "med-commemoriali",
+          "med-dorigo",
+          "med-arsenale-comune",
+          "med-arsenale-osm",
+          "med-modern-map"
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [[12.351366, 45.435189], [12.351441, 45.435333], [12.350682, 45.435527], [12.350903, 45.435956], [12.351007, 45.436145], [12.35109, 45.436306], [12.350412, 45.436479], [12.349891, 45.435474], [12.349967, 45.435452], [12.349802, 45.435155], [12.349788, 45.435087], [12.350089, 45.43499], [12.35009, 45.434866], [12.350091, 45.434756], [12.350062, 45.434584], [12.350012, 45.434312], [12.349955, 45.433985], [12.349826, 45.433662], [12.349618, 45.433199], [12.349469, 45.432878], [12.348794, 45.432113], [12.348945, 45.432047], [12.349631, 45.432822], [12.349776, 45.43312], [12.349988, 45.433593], [12.350146, 45.433963], [12.350187, 45.434092], [12.35025, 45.434565], [12.350299, 45.434803], [12.35034, 45.434931], [12.350582, 45.435342], [12.350605, 45.435384], [12.351366, 45.435189]]
+        ]
+      }
+    },
+    "medieval-arsenale-nuovo": {
+      "properties": {
+        "separateBankLine": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [[12.351441, 45.435333], [12.351366, 45.435189], [12.351383, 45.435169], [12.351275, 45.434785], [12.351322, 45.434746], [12.351742, 45.434539], [12.352237, 45.434479], [12.352355, 45.434586], [12.354176, 45.434324], [12.354392, 45.434309], [12.354553, 45.434363], [12.354613, 45.43441], [12.35539, 45.434927], [12.351759, 45.435854], [12.351643, 45.435637], [12.351562, 45.435502], [12.351482, 45.435341], [12.351441, 45.435333]]
+        ]
+      }
+    },
+    "medieval-arsenale-walls": {
+      "properties": {
+        "note": {
+          "en": "The walls of the old yard remain, opened on the east for the canal to the new basin. The 1329 wall on the Rio delle Gorne replaces the west side, and a new wall closes the embankment on the north. Dorigo documents large Gothic brick for those newer walls, so these older sides keep the earlier brick. Their 7 m wall-walk and merlons are inferred.",
+          "it": "Restano le mura del cantiere vecchio, aperte a est per il canale verso la nuova darsena. Il muro del 1329 sul rio delle Gorne sostituisce il lato ovest e un nuovo muro chiude a nord l’argine. Dorigo documenta i grossi mattoni gotici per quelle mura più recenti, perciò questi lati più antichi conservano il laterizio precedente. Il cammino di ronda a 7 m e i merli sono ipotetici."
+        },
+        "sourceIds": [
+          "med-dorigo",
+          "med-arsenale-ctrn",
+          "med-barbari",
+          "med-arsenale-osm",
+          "med-modern-map"
+        ]
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.349092, 45.435112], [12.350068, 45.434863], [12.350075, 45.434875], [12.349099, 45.435125], [12.349092, 45.435112]]
+          ],
+          [
+            [[12.350327, 45.434797], [12.350808, 45.434674], [12.350814, 45.434687], [12.350334, 45.434809], [12.350327, 45.434797]]
+          ],
+          [
+            [[12.350802, 45.434682], [12.35082, 45.434678], [12.351118, 45.435253], [12.3511, 45.435257], [12.350802, 45.434682]]
+          ],
+          [
+            [[12.351175, 45.435401], [12.351193, 45.435396], [12.351601, 45.436183], [12.351583, 45.436187], [12.351175, 45.435401]]
+          ],
+          [
+            [[12.349873, 45.436617], [12.351588, 45.436179], [12.351595, 45.436191], [12.349879, 45.43663], [12.349873, 45.436617]]
+          ]
+        ]
+      }
+    },
+    "medieval-castello-olivolo-channel": {
+      "properties": {
+        "note": {
+          "en": "The documented opposite-bank relationship supports a channel between the episcopal island and Castello. Its margins, width, mouths and bank materials are schematic. The position and form of any bridge remain uncertain.",
+          "it": "La posizione documentata delle due rive sostiene la presenza di un canale fra l’isola episcopale e Castello. Margini, larghezza, imbocchi e materiali delle sponde sono schematici. Restano incerte la posizione e la forma di eventuali ponti."
+        },
+        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "N", "appearance": "D", "date": "C"}
+      }
+    },
+    "medieval-olivolo-precinct": {
+      "properties": {
+        "note": {
+          "en": "The documented episcopal site lies near today’s San Pietro di Castello. This patch indicates its locality on Olivolo in every water scenario. The extent and height of the ground, exact bank and plan of the medieval church remain uncertain.",
+          "it": "La sede episcopale documentata si trova presso l’odierno San Pietro di Castello. L’area indica la sua posizione su Olivolo in tutti gli scenari idrici. Restano incerti l’estensione e la quota del terreno, il tracciato della riva e la pianta della chiesa medievale."
+        },
+        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "N", "appearance": "D", "date": "C"}
+      }
+    },
+    "medieval-riva-schiavoni-early-quay": {
+      "properties": {
+        "note": {
+          "en": "The 1247 decision allowed a public waterfront way ten feet wide at the documented reach. The strip indicates an access corridor towards Bragora. Its endpoints, alignment, length, bank profile and surface around 1346 remain uncertain.",
+          "it": "La decisione del 1247 autorizzava un passaggio pubblico sulla riva largo dieci piedi nel tratto documentato. La fascia indica un corridoio d’accesso verso la Bragora. Restano incerti gli estremi, il tracciato, la lunghezza, il profilo della sponda e il piano di calpestio intorno al 1346."
+        },
+        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "N", "appearance": "D", "date": "C"},
+        "kind": "block"
+      }
+    },
+    "medieval-zanipolo-gothic-works": {
+      "properties": {
+        "note": {
+          "en": "A secondary account dates the start of works to 1333. The basilica cites a 1368 inscription for the end of the expansion. The map indicates a worksite around 1346. Its extant wall phases, plan, height, roofing and exposed masonry remain unresolved.",
+          "it": "Una fonte secondaria data al 1333 l’avvio dei lavori. La basilica cita un’iscrizione del 1368 per la conclusione dell’ampliamento. La mappa indica un cantiere intorno al 1346. Restano da accertare le fasi delle murature superstiti, la pianta, l’altezza, le coperture e la muratura a vista."
+        },
+        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "D", "appearance": "D", "date": "C"},
+        "kind": "block",
+        "height": 0
+      }
+    },
+    "medieval-arsenale-old-sheds": {
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.34921, 45.435319], [12.349728, 45.435186], [12.35037, 45.436424], [12.349851, 45.436556], [12.34921, 45.435319]]
+          ],
+          [
+            [[12.350427, 45.435008], [12.350907, 45.434885], [12.351068, 45.435195], [12.350587, 45.435317], [12.350427, 45.435008]]
+          ],
+          [
+            [[12.350694, 45.435524], [12.351175, 45.435401], [12.351549, 45.436122], [12.351068, 45.436245], [12.350694, 45.435524]]
+          ]
+        ]
+      }
+    },
+    "medieval-castello-late": {
+      "properties": {
+        "note": {
+          "en": "Records support settlement around the parish cores and examples of both timber and masonry. The six blocks and their heights illustrate the group. Individual plans, heights, wall materials, finishes and openings remain uncertain. One tile roof illustrates a period covering. The other flat tops leave the roofs unspecified. The regional terrain scenarios leave the occupied patches visible.",
+          "it": "I documenti attestano abitati presso i nuclei parrocchiali ed esempi sia in legno sia in muratura. I sei volumi e le loro altezze illustrano il gruppo. Restano incerti pianta, altezza, materiali, finiture e aperture dei singoli edifici. Un tetto in laterizio esemplifica un manto dell’epoca. Le altre sommità piane lasciano indeterminate le coperture. Le aree abitate rimangono visibili negli scenari del terreno regionale."
+        },
+        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "D", "appearance": "D", "date": "C"}
+      }
+    },
+    "medieval-san-biagio-granary": {
+      "properties": {
+        "note": {
+          "en": "Dorigo records public salt stores near San Biagio before 1323. The date at which they came to be used for grain remains open. The mark indicates the locality even where the high-water model shows marsh. The exact site, levels, plan, height, roof and finish remain uncertain.",
+          "it": "Dorigo documenta depositi pubblici del sale presso San Biagio prima del 1323. Resta da accertare la data del passaggio al deposito di granaglie. Il segno indica la zona anche quando il modello con livello alto mostra una barena. Restano incerti il sito esatto, le quote, la pianta, l’altezza, la copertura e la finitura."
+        },
+        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "D", "appearance": "D", "date": "C"},
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Public stores near San Biagio",
+          "it": "Depositi pubblici presso San Biagio"
+        }
+      }
+    }
+  },
+  "sources": {
+    "med-sant-elena": {
+      "title": "Sant’Elena, Venice · history of the religious settlement",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_Sant%27Elena_(Venezia)",
+      "rights": "Text CC BY-SA. Citation only."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [[12.365659, 45.427245], [12.365479, 45.427119], [12.365659, 45.426993], [12.365839, 45.427119], [12.365659, 45.427245]]
+        ]
+      },
+      "properties": {
+        "id": "medieval-sant-elena-site",
+        "eras": [
+          "c1346"
+        ],
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Sant’Elena religious site",
+          "it": "Sito religioso di Sant’Elena"
+        },
+        "note": {
+          "en": "The Augustinian settlement and the tradition of the relics arriving in 1211 precede the Olivetan phase. Fra Paolino and the site location orient this marker. The medieval islet outline, level and church fabric remain unresolved.",
+          "it": "L’insediamento agostiniano e la tradizione dell’arrivo delle reliquie nel 1211 precedono la fase olivetana. La pianta di Fra Paolino e la posizione del sito orientano il segno. Restano incerti il contorno e la quota dell’isolotto medievale e la forma della chiesa."
+        },
+        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "N", "appearance": "D", "date": "C"},
+        "sourceIds": [
+          "med-sant-elena",
+          "med-paolino",
+          "med-modern-map"
+        ],
+        "site": "medieval-castello"
+      }
+    }
+  ]
+}

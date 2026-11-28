@@ -222,11 +222,11 @@ test('the medieval paving is a pickable c. 1346 ground surface in both normal vi
   assert.ok(!reference.layers.some(layer => layer.id === earlyPiazzaPattern))
   assert.equal(reference.sources['early-sites'], undefined)
   for (const [locale, material, pattern, position, swatch] of [
-    ['en', 'Paving material', 'Laying pattern', 'Position', 'Exact colour swatch'],
-    ['it', 'Materiale della pavimentazione', 'Schema di posa', 'Posizione', 'Campione cromatico esatto'],
+    ['en', 'Paving material', 'Laying pattern', 'Position', 'Colour'],
+    ['it', 'Materiale della pavimentazione', 'Schema di posa', 'Posizione', 'Colore'],
   ]) {
     const card = earlyFeatureCard(earlyPiazzaId, 'c1346', 'dorigo', locale)
-    for (const [label, grade] of [[material, 'C'], [pattern, 'C'], [position, 'C'], [swatch, 'D']])
+    for (const [label, grade] of [[material, 'C'], [pattern, 'C'], [position, 'C'], [swatch, 'C']])
       assert.match(card, new RegExp(`<dt>${label}</dt><dd>(?:<b>)?${grade}`))
     assert.match(card, /https:\/\/doi.org\/10.3390\/heritage8020075/)
     assert.match(card, /https:\/\/en.wikipedia.org\/wiki\/Piazza_San_Marco#Pavement/)

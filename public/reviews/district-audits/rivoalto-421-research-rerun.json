@@ -1,0 +1,135 @@
+{
+  "area": "rivoalto",
+  "edition": "421",
+  "key": "rivoalto/421",
+  "stage": "research",
+  "status": "passed",
+  "reviewer": "Atlas research review · Rivoalto 421–c. 840 (Claude)",
+  "date": "2026-11-27",
+  "record": "/reviews/district-audits/rivoalto-421-research-rerun.json",
+  "note": {
+    "en": "The sources support a schematic tidal landscape at Rivoalto and Olivolo in 421 with no structures. The founding date is legend and stays in the edition note. Published accounts start Olivolo’s first waterfront phase in the fourth, the mid-fifth or the sixth century. No dated local shore or channel control exists, so terrain dates and channel positions stay D.",
+    "it": "Le fonti sostengono per il 421 un paesaggio di marea schematico a Rivoalto e Olivolo, senza strutture. La data della fondazione è leggendaria e resta nella nota dell’edizione. Le pubblicazioni fanno iniziare la prima fase di sponda di Olivolo nel IV, alla metà del V o nel VI secolo. Non esistono riscontri locali datati per rive e canali, per cui le date del terreno e le posizioni dei canali restano D."
+  },
+  "provenance": {
+    "en": "Run by the implementation agent that made this branch’s corrections. Independence comes from the separate independent stage, run by a reviewer from another model family.",
+    "it": "Eseguito dall’agente che ha apportato le correzioni di questo ramo. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
+  },
+  "branch": "t3/rivoalto-four-editions-acceptance",
+  "reviewedFiles": {
+    "data/early-rivoalto.json": "2923826dfd504872a92a62aada2c1453c678d6c66f64c3c15c9da9d1aba6e5da",
+    "data/early-ducal.json": "6c643cdce63d2777ba50535b47988e2fc4427673d9d959ae184d2627990e8d01",
+    "data/early-pact.json": "716e668bec1b2f57ba67b13cfbc10b7b6be479bbb0485acc22f1e63ee7bdb7e8",
+    "data/early-lagoon/geometry.json": "abaaae76f29a19f39aba16c67867a24e8b9df88dfd755845f0d937142bccbae3",
+    "data/early-lagoon/sources.json": "fa9605ad04a6cb767caf3eee765e5058c4a6018f019f3b846b99e59e1fbf8ecb",
+    "data/period-appearance.json": "34a75619dbb92afd6ac72890c0684f9dc03d442bafd72cf66f3dc63712e197d0",
+    "src/early-landscape.js": "f33e04127d8f4f6a6290286c38abe736b615daab4e907a9f326a4fac574c60cc",
+    "src/early-landscape-sources.js": "933f14deab10bae4ed3f466a40a613efaa38bcbe66bf8739fac6bc6369e7b0ff",
+    "src/early-editions.js": "677e047a6965cf9db55fd09343e3b0e5790ff93b5afad54a15fbee11a1a37567",
+    "src/catalog.js": "005828c762ba54a559eea763e0313cd5519bf960dd687e43111fdb0b9f15b387"
+  },
+  "supersedes": {
+    "gitBlob": "ac06ac9fbf504381eb8c57dc80da86d71612acda",
+    "status": "passed",
+    "reviewer": "Atlas research review R421",
+    "date": "2026-11-23"
+  },
+  "sourcesRead": {
+    "ammerman2017": {
+      "reference": "Ammerman et al. 2017, Beneath the Basilica of San Marco, Antiquity 91, text and figs. 1–2",
+      "url": "https://doi.org/10.15184/aqy.2017.164",
+      "access": "full text (archived publisher HTML)",
+      "checked": "BS4 peach stones at −2.77 and −2.75 m; three samples AD 650–770 at 95%; B5 elm −3.55 m and oak −4.3 m, “a canal of reasonable size”; eighth-century sea level −1.6 to −1.4 m; little or no support for local activity in the sixth century; oldest San Pietro levels no earlier than the sixth century (Bortoletto, pers. comm.)."
+    },
+    "ammerman1999": {
+      "reference": "Ammerman et al. 1999, Antiquity 73",
+      "url": "https://doi.org/10.1017/S0003598X00088268",
+      "access": "publisher abstract only, as the source note says",
+      "checked": "Cited for regional sea-level context only."
+    },
+    "gliozzo2025": {
+      "reference": "Gliozzo, Ferri and Braschi 2025, Archaeological and Anthropological Sciences 17, pp. 1, 3",
+      "url": "https://doi.org/10.1007/s12520-025-02317-0",
+      "access": "article text read on the publisher page (CC BY 4.0) in a browser; the PDF and the Florence repository refused automated download",
+      "checked": "Period 1 waterfront structures, 4th to mid-6th century; Period 2 roads linking a building to the lagoon, end of the 6th to end of the 7th century; Period 3 replacement building on foundations of bricks, roof tiles and reused stone with clay floors and a likely timber superstructure, beginning of the 8th to beginning of the 9th century, abandoned before or around the building of the episcopal church."
+    },
+    "forti": {
+      "reference": "Forti, thesis, pp. 88–89",
+      "url": "https://iris.unive.it/bitstream/10278/5108607/2/Tesi_Forti_pdfA.pdf",
+      "access": "full text (archived copy)",
+      "checked": "Dadà–Negrelli revision: Period 1 mid-5th to mid-6th century with a masonry pillar and timber structures; Period 2 late 6th to early 8th century; first large masonry building late 7th to early 8th century; dismantling and abandonment in the second half of the 8th century."
+    },
+    "cassiodorus": {
+      "reference": "Cassiodorus, Variae XII.24, Fontes Istrie 537_CV3",
+      "url": "https://fontesistrie.eu/537_CV3",
+      "access": "link checked",
+      "checked": "Regional context only; the terrain notes say so."
+    },
+    "palaeochannels": {
+      "reference": "Madricardo and Donnici 2014",
+      "url": "https://doi.org/10.1016/j.ancene.2014.11.001",
+      "access": "bibliographic record only, as the source note says",
+      "checked": "No dated local channel centreline."
+    },
+    "corrigendum": {
+      "reference": "Meadows, Martinelli and Fozzati 2020, Corrigendum, Antiquity 94, 1397–1398",
+      "url": "https://doi.org/10.15184/aqy.2020.173",
+      "access": "Crossref record checked",
+      "checked": "DOI resolves to the corrigendum. The DOI 10.15184/aqy.2020.53 cited in the 23 November editor record resolves to an unrelated book review."
+    }
+  },
+  "eventList": [
+    {
+      "event": "Legendary founding at Rialto, 25 March 421",
+      "record": "Martino da Canal, Estoires (1267–1275); Jacopo Dondi (c. 1334)",
+      "grade": "legend, edition note only"
+    },
+    {
+      "event": "Olivolo Period 1 waterfront structures",
+      "earliest": "4th century (Gliozzo et al. 2025)",
+      "latest": "6th century or later (Ammerman et al. 2017); mid-5th century in Forti, pp. 88–89",
+      "record": "Dadà–Negrelli revision as reported; Ammerman et al. 2017",
+      "grade": "contested start; no structure drawn"
+    },
+    {
+      "event": "San Giacomo di Rialto first recorded",
+      "earliest": "1152",
+      "record": "Sanudo, Diarii 17, col. 461, citing a 1152 testament",
+      "grade": "edition note only"
+    }
+  ],
+  "contestedReadings": [
+    {
+      "en": "Olivolo’s first waterfront phase: 4th to mid-6th century in Gliozzo et al. 2025, mid-5th to mid-6th century in Forti’s account of the same revision, sixth century or later in Ammerman et al. 2017.",
+      "it": "Prima fase di sponda di Olivolo: dal IV alla metà del VI secolo in Gliozzo et al. 2025, dalla metà del V alla metà del VI secolo nel resoconto di Forti della stessa revisione, dal VI secolo o dopo in Ammerman et al. 2017."
+    },
+    {
+      "en": "The founding year: first witnessed in Martino da Canal and Jacopo Dondi; annalistic priority and the Chronicon Altinate attribution remain unconfirmed.",
+      "it": "L’anno della fondazione: attestato per la prima volta in Martino da Canal e Jacopo Dondi; restano da confermare la priorità annalistica e l’attribuzione al Chronicon Altinate."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "shore-and-channel-controls",
+      "en": "No dated local bank, shore or channel control tied to the 1897 datum exists for these editions. Terrain dates stay D and the illustrative channels keep position D. Recorded in docs/early-work/rivoalto.md.",
+      "it": "Per queste edizioni non esistono riscontri locali datati di rive, sponde o canali riferiti allo zero del 1897. Le date del terreno restano D e i canali schematici mantengono la posizione D. Registrato in docs/early-work/rivoalto.md."
+    }
+  ],
+  "acquisitions": [
+    {
+      "action": "San Marco core logs and Forlati’s records from the Procuratoria",
+      "record": "docs/human-actions.md, action 9",
+      "status": "open, human-only"
+    }
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Atlas research review · Rivoalto 421–c. 840 (Claude)",
+    "date": "2026-11-27",
+    "note": {
+      "en": "The sources support a schematic tidal landscape at Rivoalto and Olivolo in 421 with no structures. The founding date is legend and stays in the edition note. Published accounts start Olivolo’s first waterfront phase in the fourth, the mid-fifth or the sixth century. No dated local shore or channel control exists, so terrain dates and channel positions stay D.",
+      "it": "Le fonti sostengono per il 421 un paesaggio di marea schematico a Rivoalto e Olivolo, senza strutture. La data della fondazione è leggendaria e resta nella nota dell’edizione. Le pubblicazioni fanno iniziare la prima fase di sponda di Olivolo nel IV, alla metà del V o nel VI secolo. Non esistono riscontri locali datati per rive e canali, per cui le date del terreno e le posizioni dei canali restano D."
+    },
+    "record": "/reviews/district-audits/rivoalto-421-research-rerun.json"
+  }
+}

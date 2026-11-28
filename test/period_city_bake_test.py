@@ -1,0 +1,112 @@
+"""Unit checks for the pipeline integration helpers of the city bake.
+
+uv run --with 'shapely==2.2.0' python -m unittest discover -s test -p 'period_city_bake_test.py'
+"""
+
+from importlib.util import module_from_spec, spec_from_file_location
+import math
+from pathlib import Path
+import sys
+import unittest
+
+from shapely.geometry import Polygon
+
+SCRIPTS = Path(__file__).resolve().parents[1] / 'scripts'
+sys.path.insert(0, str(SCRIPTS))
+from period_city.bake import Carryback, Evidence, retire, restyle, ridge_bearing  # noqa: E402
+
+spec = spec_from_file_location('roofscape_build', SCRIPTS / 'roofscape-build.py')
+roofscape = module_from_spec(spec)
+spec.loader.exec_module(roofscape)
+
+
+def item(tier, first=0, last=7, building_id='osm-1-a'):
+    height = 10 if tier == 'wall' else 10.95 if tier == 'roof' else 11.8
+    base = 0 if tier == 'wall' else 10 if tier == 'roof' else 10.95
+    return {'type': 'Feature', 'geometry': None, 'properties': dict(
+        building_id=building_id, tier=tier, first=first, last=last, height=height, base=base, height_grade='D')}
+
+
+class RidgeBearing(unittest.TestCase):
+    def test_grid_bearing_turns_to_true_north_at_venice(self):
+        # Grid north lies 1.9° east of true north west of the zone 33 central meridian.
+        self.assertAlmostEqual(ridge_bearing(12.335, 45.435, 90), 88.1, places=1)
+        self.assertAlmostEqual(ridge_bearing(12.335, 45.435, 1), 179.1, places=1)
+
+
+class Splitting(unittest.TestCase):
+    def test_retire_removes_only_the_named_editions_across_tiers(self):
+        buildings = [item('wall'), item('roof'), item('wall', first=6, last=7, building_id='osm-2-b')]
+        retire(buildings, {'osm-1-a': {2, 3, 4, 5}})
+        for feature in buildings[:2]:
+            self.assertEqual(feature['properties']['ordinary_variants'], [{'first': 0, 'last': 1}, {'first': 6, 'last': 7}])
+        self.assertNotIn('ordinary_variants', buildings[2]['properties'])
+
+    def test_restyle_moves_roof_tiers_with_the_new_wall_height(self):
+        buildings = [item('wall'), item('roof'), item('ridge')]
+        restyle(buildings, {'osm-1-a': ({6}, {'height_grade': 'C', 'height_source': 'period-city-1997'}, 14.5)})
+        runs = [(p['tier'], p['first'], p['last'], p['base'], p['height'], p['height_grade'])
+                for p in (feature['properties'] for feature in buildings)]
+        self.assertEqual(runs, [
+            ('wall', 0, 5, 0, 10, 'D'), ('wall', 6, 6, 0, 14.5, 'C'), ('wall', 7, 7, 0, 10, 'D'),
+            ('roof', 0, 5, 10, 10.95, 'D'), ('roof', 6, 6, 14.5, 15.45, 'C'), ('roof', 7, 7, 10, 10.95, 'D'),
+            ('ridge', 0, 5, 10.95, 11.8, 'D'), ('ridge', 6, 6, 15.45, 16.3, 'C'), ('ridge', 7, 7, 10.95, 11.8, 'D'),
+        ])
+        self.assertEqual(buildings[1]['properties']['height_source'], 'period-city-1997')
+
+
+    def test_restyle_takes_a_height_per_edition_and_joins_equal_runs(self):
+        buildings = [item('wall'), item('roof')]
+        changes = {'height_grade': 'C', 'height_source': 'period-city-typology'}
+        restyle(buildings, {'osm-1-a': {0: (changes, 9.3), 1: (changes, 12.4), 2: (changes, 12.4), 3: (changes, 12.4)}})
+        runs = [(p['tier'], p['first'], p['last'], p['height'], p['height_grade'])
+                for p in (feature['properties'] for feature in buildings)]
+        self.assertEqual(runs, [
+            ('wall', 0, 0, 9.3, 'C'), ('wall', 1, 3, 12.4, 'C'), ('wall', 4, 7, 10, 'D'),
+            ('roof', 0, 0, 10.25, 'C'), ('roof', 1, 3, 13.35, 'C'), ('roof', 4, 7, 10.95, 'D'),
+        ])
+
+
+def square(side):
+    return Polygon([(0, 0), (side, 0), (side, side), (0, side)])
+
+
+class StoreyRule(unittest.TestCase):
+    def rule(self, today=None):
+        carryback = Carryback.__new__(Carryback)
+        carryback.today, carryback.evidence = today or {}, Evidence()
+        return carryback
+
+    def test_footprint_area_sets_the_storeys_and_1500_lowers_housing_by_one(self):
+        carryback = self.rule()
+        for side, edition, height in [(6, 2, 6.2), (10, 2, 9.3), (20, 2, 12.4), (6, 0, 6.2), (20, 0, 9.3), (30, 0, 12.4)]:
+            changes, value = carryback.storey_rule('outside-1808-coverage', 'osm-1-a', edition, square(side), 10)
+            self.assertEqual(value, height, (side, edition))
+            self.assertEqual((changes['height_source'], changes['height_method'], changes['height_grade']),
+                             ('period-city-typology', 'footprint-area', 'C'))
+            self.assertNotIn('facade_type', changes)
+
+    def test_a_church_or_tall_component_keeps_its_today_height_without_a_house_facade(self):
+        carryback = self.rule({'osm-1-a': dict(height=31.2, source='osm-height', type='church'),
+                               'osm-2-b': dict(height=8.4, source='ctrn-type-median', type='casa')})
+        changes, value = carryback.storey_rule('post-1808-ground', 'osm-1-a', 0, square(20), 10)
+        self.assertEqual((value, changes['facade_type'], changes['height_method']), (31.2, 'none', 'osm-height'))
+        changes, value = carryback.storey_rule('post-1808-ground', 'osm-2-b', 3, square(10), 10)
+        self.assertEqual((value, changes['facade_type']), (9.3, 'casa'))
+        self.assertEqual(changes['date_grade'], 'D')
+
+
+class AlignedRidge(unittest.TestCase):
+    def test_the_first_rectangle_edge_follows_the_ridge_bearing(self):
+        footprint = Polygon([(0, 0), (20, 0), (20, 8), (0, 8)])
+        for bearing, direction in ((0, (0, 1)), (90, (1, 0))):
+            a, b = list(roofscape.aligned_rectangle(footprint, bearing).exterior.coords)[:2]
+            length = math.dist(a, b)
+            self.assertAlmostEqual((b[0] - a[0]) / length, direction[0])
+            self.assertAlmostEqual((b[1] - a[1]) / length, direction[1])
+        # A ridge across the long side still covers the whole footprint.
+        self.assertTrue(roofscape.aligned_rectangle(footprint, 0).buffer(1e-9).covers(footprint))
+
+
+if __name__ == '__main__':
+    unittest.main()

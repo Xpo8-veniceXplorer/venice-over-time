@@ -1,6 +1,8 @@
 import reviewRecords from '../data/city-reviews.json' with { type: 'json' }
 
 const required = ['research', 'artist', 'editor', 'independent']
+// AGENTS.md: from 421 to c. 840 an area–edition also needs a passed archaeology stage.
+const archaeologyEras = new Set(['421', 'c540', 'c700', 'c840'])
 export const reviewStages = [...required, 'specialist', 'italian']
 
 function documentedReview(record) {
@@ -25,5 +27,6 @@ export function areaReview(areaId, eraId, recorded = reviewRecords[`${areaId}/${
       throw new Error('The independent reviewer must be different from the batch researcher, artist and editor')
     }
   }
-  return { review, status: required.every(stage => review[stage].status === 'passed') ? 'reviewed' : 'open' }
+  const needed = early && archaeologyEras.has(eraId) ? [...required, 'archaeology'] : required
+  return { review, status: needed.every(stage => review[stage].status === 'passed') ? 'reviewed' : 'open' }
 }

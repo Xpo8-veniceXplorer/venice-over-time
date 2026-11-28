@@ -1,0 +1,66 @@
+{
+  "area": "santa-croce",
+  "edition": "today",
+  "key": "santa-croce/today",
+  "stage": "editor",
+  "status": "passed",
+  "reviewer": "Atlas historical editor · Santa Croce 1997 and Today (Claude Opus 5.5)",
+  "date": "2026-11-28",
+  "reviewedRevision": "c0246a4b338e871fcb53876a78bf10ad235c8851",
+  "note": {
+    "en": "The draw of 68 of 1,343 ordinary walls and all 9 mandatory records gives 462 attribute checks, of which 3 fail (0.6%). Every sampled height traces to its survey, tag, neighbour median or type median. The three failures are the roofs of the road causeway, the fourth bridge and the San Stae access deck, graded C or D where the standard asks for not applicable.",
+    "it": "Il campione di 68 dei 1.343 muri ordinari e tutte le 9 voci obbligatorie danno 462 verifiche, di cui 3 non superate (0,6%). Ogni altezza campionata risale al rilievo, all’attributo, alla mediana dei vicini o a quella del tipo da cui deriva. Le tre verifiche non superate riguardano i tetti del ponte stradale, del quarto ponte e della passerella d’accesso di San Stae, di grado C o D dove la norma richiede «non applicabile»."
+  },
+  "scope": "Editor sample audit: 68 ordinary walls drawn by auditPlan and all 9 mandatory records, six attributes each, traced to their sources.",
+  "run": "santa-croce-today-wave2-c0246a4b",
+  "drawFile": "/reviews/ordinary/santa-croce-today.json",
+  "method": {
+    "en": "Heights were traced from the tile to the pipeline record and then to the CTRN eaves, OSM tags, storey multiplier or neighbour median. Outlines were compared with CTRN polygons. In 1997 every sampled outline was drawn over the AIMA 1996 and MASE 1998 frames.",
+    "it": "Le altezze sono state ricondotte dalla tessera alla voce della pipeline e da questa alle gronde CTRN, agli attributi OSM, al moltiplicatore per piano o alla mediana dei vicini. Le sagome sono state confrontate con i poligoni CTRN. Per il 1997 ogni sagoma campionata è stata sovrapposta ai fotogrammi AIMA del 1996 e MASE del 1998."
+  },
+  "thresholdFailedAttributeFraction": 0.02,
+  "score": {
+    "expected": 462,
+    "checked": 462,
+    "failed": 3,
+    "failureRate": 0.0065
+  },
+  "failures": [
+    {
+      "id": "ponte-della-costituzione",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "ponte-della-costituzione, roof: Roof C, but the footbridge deck has no roof; the standard asks for N. The civil-bridge form grade CCCCCC in src/evidence-landmarks.js causes this."
+    },
+    {
+      "id": "rome-causeway",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "rome-causeway, roof: Roof C, but the road causeway has no roof. The standard grades a missing attribute N (“the roof of open ground, water or paving”). The revision() default CCCCCC in src/evidence-revisions.js causes this."
+    },
+    {
+      "id": "san-stae-landing-deck-today",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "san-stae-landing-deck-today, roof: Roof D, but the access deck is an uncovered walkway with no roof; the standard asks for N."
+    }
+  ],
+  "inventoryComplete": true,
+  "otherCorrections": [
+    {
+      "ids": [
+        "rome-causeway",
+        "ponte-della-costituzione"
+      ],
+      "attribute": "roof",
+      "fix": "Grade both roofs N. The revision() default in src/evidence-revisions.js and the civil-bridge form grades in src/evidence-landmarks.js give roofs C citywide."
+    },
+    {
+      "ids": [
+        "san-stae-landing-deck-today"
+      ],
+      "attribute": "roof",
+      "fix": "Grade the uncovered access deck’s roof N (src/waterfront-evidence.js, shared with the Salute landing)."
+    }
+  ]
+}

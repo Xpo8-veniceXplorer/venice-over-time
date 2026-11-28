@@ -1,4 +1,5 @@
 import periodEdges from '../data/domestic-period-edges.json' with { type: 'json' }
+import retirements from '../data/domestic-facade-retirements.json' with { type: 'json' }
 import { paradisoHouse } from './paradiso-house.js'
 import data from '../data/domestic-facades.json' with { type: 'json' }
 import { cannaregioHouse } from './cannaregio-c1863-facade.js'
@@ -7,6 +8,7 @@ import { featureEvidence } from './city-evidence.js'
 import { giudeccaFacadeWall } from './giudecca-domestic-facades.js'
 import { appearanceFieldsFor } from './period-materials.js'
 import { isRialtoFacadeWall, isRialtoNonHouse, rialtoFacadeBounds, rialtoFacadeEditions } from './rialto-ordinary-finishes.js'
+import { modernStockSources, surveySource } from './stock-sources.js'
 
 /** @typedef {import('./period-materials.js').Appearance} Appearance */
 /** @typedef {Appearance['facade']} Facade */
@@ -18,17 +20,21 @@ import { isRialtoFacadeWall, isRialtoNonHouse, rialtoFacadeBounds, rialtoFacadeE
 /** @typedef {{variant: Variant, facade?: Facade, appearance?: Partial<Appearance>, canalHouse?: typeof cannaregioHouse,
  *   parcelEdges?: ParcelEdge[], narrowLaneEdge?: ParcelEdge, pairedWindows?: import('./early-domestic-facades.js').GridEdge,
  *   frontageEdge?: import('./early-domestic-facades.js').FrontageEdge,
- *   laneFrontage?: import('./early-domestic-facades.js').LaneFrontage}} DomesticFacade */
+ *   laneFrontage?: import('./early-domestic-facades.js').LaneFrontage, openingDetail?: import('./early-domestic-facades.js').OpeningDetail}} DomesticFacade */
 
+export const formentiSouthWallId = 'osm-20804300-22dc23d32e279751'
 export const calleOrbiWallId = 'osm-19269730-cd36371d1833614f'
 export const domesticFacadeEditions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 export const domesticCohorts = /** @type {Record<string, Cohort[]>} */ (/** @type {unknown} */ (data))
 
 const domesticPeriodEdges = /** @type {Record<string, ParcelEdge[]>} */ (/** @type {unknown} */ (periodEdges))
+// Parcel edges that no longer face open ground in an edition's tiles (scripts/listed-facade-exposure.mjs).
+const retiredEdges = new Set(retirements.retired.flatMap(({ wall, edge, editions }) =>
+  editions.map(eraId => [eraId, wall, ...edge].join('/'))))
 export const parcel2091WallId = 'osm-4492680980-d07a8da04fae4d6d'
 const reservedFrontages = new Set([paradisoHouse.wallId, cannaregioHouse.id, 'osm-19269730-85198f5bbbd31cdc'])
 
-const heldWalls = new Set([
+export const heldWalls = new Set([
   'osm-19269730-c4878cc25064f2d5', // Calle Gambara court
   'osm-19269730-46761328914815a2', // Accademia proxy spanning two lots
   'osm-18041640-e2969aa41c8d605a', // San Gallo parcel boundary
@@ -150,40 +156,53 @@ function parcel2091Facade(edition) {
   }
 }
 
+/** @param {number} edition @param {string} id @param {boolean} [keepRetired] */
+export function domesticParcelFacade(edition, id, keepRetired = false) {
+  const eraId = domesticFacadeEditions[edition]
+  const edges = Object.hasOwn(domesticPeriodEdges, id)
+    ? domesticPeriodEdges[id].filter(([mask, , ...edge]) => mask & (1 << edition) &&
+      (keepRetired || !retiredEdges.has([eraId, id, ...edge].join('/'))))
+    : undefined
+  if (!edges?.length) return
+  // The sole registered edge of parcel 2091 fronts a documented narrow lane.
+  if (id === parcel2091WallId && edges.length === 1)
+    return { facade: parcel2091Facade(edition), parcelEdges: edges, narrowLaneEdge: edges[0] }
+  return { facade: parcelFacade(edition, edges), parcelEdges: edges }
+}
+
+/** @param {string} eraId @param {ParcelEdge[]} [edges] */
+export function parcelFrontageRequiresHit(eraId, edges) {
+  return eraId === '1846' && edges?.some(([, parcel]) => ['11920', '14822', '12813'].includes(parcel))
+}
+
 /**
  * Use the same dated wall identity for the normal draw and its evidence card.
  * @param {string} eraId
  * @param {Record<string, unknown>} properties
+ * @param {boolean} [keepRetired] Include parcel edges retired since the tiles were baked.
  * @returns {DomesticFacade | undefined}
  */
-export function domesticFacadeFor(eraId, properties) {
+export function domesticFacadeFor(eraId, properties, keepRetired = false) {
   const edition = domesticFacadeEditions.indexOf(eraId)
   const { building_id: id, tier, height, base, first, last, height_source: source } = properties
   if (edition < 0 || tier !== 'wall' || base !== 0 || typeof id !== 'string' || typeof height !== 'number' ||
       !Number.isFinite(height) || height < 5 || height > 24 || typeof first !== 'number' || !Number.isInteger(first) ||
       typeof last !== 'number' || !Number.isInteger(last) || edition < first || edition > last ||
       heldWalls.has(id) || isRialtoNonHouse(id) || appearanceFieldsFor(eraId, id).length ||
-      !((source === 'atlas-modern-massing' && id.startsWith('osm-')) ||
-        (source === 'arpav-ctrn-edifici' && id.startsWith('ctrn-')))) return
+      !((modernStockSources.includes(String(source)) && id.startsWith('osm-')) ||
+        (source === surveySource && id.startsWith('ctrn-')))) return
 
   if (height >= 5.5 && eraId === 'today' && giudeccaFacadeWall(properties)) return { variant: 'giudecca' }
   const evidence = featureEvidence(eraId, id)
   if (!evidence && eraId === 'c1863' && height >= 5.5 && id === cannaregioHouse.id) return { variant: 'historic', canalHouse: cannaregioHouse }
   if (edition >= 2 && edition <= 6) {
     if (edition <= 5 && reservedFrontages.has(id)) return
-    const edges = Object.hasOwn(domesticPeriodEdges, id)
-      ? domesticPeriodEdges[id].filter(([mask]) => mask & (1 << edition))
-      : undefined
-    // Castello's audit grades the whole proxy. A localized edge can add an
-    // inference where the audit already corroborates the block location.
+    // The audit grades the whole proxy. A localized edge can add a
+    // comparison where the audit corroborates the block position.
     const blockLocated = evidence?.ordinaryReview && evidence.attributes.position.grade === 'C' &&
       evidence.attributes.appearance.grade === 'D'
-    if (edges?.length && (!evidence || blockLocated)) {
-      // The sole registered edge of parcel 2091 fronts a documented narrow lane.
-      if (id === parcel2091WallId && edges.length === 1)
-        return { variant: 'historic', facade: parcel2091Facade(edition), parcelEdges: edges, narrowLaneEdge: edges[0] }
-      return { variant: 'historic', facade: parcelFacade(edition, edges), parcelEdges: edges }
-    }
+    const parcel = (!evidence || blockLocated) && domesticParcelFacade(edition, id, keepRetired)
+    if (parcel) return { variant: 'historic', ...parcel }
   }
   if (height < 5.5 || evidence) return
   if (edition < 2 && !Object.hasOwn(properties, 'ordinary_review') && !isRialtoFacadeWall(properties, edition)) {
@@ -235,8 +254,8 @@ export function domesticWallPaint(eraId, fallback) {
     ['!', ['all', ['>=', ['number', ['get', 'building_lon'], 0], west], ['<=', ['number', ['get', 'building_lon'], 0], east],
       ['>=', ['number', ['get', 'building_lat'], 0], south], ['<=', ['number', ['get', 'building_lat'], 0], north]]],
     ['any',
-      ['all', ['==', ['get', 'height_source'], 'atlas-modern-massing'], ['==', ['slice', ['get', 'building_id'], 0, 4], 'osm-']],
-      ['all', ['==', ['get', 'height_source'], 'arpav-ctrn-edifici'], ['==', ['slice', ['get', 'building_id'], 0, 5], 'ctrn-']],
+      ['all', ['in', ['get', 'height_source'], ['literal', modernStockSources]], ['==', ['slice', ['get', 'building_id'], 0, 4], 'osm-']],
+      ['all', ['==', ['get', 'height_source'], surveySource], ['==', ['slice', ['get', 'building_id'], 0, 5], 'ctrn-']],
     ],
   ], ['coalesce', ['get', ['get', 'building_id'], ['literal', colours]], previous], previous]
 }

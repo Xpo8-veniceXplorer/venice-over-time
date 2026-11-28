@@ -9,6 +9,7 @@ import Pbf from 'pbf'
 import { Box3, Matrix4, OrthographicCamera, Raycaster, Vector3 } from 'three'
 import { alaNapoleonicaEdge, alaNapoleonicaId, alaNapoleonicaSourceId, alaNapoleonicaSourceUrl,
   alaNapoleonicaStoneSwatch, alaNapoleonicaWallId } from '../src/ala-napoleonica-1913.js'
+import { alaNapoleonica1886Id } from '../src/ala-napoleonica-c1886.js'
 import { editions, places } from '../src/catalog.js'
 import { evidenceEditionIds, featureEvidence } from '../src/city-evidence.js'
 import { landmarkDefinitions } from '../src/city-landmarks.js'
@@ -33,7 +34,8 @@ test('the relief follows the exact Piazza edge and the 1913 style keeps both sto
   assert.equal(front.properties.height, 18)
   globalThis.location ??= new URL('https://example.com')
   const layers = cityStyle(era).layers
-  for (const id of [alaNapoleonicaWallId, rear, 'osm-4528817562-517938c561eb25bb', 'osm-20658830-5d3d78397fd95275']) {
+  // From 1846 the 1808 parcel epfl1808-15803-way-4724 replaces the adjoining stock wall osm-4528817562-517938c561eb25bb.
+  for (const id of [alaNapoleonicaWallId, rear, 'epfl1808-15803-way-4724', 'osm-20658830-5d3d78397fd95275']) {
     for (const [tier, layerId] of [['wall', 'city-buildings'], ['roof', 'city-roofs']]) {
       const feature = active.find(({ properties }) => properties.building_id === id && properties.tier === tier)
       const { filter } = layers.find(({ id }) => id === layerId)
@@ -138,5 +140,43 @@ test('both bilingual inspectors give the plate and limits only for the 1913 Piaz
     for (const feature of active.filter(({ properties }) => [rear, alaNapoleonicaWallId].includes(properties.building_id))) {
       assert.ok(!featureCard(era, 'ordinary-building', locale, feature.properties).includes(alaNapoleonicaSourceUrl))
     }
+  }
+})
+
+test('c. 1886 registers the two fifteen-bay levels to the Piazza wall and scopes their evidence', () => {
+  const edition = evidenceEditionIds.indexOf('c1886')
+  const stock = features.find(({ properties: p }) =>
+    p.building_id === alaNapoleonicaWallId && p.tier === 'wall' && p.first <= edition && edition <= p.last)
+  const [ring] = stock.toGeoJSON(x, y, z).geometry.coordinates
+  assert.deepEqual([ring[1], ring[0]], alaNapoleonicaEdge)
+  assert.equal(stock.properties.height, 18)
+
+  for (const eraId of evidenceEditionIds) {
+    const landmark = landmarkDefinitions(eraId).find(({ id }) => id === alaNapoleonica1886Id)
+    const evidence = featureEvidence(eraId, alaNapoleonica1886Id)
+    assert.equal(Boolean(landmark), eraId === 'c1886')
+    assert.equal(Boolean(evidence), eraId === 'c1886')
+    if (landmark) {
+      const comparator = landmarkDefinitions('1913').find(({ id }) => id === alaNapoleonicaId)
+      assert.equal(landmark.build, comparator.build, 'reuse the verified fifteen-bay arcade on each level')
+      assert.deepEqual(landmark.coordinate, comparator.coordinate)
+      assert.equal(landmark.bearing, comparator.bearing)
+      assert.ok(landmark.checkExtrusions)
+    }
+  }
+
+  const piazza = places.find(place => place.id === 'piazza-san-marco')
+  const urls = ['https://commons.wikimedia.org/?curid=44820786', 'https://digitalcollections.smu.edu/digital/collection/eaa/id/59']
+  for (const locale of ['en', 'it']) {
+    const c1886 = editions(locale).find(({ id }) => id === 'c1886')
+    const card = featureCard(c1886.id, alaNapoleonica1886Id, locale)
+    for (const url of urls) {
+      assert.ok(card.includes(url))
+      assert.ok(reviewPanel(c1886, piazza, places, 'appearance', locale).includes(url))
+      assert.ok(!featureCard(c1886.id, 'ordinary-building', locale, stock.properties).includes(url))
+      assert.ok(!featureCard(c1886.id, 'ordinary-building', locale, { building_id: rear, tier: 'wall' }).includes(url))
+    }
+    assert.ok(!card.includes(alaNapoleonicaSourceUrl))
+    assert.match(card, locale === 'it' ? /quindici campate ad arco per livello/ : /fifteen arch bays on each level/)
   }
 })

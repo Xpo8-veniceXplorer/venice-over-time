@@ -1,0 +1,1144 @@
+"""Wire the citywide building pipelines into the city bake.
+
+Editions 0–1 (1500 and c. 1729) replace the modern stock inside the six sestieri with the block-group
+roof units (data/period-city/blocks-1500.geojson.gz and blocks-c1729.geojson.gz). Editions 2–5
+(1846–1913) replace it with the EPFL 1808 parcel volumes (data/period-city/parcels-1846.geojson.gz)
+and apply the dated events. Edition 6 takes the 17 September 1997 heights and edition 7 the Today
+height lookup. Walls with their own evidence keep their geometry and properties. Stock kept where no
+1808 parcel exists takes the storey rule of the parcel pipeline. docs/period-city.md lists every override.
+"""
+
+import ast
+from collections import defaultdict
+import csv
+import gzip
+from hashlib import sha256
+import json
+from math import atan, degrees, radians, sin, tan
+from pathlib import Path
+from subprocess import check_output
+from tempfile import NamedTemporaryFile
+from urllib.request import urlopen
+
+from shapely import STRtree, box, make_valid, union_all
+from shapely.geometry import LineString, Point, Polygon, shape
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA = ROOT / 'data' / 'period-city'
+CACHE = ROOT / '.cache'
+EVIDENCE = DATA / 'tile-evidence.json'
+SURFACES = DATA / 'event-surfaces.json'
+OVERRIDES = DATA / 'bake-overrides.json'
+
+PARCEL_EDITIONS = (2, 3, 4, 5)
+PARCEL_SOURCE = 'epfl-1808-parcels'
+BLOCK_FILES = {0: 'blocks-1500.geojson.gz', 1: 'blocks-c1729.geojson.gz'}
+BLOCK_EDITIONS = tuple(BLOCK_FILES)
+BLOCK_SOURCE = 'period-city-blocks'
+MODERN_SOURCES = {6: 'period-city-1997', 7: 'period-city-today'}
+PERSISTED_SOURCE = 'period-city-persisted'
+EVENT_SOURCE = 'period-city-event'
+# Modern stock kept where no 1808 parcel or block exists, with the storey rule of the parcel pipeline.
+TYPOLOGY_SOURCE = 'period-city-typology'
+PIPELINE_SOURCES = {PARCEL_SOURCE, BLOCK_SOURCE, PERSISTED_SOURCE, EVENT_SOURCE, TYPOLOGY_SOURCE, *MODERN_SOURCES.values()}
+STOREY = 3.1
+TYPOLOGY = ['trincanato-venezia-minore-1948', 'gianighian-pavanini-dietro-i-palazzi-1984']
+# The parcel pipeline calls a footprint of at least 800 m² institutional unless it is tall with a long frontage.
+# The 1500 blocks keep such massing at the 1808 estimate, and so does the storey rule here.
+INSTITUTIONAL_AREA = 800
+STOCK_SOURCE = 'atlas-modern-massing'
+SESTIERI = {'Cannaregio', 'Castello', 'Dorsoduro', 'San Marco', 'San Polo', 'Santa Croce'}
+ATTRIBUTES = ('position', 'footprint', 'height', 'roof', 'appearance', 'date')
+MIN_AREA = 18
+PARCEL_MIN_AREA = 4
+# A stock outline replaced by parcels must lie mostly on land mapped by the 1808 register.
+REGISTER_SHARE = 0.5
+# A modern component inside a church parcel stands for part of that church.
+CHURCH_SHARE = 0.6
+# The storey rule of the parcel pipeline describes housing. A modern component at least this tall
+# that lies inside one 1808 parcel, or a slender tower, keeps its Today height instead.
+MONUMENT_HEIGHT = 20
+TOWER_AREA = 160
+# Register qualities of churches, bell towers and chapels. The atlas draws no house façade on them.
+RELIGIOUS = {
+    'CHIESA': ('church', 'chiesa'), 'CAMPANILE': ('bell tower', 'campanile'), 'ORATORIO': ('oratory', 'oratorio'),
+    'CAPPELLA': ('chapel', 'cappella'), 'TORRE': ('tower', 'torre'), 'ANDITO DI CHIESA': ('church passage', 'andito di chiesa'),
+    'SACRESTIA DI ORATORIO': ('oratory sacristy', 'sacrestia di oratorio'),
+}
+ENTRIES = ('epfl-1808-entries.csv', 'https://raw.githubusercontent.com/epfl-timemachine/venice-1808-landregister/'
+           '15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717/venice_1808_landregister_textual_entries.csv',
+           '846f009f02493807ab504acd0ffc239cc7ceb0127beccf412ac1aa9828021f31')
+# Pipeline source IDs that the atlas source registry (src/evidence-sources.js) already holds.
+REGISTRY = {
+    'epfl-1808': 'cadastre-1808', 'trincanato-venezia-minore-1948': 'trincanato-housing',
+    'gianighian-pavanini-dietro-i-palazzi-1984': 'gianighian-pavanini-housing', 'arpav-ctrn-edifici': 'arpav-ctrn-edifici',
+    'ASVE_MA_003280': 'dorsoduro-vi', 'openstreetmap': 'today', 'osm-openfreemap-2026-11-15': 'today',
+    'osm-2026-11-15-tags': 'today', 'aima-1996-08': 'mase-orthophoto-1994-1998', 'junghans-a2-a3': 'junghans-a2-a3',
+    'trincanato-housing': 'trincanato-housing',
+    # The block exports cite the woodcut, Ughi's plan, the 1808 register, OSM and CTRN under several keys.
+    'de-barbari-1500': '1500', 'barbari-1500': '1500', 'barbari-1500-dorsoduro-blocks': '1500',
+    'barbari-1500-marcuola-frontage': '1500', 'wood': '1500',
+    'ughi-c1729': 'c1729', 'c1729': 'c1729', 'rialto-ughi': 'c1729', 'sp1729-ughi': 'c1729',
+    'ughi-c1729-santa-croce-blocks': 'c1729',
+    'epfl-1808-dorsoduro-block-controls': 'cadastre-1808', 'epfl-1808-marcuola-frontage-control': 'cadastre-1808',
+    'epfl-1808-santa-croce-block-controls': 'cadastre-1808', 'sp1729-epfl': 'cadastre-1808', 'cadoro-epfl': 'cadastre-1808',
+    'osm': 'today', 'cadoro-osm': 'today', 'osm-giudecca-controls': 'today',
+    'ctrn': 'arpav-ctrn-edifici', 'ct-rn': 'arpav-ctrn-edifici',
+}
+EVENT_REFERENCE = 'period-city-event-'
+REFERENCES = {
+    'ASVE_MA_003229': ('Austrian cadastre, San Marco II', 'Catasto austriaco, San Marco II'),
+    'mase-1998-07-09': ('MASE colour orthophoto, 9 July 1998', 'Ortofoto a colori MASE, 9 luglio 1998'),
+    'people-mover-piazzale-roma': ('People Mover, Piazzale Roma station', 'People Mover, stazione di Piazzale Roma'),
+    'people-mover-tronchetto': ('People Mover, Tronchetto station', 'People Mover, stazione del Tronchetto'),
+    'catastici-1740-study': ('Study of the 1740 land register linkage', 'Studio sul collegamento dei catastici del 1740'),
+    'citywide-dated-events': ('Atlas register of dated changes', 'Registro dell’atlante dei cambiamenti datati'),
+    'wood-study': ('Juergen Schulz, Jacopo de’ Barbari’s View of Venice (1978)',
+                   'Juergen Schulz, Jacopo de’ Barbari’s View of Venice (1978)'),
+    'frari-history': ('Basilica dei Frari, official site', 'Basilica dei Frari, sito ufficiale'),
+}
+# Façade types of the modern height pipeline, mapped onto src/facade-types.js. 'none' draws no type façade.
+MODERN_FACADES = {'casa': 'casa', 'palazzo': 'palazzo', 'industrial': 'industrial', 'commercial': 'institutional',
+                  'pavilion': 'none', 'church': 'none', 'tower': 'none'}
+TODAY_NOTES = {
+    'arpav-ctrn-edifici': (
+        'A CTRN survey polygon that matches this outline supplies the eaves elevation. The survey dates from 2007 or earlier with later updates, so the measurement carried forward to Today is graded C.',
+        'Un poligono del rilievo CTRN corrispondente a questa sagoma fornisce la quota di gronda. Il rilievo risale al 2007 o prima, con aggiornamenti successivi: la misura riportata a oggi ha grado C.'),
+    'osm-height': (
+        'An explicit OpenStreetMap height on a matching outline supplies the height. OpenStreetMap usually measures from the ground and can include the roof, so the value is graded C.',
+        'Un’altezza esplicita di OpenStreetMap su una sagoma corrispondente fornisce l’altezza. OpenStreetMap misura di solito dal suolo e può includere il tetto: il valore ha grado C.'),
+    'osm-levels': (
+        'The OpenStreetMap storey count is converted at 3.77 m per storey, calibrated on 134 surveyed buildings. Twenty-six held-out buildings give a mean error of 1.85 m.',
+        'Il numero di piani di OpenStreetMap è convertito a 3,77 m per piano, tarati su 134 edifici rilevati. Ventisei edifici di controllo danno un errore medio di 1,85 m.'),
+    'ctrn-block-median': (
+        'The height is the median surveyed eaves of the matched neighbours in the same block.',
+        'L’altezza è la mediana delle gronde rilevate degli edifici vicini dello stesso isolato.'),
+    'ctrn-type-median': (
+        'No neighbour in the block has a survey match, so the height is the median surveyed eaves for this building type and area.',
+        'Nessun edificio dell’isolato ha un riscontro nel rilievo: l’altezza è la mediana delle gronde rilevate per questo tipo edilizio e questa zona.'),
+    'osm-render-height': (
+        'The height pipeline has only a neighbourhood median for this tall component. The atlas keeps the height that the OpenStreetMap extract renders from its tags, capped at 38 m as in the earlier massing.',
+        'Per questo elemento alto la pipeline delle altezze dispone solo di una mediana di zona. L’atlante mantiene l’altezza che l’estratto OpenStreetMap ricava dai suoi attributi, limitata a 38 m come nel modello precedente.'),
+}
+MEDIANS = ('ctrn-block-median', 'ctrn-type-median')
+
+
+def modern_facade(kind, method):
+    """A tall component kept at its tagged height is usually a church or tower. Only a palace keeps a type façade."""
+    if method == 'osm-render-height':
+        return 'palazzo' if kind == 'palazzo' else 'none'
+    return MODERN_FACADES[kind]
+
+
+def today_row(today, identifier, stock_height):
+    """The Today estimate, or the tagged extract height of a tall monument where the pipeline has only a median."""
+    row = today[identifier]
+    if row['source'] in MEDIANS and stock_height >= MONUMENT_HEIGHT:
+        return dict(row, height=stock_height, source='osm-render-height')
+    return row
+
+
+def pinned(name, url, digest):
+    path = CACHE / name
+    if not path.exists():
+        with urlopen(url, timeout=120) as response:
+            raw = response.read()
+        if sha256(raw).hexdigest() != digest:
+            raise ValueError(f'Checksum mismatch: {url}')
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(raw)
+    raw = path.read_bytes()
+    if sha256(raw).hexdigest() != digest:
+        raise ValueError(f'Checksum mismatch: {path}')
+    return raw
+
+
+def tone(identifier):
+    return int(sha256(identifier.encode()).hexdigest()[:8], 16) % 6
+
+
+def geometry_id(parcel_id):
+    part = parcel_id.split('-')[1]
+    return part if part.isdigit() else None
+
+
+def ridge_bearing(lon, lat, grid_bearing):
+    """Convert a UTM 33N grid bearing to a true bearing for the Mercator roof frame."""
+    convergence = degrees(atan(tan(radians(lon - 15)) * sin(radians(lat))))
+    return round((grid_bearing + convergence) % 180, 1)
+
+
+def cells(geometry, size=250):
+    """Split a large polygonal surface into local pieces for cheap spatial differences."""
+    if geometry.is_empty:
+        return []
+    west, south, east, north = geometry.bounds
+    pieces = []
+    x = west
+    while x < east:
+        y = south
+        while y < north:
+            piece = geometry.intersection(box(x, y, x + size, y + size))
+            pieces.extend(part for part in polygons(piece))
+            y += size
+        x += size
+    return pieces
+
+
+def polygons(geometry):
+    if geometry.geom_type == 'Polygon':
+        if not geometry.is_empty:
+            yield geometry
+    elif hasattr(geometry, 'geoms'):
+        for part in geometry.geoms:
+            yield from polygons(part)
+
+
+def substantial(geometry, minimum=MIN_AREA):
+    """Drop slivers left by cuts. Keep parts of at least the minimum area and wider than about a metre."""
+    return [part for part in polygons(geometry) if part.area >= minimum and not part.buffer(-0.5).is_empty]
+
+
+class Context:
+    def __init__(self, project, geographic):
+        self.project = project
+        self.geographic = geographic
+        self.events = {event['id']: event for event in json.loads((DATA / 'events.json').read_text())['events']}
+        self.ways = json.loads((DATA / 'event-ways.json').read_text())['ways']
+        self.block_ways = {item['properties']['id']: shape(item['geometry']) for item in
+                           json.loads((DATA / 'blocks-osm-references.geojson').read_text())['features']}
+        source = json.loads((ROOT / 'public/cadastre/source.json').read_text())
+        epfl = json.loads(pinned('epfl-1808.geojson', source['source'], source['sha256']))['features']
+        self.epfl = {item['properties']['id']: (item['properties']['geometry_type'],
+                                               make_valid(project(shape(item['geometry'])))) for item in epfl}
+        self.register_land = union_all([geometry for kind, geometry in self.epfl.values() if kind != 'water'])
+        self.register_tree = STRtree(cells(self.register_land))
+        self.register_cells = list(self.register_tree.geometries)
+        self.epfl_water = [geometry for kind, geometry in self.epfl.values() if kind == 'water']
+        qualities = defaultdict(set)
+        for row in csv.DictReader(pinned(*ENTRIES).decode('utf-8').splitlines()):
+            if row['geometry_id'] and row['qualities'].startswith('['):
+                qualities[row['geometry_id']].update(ast.literal_eval(row['qualities']))
+        self.religious = {gid: sorted(values & RELIGIOUS.keys()) for gid, values in qualities.items() if values & RELIGIOUS.keys()}
+        areas = json.loads((ROOT / 'data/production-areas.geojson').read_text())['features']
+        self.coverage = union_all([project(shape(item['geometry'])) for item in areas
+                                   if item['properties']['name'] in SESTIERI])
+        water = json.loads(check_output(['node', str(ROOT / 'scripts/modern-water.mjs')]))['water']
+        self.modern_water = union_all([make_valid(project(shape(geometry))) for geometry in water])
+
+    def way(self, identifier):
+        return self.project(shape(self.ways[str(identifier)]['geometry']))
+
+    def course(self, identifier):
+        """A pinned OSM way: the bake's event ways, then the shapes pinned for the block export."""
+        if str(identifier) in self.ways:
+            return self.way(identifier)
+        if f'way/{identifier}' in self.block_ways:
+            return self.project(self.block_ways[f'way/{identifier}'])
+        return None
+
+    def register_share(self, geometry):
+        cover = sum(geometry.intersection(self.register_cells[i]).area
+                    for i in self.register_tree.query(geometry, predicate='intersects'))
+        return cover / geometry.area if geometry.area else 0
+
+    def slots(self, event_id, state):
+        return set(self.events[event_id]['effect'][state])
+
+
+def cited(event):
+    """The record an event cites: its primary record, or the first secondary source with a link if that has none."""
+    return next(record for record in [event.get('primaryRecord'), *event['secondarySources']] if record and record.get('url'))
+
+
+def event_record(context, event_id, surface_id, kind, first, last, note):
+    event = context.events[event_id]
+    primary = cited(event)
+    return dict(id=surface_id, event=event_id, kind=kind, first=first, last=last, area=event['area'][0],
+                title=event['title'], earliest=event['earliest'], latest=event['latest'], dateGrade=event['dateGrade'],
+                source=dict(title=primary['title'], url=primary['url']), note=note)
+
+
+def event_surfaces(context, surface):
+    """Dated water and land from the event list that the 1500–1913 editions need."""
+    added = []
+    water_note = {
+        'en': 'The 1808 register maps this reach as water. The dated event list fills it after this edition, so the canal stays open here.',
+        'it': 'Il catasto del 1808 indica questo tratto come acqua. L’elenco degli eventi datati ne colloca l’interramento dopo questa edizione, quindi qui il canale resta aperto.',
+    }
+    unmapped = []
+    for event in context.events.values():
+        before = set(event['effect']['before'])
+        slots = sorted(before & {*BLOCK_EDITIONS, *PARCEL_EDITIONS})
+        if event['kind'] != 'canal-fill' or not slots or event['latest'] < 1808:
+            continue
+        named = [context.epfl[item['id']][1] for ref in event['geometryRef'] if ref['type'] == 'epfl-1808'
+                 for item in ref['features']]
+        # A named 1808 polygon is the reach itself. Without one, take the 1808 water under the present street.
+        if named:
+            reach = union_all(named)
+        else:
+            after = [context.course(way) for ref in event['geometryRef'] if ref['type'] == 'osm' and ref['role'] == 'after'
+                     for way in ref.get('ways', [])]
+            after = [geometry for geometry in after if geometry is not None]
+            if not after:
+                # Fills between 1808 and 1846 without a pinned course draw no water in 1500 and c. 1729.
+                if set(slots) & set(PARCEL_EDITIONS):
+                    raise ValueError(f'No mapped course for {event["id"]}')
+                unmapped.append(event['id'])
+                continue
+            course = union_all([geometry.buffer(12 if geometry.geom_type == 'LineString' else 3) for geometry in after])
+            reach = union_all([part for part in context.epfl_water if part.intersects(course)]).intersection(course)
+        if reach.area < MIN_AREA:
+            raise ValueError(f'No 1808 water on the course of {event["id"]}')
+        surface(f'{event["id"]}-before', 'water', slots[0], slots[-1], reach, True)
+        added.append(event_record(context, event['id'], f'{event["id"]}-before', 'water', slots[0], slots[-1], water_note))
+    # The sacche behind the Fondamente Nove were filled from 1588. The 1500 woodcut shows the shore about 100 m behind
+    # today's quay: the band that data/period-city/medieval-edges.json removes in c. 1200 and c. 1346.
+    band, = (zone for zone in json.loads((DATA / 'medieval-edges.json').read_text())['zones']
+             if zone['id'] == 'fondamente-nove-band')
+    slots = sorted(context.slots('fondamente-nove-sacche-filled', 'before'))
+    surface('fondamente-nove-sacche-filled-before', 'water', slots[0], slots[-1], context.project(shape(band['geometry'])), True)
+    added.append(event_record(context, 'fondamente-nove-sacche-filled', 'fondamente-nove-sacche-filled-before', 'water',
+                              slots[0], slots[-1], {
+        'en': 'The quay and the sacche behind it were built and filled from 1588. The 1500 woodcut shows the shore about 100 m behind today’s quay, so this band is lagoon. It is the 100 m band of the atlas’s medieval edges.',
+        'it': 'La fondamenta e le sacche retrostanti furono costruite e interrate dal 1588. La xilografia del 1500 mostra la riva circa 100 m dietro la fondamenta attuale: questa fascia è quindi laguna. È la fascia di 100 m dei margini medievali dell’atlante.'}))
+    # The Rio Novo was cut in 1932–33 through ground that the 1808 register maps as land.
+    novo = context.way(178854210).buffer(14, cap_style='flat')
+    novo_land = context.modern_water.intersection(novo).intersection(context.register_land)
+    surface('rio-novo-cut-before', 'land', 0, 5, novo_land)
+    added.append(event_record(context, 'rio-novo-cut', 'rio-novo-cut-before', 'land', 0, 5, {
+        'en': 'The Rio Novo was cut in 1932–33. Along its present course this ground is the part that the 1808 register maps as land, so it stays land before the cut.',
+        'it': 'Il Rio Novo fu scavato nel 1932–33. Lungo il tracciato attuale questo terreno è la parte che il catasto del 1808 indica come terraferma, quindi prima dello scavo resta terra.'}))
+    # The reopened end of the Rio de la Crea was a street from 1834–35 until 1998–2012.
+    crea = context.events['rio-de-la-crea-reopened']
+    reach, = (ref for ref in crea['geometryRef'] if ref['type'] == 'polygon')
+    surface('rio-de-la-crea-reopened-before', 'land', 2, 6, context.project(Polygon(reach['coordinates'])))
+    added.append(event_record(context, 'rio-de-la-crea-reopened', 'rio-de-la-crea-reopened-before', 'land', 2, 6, {
+        'en': 'This end of the Rio de la Crea was filled in 1834–35 and reopened between 1998 and 2012, so it is a street until then.',
+        'it': 'Questo tratto del Rio de la Crea fu interrato nel 1834–35 e riaperto tra il 1998 e il 2012: fino ad allora è una calle.'}))
+    SURFACES.write_text(json.dumps(added, ensure_ascii=False, indent=1) + '\n')
+    return dict(surfaces=[row['id'] for row in added], withoutCourse=sorted(unmapped))
+
+
+def bespoke_walls(buildings):
+    """Ask the atlas modules which modern stock walls carry their own treatment."""
+    walls = [item['properties'] for item in buildings
+             if item['properties']['tier'] == 'wall' and item['properties']['building_id'].startswith('osm-')]
+    with NamedTemporaryFile('w', suffix='.json', dir=ROOT) as staging:
+        json.dump(walls, staging)
+        staging.flush()
+        keep = json.loads(check_output(['node', str(ROOT / 'scripts/period-city-bespoke.mjs'), staging.name]))
+    eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
+    return {eras.index(era): rows for era, rows in keep.items()}
+
+
+def variants(props):
+    return props.get('ordinary_variants', [{'first': props['first'], 'last': props['last']}])
+
+
+def active(props, edition):
+    return any(variant['first'] <= edition <= variant['last'] for variant in variants(props))
+
+
+def retire(buildings, retired):
+    """Remove (building_id, edition) pairs across all tiers, like omit_stock."""
+    for item in buildings:
+        props = item['properties']
+        editions = retired.get(props['building_id'])
+        if not editions or not any(active(props, edition) for edition in editions):
+            continue
+        revised = []
+        for variant in variants(props):
+            start = variant['first']
+            for edition in sorted(e for e in editions if variant['first'] <= e <= variant['last']):
+                if start < edition:
+                    revised.append(dict(variant, first=start, last=edition - 1))
+                start = edition + 1
+            if start <= variant['last']:
+                revised.append(dict(variant, first=start))
+        props['ordinary_variants'] = revised
+
+
+class Evidence:
+    """Notes and source lists that the tiles reference by key (data/period-city/tile-evidence.json)."""
+
+    def __init__(self):
+        self.records = {}
+        self.keys = {}
+        self.references = {}
+        self.events = {}
+
+    def key(self, prefix, kind, note, sources):
+        sources = {attribute: sorted({self.source(item) for item in sources.get(attribute, [])}) for attribute in ATTRIBUTES}
+        signature = json.dumps([kind, note, sources], sort_keys=True, ensure_ascii=False)
+        if signature not in self.keys:
+            self.keys[signature] = f'{prefix}{sum(key.startswith(prefix) for key in self.records)}'
+            self.records[self.keys[signature]] = dict(kind=kind, note=note, sources=sources)
+        return self.keys[signature]
+
+    def source(self, identifier):
+        if identifier in REGISTRY:
+            return REGISTRY[identifier]
+        # The reader registers each recorded event's source under this prefix (src/pipeline-evidence.js).
+        if identifier.startswith(EVENT_REFERENCE) and identifier[len(EVENT_REFERENCE):] in self.events:
+            return identifier
+        if identifier not in REFERENCES:
+            raise ValueError(f'Unregistered pipeline source: {identifier}')
+        self.references[identifier] = identifier
+        return identifier
+
+    def event(self, record):
+        primary = cited(record)
+        self.events[record['id']] = dict(
+            title=record['title'], earliest=record['earliest'], latest=record['latest'], dateGrade=record['dateGrade'],
+            note={'en': record['dateNote'], 'it': record['dateNote']} if isinstance(record.get('dateNote'), str) else record.get('dateNote'),
+            source=dict(title=primary['title'], url=primary['url']), inspected=bool(primary.get('inspected')))
+        return record['id']
+
+    def write(self, catalogue):
+        references = {}
+        for identifier in sorted(self.references):
+            en, it = REFERENCES[identifier]
+            url = catalogue.get(identifier)
+            url = url['url'] if isinstance(url, dict) else url
+            references[identifier] = dict(title={'en': en, 'it': it}, url=url)
+        EVIDENCE.write_text(json.dumps(dict(
+            records=self.records, references=references, events=dict(sorted(self.events.items()))),
+            ensure_ascii=False, separators=(',', ':'), sort_keys=True) + '\n')
+
+
+def grades(values, **changes):
+    return {f'{attribute}_grade': changes.get(attribute, values[attribute]) for attribute in ATTRIBUTES}
+
+
+def materialize(buildings, identifiers):
+    """Expand dated variants of the named IDs into separate runs so they can take new properties."""
+    revised = []
+    for item in buildings:
+        props = item['properties']
+        if props['building_id'] not in identifiers or 'ordinary_variants' not in props:
+            revised.append(item)
+            continue
+        base = {key: value for key, value in props.items() if key != 'ordinary_variants'}
+        revised.extend(dict(item, properties={**base, **variant}) for variant in props['ordinary_variants'])
+    buildings[:] = revised
+
+
+def restyle(buildings, plan):
+    """Give the planned editions of each ID new properties and a new height, across all tiers.
+    A plan maps an ID to (editions, changes, height), or to {edition: (changes, height)} when they differ by edition."""
+    plan = {identifier: target if isinstance(target, dict) else {edition: target[1:] for edition in target[0]}
+            for identifier, target in plan.items()}
+    materialize(buildings, set(plan))
+    revised = []
+    for item in buildings:
+        props = item['properties']
+        target = plan.get(props['building_id'])
+        if not target:
+            revised.append(item)
+            continue
+        start = props['first']
+        while start <= props['last']:
+            planned = target.get(start)
+            end = start
+            while end + 1 <= props['last'] and target.get(end + 1) == planned:
+                end += 1
+            segment = dict(props, first=start, last=end)
+            if planned:
+                changes, height = planned
+                # The pipeline evidence supersedes a district review of the placeholder massing.
+                for key in ('ordinary_review', 'wall_height'):
+                    segment.pop(key, None)
+                tier = props['tier']
+                old = props['height'] if tier == 'wall' else props['base'] - (0.95 if tier == 'ridge' else 0)
+                shift = height - old
+                segment['height_grade'] = changes['height_grade']
+                if tier == 'wall':
+                    segment.update(changes, height=height)
+                else:
+                    segment.update({key: value for key, value in changes.items()
+                                    if key.endswith('_grade') or key in ('evidence_id', 'event_ids')},
+                                   base=round(props['base'] + shift, 2), height=round(props['height'] + shift, 2))
+            revised.append(dict(item, properties=segment))
+            start = end + 1
+    buildings[:] = revised
+
+
+def modern_heights(buildings, bespoke, reviewed, special, evidence):
+    """Replace the placeholder heights of 1997 and Today with the pipeline values."""
+    with gzip.open(DATA / 'city-1997.geojson.gz', 'rt') as source:
+        collection = json.load(source)
+    city1997 = {item['id']: item['properties'] for item in collection['features']}
+    with gzip.open(DATA / 'today-heights.json.gz', 'rt') as source:
+        today = json.load(source)
+    # The 1997 pipeline leaves out the stock that its post-1997 inventory dates after the edition.
+    absent = {identifier: row['id'] for row in json.loads((DATA / 'post-1997.json').read_text())['entries']
+              if row['action'] == 'omit' for identifier in row['buildingIds']}
+    plans = {6: {}, 7: {}}
+    kept = {6: {}, 7: {}}
+    omitted = {}
+    fallback = set()
+    for item in buildings:
+        props = item['properties']
+        identifier = props['building_id']
+        if props['tier'] != 'wall' or props.get('height_source') != STOCK_SOURCE or not identifier.startswith('osm-'):
+            continue
+        for edition in (6, 7):
+            # Listed domestic façades follow the new height. Other individual treatments keep theirs,
+            # including the Rialto pilot finishes with their roof textures and the audited Giudecca walls.
+            individual = [reason for reason in bespoke.get(edition, {}).get(identifier, [])
+                          if reason not in ('domestic-facade:historic', 'domestic-facade:block')]
+            if not active(props, edition) or identifier in plans[edition]:
+                continue
+            if edition == 6 and identifier in absent:
+                omitted[identifier] = absent[identifier]
+                continue
+            reason = ('individual:' + ','.join(individual) if individual else
+                      'signed-review' if (edition, identifier) in reviewed else
+                      'special:' + special[edition][identifier] if identifier in special.get(edition, {}) else
+                      'no-today-estimate' if identifier not in today else None)
+            if reason:
+                kept[edition][identifier] = reason
+                continue
+            row = today_row(today, identifier, props['height'])
+            tall_median = identifier in city1997 and city1997[identifier]['height_source'] in MEDIANS and \
+                row['source'] == 'osm-render-height'
+            if edition == 6 and identifier in city1997 and not tall_median:
+                record = city1997[identifier]
+                height = round(record['height'], 2)
+                values = grades(record['grades'], height='C')
+                key = evidence.key('y', 'city-1997', record['note'], record['sources'])
+                method, kind = record['height_source'], record['type']
+            else:
+                if edition == 6 and not tall_median:
+                    fallback.add(identifier)
+                height = round(row['height'], 2)
+                values = grades({attribute: 'C' for attribute in ATTRIBUTES})
+                en, it = TODAY_NOTES[row['source']]
+                if edition == 6 and not tall_median:
+                    en = 'The 1997 pipeline has no entry for this component, so the Today estimate is carried back. ' + en
+                    it = 'La pipeline del 1997 non contiene questo elemento: si riporta la stima odierna. ' + it
+                surveyed = row['source'].startswith(('arpav', 'ctrn'))
+                key = evidence.key('t', 'city-today', {'en': en, 'it': it}, {
+                    attribute: ['arpav-ctrn-edifici'] if attribute == 'height' and surveyed else ['openstreetmap']
+                    for attribute in ATTRIBUTES})
+                method, kind = row['source'], row['type']
+            plans[edition][identifier] = (dict(height_source=MODERN_SOURCES[edition], height_method=method,
+                                               facade_type=modern_facade(kind, method), evidence_id=key, **values), height)
+    for edition in (6, 7):
+        restyle(buildings, {identifier: ({edition}, changes, height)
+                            for identifier, (changes, height) in plans[edition].items()})
+    return dict(applied={edition: len(plans[edition]) for edition in (6, 7)},
+                kept={edition: dict(sorted(kept[edition].items())) for edition in (6, 7)},
+                omitted=dict(sorted(omitted.items()))), \
+        sorted(fallback), dict(collection['sources'])
+
+
+GROUND = {'land', 'reclaimed', 'garden', 'rail', 'road', 'canopy-projection', 'deck'}
+CONSTRUCTIONS = {'macello-san-giobbe': (241097126, 492743857), 'ala-napoleonica-built': (410344936,)}
+DEMOLITION_SITES = {'granai-di-terranova-demolished': 180833795, 'santa-croce-church-demolished': 174476472,
+                    'san-basilio-demolished': 172447978}
+# Where the present site polygon misses the demolished building, the 1808 Sommarioni name its parcels:
+# geometry 15982 "Chiesa di San Basilio" and 15983 "Campanile della Chiesa suddetta".
+DEMOLISHED_PARCELS = {'san-basilio-demolished': ('15982', '15983')}
+STREET_CUTS = {'strada-nova-cut': ((163084742, 5), (744568914, 5), (639439410, 5)),
+               'via-xxii-marzo-cut': ((465403738, 0), (1101581806, 4))}
+
+
+def edition_water(context, periods, edition):
+    ground, water = [], []
+    for item in periods:
+        props = item['properties']
+        if not props['first'] <= edition <= props['last'] or item['geometry']['type'] not in ('Polygon', 'MultiPolygon'):
+            continue
+        if props['kind'] in GROUND:
+            ground.append(make_valid(context.project(shape(item['geometry']))))
+        elif props['kind'] == 'water':
+            water.append(make_valid(context.project(shape(item['geometry']))))
+    return union_all([context.modern_water.difference(union_all(ground)), *water])
+
+
+TALL_TYPES = {'church', 'tower'}
+# A cut block unit must be at least 3 m wide to stand.
+CUT_HALF_WIDTH = 1.5
+# src/ordinary-facades.js draws a façade on an edge with 1.35 m of open ground in front of it.
+FACADE_CLEARANCE = 1.5
+ARSENALE_BASINS = {'castello-darsena-novissima-c1729', 'castello-darsena-nuova-c1729', 'castello-darsena-vecchia-c1729'}
+BASIN_SHARE = 0.4
+STOREY_NOTES = {
+    'outside-1808-coverage': (
+        'The 1808 cadastre does not map this ground, so the modern outline is kept.',
+        'Il catasto del 1808 non copre quest’area: si mantiene la sagoma moderna.'),
+    'post-1808-ground': (
+        'Most of this outline stands on ground that the 1808 cadastre does not map as land, so no 1808 parcel replaces it.',
+        'La sagoma ricade per lo più su un terreno che il catasto del 1808 non indica come terraferma: nessuna particella del 1808 la sostituisce.'),
+}
+
+
+def stock_pieces(buildings, editions, project):
+    """The footprint pieces of each modern stock wall by edition, the stock heights and the footprints of other walls."""
+    pieces = defaultdict(list)
+    others = defaultdict(list)
+    stock_heights = {}
+    for item in buildings:
+        props = item['properties']
+        if props['tier'] != 'wall':
+            continue
+        geometry = None
+        for edition in editions:
+            if not active(props, edition):
+                continue
+            geometry = geometry or make_valid(project(shape(item['geometry'])))
+            if props.get('height_source') == STOCK_SOURCE and props['building_id'].startswith('osm-'):
+                pieces[props['building_id'], edition].append(geometry)
+                stock_heights[props['building_id']] = props['height']
+            else:
+                others[edition].append(geometry)
+    return pieces, others, stock_heights
+
+
+class Carryback:
+    """Classify modern stock walls against the 1808 register and give the kept ones pipeline values."""
+
+    def __init__(self, context, evidence):
+        self.context = context
+        self.evidence = evidence
+        project = context.project
+        with gzip.open(DATA / 'parcels-1846.geojson.gz', 'rt') as source:
+            collection = json.load(source)
+        self.parcels = [(item['properties'], make_valid(project(shape(item['geometry'])))) for item in collection['features']]
+        with gzip.open(DATA / 'today-heights.json.gz', 'rt') as source:
+            self.today = json.load(source)
+        self.religious = [(props, geometry) for props, geometry in self.parcels if geometry_id(props['id']) in context.religious]
+        self.church_tree = STRtree([geometry for _, geometry in self.religious])
+        self.parcel_tree = STRtree([geometry for _, geometry in self.parcels])
+        self.sites = {event_id: union_all([context.way(way) for way in ways]) for event_id, ways in CONSTRUCTIONS.items()}
+
+    def kind(self, identifier, edition, footprint, stock_height, bespoke, extra, special):
+        """The class of a stock wall in an edition with 1808 parcels or blocks."""
+        context, today, parcels, religious = self.context, self.today, self.parcels, self.religious
+        anchor = footprint.representative_point()
+        site = next((event_id for event_id, geometry in self.sites.items() if edition in context.slots(event_id, 'after')
+                     and footprint.intersection(geometry).area >= 0.5 * footprint.area), None)
+        church = max(((footprint.intersection(religious[i][1]).area, i)
+                      for i in self.church_tree.query(footprint, predicate='intersects')), default=(0, None))
+        host = max(((footprint.intersection(parcels[i][1]).area, i)
+                    for i in self.parcel_tree.query(footprint, predicate='intersects')), default=(0, None))
+        tall = identifier in today and today_row(today, identifier, stock_height)['height'] >= MONUMENT_HEIGHT
+        if not context.coverage.contains(anchor):
+            return 'outside-1808-coverage'
+        if context.register_share(footprint) < REGISTER_SHARE:
+            return 'post-1808-ground'
+        if identifier in bespoke.get(edition, {}) or (edition, identifier) in extra:
+            return 'bespoke'
+        if identifier in special.get(edition, {}):
+            return 'special:' + special[edition][identifier]
+        if site and identifier in today:
+            return 'event:' + site
+        if church[0] >= CHURCH_SHARE * footprint.area and identifier in today:
+            return 'persisted:' + religious[church[1]][0]['id']
+        if tall and footprint.area <= TOWER_AREA:
+            return 'persisted:tower'
+        if tall and host[0] >= CHURCH_SHARE * footprint.area:
+            return 'persisted:' + parcels[host[1]][0]['id']
+        return 'retired'
+
+    def carried(self, kind, identifier, stock_height):
+        """Changes and height for a stock wall carried back by a dated site or as a church, tower or monument."""
+        context, evidence = self.context, self.evidence
+        row = today_row(self.today, identifier, stock_height)
+        surveyed = row['source'].startswith(('arpav', 'ctrn'))
+        height_ids = ['arpav-ctrn-edifici'] if surveyed else ['openstreetmap']
+        if kind.startswith('event:'):
+            site = kind.split(':', 1)[1]
+            event = context.events[site]
+            note = {language: f'{event["title"][language]} ({event["earliest"]}–{event["latest"]}). ' + text
+                    for language, text in (
+                        ('en', 'The dated site contains this modern outline, which supplies the footprint from that date. Its height is the Today estimate, assuming the building persisted.'),
+                        ('it', 'Il sito datato contiene questa sagoma moderna, che fornisce la pianta da quella data. L’altezza è la stima odierna, nell’ipotesi che l’edificio sia rimasto.'))}
+            key = evidence.key('e', 'event', note, {
+                'position': ['openstreetmap'], 'footprint': ['openstreetmap'], 'height': height_ids,
+                'roof': ['openstreetmap'], 'appearance': ['openstreetmap'], 'date': [EVENT_REFERENCE + site]})
+            changes = dict(height_source=EVENT_SOURCE, height_method=row['source'], event_ids=site,
+                           facade_type=modern_facade(row['type'], row['source']), evidence_id=key,
+                           **grades({attribute: 'C' for attribute in ATTRIBUTES}, date=event['dateGrade']))
+            return changes, round(row['height'], 2)
+        parcel = kind.split(':', 1)[1]
+        if parcel == 'tower':
+            note = {
+                'en': 'This slender modern outline rises at least 20 m and lies on ground that the 1808 register maps as built. It is carried back as a tower that predates this edition, with its Today height. The atlas draws no house façade on it.',
+                'it': 'Questa sagoma moderna, snella e alta almeno 20 m, sorge su un terreno che il catasto del 1808 indica come edificato. È riportata a questa edizione come torre preesistente, con l’altezza odierna. L’atlante non vi disegna una facciata domestica.',
+            }
+        elif geometry_id(parcel) in context.religious:
+            note = {
+                'en': 'The 1808 register records a church, bell tower or chapel on the parcel that contains this modern outline, so the component is carried back to this edition. Its height is the Today estimate, assuming the structure persisted. The atlas draws no house façade on it.',
+                'it': 'Il catasto del 1808 registra una chiesa, un campanile o una cappella sulla particella che contiene questa sagoma moderna: l’elemento è quindi riportato a questa edizione. L’altezza è la stima odierna, nell’ipotesi che la struttura sia rimasta. L’atlante non vi disegna una facciata domestica.',
+            }
+        else:
+            note = {
+                'en': 'This modern outline rises at least 20 m and lies inside one 1808 parcel. The storey rule for housing does not apply to such a building, so it is carried back with its Today height, assuming it persisted.',
+                'it': 'Questa sagoma moderna, alta almeno 20 m, ricade in una sola particella del 1808. La regola dei piani per l’edilizia abitativa non vale per un edificio simile, che è quindi riportato con l’altezza odierna nell’ipotesi che sia rimasto.',
+            }
+        key = evidence.key('c', 'persisted', note, {
+            'position': ['epfl-1808', 'openstreetmap'], 'footprint': ['epfl-1808', 'openstreetmap'],
+            'height': height_ids, 'roof': ['epfl-1808'], 'appearance': ['epfl-1808'], 'date': ['epfl-1808']})
+        monument = parcel != 'tower' and geometry_id(parcel) not in context.religious
+        changes = dict(height_source=PERSISTED_SOURCE, height_method=row['source'],
+                       facade_type=modern_facade(row['type'], row['source']) if monument else 'none', evidence_id=key,
+                       **({} if parcel == 'tower' else {'parcel_id': parcel}),
+                       **grades({attribute: 'C' for attribute in ATTRIBUTES}))
+        return changes, round(row['height'], 2)
+
+    def storey_rule(self, kind, identifier, edition, footprint, stock_height):
+        """Changes and height for stock kept where no 1808 parcel or block exists.
+
+        A church, a tower or a component that rises at least 20 m keeps its Today height. Other outlines take the
+        parcel pipeline's storey rule for a footprint without comparable surveyed neighbours: two storeys below
+        50 m², three below 180 m² and four above, at 3.1 m each. The comparable neighbours are 1808 buildings,
+        which these outlines are not. In 1500 housing above two storeys is one storey lower, as for the blocks.
+        """
+        evidence = self.evidence
+        row = today_row(self.today, identifier, stock_height) if identifier in self.today else None
+        reason_en, reason_it = STOREY_NOTES[kind]
+        grade = grades({attribute: 'C' for attribute in ATTRIBUTES}, appearance='D', date='D')
+        if row and (row['type'] in TALL_TYPES or row['height'] >= MONUMENT_HEIGHT):
+            surveyed = row['source'].startswith(('arpav', 'ctrn'))
+            note = {
+                'en': f'{reason_en} It is a church or tower, or rises at least 20 m, and the storey rule describes housing, so it keeps its Today height, assuming it persisted.',
+                'it': f'{reason_it} È una chiesa o una torre, o supera i 20 m, e la regola dei piani descrive le abitazioni: mantiene quindi l’altezza odierna, nell’ipotesi che sia rimasto.',
+            }
+            key = evidence.key('k', 'kept-tall', note, {
+                **{attribute: ['openstreetmap'] for attribute in ATTRIBUTES},
+                'height': ['arpav-ctrn-edifici'] if surveyed else ['openstreetmap']})
+            changes = dict(height_source=TYPOLOGY_SOURCE, height_method=row['source'],
+                           facade_type='none' if row['type'] in TALL_TYPES else modern_facade(row['type'], row['source']),
+                           evidence_id=key, **grade)
+            return changes, round(row['height'], 2)
+        area = footprint.area
+        storeys = 2 if area < 50 else 3 if area < 180 else 4
+        note = {
+            'en': f'{reason_en} Its height follows the storey rule of the 1808 parcel pipeline for a footprint without comparable surveyed neighbours: {storeys} storeys at 3.1 m each (two below 50 m², three below 180 m², four above).',
+            'it': f'{reason_it} L’altezza segue la regola dei piani della pipeline particellare del 1808 per una sagoma senza confronti rilevati vicini: {storeys} piani di 3,1 m (due sotto i 50 m², tre sotto i 180 m², quattro oltre).',
+        }
+        if edition == 0 and storeys > 2 and area < INSTITUTIONAL_AREA:
+            storeys -= 1
+            note = {
+                'en': note['en'] + f' In 1500, as for the block roof units, housing above two storeys is modeled one storey lower: {storeys} storeys.',
+                'it': note['it'] + f' Nel 1500, come per le unità di tetto degli isolati, le abitazioni oltre i due piani sono ridotte di un piano: {storeys} piani.',
+            }
+        key = evidence.key('s', 'typology', note, {
+            **{attribute: ['openstreetmap'] for attribute in ATTRIBUTES}, 'height': TYPOLOGY})
+        changes = dict(height_source=TYPOLOGY_SOURCE, height_method='footprint-area', evidence_id=key, **grade,
+                       **({'facade_type': modern_facade(row['type'], row['source'])} if row else {}))
+        return changes, round(storeys * STOREY, 2)
+
+
+def kept_reason(identifier, edition, bespoke, extra, special):
+    """Why a stock wall keeps its own massing, if it does."""
+    return (','.join(bespoke[edition][identifier]) if identifier in bespoke.get(edition, {}) else
+            'held' if (edition, identifier) in extra else
+            'special:' + special[edition][identifier] if identifier in special.get(edition, {}) else None)
+
+
+def kept_heights(carryback, classes, pieces, stock_heights, bespoke, extra, special, plan, exceptions=None):
+    """Plan pipeline heights for the stock walls kept where no 1808 parcel or block exists. Walls with their own
+    treatment keep their massing. Returns those exceptions by edition with the reason."""
+    exceptions = exceptions or defaultdict(dict)
+    for (identifier, edition), geometries in sorted(pieces.items()):
+        kind = classes[edition].get(identifier)
+        if kind not in STOREY_NOTES:
+            continue
+        reason = kept_reason(identifier, edition, bespoke, extra, special)
+        if reason:
+            exceptions[edition][identifier] = reason
+            continue
+        plan[identifier][edition] = carryback.storey_rule(kind, identifier, edition, union_all(geometries),
+                                                          stock_heights[identifier])
+    return exceptions
+
+
+def restyled_runs(plan):
+    """The editions, source and height of each restyled ID, for the review downloads."""
+    runs = {}
+    for identifier, editions in plan.items():
+        groups = defaultdict(list)
+        for edition, (changes, height) in sorted(editions.items()):
+            groups[changes['height_source'], height].append(edition)
+        runs[identifier] = [(group, source, height) for (source, height), group in groups.items()]
+    return runs
+
+
+def integrate_parcels(buildings, periods, context, carryback, masks, omitted, bespoke, extra, special, building, evidence):
+    """Replace the 1846–1913 stock inside the six sestieri with the 1808 parcel volumes."""
+    project = context.project
+    parcels = carryback.parcels
+    sites = carryback.sites
+
+    # Dated event footprints in the 1846–1913 editions.
+    removals = defaultdict(list)
+    for event_id, way in DEMOLITION_SITES.items():
+        removals[event_id] = [context.way(way)]
+    for event_id in ('campo-manin-san-paternian', 'santa-lucia-church-demolished'):
+        removals[event_id] = [context.epfl[item['id']][1] for ref in context.events[event_id]['geometryRef']
+                              if ref['type'] == 'epfl-1808' for item in ref['features']]
+    # The traced c. 1886 yard extent clears the houses for the first station. It has no building footprint.
+    station, = (ref for ref in context.events['santa-lucia-first-station']['geometryRef'] if ref['type'] == 'repo')
+    cannaregio = json.loads((ROOT / station['file']).read_text())['features']
+    removals['santa-lucia-first-station'] = [project(shape(item['geometry'])) for item in cannaregio
+                                             if item['properties']['id'] in station['ids']]
+    for event_id in sites:
+        removals[event_id] = [sites[event_id]]
+    cuts = {event_id: union_all([context.way(way).buffer(width, cap_style='flat') if width else context.way(way)
+                                 for way, width in ways]) for event_id, ways in STREET_CUTS.items()}
+    for event_id in [*removals, *cuts]:
+        evidence.event(context.events[event_id])
+
+    pieces, others, stock_heights = stock_pieces(buildings, PARCEL_EDITIONS, project)
+    classes = defaultdict(dict)
+    plan = defaultdict(dict)
+    for (identifier, edition), geometries in sorted(pieces.items()):
+        kind = carryback.kind(identifier, edition, union_all(geometries), stock_heights[identifier], bespoke, extra, special)
+        classes[edition][identifier] = kind
+        if kind.startswith(('event:', 'persisted:')):
+            plan[identifier][edition] = carryback.carried(kind, identifier, stock_heights[identifier])
+    exceptions = kept_heights(carryback, classes, pieces, stock_heights, bespoke, extra, special, plan)
+
+    retire(buildings, {identifier: {edition for edition in PARCEL_EDITIONS if classes[edition].get(identifier) == 'retired'}
+                       for identifier in {i for rows in classes.values() for i, kind in rows.items() if kind == 'retired'}})
+
+    # Cut parcels around everything else that stands in each edition, and out of its water.
+    cutters = {}
+    for edition in PARCEL_EDITIONS:
+        kept = [union_all(geometries) for (identifier, e), geometries in pieces.items()
+                if e == edition and classes[edition][identifier] != 'retired']
+        street = [geometry for event_id, geometry in cuts.items() if edition in context.slots(event_id, 'after')]
+        parts = [*others[edition], *kept, *omitted.get(edition, []), *street,
+                 *cells(masks[edition]), *cells(edition_water(context, periods, edition))]
+        cutters[edition] = STRtree([part for geometry in parts for part in polygons(make_valid(geometry))])
+
+    removed = defaultdict(set)
+    for event_id, geometries in removals.items():
+        site_tree = STRtree(geometries)
+        for props, geometry in parcels:
+            if any(geometry.intersection(geometries[i]).area >= 0.5 * geometry.area
+                   for i in site_tree.query(geometry, predicate='intersects')):
+                removed[props['id']].add(event_id)
+    for event_id, gids in DEMOLISHED_PARCELS.items():
+        for props, _ in parcels:
+            if geometry_id(props['id']) in gids:
+                removed[props['id']].add(event_id)
+
+    emitted = defaultdict(int)
+    for props, geometry in parcels:
+        identifier = props['id']
+        gid = geometry_id(identifier)
+        runs = []
+        for edition in range(max(2, props['first']), min(5, props['last']) + 1):
+            # A parcel cites a demolition while it still stands, and a street cut once the cut applies.
+            cited = frozenset(event_id for event_id in removed[identifier]
+                              if edition in context.slots(event_id, 'before'))
+            if any(edition in context.slots(event_id, 'after') for event_id in removed[identifier]):
+                visible = None
+            else:
+                tree = cutters[edition]
+                nearby = tree.geometries.take(tree.query(geometry, predicate='intersects'))
+                visible = geometry.difference(union_all(nearby)) if len(nearby) else geometry
+                cited |= {event_id for event_id, cut in cuts.items()
+                          if edition in context.slots(event_id, 'after') and geometry.intersects(cut)}
+            if runs and runs[-1][1] == edition - 1 and runs[-1][3] == cited and (
+                    (visible is None and runs[-1][2] is None) or
+                    (visible is not None and runs[-1][2] is not None and visible.equals(runs[-1][2]))):
+                runs[-1] = (runs[-1][0], edition, runs[-1][2], cited)
+            else:
+                runs.append((edition, edition, visible, cited))
+        note = props['note']
+        if gid in context.religious:
+            labels = context.religious[gid]
+            note = {
+                'en': note['en'] + ' The 1808 register lists this parcel as ' + ', '.join(RELIGIOUS[q][0] for q in labels) +
+                      '. The atlas draws no house façade on it.',
+                'it': note['it'] + ' Il catasto del 1808 registra questa particella come ' + ', '.join(RELIGIOUS[q][1] for q in labels) +
+                      '. L’atlante non vi disegna una facciata domestica.',
+            }
+        key = evidence.key('p', 'parcel', note, props['sources'])
+        lon, lat = context.geographic(*geometry.centroid.coords[0])
+        common = dict(height_source=PARCEL_SOURCE, facade_type='none' if gid in context.religious else props['type'],
+                      evidence_id=key, ridge_deg=ridge_bearing(lon, lat, props['ridge_deg']),
+                      **grades(props['grades']))
+        for first, last, visible, cited in runs:
+            if visible is None:
+                continue
+            dated = {'event_ids': ','.join(sorted(cited))} if cited else {}
+            # Small register polygons such as shops and stair towers stay whole. Cut remainders need 18 m².
+            for part in substantial(visible, PARCEL_MIN_AREA if visible.equals(geometry) else MIN_AREA):
+                building(first, last, part, props['height'], tone(identifier), identifier, part.representative_point(),
+                         base=props.get('base', 0), wall_decimals=7, **common, **dated)
+                emitted[first, last] += 1
+
+    summary = {
+        'byEdition': classes,
+        'plan': plan,
+        'storeyRuleExceptions': exceptions,
+        'removedParcels': {identifier: sorted(events) for identifier, events in sorted(removed.items()) if events},
+        'parcelRuns': sum(emitted.values()),
+    }
+    return summary
+
+
+def integrate_blocks(buildings, periods, context, carryback, masks, omitted, bespoke, extra, special, building, evidence):
+    """Replace the 1500 and c. 1729 stock inside the six sestieri with the block-group roof units.
+
+    The units are cut around the walls that stay, the masks of each edition (dated water, landmark sites and
+    the footprints of later or omitted stock) and the edition water. A group outline is drawn only where the
+    group has no roof units: the Giudecca traces and the restored predecessors of the Trinità and the Dogana.
+    """
+    project = context.project
+    units, traces, catalogue = {}, {}, {}
+    for edition, name in BLOCK_FILES.items():
+        with gzip.open(DATA / name, 'rt') as source:
+            collection = json.load(source)
+        catalogue.update(collection['sources'])
+        roofed = {item['properties']['block_id'] for item in collection['features'] if item['properties']['kind'] == 'roof-unit'}
+        units[edition] = [(item['properties'], make_valid(project(shape(item['geometry']))))
+                          for item in collection['features']
+                          if item['properties']['kind'] == 'roof-unit' or item['properties']['id'] not in roofed]
+        traces[edition] = union_all([geometry for props, geometry in units[edition] if props['kind'] == 'block-group'])
+    trees = {edition: STRtree([geometry for _, geometry in rows]) for edition, rows in units.items()}
+    # The traced c. 1729 Arsenale basins are approximate and do not mask the units (docs/period-city-blocks.md).
+    basins = union_all([project(shape(item['geometry'])) for item in
+                        json.loads((ROOT / 'data/district-work/castello.json').read_text())['features']
+                        if item['properties']['id'] in ARSENALE_BASINS])
+    basin_units = {}
+
+    pieces, others, stock_heights = stock_pieces(buildings, BLOCK_EDITIONS, project)
+    classes = defaultdict(dict)
+    plan = defaultdict(dict)
+    exceptions = defaultdict(dict)
+    for (identifier, edition), geometries in sorted(pieces.items()):
+        footprint = union_all(geometries)
+        if identifier in bespoke.get(edition, {}) or (edition, identifier) in extra or identifier in special.get(edition, {}):
+            kind = ('bespoke' if identifier in bespoke.get(edition, {}) or (edition, identifier) in extra
+                    else 'special:' + special[edition][identifier])
+            # Outside the cadastre and on later ground such a wall would otherwise take the storey rule.
+            if not context.coverage.contains(footprint.representative_point()) or \
+                    context.register_share(footprint) < REGISTER_SHARE:
+                exceptions[edition][identifier] = kept_reason(identifier, edition, bespoke, extra, special)
+        elif footprint.intersection(traces[edition]).area >= 0.5 * footprint.area:
+            # A traced group without roof units stands here, such as the Giudecca frontages.
+            kind = 'retired'
+        else:
+            kind = carryback.kind(identifier, edition, footprint, stock_heights[identifier], bespoke, extra, special)
+            # A church, tower or monument is carried back only where the edition's roof units show built ground.
+            # The block export leaves later constructions, such as the Procuratie Nuove in 1500, open.
+            if kind.startswith(('event:', 'persisted:')) and sum(
+                    footprint.intersection(trees[edition].geometries[i]).area
+                    for i in trees[edition].query(footprint, predicate='intersects')) < 0.5 * footprint.area:
+                kind = 'retired'
+        classes[edition][identifier] = kind
+        if kind.startswith(('event:', 'persisted:')):
+            plan[identifier][edition] = carryback.carried(kind, identifier, stock_heights[identifier])
+    exceptions = kept_heights(carryback, classes, pieces, stock_heights, bespoke, extra, special, plan, exceptions)
+    retire(buildings, {identifier: {edition for edition in BLOCK_EDITIONS if classes[edition].get(identifier) == 'retired'}
+                       for identifier in {i for rows in classes.values() for i, kind in rows.items() if kind == 'retired'}})
+
+    # Cut the units around everything else that stands in each edition, and out of its water. Each cutter keeps
+    # its category so that the summary can say why a unit draws no wall.
+    cutters = {}
+    for edition in BLOCK_EDITIONS:
+        kept = [union_all(geometries) for (identifier, e), geometries in pieces.items()
+                if e == edition and classes[edition][identifier] != 'retired']
+        # A wall with its own façade keeps the open modern lane or campo in front of it: the units are cut back
+        # where they reach into modern open space within the clearance that src/ordinary-facades.js needs.
+        stock = [union_all(geometries) for (_, e), geometries in pieces.items() if e == edition]
+        stock_tree = STRtree(stock)
+        for (identifier, e), geometries in pieces.items():
+            if e != edition or classes[edition][identifier].split(':')[0] not in ('bespoke', 'special'):
+                continue
+            wall = union_all(geometries)
+            apron = wall.buffer(FACADE_CLEARANCE, join_style='mitre')
+            kept.append(apron.difference(union_all(stock_tree.geometries.take(stock_tree.query(apron, predicate='intersects')))))
+        parts = [('walls', geometry) for geometry in [*others[edition], *kept]] + \
+                [('masks', geometry) for geometry in [*omitted.get(edition, []), *cells(masks[edition])]] + \
+                [('water', geometry) for geometry in cells(edition_water(context, periods, edition))]
+        rows = [(category, part) for category, geometry in parts for part in polygons(make_valid(geometry))]
+        cutters[edition] = ([category for category, _ in rows], STRtree([part for _, part in rows]))
+
+    emitted = defaultdict(int)
+    hidden = defaultdict(lambda: defaultdict(int))
+    parcel_records = {props['id']: props for props, _ in carryback.parcels}
+    parcel_areas = {props['id']: geometry.area for props, geometry in carryback.parcels}
+    for edition in BLOCK_EDITIONS:
+        categories, tree = cutters[edition]
+        for props, geometry in units[edition]:
+            identifier = props['id']
+            group = props['kind'] == 'block-group'
+            parcel = None if group else identifier[len('roof-'):-len(props['block_id']) - 1]
+            # Where the export's mask for a later construction took most of the 1808 parcel, the parcel belongs to
+            # that building, such as the Procuratie Nuove in 1500, and its remaining strips are not drawn.
+            later = [event_id for event_id in props['events'] if context.events[event_id]['kind'] == 'construction'
+                     and edition in context.slots(event_id, 'before')]
+            if later and parcel in parcel_areas and geometry.area < 0.5 * parcel_areas[parcel]:
+                hidden[edition]['later-construction'] += 1
+                continue
+            nearby = tree.query(geometry, predicate='intersects')
+            visible = geometry.difference(union_all(tree.geometries.take(nearby))) if len(nearby) else geometry
+            # A cut remainder narrower than about 3 m would stand as a thin wall along the edge of a kept building,
+            # a landmark site or a canal, where the 1808 outline and the modern one disagree by a metre or two. The
+            # pieces of a unit that the export's event masks already split are held to the same width.
+            whole = visible.equals(geometry) and geometry.geom_type == 'Polygon'
+            parts = [part for part in substantial(visible, PARCEL_MIN_AREA if whole else MIN_AREA)
+                     if whole or not part.buffer(-CUT_HALF_WIDTH).is_empty]
+            if not parts:
+                cover = defaultdict(float)
+                for index in nearby:
+                    cover[categories[index]] += geometry.intersection(tree.geometries[index]).area
+                hidden[edition][max(cover, key=cover.get) if cover else 'sliver'] += 1
+                continue
+            religious = context.religious.get(geometry_id(parcel)) if parcel else None
+            note = props['note']
+            height = props['height']
+            basin = geometry.intersection(basins).area / geometry.area
+            if basin >= BASIN_SHARE:
+                basin_units[f'{edition}/{identifier}'] = round(basin, 2)
+                note = {
+                    'en': note['en'] + f' {round(basin * 100)}% of this 1808 building lies inside the traced c. 1729 Arsenale basins. '
+                                       'Whether it stood in this edition needs a dated plan of the Arsenale.',
+                    'it': note['it'] + f' Il {round(basin * 100)}% di questo edificio del 1808 ricade nelle darsene dell’Arsenale tracciate per il 1729 circa. '
+                                       'Per stabilire se esistesse in questa edizione serve una pianta datata dell’Arsenale.',
+                }
+            if religious:
+                note = {
+                    'en': note['en'] + ' The 1808 register lists this parcel as ' + ', '.join(RELIGIOUS[q][0] for q in religious) +
+                          '. The atlas draws no house façade on it.',
+                    'it': note['it'] + ' Il catasto del 1808 registra questa particella come ' + ', '.join(RELIGIOUS[q][1] for q in religious) +
+                          '. L’atlante non vi disegna una facciata domestica.',
+                }
+                # The 1500 storey reduction describes housing, so a church, tower or chapel keeps the 1808 estimate.
+                record = parcel_records.get(parcel)
+                if edition == 0 and record and record['height'] - props.get('base', 0) > height - props.get('base', 0):
+                    height = record['height']
+                    note = {
+                        'en': note['en'] + ' It is not housing, so it keeps the 1808 eaves estimate.',
+                        'it': note['it'] + ' Non è un’abitazione: mantiene la stima della gronda del 1808.',
+                    }
+            for event_id in props['events']:
+                evidence.event(context.events[event_id])
+            key = evidence.key('b', 'block-group' if group else 'block', note, props['sources'])
+            lon, lat = context.geographic(*geometry.centroid.coords[0])
+            common = dict(height_source=BLOCK_SOURCE, evidence_id=key, ridge_deg=ridge_bearing(lon, lat, props['ridge_deg']),
+                          **grades(props['grades']))
+            # Group outlines take the height fallback of src/facade-types.js.
+            if not group:
+                common['facade_type'] = 'none' if religious else props['type']
+            if props['events']:
+                common['event_ids'] = ','.join(sorted(props['events']))
+            for part in parts:
+                building(edition, edition, part, height, tone(identifier), identifier, part.representative_point(),
+                         base=props.get('base', 0), wall_decimals=7, **common)
+                emitted[edition] += 1
+
+    return {
+        'byEdition': classes,
+        'plan': plan,
+        'storeyRuleExceptions': exceptions,
+        'blockWalls': {str(edition): count for edition, count in sorted(emitted.items())},
+        'blocksWithoutWall': {str(edition): dict(sorted(rows.items())) for edition, rows in sorted(hidden.items())},
+        'arsenaleBasinOverlap': dict(sorted(basin_units.items())),
+        'sources': catalogue,
+    }
+
+
+def stock_classes(classes):
+    """Count the stock walls of each edition by class."""
+    return {str(edition): dict(sorted(
+        {kind.split(':')[0]: sum(1 for value in rows.values() if value.split(':')[0] == kind.split(':')[0])
+         for kind in rows.values()}.items())) for edition, rows in sorted(classes.items())}
+
+
+def kept_stock(classes):
+    """Stock walls the 1500–1913 integrations kept, by class. Outside the six sestieri, one list covers all six editions."""
+    outside = sorted({identifier for rows in classes.values() for identifier, kind in rows.items()
+                      if kind == 'outside-1808-coverage'})
+    editions = {}
+    for edition, rows in sorted(classes.items()):
+        groups = defaultdict(dict)
+        for identifier, kind in sorted(rows.items()):
+            if kind in ('retired', 'outside-1808-coverage'):
+                continue
+            group, _, detail = kind.partition(':')
+            groups[group][identifier] = detail or True
+        editions[str(edition)] = {group: rows if any(value is not True for value in rows.values()) else sorted(rows)
+                                  for group, rows in sorted(groups.items())}
+    return {'outside-1808-coverage': outside, **editions}
+
+
+def write_overrides(classes, blocks, parcels, bespoke, modern, carried_back, event_water, omitted, held, frozen, trimmed):
+    """Record how the bake treated each override (data/period-city/bake-overrides.json)."""
+    eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
+    OVERRIDES.write_text(json.dumps(dict(
+        note='Written by scripts/city-geography.py. See docs/period-city.md.',
+        stockClasses=stock_classes(classes),
+        keptStock=kept_stock(classes),
+        blockWalls={eras[int(edition)]: count for edition, count in blocks['blockWalls'].items()},
+        blocksWithoutWall={eras[int(edition)]: rows for edition, rows in blocks['blocksWithoutWall'].items()},
+        arsenaleBasinOverlap=blocks['arsenaleBasinOverlap'],
+        storeyRuleExceptions={eras[edition]: dict(sorted(rows.items())) for edition, rows in
+                              sorted({**blocks['storeyRuleExceptions'], **parcels['storeyRuleExceptions']}.items())},
+        bespokeWalls={eras[edition]: rows for edition, rows in sorted(bespoke.items())},
+        removedParcels=parcels['removedParcels'],
+        omittedStockMasks={eras[edition]: count for edition, count in sorted(omitted.items())},
+        heldWallVariants=[[eras[edition], identifier] for edition, identifier in held],
+        eventSurfaces=event_water,
+        registerTrimmedTraces=trimmed,
+        pipelineHeights={eras[edition]: count for edition, count in sorted(modern['applied'].items())},
+        modernKept={eras[edition]: rows for edition, rows in sorted(modern['kept'].items())},
+        omittedIn1997=modern['omitted'],
+        carriedBackTo1997=carried_back,
+        parcelWalls=parcels['parcelRuns'],
+        frozenDraws=frozen,
+    ), ensure_ascii=False, separators=(',', ':'), sort_keys=True) + '\n')
+
+
+DRAWS = ROOT / 'public' / 'reviews' / 'building-draws.json'
+FROZEN_NOTE = {
+    'en': 'These rows were drawn from the modern-outline tiles. The 1808 parcels replaced their walls in this edition, so the rows are frozen historical samples. Each maps to the wall now drawn at its anchor, where one exists.',
+    'it': 'Queste righe sono state estratte dalle tessere con le sagome moderne. In questa edizione i lotti del 1808 ne hanno sostituito i muri: le righe restano come campioni storici congelati. Ciascuna rimanda al muro ora disegnato nel suo punto di riferimento, se esiste.',
+}
+FROZEN_BLOCK_NOTE = {
+    'en': 'These rows were drawn from the modern-outline tiles. The block-group roof units, carried back from the 1808 cadastre, replaced their walls in this edition, so the rows are frozen historical samples. Each maps to the wall now drawn at its anchor, where one exists.',
+    'it': 'Queste righe sono state estratte dalle tessere con le sagome moderne. In questa edizione le unità di tetto degli isolati, desunte dal catasto del 1808, ne hanno sostituito i muri: le righe restano come campioni storici congelati. Ciascuna rimanda al muro ora disegnato nel suo punto di riferimento, se esiste.',
+}
+
+
+def freeze_draws(buildings, classes, project):
+    """Mark fixed draws whose stock wall the parcels or blocks retired, with the wall at each anchor as successor."""
+    eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
+    sources = {PARCEL_SOURCE: PARCEL_EDITIONS, BLOCK_SOURCE: BLOCK_EDITIONS}
+    replacements = defaultdict(list)
+    for item in buildings:
+        props = item['properties']
+        if props['tier'] == 'wall' and props.get('height_source') in sources and props['base'] == 0:
+            for edition in sources[props['height_source']]:
+                if props['first'] <= edition <= props['last']:
+                    replacements[edition].append((props['building_id'], make_valid(project(shape(item['geometry'])))))
+    trees = {edition: STRtree([geometry for _, geometry in rows]) for edition, rows in replacements.items()}
+    draws = json.loads(DRAWS.read_text())
+    frozen = 0
+    for packet in draws['packets']:
+        edition = eras.index(packet['eraId'])
+        packet.pop('frozen', None)
+        if edition not in (*BLOCK_EDITIONS, *PARCEL_EDITIONS):
+            continue
+        rows = {}
+        for identifier, lng, lat, *_ in packet['ordinary']:
+            if classes[edition].get(identifier) != 'retired':
+                continue
+            point = project(Point(lng, lat))
+            hits = [replacements[edition][i][0] for i in trees[edition].query(point, predicate='intersects')]
+            rows[identifier] = sorted(hits)[0] if hits else None
+        if rows:
+            packet['frozen'] = dict(note=FROZEN_BLOCK_NOTE if edition in BLOCK_EDITIONS else FROZEN_NOTE, successors=rows)
+            frozen += len(rows)
+    DRAWS.write_text(json.dumps(draws, ensure_ascii=False, separators=(',', ':')) + '\n')
+    return frozen

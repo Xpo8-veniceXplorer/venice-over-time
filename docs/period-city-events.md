@@ -1,0 +1,119 @@
+# Dated events for the citywide rebuild
+
+[`data/period-city/events.json`](../data/period-city/events.json) lists 129 dated changes to land, water, block extents or building presence that a rooftop camera would see. The citywide pipelines use it to carry the 1808 cadastre forward to 1846–1913 and back to 1500 and c. 1729, and to take 1997 back from the CTRN survey. It answers step 3 of [Research before modeling](citywide-3d-delivery-plan.md#research-before-modeling). [`test/period-city-events.test.js`](../test/period-city-events.test.js) checks the schema.
+
+## Method
+
+**Reuse first.** The district notes, district packets, edition sources, landmark notes, `data/places.json` and the dated surfaces of the city bake were read before any new research. Every event that rests on that work names the repository files in `repoEvidence` and cites the same external records they cite. Geometry points at existing features where they exist: surface IDs in `public/city/revisions.geojson` (the output of `scripts/city-geography.py`), feature IDs in `data/district-work/`, and stock footprint IDs in the bake script.
+
+**Then the gaps.** The online research used three kinds of source:
+
+- Studies that cite archive records: Svalduz and Carraro in *Insula Quaderni* 17, Galeazzo in *Ateneo Veneto* (2019), Randolfi in *Insula Quaderni* 4, and Menichelli.
+- Primary records that could be read online: the *Gazzetta di Venezia* for 1870–1899 on archive.org, the 1808 register transcribed by EPFL, and dated plans and photographs already registered in the atlas.
+- Secondary histories and lists, cited as such.
+
+**The 1808 check.** The Napoleonic cadastre is a dated survey that falls between the c. 1729 and 1846 editions. Its sheets record surveys of 1808–09, so ranges bracketed by it use 1808 as the earliest year and 1809 as the latest. Every canal fill was tested against it. Each present street on a filled course was taken from OpenStreetMap (Overpass, 27 November 2026). Points were sampled about every 4 m along it, and the EPFL 1808 class under each point was recorded: water, street, building or courtyard. The shares are quoted in each record. Above about 40% water, the canal was still open in 1808. Below 5% water, with mostly street or building, it was already filled. Water at the very ends of a street, where it meets a surviving canal, is discounted; this applies to Via Eugenia (7%) and Santi Apostoli (6%). Anything else between is inconclusive. Those records have no primary record and say why.
+
+Three canals were checked differently. The Rio de Sant’Andrea was checked at its western end. The Rio de la Crea, whose surviving street is a 9 m stub, was checked against the 1808 water polygon on its filled reach. The San Leonardo and Rio de la Crea records carry the changed reach as a polygon, and the full route is only the `site`. The vector edition is weakest at canal banks (its authors aligned it to OSM), so the 1808 sheets themselves still need a check (see open items).
+
+**Fields.** `earliest` and `latest` are the supported bounds of the change, from its first visible works to the first record of the completed state. `effect` assigns each edition slot (0 = 1500 … 7 = Today) to `before` or `after`. A slot whose nominal year falls inside the range carries an `effectNote` with the chosen default and how to settle it. Nominal years are 1500, 1729, 1846, 1863, 1886, 1913, 1997 and 2026. `geometryRef` is a list. Each entry has a role (`before`, `after`, `both` or `site`) and one of four types: an OSM way, relation or node; a repository feature ID; EPFL 1808 feature IDs with their `geometry_id` (null for water and street features, which have none); or a lon/lat polygon with its derivation. `primaryRecord.inspected` says whether the record itself was read for this list. A record cited only through a study stays `false`.
+
+**Kinds.** The seven kinds in the brief are used, plus `canal-cut` for four changes that turn land into water: the Rio Novo, the removal of the Arsenale Isolotto, the reopened Rio de la Crea and the three-way break of the Sacca San Biagio. None of the seven fits these, and a pipeline has to treat them as the reverse of a fill.
+
+**Date grades.** These follow the plan's [accuracy standard](citywide-3d-delivery-plan.md#accuracy-standard):
+
+- **A:** a primary record read online fixes the dates. The test enforces this. There are 8: the railway bridge, the Strada Nova from Santi Apostoli to Santa Sofia, Campo Manin, the Arsenale dry docks and their 1887–90 extension, Via XXII Marzo, the first Molino Stucky and the 1901–08 Pescheria.
+- **B:** a dated depiction brackets the change, a study cites a specific dated record that was not read, or two independent secondary sources agree. There are 35.
+- **C:** a single secondary account, compiled lists from one author, or brackets between plans of unknown survey date. There are 86.
+
+Every canal fill taken from the two lists is C, because the Conoscere Venezia list and the Wikipedia list both come from Zucchetta and are not independent. Via Eugenia is B: a decree is cited and the 1808 survey agrees. Where the 1808 survey contradicts a listed year, the record says so and the range is narrowed.
+
+## Coverage
+
+Each event goes into one bucket:
+
+- **1500→1808:** `latest` ≤ 1808.
+- **1808→1913:** `earliest` ≥ 1808 and `latest` ≤ 1913.
+- **1913→1997:** `earliest` ≥ 1913 and `latest` ≤ 1997.
+- **After 1997:** `earliest` > 1997.
+- **Across:** any range that crosses 1808, 1913 or 1997.
+
+Area rows count an event once in each area it names, so they sum to more than the bottom row. San Marco includes San Giorgio Maggiore, and Castello includes Sant’Elena.
+
+| Area | 1500→1808 | 1808→1913 | 1913→1997 | After 1997 | Across | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Cannaregio | 8 | 14 | 3 | 2 | 2 | 29 |
+| Castello | 4 | 8 | 3 | 0 | 6 | 21 |
+| Dorsoduro | 5 | 11 | 2 | 0 | 3 | 21 |
+| Giudecca | 2 | 7 | 4 | 2 | 1 | 16 |
+| San Marco | 12 | 10 | 3 | 0 | 2 | 27 |
+| San Polo | 4 | 5 | 0 | 0 | 1 | 10 |
+| Santa Croce | 0 | 5 | 8 | 1 | 1 | 15 |
+| All events | 32 | 57 | 20 | 4 | 16 | 129 |
+
+The 16 events that cross a boundary are:
+
+- seven that straddle 1808, mostly canal fills and the Napoleonic gardens
+- the San Giorgio harbour wall and the Santa Marta beach, which also straddle 1808 and are each bracketed between two depictions
+- the Rio Morto, the Rio dei Sechi, the Marittima western mole, the Junghans factory, the Piemonte dock and the later Sant’Elena fill, each of which crosses 1913
+- the Fenice reconstruction, which runs from 1996 to 2003
+
+By kind, there are 44 canal fills, 39 constructions, 13 reclamations, 12 demolitions, 9 bridges, 6 quays, 4 canal cuts and 2 street cuts.
+
+Five events end after 17 September 1997: the Fenice reconstruction (1996–2003), the reopening of the Rio de la Crea, the Junghans conversion, the second ex-Fregnan lot and the Ponte della Costituzione. They are kept because 1997 comes from modern surveys, and these changes must be removed from them.
+
+## What the 1808 check changed
+
+- **Rio di San Leonardo was filled in two stages.** Ughi shows the whole reach open. At 1 m sampling, the 1808 vector shows water for the first 55 m east of the Cannaregio Canal and street from there to the eastern end. Each reach has its own polygon, split at 56 m. The 1787 date in one list fits the eastern reach and the 1818 date fits the western one, but neither list names a reach, so the assignment is provisional until the original sheet is checked. The atlas result is the same either way (water in c. 1729, street in 1846).
+- **Via Eugenia (Via Garibaldi) was already a street in 1808.** The share is 93% street along way 987533468. This supports the 1807 date and rules out 1810–12.
+- **Rio Barba Frutariol and Rio dei Nomboli were still open in 1808.** This rules out the 1806 and 1802–05 dates in the Wikipedia list. Their ranges now start at 1808.
+- **Fills dated before 1808 are confirmed** at San Paternian, Bagatin, Persemolo, Santi Apostoli, Franceschi, Sant’Antonin, San Tomà, Parucheta, Pergola, Lanza, Assassini and Mandola. Rio Terà Sant’Andrea is street in 1808 too, consistent with the c. 1500 date for that reach.
+
+The Sacca della Misericordia is not an event. Galeazzo (2019, p. 54) shows that Contin's 1607 proposal to fill it was never carried out, so it stays water in every edition.
+
+## Defaults that need checking
+
+These are the slots where the evidence does not settle the state. Each record carries the default and the source that would settle it.
+
+- **Rio Morto (Rio Terà Farsetti):** 1915 against 1851, affecting 1846 to 1913. The default keeps the water until 1913.
+- **Fills straddling 1846:** Lista di Spagna, San Silvestro, Carampane and Pensieri default to the majority date. Rio Terà del Cristo and Drio la Chiesa are unresolved between 1818 and 1850. Romanelli’s 1818 covers only the Guglie–Anconetta reach of the Do Ponti. Check the plan revised through 1846 and the Austrian sheets.
+- **Maddalena in 1500 and San Paternian in c. 1729.** Check the woodcut and Ughi.
+- **Rio dei Sechi:** a partial fill before 1898 at an unknown place.
+- **Ala Napoleonica in 1846 and c. 1863.** Correr dates completion only to the Austrian period.
+- **Cotonificio Veneziano and Junghans in c. 1886 and 1913:** first mill and first Giudecca plant undated.
+- **Arsenale Piemonte dock in 1913.** The event defaults to before, but the bake shows the headland in 1913. One of them has to change once the 1903–17 works are dated.
+- **Marittima western mole doubling (1907–15)** in 1913, and **Sant’Elena’s fill after 1911** in 1913. Both default to before, which matches the bake. The Sant’Elena fill has no dated depiction between 1913 and the August 1996 aerial. Its footprint is the part of the 1997 trace outside the 1913 traces and the parade ground. The Baedeker neatline clips the 1913 trace on the east, so that edge may include older land.
+- **Rio de la Crea:** only the last ~57 m before the Cannaregio Canal was filled in 1834 and reopened. The 1998 decision and the 21 July 2012 OSM mapping bound the reopening; 1997 keeps the street.
+- **Molino Stucky:** the first mill (1883–84) is dated by the *Gazzetta*. The later phases (1890–96, 1907, 1920–25) rest on one secondary history, and the c. 1886 trace is an approximate group.
+
+## Not yet covered
+
+These visible changes were found but not entered, because no dated source was read for them:
+
+- the Procuratie Vecchie and the Clock Tower wings, which the bake already starts in c. 1729
+- the completion of the Corderie
+- the Arsenale Novissimo and Gaggiandre
+- San Simeon Piccolo and the Gesuati, both under construction around 1729
+- Ca’ Pesaro and Ca’ Rezzonico
+- the Scalzi church and the rebuilt Fondaco dei Tedeschi
+- the Napoleonic demolitions of Corpus Domini, Santa Maria dei Servi and Santa Marina
+- the fills of the Isola delle Vergini (1869–71), the Darsena delle Galeazze (1810), the Sacca de la Toleta (1777) and the Rio de le Erbe
+- the Magazzini generali (1885–96), the Marittima silo demolition (1978) and the ex-Saffa housing (1981–85)
+- the date of the Campo di Marte reclamation in Dorsoduro
+- the Strada Nova from Santa Sofia to Santa Fosca, which the 1871 notice does not cover
+- the building-up of the Fondamente Nove lots, where the sales date only the land and Palazzo Donà (begun 1610) is the one dated building
+
+The *Gazzetta di Venezia* run on archive.org (1870–74 and 1880–99, with gaps) produced four of the eight grade-A dates, and it is the quickest route to more.
+
+## Open items that need a person
+
+Archive and reading-room work. No agent can do these, so they are recorded here as open:
+
+1. **ASVe, Savi ed esecutori alle acque.** Reg. 330, cc. 24r–v and Senato, Terra, reg. 21, cc. 87r–v (Zattere decree, 8 February 1519 m.v.). Reg. 347, cc. 4v–5r and c. 23r, and reg. 323 (Fondamente Nove terminazione and lot sales, 1590–1641).
+2. **ASVe, Prefettura dell’Adriatico.** B. 230, b. 307 fasc. 1 and b. 468 fasc. 10 (Napoleonic gardens, 1809–10). Also the *Bollettino delle leggi del Regno d’Italia*, 1807, part III, decree n. 261.
+3. **Archivio Municipale di Venezia.** 1890-1894, I/4/11 and Contratti C/2 n. 1862 (Sant’Elena, 1884–89). 1915-1920, I/4/10 (Sant’Elena, 1920). The municipal works files for each nineteenth-century canal fill.
+4. **The original Napoleonic cadastre sheets (ASVe, Censo stabile)**, unless a usable online copy turns up, at the canal banks where the vector edition gives an ambiguous or two-stage result: San Leonardo, Ballini, Sant’Isepo, Do Ponti and Gesù e Maria.
+5. **Printed sources not found online:** Società veneta (1881), pp. 56–78; Morolli (1994) on the Procuratie Nuove; Miozzi’s 1932 report on the Accademia bridge.
+6. **IUAV archives:** the Giacomelli photograph of 25 April 1933 (Rio Novo) and the Cappai–Mainardis construction photographs of the ex-Fregnan first lot.
+
+The independent research review of this list is recorded with its pull request.

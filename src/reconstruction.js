@@ -2,12 +2,16 @@ import { evidenceGrade } from './city-evidence.js'
 import { landmarkDefinitions } from './city-landmarks.js'
 import { createPeriodSceneLayer as renderLandmarks } from './engraving.js'
 import { balbiFrontageFor } from './balbi-frontage.js'
+import { attachBenvenutiFrontage } from './benvenuti-frontage.js'
 import { appearanceFor } from './period-materials.js'
 import { attachFregnanCourtyard, attachOrdinaryFacades } from './ordinary-facades.js'
-import { attachRoofFittings, rialtoRoofFittings } from './roof-fittings.js'
+import { typeFacades } from './type-facades.js'
+import { attachGradenigoFrontage } from './gradenigo-1997-frontage.js'
+import { attachCityRoofFittings } from './roof-fittings.js'
 import { attachCamerlenghiFrontage } from './camerlenghi-frontage.js'
 import { attachBarbarigoFrontage } from './barbarigo-frontage.js'
 import { attachBragoraFrontage } from './bragora-1913-frontage.js'
+import { attachMostoFrontage } from './mosto-1913-frontage.js'
 import { attachParadisoFrontage } from './paradiso-frontage.js'
 import { attachQueriniFrontage } from './querini-frontage.js'
 import { attachRoofscape } from './roofscape.js'
@@ -17,8 +21,10 @@ import { doganaEvidence } from './dogana-c1729-evidence.js'
 import { giustinianGateFor } from './giustinian-recanati-gate.js'
 import { attachGranaFrontage } from './grana-1913-frontage.js'
 import { attachDolfinFrontage } from './dolfin-frontage.js'
+import { attachGhettoNuovoFrontage } from './ghetto-nuovo-frontage.js'
 import { attachPontePiccoloFrontage } from './ponte-piccolo-frontage.js'
 import { santaLuciaFrontage } from './santa-lucia-frontage.js'
+import { pietaFrontageFor } from './pieta-1913-frontage.js'
 
 export { cityStyle } from './city-style.js'
 
@@ -27,26 +33,34 @@ export function createPeriodSceneLayer({ eraId, grade, onBusy }) {
   if (eraId === 'c1886') landmarks.push(santaLuciaFrontage)
   const balbi = grade ? undefined : balbiFrontageFor(eraId)
   if (balbi) landmarks.push(balbi)
+  const pietaFrontage = grade ? undefined : pietaFrontageFor(eraId)
+  if (pietaFrontage) landmarks.push(pietaFrontage)
   if (!grade && eraId === doganaEvidence.edition) landmarks.push(doganaC1729)
   const gate = giustinianGateFor(eraId, grade)
   if (gate) landmarks.push(gate)
   return renderLandmarks(landmarks,
     grade ? id => id === gate?.id ? 'B' : evidenceGrade(eraId, id, grade) : undefined, eraId,
     grade ? undefined : (map, scene, origin, scale) => {
-      const removeRoofs = attachRoofscape(map, scene, eraId, origin, scale, undefined, onBusy)
-      const removeFacades = attachOrdinaryFacades(map, scene, eraId, origin, scale, appearanceFor)
+      const fittings = attachCityRoofFittings(map, scene, eraId, origin, scale)
+      const removeRoofs = attachRoofscape(map, scene, eraId, origin, scale, undefined, onBusy, fittings.setRoofs)
+      const removeFacades = attachOrdinaryFacades(map, scene, eraId, origin, scale, appearanceFor, typeFacades)
       const removeFregnan = eraId === 'today' ? attachFregnanCourtyard(map, scene, origin, scale) : undefined
-      const removeFittings = attachRoofFittings(map, scene, eraId, origin, scale, rialtoRoofFittings)
       const removeCamerlenghi = eraId === '1913' ? attachCamerlenghiFrontage(map, scene, origin, scale) : undefined
       const removeBarbarigo = attachBarbarigoFrontage(map, scene, eraId, origin, scale)
+      const removeBenvenuti = attachBenvenutiFrontage(map, scene, eraId, origin, scale)
       const removeBragora = attachBragoraFrontage(map, scene, eraId, origin, scale)
+      const removeMosto = attachMostoFrontage(map, scene, eraId, origin, scale)
       const removeParadiso = attachParadisoFrontage(map, scene, eraId, origin, scale)
       const removeQuerini = attachQueriniFrontage(map, scene, eraId, origin, scale)
       const removeSanSimeon = attachSanSimeonFrontage(map, scene, eraId, origin, scale)
       const removeDolfin = attachDolfinFrontage(map, scene, eraId, origin, scale)
       const removeGrana = attachGranaFrontage(map, scene, eraId, origin, scale)
       const removePontePiccolo = attachPontePiccoloFrontage(map, scene, eraId, origin, scale)
+      const removeGhettoNuovo = attachGhettoNuovoFrontage(map, scene, eraId, origin, scale)
+      const removeGradenigo = attachGradenigoFrontage(map, scene, eraId, origin, scale)
       return () => {
+        removeGradenigo?.()
+        removeGhettoNuovo?.()
         removePontePiccolo?.()
         removeGrana?.()
         removeDolfin?.()
@@ -54,9 +68,11 @@ export function createPeriodSceneLayer({ eraId, grade, onBusy }) {
         removeQuerini?.()
         removeParadiso?.()
         removeBragora?.()
+        removeMosto?.()
+        removeBenvenuti?.()
         removeBarbarigo?.()
         removeCamerlenghi?.()
-        removeFittings()
+        fittings.remove()
         removeFregnan?.()
         removeFacades()
         removeRoofs()

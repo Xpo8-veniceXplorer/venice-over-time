@@ -11,12 +11,17 @@ const sanStae = reference('Canal Grande di Venezia · San Stae church', 'Canal G
 const guglie = reference('Giuseppe Tassini · Cannaregio bridge', 'Giuseppe Tassini · Ponte di Cannaregio', 'https://www.conoscerevenezia.it/?p=37190')
 const arsenalRecords = reference('Archivio di Stato di Venezia · Commemoriali II, acts 1, 454, 462–463', 'Archivio di Stato di Venezia · Commemoriali II, atti 1, 454, 462–463', 'https://archive.org/details/i-libri-commemoriali-della-republica-di-venezia.-tomo-i')
 const arsenalGate = reference('Giuseppe Tassini · The Arsenale land portal', 'Giuseppe Tassini · Porta monumentale dell’Arsenale', 'https://www.conoscerevenezia.it/?p=36418')
+const isolotto = reference('Claudio Menichelli · The surviving fourteenth-century slip on the Isolotto', 'Claudio Menichelli · La tesa trecentesca superstite dell’Isolotto', 'https://dsdra.web.uniroma1.it/sites/default/files/Materiali%20e%20strutture%2014.pdf')
 const redentore = reference('Palladio Museum · Church of the Redentore, record 9', 'Palladio Museum · Chiesa del Redentore, scheda 9', 'https://mediateca.palladiomuseum.org/palladio/opera.php?id=9')
+const terrain = reference('Ammerman et al. 2017 · Northern Rivoalto islands in the atlas terrain', 'Ammerman et al. 2017 · Isole settentrionali di Rivoalto nel terreno dell’atlante', 'https://doi.org/10.15184/aqy.2017.164')
 
 const before1200 = ['421', 'c540', 'c700', 'c840']
+// The atlas terrain classifies the San Stae point in the Northern Rivoalto islands.
+const earlyMarsh = ['421', 'c540']
+const earlyDryGround = ['c700', 'c840']
 const medieval = ['c1200', 'c1346']
 
-/** @param {'absent' | 'present' | 'unresolved'} state */
+/** @param {'absent' | 'present'} state */
 function phase(eraIds, state, label, note, ...sources) {
   return { eraIds, state, label, note, sources: Object.freeze(sources) }
 }
@@ -55,20 +60,27 @@ const histories = {
         'La chiesa votiva risale al XVII secolo. La scena medievale mostra il contesto della riva presso Punta della Trinità. Restano ignote le sagome dei singoli edifici medievali sul sito della chiesa.'), salute, dorigo),
   ],
   'san-stae': [
-    phase(before1200, 'unresolved', bi('Church site before the first certain record', 'Sito della chiesa prima della prima attestazione certa'),
-      bi('The published account gives 1127 as the first certain mention of the church. Its foundation date and what occupied the site in this edition remain unresolved.',
-        'La storia pubblicata indica il 1127 come prima attestazione certa della chiesa. Restano ignoti la data di fondazione e l’assetto del sito al tempo di questa edizione.'), sanStae),
+    phase(earlyMarsh, 'absent', bi('Marsh before the church', 'Barena prima della chiesa'),
+      bi('No building is recorded here. The first certain mention of the church dates from 1127. The atlas terrain places the site in the Northern Rivoalto islands, as marsh at the working water level, dry ground at low water and mudflat at high water.',
+        'Qui non è documentato alcun edificio. La prima attestazione certa della chiesa risale al 1127. Il terreno dell’atlante colloca il sito nelle isole settentrionali di Rivoalto: barena al livello di riferimento, terreno asciutto con acqua bassa e velma con acqua alta.'), sanStae, terrain),
+    phase(earlyDryGround, 'absent', bi('Low ground before the church', 'Terreno basso prima della chiesa'),
+      bi('No building is recorded here. The first certain mention of the church dates from 1127. The atlas terrain places the site in the Northern Rivoalto islands, as low dry ground at the low and working water levels. At high water it becomes mudflat in c. 700 and marsh in c. 840.',
+        'Qui non è documentato alcun edificio. La prima attestazione certa della chiesa risale al 1127. Il terreno dell’atlante colloca il sito nelle isole settentrionali di Rivoalto, come terreno basso e asciutto ai livelli d’acqua basso e di riferimento. Con acqua alta diventa velma nel 700 circa e barena nell’840 circa.'), sanStae, terrain),
     phase(['c1200'], 'present', bi('Earlier church of San Stae', 'Chiesa precedente di San Stae'),
-      bi('San Stae is attested in 1127 as a church dependent on San Pietro. The medieval church’s plan, elevations and tower position remain uncertain.',
-        'Nel 1127 San Stae è attestata come chiesa dipendente da San Pietro. Restano incerti la pianta, gli alzati e la posizione del campanile medievale.'), sanStae),
+      bi('San Stae is attested in 1127 as a church dependent on San Pietro. A marker locates the church site. Its plan, elevations and tower position in c. 1200 are not drawn, because no source of that date describes them.',
+        'Nel 1127 San Stae è attestata come chiesa dipendente da San Pietro. Un indicatore localizza il sito della chiesa. Pianta, alzati e posizione del campanile intorno al 1200 non sono disegnati, perché nessuna fonte di quel periodo li descrive.'), sanStae),
     phase(['c1346'], 'present', bi('Medieval collegiate church', 'Collegiata medievale'),
-      bi('San Stae is recorded as a collegiate church in 1331. Its medieval form remains uncertain. The present canal façade follows Rossi’s design of 1709.',
-        'San Stae è ricordata come collegiata nel 1331. La sua forma medievale resta incerta. La facciata odierna sul canale segue il progetto di Rossi del 1709.'), sanStae),
+      bi('San Stae is recorded as a collegiate church in 1331. A marker locates the church site, and its medieval form is not drawn. The present canal façade follows Rossi’s design of 1709.',
+        'San Stae è ricordata come collegiata nel 1331. Un indicatore localizza il sito della chiesa, la cui forma medievale non è disegnata. La facciata odierna sul canale segue il progetto di Rossi del 1709.'), sanStae),
   ],
   'ponte-delle-guglie': [
-    phase([...before1200, 'c1200'], 'absent', bi('Before the recorded timber crossing', 'Prima del ponte ligneo attestato'),
+    phase(before1200, 'absent', bi('Before the recorded timber crossing', 'Prima del ponte ligneo attestato'),
       bi('Tassini cites a chronicler for the timber bridge in 1285. This edition predates that recorded crossing. The earlier bank lines and landing positions are uncertain.',
         'Tassini cita un cronista per il ponte di legno del 1285. L’edizione precede quell’attraversamento attestato. Restano incerte le rive precedenti e la posizione degli approdi.'), guglie),
+    phase(['c1200'], 'absent', bi('Before the recorded timber crossing', 'Prima del ponte ligneo attestato'),
+      bi('Tassini dates the timber bridge to 1285 and quotes a chronicler who mentions an earlier tattara. Its date, form and landings remain uncertain. The present crossing orients the reader. The edition leaves the channel open.',
+        'Tassini data il ponte ligneo al 1285 e cita un cronista che ricorda una tattara precedente. Data, forma e approdi restano incerti. Il ponte attuale offre un riferimento geografico. L’edizione mostra il canale libero.'),
+      reference('Giuseppe Tassini · Cannaregio crossing, Curiosità veneziane, p. 139', 'Giuseppe Tassini · Attraversamento di Cannaregio, Curiosità veneziane, p. 139', 'https://archive.org/details/bub_gb_pXcnz0In69IC/page/139/mode/1up')),
     phase(['c1346'], 'present', bi('Timber predecessor of the Guglie', 'Ponte ligneo precedente alle Guglie'),
       bi('The timber crossing is dated to 1285 in the published account. The medieval scene uses a schematic narrow deck. Its span, clearances and approach details remain uncertain.',
         'La fonte pubblicata data l’attraversamento ligneo al 1285. La scena medievale mostra un impalcato stretto e schematico. Restano incerte la luce, l’altezza libera e la forma degli accessi.'), guglie),
@@ -77,12 +89,12 @@ const histories = {
     phase(before1200, 'absent', bi('Before the documented state shipyard', 'Prima del cantiere di Stato documentato'),
       bi('Dorigo places the early state shipyard in the twelfth century. The earlier editions predate that yard and the later monumental gateways. The local shore and any earlier uses remain uncertain.',
         'Dorigo colloca il primo cantiere di Stato nel XII secolo. Le edizioni precedono quel cantiere e gli ingressi monumentali successivi. Restano incerti la riva e gli eventuali usi precedenti.'), dorigo, arsenalRecords),
-    phase(['c1200'], 'present', bi('Early state shipyard and water entrance', 'Primo cantiere di Stato e ingresso d’acqua'),
-      bi('An act of 1220 names the adjacent arsena. The scene follows Dorigo in placing the old yard and its water access around 1200. Their outlines are schematic. The Porta Magna dates to about 1460.',
-        'Un atto del 1220 cita l’arsena confinante. Seguendo Dorigo, la scena colloca il cantiere antico e il suo ingresso d’acqua intorno al 1200. Le sagome sono schematiche. La Porta Magna risale al 1460 circa.'), arsenalRecords, dorigo, arsenalGate),
-    phase(['c1346'], 'present', bi('Expanded shipyard before the Porta Magna', 'Cantiere ampliato prima della Porta Magna'),
-      bi('Acts of 1325–1326 document acquisition for the Arsenale Nuovo. The scene shows the two basins schematically. The medieval gateway elevations remain uncertain, and the monumental land portal dates to about 1460.',
-        'Gli atti del 1325–1326 documentano le acquisizioni per l’Arsenale Nuovo. La scena mostra i due bacini in forma schematica. Restano incerti gli alzati medievali degli ingressi. Il portale monumentale di terra risale al 1460 circa.'), arsenalRecords, dorigo, arsenalGate),
+    phase(['c1200'], 'present', bi('Walled state yard with a towered water gate', 'Cantiere di Stato murato con porta d’acqua turrita'),
+      bi('Dorigo dates the first state yard to the twelfth century: a walled enclosure of 480 × 600 Roman feet with corner towers, a towered water entrance and a basin between two rows of slips. An act of 1220 names the adjacent arsena. The scene sets the yard on the Darsena Vecchia. Heights, roofs and wall lines are inferred. The Porta Magna dates to about 1460.',
+        'Dorigo data al XII secolo il primo cantiere di Stato: un recinto murato di 480 × 600 piedi romani con torri angolari, un ingresso d’acqua turrito e un bacino tra due file di scali. Un atto del 1220 cita l’arsena confinante. La scena colloca il cantiere sulla Darsena Vecchia. Altezze, coperture e tracciati delle mura sono ipotetici. La Porta Magna risale al 1460 circa.'), dorigo, arsenalRecords, arsenalGate),
+    phase(['c1346'], 'present', bi('Old and new yards before the Porta Magna', 'Arsenale Vecchio e Nuovo prima della Porta Magna'),
+      bi('Acts of 1325–1326 document the acquisition for the Arsenale Nuovo. The scene adds its basin, the canal from the old yard, the west wall recorded in 1329, a north wall along the San Daniele embankment and a row of eighteen covered slips, of which one survives. Heights and roofs are inferred. The monumental land portal dates to about 1460.',
+        'Gli atti del 1325–1326 documentano le acquisizioni per l’Arsenale Nuovo. La scena aggiunge la darsena, il canale dal cantiere vecchio, il muro ovest attestato nel 1329, un muro nord lungo l’argine di San Daniele e una fila di diciotto scali coperti, di cui uno si conserva. Altezze e coperture sono ipotetiche. Il portale monumentale di terra risale al 1460 circa.'), arsenalRecords, dorigo, isolotto, arsenalGate),
   ],
   'il-redentore': [
     phase(before1200, 'absent', bi('Before the Palladian church', 'Prima della chiesa palladiana'),

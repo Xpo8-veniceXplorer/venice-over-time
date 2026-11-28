@@ -1,11 +1,18 @@
 import maplibregl from 'maplibre-gl'
 import { BufferGeometry, Color, Float32BufferAttribute, Mesh, MeshStandardMaterial, Vector4 } from 'three'
 import { appearanceFor as ordinaryAppearance, periodMaterials } from './period-materials.js'
+import { hasPalette, trimTone } from './city-tones.js'
 import { cannaregioHouse } from './cannaregio-c1863-facade.js'
 import { calleOrbiFrontage, calleOrbiMesh, containsCalleOrbiCorner, sameGridPoint } from './calle-orbi-c1863-frontage.js'
-import { calleOrbiWallId, domesticFacadeEditions, domesticFacadeFor } from './domestic-facades.js'
+import { castello5136Frontage, castello5136Meshes } from './castello-5136-1846-frontage.js'
+import { calleOrbiWallId, domesticFacadeEditions, domesticFacadeFor, parcelFrontageRequiresHit } from './domestic-facades.js'
+import { fraternaFrontage, fraternaFrontageMesh, isFraternaWall } from './fraterna-1913-frontage.js'
 import { fregnanCourtyard, fregnanWallSwatch, giudeccaFacadeWall } from './giudecca-domestic-facades.js'
+import { mendicantiFrontage, mendicantiFrontageMesh } from './mendicanti-1913-frontage.js'
+import { isRialtoTodayWall, rialtoTodayFrontage, rialtoTodayMesh } from './rialto-today-frontage.js'
+import { isRamoQuintoTodayWall, ramoQuintoTodayFrontage, ramoQuintoTodayMesh } from './ramo-quinto-today-frontage.js'
 import { santElenaFrontage, santElenaFrontageMesh } from './sant-elena-frontage.js'
+import { campo1501Frontage, campo1501Mesh } from './santa-croce-campo-frontage.js'
 import { santaCroceFrontage } from './santa-croce-c1729-frontage.js'
 
 const { MercatorCoordinate } = maplibregl
@@ -44,7 +51,10 @@ const maxBlockEdges = 650
 const viewportStep = 256
 const viewportPadding = 1024
 const [fregnanCourtyardStart, fregnanCourtyardEnd] = fregnanCourtyard.edge.map(gridPoint)
+const [fraternaStart, fraternaEnd] = fraternaFrontage.edge.map(gridPoint)
+const [mendicantiStart, mendicantiEnd] = mendicantiFrontage.edge.map(gridPoint)
 const [santElenaStart, santElenaEnd] = santElenaFrontage.edge.map(gridPoint)
+const [campo1501Start, campo1501End] = campo1501Frontage.edge.map(gridPoint)
 
 const canalHouseStart = gridPoint(cannaregioHouse.start)
 const canalHouseEnd = gridPoint(cannaregioHouse.end)
@@ -62,7 +72,7 @@ const fregnanConcrete = new Color(fregnanWallSwatch)
 /** @typedef {typeof periods[number]} Period */
 /** @typedef {[number, number]} Point */
 /** @typedef {{feature: CanonicalWallFeature, rings: Point[][], minX: number, minY: number, maxX: number, maxY: number}} Footprint */
-/** @typedef {{start: Point, end: Point, length: number, flip: boolean, broad: boolean, height: number, colour: Color, trim: number, panels: boolean, canalHouse: boolean, parcelMatched: boolean, campoCorner: boolean, pairedWindows: boolean, santaCroceWindows: boolean, laneLayout: number}} Edge */
+/** @typedef {{start: Point, end: Point, length: number, flip: boolean, broad: boolean, height: number, colour: Color, stone: Color, trim: number, panels: boolean, canalHouse: boolean, parcelMatched: boolean, parcelFrontageId?: string, campoCorner: boolean, pairedWindows: boolean, santaCroceWindows: boolean, laneLayout: number}} Edge */
 /** @typedef {{minX: number, minY: number, maxX: number, maxY: number}} GridBounds */
 /** @typedef {'historic' | 'block' | 'giudecca'} Batch */
 
@@ -81,7 +91,7 @@ function isClipVertex([x, y], tile, margin = 0) {
 }
 
 /** @param {CanonicalWallFeature[]} features @param {number} edition */
-function footprintsByTile(features, edition) {
+export function footprintsByTile(features, edition) {
   /** @type {Map<string, Footprint[]>} */
   const tiles = new Map()
   for (const feature of features) {
@@ -121,7 +131,7 @@ function containsPoint({ rings, minX, minY, maxX, maxY }, x, y) {
 
 /** @param {Footprint} footprint @param {Footprint[]} neighbours @param {number} metresPerUnit
  * @param {import('./domestic-facades.js').ParcelEdge} [narrowLaneEdge] */
-function* exposedEdges({ feature: { tile }, rings: [ring], minX, minY, maxX, maxY }, neighbours, metresPerUnit, narrowLaneEdge) {
+export function* exposedEdges({ feature: { tile }, rings: [ring], minX, minY, maxX, maxY }, neighbours, metresPerUnit, narrowLaneEdge) {
   const [corner] = ring
   let signedArea = 0
   for (let i = 1; i < ring.length - 1; i++) {
@@ -180,13 +190,15 @@ function* exposedEdges({ feature: { tile }, rings: [ring], minX, minY, maxX, max
  * @param {GridBounds} bounds
  * @param {Batch} batch
  * @param {boolean} hasCalleOrbi
+ * @param {{wallId: string, start: Point, end: Point}[]} replacedFrontages
  */
-function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds, batch, hasCalleOrbi) {
+function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds, batch, hasCalleOrbi, replacedFrontages) {
   const positions = []
   const colours = []
   const coordinates = []
   const layouts = []
   const trims = []
+  const stones = []
   const indices = []
   let pairedWindowFace
   let laneFrontageFace
@@ -233,6 +245,7 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
     const record = eligibility.get(id)
     const canalHouse = Boolean(record?.canalHouse)
     const matched = record?.parcelEdges
+    const parcelFrontageId = parcelFrontageRequiresHit(eraId, matched) ? id : undefined
     const santaCroce = eraId === santaCroceFrontage.edition && id === santaCroceFrontage.wallId
     const lane = record?.laneFrontage
     if (!appearances.has(id)) {
@@ -248,12 +261,17 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
     const hex = appearance?.colour?.value ?? ''
     const colour = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(hex) && appearance.colour.sourceIds?.length
       ? new Color(hex) : fallback
-    const trim = Number((!block || lane) && !matched && appearance?.trim?.value === 'istrian-stone' &&
-      ['A', 'B', 'C'].includes(appearance.trim.grade) && !!appearance.trim.sourceIds?.length)
+    // Codes 2 and 3 carry San Polo's window shape and trim treatment to the shader.
+    const trim = record?.openingDetail === 'pointed-window-pairs' ? 2
+      : record?.openingDetail === 'stone-window-sills' ? 3
+        : Number((!block || Boolean(lane)) && !matched && appearance?.trim?.value === 'istrian-stone' &&
+          ['A', 'B', 'C'].includes(appearance.trim.grade) && !!appearance.trim.sourceIds?.length)
     // Choose a single entrance only when the uncut footprint and the
     // surroundings of all its edges can be compared.
     const complete = ring.every(point => !isClipVertex(point, feature.tile, apron / metresPerUnit))
+    const replacement = replacedFrontages.find(({ wallId }) => id === wallId)
     for (const edge of exposedEdges(footprint, neighbours, metresPerUnit, record?.narrowLaneEdge)) {
+      if (replacement && sameGridPoint(edge.start, replacement.start) && sameGridPoint(edge.end, replacement.end)) continue
       if (panels && (edge.start[0] !== fregnanCourtyardStart[0] || edge.start[1] !== fregnanCourtyardStart[1] ||
           edge.end[0] !== fregnanCourtyardEnd[0] || edge.end[1] !== fregnanCourtyardEnd[1])) continue
       if (canalHouse && (edge.start[0] !== canalHouseStart[0] || edge.start[1] !== canalHouseStart[1] ||
@@ -272,8 +290,10 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
           bx === edge.end[0] && by === edge.end[1]
         const santaCroceWindows = santaCroce && sameGridPoint(edge.start, santaCroceFrontage.start) &&
           sameGridPoint(edge.end, santaCroceFrontage.end)
-        edges.set(key, { ...edge, height, colour: panels ? fregnanConcrete : colour, trim, panels, canalHouse,
-          parcelMatched: Boolean(matched), campoCorner, pairedWindows, santaCroceWindows, laneLayout: lane ? (lane.pointed ? 5 : 6) : 0 })
+        // Each building's stone trim takes its tone from the edition palette.
+        const stoneTone = hasPalette(eraId) ? new Color(trimTone(eraId, id).colour) : stone
+        edges.set(key, { ...edge, height, colour: panels ? fregnanConcrete : colour, stone: stoneTone, trim, panels, canalHouse,
+          parcelMatched: Boolean(matched), parcelFrontageId, campoCorner, pairedWindows, santaCroceWindows, laneLayout: lane ? (lane.pointed ? 5 : 6) : 0 })
         drawn.add(id)
       }
       const frontage = record?.frontageEdge
@@ -292,7 +312,7 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
   const doorEdges = new Map([...doors.values()].map(door => [door.key, door]))
   /** @type {Record<number, string>} */
   const frontageFaces = {}
-  for (const [key, { start, end, length, flip, broad, height, colour, trim, panels, canalHouse, parcelMatched, campoCorner, pairedWindows, santaCroceWindows, laneLayout }] of edges) {
+  for (const [key, { start, end, length, flip, broad, height, colour, stone: stoneTone, trim, panels, canalHouse, parcelMatched, parcelFrontageId, campoCorner, pairedWindows, santaCroceWindows, laneLayout }] of edges) {
     const ax = (start[0] - originX) * metresPerUnit
     const ay = (originY - start[1]) * metresPerUnit
     const bx = (end[0] - originX) * metresPerUnit
@@ -306,8 +326,10 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
     // Fit one illustrative upper row on 5 m massing proxies. The documented
     // Lot 1 and canal-house patterns have their own spacing.
     const storey = panels ? height / 3 : parcelMatched && height < 5.5 ? 2.4 : period.rise
-    const bays = santaCroceWindows ? 2 : Math.min(broad ? period.bays : 2, 1 + Math.max(0, Math.floor((length - 2.8) / period.bay)))
-    const spacing = santaCroceWindows ? santaCroceFrontage.spacing : Math.min(period.bay * 1.35, (length - 2.8) / Math.max(1, bays - 1))
+    // On the 1500 San Polo block, each principal bay carries two narrow lights.
+    const bay = trim === 2 ? 4.1 : period.bay
+    const bays = santaCroceWindows ? 2 : Math.min(broad ? period.bays : 2, 1 + Math.max(0, Math.floor((length - 2.8) / bay)))
+    const spacing = santaCroceWindows ? santaCroceFrontage.spacing : Math.min(bay * 1.35, (length - 2.8) / Math.max(1, bays - 1))
     // A negative layout value marks the start of the sourced fragment in the campo strip.
     const detail = laneLayout || (campoCorner ? calleOrbiFrontage.dimensions.campoSpan - length / 2
       : panels ? 2 : pairedWindows ? 4 : Number(doorEdges.has(key)))
@@ -316,8 +338,9 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
       if (canalHouse) layouts.push(length, storey, 2, 3)
       else layouts.push(spacing, storey, bays, detail)
       trims.push(trim)
+      stones.push(stoneTone.r, stoneTone.g, stoneTone.b)
     }
-    const frontageId = doorEdges.get(key)?.frontageId
+    const frontageId = doorEdges.get(key)?.frontageId ?? parcelFrontageId
     if (frontageId) {
       const firstFace = indices.length / 3
       frontageFaces[firstFace] = frontageFaces[firstFace + 1] = frontageId
@@ -333,6 +356,7 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
   geometry.setAttribute('facadePosition', new Float32BufferAttribute(coordinates, 3))
   geometry.setAttribute('facadeLayout', new Float32BufferAttribute(layouts, 4))
   geometry.setAttribute('facadeTrim', new Float32BufferAttribute(trims, 1))
+  geometry.setAttribute('facadeStone', new Float32BufferAttribute(stones, 3))
   geometry.userData.domesticFacades = { buildings: [...drawn], edges: edges.size, batch }
   if (pairedWindowFace !== undefined) geometry.userData.pairedWindowFace = pairedWindowFace
   if (laneFrontageFace !== undefined) geometry.userData.laneFrontageFace = laneFrontageFace
@@ -346,8 +370,8 @@ const fragment = `
   varying vec3 vFacadePosition;
   varying vec4 vFacadeLayout;
   varying float vFacadeTrim;
+  varying vec3 vFacadeStone;
   uniform vec4 facadePeriod;
-  uniform vec3 facadeStone;
   uniform float facadeFade;
 
   // Signed distances in metres. The Gothic head tapers to a point.
@@ -374,16 +398,23 @@ const fragment = `
     float principal = 1.0 - step(0.5, abs(floorIndex - 1.0));
     float windowHeight = facadePeriod.y * mix(0.71, 1.0, principal);
     float sill = (storey - windowHeight) * 0.47;
+    bool paired = vFacadeTrim > 1.5 && vFacadeTrim < 2.5 && principal > 0.5;
+    if (paired) windowX = abs(windowX) - 0.56;
     float windowHalfWidth = facadePeriod.x * mix(0.43, 0.5, principal);
-    float window = facadeOpening(vec2(windowX, floorY - sill), windowHalfWidth, windowHeight, facadePeriod.z);
+    float window = facadeOpening(vec2(windowX, floorY - sill),
+      windowHalfWidth, windowHeight, paired ? 0.32 : facadePeriod.z);
     // The paired pointed lights replace the central bay of the first upper row.
     if (vFacadeLayout.w == 4.0 && principal == 1.0 && abs(bay - halfGroup) < 0.5) {
       window = facadeOpening(vec2(abs(windowX) - 0.43, floorY - sill), 0.33, windowHeight, 0.32);
     }
     float door = vFacadeLayout.w == 1.0 ? facadeOpening(vec2(p.x, p.y - 0.04), 0.47, facadePeriod.w, 0.0) : 2.0;
-    // Leave a clear top margin rather than cutting openings at the eaves.
+    // Leave a clear top margin below the eaves.
     bool windowFits = floorIndex * storey + sill + windowHeight <= vFacadePosition.z - 0.25;
     if (!windowFits) window = 2.0;
+    bool hasStoneSill = vFacadeTrim > 2.5 && windowFits;
+    float sillSide = abs(windowX) - windowHalfWidth - 0.25;
+    float stoneSill = hasStoneSill ? max(sillSide, abs(floorY - sill + 0.13) - 0.13) : 2.0;
+    float sillShadow = hasStoneSill ? max(sillSide, abs(floorY - sill + 0.34) - 0.08) : 2.0;
     float opening = min(window, door);
 
     #ifdef CANNAREGIO_HOUSE
@@ -447,7 +478,8 @@ const fragment = `
 
     float detail = facadeFade * (1.0 - smoothstep(0.60, 1.35, max(fwidth(p.x), fwidth(p.y))));
     float inside = facadeCoverage(opening);
-    float surround = max(threshold, facadeCoverage(opening - stoneWidth) - inside) * vFacadeTrim * stoneOpacity;
+    float surround = max(threshold, facadeCoverage(opening - stoneWidth) - inside) * min(vFacadeTrim, 1.0) * stoneOpacity;
+    surround = max(surround, facadeCoverage(stoneSill) * (1.0 - inside) * 0.85);
     #ifdef CASTELLO_LANE
       if (vFacadeLayout.w == 1.0 && windowFits) {
         float ledge = facadeOpening(vec2(windowX, floorY - sill + 0.11), windowHalfWidth + 0.13, 0.11, 0.0);
@@ -455,12 +487,13 @@ const fragment = `
       }
     #endif
     float recess = inside * mix(0.46, 0.69, facadeCoverage(opening + 0.08));
+    recess = max(recess, facadeCoverage(sillShadow) * (1.0 - surround) * 0.32);
     #ifdef GIUDECCA_PANELS
       if (panelJoint > 0.0) return vec4(wall * 1.22, panelJoint * detail);
     #endif
     float alpha = surround + recess;
     if (alpha * detail == 0.0) discard;
-    return vec4((wall * 0.37 * recess + facadeStone * surround) / alpha, alpha * detail);
+    return vec4((wall * 0.37 * recess + vFacadeStone * surround) / alpha, alpha * detail);
   }
 `
 
@@ -475,18 +508,20 @@ function facadeMaterial(period, fade) {
   })
   material.onBeforeCompile = (shader) => {
     shader.uniforms.facadePeriod = { value: new Vector4(period.width, period.height, period.arch, period.door) }
-    shader.uniforms.facadeStone = { value: stone }
     shader.uniforms.facadeFade = fade
     shader.vertexShader = `attribute vec3 facadePosition;
       attribute vec4 facadeLayout;
       attribute float facadeTrim;
+      attribute vec3 facadeStone;
       varying vec3 vFacadePosition;
       varying vec4 vFacadeLayout;
       varying float vFacadeTrim;
+      varying vec3 vFacadeStone;
       ${shader.vertexShader}`.replace('#include <project_vertex>', `#include <project_vertex>
       vFacadePosition = facadePosition;
       vFacadeLayout = facadeLayout;
-      vFacadeTrim = facadeTrim;`)
+      vFacadeTrim = facadeTrim;
+      vFacadeStone = facadeStone;`)
     const definitions = period === giudeccaPeriod ? '#define GIUDECCA_PANELS\n'
       : hasCanalHouse ? '#define CANNAREGIO_HOUSE\n' : hasCastelloLane ? '#define CASTELLO_LANE\n' : ''
     shader.fragmentShader = (definitions + fragment + shader.fragmentShader).replace(
@@ -550,9 +585,10 @@ export function attachFregnanCourtyard(map, scene, origin, scale) {
  * @param {import('maplibre-gl').MercatorCoordinate} origin
  * @param {number} scale
  * @param {AppearanceFor} appearanceFor
+ * @param {typeof import('./type-facades.js').typeFacades} [typeFacades] Generated façades for the remaining ordinary walls.
  * @returns {() => void}
  */
-export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearanceFor) {
+export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearanceFor, typeFacades) {
   const edition = domesticFacadeEditions.indexOf(eraId)
   if (edition < 0 || !appearanceFor) return () => {}
   const fade = { value: 0 }
@@ -561,22 +597,42 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
   const block = earlyBlockPeriods[edition] ?? (edition >= 6 ? blockPeriod : undefined)
   if (block) batches.push({ batch: 'block', period: block, material: facadeMaterial(block, fade) })
   if (eraId === 'today') batches.push({ batch: 'giudecca', period: giudeccaPeriod, material: facadeMaterial(giudeccaPeriod, fade) })
+  const generated = typeFacades?.(scene, eraId, origin, scale, appearanceFor, fade)
   let signature = ''
   let contextLost = false
   /** @type {ReturnType<typeof calleOrbiMesh> | undefined} */
   let orbi
+  /** @type {ReturnType<typeof castello5136Meshes> | undefined} */
+  let castello5136
+  /** @type {ReturnType<typeof fraternaFrontageMesh> | undefined} */
+  let fraterna
+  /** @type {ReturnType<typeof mendicantiFrontageMesh> | undefined} */
+  let mendicanti
   /** @type {ReturnType<typeof santElenaFrontageMesh> | undefined} */
   let santElena
+  /** @type {ReturnType<typeof rialtoTodayMesh> | undefined} */
+  let rialtoToday
+  /** @type {ReturnType<typeof ramoQuintoTodayMesh> | undefined} */
+  let ramoQuintoToday
+
+  /** @type {ReturnType<typeof campo1501Mesh> | undefined} */
+  let campo1501
 
   function clear() {
-    for (const frontage of [orbi, santElena]) {
+    for (const frontage of [orbi, castello5136?.relief, castello5136?.pickBand, fraterna, mendicanti, santElena, rialtoToday, campo1501, ramoQuintoToday]) {
       if (!frontage) continue
       scene.remove(frontage)
       frontage.geometry.dispose()
       frontage.material.dispose()
     }
     orbi = undefined
+    castello5136 = undefined
+    fraterna = undefined
+    mendicanti = undefined
     santElena = undefined
+    rialtoToday = undefined
+    campo1501 = undefined
+    ramoQuintoToday = undefined
     for (const batch of batches) {
       if (!batch.mesh) continue
       scene.remove(batch.mesh)
@@ -620,6 +676,39 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
         scene.add(orbi)
       }
     }
+    if (eraId === castello5136Frontage.edition) {
+      const { edge: [west, east], tileKey, wallId, proxyHeight } = castello5136Frontage
+      const match = tiles.get(tileKey)?.find(({ feature, rings: [ring] }) =>
+        feature.properties.building_id === wallId && feature.properties.height === proxyHeight &&
+        ring.slice(1).some((point, index) => sameGridPoint(ring[index], east) && sameGridPoint(point, west)))
+      if (match) {
+        castello5136 = castello5136Meshes(origin.x * worldExtent, origin.y * worldExtent, 1 / (scale * worldExtent), fade.value)
+        castello5136.pickBand.userData.castello5136Wall = match.feature.properties
+        scene.add(castello5136.relief, castello5136.pickBand)
+      }
+    }
+    if (eraId === fraternaFrontage.edition) {
+      const match = tiles.get(fraternaFrontage.tileKey)?.find(({ feature, rings: [ring] }) =>
+        isFraternaWall(feature.properties) && ring.slice(1).some((point, index) =>
+          sameGridPoint(ring[index], fraternaEnd) && sameGridPoint(point, fraternaStart)))
+      if (match) {
+        fraterna = fraternaFrontageMesh(origin, scale)
+        fraterna.userData.fraternaWall = match.feature.properties
+        scene.add(fraterna)
+      }
+    }
+    if (eraId === mendicantiFrontage.edition) {
+      const match = tiles.get(mendicantiFrontage.tileKey)?.find(({ feature, rings: [ring] }) =>
+        feature.properties.building_id === mendicantiFrontage.wallId &&
+        feature.properties.height === mendicantiFrontage.proxyHeight &&
+        ring.slice(1).some((point, index) => sameGridPoint(ring[index], mendicantiEnd) &&
+          sameGridPoint(point, mendicantiStart)))
+      if (match) {
+        mendicanti = mendicantiFrontageMesh(origin, scale)
+        mendicanti.userData.mendicantiWall = match.feature.properties
+        scene.add(mendicanti)
+      }
+    }
     if (eraId === santElenaFrontage.edition) {
       const [x, y] = santElenaStart
       if (x >= viewport.minX && x <= viewport.maxX && y >= viewport.minY && y <= viewport.maxY &&
@@ -631,12 +720,44 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
         scene.add(santElena)
       }
     }
+    if (eraId === campo1501Frontage.edition) {
+      const { tileKey, wallId, wallHeight } = campo1501Frontage
+      if (tiles.get(tileKey)?.some(({ feature, rings: [ring] }) =>
+        feature.properties.building_id === wallId && feature.properties.height === wallHeight &&
+        ring.slice(1).some((point, index) => sameGridPoint(ring[index], campo1501End) &&
+          sameGridPoint(point, campo1501Start)))) {
+        campo1501 = campo1501Mesh(origin, scale, fade.value)
+        scene.add(campo1501)
+      }
+    }
+    const replacedFrontages = []
+    if (eraId === rialtoTodayFrontage.edition) {
+      const { start, end, tileKey } = rialtoTodayFrontage
+      if (end[0] >= viewport.minX && start[0] <= viewport.maxX && start[1] >= viewport.minY && end[1] <= viewport.maxY &&
+          tiles.get(tileKey)?.some(({ feature, rings: [ring] }) => isRialtoTodayWall(eraId, feature.properties) &&
+            ring.slice(1).some((point, i) => sameGridPoint(ring[i], start) && sameGridPoint(point, end)))) {
+        rialtoToday = rialtoTodayMesh(origin.x * worldExtent, origin.y * worldExtent, 1 / (scale * worldExtent), fade.value)
+        scene.add(rialtoToday)
+        replacedFrontages.push(rialtoTodayFrontage)
+      }
+    }
+    if (eraId === ramoQuintoTodayFrontage.edition) {
+      const { start, end, tileKey } = ramoQuintoTodayFrontage
+      if (end[0] >= viewport.minX && start[0] <= viewport.maxX && end[1] >= viewport.minY && start[1] <= viewport.maxY &&
+          tiles.get(tileKey)?.some(({ feature, rings: [ring] }) => isRamoQuintoTodayWall(eraId, feature.properties) &&
+            ring.slice(1).some((point, i) => sameGridPoint(ring[i], start) && sameGridPoint(point, end)))) {
+        ramoQuintoToday = ramoQuintoTodayMesh(origin.x * worldExtent, origin.y * worldExtent, 1 / (scale * worldExtent), fade.value)
+        scene.add(ramoQuintoToday)
+        replacedFrontages.push(ramoQuintoTodayFrontage)
+      }
+    }
     for (const batch of batches) {
-      const geometry = wallGeometry(tiles, eraId, batch.period, origin, scale, appearanceFor, viewport, batch.batch, Boolean(orbi))
+      const geometry = wallGeometry(tiles, eraId, batch.period, origin, scale, appearanceFor, viewport, batch.batch, Boolean(orbi), replacedFrontages)
       if (!geometry) continue
       batch.mesh = new Mesh(geometry, batch.material)
       scene.add(batch.mesh)
     }
+    generated?.update(tiles, viewport, { exposedEdges, isClipVertex, apron, worldExtent, repaint: () => map.triggerRepaint() })
     map.triggerRepaint()
   }
 
@@ -645,11 +766,16 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
     const progress = Math.min(1, Math.max(0, (map.getZoom() - fadeStart) / (fadeEnd - fadeStart)))
     fade.value = progress * progress * (3 - 2 * progress)
     if (orbi) orbi.material.opacity = fade.value
+    if (castello5136) castello5136.relief.material.opacity = fade.value
     if (santElena) santElena.material.opacity = fade.value
+    if (rialtoToday) rialtoToday.material.opacity = fade.value
+    if (campo1501) campo1501.material.opacity = fade.value
+    if (ramoQuintoToday) ramoQuintoToday.material.opacity = fade.value
     if (!wasClose && fade.value) update()
     if (wasClose && !fade.value) {
       signature = ''
       clear()
+      generated?.clear()
       map.triggerRepaint()
     }
   }
@@ -663,11 +789,13 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
     contextLost = true
     signature = ''
     clear()
+    generated?.clear()
   }
 
   function restoreContext() {
     contextLost = false
     for (const { material } of batches) material.needsUpdate = true
+    generated?.restore()
     update()
   }
 
@@ -685,5 +813,6 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
     map.off('webglcontextrestored', restoreContext)
     clear()
     for (const { material } of batches) material.dispose()
+    generated?.dispose()
   }
 }

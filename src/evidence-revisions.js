@@ -2,6 +2,7 @@ import accademiaConnections from '../data/accademia-platform-connections.json' w
 import ferryPiers from '../data/ferry-pier-evidence.json' with { type: 'json' }
 import fishMarket from '../data/district-work/san-polo-market-1886-1913.json' with { type: 'json' }
 import arsenale from '../data/district-work/castello-c1886-arsenale.json' with { type: 'json' }
+import eventSurfaces from '../data/period-city/event-surfaces.json' with { type: 'json' }
 import { giudecca1846Revisions } from './giudecca-1846-evidence.js'
 import { giudecca1863Revisions } from './giudecca-1863-evidence.js'
 import { cadastre1808 } from './cadastre-1808.js'
@@ -222,7 +223,22 @@ addReference('redentore-osm-site', 'Il Redentore', 'OpenStreetMap · way 1548566
       'La chiesa attuale localizza il sito e permette di individuare le due porzioni di volume moderno omesse per il 1500.'),
   })
 
+// Water and ground that the dated event list adds to 1846–1913 (scripts/period_city/bake.py).
+const eventRevisions = Object.fromEntries(eventSurfaces.map(row => {
+  const sourceId = addReference('period-city-event-' + row.event, row.source.title, '', row.source.url)
+  const range = row.earliest === row.latest ? String(row.earliest) : `${row.earliest}–${row.latest}`
+  const event = { id: 'period-city-' + row.event, earliest: row.earliest, latest: row.latest, title: row.title, sourceIds: [sourceId],
+    status: row.dateGrade === 'A' ? 'contemporary-record' : 'lead',
+    note: bi(`The dated event list places this change in ${range}, with date grade ${row.dateGrade}.`,
+      `L’elenco degli eventi datati colloca questa trasformazione nel ${range}, con grado della data ${row.dateGrade}.`) }
+  return [row.id, {
+    ...revision(row.area, row.first, row.last, row.title.en, row.title.it, ['cadastre-1808', sourceId], [event], bi(row.note.en, row.note.it)),
+    grades: { position: 'C', footprint: 'C', height: 'N', roof: 'N', appearance: 'C', date: row.dateGrade },
+  }]
+}))
+
 export const revisions = {
+  ...eventRevisions,
   ...waterfrontRevisions,
   ...giudecca1846Revisions,
   ...giudecca1863Revisions,
@@ -253,7 +269,11 @@ export const revisions = {
       accademiaConnectionSources, [], bi(
         'The present wooden footways connect the Dorsoduro quay with both boarding platforms. The deck follows mapped centrelines with an estimated width and no measured elevation. The installation date and 1997 layout remain unresolved.',
         'I passaggi pedonali in legno collegano oggi la riva di Dorsoduro ai due approdi. Il piano di calpestio segue gli assi cartografati con larghezza stimata e quota non rilevata. Restano da verificare la data di posa e la disposizione nel 1997.')),
-    grades: { position: 'C', footprint: 'C', height: 'D', roof: 'D', appearance: 'C', date: 'C' },
+    grades: { position: 'C', footprint: 'C', height: 'D', roof: 'N', appearance: 'C', date: 'C' },
+    attributes: {
+      roof: { grade: 'N', sourceIds: accademiaConnectionSources, note: bi('The footways are open decks, so they have no roof.',
+        'I passaggi pedonali sono passerelle scoperte e non hanno copertura.') },
+    },
   },
   'santa-croce-rio-tera-dei-pensieri-fill-1846': {
     ...revision('santa-croce', 2, 2, 'Rio Terà dei Pensieri · Filled canal', 'Rio Terà dei Pensieri · Rio interrato',
@@ -304,7 +324,9 @@ export const revisions = {
   'sacca-fisola-north-patch': revision('giudecca', 4, 5, 'Northern Sacca Fisola reclamation patch', 'Lembo settentrionale della bonifica di Sacca Fisola', ['c1886', '1913'], sacca),
   'san-biagio-unbroken-patch': revision('giudecca', 4, 4, 'Continuous Sacca San Biagio patch', 'Lembo continuo di Sacca San Biagio', ['c1886', '1913'], sacca),
   'santelena-modern-reclamation': revision('castello', 0, 5, 'Water before modern Sant’Elena reclamation', 'Acqua prima della bonifica moderna di Sant’Elena', ['c1886', '1913', '1997']),
-  'historic-santelena-islet': revision('castello', 0, 5, 'Historic islet of Sant’Elena', 'Isolotto storico di Sant’Elena', ['c1729', '1846', '1913']),
+  'historic-santelena-islet': revision('castello', 0, 5, 'Monastery islet of Sant’Elena', 'Isolotto del monastero di Sant’Elena', ['1500', 'today'], [],
+    bi('The 1500 woodcut fit places the monastery at the church, OpenStreetMap way 138800732. The islet is a schematic 70 m disc around the church, as in the atlas’s medieval edges. No registered edition plan reaches the island, so its shoreline is unknown and the church and monastery are not drawn.',
+      'Il riferimento della xilografia del 1500 colloca il monastero presso la chiesa, elemento OpenStreetMap 138800732. L’isolotto è un disco schematico di 70 m attorno alla chiesa, come nei margini medievali dell’atlante. Nessuna pianta registrata delle edizioni raggiunge l’isola: la riva resta ignota e chiesa e monastero non sono disegnati.')),
   'santelena-parade-ground': revision('castello', 4, 5, 'Sant’Elena parade ground', 'Piazza d’armi di Sant’Elena', ['c1886', '1913']),
   'eastern-castello-before-gardens': revision('castello', 0, 1, 'Eastern Castello before the gardens', 'Castello orientale prima dei giardini', ['c1729', '1846']),
   giardini: revision('castello', 2, 5, 'Giardini waterfront', 'Fronte d’acqua dei Giardini', ['1846', '1913'], giardini),
@@ -359,7 +381,14 @@ for (const number of [0, 1, 2]) {
 revisions['rome-causeway'] = revision('santa-croce', 6, 7, 'Road causeway', 'Ponte stradale', ['1997', 'today'])
 revisions['rio-terra-san-leonardo'] = revision('cannaregio', 2, 7, 'Street over the former Rio di San Leonardo', 'Strada sopra l’ex Rio di San Leonardo', ['c1729', '1846', 'today'], [leonardo])
 revisions['via-eugenia'] = revision('castello', 2, 3, 'Via Eugenia', 'Via Eugenia', ['1846', 'c1863'], placeEvents['via-garibaldi'])
-revisions['via-garibaldi'] = revision('castello', 4, 7, 'Via Garibaldi', 'Via Garibaldi', ['c1886', 'today'], placeEvents['via-garibaldi'])
+// A paved street has no height or roof (accuracy standard, grade N).
+revisions['via-garibaldi'] = {
+  ...revision('castello', 4, 7, 'Via Garibaldi', 'Via Garibaldi', ['c1886', 'today'], placeEvents['via-garibaldi']),
+  grades: { position: 'C', footprint: 'C', height: 'N', roof: 'N', appearance: 'C', date: 'C' },
+  attributes: Object.fromEntries(['height', 'roof'].map(attribute => [attribute, { grade: 'N', sourceIds: [], note: bi(
+    'The street is open paving, so it has no height or roof.',
+    'La via è una superficie pavimentata all’aperto, quindi non ha altezza né copertura.') }])),
+}
 
 const monumentSources = [
   addReference('vittorio-emanuele-osm', 'Monumento a Vittorio Emanuele II', 'OpenStreetMap · way 555624958 v7',
@@ -400,7 +429,10 @@ export const modeledVolumes = {
     ...revision('castello', 5, 7, 'Monument to Vittorio Emanuele II', 'Monumento a Vittorio Emanuele II', monumentSources, [], bi(
       'Ettore Ferrari’s equestrian monument on the Riva degli Schiavoni was inaugurated in 1887. The roofless model shows a stepped stone plinth, horse and rider, and lower bronze groups. Dimensions are schematic.',
       'Il monumento equestre di Ettore Ferrari sulla Riva degli Schiavoni fu inaugurato nel 1887. Il modello a cielo aperto raffigura un basamento in pietra a gradini, cavallo e cavaliere e i gruppi bronzei inferiori. Le dimensioni sono schematiche.')),
-    grades: { position: 'B', footprint: 'C', height: 'D', roof: 'B', appearance: 'C', date: 'B' },
+    grades: { position: 'B', footprint: 'C', height: 'D', roof: 'N', appearance: 'C', date: 'B' },
+    attributes: { roof: { grade: 'N', sourceIds: [], note: bi(
+      'The monument is an open-air sculpture on a plinth, so it has no roof.',
+      'Il monumento è una scultura all’aperto su un basamento, quindi non ha copertura.') } },
   },
 }
 

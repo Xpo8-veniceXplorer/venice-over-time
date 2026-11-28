@@ -1,24 +1,38 @@
 import { caDaMosto, mostoSources } from './ca-da-mosto.js'
+import { hasPalette, paletteFor, roofTone, trimTone, wallTone } from './city-tones.js'
+import { giudeccaRoofColour } from './giudecca-roof-colour.js'
 import giudeccaEarlyFrontages from '../data/giudecca-early-frontages.json' with { type: 'json' }
 import { earlyDomesticSources } from './early-domestic-facades.js'
 import domesticSources from '../data/domestic-facade-sources.json' with { type: 'json' }
 import { cannaregioAppearanceSources } from './cannaregio-c1863-facade.js'
 import { ordinaryEarlyAppearance } from './early-appearance.js'
-import { palmieriHouse, palmieriTowers } from './early-palmieri.js'
+import { palmieriHouse, palmieriTowers } from './early-palmieri-evidence.js'
+import { sanNicoloAppearance, sanNicoloEras, sanNicoloId, sanNicoloSurvey } from './early-san-nicolo.js'
+import { donatoBlocksId, donatoBrickColour, donatoId, donatoPacket } from './murano-donato.js'
 import { arcadeRecord, timberHouse } from './grand-canal-arcades.js'
 import data from '../data/period-appearance.json' with { type: 'json' }
+import facadeTypes from '../data/facade-types.json' with { type: 'json' }
 import { rialtoFacadeEditions, rialtoWallFinish, rialtoWallPaint } from './rialto-ordinary-finishes.js'
 
 export const periodMaterials = data.materials
-export const periodAppearanceSources = { ...data.sources, ...domesticSources, ...cannaregioAppearanceSources, ...earlyDomesticSources,
-  ...mostoSources, ...giudeccaEarlyFrontages.sources }
+export const periodAppearanceSources = {
+  ...data.sources, ...domesticSources, ...cannaregioAppearanceSources, ...earlyDomesticSources, ...mostoSources,
+  ...giudeccaEarlyFrontages.sources, ...facadeTypes.sources,
+  'san-nicolo-survey': sanNicoloSurvey,
+  'murano-donato-ruskin': {
+    ...donatoPacket.sources.ruskin,
+    kind: 'survey',
+    scope: { buildingId: donatoId, eraIds: ['c1200'], fields: ['wall', 'trim', 'colour'] },
+  },
+}
 
 /** @typedef {keyof typeof periodMaterials} MaterialId */
 /** @typedef {keyof typeof periodAppearanceSources} SourceId */
 /** @typedef {'none' | 'lagoon-house' | 'romanesque-house' | 'gothic-house' |
  * 'veneto-byzantine-arcade' | 'early-modern-house' | 'modern-house' | 'rialto-timber-bridge' | 'rialto-stone-bridge' |
  * 'fregnan-lot-1-panels' | 'sacca-fisola-housing' | 'nineteenth-century-domestic-frontage' |
- * 'historic-domestic-frontage' | 'residential-block' | 'residential-frontage' | 'recessed-campanile-face' | 'palladian-temple-front'} Facade */
+ * 'historic-domestic-frontage' | 'residential-block' | 'residential-frontage' | 'recessed-campanile-face' | 'palladian-temple-front' |
+ * import('./facade-types.js').FacadeType} Facade */
 /** @template T @typedef {{value: T, grade: 'A' | 'B' | 'C' | 'D', sourceIds: SourceId[], illustrative?: boolean,
  * note?: {en: string, it: string}}} AppearanceField */
 /** @typedef {{
@@ -32,12 +46,16 @@ export const periodAppearanceSources = { ...data.sources, ...domesticSources, ..
  *   floor?: AppearanceField<MaterialId>,
  *   upperWall?: AppearanceField<MaterialId>,
  *   surface?: AppearanceField<MaterialId>,
+ *   tread?: AppearanceField<MaterialId>,
+ *   treadColour?: AppearanceField<string>,
+ *   trimColour?: AppearanceField<string>,
+ *   roofColour?: AppearanceField<string>,
  * }} Appearance */
 /** @typedef {{eraIds: string[]} & Partial<Appearance>} AppearanceOverride */
 
 const overrides = /** @type {Record<string, AppearanceOverride[]>} */ (data.overrides)
 /** @type {(keyof Appearance)[]} */
-const fields = ['wall', 'trim', 'roof', 'colour', 'facade', 'foundation', 'foundationColour', 'floor', 'upperWall', 'surface']
+const fields = ['wall', 'trim', 'roof', 'colour', 'facade', 'foundation', 'foundationColour', 'floor', 'upperWall', 'surface', 'tread', 'treadColour']
 
 const dorigoBuildings = /** @type {SourceId[]} */ (['dorigo-buildings'])
 /** @type {Partial<Appearance>} */
@@ -51,7 +69,28 @@ const palaceArcadeAppearance = {
   facade: { value: 'veneto-byzantine-arcade', grade: 'C', sourceIds: dorigoBuildings },
 }
 /** @type {Partial<Appearance>} */
-const palmieriTowerAppearance = { wall: palaceArcadeAppearance.wall, roof: palaceArcadeAppearance.roof }
+const palmieriAppearance = {
+  ...palaceArcadeAppearance,
+  /** @type {Appearance['trim']} */
+  trim: {
+    ...palaceArcadeAppearance.trim,
+    note: {
+      en: 'Pale marble is a period analogy for the modeled arcade trim. Dorigo’s reconstruction supports the two tiers. The material and finish of individual arches and columns remain uncertain.',
+      it: 'Il marmo chiaro è un’analogia d’epoca per le cornici delle arcate. La ricostruzione di Dorigo sostiene la lettura dei due ordini. Restano incerti il materiale e la finitura dei singoli archi e delle colonne.',
+    },
+  },
+}
+/** @type {Partial<Appearance>} */
+const palmieriTowerAppearance = {
+  wall: palaceArcadeAppearance.wall,
+  roof: {
+    ...palaceArcadeAppearance.roof,
+    note: {
+      en: 'The neutral tops close the schematic tower volumes. The medieval crowns and coverings are unknown.',
+      it: 'Le sommità di tinta neutra chiudono i volumi schematici delle torri. Restano ignoti i coronamenti e le coperture medievali.',
+    },
+  },
+}
 const mostoNote = (en, it) => ({ en, it })
 /** @type {Partial<Appearance>} */
 const mostoAppearance = {
@@ -79,16 +118,49 @@ const timberArcadeAppearance = {
   } },
 }
 
+/** @type {Partial<Appearance>} */
+const donatoApseAppearance = {
+  wall: { value: 'masonry', grade: 'B', sourceIds: ['murano-donato-ruskin'], note: {
+    en: 'Ruskin records yellow structural brick and red decorative brick on the apse. The modeled nave walls are schematic.',
+    it: 'Ruskin documenta laterizi gialli strutturali e laterizi rossi decorativi nell’abside. I muri della navata nel modello sono schematici.',
+  } },
+  trim: { value: 'marble', grade: 'B', sourceIds: ['murano-donato-ruskin'], note: {
+    en: 'The apse has marble shafts and inlay. The model simplifies their colours and carving.',
+    it: 'L’abside presenta fusti e intarsi in marmo. Il modello ne semplifica tinte e intagli.',
+  } },
+  colour: { value: donatoBrickColour, grade: 'C', sourceIds: ['murano-donato-ruskin'], note: {
+    en: 'The ochre, red and pale tones are approximate display colours for the apse.',
+    it: 'I toni ocra, rossi e chiari sono tinte indicative per rappresentare l’abside.',
+  } },
+  roof: { value: 'unspecified', grade: 'D', sourceIds: ['murano-donato-ruskin'], note: {
+    en: 'The modeled roof is schematic. The covering and its colour around 1200 are unknown.',
+    it: 'Il tetto nel modello è schematico. Il manto e la sua tinta intorno al 1200 sono ignoti.',
+  } },
+  facade: { value: 'none', grade: 'D', sourceIds: ['murano-donato-ruskin'] },
+}
+
+/** @type {Partial<Appearance>} */
+const donatoBlocksDetails = {
+  trim: { value: 'unspecified', grade: 'D', sourceIds: ['medieval-murano-appearance'] },
+  facade: { value: 'none', grade: 'D', sourceIds: ['medieval-murano-appearance'], note: {
+    en: 'The blank faces represent volumes with unknown doors and windows.',
+    it: 'Le facce lisce rappresentano volumi di cui restano ignote porte e finestre.',
+  } },
+}
+
 /** @param {string} eraId @param {string} [buildingId] */
 function overrideFor(eraId, buildingId) {
+  if (buildingId === sanNicoloId && sanNicoloEras.includes(eraId)) return sanNicoloAppearance
   if (eraId === 'c1346' && buildingId === caDaMosto) return mostoAppearance
-  if (eraId === 'c1346' && buildingId === palmieriHouse) return palaceArcadeAppearance
+  if (eraId === 'c1346' && buildingId === palmieriHouse) return palmieriAppearance
   if (eraId === 'c1346' && buildingId === palmieriTowers) return palmieriTowerAppearance
   if (eraId === 'c1200' && arcadeRecord(buildingId, eraId))
     return buildingId === timberHouse ? timberArcadeAppearance : palaceArcadeAppearance
+  if (eraId === 'c1200' && buildingId === donatoId) return donatoApseAppearance
   const observed = buildingId && Object.hasOwn(overrides, buildingId)
     ? overrides[buildingId].find(record => record.eraIds.includes(eraId))
     : undefined
+  if (eraId === 'c1200' && buildingId === donatoBlocksId) return { ...observed, ...donatoBlocksDetails }
   return observed ?? ordinaryEarlyAppearance(eraId, buildingId)
 }
 
@@ -121,21 +193,74 @@ export function appearanceFor(eraId, buildingId, properties) {
   const type = data.profiles[data.editions[eraId]]
   const observed = overrideFor(eraId, buildingId)
   const finish = observed ? undefined : rialtoWallFinish(eraId, buildingId, properties)
-  const wall = observed?.wall ?? finish?.wall ?? { value: type.wall, grade: 'C', sourceIds: [type.wallSource] }
+  // From 1500 each edition has a sampled palette. Without the wall's own attributes the
+  // edition default is the tone for an empty ID.
+  const palette = hasPalette(eraId)
+  const toneId = properties ? buildingId : undefined
+  const wallTint = palette && !observed?.wall && !finish ? wallTone(eraId, toneId) : undefined
+  const wall = observed?.wall ?? finish?.wall ?? {
+    value: /** @type {MaterialId} */ (wallTint?.material ?? type.wall), grade: 'C', sourceIds: [type.wallSource],
+  }
+  const paletteSources = (/** @type {'wall' | 'trim' | 'roof'} */ part) =>
+    /** @type {SourceId[]} */ (['period-palette-samples', ...paletteFor(eraId, part).sourceIds])
 
   return {
     wall,
-    trim: observed?.trim ?? { value: type.trim, grade: 'C', sourceIds: [type.trimSource] },
-    roof: observed?.roof ?? { value: type.roof, grade: 'C', sourceIds: [type.roofSource] },
-    colour: observed?.colour ?? finish?.colour ?? {
-      value: periodMaterials[wall.value].baseColor, grade: 'C', sourceIds: [type.colourSource],
+    trim: observed?.trim ?? {
+      value: /** @type {MaterialId} */ (palette ? trimTone(eraId, toneId).material : type.trim), grade: 'C', sourceIds: [type.trimSource],
     },
+    roof: observed?.roof ?? (palette ? {
+      value: /** @type {MaterialId} */ (roofTone(eraId).material), grade: 'C',
+      sourceIds: [type.roofSource, ...paletteSources('roof')], note: paletteNote(eraId, 'roof'),
+    } : { value: type.roof, grade: 'C', sourceIds: [type.roofSource] }),
+    colour: observed?.colour ?? finish?.colour ?? (wallTint ? {
+      value: wallTint.colour, grade: 'C', sourceIds: paletteSources('wall'), note: paletteNote(eraId, 'wall'),
+    } : { value: periodMaterials[wall.value].baseColor, grade: 'C', sourceIds: [type.colourSource] }),
     facade: observed?.facade ?? { value: type.facade, grade: 'C', sourceIds: [type.facadeSource] },
     ...(observed?.foundation && { foundation: observed.foundation }),
     ...(observed?.foundationColour && { foundationColour: observed.foundationColour }),
     ...(observed?.floor && { floor: observed.floor }),
     ...(observed?.upperWall && { upperWall: observed.upperWall }),
     ...(observed?.surface && { surface: observed.surface }),
+    ...(observed?.tread && { tread: observed.tread }),
+    ...(observed?.treadColour && { treadColour: observed.treadColour }),
+    // The palette tones the façades and roofs draw for this building, when its attributes are known.
+    ...(palette && properties && !observed?.trim && { trimColour: {
+      value: trimTone(eraId, buildingId).colour, grade: 'C', sourceIds: paletteSources('trim'),
+    } }),
+    ...(palette && typeof properties?.tone === 'number' && !observed?.roof && !giudeccaRoofColour(eraId, buildingId) && { roofColour: {
+      value: roofTone(eraId, properties.tone).colour, grade: 'C', sourceIds: paletteSources('roof'), note: paletteNote(eraId, 'roof'),
+    } }),
+  }
+}
+
+/** @param {string} eraId @param {'wall' | 'roof'} part @returns {{en: string, it: string}} */
+function paletteNote(eraId, part) {
+  const { basis } = paletteFor(eraId, part)
+  const monochrome = ['1846', 'c1863', 'c1886'].includes(eraId)
+  const pick = part === 'roof'
+    ? { en: 'The roof’s tone bin selects its tone from this palette.', it: 'La classe di tono del tetto ne seleziona la tinta da questa tavolozza.' }
+    : { en: 'The building ID selects this tone.', it: 'L’identificativo dell’edificio seleziona questa tinta.' }
+  const source = {
+    sampled: {
+      en: 'The edition palette comes from lit surfaces in dated paintings or colour photographs.',
+      it: 'La tavolozza dell’edizione deriva da superfici in luce in dipinti o fotografie a colori datati.',
+    },
+    orthophoto: {
+      en: 'The edition palette comes from roofs sampled in the dated colour orthophoto.',
+      it: 'La tavolozza dell’edizione deriva dai tetti campionati nell’ortofoto a colori datata.',
+    },
+    carried: part === 'roof' ? {
+      en: 'Dated views show roofs at an angle, mostly in shade, under darkened varnish or through haze, so they do not measure roof colour. The roofs take the palette of the earliest colour orthophoto, flown in July 1998.',
+      it: 'Le vedute datate mostrano i tetti di scorcio, per lo più in ombra, sotto vernici scurite o nella foschia, perciò non ne misurano il colore. I tetti prendono la tavolozza della prima ortofoto a colori, ripresa nel luglio 1998.',
+    } : {
+      en: `No colour source of this date has been sampled.${monochrome ? ' Black-and-white photographs show form, not colour.' : ''} The palette joins the nearest sampled editions, weighted by year.`,
+      it: `Nessuna fonte a colori di questa data è stata campionata.${monochrome ? ' Le fotografie in bianco e nero mostrano la forma, non il colore.' : ''} La tavolozza unisce le edizioni campionate più vicine, pesate per anno.`,
+    },
+  }[basis]
+  return {
+    en: `${source.en} ${pick.en} This building’s own colour remains unverified.`,
+    it: `${source.it} ${pick.it} Il colore proprio di questo edificio resta da verificare.`,
   }
 }
 

@@ -1,0 +1,73 @@
+{
+  "area": "san-polo",
+  "edition": "today",
+  "key": "san-polo/today",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent atlas review · San Polo 1997 and Today (GPT-6.2 Sol)",
+  "date": "2026-11-28",
+  "reviewedRevision": "37988a5623ca55f4d47bb3f7359ee40d2b098c55",
+  "record": "/reviews/district-audits/san-polo-today-independent.json",
+  "note": {
+    "en": "The audit fails 78 of 342 checks (22.8%). Generalized survey rings and their clipped remnants account for 70 footprint and roof failures across the 35 sampled survey walls, and both reviewed Rialto walls keep unsupported D grades. The fixed frames were checked from the published tiles, not the live scene.",
+    "it": "La verifica non supera 78 controlli su 342 (22,8%). Gli anelli di rilievo generalizzati e i loro residui ritagliati causano 70 esiti negativi di sagoma e tetto nei 35 muri di rilievo campionati, e i due muri rilevati presso Rialto mantengono gradi D non giustificati. Le inquadrature fisse sono state controllate sulle tessere pubblicate, non sulla scena dal vivo."
+  },
+  "provenance": {
+    "en": "Verdict given by GPT-6.2 Sol, a model family different from the research, artist and editor stages, and transcribed by the author of PR #248. The reviewer made no edits.",
+    "it": "Verdetto espresso da GPT-6.2 Sol, di una famiglia di modelli diversa da quella delle fasi di ricerca, artistica e redazionale, e trascritto dall’autore della PR #248. Il revisore non ha apportato modifiche."
+  },
+  "pullRequest": 248,
+  "method": {
+    "en": "GPT-6.2 Sol reviewed PR #248 in its own detached checkout over three rounds. It rebuilt both populations and draws from the published tiles, reproduced the scores with scripts/evidence-audit.mjs, compared the sampled walls with the stored CTRN survey rings and the 1996, 1998 and 2012 orthophotos, read the OSM tags of the church parts, and checked the event list and bridge record. It checked the fixed San Polo overview, boundary and Rialto frames by projecting the published tiles into them; it did not inspect the live rendered scene.",
+    "it": "GPT-6.2 Sol ha esaminato la PR #248 in tre turni, in una propria copia separata. Ha ricostruito popolazioni e campioni dalle tessere pubblicate, riprodotto i punteggi con scripts/evidence-audit.mjs, confrontato i muri campionati con gli anelli di rilievo CTRN memorizzati e con le ortofoto del 1996, del 1998 e del 2012, letto gli attributi OSM delle parti di chiese e verificato l’elenco degli eventi e la scheda del ponte. Ha controllato le inquadrature fisse di San Polo (veduta d’insieme, confine e Rialto) proiettandovi le tessere pubblicate; non ha esaminato la scena visualizzata dal vivo."
+  },
+  "reviewerReasons": "The audit failed 78 of 342 checks, or 22.8%. Generalized survey rings and their clipped remnants account for 70 footprint and roof failures across 35 sampled walls. Those failures still require correction and a fresh draw.",
+  "auditRecords": [
+    "/reviews/district-audits/san-polo-today-research.json",
+    "/reviews/district-audits/san-polo-today-artist.json",
+    "/reviews/district-audits/san-polo-today-editor.json",
+    "/reviews/ordinary/san-polo-today.json"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "head": "04bb015e",
+      "prVerdict": "CHANGES",
+      "rowVerdicts": {
+        "1997": "CORRECTIONS-REQUIRED",
+        "today": "CORRECTIONS-REQUIRED"
+      },
+      "summary": "Two blockers (the uncorroborated 1590 and 1592 Rialto dates; the dated 1997 market volumes) and four shoulds (draws 13 and 14, the completeness search, rendered versus source CTRN outlines, the Frari height source)."
+    },
+    {
+      "round": 2,
+      "head": "ab93e589",
+      "prVerdict": "CHANGES",
+      "rowVerdicts": {
+        "1997": "CORRECTIONS-REQUIRED",
+        "today": "CORRECTIONS-REQUIRED"
+      },
+      "summary": "One blocker (the market ground-wall footprints are graded D) and two shoulds (the inventory note; draws 13, 18 and 26 are clipped)."
+    },
+    {
+      "round": 3,
+      "head": "37988a56",
+      "prVerdict": "APPROVE",
+      "rowVerdicts": {
+        "1997": "CORRECTIONS-REQUIRED",
+        "today": "CORRECTIONS-REQUIRED"
+      },
+      "summary": "All round-2 findings resolved; the records match the regenerated inventories and the decoded walls."
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent atlas review · San Polo 1997 and Today (GPT-6.2 Sol)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "The audit fails 78 of 342 checks (22.8%). Generalized survey rings and their clipped remnants account for 70 footprint and roof failures across the 35 sampled survey walls, and both reviewed Rialto walls keep unsupported D grades. The fixed frames were checked from the published tiles, not the live scene.",
+      "it": "La verifica non supera 78 controlli su 342 (22,8%). Gli anelli di rilievo generalizzati e i loro residui ritagliati causano 70 esiti negativi di sagoma e tetto nei 35 muri di rilievo campionati, e i due muri rilevati presso Rialto mantengono gradi D non giustificati. Le inquadrature fisse sono state controllate sulle tessere pubblicate, non sulla scena dal vivo."
+    },
+    "record": "/reviews/district-audits/san-polo-today-independent.json"
+  }
+}

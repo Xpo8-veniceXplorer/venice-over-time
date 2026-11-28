@@ -1,0 +1,124 @@
+{
+  "area": "castello",
+  "edition": "today",
+  "key": "castello/today",
+  "stage": "research",
+  "status": "corrections-required",
+  "reviewer": "Atlas research review · Castello 1997 and Today (Claude)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/castello-today-research.json",
+  "note": {
+    "en": "Today draws 2,147 CTRN survey units in Castello. The survey snapshot was read from a map service that simplifies outlines by scale, and 1,897 of those units come from three-vertex polygons. The snapshot supports eaves heights but not building outlines. The 2026 map extract, the CTRN eaves and the tag snapshot are registered and dated. The event list has no Castello change after 1997, although the Australian pavilion was replaced in 2015.",
+    "it": "L’edizione odierna mostra 2.147 unità del rilievo CTRN a Castello. L’estratto del rilievo proviene da un servizio cartografico che semplifica le sagome in base alla scala, e 1.897 di queste unità derivano da poligoni con tre vertici. L’estratto documenta le quote di gronda ma non le sagome degli edifici. L’estratto cartografico del 2026, le gronde CTRN e l’estratto degli attributi sono registrati e datati. L’elenco degli eventi non contiene trasformazioni di Castello dopo il 1997, benché il padiglione australiano sia stato sostituito nel 2015."
+  },
+  "provenance": {
+    "en": "Run by the audit agent for this branch. It made the one correction recorded here. Independence comes from the separate independent stage, run by a reviewer from another model family.",
+    "it": "Eseguito dall’agente di verifica di questo ramo, che ha apportato l’unica correzione qui registrata. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
+  },
+  "branch": "t3/audit-castello-1997-today-geometry",
+  "reviewedRevision": "c0246a4b338e871fcb53876a78bf10ad235c8851",
+  "reviewedFiles": {
+    "data/period-city/city-1997.geojson.gz": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654",
+    "data/period-city/today-heights.json.gz": "c4fef27018d397fb91eebbae6e4eb3e420bf3f3b573d0c40a952b72bdd9549e7",
+    "data/period-city/tile-evidence.json": "c2b04c8bd130deeb95eb8ca7134a76df2013b46750fb5f79a5b906917b344430",
+    "data/period-city/bake-overrides.json": "9b8099ba648b8f8c25904eeae878018a08e86f93b40476fdae17eb70653fe520",
+    "data/period-city/post-1997.json": "8fa33937450b976d9b8827f78e91209ee8a9ee378293f01c1c32804faad9a6d6",
+    "data/period-city/events.json": "9071d4ee3a939ca7c00e09a97029463f1d1b29a647a024409bf3801c99bd4252",
+    "data/period-city/osm-tags.json.gz": "33683d83fd81dc2d2b62875863e57f7e4505386eee81034449a4c6bedce0b8c6",
+    "data/period-city/1997-aerial-checks.json": "d613186be20501bf9196d9b91a67f5229b96f1f063ab6f4c0bb93785c24cbfd4",
+    "data/ctrn-venice.json.gz": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce",
+    "data/castello-today-ctrn.json": "442f8e3ceb09573cf1dc9648d2af8ac64e10b2309899fa7e2b3b1431264f448e",
+    "data/district-work/castello-1913-ordinary-review.json": "02cac92e169a02f7c950d18f43fbb8d9b19cd18de3a000762939228f5a4a33f1",
+    "public/city/tiles (git tree)": "684a6f12318404213554dca4545e966b6941b439"
+  },
+  "sourcesRead": {
+    "landsat-1997": "Landsat 5 scene of 17 September 1997 (registered as 1997). Broad land and water only.",
+    "aima-1996": "AIMA black-and-white orthophoto, flight index August 1996 (mase-orthophoto-1994-1998). Read for all 63 draws.",
+    "mase-1998": "MASE colour orthophoto, flight of 9 July 1998 (mase-1998-07-09). Read for all 63 draws.",
+    "mase-2012": "MASE colour orthophoto 2012, read for 39 Today draws. Not registered; used only to check the drawn outlines.",
+    "osm-extract": "OpenFreeMap extract of 15 November 2026 (today) and the z14 render heights in public/modern.",
+    "ctrn": "ARPAV Edifici snapshot data/ctrn-venice.json.gz (arpav-ctrn-edifici). The ARPAV host did not answer from this machine on 28 November 2026, so the live service was not re-read.",
+    "archdaily-2015": "https://www.archdaily.com/618303/denton-corker-marshall-completes-new-australian-pavilion-in-venice",
+    "wikidata-monument": "https://www.wikidata.org/wiki/Q21141739",
+    "loc-photochroms": "Library of Congress photochrom pages answered 403 to scripted requests; their registration in the evidence register was checked instead."
+  },
+  "eventList": [],
+  "missingEvents": [
+    {
+      "proposedId": "australian-pavilion-replaced",
+      "title": {
+        "en": "Australian pavilion in the Giardini replaced",
+        "it": "Sostituzione del padiglione australiano ai Giardini"
+      },
+      "kind": "construction",
+      "earliest": 2014,
+      "latest": 2015,
+      "effect": {
+        "before": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "after": [
+          7
+        ]
+      },
+      "sources": [
+        {
+          "title": "ArchDaily, Denton Corker Marshall Completes New Australian Pavilion in Venice, 12 April 2015",
+          "url": "https://www.archdaily.com/618303/denton-corker-marshall-completes-new-australian-pavilion-in-venice",
+          "read": true,
+          "note": "States that the pavilion was completed and “replaces Philip Cox’s 1988 structure”."
+        },
+        {
+          "title": "Castello 1913 ordinary review, omission for OSM way 138800546 v8",
+          "url": "data/district-work/castello-1913-ordinary-review.json",
+          "read": true,
+          "note": "Matches the stock wall to the 2015 pavilion (IoU 0.84) and cites La Biennale for the 1987–88 and 2015 dates."
+        },
+        {
+          "title": "MASE colour orthophoto, flight of 9 July 1998",
+          "url": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.358576%2C45.428079%2C12.359380%2C45.428643&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32",
+          "read": true,
+          "note": "Shows a smaller pale pavilion roof in the north-east part of the drawn envelope, with trees over the rest."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "A dated secondary report and the 1998 flight bracket the change. The building permit was not located.",
+      "affects": [
+        "osm-19222710-6063f4898fab2e71"
+      ]
+    }
+  ],
+  "sourceAdequacy": {
+    "ctrnSnapshot": {
+      "castelloUnits": 2147,
+      "fromThreeVertexPolygons": 1897,
+      "citywideUnits": 7669,
+      "citywideFromThreeVertexPolygons": 7191,
+      "record": "docs/city-survey-evidence.md states that the service generalizes geometry by scale. The 24 November audit held 551 triangle units; 548 of them are drawn."
+    },
+    "osmExtract": "Adequate for outlines at C. Its render heights trace for the tall components."
+  },
+  "acquisitions": [
+    {
+      "action": "A full-resolution export of the ARPAV Edifici layer, or the equivalent CTRN building layer of the Regione del Veneto, for Castello and the other sestieri",
+      "record": "This record; the ARPAV host did not answer on 28 November 2026",
+      "status": "open"
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Atlas research review · Castello 1997 and Today (Claude)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "Today draws 2,147 CTRN survey units in Castello. The survey snapshot was read from a map service that simplifies outlines by scale, and 1,897 of those units come from three-vertex polygons. The snapshot supports eaves heights but not building outlines. The 2026 map extract, the CTRN eaves and the tag snapshot are registered and dated. The event list has no Castello change after 1997, although the Australian pavilion was replaced in 2015.",
+      "it": "L’edizione odierna mostra 2.147 unità del rilievo CTRN a Castello. L’estratto del rilievo proviene da un servizio cartografico che semplifica le sagome in base alla scala, e 1.897 di queste unità derivano da poligoni con tre vertici. L’estratto documenta le quote di gronda ma non le sagome degli edifici. L’estratto cartografico del 2026, le gronde CTRN e l’estratto degli attributi sono registrati e datati. L’elenco degli eventi non contiene trasformazioni di Castello dopo il 1997, benché il padiglione australiano sia stato sostituito nel 2015."
+    },
+    "record": "/reviews/district-audits/castello-today-research.json"
+  }
+}

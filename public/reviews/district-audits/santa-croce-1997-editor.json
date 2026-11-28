@@ -1,0 +1,234 @@
+{
+  "area": "santa-croce",
+  "edition": "1997",
+  "key": "santa-croce/1997",
+  "stage": "editor",
+  "status": "corrections-required",
+  "reviewer": "Atlas historical editor · Santa Croce 1997 and Today (Claude Opus 5.5)",
+  "date": "2026-11-28",
+  "reviewedRevision": "c0246a4b338e871fcb53876a78bf10ad235c8851",
+  "note": {
+    "en": "The draw of 37 of 730 ordinary walls and all 15 mandatory records gives 312 attribute checks, of which 19 fail (6.1%). Two sampled walls, part of Cruise Terminal 103 and a government building at Piazzale Roma, stand on ground that the 1996 and 1998 frames show open, so all their attributes fail. The roofs of the causeway and the access deck and the height and roof of the absent fourth bridge should be not applicable, the Santa Lucia dates need a second source and the Rio Novo date B is unconfirmed. Ten walls must be removed from 1997 in the next bake.",
+    "it": "Il campione di 37 dei 730 muri ordinari e tutte le 15 voci obbligatorie danno 312 verifiche, di cui 19 non superate (6,1%). Due muri campionati, parte del Terminal Crociere 103 e di un edificio pubblico a Piazzale Roma, sorgono su aree che i fotogrammi del 1996 e del 1998 mostrano libere, perciò nessuno dei loro attributi è sostenuto. I tetti del ponte stradale e della passerella d’accesso, e l’altezza e il tetto del quarto ponte non ancora costruito, andrebbero indicati come non applicabili; le date di Santa Lucia richiedono una seconda fonte e il grado B della data del Rio Novo non è confermato. Dieci muri vanno tolti dal 1997 nel prossimo calcolo."
+  },
+  "scope": "Editor sample audit: 37 ordinary walls drawn by auditPlan and all 15 mandatory records, six attributes each, traced to their sources.",
+  "run": "santa-croce-1997-wave2-c0246a4b",
+  "drawFile": "/reviews/ordinary/santa-croce-1997-draws.json",
+  "method": {
+    "en": "Heights were traced from the tile to the pipeline record and then to the CTRN eaves, OSM tags, storey multiplier or neighbour median. Outlines were compared with CTRN polygons. In 1997 every sampled outline was drawn over the AIMA 1996 and MASE 1998 frames.",
+    "it": "Le altezze sono state ricondotte dalla tessera alla voce della pipeline e da questa alle gronde CTRN, agli attributi OSM, al moltiplicatore per piano o alla mediana dei vicini. Le sagome sono state confrontate con i poligoni CTRN. Per il 1997 ogni sagoma campionata è stata sovrapposta ai fotogrammi AIMA del 1996 e MASE del 1998."
+  },
+  "thresholdFailedAttributeFraction": 0.02,
+  "score": {
+    "expected": 312,
+    "checked": 312,
+    "failed": 19,
+    "failureRate": 0.0609
+  },
+  "failures": [
+    {
+      "id": "osm-1388417330-4464d93bd89ddd4f",
+      "attribute": "position",
+      "supportsGrade": false,
+      "record": "Draw 9, position D: Both frames show open paved ground between the garage and the Manifattura at this 911 m² outline. The 2026 extract maps it as a government building (OSM way 138842832, height 16.5 m), so it was built after July 1998 and must not stand in 1997."
+    },
+    {
+      "id": "osm-1388417330-4464d93bd89ddd4f",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 9, footprint D: Both frames show open paved ground between the garage and the Manifattura at this 911 m² outline. The 2026 extract maps it as a government building (OSM way 138842832, height 16.5 m), so it was built after July 1998 and must not stand in 1997."
+    },
+    {
+      "id": "osm-1388417330-4464d93bd89ddd4f",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Draw 9, height C: Both frames show open paved ground between the garage and the Manifattura at this 911 m² outline. The 2026 extract maps it as a government building (OSM way 138842832, height 16.5 m), so it was built after July 1998 and must not stand in 1997."
+    },
+    {
+      "id": "osm-1388417330-4464d93bd89ddd4f",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 9, roof D: Both frames show open paved ground between the garage and the Manifattura at this 911 m² outline. The 2026 extract maps it as a government building (OSM way 138842832, height 16.5 m), so it was built after July 1998 and must not stand in 1997."
+    },
+    {
+      "id": "osm-1388417330-4464d93bd89ddd4f",
+      "attribute": "appearance",
+      "supportsGrade": false,
+      "record": "Draw 9, appearance D: Both frames show open paved ground between the garage and the Manifattura at this 911 m² outline. The 2026 extract maps it as a government building (OSM way 138842832, height 16.5 m), so it was built after July 1998 and must not stand in 1997."
+    },
+    {
+      "id": "osm-1388417330-4464d93bd89ddd4f",
+      "attribute": "date",
+      "supportsGrade": false,
+      "record": "Draw 9, date D: Both frames show open paved ground between the garage and the Manifattura at this 911 m² outline. The 2026 extract maps it as a government building (OSM way 138842832, height 16.5 m), so it was built after July 1998 and must not stand in 1997."
+    },
+    {
+      "id": "osm-8185499342-911fadc76c9494b7",
+      "attribute": "position",
+      "supportsGrade": false,
+      "record": "Draw 35, position D: Both frames show open quay at this outline, which is a 31 m metal part (OSM way 818549934) of Cruise Terminal 103 (relation 11223235, outline way 496166049). The AGEA frame of 30 May 2012 shows the building, so it was built between July 1998 and May 2012 and must not stand in 1997."
+    },
+    {
+      "id": "osm-8185499342-911fadc76c9494b7",
+      "attribute": "footprint",
+      "supportsGrade": false,
+      "record": "Draw 35, footprint D: Both frames show open quay at this outline, which is a 31 m metal part (OSM way 818549934) of Cruise Terminal 103 (relation 11223235, outline way 496166049). The AGEA frame of 30 May 2012 shows the building, so it was built between July 1998 and May 2012 and must not stand in 1997."
+    },
+    {
+      "id": "osm-8185499342-911fadc76c9494b7",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "Draw 35, height C: Both frames show open quay at this outline, which is a 31 m metal part (OSM way 818549934) of Cruise Terminal 103 (relation 11223235, outline way 496166049). The AGEA frame of 30 May 2012 shows the building, so it was built between July 1998 and May 2012 and must not stand in 1997."
+    },
+    {
+      "id": "osm-8185499342-911fadc76c9494b7",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "Draw 35, roof D: Both frames show open quay at this outline, which is a 31 m metal part (OSM way 818549934) of Cruise Terminal 103 (relation 11223235, outline way 496166049). The AGEA frame of 30 May 2012 shows the building, so it was built between July 1998 and May 2012 and must not stand in 1997."
+    },
+    {
+      "id": "osm-8185499342-911fadc76c9494b7",
+      "attribute": "appearance",
+      "supportsGrade": false,
+      "record": "Draw 35, appearance D: Both frames show open quay at this outline, which is a 31 m metal part (OSM way 818549934) of Cruise Terminal 103 (relation 11223235, outline way 496166049). The AGEA frame of 30 May 2012 shows the building, so it was built between July 1998 and May 2012 and must not stand in 1997."
+    },
+    {
+      "id": "osm-8185499342-911fadc76c9494b7",
+      "attribute": "date",
+      "supportsGrade": false,
+      "record": "Draw 35, date D: Both frames show open quay at this outline, which is a 31 m metal part (OSM way 818549934) of Cruise Terminal 103 (relation 11223235, outline way 496166049). The AGEA frame of 30 May 2012 shows the building, so it was built between July 1998 and May 2012 and must not stand in 1997."
+    },
+    {
+      "id": "period-city-rio-novo-cut",
+      "attribute": "date",
+      "supportsGrade": false,
+      "record": "period-city-rio-novo-cut, date: Date B rests on the Giacomelli photograph of the 25 April 1933 opening, which the event list marks as not inspected; its host returned 403 to this audit. The IUAV and Ordine degli Ingegneri accounts support 1932–1933 at C, and the 1996 and 1998 frames show the canal. Inspect the photograph or publish C."
+    },
+    {
+      "id": "ponte-della-costituzione",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "ponte-della-costituzione, height: Height C, but docs/city-evidence.md says height and roof are inapplicable to an absent structure, so the open channel takes N."
+    },
+    {
+      "id": "ponte-della-costituzione",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "ponte-della-costituzione, roof: Roof C, but docs/city-evidence.md says height and roof are inapplicable to an absent structure, so the open channel takes N."
+    },
+    {
+      "id": "rome-causeway",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "rome-causeway, roof: Roof C, but the road causeway has no roof. The standard grades a missing attribute N (“the roof of open ground, water or paving”). The revision() default CCCCCC in src/evidence-revisions.js causes this."
+    },
+    {
+      "id": "san-stae-landing-deck-1997",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "san-stae-landing-deck-1997, roof: Roof D, but the access deck is an uncovered walkway with no roof; the standard asks for N."
+    },
+    {
+      "id": "santa-lucia-1861",
+      "attribute": "date",
+      "supportsGrade": false,
+      "record": "santa-lucia-1861, date: The demolition of Santa Lucia rests on one guide page (Venice Tourism). The plan’s date rule needs a primary record or two independent sources."
+    },
+    {
+      "id": "santa-lucia-1934",
+      "attribute": "date",
+      "supportsGrade": false,
+      "record": "santa-lucia-1934, date: The 1934 competition rests on one page of the station operator (Grandi Stazioni). The date rule needs a primary record or a second independent source."
+    }
+  ],
+  "inventoryComplete": true,
+  "aerialSheets": {
+    "en": "All 37 sampled outlines were drawn over both frames. 35 sit on roof fabric or on parts of larger roofs; draws 9 and 35 sit on open ground.",
+    "it": "Tutte le 37 sagome campionate sono state sovrapposte a entrambi i fotogrammi. 35 ricadono su coperture o su parti di coperture più ampie; le estrazioni 9 e 35 ricadono su aree libere."
+  },
+  "bakeCorrections": [
+    {
+      "buildingIds": [
+        "osm-8185499342-911fadc76c9494b7",
+        "osm-1388413080-662a7e38fd9e708b",
+        "osm-8180025942-8728ffe2b79fb461",
+        "osm-8180025942-f02ef8ec64f2759c",
+        "osm-8180025890-0fd858b1eafcb72e",
+        "osm-8180025890-f9a0f17bf1e78ee4",
+        "osm-20804400-36f3be06546839e5",
+        "osm-20804400-71e9f9fcfe024ffe",
+        "osm-23758150-4bb5aa9c45d8a3db"
+      ],
+      "attribute": "all six (presence)",
+      "fix": "Add an omit entry terminal-103 to data/period-city/post-1997.json with date {after: 1998-07-09, by: 2012-05-30} and the frame URLs below, then re-bake so these walls draw nothing in 1997 and stay in Today.",
+      "evidence": {
+        "en": "The AIMA 1996 and MASE 1998 frames show open quay over the Cruise Terminal 103 outline (OSM relation 11223235, outline way 496166049); the AGEA frame of 30 May 2012 shows the building. The operator’s Terminal 103 page returned 404 on 28 November 2026, so no opening year is cited.",
+        "it": "I fotogrammi AIMA del 1996 e MASE del 1998 mostrano la banchina libera sulla sagoma del Terminal Crociere 103 (relazione OSM 11223235, elemento 496166049); il fotogramma AGEA del 30 maggio 2012 mostra l’edificio. La pagina del gestore sul Terminal 103 ha restituito 404 il 28 novembre 2026, perciò non si cita un anno di apertura."
+      },
+      "urls": [
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.31060%2C45.43800%2C12.31360%2C45.43960&width=700&height=520&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.31060%2C45.43800%2C12.31360%2C45.43960&width=700&height=520&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32",
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_12.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.31060%2C45.43800%2C12.31360%2C45.43960&width=700&height=520&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2012.32",
+        "https://www.openstreetmap.org/relation/11223235"
+      ]
+    },
+    {
+      "buildingIds": [
+        "osm-1388417330-4464d93bd89ddd4f"
+      ],
+      "attribute": "all six (presence)",
+      "fix": "Add an omit entry piazzale-roma-government-building to data/period-city/post-1997.json with date {after: 1998-07-09, by: 2026-11-15}, then re-bake.",
+      "evidence": {
+        "en": "Between the municipal garage and the former tobacco factory, both frames show lit paving in the shadow of the buildings to its south, so no 16.5 m building stood on this 911 m² outline. OSM way 138842832 first maps a building here on 29 November 2011.",
+        "it": "Tra l’autorimessa comunale e l’ex Manifattura Tabacchi entrambi i fotogrammi mostrano una pavimentazione chiara nell’ombra degli edifici a sud, perciò su questa sagoma di 911 m² non sorgeva un edificio alto 16,5 m. L’elemento OSM 138842832 vi registra per la prima volta un edificio il 29 novembre 2011."
+      },
+      "urls": [
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.31620%2C45.43685%2C12.31780%2C45.43780&width=700&height=520&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.31620%2C45.43685%2C12.31780%2C45.43780&width=700&height=520&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32",
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_12.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.31620%2C45.43685%2C12.31780%2C45.43780&width=700&height=520&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2012.32",
+        "https://www.openstreetmap.org/way/138842832/history"
+      ]
+    },
+    {
+      "buildingIds": [],
+      "eventId": "rio-novo-cut",
+      "attribute": "date",
+      "fix": "Set dateGrade C in data/period-city/events.json unless the Giacomelli photograph is inspected, then re-bake."
+    }
+  ],
+  "otherCorrections": [
+    {
+      "ids": [
+        "santa-lucia-1861",
+        "santa-lucia-1934"
+      ],
+      "attribute": "date",
+      "fix": "Add a primary record or a second independent source to the Santa Lucia place events (src/evidence-landmarks.js, data/places.json; Cannaregio)."
+    },
+    {
+      "ids": [
+        "rome-causeway"
+      ],
+      "attribute": "roof",
+      "fix": "Grade the causeway roof N. The revision() default CCCCCC in src/evidence-revisions.js gives every revision a roof C, so the fix is citywide."
+    },
+    {
+      "ids": [
+        "ponte-della-costituzione"
+      ],
+      "attribute": "height, roof",
+      "fix": "Grade the absent bridge’s height and roof N in 1997 (the absent form in src/evidence-landmarks.js)."
+    },
+    {
+      "ids": [
+        "san-stae-landing-deck-1997"
+      ],
+      "attribute": "roof",
+      "fix": "Grade the uncovered access deck’s roof N (src/waterfront-evidence.js, shared with the Salute landing)."
+    }
+  ],
+  "screenedPresent": {
+    "en": "Screened against the 1996 and 1998 frames, the three terminal-tagged sheds (osm-20804300-c81369939bad9b76, osm-20901570-75cd3625de6ed664, osm-23758210-e3bd5b8e6110a45b) and two other government buildings (osm-1388413080-654870f43ae310b4, osm-1388413282-ed0ec7c6d7c3fdf8) stand in both frames and are correct in 1997. The three People Mover IDs at Piazzale Roma stay unresolved as post-1997.json records.",
+    "it": "Nel confronto con i fotogrammi del 1996 e del 1998, i tre capannoni indicati come terminal (osm-20804300-c81369939bad9b76, osm-20901570-75cd3625de6ed664, osm-23758210-e3bd5b8e6110a45b) e altri due edifici pubblici (osm-1388413080-654870f43ae310b4, osm-1388413282-ed0ec7c6d7c3fdf8) sono presenti in entrambi e sono corretti nel 1997. I tre elementi del People Mover a Piazzale Roma restano incerti, come registra post-1997.json."
+  }
+}

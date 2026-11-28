@@ -5,6 +5,7 @@ import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
 import { evidenceEditionIds } from '../src/city-evidence.js'
 import { featureCard } from '../src/review-reader.js'
+import { wallAt } from './support/tile-walls.js'
 
 const wallId = 'osm-19269730-b2739173ca103e06'
 const inlandId = 'osm-19269730-3da0fd2de4db98aa'
@@ -55,7 +56,10 @@ test('the 1913 Barbarigo card confines the depicted evidence to the lower Rio di
 })
 
 test('the Barbarigo note stays off nearby walls, roof and ridge picks, inactive picks and other editions', () => {
-  const inland = parts.find(part => part.building_id === inlandId && part.tier === 'wall' && active(part, editionIndex))
+  // The CTRN eaves now measure the inland stock wall below 20 m, so from 1846 its 1808 parcel stands there.
+  const stock = parts.find(part => part.building_id === inlandId && part.tier === 'wall')
+  const inland = wallAt([stock.building_lon, stock.building_lat], editionIndex)?.properties
+  assert.match(inland.building_id, /^epfl1808-/)
   const upper = dated.filter(part => part.tier !== 'wall')
   const inactive = palace.filter(part => !active(part, editionIndex))
   assert.ok(inland)
@@ -68,7 +72,9 @@ test('the Barbarigo note stays off nearby walls, roof and ridge picks, inactive 
     assert.doesNotMatch(featureCard(edition, 'modern-water', locale, wall), section)
     for (const [index, era] of evidenceEditionIds.entries()) {
       if (era === edition) continue
-      const eraWall = palace.find(part => part.tier === 'wall' && active(part, index))
+      // In 1846–c. 1886 the 1808 parcel at the palace anchor replaces the stock wall.
+      const eraWall = palace.find(part => part.tier === 'wall' && active(part, index)) ??
+        wallAt([wall.building_lon, wall.building_lat], index)?.properties
       assert.ok(eraWall, era)
       assert.doesNotMatch(featureCard(era, 'ordinary-building', locale, eraWall), section, era)
     }

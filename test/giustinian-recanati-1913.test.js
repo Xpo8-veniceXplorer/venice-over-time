@@ -28,7 +28,8 @@ test('the plate record is registered to the actual 1913 wall edge and only the d
   assert.deepEqual(face, gate.face)
   assert.equal(owner.some(({ properties }) => properties.tier === 'roof'), true)
   const opposite = active.find(({ properties }) => properties.tier === 'wall' &&
-    properties.building_id === 'osm-18047380-b6718732df5a2a8e')
+    // The 1808 parcel that replaced the opposite stock wall osm-18047380-b6718732df5a2a8e from 1846.
+    properties.building_id === 'epfl1808-4879')
   assert.ok(opposite)
 
   for (const [locale, phrases] of [

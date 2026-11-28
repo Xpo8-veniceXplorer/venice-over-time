@@ -1,4 +1,5 @@
 import ponteScuole from '../data/district-work/giudecca-today-ponte-scuole.json' with { type: 'json' }
+import torcelloInscription from '../data/early-torcello-readings.json' with { type: 'json' }
 import { earlyEditionIds, placeForEra } from './catalog.js'
 import { arcadeReading } from './grand-canal-arcades.js'
 import { earlyPlaces } from './early-editions.js'
@@ -6,9 +7,16 @@ import { insideBounds, lagoonBounds, lagoonMinZoom } from './lagoon-coverage.js'
 import { sceneLocation } from './scene-location.js'
 
 export { lagoonBounds as earlyBounds } from './lagoon-coverage.js'
+export { torcelloInscription }
 export const waterLevels = /** @type {const} */ (['low', 'working', 'high'])
 export const defaultChurchReading = 'dorigo'
 export const churchReadings = /** @type {const} */ (['cattaneo', 'forlati', 'dorigo', 'herzner'])
+export const inscriptionReading = (value) => Object.hasOwn(torcelloInscription.readings, value) ? value : torcelloInscription.defaultReading
+// The earlier reading of timber houses north of the Torcello basilica in c. 540. By default the scene follows
+// Calaon's reading of the same reused-brick remains as the warehouse.
+export const torcelloHouseReading = 'timber-houses'
+// The site packets take one alternative reading per edition: the Ca' Loredan arcades in c. 1200 or these houses in c. 540.
+export const alternativeReading = (eraId, state) => (eraId === 'c540' ? state.houses : state.arcades) ?? ''
 
 const earlyPlaceIds = new Set(earlyPlaces.map(({ id }) => id))
 const evidenceAttributes = ['position', 'footprint', 'height', 'roof', 'appearance', 'date']
@@ -34,6 +42,13 @@ export function openingCamera(eraId) {
 export const lidoMainlandArea = 'lido-mainland-edge'
 export const lidoMainlandAreaEditions = ['421', 'c540', 'c700', 'c840']
 export const lidoMainlandOverview = { center:[12.380, 45.410], zoom:12.35, pitch:0, bearing:0 }
+
+export const northernLagoonFrame = 'northern-lagoon'
+export const northernLagoonOverview = { center:[12.436, 45.512], zoom:11, pitch:0, bearing:0, fit:true }
+
+function hasNorthernLagoonFrame(era, place, frame) {
+  return era === '421' && place === 'early-torcello' && frame === northernLagoonFrame
+}
 
 export function editionView(era, requested) {
   if (earlyEditionIds.includes(era.id)) return requested === 'flat' ? 'flat' : '3d'
@@ -61,11 +76,13 @@ export function readState(search, eras, places) {
     ? placeForEra(era, requestedPlace, 'en', compareFrom) || placeForEra(era, homePlace)
     : places.find((place) => place.id === requestedPlace && !earlyPlaceIds.has(place.id)) ||
       places.find((place) => place.id === homePlace) || places[0]
+  const frame = hasNorthernLagoonFrame(era.id, place.id, params.get('frame')) ? northernLagoonFrame : ''
   const raw = params.get('cam')?.split(',')
   const center = view === '3d' ? sceneLocation(place) : place.coordinate
+  /** @type {typeof defaultCamera & { fit?: boolean }} */
   let camera = { ...defaultCamera, center }
   if (view === '3d') {
-    camera = place.id === homePlace ? openingCamera(era.id) : { center, zoom: 17.7, pitch: 55, bearing: 22 }
+    camera = place.id === homePlace ? openingCamera(era.id) : { center, zoom: 17.7, pitch: 55, bearing: 22, ...place.camera }
   } else if (earlyOptions) camera = { ...camera, pitch: 0, bearing: 0 }
   if (earlyOptions && !insideBounds(center, lagoonBounds)) {
     const [west, south, east, north] = lagoonBounds
@@ -75,6 +92,7 @@ export function readState(search, eras, places) {
     ]
   }
   if (area) camera = { ...lidoMainlandOverview }
+  if (frame) camera = { ...northernLagoonOverview }
   if (
     raw?.length === 5 &&
     raw.every((value) => value.trim() && Number.isFinite(Number(value)))
@@ -110,6 +128,7 @@ export function readState(search, eras, places) {
     era: era.id,
     place: area ? '' : place.id,
     area,
+    frame,
     view,
     camera,
     compareFrom: comparing ? compareFrom : '',
@@ -117,8 +136,11 @@ export function readState(search, eras, places) {
     terrainReference: early && params.get('terrain') === '1500',
     water: water ?? 'working',
     reading: reading ?? defaultChurchReading,
+    inscription: inscriptionReading(torcelloInscription.eras.includes(comparing ? compareFrom : era.id) ? params.get('inscription') : ''),
     arcades: (era.id === 'c1200' || (comparing && compareFrom === 'c1200')) && params.get('arcades') === arcadeReading
       ? arcadeReading : '',
+    houses: (era.id === 'c540' || (comparing && compareFrom === 'c540')) && params.get('houses') === torcelloHouseReading
+      ? torcelloHouseReading : '',
     inspection,
     trace: inspection === 'tracings' && /^[a-z0-9-]{1,150}$/.test(trace) ? trace : '',
     building: inspection && !['cadastre', 'tracings'].includes(inspection) && /^[a-z0-9-]{1,90}$/.test(building) ? building : '',
@@ -156,10 +178,20 @@ export function stateURL(state, href) {
     url.searchParams.delete('water')
     url.searchParams.delete('reading')
   }
+  if (torcelloInscription.eras.includes(comparing ? state.compareFrom : state.era))
+    url.searchParams.set('inscription', inscriptionReading(state.inscription))
+  else url.searchParams.delete('inscription')
   if ((state.era === 'c1200' || (comparing && state.compareFrom === 'c1200')) && state.arcades === arcadeReading)
     url.searchParams.set('arcades', arcadeReading)
   else url.searchParams.delete('arcades')
-  url.searchParams.set(
+  if ((state.era === 'c540' || (comparing && state.compareFrom === 'c540')) && state.houses === torcelloHouseReading)
+    url.searchParams.set('houses', torcelloHouseReading)
+  else url.searchParams.delete('houses')
+  const northernFrame = hasNorthernLagoonFrame(state.era, state.place, state.frame)
+  if (northernFrame) url.searchParams.set('frame', northernLagoonFrame)
+  else url.searchParams.delete('frame')
+  if (northernFrame && state.camera.fit) url.searchParams.delete('cam')
+  else url.searchParams.set(
     'cam',
     [
       ...center.map((n) => n.toFixed(5)),

@@ -1,0 +1,569 @@
+{
+  "area": "dorsoduro",
+  "edition": "1846",
+  "label": {
+    "en": "Ordinary building",
+    "it": "Edificio ordinario"
+  },
+  "note": {
+    "en": "The frozen Dorsoduro sample compares the original modern outlines with the 1808 cadastre. Six records also show later findings from the Austrian sheets and how they changed the 1846 map.",
+    "it": "Il campione fisso di Dorsoduro confronta le sagome moderne originarie con il catasto del 1808. Sei schede riportano anche i riscontri successivi sui fogli austriaci e le relative modifiche alla mappa del 1846."
+  },
+  "run": "source-verification-8058ed684a30-1",
+  "inventoryComplete": false,
+  "population": 584,
+  "profiles": {
+    "block": {
+      "position": {
+        "grade": "C",
+        "sourceIds": [
+          "cadastre-1808",
+          "today"
+        ],
+        "note": {
+          "en": "Most of this modern outline overlaps mapped built area in 1808. This supports an approximate position at block scale.",
+          "it": "Gran parte di questa sagoma moderna coincide con aree edificate cartografate nel 1808. Il confronto indica una posizione approssimativa a scala d’isolato."
+        }
+      },
+      "footprint": {
+        "grade": "D",
+        "sourceIds": [
+          "cadastre-1808",
+          "today"
+        ],
+        "note": {
+          "en": "The wall follows a modern model outline. Overlap with the 1808 cadastre leaves the individual 1846 wall lines unresolved.",
+          "it": "Il muro segue una sagoma moderna del modello. La sovrapposizione con il catasto del 1808 lascia incerto il perimetro del singolo edificio nel 1846."
+        }
+      },
+      "height": {
+        "grade": "D",
+        "sourceIds": [],
+        "note": {
+          "en": "The modeled wall height is schematic. The individual eaves height in 1846 remains unverified.",
+          "it": "L’altezza del muro nel modello è schematica. La quota di gronda del singolo edificio nel 1846 resta da verificare."
+        }
+      },
+      "roof": {
+        "grade": "D",
+        "sourceIds": [],
+        "note": {
+          "en": "The model generates the roof from the proxy outline. The individual roof form, height, ridge and covering in 1846 remain unverified.",
+          "it": "Il modello genera il tetto dalla sagoma indicativa. Forma, altezza, colmo e manto della singola copertura nel 1846 restano da verificare."
+        }
+      },
+      "appearance": {
+        "grade": "D",
+        "sourceIds": [],
+        "note": {
+          "en": "The individual finishes, opening positions and storey count in 1846 remain unverified.",
+          "it": "Finiture, posizione delle aperture e numero di piani del singolo edificio nel 1846 restano da verificare."
+        }
+      },
+      "date": {
+        "grade": "D",
+        "sourceIds": [
+          "cadastre-1808",
+          "cadastre-austrian"
+        ],
+        "note": {
+          "en": "The model displays this proxy in 1846. The individual building’s date and continuity from the 1808 parcel remain unresolved.",
+          "it": "Il modello mostra questa sagoma indicativa nel 1846. Restano da verificare la data del singolo edificio e la continuità con la particella del 1808."
+        }
+      }
+    },
+    "disputed": {
+      "position": {
+        "grade": "D",
+        "sourceIds": [
+          "cadastre-1808",
+          "today"
+        ],
+        "note": {
+          "en": "Little or none of the original modern outline overlapped mapped built area in 1808. See the individual Austrian sheet finding for the 1846 map.",
+          "it": "La sagoma moderna originaria coincideva in misura ridotta o nulla con aree edificate nel 1808. Per la mappa del 1846 si veda il riscontro sul foglio austriaco nella singola scheda."
+        }
+      },
+      "footprint": {
+        "grade": "D",
+        "sourceIds": [
+          "cadastre-1808",
+          "today"
+        ],
+        "note": {
+          "en": "The original audit used the modern proxy outline. Its grade describes that outline.",
+          "it": "La verifica originaria usava la sagoma moderna indicativa. Il grado si riferisce a quella sagoma."
+        }
+      },
+      "height": {
+        "grade": "D",
+        "sourceIds": [],
+        "note": {
+          "en": "The modeled wall height is schematic. The individual eaves height in 1846 remains unverified.",
+          "it": "L’altezza del muro nel modello è schematica. La quota di gronda del singolo edificio nel 1846 resta da verificare."
+        }
+      },
+      "roof": {
+        "grade": "D",
+        "sourceIds": [],
+        "note": {
+          "en": "The model generates the roof from the proxy outline. The individual roof form, height, ridge and covering in 1846 remain unverified.",
+          "it": "Il modello genera il tetto dalla sagoma indicativa. Forma, altezza, colmo e manto della singola copertura nel 1846 restano da verificare."
+        }
+      },
+      "appearance": {
+        "grade": "D",
+        "sourceIds": [],
+        "note": {
+          "en": "The individual finishes, opening positions and storey count in 1846 remain unverified.",
+          "it": "Finiture, posizione delle aperture e numero di piani del singolo edificio nel 1846 restano da verificare."
+        }
+      },
+      "date": {
+        "grade": "D",
+        "sourceIds": [
+          "cadastre-1808",
+          "cadastre-austrian"
+        ],
+        "note": {
+          "en": "The original audit left the construction date of the modern volume unresolved.",
+          "it": "La verifica originaria lasciava incerta la data di costruzione del volume moderno."
+        }
+      }
+    }
+  },
+  "records": {
+    "osm-19269850-1b12e2e3818d1058": {
+      "profile": "block"
+    },
+    "osm-918676790-eab8851370d77912": {
+      "profile": "disputed",
+      "disposition": {
+        "draw": 2,
+        "sheet": "II",
+        "status": "opening",
+        "title": {
+          "en": "Corte del Gallo",
+          "it": "Corte del Gallo"
+        },
+        "note": {
+          "en": "Sheet II shows the open passage at Corte del Gallo west of lot 438. The 1846 model omits the modern one-storey volume to keep that passage open. The small contact on the east belongs to the adjoining building range. Its exact edge awaits a measured trace.",
+          "it": "Il foglio II mostra il passaggio aperto di Corte del Gallo a ovest del mappale 438. Il modello del 1846 omette il volume moderno a un piano e mantiene aperto il passaggio. Il piccolo contatto a est appartiene al corpo di fabbrica adiacente. Il suo limite esatto resta da rilevare."
+        },
+        "volume": "omitted",
+        "sourceIds": [
+          "dorsoduro-austrian-II",
+          "cadastre-1808"
+        ]
+      }
+    },
+    "osm-19269730-8e83b8d237f599bc": {
+      "profile": "block"
+    },
+    "osm-18047380-28753c206372b354": {
+      "profile": "block"
+    },
+    "osm-18047380-908f3e9ca01f1eef": {
+      "profile": "block",
+      "facade": {
+        "value": "nineteenth-century-domestic-frontage",
+        "grade": "C",
+        "sourceIds": [
+          "domestic-1808-sommarioni",
+          "domestic-1846-plan",
+          "domestic-morse",
+          "period-appearance-plan"
+        ],
+        "note": {
+          "en": "The 1808 Sommarioni records housing at parcel reference 11920. Its boundary aligns with an exterior edge of the atlas wall. Housing continuity to this edition is inferred. The model places illustrative windows along the matched edge. Window positions, storey count, height and finishes at this date remain unverified.",
+          "it": "I Sommarioni del 1808 registrano l’uso abitativo alla particella di riferimento 11920. Il confine corrisponde a un tratto esterno del muro dell’atlante. La continuità dell’uso abitativo fino alla data rappresentata è ipotizzata. Il modello dispone finestre indicative lungo il tratto corrispondente. Restano da verificare la posizione delle aperture, il numero di piani, l’altezza e le finiture a questa data."
+        }
+      },
+      "parcelEdges": [
+        [
+          60,
+          "11920",
+          143409276,
+          96102280,
+          143409408,
+          96102312
+        ]
+      ]
+    },
+    "osm-19269730-7b38c7875cbfa81e": {
+      "profile": "block"
+    },
+    "osm-19269730-10cd76621cb32eca": {
+      "profile": "block"
+    },
+    "osm-20804300-8dabc2798fe59aa9": {
+      "profile": "block"
+    },
+    "osm-1388413090-8089bb8fb4fe4e99": {
+      "profile": "disputed",
+      "disposition": {
+        "draw": 9,
+        "sheet": "IV",
+        "status": "excluded",
+        "title": {
+          "en": "Santa Marta foreshore",
+          "it": "Spiaggia di Santa Marta"
+        },
+        "note": {
+          "en": "Sheet IV shows open beach south of Arzere sopra Canal and lagoon beyond its curved shoreline. The 1846 model omits the entire modern building volume. The line marks the approximate beach–lagoon boundary on the plan. Its ground position and the first date of the modern building remain unresolved.",
+          "it": "Il foglio IV mostra la spiaggia libera a sud di Arzere sopra Canal e, oltre la riva curva, la laguna. Il modello del 1846 omette l’intero volume moderno. La linea indica il limite approssimativo tra spiaggia e laguna sulla pianta. Restano da verificare la sua posizione sul terreno e la data di costruzione dell’edificio moderno."
+        },
+        "shoreline": [
+          [
+            12.313813,
+            45.431912
+          ],
+          [
+            12.314037,
+            45.431896
+          ],
+          [
+            12.314269,
+            45.431905
+          ],
+          [
+            12.3145,
+            45.43193
+          ],
+          [
+            12.31472,
+            45.43196
+          ],
+          [
+            12.31502,
+            45.432006
+          ],
+          [
+            12.315379,
+            45.432069
+          ]
+        ],
+        "volume": "omitted",
+        "sourceIds": [
+          "dorsoduro-austrian-IV",
+          "cadastre-1808"
+        ]
+      }
+    },
+    "osm-19269730-f79c2941a3fbb3e6": {
+      "profile": "block"
+    },
+    "osm-18047380-bc349a8121f669c7": {
+      "profile": "block"
+    },
+    "osm-19269730-a8a3e1ec5a5c7093": {
+      "profile": "block"
+    },
+    "osm-19269730-8ec069ed9a82285c": {
+      "profile": "disputed",
+      "disposition": {
+        "draw": 13,
+        "sheet": "IX",
+        "status": "excluded",
+        "title": {
+          "en": "Calle dello Squero, lot 2154",
+          "it": "Calle dello Squero, mappale 2154"
+        },
+        "note": {
+          "en": "Sheet IX shows an open approach at the east end of lot 2154, reaching the west bank of Rio de le Toresele. The 1846 model omits the modern rectangle and keeps the adjacent western building distinct. The date of the later structure remains unresolved.",
+          "it": "Il foglio IX mostra un accesso aperto all’estremità est del mappale 2154, fino alla riva occidentale del Rio de le Toresele. Il modello del 1846 omette il rettangolo moderno e mantiene distinto l’edificio adiacente a ovest. La data della costruzione successiva resta da verificare."
+        },
+        "volume": "omitted",
+        "sourceIds": [
+          "dorsoduro-austrian-IX",
+          "cadastre-1808"
+        ]
+      }
+    },
+    "osm-19269730-9414ed4270bcb886": {
+      "profile": "block"
+    },
+    "osm-18047380-5de24e257b730fcc": {
+      "profile": "disputed",
+      "disposition": {
+        "draw": 15,
+        "sheet": "V",
+        "status": "excluded",
+        "title": {
+          "en": "Open lots east of Calle Contarini",
+          "it": "Terreni liberi a est di Calle Contarini"
+        },
+        "note": {
+          "en": "Sheet V shows open ground across the lot lines east of Calle Contarini, chiefly in lot 457 and part of 458. The 1846 model omits the entire modern infill. The precise lot contacts and the infill date remain unresolved.",
+          "it": "Il foglio V mostra terreno libero oltre i confini dei mappali a est di Calle Contarini, soprattutto nel 457 e in parte nel 458. Il modello del 1846 omette l’intero fabbricato moderno. I contatti esatti tra i mappali e la data della costruzione restano da verificare."
+        },
+        "volume": "omitted",
+        "sourceIds": [
+          "dorsoduro-austrian-V",
+          "cadastre-1808"
+        ]
+      }
+    },
+    "osm-1388438570-08f92d28b0e6a782": {
+      "profile": "block"
+    },
+    "osm-18047380-0d31956532b3c7d0": {
+      "profile": "disputed",
+      "disposition": {
+        "draw": 17,
+        "sheet": "II",
+        "status": "opening",
+        "title": {
+          "en": "Campiello del Magazen, court 400",
+          "it": "Campiello del Magazen, corte 400"
+        },
+        "note": {
+          "en": "Sheet II depicts court 400 as an open recess between built lots 398, 399 and 401. The 1846 model keeps the court open by omitting the modern hut. The exact wall returns at lots 398 and 401 remain unresolved.",
+          "it": "Il foglio II raffigura la corte 400 come uno spazio aperto tra i mappali edificati 398, 399 e 401. Il modello del 1846 mantiene aperta la corte e omette il manufatto moderno. Il tracciato esatto dei muri di risvolto dei mappali 398 e 401 resta da verificare."
+        },
+        "volume": "omitted",
+        "sourceIds": [
+          "dorsoduro-austrian-II",
+          "cadastre-1808"
+        ]
+      }
+    },
+    "osm-18047380-26f328262777d808": {
+      "profile": "block"
+    },
+    "osm-20901570-ccdcce7d0c35b5a6": {
+      "profile": "block"
+    },
+    "osm-18047380-30acb77f76b7abb8": {
+      "profile": "block"
+    },
+    "osm-19269730-9c133a0475c22f24": {
+      "profile": "block"
+    },
+    "osm-19269730-08b2ddeefc0e4c0b": {
+      "profile": "block"
+    },
+    "osm-18047380-7251f71583b6facb": {
+      "profile": "block"
+    },
+    "osm-8180401322-029202a202400220": {
+      "profile": "block"
+    },
+    "osm-18047380-12a868aea2e4a0d3": {
+      "profile": "block"
+    },
+    "osm-19269730-e725445c697125f8": {
+      "profile": "block"
+    },
+    "osm-20804400-a310e352b4b4e62b": {
+      "profile": "block"
+    },
+    "osm-19269850-2ae5f2658f045afe": {
+      "profile": "disputed",
+      "disposition": {
+        "draw": 28,
+        "sheet": "IX",
+        "status": "partial-plan",
+        "title": {
+          "en": "Calle del Zuccaro, Spirito Santo court",
+          "it": "Calle del Zuccaro, corte dello Spirito Santo"
+        },
+        "note": {
+          "en": "Sheet IX shows a small built part at the north end of the court near lots 2220, 2233 and 2235. The dot locates that part approximately. The 1846 model omits the modern volume and leaves the southern court open. The small part’s lot number, outline, height and roof remain unresolved.",
+          "it": "Il foglio IX mostra una piccola parte edificata all’estremità nord della corte presso i mappali 2220, 2233 e 2235. Il punto ne indica la posizione approssimativa. Il modello del 1846 omette il volume moderno e lascia aperta la parte meridionale della corte. Il numero di mappale, il perimetro, l’altezza e la copertura della piccola parte edificata restano da verificare."
+        },
+        "locator": [
+          12.33146,
+          45.42898
+        ],
+        "volume": "omitted",
+        "sourceIds": [
+          "dorsoduro-austrian-IX",
+          "cadastre-1808"
+        ]
+      }
+    },
+    "osm-19269730-723f4768be2c176d": {
+      "profile": "block"
+    },
+    "osm-19269730-7ca39d83c8e41c46": {
+      "profile": "block"
+    }
+  },
+  "contextualPalette": {
+    "wall": {
+      "value": "lime-plaster",
+      "grade": "C",
+      "sourceIds": [
+        "squassina-finishes"
+      ],
+      "note": {
+        "en": "Illustrative edition palette. The material of this building remains unverified.",
+        "it": "Tavolozza indicativa dell’edizione. Il materiale del singolo edificio resta da verificare."
+      }
+    },
+    "trim": {
+      "value": "istrian-stone",
+      "grade": "C",
+      "sourceIds": [
+        "lazzarini-istrian-stone"
+      ],
+      "note": {
+        "en": "Illustrative edition palette. The material of this building remains unverified.",
+        "it": "Tavolozza indicativa dell’edizione. Il materiale del singolo edificio resta da verificare."
+      }
+    },
+    "roof": {
+      "value": "clay-roof-tile",
+      "grade": "C",
+      "sourceIds": [
+        "period-appearance-plan",
+        "period-palette-samples",
+        "pcn-orthophoto-2000"
+      ],
+      "note": {
+        "en": "Clay tiles illustrate the period palette. The covering of this individual roof in 1846 remains unverified.",
+        "it": "I coppi in cotto illustrano la tavolozza dell’epoca. Il manto della singola copertura nel 1846 resta da verificare."
+      }
+    }
+  },
+  "sources": {
+    "cadastre-1808": {
+      "title": {
+        "en": "Catasto napoleonico",
+        "it": "Catasto napoleonico"
+      },
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "rights": {
+        "en": "EPFL vectors CC BY 4.0",
+        "it": "Vettori EPFL CC BY 4.0"
+      }
+    },
+    "today": {
+      "title": {
+        "en": "OpenStreetMap / OpenFreeMap",
+        "it": "OpenStreetMap / OpenFreeMap"
+      },
+      "url": "https://www.openstreetmap.org/copyright",
+      "rights": {
+        "en": "ODbL 1.0",
+        "it": "ODbL 1.0"
+      }
+    },
+    "cadastre-austrian": {
+      "title": {
+        "en": "Mappe del catasto austriaco",
+        "it": "Mappe del catasto austriaco"
+      },
+      "url": "https://asve.arianna4.cloud/patrimonio/9e70bbc0-d1cb-4c9f-9dc1-dc1fc32bc9ac/006-serie-mappe-austriache",
+      "rights": {
+        "en": "Reference citation only. Reproduction rights unconfirmed.",
+        "it": "Solo citazione bibliografica. Diritti di riproduzione da verificare."
+      }
+    },
+    "dorsoduro-austrian-II": {
+      "title": {
+        "en": "Archivio di Stato di Venezia · Dorsoduro sheet II · ASVE_MA_003276",
+        "it": "Archivio di Stato di Venezia · Dorsoduro foglio II · ASVE_MA_003276"
+      },
+      "url": "https://asve.arianna4.cloud/patrimonio/4def7c27-fdd7-471c-8d1a-0eac45023bfd",
+      "rights": {
+        "en": "Austrian cadastral series, 1838–1846. See the archive’s conditions of use.",
+        "it": "Serie catastale austriaca, 1838–1846. Si vedano le condizioni d’uso dell’Archivio."
+      }
+    },
+    "dorsoduro-austrian-IV": {
+      "title": {
+        "en": "Archivio di Stato di Venezia · Dorsoduro sheet IV · ASVE_MA_003278",
+        "it": "Archivio di Stato di Venezia · Dorsoduro foglio IV · ASVE_MA_003278"
+      },
+      "url": "https://asve.arianna4.cloud/patrimonio/dd5fecb0-8f8e-4b93-9ff5-85eb30261b2e",
+      "rights": {
+        "en": "Austrian cadastral series, 1838–1846. See the archive’s conditions of use.",
+        "it": "Serie catastale austriaca, 1838–1846. Si vedano le condizioni d’uso dell’Archivio."
+      }
+    },
+    "dorsoduro-austrian-IX": {
+      "title": {
+        "en": "Archivio di Stato di Venezia · Dorsoduro sheet IX · ASVE_MA_003283",
+        "it": "Archivio di Stato di Venezia · Dorsoduro foglio IX · ASVE_MA_003283"
+      },
+      "url": "https://asve.arianna4.cloud/patrimonio/be4f7c40-1b25-474e-b4da-8732dd5039b4",
+      "rights": {
+        "en": "Austrian cadastral series, 1838–1846. See the archive’s conditions of use.",
+        "it": "Serie catastale austriaca, 1838–1846. Si vedano le condizioni d’uso dell’Archivio."
+      }
+    },
+    "dorsoduro-austrian-V": {
+      "title": {
+        "en": "Archivio di Stato di Venezia · Dorsoduro sheet V · ASVE_MA_003279",
+        "it": "Archivio di Stato di Venezia · Dorsoduro foglio V · ASVE_MA_003279"
+      },
+      "url": "https://asve.arianna4.cloud/patrimonio/06f972de-bfb7-47d7-ac91-a7b391bbd35f",
+      "rights": {
+        "en": "Austrian cadastral series, 1838–1846. See the archive’s conditions of use.",
+        "it": "Serie catastale austriaca, 1838–1846. Si vedano le condizioni d’uso dell’Archivio."
+      }
+    },
+    "squassina-finishes": {
+      "title": {
+        "en": "Squassina, Venetian masonry and finishes (2011)",
+        "it": "Squassina, Murature e finiture veneziane (2011)"
+      },
+      "url": "https://air.iuav.it/retrieve/de164c2b-af34-60ee-e053-3a05fe0a7787/squassina%20murature%20e%20finiture%20veneziane%20AdA%20lt%201.2%20.pdf"
+    },
+    "lazzarini-istrian-stone": {
+      "title": {
+        "en": "Lazzarini, Istrian stone and its use in Venice",
+        "it": "Lazzarini, La pietra d’Istria e il suo uso a Venezia"
+      },
+      "url": "https://air.iuav.it/handle/11578/483"
+    },
+    "period-appearance-plan": {
+      "title": {
+        "en": "Venice atlas period-appearance research note",
+        "it": "Nota dell’atlante sull’aspetto storico di Venezia"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/bbed366/docs/period-appearance.md"
+    },
+    "period-palette-samples": {
+      "title": {
+        "en": "Venice atlas, sampled edition palettes",
+        "it": "Atlante di Venezia, tavolozze campionate per edizione"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/data/period-palette-samples.json"
+    },
+    "pcn-orthophoto-2000": {
+      "title": {
+        "en": "Geoportale Nazionale, colour orthophoto 2000, sheets flown 9 July 1998",
+        "it": "Geoportale Nazionale, ortofoto a colori 2000, fogli ripresi il 9 luglio 1998"
+      },
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities",
+      "rights": {
+        "en": "Viewing service of the Ministry of the Environment.",
+        "it": "Servizio di consultazione del Ministero dell’Ambiente."
+      }
+    },
+    "domestic-1808-sommarioni": {
+      "title": {
+        "en": "1808 Venetian land register, Sommarioni and linked parcel geometry (EPFL, CC BY 4.0)",
+        "it": "Catasto veneziano del 1808, Sommarioni e geometrie particellari collegate (EPFL, CC BY 4.0)"
+      },
+      "url": "https://doi.org/10.5281/zenodo.16761169"
+    },
+    "domestic-1846-plan": {
+      "title": {
+        "en": "City plan revised to 1846",
+        "it": "Pianta della città aggiornata al 1846"
+      },
+      "url": "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636"
+    },
+    "domestic-morse": {
+      "title": {
+        "en": "Margaret Anne Morse, Venetian rental houses, p. 48 and fig. 12",
+        "it": "Margaret Anne Morse, case veneziane in affitto, p. 48 e fig. 12"
+      },
+      "url": "https://hdl.handle.net/1903/4127"
+    }
+  }
+}

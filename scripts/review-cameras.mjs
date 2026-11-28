@@ -10,7 +10,7 @@ import { earlyCoverageRows } from '../src/early-editions.js'
 import { arcadeReading, arcadeView } from '../src/grand-canal-arcades.js'
 import { districtCamera, nearestPlace, reviewCamera } from '../src/review-cameras.js'
 import { escape as h } from '../src/template.js'
-import { churchReadings, defaultChurchReading, lidoMainlandArea, lidoMainlandAreaEditions, stateURL } from '../src/state.js'
+import { churchReadings, defaultChurchReading, lidoMainlandArea, lidoMainlandAreaEditions, northernLagoonFrame, northernLagoonOverview, stateURL } from '../src/state.js'
 
 const santaChiaraCamera = {center:[12.31740,45.43995], zoom:16.5, pitch:0, bearing:0}
 const santaChiaraSources = {
@@ -51,12 +51,12 @@ const comparisonCameras = {
   ammiana: {center:[12.46167,45.50336], zoom:17.4, pitch:25, bearing:0},
   ducal: {center:[12.3402,45.43367], zoom:16.8, pitch:45, bearing:345},
 }
-const altinumMarkers = 'Seven overview markers locate evidence of Roman features approximately. Their shapes are schematic.'
+const altinumMarkers = 'Traced outlines follow the registered 2007 aerial survey plan. The forum follows the registered archaeological map.'
 const marsh = 'Dashed outlines mark areas where the low and high water models give different land or water classifications.'
 const legendaryMarsh = 'The 421 founding date comes from later chronicles. The tidal channels and uncertain marsh are a schematic reconstruction from physical evidence.'
 
 function photoMarkup(photo, name) {
-  const image = `<a href="${h(photo.url)}"><img loading="lazy" src="${h(photo.file)}" alt="${h(name)}, ${h(photo.approach)} at ${photo.camera.bearing} degrees"></a>`
+  const image = `<a href="${h(photo.url)}"><img loading="lazy" src="${h(photo.file)}" alt="${h(name)}, ${h(photo.approach)} at ${photo.camera?.bearing ?? 0} degrees"></a>`
   if (!photo.caption) return image
   const settings = photo.settings ? `<b>${h(photo.settings)}</b><br>` : ''
   const source = photo.source ? ` <a href="${h(photo.source.url)}">See the narrow crossing in the ${h(photo.source.title)}</a>.` : ''
@@ -114,19 +114,24 @@ function earlyRecord(row, era) {
   const anchors = placesForEra(era)
   const area = areaId === lidoMainlandArea && lidoMainlandAreaEditions.includes(eraId) ? areaId : ''
   const photos = []
-  function add(approach, camera, caption, { place, water = 'working', reading = defaultChurchReading, district = true, arcades = undefined } = {}) {
+  function add(approach, camera, caption, { place, water = 'working', reading = defaultChurchReading, district = true, arcades = undefined, frame = '' } = {}) {
     const anchor = area ? undefined : anchors.find(anchor => anchor.id === place) ?? nearestPlace(anchors, camera.center)
     photos.push({file:[areaId,eraId,approach].join('-') + '.jpg',
       place:anchor?.id || '', ...(area && {area}), eraId, camera, approach:approach.replaceAll('-', ' '), district, water, reading, caption,
-      ...(arcades !== undefined && {arcades})})
+      ...(arcades !== undefined && {arcades}), ...(frame && {frame})})
   }
   for (const approach of ['overview','boundary']) {
     let camera = lagoonCameras[areaId]?.[approach] ?? districtCamera(areaId, approach)
+    let frame
     if (area && approach === 'boundary') camera = { ...camera, zoom:13.75 }
-    if (eraId === '421' && areaId === 'northern-lagoon' && approach === 'overview')
-      camera = { ...camera, center:[12.380,45.518], zoom:12.35 }
-    const caption = area && eraId === '421' ? row.gaps[0].en : eraId === '421' ? `${legendaryMarsh} ${marsh}` : marsh
-    add(approach, camera, caption, {place:lagoonAnchors[areaId]?.[approach]})
+    let caption = area && eraId === 'c540' ? `${row.gaps[0].en} ${marsh}`
+      : area && eraId === '421' ? row.gaps[0].en : eraId === '421' ? `${legendaryMarsh} ${marsh}` : marsh
+    if (eraId === '421' && areaId === 'northern-lagoon' && approach === 'overview') {
+      camera = northernLagoonOverview
+      frame = northernLagoonFrame
+      caption = `Twelve ground markers locate evidence from Altinum to San Francesco del Deserto and Sparesera. ${marsh}`
+    }
+    add(approach, camera, caption, {place:lagoonAnchors[areaId]?.[approach], frame})
   }
   if (areaId === 'rivoalto' && eraId === '421') {
     for (const water of ['low','high']) {
@@ -138,7 +143,7 @@ function earlyRecord(row, era) {
     if (era.year <= 540) {
       const church = eraId === '421'
         ? 'A separate marker locates the possible episcopal church near Via Sant’Eliodoro.'
-        : 'The episcopal hall uses excavated dimensions at an approximate location. A separate marker locates Campo Rialto.'
+        : 'The episcopal hall uses excavated dimensions at an approximate location. A shaded area marks the Ghiacciaia survey locality, east of Campo Rialto.'
       add('altinum', comparisonCameras.altinum, `${altinumMarkers} ${church}`, { place:'early-altinum' })
     }
     if (eraId === 'c700' || eraId === 'c840') {
@@ -152,14 +157,14 @@ function earlyRecord(row, era) {
       { place:'early-ammiana', district:false })
       add('torcello-port', comparisonCameras.torcelloPort, eraId === 'c700'
         ? 'Material colours distinguish the approximate quay and housing find locations.'
-        : 'Clay marks a narrow house floor and a darker inset marks its hearth. The short side is based on one excavated measurement.',
+        : 'The camera revisits Area 5000. The phase matrix places the stripping and abandonment of the timber house before this edition.',
       { place:'early-torcello', district:false })
     }
     add('torcello', comparisonCameras.torcello, {
       421: 'A ground marker locates sparse finds around the later cathedral, before the excavated port quarter.',
       c540: 'The quay and reused-brick warehouse footing mark the port site. The sixth-century start and the modeled warehouse plan are inferred.',
       c700: 'Ground markers locate the quay and early housing evidence. The schematic church floor and baptistery represent phases whose dates straddle c. 700.',
-      c840: 'The schematic clay house floor and hearth appear alongside the early church floor and baptistery site. The later church floor attributed to 864–867 follows this view.',
+      c840: 'The early church floor and baptistery site mark the episcopal phase. The later church floor attributed to 864–867 follows this view.',
     }[eraId] ?? 'The fixed view shows the cathedral complex after rebuilding began in 1008. The medieval outlines are approximate.', { place:'early-torcello', district:false })
   }
   if ((areaId === 'rivoalto' && era.year >= 700) || areaId === 'san-marco') {
@@ -187,8 +192,8 @@ function earlyRecord(row, era) {
     state:row.review.independent.status,form:row.gaps.map(gap => gap.en).join(' '),photos}
 }
 
-async function capture(page, base, root, era, {file, place, area:earlyArea, eraId, camera, approach, district, trace, source, caption, water, reading, arcades}) {
-  const link = stateURL({era:eraId,place,area:earlyArea,view:'3d',camera,inspection:trace ? 'tracings' : '',trace,water,reading,arcades},base.href)
+async function capture(page, base, root, era, {file, place, area:earlyArea, eraId, camera, frame, approach, district, trace, source, caption, water, reading, arcades}) {
+  const link = stateURL({era:eraId,place,area:earlyArea,view:'3d',camera,frame,inspection:trace ? 'tracings' : '',trace,water,reading,arcades},base.href)
   const modernRequests = []
   function watchRequests(request) {
     const path = new URL(request.url()).pathname
@@ -205,7 +210,7 @@ async function capture(page, base, root, era, {file, place, area:earlyArea, eraI
     const shown = new URL(page.url()).searchParams
     if (await page.locator('#date').inputValue() !== eraId ||
         await page.locator('[data-mode="3d"]').getAttribute('aria-pressed') !== 'true' ||
-        ['place', 'area', 'cam', 'trace', 'arcades'].some(key => shown.get(key) !== link.searchParams.get(key))) {
+        ['place', 'area', 'cam', 'frame', 'trace', 'arcades'].some(key => shown.get(key) !== link.searchParams.get(key))) {
       throw new Error(`Saved view changed on reopening: ${link.href}\nOpened ${page.url()}`)
     }
     if (trace) await page.locator('#review-key [data-open-trace]').filter({hasText:trace}).waitFor()
@@ -246,7 +251,7 @@ async function capture(page, base, root, era, {file, place, area:earlyArea, eraI
     const image = await page.screenshot({type:'jpeg', quality:85, clip, style})
     if (modernRequests.length) throw new Error(`Modern scene assets requested in ${eraId}: ${[...new Set(modernRequests)].join(', ')}`)
     await writeFile(join(root,file), image)
-    return {approach, file, camera, url:link.href, ...(source && {source}), ...(caption && {caption}), ...early}
+    return {approach, file, ...(frame ? {frame} : {camera}), url:link.href, ...(source && {source}), ...(caption && {caption}), ...early}
   } finally {
     if (water) page.off('request', watchRequests)
   }

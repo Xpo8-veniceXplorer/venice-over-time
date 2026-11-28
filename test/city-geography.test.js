@@ -539,7 +539,7 @@ test('the open Rio di San Leonardo joins the Cannaregio Canal only in the first 
   }
 })
 
-test('Pescheria uses a flat period projection and only introduces the two market volumes in 1913', () => {
+test('the c. 1886 canopy and 1913 Pescheria retain their separate dated geometry', () => {
   const canopyId = 'san-polo-pescaria-iron-canopy-1886'
   const campoId = 'san-polo-pescaria-cleared-campo-1913'
   const loggiaId = 'san-polo-pescaria-wholesale-loggia-1913'
@@ -557,7 +557,7 @@ test('Pescheria uses a flat period projection and only introduces the two market
   )))).layers.buildings
   const records = Array.from({ length: layer.length }, (_, index) => layer.feature(index))
   const market = records.map(record => record.properties)
-    .filter(properties => properties.building_id.startsWith('san-polo-pescaria-'))
+    .filter(properties => properties.building_id.startsWith('san-polo-pescaria-') && properties.first <= 5)
   assert.deepEqual(new Set(market.map(({ building_id }) => building_id)), new Set([loggiaId, stalonId]))
   for (const { tier, height, first, last, building_id, roof_grade } of market) {
     assert.equal(first, 5)
@@ -582,9 +582,10 @@ test('Pescheria uses a flat period projection and only introduces the two market
   assert.deepEqual(wallsAt(openGround, 5), [])
   assert.deepEqual(wallsAt(loggia, 4), [])
   assert.deepEqual(wallsAt(loggia, 5), [loggiaId])
-  assert.deepEqual(wallsAt(stalon, 4), ['osm-19269730-14165384c0729b4b'])
+  // The older Stalon area keeps its 1808 parcel in c. 1886, and the 1913 envelope replaces it.
+  assert.deepEqual(wallsAt(stalon, 4), ['epfl1808-150'])
   assert.deepEqual(wallsAt(stalon, 5), [stalonId])
-  for (const edition of [4, 5]) assert.deepEqual(wallsAt(nearbyBuilding, edition), ['osm-18041640-00867737931da28c'])
+  for (const edition of [4, 5]) assert.deepEqual(wallsAt(nearbyBuilding, edition), ['epfl1808-152'])
 })
 
 test('the Redentore locator belongs to the 1500 reconstruction', () => {

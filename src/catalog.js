@@ -1,3 +1,4 @@
+import santaCroce from '../data/early-santa-croce.json' with { type: 'json' }
 import surveys from '../data/surveys.json' with { type: 'json' }
 import places from '../data/places.json' with { type: 'json' }
 import { copy } from './copy.js'
@@ -7,7 +8,7 @@ export { earlyEditionIds, places }
 export const allPlaces = [...places, ...earlyPlaces]
 
 /** @typedef {'site' | 'edge' | 'locator' | 'future-site' | 'structure'} PlaceType */
-/** @typedef {(typeof places)[number] & {type?: PlaceType, positionGrade?: 'C' | 'D'}} Place */
+/** @typedef {(typeof places)[number] & {type?: PlaceType, positionGrade?: 'C' | 'D', recordId?: string, camera?: {zoom: number, pitch: number, bearing: number}}} Place */
 
 /** @param {PlaceType} type */
 function anchor(en, it, type, observation = undefined) {
@@ -18,8 +19,8 @@ const tidalRialto = anchor('Rialto tidal flats', 'Piane di marea di Rialto', 'lo
 const rivoalto = anchor('Rivoalto banks', 'Rive di Rivoalto', 'locator')
 const futurePiazza = anchor('Future site of Piazza San Marco', 'Sito della futura Piazza San Marco', 'future-site', {
   text: {
-    en: 'The marker locates the area of the later square on the lagoon shore. The local shoreline is approximate.',
-    it: 'Il punto indica l’area della futura piazza sulla riva lagunare. La linea di riva è approssimativa.',
+    en: 'The marker locates the future square as an orientation point. The shoreline here around 540 is unknown.',
+    it: 'Il punto indica la posizione della futura piazza come riferimento. La linea di riva in questo punto intorno al 540 è ignota.',
   },
 })
 const medievalBridge = {
@@ -84,7 +85,7 @@ const earlyCityAnchors = {
 
 const medievalCityPlaces = ['arsenale', 'piazza-san-marco', 'palazzo-ducale', 'basilica-di-san-marco',
   'campanile-di-san-marco', 'santi-apostoli', 'san-pietro-di-castello', 'san-stae', 'san-giovanni-decollato']
-const gothicCityPlaces = ['basilica-dei-frari', 'fondaco-dei-turchi', 'santi-giovanni-e-paolo']
+const gothicCityPlaces = ['basilica-dei-frari', 'santi-giovanni-e-paolo']
 
 /** @type {[number, number]} */
 const torcelloArchaeology = [12.41924, 45.49854]
@@ -97,11 +98,41 @@ const franciscanChapel = {
   it: 'Cappella francescana a San Francesco del Deserto',
 }
 
+function santaCrocePlaces(locale) {
+  const { id, recordId, label, coordinate, note, camera } = santaCroce.palacePlace
+  const fondaco = places.find(place => place.id === id)
+  const palace = {
+    ...fondaco, recordId, coordinate, camera, name: label[locale], type: 'structure',
+    coordinateSource: '',
+    aliases: [fondaco.name, ...fondaco.aliases],
+    observations: [{ ...fondaco.observations[0], year: 1346, title: label, text: note }],
+  }
+  const churches = santaCroce.features.map(({ geometry, properties }) => {
+    const existing = places.find(({ id }) => id === properties.placeId)
+    const source = santaCroce.sources[properties.sourceIds[0]]
+    return {
+      id: properties.placeId,
+      name: properties.label[locale],
+      aliases: existing ? [existing.name, ...existing.aliases] : [],
+      district: 'Santa Croce',
+      coordinate: geometry.coordinates,
+      coordinateSource: existing?.coordinateSource ?? source.url,
+      recordId: properties.id,
+      type: 'locator',
+      observations: [{ year: 1346, title: properties.label, text: properties.note, source: source.title, url: source.url }],
+    }
+  })
+  return [palace, ...churches]
+}
+
 function buildPlaceLists(locale) {
   return Object.fromEntries(earlyEditions('en').map((era) => {
     const anchors = earlyCityAnchors[era.id]
     const medieval = era.year >= 1200
+    const districtPlaces = era.id === 'c1346' ? santaCrocePlaces(locale) : []
     const city = places.flatMap((place) => {
+      if (districtPlaces.some(({ id }) => id === place.id)) return []
+      if (era.id === 'c1200' && place.id === 'santi-apostoli') return [{ ...place, positionGrade: 'C' }]
       const entry = anchors[place.id]
       if (!entry) return medieval && (medievalCityPlaces.includes(place.id) ||
         (era.id === 'c1346' && gothicCityPlaces.includes(place.id))) ? [place] : []
@@ -142,7 +173,7 @@ function buildPlaceLists(locale) {
       }
       return [entry]
     })
-    return [era.id, [...lagoon, ...city]]
+    return [era.id, [...lagoon, ...city, ...districtPlaces]]
   }))
 }
 

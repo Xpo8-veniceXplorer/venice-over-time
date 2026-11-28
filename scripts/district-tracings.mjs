@@ -88,6 +88,12 @@ export function traceAssets(districts) {
     return {
       ...row,
       review: reviewWithReportLinks(row.review, '../reviews/'),
+      ...(row.fixedPacketAudit && {
+        fixedPacketAudit: { ...row.fixedPacketAudit, recordHref: '..' + row.fixedPacketAudit.record },
+      }),
+      ...(row.fixedAudit && {
+        fixedAudit: { ...row.fixedAudit, recordHref: '..' + row.fixedAudit.record },
+      }),
       traceRecord: traces.length ? row.areaId + '.json' : null,
       traceGeometry: traces.length ? row.areaId + '.geojson' : null,
       tracedFeatures: traces.map(f => f.id),

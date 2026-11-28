@@ -23,3 +23,12 @@ Coordinates below are pixels from the upper left in the museum's 3,400 × 1,637 
 | San Giorgio Maggiore | 1618 | 1318 | Monastic complex around the tower inscribed S. Georgii, across the basin |
 
 The modern locator uses a visual estimate of the print’s orientation. Using Rialto, the Arsenale entrance and the San Giorgio complex, project geographic offsets to local east/north metres at 45.435° N. The fitted horizontal print direction is approximately 1.04 pixels east and 0.24 pixels north per metre. The vertical scale is about 62% of the horizontal scale. These yield an approximate bearing of 347° and pitch of 52°. Perspective varies across the woodcut. The original seven markers are joined by Frari, Santi Giovanni e Paolo and San Pietro di Castello. Other unidentified atlas places retain their modern locator. Independent geographic checks and the full control records document the limits of fitting this image to present-day Venice. [Woodcut alignment](woodcut-1500-alignment.md)
+
+## Details read for detailed sites
+
+These readings identify dated forms at two detailed sites. They are not geographic controls. The Trinità precinct was demolished in 1631, so its exact footprint cannot anchor a local fit. Coordinates use the same 3,400 × 1,637 proof pixels. [Woodcut alignment](woodcut-1500-alignment.md)
+
+| Place | x | y | Detail used |
+| --- | ---: | ---: | --- |
+| Santissima Trinità, the future Salute site | 828 | 1017 | Lower-case inscription *trinita* on the Grand Canal front of a walled precinct, between the Rio della Salute and the customs sheds below DVANA DEM. The precinct spans about x 747–855, y 1004–1079. A detail of the National Gallery of Art impression on Wikimedia Commons is captioned as the same church. [Commons detail](https://commons.wikimedia.org/wiki/File:Santissima_Trinit%C3%A0_de_Barbari.jpg) |
+| San Stae | 967 | 470 | Inscription *S Stai* on either side of a crenellated tower without a roof, beside the salizada on the Santa Croce bank of the Grand Canal |

@@ -24,6 +24,10 @@ ORIGIN = (12.335, 45.435)
 METERS_PER_WORLD = 2 * math.pi * 6371008.8 * math.cos(math.radians(ORIGIN[1]))
 CHUNK_SIZE = 540
 QUANTIZATION = 16
+# The wall properties that the inspector reads for a pipeline roof (src/engraving.js pipelineTags).
+BLOCK_SOURCE = 'period-city-blocks'
+PIPELINE_TAGS = {'evidence_id', 'event_ids', 'position_grade', 'footprint_grade', 'height_grade', 'roof_grade',
+                 'appearance_grade', 'date_grade'}
 
 
 def mercator_y(lat):
@@ -44,11 +48,26 @@ def components(geometry, kind):
             yield from components(item, kind)
 
 
-def roof_planes(polygon, gable_across_rise=None, roof_outline=None, *, gable_along=False):
+def aligned_rectangle(polygon, bearing):
+    """The bounding rectangle whose first edge runs along a true bearing (clockwise from north)."""
+    ux, uy = math.sin(math.radians(bearing)), math.cos(math.radians(bearing))
+    along = [x * ux + y * uy for x, y in polygon.exterior.coords]
+    across = [y * ux - x * uy for x, y in polygon.exterior.coords]
+    corners = [(min(along), min(across)), (max(along), min(across)), (max(along), max(across)), (min(along), max(across))]
+    return Polygon([(s * ux - t * uy, s * uy + t * ux) for s, t in corners])
+
+
+def roof_planes(polygon, gable_across_rise=None, roof_outline=None, *, gable_along=False, ridge_bearing=None):
     reference = polygon if roof_outline is None else roof_outline
-    rectangle = reference.minimum_rotated_rectangle
-    vertices = list(rectangle.exterior.coords)[:4]
-    length, index = max((math.dist(vertices[i], vertices[(i + 1) % 4]), i) for i in range(4))
+    if ridge_bearing is None:
+        rectangle = reference.minimum_rotated_rectangle
+        vertices = list(rectangle.exterior.coords)[:4]
+        length, index = max((math.dist(vertices[i], vertices[(i + 1) % 4]), i) for i in range(4))
+    else:
+        # The parcel pipeline sets the ridge parallel to the main street or water frontage.
+        rectangle = aligned_rectangle(reference, ridge_bearing)
+        vertices = list(rectangle.exterior.coords)[:4]
+        length, index = max(math.dist(vertices[0], vertices[1]), 0.01), 0
     width = math.dist(vertices[index - 1], vertices[index])
     if gable_across_rise is not None:
         index = (index + 1) % 4
@@ -84,7 +103,8 @@ def roof_planes(polygon, gable_across_rise=None, roof_outline=None, *, gable_alo
             yield outline.intersection(face), outline.boundary, world, lambda x, y: max(0, rise * (half_x - abs(x)) / (half_x - ridge))
 
 
-def roof_mesh(polygon, eaves, offset_x, offset_y, gable_across_rise=None, roof_outline=None, *, gable_along=False):
+def roof_mesh(polygon, eaves, offset_x, offset_y, gable_across_rise=None, roof_outline=None, *, gable_along=False,
+              ridge_bearing=None):
     faces = []
     strokes = []
     eaves += 0.13
@@ -93,7 +113,8 @@ def roof_mesh(polygon, eaves, offset_x, offset_y, gable_across_rise=None, roof_o
         x, y = world(x, y)
         return [round(value * QUANTIZATION) for value in (x - offset_x, y - offset_y, z)]
 
-    for clipped, rim, world, rise in roof_planes(polygon, gable_across_rise, roof_outline, gable_along=gable_along):
+    for clipped, rim, world, rise in roof_planes(polygon, gable_across_rise, roof_outline, gable_along=gable_along,
+                                                 ridge_bearing=ridge_bearing):
         for panel in components(clipped, 'Polygon'):
             if panel.area < 0.025:
                 continue
@@ -143,13 +164,31 @@ def tapered_roof(polygon, seat, rise, offset_x, offset_y):
     return [v for a, b in zip(rim, rim[1:]) for v in a + b + apex], []
 
 
+def merge_unchanged_blocks(footprints):
+    """Join the 1500 and c. 1729 runs of a block roof unit whose wall, height, tone and ridge are unchanged.
+    The tiles keep both runs for their edition evidence. One roof mesh serves both editions."""
+    runs = defaultdict(list)
+    for item in footprints:
+        props = item['properties']
+        if props['tier'] == 'wall' and props.get('height_source') == BLOCK_SOURCE and props['first'] == props['last']:
+            runs[json.dumps([props['building_id'], item['geometry'], props['height'], props['tone'], props.get('ridge_deg'),
+                             props.get('base', 0)])].append(item)
+    merged = set()
+    for items in runs.values():
+        if sorted(item['properties']['first'] for item in items) == [0, 1]:
+            early, late = sorted(items, key=lambda item: item['properties']['first'])
+            early['properties'] = dict(early['properties'], last=1)
+            merged.add(id(late))
+    return [item for item in footprints if id(item) not in merged]
+
+
 def main():
     colour = json.loads((ROOT / 'data/giudecca-roof-colour.json').read_text())
     painted_ids = set(colour['paintedIds'])
     colour_edition = colour['editionIndex']
     chunks = defaultdict(lambda: defaultdict(list))
     bounds = {}
-    footprints = json.loads(SOURCE.read_text())['features']
+    footprints = merge_unchanged_blocks(json.loads(SOURCE.read_text())['features'])
     san_polo_roof = json.loads(SAN_POLO_TODAY_ROOF.read_text())['buildingId']
     landings = json.loads((ROOT / 'data/waterfront-landings.json').read_text())['landings']
     shelter_ids = {landing['buildingId'] for landing in landings.values()}
@@ -158,6 +197,7 @@ def main():
         if props['tier'] != 'wall' or props.get('roofless'):
             continue
         building_id = props.get('building_id')
+        market_roof = props.get('height_source') == 'atlas-market-roof-proxy'
         gable_along = building_id == san_polo_roof and props['first'] == props['last'] == 7
         roof_outline = None
         if 'roof_outline' in item:
@@ -173,10 +213,17 @@ def main():
                 positions, strokes = tapered_roof(polygon, props['height'], props['taper_rise'], cx, cy)
             else:
                 positions, strokes = roof_mesh(polygon, props['height'], cx, cy,
-                                               props.get('gable_across_rise'), roof_outline, gable_along=gable_along)
+                                               props.get('gable_across_rise'), roof_outline, gable_along=gable_along,
+                                               ridge_bearing=props.get('ridge_deg'))
+            if market_roof:
+                # Keep the principal ridge, ending the stroke at the hip junctions.
+                strokes = [coordinate for i in range(0, len(strokes), 6)
+                           if strokes[i + 2] == strokes[i + 5] for coordinate in strokes[i:i + 6]]
             if not positions:
                 continue
             for variant in props.get('ordinary_variants', [props]):
+                if variant.get('landmark_anchor') or variant.get('roofless'):
+                    continue
                 first, last = variant['first'], variant['last']
                 keyed_id = building_id if first <= colour_edition <= last and building_id in painted_ids else None
                 # Keep the 1913 palace mesh identifiable when other buildings change batch offsets.
@@ -188,11 +235,17 @@ def main():
                 faces, ridges, _, references = runs[-1]
                 review = variant.get('ordinary_review')
                 taper_colour = props.get('taper_colour')
-                if review or taper_colour or (first <= 6 <= last and building_id in shelter_ids):
+                if (review or taper_colour or market_roof or
+                        (first <= 6 <= last and building_id in shelter_ids)):
                     reference = [building_id, len(faces), len(positions), len(ridges), len(strokes), review, props['height']]
                     if taper_colour:
                         reference.append(dict(surface_colour=taper_colour, height_source=props['height_source'],
                                               height_grade=props['height_grade'], roof_grade=props['roof_grade']))
+                    # A reviewed pipeline roof keeps its wall's evidence key, grades and events, because a
+                    # quantized eave can lie outside the vector wall that the picker would otherwise read.
+                    tags = {key: value for key, value in {**props, **variant}.items() if key in PIPELINE_TAGS}
+                    if review and 'evidence_id' in tags:
+                        reference.extend([tags] if taper_colour else [None, tags])
                     references.append(reference)
                 faces.extend(positions)
                 ridges.extend(strokes)

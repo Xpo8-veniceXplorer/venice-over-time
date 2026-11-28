@@ -1,21 +1,22 @@
+import { palmieriHouse } from './early-palmieri-evidence.js'
 import { appearanceSection } from './appearance-reader.js'
-import { evidenceAttributes } from './city-evidence.js'
+import { evidenceAttributes } from './evidence-editions.js'
 import { places } from './catalog.js'
 import { copy } from './copy.js'
 import { earlyCoverageRows } from './early-editions.js'
 import { earlyLandmarksForEra } from './early-landmark-history.js'
 import { earlyLandscape, earlyLandscapeSources, earlySeaLevels, isRivoalto421Terrain, isRivoalto540Terrain, rivoalto540Limit } from './early-landscape.js'
 import { earlyPiazzaFindings, earlyPiazzaId } from './early-piazza.js'
-import { earlySiteFeatures, earlySiteRecord } from './early-sites.js'
+import { earlySiteFeatures, earlySiteRecord, torcelloHouses } from './early-sites.js'
 import { appearanceFieldsFor, appearanceFor } from './period-materials.js'
 import { arcadeReading, arcadeRecord, arcadeView, farsetti, loredan, timberHouse } from './grand-canal-arcades.js'
-import { donatoEras } from './murano-donato.js'
-import { churchReadings } from './state.js'
+import { donatoBlocksId, donatoEras, donatoId, donatoPavement } from './murano-donato.js'
+import { alternativeReading, churchReadings, inscriptionReading, torcelloHouseReading, torcelloInscription as torcello } from './state.js'
 import ducal from '../data/early-ducal.json' with { type: 'json' }
 import north from '../data/early-north.json' with { type: 'json' }
 import pact from '../data/early-pact.json' with { type: 'json' }
-import { areaReviewNotes, attributeName, gradeLegend, reviewWords } from './review-reader.js'
-import { escape as h, icon } from './template.js'
+import { areaReviewNotes, attributeName, gradeLegend, reviewWords } from './review-common.js'
+import { escape as h, icon } from './markup.js'
 import { releasePath } from './release-path.js'
 import { roofTerraceNotes } from './roof-terrace-notes.js'
 
@@ -38,8 +39,8 @@ const northernPlaceRecords = {
   'early-torcello': {
     '421': 'torcello-late-roman-occupation',
     c540: 'torcello-port-warehouse',
-    c700: 'torcello-cathedral-first',
-    c840: 'torcello-cathedral-first',
+    c700: torcello.featureId,
+    c840: torcello.featureId,
     c1200: 'torcello-cathedral-orseolo',
     c1346: 'torcello-cathedral-orseolo',
   },
@@ -86,6 +87,29 @@ const option = (key, label, current) =>
   `<option value="${h(key)}"${key === current ? ' selected' : ''}>${h(label)}</option>`
 const readingLabel = reading => reading[0].toUpperCase() + reading.slice(1)
 
+function torcelloHouseControls(state, locale) {
+  const it = locale === 'it'
+  const housley = north.sources['housley-2004']
+  const reading = north.sources['torcello-house-reinterpretation-2014']
+  const area5000 = north.sources['torcello-scavata-area-5000']
+  return `<section class="model-note" aria-labelledby="torcello-houses-heading">
+    <h3 id="torcello-houses-heading">${it ? 'Lettura delle fondazioni a nord della basilica' : 'Reading of the footings north of the basilica'}</h3>
+    <p>${it
+    ? 'Ammerman e McClennen interpretano i resti a nord della basilica come case lignee del VI secolo su zoccoli di pietra e laterizio. Calaon riconduce invece queste strutture più antiche in laterizi di reimpiego al magazzino portuale, in attesa di scavi più estesi. Il magazzino è attestato dal proprio scavo del 2012–2013 nell’Area 5000 e compare quindi in entrambe le letture. La sua pianta ipotetica di 25 × 11 m potrebbe sovrapporsi alle fondazioni delle case. Per impostazione la scena segue la lettura più recente di Calaon.'
+    : 'Ammerman and McClennen read the remains north of the basilica as sixth-century timber houses on stone and tile footings. Calaon identifies these earlier reused-brick structures with the port warehouse instead, pending wider excavation. The warehouse rests on its own 2012–2013 excavation in Area 5000, so it appears in both readings. Its inferred 25 × 11 m plan may overlap the house footings. By default the scene follows Calaon’s later reading.'}</p>
+    <div class="early-controls">
+      <label>${it ? 'Lettura del 540 circa' : 'c. 540 reading'}
+        <select id="torcello-houses" data-torcello-houses>
+          ${option('', it ? 'Magazzino (Calaon 2014)' : 'Warehouse (Calaon 2014)', state.houses)}
+          ${option(torcelloHouseReading, it ? 'Aggiungi le case lignee (Ammerman e McClennen 2001)' : 'Add the timber houses (Ammerman and McClennen 2001)', state.houses)}
+        </select>
+      </label>
+    </div>
+    ${storyCitation(housley.url, housley.title)}${storyCitation(reading.url, reading.title)}${storyCitation(area5000.url, area5000.title)}
+    ${state.houses === torcelloHouseReading ? `<div class="model-actions"><button class="notes" data-review-feature="${torcelloHouses}">${it ? 'Case lignee' : 'Timber houses'}</button></div>` : ''}
+  </section>`
+}
+
 function arcadeControls(state, locale) {
   const it = locale === 'it'
   return `<section class="model-note" aria-labelledby="arcade-heading">
@@ -127,6 +151,19 @@ function earlyControls(era, state, locale) {
         .map(source => sourceLink(source, locale)).join(' · ')}</small></div>` : ''}</div>`
 }
 
+function inscriptionControls(state, locale, sources) {
+  const id = inscriptionReading(state.inscription)
+  const { date, dateGrade, note, sourceIds } = torcello.readings[id]
+  const label = locale === 'it' ? 'Lettura dell’epigrafe di Torcello' : 'Torcello inscription reading'
+  return `<section class="model-note"><div class="early-controls">
+    <label>${h(label)}<select id="early-inscription" data-early-inscription aria-describedby="early-inscription-note">
+      ${Object.entries(torcello.readings).map(([key, reading]) => option(key, reading.label, id)).join('')}
+    </select></label>
+    <div><p id="early-inscription-note"><b>${h(date[locale])} · ${h(dateGrade)}</b><br>${h(note[locale])}</p>
+      <small>${sourceIds.map(key => sourceLink(sources[key], locale)).join(' · ')}</small></div>
+  </div></section>`
+}
+
 function sanSalvadorAppearance(locale) {
   const it = locale === 'it'
   const sources = [
@@ -155,13 +192,17 @@ function sanSalvadorAppearance(locale) {
 const domesticRoofNotes = {
   c1200: {
     note: {
-      en: 'Wladimiro Dorigo cites two Venetian deeds. He describes a shingle roof with masonry walls at San Marco in September 1161 and a timber building with clay roof tiles at Santa Maria Jubanico in February 1199, using his published dates. The examples locate the materials by parish. The exact sites, whether the roofs were still in place around 1200 and their prevalence in Venice are unknown.',
-      it: 'Wladimiro Dorigo cita due atti veneziani. Descrive un tetto in scandole associato a murature a San Marco nel settembre 1161 e un edificio in legno coperto di coppi a Santa Maria Jubanico nel febbraio 1199, secondo le date da lui pubblicate. Gli esempi attestano i materiali a scala di parrocchia. Restano ignoti i siti precisi, la presenza delle stesse coperture intorno al 1200 e la loro diffusione in città.',
+      en: 'Wladimiro Dorigo cites two Venetian deeds. He describes a shingle roof with masonry walls at San Marco in September 1161 and a timber building with clay roof tiles at Santa Maria Jubanico in February 1199, using his published dates. The examples locate the materials by parish. The exact sites, whether the roofs were still in place around 1200 and their prevalence in Venice are unknown. Straw is a regional covering example. As a later local comparison, Cecchetti cites permission for a reed roof at San Geremia on 11 October 1353. Whether the roof was laid remains unknown.',
+      it: 'Wladimiro Dorigo cita due atti veneziani. Descrive un tetto in scandole associato a murature a San Marco nel settembre 1161 e un edificio in legno coperto di coppi a Santa Maria Jubanico nel febbraio 1199, secondo le date da lui pubblicate. Gli esempi attestano i materiali a scala di parrocchia. Restano ignoti i siti precisi, la presenza delle stesse coperture intorno al 1200 e la loro diffusione in città. La paglia è un esempio di copertura a scala regionale. Come confronto locale più tardo, Cecchetti cita un permesso per un tetto in canna a San Geremia l’11 ottobre 1353. Resta ignoto se il tetto sia stato realizzato.',
     },
-    sources: [{
-      title: { en: 'Wladimiro Dorigo, note 105 · Codice diplomatico veneziano, nos. 2445 and 4756', it: 'Wladimiro Dorigo, nota 105 · Codice diplomatico veneziano, nn. 2445 e 4756' },
-      url: 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/',
-    }],
+    sources: [
+      {
+        title: { en: 'Wladimiro Dorigo, note 105 · Codice diplomatico veneziano, nos. 2445 and 4756', it: 'Wladimiro Dorigo, nota 105 · Codice diplomatico veneziano, nn. 2445 e 4756' },
+        url: 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/',
+      },
+      { title: 'Bartolomeo Cecchetti, Archivio veneto 28, p. 278 n. 5', url: 'https://archive.org/details/ArchivioVeneto28/page/278/mode/2up' },
+      { title: 'Bartolomeo Cecchetti, Archivio veneto 27, p. 21 n. 3', url: 'https://archive.org/details/ArchivioVeneto27/page/21/mode/2up' },
+    ],
   },
   c1346: {
     note: {
@@ -182,7 +223,14 @@ function waterEvidence(eraId, locale) {
   const { uncertaintyAreaM2, sourceIds } = earlySeaLevels[eraId]
   const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 })
   return `<p>${h(t.waterDatum)}</p>
-    <p>${h(eraId === '421' ? t.rivoalto421.waterRange : t.waterRange)} · ${number.format(uncertaintyAreaM2 / 1e6)} km²</p>
+    <p>${h(eraId === '421' ? t.rivoalto421.waterRange : eraId === 'c1200'
+      ? (locale === 'it' ? 'Area sensibile del modello lagunare' : 'Lagoon-wide model sensitivity area')
+      : eraId === 'c1346'
+        ? (locale === 'it' ? 'Superficie sensibile al livello dell’acqua in tutta la laguna' : 'Area sensitive to water levels across the lagoon')
+        : t.waterRange)} · ${number.format(uncertaintyAreaM2 / 1e6)} km²</p>
+    ${eraId === 'c1200' ? `<p>${locale === 'it'
+      ? 'La cifra misura la superficie delle unità che cambiano classe tra lo scenario basso e quello alto. Le aree interpretative e le basi degli edifici sono escluse dal calcolo.'
+      : 'The figure measures the area of terrain cells that change class between low and high water. Site overlays and building bases are outside the calculation.'}</p>` : ''}
     ${sourceList(sourceIds.map(id => earlyLandscapeSources[id]).filter(Boolean), locale)}`
 }
 
@@ -255,7 +303,8 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
       <button class="notes" data-info>${icon('info')}${h(t.early.terrainSources)}</button>
     </div></section>`
   const rt = reviewWords(locale)
-  const arcades = era.id === 'c1200' && place?.id === 'ponte-di-rialto' ? arcadeControls(state, locale) : ''
+  const arcades = era.id === 'c1200' && place?.id === 'ponte-di-rialto' ? arcadeControls(state, locale)
+    : era.id === 'c540' && place?.id === 'early-torcello' ? torcelloHouseControls(state, locale) : ''
   if (area) return `<section class="story-card"><div class="story-copy">
     <p class="evidence"><span>${h(era.label)}</span>${h(t.early.landscape)}</p>
     ${area.gaps.map(note => `<p>${h(note[locale])}</p>`).join('')}
@@ -267,24 +316,31 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
         ${terrainLink}
       </div>
     </section>`
-  const exact = observation.year === era.year
+  const exact = observation.year === era.year && !observation.dateLabel
+  const evidenceDate = observation.dateLabel?.[locale] ?? observation.year
   const northernLocator = era.id === 'c840' && ['early-altinum', 'early-ammiana'].includes(place.id)
   const evidenceLabel = place.type === 'future-site' || northernLocator ? t.early.orientationPoint : exact ? t.evidence : t.nearest
   const oldAnchor = !place.id.startsWith('early-') && !exact
   const legend = era.id === '421' ? `<h3>${h(t.early.legend)}</h3><p>${h(t.early.legendNote)}</p>` : ''
   const rivoaltoAnchor = ['ponte-di-rialto', 'piazza-san-marco'].includes(place.id)
   const rivoalto421 = era.id === '421' && rivoaltoAnchor
+  const apostoli1200 = era.id === 'c1200' && place.id === 'santi-apostoli'
   const showScene = oldAnchor || (rivoalto421 && place.id === 'ponte-di-rialto')
-  const id = northernPlaceRecords[place.id]?.[era.id]
-  const record = id && earlySiteRecord(id, era.id, state.reading)
+  const id = place.recordId ?? northernPlaceRecords[place.id]?.[era.id]
+  const record = id && earlySiteRecord(id, era.id, state.reading, undefined, state.inscription ?? '')
+  const inscription = id === torcello.featureId && record ? inscriptionControls(state, locale, record.sources) : ''
   const donatoView = place.id === 'early-murano' && donatoEras.includes(era.id)
     ? `<button class="notes" data-approach="murano-donato">${locale === 'it' ? 'Vedi l’abside dal canale' : 'View the apse from the canal'}</button>` : ''
+  const donatoCard = donatoView && era.id === 'c1200'
+    ? `<button class="notes" data-review-feature="${donatoId}">${locale === 'it' ? 'Scheda dell’abside e del pavimento' : 'Apse and pavement record'}</button>` : ''
   const note = `<h3>${h(observation.title[locale])}</h3><p>${h(observation.text[locale])}</p>
     ${storyCitation(observation.url, observation.source)}
+    ${(observation.citations ?? []).map(source => storyCitation(source.url, source.title[locale])).join('')}
+    ${apostoli1200 ? storyCitation(releasePath('/reviews/paolino-c1346.json'), locale === 'it' ? 'Registro della pianta di fra Paolino' : 'Fra Paolino plan register') : ''}
     ${era.id === 'c840' && place.id === 'early-ammiana' ?
       storyCitation(pact.sources['pactum-lotharii-840'].url, locale === 'it' ? 'Patto di Lotario (840)' : 'Pact of Lothair (840)') : ''}
     ${record ? `<button class="notes" data-review-feature="${h(record.properties.id)}">${h(rt.record)}</button>` : ''}
-    ${donatoView}`
+    ${donatoCard}${donatoView}`
   const campoRialtoNote = era.id === '421' && place.id === 'early-altinum'
     ? `<p>${h(campoRialto421[locale])}</p><p>${h(campoRialtoRoad421[locale])}</p>${storyCitation(campoRialtoSource.url, campoRialtoSource.title)}` : ''
   const campoRialto540 = era.id === 'c540' && place.id === 'early-altinum' &&
@@ -293,8 +349,9 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
     ? `<button class="notes" data-review-feature="altinum-campo-rialto-late">${h(campoRialto540.properties.label[locale])}</button>` : ''
   const sceneNote = `<p class="evidence"><span>${h(era.label)}</span>${h(t.early.landscape)}</p>
     ${legend || `<p>${h((locale === 'it' && era.depictionIt) || era.depiction)}</p>`}`
-  return `${arcades}<section class="story-card"><div class="story-copy">
-    ${showScene ? sceneNote : `<p class="evidence"><span>${h(observation.year)}</span>${h(evidenceLabel)}</p>${note}`}
+  return `${inscription}${arcades}<section class="story-card"><div class="story-copy">
+    ${showScene ? sceneNote : ''}
+    ${!showScene || apostoli1200 ? `<p class="evidence"><span>${h(evidenceDate)}</span>${h(evidenceLabel)}</p>${note}` : ''}
     ${campoRialtoNote}${campoRialtoLink}
     ${rivoalto421 ? rivoalto421Notes(locale) : ''}
     ${era.id === 'c540' && rivoaltoAnchor ? `<p>${h(rivoalto540Limit[locale])}</p>${sourceList([earlyLandscapeSources.fortiOlivolo540], locale)}` : ''}
@@ -311,12 +368,13 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
       </div>
     </section>
     ${oldAnchor ? `<section class="across"><details>
-      <summary><b>${h(observation.year)}</b> ${h(t.nearest)}</summary>${note}</details></section>` : ''}`
+      <summary><b>${h(evidenceDate)}</b> ${h(t.nearest)}</summary>${note}</details></section>` : ''}`
 }
 
 function gradesList(grades, locale) {
+  const { notApplicable } = reviewWords(locale)
   return `<dl class="attribute-grades">${evidenceAttributes.map(attr =>
-    `<div><dt>${h(attributeName(attr, locale))}</dt><dd>${h(grades[attr])}</dd></div>`).join('')}</dl>`
+    `<div><dt>${h(attributeName(attr, locale))}</dt><dd>${h(grades[attr] === 'N' ? notApplicable : grades[attr])}</dd></div>`).join('')}</dl>`
 }
 
 const rialtoTerrainPairs = [
@@ -330,29 +388,66 @@ const rialtoTerrainPairs = [
   },
 ]
 
-export function earlyFeatureCard(id, eraId, reading, locale, arcades = '') {
+const malamoccoExcavation = {
+  note: {
+    en: 'Excavations in Campo della Chiesa in the 1990s recovered pottery and maiolica now displayed in the Malamocco museum. The 2021 project notice presents the objects as coming from the thirteenth century, without a published chronology, and associates the finds with the site of the first Palazzo Pretorio. The finds document medieval activity in the village.',
+    it: 'Gli scavi degli anni Novanta in Campo della Chiesa hanno restituito ceramiche e maioliche oggi esposte nel museo di Malamocco. La presentazione del progetto del 2021 descrive gli oggetti come provenienti dal XIII secolo, senza una cronologia pubblicata, e associa i reperti al sito del primo Palazzo Pretorio. I reperti documentano attività medievali nel borgo.',
+  },
+  limit: {
+    en: 'The edge of today’s square lies about 42 m from the nearest modeled block. The published account supplies no surveyed trench locations, secure dates of deposition, or domestic building fabric dated to around 1346. Where and how individual houses were built remain uncertain.',
+    it: 'Il margine della piazza attuale dista circa 42 m dal volume più vicino nel modello. La descrizione pubblicata non fornisce un rilievo della posizione dei saggi, date certe di deposizione o strutture abitative datate intorno al 1346. Restano incerti la posizione delle singole case e il modo in cui furono costruite.',
+  },
+  sources: [
+    {
+      title: {
+        en: 'MARVE and EVR · Malamocco museum project notice (2021)',
+        it: 'MARVE ed EVR · Presentazione del progetto per il museo di Malamocco (2021)',
+      },
+      url: 'https://www.mar-ve.it/?p=4550',
+    },
+    {
+      title: {
+        en: 'OpenStreetMap · Outline of the modern Campo della Chiesa',
+        it: 'OpenStreetMap · Perimetro attuale di Campo della Chiesa',
+      },
+      url: 'https://www.openstreetmap.org/way/130205042/history/7',
+    },
+  ],
+}
+
+export function earlyFeatureCard(id, eraId, reading, locale, arcades = '', inscription = '') {
   const t = copy[locale].early
   const rt = reviewWords(locale)
-  const record = id && earlySiteRecord(id, eraId, reading, arcades)
+  const record = id && earlySiteRecord(id, eraId, reading, arcades, inscription)
   if (!record) return `<p>${h(t.noFeature)}</p>`
   const { properties: f, sources } = record
+  const excavation = eraId === 'c1346' && id === 'medieval-new-malamocco-blocks' && malamoccoExcavation
+  const citations = f.sourceIds.map(key => sources[key]).filter(Boolean)
+  if (excavation) citations.push(...excavation.sources)
   const base = 'base' in f ? f.base : 0
   const volume = (f.kind === 'building' || f.kind === 'block') && f.height > base
   const terrain = eraId === 'c1200' && rialtoTerrainPairs.find(pair => pair.siteId === id)
   const arcade = arcadeRecord(id, eraId)
+  const donato1200 = eraId === 'c1200' && id === donatoId
+  const donatoBlocks1200 = eraId === 'c1200' && id === donatoBlocksId
   const fields = appearanceFieldsFor(eraId, id).filter(field => {
     if (!volume) return field === 'surface' || (id === 'lio-piccolo-brick-courtyard' && field === 'wall')
     if (arcade) return true
     if (['wall', 'colour', 'foundation', 'foundationColour', 'floor', 'upperWall'].includes(field)) return true
     // Recorded roof fields also describe placeholder caps and representative samples.
     if (field === 'roof') return true
-    if (field === 'trim') return eraId === 'c1346' && (id === 'ducal-basilica' || id === 'ducal-basilica-west-marble')
+    if (field === 'trim') return donato1200 || donatoBlocks1200 ||
+      (eraId === 'c1346' && (id === 'ducal-basilica' || id === 'ducal-basilica-west-marble' || id === palmieriHouse))
+    if (field === 'facade') return donatoBlocks1200
     return false
   })
-  return `<section><h3${terrain ? ' tabindex="-1"' : ''}>${h(f.label[locale])}</h3><p>${h(f.note[locale])}</p>
+  return `<section><h3${terrain ? ' tabindex="-1"' : ''}>${h(f.label[locale])}</h3><p>${h(f.note[locale])}</p>${
+    excavation ? `<p>${h(excavation.note[locale])}</p><p>${h(excavation.limit[locale])}</p>` : ''}
+    ${'dateGrade' in f ? `<p><b>${h(f.date[locale])} · ${h(f.dateGrade)}</b></p>` : ''}
     <p class="record-id">${h(eraId)} / ${h(id)}</p>
     ${terrain ? `<button type="button" class="notes" data-early-terrain="${h(terrain.terrainId)}">${locale === 'it' ? 'Scheda del terreno sottostante' : 'Underlying terrain record'}</button>` : ''}
     ${fields.length ? appearanceSection(appearanceFor(eraId, id), locale, fields) : ''}
+    ${donato1200 ? `<h4>${h(donatoPavement.label[locale])}</h4><p>${h(donatoPavement.note[locale])}</p>` : ''}
     ${id === earlyPiazzaId ? `<dl class="attribute-grades">${Object.values(earlyPiazzaFindings).map(({ label, grade, note }) =>
       `<div><dt>${h(label[locale])}</dt><dd><b>${h(grade)}</b> · ${h(note[locale])}</dd></div>`).join('')}</dl>` : ''}
     ${gradesList(f.grades, locale)}
@@ -360,7 +455,7 @@ export function earlyFeatureCard(id, eraId, reading, locale, arcades = '') {
       <ul>${arcade.evidence.map(({ grade, sourceId, label, note }) =>
         `<li><b>${h(grade)} · ${h(label[locale])}</b><p>${h(note[locale])}</p>${sourceLink(sources[sourceId], locale)}</li>`,
       ).join('')}</ul>` : ''}
-    <h4>${h(rt.sources)}</h4>${sourceList(f.sourceIds.map(key => sources[key]).filter(Boolean), locale)}</section>`
+    <h4>${h(rt.sources)}</h4>${sourceList(citations, locale)}</section>`
 }
 
 export function earlyLandscapeCard(id, era, { water, terrainReference }, locale) {
@@ -368,24 +463,24 @@ export function earlyLandscapeCard(id, era, { water, terrainReference }, locale)
   const terrainId = terrainReference ? '1500' : era.id
   const feature = id ? earlyLandscape(terrainId, water).features.find(f => f.properties.id === id)?.properties : undefined
   const rialtoSite = feature && terrainId === 'c1200' && rialtoTerrainPairs.find(pair => pair.terrainId === id)
-  const rivoalto1200 = terrainId === 'c1200' && ['rivoalto-flats', 'rivoalto-south'].includes(feature?.zone)
+  const rivoalto1200 = terrainId === 'c1200' && feature?.zone === 'rivoalto-south'
   const rivoalto421 = feature && isRivoalto421Terrain(terrainId, feature.zone)
   const sources = feature?.sourceIds.map(key => rivoalto421 && key === 'cassiodorus'
     ? { ...earlyLandscapeSources[key], note: t.rivoalto421.cassiodorus }
     : earlyLandscapeSources[key]).filter(Boolean) || []
-  const classLabel = terrainId === '421' && feature?.zone === 'adriatic'
+  const classLabel = feature?.zone === 'adriatic'
     ? (locale === 'en' ? 'Open sea' : 'Mare aperto')
     : t.landscapeKinds[feature?.classification]
   const terrainClass = feature && [classLabel, feature.uncertain && t.landscapeKinds.uncertain]
     .filter(Boolean).join(' · ')
-  const grades = feature?.grades.roof === 'N' ? { ...feature.grades, roof: reviewWords(locale).notApplicable } : feature?.grades
   const number = new Intl.NumberFormat(locale, { minimumFractionDigits: 2 })
   return `<div class="review-panel"><h2${rialtoSite ? ' tabindex="-1"' : ''}>${h(terrainReference ? t.terrainReference : feature?.label[locale] || t.landscape)}</h2>
     <p>${h(terrainReference ? terrainId : era.label)} · ${h(t.waterOptions[water])}</p>
     ${terrainReference ? `<p>${h(t.terrainNote)}</p>` : ''}
     ${terrainReference && feature ? `<h3>${h(feature.label[locale])}</h3>` : ''}
     ${feature ? `<p>${h(terrainClass)}</p>` : ''}
-    ${feature && (terrainId === 'c1200' || isRivoalto540Terrain(terrainId, feature.zone)) ? `<p class="record-id">${h(feature.id)}</p>` : ''}
+    ${feature && (terrainId === 'c1200' || isRivoalto540Terrain(terrainId, feature.zone) ||
+      (terrainId === 'c1346' && feature.note)) ? `<p class="record-id">${h(feature.id)}</p>` : ''}
     ${rialtoSite ? `<p>${h(rialtoSite.levelLabel[locale])} · ${number.format(feature.surfaceM)} m ZMPS</p>
       <button type="button" class="notes" data-review-feature="${h(rialtoSite.siteId)}">${locale === 'it' ? 'Scheda del sito' : 'Site record'}</button>` : ''}
     ${rivoalto1200 ? `<p>${locale === 'it'
@@ -395,7 +490,7 @@ export function earlyLandscapeCard(id, era, { water, terrainReference }, locale)
     ${rivoalto421 ? `<p>${h(t.rivoalto421.terrainDate)}</p>
       ${feature.grades.position === 'D' ? `<p>${h(t.rivoalto421.channel)}</p>` : ''}
       ${rivoalto421Notes(locale)}` : ''}
-    ${feature ? `${gradesList(grades, locale)}${sourceList(sources, locale)}` : ''}
+    ${feature ? `${gradesList(feature.grades, locale)}${sourceList(sources, locale)}` : ''}
     ${terrainReference && !feature ? `<h3>${h(t.terrainSources)}</h3>
       ${sourceList(['woodcut1500', 'sabbadino1546', 'sabbadino1556', 'sabbadino1557']
         .map(key => earlyLandscapeSources[key]).filter(Boolean), locale)}` : ''}
@@ -405,7 +500,7 @@ export function earlyLandscapeCard(id, era, { water, terrainReference }, locale)
 export function earlyReview(era, state, locale, featureId = '') {
   const t = copy[locale].early
   const rt = reviewWords(locale)
-  const features = earlySiteFeatures(era.id, state.reading, state.arcades ?? '').features
+  const features = earlySiteFeatures(era.id, state.reading, alternativeReading(era.id, state)).features
   const rows = earlyCoverageRows.filter(row => row.eraId === era.id)
   return `<div class="review-panel"><h2>${h(rt.title)}</h2><p>${h(era.label)} · ${h(era.title)}</p>
     <form id="inspection-form"><label>${h(rt.style)} <select name="inspection">
@@ -418,7 +513,7 @@ export function earlyReview(era, state, locale, featureId = '') {
     <label>${h(t.chooseFeature)}<select id="early-feature" data-early-feature>
       ${option('', '—', featureId)}
       ${features.map(({ properties: f }) => option(f.id, f.label[locale], featureId)).join('')}</select></label>
-    <div id="early-feature-record" aria-live="polite">${earlyFeatureCard(featureId, era.id, state.reading, locale, state.arcades)}</div>
+    <div id="early-feature-record" aria-live="polite">${earlyFeatureCard(featureId, era.id, state.reading, locale, alternativeReading(era.id, state), state.inscription)}</div>
     <details data-early-landmarks><summary>${h(t.landmarkHistory)} · ${h(era.label)}</summary>
       ${earlyLandmarksForEra(era.id).map(row => `<section data-landmark-id="${h(row.siteId)}">
         <h4>${h(places.find(place => place.id === row.siteId).name)}</h4>
@@ -427,10 +522,12 @@ export function earlyReview(era, state, locale, featureId = '') {
     <details data-early-coverage><summary>${h(t.coverage)} · ${h(era.label)}</summary>
       <p><a href="${h(releasePath('/reviews/coverage.json'))}" download>${h(t.inventory)}</a></p>
       <p><a href="${h(releasePath('/reviews/early-coverage.json'))}" download>${h(t.earlyInventory)}</a></p>
-      ${era.year <= 840 ? `<p><a href="${h(releasePath('/reviews/early-polygon-audit.json'))}" download>${h(t.polygonAudit)}</a></p>` : ''}
+      <p><a href="${h(releasePath('/reviews/early-polygon-audit.json'))}" download>${h(era.year <= 840 ? t.polygonAudit : t.terrainAudit)}</a></p>
       ${rows.map(row => `<section data-area-id="${h(row.areaId)}"><h4>${h(row.name[locale])}</h4>
         <h5>${h(t.limits)}</h5>${row.gaps.map(gap => `<p>${h(gap[locale])}</p>`).join('')}
-        ${areaReviewNotes(row.review, locale)}
+        ${row.releaseNotes ? `<h5>${locale === 'it' ? 'Edizione attuale' : 'Current release'}</h5>
+          ${row.releaseNotes.map(note => `<p>${h(note[locale])}</p>`).join('')}` : ''}
+        ${areaReviewNotes(row.review, locale, { showNotes: !row.releaseNotes })}
         <details><summary>${h(rt.sources)}</summary>${sourceList(row.citations, locale)}</details></section>`).join('')}</details>
     ${era.id === pact.era ? pactRegister(locale) : ''}
   </div>`

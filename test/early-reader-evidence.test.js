@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
+import reviewRecords from '../data/city-reviews.json' with { type: 'json' }
 import { featureFilter } from '@maplibre/maplibre-gl-style-spec'
 import { allPlaces, editions, nearestObservation, placeForEra } from '../src/catalog.js'
 import { copy } from '../src/copy.js'
@@ -9,7 +10,7 @@ import { earlyEditionNotes, earlyFeatureCard, earlyLandscapeCard, earlyReview, e
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { earlyStyle } from '../src/early-style.js'
 import { appearanceFieldsFor } from '../src/period-materials.js'
-import { churchReadings, readState, stateURL, waterLevels } from '../src/state.js'
+import { churchReadings, readState, stateURL, torcelloHouseReading, waterLevels } from '../src/state.js'
 import { escape } from '../src/template.js'
 
 test('c. 540 Notes distinguish Cassiodorus’s letter from the manuscript transcribed by Fontes Istrie', () => {
@@ -46,7 +47,7 @@ test('c. 540 Notes distinguish Cassiodorus’s letter from the manuscript transc
   }
 })
 
-test('medieval domestic roof notes keep deeds, restrictions and permission in their edition', () => {
+test('medieval domestic roof notes date the deeds and distinguish the later reed comparison', () => {
   for (const locale of ['en', 'it']) {
     const eras = editions(locale)
     const notes = id => earlyEditionNotes(eras.find(era => era.id === id), locale)
@@ -56,7 +57,10 @@ test('medieval domestic roof notes keep deeds, restrictions and permission in th
       ? /San Marco nel settembre 1161.*Santa Maria Jubanico nel febbraio 1199/
       : /San Marco in September 1161.*Santa Maria Jubanico in February 1199/)
     assert.match(earlier, /treccani\.it.*105.*2445.*4756/)
-    assert.doesNotMatch(earlier, /1341|1353/)
+    assert.match(earlier, locale === 'it'
+      ? /paglia.*confronto locale più tardo.*canna a San Geremia l’11 ottobre 1353/
+      : /Straw.*later local comparison.*reed roof at San Geremia on 11 October 1353/)
+    assert.doesNotMatch(earlier, /1341/)
     assert.match(later, locale === 'it' ? /30 luglio 1341.*11 ottobre 1353/ : /30 July 1341.*11 October 1353/)
     assert.match(later, /ArchivioVeneto28\/page\/278/)
     assert.match(later, /ArchivioVeneto27\/page\/21/)
@@ -85,6 +89,101 @@ test('the reading selector shows each first church interpretation and its citati
       }
       assert.ok(markup.includes(`<p id="early-reading-note">${escape(properties.note[locale])}</p>`))
       for (const id of properties.sourceIds) assert.ok(markup.includes(`href="${escape(sources[id].url)}"`))
+    }
+  }
+})
+
+test('Torcello readings change only the first church note, date, date grade and citations', () => {
+  const id = 'torcello-cathedral-first'
+  const withoutReading = ({ properties, sources }) => ({
+    properties: Object.fromEntries(Object.entries(properties).filter(([key]) => !['note', 'date', 'dateGrade', 'sourceIds'].includes(key))),
+    sources,
+  })
+  for (const era of ['c700', 'c840']) {
+    const sites = earlySiteFeatures(era).features.map(feature => feature.properties)
+    assert.equal(sites.find(site => site.id === id).date_grade, 'C')
+    const record = (site, inscription) => earlySiteRecord(site, era, undefined, undefined, inscription)
+    const baseline = sites.map(site => record(site.id, 'gelichi'))
+    for (const [inscription, date, grade, text] of [
+      ['lazzarini-pertusi', '639 (dedication under this reading)', 'A', /link to Torcello remains inferred/],
+      ['cessi', 'Late seventh or early eighth century', 'C', /reused at Torcello/],
+      ['gelichi', 'Late seventh or early eighth century', 'C', /questions the stone’s origin and authenticity/],
+    ]) {
+      for (const [index, site] of sites.entries()) {
+        const selected = record(site.id, inscription)
+        if (site.id === id) assert.deepEqual(withoutReading(selected), withoutReading(baseline[index]))
+        else assert.deepEqual(selected, baseline[index])
+      }
+      const card = earlyFeatureCard(id, era, undefined, 'en', '', inscription)
+      assert.match(card, text)
+      assert.ok(card.includes(`${date} · ${grade}`))
+      assert.match(card, /<dt>Date<\/dt><dd>C<\/dd>/)
+      const { sources, properties } = record(id, inscription)
+      for (const sourceId of properties.sourceIds) assert.ok(card.includes(escape(sources[sourceId].url)))
+    }
+  }
+})
+
+test('the northern 421 reader labels inapplicable roofs and keeps current notes with historical reports', () => {
+  const prefix = '/reviews/district-audits/northern-lagoon-421'
+  for (const locale of ['en', 'it']) {
+    const eras = editions(locale)
+    const find = id => eras.find(era => era.id === id)
+    const review = id => earlyReview(find(id), readState('?era=' + id, eras, allPlaces), locale)
+      .match(/<section data-area-id="northern-lagoon">[\s\S]*?<\/section>/)[0]
+    const north = review('421')
+    assert.match(north, locale === 'it'
+      ? /Edizione attuale.*[\s\S]*12 indicatori di sito e 30 unità di terreno/
+      : /Current release.*[\s\S]*12 site markers and 30 terrain cells/)
+    assert.match(north, locale === 'it'
+      ? /Rimossa la precedente sponda di Sparesera.*trincea scavata/
+      : /former Sparesera bank removed.*excavated trench/)
+    assert.match(north, /San Francesco del Deserto/)
+    assert.doesNotMatch(north, /31-cell|31 unità|common excavation reference|riferimento di scavo comune/)
+    assert.doesNotMatch(review('c540'), /Current release|Edizione attuale/)
+    // The links follow the recorded decisions, so the coordinator can record the stage reruns.
+    for (const stage of ['research', 'artist', 'editor', 'independent']) {
+      const { record } = reviewRecords['northern-lagoon/421'][stage]
+      assert.ok(record.startsWith(prefix))
+      assert.ok(north.includes(`href="${record}">${locale === 'it' ? 'Rapporto storico' : 'Historical review report'}</a>`), stage)
+    }
+
+    const roof = locale === 'it' ? 'Tetto' : 'Roof'
+    const na = locale === 'it' ? 'Non applicabile' : 'Not applicable'
+    const site = id => earlyFeatureCard(id, '421', undefined, locale)
+    const cell = earlyLandscapeCard('421-torcello-occupation-1', find('421'), { water: 'working' }, locale)
+    for (const card of [cell, site('altinum-theatre'), site('san-francesco-north-bank-palisades')])
+      assert.ok(card.includes(`<dt>${roof}</dt><dd>${na}</dd>`), card)
+    for (const id of ['altinum-odeon', 'altinum-harbour-gate', 'altinum-episcopal-church-site',
+      'ammiana-late-roman-villa', 'lio-piccolo-timber-building'])
+      assert.ok(site(id).includes(`<dt>${roof}</dt><dd>D</dd>`), id)
+  }
+})
+
+test('Sparesera distinguishes the possible warehouse, later court and schematic terrain', () => {
+  const timber = 'lio-piccolo-timber-building'
+  const court = 'lio-piccolo-brick-courtyard'
+  const bank = 'c540-lio-piccolo-bank-1'
+  for (const [eraId, expected] of [['421', [timber]], ['c540', [court]], ['c700', []], ['c840', []]]) {
+    assert.deepEqual(earlySiteFeatures(eraId).features
+      .filter(({ properties }) => properties.site === 'lio-piccolo').map(({ properties }) => properties.id), expected)
+  }
+  for (const locale of ['en', 'it']) {
+    const eras = editions(locale)
+    const era540 = eras.find(era => era.id === 'c540')
+    const italian = locale === 'it'
+    const timberCard = earlyFeatureCard(timber, '421', undefined, locale)
+    assert.match(timberCard, italian ? /battuti d’argilla.*cubetti di cotto.*tramezzi mal conservati/ : /beaten-clay floors.*terracotta cubes.*poorly preserved partitions/)
+    assert.match(timberCard, italian ? /di servizio.*Restano incerti i pavimenti in uso.*421/ : /service functions.*floor surfaces in use.*421 remain uncertain/)
+    const courtCard = earlyFeatureCard(court, 'c540', undefined, locale)
+    assert.match(courtCard, italian ? /possibile magazzino/ : /possible warehouse/)
+    assert.match(courtCard, italian ? /vani e pavimenti.*fuori uso/ : /rooms and floors.*went out of use/)
+    assert.match(courtCard, italian ? /Resta incerto.*uso di servizio.*540/ : /service use.*540 remains uncertain/)
+    assert.match(courtCard, italian ? /<dt>Tetto<\/dt><dd>Non applicabile/ : /<dt>Roof<\/dt><dd>Not applicable/)
+    for (const water of waterLevels) {
+      const card = earlyLandscapeCard(bank, era540, { water }, locale)
+      assert.match(card, italian ? /Dintorni del sito di Lio Piccolo/ : /Lio Piccolo site vicinity/)
+      assert.match(card, italian ? /Il poligono è schematico/ : /The terrain patch is schematic/)
     }
   }
 })
@@ -127,7 +226,7 @@ test('northern place notes open the edition’s archaeological record and retain
         }
         if (!id) continue
 
-        const { properties, sources } = earlySiteRecord(id, era.id, state.reading)
+        const { properties, sources } = earlySiteRecord(id, era.id, state.reading, undefined, state.inscription)
         const review = earlyReview(era, state, locale, id)
         assert.ok(review.includes(`value="${id}" selected`))
         assert.ok(review.includes(`<p>${escape(properties.note[locale])}</p>`))
@@ -149,8 +248,9 @@ test('Ammiana’s first two editions show dated locators with source limits in b
   ]
   for (const [eraId, id, sourceIds, en, it] of phases) {
     const { properties, sources } = earlySiteRecord(id, eraId)
+    // The possible villa had a roof whose form is unknown. Reclaimed ground has none.
     assert.deepEqual(properties.grades, {
-      position: 'C', footprint: 'D', height: 'D', roof: 'D', appearance: 'D', date: 'C',
+      position: 'C', footprint: 'D', height: 'D', roof: eraId === '421' ? 'D' : 'N', appearance: 'D', date: 'C',
     })
     assert.deepEqual(appearanceFieldsFor(eraId, id), [])
     const eras = editions('en')
@@ -260,17 +360,18 @@ test('the 421 Altinum place card shows the Campo Rialto evidence and excavation 
   assert.ok(!earlySiteFeatures('421').features.some(({ properties }) => properties.id.includes('campo-rialto')))
 })
 
-test('the c. 540 Campo Rialto card distinguishes road fabric, stripping and possible continued use', () => {
+test('the c. 540 Ghiacciaia card places Campo Rialto to the west and keeps its road fabric, stripping and possible continued use', () => {
   const id = 'altinum-campo-rialto-late'
   const { sources } = earlySiteRecord(id, 'c540')
   for (const [locale, road, stripping, swatch] of [
-    ['en', 'The excavators suggest that the road may have remained in use into the sixth century.', /Painted wall plaster and marble fragments came from the stripping fills/, /Roman stone paving · C · Inferred/],
-    ['it', 'Secondo gli scavatori, la strada potrebbe essere stata ancora in uso nel VI secolo.', /Dai riempimenti delle trincee di spoliazione provengono intonaci parietali dipinti e frammenti di marmo/, /Basolato romano · C · Inferito/],
+    ['en', 'The excavators suggest that the road may have remained in use into the sixth century.', /Painted wall plaster and marble fragments came from the stripping fills/, /West of Ghiacciaia, at Campo Rialto in the monumental quarter/],
+    ['it', 'Secondo gli scavatori, la strada potrebbe essere stata ancora in uso nel VI secolo.', /Dai riempimenti delle trincee di spoliazione provengono intonaci parietali dipinti e frammenti di marmo/, /A ovest della Ghiacciaia, a Campo Rialto nel quartiere monumentale/],
   ]) {
     const markup = earlyFeatureCard(id, 'c540', 'forlati', locale)
     assert.ok(markup.includes(road))
     assert.match(markup, stripping)
     assert.match(markup, swatch)
+    assert.doesNotMatch(markup, /Roman stone paving|Basolato romano/)
     assert.ok(markup.includes(`href="${sources['altinum-campo-rialto'].url}"`))
   }
 })
@@ -328,18 +429,19 @@ test('source notes link the license beside localized rights when available', () 
   }
 })
 
-test('early coverage distinguishes required independent review from optional archaeology', () => {
-  for (const [locale, independent, reviewed, archaeology, pending] of [
-    ['en', 'Independent review', 'Corrections required', 'Archaeology review (optional)', 'Pending'],
-    ['it', 'Revisione indipendente', 'Correzioni necessarie', 'Revisione archeologica (facoltativa)', 'In attesa'],
+test('early coverage shows the recorded independent and archaeology decisions', () => {
+  const { independent: decision, archaeology: recorded } = reviewRecords['rivoalto/c540']
+  for (const [locale, independent, archaeology, statuses] of [
+    ['en', 'Independent review', 'Archaeology review', { passed: 'Passed', 'corrections-required': 'Corrections required', pending: 'Pending' }],
+    ['it', 'Revisione indipendente', 'Revisione archeologica', { passed: 'Approvata', 'corrections-required': 'Correzioni necessarie', pending: 'In attesa' }],
   ]) {
     const eras = editions(locale)
     const era = eras.find(item => item.id === 'c540')
     const state = readState('?era=c540', eras, allPlaces)
     const markup = earlyReview(era, state, locale)
-    assert.ok(markup.includes(`data-review-stage="independent">${independent} · ${reviewed} · Independent atlas review · Rivoalto c. 540 integration recheck`))
-    assert.ok(markup.includes('/reviews/district-audits/rivoalto-c540.json'))
-    assert.ok(markup.includes(`data-review-stage="archaeology">${archaeology} · ${pending}<`))
+    assert.ok(markup.includes(`data-review-stage="independent">${independent} · ${statuses[decision.status]} · ${escape(decision.reviewer)}`))
+    assert.ok(markup.includes(decision.record))
+    assert.ok(markup.includes(`data-review-stage="archaeology">${archaeology} · ${statuses[recorded?.status ?? 'pending']}`))
   }
 })
 
@@ -348,14 +450,14 @@ test('early appearance evidence follows exact dated volumes and modeled finishes
     ['en', 'Wall material', 'Trim material', 'Roof material', 'Wall colour'],
     ['it', 'Materiale dei muri', 'Materiale delle cornici', 'Materiale della copertura', 'Colore dei muri'],
   ]) {
-    const fields = (id, era, reading = 'forlati') => {
-      const markup = earlyFeatureCard(id, era, reading, locale)
+    const fields = (id, era, reading = 'forlati', arcades = '') => {
+      const markup = earlyFeatureCard(id, era, reading, locale, arcades)
       const evidence = markup.split('<details data-appearance-evidence>')[1]
       return [...(evidence ?? '').split('</dl>')[0].matchAll(/<dt>([^<]+)<[/]dt>/g)].map(match => match[1])
     }
     assert.deepEqual(fields('torcello-port-warehouse', 'c540'), [wall, roof, colour,
       locale === 'it' ? 'Materiale dell’alzato superiore' : 'Upper wall material'])
-    assert.deepEqual(fields('torcello-north-timber-houses', 'c540'), [wall, colour])
+    assert.deepEqual(fields('torcello-north-timber-houses', 'c540', 'forlati', torcelloHouseReading), [wall, colour])
     assert.deepEqual(fields('ducal-basilica', 'c1200'), [wall, roof, colour])
     assert.deepEqual(fields('ducal-basilica', 'c1346'), [wall, trim, roof, colour])
     assert.deepEqual(fields('ducal-basilica-west-marble', 'c1346'), [wall, trim, colour])

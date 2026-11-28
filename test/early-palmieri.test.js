@@ -2,31 +2,35 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { featureFilter } from '@maplibre/maplibre-gl-style-spec'
 import { Box3, Raycaster, Vector3 } from 'three'
+import { editions, placeForEra, allPlaces } from '../src/catalog.js'
+import { readState } from '../src/state.js'
 import { palmieriHouse, palmieriTowers } from '../src/early-palmieri.js'
 import { earlyFeatureCard } from '../src/early-reader.js'
 import { earlySceneLandmarks } from '../src/early-reconstruction.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { earlyStyle } from '../src/early-style.js'
 
-const saltStore = 'medieval-santa-croce-public-store'
-
 test('Ca’ Palmieri-Pesaro uses the dated north face, and retains distinct site records', () => {
   const features = earlySiteFeatures('c1346').features
   const layers = earlyStyle('c1346').layers
   const extrusion = featureFilter(layers.find(layer => layer.id === 'early-site-volume').filter)
-  for (const id of [palmieriHouse, palmieriTowers, saltStore]) {
+  for (const id of [palmieriHouse, palmieriTowers]) {
     const { properties } = features.find(feature => feature.properties.id === id)
-    assert.equal(extrusion.filter({ zoom: 18 }, { type: 3, properties }), id === saltStore)
-    assert.equal(properties.roof_grade, id === saltStore ? 'C' : 'D')
+    assert.ok(!extrusion.filter({ zoom: 18 }, { type: 3, properties }))
+    assert.equal(properties.roof_grade, 'D')
+    assert.equal(properties.footprint_grade, 'D')
+    assert.equal(properties.height_grade, 'D')
     for (const locale of ['en', 'it']) {
       const card = earlyFeatureCard(id, 'c1346', undefined, locale)
       assert.ok(card.includes('c1346 / ' + id))
       assert.match(card, /le-espressioni-d-arte-gli-edifici/)
       if (id === palmieriHouse) {
         assert.match(card, /25 \+ 96 \+ 24/)
+        assert.match(card, locale === 'en' ? /Trim material.*Marble · C/s : /Materiale delle cornici.*Marmo · C/s)
+        assert.match(card, /Luigi_Querena_Fondaco_dei_Turchi/)
         assert.match(card, /15 \+ 6[^<]+6[.,]2 m/)
         assert.match(card, /12 \+ 3[^<]+4[.,]4 m/)
-        assert.match(card, locale === 'en' ? /rear outline.+placeholder.+absent in c\. 1200/ : /profilo posteriore.+segnaposto.+assente nel 1200 circa/)
+        assert.match(card, locale === 'en' ? /rear outline.+placeholder.+absent in c\. 1200/ : /profilo posteriore.+grado D.+assente nel 1200 circa/)
       } else {
         assert.doesNotMatch(card, /25 \+ 96 \+ 24/)
       }
@@ -50,6 +54,17 @@ test('the c. 1346 relief preserves Dorigo’s two arch heights and the tower and
   assert.ok(house.pickable && towers.pickable)
   assert.ok(Math.abs(house.bearing - 177) < 0.2)
   assert.ok(Math.abs(house.coordinate[1] - 45.442152) < 0.000001)
+  const place = placeForEra('c1346', 'fondaco-dei-turchi')
+  assert.equal(place.recordId, palmieriHouse)
+  for (const [index, value] of house.coordinate.entries()) {
+    assert.ok(Math.abs(place.coordinate[index] - value) < 0.000001)
+  }
+  const { camera } = readState('?era=c1346&view=3d&place=fondaco-dei-turchi', editions('en'), allPlaces)
+  assert.deepEqual(camera.center, place.coordinate)
+  assert.ok(Math.abs(camera.bearing - house.bearing) < 0.2)
+  for (const era of ['1500', 'c1729', 'c1863', 'today']) {
+    assert.deepEqual(placeForEra(era, 'fondaco-dei-turchi').coordinate, [12.32865, 45.44179])
+  }
 
   for (const overview of [false, true]) {
     const face = house.build(overview)

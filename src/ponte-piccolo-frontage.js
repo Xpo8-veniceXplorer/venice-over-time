@@ -15,44 +15,6 @@ export const pontePiccoloFrontage = {
   // the lower house to its east. The seams are estimates from the photograph.
   span: [.39, .91],
   wallHeight: 11,
-  title: {
-    en: 'Fondamenta del Ponte Piccolo · House no. 317',
-    it: 'Fondamenta del Ponte Piccolo · Casa al civico 317',
-  },
-  depicted: {
-    en: 'Wolfgang Moroder’s photograph of 24 May 2017 shows five rectangular upper windows with open dark green shutters, pale surrounds and projecting sills on a warm plaster face. The first four windows from the west form a close group. Abxbay’s 16 August 2013 photograph shows the junction with the brick front of no. 319.',
-    it: 'La foto di Wolfgang Moroder del 24 maggio 2017 mostra cinque finestre rettangolari al piano superiore, con scuri aperti di colore verde scuro, cornici chiare e davanzali sporgenti su un prospetto intonacato di tonalità calda. Le prime quattro finestre da ovest sono ravvicinate. La foto di Abxbay del 16 agosto 2013 mostra il raccordo con il fronte in mattoni del civico 319.',
-  },
-  registration: {
-    en: 'Mapped doors at nos. 317 and 318 locate the photographed frontage within the atlas block. The model fits the upper row to part of the north wall. Opening dimensions, relief and colour swatches are approximate. The wall height comes from the existing schematic block.',
-    it: 'Gli accessi cartografati ai civici 317 e 318 situano il prospetto fotografato nel corpo edilizio dell’atlante. Il modello adatta il registro superiore a un tratto del muro nord. Le misure delle aperture, gli aggetti e le tinte sono indicativi. L’altezza del muro deriva dal volume schematico esistente.',
-  },
-  limits: {
-    en: 'Plaster composition, sill stone and exact paint colours remain unresolved. The lower floors and roof lie outside this reconstruction. The 1997 aerial evidence does not establish the appearance of this wall in September 1997. The parcel façades of 1500 and c. 1729 remain unresolved.',
-    it: 'Restano da verificare la composizione dell’intonaco, la pietra dei davanzali e le tinte esatte. I piani inferiori e la copertura esulano da questa ricostruzione. Le riprese aeree di riferimento per il 1997 non documentano l’aspetto di questo muro nel settembre 1997. I prospetti delle singole particelle nel 1500 e nel 1729 circa restano da accertare.',
-  },
-  sources: [
-    {
-      title: { en: 'Wolfgang Moroder · Waterfront houses nos. 315–319', it: 'Wolfgang Moroder · Case di riva ai civici 315–319' },
-      url: 'https://commons.wikimedia.org/wiki/File:Giudecca_Fondamenta_Ponte_Piccolo_a_Venezia.jpg',
-      rights: { en: '24 May 2017 · CC BY-SA 3.0', it: '24 maggio 2017 · CC BY-SA 3.0' },
-    },
-    {
-      title: { en: 'Abxbay · Junction with no. 319', it: 'Abxbay · Raccordo con il civico 319' },
-      url: 'https://commons.wikimedia.org/wiki/File:319_Fondamenta_Ponte_Piccolo_Giudecca.JPG',
-      rights: { en: '16 August 2013 · CC BY-SA 3.0', it: '16 agosto 2013 · CC BY-SA 3.0' },
-    },
-    {
-      title: { en: 'OpenStreetMap · No. 317', it: 'OpenStreetMap · Civico 317' },
-      url: 'https://www.openstreetmap.org/node/13745886987',
-      rights: { en: 'ODbL 1.0', it: 'ODbL 1.0' },
-    },
-    {
-      title: { en: 'OpenStreetMap · No. 318', it: 'OpenStreetMap · Civico 318' },
-      url: 'https://www.openstreetmap.org/node/13745886979',
-      rights: { en: 'ODbL 1.0', it: 'ODbL 1.0' },
-    },
-  ],
 }
 
 const plaster = new Color('#c8a78f')

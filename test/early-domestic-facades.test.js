@@ -12,6 +12,8 @@ import { cityStyle } from '../src/city-style.js'
 import { attachOrdinaryFacades } from '../src/ordinary-facades.js'
 import { appearanceFor } from '../src/period-materials.js'
 import { featureCard } from '../src/review-reader.js'
+import { wallTone } from '../src/city-tones.js'
+import { wallAt } from './support/tile-walls.js'
 
 globalThis.location ??= new URL('https://example.org')
 const colourProperty = latest['paint_fill-extrusion']['fill-extrusion-color']
@@ -21,6 +23,12 @@ const tileWall = {
   tier: 'wall', base: 0, height: 11, first: 0, last: 6,
   height_source: 'atlas-modern-massing',
 }
+const tile = { x: 35011, y: 23460, z: 16 }
+const tileFile = new URL(`../public/city/tiles/${tile.z}/${tile.x}/${tile.y}.pbf`, import.meta.url)
+const layer = new VectorTile(new Pbf(readFileSync(tileFile))).layers.buildings
+const tileFeatures = Array.from({ length: layer.length }, (_, index) => ({
+  ...layer.feature(index).toGeoJSON(tile.x, tile.y, tile.z), tile,
+}))
 
 function wallColour(edition) {
   const style = cityStyle(edition)
@@ -37,6 +45,7 @@ test('early cohort paint, façade and bilingual card share the selected stock id
   assert.equal(facade.appearance.wall.grade, 'C')
   assert.equal(facade.appearance.colour.grade, 'C')
   assert.equal(facade.appearance.trim, undefined)
+  assert.equal(facade.appearance.roof, undefined)
   assert.ok(domesticIdsFor('1500').includes(tileWall.building_id))
   assert.equal(wallColour('1500')(tileWall), 'rgba(185,134,119,1)')
   for (const [locale, grade, title] of [
@@ -50,9 +59,13 @@ test('early cohort paint, façade and bilingual card share the selected stock id
   }
 })
 
+// Walls outside a cohort take the illustrative period tone for their own ID.
+const periodTone = edition => createPropertyExpression(wallTone(edition, tileWall.building_id).colour,
+  colourProperty).value.evaluate({ zoom: 16 }, { properties: {} }).toString()
+
 test('early cohorts respect stock dates, later walls, review records and the Rialto pilot', () => {
   const color = wallColour('1500')
-  const fallback = color({ ...tileWall, building_id: 'osm-unlisted' })
+  const fallback = periodTone('1500')
   for (const changes of [
     { first: 1 }, { first: 0.5 }, { last: -1 }, { last: 6.5 }, { tier: 'roof' },
     { base: 1 }, { height: 24.1 }, { height_source: 'regional-review' }, { ordinary_review: true },
@@ -64,30 +77,81 @@ test('early cohorts respect stock dates, later walls, review records and the Ria
   }
   assert.equal(color({ ...tileWall, tier: 'roof' }), fallback)
   assert.equal(domesticFacadeFor('c1729', tileWall)?.appearance, undefined)
-  assert.equal(wallColour('c1729')(tileWall), wallColour('c1729')({ ...tileWall, building_id: 'osm-unlisted' }))
+  assert.equal(wallColour('c1729')(tileWall), periodTone('c1729'))
   assert.ok(!earlyDomesticGroups.some(({ edition }) => edition === '1846'))
   assert.doesNotMatch(featureCard('1846', 'ordinary-building', 'en', tileWall), /Upstream bank of the Cannaregio canal/)
 })
 
+test('Cannaregio pairs one upper bay on the 1500 canal edge in the normal façade mesh', () => {
+  const { LngLatBounds, MercatorCoordinate } = maplibregl
+  const origin = MercatorCoordinate.fromLngLat([tileWall.building_lon, tileWall.building_lat])
+  const scale = origin.meterInMercatorCoordinateUnits()
+  const bounds = new LngLatBounds([12.3246, 45.4437], [12.3256, 45.4446])
+  const map = {
+    getZoom: () => 18, getBounds: () => bounds, getSource: () => ({}),
+    querySourceFeatures: () => tileFeatures, on() {}, off() {}, triggerRepaint() {},
+  }
+  const parts = tileFeatures.map(({ properties }) => properties).filter(p => p.building_id === tileWall.building_id)
+  const wall = parts.find(p => p.tier === 'wall' && p.first === 0)
+  // The block roof unit that replaced the neighbouring stock wall in 1500.
+  const anchor = tileFeatures.find(({ properties: p }) =>
+    p.building_id === 'osm-20804300-e73ed44ea20169ab' && p.tier === 'wall').properties
+  const neighbor = wallAt([anchor.building_lon, anchor.building_lat], 0).properties
+  assert.equal(neighbor.height_source, 'period-city-blocks')
+  const pairEdge = [143407796, 96092696, 143407956, 96092820]
+  assert.deepEqual(domesticFacadeFor('1500', wall).pairedWindows, pairEdge)
+  const grid = (position, i) => [
+    Math.round((origin.x + position.getX(i) * scale) * 2 ** 28),
+    Math.round((origin.y - position.getY(i) * scale) * 2 ** 28),
+  ]
+  for (const edition of ['1500', 'c1729', 'today']) {
+    const scene = new Scene()
+    const dispose = attachOrdinaryFacades(map, scene, edition, origin, scale, appearanceFor)
+    const paired = []
+    for (const { geometry } of scene.children) {
+      const { position, facadeLayout, facadeTrim, normal } = geometry.attributes
+      for (let i = 0; i < position.count; i += 4) {
+        if (facadeLayout.getW(i) !== 4) continue
+        paired.push([...grid(position, i), ...grid(position, i + 1)])
+        assert.equal(facadeLayout.getZ(i), 7)
+        assert.equal(facadeTrim.getX(i), 0)
+        assert.equal(position.getZ(i), 0)
+        assert.equal(position.getZ(i + 2), wall.height)
+        assert.ok(normal.getX(i) < 0 && normal.getY(i) < 0)
+      }
+    }
+    assert.deepEqual(paired, edition === '1500' ? [pairEdge] : [])
+    dispose()
+  }
+  const laterWall = parts.find(p => p.tier === 'wall' && p.first === 7)
+  for (const [locale, label] of [['en', /one illustrative pair of pointed upper windows/], ['it', /coppia indicativa di finestre a sesto acuto/]]) {
+    const card = featureCard('1500', 'ordinary-building', locale, wall)
+    assert.match(card, label)
+    assert.match(card, /al-ponte-di-san-lorenzo/)
+    assert.match(card, /al-ponte-di-rialto/)
+    for (const [edition, picked] of [
+      ['1500', neighbor], ['c1729', wall], ['today', laterWall],
+      ...parts.filter(p => p.tier !== 'wall').map(p => ['1500', p]),
+    ]) {
+      assert.doesNotMatch(featureCard(edition, 'ordinary-building', locale, picked), label)
+      assert.equal(domesticFacadeFor(edition, picked)?.pairedWindows, undefined)
+    }
+  }
+})
+
 test('Santa Croce pairs windows only on the registered c. 1729 south edge', () => {
   const { LngLatBounds, MercatorCoordinate } = maplibregl
-  const { x, y, z } = { x: 35011, y: 23460, z: 16 }
-  const file = new URL(`../public/city/tiles/${z}/${x}/${y}.pbf`, import.meta.url)
-  const layer = new VectorTile(new Pbf(readFileSync(file))).layers.buildings
-  const features = Array.from({ length: layer.length }, (_, index) => ({
-    ...layer.feature(index).toGeoJSON(x, y, z), tile: { x, y, z },
-  }))
   const origin = MercatorCoordinate.fromLngLat([12.32662, 45.44133])
   const scale = origin.meterInMercatorCoordinateUnits()
   const bounds = new LngLatBounds([12.324, 45.440], [12.328, 45.442])
   const map = {
     getZoom: () => 18, getBounds: () => bounds, getSource: () => ({}),
-    querySourceFeatures: () => features, on() {}, off() {}, triggerRepaint() {},
+    querySourceFeatures: () => tileFeatures, on() {}, off() {}, triggerRepaint() {},
   }
   const id = 'osm-20804300-e914268fea54670d'
   const controlId = 'osm-20804400-2e3b1cd5c3a6febf'
-  const { properties } = features.find(({ properties }) =>
-    properties.building_id === id && properties.tier === 'wall' && properties.first === 0)
+  const { properties } = tileFeatures.find(({ properties }) =>
+    properties.building_id === id && properties.tier === 'wall' && properties.first <= 1 && properties.last >= 1)
   const toGrid = (position, i) => [
     Math.round((origin.x + position.getX(i) * scale) * 2 ** 28),
     Math.round((origin.y - position.getY(i) * scale) * 2 ** 28),

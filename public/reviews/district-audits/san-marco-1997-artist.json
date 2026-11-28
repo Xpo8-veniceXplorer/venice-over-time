@@ -1,0 +1,75 @@
+{
+ "area": "san-marco",
+ "edition": "1997",
+ "key": "san-marco/1997",
+ "stage": "artist",
+ "status": "passed",
+ "reviewer": "Atlas artist check · San Marco 1997 and Today (Claude)",
+ "date": "2026-11-28",
+ "record": "/reviews/district-audits/san-marco-1997-artist.json",
+ "note": {
+  "en": "All 813 walls and the four mandatory records open a card with six grades and per-attribute sources in English and Italian. 761 walls carry the 1997 pipeline grades. The 52 walls that keep earlier massing carry only height D and a roof grade in the tiles and fall back to the district record, and 38 tall components cite the Today evidence key; the editor checks both. The fixed cameras show no floating or water-borne geometry, and the San Giorgio bell tower follows the 1970 survey.",
+  "it": "Tutti gli 813 muri e i quattro record obbligatori aprono una scheda con sei gradi e fonti per attributo in italiano e in inglese. 761 muri hanno i gradi della pipeline del 1997. I 52 muri che conservano il volume precedente hanno nei tasselli solo l’altezza D e il grado della copertura e ricadono sulla scheda del sestiere, e 38 elementi alti citano la chiave di evidenza di Oggi; entrambi i casi sono verificati dal redattore. Le inquadrature fisse non mostrano volumi sospesi o in acqua, e il campanile di San Giorgio segue il rilievo del 1970."
+ },
+ "provenance": {
+  "en": "Run by the audit agent for this branch, which changed no geometry or evidence data. Independence comes from the separate independent stage, run by a reviewer from another model family.",
+  "it": "Eseguito dall’agente di verifica di questo ramo, che non ha modificato geometrie né dati di evidenza. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
+ },
+ "branch": "t3/audit-san-marco-1997-today",
+ "reviewedRevision": "c0246a4b338e871fcb53876a78bf10ad235c8851",
+ "recheckedAt": {
+  "revision": "f7d9abd8b611b9bfeff2ace55587689dbc1774ed",
+  "basis": "No audited input changed between 182eec9f and this revision. No tile, pipeline output or CTRN record changed after the audited revision. PR #246 changed the Today pipeline card notes (non-height attributes now cite the mapped outline) and added the 1986 Accademia event. Every card was re-rendered on this revision with identical grades."
+ },
+ "reviewedFiles": {
+  "data/period-city/city-1997.geojson.gz": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654",
+  "data/period-city/today-heights.json.gz": "c4fef27018d397fb91eebbae6e4eb3e420bf3f3b573d0c40a952b72bdd9549e7",
+  "data/period-city/tile-evidence.json": "c2b04c8bd130deeb95eb8ca7134a76df2013b46750fb5f79a5b906917b344430",
+  "data/period-city/bake-overrides.json": "9b8099ba648b8f8c25904eeae878018a08e86f93b40476fdae17eb70653fe520",
+  "data/period-city/post-1997.json": "8fa33937450b976d9b8827f78e91209ee8a9ee378293f01c1c32804faad9a6d6",
+  "data/ctrn-venice.json.gz": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce",
+  "data/period-city/osm-tags.json.gz": "33683d83fd81dc2d2b62875863e57f7e4505386eee81034449a4c6bedce0b8c6",
+  "data/places.json": "717e1c6f007424369a63eec1262f3ecba7b204be3869fe3fcb8960ff6fee313a",
+  "src/evidence-landmarks.js": "c6b0437b732b8ace5f8070723c5a1fefec54c498ddc494839c50aac903300b60",
+  "src/evidence-revisions.js": "48d108f43f9f44f3832a16b5628f6886e2ff397374201bcda90c9abc0e845ed8",
+  "src/pipeline-evidence.js": "a70b12fa4ac36b72c1261fbac0b686ab4bbdb0b38b934ba96425f0d1c7a61f42",
+  "src/review-reader.js": "0d82ee3b254c1f5b2471abd78e835951e29e7c19182125370bc067bec62a8428",
+  "public/city/tiles/** (sorted path:sha256 list)": "87a9a1c1b357cdb4cc9ed4901596b790f0c2b95d08d1d1cfec436af66af34229"
+ },
+ "checks": {
+  "walls": 813,
+  "ordinaryWalls": 813,
+  "cardsWithSixGradesAndSourcesEN": 813,
+  "cardsWithSixGradesAndSourcesIT": 813,
+  "mandatoryFeatureRecords": 4,
+  "method": "featureCard() from src/review-reader.js rendered for every San Marco wall in the edition at zoom 16, parsing the six graded attributes and their source links in both locales. Appearance attributes on inferred façades list their sources in the materials section.",
+  "heightSources": {
+   "period-city-1997": 761,
+   "atlas-modern-massing": 50,
+   "san-giorgio-1970-local-model": 2
+  },
+  "gradeDRule": "The only detailed site in the row, the Campanile, is C for every attribute. The Rialto and Accademia landings that San Marco checks carry no D."
+ },
+ "visual": {
+  "method": "Release build of c0246a4b served on 127.0.0.1 and captured in Chrome at 1280 × 800 from the San Marco district overview and boundary cameras, the Campanile and San Giorgio route and first approaches, the Rialto second approach and a close view north of Rialto (12.3369, 45.4370, zoom 18.2). Screenshots are not committed.",
+  "pageErrors": 0,
+  "findings": [
+   "No floating geometry, buildings in canals or double roofs.",
+   "The San Giorgio bell tower stands at about 69 m with its green cladding."
+  ]
+ },
+ "heldForEditor": {
+  "keptMassingWalls": 52,
+  "todayKeyIn1997": 38
+ },
+ "registryEntry": {
+  "status": "passed",
+  "reviewer": "Atlas artist check · San Marco 1997 and Today (Claude)",
+  "date": "2026-11-28",
+  "note": {
+   "en": "All 813 walls and the four mandatory records open a card with six grades and per-attribute sources in English and Italian. 761 walls carry the 1997 pipeline grades. The 52 walls that keep earlier massing carry only height D and a roof grade in the tiles and fall back to the district record, and 38 tall components cite the Today evidence key; the editor checks both. The fixed cameras show no floating or water-borne geometry, and the San Giorgio bell tower follows the 1970 survey.",
+   "it": "Tutti gli 813 muri e i quattro record obbligatori aprono una scheda con sei gradi e fonti per attributo in italiano e in inglese. 761 muri hanno i gradi della pipeline del 1997. I 52 muri che conservano il volume precedente hanno nei tasselli solo l’altezza D e il grado della copertura e ricadono sulla scheda del sestiere, e 38 elementi alti citano la chiave di evidenza di Oggi; entrambi i casi sono verificati dal redattore. Le inquadrature fisse non mostrano volumi sospesi o in acqua, e il campanile di San Giorgio segue il rilievo del 1970."
+  },
+  "record": "/reviews/district-audits/san-marco-1997-artist.json"
+ }
+}

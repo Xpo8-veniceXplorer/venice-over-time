@@ -2,21 +2,25 @@ import '@fontsource-variable/plus-jakarta-sans'
 import './style.css'
 import { copy } from './copy.js'
 import { allPlaces, editions, places, placeForEra, placesForEra, nearestObservation, normalized } from './catalog.js'
-import { escape as h, icon, illustration, placeIcon } from './template.js'
-import { churchReadings, earlyBounds, editionView, lidoMainlandAreaEditions, lidoMainlandOverview, readState, stateURL, waterLevels } from './state.js'
+import { escape as h, icon, illustration, placeIcon } from './markup.js'
+import { alternativeReading, churchReadings, earlyBounds, editionView, inscriptionReading, lidoMainlandAreaEditions, lidoMainlandOverview, northernLagoonOverview, readState, stateURL, torcelloHouseReading, waterLevels } from './state.js'
 import { reconstructionNotes } from './reconstruction-notes.js'
 import { roofTerraceNotes } from './roof-terrace-notes.js'
-import { attributeName, bovoloCard, cadastreCredit, featureCard, gradeLegend, reviewPanel, reviewWords, traceCard } from './review-reader.js'
+import { attributeName, cadastreCredit, gradeLegend, reviewWords } from './review-common.js'
 import { bovolo } from './bovolo.js'
+import { giudecca1913Disposition, giudecca1913DispositionLabel, giudecca1913Target } from './giudecca-1913-audit.js'
+import { zeccaCourt } from './zecca-c1886.js'
 import { findEditionTrace, loadTraceRecord, traceFromHits, traceInEdition } from './district-tracings.js'
-import { evidenceEditionIds, productionAreas } from './city-evidence.js'
-import { districtCamera, nearestPlace, reviewCamera } from './review-cameras.js'
+import { evidenceEditionIds } from './evidence-editions.js'
+import { districtCamera, isComparisonCamera, nearestPlace, reviewCamera } from './review-cameras.js'
 import { sceneLocation } from './scene-location.js'
 import { earlyCoverageRows } from './early-editions.js'
 import { releasePath } from './release-path.js'
 import { camerlenghiSource, camerlenghiView, hasCamerlenghiView } from './camerlenghi-1913.js'
 import { arcadeReading } from './grand-canal-arcades.js'
-import { grandCanalMouthView, hasGrandCanalMouthView, isGrandCanalMouthCamera } from './grand-canal-mouth.js'
+import { grandCanalMouthView, hasGrandCanalMouthView } from './grand-canal-mouth.js'
+import { rialtoComparisonView } from './rialto-comparison-views.js'
+import { sanPoloMarket1997 } from './san-polo-market-1997.js'
 
 performance.setResourceTimingBufferSize(5000)
 const locale = document.documentElement.lang
@@ -45,6 +49,24 @@ function loadEarlyReader() {
     () => (earlyReader = null),
   )
 }
+// The city inspector, its evidence cards and their dependencies load on first use.
+let inspector, inspectorLoad
+function loadInspector() {
+  inspectorLoad ??= import('./review-reader.js').then(module => (inspector = module), error => {
+    inspectorLoad = undefined
+    throw error
+  })
+  return inspectorLoad
+}
+// A click made while the chunk loads is dropped if the view has changed since.
+function withInspector(run) {
+  if (inspector) return run(inspector)
+  const token = revision
+  loadInspector().then(module => token === revision && run(module), error => {
+    console.error(error)
+    $('notice').textContent = rt.inspectorUnavailable
+  })
+}
 function earlyReaderFallback() {
   return `<p><a href="#reader" data-reader-fallback>${h(t.reader)}</a>
     <button class="notes" data-retry-reader>${h(t.retry)}</button></p>`
@@ -66,8 +88,10 @@ let listOpen = false,
 const small = matchMedia('(max-width: 760px)')
 const heading = () => Math.round(((state.camera.bearing % 360) + 360) % 360)
 function cameraReadout() {
-  $('app').classList.toggle('canaletto-comparison', state.view === '3d' && !state.inspection &&
-    hasGrandCanalMouthView(state.era, state.place) && isGrandCanalMouthCamera(state.camera))
+  const comparison = hasGrandCanalMouthView(state.era, state.place)
+    ? grandCanalMouthView : rialtoComparisonView(state.era, state.place)
+  $('app').classList.toggle('appearance-comparison', state.view === '3d' && !state.inspection &&
+    Boolean(comparison && isComparisonCamera(state.camera, comparison.camera)))
   $('angles').textContent =
     Math.round(state.camera.pitch) + '° / ' + heading() + '°'
   $('angles').setAttribute(
@@ -169,6 +193,12 @@ function renderStory() {
   const model = state.view === '3d' ? reconstructionNotes(era.id, p.id, locale) : null
   const mouthView = hasGrandCanalMouthView(era.id, p.id)
     ? `<button class="notes" data-approach="grand-canal-mouth">${h(grandCanalMouthView.label[locale])}</button>` : ''
+  const rialtoView = model && rialtoComparisonView(era.id, p.id)
+  const rialto = rialtoView ? `<section class="model-note">
+    <button class="notes" data-approach="${h(rialtoView.approach)}">${h(rialtoView.label[locale])}</button>
+    ${rialtoView.sources.map(source => `<p><a href="${h(source.url)}" target="_blank" rel="noopener">${h(source.title[locale])} · ${h(source.credit[locale])}</a></p>`).join('')}
+    <p>${h(rialtoView.note[locale])}</p>
+    </section>` : ''
   const camerlenghi = model && hasCamerlenghiView(era.id, p.id)
     ? `<details class="model-note" data-camerlenghi-evidence><summary>${h(camerlenghiView.title[locale])}</summary>
       <p>${h(camerlenghiView.note[locale])}</p>
@@ -181,7 +211,7 @@ function renderStory() {
       : ''
   $('story').innerHTML =
     header + `<section class="story-card">${hero}<div class="story-copy"><p class="evidence"><span>${closest.year}</span>${exact ? t.evidence : t.nearest}</p>
-    <h3>${h(closest.title[locale])}</h3><p>${h(closest.text[locale])}</p>${citations(closest)}</div></section>
+    <h3>${h(closest.title[locale])}</h3><p>${h(closest.text[locale])}</p>${citations(closest)}</div></section>${rialto}
     ${model ? `<section class="model-note"><h3>${t.modelNotes}</h3><p>${h(model.place)}</p><a href="${h(model.url)}" target="_blank" rel="noopener">${h(model.credit)}</a>
       <div class="model-actions">${mouthView}<button class="notes" data-review>${h(rt.title)}</button><button class="notes" data-source>${icon('book')}${t.openSource}</button>${era.id === 'today' ? '' : `<button class="notes" data-compare-today>${icon('swap')}${t.compareToday}</button>`}</div></section>` : ''}
     ${camerlenghi}<section class="across"><h3>${t.across}</h3>${p.observations.map((o) => `<details><summary><b>${o.year}</b><span>${h(o.title[locale])}</span></summary><p>${h(o.text[locale])}</p>${citations(o)}</details>`).join('')}</section>
@@ -247,7 +277,7 @@ async function showTrace(target, opener) {
   const action = ++traceAction
   try {
     const { id, area } = await target
-    const { records, sources } = await loadTraceRecord(area)
+    const [{ records, sources }, { traceCard }] = await Promise.all([loadTraceRecord(area), loadInspector()])
     if (token !== revision || action !== traceAction) return
     const f = records[id]
     if (!traceInEdition(f, edition)) throw new Error('Tracing outside edition')
@@ -313,12 +343,16 @@ async function renderMap() {
           geography ?? import('./geography.js').then(module => (geography = module)),
           early && (earlyRenderer ?? import('./early-style.js').then(module => (earlyRenderer = module))),
           legacyCity && (reconstruction ?? import('./reconstruction.js').then(module => (reconstruction = module))),
+          // Building picks in the 3D city open evidence records, so load the inspector with the scene.
+          // A failed load leaves the map usable and each record entry point retries.
+          legacyCity && !inspector && loadInspector().catch(error => console.error(error)),
           earlyDetails && (earlyReconstruction ?? import('./early-reconstruction.js').then(module => (earlyReconstruction = module))),
         ])
         if (currentRevision !== revision) return
       }
       const renderers = {
         earlyStyle: early ? earlyRenderer.earlyStyle : undefined,
+        northernLagoonSiteBounds: early ? earlyRenderer.northernLagoonSiteBounds : undefined,
         cityStyle: legacyCity ? reconstruction.cityStyle : undefined,
         createPeriodSceneLayer: legacyCity ? reconstruction.createPeriodSceneLayer
           : earlyDetails ? earlyReconstruction.createPeriodSceneLayer : undefined,
@@ -342,22 +376,22 @@ async function renderMap() {
           if (layer === 'early-landscape') return openEarlyTerrain(properties.id)
           if (layer === 'district-traces') return showTrace(traceFromHits(properties), opener)
           const recordId = properties.building_id || properties.id
-          if (typeof recordId === 'string' && recordId.startsWith('san-polo-pescaria-'))
+          if (['c1886', '1913'].includes(state.era) &&
+              typeof recordId === 'string' && recordId.startsWith('san-polo-pescaria-'))
             return showTrace({ id: recordId, area: 'san-polo' }, opener)
           if (layer === 'city-buildings' && recordId === 'castello-arsenale-corderie-c1886')
             return showTrace({ id: recordId, area: 'castello' }, opener)
           const featureId = layer === 'city-buildings' ? 'ordinary-building' :
             layer === 'city-water' ? 'modern-water' : properties.id
-          $('dialog-content').innerHTML = layer === 'cadastre-fill'
-            ? `<h2>${h(rt.cadastre)}</h2><p>${h(rt.parcel)} · ${h(properties.parcel || properties.id)}</p><p>${h(properties.parish || '')}</p><p>${cadastreCredit()}</p>`
-            : `<div class="review-panel"><h2>${h(rt.record)}</h2>${featureCard(state.era, featureId, locale, properties)}</div>`
+          if (layer !== 'cadastre-fill') return openFeatureRecord(featureId, properties)
+          $('dialog-content').innerHTML = `<h2>${h(rt.cadastre)}</h2><p>${h(rt.parcel)} · ${h(properties.parcel || properties.id)}</p><p>${h(properties.parish || '')}</p><p>${cadastreCredit()}</p>`
           infoControl.showModal()
         },
-        onCamera(camera, end) {
-          if (ignoreMove) return
-          state.camera = camera
+        onCamera(camera, end, fit) {
+          if (ignoreMove && !fit) return
+          state.camera = fit ? { ...camera, fit } : camera
           cameraReadout()
-          if (end && !scrubbing) record(false)
+          if (end && !scrubbing && !ignoreMove) record(false)
         },
       })
     }
@@ -373,6 +407,37 @@ async function renderMap() {
     }
   }
 }
+function openFeatureRecord(featureId, properties = {}) {
+  const era = state.era
+  withInspector(module => showFeatureRecord(module, era, featureId, properties))
+}
+function showFeatureRecord({ featureCard, santaCroce1913SampleCard, santaCroce1913SamplePath }, era, featureId, properties) {
+  const id = properties.building_id ?? featureId
+  const auditPath = santaCroce1913SamplePath(era, id)
+  const host = $('dialog-content')
+  const render = card => {
+    host.innerHTML = `<div class="review-panel"${auditPath ? ' data-santa-croce-sample' : ''}><h2>${h(rt.record)}</h2>${card}</div>`
+  }
+  render(auditPath ? `<p role="status">${h(rt.loadingSample)}</p>` : featureCard(era, featureId, locale, properties))
+  infoControl.showModal()
+  if (!auditPath) return
+  const panel = host.firstElementChild
+  const update = card => {
+    if (infoControl.open && host.firstElementChild === panel && state.era === era) render(card)
+  }
+  fetch(auditPath).then(async response => {
+    if (!response.ok) throw new Error()
+    const card = santaCroce1913SampleCard(await response.json(), id, locale)
+    if (!card) throw new Error()
+    update(card)
+  }).catch(() => update(`<p role="status">${h(rt.sampleUnavailable)}</p>`))
+}
+function sampleOmission(eraId, id) {
+  if (eraId === zeccaCourt.edition && id === zeccaCourt.id)
+    return { title: zeccaCourt.title[locale], notice: zeccaCourt.omission[locale] }
+  const disposition = inspector.fixedSampleDisposition(eraId, id)
+  if (disposition) return { title: disposition.title[locale], notice: rt.sampleOmitted(eraId) }
+}
 function renderReviewKey() {
   const city = state.view === '3d'
   const early = findEra().mode === 'early'
@@ -384,8 +449,16 @@ function renderReviewKey() {
     ? `<b>${h(rt.cadastre)}</b><span>${h(rt.inspector)}</span><small>${cadastreCredit()}</small>`
     : inspect === 'tracings' ? `<b>${h(rt.tracings)}</b><span>${h(rt.traceNote)}</span>`
     : `<b>${h(attributeName(inspect, locale))}</b><div class="grade-legend">${gradeLegend(locale)}</div>${waterKey}`
-  if (inspect && state.building && !early) $('review-key').insertAdjacentHTML('beforeend',
-    `<button class="notes" data-open-building>${h(rt.record)} · ${h(state.building)}</button>`)
+  if (inspect && state.building && !early && !inspector) loadInspector().then(renderReviewKey, error => console.error(error))
+  else if (inspect && state.building && !early) {
+    const disposition = sampleOmission(state.era, state.building)
+    const giudeccaSite = giudecca1913Disposition(state.era, state.building)
+    const label = disposition?.title ??
+      (giudeccaSite ? giudecca1913DispositionLabel(giudeccaSite, locale) : state.building)
+    $('review-key').insertAdjacentHTML('beforeend',
+      `${disposition ? `<span>${h(disposition.notice)}</span>` : ''}
+      <button class="notes" data-open-building>${h(rt.record)} · ${h(label)}</button>`)
+  }
   if (inspect === 'tracings' && state.trace && pendingTrace !== state) $('review-key').insertAdjacentHTML('beforeend',
     `<button class="notes" data-open-trace>${h(rt.record)} · ${h(state.trace)}</button>`)
 }
@@ -448,12 +521,17 @@ function refresh() {
   setSheet(expanded)
   return renderMap()
 }
+function clearFrame() {
+  state.frame = ''
+  delete state.camera.fit
+}
 function chooseEra(id, preview = false, compareFrom = '') {
   const era = eras.find(item => item.id === id)
   if (!era) return
   const prior = state.view
   const nextView = prior === 'flat' && era.mode !== 'early' ? '3d' : prior === 'today' ? 'split' : prior
   const returningView = state.compareFrom === id ? state.compareView : ''
+  if (state.era !== id) clearFrame()
   state.era = id
   if (!lidoMainlandAreaEditions.includes(id)) state.area = ''
   state.compareFrom = compareFrom
@@ -478,6 +556,7 @@ function selectPlace(id) {
     state.compareFrom = ''
     state.compareView = ''
   }
+  clearFrame()
   state.place = id
   state.area = ''
   state.trace = ''
@@ -487,10 +566,10 @@ function selectPlace(id) {
     const [west, south, east, north] = earlyBounds
     center = [Math.min(east, Math.max(west, center[0])), Math.min(north, Math.max(south, center[1]))]
   }
-  state.camera = { ...state.camera, center }
+  state.camera = { ...state.camera, ...(state.view === '3d' && p.camera), center }
   record(true)
   ignoreMove = true
-  map?.move(state.camera)
+  map?.move(state.camera, state.frame)
   ignoreMove = false
   setList(false)
   setSheet(false)
@@ -525,16 +604,18 @@ function info() {
     `<h2>${t.notes}</h2><p class="date-pill">${h(era.label)}</p><h3>${h(era.title)}</h3>
     <p>${h((locale === 'it' ? era.depictionIt : era.depiction) || era.depiction || '')} · ${h((locale === 'it' ? era.publicationIt : era.publication) || era.publication || era.label)}</p>
     <p><a href="${h(era.url)}">${h(era.credit)}</a></p>
-    ${model ? '<h4>' + t.modelNotes + '</h4><p>' + h(model.edition) + '</p>' + roofTerraceNotes(era.id, locale) : ''}
+    ${model ? '<h4>' + t.modelNotes + '</h4><p>' + h(model.edition) + '</p>' + roofTerraceNotes(era.id, locale, state.place) : ''}
     ${era.accuracy ? '<h4>' + t.registration + '</h4><p>' + h(locale === 'it' ? era.accuracyIt || era.accuracy : era.accuracy) + ' ' + t.coverage + '</p>' : ''}
     <h4>${t.rights}</h4><p>${h((locale === 'it' && era.rightsIt) || era.rights)}</p><h4>${t.osm}</h4><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>`
   infoControl.showModal()
 }
 function openBovolo() {
   if (state.era !== bovolo.edition || state.view !== '3d') return
-  $('dialog-content').innerHTML = `<div class="review-panel"><h2>${h(rt.record)}</h2>${bovoloCard(locale)}</div>`
-  if (!infoControl.open) infoControl.showModal()
-  $('bovolo-card-title').focus()
+  withInspector(({ bovoloCard }) => {
+    $('dialog-content').innerHTML = `<div class="review-panel"><h2>${h(rt.record)}</h2>${bovoloCard(locale)}</div>`
+    if (!infoControl.open) infoControl.showModal()
+    $('bovolo-card-title').focus()
+  })
 }
 
 function openEarlyReview(featureId = '', focus = false) {
@@ -546,12 +627,14 @@ document.addEventListener('change', (event) => {
   const field = event.target
   if (!(field instanceof HTMLSelectElement)) return
   if (field.matches('[data-early-feature]')) {
-    $('early-feature-record').innerHTML = earlyReader.earlyFeatureCard(field.value, state.era, state.reading, locale, state.arcades)
+    $('early-feature-record').innerHTML = earlyReader.earlyFeatureCard(field.value, state.era, state.reading, locale, alternativeReading(state.era, state), state.inscription)
     return
   }
   if (field.matches('[data-early-water]')) state.water = waterLevels.find(level => level === field.value) ?? state.water
   else if (field.matches('[data-arcade-reading]')) state.arcades = field.value === arcadeReading ? arcadeReading : ''
+  else if (field.matches('[data-torcello-houses]')) state.houses = field.value === torcelloHouseReading ? torcelloHouseReading : ''
   else if (field.matches('[data-early-reading]')) state.reading = churchReadings.find(reading => reading === field.value) ?? state.reading
+  else if (field.matches('[data-early-inscription]')) state.inscription = inscriptionReading(field.value)
   else return
   record(true)
   refresh()
@@ -599,6 +682,7 @@ document.addEventListener('click', (event) => {
     return
   }
   if (button.dataset.camera === 'fit') {
+    if (state.frame) return map?.move(northernLagoonOverview, state.frame)
     if (state.area) return map?.move(lidoMainlandOverview)
     const place = findPlace()
     return map?.move({ center: state.view === '3d' ? sceneLocation(place) : place.coordinate })
@@ -623,70 +707,94 @@ document.addEventListener('click', (event) => {
   }
   if (button.hasAttribute('data-open-trace'))
     return showTrace(findEditionTrace(state.trace, evidenceEditionIds.indexOf(state.era)), button)
-  if (button.hasAttribute('data-open-building')) {
+  if (button.hasAttribute('data-open-building')) return withInspector(({ santaCroce1913SamplePath }) => {
+    if (sampleOmission(state.era, state.building) || giudecca1913Disposition(state.era, state.building) ||
+        santaCroce1913SamplePath(state.era, state.building))
+      return openFeatureRecord(state.building)
     if (!map?.inspectBuilding()) $('notice').textContent = rt.buildingOffscreen
-    return
-  }
+  })
   if (button.dataset.earlyTerrain) return openEarlyTerrain(button.dataset.earlyTerrain, true)
   if (button.dataset.reviewFeature) return openEarlyReview(button.dataset.reviewFeature, Boolean(button.closest('#info')))
   if (button.hasAttribute('data-review')) {
     if (findEra().mode === 'early') return openEarlyReview()
-    $('dialog-content').innerHTML = reviewPanel(findEra(), findPlace(), places, state.inspection, locale)
-    const coverage = /** @type {HTMLDetailsElement} */ ($('district-coverage'))
-    coverage.addEventListener('toggle', async () => {
-      if (!coverage.open) return
-      try {
-        const response = await fetch(releasePath('/reviews/traced-extents.json'))
-        if (!response.ok) throw new Error()
-        const report = await response.json()
-        const number = new Intl.NumberFormat(locale)
-        for (const row of report.rows.filter(row => row.edition === state.era)) {
-          const host = coverage.querySelector('[data-area-extent="' + CSS.escape(row.area) + '"]')
-          if (!(host instanceof HTMLElement)) continue
-          host.textContent = rt.tracedArea + ' · ' + number.format(row.tracedInsideModernAreaM2) + ' m². ' +
-            rt.uncoveredArea + ' · ' + number.format(row.modernAreaWithoutTracingsM2) + ' m².'
-          if (Number.isInteger(row.buildingCandidates) && Number.isInteger(row.blockCandidates))
-            host.textContent += ' ' + rt.buildingsTraced + ' · ' + number.format(row.buildingCandidates) + '. ' +
-              rt.blocksTraced + ' · ' + number.format(row.blockCandidates) + '.'
-          host.hidden = false
-        }
-      } catch { $('notice').textContent = rt.unavailable }
+    return withInspector(({ reviewPanel }) => {
+      $('dialog-content').innerHTML = reviewPanel(findEra(), findPlace(), places, state.inspection, locale)
+      const coverage = /** @type {HTMLDetailsElement} */ ($('district-coverage'))
+      coverage.addEventListener('toggle', async () => {
+        if (!coverage.open) return
+        try {
+          const response = await fetch(releasePath('/reviews/traced-extents.json'))
+          if (!response.ok) throw new Error()
+          const report = await response.json()
+          const number = new Intl.NumberFormat(locale)
+          for (const row of report.rows.filter(row => row.edition === state.era)) {
+            const host = coverage.querySelector('[data-area-extent="' + CSS.escape(row.area) + '"]')
+            if (!(host instanceof HTMLElement)) continue
+            host.textContent = rt.tracedArea + ' · ' + number.format(row.tracedInsideModernAreaM2) + ' m². ' +
+              rt.uncoveredArea + ' · ' + number.format(row.modernAreaWithoutTracingsM2) + ' m².'
+            if (Number.isInteger(row.buildingCandidates) && Number.isInteger(row.blockCandidates))
+              host.textContent += ' ' + rt.buildingsTraced + ' · ' + number.format(row.buildingCandidates) + '. ' +
+                rt.blocksTraced + ' · ' + number.format(row.blockCandidates) + '.'
+            host.hidden = false
+          }
+        } catch { $('notice').textContent = rt.unavailable }
+      })
+      const samples = /** @type {HTMLDetailsElement} */ ($('sample-chooser'))
+      samples.addEventListener('toggle', async () => {
+        if (!samples.open) return
+        const host = samples.querySelector('div')
+        try {
+          const response = await fetch(releasePath('/reviews/building-draws.json'))
+          if (!response.ok) throw new Error()
+          const { packets } = await response.json()
+          const groups = packets.filter(p => p.eraId === state.era).map(p => {
+            const option = (id, lng, lat, label) =>
+              `<option value="${h(id)}" data-lng="${h(lng)}" data-lat="${h(lat)}">${h(label)}</option>`
+            const successors = p.frozen?.successors ?? {}
+            const rows = p.ordinary.map(([id, lng, lat], index) => {
+              // The 1808 parcels replaced this stock wall. Open the wall now drawn at the sample anchor.
+              if (Object.hasOwn(successors, id)) return successors[id]
+                ? option(successors[id], lng, lat, `${rt.frozenSample} · ${id} → ${successors[id]}`)
+                : option(id, lng, lat, `${rt.frozenSample} · ${id}`).replace('<option', '<option disabled')
+              const site = sampleOmission(p.eraId, id)
+              const target = giudecca1913Target(p.eraId, id)
+              const giudeccaSite = giudecca1913Disposition(p.eraId, id)
+              const draw = p.area === 'dorsoduro' && p.eraId === 'today'
+                ? (locale === 'it' ? 'Estrazione n.' : 'Draw') + ' ' + (index + 1) + ' · ' : ''
+              const label = site ? `${site.title} · ${site.notice}`
+                : giudeccaSite ? giudecca1913DispositionLabel(giudeccaSite, locale) : target?.label[locale]
+              if (p.area !== sanPoloMarket1997.area || p.eraId !== sanPoloMarket1997.edition || id !== sanPoloMarket1997.stockId)
+                return option(id, lng, lat, label ? `${label} · ${id}` : draw + id)
+              return Object.entries(sanPoloMarket1997.markets).map(([marketId, market]) =>
+                option(marketId, market.anchor[0], market.anchor[1], market.label[locale])).join('')
+            })
+            return `<optgroup label="${h(p.area)}">${rows.join('')}</optgroup>`
+          }).join('')
+          host.innerHTML = `<form id="sample-form"><label>${h(rt.sample)}<select name="building">${groups}</select></label>
+            <button class="notes">${h(rt.go)}</button></form>`
+        } catch { host.textContent = rt.unavailable }
+      })
+      const chooser = /** @type {HTMLDetailsElement} */ ($('trace-chooser'))
+      chooser.addEventListener('toggle', async () => {
+        if (!chooser.open) return
+        const host = chooser.querySelector('div')
+        try {
+          const index = evidenceEditionIds.indexOf(state.era)
+          const available = (await loadTraceRecord()).filter(f => traceInEdition(f, index))
+          if (pendingTrace === state) await restoreTrace()
+          const { productionAreas } = await import('./city-evidence.js')
+          const districts = Object.entries(productionAreas).filter(([area]) => available.some(f => f.area === area))
+          const groups = districts.map(([area, district]) =>
+            `<optgroup label="${h(district.name)}">${available.filter(f => f.area === area).map(f =>
+              `<option value="${h(f.id)}">${h(f.label[locale])}</option>`).join('')}</optgroup>`).join('')
+          const downloads = districts.map(([area, district]) =>
+            `<a href="${h(releasePath('/district-tracings/' + area + '.geojson'))}" download>${h(district.name)}</a>`).join(' · ')
+          host.innerHTML = available.length ? `<form id="trace-form"><label>${h(rt.tracings)}<select name="feature">${groups}</select></label>
+            <button class="notes">${h(rt.go)}</button></form><p>${h(rt.districtData)}<br>${downloads}</p>` : '<p>' + h(rt.noTraces) + '</p>'
+        } catch { host.textContent = rt.unavailable }
+      })
+      infoControl.showModal()
     })
-    const samples = /** @type {HTMLDetailsElement} */ ($('sample-chooser'))
-    samples.addEventListener('toggle', async () => {
-      if (!samples.open) return
-      const host = samples.querySelector('div')
-      try {
-        const response = await fetch(releasePath('/reviews/building-draws.json'))
-        if (!response.ok) throw new Error()
-        const { packets } = await response.json()
-        const groups = packets.filter(p => p.eraId === state.era).map(p =>
-          `<optgroup label="${h(p.area)}">${p.ordinary.map(([id,lng,lat]) =>
-            `<option value="${h(id)}" data-lng="${h(lng)}" data-lat="${h(lat)}">${h(id)}</option>`).join('')}</optgroup>`).join('')
-        host.innerHTML = `<form id="sample-form"><label>${h(rt.sample)}<select name="building">${groups}</select></label>
-          <button class="notes">${h(rt.go)}</button></form>`
-      } catch { host.textContent = rt.unavailable }
-    })
-    const chooser = /** @type {HTMLDetailsElement} */ ($('trace-chooser'))
-    chooser.addEventListener('toggle', async () => {
-      if (!chooser.open) return
-      const host = chooser.querySelector('div')
-      try {
-        const index = evidenceEditionIds.indexOf(state.era)
-        const available = (await loadTraceRecord()).filter(f => traceInEdition(f, index))
-        if (pendingTrace === state) await restoreTrace()
-        const districts = Object.entries(productionAreas).filter(([area]) => available.some(f => f.area === area))
-        const groups = districts.map(([area, district]) =>
-          `<optgroup label="${h(district.name)}">${available.filter(f => f.area === area).map(f =>
-            `<option value="${h(f.id)}">${h(f.label[locale])}</option>`).join('')}</optgroup>`).join('')
-        const downloads = districts.map(([area, district]) =>
-          `<a href="${h(releasePath('/district-tracings/' + area + '.geojson'))}" download>${h(district.name)}</a>`).join(' · ')
-        host.innerHTML = available.length ? `<form id="trace-form"><label>${h(rt.tracings)}<select name="feature">${groups}</select></label>
-          <button class="notes">${h(rt.go)}</button></form><p>${h(rt.districtData)}<br>${downloads}</p>` : '<p>' + h(rt.noTraces) + '</p>'
-      } catch { host.textContent = rt.unavailable }
-    })
-    infoControl.showModal()
-    return
   }
   if (button.dataset.orbit) return benchmark(button.dataset.orbit)
   if (button.dataset.approach === 'camerlenghi-1913' && hasCamerlenghiView(state.era, state.place)) {
@@ -697,7 +805,8 @@ document.addEventListener('click', (event) => {
   if (button.dataset.approach) {
     if (button.dataset.approach === 'grand-canal-mouth') state.inspection = ''
     const approach = button.dataset.approach
-    if (approach === 'murano-donato' ||
+    const rialto = rialtoComparisonView(state.era, state.place)
+    if (approach === rialto?.approach || approach === 'murano-donato' ||
         (approach === 'grand-canal-arcades' && state.era === 'c1200' && state.place === 'ponte-di-rialto')) {
       state.view = '3d'
       state.inspection = ''
@@ -759,11 +868,12 @@ function showApproach(place, approach, fixedCamera = reviewCamera(place, approac
   state.building = selection.building
   state.trace = selection.trace
   infoControl.close()
+  clearFrame()
   state.place = place.id
   state.area = ''
   state.camera = fixedCamera
   ignoreMove = true
-  map?.move(state.camera)
+  map?.move(state.camera, state.frame)
   ignoreMove = false
   setSheet(false)
   record(true)
@@ -777,9 +887,17 @@ infoControl.addEventListener('submit', async (event) => {
   if (form.id === 'sample-form') {
     const option = form.querySelector('option:checked')
     if (!(option instanceof HTMLOptionElement)) return
+    const disposition = inspector.fixedSampleDisposition(state.era, option.value)
+    if (disposition) state.view = '3d'
     state.inspection = 'height'
-    const center = [Number(option.dataset.lng),Number(option.dataset.lat)]
-    showApproach(nearestPlace(places, center), 'first', {center, zoom:18, pitch:42, bearing:15}, {building:option.value, trace:''})
+    const target = giudecca1913Target(state.era, option.value)
+    const center = target?.center ?? [Number(option.dataset.lng), Number(option.dataset.lat)]
+    showApproach(nearestPlace(places, center), 'first', { center, zoom: 18, pitch: 42, bearing: target?.bearing ?? 15 },
+      { building: option.value, trace: '' })
+    if (disposition) {
+      const opener = $('review-key').querySelector('[data-open-building]')
+      if (opener instanceof HTMLElement) opener.focus({ preventScroll: true })
+    }
     return
   }
   if (form.id === 'trace-form') {
@@ -902,11 +1020,13 @@ window.addEventListener('popstate', () => {
   state = readState(location.search, eras, allPlaces)
   const bovoloOutOfView = infoControl.querySelector('[data-bovolo-evidence]') &&
     (state.era !== bovolo.edition || state.view !== '3d')
-  if (infoControl.open && (previous.terrainReference !== state.terrainReference || previous.arcades !== state.arcades || bovoloOutOfView ||
+  const sampleOutOfView = infoControl.querySelector('[data-santa-croce-sample]') &&
+    (previous.building !== state.building || previous.era !== state.era || previous.view !== state.view)
+  if (infoControl.open && (previous.terrainReference !== state.terrainReference || previous.arcades !== state.arcades || previous.houses !== state.houses || bovoloOutOfView || sampleOutOfView ||
       (traceDialog && (previous.era !== state.era || previous.trace !== state.trace)))) infoControl.close()
   restoreTrace()
   ignoreMove = true
-  map?.move(state.camera)
+  map?.move(state.camera, state.frame)
   ignoreMove = false
   refresh()
   record(false)

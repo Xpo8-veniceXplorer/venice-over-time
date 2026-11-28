@@ -3,6 +3,18 @@ import { addReference, bilingual as bi } from './evidence-sources.js'
 
 const terminusId = 'atlas-transport-2'
 export const santaLuciaFrontageId = 'santa-lucia-passenger-frontage'
+export const santaLucia1913LocatorLayer = 'city-santa-lucia-1913-frontage'
+
+/** @type {import('geojson').Feature<import('geojson').LineString>} */
+export const santaLucia1913Locator = {
+  type: 'Feature',
+  properties: { id: 'santa-lucia-1913-upper-frontage' },
+  geometry: {
+    type: 'LineString',
+    // Upper breaks (1657, 1820) and (1699, 1685) on the full 1911 photoplan scan.
+    coordinates: [[12.32123349, 45.440521403], [12.321998196, 45.441232975]],
+  },
+}
 const bertoja = 'santa-lucia-bertoja-1866'
 const singley = addReference('santa-lucia-singley-1896', 'View of railway station, Venice, Italy',
   'Library of Congress · 2020684170', 'https://www.loc.gov/pictures/item/2020684170/', {
@@ -33,6 +45,23 @@ const photoplan = addReference('santa-lucia-photoplan-1911', 'Rilievo topofotogr
       'Le deformazioni del mosaico e lo spostamento prospettico dovuto all’altezza limitano la misura del bordo di copertura. Restano da accertare il piede della facciata e la sagoma posteriore.'),
   })
 
+const railwayPlan = addReference('santa-lucia-goods-plan-1926',
+  'Venezia S. Lucia · Progetto di sopraelevazione del magazzino merci',
+  'Fondazione FS Italiane · faldone 77', 'https://www.archiviofondazionefs.it/0015-Venezia-Santa-Lucia-/p/8aed58e9c0f93550d814b479eaee6ecee240952d', {
+    record: '07_02_0015_00_0017.tif', acquisition: 'inspected',
+    depiction: bi('Goods warehouse proposal signed in August 1926. The background linework shows the existing passenger frontage and entrance steps.',
+      'Progetto del magazzino merci firmato nell’agosto 1926. Il disegno di fondo mostra il fronte del fabbricato viaggiatori esistente e le scale d’ingresso.'),
+    limits: bi('The two quay controls tie this comparison to the 1911 photoplan. The withheld landing disagrees by 15.97 m.',
+      'I due punti di controllo sulla riva raccordano il confronto al fotopiano del 1911. All’approdo usato come verifica indipendente lo scarto è di 15,97 m.'),
+  })
+const stationDrawings = addReference('santa-lucia-old-passenger-building-archive',
+  'Stazione di Venezia Santa Lucia · Fabbricati viaggiatori',
+  'Fondazione FS Italiane · faldone 71', 'https://www.archiviofondazionefs.it/it/unita?codeunita=b24f3d0cf8d97311809cc2220100fca1f7987871', {
+    record: '07_01_2425', acquisition: 'catalogued',
+    limits: bi('The inventory lists plans, elevations and sections of the old and new buildings. The online scans leave the old building’s measured ground plan and level datum open.',
+      'L’inventario elenca piante, prospetti e sezioni del fabbricato vecchio e di quello nuovo. Le scansioni online lasciano da verificare la pianta quotata del fabbricato vecchio e il riferimento altimetrico.'),
+  })
+
 const position = bi(
   'The guide plan locates the passenger building on the Grand Canal, southwest of the Scalzi church. The selectable block marks the terminus farther inland.',
   'La pianta della guida colloca il fabbricato viaggiatori sul Canal Grande, a sud-ovest della chiesa degli Scalzi. Il volume selezionabile indica il capolinea più all’interno.')
@@ -60,8 +89,8 @@ const editions = {
     photographs: [singley, postcard],
     planSources: [photoplan],
     note: bi(
-      'The 1911 photoplan shows about 100 m of visible canal-facing frontage southwest of the Scalzi church. A view mailed in 1909 supports the inference that the low arcade and raised end blocks persisted in 1913. The inland block is a schematic terminus marker.',
-      'Il fotopiano del 1911 mostra circa 100 m di fronte visibile sul canale a sud-ovest della chiesa degli Scalzi. Una veduta spedita nel 1909 sostiene l’ipotesi che il fronte basso ad arcate e i corpi terminali più alti fossero ancora presenti nel 1913. Il volume interno indica schematicamente il capolinea.'),
+      'The 1911 photoplan shows about 100 m of visible canal-facing frontage southwest of the Scalzi church. A view mailed in 1909 supports the inference that the low arcade and raised end blocks persisted in 1913. The inland block is a schematic terminus marker. Its closest edge lies 104.62 m from the separate upper trace.',
+      'Il fotopiano del 1911 mostra circa 100 m di fronte visibile sul canale a sud-ovest della chiesa degli Scalzi. Una veduta spedita nel 1909 sostiene l’ipotesi che il fronte basso ad arcate e i corpi terminali più alti fossero ancora presenti nel 1913. Il volume interno indica schematicamente il capolinea. Il suo bordo più vicino dista 104,62 m dal tracciato superiore, indicato a parte.'),
     footprint: bi(
       'The aerial view shows the upper edge of the frontage. The wall base, depth of the end blocks and rear footprint still require a locally registered station survey.',
       'La veduta aerea mostra il margine superiore del fronte. Per il piede della facciata, la profondità dei corpi terminali e la sagoma posteriore serve ancora un rilievo della stazione allineato con riscontri locali.'),
@@ -102,8 +131,39 @@ const frontage = {
   events: [],
 }
 
+const upperFrontage = {
+  area: 'cannaregio',
+  first: 5,
+  last: 5,
+  label: bi('Santa Lucia station · Upper frontage trace', 'Stazione di Santa Lucia · Tracciato superiore del fronte'),
+  note: bi(
+    'This map line marks the early passenger building on the Grand Canal southwest of the Scalzi church. It spans about 99.17 m between two visible upper breaks in the 1911 photoplan. The closest edge of the separate inland terminus marker is 104.62 m away.',
+    'Questa linea sulla mappa localizza il primo fabbricato viaggiatori sul Canal Grande, a sud-ovest della chiesa degli Scalzi. Misura circa 99,17 m tra due discontinuità del profilo superiore visibili nel fotopiano del 1911. Il bordo più vicino del volume che indica il capolinea più all’interno dista 104,62 m.'),
+  attributes: {
+    position: { grade: 'C', sourceIds: [photoplan, railwayPlan, '1913'], note: bi(
+      'The 1911 alignment has a held-out RMS error of 3.82 m over five checks. The August 1926 railway drawing corroborates the southwest and northeast ends within 4.75 m and 7.26 m respectively. The plan transfer misses its held-out landing by 15.97 m. Roof relief, mosaic distortion and the choice of visible breaks limit precision.',
+      'L’allineamento del 1911 ha uno scarto quadratico medio di 3,82 m su cinque punti di verifica esclusi dal calcolo. Il disegno ferroviario dell’agosto 1926 conferma le estremità sud-ovest e nord-est entro 4,75 m e 7,26 m rispettivamente. L’allineamento del disegno dà uno scarto di 15,97 m all’approdo escluso dal calcolo. L’altezza delle coperture, le deformazioni del mosaico e la scelta delle discontinuità visibili limitano la precisione.') },
+    footprint: { grade: 'D', sourceIds: [photoplan, railwayPlan, stationDrawings], note: bi(
+      'The line projects two upper breaks onto the map. The 1913 wall base, side returns, rear depth and junction with the platforms still need a dated, dimensioned survey of the old building.',
+      'La linea proietta sulla mappa due discontinuità del profilo superiore. Per il piede dei muri, i fianchi, la profondità sul retro e il raccordo con le banchine ferroviarie nel 1913 serve un rilievo quotato e datato del fabbricato originario.') },
+    height: { grade: 'D', sourceIds: [postcard, stationDrawings], note: bi(
+      'The end blocks rise above the central arcade in the postcard. The 1913 height and vertical placement remain open pending a section and a tie to the quay level.',
+      'Nella cartolina i corpi terminali emergono sopra il fronte centrale ad arcate. Per stabilire le altezze e le quote del 1913 servono una sezione e un collegamento al riferimento altimetrico della riva.') },
+    roof: { grade: 'D', sourceIds: [photoplan, postcard], note: bi(
+      'The photoplan shows upper breaks and the postcard shows roofed end blocks. Roof profiles, coverings and the structure behind the frontage remain unresolved for 1913.',
+      'Il fotopiano mostra discontinuità del profilo superiore e la cartolina mostra i corpi terminali coperti. Per il 1913 restano da accertare i profili e i manti delle coperture e la struttura dietro il fronte.') },
+    appearance: { grade: 'C', sourceIds: [postcard], note: bi(
+      'The postcard postmarked 6 October 1909 shows seven large round-headed openings in the central run and higher roofed blocks to either side. The oblique view crops the southwest block and partly obscures the base. Continuity to 1913 is inferred. Trim, materials and historic colours remain unresolved (D).',
+      'La cartolina con timbro del 6 ottobre 1909 mostra sette grandi aperture a tutto sesto nel corpo centrale e due corpi laterali più alti e coperti. La veduta obliqua taglia il corpo a sud-ovest e nasconde in parte il piede della facciata. La permanenza di questi elementi fino al 1913 resta ipotetica. Modanature, materiali e colori storici restano da accertare (D).') },
+    date: { grade: 'C', sourceIds: ['1913', photoplan, postcard, railwayPlan], note: editions[1913].date },
+  },
+  sourceIds: ['1913', photoplan, postcard, railwayPlan, stationDrawings],
+  events: [],
+}
+
 export function santaLuciaFrontageEvidence(eraId, id) {
   if (eraId === 'c1886' && id === santaLuciaFrontageId) return frontage
+  if (eraId === '1913' && id === santaLucia1913Locator.properties.id) return upperFrontage
   if (id !== terminusId || !Object.hasOwn(editions, eraId)) return undefined
   const { photographs, planSources = [], note, date, footprint: editionFootprint = footprint } = editions[eraId]
   const positionSources = [eraId, ...planSources]

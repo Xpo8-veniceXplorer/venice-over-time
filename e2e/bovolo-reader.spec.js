@@ -82,22 +82,24 @@ for (const { locale, viewport, title, district, labels, locate } of [
     })
     await test.step('pick the palace and a neighbouring wall with real canvas clicks', async () => {
       // At zoom 18 and pitch 0 these offsets land on the measured palace wall
-      // and a separate wall to its south, clear of the courtyard button.
+      // and a separate wall to its south, clear of the courtyard button. A 1500 block
+      // roof unit from 1808 parcel 2559 replaces the stock neighbour there.
       await pick(-8, -3)
       await expect(dialog.locator('.record-id')).toHaveText('1500 / ' + wallId)
       await expectCard()
       await page.keyboard.press('Escape')
       await expect(dialog).toBeHidden()
-      await pick(-7, 32)
-      await expect(dialog.locator('.record-id')).toHaveText('1500 / osm-20717560-7ef01ff034eba4c1')
+      await pick(-7, 50)
+      await expect(dialog.locator('.record-id')).toHaveText('1500 / roof-epfl1808-2559-block-20a4d6e027d2ed47')
       await expect(card).toHaveCount(0)
       await close()
     })
-    await test.step('switch to c. 1729 at the same camera and pick the same wall', async () => {
+    await test.step('switch to c. 1729 at the same camera and pick the wall that stands there', async () => {
       await page.locator('#date').selectOption('c1729')
       await expect(locator).toBeHidden()
+      // The 1500 finding keeps the stock wall in 1500 only. In c. 1729 the block roof unit stands there.
       await pick(-8, -3)
-      await expect(dialog.locator('.record-id')).toHaveText('c1729 / ' + wallId)
+      await expect(dialog.locator('.record-id')).toHaveText('c1729 / roof-epfl1808-2581-block-20a4d6e027d2ed47')
       await expect(card).toHaveCount(0)
       await close()
       await openDistrict()

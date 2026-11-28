@@ -11,6 +11,7 @@ import maplibregl from 'maplibre-gl'
 
 const minZoom = 12
 const maxZoom = 16
+const ridgeZoom = 14
 const extent = 4096
 const input = argv[2]
 if (!input) throw new Error('Usage: node scripts/tile-city.mjs <buildings.geojson>')
@@ -55,14 +56,17 @@ try {
         // Resolve dated evidence after clipping so an edition split leaves
         // the spatial index and simplification of every other wall intact.
         const features = tile.features.flatMap(feature => {
-          const { ordinary_variants, spire_apex, ...tags } = feature.tags
+          // The ridge layer of src/city-style.js draws only from zoom 14.5 to 15, so the distant tiles omit it.
+          if (z < ridgeZoom && feature.tags.tier === 'ridge') return []
+          // The roof bake reads the ridge bearing. The tiles do not need it.
+          const { ordinary_variants, spire_apex, ridge_deg, ...tags } = feature.tags
           if (spire_apex !== undefined && heights) {
             if (!heights.has(feature)) return []
             tags.height = heights.get(feature)
           }
           return ordinary_variants
             ? ordinary_variants.map(variant => ({ ...feature, tags: { ...tags, ...variant } }))
-            : spire_apex === undefined ? [feature] : [{ ...feature, tags }]
+            : spire_apex === undefined && ridge_deg === undefined ? [feature] : [{ ...feature, tags }]
         })
         const buffer = fromGeojsonVt({ buildings: { features } }, { extent, version: 2 })
         writeFileSync(join(column, `${y}.pbf`), buffer)

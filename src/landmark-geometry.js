@@ -15,6 +15,7 @@ const palette = {
   brick: 0x9d846b,
   roof: 0x988572,
   lead: 0x81786c,
+  glass: 0xa3afb0,
   wood: 0xad9274,
   iron: 0x655a4a,
   bronze: 0x575c4f,
@@ -82,10 +83,12 @@ export class LandmarkGeometry {
     this.add(shape, tone)
   }
 
-  profile(points, y, depth, tone = 'stone', upperTone = tone) {
+  profile(points, y, depth, tone = 'stone', upperTone = tone, rotation = 0) {
     const shape = new Shape(points.map(([x, z]) => new Vector2(x, z)))
     const geometry = new ExtrudeGeometry(shape, { depth, bevelEnabled: false })
-    this.add(geometry.rotateX(Math.PI / 2).translate(0, y + depth / 2, 0), tone, upperTone)
+    geometry.rotateX(Math.PI / 2).translate(0, y + depth / 2, 0)
+    if (rotation) geometry.rotateZ(rotation)
+    this.add(geometry, tone, upperTone)
   }
 
   beam(a, b, width, thickness, tone = 'wood') {

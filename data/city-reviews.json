@@ -98,33 +98,33 @@
   "rivoalto/421": {
     "research": {
       "status": "passed",
-      "reviewer": "Atlas research review R421",
-      "date": "2026-11-23",
+      "reviewer": "Atlas research review · Rivoalto 421–c. 840 (Claude)",
+      "date": "2026-11-27",
       "note": {
-        "en": "The evidence supports showing the future Rialto, Piazza San Marco and Olivolo as a schematic tidal landscape in the 421 edition, with no reconstructed settlement. The year belongs to the founding tradition. The exact banks and channel courses remain uncertain, as does any local activity at that date.",
-        "it": "Le fonti consentono di rappresentare l’area dei futuri Rialto, piazza San Marco e Olivolo come un paesaggio tidale schematico nell’edizione del 421, senza ricostruire insediamenti. L’anno appartiene alla tradizione della fondazione. Restano incerti il tracciato delle rive e dei canali e l’eventuale frequentazione locale in quella data."
+        "en": "The sources support a schematic tidal landscape at Rivoalto and Olivolo in 421 with no structures. The founding date is legend and stays in the edition note. Published accounts start Olivolo’s first waterfront phase in the fourth, the mid-fifth or the sixth century. No dated local shore or channel control exists, so terrain dates and channel positions stay D.",
+        "it": "Le fonti sostengono per il 421 un paesaggio di marea schematico a Rivoalto e Olivolo, senza strutture. La data della fondazione è leggendaria e resta nella nota dell’edizione. Le pubblicazioni fanno iniziare la prima fase di sponda di Olivolo nel IV, alla metà del V o nel VI secolo. Non esistono riscontri locali datati per rive e canali, per cui le date del terreno e le posizioni dei canali restano D."
       },
-      "record": "/reviews/district-audits/rivoalto-421-research.json"
+      "record": "/reviews/district-audits/rivoalto-421-research-rerun.json"
     },
     "artist": {
       "status": "passed",
-      "reviewer": "Codex, artist metadata QA",
-      "date": "2026-11-23",
+      "reviewer": "Atlas artist check · Rivoalto 421–c. 840 (Claude)",
+      "date": "2026-11-27",
       "note": {
-        "en": "All 14 Rivoalto and Olivolo terrain cells have evidence grades and linked sources. The two channel courses are illustrative and cell dates remain uncertain. The model shows no settlement structures here. Twelve cells change class between the low and high water scenarios, covering 9.82 km².",
-        "it": "Tutte le 14 unità di terreno di Rivoalto e Olivolo hanno gradi di evidenza e fonti consultabili tramite collegamento. I tracciati dei due canali sono schematici e la datazione delle singole unità resta incerta. Il modello non rappresenta strutture insediative. Tra lo scenario basso e quello alto cambiano classe 12 unità, per una superficie di 9,82 km²."
+        "en": "All 14 terrain cells carry source IDs and a grade for each attribute, with roof N. The polygon audit finds no engineering errors, and all 42 water-scenario classes match. The fixed-camera views are unchanged.",
+        "it": "Le 14 unità di terreno hanno gli identificativi delle fonti e un grado per ciascun attributo, con copertura N. La verifica dei poligoni non rileva errori tecnici e tutte le 42 classi degli scenari idrici corrispondono. Le viste dalle camere fisse restano invariate."
       },
-      "record": "/reviews/district-audits/rivoalto-421-artist.json"
+      "record": "/reviews/district-audits/rivoalto-421-artist-rerun.json"
     },
     "editor": {
       "status": "passed",
-      "reviewer": "Atlas historical editor 421-HE-4f61 (Codex)",
-      "date": "2026-11-24",
+      "reviewer": "Atlas historical editor · Rivoalto 421–c. 840 (Claude)",
+      "date": "2026-11-27",
       "note": {
-        "en": "421 is a legendary date. The map shows schematic tidal ground around the future Rialto and Olivolo. The channel routes and the fifth-century shoreline are uncertain. About 9.8 km² of terrain changes class between the model’s low and high mean sea-level scenarios. No structures are shown for this date.",
-        "it": "Il 421 è una data leggendaria. La mappa mostra in modo schematico il paesaggio di marea attorno ai futuri siti di Rialto e Olivolo. Il tracciato dei canali e la linea di riva del V secolo restano incerti. Tra lo scenario basso e quello alto del livello medio del mare, circa 9,8 km² di superficie modellata cambiano classe. Per questa data non sono raffigurate strutture."
+        "en": "All 14 terrain cells were checked against their sources, and all 84 stored grades are supported. The future Piazza marker is an orientation point. The earlier editor record linked the Meadows corrigendum to an unrelated review; this record gives the correct link. About 9.82 km² changes class between the low and high water scenarios.",
+        "it": "Le 14 unità di terreno sono state verificate sulle fonti e tutti gli 84 gradi registrati risultano sostenuti. Il segno della futura Piazza è un riferimento di orientamento. Il precedente rapporto redazionale collegava la rettifica di Meadows a una recensione non pertinente; questo rapporto riporta il collegamento corretto. Circa 9,82 km² cambiano classe tra lo scenario basso e quello alto."
       },
-      "record": "/reviews/district-audits/rivoalto-421-editor.json"
+      "record": "/reviews/district-audits/rivoalto-421-editor-rerun.json"
     },
     "independent": {
       "status": "corrections-required",
@@ -144,85 +144,105 @@
   "lido-mainland-edge/421": {
     "research": {
       "status": "passed",
-      "reviewer": "Atlas research review R421",
-      "date": "2026-11-23",
+      "reviewer": "Atlas research review R-LME (Claude Opus 5.5)",
+      "date": "2026-11-27",
       "note": {
-        "en": "The geological, archaeological and river records support a schematic barrier, tidal flats and mainland margin for the 421 edition. The three sea-level scenarios illustrate how the modeled terrain changes class. The fifth-century shore, inlet positions and local levels remain unresolved. The scene shows no settlement or route attributed to 421 in this area.",
-        "it": "Le fonti geologiche, archeologiche e fluviali sostengono una rappresentazione schematica del cordone litoraneo, delle velme e del margine di terraferma nell’edizione del 421. I tre scenari del livello del mare illustrano come cambia la classificazione del terreno nel modello. Restano incerti la linea di riva del V secolo, la posizione delle bocche lagunari e le quote locali. La scena non mostra insediamenti o percorsi attribuiti al 421 in quest’area."
+        "en": "The register for the 421 Lido and mainland edge was rechecked against the published geological, river and archaeological reports. They support a schematic barrier, lagoon, tidal flats and mainland margin. No dated site, settlement or route is shown for this edition. The Fusina structure dates to the eighth century; the Sant’Ilario chapel is first recorded in 819 and Metamauco is named in the 840 pact, and their earlier history is unresolved. The fifth-century shore, the inlet positions and local levels remain unresolved. The low and high water bounds lack a derivation from measured index points and remain open.",
+        "it": "Il registro delle fonti per il Lido e il margine di terraferma nel 421 è stato riverificato sui rapporti geologici, fluviali e archeologici pubblicati. Le fonti sostengono una rappresentazione schematica del cordone litoraneo, della laguna, delle piane di marea e del margine di terraferma. Per questa edizione non sono raffigurati siti, insediamenti o percorsi datati. La struttura di Fusina risale all’VIII secolo; la cappella di Sant’Ilario è attestata per la prima volta nell’819 e Metamauco è nominata nel patto dell’840, mentre la loro storia precedente resta incerta. Restano incerte la linea di riva del V secolo, la posizione delle bocche e le quote locali. I limiti basso e alto del livello dell’acqua non derivano ancora da punti indice misurati e restano aperti."
       },
       "record": "/reviews/district-audits/lido-mainland-edge-421-research.json"
     },
     "artist": {
-      "status": "corrections-required",
-      "reviewer": "Codex, artist metadata QA",
-      "date": "2026-11-23",
+      "status": "passed",
+      "reviewer": "Atlas artist check R-LME (Claude Opus 5.5)",
+      "date": "2026-11-27",
       "note": {
-        "en": "All 21 terrain cells have recorded evidence grades and source links. The shore and inlet positions are schematic. The evidence card calls the open Adriatic a channel, and the saved edge views open the San Marco reader. The model shows no dated settlement or route at this edge.",
-        "it": "Tutte le 21 unità di terreno hanno gradi di evidenza e collegamenti alle fonti. La linea di riva e le posizioni delle bocche lagunari sono schematiche. La scheda indica come canale il mare aperto dell’Adriatico e le inquadrature salvate del margine aprono la scheda di San Marco. Il modello non rappresenta insediamenti o percorsi datati in quest’area."
+        "en": "All 21 terrain cells carry source links, labels in both languages and a grade for each attribute; roofs are marked not applicable. The card calls the Adriatic open sea and the San Nicolò opening is labelled schematic. Both saved views open the Lido reader in English and Italian at all three water levels.",
+        "it": "Tutte le 21 unità di terreno hanno collegamenti alle fonti, etichette nelle due lingue e un grado per ogni attributo; il tetto è indicato come non applicabile. La scheda indica l’Adriatico come mare aperto e la bocca di San Nicolò è etichettata come schematica. Entrambe le viste salvate aprono la scheda del Lido in inglese e in italiano con tutti e tre i livelli dell’acqua."
       },
       "record": "/reviews/district-audits/lido-mainland-edge-421-artist.json"
     },
     "editor": {
-      "status": "corrections-required",
-      "reviewer": "Atlas historical editor 421-HE-4f61 (Codex)",
-      "date": "2026-11-24",
+      "status": "passed",
+      "reviewer": "Atlas historical editor R-LME (Claude Opus 5.5)",
+      "date": "2026-11-27",
       "note": {
-        "en": "The Lido barrier, lagoon openings and mainland wetlands are schematic. The fifth-century shoreline and inlet positions remain uncertain. About 103.3 km² of terrain assigned to this area changes class between the model’s low and high mean sea-level scenarios. No settlements or routes are shown here for 421.",
-        "it": "Il cordone litoraneo del Lido, le bocche lagunari e le zone umide di terraferma sono schematici. La linea di riva e l’ubicazione delle bocche nel V secolo restano incerte. Tra lo scenario basso e quello alto del livello medio del mare, circa 103,3 km² di superficie modellata assegnata a quest’area cambiano classe. In quest’area non sono raffigurati insediamenti o percorsi per il 421."
+        "en": "Every one of the 21 terrain polygons was checked against its cited sources. Position C holds only for broad regional orientation, and the two inlets are D. Footprint, height, appearance and date are D, and roofs are not applicable. No attribute fails its stated grade. Nine cells covering about 103.3 km² change class between the low and high water scenarios. No dated site is shown in this area for this edition.",
+        "it": "Tutti i 21 poligoni del terreno sono stati verificati sulle fonti citate. Il grado C della posizione vale solo per l’orientamento regionale generale e le due bocche sono di grado D. Sagoma, altezza, aspetto e data sono di grado D e il tetto non è applicabile. Nessun attributo smentisce il grado dichiarato. Nove unità, per circa 103,3 km², cambiano classe tra lo scenario basso e quello alto. Per questa edizione non sono raffigurati siti datati in quest’area."
       },
       "record": "/reviews/district-audits/lido-mainland-edge-421-editor.json"
     },
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent atlas review bde08dea",
-      "date": "2026-11-23",
+      "reviewer": "Independent atlas review (GPT Sol)",
+      "date": "2026-11-27",
       "note": {
-        "en": "Keep the 421 Lido and mainland edge as a schematic research preview. All 21 terrain polygons pass geometry and scenario consistency checks. Nine change class across the provisional lagoon-wide mean-sea-level scenarios. The fifth-century shoreline, inlet locations and local elevations remain uncertain. The model displays no dated settlement or route here. Production approval remains open pending stronger local evidence and a fresh bilingual visitor check from the fixed cameras.",
-        "it": "Mantenere il Lido e il margine di terraferma del 421 come anteprima di ricerca schematica. Tutti i 21 poligoni del terreno superano le verifiche geometriche e di coerenza degli scenari. Nove cambiano classe tra gli scenari provvisori del livello medio del mare per l’intera laguna. La linea di riva del V secolo, l’ubicazione delle bocche lagunari e le quote locali restano incerte. In quest’area il modello non mostra insediamenti o percorsi attribuiti al 421. L’approvazione per la pubblicazione definitiva resta in sospeso in attesa di riscontri locali più solidi e di una nuova verifica della visita in entrambe le lingue dalle inquadrature fisse."
+        "en": "The 421 view shows schematic terrain, and the lagoon-wide water range still needs to be derived from measured index points.",
+        "it": "La veduta del 421 mostra un terreno schematico e l’intervallo dei livelli dell’acqua per l’intera laguna resta da ricavare da punti indice misurati."
       },
-      "record": "/reviews/district-audits/lido-mainland-edge-421.json"
+      "record": "/reviews/district-audits/lido-mainland-edge-421-independent.json"
+    },
+    "archaeology": {
+      "status": "corrections-required",
+      "reviewer": "Atlas archaeology check R-LME (Claude Opus 5.5)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "No dated site is shown for this edition. The readings for the barrier, the mainland margin and the Medoacus match Favero and Serandrei Barbero (1983) and Bondesan and Furlanetto (2012). Calaon reports that excavation at present-day Malamocco reaches no further back than the twelfth century, which supports leaving the Lido without a site marker. Corrections are still required: the working level is consistent with an editorial interpolation between Ammerman et al.’s estimates, but the low and high water bounds have no derivation from measured index points.",
+        "it": "Per questa edizione non sono raffigurati siti datati. Le letture del cordone litoraneo, del margine di terraferma e del Medoacus concordano con Favero e Serandrei Barbero (1983) e con Bondesan e Furlanetto (2012). Secondo Calaon gli scavi nel borgo attuale di Malamocco non risalgono oltre il XII secolo, per questo nell’edizione 421 non è raffigurato alcun sito datato sul Lido. Restano necessarie correzioni: il livello di riferimento è coerente con un’interpolazione editoriale tra le stime di Ammerman et al., ma i limiti basso e alto non derivano da punti indice misurati."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-421-archaeology.json"
     }
   },
   "northern-lagoon/421": {
     "research": {
-      "status": "corrections-required",
-      "reviewer": "Atlas research review R421",
-      "date": "2026-11-23",
+      "status": "passed",
+      "reviewer": "Atlas research review · Northern lagoon 421–c. 840 (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "The records support approximate markers for Roman remains at Altinum and late antique activity elsewhere in the northern lagoon. The research needs surveyed controls and elevations for the Altinum plan and a common excavation reference for the Sparesera timber structure and bank. The dates of individual phases, the extent of occupation and the fifth-century shoreline remain uncertain.",
-        "it": "Le fonti sostengono l’uso di indicatori approssimativi per i resti romani di Altino e per la frequentazione tardoantica in altri siti della laguna settentrionale. Occorrono punti di controllo rilevati e quote per la pianta di Altino, oltre a un riferimento di scavo comune per la struttura lignea e la sponda di Sparesera. Restano incerte la datazione delle singole fasi, l’estensione degli insediamenti e la linea di riva del V secolo."
+        "en": "The register for 421 was rechecked against the published reports. Altinum’s two published plans are registered with held-out residuals, and the possible episcopal church has its reported 30 × 20 m outline. Torcello, Sparesera, Ammiana and San Francesco del Deserto rest on their excavation reports. Local shorelines and ground levels remain unresolved. The water levels lack a derivation from measured index points.",
+        "it": "Il registro delle fonti per il 421 è stato riverificato sui rapporti pubblicati. Le due piante pubblicate di Altino sono georeferenziate con scarti misurati su punti di verifica, e la possibile chiesa episcopale ha il perimetro di 30 × 20 m riportato dagli scavatori. Torcello, Sparesera, Ammiana e San Francesco del Deserto si basano sui rispettivi rapporti di scavo. Restano incerte le linee di riva e le quote locali. I livelli dell’acqua non derivano ancora da punti indice misurati."
       },
-      "record": "/reviews/district-audits/northern-lagoon-421-research.json"
+      "record": "/reviews/district-audits/northern-lagoon-421-research-rerun.json"
     },
     "artist": {
-      "status": "corrections-required",
-      "reviewer": "Codex, artist metadata QA",
-      "date": "2026-11-23",
+      "status": "passed",
+      "reviewer": "Atlas artist check · Northern lagoon 421–c. 840 (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "The revised model has 12 site markers and 30 terrain cells with grades and source links. At Sparesera the surrounding colours show regional water scenarios. At Torcello the marker shows sparse late Roman activity. The area review still displays the previous 31-cell census and describes a bank removed from this edition.",
-        "it": "Il modello aggiornato comprende 12 indicatori di sito e 30 unità di terreno con gradi di evidenza e collegamenti alle fonti. A Sparesera i colori circostanti mostrano gli scenari idrici regionali. A Torcello il simbolo indica una frequentazione tardoromana sporadica. Il riepilogo della revisione riporta ancora il censimento precedente di 31 unità e descrive una sponda rimossa da questa edizione."
+        "en": "All 12 sites and 30 terrain cells carry source IDs and a grade for each attribute. This branch changed the appearance grade from D to C on the two markers whose timber tint is graded C. The polygon audit finds no engineering errors and all 90 water-scenario classes match. The normal views from the fixed northern cameras are unchanged.",
+        "it": "I 12 siti e le 30 unità di terreno hanno gli identificativi delle fonti e un grado per ciascun attributo. In questo ramo è stato portato il grado dell’aspetto da D a C sui due simboli con tinta del legno di grado C. La verifica dei poligoni non rileva errori tecnici e tutte le 90 classi degli scenari idrici corrispondono. Le viste normali dalle camere fisse settentrionali restano invariate."
       },
-      "record": "/reviews/district-audits/northern-lagoon-421-artist.json"
+      "record": "/reviews/district-audits/northern-lagoon-421-artist-rerun.json"
     },
     "editor": {
-      "status": "corrections-required",
-      "reviewer": "Atlas historical editor 421-HE-4f61 (Codex)",
-      "date": "2026-11-24",
+      "status": "passed",
+      "reviewer": "Atlas historical editor · Northern lagoon 421–c. 840 (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "Ground markers give approximate locations for Roman remains at Altinum and for late antique activity in the northern lagoon. At Torcello the evidence points to sparse activity, before the later port quarter. The shoreline and ground elevations remain uncertain. About 79.0 km² of terrain assigned to this area changes class between the model’s low and high mean sea-level scenarios.",
-        "it": "I simboli a terra indicano la posizione approssimativa dei resti romani di Altino e delle attività tardoantiche nella laguna settentrionale. A Torcello le fonti attestano una frequentazione sporadica, precedente al quartiere portuale. La linea di riva e le quote del terreno restano incerte. Tra lo scenario basso e quello alto del livello medio del mare, circa 79,0 km² di superficie modellata assegnata a quest’area cambiano classe."
+        "en": "Every site and polygon was checked: 12 sites and 30 terrain cells, 252 stored grades. Corrections changed 2 grades (0.9% of the applicable grades before correction), and none fails now. The two corrected grades are the appearance of the Sparesera and San Francesco del Deserto markers, whose timber tints are graded C. The San Francesco del Deserto notes no longer say radiocarbon dates the revetments. Eighteen cells covering about 79.0 km² change class between the low and high water scenarios.",
+        "it": "Ogni sito e poligono è stato verificato: 12 siti e 30 unità di terreno, 252 gradi registrati. Sono stati corretti 2 gradi (0,9% dei gradi applicabili prima della correzione) e ora nessuno risulta errato. I due gradi corretti riguardano l’aspetto dei simboli di Sparesera e di San Francesco del Deserto, le cui tinte del legno hanno grado C. Le schede di San Francesco del Deserto non attribuiscono più al radiocarbonio la datazione delle opere spondali. Diciotto unità, per circa 79,0 km², cambiano classe tra lo scenario basso e quello alto."
       },
-      "record": "/reviews/district-audits/northern-lagoon-421-editor.json"
+      "record": "/reviews/district-audits/northern-lagoon-421-editor-rerun.json"
     },
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent atlas re-review, Northern Lagoon 421",
-      "date": "2026-11-24",
+      "reviewer": "Independent atlas review (GPT Sol)",
+      "date": "2026-11-28",
       "note": {
-        "en": "The 421 schematic preview contains 12 site markers and 30 terrain cells. Eight markers locate archaeological evidence at Altinum approximately. At Torcello, finds indicate sparse activity before the later port quarter. At Sparesera, the timber marker locates the excavation and the surrounding colours show regional water scenarios. Eighteen cells covering about 79.0 km² change class between the low and high modeled mean sea levels. Fifth-century shorelines and site elevations remain uncertain. The independent review remains open while the saved overview zoom and older review summaries are corrected.",
-        "it": "L’anteprima schematica del 421 comprende 12 indicatori di sito e 30 unità di terreno. Otto indicatori localizzano in modo approssimativo le testimonianze archeologiche di Altino. A Torcello i reperti indicano una frequentazione sporadica, precedente al quartiere portuale. A Sparesera il simbolo della struttura lignea indica l’area dello scavo e i colori circostanti rappresentano gli scenari idrici regionali. Diciotto unità, per circa 79,0 km², cambiano classe tra lo scenario basso e quello alto del livello medio del mare. Le linee di riva del V secolo e le quote dei siti restano incerte. La revisione indipendente resta aperta in attesa di correggere lo zoom dell’inquadratura d’insieme e aggiornare i riepiloghi delle revisioni precedenti."
+        "en": "Registered plans locate Roman remains at Altinum, and approximate markers show sparse late Roman activity at Torcello and elsewhere in the northern lagoon. Eighteen cells covering about 79.0 km² change class across the provisional water scenarios. The water levels still need a derivation from measured index points.",
+        "it": "Le piante georeferenziate localizzano i resti romani di Altino, e simboli approssimativi indicano una frequentazione tardoromana sporadica a Torcello e in altri siti della laguna settentrionale. Diciotto unità, per circa 79,0 km², cambiano classe tra gli scenari idrici provvisori. I livelli dell’acqua devono ancora essere ricavati da punti indice misurati."
       },
-      "record": "/reviews/district-audits/northern-lagoon-421.json"
+      "record": "/reviews/district-audits/northern-lagoon-421-independent.json"
+    },
+    "archaeology": {
+      "status": "corrections-required",
+      "reviewer": "Atlas archaeology review · Northern lagoon 421–c. 840 (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Each reading was checked against its report where the report could be read. The registered Altinum plans, the gate record and the church report support the traced and reported outlines. Torcello’s fifth-century walls, the Sparesera foundation and the possible Ammiana villa match their reports. The San Francesco del Deserto notes now give the investigators’ phasing, because the AMS dates in the cited paper come from an adjoining boat. Corrections are still required: the low, working and high water levels are editorial and lack a derivation from measured index points.",
+        "it": "Ogni lettura è stata verificata sul relativo rapporto, ove consultabile. Le piante georeferenziate di Altino, la scheda della porta e il resoconto sulla chiesa sostengono i perimetri tracciati e riportati. I muri del V secolo di Torcello, la fondazione di Sparesera e la possibile villa di Ammiana concordano con le pubblicazioni. Le schede di San Francesco del Deserto riportano ora la scansione in fasi degli scavatori, perché le datazioni AMS dell’articolo citato provengono da un’imbarcazione rinvenuta in un saggio adiacente. Restano necessarie correzioni: i livelli dell’acqua basso, di riferimento e alto sono editoriali e non derivano da punti indice misurati."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-421-archaeology.json"
     }
   },
   "giudecca/1846": {
@@ -264,77 +284,251 @@
   "dorsoduro/1997": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent atlas review CD-ordinary-PR5",
-      "date": "2026-11-24",
-      "record": "/reviews/district-audits/dorsoduro-1997-ordinary-reaudit.json",
+      "reviewer": "Independent atlas review (GPT Sol)",
+      "date": "2026-11-28",
       "note": {
-        "en": "The ordinary corrections are suitable for the working preview. A fresh sample of 34 walls found no unsupported claims in 204 grade checks. Three Case Nuove walls retain approximate outlines and group continuity. Individual 1997 outlines, dated eaves, roof forms and finishes remain broadly unresolved, and the district stays open for full release.",
-        "it": "Le correzioni agli edifici ordinari sono adatte all’anteprima di lavoro. Un nuovo campione di 34 muri non ha riscontrato attribuzioni prive di riscontro nelle 204 verifiche dei gradi. Per tre muri delle Case Nuove sono ammesse sagome approssimative e la continuità del gruppo. Restano in gran parte incerti i perimetri individuali nel 1997, le quote di gronda datate, le forme dei tetti e le finiture. La pubblicazione completa del settore resta in sospeso."
-      }
+        "en": "The 1997 scene still shows the Santa Marta Cubo court of 2017–2019, and the event list lacks both that change and the Santa Marta estates from 1924. Under the 27 November rule the packet’s D grades fail where the pipeline records a C inference. A port shed and two huts carry housing median heights. The row returns for a re-bake.",
+        "it": "La scena del 1997 mostra ancora la corte del Cubo di Santa Marta del 2017–2019, e nell’elenco degli eventi mancano sia questa trasformazione sia le case di Santa Marta dal 1924. Secondo la regola del 27 novembre i gradi D della scheda non sono confermati dove la pipeline registra un’inferenza di grado C. Un magazzino portuale e due capanni hanno mediane abitative. Il settore torna a una nuova elaborazione."
+      },
+      "record": "/reviews/district-audits/dorsoduro-1997-independent.json"
+    },
+    "research": {
+      "status": "corrections-required",
+      "reviewer": "Atlas research review · Dorsoduro 1997 and Today (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Sources for 17 September 1997 are registered and dated. Landsat 5 of the same day gives the built extent. The AIMA frames of August 1996 and the MASE colour frames of 9 July 1998 bracket the date, and CIRCE frames of April 1994 and August 1999 add context. The dated event list lacks the Santa Marta housing estates built from 1924. It also lacks the 2017–2019 opening of the Cubo court, so the 1997 scene shows that later court.",
+        "it": "Le fonti per il 17 settembre 1997 sono registrate e datate. Landsat 5 dello stesso giorno indica l’estensione del costruito. I fotogrammi AIMA dell’agosto 1996 e quelli a colori MASE del 9 luglio 1998 racchiudono la data, e i fotogrammi CIRCE dell’aprile 1994 e dell’agosto 1999 forniscono il contesto. Nell’elenco degli eventi datati mancano le case popolari di Santa Marta costruite dal 1924. Manca anche l’apertura della corte del Cubo nel 2017–2019, per cui la scena del 1997 mostra quella corte successiva."
+      },
+      "record": "/reviews/district-audits/dorsoduro-1997-research.json"
+    },
+    "artist": {
+      "status": "corrections-required",
+      "reviewer": "Atlas artist check · Dorsoduro 1997 and Today (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "All 666 walls show six grades with sources in the inspector, on wall and roof, in English and Italian: 2,664 cards. The download for the signed packet still gives every profile height D, while the tiles and inspector show the pipeline height at C for 646 walls. That file is a bake output. This branch stops labelling pipeline heights schematic. PR #245 has since given the Salute landing’s three D attributes a source.",
+        "it": "Tutti i 666 muri mostrano nell’ispettore sei gradi con le fonti, per muro e copertura, in inglese e in italiano: 2.664 schede. Il file scaricabile della scheda firmata assegna ancora a ogni profilo l’altezza D, mentre tessere e ispettore mostrano per 646 muri l’altezza della pipeline al grado C. Quel file è un prodotto dell’elaborazione. Questo ramo non indica più come schematiche le altezze della pipeline. La PR #245 ha poi dato una fonte ai tre attributi D dell’approdo della Salute."
+      },
+      "record": "/reviews/district-audits/dorsoduro-1997-artist.json"
+    },
+    "editor": {
+      "status": "corrections-required",
+      "reviewer": "Atlas historical editor · Dorsoduro 1997 and Today (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "A fresh draw of 34 of 666 walls and 12 mandatory records gave 236 applicable checks. Three overclaim: housing medians on a port shed and two huts. Another 158 fail the owner’s 27 November rule. They hold D although the 1997 pipeline records C reasoning that the August 1996 and July 1998 frames do not contradict. The open Salute deck grades its roof D instead of N. Heights trace to the pipeline. The 1997 scene also keeps the Cubo court of 2017–2019.",
+        "it": "Una nuova estrazione di 34 muri su 666 e 12 voci obbligatorie ha dato 236 verifiche applicabili. Tre attribuiscono troppo: mediane abitative su un magazzino portuale e su due capanni. Altre 158 non rispettano la regola del 27 novembre. Restano al grado D benché la pipeline del 1997 registri un ragionamento di grado C, non smentito dai fotogrammi dell’agosto 1996 e del luglio 1998. La passerella scoperta della Salute ha la copertura al grado D anziché N. Le altezze corrispondono alla pipeline. La scena del 1997 mantiene anche la corte del Cubo del 2017–2019."
+      },
+      "record": "/reviews/district-audits/dorsoduro-1997-editor.json"
     }
   },
   "northern-lagoon/c540": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent integrated reviewer early-c540-c840 (GPT-6.1 Sol)",
-      "date": "2026-11-24",
+      "reviewer": "Independent atlas review (GPT Sol)",
+      "date": "2026-11-28",
       "note": {
-        "en": "All 42 grade corrections are integrated, with the Torcello alternative-warehouse wording and dedicated citation. Retain as a schematic research preview; explicitly state that the Altinum survey tiles have no demonstrated association with the hall. Precisely dated shorelines, registered boundaries, local vertical control and archaeological dimensions remain unresolved. English and Italian picks and records were checked; fresh visual redraw and physical-device evidence remain open. No full production clearance.",
-        "it": "Le 42 correzioni di grado sono integrate, con il testo sulla lettura alternativa del magazzino a Torcello e la citazione dedicata. Conservare come anteprima di ricerca schematica; precisare che le tegole della ricognizione di Altino non hanno un’associazione dimostrata con l’aula. Restano irrisolti le rive precisamente datate, i limiti georeferenziati, il controllo altimetrico locale e le dimensioni archeologiche. Verificate selezioni e schede in inglese e italiano; restano aperte le verifiche visive dei ridisegni e sui dispositivi fisici. Nessuna approvazione per la produzione completa."
+        "en": "Altinum shows traced Roman monuments and the reported episcopal hall. At Torcello, visitors can add the proposed timber houses alongside the separately excavated warehouse, whose inferred plan may overlap the house footings. Twenty-one cells covering about 76.9 km² change class across the provisional water scenarios. The water levels still need a derivation from measured index points.",
+        "it": "Ad Altino sono rappresentati i monumenti romani tracciati e l’aula episcopale con le dimensioni riportate. A Torcello si possono aggiungere le case lignee proposte accanto al magazzino scavato separatamente, la cui pianta ipotetica potrebbe sovrapporsi alle fondazioni delle case. Ventuno unità, per circa 76,9 km², cambiano classe tra gli scenari idrici provvisori. I livelli dell’acqua devono ancora essere ricavati da punti indice misurati."
       },
-      "record": "/reviews/district-audits/northern-lagoon-c540-recheck.json",
-      "followUp": {
-        "en": "The hall record and its download now explain that the tile fragments came from the wider Altino survey. Their association with this building remains unproven.",
-        "it": "La scheda dell’aula e la versione scaricabile precisano ora che i frammenti di tegole provengono dalla ricognizione su un’area più ampia di Altino. La loro associazione con questo edificio resta da dimostrare."
-      }
+      "record": "/reviews/district-audits/northern-lagoon-c540-independent.json"
+    },
+    "research": {
+      "status": "passed",
+      "reviewer": "Atlas research review · Northern lagoon 421–c. 840 (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The register for c. 540 was rechecked against the published reports. Altinum’s survival rests on the forum excavators’ stripping phases and on the city’s continued life into the seventh or eighth century. Torcello’s quay and warehouse, the Sparesera courtyard, the Ammiana reclamation and the San Francesco del Deserto revetments each have their source. The scene follows Calaon’s reading of the footings north of the basilica as the warehouse, and the earlier timber-house reading can be selected. Cassiodorus’s letter gives regional context only. The water levels lack a derivation from measured index points.",
+        "it": "Il registro delle fonti per il 540 circa è stato riverificato sui rapporti pubblicati. La sopravvivenza di Altino si basa sulle fasi di spoliazione documentate dagli scavatori del foro e sulla vitalità della città fino al VII-VIII secolo. Il molo e il magazzino di Torcello, il cortile di Sparesera, la bonifica di Ammiana e le opere spondali di San Francesco del Deserto hanno ciascuno la propria fonte. La scena segue la lettura di Calaon, che riconduce al magazzino le fondazioni a nord della basilica, e si può selezionare la precedente lettura delle case lignee. La lettera di Cassiodoro offre solo un quadro regionale. I livelli dell’acqua non derivano ancora da punti indice misurati."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c540-research.json"
+    },
+    "artist": {
+      "status": "passed",
+      "reviewer": "Atlas artist check · Northern lagoon 421–c. 840 (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "All 15 sites and 35 terrain cells carry source IDs and a grade for each attribute. This branch changed the roof grade from D to N on 23 terrain cells and 9 roofless sites. The polygon audit finds no engineering errors and all 105 water-scenario classes match. The normal Altinum view is unchanged. At Torcello the timber houses now appear only when the earlier reading is selected, and the Torcello card adds the reading control.",
+        "it": "I 15 siti e le 35 unità di terreno hanno gli identificativi delle fonti e un grado per ciascun attributo. In questo ramo è stato portato il grado del tetto da D a N su 23 unità di terreno e 9 siti senza copertura. La verifica dei poligoni non rileva errori tecnici e tutte le 105 classi degli scenari idrici corrispondono. La vista normale di Altino resta invariata. A Torcello le case lignee compaiono ora solo se si seleziona la lettura precedente, e la scheda di Torcello aggiunge il selettore della lettura."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c540-artist.json"
+    },
+    "editor": {
+      "status": "passed",
+      "reviewer": "Atlas historical editor · Northern lagoon 421–c. 840 (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Every site and polygon was checked: 15 sites and 35 terrain cells, 300 stored grades. Corrections changed 32 grades (11.1% of the applicable grades before correction), and none fails now. Terrain and roofless sites now carry roof N. The northern row now describes the scene and its water-sensitive area. The Torcello timber houses are a selectable earlier reading, and the scene follows Calaon’s warehouse reading by default. Twenty-one cells covering about 76.9 km² change class between the low and high water scenarios.",
+        "it": "Ogni sito e poligono è stato verificato: 15 siti e 35 unità di terreno, 300 gradi registrati. Sono stati corretti 32 gradi (11,1% dei gradi applicabili prima della correzione) e ora nessuno risulta errato. Il terreno e i siti senza copertura hanno ora tetto N. La scheda della laguna settentrionale descrive ora la scena e l’area sensibile ai livelli dell’acqua. Le case lignee di Torcello sono una lettura precedente selezionabile e per impostazione la scena segue la lettura del magazzino di Calaon. Ventuno unità, per circa 76,9 km², cambiano classe tra lo scenario basso e quello alto."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c540-editor.json"
+    },
+    "archaeology": {
+      "status": "corrections-required",
+      "reviewer": "Atlas archaeology review · Northern lagoon 421–c. 840 (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Each reading was checked against its report where the report could be read. The forum excavators’ stripping phases and Calaon’s summary of the city’s life support Altinum around 540. The Torcello quay and warehouse, the Sparesera courtyard, the Ammiana reclamation and the San Francesco del Deserto revetments match their sources. The earlier timber-house reading is now a selectable alternative to Calaon’s warehouse reading. Corrections are still required: the low, working and high water levels are editorial and lack a derivation from measured index points.",
+        "it": "Ogni lettura è stata verificata sul relativo rapporto, ove consultabile. Le fasi di spoliazione documentate dagli scavatori del foro e la sintesi di Calaon sulla vita della città sostengono Altino intorno al 540. Il molo e il magazzino di Torcello, il cortile di Sparesera, la bonifica di Ammiana e le opere spondali di San Francesco del Deserto concordano con le fonti. La precedente lettura delle case lignee è ora un’alternativa selezionabile alla lettura del magazzino di Calaon. Restano necessarie correzioni: i livelli dell’acqua basso, di riferimento e alto sono editoriali e non derivano da punti indice misurati."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c540-archaeology.json"
     }
   },
   "lido-mainland-edge/c540": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent integrated reviewer early-c540-c840 (GPT-6.1 Sol)",
-      "date": "2026-11-24",
+      "reviewer": "Independent atlas review (GPT Sol)",
+      "date": "2026-11-27",
       "note": {
-        "en": "All audited cell-date and inlet-position corrections are integrated; retain only as a schematic research preview. Precisely dated shorelines, registered boundaries, local vertical control and archaeological dimensions remain unresolved. English and Italian picks and records were checked; fresh visual redraw and physical-device evidence remain open. No full production clearance.",
-        "it": "Le correzioni delle date delle celle e delle posizioni delle bocche sono integrate; conservare soltanto come anteprima di ricerca schematica. Restano irrisolti le rive precisamente datate, i limiti georeferenziati, il controllo altimetrico locale e le dimensioni archeologiche. Verificate selezioni e schede in inglese e italiano; restano aperte le verifiche visive dei ridisegni e sui dispositivi fisici. Nessuna approvazione per la produzione completa."
+        "en": "The c. 540 view shows a schematic mainland margin whose water range still needs to be derived from measured index points.",
+        "it": "La veduta del 540 circa mostra un margine di terraferma schematico, per il quale l’intervallo dei livelli dell’acqua resta da ricavare da punti indice misurati."
       },
-      "record": "/reviews/district-audits/lido-mainland-edge-c540-recheck.json",
-      "followUp": {
-        "en": "Both saved views now open the regional reader. Desktop Chrome displayed distinct low, working and high water surfaces in English and Italian. Historical shoreline positions and elevations still need local survey control.",
-        "it": "Entrambe le viste salvate aprono ora la scheda della zona. In Chrome su computer le superfici dei tre scenari idrici risultano distinte in entrambe le lingue. Per verificare la posizione delle rive storiche e le loro quote occorrono ancora riscontri locali."
-      }
+      "record": "/reviews/district-audits/lido-mainland-edge-c540-independent.json"
+    },
+    "research": {
+      "status": "passed",
+      "reviewer": "Atlas research review R-LME (Claude Opus 5.5)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "The register for c. 540 was rechecked against the published reports. They support schematic terrain in which the landward margin was invaded by the lagoon after the late Roman transgression. No dwelling is attested in this area around 540. The shore, the inlet positions and local levels remain unresolved. The low and high water bounds lack a derivation from measured index points and remain open.",
+        "it": "Il registro delle fonti per il 540 circa è stato riverificato sui rapporti pubblicati. Le fonti sostengono un terreno schematico in cui il margine di terraferma fu invaso dalla laguna dopo la trasgressione tardoromana. In quest’area non sono attestate abitazioni intorno al 540. Restano incerte la linea di riva, la posizione delle bocche e le quote locali. I limiti basso e alto del livello dell’acqua non derivano ancora da punti indice misurati e restano aperti."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c540-research.json"
+    },
+    "artist": {
+      "status": "passed",
+      "reviewer": "Atlas artist check R-LME (Claude Opus 5.5)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "All 23 terrain cells carry source links, labels in both languages and a grade for each attribute; roofs are marked not applicable. The card now calls the Adriatic open sea and the San Nicolò opening is labelled schematic. Both saved views open the Lido reader in English and Italian at all three water levels.",
+        "it": "Tutte le 23 unità di terreno hanno collegamenti alle fonti, etichette nelle due lingue e un grado per ogni attributo; il tetto è indicato come non applicabile. La scheda indica ora l’Adriatico come mare aperto e la bocca di San Nicolò è etichettata come schematica. Entrambe le viste salvate aprono la scheda del Lido in inglese e in italiano con tutti e tre i livelli dell’acqua."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c540-artist.json"
+    },
+    "editor": {
+      "status": "passed",
+      "reviewer": "Atlas historical editor R-LME (Claude Opus 5.5)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "Every one of the 23 terrain polygons was checked against its cited sources. Position C holds only for broad regional orientation, and the two inlets are D. Footprint, height, appearance and date are D, and roofs are not applicable. No attribute fails its stated grade. Ten cells covering about 102.0 km² change class between the low and high water scenarios. No dated site is shown in this area for this edition.",
+        "it": "Tutti i 23 poligoni del terreno sono stati verificati sulle fonti citate. Il grado C della posizione vale solo per l’orientamento regionale generale e le due bocche sono di grado D. Sagoma, altezza, aspetto e data sono di grado D e il tetto non è applicabile. Nessun attributo smentisce il grado dichiarato. Dieci unità, per circa 102,0 km², cambiano classe tra lo scenario basso e quello alto. Per questa edizione non sono raffigurati siti datati in quest’area."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c540-editor.json"
+    },
+    "archaeology": {
+      "status": "corrections-required",
+      "reviewer": "Atlas archaeology check R-LME (Claude Opus 5.5)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "No dated site is shown for this edition. The landward margin follows the late Roman transgression reported by Favero and Serandrei Barbero (1983), and the western flats follow Bondesan and Furlanetto (2012). Excavation at present-day Malamocco reaches no further back than the twelfth century. Corrections are still required: the working level is consistent with an editorial interpolation between Ammerman et al.’s estimates, but the low and high water bounds have no derivation from measured index points.",
+        "it": "Per questa edizione non sono raffigurati siti datati. Il margine di terraferma segue la trasgressione tardoromana descritta da Favero e Serandrei Barbero (1983) e le piane occidentali seguono Bondesan e Furlanetto (2012). Gli scavi nel borgo attuale di Malamocco non risalgono oltre il XII secolo. Restano necessarie correzioni: il livello di riferimento è coerente con un’interpolazione editoriale tra le stime di Ammerman et al., ma i limiti basso e alto non derivano da punti indice misurati."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c540-archaeology.json"
     }
   },
   "lido-mainland-edge/c700": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent integrated reviewer early-c540-c840 (GPT-6.1 Sol)",
-      "date": "2026-11-24",
+      "reviewer": "Independent atlas review (GPT Sol)",
+      "date": "2026-11-27",
       "note": {
-        "en": "All audited cell-date and inlet-position corrections are integrated; retain only as a schematic research preview. Precisely dated shorelines, registered boundaries, local vertical control and archaeological dimensions remain unresolved. English and Italian picks and records were checked; fresh visual redraw and physical-device evidence remain open. No full production clearance.",
-        "it": "Le correzioni delle date delle celle e delle posizioni delle bocche sono integrate; conservare soltanto come anteprima di ricerca schematica. Restano irrisolti le rive precisamente datate, i limiti georeferenziati, il controllo altimetrico locale e le dimensioni archeologiche. Verificate selezioni e schede in inglese e italiano; restano aperte le verifiche visive dei ridisegni e sui dispositivi fisici. Nessuna approvazione per la produzione completa."
+        "en": "The c. 700 reader presents seventh-century emergence as a published hypothesis, and the model’s water range still needs measured support.",
+        "it": "La scheda del 700 circa presenta l’emersione del VII secolo come ipotesi pubblicata e l’intervallo dei livelli dell’acqua nel modello deve ancora essere sostenuto da misure."
       },
-      "record": "/reviews/district-audits/lido-mainland-edge-c700-recheck.json",
-      "followUp": {
-        "en": "Both saved views now open the regional reader. Desktop Chrome displayed distinct low, working and high water surfaces in English and Italian. Historical shoreline positions and elevations still need local survey control.",
-        "it": "Entrambe le viste salvate aprono ora la scheda della zona. In Chrome su computer le superfici dei tre scenari idrici risultano distinte in entrambe le lingue. Per verificare la posizione delle rive storiche e le loro quote occorrono ancora riscontri locali."
-      }
+      "record": "/reviews/district-audits/lido-mainland-edge-c700-independent.json"
+    },
+    "research": {
+      "status": "passed",
+      "reviewer": "Atlas research review R-LME (Claude Opus 5.5)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "The register for c. 700 was rechecked against the published reports. No dated site is shown for this edition; the Fusina structure dates to the eighth century. The seventh-century emergence proposed by Favero and Serandrei Barbero is published in the reader as an alternative reading. The shore, the inlet positions and local levels remain unresolved. The low and high water bounds lack a derivation from measured index points and remain open.",
+        "it": "Il registro delle fonti per il 700 circa è stato riverificato sui rapporti pubblicati. Per questa edizione non sono raffigurati siti datati; la struttura di Fusina risale all’VIII secolo. L’emersione del VII secolo proposta da Favero e Serandrei Barbero è pubblicata nella scheda come lettura alternativa. Restano incerte la linea di riva, la posizione delle bocche e le quote locali. I limiti basso e alto del livello dell’acqua non derivano ancora da punti indice misurati e restano aperti."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c700-research.json"
+    },
+    "artist": {
+      "status": "passed",
+      "reviewer": "Atlas artist check R-LME (Claude Opus 5.5)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "All 23 terrain cells carry source links, labels in both languages and a grade for each attribute; roofs are marked not applicable. The card now calls the Adriatic open sea and the San Nicolò opening is labelled schematic. Both saved views open the Lido reader in English and Italian at all three water levels.",
+        "it": "Tutte le 23 unità di terreno hanno collegamenti alle fonti, etichette nelle due lingue e un grado per ogni attributo; il tetto è indicato come non applicabile. La scheda indica ora l’Adriatico come mare aperto e la bocca di San Nicolò è etichettata come schematica. Entrambe le viste salvate aprono la scheda del Lido in inglese e in italiano con tutti e tre i livelli dell’acqua."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c700-artist.json"
+    },
+    "editor": {
+      "status": "passed",
+      "reviewer": "Atlas historical editor R-LME (Claude Opus 5.5)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "Every one of the 23 terrain polygons was checked against its cited sources. Position C holds only for broad regional orientation, and the two inlets are D. Footprint, height, appearance and date are D, and roofs are not applicable. No attribute fails its stated grade. Ten cells covering about 102.0 km² change class between the low and high water scenarios. No dated site is shown in this area for this edition.",
+        "it": "Tutti i 23 poligoni del terreno sono stati verificati sulle fonti citate. Il grado C della posizione vale solo per l’orientamento regionale generale e le due bocche sono di grado D. Sagoma, altezza, aspetto e data sono di grado D e il tetto non è applicabile. Nessun attributo smentisce il grado dichiarato. Dieci unità, per circa 102,0 km², cambiano classe tra lo scenario basso e quello alto. Per questa edizione non sono raffigurati siti datati in quest’area."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c700-editor.json"
+    },
+    "archaeology": {
+      "status": "corrections-required",
+      "reviewer": "Atlas archaeology check R-LME (Claude Opus 5.5)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "No dated site is shown for this edition; the Fusina structure dates to the eighth century. The terrain readings match Favero and Serandrei Barbero (1983) and Bondesan and Furlanetto (2012), and Favero and Serandrei Barbero’s proposed seventh-century emergence is published in the reader as an alternative reading. Corrections are still required: the working level is consistent with an editorial interpolation between Ammerman et al.’s estimates, but the low and high water bounds have no derivation from measured index points.",
+        "it": "Per questa edizione non sono raffigurati siti datati; la struttura di Fusina risale all’VIII secolo. Le letture del terreno concordano con Favero e Serandrei Barbero (1983) e con Bondesan e Furlanetto (2012); l’emersione del VII secolo proposta da Favero e Serandrei Barbero è pubblicata nella scheda come lettura alternativa. Restano necessarie correzioni: il livello di riferimento è coerente con un’interpolazione editoriale tra le stime di Ammerman et al., ma i limiti basso e alto non derivano da punti indice misurati."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c700-archaeology.json"
     }
   },
   "lido-mainland-edge/c840": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent integrated reviewer early-c540-c840 (GPT-6.1 Sol)",
-      "date": "2026-11-24",
+      "reviewer": "Independent atlas review (GPT Sol)",
+      "date": "2026-11-27",
       "note": {
-        "en": "All audited cell-date and inlet-position corrections are integrated; retain only as a schematic research preview. Precisely dated shorelines, registered boundaries, local vertical control and archaeological dimensions remain unresolved. English and Italian picks and records were checked; fresh visual redraw and physical-device evidence remain open. No full production clearance.",
-        "it": "Le correzioni delle date delle celle e delle posizioni delle bocche sono integrate; conservare soltanto come anteprima di ricerca schematica. Restano irrisolti le rive precisamente datate, i limiti georeferenziati, il controllo altimetrico locale e le dimensioni archeologiche. Verificate selezioni e schede in inglese e italiano; restano aperte le verifiche visive dei ridisegni e sui dispositivi fisici. Nessuna approvazione per la produzione completa."
+        "en": "The c. 840 reader distinguishes the evidence for Fusina, Sant’Ilario and Metamauco, and all three water levels still need to be derived from measured index points.",
+        "it": "La scheda dell’840 circa distingue le testimonianze su Fusina, Sant’Ilario e Metamauco, e tutti e tre i livelli dell’acqua restano da ricavare da punti indice misurati."
       },
-      "record": "/reviews/district-audits/lido-mainland-edge-c840-recheck.json",
-      "followUp": {
-        "en": "Both saved views now open the regional reader. Desktop Chrome displayed distinct low, working and high water surfaces in English and Italian. Historical shoreline positions and elevations still need local survey control.",
-        "it": "Entrambe le viste salvate aprono ora la scheda della zona. In Chrome su computer le superfici dei tre scenari idrici risultano distinte in entrambe le lingue. Per verificare la posizione delle rive storiche e le loro quote occorrono ancora riscontri locali."
-      }
+      "record": "/reviews/district-audits/lido-mainland-edge-c840-independent.json"
+    },
+    "research": {
+      "status": "passed",
+      "reviewer": "Atlas research review R-LME (Claude Opus 5.5)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "The register for c. 840 was rechecked against the published reports. The event list holds the Sant’Ilario chapel granted in May 819, the eighth-century Fusina structure with its other published readings, and Metamauco, named in the 840 pact and still unlocated. The shore, the inlet positions and local levels remain unresolved. The low and high water bounds lack a derivation from measured index points and remain open.",
+        "it": "Il registro delle fonti per l’840 circa è stato riverificato sui rapporti pubblicati. L’elenco degli eventi comprende la cappella di Sant’Ilario concessa nel maggio 819, la struttura di Fusina dell’VIII secolo con le altre letture pubblicate e Metamauco, nominata nel patto dell’840 e ancora da localizzare. Restano incerte la linea di riva, la posizione delle bocche e le quote locali. I limiti basso e alto del livello dell’acqua non derivano ancora da punti indice misurati e restano aperti."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c840-research.json"
+    },
+    "artist": {
+      "status": "passed",
+      "reviewer": "Atlas artist check R-LME (Claude Opus 5.5)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "All 22 terrain cells carry source links, labels in both languages and a grade for each attribute; roofs are marked not applicable. The card now calls the Adriatic open sea and the San Nicolò opening is labelled schematic. Both saved views open the Lido reader in English and Italian at all three water levels. The Malamocco and Fusina pins and the Sant’Ilario edge label carry sources and position grades; the Fusina card opens from the Places list.",
+        "it": "Tutte le 22 unità di terreno hanno collegamenti alle fonti, etichette nelle due lingue e un grado per ogni attributo; il tetto è indicato come non applicabile. La scheda indica ora l’Adriatico come mare aperto e la bocca di San Nicolò è etichettata come schematica. Entrambe le viste salvate aprono la scheda del Lido in inglese e in italiano con tutti e tre i livelli dell’acqua. I segnaposto di Malamocco e Fusina e l’etichetta marginale di Sant’Ilario hanno fonti e gradi di posizione; la scheda di Fusina si apre dall’elenco dei luoghi."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c840-artist.json"
+    },
+    "editor": {
+      "status": "passed",
+      "reviewer": "Atlas historical editor R-LME (Claude Opus 5.5)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "Every one of the 22 terrain polygons was checked against its cited sources. Position C holds only for broad regional orientation, and the two inlets are D. Footprint, height, appearance and date are D, and roofs are not applicable. No attribute fails its stated grade. Nine cells covering about 101.9 km² change class between the low and high water scenarios. The Malamocco, Fusina and Sant’Ilario places match their sources after the Fusina text was corrected.",
+        "it": "Tutti i 22 poligoni del terreno sono stati verificati sulle fonti citate. Il grado C della posizione vale solo per l’orientamento regionale generale e le due bocche sono di grado D. Sagoma, altezza, aspetto e data sono di grado D e il tetto non è applicabile. Nessun attributo smentisce il grado dichiarato. Nove unità, per circa 101,9 km², cambiano classe tra lo scenario basso e quello alto. I luoghi di Malamocco, Fusina e Sant’Ilario corrispondono alle fonti dopo la correzione del testo su Fusina."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c840-editor.json"
+    },
+    "archaeology": {
+      "status": "corrections-required",
+      "reviewer": "Atlas archaeology check R-LME (Claude Opus 5.5)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "Calaon reports eighth-century radiocarbon dates for the Fusina 1 piles. The 1996 AIASub abstract and the lagoon park list give other readings, now named and linked in the reader. The excavation report and laboratory table were not available. The Sant’Ilario grant of May 819 matches the SAAME edition, and Metamauco stays unlocated. Corrections are still required: the −1.35 m working level is an editorial interpolation, and the low and high water bounds have no derivation from measured index points.",
+        "it": "Calaon riferisce datazioni al radiocarbonio dell’VIII secolo per i pali di Fusina 1. L’abstract AIASub del 1996 e l’elenco del parco archeologico lagunare propongono altre letture, ora citate e collegate nella scheda. Il rapporto di scavo e la tabella di laboratorio non erano disponibili. La concessione di Sant’Ilario del maggio 819 corrisponde all’edizione SAAME e Metamauco resta da localizzare. Restano necessarie correzioni: il livello di riferimento di −1,35 m è un’interpolazione editoriale e i limiti basso e alto non derivano da punti indice misurati."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c840-archaeology.json"
     }
   },
   "castello/1913": {
@@ -435,6 +629,36 @@
         "en": "The map now assigns grade D to all 14 terrain dates and 2 locally unverified watercourse positions. The terrain geometry and the three water scenarios are preserved. The ex-Cinema marker now distinguishes the floating timber sequence from calendar dates and records the published discrepancy in the ring count.",
         "it": "La mappa assegna ora il grado D alle date delle 14 aree modellate e alle 2 posizioni idrografiche prive di riscontri locali. Le geometrie del terreno e i tre scenari idrici sono conservati. Il segno dell’ex cinema distingue ora la sequenza dendrocronologica relativa dalle date di calendario e segnala la discrepanza pubblicata nel conteggio degli anelli."
       }
+    },
+    "research": {
+      "status": "passed",
+      "reviewer": "Atlas research review · Rivoalto 421–c. 840 (Claude)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "The sources cover the four dated reclamation sites, the canal being filled under the later basilica and the Olivolo sequence. The dating study, its 2012 predecessor and Ammerman et al. 2017 were read in full. Trench plans and core logs remain archive requests, so site positions stay C and terrain dates D.",
+        "it": "Le fonti coprono i quattro siti di bonifica datati, il canale in corso di interramento sotto la futura basilica e la sequenza di Olivolo. Lo studio cronologico, quello del 2012 che lo precede e Ammerman et al. 2017 sono stati letti integralmente. Le piante di scavo e i registri dei carotaggi restano da richiedere agli archivi, per cui le posizioni dei siti restano C e le date del terreno D."
+      },
+      "record": "/reviews/district-audits/rivoalto-c700-research.json"
+    },
+    "artist": {
+      "status": "passed",
+      "reviewer": "Atlas artist check · Rivoalto 421–c. 840 (Claude)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "All 5 sites and 14 terrain cells carry source IDs and a grade for each attribute. Ground patches and terrain now have roof N instead of D, as in 421 and c. 540. The polygon audit finds no engineering errors, and all 42 water-scenario classes match. In the fixed-camera views only the roof review colours change.",
+        "it": "I 5 siti e le 14 unità di terreno hanno gli identificativi delle fonti e un grado per ciascun attributo. Le aree di bonifica e il terreno hanno ora copertura N invece di D, come nel 421 e nel 540 circa. La verifica dei poligoni non rileva errori tecnici e tutte le 42 classi degli scenari idrici corrispondono. Nelle viste dalle camere fisse cambiano solo i colori di revisione della copertura."
+      },
+      "record": "/reviews/district-audits/rivoalto-c700-artist.json"
+    },
+    "editor": {
+      "status": "passed",
+      "reviewer": "Atlas historical editor · Rivoalto 421–c. 840 (Claude)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "Every site and polygon was checked: 5 sites and 14 terrain cells, 114 stored grades. 18 roof grades were corrected from D to N, 15.8% of the grades before correction and none after. The ex-Cinema tree-ring years match the published figure. About 9.82 km² changes class between the low and high water scenarios.",
+        "it": "Ogni sito e poligono è stato verificato: 5 siti e 14 unità di terreno, 114 gradi registrati. 18 gradi della copertura sono stati corretti da D a N, il 15,8% dei gradi prima della correzione e nessuno dopo. Gli anni dendrocronologici dell’ex cinema corrispondono alla figura pubblicata. Circa 9,82 km² cambiano classe tra lo scenario basso e quello alto."
+      },
+      "record": "/reviews/district-audits/rivoalto-c700-editor.json"
     }
   },
   "rivoalto/c840": {
@@ -451,6 +675,36 @@
         "en": "The map now assigns grade D to all 17 terrain dates and 4 locally unverified watercourse positions. The terrain geometry and the three water scenarios are preserved. The opening view now follows Dorigo’s compact basilica with a western atrium. All four readings remain available. The eleven site records distinguish the evidence for wall materials from unresolved roof coverings and colours.",
         "it": "La mappa assegna ora il grado D alle date delle 17 aree modellate e alle 4 posizioni idrografiche prive di riscontri locali. Le geometrie del terreno e i tre scenari idrici sono conservati. La vista iniziale segue ora la basilica compatta con atrio occidentale proposta da Dorigo. Restano disponibili tutte e quattro le letture. Le undici schede distinguono i riscontri per i materiali murari dalle incertezze sui manti di copertura e sui colori."
       }
+    },
+    "research": {
+      "status": "passed",
+      "reviewer": "Atlas research review · Rivoalto 421–c. 840 (Claude)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "The sources cover the ducal seat, the four readings of the first San Marco, San Zaccaria, San Lorenzo, Olivolo and the 840 pact. The wills, the pact, Lorenzoni, Galli, the relic translation, the MUVE guide and Di Lenardo et al. were read. Herzner’s article could not be reached, so his reading was checked against Lorenzoni’s account. The MUVE page numbers were wrong and are corrected. The dating model assigns none of Martinelli’s basilica timbers to the first church, so its readings keep date C.",
+        "it": "Le fonti coprono la sede ducale, le quattro letture della prima San Marco, San Zaccaria, San Lorenzo, Olivolo e il patto dell’840. Sono stati letti i testamenti, il patto, Lorenzoni, Galli, la traslazione delle reliquie, la guida MUVE e Di Lenardo et al. Non è stato possibile consultare l’articolo di Herzner, per cui la sua lettura è stata verificata sul resoconto di Lorenzoni. I numeri di pagina della guida MUVE erano errati e sono corretti. Il modello cronologico non attribuisce alla prima chiesa nessuno dei legni della basilica datati da Martinelli, per cui le sue letture mantengono la data C."
+      },
+      "record": "/reviews/district-audits/rivoalto-c840-research.json"
+    },
+    "artist": {
+      "status": "passed",
+      "reviewer": "Atlas artist check · Rivoalto 421–c. 840 (Claude)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "All 18 site records, including the four switchable readings and Dorigo’s atrium, and all 17 terrain cells carry source IDs and a grade for each attribute. In the ducal centre only heights and roofs are D, as the rule allows before 900. Ground, locators and terrain now have roof N. The polygon audit finds no engineering errors, and all 51 water-scenario classes match.",
+        "it": "I 18 siti, comprese le quattro letture selezionabili e l’atrio di Dorigo, e le 17 unità di terreno hanno gli identificativi delle fonti e un grado per ciascun attributo. Nel centro ducale solo altezze e coperture sono D, come la regola consente prima del 900. Terreni bonificati, segni di localizzazione e terreno hanno ora copertura N. La verifica dei poligoni non rileva errori tecnici e tutte le 51 classi degli scenari idrici corrispondono."
+      },
+      "record": "/reviews/district-audits/rivoalto-c840-artist.json"
+    },
+    "editor": {
+      "status": "passed",
+      "reviewer": "Atlas historical editor · Rivoalto 421–c. 840 (Claude)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "Every site and polygon was checked: 18 sites and 17 terrain cells, 210 stored grades. 29 grades were corrected: 20 roofs to N, the 8 schematic ducal heights from C to D, and Ca’ Vendramin’s date from D to C. The San Zaccaria note now cites only the sources read. The opening reading follows Dorigo’s plan with an atrium, which Di Lenardo et al. favour. About 8.83 km² changes class between the low and high water scenarios.",
+        "it": "Ogni sito e poligono è stato verificato: 18 siti e 17 unità di terreno, 210 gradi registrati. Sono stati corretti 29 gradi: 20 coperture portate a N, le 8 altezze schematiche del centro ducale da C a D e la data di Ca’ Vendramin da D a C. La nota di San Zaccaria cita ora solo le fonti lette. La lettura iniziale segue la pianta di Dorigo con atrio, preferita da Di Lenardo et al. Circa 8,83 km² cambiano classe tra lo scenario basso e quello alto."
+      },
+      "record": "/reviews/district-audits/rivoalto-c840-editor.json"
     }
   },
   "rivoalto/c540": {
@@ -463,6 +717,36 @@
         "en": "The candidate is suitable for a schematic research preview. All 14 cell dates and both channel positions are grade D. Terrain roofs are inapplicable, and the central scene shows no reconstructed settlement. Possible early activity at Olivolo has a disputed date. The local shoreline, channel routes and elevations remain unresolved, and full release remains open.",
         "it": "La proposta è adatta a un’anteprima di ricerca schematica. Le date delle 14 unità e le posizioni dei due canali hanno grado D. I tetti non sono pertinenti al terreno e la scena del centro non ricostruisce insediamenti. L’eventuale prima frequentazione di Olivolo è di datazione discussa. Restano incerti la linea di riva, i tracciati dei canali e le quote locali. La pubblicazione definitiva resta aperta."
       }
+    },
+    "research": {
+      "status": "passed",
+      "reviewer": "Atlas research review · Rivoalto 421–c. 840 (Claude)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "The sources support schematic tidal ground at Rivoalto and Olivolo around 540 with no reconstructed settlement. Cassiodorus’s letter of 537–538 gives regional context only, and its setting is debated. Olivolo’s first phase has a contested date. Terrain dates and channel positions stay D for want of dated local controls.",
+        "it": "Le fonti sostengono intorno al 540 un terreno di marea schematico a Rivoalto e Olivolo, senza insediamenti ricostruiti. La lettera di Cassiodoro del 537–538 offre solo un quadro regionale e il contesto descritto è discusso. La prima fase di Olivolo ha una datazione discussa. In mancanza di riscontri locali datati, le date del terreno e le posizioni dei canali restano D."
+      },
+      "record": "/reviews/district-audits/rivoalto-c540-research.json"
+    },
+    "artist": {
+      "status": "passed",
+      "reviewer": "Atlas artist check · Rivoalto 421–c. 840 (Claude)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "All 14 terrain cells carry source IDs and a grade for each attribute, with roof N. The polygon audit finds no engineering errors, and all 42 water-scenario classes match. The fixed-camera views are unchanged.",
+        "it": "Le 14 unità di terreno hanno gli identificativi delle fonti e un grado per ciascun attributo, con copertura N. La verifica dei poligoni non rileva errori tecnici e tutte le 42 classi degli scenari idrici corrispondono. Le viste dalle camere fisse restano invariate."
+      },
+      "record": "/reviews/district-audits/rivoalto-c540-artist.json"
+    },
+    "editor": {
+      "status": "passed",
+      "reviewer": "Atlas historical editor · Rivoalto 421–c. 840 (Claude)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "All 14 terrain cells were checked against their sources, and all 84 stored grades are supported. The future Piazza marker said the square lay on the lagoon shore. It now says the shoreline there around 540 is unknown, as the D terrain dates require. About 9.82 km² changes class between the low and high water scenarios.",
+        "it": "Le 14 unità di terreno sono state verificate sulle fonti e tutti gli 84 gradi registrati risultano sostenuti. Il segno della futura Piazza indicava la piazza sulla riva lagunare. Ora dice che la linea di riva in quel punto intorno al 540 è ignota, come richiedono le date D del terreno. Circa 9,82 km² cambiano classe tra lo scenario basso e quello alto."
+      },
+      "record": "/reviews/district-audits/rivoalto-c540-editor.json"
     }
   },
   "san-marco/1997": {
@@ -484,17 +768,43 @@
   "santa-croce/1997": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent atlas review SC97-ordinary-2f6717e",
-      "date": "2026-11-24",
-      "record": "/reviews/district-audits/santa-croce-1997-ordinary-reaudit.json",
+      "reviewer": "Independent atlas review · Santa Croce 1997 and Today (GPT Sol)",
+      "date": "2026-11-28",
       "note": {
-        "en": "Accept the ordinary-building evidence corrections for the working preview. All 148 returned claims now display grade D. A new draw of 37 walls found no unsupported grades in 222 checks. The full district review remains open for exact 1997 wall lines, eaves, roofs, finishes, banks and bridge decks.",
-        "it": "Le correzioni ai riscontri sugli edifici ordinari sono approvate per l’anteprima di lavoro. Tutti i 148 riscontri restituiti sono ora di grado D. Un nuovo campione di 37 muri non ha rilevato gradi privi di riscontro in 222 verifiche. La revisione dell’intero settore resta aperta per fili dei muri, gronde, tetti, finiture, rive e impalcati nel 1997."
+        "en": "The 1996 and 1998 aerials show open ground at two sampled sites occupied in the 1997 scene, and the attribute audit exceeds the 2% limit.",
+        "it": "Le riprese aeree del 1996 e del 1998 mostrano aree libere in due siti campionati che risultano edificati nella scena del 1997, e la verifica degli attributi supera la soglia del 2%."
       },
-      "followUp": {
-        "en": "All four flat comparisons opened their own records in English and Italian. Reload and browser history restored the saved 1997 selections. The bus apron and Rio Marin housing still overlap schematic walls or roofs in the normal map.",
-        "it": "Tutti e quattro i confronti planimetrici hanno aperto la propria scheda in italiano e in inglese. Il ricaricamento e la cronologia del browser hanno ripristinato le selezioni salvate per il 1997. Nella mappa ordinaria il piazzale degli autobus e il gruppo di case di Rio Marin si sovrappongono ancora a muri o tetti schematici."
-      }
+      "record": "/reviews/district-audits/santa-croce-1997-independent.json"
+    },
+    "research": {
+      "status": "corrections-required",
+      "reviewer": "Atlas research review · Santa Croce 1997 and Today (Claude Opus 5.5)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The dated sources for September 1997 are registered: Landsat of 17 September 1997, the AIMA flight of August 1996, the MASE colour flight of 9 July 1998, the IUAV frames of 1994 and 1999, the CTRN survey and the 2026 map extract. They place built land and roofs, not wall lines. The post-1997 inventory misses Cruise Terminal 103 and a government building at Piazzale Roma, which the 1996 and 1998 frames show as open ground. The Santa Lucia demolition and station competition each rest on one source, and the Rio Novo date grade B rests on a photograph that has not been inspected.",
+        "it": "Le fonti datate per il settembre 1997 sono registrate: Landsat del 17 settembre 1997, il volo AIMA dell’agosto 1996, il volo a colori MASE del 9 luglio 1998, i fotogrammi IUAV del 1994 e del 1999, il rilievo CTRN e l’estrazione cartografica del 2026. Localizzano il costruito e le coperture, non i fili dei muri. L’inventario delle trasformazioni successive al 1997 non comprende il Terminal Crociere 103 né un edificio pubblico a Piazzale Roma, che i fotogrammi del 1996 e del 1998 mostrano come aree libere. La demolizione di Santa Lucia e il concorso per la stazione poggiano ciascuno su una sola fonte, e il grado B della data del Rio Novo poggia su una fotografia non ancora esaminata."
+      },
+      "record": "/reviews/district-audits/santa-croce-1997-research.json"
+    },
+    "artist": {
+      "status": "passed",
+      "reviewer": "Atlas artist check · Santa Croce 1997 and Today (Claude Opus 5.5)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "All 894 wall features and 1,537 roof and ridge tiers of the 730 ordinary IDs open a record with six graded attributes, notes and source links in English and Italian. The tile grades match the reader. After this PR every mandatory feature cites a source for each attribute, including the San Stae landing shelter.",
+        "it": "Tutti gli 894 muri e i 1.537 elementi di tetto e di colmo dei 730 edifici ordinari aprono una scheda con sei attributi graduati, note e collegamenti alle fonti in inglese e in italiano. I gradi delle tessere coincidono con quelli della scheda. Con questa modifica ogni elemento obbligatorio cita una fonte per ciascun attributo, compresa la pensilina dell’approdo di San Stae."
+      },
+      "record": "/reviews/district-audits/santa-croce-1997-artist.json"
+    },
+    "editor": {
+      "status": "corrections-required",
+      "reviewer": "Atlas historical editor · Santa Croce 1997 and Today (Claude Opus 5.5)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The draw of 37 of 730 ordinary walls and all 15 mandatory records gives 312 attribute checks, of which 19 fail (6.1%). Two sampled walls, part of Cruise Terminal 103 and a government building at Piazzale Roma, stand on ground that the 1996 and 1998 frames show open, so all their attributes fail. The roofs of the causeway and the access deck and the height and roof of the absent fourth bridge should be not applicable, the Santa Lucia dates need a second source and the Rio Novo date B is unconfirmed. Ten walls must be removed from 1997 in the next bake.",
+        "it": "Il campione di 37 dei 730 muri ordinari e tutte le 15 voci obbligatorie danno 312 verifiche, di cui 19 non superate (6,1%). Due muri campionati, parte del Terminal Crociere 103 e di un edificio pubblico a Piazzale Roma, sorgono su aree che i fotogrammi del 1996 e del 1998 mostrano libere, perciò nessuno dei loro attributi è sostenuto. I tetti del ponte stradale e della passerella d’accesso, e l’altezza e il tetto del quarto ponte non ancora costruito, andrebbero indicati come non applicabili; le date di Santa Lucia richiedono una seconda fonte e il grado B della data del Rio Novo non è confermato. Dieci muri vanno tolti dal 1997 nel prossimo calcolo."
+      },
+      "record": "/reviews/district-audits/santa-croce-1997-editor.json"
     }
   },
   "cannaregio/c1863": {
@@ -512,25 +822,105 @@
   "northern-lagoon/c700": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent atlas review · Northern lagoon c. 700 and c. 840",
-      "date": "2026-11-24",
-      "record": "/reviews/district-audits/northern-lagoon-c700.json",
+      "reviewer": "Independent atlas review (GPT Sol)",
+      "date": "2026-11-28",
       "note": {
-        "en": "The schematic preview shows evidence of successive port and housing phases at Torcello. The transition around 700 and the presence of the early church and baptistery at that date remain tentative. Altinum marks the former hall and Ammiana the islet with earlier burials. The exact shoreline, surveyed levels and architectural forms remain open.",
-        "it": "L’anteprima schematica mostra le testimonianze di fasi portuali e abitative successive a Torcello. Il passaggio intorno al 700 e la presenza della prima chiesa e del battistero a quella data restano ipotetici. Ad Altino è indicata l’antica aula, ad Ammiana l’isolotto con le sepolture precedenti. Restano da accertare la linea di riva esatta, le quote misurate e le forme architettoniche."
-      }
+        "en": "Torcello’s markers locate evidence for successive quay, housing and church phases whose timing around 700 remains uncertain. At Ammiana the marker locates the burial islet, where the dates of individual graves remain unresolved. Twenty cells covering about 76.9 km² change class across the provisional water scenarios. The water levels still need a derivation from measured index points.",
+        "it": "I simboli di Torcello localizzano le testimonianze di fasi successive del molo, delle abitazioni e della chiesa, la cui cronologia intorno al 700 resta incerta. Ad Ammiana il simbolo indica l’isolotto delle sepolture, dove restano incerte le date delle singole tombe. Venti unità, per circa 76,9 km², cambiano classe tra gli scenari idrici provvisori. I livelli dell’acqua devono ancora essere ricavati da punti indice misurati."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c700-independent.json"
+    },
+    "research": {
+      "status": "passed",
+      "reviewer": "Atlas research review · Northern lagoon 421–c. 840 (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The register for c. 700 was rechecked against the published reports. At Torcello the earlier quay, the first timber house, the first church and the first baptistery are dated by the excavation sequence, and their presence around 700 is tentative. The 639 inscription keeps its three readings. The excavators propose that Altinum’s church was dismantled within the first half of the seventh century, partly on the disputed link with the 639 inscription. The sources disagree on when the Ammiana burials end. The water levels lack a derivation from measured index points.",
+        "it": "Il registro delle fonti per il 700 circa è stato riverificato sui rapporti pubblicati. A Torcello il molo più antico, la prima casa lignea, la prima chiesa e il primo battistero sono datati dalla sequenza di scavo e la loro presenza intorno al 700 è ipotetica. L’epigrafe del 639 conserva le sue tre letture. Gli scavatori propongono che la chiesa di Altino sia stata smontata entro la prima metà del VII secolo, in parte sulla base del legame discusso con l’epigrafe del 639. Le fonti non concordano sulla fine delle sepolture di Ammiana. I livelli dell’acqua non derivano ancora da punti indice misurati."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c700-research.json"
+    },
+    "artist": {
+      "status": "passed",
+      "reviewer": "Atlas artist check · Northern lagoon 421–c. 840 (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "All 6 sites and 34 terrain cells carry source IDs and a grade for each attribute. This branch changed the roof grade from D to N on 22 terrain cells and 3 roofless sites. The polygon audit finds no engineering errors and all 102 water-scenario classes match. The normal views from the fixed northern cameras are unchanged.",
+        "it": "I 6 siti e le 34 unità di terreno hanno gli identificativi delle fonti e un grado per ciascun attributo. In questo ramo è stato portato il grado del tetto da D a N su 22 unità di terreno e 3 siti senza copertura. La verifica dei poligoni non rileva errori tecnici e tutte le 102 classi degli scenari idrici corrispondono. Le viste normali dalle camere fisse settentrionali restano invariate."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c700-artist.json"
+    },
+    "editor": {
+      "status": "passed",
+      "reviewer": "Atlas historical editor · Northern lagoon 421–c. 840 (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Every site and polygon was checked: 6 sites and 34 terrain cells, 240 stored grades. Corrections changed 25 grades (11.0% of the applicable grades before correction), and none fails now. Terrain, the quay, the stripped Altinum church site and the Ammiana burials now carry roof N. Twenty cells covering about 76.9 km² change class between the low and high water scenarios.",
+        "it": "Ogni sito e poligono è stato verificato: 6 siti e 34 unità di terreno, 240 gradi registrati. Sono stati corretti 25 gradi (11,0% dei gradi applicabili prima della correzione) e ora nessuno risulta errato. Il terreno, il molo, il sito spoliato della chiesa di Altino e le sepolture di Ammiana hanno ora tetto N. Venti unità, per circa 76,9 km², cambiano classe tra lo scenario basso e quello alto."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c700-editor.json"
+    },
+    "archaeology": {
+      "status": "corrections-required",
+      "reviewer": "Atlas archaeology review · Northern lagoon 421–c. 840 (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Each reading was checked against its report where the report could be read. The Torcello quay, first house, first church and first baptistery keep date C from the excavation sequence, and the 639 inscription keeps its three readings. The excavators propose that Altinum’s church was dismantled within the first half of the seventh century, partly on the disputed 639 inscription. The Ammiana burials keep date D because the sources disagree on their end. Corrections are still required: the low, working and high water levels are editorial and lack a derivation from measured index points.",
+        "it": "Ogni lettura è stata verificata sul relativo rapporto, ove consultabile. Il molo, la prima casa, la prima chiesa e il primo battistero di Torcello mantengono la data C dalla sequenza di scavo, e l’epigrafe del 639 conserva le sue tre letture. Gli scavatori propongono che la chiesa di Altino sia stata smontata entro la prima metà del VII secolo, in parte sulla base dell’epigrafe discussa del 639. Le sepolture di Ammiana mantengono la data D perché le fonti non concordano sulla loro fine. Restano necessarie correzioni: i livelli dell’acqua basso, di riferimento e alto sono editoriali e non derivano da punti indice misurati."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c700-archaeology.json"
     }
   },
   "northern-lagoon/c840": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent atlas review · Northern lagoon c. 700 and c. 840",
-      "date": "2026-11-24",
-      "record": "/reviews/district-audits/northern-lagoon-c840.json",
+      "reviewer": "Independent atlas review (GPT Sol)",
+      "date": "2026-11-28",
       "note": {
-        "en": "The schematic preview shows one canal house floor and hearth, the early church floor and the first baptistery site. Altinum and Motta di San Lorenzo are geographic references. The pact names the wider Ammiana settlement group. At Motta, no occupation levels are known between the earlier burials and the tenth century. The exact shoreline, surveyed levels and architectural forms remain open.",
-        "it": "L’anteprima schematica mostra il battuto e il focolare di una casa sul canale, il pavimento della prima chiesa e il sito del primo battistero. Altino e la Motta di San Lorenzo sono riferimenti geografici. Il patto nomina il più ampio gruppo di insediamenti di Ammiana. Alla Motta non sono noti livelli di frequentazione tra le sepolture precedenti e il X secolo. Restano da accertare la linea di riva esatta, le quote misurate e le forme architettoniche."
-      }
+        "en": "Torcello shows the early church floor and baptistery site with inferred outlines. Altinum and Ammiana serve as geographic references. Eighteen cells covering about 76.9 km² change class across the provisional water scenarios. The water levels still need a derivation from measured index points.",
+        "it": "A Torcello sono rappresentati il pavimento della prima chiesa e il sito del battistero, con perimetri ipotetici. Altino e Ammiana servono da riferimenti geografici. Diciotto unità, per circa 76,9 km², cambiano classe tra gli scenari idrici provvisori. I livelli dell’acqua devono ancora essere ricavati da punti indice misurati."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c840-independent.json"
+    },
+    "research": {
+      "status": "passed",
+      "reviewer": "Atlas research review · Northern lagoon 421–c. 840 (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The register for c. 840 was rechecked against the published reports. Torcello shows the first church floor and the first baptistery site. The Area 5000 house was stripped and abandoned in the late eighth or early ninth century, so it is omitted. The 840 pact names the Ammiana group, and no occupation levels are known at the Motta between the earlier burials and the tenth century. The water levels lack a derivation from measured index points.",
+        "it": "Il registro delle fonti per l’840 circa è stato riverificato sui rapporti pubblicati. A Torcello sono rappresentati il pavimento della prima chiesa e il sito del primo battistero. La casa dell’Area 5000 fu spoliata e abbandonata tra la fine dell’VIII e l’inizio del IX secolo, perciò è omessa. Il patto dell’840 nomina il gruppo di Ammiana e alla Motta non sono noti livelli di frequentazione tra le sepolture precedenti e il X secolo. I livelli dell’acqua non derivano ancora da punti indice misurati."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c840-research.json"
+    },
+    "artist": {
+      "status": "passed",
+      "reviewer": "Atlas artist check · Northern lagoon 421–c. 840 (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Both sites and the 34 terrain cells carry source IDs and a grade for each attribute. This branch changed the roof grade from D to N on 22 terrain cells. The polygon audit finds no engineering errors and all 102 water-scenario classes match. The normal views from the fixed northern cameras are unchanged.",
+        "it": "Entrambi i siti e le 34 unità di terreno hanno gli identificativi delle fonti e un grado per ciascun attributo. In questo ramo è stato portato il grado del tetto da D a N su 22 unità di terreno. La verifica dei poligoni non rileva errori tecnici e tutte le 102 classi degli scenari idrici corrispondono. Le viste normali dalle camere fisse settentrionali restano invariate."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c840-artist.json"
+    },
+    "editor": {
+      "status": "passed",
+      "reviewer": "Atlas historical editor · Northern lagoon 421–c. 840 (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Every site and polygon was checked: 2 sites and 34 terrain cells, 216 stored grades. Corrections changed 22 grades (10.8% of the applicable grades before correction), and none fails now. The northern terrain now carries roof N. Eighteen cells covering about 76.9 km² change class between the low and high water scenarios.",
+        "it": "Ogni sito e poligono è stato verificato: 2 siti e 34 unità di terreno, 216 gradi registrati. Sono stati corretti 22 gradi (10,8% dei gradi applicabili prima della correzione) e ora nessuno risulta errato. Il terreno settentrionale ha ora tetto N. Diciotto unità, per circa 76,9 km², cambiano classe tra lo scenario basso e quello alto."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c840-editor.json"
+    },
+    "archaeology": {
+      "status": "corrections-required",
+      "reviewer": "Atlas archaeology review · Northern lagoon 421–c. 840 (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Each reading was checked against its report where the report could be read. The first church floor and baptistery keep date C. The Area 5000 house is omitted because the excavation matrix (p. 99, Period IV phase 1) dates its stripping and abandonment to the late eighth or early ninth century. That entry was recorded in PR #196 and could not be re-read here, so it remains an outstanding report check. Corrections are still required: the low, working and high water levels are editorial and lack a derivation from measured index points.",
+        "it": "Ogni lettura è stata verificata sul relativo rapporto, ove consultabile. Il pavimento della prima chiesa e il battistero mantengono la data C. La casa dell’Area 5000 è omessa perché la matrice di scavo (p. 99, periodo IV, fase 1) ne data la spoliazione e l’abbandono tra la fine dell’VIII e l’inizio del IX secolo. Quella voce è stata registrata nella PR #196 e qui non è stato possibile rileggerla, perciò resta una verifica del rapporto da completare. Restano necessarie correzioni: i livelli dell’acqua basso, di riferimento e alto sono editoriali e non derivano da punti indice misurati."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c840-archaeology.json"
     }
   },
   "dorsoduro/c1346": {
@@ -590,6 +980,10 @@
       "note": {
         "en": "Approve a locally registered 84.09 m sample of the Fabbriche Nuove and nine flat Ughi outlines. The earlier Pescaria bank, apron and Rio de le Becarie mouth still need a dated local fit. Wider c. 1729 parcel, roof and eaves checks remain open.",
         "it": "Si approvano un campione delle Fabbriche Nuove di 84,09 m georeferenziato localmente e nove sagome piane da Ughi. Per la riva e lo spazio aperto della Pescaria e per la foce del Rio de le Becarie servono riscontri locali datati. Restano da verificare particelle, tetti e gronde nel resto del sestiere."
+      },
+      "followUp": {
+        "en": "On 25 November 2026, the local fit placed the Pescaria corridor approximately. The held-out 1808 mouth centre was 10.32 m away across the channel, exceeding the 6.27–6.39 m between the points picked on Ughi’s engraving. The exact bank, apron perimeter and both mouth returns remain on hold. RCIN 400668 depicts the Fabbriche Vecchie. The separately aligned 84.09 m Nuove sample remains in use, with grade D for its schematic height, roof and appearance.",
+        "it": "Il 25 novembre 2026, la georeferenziazione locale ha dato una posizione approssimativa del corridoio della Pescaria. Al centro della foce rilevato nel 1808 ed escluso dall’adattamento, lo scarto trasversale è di 10,32 m e supera i 6,27–6,39 m tra i punti letti nell’incisione di Ughi. Restano da definire il tracciato esatto della riva, il perimetro dello spazio aperto e i due risvolti della foce. RCIN 400668 raffigura le Fabbriche Vecchie. Il campione delle Nuove di 84,09 m, allineato separatamente, resta in uso, con grado D per altezza, copertura e aspetto schematici."
       }
     }
   },
@@ -603,6 +997,198 @@
         "en": "Four approximate ground selections show the western San Biagio bank, the pre-mill compound and its court, the Convertite quay group and a study window in the existing offshore water. Six modern building forms are omitted in c. 1863. Three independent alignment checks east of the controls differ by 10–33 m. The west tip and offshore window have no independent accuracy estimate. The exact bank, survey date, historic deposits and tidal conditions remain uncertain. The district review remains open.",
         "it": "Quattro selezioni planimetriche approssimative mostrano la riva occidentale di San Biagio, il complesso precedente al mulino con il suo cortile, il gruppo edilizio sulla riva delle Convertite e un’area di confronto nello specchio d’acqua al largo già rappresentato. Nell’edizione del 1863 circa sono omessi sei volumi di edifici moderni. Tre verifiche indipendenti a est dei punti di allineamento danno scarti di 10–33 m. Per l’estremità occidentale e l’area al largo manca una stima indipendente della precisione. Restano incerti il tracciato esatto della riva, la data del rilievo, gli eventuali depositi storici e le condizioni di marea. La revisione della Giudecca rimane aperta."
       }
+    }
+  },
+  "cannaregio/1913": {
+    "research": {
+      "status": "corrections-required",
+      "reviewer": "Cannaregio 1913 fixed-sample research",
+      "date": "2026-11-26",
+      "record": "/reviews/district-audits/cannaregio-1913.json",
+      "note": {
+        "en": "All 84 ordinary draws from 1,674 candidates and all 20 mandatory records were assessed. The 1911 photoplan supports roof-scale observations. Wall lines at ground level, heights, sections and finishes remain open. The released Santa Lucia upper locator supplies the position of the former station front. Cannaregio still requires corrections before independent historical sign-off.",
+        "it": "La verifica comprende tutti gli 84 elementi ordinari del campione su 1.674 candidati e tutte le 20 voci obbligatorie. Il fotopiano del 1911 consente riscontri alla scala delle coperture. Restano da accertare i fili dei muri a terra, le altezze, le sezioni e le finiture. Il tracciato superiore pubblicato localizza il fronte della vecchia stazione di Santa Lucia. Per l’approvazione storica indipendente di Cannaregio servono ancora correzioni."
+      }
+    }
+  },
+  "dorsoduro/today": {
+    "research": {
+      "status": "corrections-required",
+      "reviewer": "Atlas research review · Dorsoduro 1997 and Today (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Sources for Today are registered and dated: the 15 November 2026 extract, the 30 March 2025 WorldView-3 image and the CTRN eaves. The pinned CTRN snapshot is not adequate for outlines. Of its 30,832 records, 30,299 keep only three vertices: 11,695 are triangles and 18,604 enclose no area. 917 of the 923 Dorsoduro survey walls are drawn from the triangles. The event list lacks the 2017–2019 opening of the Cubo court that separates Today from 1997.",
+        "it": "Le fonti per Oggi sono registrate e datate: l’estratto del 15 novembre 2026, l’immagine WorldView-3 del 30 marzo 2025 e le gronde CTRN. La copia fissata della CTRN non è adeguata per le sagome. Dei suoi 30.832 record, 30.299 conservano solo tre vertici: 11.695 sono triangoli e 18.604 non racchiudono alcuna area. 917 dei 923 muri di rilievo di Dorsoduro derivano dai triangoli. Nell’elenco degli eventi manca l’apertura della corte del Cubo nel 2017–2019, che distingue Oggi dal 1997."
+      },
+      "record": "/reviews/district-audits/dorsoduro-today-research.json"
+    },
+    "artist": {
+      "status": "passed",
+      "reviewer": "Atlas artist check · Dorsoduro 1997 and Today (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "All 1,574 walls show six grades with sources in the inspector, on wall and roof, in English and Italian: 6,294 cards. For 27 walls with a listed frontage, the appearance sources sit in the appearance section. This branch marks the 33 placeholder wall tops in the frozen roof draw as replaced by the Today pipeline. PR #245 has since given the Salute landing’s three D attributes a source.",
+        "it": "Tutti i 1.574 muri mostrano nell’ispettore sei gradi con le fonti, per muro e copertura, in inglese e in italiano: 6.294 schede. Per 27 muri con un fronte catalogato, le fonti dell’aspetto si trovano nella sezione dell’aspetto. Questo ramo indica che la pipeline di Oggi ha sostituito le 33 sommità provvisorie del campione fisso delle coperture. La PR #245 ha poi dato una fonte ai tre attributi D dell’approdo della Salute."
+      },
+      "record": "/reviews/district-audits/dorsoduro-today-artist.json"
+    },
+    "editor": {
+      "status": "corrections-required",
+      "reviewer": "Atlas historical editor · Dorsoduro 1997 and Today (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "A fresh draw of 79 of 1,574 walls and 12 mandatory records gave 511 applicable checks. 152 fail (29.75%). The 41 survey walls are WMS triangles, and 24 stock walls are cut by them, so footprints and roofs fail. Five church components and six huts or non-house buildings take house types, and two open decks grade their roof D instead of N. All heights trace to the CTRN snapshot or pipeline, and no detailed site uses D.",
+        "it": "Una nuova estrazione di 79 muri su 1.574 e 12 voci obbligatorie ha dato 511 verifiche applicabili. 152 non sono confermate (29,75%). I 41 muri di rilievo sono triangoli WMS e 24 muri OSM ne sono tagliati, per cui sagome e coperture non sono confermate. Cinque elementi di chiese e sei capanni o edifici non abitativi ricevono tipi abitativi, e due passerelle scoperte hanno la copertura al grado D anziché N. Tutte le altezze corrispondono alla copia CTRN o alla pipeline, e nessun sito di dettaglio usa il grado D."
+      },
+      "record": "/reviews/district-audits/dorsoduro-today-editor.json"
+    },
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent atlas review (GPT Sol)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The fixed boundary view shows fragmented rooflines from triangular CTRN survey walls, which also cut the neighbouring stock walls. All 85 listed church components draw house façades. The editor score fails the 2% threshold, and the event list does not document the Cubo change between 1997 and Today. The row returns for a re-bake.",
+        "it": "L’inquadratura fissa sul confine mostra linee di copertura frammentate, dovute ai muri di rilievo CTRN triangolari, che tagliano anche i muri OSM vicini. Tutti gli 85 elementi di chiese elencati mostrano facciate domestiche. Il punteggio del curatore supera la soglia del 2%, e l’elenco degli eventi non documenta la trasformazione del Cubo tra il 1997 e Oggi. Il settore torna a una nuova elaborazione."
+      },
+      "record": "/reviews/district-audits/dorsoduro-today-independent.json"
+    }
+  },
+  "san-marco/1913": {
+    "research": {
+      "status": "corrections-required",
+      "reviewer": "Independent fixed-packet research",
+      "date": "2026-11-26",
+      "record": "/reviews/district-audits/san-marco-1913.json",
+      "note": {
+        "en": "The released scene shows the Palazzo Grassi garden, the rebuilt Campanile’s west openings and the San Giorgio crossing dome. The 1913 height of the San Giorgio campanile and the western breakwater alignment still require evidence.",
+        "it": "La scena pubblicata mostra il giardino di Palazzo Grassi, le aperture occidentali del campanile di San Marco ricostruito e la cupola della crociera di San Giorgio. Restano da accertare l’altezza del campanile di San Giorgio nel 1913 e il tracciato occidentale del frangiflutti."
+      }
+    }
+  },
+  "san-polo/1997": {
+    "research": {
+      "status": "passed",
+      "reviewer": "Atlas research review · San Polo 1997 and Today (Claude Opus 5.5)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The 1997 row rests on registered, dated sources: the 15 November 2026 map extract carried back, the CTRN eaves, the August 1996 and 9 July 1998 aerials and the 17 September 1997 Landsat scene. The event list has no San Polo change between 1913 and 1997, and an OpenStreetMap date query found none. The Rialto bridge’s dimensions still rest on a tourism page, and the IUAV survey remains to be acquired.",
+        "it": "La riga del 1997 si basa su fonti registrate e datate: l’estrazione cartografica del 15 novembre 2026 riportata indietro, le gronde CTRN, le ortofoto di agosto 1996 e del 9 luglio 1998 e la scena Landsat del 17 settembre 1997. L’elenco degli eventi non registra trasformazioni a San Polo tra il 1913 e il 1997 e una ricerca per data in OpenStreetMap non ne ha trovate. Le misure del ponte di Rialto si basano ancora su una pagina turistica e il rilievo IUAV resta da acquisire."
+      },
+      "record": "/reviews/district-audits/san-polo-1997-research.json"
+    },
+    "artist": {
+      "status": "corrections-required",
+      "reviewer": "Atlas artist check · San Polo 1997 and Today (Claude Opus 5.5)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "All 321 ordinary IDs render, and 1,176 of their 1,182 wall, roof and ridge picks open six graded attributes with sources. The two 1997 market roofs show a two-paragraph summary instead. Six church and bell-tower parts at the Frari, San Rocco and San Giovanni Elemosinario carry house or palazzo façades, and the Frari bell tower’s shaft is capped at 38 m. Thirteen tall components show the Today record without the 1997 carry-back.",
+        "it": "Tutti i 321 edifici ordinari sono visualizzati e 1.176 dei 1.182 elementi di muro, tetto e colmo aprono sei attributi graduati con le fonti. Le due coperture del mercato del 1997 mostrano invece un riepilogo in due paragrafi. Sei parti di chiese e campanili ai Frari, a San Rocco e a San Giovanni Elemosinario hanno facciate da casa o da palazzo e la canna del campanile dei Frari è limitata a 38 m. Tredici elementi alti mostrano la scheda dell’edizione attuale senza il riporto al 1997."
+      },
+      "record": "/reviews/district-audits/san-polo-1997-artist.json"
+    },
+    "editor": {
+      "status": "corrections-required",
+      "reviewer": "Atlas historical editor · San Polo 1997 and Today (Claude Opus 5.5)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The draw of 30 of 321 ordinary walls and 7 mandatory records gives 222 attribute checks, of which 5 fail (2.3%). The two dated market volumes, checked as supplementary records, add 8 failures in 12, for 13 in 234 (5.6%). Every sampled height traces to its tag, survey or median, and 29 of the 30 outlines match a roof in the 1996 and 1998 aerials. The failures are the San Rocco dome drawn as a house, the uncited Rialto roofs, two uncorroborated bridge dates, and market volumes drawn at 5 m with D footprints and heights where the 1913 records of the same buildings give C and 12 m.",
+        "it": "Il campione di 30 dei 321 muri ordinari e le 7 voci obbligatorie danno 222 verifiche, di cui 5 non superate (2,3%). I due volumi datati del mercato, verificati come voci aggiuntive, aggiungono 8 verifiche non superate su 12, per un totale di 13 su 234 (5,6%). Ogni altezza campionata risale al proprio attributo, rilievo o mediana, e 29 delle 30 sagome corrispondono a un tetto nelle ortofoto del 1996 e del 1998. Non superano la verifica la cupola di San Rocco disegnata come casa, i tetti del ponte di Rialto senza fonte, due date del ponte non confermate e i volumi del mercato disegnati a 5 m con sagome e altezze D dove le schede del 1913 degli stessi edifici indicano C e 12 m."
+      },
+      "record": "/reviews/district-audits/san-polo-1997-editor.json"
+    },
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent atlas review · San Polo 1997 and Today (GPT-6.2 Sol)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The standard draw fails 5 of 222 checks (2.3%), above the 2% threshold, and the supplementary market checks add eight failures for 13 of 234. Two Rialto dates lack corroboration, and the market walls fail on footprint, height, appearance and date. The fixed frames were checked from the published tiles, not the live scene.",
+        "it": "Il campione ordinario non supera 5 verifiche su 222 (2,3%), oltre la soglia del 2%, e le verifiche aggiuntive del mercato aggiungono otto esiti negativi, per 13 su 234. Due date del ponte di Rialto non sono confermate e i muri del mercato non superano le verifiche di sagoma, altezza, aspetto e data. Le inquadrature fisse sono state controllate sulle tessere pubblicate, non sulla scena dal vivo."
+      },
+      "record": "/reviews/district-audits/san-polo-1997-independent.json"
+    }
+  },
+  "santa-croce/today": {
+    "research": {
+      "status": "passed",
+      "reviewer": "Atlas research review · Santa Croce 1997 and Today (Claude Opus 5.5)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The Today sources are registered and dated: the 15 November 2026 map extract, its tag snapshot, the CTRN survey with its base of 2007 or earlier, and the façade typology and palette studies. They support grade C for every ordinary attribute. The dated changes at San Stae and the fourth bridge now each cite two independent sources. Later constructions at the Marittima and Piazzale Roma appear in Today from the current map; their dated entries are listed with the 1997 corrections.",
+        "it": "Le fonti per l’edizione attuale sono registrate e datate: l’estrazione cartografica del 15 novembre 2026, l’istantanea dei suoi attributi, il rilievo CTRN con base al 2007 o precedente, e gli studi sui tipi di facciata e sulle tavolozze. Sostengono il grado C per ogni attributo degli edifici ordinari. Le trasformazioni datate di San Stae e del quarto ponte citano ora ciascuna due fonti indipendenti. Le costruzioni successive alla Marittima e a Piazzale Roma compaiono nell’edizione attuale dalla cartografia corrente; le relative voci datate sono elencate tra le correzioni del 1997."
+      },
+      "record": "/reviews/district-audits/santa-croce-today-research.json"
+    },
+    "artist": {
+      "status": "passed",
+      "reviewer": "Atlas artist check · Santa Croce 1997 and Today (Claude Opus 5.5)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "All 1,952 wall features and 2,875 roof and ridge tiers of the 1,343 ordinary IDs open a record with six graded attributes, notes and source links in English and Italian. After this PR, Today pipeline walls state the basis of their outline, roof and façade instead of repeating the height method, and every mandatory feature cites a source for each attribute.",
+        "it": "Tutti i 1.952 muri e i 2.875 elementi di tetto e di colmo dei 1.343 edifici ordinari aprono una scheda con sei attributi graduati, note e collegamenti alle fonti in inglese e in italiano. Con questa modifica i muri della pipeline attuale indicano l’origine di sagoma, tetto e facciata invece di ripetere il metodo dell’altezza, e ogni elemento obbligatorio cita una fonte per ciascun attributo."
+      },
+      "record": "/reviews/district-audits/santa-croce-today-artist.json"
+    },
+    "editor": {
+      "status": "passed",
+      "reviewer": "Atlas historical editor · Santa Croce 1997 and Today (Claude Opus 5.5)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The draw of 68 of 1,343 ordinary walls and all 9 mandatory records gives 462 attribute checks, of which 3 fail (0.6%). Every sampled height traces to its survey, tag, neighbour median or type median. The three failures are the roofs of the road causeway, the fourth bridge and the San Stae access deck, graded C or D where the standard asks for not applicable.",
+        "it": "Il campione di 68 dei 1.343 muri ordinari e tutte le 9 voci obbligatorie danno 462 verifiche, di cui 3 non superate (0,6%). Ogni altezza campionata risale al rilievo, all’attributo, alla mediana dei vicini o a quella del tipo da cui deriva. Le tre verifiche non superate riguardano i tetti del ponte stradale, del quarto ponte e della passerella d’accesso di San Stae, di grado C o D dove la norma richiede «non applicabile»."
+      },
+      "record": "/reviews/district-audits/santa-croce-today-editor.json"
+    },
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent atlas re-check · Santa Croce Today (GPT Sol)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The shipped tiles show triangular and fragmented walls derived from all 34 sampled CTRN footprints. CTRN cuts also remove 16.1–66.8% of the mapped outline on 11 sampled OSM walls, and the generated roofs inherit the distorted outlines. The revised score is 93 of 462 failed checks (20.13%), above the 2% threshold.",
+        "it": "Le tessere pubblicate mostrano muri triangolari o frammentati derivati da tutte le 34 sagome CTRN campionate. I ritagli CTRN sottraggono inoltre dal 16,1% al 66,8% della sagoma cartografata di 11 muri OSM del campione, e le coperture generate ne riprendono le deformazioni. Il punteggio aggiornato è di 93 verifiche non superate su 462 (20,13%), oltre la soglia del 2%."
+      },
+      "record": "/reviews/district-audits/santa-croce-today-independent-recheck.json"
+    }
+  },
+  "san-polo/today": {
+    "research": {
+      "status": "corrections-required",
+      "reviewer": "Atlas research review · San Polo 1997 and Today (Claude Opus 5.5)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The Today sources are registered and dated, but the CTRN outlines are not usable as footprints: the snapshot was read from the map service at coarse scales, and 617 of San Polo’s 642 survey units are stored as triangles. A close-scale reading failed on 28 November 2026 because the ARPAV server reset the connection. The regional 2024 orthophoto service also timed out, so 2012 remains the latest aerial comparator.",
+        "it": "Le fonti per l’edizione attuale sono registrate e datate, ma i contorni CTRN non sono utilizzabili come sagome: l’estratto è stato letto dal servizio cartografico a scale ridotte e 617 delle 642 unità rilevate a San Polo sono memorizzate come triangoli. Una lettura a scala ravvicinata non è riuscita il 28 novembre 2026 perché il server ARPAV ha interrotto la connessione. Anche il servizio regionale dell’ortofoto 2024 non ha risposto, per cui il confronto aereo più recente resta quello del 2012."
+      },
+      "record": "/reviews/district-audits/san-polo-today-research.json"
+    },
+    "artist": {
+      "status": "corrections-required",
+      "reviewer": "Atlas artist check · San Polo 1997 and Today (Claude Opus 5.5)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "All 3,375 wall, roof and ridge picks of the 950 ordinary IDs open six graded attributes with sources. 617 survey units come from three-vertex rings in a generalized snapshot and are drawn as those triangles or clipped remnants of them, with roofs that cross the real roof planes. The church and bell-tower façade types and the 38 m Frari shaft recur. Ten walls keep height D from their earlier massing, eight of them with a C estimate in the pipeline, and two survey units overlap stock walls by 50 and 21 m².",
+        "it": "Tutti i 3.375 elementi di muro, tetto e colmo dei 950 edifici ordinari aprono sei attributi graduati con le fonti. 617 unità di rilievo derivano da anelli di tre vertici di un estratto generalizzato e sono disegnate come quei triangoli o come loro residui ritagliati, con tetti che attraversano le falde reali. Si ripetono i tipi di facciata su chiese e campanili e la canna dei Frari a 38 m. Dieci muri mantengono l’altezza D delle masse precedenti, otto dei quali con una stima C nella pipeline, e due unità di rilievo si sovrappongono a muri esistenti per 50 e 21 m²."
+      },
+      "record": "/reviews/district-audits/san-polo-today-artist.json"
+    },
+    "editor": {
+      "status": "corrections-required",
+      "reviewer": "Atlas historical editor · San Polo 1997 and Today (Claude Opus 5.5)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The draw of 48 of 950 ordinary walls and 9 mandatory records gives 342 attribute checks, of which 78 fail (22.8%). All 35 sampled survey units derive from three-vertex rings, so their footprints and roofs fail. The San Giovanni Elemosinario bell tower carries a house façade, the Rialto roofs lack a source, two bridge dates are uncorroborated, and the Palazzo dei Dieci Savi and its neighbour keep height and appearance D although more is known.",
+        "it": "Il campione di 48 dei 950 muri ordinari e le 9 voci obbligatorie danno 342 verifiche, di cui 78 non superate (22,8%). Tutte le 35 unità di rilievo campionate derivano da anelli di tre vertici, perciò sagome e tetti non superano la verifica. Il campanile di San Giovanni Elemosinario ha una facciata da casa, i tetti del ponte di Rialto non hanno fonte, due date del ponte non sono confermate, e il Palazzo dei Dieci Savi e l’edificio vicino mantengono altezza e aspetto D benché se ne sappia di più."
+      },
+      "record": "/reviews/district-audits/san-polo-today-editor.json"
+    },
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent atlas review · San Polo 1997 and Today (GPT-6.2 Sol)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The audit fails 78 of 342 checks (22.8%). Generalized survey rings and their clipped remnants account for 70 footprint and roof failures across the 35 sampled survey walls, and both reviewed Rialto walls keep unsupported D grades. The fixed frames were checked from the published tiles, not the live scene.",
+        "it": "La verifica non supera 78 controlli su 342 (22,8%). Gli anelli di rilievo generalizzati e i loro residui ritagliati causano 70 esiti negativi di sagoma e tetto nei 35 muri di rilievo campionati, e i due muri rilevati presso Rialto mantengono gradi D non giustificati. Le inquadrature fisse sono state controllate sulle tessere pubblicate, non sulla scena dal vivo."
+      },
+      "record": "/reviews/district-audits/san-polo-today-independent.json"
     }
   }
 }

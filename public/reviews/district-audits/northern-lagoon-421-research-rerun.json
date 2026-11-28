@@ -1,0 +1,216 @@
+{
+  "area": "northern-lagoon",
+  "edition": "421",
+  "key": "northern-lagoon/421",
+  "stage": "research",
+  "status": "passed",
+  "reviewer": "Atlas research review · Northern lagoon 421–c. 840 (Claude)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/northern-lagoon-421-research-rerun.json",
+  "note": {
+    "en": "The register for 421 was rechecked against the published reports. Altinum’s two published plans are registered with held-out residuals, and the possible episcopal church has its reported 30 × 20 m outline. Torcello, Sparesera, Ammiana and San Francesco del Deserto rest on their excavation reports. Local shorelines and ground levels remain unresolved. The water levels lack a derivation from measured index points.",
+    "it": "Il registro delle fonti per il 421 è stato riverificato sui rapporti pubblicati. Le due piante pubblicate di Altino sono georeferenziate con scarti misurati su punti di verifica, e la possibile chiesa episcopale ha il perimetro di 30 × 20 m riportato dagli scavatori. Torcello, Sparesera, Ammiana e San Francesco del Deserto si basano sui rispettivi rapporti di scavo. Restano incerte le linee di riva e le quote locali. I livelli dell’acqua non derivano ancora da punti indice misurati."
+  },
+  "provenance": {
+    "en": "Run by the implementation agent that made this branch’s corrections. Independence comes from the separate independent stage, run by a reviewer from another model family.",
+    "it": "Eseguito dall’agente che ha apportato le correzioni di questo ramo. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
+  },
+  "branch": "t3/northern-lagoon-stage-reviews",
+  "reviewedFiles": {
+    "data/early-north.json": "971981df05a173273b6b42fe0c1de8c4afe4972690311693e137d13872450b20",
+    "data/early-torcello-readings.json": "2e6fca4c58c2026f303f77c9af5ee196b19f4bbd324b4bbb1f127804a366e6c7",
+    "data/early-lagoon/geometry.json": "abaaae76f29a19f39aba16c67867a24e8b9df88dfd755845f0d937142bccbae3",
+    "data/early-lagoon/sources.json": "fa9605ad04a6cb767caf3eee765e5058c4a6018f019f3b846b99e59e1fbf8ecb",
+    "data/period-appearance.json": "17ce1fdf90973099503607ef65c45321d0bd9fc479f83cc7fca85b908f158bf3",
+    "data/early-work/altinum-controls.json": "e642dfc8f95830b6bfd34effecfc792faac7b33598a03e2f31026698a06b72fa",
+    "src/early-sites.js": "fb3f91e381fd9caadae9550f5315a5716380502c9fed505ceb0a4f709b5b4d56",
+    "src/early-landscape.js": "fead385f8ef757be5a2ba557e8fadaf4182c95b7e851fd721195568b509eb587",
+    "src/early-landscape-sources.js": "c056a4125f25d6be94d0a4b63c8f2c6961c170932baf16a559810fb32bd02808",
+    "src/early-editions.js": "de68b9fed701a696bda25ff9e29fc15f680504aaa38c892d1a9e9c6418b2411c"
+  },
+  "sourcesRead": {
+    "primaDelloScavo": {
+      "reference": "Cipriano and Sperti (eds.), Prima dello scavo (2018): Cipriano p. 19 fig. 3; Tirelli p. 11 fig. 3 and pp. 9–12",
+      "url": "https://doi.org/10.30687/978-88-6969-284-0",
+      "access": "registration controls and traced outlines checked through scripts/altinum-registration.mjs and test/altinum-registration.test.js; text excerpts as quoted in docs/early-work/north.md",
+      "checked": "The two plans reproduce the stored residuals (aerial plan RMS 10.4 m, P90 19.2 m; archaeological map RMS 3.1 m); Ghiacciaia survey finds include fifth- and sixth-century African tableware."
+    },
+    "ninfo2009": {
+      "reference": "Ninfo et al. 2009, The Map of Altinum, Science 325",
+      "url": "https://doi.org/10.1126/science.1174206",
+      "access": "publisher abstract and figure caption",
+      "checked": "Regional location of the Roman city for the Altinum terrain cell."
+    },
+    "veneziatoday2026": {
+      "reference": "Bison, Altino forum excavation, VeneziaToday, 4 June 2026",
+      "url": "https://www.veneziatoday.it/cultura/scavi-altino-prima-campagna-foro-scoperte.html",
+      "access": "read in full in this audit",
+      "checked": "Forum, shops, basilica and theatre found under half a metre of soil; stripping episodes “non hanno datato con certezza” that begin in the seventh century and run to at least the year 1000."
+    },
+    "archeoveneto": {
+      "reference": "ArcheoVeneto, Area archeologica della Porta-Approdo",
+      "url": "https://archeoveneto.beniculturali.unipd.it/stampe/stampa_scheda_estesa.php?recid=144",
+      "access": "read in full in this audit",
+      "checked": "Two-tower gate of the late first century BC or early first century AD on sandstone foundations over piles; inner court 9 m square; towers with square 7.40 m bases; between the third and fourth centuries a lime kiln, workshops and a new circuit of reused material; chronology to the fourth century."
+    },
+    "archeomedia2026": {
+      "reference": "Calaon and Ferraris, Altino excavation findings, Archeomedia, 16 October 2026",
+      "url": "https://www.archeomedia.net/altino-ve-la-chiesa-piu-antica-del-territorio-veneziano-riemerge-dallo-scavo-di-ca-foscari/",
+      "access": "read in full in this audit",
+      "checked": "A rectangular hall of about 30 × 20 m, without apse, facing east, founded between the late fourth and the first half of the fifth century on finds from the robbing trenches; foundations of Roman trachyte basoli reused upside down; southwest corner found in 2025 along Via S. Eliodoro; dismantled within the first half of the seventh century, “in accordo con l’epigrafe di Torcello del 639”; radiocarbon dating of the stripped burials is planned."
+    },
+    "housley2004": {
+      "reference": "Housley, Ammerman and McClennen 2004, That Sinking Feeling, Journal of Wetland Archaeology 4, pp. 147–150",
+      "url": "https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf",
+      "access": "read in full in this audit",
+      "checked": "p. 148: San Francesco del Deserto palisades from the late fourth (phase II) to the early sixth century (phase X), after Ammerman and McClennen 2001; AMS dates on two pegs of a boat from the 1993 trench give AD 425–550. Torcello: earliest structure beneath the fourth nave and north of the basilica; two fifth-century walls below the portico; sixth-century timber-framed houses on stone and tile footings. p. 149: first baptistery built at the end of the seventh century on glass and coins."
+    },
+    "calaon2019": {
+      "reference": "Calaon, Cipolato, Bergamo and Paiano 2019, Torcello tra Tardoantico e Medioevo, pp. 55–59",
+      "url": "https://iris.unive.it/handle/10278/3725838",
+      "access": "not re-read: the repository refused automated access in this audit; relies on the excerpt quoted in the docs and earlier stage records",
+      "checked": "Late Roman finds near the later cathedral and the 2018 photo-plan of warehouses cut by early medieval houses."
+    },
+    "lio2022": {
+      "reference": "Ca’ Foscari, 2022 excavation at Lio Piccolo",
+      "url": "https://www.unive.it/pag/14024/?tx_news_pi1%5Bnews%5D=13348&cHash=d9504dbb10ee46b1bd065fdb116710c2",
+      "access": "read in full in this audit",
+      "checked": "Foundation trench 1.5 m wide and deep; paired beams 25–30 cm thick; oak trunks 60–70 cm across; probably a Roman salt warehouse of the Lio Piccolo villa."
+    },
+    "cottica2026": {
+      "reference": "Cottica, Calaon et al. 2026, Lio Piccolo – località Sparesera, Antichità Altoadriatiche 98, pp. 199–204",
+      "url": "https://iris.unive.it/handle/10278/5101855",
+      "access": "not re-read: the repository refused automated access in this audit; relies on the excerpt quoted in the docs and earlier stage records",
+      "checked": "Seven oak posts on horizontal beams; repair in the fourth century; courtyard walls of 8.2 and 12.8 m about 12 m apart after the mid-fifth-century dismantling."
+    },
+    "rosadaZabeo": {
+      "reference": "Rosada and Zabeo 2012, Stagna… inrigua aestibus…, pp. 250–251 and n. 76",
+      "url": "https://hrcak.srce.hr/file/150394",
+      "access": "read in full in this audit",
+      "checked": "After a brief break the ground was raised and saw modest building activity, attested by a beaten-lime surface with fourth- to fifth-century material (pp. 250–251, citing Fersuoch et al. 1989 on San Lorenzo di Ammiana)."
+    },
+    "gelichi2010": {
+      "reference": "Gelichi 2010, L’archeologia nella laguna veneziana e la nascita di una nuova città, Reti Medievali Rivista 11/2, p. 10 and n. 55",
+      "url": "https://doi.org/10.6092/1593-2214/53",
+      "access": "read in full in this audit",
+      "checked": "p. 10: at San Lorenzo di Ammiana a sequence beginning in late antiquity with “una struttura abitativa di un certo pregio”, continuing to an eleventh-century parish church; the walls read as a Byzantine fort are recent; the church structures do not predate 1000. n. 55: the 639 inscription and its readings."
+    },
+    "ammiana2007": {
+      "reference": "Ca’ Foscari, Motta di San Lorenzo in Ammiana, 2007 campaign, “I primi risultati della ricerca”",
+      "url": "https://web.archive.org/web/20080929023253/http://www.arcmed-venezia.it/lorenzo.html",
+      "access": "read in full in this audit",
+      "checked": "The 2007 trenches stopped above the Roman levels; residual mosaic tesserae and sesquipedalian bricks; the “castrum” wall is a line of pillars earlier than the twelfth century; a multi-phase cemetery “dal VI almeno al IX secolo”, from the sixth century to at least the ninth."
+    },
+    "ammerman2017": {
+      "reference": "Ammerman et al. 2017, Beneath the Basilica of San Marco, Antiquity 91",
+      "url": "https://doi.org/10.15184/aqy.2017.164",
+      "access": "cited passage checked through a search excerpt of the publisher page, not in full",
+      "checked": "Five AMS dates in the fifth and sixth centuries at San Francesco del Deserto, from the 1990s work cited as Ammerman et al. 1995."
+    },
+    "jesolo2015": {
+      "reference": "Cadamuro, Cianciosi and Negrelli 2015, Nuove comunità lagunari: Jesolo e Cittanova, Reti Medievali Rivista 16/2, pp. 160 and 181",
+      "url": "https://www.rmoa.unina.it/3167/1/472-1645-2-PB.pdf",
+      "access": "read in full in this audit",
+      "checked": "p. 160: a settlement at Le Mure arising between the late fourth and early fifth century; p. 181: fifth-century buildings on brick-rubble bases with built hearths."
+    }
+  },
+  "eventList": [
+    {
+      "event": "Altinum episcopal church founded",
+      "earliest": "late 4th century",
+      "latest": "first half of the 5th century",
+      "record": "Calaon and Ferraris, Archeomedia 2026 (robbing-trench finds)",
+      "grade": "C"
+    },
+    {
+      "event": "Altinum circuit rebuilt in reused material",
+      "earliest": "3rd century",
+      "latest": "4th century",
+      "record": "ArcheoVeneto",
+      "grade": "C"
+    },
+    {
+      "event": "Torcello walls below the portico",
+      "earliest": "5th century",
+      "latest": "5th century",
+      "record": "Housley et al. 2004, p. 148",
+      "grade": "C"
+    },
+    {
+      "event": "Sparesera timber building repaired",
+      "earliest": "4th century",
+      "latest": "4th century",
+      "record": "Cottica et al. 2026, pp. 201–203",
+      "grade": "C"
+    },
+    {
+      "event": "Sparesera timber building phase still in use",
+      "earliest": "4th century",
+      "latest": "5th century",
+      "record": "Cottica et al. 2026, pp. 201–203",
+      "grade": "C"
+    },
+    {
+      "event": "San Francesco del Deserto revetments, phases II–X",
+      "earliest": "late 4th century",
+      "latest": "early 6th century",
+      "record": "Investigators’ phasing in Housley et al. 2004, p. 148",
+      "grade": "C"
+    }
+  ],
+  "contestedReadings": [
+    {
+      "en": "The 421 founding legend stays in the edition note; the northern scene draws only excavated or imaged evidence.",
+      "it": "La leggenda della fondazione del 421 resta nella nota dell’edizione; la scena settentrionale rappresenta solo testimonianze scavate o rilevate."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "water-levels",
+      "en": "The low, working and high water levels are editorial, not derived from measured index points. Task W1 (PR #234) derives them.",
+      "it": "I livelli dell’acqua basso, di riferimento e alto sono editoriali e non derivano da punti indice misurati. Il compito W1 (PR #234) li ricava."
+    },
+    {
+      "id": "shore-and-ground",
+      "en": "No dated local shoreline or ground level tied to the 1897 datum. Terrain heights stay D. Recorded in docs/early-work/north.md.",
+      "it": "Mancano linee di riva e quote del terreno locali datate e riferite allo zero del 1897. Le altezze del terreno restano D. Registrato in docs/early-work/north.md."
+    },
+    {
+      "id": "unread-reports",
+      "en": "Reports whose repositories refused automated access are marked in sourcesRead; their readings rest on the quoted excerpts.",
+      "it": "I rapporti i cui archivi hanno rifiutato l’accesso automatico sono segnalati in sourcesRead; le relative letture si basano sugli estratti citati."
+    }
+  ],
+  "acquisitions": [
+    {
+      "action": "Surveyed plans and levels for Torcello, San Lorenzo di Ammiana, Lio Piccolo and San Francesco del Deserto, and the 2025–2026 Altinum church plans",
+      "record": "docs/human-actions.md, action 7",
+      "status": "open, human-only"
+    },
+    {
+      "action": "Reuse terms for the GNA coordinate extracts of Campo Rialto (295) and Sparesera (189)",
+      "record": "docs/human-actions.md, action 8",
+      "status": "open, human-only"
+    },
+    {
+      "action": "The July 2007 Altinum aerial plan and geophysical grids in their original reference system",
+      "record": "docs/human-actions.md, action 10",
+      "status": "open, human-only"
+    },
+    {
+      "action": "Library copies of the reports that refused automated access (Torcello Scavata 2, Cottica et al. 2026, Gelichi 2016, the 2012 Ammiana report)",
+      "record": "docs/human-actions.md, action 14",
+      "status": "open, human-only"
+    }
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Atlas research review · Northern lagoon 421–c. 840 (Claude)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "The register for 421 was rechecked against the published reports. Altinum’s two published plans are registered with held-out residuals, and the possible episcopal church has its reported 30 × 20 m outline. Torcello, Sparesera, Ammiana and San Francesco del Deserto rest on their excavation reports. Local shorelines and ground levels remain unresolved. The water levels lack a derivation from measured index points.",
+      "it": "Il registro delle fonti per il 421 è stato riverificato sui rapporti pubblicati. Le due piante pubblicate di Altino sono georeferenziate con scarti misurati su punti di verifica, e la possibile chiesa episcopale ha il perimetro di 30 × 20 m riportato dagli scavatori. Torcello, Sparesera, Ammiana e San Francesco del Deserto si basano sui rispettivi rapporti di scavo. Restano incerte le linee di riva e le quote locali. I livelli dell’acqua non derivano ancora da punti indice misurati."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-421-research-rerun.json"
+  }
+}

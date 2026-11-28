@@ -28,7 +28,8 @@ test('the San Luca lane wall, roof and neighbor retain their own dated cards', a
   await expect(appearance.locator('a[href$="/way/180933259"]')).toHaveCount(1)
   await closeCard()
 
-  await clickMap(13, -35)
+  // Dated chimneys (PR #215) now stand at the old roof pick; pick the bare roof beside them.
+  await clickMap(8, -38)
   await expect(dialog.locator('.record-id')).toHaveText(`1500 / ${wallId}`)
   await expect(appearance.locator('dt')).toHaveText(['Roof material'])
   await closeCard()
@@ -40,7 +41,8 @@ test('the San Luca lane wall, roof and neighbor retain their own dated cards', a
 
   await date.selectOption('1846')
   await clickMap(0, -7)
-  await expect(dialog.locator('.record-id')).toHaveText(`1846 / ${wallId}`)
+  // From 1846 the 1808 parcel replaces the stock wall at the lane.
+  await expect(dialog.locator('.record-id')).toHaveText('1846 / epfl1808-4129')
   await expect(dialog).not.toContainText('Calle dei Fabbri')
   await closeCard()
 
@@ -53,7 +55,7 @@ test('the San Luca lane wall, roof and neighbor retain their own dated cards', a
   await expect(appearance.locator('a[href*="/collection/400519/"]').first()).toBeAttached()
   await closeCard()
 
-  await clickMap(13, -35)
+  await clickMap(8, -38)
   await expect(dialog.locator('.record-id')).toHaveText(`c1729 / ${wallId}`)
   await expect(appearance.locator('dt')).toHaveText(['Materiale della copertura'])
 })
@@ -66,7 +68,8 @@ for (const path of ['/', '/it/']) {
       await expect(map).toHaveAttribute('aria-busy', 'false')
       const canvas = map.locator('canvas')
       const { width, height } = await canvas.boundingBox()
-      await canvas.click({ position: { x: width / 2 - 13, y: height / 2 + 23 } })
+      // In c. 1729 a taller block roof unit stands in front of the face's lower part, so pick it higher up.
+      await canvas.click({ position: { x: width / 2 - 16, y: height / 2 + 15 } })
       const dialog = page.locator('#info[open]')
       await expect(dialog.locator('.record-id')).toHaveText(`${era} / ${wallId}`)
       const appearance = dialog.locator('[data-appearance-evidence]')

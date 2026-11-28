@@ -1,0 +1,1667 @@
+{
+  "area": "santa-croce",
+  "edition": "1913",
+  "date": "2026-11-25",
+  "reviewer": "Independent fixed-packet research",
+  "status": "corrections-required",
+  "frozenDraw": {
+    "run": "source-verification-8058ed684a30-1",
+    "sha256": "094c3f54a1a5a0450ee890d22d7544a845eb8fbf57db9298ec14e66556a11bc0",
+    "source": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/9a7bbb29faa1124201f411c41f58fcf1e72e5876/public/reviews/building-draws.json",
+    "blob": "392968902afde7a5bbf26d7dae689d4388f7fc66",
+    "recordHref": "../building-draws.json",
+    "inventoryComplete": false,
+    "population": 616,
+    "ordinaryCount": 31,
+    "mandatoryCount": 14,
+    "note": {
+      "en": "This audit reviewed the draw as published before the 1808 parcels replaced the 1913 stock walls. The current packet keeps the same ordinary rows and adds the mandatory canal and ground records from the dated event list.",
+      "it": "Questa verifica ha esaminato l’estrazione pubblicata prima che i lotti del 1808 sostituissero i muri del 1913. Il campione attuale conserva le stesse righe ordinarie e aggiunge le schede obbligatorie di canali e terreni dall’elenco degli eventi datati."
+    }
+  },
+  "historicalScore": {
+    "status": "pending",
+    "expectedAttributes": 270,
+    "recordedAttributes": 270,
+    "grades": {
+      "B": 8,
+      "C": 47,
+      "D": 168,
+      "N": 47
+    }
+  },
+  "note": {
+    "en": "The 1913 fixed packet covers 31 ordinary walls and 14 mandatory features and events. The 1911 photoplan locates roof groups and one approximate Fondaco del Megio roof outline. Individual 1913 wall lines, dates, elevations and finishes remain unresolved. The historical score is provisional.",
+    "it": "Il campione fissato per il 1913 comprende 31 muri ordinari e 14 elementi o eventi obbligatori. Il fotopiano del 1911 localizza gruppi di tetti e una sagoma approssimativa della copertura del Fondaco del Megio. Restano da accertare per il 1913 i singoli tracciati murari, le date, le quote e le finiture. Il punteggio storico è provvisorio."
+  },
+  "gradeKey": {
+    "en": "B marks a dated observation or documentary attribution within the stated scope. C marks approximate correspondence, a continuity inference or an illustrative interpretation. D marks an unresolved claim. N means the attribute is inapplicable to the feature or event in this edition. Grades describe the evidence in this report. The frozen inventory is incomplete, so the historical score is pending.",
+    "it": "B indica un’osservazione datata o un’attribuzione documentaria nei limiti indicati. C indica una corrispondenza approssimativa, una continuità dedotta o una lettura illustrativa. D indica un’attribuzione da verificare. N indica un attributo non pertinente all’elemento o all’evento in questa edizione. I gradi descrivono i riscontri del rapporto. L’inventario fissato è incompleto e il punteggio storico resta in sospeso."
+  },
+  "ordinaryLimits": {
+    "en": "All 31 positions were checked against active wall and roof records. Nineteen have low-zoom ridge tiers. The wall heights use atlas-modern-massing, and model cap and ridge tiers describe schematic rendering. The photoplan has 15 block-only matches, 11 partial roof matches, four registration holds and one approximate roof envelope. Wall footprints, height and vertical datum, roof section and covering, wall material and finish, trim, openings and exact presence of each stock polygon in 1913 remain D. Draw 15 retains a C illustrative parcel-edge treatment.",
+    "it": "Tutte le 31 posizioni sono state controllate sui muri e sulle coperture attivi. Diciannove hanno un livello di colmo a piccolo ingrandimento. Le altezze provengono da atlas-modern-massing e sommità e colmi appartengono al disegno schematico. Il fotopiano permette 15 riscontri d’isolato, 11 corrispondenze parziali di copertura, quattro casi da registrare e un ingombro di copertura approssimativo. Per le sagome del modello restano D perimetro murario, altezza e datum, sezione e manto, materiale e finitura muraria, cornici, aperture e presenza esatta nel 1913. Il n. 15 conserva un trattamento illustrativo C sul bordo di particella."
+  },
+  "sourceLimits": {
+    "en": "The Baedeker guide was published in 1913. Its survey date remains unknown. Local plan checks miss by 28.7 m at San Simeon Grande and 24.0 m at Tolentini, so the plan is used at street-network scale. The 1911 photoplan gives 2.14 m fitted RMS and 3.82 m RMS on five withheld station/Rio Marin points. The southern fit used for draws 4, 6, 12 and 22 gives 1.03 m fitted RMS and 7.13 m RMS on two withheld bridge picks. Local bank checks, roof displacement, a mosaic join near y=2136 and extrapolation limit individual comparisons. The aerial image is cited by link.",
+    "it": "La guida Baedeker uscì nel 1913. La data del rilievo resta ignota. I controlli danno scarti di 28,7 m a San Simeon Grande e 24,0 m ai Tolentini, perciò la pianta si usa alla scala della rete viaria. Per il fotopiano del 1911, l’errore RMS dell’adattamento è di 2,14 m e di 3,82 m sui cinque punti indipendenti di stazione e Rio Marin. Per l’allineamento meridionale, usato per i nn. 4, 6, 12 e 22, è di 1,03 m sui punti di adattamento e di 7,13 m su due ponti tenuti fuori dall’adattamento. I riscontri locali delle rive, lo spostamento apparente delle coperture, una giunta del mosaico presso y=2136 e l’estrapolazione limitano i singoli confronti. La ripresa aerea è citata tramite collegamento."
+  },
+  "ordinary": [
+    {
+      "id": "osm-918676790-ca5b7286e0a78247",
+      "photoplanPixel": [
+        1773,
+        2204
+      ],
+      "correspondence": "block",
+      "releasedModel": {
+        "tileFeatures": [
+          "35010/23461#1314",
+          "35011/23461#3069"
+        ],
+        "wallMeters": 7.2,
+        "capMeters": 8.15
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Fondamenta Condulmer, around civics 245c–246. The photoplan shows a narrow roof line by the trees and towpath. The hooked stock boundary straddles the transition and its small return is unclear. Register both ends against pre-Papadopoli cadastral or hôtel works plans. Seek a bank-facing elevation with the turn of the rio in shot.",
+        "it": "Fondamenta Condulmer, civici 245c–246 circa. Il fotopiano mostra una stretta fila di tetti accanto agli alberi e all’alzaia. Il perimetro del modello attraversa questo margine e il breve risvolto è incerto. Registrare le due estremità su mappe catastali anteriori ai lavori dei Papadopoli o sulle piante dei lavori dell’albergo. Cercare una veduta del fronte sulla riva che inquadri la curva del rio."
+      },
+      "sourceIds": [
+        "tardivo",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.321041,
+        45.437991
+      ]
+    },
+    {
+      "id": "osm-66393180-f2dbe591eb65ccb9",
+      "photoplanPixel": [
+        2739,
+        1540
+      ],
+      "correspondence": "block",
+      "releasedModel": {
+        "tileFeatures": [
+          "35012/23461#2023"
+        ],
+        "wallMeters": 8.0,
+        "capMeters": 8.95
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Calle de la Regina and Sotoportego de Siora Bettina, around 2256a–2261. The inland roof cluster is legible. The four-corner cap remains unresolved within it. Use a numbered calle elevation and a parcel sheet to identify the rear edge before setting the ridge.",
+        "it": "Calle de la Regina e Sotoportego de Siora Bettina, civici 2256a–2261 circa. Si distingue un gruppo di tetti all’interno dell’isolato, ma non la singola copertura quadrangolare del modello. Per localizzare il bordo posteriore prima di tracciare il colmo servono un prospetto della calle con i numeri civici e una mappa particellare."
+      },
+      "sourceIds": [
+        "tardivo",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.331208,
+        45.439864
+      ]
+    },
+    {
+      "id": "osm-18047380-383f1ad70e291898",
+      "photoplanPixel": [
+        2078,
+        1476
+      ],
+      "correspondence": "partial",
+      "releasedModel": {
+        "tileFeatures": [
+          "35011/23460#2322"
+        ],
+        "wallMeters": 5.0,
+        "capMeters": 5.95,
+        "ridgeMeters": 6.8
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Behind Riva de Biasio near Palazzo Donà Balbi, around 1294. An elongate covered range is consistent in orientation. The waterfront palace is a separate control and this rear range's division is uncertain. Use the riva-to-interior lot sequence to register the long sides and seek a roof section or oblique image that exposes this range.",
+        "it": "Dietro Riva de Biasio, presso Palazzo Donà Balbi, intorno al civico 1294. Si distingue un corpo coperto allungato con orientamento compatibile. Il palazzo sulla riva è un riferimento distinto. Restano incerti l’identità e i confini del corpo retrostante. Registrare i lati lunghi seguendo la successione dei lotti dalla riva verso l’interno. Cercare una sezione del tetto o una veduta obliqua che mostri questo corpo."
+      },
+      "sourceIds": [
+        "tardivo",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.325831,
+        45.441659
+      ]
+    },
+    {
+      "id": "osm-20901570-41c26caf054b131b",
+      "title": {
+        "en": "Rio Terà Sant’Andrea · Fabbrica dei Tabacchi",
+        "it": "Rio Terà Sant’Andrea · Fabbrica dei Tabacchi"
+      },
+      "photoplanPixel": [
+        1618,
+        2412
+      ],
+      "correspondence": "review",
+      "releasedModel": {
+        "tileFeatures": [
+          "35010/23461#642",
+          "35010/23462#719"
+        ],
+        "wallMeters": 11.0,
+        "capMeters": 11.95,
+        "ridgeMeters": 12.8
+      },
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Around civics 454a–461. Austrian cadastral sheet V shows an earlier built strip around plot 61 between the two canals. The model outline overlaps about 227 m² of buildings mapped in 1808. The 1911 photoplan shows the Rio di Sant’Andrea, a narrow crossing and the strip of land south of the rio. Trees and shadows obscure the roof ends. In the station alignment, two model vertices fall on the water side. The southern alignment puts the whole outline on land with about 1.4 m of clearance, smaller than the 2.6 m local bank miss. The apparent overlap depends on the alignment. Keep the schematic outline pending a dated works plan or parcel update that locates the actual wall ends and quay.",
+        "it": "Civici 454a–461 circa. Il foglio V del catasto austriaco mostra una fascia edificata di epoca precedente intorno alla particella 61, fra i due canali. La sagoma del modello si sovrappone per circa 227 m² agli edifici censiti nel 1808. Nel fotopiano del 1911 si distinguono il Rio di Sant’Andrea, uno stretto attraversamento e la fascia di terra a sud del rio. Alberi e ombre nascondono le estremità dei tetti. Con l’allineamento della stazione, due vertici del modello ricadono dal lato dell’acqua. L’allineamento meridionale colloca tutta la sagoma a terra, a circa 1,4 m dalla riva, meno dello scarto locale di 2,6 m. La sovrapposizione apparente dipende dall’allineamento. La sagoma resta schematica finché una pianta datata dei lavori o un aggiornamento catastale non localizzi le testate dei muri e la banchina."
+      },
+      "sourceIds": [
+        "austrian-santa-croce-v",
+        "cadastre-1808",
+        "tardivo",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.319102,
+        45.437087
+      ]
+    },
+    {
+      "id": "osm-19269990-8df9673cf1191be4",
+      "photoplanPixel": [
+        2304,
+        1589
+      ],
+      "correspondence": "partial",
+      "releasedModel": {
+        "tileFeatures": [
+          "35012/23461#1676"
+        ],
+        "wallMeters": 11.0,
+        "capMeters": 11.95,
+        "ridgeMeters": 12.8
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Calle de l’Isola / Corte Scura, around 1475–1478. The adjoining covered strip reads along the same direction. The notches could be a roof break, courtyard or a later parcel join. Get the Corte Scura parcel corner and an interior-lane elevation before assigning the notches or openings.",
+        "it": "Calle de l’Isola e Corte Scura, civici 1475–1478 circa. Il corpo coperto contiguo segue lo stesso orientamento. Le rientranze potrebbero corrispondere a uno stacco del tetto, a una corte o a una giunzione particellare successiva. Individuare l’angolo della particella di Corte Scura e reperire un prospetto della calle interna prima di assegnare rientranze o aperture."
+      },
+      "sourceIds": [
+        "tardivo",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.327393,
+        45.440505
+      ]
+    },
+    {
+      "id": "osm-20804300-5652869f1f7e461d",
+      "title": {
+        "en": "Calle dei Pensieri · Burchielle",
+        "it": "Calle dei Pensieri · Burchielle"
+      },
+      "photoplanPixel": [
+        1514,
+        2583
+      ],
+      "correspondence": "review",
+      "releasedModel": {
+        "tileFeatures": [
+          "35010/23462#396"
+        ],
+        "wallMeters": 15.0,
+        "capMeters": 15.95,
+        "ridgeMeters": 16.8
+      },
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Around civics 415a–415d. Austrian cadastral sheet V shows a separate built range along the Burchielle bank and an inland open strip around plot 82. In the 1808 cadastre, about 507 of 626 m² of the sampled model outline fall on courtyard parcel 12516 and about 104 m² on the adjoining building of parcel 12515. The 1911 photoplan shows straight tonal edges along the bank and a pale strip with mottled patches inland. Shadows and vegetation obscure the eave ends, and the local bank check misses by up to 5.2 m. Read the bank range and inland court separately. The wall division and how much of the court stayed open in 1913 require a dated plan tying the Burchielle frontage to Calle dei Pensieri.",
+        "it": "Civici 415a–415d circa. Il foglio V del catasto austriaco distingue un corpo di fabbrica lungo la riva delle Burchielle e una fascia scoperta verso l’interno, intorno alla particella 82. Nel catasto del 1808, circa 507 dei 626 m² campionati nella sagoma del modello ricadono nella corte della particella 12516 e circa 104 m² nell’edificio adiacente della particella 12515. Nel fotopiano del 1911 si vedono margini rettilinei lungo la riva e una fascia chiara con chiazze verso l’interno. Ombre e vegetazione nascondono le estremità delle gronde e il controllo locale della riva dà scarti fino a 5,2 m. Il corpo sulla riva e la corte interna vanno letti separatamente. Per stabilire la divisione muraria e quanta parte della corte fosse ancora aperta nel 1913 serve una pianta datata che colleghi il fronte delle Burchielle a Calle dei Pensieri."
+      },
+      "sourceIds": [
+        "austrian-santa-croce-v",
+        "cadastre-1808",
+        "tardivo",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.317705,
+        45.436297
+      ]
+    },
+    {
+      "id": "osm-18047380-3bb25a509bc14283",
+      "photoplanPixel": [
+        1876,
+        2252
+      ],
+      "correspondence": "block",
+      "releasedModel": {
+        "tileFeatures": [
+          "35011/23461#2015"
+        ],
+        "wallMeters": 5.0,
+        "capMeters": 5.95
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Calle del Clero, within the Tolentini setting. The small 5 m strip lies along the roofed complex and is too narrow to identify a separate 1911 range. Use a Tolentini estate plan and measured section to determine whether this is a wall return, shed or part of the principal range.",
+        "it": "Calle del Clero, nel complesso dei Tolentini. La fascia di 5 m segue il complesso coperto ed è troppo stretta per distinguerla come corpo autonomo nel 1911. Una pianta della proprietà e una sezione di rilievo possono chiarire se si tratta di un risvolto del muro, di una tettoia o di parte del corpo principale."
+      },
+      "sourceIds": [
+        "tardivo",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.321767,
+        45.437486
+      ]
+    },
+    {
+      "id": "osm-19269990-7d12b2b93aa272b9",
+      "photoplanPixel": [
+        2315,
+        1631
+      ],
+      "correspondence": "block",
+      "releasedModel": {
+        "tileFeatures": [
+          "35012/23461#1664"
+        ],
+        "wallMeters": 11.0,
+        "capMeters": 11.95
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Campiello del Piovan beside San Giacomo dall’Orio. The selected sliver lies by a lighter passage or piazzetta margin in the aerial. Seek a dated plan at the church-side corner. Use the plot line to decide whether to split the sliver from the adjoining wall.",
+        "it": "Campiello del Piovan, accanto a San Giacomo dall’Orio. La sottile fascia selezionata si trova presso una zona chiara del fotopiano, forse un passaggio o un margine della piazzetta. Cercare una pianta datata dell’angolo verso la chiesa. Il confine del lotto serve a stabilire se separare la fascia dal muro contiguo."
+      },
+      "sourceIds": [
+        "tardivo",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.327352,
+        45.440233
+      ]
+    },
+    {
+      "id": "osm-18047380-829e0c847df7f8c5",
+      "photoplanPixel": [
+        2047,
+        1587
+      ],
+      "correspondence": "partial",
+      "releasedModel": {
+        "tileFeatures": [
+          "35011/23460#2123"
+        ],
+        "wallMeters": 5.0,
+        "capMeters": 5.95
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Lista Vecchia dei Bari / Calle Pugliese, around 1219–1220. An aligned small roof end is visible in the built strip. The attachment and rear line blend with neighboring roofs. Use the Pugliese lane break and two adjacent number points to tie an elevation and separate the roof step.",
+        "it": "Lista Vecchia dei Bari e Calle Pugliese, civici 1219–1220 circa. Nella cortina si distingue l’estremità di un piccolo tetto orientato come il modello. L’attacco e il bordo posteriore si confondono con le coperture vicine. Usare l’imbocco di Calle Pugliese e due civici adiacenti per registrare il prospetto e distinguere il salto di quota del tetto."
+      },
+      "sourceIds": [
+        "tardivo",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.325231,
+        45.441066
+      ]
+    },
+    {
+      "id": "osm-23758130-ab590d35790bad5b",
+      "photoplanPixel": [
+        1922,
+        2225
+      ],
+      "correspondence": "block",
+      "releasedModel": {
+        "tileFeatures": [
+          "35011/23461#1216"
+        ],
+        "wallMeters": 13.0,
+        "capMeters": 13.95
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Tolentini, east of draw 21 and next to the same dark/light roof break. The narrow hooked mass remains unresolved in the aerial. Register the complex as a group, then check this positive-width strip against draw 21 and a measured section for separate eaves.",
+        "it": "Tolentini, a est del campione 21 e vicino allo stesso passaggio fra coperture chiare e scure. Il fotopiano non identifica la stretta sagoma a gomito. Registrare l’intero complesso, poi confrontare la fascia con il campione 21 e con una sezione di rilievo per stabilire se abbia una propria gronda."
+      },
+      "sourceIds": [
+        "tardivo",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.322239,
+        45.437549
+      ]
+    },
+    {
+      "id": "osm-20901570-f24b5564673f517d",
+      "photoplanPixel": [
+        1953,
+        1710
+      ],
+      "correspondence": "partial",
+      "releasedModel": {
+        "tileFeatures": [
+          "35011/23461#1419"
+        ],
+        "wallMeters": 11.0,
+        "capMeters": 11.95
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Campo Santo / Ponte de la Bergama, around civic 920. The nearby bridge, bank and small roof patch give a strong locator. The aerial is insufficient for the quay-facing wall line. Fit both bridge landings and the campo corner to a 1910s lot plan. Use an oblique along Rio Marin for parapet and opening states.",
+        "it": "Campo Santo e Ponte de la Bergama, presso il civico 920. Il ponte, la riva e una piccola copertura permettono di localizzare il sito. Il fotopiano non risolve il filo del muro sulla riva. Registrare gli imbocchi del ponte e l’angolo del campo su una mappa dei lotti degli anni Dieci. Cercare una veduta obliqua lungo il Rio Marin per verificare parapetto e aperture."
+      },
+      "sourceIds": [
+        "tardivo",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.324056,
+        45.440537
+      ]
+    },
+    {
+      "id": "osm-8176808360-747f362c1293cebd",
+      "title": {
+        "en": "Fondamenta Santa Chiara · Casa Sant’Andrea / Nome di Gesù",
+        "it": "Fondamenta Santa Chiara · Casa Sant’Andrea / Nome di Gesù"
+      },
+      "photoplanPixel": [
+        1239,
+        2240
+      ],
+      "correspondence": "review",
+      "releasedModel": {
+        "tileFeatures": [
+          "35010/23461#408"
+        ],
+        "wallMeters": 16.0,
+        "capMeters": 16.95,
+        "ridgeMeters": 17.8
+      },
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Austrian cadastral sheet IV places the model outline partly over earlier built plot 7, west of the church marked A, and partly toward the quay. In the 1808 cadastre, about 173 of 192 m² sampled overlap building 12442. The 1911 photoplan shows rectilinear surfaces beside the waterfront. The station and southern alignments disagree by about 46 m here, beyond the western aerial control points. The southern alignment puts part of the outline in the photographed basin. The earlier plans locate built fabric but leave the 1913 waterfront wall and returns unresolved. The modeled 16 m height is schematic. The frozen sample point sits 1.57 m outside the model wall and centers the sample view.",
+        "it": "Il foglio IV del catasto austriaco colloca la sagoma del modello in parte sulla particella edificata 7, a ovest della chiesa indicata con A, e in parte verso la fondamenta. Nel catasto del 1808, circa 173 dei 192 m² campionati ricadono sull’edificio 12442. Il fotopiano del 1911 mostra superfici rettilinee in prossimità della riva. Oltre i punti di controllo occidentali del fotopiano, l’allineamento della stazione e quello meridionale differiscono qui di circa 46 m. Il secondo colloca parte della sagoma nel bacino fotografato. Le piante precedenti localizzano il tessuto edificato, ma lasciano incerti il muro sulla riva e i suoi risvolti nel 1913. L’altezza di 16 m del modello è schematica. Il punto fisso del campione si trova 1,57 m all’esterno del muro del modello e centra la veduta."
+      },
+      "sourceIds": [
+        "austrian-santa-croce-iv",
+        "cadastre-1808",
+        "tardivo",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.31643,
+        45.438919
+      ]
+    },
+    {
+      "id": "osm-18047380-30d7e22e2f886a84",
+      "photoplanPixel": [
+        2021,
+        2223
+      ],
+      "correspondence": "block",
+      "releasedModel": {
+        "tileFeatures": [
+          "35011/23461#2280"
+        ],
+        "wallMeters": 5.0,
+        "capMeters": 5.95
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Rio delle Muneghete near the Tolentini, opposite the Ramo Cimesin area. Water and adjoining roofs are distinguishable. A small stock edge is close to the canal-side shadow. Use the historic bank, bridge and courtyard to lock the near edge. Obtain a section and a canal-facing view before modeling the wall or roof.",
+        "it": "Rio delle Muneghete presso i Tolentini, di fronte alla zona del Ramo Cimesin. Si distinguono l’acqua e i tetti adiacenti. Un breve bordo del modello è vicino all’ombra sul canale. Registrare il bordo vicino mediante la riva storica, il ponte e la corte. Reperire una sezione e una veduta dal canale prima di modellare muro o tetto."
+      },
+      "sourceIds": [
+        "tardivo",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.323072,
+        45.437347
+      ]
+    },
+    {
+      "id": "osm-20804300-d235e7187328a769",
+      "photoplanPixel": [
+        2057,
+        1754
+      ],
+      "correspondence": "partial",
+      "releasedModel": {
+        "tileFeatures": [
+          "35011/23461#934"
+        ],
+        "wallMeters": 15.0,
+        "capMeters": 15.95,
+        "ridgeMeters": 16.8
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Calle de la Crose / Rio Marin, around civics 897–898. The aerial locates a long covered range parallel to the local movement corridor. Its shoreward foot and inner end are unclear. Locate both eave ends from bridge and lane controls. Seek a 1900–1915 Rio Marin view showing this run and its cadastral frontage.",
+        "it": "Calle de la Crose e Rio Marin, civici 897–898 circa. Il fotopiano individua un lungo corpo coperto parallelo al percorso. Il piede verso la riva e l’estremità interna sono incerti. Localizzare le due estremità di gronda con riferimenti sul ponte e sulla calle. Cercare una veduta del Rio Marin del 1900–1915 che mostri questo corpo e il fronte della particella."
+      },
+      "sourceIds": [
+        "tardivo",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.324802,
+        45.440058
+      ]
+    },
+    {
+      "id": "osm-18047380-6886a55a89dbbb43",
+      "photoplanPixel": [
+        2054,
+        2367
+      ],
+      "correspondence": "block",
+      "releasedModel": {
+        "tileFeatures": [
+          "35011/23462#1829"
+        ],
+        "wallMeters": 5.0,
+        "capMeters": 5.95,
+        "ridgeMeters": 6.8
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Calle de la Madona / Salizada San Pantalon, around 45–45a. The roof group crosses the corner arrangement. The release also selects one 1808 parcel-aligned edge, described below. The atlas registers one approximately 13.6 m west-side edge to EPFL parcel 12134. Grade C covers continuity and the illustrative windows on that edge. Actual 1913 openings remain D. Retain the parcel-edge inference at its stated grade. Check the entire 1913 group against the Malcanton bend and obtain the civic elevation before changing bays.",
+        "it": "Calle de la Madona e Salizada San Pantalon, civici 45–45a circa. Il gruppo di tetti si estende sui due lati dell’angolo. Un tratto occidentale di circa 13,6 m è allineato in modo approssimativo alla particella 12134 del catasto del 1808 (EPFL). Il grado C riguarda la continuità ipotizzata e le finestre illustrative su quel solo tratto. Le aperture del 1913 restano D. Prima di modificare le campate, registrare l’intero gruppo rispetto alla curva del Malcanton e reperire un prospetto identificato per civico."
+      },
+      "sourceIds": [
+        "tardivo",
+        "atlas-modern-massing",
+        "cadastre-1808",
+        "parcel-edge"
+      ],
+      "anchor": [
+        12.322915,
+        45.436425
+      ]
+    },
+    {
+      "id": "osm-19269730-80a352b7b7c8365f",
+      "photoplanPixel": [
+        2414,
+        1510
+      ],
+      "correspondence": "block",
+      "releasedModel": {
+        "tileFeatures": [
+          "35012/23460#1667",
+          "35012/23461#2567"
+        ],
+        "wallMeters": 5.0,
+        "capMeters": 5.95,
+        "ridgeMeters": 6.8
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Sotoportego del Megio and Rio del Megio, around 1767–1768. Several roof planes and a dark internal break lie in the group. The tiny interior ring and the position of the passage remain unresolved. Tie both ends of the sotoportego to a cadastral plan and trace the court before using the stock hole or cutting an opening.",
+        "it": "Sotoportego del Megio e Rio del Megio, civici 1767–1768 circa. Si distinguono più falde e una discontinuità scura interna. Il piccolo vuoto del modello e la posizione del passaggio restano incerti. Registrare entrambi gli imbocchi del sotoportego su una pianta catastale e tracciare la corte prima di utilizzare il vuoto o ricavare un’apertura."
+      },
+      "sourceIds": [
+        "tardivo",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.328558,
+        45.44074
+      ]
+    },
+    {
+      "id": "osm-20804300-515df4620d692d1c",
+      "photoplanPixel": [
+        2266,
+        1680
+      ],
+      "correspondence": "block",
+      "releasedModel": {
+        "tileFeatures": [
+          "35011/23461#1106",
+          "35012/23461#993"
+        ],
+        "wallMeters": 15.0,
+        "capMeters": 15.95,
+        "ridgeMeters": 16.8
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Ruga Bela west of Ponte Ruga Bella, around 1081–1082. The near-bank cluster is visible. A 15 m eave and the full four-sided stock ring are unsupported. Fix the west bridge landing and the street junction before assigning a window count to the bridge-facing return.",
+        "it": "Ruga Bela a ovest di Ponte Ruga Bella, civici 1081–1082 circa. Si vede il gruppo presso la riva. Restano senza riscontro la gronda a 15 m e l’intero perimetro quadrangolare del modello. Registrare l’imbocco occidentale del ponte e l’incrocio prima di assegnare un numero di finestre al risvolto verso il ponte."
+      },
+      "sourceIds": [
+        "tardivo",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.326791,
+        45.440044
+      ]
+    },
+    {
+      "id": "osm-18047380-71a9571b6ec9b00c",
+      "photoplanPixel": [
+        2336,
+        1813
+      ],
+      "correspondence": "partial",
+      "releasedModel": {
+        "tileFeatures": [
+          "35012/23461#2130"
+        ],
+        "wallMeters": 5.0,
+        "capMeters": 5.95
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Calle de le Oche, near Ponte de le Oche and 1029–1030. A small oblique covered wedge lies in the same row. The narrow tip and exact rear separation are unverified. Use both bridge and lane corners for the wedge, then verify the gable and any lane-side doorway from a dated oblique.",
+        "it": "Calle de le Oche, presso il ponte omonimo e i civici 1029–1030. Nella stessa fila si distingue un piccolo corpo coperto obliquo a cuneo. La punta e il confine posteriore restano incerti. Registrare il corpo usando gli angoli del ponte e della calle. Verificare il timpano e l’eventuale porta sulla calle mediante una veduta obliqua datata."
+      },
+      "sourceIds": [
+        "tardivo",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.326981,
+        45.439107
+      ]
+    },
+    {
+      "id": "osm-20804300-4c5e4f6456fe6ffd",
+      "photoplanPixel": [
+        2195,
+        1681
+      ],
+      "correspondence": "block",
+      "releasedModel": {
+        "tileFeatures": [
+          "35011/23461#1121"
+        ],
+        "wallMeters": 15.0,
+        "capMeters": 15.95,
+        "ridgeMeters": 16.8
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Ruga Vechia / Ramo Orsetti, around 1448. The group adjoins the campo and neighboring open ground. All eight individual wall vertices remain open. Match the two lane turns and test whether the east-facing edge is a separate wing before making a roof or façade change.",
+        "it": "Ruga Vechia e Ramo Orsetti, presso il civico 1448. Il gruppo confina con il campo e altri spazi aperti. Restano incerti tutti gli otto vertici del muro. Registrare le due svolte della calle e verificare se il bordo orientale appartenga a un’ala distinta prima di intervenire su tetto o facciata."
+      },
+      "sourceIds": [
+        "tardivo",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.326186,
+        45.440191
+      ]
+    },
+    {
+      "id": "osm-20901570-689747e2660c720a",
+      "photoplanPixel": [
+        2032,
+        1704
+      ],
+      "correspondence": "block",
+      "releasedModel": {
+        "tileFeatures": [
+          "35011/23461#1401"
+        ],
+        "wallMeters": 11.0,
+        "capMeters": 11.95
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Sotoportego dei Squelini, around civic 905. The compact tile ring lies among multiple adjoining covers. The covered passage itself is below the usable plan detail. Survey both mouths of the sotoportego and compare drawings with draw 26 before assigning bays or a passage cut.",
+        "it": "Sotoportego dei Squelini, presso il civico 905. Il piccolo perimetro del modello ricade fra più coperture contigue. Il fotopiano non consente di distinguere il passaggio coperto. Rilevare entrambi gli imbocchi e confrontare i disegni con il campione 26 prima di assegnare campate o aprire un varco."
+      },
+      "sourceIds": [
+        "tardivo",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.32475,
+        45.440405
+      ]
+    },
+    {
+      "id": "osm-23758130-6578b66d05e976c4",
+      "photoplanPixel": [
+        1918,
+        2224
+      ],
+      "correspondence": "block",
+      "releasedModel": {
+        "tileFeatures": [
+          "35011/23461#1234"
+        ],
+        "wallMeters": 13.0,
+        "capMeters": 13.95
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Tolentini, west of draw 10. The aerial puts the same roof-edge contrast in the area. Attribution of the 5.5 m-wide proxy and the adjoining strip remains uncertain. Keep the two IDs distinct while seeking a complex section through this sliver and the draw 10 edge. Require a separate attribution for openings.",
+        "it": "Tolentini, a ovest del campione 10. Il fotopiano mostra lo stesso contrasto lungo il margine del tetto. Restano incerti l’attribuzione della fascia larga 5,5 m e il suo rapporto con quella adiacente. Mantenere distinti i due identificativi e cercare una sezione del complesso che attraversi questa fascia e il bordo del campione 10. Per le aperture occorre un’attribuzione specifica."
+      },
+      "sourceIds": [
+        "tardivo",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.322201,
+        45.437562
+      ]
+    },
+    {
+      "id": "osm-18047380-410130edb3059d4f",
+      "title": {
+        "en": "Fondamenta Rizzi · Procuratie",
+        "it": "Fondamenta Rizzi · Procuratie"
+      },
+      "photoplanPixel": [
+        1675,
+        2659
+      ],
+      "correspondence": "review",
+      "releasedModel": {
+        "tileFeatures": [
+          "35010/23462#1119"
+        ],
+        "wallMeters": 5.0,
+        "capMeters": 5.95,
+        "ridgeMeters": 6.8
+      },
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Around civic 312. Austrian cadastral sheet VIII shows separate frontage units, including plots 114, 117, 118 and 121, with open plots behind. The 1808 cadastre also shows buildings, courts and streets within the sampled model outline. In the 1911 photoplan, separated roof fragments and a pale corridor are visible. The corridor falls within the outline in both aerial alignments, while trees and shadow obscure the ends of a possible roof return. Read the roof fragments and open run separately. The corridor’s use and exact edges, the wall outlines and any historical counterpart to the two small model holes remain unresolved.",
+        "it": "Presso il civico 312. Il foglio VIII del catasto austriaco mostra più unità lungo il fronte, fra cui le particelle 114, 117, 118 e 121, con scoperti retrostanti. Anche il catasto del 1808 mostra edifici, corti e strade all’interno della sagoma campionata del modello. Nel fotopiano del 1911 si distinguono frammenti di copertura separati e una fascia chiara fra di essi. La fascia ricade nella sagoma con entrambi gli allineamenti del fotopiano. Alberi e ombre nascondono le estremità di un possibile risvolto del tetto. I frammenti di tetto e la fascia aperta vanno letti separatamente. Restano da stabilire l’uso e i margini esatti della fascia, i perimetri murari e l’eventuale corrispondenza storica dei due piccoli vuoti del modello."
+      },
+      "sourceIds": [
+        "austrian-santa-croce-viii",
+        "cadastre-1808",
+        "tardivo",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.318836,
+        45.435501
+      ]
+    },
+    {
+      "id": "osm-20901570-d61496d454a9c9ae",
+      "photoplanPixel": [
+        2240,
+        1648
+      ],
+      "correspondence": "block",
+      "releasedModel": {
+        "tileFeatures": [
+          "35011/23461#1694",
+          "35012/23461#1533"
+        ],
+        "wallMeters": 11.0,
+        "capMeters": 11.95,
+        "ridgeMeters": 12.8
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Ruga Vechia by Ponte Ruga Vechia, around 1445. The stepped boundary between this wall and draw 30 remains unclear in the roof texture. Both tile fragments represent one ID. Register the junction and an address-based elevation, then recover the edge using both tiles before substituting a 1913 footprint.",
+        "it": "Ruga Vechia presso il ponte omonimo, intorno al civico 1445. Il fotopiano non chiarisce il confine a gradini tra questo muro e il campione 30. I due frammenti nelle tessere hanno un solo identificativo. Registrare l’incrocio e un prospetto identificato per civico, poi ricostruire il bordo da entrambe le tessere prima di sostituirlo con un perimetro del 1913."
+      },
+      "sourceIds": [
+        "tardivo",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.326672,
+        45.440294
+      ]
+    },
+    {
+      "id": "osm-20804300-bc10eaa01b1fa0c7",
+      "photoplanPixel": [
+        2176,
+        1656
+      ],
+      "correspondence": "partial",
+      "releasedModel": {
+        "tileFeatures": [
+          "35011/23461#1139"
+        ],
+        "wallMeters": 15.0,
+        "capMeters": 15.95,
+        "ridgeMeters": 16.8
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Ramo Orsetti / Ruga Vechia, around 1421b–1422. The longer covered axis and a return have parallels in the photoplan. The irregular twenty-vertex modern perimeter requires separate checks at each return. Trace the long run and the inner return independently. Find a dated Ramo Orsetti photograph or alteration plan before cutting openings.",
+        "it": "Ramo Orsetti e Ruga Vechia, civici 1421b–1422 circa. L’asse coperto principale e un risvolto trovano riscontro nel fotopiano. Il perimetro moderno irregolare ha venti vertici e ogni risvolto richiede verifica. Tracciare separatamente il corpo lungo e il risvolto interno. Cercare una fotografia datata del Ramo Orsetti o una pianta delle trasformazioni prima di ricavare aperture."
+      },
+      "sourceIds": [
+        "tardivo",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.32611,
+        45.440381
+      ]
+    },
+    {
+      "id": "osm-20804300-ee8aaa2a706ecfd2",
+      "photoplanPixel": [
+        2112,
+        1609
+      ],
+      "correspondence": "partial",
+      "releasedModel": {
+        "tileFeatures": [
+          "35011/23460#908",
+          "35011/23461#1013"
+        ],
+        "wallMeters": 15.0,
+        "capMeters": 15.95,
+        "ridgeMeters": 16.8
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Ramo Terzo Gallion, around 1143–1144. A compact covered patch is compatible with the approximate stock corner. The other tile contributes a buffered copy of the wall. Tie the Gallion/San Simeon junction to the parcel plan and verify an eave break. Treat the small cap as a height placeholder.",
+        "it": "Ramo Terzo Gallion, civici 1143–1144 circa. Una piccola zona coperta è compatibile con la posizione approssimativa dell’angolo. La seconda tessera comprende una copia del muro nella fascia di sovrapposizione. Registrare l’incrocio Gallion–San Simeon sulla mappa particellare e verificare il salto di gronda. La piccola copertura indica solo un’altezza convenzionale."
+      },
+      "sourceIds": [
+        "tardivo",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.325708,
+        45.440795
+      ]
+    },
+    {
+      "id": "osm-18047380-ee3eed6c1b784b69",
+      "photoplanPixel": [
+        2018,
+        1705
+      ],
+      "correspondence": "block",
+      "releasedModel": {
+        "tileFeatures": [
+          "35011/23461#2744"
+        ],
+        "wallMeters": 5.0,
+        "capMeters": 5.95
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Sotoportego dei Squelini, near civics 906–907 and draw 20. The aerial shows a continuous roof texture and leaves relative association uncertain. Resolve the two numbered parcels and the passage before applying a roof split or inferred door to either mass.",
+        "it": "Sotoportego dei Squelini, presso i civici 906–907 e il campione 20. Nel fotopiano le coperture appaiono continue e la loro attribuzione ai due corpi resta incerta. Identificare le due particelle numerate e il passaggio prima di dividere la copertura o ipotizzare una porta su uno dei due corpi."
+      },
+      "sourceIds": [
+        "tardivo",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.324624,
+        45.44043
+      ]
+    },
+    {
+      "id": "osm-20901570-4e6c1c8a84a26e50",
+      "photoplanPixel": [
+        2199,
+        1748
+      ],
+      "correspondence": "partial",
+      "releasedModel": {
+        "tileFeatures": [
+          "35011/23461#1662"
+        ],
+        "wallMeters": 11.0,
+        "capMeters": 11.95,
+        "ridgeMeters": 12.8
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Campo dei Tedeschi / Ramo va in Campo, around 1065–1066. A compact roof patch near the campo supports a possible position. Shadows obscure the southwest corner and returns. Use both campo edges and a dated photograph facing the probable short frontage. Check the roof pitch independently.",
+        "it": "Campo dei Tedeschi e Ramo va in Campo, civici 1065–1066 circa. Una piccola copertura vicina al campo indica una posizione possibile. Le ombre nascondono l’angolo sud-occidentale e i risvolti. Usare entrambi i margini del campo e una fotografia datata rivolta verso il probabile fronte corto. Verificare a parte la pendenza del tetto."
+      },
+      "sourceIds": [
+        "tardivo",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.326017,
+        45.439784
+      ]
+    },
+    {
+      "id": "osm-1388413090-e3efa9a3d81974f3",
+      "photoplanPixel": [
+        2143,
+        2419
+      ],
+      "correspondence": "partial",
+      "releasedModel": {
+        "tileFeatures": [
+          "35011/23462#1510"
+        ],
+        "wallMeters": 7.0,
+        "capMeters": 7.95,
+        "ridgeMeters": 8.8
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Corte Barbo / Malcanton, around 16–18. The compact covering occupies a compatible part of the corner block. The Malcanton bank and inner eave need a local tie south of the aerial seam. Match the Barbo passage and canal turn to a dated plan and obtain a front/return view for opening and trim attribution.",
+        "it": "Corte Barbo e Malcanton, civici 16–18 circa. La copertura compatta occupa una parte compatibile dell’isolato d’angolo. La riva del Malcanton e la gronda interna richiedono una registrazione locale a sud della giunzione del mosaico. Far corrispondere il passaggio di Corte Barbo e la curva del canale a una pianta datata. Per attribuire aperture e finiture occorre una veduta del fronte e del risvolto."
+      },
+      "sourceIds": [
+        "tardivo",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.323503,
+        45.435922
+      ]
+    },
+    {
+      "id": "osm-20804300-e5f3a4eb74313993",
+      "photoplanPixel": [
+        2280,
+        1708
+      ],
+      "correspondence": "partial",
+      "releasedModel": {
+        "tileFeatures": [
+          "35011/23461#1096",
+          "35012/23461#979"
+        ],
+        "wallMeters": 15.0,
+        "capMeters": 15.95,
+        "ridgeMeters": 16.8
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Ruga Bela east of Ponte Ruga Bella / San Zan Degolà. The narrow run is compatible with multiple roof planes along the bank. The release combines the offsets into one wall ID. Register the east bridge landing and the canal shoulder. Separate short returns only where a period drawing or identifiable canal exposure supports them.",
+        "it": "Ruga Bela a est di Ponte Ruga Bella, presso San Zan Degolà. Il corpo stretto è compatibile con più falde lungo la riva. Il modello riunisce gli sfalsamenti in un solo muro. Registrare l’imbocco orientale del ponte e la spalla del canale. Separare i brevi risvolti solo dove lo consenta un disegno d’epoca o una fotografia dal canale identificabile."
+      },
+      "sourceIds": [
+        "tardivo",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.326828,
+        45.439852
+      ]
+    },
+    {
+      "id": "osm-20901570-b187671f42849d7e",
+      "photoplanPixel": [
+        2244,
+        1667
+      ],
+      "correspondence": "block",
+      "releasedModel": {
+        "tileFeatures": [
+          "35011/23461#1685",
+          "35012/23461#1524"
+        ],
+        "wallMeters": 11.0,
+        "capMeters": 11.95,
+        "ridgeMeters": 12.8
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Ruga Vechia, around 1453–1454 and immediately south of draw 23. The roof fabric appears continuous at this scale. The parcel break between the two remains unresolved. Match both civic fronts and the rear court to a correction sheet and keep the north/south ownership separate at the seam.",
+        "it": "Ruga Vechia, civici 1453–1454 circa, subito a sud del campione 23. A questa scala le coperture appaiono continue. Il confine particellare fra i due campioni resta incerto. Registrare entrambi i fronti identificati per civico e la corte posteriore su un foglio di rettifica catastale, mantenendo distinte le proprietà a nord e a sud lungo la giunzione."
+      },
+      "sourceIds": [
+        "tardivo",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.326648,
+        45.440172
+      ]
+    },
+    {
+      "id": "osm-19269730-08bc03386065c579",
+      "photoplanPixel": [
+        2409,
+        1332
+      ],
+      "correspondence": "envelope",
+      "releasedModel": {
+        "tileFeatures": [
+          "35012/23460#2152"
+        ],
+        "wallMeters": 5.0,
+        "capMeters": 5.95,
+        "ridgeMeters": 6.8
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Fondaco del Megio, west range and canal front. OSM way 138842026 covers 98.9% of the vector footprint in a 500 × 500 cell-center overlay. The 1911 mosaic resolves the L-shaped covered extent at the canal and Rio del Megio corner. The roof extent supports approximate massing (C). Ridge arrangement, wall base and eaves remain open. Replace the generic cap after a local aerial fit and a dated section. Seek a registered photograph covering the full canal face and the Rio del Megio return before modeling any brick, stone trim or apertures.",
+        "it": "Fondaco del Megio, corpo occidentale e fronte sul canale. In una griglia di 500 × 500 celle, valutata al centro di ciascuna cella, la sagoma OSM 138842026 copre il 98,9% del perimetro vettoriale in termini di superficie. Il mosaico del 1911 mostra la copertura a L all’angolo con il Rio del Megio. La sua estensione sostiene una volumetria approssimativa (C). Restano incerti colmi, piede del muro e gronde. Per sostituire la copertura generica occorrono una registrazione locale del fotopiano e una sezione datata. Prima di modellare mattoni, finiture lapidee o aperture serve una fotografia registrata che mostri l’intero fronte sul canale e il risvolto sul Rio del Megio."
+      },
+      "sourceIds": [
+        "tardivo",
+        "atlas-modern-massing",
+        "megio"
+      ],
+      "anchor": [
+        12.329054,
+        45.441807
+      ]
+    }
+  ],
+  "mandatory": [
+    {
+      "id": "lagoon-railway-bridge",
+      "grades": {
+        "position": "N",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "note": {
+        "en": "1846 opening event. The 1911 mosaic and 1913 plan locate the dual-track railway landfall. The 1913 approach is a flat ribbon. Datum, piers, parapets and span openings in 1913 require a near-date elevation.",
+        "it": "Apertura del 1846. Il mosaico del 1911 e la pianta del 1913 localizzano l’arrivo dei due binari. Nel 1913 l’accesso è disegnato in piano. Verificare quota, pile, parapetti e luci delle arcate su un prospetto vicino alla data."
+      },
+      "sourceIds": [
+        "railway",
+        "tardivo",
+        "baedeker-plan"
+      ]
+    },
+    {
+      "id": "late-port-moorage",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "N",
+        "appearance": "N",
+        "date": "C"
+      },
+      "note": {
+        "en": "The guidebook shows developed slips and moorage. The water polygon is approximate. Quay positions, elevations, masonry, coping and equipment remain unresolved.",
+        "it": "La guida mostra bacini e ormeggi. Il poligono d’acqua è approssimativo. Restano da verificare posizione, quote, muratura, coronamento e attrezzature delle banchine."
+      },
+      "sourceIds": [
+        "baedeker-plan"
+      ]
+    },
+    {
+      "id": "pedestrian-terminal-before-road",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "N",
+        "appearance": "N",
+        "date": "C"
+      },
+      "note": {
+        "en": "The 1911 mosaic shows the railway peninsula and the inner arm before the road. Refit both banks and the Santa Chiara turning corner before inferring ground or building changes. Quay levels and facing remain open.",
+        "it": "Il mosaico del 1911 mostra la penisola ferroviaria e il ramo interno prima della strada. Riallineare le due rive e la curva di Santa Chiara prima di dedurre cambiamenti di suolo o edifici. Quote e paramento delle banchine restano da verificare."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan"
+      ]
+    },
+    {
+      "id": "ponte-della-costituzione",
+      "grades": {
+        "position": "C",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "note": {
+        "en": "The period sources show an open canal at the later Constitution Bridge site. The bridge has a 2008-and-later gate. Its fabric, roof and structure are inapplicable here.",
+        "it": "Le fonti del periodo mostrano il canale aperto nel sito del futuro ponte della Costituzione. Il ponte compare dal 2008. Materiali, copertura e struttura non sono pertinenti per il 1913."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan",
+        "costituzione"
+      ]
+    },
+    {
+      "id": "ponte-della-costituzione-2007",
+      "grades": {
+        "position": "N",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "note": {
+        "en": "Future event. Sections arrived by barge on 28 July 2007. Geometry and materials are inapplicable to the 1913 event record.",
+        "it": "Evento futuro. Le sezioni arrivarono su chiatta il 28 luglio 2007. Geometria e materiali non sono pertinenti per questa scheda del 1913."
+      },
+      "sourceIds": [
+        "costituzione"
+      ]
+    },
+    {
+      "id": "ponte-della-costituzione-2008",
+      "grades": {
+        "position": "N",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "note": {
+        "en": "Future event. The bridge was inaugurated on 11 September 2008, the edition boundary for the crossing.",
+        "it": "Evento futuro. Il ponte fu inaugurato l’11 settembre 2008, soglia di comparsa dell’attraversamento nell’atlante."
+      },
+      "sourceIds": [
+        "costituzione"
+      ]
+    },
+    {
+      "id": "rail-port-track-0",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "C"
+      },
+      "note": {
+        "en": "Western port route. The guidebook and mosaic show branching rail corridors. Verify the switch, centerline, endpoint, vertical grade, rails, sleepers and ballast on a dated engineering sheet.",
+        "it": "Tracciato portuale occidentale. Guida e mosaico mostrano diramazioni. Verificare scambio, asse, capolinea, pendenza, rotaie, traverse e massicciata su un elaborato datato."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan"
+      ]
+    },
+    {
+      "id": "rail-port-track-1",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "C"
+      },
+      "note": {
+        "en": "Second port route. The model shares three nodes with the first route before branching east. Check the turnout and endpoint separately. Rail profiles and fittings remain open.",
+        "it": "Secondo tracciato portuale. Nel modello condivide tre nodi con il primo e poi si dirama a est. Verificare separatamente scambio e capolinea. Restano da accertare profili delle rotaie e accessori."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan"
+      ]
+    },
+    {
+      "id": "san-stae",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "C",
+        "date": "B"
+      },
+      "note": {
+        "en": "The 1911 aerial supports the roof grouping. Pitch, cover and measured height and outline remain open. Bellotto and Perini depict the pale canal front, giant order, cornices, central round-headed portal, niches and pediment oculus. Those observations are B for their source dates, with C for broad continuity to 1913. Register the canal face before deriving portal depth, trim or restored appearance.",
+        "it": "La ripresa del 1911 documenta il gruppo di tetti. Pendenze, manto, altezza misurata e perimetro restano aperti. Bellotto e Perini mostrano il fronte chiaro sul canale, l’ordine gigante, i cornicioni, il portale centrale ad arco, le nicchie e l’oculo. Le osservazioni valgono B alle loro date e C per la continuità generale al 1913. Registrare il fronte prima di dedurre profondità, cornici o stato di restauro."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan",
+        "san-stae",
+        "perini",
+        "bellotto"
+      ]
+    },
+    {
+      "id": "san-stae-1127",
+      "grades": {
+        "position": "N",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "C"
+      },
+      "note": {
+        "en": "The local history cites 1127 as the earliest attestation of the predecessor. The foundation and original legal instrument remain to be checked. The 1913 front belongs to a later phase.",
+        "it": "La storia locale cita il 1127 come prima attestazione del predecessore. Restano da verificare la fondazione e il documento originale. Il fronte del 1913 appartiene a una fase successiva."
+      },
+      "sourceIds": [
+        "san-stae"
+      ]
+    },
+    {
+      "id": "san-stae-1709",
+      "grades": {
+        "position": "N",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "note": {
+        "en": "The local history dates Rossi’s façade design to 1709. Bellotto and Perini show the standing composition later. Moulding sections and restoration state in 1913 remain open.",
+        "it": "La storia locale data al 1709 il progetto di facciata di Rossi. Bellotto e Perini mostrano la composizione in opera più tardi. Sezioni delle modanature e stato di restauro nel 1913 restano da verificare."
+      },
+      "sourceIds": [
+        "san-stae",
+        "perini",
+        "bellotto"
+      ]
+    },
+    {
+      "id": "santa-lucia-1861",
+      "grades": {
+        "position": "N",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "note": {
+        "en": "The former church was demolished in 1861. The earlier passenger station is a separate feature. The 1911 aerial places about 99.2 m of frontage southwest of Scalzi, 104.6 m from the nearest edge of the inland proxy. The proxy’s 9 m wall is schematic. A postcard postmarked 6 October 1909 shows the arcaded station front. The photograph was taken by that date. Continuity of this front to 1913 is inferred (C). The whole wall base, height, roof, materials, trim and openings remain D.",
+        "it": "La chiesa precedente fu demolita nel 1861. La vecchia stazione passeggeri è un elemento distinto. Il fotopiano del 1911 mostra circa 99,2 m di fronte a sud-ovest degli Scalzi, a 104,6 m dal bordo più vicino del volume interno del modello. Il muro di 9 m è schematico. Una cartolina con timbro postale del 6 ottobre 1909 mostra il fronte ad arcate della stazione. La fotografia risale al più tardi a quella data. La permanenza del fronte nel 1913 è inferita (C). Per il 1913, piede, altezza, tetto, materiali, cornici e aperture restano D."
+      },
+      "sourceIds": [
+        "demolition",
+        "bonaldi",
+        "tardivo",
+        "santa-lucia-postcard-1909"
+      ]
+    },
+    {
+      "id": "santa-lucia-1934",
+      "grades": {
+        "position": "N",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "note": {
+        "en": "Future event. The 1934 design competition and subsequent Mazzoni–Vallot collaboration belong to the later station. The competition supplies no 1913 dimensions.",
+        "it": "Evento futuro. Il concorso del 1934 e la successiva collaborazione Mazzoni–Vallot riguardano la stazione più tarda. Il concorso non fornisce misure per il 1913."
+      },
+      "sourceIds": [
+        "station"
+      ]
+    },
+    {
+      "id": "western-docks-before-twentieth-century-extensions",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "N",
+        "appearance": "N",
+        "date": "C"
+      },
+      "note": {
+        "en": "The 1913 plan shows moles and basins. The offshore closing edge is schematic. Locate quay extensions and elevations on engineering sheets before refining the water mask.",
+        "it": "La pianta del 1913 mostra moli e bacini. Il bordo di chiusura in laguna è schematico. Localizzare prolungamenti e quote delle banchine su disegni tecnici prima di affinare la maschera d’acqua."
+      },
+      "sourceIds": [
+        "baedeker-plan"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "osm-20804300-0bbe2e9068a1bad4",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "B",
+        "appearance": "B",
+        "date": "C"
+      },
+      "note": {
+        "en": "San Simeon Piccolo portico. The two October 1912 angles show pale dressed stone, rakes, tympanum, cornices, capitals and open column bays, with a front gable and part of its slope. The 15 m model wall is schematic. Covering, rear slope, stone type, exact dimensions and recessed doorway remain D.",
+        "it": "Portico di San Simeon Piccolo. Le due riprese dell’ottobre 1912 mostrano pietra chiara lavorata, spioventi, timpano, cornicioni, capitelli e campate aperte tra le colonne, oltre al frontone e a parte della falda. Il muro di 15 m è schematico. Restano D manto, falda posteriore, tipo di pietra, misure e porta arretrata."
+      },
+      "sourceIds": [
+        "simeon-4011",
+        "simeon-4029",
+        "atlas-modern-massing"
+      ]
+    },
+    {
+      "id": "osm-8154422150-df3a776b84ba4d50",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "B",
+        "appearance": "B",
+        "date": "C"
+      },
+      "note": {
+        "en": "San Simeon Piccolo drum. The October 1912 images show mottled grey wall surfaces, a pale cornice, near openings and a cool grey seamed dome covering. A 4 029 shows the lantern and cap. The 30 m wall and 31.8 m model ridge are schematic. Alloy, far covering, rear wall and metric levels remain D.",
+        "it": "Tamburo di San Simeon Piccolo. Le riprese dell’ottobre 1912 mostrano muri grigi variegati, una cornice chiara, aperture vicine e un manto aggraffato di colore grigio freddo. A 4 029 mostra lanterna e sommità. Il muro di 30 m e il colmo di 31,8 m sono schematici. Lega, manto lontano, muro posteriore e quote restano D."
+      },
+      "sourceIds": [
+        "simeon-4011",
+        "simeon-4029",
+        "atlas-modern-massing"
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "en": "The local bank comparison leaves the draw 4 cut unsupported. Obtain dated premises or estate plans for the bank and court at draw 6, the waterfront walls at draw 12 and the roofs and passages at draw 22. Check the station passenger frontage and the three separate western water masks before applying geometry edits.",
+      "it": "Il riscontro locale della riva non giustifica il taglio al n. 4. Reperire piante datate dei fabbricati o delle proprietà per la riva e la corte al n. 6, i muri sulla riva al n. 12 e le coperture e i passaggi al n. 22. Verificare il fronte della stazione passeggeri e le tre maschere d’acqua occidentali prima di intervenire sulle geometrie."
+    },
+    {
+      "en": "Fit the Fondaco del Megio roof envelope independently and find a dated section and matching canal and rio elevations before replacing the 5 m wall proxy or assigning finishes and openings.",
+      "it": "Registrare separatamente l’ingombro di copertura del Fondaco del Megio. Cercare una sezione datata e prospetti corrispondenti sul canale e sul rio prima di sostituire il muro schematico di 5 m o assegnare finiture e aperture."
+    },
+    {
+      "en": "Match San Stae’s portal and oculus to the canal elevation and keep its roof outline as a separate observation. Obtain a measured portico and drum section for San Simeon Piccolo.",
+      "it": "Registrare portale e oculo di San Stae sul prospetto del canale e documentare separatamente la sagoma di copertura. Reperire una sezione misurata di portico e tamburo di San Simeon Piccolo."
+    },
+    {
+      "en": "Resolve individual construction and continuity dates, wall lines, roof sections and covering, wall finishes, trim and openings. Extend the inventory before scoring historical approval.",
+      "it": "Verificare date di costruzione e continuità, tracciati murari, sezioni e manti, finiture, cornici e aperture dei singoli edifici. Completare l’inventario prima di assegnare il punteggio di approvazione storica."
+    }
+  ],
+  "sources": {
+    "baedeker-plan": {
+      "title": {
+        "en": "Baedeker, Venice guidebook plan, 1913",
+        "it": "Baedeker, pianta di Venezia, 1913"
+      },
+      "url": "https://maps.lib.utexas.edu/maps/historical/venezia_italy_1913.jpg"
+    },
+    "cadastre-1808": {
+      "title": {
+        "en": "EPFL / ASVe, Napoleonic cadastre, 1808",
+        "it": "EPFL / ASVe, catasto napoleonico, 1808"
+      },
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "credit": "CC BY 4.0"
+    },
+    "austrian-santa-croce-iv": {
+      "title": {
+        "en": "ASVe, Austrian cadastre, Santa Croce, sheet IV · ASVe MA 003264",
+        "it": "ASVe, catasto austriaco, Santa Croce, foglio IV · ASVe MA 003264"
+      },
+      "url": "https://asve.arianna4.cloud/patrimonio/e60bba02-9ebe-4644-8048-7c967a2e45a1"
+    },
+    "austrian-santa-croce-v": {
+      "title": {
+        "en": "ASVe, Austrian cadastre, Santa Croce, sheet V · ASVe MA 003265",
+        "it": "ASVe, catasto austriaco, Santa Croce, foglio V · ASVe MA 003265"
+      },
+      "url": "https://asve.arianna4.cloud/patrimonio/65e15054-38bc-44ec-87c0-15e5b9ffdd47"
+    },
+    "austrian-santa-croce-viii": {
+      "title": {
+        "en": "ASVe, Austrian cadastre, Santa Croce, sheet VIII",
+        "it": "ASVe, catasto austriaco, Santa Croce, foglio VIII"
+      },
+      "url": "https://asve.arianna4.cloud/patrimonio/64b35686-e197-4b58-bfef-c18c1b05bd2b"
+    },
+    "atlas-modern-massing": {
+      "title": {
+        "en": "Atlas city bake and generated roofs",
+        "it": "Elaborazione urbana e tetti generati dell’atlante"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00/docs/city-geography.md"
+    },
+    "tardivo": {
+      "title": {
+        "en": "Tardivo balloon photoplan, 1911",
+        "it": "Fotopiano da pallone di Tardivo, 1911"
+      },
+      "url": "https://www.conoscerevenezia.it/?p=123301",
+      "credit": "Comune di Venezia, CC BY-NC-SA 4.0"
+    },
+    "parcel-edge": {
+      "title": {
+        "en": "Edition-masked domestic parcel edges",
+        "it": "Bordi di particella degli edifici ordinari per edizione"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00/data/domestic-period-edges.json"
+    },
+    "megio": {
+      "title": {
+        "en": "OpenStreetMap, Fondaco del Megio outline",
+        "it": "OpenStreetMap, sagoma del Fondaco del Megio"
+      },
+      "url": "https://www.openstreetmap.org/way/138842026",
+      "credit": "© OpenStreetMap contributors, ODbL 1.0"
+    },
+    "railway": {
+      "title": {
+        "en": "Basso, inaugural railway publication, 1846",
+        "it": "Basso, pubblicazione inaugurale della ferrovia, 1846"
+      },
+      "url": "https://archive.org/details/bub_gb_zz3e2wlZxi0C/page/n1/mode/1up"
+    },
+    "costituzione": {
+      "title": {
+        "en": "Venice Tourism, Constitution Bridge chronology",
+        "it": "Venice Tourism, cronologia del ponte della Costituzione"
+      },
+      "url": "https://www.venice-tourism.com/en/places/santa-croce-district/constitution-bridge-aka-calatrava-bridge"
+    },
+    "san-stae": {
+      "title": {
+        "en": "Venice Tourism, San Stae history",
+        "it": "Venice Tourism, storia di San Stae"
+      },
+      "url": "https://www.venice-tourism.com/en/luoghi/santa-croce-district/san-stae-church"
+    },
+    "perini": {
+      "title": {
+        "en": "Perini, San Stae, album plate 87, c. 1855–70",
+        "it": "Perini, San Stae, tavola 87 dell’album, ca. 1855–70"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:(Recueil.)_Vues_de_Venise_-_btv1b8432876d_(087_of_113).jpg"
+    },
+    "bellotto": {
+      "title": {
+        "en": "Bellotto, San Stae, 1738–40",
+        "it": "Bellotto, San Stae, 1738–40"
+      },
+      "url": "https://www.wga.hu/html/b/bellotto/1/bello102.html"
+    },
+    "demolition": {
+      "title": {
+        "en": "Venice Tourism, Santa Lucia demolition chronology",
+        "it": "Venice Tourism, cronologia della demolizione di Santa Lucia"
+      },
+      "url": "https://www.venice-tourism.com/en/places/cannaregio-district/church-san-geremia-and-grave-santa-lucia"
+    },
+    "bonaldi": {
+      "title": {
+        "en": "Bonaldi, former Santa Lucia church, 1861",
+        "it": "Bonaldi, antica chiesa di Santa Lucia, 1861"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Chiesa_Santa_Lucia_Venezia_foto_Bonaldi_1861.jpg"
+    },
+    "station": {
+      "title": {
+        "en": "Grandi Stazioni, Venezia Santa Lucia",
+        "it": "Grandi Stazioni, Venezia Santa Lucia"
+      },
+      "url": "https://www.grandistazioni.it/it/le-nostre-stazioni/venezia-s--lucia.html"
+    },
+    "simeon-4011": {
+      "title": {
+        "en": "Auguste Léon, October 1912, A 4 011",
+        "it": "Auguste Léon, ottobre 1912, A 4 011"
+      },
+      "url": "https://collections.albert-kahn.hauts-de-seine.fr/document/eglise-san-simeon-piccolo/617a7a43cf8b8968b337e659",
+      "credit": "Archives de la Planète, musée Albert-Kahn, CC0"
+    },
+    "simeon-4029": {
+      "title": {
+        "en": "Auguste Léon, October 1912, A 4 029",
+        "it": "Auguste Léon, ottobre 1912, A 4 029"
+      },
+      "url": "https://collections.albert-kahn.hauts-de-seine.fr/document/eglise-san-simeon-piccolo/617a7a43cf8b8968b337e733",
+      "credit": "Archives de la Planète, musée Albert-Kahn, CC0"
+    },
+    "santa-lucia-postcard-1909": {
+      "title": {
+        "en": "Venezia · La Stazione, postcard postmarked 6 October 1909",
+        "it": "Venezia · La Stazione, cartolina con timbro postale del 6 ottobre 1909"
+      },
+      "url": "https://www.delcampe.net/en_GB/collectables/postcards/italy/venezia-venice/venezia-la-stazione-carte-postale-postcard-2677200584.html"
+    }
+  }
+}

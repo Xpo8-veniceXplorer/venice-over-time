@@ -39,4 +39,6 @@ npm run preview
 
 To run the browser suite with a local Chrome installation, set `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome`. The build validates source records, footprints, tile availability and bilingual observations. Serve the contents of `dist/` at the root of a static host. Preserve its directories and serve both language index files. Publish the complete build together. A previous build or Git revision reproduces the previous collection.
 
+Archive permissions, purchases, the physical-phone run, public deployment and optional specialist reviews need a person. They are listed with their status and drafts in [Human-only actions](docs/human-actions.md).
+
 See the source records and control points in [scripts/surveys](scripts/surveys/), the [woodcut release notes](docs/woodcut-1500.md), and the [modern basemap credits](public/modern/CREDITS.txt). The [original plan](docs/venice-over-time-plan.md) and [Pocket mockup](mockups/04-pocket.html) describe the design and its wider vX integration.

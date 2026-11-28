@@ -5,9 +5,11 @@ import { VectorTile } from '@mapbox/vector-tile'
 import maplibregl from 'maplibre-gl'
 import Pbf from 'pbf'
 import { Color, Raycaster, Scene, Vector3 } from 'three'
+import { benvenuti1913 } from '../src/benvenuti-1913.js'
 import { camerlenghiId } from '../src/camerlenghi-1913.js'
 import { evidenceEditionIds } from '../src/city-evidence.js'
 import { attachDolfinFrontage } from '../src/dolfin-frontage.js'
+import { mosto1913 } from '../src/mosto-1913-frontage.js'
 import { appearanceFieldsFor } from '../src/period-materials.js'
 import { featureCard } from '../src/review-reader.js'
 import { dolfin1913 } from '../src/rialto-right-bank-1913.js'
@@ -19,11 +21,17 @@ const wallFeatures = Array.from({ length: buildings.length }, (_, index) => buil
   .filter(({ properties: { tier, base, first, last } }) => tier === 'wall' && base === 0 && first <= edition && last >= edition)
 const walls = wallFeatures.map(({ properties }) => properties)
 const frontages = [
-  ['osm-19269730-c711f427fe6cb9bd', 'Ca’ da Mosto', 5, false],
+  [mosto1913.wallId, 'Ca’ da Mosto', 5, false],
   ['osm-19269730-821931ceb79590b1', 'Palazzo Dolfin', 5, true],
-  ['osm-20223010-6caf6755ebc17357', 'Palazzo Benvenuti', 15, false],
+  [benvenuti1913.wallId, 'Casa Sernagiotto', 15, false],
 ]
 const section = /data-rialto-right-bank-evidence/
+
+function pickedWall(wall) {
+  if (wall.building_id === mosto1913.wallId) return { ...wall, mostoFrontage: true }
+  if (wall.building_id === dolfin1913.wallId) return { ...wall, dolfinFrontage: true }
+  return { ...wall, benvenutiFrontage: true }
+}
 
 test('the 1913 wall cards link the dated and comparison photographs in both languages', () => {
   for (const [id, name, height, roof] of frontages) {
@@ -35,17 +43,31 @@ test('the 1913 wall cards link the dated and comparison photographs in both lang
       ['en', 'October 1912', 'B · Depicted', 'D · Unresolved'],
       ['it', 'ottobre 1912', 'B · Raffigurato', 'D · Da verificare'],
     ]) {
-      const pick = id === dolfin1913.wallId ? { ...wall, dolfinFrontage: true } : wall
-      const html = featureCard('1913', 'ordinary-building', locale, pick)
+      const html = featureCard('1913', 'ordinary-building', locale, pickedWall(wall))
       assert.match(html, section)
       for (const value of [name, date, depicted, unresolved]) assert.ok(html.includes(value), value)
       assert.match(html, /A 4 012 \(IF56339\)/)
       assert.match(html, /617a7a43cf8b8968b337e65a/)
-      assert.match(html, /Fortepan_6842\.jpg/)
+      assert.match(html, /fortepan\.hu\/en\/photos\/\?id=11916/)
+      assert.equal(html.includes('Giovanni Battista Benvenuti'), id === benvenuti1913.wallId)
+      if (id === mosto1913.wallId) {
+        assert.match(html, /joined 5 m wall proxy|volume murario accorpato di 5 m/)
+        assert.match(html, /ground-level openings and roof profile remain unresolved|aperture a livello dell’acqua e il profilo del tetto restano da verificare/)
+      }
       assert.equal(/Visible roof silhouette|Sagoma visibile del tetto/.test(html), roof)
-      assert.equal(/The shades and dimensions are illustrative|Le tinte e le dimensioni sono indicative/.test(html), id === dolfin1913.wallId)
+      assert.equal(/The shades and dimensions are illustrative|Le tinte e le dimensioni sono indicative/.test(html), [dolfin1913.wallId, benvenuti1913.wallId].includes(id))
     }
   }
+})
+
+test('the Ca’ da Mosto strip follows the actual canal edge of the joined proxy', () => {
+  const [feature, ...others] = wallFeatures.filter(({ properties }) => properties.building_id === mosto1913.wallId)
+  assert.ok(feature)
+  assert.deepEqual(others, [])
+  const [ring] = feature.toGeoJSON(35013, 23461, 16).geometry.coordinates
+  const [north, south] = mosto1913.edge
+  const index = ring.findIndex(([lng, lat]) => lng === south[0] && lat === south[1])
+  assert.deepEqual(ring.slice(index, index + 2), [south, north])
 })
 
 test('the normal 3D overlay fits the two arched rows on the registered Dolfin wall edge', () => {
@@ -110,11 +132,14 @@ test('the normal 3D overlay fits the two arched rows on the registered Dolfin wa
 
 test('other editions, roof picks and neighbouring walls keep their original evidence', () => {
   for (const locale of ['en', 'it']) {
-    const dolfinWall = walls.find(({ building_id }) => building_id === dolfin1913.wallId)
-    assert.doesNotMatch(featureCard('1913', 'ordinary-building', locale, dolfinWall), section)
-    for (const [id] of frontages) {
+    for (const id of [dolfin1913.wallId, benvenuti1913.wallId, mosto1913.wallId]) {
       const wall = walls.find(({ building_id }) => building_id === id)
-      for (const pick of [{ ...wall, tier: 'roof' }, { ...wall, base: 5 }, { ...wall, first: edition + 1 }]) {
+      assert.doesNotMatch(featureCard('1913', 'ordinary-building', locale, wall), section)
+    }
+    for (const [id] of frontages) {
+      const wall = pickedWall(walls.find(({ building_id }) => building_id === id))
+      for (const pick of [{ ...wall, tier: 'roof' }, { ...wall, tier: 'ridge' },
+        { ...wall, base: 5 }, { ...wall, first: edition + 1 }]) {
         assert.doesNotMatch(featureCard('1913', 'ordinary-building', locale, pick), section)
       }
       for (const era of evidenceEditionIds.filter(id => id !== '1913')) {
@@ -123,11 +148,12 @@ test('other editions, roof picks and neighbouring walls keep their original evid
     }
     for (const id of [
       camerlenghiId,
-      'osm-19269730-cb6b657f785ee5e4', // Ca’ Zago
-      'osm-4492681122-e94c03d0634ccd76', // Across Campiello del Remer
-      'osm-4492680682-030777197ace4277', // Palazzo Remer
-      'osm-20223010-acec60adca61cc28', // Palazzo Civran
-      'osm-19269990-4106f75f65e8a11a', // Casa Perducci
+      // From 1846 the 1808 parcels replace the stock walls named after each house.
+      'epfl1808-7875', // Ca’ Zago, formerly osm-19269730-cb6b657f785ee5e4
+      'epfl1808-7855', // Across Campiello del Remer, formerly osm-4492681122-e94c03d0634ccd76
+      'epfl1808-7854', // Palazzo Remer, formerly osm-4492680682-030777197ace4277
+      'epfl1808-7832', // Palazzo Civran, formerly osm-20223010-acec60adca61cc28
+      'epfl1808-7825', // Casa Perducci, formerly osm-19269990-4106f75f65e8a11a
       'osm-20658890-61c0d28e6ef70ec8', // Ca’ Ruzzini
     ]) {
       const wall = walls.find(({ building_id }) => building_id === id)

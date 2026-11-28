@@ -40,6 +40,27 @@ const art = (id, title, archive, record, url, date, rights, note, publication) =
   record, depiction: date, rights, limits: note, acquisition: 'inspected', ...(publication && { publication }),
 })
 const publicDomain = bi('Public domain digital reference on Wikimedia Commons', 'Riferimento digitale di pubblico dominio su Wikimedia Commons')
+const saluteDrumGuide = addReference('salute-baedeker-1913', 'Northern Italy · 14th edition', 'Karl Baedeker · Internet Archive',
+  'https://archive.org/details/northernitalyi00karl/page/408/mode/1up', {
+    record: 'p. 408', publication: bi('1913', '1913'), acquisition: 'inspected',
+    rights: bi('Public domain', 'Pubblico dominio'),
+    limits: bi('Page 408 describes sixteen large round-arched windows in the principal drum.',
+      'La pagina 408 descrive sedici grandi finestre ad arco a tutto sesto nel tamburo principale.'),
+  })
+const saluteDrumPhoto = art('salute-photochrom-2001701070', 'Church of Salute, Venice, Italy', 'Library of Congress · Photochrom Print Collection', 'LCCN 2001701070 · print 1121',
+  'https://commons.wikimedia.org/wiki/File:Church_of_Salute,_Venice,_Italy-LCCN2001701070.jpg',
+  bi('c. 1890–1900', '1890–1900 circa'), publicDomain,
+  bi('The canal-side view shows tall round-headed openings paired between the visible buttresses. The photochrom uses applied colour and its perspective limits measurement.',
+    'La veduta dal canale mostra alte aperture a tutto sesto disposte a coppie tra i contrafforti visibili. Il fotocromo è colorato e la prospettiva limita le misurazioni.'))
+
+export const salute1913DrumEvidence = {
+  grade: 'B',
+  sourceIds: [saluteDrumGuide, saluteDrumPhoto],
+  note: bi(
+    'Baedeker (1913, p. 408) counts sixteen round-headed windows in the principal drum. The c. 1890–1900 photochrom shows the visible openings in pairs between buttresses. The model extends that pairing to faces outside the photo, using schematic opening dimensions and recess depth. Glazing, mouldings, the type and finish of the stone, and details on the unphotographed faces remain unverified.',
+    'Baedeker (1913, p. 408) conta sedici finestre a tutto sesto nel tamburo principale. Il fotocromo del 1890–1900 circa mostra le aperture visibili a coppie tra i contrafforti. Il modello estende la disposizione a coppie ai lati che non compaiono nella foto, con dimensioni delle aperture e profondità degli imbotti schematiche. Restano da verificare le vetrate, le modanature, il tipo e la finitura della pietra e i dettagli dei lati non fotografati.'),
+}
+
 art('rialto-canaletto', 'The Grand Canal from the Palazzo Dolfin-Manin to the Rialto Bridge', 'Wallace Collection', 'P511',
   'https://commons.wikimedia.org/wiki/File:Canaletto_(1697-1768)_-_Venice,_the_Grand_Canal_from_the_Palazzo_Dolfin-Manin_to_the_Rialto_Bridge_-_P511_-_The_Wallace_Collection.jpg',
   bi('Canaletto, 1740s', 'Canaletto, anni 1740'), publicDomain,
@@ -48,6 +69,18 @@ art('campanile-canaletto', 'Piazza San Marco looking East towards the Basilica a
   'https://commons.wikimedia.org/wiki/File:Canaletto_(Venice_1697-Venice_1768)_-_Piazza_San_Marco_looking_East_towards_the_Basilica_and_the_Campanile_-_RCIN_405934_-_Royal_Collection.jpg',
   bi('Canaletto, 1720s', 'Canaletto, anni 1720'), publicDomain,
   bi('Shows the earlier spired tower and belfry from the piazza. The proportions are pictorial.', 'Mostra dalla piazza il campanile precedente con cuspide e cella campanaria. Le proporzioni sono pittoriche.'))
+const campanile1913Belfry = bi(
+  'The 1912 Piazza photograph shows four open round-headed bays on the west face. The model uses schematic opening dimensions. The other faces are unverified.',
+  'La fotografia della Piazza del 1912 mostra quattro campate aperte ad arco a tutto sesto sul lato occidentale. Le dimensioni delle aperture sono schematiche. Gli altri lati restano da verificare.',
+)
+export const campanile1913Dimensions = bi(
+  'Donghi’s dimensioned section of 30 June 1913 gives a 1.35 m stepped base, a 53.80 m brick shaft and 100.06 m to the top of the angel. Above the steps these agree with the Procuratoria’s 12 m square shaft, 53.75 m high, and total height of 98.6 m. The model follows Donghi’s base, shaft and overall height. The belfry and spire levels are schematic.',
+  'La sezione quotata di Donghi del 30 giugno 1913 indica una base a gradoni di 1,35 m, una canna in laterizio di 53,80 m e 100,06 m fino alla sommità dell’angelo. Al di sopra dei gradoni le misure corrispondono a quelle della Procuratoria: fusto a pianta quadrata di 12 m di lato, alto 53,75 m, e altezza complessiva di 98,6 m. Il modello segue la base, la canna e l’altezza complessiva di Donghi. Le quote della cella campanaria e della cuspide sono schematiche.',
+)
+export const campanile1913Photo = art('campanile-loc-2002716890',
+  'The Piazza di San Marco, with the cathedral and rebuilt campanile', 'Library of Congress', 'LCCN 2002716890',
+  'https://www.loc.gov/item/2002716890/', bi('1912', '1912'),
+  bi('Catalogue citation', 'Citazione del catalogo'), campanile1913Belfry)
 art(grandCanalMouthSource.id, grandCanalMouthSource.title, 'Royal Collection Trust', 'RCIN 400519',
   grandCanalMouthSource.url, bi('Canaletto, c. 1729–30', 'Canaletto, 1729–30 circa'),
   bi('Catalogue link. Image reuse subject to the Royal Collection Trust terms.', 'Collegamento al catalogo. Riproduzione dell’immagine soggetta alle condizioni del Royal Collection Trust.'),
@@ -112,6 +145,18 @@ export const landmarkResearch = {
   'il-redentore': ['redentore-iuav-survey', 'redentore-iuav-models', 'redentore-cisa-plan'],
 }
 
+const woodcut = 'Jacopo de’ Barbari · Cleveland Museum of Art 1949.565'
+addReference('salute-trinita-woodcut-1500', 'View of Venice · trinita', woodcut, 'https://www.clevelandart.org/art/1949.565', {
+  record: 'Proof x 828, y 1017', depiction: bi('1500', '1500'), acquisition: 'inspected',
+  limits: bi('The woodcut labels the Santissima Trinità precinct on its Grand Canal front, which dates it to 1500. The eighteenth-century history dates the demolition of its church, monastery and scuola to 1631.',
+    'La xilografia indica il complesso della Santissima Trinità sul fronte verso il Canal Grande e ne attesta la presenza nel 1500. La storia settecentesca data al 1631 la demolizione di chiesa, monastero e scuola.'),
+})
+addReference('san-stae-woodcut-1500', 'View of Venice · S. Stai', woodcut, 'https://www.clevelandart.org/art/1949.565', {
+  record: 'Proof x 967, y 470', depiction: bi('1500', '1500'), acquisition: 'inspected',
+  limits: bi('The woodcut labels S. Stai beside a crenellated tower without a roof, with the church behind it, which dates both to 1500. Their dimensions are not measured.',
+    'La xilografia indica S. Stai accanto a una torre merlata senza tetto, con la chiesa alle spalle, e ne attesta la presenza nel 1500. Le misure non sono rilevate.'),
+})
+
 export const landmarkDepictions = {
   'ponte-di-rialto': { c1729: { appearance: 'rialto-canaletto' } },
   'ponte-dell-accademia': {
@@ -120,9 +165,15 @@ export const landmarkDepictions = {
     1913: { appearance: 'accademia-rijks-photo' },
     today: { appearance: 'accademia-2015-photo' },
   },
-  'campanile-di-san-marco': { c1729: { roof: 'campanile-canaletto', appearance: 'campanile-canaletto' } },
-  'santa-maria-della-salute': { c1729: { roof: grandCanalMouthSource.id, appearance: grandCanalMouthSource.id } },
-  'san-stae': { today: { appearance: 'san-stae-photo' } },
+  'campanile-di-san-marco': {
+    c1729: { roof: 'campanile-canaletto', appearance: 'campanile-canaletto' },
+    1913: { appearance: campanile1913Photo },
+  },
+  'santa-maria-della-salute': {
+    1500: { date: 'salute-trinita-woodcut-1500' },
+    c1729: { roof: grandCanalMouthSource.id, appearance: grandCanalMouthSource.id },
+  },
+  'san-stae': { 1500: { date: 'san-stae-woodcut-1500' }, today: { appearance: 'san-stae-photo' } },
   'ponte-delle-guglie': { c1729: { appearance: 'guglie-sayer' } },
   arsenale: { c1729: { appearance: 'arsenale-canaletto' } },
   'il-redentore': { c1729: { appearance: 'redentore-berardi' } },

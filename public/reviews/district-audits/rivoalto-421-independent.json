@@ -1,0 +1,59 @@
+{
+  "area": "rivoalto",
+  "edition": "421",
+  "key": "rivoalto/421",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent atlas review (GPT Sol)",
+  "date": "2026-11-27",
+  "record": "/reviews/district-audits/rivoalto-421-independent.json",
+  "note": {
+    "en": "The 421 edition shows tidal ground around the future Rialto and keeps the founding tradition in the reader. The Olivolo terrain card gives the three published readings of the earliest phase. Local shorelines, channel courses and the dates of individual terrain cells remain schematic.",
+    "it": "L’edizione del 421 mostra un ambiente di marea intorno alla futura Rialto e presenta la tradizione della fondazione nel testo di accompagnamento. La scheda del terreno di Olivolo riporta le tre letture pubblicate della fase più antica. Le linee di riva, i tracciati dei canali e le datazioni delle singole unità di terreno restano schematici."
+  },
+  "method": {
+    "en": "Independent review by GPT Sol (gpt-6.2-sol, high reasoning effort), a different model family from the author, in three rounds on PR #226. The reviewer read the scene data, the English and Italian reader text and the cited publications, and ran lint, typecheck, the unit tests, the polygon audit and the record hash checks.",
+    "it": "Revisione indipendente di GPT Sol (gpt-6.2-sol, ragionamento elevato), di una famiglia di modelli diversa da quella dell’autore, in tre tornate sulla PR #226. Il revisore ha letto i dati della scena, i testi in inglese e in italiano e le pubblicazioni citate, e ha eseguito lint, verifica dei tipi, test unitari, verifica dei poligoni e controllo delle impronte dei rapporti."
+  },
+  "pullRequest": 226,
+  "reviewedHead": "7052f351db7021a4e30785c0b10bd5a8f77996ba",
+  "reasons": [
+    "The audit shows 14 terrain cells and zero site polygons. The bilingual reader identifies the founding as legendary and keeps it in the text.",
+    "The terrain card gives the fourth-century, mid-fifth-century and sixth-century-or-later starts for Olivolo. The fourth-century reading was confirmed in the published article (Gliozzo, Ferri and Braschi 2025)."
+  ],
+  "openItems": [
+    "Obtain dated shoreline and channel controls tied to ZMPS.",
+    "Verify the annalistic witnesses and locate the reported 1152 San Giacomo testament."
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "status": "corrections-required"
+    },
+    {
+      "round": 2,
+      "status": "passed"
+    },
+    {
+      "round": 3,
+      "status": "passed"
+    }
+  ],
+  "stageRecords": {
+    "research": "/reviews/district-audits/rivoalto-421-research-rerun.json",
+    "artist": "/reviews/district-audits/rivoalto-421-artist-rerun.json",
+    "editor": "/reviews/district-audits/rivoalto-421-editor-rerun.json",
+    "archaeology": "/reviews/district-audits/rivoalto-421-archaeology.json"
+  },
+  "supersedesIndependent": "/reviews/district-audits/rivoalto-421-recheck.json",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent atlas review (GPT Sol)",
+    "date": "2026-11-27",
+    "note": {
+      "en": "The 421 edition shows tidal ground around the future Rialto and keeps the founding tradition in the reader. The Olivolo terrain card gives the three published readings of the earliest phase. Local shorelines, channel courses and the dates of individual terrain cells remain schematic.",
+      "it": "L’edizione del 421 mostra un ambiente di marea intorno alla futura Rialto e presenta la tradizione della fondazione nel testo di accompagnamento. La scheda del terreno di Olivolo riporta le tre letture pubblicate della fase più antica. Le linee di riva, i tracciati dei canali e le datazioni delle singole unità di terreno restano schematici."
+    },
+    "record": "/reviews/district-audits/rivoalto-421-independent.json"
+  }
+}

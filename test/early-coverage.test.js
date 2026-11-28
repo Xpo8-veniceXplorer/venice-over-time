@@ -7,13 +7,15 @@ import { join, resolve } from 'node:path'
 import test from 'node:test'
 import { build, createServer } from 'vite'
 import { fileURLToPath } from 'node:url'
+import market from '../data/district-work/san-polo-market-1997.json' with { type: 'json' }
 import { areaReview } from '../src/area-review.js'
 import { editions, places } from '../src/catalog.js'
 import { earlyCoverageRows, earlyEditionIds } from '../src/early-editions.js'
 import { earlyReview } from '../src/early-reader.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
 import { earlyLandscape } from '../src/early-landscape.js'
-import { reviewPanel } from '../src/review-reader.js'
+import { featureCard, reviewPanel, traceCard } from '../src/review-reader.js'
+import { santaLucia1913Locator } from '../src/santa-lucia-frontage-evidence.js'
 import { escape as h } from '../src/template.js'
 import { churchReadings } from '../src/state.js'
 import { reviewWithReportLinks } from '../scripts/district-tracings.mjs'
@@ -25,6 +27,9 @@ const pending = { status: 'pending', reviewer: null, date: null, record: null }
 const earlyPath = '/reviews/early-coverage.json'
 const latePath = '/district-tracings/coverage.json'
 const combinedPath = '/reviews/coverage.json'
+const castello1500AuditPath = '/reviews/district-audits/castello-1500.json'
+const cannaregio1913AuditPath = '/reviews/district-audits/cannaregio-1913.json'
+const fixedAuditPath = '/reviews/district-audits/cannaregio-1997.json'
 
 function checkInventories(early, late, combined) {
   assert.equal(early.rows.length, 30)
@@ -54,7 +59,18 @@ function checkInventories(early, late, combined) {
     const registered = areaReview(row.areaId, row.eraId).review
     for (const [stage, { recordHref, ...decision }] of Object.entries(review)) {
       const { recordHref: lateHref, ...lateDecision } = lateReview[stage]
-      assert.deepEqual(decision, registered[stage])
+      if (row.areaId === 'castello' && row.eraId === '1500' && stage === 'independent') {
+        const { note, download, followUp, ...originalDecision } = decision
+        const { note: originalNote, ...originalRegistration } = registered.independent
+        assert.deepEqual(originalDecision, originalRegistration)
+        assert.equal(download, true)
+        assert.ok(originalNote.en.startsWith(note.en))
+        assert.ok(originalNote.it.startsWith(note.it))
+        assert.match(followUp.en, /^26 November 2026\. The normal 1500 scene shows open lagoon/)
+        assert.match(followUp.it, /^26 novembre 2026\. Nella scena ordinaria del 1500 la laguna aperta/)
+      } else {
+        assert.deepEqual(decision, registered[stage])
+      }
       assert.deepEqual(lateDecision, decision)
       if (!decision.record?.startsWith('/reviews/')) {
         assert.equal(recordHref, undefined)
@@ -78,6 +94,160 @@ test('coverage adds local report URLs to any review stage and preserves other ci
   assert.equal(review.italian.recordHref, undefined)
 })
 
+const fixedPacketCounts = {
+  'giudecca/1913': [371, 30, 11],
+  'san-marco/1913': [808, 41, 13],
+  'santa-croce/1913': [616, 31, 14],
+  'san-polo/1913': [317, 30, 10],
+  'san-polo/1997': [320, 30, 7],
+}
+
+async function checkFixedPacketAudits(origin, prefix, inventories, json) {
+  const drawPath = '/reviews/building-draws.json'
+  const drawBytes = await (await fetch(origin + prefix + drawPath)).text()
+  const draws = JSON.parse(drawBytes)
+  const attributes = ['position', 'footprint', 'height', 'roof', 'appearance', 'date']
+  const audits = new Map()
+  for (const [path, inventory] of inventories) {
+    const rows = inventory.rows.filter(row => row.fixedPacketAudit)
+    assert.deepEqual(rows.map(row => row.areaId + '/' + row.eraId).sort(), Object.keys(fixedPacketCounts).sort())
+    for (const { areaId, eraId, fixedPacketAudit: link } of rows) {
+      const key = areaId + '/' + eraId
+      const url = new URL(link.recordHref, origin + prefix + path)
+      assert.equal(url.pathname, prefix + link.record)
+      const { review } = inventory.rows.find(row => row.areaId === areaId && row.eraId === eraId)
+      if (key === 'san-marco/1913') {
+        assert.equal(review.research.status, 'corrections-required')
+        assert.equal(new URL(review.research.recordHref, origin + prefix + path).pathname, url.pathname)
+      }
+      if (key === 'san-polo/1997') {
+        // The 28 November re-review (#248) rests research on its own record; the fixed packet stays linked.
+        assert.equal(new URL(review.research.recordHref, origin + prefix + path).pathname,
+          prefix + '/reviews/district-audits/san-polo-1997-research.json')
+      }
+      if (audits.has(key)) {
+        assert.equal(url.pathname, audits.get(key).path)
+        assert.deepEqual(link.note, audits.get(key).note)
+        continue
+      }
+      const audit = await json(url)
+      const draw = draws.packets.find(packet => packet.area === areaId && packet.eraId === eraId)
+      const [population, ordinaryCount, mandatoryCount] = fixedPacketCounts[key]
+      // A frozen audit pins the published draw it reviewed. The current packet keeps its ordinary
+      // rows and may add mandatory records, such as dated surfaces from a later bake.
+      const pin = audit.draw ?? audit.frozenDraw
+      const frozen = !audit.draw
+      assert.deepEqual({ ...pin, ...(frozen && { sha256: undefined, source: undefined, blob: undefined, note: undefined }) }, {
+        run: draws.run, sha256: frozen ? undefined : createHash('sha256').update(drawBytes).digest('hex'),
+        recordHref: '../building-draws.json', inventoryComplete: false,
+        population, ordinaryCount, mandatoryCount,
+        ...(frozen && { source: undefined, blob: undefined, note: undefined }),
+      })
+      if (frozen) {
+        assert.match(pin.sha256, /^[0-9a-f]{64}$/)
+        assert.match(pin.source, /^https:\/\/github\.com\/AuvreyDurelle\/vx-interactive-old-map\/blob\/[0-9a-f]{40}\/public\/reviews\/building-draws\.json$/)
+        assert.match(pin.blob, /^[0-9a-f]{40}$/)
+        assert.ok(pin.note.en && pin.note.it && pin.note.en !== pin.note.it)
+      }
+      assert.equal(draw.population, population)
+      assert.equal(draws.inventoryComplete, pin.inventoryComplete)
+      assert.equal(new URL(pin.recordHref, url).pathname, prefix + drawPath)
+      assert.equal(audit.area, areaId)
+      assert.equal(audit.edition, eraId)
+      assert.equal(audit.status, 'corrections-required')
+      assert.deepEqual(audit.note, link.note)
+      assert.equal(audit.ordinary.length, ordinaryCount)
+      assert.equal(audit.mandatory.length, mandatoryCount)
+      assert.deepEqual(audit.ordinary.map(({ id, anchor }) => [id, ...anchor]), draw.ordinary)
+      if (frozen) assert.ok(audit.mandatory.every(({ id }) => draw.mandatory.includes(id)))
+      else assert.deepEqual(audit.mandatory.map(({ id }) => id), draw.mandatory)
+
+      const fixed = [...audit.ordinary, ...audit.mandatory]
+      const all = [...fixed, ...(audit.controls ?? [])]
+      assert.equal(new Set(all.map(row => row.id)).size, all.length)
+      for (const row of all) {
+        assert.deepEqual(Object.keys(row.grades), attributes)
+        assert.ok(Object.values(row.grades).every(grade => /^[ABCDN]$/.test(grade)))
+        assert.ok(row.note.en && row.note.it && row.note.en !== row.note.it)
+        assert.ok(row.sourceIds.length && row.sourceIds.every(id => audit.sources[id]?.url))
+      }
+      if (areaId === 'san-marco') {
+        assert.equal(audit.ordinary[28].id, 'osm-19269730-b85da4625c20c8c0')
+        assert.equal(audit.ordinary[36].grades.appearance, 'D')
+        assert.deepEqual(audit.postMergeBindingChecks.map(({ id, status, releasedCommit }) =>
+          [id, status, releasedCommit]), [
+          ['grassi-teatrino', 'released', 'e588d3c75ce9c5d9ffb5e6775644c1d7086dc730'],
+          ['campanile-west-belfry', 'released', '3896b595b8e1942e84ff3795e2b57a4af711b11e'],
+          ['san-giorgio-crossing', 'released', '2693d77a658e2b7e75b99b616526bc38484d01f7'],
+          ['san-giorgio-skyline', 'pending', undefined],
+        ])
+        const [grassi, campanile, crossing] = audit.postMergeBindingChecks
+        assert.ok(audit.sources['grassi-released-scene'].url.includes(grassi.releasedCommit))
+        assert.ok(audit.sources['campanile-released-scene'].url.includes(campanile.releasedCommit))
+        assert.match(crossing.pullRequest, /\/185$/)
+        assert.ok(audit.sources['san-giorgio-released-crossing'].url.includes(crossing.releasedCommit))
+        for (const { featureIds, checks } of audit.postMergeBindingChecks) {
+          assert.ok(featureIds.length && featureIds.every(id => all.some(row => row.id === id)))
+          assert.ok(checks.length && checks.every(check => check.en && check.it && check.en !== check.it))
+        }
+      }
+      const grades = {}
+      for (const row of fixed) {
+        for (const grade of Object.values(row.grades)) grades[grade] = (grades[grade] ?? 0) + 1
+      }
+      assert.deepEqual(audit.historicalScore, {
+        status: 'pending', expectedAttributes: fixed.length * attributes.length,
+        recordedAttributes: fixed.length * attributes.length, grades,
+      })
+      assert.ok(audit.corrections.length && audit.corrections.every(note => note.en && note.it))
+      if (key === 'san-polo/1997') checkSanPolo1997Audit(audit)
+      audits.set(key, { areaId, eraId, path: url.pathname, note: audit.note, audit })
+    }
+  }
+  return audits
+}
+
+function checkSanPolo1997Audit(audit) {
+  assert.equal(audit.editionDate, '1997-09-17')
+  const { aima1996, mase1998 } = audit.aerialComparison.sources
+  assert.equal(aima1996.date, '1996-08')
+  assert.equal(mase1998.date, '1998-07-09')
+  assert.equal(audit.sources.canaletto.url,
+    'https://wallacelive.wallacecollection.org/eMP/eMuseumPlus?service=ExternalInterface&module=collection&objectId=65445&viewType=detailView')
+  for (const locale of ['en', 'it']) {
+    assert.match(audit.sources.canaletto.title[locale], /1740–50 .*Wallace Collection P511/)
+  }
+  assert.deepEqual(audit.roofScaleControl, { draw: 1, id: 'osm-19269730-f8fa4c1a59236bd5' })
+  assert.deepEqual(audit.ordinary.map(row => row.draw), Array.from({ length: 30 }, (_, i) => i + 1))
+  const dispositions = Object.groupBy(audit.ordinary, row => row.disposition)
+  assert.deepEqual(Object.fromEntries(Object.entries(dispositions).map(([id, rows]) => [id, rows.length])), {
+    principal: 15, partial: 10, held: 5,
+  })
+  const draw24 = audit.ordinary[23]
+  assert.equal(draw24.id, market.stockId)
+  assert.equal(draw24.openNotch, true)
+  assert.deepEqual(draw24.flightFrames, { aima1996: ['128130w'], mase1998: ['127160', '128130'] })
+  assert.deepEqual(draw24.releasedRoofIds, Object.keys(market.markets))
+  assert.deepEqual(audit.releasedCorrection.roofs.map(row => row.id), draw24.releasedRoofIds)
+  assert.equal(audit.releasedCorrection.pullRequest, 150)
+  assert.equal(draw24.grades.roof, 'C')
+  assert.deepEqual(audit.targetDateHolds, {
+    roofColour: 'D', roofCovering: 'D', roofPitch: 'D', eaves: 'D', groundWallPerimeter: 'D',
+    wallMaterial: 'D', wallFinish: 'D', facadeOpenings: 'D', trim: 'D', fittings: 'D',
+  })
+  assert.deepEqual(audit.mandatory.map(row => row.role), [
+    'active-stone-bridge', ...Array(5).fill('earlier-chronology-or-depiction'), 'later-restoration',
+  ])
+  for (const row of audit.ordinary) {
+    assert.ok(row.july1998RoofSurface.en && row.july1998RoofSurface.it)
+  }
+  for (const row of audit.mandatory) {
+    for (const field of ['form', 'eavesAndRoof', 'material', 'trim', 'facade']) {
+      assert.ok(row[field].en && row[field].it)
+    }
+  }
+}
+
 async function checkDownloads(origin, prefix) {
   async function json(url) {
     const response = await fetch(url)
@@ -89,6 +259,16 @@ async function checkDownloads(origin, prefix) {
   const [early, late, combined] = await Promise.all([earlyPath, latePath, combinedPath]
     .map(path => json(origin + prefix + path + '?download=1')))
   checkInventories(early, late, combined)
+  const auditInventories = [[latePath, late], [combinedPath, combined]]
+  const fixedPacketAudits = await checkFixedPacketAudits(origin, prefix, auditInventories, json)
+  for (const [path, inventory] of auditInventories) {
+    const rows = inventory.rows.filter(row => row.fixedAudit)
+    assert.deepEqual(rows.map(row => [row.areaId, row.eraId]), [['cannaregio', '1913'], ['cannaregio', '1997']])
+    for (const [row, auditPath] of [[rows[0], cannaregio1913AuditPath], [rows[1], fixedAuditPath]]) {
+      assert.equal(row.fixedAudit.record, auditPath)
+      assert.equal(new URL(row.fixedAudit.recordHref, origin + prefix + path).pathname, prefix + auditPath)
+    }
+  }
   const historicalNotes = new Map(combined.rows.filter(row => row.historicalNote)
     .map(({ areaId, eraId, historicalNote }) => [areaId + '/' + eraId, historicalNote]))
   assert.deepEqual([...historicalNotes.keys()].sort(), [
@@ -98,15 +278,19 @@ async function checkDownloads(origin, prefix) {
   const montorioNote = historicalNotes.get('giudecca/1500')
   const riosaNote = historicalNotes.get('dorsoduro/1997')
   const cordamiNote = historicalNotes.get('giudecca/c1729')
-  assert.deepEqual(cordamiNote.note, {
-    en: 'Around 1729, Ughi names today’s Corte dei Cordami as Corte dei Cordarioli. Paganuzzi’s 1821 plan shows a built range west of Campo de’ Nicoli. The 1841 cadastral revision shows a row of built parcels on the east side of Corte dei Cordami. The construction dates of the individual houses and the appearance of their façades around 1729 remain unverified.',
-    it: 'Intorno al 1729, Ughi indica l’odierna Corte dei Cordami con il nome di Corte dei Cordarioli. La pianta di Paganuzzi del 1821 mostra una schiera di edifici a ovest del Campo de’ Nicoli. La rettifica catastale del 1841 mostra una fila di particelle edificate sul lato orientale della Corte dei Cordami. Restano da verificare le date di costruzione delle singole case e l’aspetto delle loro facciate intorno al 1729.',
-  })
+  const giudecca1729 = late.rows.find(row => row.areaId === 'giudecca' && row.eraId === 'c1729')
+  const [corteGrandeNote, mortorio1729Note] = giudecca1729.additionalHistoricalNotes
+  assert.equal(giudecca1729.additionalHistoricalNotes.length, 2)
+  assert.deepEqual(late.rows.filter(row => row.additionalHistoricalNotes), [giudecca1729])
   assert.deepEqual(cordamiNote.sources.map(source => source.url), [
     'https://www.loc.gov/item/2006629148/',
     'https://www.conoscerevenezia.it/?p=39953',
     'https://asve.arianna4.cloud/patrimonio/907915d2-6eb9-42d3-a97a-1df0751467a8',
+    'https://archiviodistatovenezia.it/wp-content/uploads/2026/11/Tiepolo-Fonti-per-la-storia-dellarchitettura.pdf#page=16',
   ])
+  assert.equal(corteGrandeNote.sources[2].url, cordamiNote.sources[2].url)
+  assert.equal(mortorio1729Note.sources[2].url, 'https://asve.arianna4.cloud/patrimonio/a6224609-6ab9-42c7-976e-ade30742eb0b')
+  const giudeccaTraces = await json(origin + prefix + '/district-tracings/' + giudecca1729.traceRecord)
   assert.deepEqual(historicalNote.sources.map(source => source.url), [
     'https://github.com/epfl-timemachine/venice-1740-landregister/blob/6a01d71595738e168c9290b490c4b1bb408067a7/1740_Catastici_2026-05-12.tsv#L29295-L29301',
     'https://doi.org/10.5281/zenodo.16761169',
@@ -132,7 +316,7 @@ async function checkDownloads(origin, prefix) {
     [earlyPath, early, './'], [combinedPath, combined, './'], [latePath, late, '../reviews/'],
   ]) {
     for (const row of inventory.rows) {
-      const { record, recordHref, reviewer, date, status, note } = row.review.independent
+      const { record, recordHref, reviewer, date, status, note, download, followUp } = row.review.independent
       if (!record) continue
       const url = new URL(recordHref ?? record, origin + prefix + path)
       const report = await json(url)
@@ -141,7 +325,14 @@ async function checkDownloads(origin, prefix) {
       assert.deepEqual({ reviewer, date, status, note }, {
         reviewer: report.reviewer, date: report.date, status: report.status, note: report.note,
       })
-      reports.set(url.pathname, { eraId: row.eraId, note })
+      if (record === castello1500AuditPath) {
+        assert.deepEqual(report.originalAudit.registryEntry.independent, areaReview('castello', '1500').review.independent)
+        assert.equal(report.followUp.date, '2026-11-26')
+        assert.equal(report.followUp.sceneCheckDate, '2026-11-25')
+        assert.match(report.followUp.note.en, /open lagoon/)
+        assert.match(report.followUp.note.it, /laguna aperta/)
+      }
+      reports.set(url.pathname, { eraId: row.eraId, note, releaseNotes: row.releaseNotes, download, followUp })
     }
   }
   assert.ok(reports.has(prefix + '/reviews/district-audits/san-polo-1846.json'))
@@ -174,16 +365,96 @@ async function checkDownloads(origin, prefix) {
         assert.ok(montorioCard.includes(h(source.title[locale])))
       }
       assert.equal(montorioPanel.match(/data-historical-note/g)?.length, 1)
-      const cordamiDistrict = panel.match(/<section><h4>Giudecca<\/h4>.*?<\/section>/s)?.[0]
-      const cordamiCard = cordamiDistrict?.match(/<details data-historical-note>.*?<\/details>/s)?.[0]
-      assert.ok(cordamiCard?.includes('<summary>Corte dei Cordami</summary>'))
-      assert.ok(cordamiCard.includes(`<p>${h(cordamiNote.note[locale])}</p>`))
-      for (const source of cordamiNote.sources) {
-        assert.ok(cordamiCard.includes(`href="${h(source.url)}"`))
-        assert.ok(cordamiCard.includes(h(source.title[locale])))
+      const giudeccaDistrict = panel.match(/<section><h4>Giudecca<\/h4>.*?<\/section>/s)?.[0]
+      const giudeccaCards = giudeccaDistrict?.match(/<details data-historical-note>.*?<\/details>/gs)
+      assert.equal(giudeccaCards?.length, 3)
+      for (const [index, [note, title, lots, traceId]] of [
+        [cordamiNote, 'Corte dei Cordami', /459.*460/],
+        [corteGrandeNote, 'Corte Grande', /466.*482.*483/, 'giudecca-corte-grande-block-c1729'],
+        [mortorio1729Note, 'Calle del Mortorio / Montorio', /567.*565.*563.*562.*560/, 'giudecca-calle-del-mortorio-block-c1729'],
+      ].entries()) {
+        const card = giudeccaCards[index]
+        assert.ok(card.includes(`<summary>${title}</summary>`))
+        assert.ok(card.includes(`<p>${h(note.note[locale])}</p>`))
+        assert.match(note.note[locale], lots)
+        assert.match(note.note[locale], locale === 'en' ? /1711 and 1740.*remain unexamined/ : /1711 e del 1740.*restano da consultare/)
+        for (const source of note.sources) {
+          assert.ok(card.includes(`href="${h(source.url)}"`))
+          assert.ok(card.includes(h(source.title[locale])))
+        }
+        if (traceId) {
+          const trace = giudeccaTraces.records[traceId]
+          assert.ok(traceCard('c1729', trace, giudeccaTraces.sources, locale).includes(card))
+          assert.doesNotMatch(traceCard('1500', trace, giudeccaTraces.sources, locale), /data-historical-note/)
+        }
       }
-      assert.equal(panel.match(/data-historical-note/g)?.length, 2)
+      assert.equal(panel.match(/data-historical-note/g)?.length, 4)
+      const panel1913 = reviewPanel(editionsById.get('1913'), places[0], places, '', locale)
+      const cannaregio1913 = panel1913.match(/<section><h4>Cannaregio<\/h4>.*?<\/section>/s)?.[0]
+      const downloadLabel = locale === 'it' ? 'Scarica la verifica a campione fisso' : 'Download the fixed-area audit'
+      const download1913 = cannaregio1913?.match(/href="([^"]+\/cannaregio-1913\.json)" download>/)?.[1]
+      assert.equal(download1913, prefix + cannaregio1913AuditPath)
+      assert.ok(cannaregio1913.includes(`href="${download1913}" download>${downloadLabel}</a>`))
+      const audit1913 = await json(new URL(download1913, page.url))
+      const frozen1913 = {
+        eraId: audit1913.edition, area: audit1913.area, population: audit1913.population,
+        mandatory: audit1913.mandatory.map(row => row.id),
+        ordinary: audit1913.ordinary.map(row => [row.id, ...row.anchor]),
+      }
+      assert.equal(createHash('sha256').update(JSON.stringify(frozen1913)).digest('hex'),
+        '19f187b7b4845fd11cfcc339c81aecb4243f8214eaf06f690558552dbc9388e6')
+      assert.equal(audit1913.status, 'corrections-required')
+      assert.equal(audit1913.reviewedRevision, '9a7bbb29faa1124201f411c41f58fcf1e72e5876')
+      assert.deepEqual(Object.fromEntries(Object.entries(Object.groupBy(audit1913.ordinary, row => row.disposition))
+        .map(([id, rows]) => [id, rows.length])), { R: 10, P: 24, B: 28, H: 22 })
+      assert.ok(audit1913.ordinary.every((row, index) => row.draw === index + 1 &&
+        row.releasedModel.wallTileRefs.length && row.observationAndCheck[locale]?.trim()))
+      assert.ok(audit1913.mandatory.every(row => row.releasedLocator[locale]?.trim() && row.disposition[locale]?.trim()))
+      const civran = audit1913.ordinaryDetails.civran
+      assert.equal(civran.id, audit1913.ordinary[32].id)
+      assert.equal(civran.observationDate, '1918-04-23')
+      assert.equal(civran['1918VisibleFaceGrade'], 'B')
+      assert.equal(civran.edgeCorrespondenceGrade, 'C')
+      assert.equal(civran['1913FinishGrade'], 'D')
+      assert.equal(civran['1913Disposition'], 'held')
+      assert.ok(civran.note[locale]?.trim())
+      const station = audit1913.santaLucia
+      assert.equal(station.locatorId, santaLucia1913Locator.properties.id)
+      assert.deepEqual(station.releasedEndpoints, santaLucia1913Locator.geometry.coordinates)
+      assert.ok(frozen1913.mandatory.includes(station.relatedMandatoryId))
+      assert.ok(!frozen1913.mandatory.includes(station.locatorId))
+      assert.equal(station.inlandProxyGapM, 104.62)
+      assert.equal(station.fs1926HeldOutLandingMissM, 15.97)
+      assert.equal(station.groundAndLevels, 'held')
+      assert.ok(station.note[locale]?.trim())
+      assert.ok(audit1913.outOfSampleControls.every(control => control.note[locale]?.trim()))
+
       const panel1997 = reviewPanel(editionsById.get('1997'), places[0], places, '', locale)
+      const cannaregio = panel1997.match(/<section><h4>Cannaregio<\/h4>.*?<\/section>/s)?.[0]
+      const fixedAuditDownload = cannaregio?.match(/href="([^"]+\/cannaregio-1997\.json)" download>/)?.[1]
+      assert.equal(fixedAuditDownload, prefix + fixedAuditPath)
+      assert.ok(cannaregio.includes(`href="${fixedAuditDownload}" download>${downloadLabel}</a>`))
+      const audit = await json(new URL(fixedAuditDownload, page.url))
+      const frozen = {
+        eraId: audit.edition, area: audit.area, population: audit.population,
+        mandatory: audit.mandatory.map(row => row.id),
+        ordinary: audit.ordinary.map(row => [row.id, ...row.anchor]),
+      }
+      // Hash the Cannaregio 1997 packet from the pinned draw, excluding other editions.
+      assert.equal(createHash('sha256').update(JSON.stringify(frozen)).digest('hex'),
+        'b48ce33cb6f3ffd4712595f70acfa24340a931d2ac5155395fabbb8382c3f87c')
+      const dispositions = Object.groupBy(audit.ordinary, row => row.disposition)
+      assert.deepEqual(Object.fromEntries(Object.entries(dispositions).map(([id, rows]) => [id, rows.length])),
+        { R: 29, P: 33, H: 25 })
+      assert.ok(audit.ordinary.every((row, index) => row.draw === index + 1 && row.observationAndCheck[locale]?.trim()))
+      assert.ok(audit.mandatory.every(row => row.disposition[locale]?.trim() &&
+        row.positionFormHeightAndRoof[locale]?.trim() && row.materialTrimAndOpenings[locale]?.trim()))
+      const ghetto = audit.photographedControls.ghettoNuovo
+      assert.equal(ghetto.observationDate, '2014-05-22')
+      assert.equal(ghetto.observed2014Face.openingPatternGrade, 'B')
+      assert.equal(ghetto.september1997Limits.grades.facadeOpenings, 'D')
+      assert.ok(ghetto.september1997Limits.note[locale]?.trim())
+      assert.ok(audit.corrections.every(row => row.note[locale]?.trim()))
       const dorsoduro = panel1997.match(/<section><h4>Dorsoduro<\/h4>.*?<\/section>/s)?.[0]
       const riosaCard = dorsoduro?.match(/<details data-historical-note>.*?<\/details>/s)?.[0]
       assert.equal(panel1997.match(/data-historical-note/g)?.length, 1)
@@ -193,18 +464,60 @@ async function checkDownloads(origin, prefix) {
         assert.ok(riosaCard.includes(`href="${h(source.url)}"`))
         assert.ok(riosaCard.includes(h(source.title[locale])))
       }
+      for (const { areaId, eraId, path, note } of fixedPacketAudits.values()) {
+        const name = late.rows.find(row => row.areaId === areaId).area
+        const panel = eraId === '1997' ? panel1997 : panel1913
+        const district = panel.match(new RegExp(`<section><h4>${name}</h4>.*?</section>`, 's'))?.[0]
+        const label = locale === 'it' ? 'Scarica la verifica del campione' : 'Download the fixed-sample audit'
+        assert.ok(district?.includes(`href="${path}" download>${label}</a>`))
+        assert.ok(district.includes(h(note[locale])))
+        if (areaId === 'san-marco' || eraId === '1997') {
+          const chooser = panel.match(/<details id="sample-chooser">.*?<\/details>/s)?.[0]
+          assert.ok(chooser?.includes(`href="${path}" download>${label} · ${name}</a>`))
+          assert.ok(!reviewPanel(editionsById.get('1846'), places[0], places, '', locale).includes(path))
+        }
+      }
+      const { path: sanPoloPath, audit: sanPolo } = fixedPacketAudits.get('san-polo/1913')
+      for (const draw of [4, 9, 13, 22]) {
+        const row = sanPolo.ordinary[draw - 1]
+        const properties = { building_id: row.id, tier: 'wall' }
+        const card = featureCard('1913', 'ordinary-building', locale, properties)
+        assert.ok(card.includes(h(row.title[locale])))
+        assert.ok(card.includes(h(row.note[locale])))
+        assert.ok(card.includes(locale === 'it' ? '25 maggio 1982' : '25 May 1982'))
+        assert.ok(card.includes(locale === 'it' ? '28 giugno 1982' : '28 June 1982'))
+        assert.ok(card.includes(` / ${locale === 'it' ? 'Estrazione n.' : 'Draw'} ${draw}</p>`))
+        assert.ok(card.includes(`href="${sanPoloPath}" download`))
+        assert.equal((card.match(/<dd>D · /g) ?? []).length, 6)
+        for (const id of row.sourceIds) {
+          const { title, url } = sanPolo.sources[id]
+          assert.ok(card.includes(`href="${h(url)}"`))
+          assert.ok(card.includes(h(title[locale])))
+        }
+        const otherEdition = featureCard('c1886', 'ordinary-building', locale, properties)
+        assert.ok(!otherEdition.includes(h(row.note[locale])))
+      }
       for (const eraId of ['1846', '1913', 'today']) {
         assert.doesNotMatch(reviewPanel(editionsById.get(eraId), places[0], places, '', locale), /data-historical-note/)
       }
-      for (const [report, { eraId, note }] of reports) {
+      for (const [report, { eraId, note, releaseNotes, download: auditDownload, followUp }] of reports) {
         const era = editions(locale).find(edition => edition.id === eraId)
         const markup = earlyEditionIds.includes(eraId)
           ? earlyReview(era, { water: 'working', reading: 'forlati', inspection: '' }, locale)
           : reviewPanel(era, places[0], places, '', locale)
         const download = markup.match(/href="([^"]+\/coverage\.json)" download/)[1]
         assert.equal(download, prefix + combinedPath)
-        assert.ok(markup.includes(`href="${report}">${reportLabel}</a>`))
-        assert.ok(markup.includes(note[locale]))
+        if (releaseNotes) {
+          const historicalLabel = locale === 'it' ? 'Rapporto storico' : 'Historical review report'
+          assert.ok(markup.includes(`href="${report}">${historicalLabel}</a>`))
+          assert.ok(releaseNotes.every(item => markup.includes(h(item[locale]))))
+          assert.ok(!markup.includes(h(note[locale])))
+        } else {
+          const label = auditDownload ? (locale === 'it' ? 'Scarica il rapporto' : 'Download review report') : reportLabel
+          assert.ok(markup.includes(`href="${report}"${auditDownload ? ' download' : ''}>${label}</a>`))
+          assert.ok(markup.includes(note[locale]))
+          if (followUp) assert.ok(markup.includes(h(followUp[locale])))
+        }
       }
     }
   } finally {
@@ -220,6 +533,7 @@ test('the built atlas stages coverage and report links under the pinned release 
   await mkdir(join(publicDir, 'modern'), { recursive: true })
   await cp('public/modern/lagoon-context.geojson', join(publicDir, 'modern/lagoon-context.geojson'))
   await cp('public/reviews/district-audits', join(publicDir, 'reviews/district-audits'), { recursive: true })
+  await cp('public/reviews/building-draws.json', join(publicDir, 'reviews/building-draws.json'))
   await build({ publicDir, logLevel: 'silent', build: { outDir: out } })
   const readAsset = path => readFile(join(out, path))
   const [early, late, combined] = await Promise.all([earlyPath, latePath, combinedPath].map(readAsset))

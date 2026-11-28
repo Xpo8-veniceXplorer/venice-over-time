@@ -6,7 +6,6 @@ const ordinaryRoofs = {
     'medieval-san-polo-early': { part: 3, material: 'shingle' },
     'medieval-san-marco-mercatoria-early': { part: 0, material: 'shingle' },
     'medieval-santa-croce-early': { part: 1, material: 'shingle' },
-    'medieval-cannaregio-early': { part: 0, material: 'straw-thatch' },
     'medieval-castello-early': { part: 1, material: 'shingle' },
     'medieval-dorsoduro-early': { part: 0, material: 'clay-roof-tile', marshAtHigh: true },
     'medieval-giudecca-early': { part: 1, material: 'shingle' },
@@ -33,7 +32,15 @@ export function ordinaryEarlyAppearance(eraId, id) {
   const sample = ordinaryEarlyRoof(eraId, id)
   if (!sample) return
   const sourceIds = /** @type {import('./period-materials.js').SourceId[]} */ (['dorigo-buildings'])
+  const castello = id === 'medieval-castello-late'
   return {
+    ...(castello && { colour: {
+      value: '#a8624c', grade: 'D', sourceIds: /** @type {import('./period-materials.js').SourceId[]} */ (['period-appearance-plan']),
+      illustrative: true, note: {
+        en: 'The wall and roof shades are illustrative. The exterior finishes of individual houses remain unknown.',
+        it: 'Le tinte di pareti e tetti sono indicative. Restano ignote le finiture esterne delle singole case.',
+      },
+    } }),
     wall: { value: eraId === 'c1200' ? 'timber' : 'gothic-brick', grade: 'C', sourceIds, note: {
       en: 'A representative wall material for this group. The material of an individual building and any exterior finish remain unknown.',
       it: 'Materiale murario esemplificativo per questo gruppo. Restano ignoti il materiale dei singoli edifici e le eventuali finiture esterne.',

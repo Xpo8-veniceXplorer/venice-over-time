@@ -15,6 +15,12 @@ The [candidate packet](../../data/district-work/san-polo.json) covers Campo San 
 
 Ughi engraves both banks of the terminal Rielo just west of the Rio dei Frari junction. Conoscere Venezia reports that the last reach of the Rielo de San Tomà, also called Rio de San Stin, was filled in 1801 and became Rio Terà San Tomà. The later figures include a land surface on this alignment. The cuts at the western end vary with map legibility. The exact limits and date of the works should be checked against the primary record before editorial acceptance. [Ughi](https://www.loc.gov/item/2006629148/) · [Documented local history](https://www.conoscerevenezia.it/?p=38705)
 
+## Ordinary house fronts in 1500 and c. 1729
+
+In 1500, the stock block north of Campo San Polo (`osm-20223010-43d4ed3fa41ff253`) has pairs of pointed principal-floor windows with pale surrounds on exposed edges. De’ Barbari’s woodcut shows the campo and surrounding roof groups. Mansueti’s c. 1496 Campo San Lio painting shows closely paired pointed lights, and 1808 parcels 10736–10738 support the domestic interpretation. The opening pattern, sizes, placement and choice of Istrian stone for the trim are grade C analogies. [De’ Barbari](https://www.clevelandart.org/art/1949.565) · [Mansueti](https://www.gallerieaccademia.it/opera/miracolo-della-reliquia-della-croce-in-campo-san-lio/) · [1808 housing parcels](https://doi.org/10.5281/zenodo.16761169) · [Istrian stone](https://air.iuav.it/handle/11578/483)
+
+In c. 1729, the separate Sant’Agostin and San Boldo wall (`osm-66393180-ac9f027d075e5f18`) has single rectangular windows with pale stone sills. Ughi shows the built ranges. The approximately located 1740 housing entries and 1808 parcel 10739 support residential use. Canaletto’s c. 1729–30 view of the mouth of the Grand Canal supplies a comparison for the openings and sills. The form, sizes, placement and choice of Istrian stone are grade C analogies. The historical elevations and roof fixtures of both modeled walls remain unresolved. [Ughi](https://www.loc.gov/item/2006629148/) · [1740 Catastici](https://doi.org/10.1017/chr.2025.10014) · [Canaletto](https://col.rct.uk/collection/400519/the-mouth-of-the-grand-canal-looking-west-towards-the-caritagrave)
+
 ## Sources and transmission
 
 | Frame | Transmission and date | Reuse of candidate geometry |

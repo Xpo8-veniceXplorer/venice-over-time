@@ -1,4 +1,5 @@
-import { escape as h } from './template.js'
+import { escape as h } from './markup.js'
+import rules from '../data/roof-fitting-rules.json' with { type: 'json' }
 
 const cecchetti27 = ['Bartolomeo Cecchetti · Archivio veneto 27, p. 27',
   'https://archive.org/details/ArchivioVeneto27/page/n34/mode/1up']
@@ -19,8 +20,8 @@ const notes = {
     en: 'In 1401 the Great Council authorized repairing or building an altana at the Doge’s Palace, separately from the balcony leading to the Doge’s quarters. The record leaves the wing, the supporting surface and survival to 1500 unknown. Carpaccio’s 1496 painting of Rialto shows a raised, railed platform above the roofs. The overlapping slopes and the 1500 woodcut leave its supporting roof unidentified.',
     it: 'Nel 1401 il Maggior Consiglio autorizzò a riparare o costruire un’altana a Palazzo Ducale, con un intervento distinto da quello sul poggiolo d’accesso all’abitazione del doge. Restano ignote l’ala, la superficie d’appoggio e la permanenza della struttura fino al 1500. Nel telero di Carpaccio del 1496 si vede a Rialto una piattaforma rialzata con parapetto sopra i tetti. Le falde sovrapposte e la xilografia del 1500 lasciano indeterminato il tetto che la sorreggeva.',
     chimney: {
-      en: 'Carpaccio also shows a tall chimney with a pale shaft and a flared cap above the dark tiled roof in the left foreground. The shaft disappears behind the tiles. The San Polo bank between San Silvestro and the Rialto Bridge is a possible location. The supporting building, roof slope and actual dimensions remain unknown. The 1500 reconstruction leaves this chimney unplaced.',
-      it: 'Carpaccio raffigura anche un alto comignolo dal fusto chiaro e dalla testa svasata, visibile sopra il tetto scuro in primo piano a sinistra. Il fusto scompare dietro i coppi. La riva di San Polo tra San Silvestro e il ponte di Rialto è una possibile collocazione. Restano ignoti l’edificio, la falda d’appoggio e le dimensioni reali. Il comignolo resta senza collocazione nella ricostruzione del 1500.',
+      en: 'Carpaccio also shows a tall chimney with a pale shaft and a flared cap above the dark tiled roof in the left foreground. The shaft disappears behind the tiles. The San Polo bank between San Silvestro and the Rialto Bridge is a possible location. The supporting building, roof slope and actual dimensions remain unknown. The 1500 reconstruction models five painted chimneys on approximate frontage groups. Ordinary chimneys and altane illustrate the dated forms (grade C).',
+      it: 'Carpaccio raffigura anche un alto comignolo dal fusto chiaro e dalla testa svasata, visibile sopra il tetto scuro in primo piano a sinistra. Il fusto scompare dietro i coppi. La riva di San Polo tra San Silvestro e il ponte di Rialto è una possibile collocazione. Restano ignoti l’edificio, la falda d’appoggio e le dimensioni reali. La ricostruzione del 1500 colloca cinque comignoli dipinti su gruppi di fronti approssimativi. I comignoli e le altane ordinari illustrano i tipi d’epoca (grado C).',
     },
     sources: [
       ['Giambattista Lorenzi · p. 49, doc. 129', 'https://books.google.com/books?id=PYFGbQpoqT8C&pg=PA49'],
@@ -31,14 +32,36 @@ const notes = {
   },
 }
 
-export function roofTerraceNotes(eraId, locale) {
+const rialto1500Detail = {
+  en: [
+    'In the museum image, look just right of the square bell tower for the low deck on slender supports above the pitched tiles. The open railing has upright divisions and a panel hangs from it.',
+    'Below and to the left of the deck, the round sign shows a sturgeon in a wreath. Together with the patriarch’s loggia at San Silvestro, the Storione sign at Calle del Sturion and Riva del Vin identifies the San Polo waterfront. The canopy and overlapping buildings obscure the connection to the deck. Its supporting roof, bank and survival to 1500 remain unknown. The atlas leaves it unplaced.',
+  ],
+  it: [
+    'Nell’immagine del museo, appena a destra del campanile quadrato, si vede un piano rialzato su sostegni sottili sopra le falde a coppi. Il parapetto aperto è scandito da montanti e vi è appeso un pannello.',
+    'Più in basso a sinistra, l’insegna rotonda raffigura uno storione in una ghirlanda. Insieme alla loggia del patriarca a San Silvestro, l’insegna dello Storione all’angolo tra Calle del Sturion e Riva del Vin identifica la riva di San Polo. La tettoia e gli edifici sovrapposti nascondono il collegamento con la piattaforma. Restano ignoti il tetto d’appoggio, la sponda e la permanenza della struttura fino al 1500. L’atlante la lascia senza collocazione.',
+  ],
+  image: 'https://gallerieaccademia.it/wp-content/immagini-opere/gallery-354a2093eb046967d5f5c62b4baff346.jpg',
+  storione: 'https://www.conoscerevenezia.it/?p=62444',
+}
+
+export function roofTerraceNotes(eraId, locale, placeId = '') {
   if (!Object.hasOwn(notes, eraId)) return ''
   const note = notes[eraId]
   const chimney = note.chimney?.[locale]
+  const rialto = eraId === '1500' && placeId === 'ponte-di-rialto'
   const title = locale === 'it' ? 'Altane' : 'Roof terraces (altane)'
+  const early = eraId === 'c1200' || eraId === 'c1346'
+  const view = '?view=3d&era=1500&place=ponte-di-rialto&cam=12.33478,45.43763,17.25,60,49'
+  const viewLabel = locale === 'it' ? 'Apri la veduta di Rialto da San Silvestro' : 'Open the Rialto view from San Silvestro'
   const chimneyTitle = locale === 'it' ? ' e comignoli' : ' and chimneys'
   return `<details data-roof-terrace-notes><summary>${title}${chimney ? chimneyTitle : ''}</summary>
-    <p>${h(note[locale])}</p>${chimney ? `
+    <p>${h(note[locale])}</p>${early ? `<p>${h(rules.placement.earlyNote[locale])}</p>` : ''}${chimney ? `
     <p>${h(chimney)}</p>` : ''}
-    <ul>${note.sources.map(([label, url]) => `<li><a href="${h(url)}" target="_blank" rel="noopener">${h(label)}</a></li>`).join('')}</ul></details>`
+    ${rialto ? `<p><a href="${h(view)}">${h(viewLabel)}</a></p><div data-rialto-altana-detail>
+      ${rialto1500Detail[locale].map(paragraph => `<p>${h(paragraph)}</p>`).join('')}
+    </div>` : ''}
+    <ul>${note.sources.map(([label, url]) => `<li><a href="${h(url)}" target="_blank" rel="noopener">${h(label)}</a></li>`).join('')}
+      ${rialto ? `<li><a href="${h(rialto1500Detail.image)}" target="_blank" rel="noopener">${locale === 'it' ? 'Carpaccio · immagine del museo' : 'Carpaccio · museum image'}</a></li>
+      <li><a href="${h(rialto1500Detail.storione)}" target="_blank" rel="noopener">Giovanni Malgarotto · L’osteria del Sturion</a></li>` : ''}</ul></details>`
 }

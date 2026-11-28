@@ -1,6 +1,6 @@
 import maplibregl from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
-import { calleOrbiWallId, parcel2091WallId } from './domestic-facades.js'
+import { calleOrbiWallId, formentiSouthWallId, parcel2091WallId } from './domestic-facades.js'
 import { measureOrbit } from './orbit-benchmark.js'
 import { insideFootprint } from './state.js'
 import { modernStyle } from './modern.js'
@@ -11,11 +11,18 @@ import { sceneLocation } from './scene-location.js'
 import { edgeLabelDirection, isEarlyEdgePlace } from './edge-label.js'
 import { releasePath } from './release-path.js'
 import { giudeccaWaterURL } from './giudecca-water.js'
+import { carminiDrawId, carminiEdition, carminiTowerCoordinate, carminiTowerId } from './carmini-1846-evidence.js'
 import { bovolo } from './bovolo.js'
 import { sanSimeonWalls } from './san-simeon-1913-evidence.js'
 import { cityPavingImage, cityPavingLayerId } from './city-paving.js'
 import { earlyPiazzaImage } from './early-piazza.js'
+import { mosto1913 } from './mosto-1913.js'
 import { dolfin1913 } from './rialto-right-bank-1913.js'
+import { benvenuti1913 } from './benvenuti-1913.js'
+import { marketRoof1997 } from './san-polo-market-1997.js'
+import { santaLucia1913LocatorLayer } from './santa-lucia-frontage-evidence.js'
+
+const photographedRialtoWalls = [dolfin1913.wallId, benvenuti1913.wallId, mosto1913.wallId]
 
 maplibregl.addProtocol('giudecca-water', async ({ url }, { signal }) => {
   const response = await fetch(giudeccaWaterURL(url), { signal })
@@ -66,6 +73,17 @@ const cameraLimits = {
   maxBounds: [[west, south], [east, north]],
 }
 
+// Let this frame show surrounding terrain while keeping its center inside the atlas.
+function constrainNorthernFrame(center, zoom) {
+  return {
+    center: new maplibregl.LngLat(
+      Math.min(east, Math.max(west, center.lng)),
+      Math.min(north, Math.max(south, center.lat)),
+    ),
+    zoom: Math.max(lagoonMinZoom, Math.min(18, zoom)),
+  }
+}
+
 export function mountMap(
   host,
   { state, era, places, onSelect, onCamera, onStatus, onInspect, locale, renderers },
@@ -93,9 +111,11 @@ export function mountMap(
   let water = state.water
   let reading = state.reading
   let arcades = state.arcades
+  let houses = state.houses
   let terrainReference = state.terrainReference
-  pins.hidden = terrainReference
   let selected = state.place
+  let frame = state.frame
+  let fittingNorthern = Boolean(state.camera.fit)
   let comparison
   let comparisonContextLost = false
   let split = state.split
@@ -106,7 +126,7 @@ export function mountMap(
   const earlyGrade = () => evidenceAttributes.includes(inspection) ? inspection : ''
   const style = () => {
     if (renderers.earlyStyle) return renderers.earlyStyle(current.id, {
-      water, reading, arcades, terrainReference, flat: view !== '3d', grade: earlyGrade(),
+      water, reading, arcades: current.id === 'c540' ? houses : arcades, terrainReference, flat: view !== '3d', grade: earlyGrade(),
     })
     if (!city) return view === 'historic' ? historicalStyle(current) : modernStyle({ lagoon: true })
     const reference = ['cadastre', 'tracings'].includes(inspection)
@@ -115,8 +135,10 @@ export function mountMap(
     })
     if (building && inspection && !reference) {
       const wall = style.layers.find(layer => layer.id === 'city-buildings')
+      const edition = evidenceEditionIds.indexOf(current.id)
+      const wallOrLandmarkAnchor = ['any', wall.filter, ['all', ['has', 'landmark_anchor'], ['==', ['get', 'first'], edition]]]
       style.layers.push({type:'line',id:'audit-building-outline',source:'buildings','source-layer':'buildings',
-        filter:['all', wall.filter, ['==',['get','building_id'],building]],
+        filter:['all', wallOrLandmarkAnchor, ['==',['get','building_id'],building]],
         paint:{'line-color':'#283037','line-width':4,'line-offset':2}})
     }
     return inspection === 'tracings' ? addDistrictTraces(style, evidenceEditionIds.indexOf(current.id)) : style
@@ -134,6 +156,7 @@ export function mountMap(
   const primary = new maplibregl.Map({
     ...options,
     ...cameraLimits,
+    transformConstrain: frame ? constrainNorthernFrame : null,
     container: base,
     style: style(),
     canvasContextAttributes: { antialias: city },
@@ -162,7 +185,7 @@ export function mountMap(
             eraId: current.id,
             grade: early ? earlyGrade() : inspection,
             reading,
-            arcades,
+            arcades: current.id === 'c540' ? houses : arcades,
             water,
             onBusy(busy) {
               roofsBusy = busy
@@ -184,18 +207,28 @@ export function mountMap(
   primary.on('click', event => {
     if (sceneLoading || primaryContextLost || !primary.isStyleLoaded()) return
     if (current.mode === 'early') {
-      const layers = ['early-site-roof-cap', 'early-site-upper-wall', 'early-site-volume', 'early-site', 'early-landscape-uncertainty',
+      const layers = ['early-site-locator', 'early-site-roof-cap', 'early-site-upper-wall', 'early-site-volume', 'early-site-outline', 'early-site', 'early-landscape-uncertainty',
         'early-landscape-ink', 'early-landscape'].filter(id => primary.getLayer(id))
       if (!layers.length) return
       const features = primary.queryRenderedFeatures(event.point, { layers })
+      const locator = features.find(feature => feature.layer.id === 'early-site-locator')
+      if (locator) return onInspect('early-site', { id: locator.properties.id })
       const landmark = periodLayer?.pickLandmark(event.point, primary.getCanvas(), features)
       if (landmark) return onInspect('early-site', { id: landmark })
 
       const site = features.find(feature => feature.source === 'early-sites' && feature.properties.id)
-      const landscape = site ? undefined : features.find(feature => feature.properties.id)
-      if (site) onInspect('early-site', { id: site.properties.id })
-      else if (landscape) onInspect('early-landscape', { id: landscape.properties.id })
+      if (current.id === 'c1346' && water === 'high' && site?.properties.terrainOverlay) {
+        const marsh = features.find(feature => feature.layer.id === 'early-landscape' && feature.properties.classification === 'marsh')
+        if (marsh) return onInspect('early-landscape', { id: marsh.properties.id })
+      }
+      if (site) return onInspect('early-site', { id: site.properties.id })
+      const landscape = features.find(feature => feature.properties.id)
+      if (landscape) onInspect('early-landscape', { id: landscape.properties.id })
     } else if (city) {
+      if (primary.getLayer(santaLucia1913LocatorLayer)) {
+        const [locator] = primary.queryRenderedFeatures(event.point, { layers: [santaLucia1913LocatorLayer] })
+        if (locator) return onInspect(santaLucia1913LocatorLayer, locator.properties, primary.getCanvas())
+      }
       if (!['cadastre', 'tracings'].includes(inspection)) {
         const feature = periodLayer?.pickCityLandmark(event.point, primary)
         if (feature) return onInspect(feature.layer, feature.properties,
@@ -205,9 +238,9 @@ export function mountMap(
       const towerLayers = ['city-spire-overview', 'city-belfry-overview', 'city-belfry-detail']
       const normalLayers = ['city-buildings', ...towerLayers, 'city-redentore-locator', 'city-site-locator', 'city-fire-damaged-footprint', 'city-filled-streets',
         'city-giudecca-building', 'city-giudecca-square', 'city-giudecca-water', 'city-giudecca-land']
-      const pick1500Roof = current.id === '1500' && !inspection
-      const pickLaneRoof = !inspection && ['1846', 'c1863', 'c1886', '1913', '1997'].includes(current.id)
-      const roofLayers = pick1500Roof || pickLaneRoof || ['c1863', '1913', '1997'].includes(current.id) ? ['city-roofs', 'city-ridges'] : []
+      const pickVectorRoof = !inspection && ['1500', 'c1729', '1846'].includes(current.id)
+      const pickLaneRoof = !inspection && ['c1863', 'c1886', '1913', '1997'].includes(current.id)
+      const roofLayers = pickVectorRoof || pickLaneRoof || ['c1863', '1913', '1997', 'today'].includes(current.id) ? ['city-roofs', 'city-ridges'] : []
       normalLayers.unshift(...roofLayers)
       normalLayers.push('city-giudecca-1846-ground', 'city-giudecca-c1863-ground', cityPavingLayerId)
       const layers = (inspection === 'cadastre'
@@ -227,8 +260,14 @@ export function mountMap(
       const feature = hits.find(item => !roofLayers.includes(item.layer.id) ||
         (['1913', '1997', '1500'].includes(current.id) && item.properties.ordinary_review))
       if (roofLayers.includes(front.layer.id)) {
-        if (pick1500Roof) return onInspect('city-buildings', front.properties, canvas)
+        if (pickVectorRoof) return onInspect('city-buildings', front.properties, canvas)
         const owner = front.properties.building_id
+        if (current.id === 'today' && (owner === formentiSouthWallId || feature?.properties.building_id === formentiSouthWallId)) {
+          return onInspect('city-buildings', front.properties, canvas)
+        }
+        if (marketRoof1997(current.id, owner) || marketRoof1997(current.id, feature?.properties.building_id)) {
+          return onInspect('city-buildings', front.properties, canvas)
+        }
         // MapLibre returns extrusions in depth order. Keep the existing grade-view selection.
         if (current.id === 'c1863' && (!inspection || owner === calleOrbiWallId ||
             feature?.properties.building_id === calleOrbiWallId)) {
@@ -241,7 +280,7 @@ export function mountMap(
           return onInspect('city-buildings', front.properties, canvas)
         }
         if (current.id === dolfin1913.edition && !inspection &&
-            (owner === dolfin1913.wallId || feature?.properties.building_id === dolfin1913.wallId)) {
+            (photographedRialtoWalls.includes(owner) || photographedRialtoWalls.includes(feature?.properties.building_id))) {
           return onInspect('city-buildings', front.properties, canvas)
         }
       }
@@ -267,6 +306,32 @@ export function mountMap(
     bearing: primary.getBearing(),
     pitch: primary.getPitch(),
   })
+  function fitNorthern() {
+    const size = Math.min(base.clientWidth, base.clientHeight)
+    if (!size) return
+    const padding = Math.min(48, Math.round(size * 0.08))
+    const mobilePlaces = document.getElementById('places-toggle')
+    const insets = { top: padding, bottom: padding, left: padding, right: padding }
+    if (mobilePlaces.offsetHeight) {
+      // Keep sites between the edition label and source credit on phones.
+      const surface = base.getBoundingClientRect()
+      const label = document.querySelector('.map-tags').getBoundingClientRect()
+      const credit = document.getElementById('survey-credit').getBoundingClientRect()
+      insets.top = Math.max(padding, Math.ceil(label.bottom - surface.top) + 8)
+      insets.bottom = Math.max(padding, Math.ceil(surface.bottom - credit.top) + 8)
+    }
+    const fit = primary.cameraForBounds(renderers.northernLagoonSiteBounds(), { padding: insets })
+    if (fit) primary.jumpTo({ ...fit, pitch: 0 })
+  }
+  function move(next, nextFrame = frame) {
+    if (nextFrame !== frame) {
+      frame = nextFrame
+      primary.setTransformConstrain(frame ? constrainNorthernFrame : null)
+    }
+    fittingNorthern = Boolean(frame && next.fit)
+    if (fittingNorthern) fitNorthern()
+    else primary.jumpTo(next)
+  }
   function status() {
     if (baseFailed || primaryContextLost)
       return onStatus(city || current.mode === 'early' ? 'cityFailed' : 'baseFailed')
@@ -316,6 +381,7 @@ export function mountMap(
           pendingStyle = false
           primary.setStyle(style(), { diff: false })
         }
+        if (fittingNorthern) fitNorthern()
         status()
       })
     } else {
@@ -350,6 +416,7 @@ export function mountMap(
       const outside = locale === 'it' ? 'Fuori scena' : 'Outside scene'
       const name = edge ? place.name + ' · ' + outside : place.name
       pin.className = edge ? 'edge-label' : 'pin'
+      if (place.camera) pin.classList.add('pin-with-camera')
       pin.setAttribute('aria-label', name)
       pin.title = name
       const indicator = document.createElement('span')
@@ -375,6 +442,9 @@ export function mountMap(
   }
   let markers = createMarkers(places)
   function positionPins() {
+    // The dated site markers are the locators in the overview. Place pins can cover them.
+    pins.hidden = terrainReference || fittingNorthern
+    if (pins.hidden) return
     let courtyardVisible = false
     if (city && current.id === bovolo.edition && primary.getZoom() >= 17 &&
         !['cadastre', 'tracings'].includes(inspection)) {
@@ -460,22 +530,25 @@ export function mountMap(
       applySplit(split)
     }
   }
-  primary.on('move', () => {
+  primary.on('move', event => {
+    if (event.originalEvent) fittingNorthern = false
     comparison?.jumpTo(camera())
     positionPins()
-    onCamera(camera(), false)
+    onCamera(camera(), false, fittingNorthern)
   })
   primary.on('moveend', () => {
-    onCamera(camera(), true)
+    onCamera(camera(), true, fittingNorthern)
     status()
   })
   configureComparison()
   const observer = new ResizeObserver(() => {
     primary.resize()
     comparison?.resize()
+    if (fittingNorthern) fitNorthern()
     positionPins()
   })
   observer.observe(host)
+  if (fittingNorthern) fitNorthern()
   positionPins()
   status()
   return {
@@ -495,13 +568,13 @@ export function mountMap(
       const inspectionChanged = inspection !== next.inspection || building !== next.building
       const earlyOptionsChanged = early && (
         water !== next.water || reading !== next.reading || terrainReference !== next.terrainReference ||
-        (nextEra.id === 'c1200' && arcades !== next.arcades)
+        (nextEra.id === 'c1200' && arcades !== next.arcades) || (nextEra.id === 'c540' && houses !== next.houses)
       )
       water = next.water
       reading = next.reading
       arcades = next.arcades
+      houses = next.houses
       terrainReference = next.terrainReference
-      pins.hidden = terrainReference
       building = next.building
       inspection = next.inspection
       view = next.view
@@ -525,6 +598,7 @@ export function mountMap(
         configureComparison()
       }
       applySplit(next.split)
+      if (frame !== next.frame) move(next.camera, next.frame)
       positionPins()
       status()
       if (wasLoadingScene) {
@@ -533,7 +607,7 @@ export function mountMap(
         else host.removeAttribute('aria-busy')
       }
     },
-    move: (next) => primary.jumpTo(next),
+    move,
     traceCamera(bounds) {
       const padding = Math.min(48, Math.min(host.clientWidth, host.clientHeight) * 0.1)
       const fit = primary.cameraForBounds(bounds, { padding, maxZoom: 17.4 })
@@ -551,7 +625,7 @@ export function mountMap(
         in: { zoom: c.zoom + 0.5 },
         out: { zoom: c.zoom - 0.5 },
       }
-      if (changes[action]) primary.jumpTo(changes[action])
+      if (changes[action]) move(changes[action])
     },
     retrySurvey() {
       if (!failed || baseFailed || primaryContextLost || current.mode === 'early') return false
@@ -568,11 +642,17 @@ export function mountMap(
     },
     inspectBuilding() {
       if (sceneLoading || !building || !primary.getSource('buildings')) return false
+      if (current.id === carminiEdition && building === carminiDrawId) {
+        if (!periodLayer || !primary.getBounds().contains(carminiTowerCoordinate)) return false
+        onInspect('city-landmark', { id: carminiTowerId })
+        return true
+      }
       const edition = evidenceEditionIds.indexOf(current.id)
       const [feature] = primary.querySourceFeatures('buildings', {sourceLayer:'buildings',filter:['all',
         ['==',['get','building_id'], building], ['==',['get','tier'],'wall'],
         ['<=',['get','first'],edition], ['>=',['get','last'],edition]]})
-      if (feature) onInspect('city-buildings',feature.properties)
+      if (feature?.properties.landmark_anchor) onInspect('city-landmark', { id: feature.properties.landmark_anchor })
+      else if (feature) onInspect('city-buildings',feature.properties)
       return Boolean(feature)
     },
     async benchmark(request) {

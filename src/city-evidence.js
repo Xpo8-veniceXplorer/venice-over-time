@@ -1,4 +1,4 @@
-import { eufemiaBellTower1500, giudeccaEarlyFrontage, giudeccaEarlyFrontageSources } from './giudecca-early-frontages.js'
+import { eufemiaBellTowerId, giudeccaEarlyFrontage, giudeccaEarlyFrontageSources } from './giudecca-early-frontage-evidence.js'
 import { sanLorenzo1500, sanLorenzoDeck } from './san-lorenzo-evidence.js'
 import { cadastre1808 } from './cadastre-1808.js'
 import sanPoloRoof from '../data/district-work/san-polo-today-roof.json' with { type: 'json' }
@@ -12,24 +12,28 @@ import { areaReview } from './area-review.js'
 export { reviewStages } from './area-review.js'
 import { addReference, bilingual as bi, evidenceSources } from './evidence-sources.js'
 import sanPoloMarket from '../data/san-polo-market-c1729.json' with { type: 'json' }
-import { sites, positionSources, placeEvents, detailedSiteIds } from './evidence-landmarks.js'
+import { sites, positionSources, placeEvents, detailedSiteIds, campanile1886Photo, campanile1886Note, sanStaeRebuilt } from './evidence-landmarks.js'
 import { revisions, modeledVolumes } from './evidence-revisions.js'
-import { landmarkDepictions, landmarkResearch } from './landmark-references.js'
+import { campanile1913Dimensions, landmarkDepictions, landmarkResearch, salute1913DrumEvidence } from './landmark-references.js'
 import { giudecca1997FeatureIds, giudeccaEvidence } from './giudecca-evidence.js'
 import { dieciSaviChimney } from './dieci-savi-chimney.js'
 import { doganaEvidence } from './dogana-c1729-evidence.js'
-import { fondacoTurchiEdition, fondacoTurchiId } from './fondaco-turchi-c1863.js'
-import { fondacoTurchiEvidence } from './fondaco-turchi-evidence.js'
+import { carminiEdition, carminiEvidence, carminiTowerId } from './carmini-1846-evidence.js'
+import { fondacoTurchiEdition, fondacoTurchiEvidence, fondacoTurchiId } from './fondaco-turchi-evidence.js'
+import { fondaco1913Evidence } from './fondaco-1913-evidence.js'
 import { ordinaryReviewRecord, ordinaryReviewSource } from './ordinary-review.js'
-import { procuratie1500Id } from './landmark-procuratie.js'
-import { clockTower1500 } from './landmark-clock-tower.js'
+import { clockTower1500Id, procuratie1500Id } from './san-marco-1500-landmarks.js'
 import { santaLuciaFrontageEvidence } from './santa-lucia-frontage-evidence.js'
 import { alaNapoleonicaId, alaNapoleonicaSourceId, alaNapoleonicaSourceUrl } from './ala-napoleonica-1913.js'
 import { railwayOpeningEvidence } from './railway-1846-evidence.js'
+import { frari1913Edition, frari1913Evidence, frari1913Id } from './frari-1913-evidence.js'
+import { sanGiorgioCrossingEvidence, sanGiorgioCrossingId } from './san-giorgio-1913-evidence.js'
+import { zeccaCourt } from './zecca-c1886.js'
+import { alaNapoleonica1886Evidence } from './ala-napoleonica-c1886.js'
 
-export { evidenceSources, detailedSiteIds }
-export const evidenceEditionIds = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
-export const evidenceAttributes = ['position', 'footprint', 'height', 'roof', 'appearance', 'date']
+import { evidenceAttributes, evidenceEditionIds } from './evidence-editions.js'
+
+export { evidenceAttributes, evidenceEditionIds, evidenceSources, detailedSiteIds }
 
 const eufemiaPlan = 'giudecca-eufemia-tower-plan'
 const { title: towerPlanTitle, url: towerPlanUrl } = giudeccaEarlyFrontageSources[eufemiaPlan]
@@ -38,6 +42,37 @@ addReference(eufemiaPlan, towerPlanTitle.en, 'OpenStreetMap', towerPlanUrl, {
   limits: bi('Maps the standing tower. Placement and width in 1500 are approximate.',
     'Cartografa il campanile attuale. Posizione e larghezza nel 1500 sono approssimative.'),
 })
+
+const campanile1852Height = addReference('campanile-selvatico-lazari-1852',
+  'Selvatico and Lazari · Guida artistica e storica di Venezia (1852), p. 44', 'Internet Archive',
+  'https://archive.org/details/guidaartisticae00selvgoog/page/n59/mode/1up', {
+    record: '1852 · p. 44', publication: bi('1852', '1852'), acquisition: 'inspected', rights: bi('Public domain', 'Pubblico dominio'),
+    limits: bi('The guide states the total height of the old campanile as 98.6 m and its width as 12.8 m, tapering by about 1 m to the belfry. It gives no levels for the belfry, attic or spire and does not say whether the total includes the angel.',
+      'La guida indica per il vecchio campanile un’altezza totale di 98,6 m e una larghezza di 12,8 m. Il campanile si rastrema di circa 1 m fino alla cella. La guida non indica le quote della cella, dell’attico e della cuspide né precisa se l’altezza comprenda l’angelo.'),
+  })
+
+// Reviewed in PR #204 against Squassina 2011, pp. 267–269, fig. 24a: evidence only, no assigned finish.
+export const botera1500Appearance = {
+  wallId: 'osm-19269990-8886bd4e0fbc6eb1',
+  facadeId: 'botera-1500-west-edge',
+  endpoints: [[12.342281341552734,45.43860145306789],[12.342243790626526,45.43849511803856]],
+  grade: 'D',
+  sourceIds: ['botera-squassina', 'botera-gallery'],
+  note: bi(
+    'Corte Botera 6281/A: this note concerns only the west courtyard first-floor bay, not every facade of this building. B: the registered surviving bay and geometric plaster remnant. C: its relative pre-1500 phase, attributed to an early Gothic alteration, not an application year. D: actual exposure in 1500, original finish, pigment, colour and measured extent remain unresolved. No wall finish is assigned for this edition; newly coloured wall coverage is 0 m². Faint red traces describe the photographed remnant only; the nearby pink render is a different surface.',
+    'Corte Botera 6281/A: questa nota riguarda solo la campata del primo piano sul lato ovest del cortile, non tutti i prospetti dell’edificio. B: la campata identificata e il resto geometrico d’intonaco conservato. C: la fase relativa anteriore al 1500, attribuita a una trasformazione del primo periodo gotico, non un anno di applicazione. D: restano da accertare l’effettiva esposizione nel 1500, la finitura originaria, il pigmento, il colore e l’estensione misurata. Per questa edizione non viene assegnata una finitura alla parete; la superficie di parete colorata aggiunta è 0 m². Le deboli tracce rosse descrivono solo il resto fotografato; l’intonaco rosa vicino appartiene a un’altra superficie.',
+  ),
+}
+addReference('botera-squassina', 'Squassina 2011 · pp. 267–269, fig. 24a', 'Arqueología de la Arquitectura',
+  'https://arqarqt.revistas.csic.es/index.php/arqarqt/article/download/137/131#page=30', {
+    limits: bi('Relative phase attribution; exposure in 1500 and original pigment are unresolved.',
+      'Attribuzione di fase relativa; esposizione nel 1500 e pigmento originario da accertare.'),
+  })
+addReference('botera-gallery', 'Bussolin · Corte Botera · DSC_0061 / DSC_0070', 'Conoscere Venezia',
+  'https://www.conoscerevenezia.it/?p=37684', {
+    limits: bi('Surviving bay registration only; no dated coat sequence or calibrated patch boundaries.',
+      'Solo identificazione della campata conservata; mancano una sequenza datata degli strati e limiti misurati del resto.'),
+  })
 
 const ordinaryNotes = [
   bi('Modern-outline proxies give a rough block pattern. Views inform some relative silhouettes.', 'Le sagome moderne suggeriscono la trama degli isolati. Le vedute documentano alcuni profili relativi.'),
@@ -150,14 +185,40 @@ function dieciSaviEvidence() {
   }
 }
 
+const arsenaleDial = {
+  title: bi('West tower · campo-facing clock dial', 'Torre occidentale · quadrante verso il campo'),
+  grade: 'B',
+  note: bi(
+    'Ponti (c. 1860–70), Naya (by 1882) and the Library of Congress photochrom (c. 1890–1900) show a pale, round dial below the gallery on the campo face of the west water-gate tower. The atlas carries this visible form into c. 1886. The modeled dimensions and placement are schematic. The hands, mechanism and installation date remain unresolved.',
+    'Ponti (1860–70 circa), Naya (entro il 1882) e la fotocromia della Library of Congress (1890–1900 circa) mostrano un quadrante chiaro e circolare sotto il ballatoio, sul fronte verso il campo della torre occidentale della porta d’acqua. L’atlante ripropone questa forma visibile per il 1886 circa. Le dimensioni e la collocazione nel modello sono schematiche. Restano da verificare le lancette, il meccanismo e la data di installazione.',
+  ),
+  sourceIds: ['arsenale-ponti', 'arsenale-naya', 'arsenale-photochrom'],
+}
+
 /**
  * @param {string} eraId
  * @param {string} id
- * @returns {(ReturnType<typeof entry> & Partial<Pick<ReturnType<typeof dieciSaviEvidence>, 'roofFitting'>> & { ordinaryReview?: boolean }) | undefined}
+ * @returns {(ReturnType<typeof entry> & Partial<Pick<ReturnType<typeof dieciSaviEvidence>, 'roofFitting'>> &
+ *   { ordinaryReview?: boolean, arsenaleDial?: typeof arsenaleDial }) | undefined}
  */
 export function featureEvidence(eraId, id) {
   const edition = evidenceEditionIds.indexOf(eraId)
   if (edition < 0) return undefined
+  if (eraId === frari1913Edition && id === frari1913Id) {
+    return { id, area: 'san-polo', state: 'present', events: [], ...frari1913Evidence }
+  }
+  if (eraId === '1913' && id === sanGiorgioCrossingId) {
+    return { id, area: 'san-marco', state: 'present', events: [], ...sanGiorgioCrossingEvidence }
+  }
+  if (eraId === zeccaCourt.edition && id === zeccaCourt.id) {
+    const record = entry(id, 'san-marco', 'absent', zeccaCourt.title, 'CBNNDB',
+      [...zeccaCourt.plan, ...zeccaCourt.conversion], zeccaCourt.note, [])
+    record.attributes.position.sourceIds = zeccaCourt.plan
+    record.attributes.footprint.sourceIds = [...zeccaCourt.plan, zeccaCourt.conversion[0]]
+    for (const attribute of ['height', 'roof', 'appearance']) record.attributes[attribute].sourceIds = []
+    record.attributes.date.sourceIds = zeccaCourt.conversion
+    return record
+  }
   if (id === cityPavingId) {
     const paving = cityPavingFor(eraId)
     if (!paving) return undefined
@@ -166,6 +227,7 @@ export function featureEvidence(eraId, id) {
     return { id, area: 'san-marco', state: 'present', form: cityPavingLabel, note: attributes.position.note,
       attributes, sourceIds, events: [] }
   }
+  if (eraId === 'c1886' && id === alaNapoleonica1886Evidence.id) return alaNapoleonica1886Evidence
   if (eraId === '1913' && id === alaNapoleonicaId) {
     const photo = [alaNapoleonicaSourceId]
     const record = entry(id, 'san-marco', 'present', bi('Ala Napoleonica · Piazza façade', 'Ala Napoleonica · prospetto sulla Piazza'),
@@ -187,6 +249,11 @@ export function featureEvidence(eraId, id) {
     record.attributes.date = { grade: 'B', sourceIds: photo, note: bi('The museum dates A 4 007 to October 1912. The 1913 edition carries the visible appearance forward from that plate.',
       'Il museo data A 4 007 all’ottobre 1912. L’edizione del 1913 ripropone l’aspetto visibile nella lastra.') }
     return record
+  }
+  if (eraId === carminiEdition && id === carminiTowerId) {
+    const { label, note, attributes } = carminiEvidence
+    const sourceIds = [...new Set(Object.values(attributes).flatMap(attribute => attribute.sourceIds))]
+    return { id, area: 'dorsoduro', state: 'present', form: label, note, attributes, sourceIds, events: [] }
   }
   if (eraId === fondacoTurchiEdition && id === fondacoTurchiId) {
     const { label, note, attributes } = fondacoTurchiEvidence
@@ -233,7 +300,7 @@ export function featureEvidence(eraId, id) {
     }
   }
   const frontage = giudeccaEarlyFrontage(eraId, id)
-  if (frontage && id === eufemiaBellTower1500.id) {
+  if (frontage && id === eufemiaBellTowerId) {
     const record = entry(id, 'giudecca', 'present', frontage.title, 'CCDCBB', ['1500', eufemiaPlan], frontage.scope, [])
     for (const attribute of ['position', 'footprint']) record.attributes[attribute].sourceIds = [eufemiaPlan]
     for (const attribute of ['height', 'roof', 'appearance', 'date']) record.attributes[attribute].sourceIds = ['1500']
@@ -250,17 +317,43 @@ export function featureEvidence(eraId, id) {
     const dateIds = [...new Set(events.flatMap(({ sourceIds }) => sourceIds))]
     const visualIds = current.extra.length ? current.extra : [eraId, positionSources[id]]
     const sourceIds = [...new Set([positionSources[id], ...visualIds, ...dateIds])]
-    const record = entry(id, site.area, current.state, frontage?.title ?? current.label, current.grades, sourceIds, site.gap, events)
+    const fondaco1913 = id === 'fondaco-dei-tedeschi' && eraId === '1913' ? fondaco1913Evidence : undefined
+    const record = entry(id, site.area, current.state, frontage?.title ?? current.label,
+      current.grades, sourceIds, fondaco1913?.note ?? site.gap, events)
     record.attributes.position.sourceIds = [positionSources[id], eraId]
     record.attributes.footprint.sourceIds = [...new Set([positionSources[id], ...visualIds])]
     record.attributes.date.sourceIds = dateIds
     for (const attribute of ['height', 'roof', 'appearance']) record.attributes[attribute].sourceIds = visualIds
+    if (fondaco1913) Object.assign(record.attributes, fondaco1913.attributes)
+    if (id === 'campanile-di-san-marco' && eraId === '1913') {
+      record.attributes.height.note = campanile1913Dimensions
+    }
+    if (id === 'san-stae' && edition >= 1) {
+      const rebuilt = sanStaeRebuilt(eraId)
+      for (const attribute of ['position', 'footprint']) {
+        Object.assign(record.attributes[attribute], rebuilt[attribute])
+        record.sourceIds = [...new Set([...record.sourceIds, ...rebuilt[attribute].sourceIds])]
+      }
+    }
     if (current.state === 'absent') {
       const absentNote = bi('The structure is absent in this edition. The grade applies to the open site interpretation.', 'La struttura è assente in questa edizione. Il grado riguarda la ricostruzione del sito libero.')
       for (const attribute of ['height', 'roof']) record.attributes[attribute].note = absentNote
     }
     for (const [attribute, sourceId] of Object.entries(landmarkDepictions[id]?.[eraId] ?? {})) {
       record.attributes[attribute] = { grade: 'B', sourceIds: [sourceId], note: evidenceSources[sourceId].limits }
+    }
+    if (id === 'santa-maria-della-salute' && eraId === '1913') {
+      record.attributes.appearance = salute1913DrumEvidence
+    }
+    if (id === 'campanile-di-san-marco' && eraId === 'c1886') {
+      record.note = campanile1886Note
+      record.attributes.height = { grade: 'C', sourceIds: [campanile1852Height, campanile1886Photo], note: bi(
+        'Selvatico and Lazari’s 1852 guide gives the old tower’s total height as 98.6 m and its width as 12.8 m. The photograph in the album dated 1883 shows the belfry, attic and spire the guide describes, so the total is carried forward to this edition. The model’s angel reaches 99.2 m, 0.6 m above the stated total. The photograph supports the silhouette. The shaft, belfry, attic and spire levels remain estimates.',
+        'La guida di Selvatico e Lazari del 1852 indica per la vecchia torre un’altezza totale di 98,6 m e una larghezza di 12,8 m. La fotografia dell’album datato 1883 mostra la cella, l’attico e la cuspide descritti dalla guida, perciò l’altezza totale è riportata a quest’edizione. L’angelo del modello arriva a 99,2 m, 0,6 m sopra l’altezza indicata. La fotografia documenta il profilo. Le quote della canna, della cella campanaria, dell’attico e della cuspide restano stimate.') }
+      record.attributes.roof = { grade: 'C', sourceIds: [campanile1886Photo, 'campanile-cap'], note: bi(
+        'The photograph supports the spire silhouette. The lead shader is illustrative. Exact dimensions and the period covering finish remain unresolved.',
+        'La fotografia documenta il profilo della cuspide. La resa grafica del piombo è indicativa. Restano da verificare le misure esatte e la finitura del manto dell’epoca.') }
+      record.attributes.appearance = { grade: 'C', sourceIds: [campanile1886Photo, 'campanile-cap'], note: campanile1886Note }
     }
     if (id === 'arsenale' && eraId === '1913') {
       const appearance = record.attributes.appearance
@@ -274,6 +367,9 @@ export function featureEvidence(eraId, id) {
       ...Object.values(record.attributes).flatMap(({ sourceIds }) => sourceIds),
       ...(landmarkResearch[id] ?? []),
     ])]
+    if (id === 'arsenale' && eraId === 'c1886') {
+      return { ...record, arsenaleDial, sourceIds: [...new Set([...record.sourceIds, ...arsenaleDial.sourceIds])] }
+    }
     return record
   }
   if (revision) {
@@ -299,7 +395,7 @@ export function featureEvidence(eraId, id) {
     record.attributes.date = { grade: 'B', sourceIds: views, note: form.note }
     return record
   }
-  if (eraId === '1500' && id === clockTower1500.id) {
+  if (eraId === '1500' && id === clockTower1500Id) {
     const history = 'san-marco-muve-clock-phases'
     const depiction = ['1500', history]
     const record = entry(id, 'san-marco', 'present', bi('Clock Tower, central body', 'Torre dell’Orologio, corpo centrale'),
@@ -417,6 +513,11 @@ export const productionAreas = {
 }
 
 const datedCoverageGaps = {
+  'san-polo/c1729': {
+    note: bi('Ughi depicts the Pescaria bank, open market ground and Rio de le Becarie mouth. The local fit misses the later mouth centre by more than the span between the lip picks on the engraving. The exact bank, apron perimeter and both mouth returns remain unresolved.',
+      'Ughi raffigura la riva della Pescaria, lo spazio aperto del mercato e la foce del Rio de le Becarie. Lo scarto locale al centro della foce rilevata in epoca successiva supera la distanza tra i due punti di sbocco letti nell’incisione. Restano da definire il tracciato esatto della riva, il perimetro dello spazio aperto e i due risvolti della foce.'),
+    sources: ['sp1729-ughi', 'sp1729-epfl'],
+  },
   'castello/c1729': {
     note: bi('Ughi shows a working waterfront along today’s Riva dei Sette Martiri. Carlevarijs depicts San Nicolò di Castello and neighbouring fronts in 1703. The exact bank, former church and shipyard footprints, eaves, roofs and colours remain unresolved. The ordinary volumes are provisional.',
       'Ughi mostra una riva di lavoro lungo l’odierna Riva dei Sette Martiri. Nel 1703 Carlevarijs raffigura San Nicolò di Castello e gli edifici adiacenti. Restano da verificare il tracciato della riva, le sagome della chiesa scomparsa e degli squeri, le gronde, le coperture e i colori. I volumi dell’edilizia comune sono provvisori.'),
@@ -474,31 +575,32 @@ const vitalbaHousingNote = {
 
 const historicalReferenceRights = bi('Reference citation only. Reproduction rights unconfirmed.',
   'Solo citazione bibliografica. Diritti di riproduzione da verificare.')
+const giudeccaUghi = {
+  title: evidenceSources.c1729.title,
+  url: evidenceSources.c1729.url,
+  rights: evidenceSources.c1729.rights,
+}
+const montorioAccount = {
+  title: bi('Giuseppe Tassini, p. 485', 'Giuseppe Tassini, p. 485'),
+  url: 'https://archive.org/details/bub_gb_O6jAykzH6-sC/page/485/mode/1up',
+  rights: historicalReferenceRights,
+}
+const giudeccaPaganuzzi = {
+  title: bi('Paganuzzi, 1821 plan', 'Paganuzzi, pianta del 1821'),
+  url: 'https://www.conoscerevenezia.it/?p=39953',
+  rights: historicalReferenceRights,
+}
+const giudeccaSheet1 = {
+  title: bi('Giudecca e isole, Rettifica 1841 · ASVE_MA_001971', 'Giudecca e isole, Rettifica 1841 · ASVE_MA_001971'),
+  url: 'https://asve.arianna4.cloud/patrimonio/a6224609-6ab9-42c7-976e-ade30742eb0b',
+  rights: historicalReferenceRights,
+}
 const montorioHousingNote = {
   title: bi('Corte de Ca’ Montorio', 'Corte de Ca’ Montorio'),
   note: bi('Giuseppe Tassini reports that in 1514 Zuanantonio Montorio declared one principal dwelling and eight other houses in the Corte de Ca’ Montorio, in the Sant’Eufemia contrada of Giudecca. Later plans locate the named route east of the church, on the east bank of the Rio di Sant’Eufemia. The 1500 woodcut shows roofs in the area. The identity of individual Montorio houses and façades in that edition remains unresolved.',
     'Giuseppe Tassini riferisce che nel 1514 Zuanantonio Montorio dichiarò una casa da statio e altre otto case nella Corte de Ca’ Montorio, nella contrada di Sant’Eufemia alla Giudecca. Le piante successive collocano la calle a est della chiesa, sulla riva orientale del rio di Sant’Eufemia. La xilografia del 1500 mostra alcuni tetti nella zona. Resta incerta l’identificazione delle singole case e facciate dei Montorio per questa edizione.'),
   sources: [
-    {
-      title: bi('Giuseppe Tassini, p. 485', 'Giuseppe Tassini, p. 485'),
-      url: 'https://archive.org/details/bub_gb_O6jAykzH6-sC/page/485/mode/1up',
-      rights: historicalReferenceRights,
-    },
-    {
-      title: evidenceSources.c1729.title,
-      url: evidenceSources.c1729.url,
-      rights: evidenceSources.c1729.rights,
-    },
-    {
-      title: bi('Paganuzzi, 1821 plan', 'Paganuzzi, pianta del 1821'),
-      url: 'https://www.conoscerevenezia.it/?p=39953',
-      rights: historicalReferenceRights,
-    },
-    {
-      title: bi('Giudecca e isole, Rettifica 1841 · ASVE_MA_001971', 'Giudecca e isole, Rettifica 1841 · ASVE_MA_001971'),
-      url: 'https://asve.arianna4.cloud/patrimonio/a6224609-6ab9-42c7-976e-ade30742eb0b',
-      rights: historicalReferenceRights,
-    },
+    montorioAccount, giudeccaUghi, giudeccaPaganuzzi, giudeccaSheet1,
     {
       title: evidenceSources['1500'].title,
       url: evidenceSources['1500'].url,
@@ -507,27 +609,37 @@ const montorioHousingNote = {
   ],
 }
 
+const giudeccaParishGuide = {
+  title: bi('ASVe · Tiepolo, guide to the parish registers, pp. 15–16', 'ASVe · Tiepolo, guida ai libretti delle parrocchie, pp. 15–16'),
+  url: 'https://archiviodistatovenezia.it/wp-content/uploads/2026/11/Tiepolo-Fonti-per-la-storia-dellarchitettura.pdf#page=16',
+  rights: historicalReferenceRights,
+}
+const giudeccaSheet2 = {
+  title: bi('ASVe Rettifica 1841, sheet 2 · ASVE_MA_001972', 'ASVe Rettifica 1841, foglio 2 · ASVE_MA_001972'),
+  url: 'https://asve.arianna4.cloud/patrimonio/907915d2-6eb9-42d3-a97a-1df0751467a8',
+  rights: historicalReferenceRights,
+}
+
 const cordamiEvidenceNote = {
   title: bi('Corte dei Cordami', 'Corte dei Cordami'),
-  note: bi('Around 1729, Ughi names today’s Corte dei Cordami as Corte dei Cordarioli. Paganuzzi’s 1821 plan shows a built range west of Campo de’ Nicoli. The 1841 cadastral revision shows a row of built parcels on the east side of Corte dei Cordami. The construction dates of the individual houses and the appearance of their façades around 1729 remain unverified.',
-    'Intorno al 1729, Ughi indica l’odierna Corte dei Cordami con il nome di Corte dei Cordarioli. La pianta di Paganuzzi del 1821 mostra una schiera di edifici a ovest del Campo de’ Nicoli. La rettifica catastale del 1841 mostra una fila di particelle edificate sul lato orientale della Corte dei Cordami. Restano da verificare le date di costruzione delle singole case e l’aspetto delle loro facciate intorno al 1729.'),
-  sources: [
-    {
-      title: bi('Ughi', 'Ughi'),
-      url: evidenceSources.c1729.url,
-      rights: evidenceSources.c1729.rights,
-    },
-    {
-      title: bi('Paganuzzi, 1821', 'Paganuzzi, 1821'),
-      url: 'https://www.conoscerevenezia.it/?p=39953',
-      rights: historicalReferenceRights,
-    },
-    {
-      title: bi('ASVe Rettifica 1841, sheet 2', 'ASVe Rettifica 1841, foglio 2'),
-      url: 'https://asve.arianna4.cloud/patrimonio/907915d2-6eb9-42d3-a97a-1df0751467a8',
-      rights: historicalReferenceRights,
-    },
-  ],
+  note: bi('Around 1729, Ughi names the Corte dei Cordarioli. Paganuzzi’s 1821 plan shows a built strip, and the 1841 cadastral revision shows parcels 459 and 460 in the row east of the passage. This is a plausible match for the later row. Both alignments of Ughi’s map place the modeled wall east of the drawn court edge. The original 1711 and 1740 Sant’Eufemia entries in the Dorsoduro parish registers remain unexamined. The dates, dimensions and appearance of individual houses around 1729 remain unverified.',
+    'Intorno al 1729 Ughi indica la Corte dei Cordarioli. La pianta di Paganuzzi del 1821 mostra una fascia edificata e la rettifica catastale del 1841 riporta le particelle 459 e 460 nella schiera a est del passaggio. La corrispondenza con la schiera ottocentesca è plausibile. Entrambi gli allineamenti della pianta di Ughi collocano il muro del modello a est del margine della corte disegnato. Le voci originali del 1711 e del 1740 per Sant’Eufemia, nei libretti delle parrocchie di Dorsoduro, restano da consultare. Restano da verificare datazione, dimensioni e aspetto delle singole case intorno al 1729.'),
+  sources: [giudeccaUghi, giudeccaPaganuzzi, giudeccaSheet2, giudeccaParishGuide],
+}
+
+export const giudeccaC1729TraceNotes = {
+  'giudecca-corte-grande-block-c1729': {
+    title: bi('Corte Grande', 'Corte Grande'),
+    note: bi('Ughi locates the Corte Grande and the ranges around it. The short wall facing the court projects into open Campo de’ Nicoli on Paganuzzi’s 1821 plan and onto uncoloured ground south of parcel 466 in the nominal 1841 alignment. Omitting one control point moves part of the projected wall into parcel 466. The 1841 register lookups are built plots 466 and 482 and open plot 483. The original 1711 and 1740 Sant’Eufemia entries remain unexamined. The plans show the court and its built surroundings at group scale. The identity and appearance of any c. 1729 house wall remain unresolved.',
+      'Ughi colloca la Corte Grande e i corpi di fabbrica circostanti. Il breve muro rivolto verso la corte ricade nello spazio aperto del Campo de’ Nicoli nella pianta di Paganuzzi del 1821 e nello scoperto a sud della particella 466 nell’allineamento del catasto del 1841. Escludendo un punto di controllo, parte del muro proiettato ricade nella particella 466. Nei registri del 1841 si possono cercare i lotti edificati 466 e 482 e lo scoperto 483. Le voci originali del 1711 e del 1740 per Sant’Eufemia restano da consultare. Le piante documentano la corte e i corpi circostanti nel loro insieme. Restano da verificare l’identità e l’aspetto delle singole pareti esterne delle case intorno al 1729.'),
+    sources: [giudeccaUghi, giudeccaPaganuzzi, giudeccaSheet2, giudeccaParishGuide],
+  },
+  'giudecca-calle-del-mortorio-block-c1729': {
+    title: bi('Calle del Mortorio / Montorio', 'Calle del Mortorio / Montorio'),
+    note: bi('Ughi names the lane east of Sant’Eufemia. Tassini reports a principal dwelling and eight other houses declared by Zuanantonio Montorio in 1514. The 1841 revision gives separate lookup numbers for the west and east sides of the passage at the quay (567 and 565) and for the built plots farther inland on its east side (563, 562 and 560). The modeled block spans several later plots and open areas. The original 1514 declaration and the 1711 and 1740 Sant’Eufemia entries remain unexamined. Which house, if any, stood on a specific edge around 1729 and how it looked remain unresolved.',
+      'Ughi indica la calle a est di Sant’Eufemia. Tassini riferisce che nel 1514 Zuanantonio Montorio dichiarò una casa da statio e altre otto case. La rettifica del 1841 consente di cercare nei registri le particelle sui due lati del passaggio alla fondamenta (567 a ovest e 565 a est) e i lotti edificati più all’interno, sul lato orientale (563, 562 e 560). Il volume del modello comprende più particelle ottocentesche e spazi aperti. La dichiarazione originale del 1514 e le voci del 1711 e del 1740 per Sant’Eufemia restano da consultare. Restano da stabilire la posizione delle singole case intorno al 1729 e il loro aspetto.'),
+    sources: [giudeccaUghi, giudeccaPaganuzzi, giudeccaSheet1, montorioAccount, giudeccaParishGuide],
+  },
 }
 
 const riosaEvidenceNote = {
@@ -556,6 +668,46 @@ const riosaEvidenceNote = {
   ],
 }
 
+const castello1500AuditFollowUp = {
+  note: bi(
+    'Four flat comparisons show offshore lagoon water, the interiors of the Vecchia and Nuova basins and a strip of the Arsenale divider. Ten records explain the remaining source conflicts in the inspector. Ughi’s held-out P90 is 67.21 m and the local San Pietro check differs by 39.24 m. The exact banks, ordinary buildings, height, roofs, materials and colours remain open.',
+    'Quattro tracciati planimetrici illustrano l’acqua lagunare al largo, l’interno delle darsene Vecchia e Nuova e una fascia dell’isola divisoria dell’Arsenale. Dieci schede descrivono gli altri conflitti tra le fonti. Per Ughi lo scarto al 90º percentile sui punti di verifica è 67,21 m. Il controllo locale a San Pietro dà uno scarto di 39,24 m. Restano incerti rive esatte, edilizia ordinaria, altezze, coperture, materiali e colori.',
+  ),
+  followUp: bi(
+    '26 November 2026. The normal 1500 scene shows open lagoon over the site of the later Piemonte dock and headland. The camera check after release #24 confirmed it in flat and 3D views. Today shows the dock, and its outline can appear on the modern reference map in Period Tracings.',
+    '26 novembre 2026. Nella scena ordinaria del 1500 la laguna aperta copre l’area del futuro bacino Piemonte e della penisola adiacente. Il controllo dopo l’aggiornamento n. 24 lo ha confermato nelle viste in pianta e in 3D. Il bacino compare nella scena Oggi e il suo contorno può apparire sulla carta moderna di riferimento dei Tracciati storici.',
+  ),
+  download: true,
+}
+
+const fixedPacketAudits = {
+  'san-marco/1913': {
+    record: '/reviews/district-audits/san-marco-1913.json',
+    note: bi('The 1913 fixed sample covers 41 ordinary walls and 13 mandatory sites and events. The 1911 photoplan locates roof groups, and dated photographs document selected façades and skyline profiles. Historical wall lines, eaves and most finishes still need evidence. Corrections are required and the historical score remains provisional.',
+      'Il campione fisso del 1913 comprende 41 muri ordinari e 13 siti ed eventi obbligatori. Il fotopiano del 1911 localizza gruppi di tetti e le fotografie datate documentano alcuni fronti e profili. Tracciati murari storici, quote di gronda e gran parte delle finiture richiedono ancora riscontri. Servono correzioni e il punteggio storico resta provvisorio.'),
+  },
+  'giudecca/1913': {
+    record: '/reviews/district-audits/giudecca-1913.json',
+    note: bi('The 1913 Giudecca fixed sample covers 30 ordinary walls and 11 mandatory features and events. Dated sources locate the Redentore, industrial roof groups and reclaimed land patches. Exact ordinary walls, dimensions, finishes and construction dates remain open. The historical score is provisional.',
+      'Il campione fissato per la Giudecca nel 1913 comprende 30 muri ordinari e 11 elementi o eventi obbligatori. Le fonti datate localizzano il Redentore, gruppi di coperture industriali e lembi di bonifica. Per gli edifici ordinari restano da verificare tracciati murari, misure, finiture e date di costruzione. Il punteggio storico è provvisorio.'),
+  },
+  'san-polo/1997': {
+    record: '/reviews/district-audits/san-polo-1997.json',
+    note: bi('The 17 September 1997 fixed sample covers 30 ordinary entries and seven mandatory records. The August 1996 and 9 July 1998 aerials support approximate roof correspondence. Draw 1 is the roof-scale control. The released Stalon and Pescheria roofs at draw 24 leave an open notch. Exact September colours, eaves, walls and fittings remain open. The area requires corrections and independent review.',
+      'Il campione fisso del 17 settembre 1997 comprende 30 voci ordinarie e sette schede obbligatorie. Le ortofoto di agosto 1996 e del 9 luglio 1998 documentano corrispondenze approssimative alla scala dei tetti. Il campione 1 serve da riscontro a questa scala. Le coperture pubblicate dello Stalon e della Pescheria al campione 24 lasciano un varco aperto. Colori esatti, gronde, muri e accessori di settembre restano da verificare. La zona richiede correzioni e una revisione indipendente.'),
+  },
+  'san-polo/1913': {
+    record: '/reviews/district-audits/san-polo-1913.json',
+    note: bi('The 1913 fixed packet covers 30 ordinary walls and 10 mandatory features and events. Dated views support the visible Camerlenghi faces and parts of the Pescaria. Individual dates, wall lines, roof coverings and elevations still require checks. The historical score is provisional.',
+      'Il campione fissato per il 1913 comprende 30 muri ordinari e 10 elementi o eventi obbligatori. Vedute datate documentano le facce visibili dei Camerlenghi e parti della Pescaria. Restano da verificare le date dei singoli volumi, i tracciati murari, i manti di copertura e le quote. Il punteggio storico è provvisorio.'),
+  },
+  'santa-croce/1913': {
+    record: '/reviews/district-audits/santa-croce-1913.json',
+    note: bi('The 1913 fixed packet covers 31 ordinary walls and 14 mandatory features and events. The 1911 photoplan locates roof groups and one approximate Fondaco del Megio roof outline. Individual 1913 wall lines, dates, elevations and finishes remain unresolved. The historical score is provisional.',
+      'Il campione fissato per il 1913 comprende 31 muri ordinari e 14 elementi o eventi obbligatori. Il fotopiano del 1911 localizza gruppi di tetti e una sagoma approssimativa della copertura del Fondaco del Megio. Restano da accertare per il 1913 i singoli tracciati murari, le date, le quote e le finiture. Il punteggio storico è provvisorio.'),
+  },
+}
+
 const candidateIds = [
   [], ['catastici-1740', 'cadastre-1808'], ['cadastre-1808', 'cadastre-austrian'],
   ['cadastre-austrian'], ['cadastre-austrian'], ['cadastre-austrian', 'cadastre-italian'],
@@ -571,6 +723,7 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
       modeledVolumes[id].area === areaId && featureEvidence(eraId, id).state === 'present')
     if (areaId === 'san-polo' && eraId === 'c1729') activeVolumes.push(marketRange.id)
     if (areaId === 'dorsoduro' && eraId === 'c1729') activeVolumes.push(balbiId)
+    if (areaId === 'dorsoduro' && eraId === carminiEdition) activeVolumes.push(carminiTowerId)
     if (areaId === 'san-marco' && eraId === '1500') activeVolumes.push(procuratie1500Id)
     if (areaId === 'castello' && eraId === sanLorenzo1500.edition) activeVolumes.push(sanLorenzo1500.id)
     const reviewedWalls = eraId === 'today' ? (todayReviewedWalls[areaId] ?? []) : []
@@ -579,12 +732,18 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
     const relatedRevisions = Object.keys(revisions).filter((id) => revisions[id].area === areaId
       && (activeRevisions.includes(id) || revisions[id].first === index + 1 || revisions[id].last === index - 1))
     const datedGap = datedCoverageGaps[areaId + '/' + eraId]
+    const fixedPacketAudit = fixedPacketAudits[areaId + '/' + eraId]
     const localSurfaces = areaId === 'giudecca' ? eraId === '1997' ? giudecca1997FeatureIds : eraId === 'today' ? giudeccaTodayFeatureIds : [] : []
     const sourceIds = [...new Set([...geometry.sourceIds, ...(datedGap?.sources ?? []),
       ...[...detailed, ...relatedRevisions, ...activeVolumes, ...localWalls, ...localSurfaces].flatMap((id) => featureEvidence(eraId, id).sourceIds)])]
+    const { review, status } = areaReview(areaId, eraId)
+    if (areaId === 'castello' && eraId === '1500') {
+      review.independent = { ...review.independent, ...castello1500AuditFollowUp }
+    }
     return {
       area: name, areaId, eraId, extent, owner: name,
-      ...areaReview(areaId, eraId),
+      review, status,
+      ...(fixedPacketAudit && { fixedPacketAudit }),
       geometry: geometry.note, featureIds: [...detailed, ...activeRevisions, ...activeVolumes, ...localWalls, ...localSurfaces], sourceIds,
       eventIds: [...new Set([...detailed, ...relatedRevisions, ...reviewedWalls].flatMap((id) =>
         featureEvidence(eraId, id).events.map((event) => event.id)))],
@@ -596,8 +755,12 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
       gaps: [check, ...(datedGap ? [datedGap.note] : []), ordinaryNotes[index]],
       ...(areaId === 'san-polo' && eraId === 'c1729' ? { historicalNote: vitalbaHousingNote } : {}),
       ...(areaId === 'giudecca' && eraId === '1500' ? { historicalNote: montorioHousingNote } : {}),
-      ...(areaId === 'giudecca' && eraId === 'c1729' ? { historicalNote: cordamiEvidenceNote } : {}),
+      ...(areaId === 'giudecca' && eraId === 'c1729' ? {
+        historicalNote: cordamiEvidenceNote, additionalHistoricalNotes: Object.values(giudeccaC1729TraceNotes),
+      } : {}),
       ...(areaId === 'dorsoduro' && eraId === '1997' ? { historicalNote: riosaEvidenceNote } : {}),
+      ...(areaId === 'cannaregio' && (eraId === '1913' || eraId === '1997')
+        ? { fixedAudit: { record: '/reviews/district-audits/cannaregio-' + eraId + '.json' } } : {}),
     }
   }))
 

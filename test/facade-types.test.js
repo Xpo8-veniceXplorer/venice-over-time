@@ -1,0 +1,318 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { test } from 'node:test'
+import { VectorTile } from '@mapbox/vector-tile'
+import maplibregl from 'maplibre-gl'
+import Pbf from 'pbf'
+import { Color, Scene, ShaderLib } from 'three'
+import data from '../data/facade-types.json' with { type: 'json' }
+import santaCroce1913Audit from '../public/reviews/district-audits/santa-croce-1913.json' with { type: 'json' }
+import { domesticFacadeEditions, domesticFacadeFor } from '../src/domestic-facades.js'
+import { evidenceCards } from '../src/evidence-cards/index.js'
+import { facadeTypeEditions, facadeTypeFor, facadeTypeIds, facadeTypeRule, inferFacadeType, trimWidth, typeFacadeEligible,
+  typeFacadeFor } from '../src/facade-types.js'
+import { fraternaFrontage } from '../src/fraterna-1913-frontage.js'
+import { mendicantiFrontage } from '../src/mendicanti-1913-frontage.js'
+import { ramoQuintoTodayFrontage } from '../src/ramo-quinto-today-frontage.js'
+import { campo1501Frontage } from '../src/santa-croce-campo-frontage.js'
+import { attachOrdinaryFacades } from '../src/ordinary-facades.js'
+import { appearanceFor, periodAppearanceSources } from '../src/period-materials.js'
+import { featureCard } from '../src/review-reader.js'
+import { bayLayout, typeFacadeMaterial, typeFacades } from '../src/type-facades.js'
+import { trimTone } from '../src/city-tones.js'
+
+globalThis.location ??= new URL('https://example.com')
+
+const { LngLatBounds, MercatorCoordinate } = maplibregl
+const origin = MercatorCoordinate.fromLngLat([12.335, 45.435])
+const scale = origin.meterInMercatorCoordinateUnits()
+const years = { '1500': 1500, c1729: 1729, '1846': 1846, c1863: 1863, c1886: 1886, '1913': 1913, '1997': 1997, today: 2026 }
+
+function buildingTile(tile) {
+  const { x, y, z } = tile
+  // A standalone byte array, as MapLibre decodes, keeps fixed-width numbers aligned.
+  const bytes = Uint8Array.from(readFileSync(new URL(`../public/city/tiles/${z}/${x}/${y}.pbf`, import.meta.url)))
+  const layer = new VectorTile(new Pbf(bytes)).layers.buildings
+  return Array.from({ length: layer.length }, (_, i) => ({ ...layer.feature(i).toGeoJSON(x, y, z), tile }))
+}
+
+function mapWith(features, bounds) {
+  const listeners = new Map()
+  return {
+    features,
+    getZoom: () => 18,
+    getBounds: () => bounds,
+    getSource: () => ({}),
+    querySourceFeatures() { return this.features },
+    on: (type, listener) => listeners.set(type, listener),
+    off: type => listeners.delete(type),
+    triggerRepaint() {},
+    load(next) {
+      this.features = next
+      listeners.get('sourcedata')?.({ sourceId: 'buildings', isSourceLoaded: true })
+    },
+  }
+}
+
+test('every city edition has a sourced grade-C rule for each façade type', () => {
+  assert.deepEqual(Object.keys(facadeTypeEditions).toSorted(), domesticFacadeEditions.toSorted())
+  assert.deepEqual(facadeTypeIds, Object.keys(data.types))
+  for (const [eraId, year] of Object.entries(years)) {
+    assert.equal(facadeTypeEditions[eraId], year)
+    for (const type of facadeTypeIds) {
+      const rule = facadeTypeRule(eraId, type)
+      const context = `${eraId} ${type}`
+      assert.ok(rule, context)
+      assert.equal(rule.grade, 'C', context)
+      assert.ok(rule.sourceIds.length, context)
+      for (const id of rule.sourceIds) assert.match(periodAppearanceSources[id].url, /^https:\/\/opac\.sbn\.it\/bid\/[A-Z]{3}\d{7}$/, context)
+      assert.ok(rule.ground > 2 && rule.nobile >= rule.storey - 0.5 && rule.storey > 2, context)
+      assert.ok(rule.window.width > 0 && rule.window.height > rule.window.width, context)
+      assert.ok(rule.rhythm > rule.window.width + 0.5, context)
+      assert.ok(rule.door.height < rule.ground, context)
+      assert.ok(['flat', 'round', 'pointed'].includes(rule.window.arch), context)
+      assert.equal(typeof rule.stringCourses, 'boolean', context)
+      if (rule.polifora) assert.ok(['palazzo', 'palazzetto'].includes(type) && rule.polifora.lights >= 2, context)
+    }
+  }
+  assert.equal(facadeTypeRule('c1346', 'casa'), undefined)
+  assert.equal(facadeTypeRule('1846', 'church'), undefined)
+  assert.equal(facadeTypeRule('1500', 'palazzo').polifora.arch, 'pointed')
+  assert.deepEqual(facadeTypeRule('1913', 'palazzo').polifora.arch, ['pointed', 'round'])
+})
+
+test('no stone trim appears before its first supported year', () => {
+  for (const [eraId, year] of Object.entries(years)) {
+    for (const type of facadeTypeIds) {
+      const rule = facadeTypeRule(eraId, type)
+      const material = data.trimMaterials[rule.trim.material]
+      assert.ok(material, rule.trim.material)
+      assert.equal(rule.trim.firstYear, material.firstYear)
+      assert.ok(year >= rule.trim.firstYear)
+      assert.equal(trimWidth(eraId, rule), rule.trim.width)
+    }
+  }
+  // Istrian stone is documented from the second half of the 13th century.
+  assert.equal(data.trimMaterials['istrian-stone'].firstYear, 1250)
+  const late = { ...facadeTypeRule('1500', 'palazzo'), trim: { material: 'istrian-stone', firstYear: 1501, width: 0.14 } }
+  assert.equal(trimWidth('1500', late), 0)
+  assert.equal(trimWidth('c1729', late), 0.14)
+  const shader = { ...ShaderLib.standard, uniforms: {} }
+  typeFacadeMaterial('1500', { value: 1 }).onBeforeCompile(shader)
+  assert.deepEqual(shader.uniforms.typePolifora.value.map(({ w }) => w),
+    facadeTypeIds.map(type => facadeTypeRule('1500', type).trim.width))
+  assert.match(shader.vertexShader, /vTypeStoreys = typeStoreys\[facadeType\];/)
+  assert.match(shader.fragmentShader, /diffuseColor = typeFacadeColour\(diffuseColor\.rgb\);/)
+  assert.match(shader.fragmentShader, /if \(detail <= 0\.0\) discard;/)
+})
+
+test('the inferred type depends only on properties shared by every tile copy', () => {
+  const props = { building_id: 'osm-trial', tier: 'wall', base: 0, height: 15.2, first: 0, last: 7 }
+  const shuffled = Object.fromEntries(Object.entries(props).reverse())
+  for (let run = 0; run < 3; run++) assert.deepEqual(facadeTypeFor(props), facadeTypeFor(shuffled))
+  assert.deepEqual(facadeTypeFor(props), { type: 'palazzetto', basis: 'height' })
+  for (const [height, type] of [[18, 'palazzo'], [16, 'palazzo'], [15.9, 'palazzetto'], [11, 'palazzetto'], [10.9, 'casa'], [5, 'casa']]) {
+    assert.equal(inferFacadeType({ ...props, height }), type, String(height))
+  }
+  const casa = { ...props, height: 9 }
+  assert.deepEqual(facadeTypeFor({ ...casa, facade_type: 'industrial' }), { type: 'industrial', basis: 'tiles' })
+  assert.deepEqual(facadeTypeFor({ ...casa, facade_type: 'church' }), { type: 'casa', basis: 'height' })
+})
+
+test('every opening and its stone frame stay inside their own bay', () => {
+  const palazzo = facadeTypeRule('1500', 'palazzo')
+  const group = palazzo.polifora.lights * palazzo.polifora.width + (palazzo.polifora.lights - 1) * 0.2
+  // The shader gives each pixel to its nearest bay, so a half-bay must hold half the opening and its frame.
+  for (const length of [6, 13.3, 18, 40]) {
+    const front = bayLayout(palazzo, length, true)
+    assert.equal(front.bays % 2, 1, String(length))
+    assert.ok(front.polifora, String(length))
+    if (front.bays > 1) assert.ok(front.spacing / 2 >= group / 2 + palazzo.trim.width, String(length))
+  }
+  assert.equal(bayLayout(palazzo, 18, false).polifora, false)
+  assert.equal(bayLayout(palazzo, 3.4, true).polifora, false)
+  for (const eraId of Object.keys(years)) {
+    for (const type of facadeTypeIds) {
+      const rule = facadeTypeRule(eraId, type)
+      for (const length of [4.8, 7.5, 12.4, 25]) {
+        const { bays, spacing } = bayLayout(rule, length, true)
+        if (bays > 1) assert.ok(spacing / 2 >= rule.door.width / 2 + rule.trim.width, `${eraId} ${type} ${length}`)
+      }
+    }
+  }
+  const casa = facadeTypeRule('1846', 'casa')
+  const long = bayLayout(casa, 30, false)
+  assert.equal(long.bays, Math.round((30 - 2 * Math.max(1, casa.rhythm * 0.45)) / casa.rhythm) + 1)
+  assert.ok(long.spacing >= casa.window.width + 0.5)
+  assert.deepEqual(bayLayout(casa, 3.4, false), { bays: 1, spacing: 0, polifora: false })
+})
+
+test('listed, audited and bespoke walls keep their own treatment', () => {
+  const features = buildingTile({ x: 35014, y: 23461, z: 16 })
+  const listed = features.find(({ properties: p }) => p.tier === 'wall' && p.first <= 1 && p.last >= 1 &&
+    domesticFacadeFor('c1729', p))
+  assert.ok(listed)
+  assert.equal(typeFacadeEligible('c1729', listed.properties), false)
+  const plain = features.find(({ properties: p }) => p.tier === 'wall' && p.first <= 1 && p.last >= 1 &&
+    typeFacadeEligible('c1729', p))
+  assert.ok(plain)
+  for (const key of ['ordinary_review', 'landmark_anchor']) {
+    assert.equal(typeFacadeEligible('c1729', { ...plain.properties, [key]: 'x' }), false, key)
+  }
+  assert.equal(typeFacadeEligible('c1729', { ...plain.properties, height_source: 'atlas-historic-market' }), false)
+  // Tall houses qualify. Above 32 m (churches and bell towers at the 38 m massing cap) a wall
+  // waits for a type assigned by the city tiles. The c. 1729 block roof units carry one.
+  assert.equal(typeFacadeEligible('c1729', { ...plain.properties, height: 31.9 }), true)
+  assert.equal(typeFacadeEligible('c1729', { ...plain.properties, height: 38, facade_type: undefined }), false)
+  assert.equal(typeFacadeEligible('c1729', { ...plain.properties, height: 38, facade_type: 'institutional' }), true)
+  for (const facade_type of ['church', '']) {
+    assert.equal(typeFacadeEligible('c1729', { ...plain.properties, height: 38, facade_type }), false, facade_type)
+  }
+  assert.equal(typeFacadeEligible('c1729', { ...plain.properties, height: 0 }), false)
+  assert.equal(typeFacadeEligible('c1346', plain.properties), false)
+  const audited = santaCroce1913Audit.ordinary.filter(row => 'title' in row).map(({ id }) => ({ edition: '1913', wallId: id }))
+  assert.equal(audited.length, 4)
+  for (const { edition, wallId } of [mendicantiFrontage, fraternaFrontage, ramoQuintoTodayFrontage, campo1501Frontage,
+    { edition: 'today', wallId: 'osm-20804210-7fffe6c949b2c3d5' }, ...audited]) {
+    const index = domesticFacadeEditions.indexOf(edition)
+    const bespoke = { ...plain.properties, building_id: wallId, first: index, last: index }
+    assert.equal(typeFacadeEligible(edition, bespoke), false, wallId)
+    assert.equal(typeFacadeFor(edition, bespoke), undefined, wallId)
+  }
+
+  const { x, y } = MercatorCoordinate.fromLngLat([12.336, 45.4375])
+  const tile = { x: Math.floor(x * 2 ** 16), y: Math.floor(y * 2 ** 16), z: 16 }
+  const rialto = buildingTile(tile)
+  const map = mapWith(rialto, new LngLatBounds([12.3348, 45.4369], [12.3372, 45.4385]))
+  const scene = new Scene()
+  const dispose = attachOrdinaryFacades(map, scene, 'c1729', origin, scale, appearanceFor, typeFacades)
+  const listedDraws = scene.children.flatMap(mesh => mesh.geometry.userData.domesticFacades?.buildings ?? [])
+  const generated = scene.children.find(mesh => mesh.geometry.userData.typeFacades)
+  assert.ok(listedDraws.length && generated)
+  const typed = generated.geometry.userData.typeFacades.buildings
+  assert.ok(typed.length)
+  assert.ok(listedDraws.every(id => !typed.includes(id)))
+  const byId = new Map(rialto.filter(({ properties: p }) => p.tier === 'wall' && p.base === 0 && p.first <= 1 && p.last >= 1)
+    .map(feature => [feature.properties.building_id, feature.properties]))
+  assert.ok(typed.every(id => typeFacadeEligible('c1729', byId.get(id))))
+  dispose()
+  assert.equal(scene.children.length, 0)
+})
+
+test('the inspector reports the drawn type at grade C with its typology sources', () => {
+  const features = buildingTile({ x: 35014, y: 23461, z: 16 })
+  const map = mapWith(features, new LngLatBounds([12.3365, 45.4372], [12.3385, 45.4386]))
+  const scene = new Scene()
+  const dispose = attachOrdinaryFacades(map, scene, '1846', origin, scale, appearanceFor, typeFacades)
+  const generated = scene.children.find(mesh => mesh.geometry.userData.typeFacades)
+  assert.ok(generated)
+  const { types } = generated.geometry.userData.typeFacades
+  const walls = features.filter(({ properties: p }) => p.tier === 'wall' && p.base === 0 && p.first <= 2 && p.last >= 2)
+  const id = [...types.keys()].find(key => types.get(key).type !== 'casa')
+  assert.ok(id)
+  const { properties } = walls.find(({ properties: p }) => p.building_id === id)
+  const facade = typeFacadeFor('1846', properties)
+  assert.equal(facade.grade, 'C')
+  assert.equal(facade.value, types.get(id).type)
+  // The 1808 parcel volumes carry the pipeline's façade type.
+  assert.equal(properties.height_source, 'epfl-1808-parcels')
+  assert.equal(facade.value, properties.facade_type)
+  assert.match(facade.note.en, /The city tiles assign this type\./)
+  assert.ok(facade.sourceIds.includes('lazzarini-istrian-stone'))
+  const label = data.types[facade.value].label
+  for (const [locale, grade] of [['en', 'C · Inferred'], ['it', 'C · Inferito']]) {
+    const card = featureCard('1846', 'ordinary-building', locale, properties)
+    assert.ok(card.includes(`${label[locale]} · ${grade}`), locale)
+    // The whole-wall grade is the parcel's own appearance grade, as in the grade map.
+    assert.match(card, new RegExp(`<dt>(?:Appearance|Aspetto)</dt><dd><details><summary>${properties.appearance_grade} · `))
+    assert.ok(card.includes('https://opac.sbn.it/bid/'))
+  }
+  // A wall without a drawn strip, or after teardown, reports the type it would draw with.
+  const undrawn = walls.find(({ properties: p }) => typeFacadeEligible('1846', p) && !types.has(p.building_id))
+  assert.ok(undrawn)
+  assert.equal(typeFacadeFor('1846', undrawn.properties).value, facadeTypeFor(undrawn.properties).type)
+  dispose()
+  assert.equal(typeFacadeFor('1846', properties).value, types.get(id).type)
+})
+
+test('a building keeps the type it first draws with, whatever tiles load and in any order', () => {
+  const cases = [
+    // The anchor part is whole in 35009, and another part lies in 35010.
+    ['today', 'osm-23827960-29248c1918f3cdab', 35009, 35010, 23464],
+    // An 1808 parcel whole in 35010, where its anchor lies, and cut in 35009.
+    ['1846', 'epfl1808-3488', 35010, 35009, 23463],
+    // The anchor lies in 35019, and no tile holds the anchor part uncut.
+    ['today', 'osm-19222710-9baaca4d3d59c621', 35019, 35018, 23464],
+  ]
+  for (const [eraId, id, anchorX, otherX, y] of cases) {
+    const anchor = buildingTile({ x: anchorX, y, z: 16 })
+    const other = buildingTile({ x: otherX, y, z: 16 })
+    const edition = domesticFacadeEditions.indexOf(eraId)
+    const wall = [...anchor, ...other].find(({ properties: p }) => p.building_id === id && p.tier === 'wall' &&
+      p.base === 0 && p.first <= edition && p.last >= edition)
+    assert.ok(wall, id)
+    const { building_lon: lng, building_lat: lat } = wall.properties
+    const bounds = new LngLatBounds([lng - 0.002, lat - 0.0015], [lng + 0.002, lat + 0.0015])
+    const drawn = scene => scene.children.find(child => child.geometry.userData.typeFacades)?.geometry.userData.typeFacades.types.get(id)
+    // Load one tile, then both, then only the other one: the anchor tile last, and in the reverse order.
+    const sessions = [[other, anchor], [anchor, other]].map(([first, second]) => {
+      const map = mapWith(first, bounds)
+      const scene = new Scene()
+      const dispose = attachOrdinaryFacades(map, scene, eraId, origin, scale, appearanceFor, typeFacades)
+      const types = [drawn(scene)]
+      map.load([...first, ...second])
+      types.push(drawn(scene))
+      map.load(second)
+      types.push(drawn(scene))
+      dispose()
+      return types
+    })
+    const [[type]] = sessions
+    assert.ok(type, id)
+    for (const types of sessions) assert.deepEqual(types, [type, type, type], id)
+  }
+})
+
+test('each generated façade frames its openings in its building’s palette stone', () => {
+  const tiles = [35009, 35010].flatMap(x => buildingTile({ x, y: 23464, z: 16 }))
+  for (const eraId of ['1846', 'today']) {
+    const scene = new Scene()
+    const dispose = attachOrdinaryFacades(mapWith(tiles, new LngLatBounds([12.30, 45.40], [12.40, 45.46])), scene, eraId,
+      origin, scale, appearanceFor, typeFacades)
+    const { geometry } = scene.children.find(child => child.geometry.userData.typeFacades)
+    const stone = geometry.getAttribute('typeFacadeStone')
+    const drawn = new Set(Array.from({ length: stone.count }, (_, i) =>
+      new Color(stone.getX(i), stone.getY(i), stone.getZ(i)).getHexString()))
+    const expected = new Set(geometry.userData.typeFacades.buildings.map(id => trimTone(eraId, id).colour.slice(1)))
+    assert.deepEqual(drawn, expected, eraId)
+    assert.ok(drawn.size > 1, eraId)
+    dispose()
+  }
+})
+
+test('an evidence card about a chimney leaves the wall its generated façade', () => {
+  const id = 'osm-20804300-2f35176fd10fb478'
+  assert.ok(evidenceCards.some(({ id: card, match }) => card === 'santa-croce-ponte-croce-c1729-chimney' && match.building === id))
+  const features = [35010, 35011].flatMap(x => buildingTile({ x, y: 23461, z: 16 }))
+  const wall = features.find(({ properties: p }) => p.building_id === id && p.tier === 'wall' && p.first <= 1 && p.last >= 1)
+  assert.ok(wall)
+  assert.equal(typeFacadeEligible('c1729', wall.properties), true)
+  assert.equal(typeFacadeFor('c1729', wall.properties).value, inferFacadeType(wall.properties))
+  const { building_lon: lng, building_lat: lat } = wall.properties
+  const map = mapWith(features, new LngLatBounds([lng - 0.002, lat - 0.0015], [lng + 0.002, lat + 0.0015]))
+  const scene = new Scene()
+  const dispose = attachOrdinaryFacades(map, scene, 'c1729', origin, scale, appearanceFor, typeFacades)
+  const generated = scene.children.find(mesh => mesh.geometry.userData.typeFacades)
+  assert.ok(generated?.geometry.userData.typeFacades.buildings.includes(id))
+  dispose()
+  // Every card about a wall's frontage or appearance still keeps its wall out.
+  for (const { id: card, edition, match } of evidenceCards) {
+    if (['santa-croce-ponte-croce-c1729-chimney', 'san-polo-dieci-savi-roof'].includes(card)) continue
+    for (const eraId of [edition].flat().filter(era => domesticFacadeEditions.includes(era))) {
+      const index = domesticFacadeEditions.indexOf(eraId)
+      for (const building of [match.building ?? match.sample ?? []].flat()) {
+        assert.equal(typeFacadeEligible(eraId, { ...wall.properties, building_id: building, first: index, last: index }), false, card)
+      }
+    }
+  }
+})

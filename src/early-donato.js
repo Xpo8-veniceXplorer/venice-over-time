@@ -4,6 +4,7 @@ import { donatoAnchor, donatoBearing, donatoBrickColour, donatoId, donatoPlinth,
 
 const finishes = {
   'donato-brick': donatoBrickColour,
+  'donato-nave': donatoBrickColour,
   'donato-red-brick': '#904e3c',
   'donato-marble': '#dacbb4',
   'donato-roof': '#857267',
@@ -74,13 +75,13 @@ function apseBay(model, start, end, index) {
   }
 }
 
-function buildDonato(overview) {
+function buildDonato(overview, nave) {
   const model = new LandmarkGeometry(overview)
   // Ruskin's plan identifies a nave and aisles. Their exterior elevations are
   // schematic masses behind the documented eastern termination.
   const centre = -naveLength / 2
-  model.box(0, centre, 0, naveWidth, naveLength, 6.6, brick)
-  model.box(0, centre, 6.6, 11, naveLength, 4.5, brick)
+  model.box(0, centre, 0, naveWidth, naveLength, 6.6, nave)
+  model.box(0, centre, 6.6, 11, naveLength, 4.5, nave)
   model.gable(0, centre, 11.1, 11, naveLength, 3, roof)
   model.profile([[-11.5, 6.6], [-5.5, 6.6], [-5.5, 8.25]], centre, naveLength, roof)
   model.profile([[5.5, 6.6], [11.5, 6.6], [5.5, 8.25]], centre, naveLength, roof)
@@ -103,9 +104,10 @@ function buildDonato(overview) {
 }
 
 /** @param {ReturnType<typeof import('./early-sites.js').earlySiteFeatures>['features']} features */
-export function earlyDonatoLandmarks(features) {
+export function earlyDonatoLandmarks(eraId, features) {
   if (!features.some(({ properties }) => properties.id === donatoId)) return []
   return [{
-    id: donatoId, coordinate: donatoAnchor, bearing: donatoBearing, pickable: true, checkExtrusions: true, build: buildDonato,
+    id: donatoId, coordinate: donatoAnchor, bearing: donatoBearing, pickable: true, checkExtrusions: true,
+    build: overview => buildDonato(overview, eraId === 'c1200' ? 'donato-nave' : brick),
   }]
 }

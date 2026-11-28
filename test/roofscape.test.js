@@ -10,6 +10,10 @@ import { attachRoofscape, roofscapeBuffers, roofscapeMinZoom } from '../src/roof
 const { LngLatBounds, MercatorCoordinate } = maplibregl
 const assets = new URL('../public/roofscape/', import.meta.url)
 const index = JSON.parse(await readFile(new URL('index.json', assets), 'utf8'))
+// Today carries the pipeline heights, including tagged bell towers. A roof adds at most 4.4 m of rise
+// above the 0.13 m eaves offset, so no roof vertex may rise more than 5 m above the tallest wall.
+const todayHeights = JSON.parse(gunzipSync(await readFile(new URL('../data/period-city/today-heights.json.gz', import.meta.url))))
+const tallestWall = Math.max(38, ...Object.values(todayHeights).map(row => row.height))
 const readChunk = async id => JSON.parse(gunzipSync(await readFile(new URL(id + '.json.gz', assets))))
 
 test('the keyed Camerlenghi roof rises with its 1913 frontage after ordinary roof rebatching', async () => {
@@ -48,7 +52,7 @@ test('dated footprint batches produce bounded and sloped roof meshes', async () 
       for (let i = 0; i < positions.length; i += 3) {
         assert.ok(positions[i] + x >= west - 0.05 && positions[i] + x <= east + 0.05)
         assert.ok(positions[i + 1] + y >= south - 0.05 && positions[i + 1] + y <= north + 0.05)
-        assert.ok(positions[i + 2] > 0 && positions[i + 2] < 65)
+        assert.ok(positions[i + 2] > 0 && positions[i + 2] < tallestWall + 5)
       }
     }
   }

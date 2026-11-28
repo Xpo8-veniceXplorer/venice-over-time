@@ -1,0 +1,62 @@
+{
+  "featureId": "torcello-cathedral-first",
+  "eras": ["c700", "c840"],
+  "defaultReading": "gelichi",
+  "churchNote": {
+    "en": "Excavations identified a cocciopesto floor. Calaon places the early church and the first baptistery in the late seventh or early eighth century, so their presence around 700 is tentative. A smaller, rectangular basilica with three aisles has been proposed at the later cathedral site. The coloured area indicates the material within a 31 × 17 m envelope that follows this proposal: a rectangle inside the later cathedral, on its axis (C). The excavation plans (Leciejewicz, Tabaczyńska and Tabaczyński 1977; De Min 2000–2001) could not be consulted online, so the walls and exact extent remain unresolved. The exact plan, elevation and roof remain unresolved. The later floor attributed to 864–867 follows both editions. The cited Calaon chapter and Venturi thesis could not be checked directly online.",
+    "it": "Gli scavi hanno individuato un pavimento in cocciopesto. Calaon colloca la prima chiesa e il primo battistero tra la fine del VII e l’inizio dell’VIII secolo. La loro presenza intorno al 700 resta quindi ipotetica. Nell’area della cattedrale successiva è stata ipotizzata una basilica più piccola, rettangolare e a tre navate. L’area colorata indica il materiale entro un ingombro di 31 × 17 m che segue questa ipotesi: un rettangolo interno alla cattedrale successiva e allineato al suo asse (C). Non è stato possibile consultare online le piante di scavo (Leciejewicz, Tabaczyńska e Tabaczyński 1977; De Min 2000–2001), perciò murature ed estensione esatta restano incerte. Pianta esatta, alzati e copertura restano incerti. Il pavimento successivo, attribuito al periodo 864–867, è posteriore a entrambe le edizioni. Non è stato possibile consultare direttamente online il capitolo di Calaon e la tesi di Venturi citati."
+  },
+  "sources": {
+    "torcello-gelichi-inscription": {
+      "title": "Gelichi, L’archeologia nella laguna veneziana (2010), p. 13, nn. 54–55",
+      "url": "https://serena.sharepress.it/rm/article/download/urn%3Anbn%3Ait%3Aunina-3084/5311#page=13",
+      "rights": "CC BY 4.0."
+    },
+    "torcello-lorenzoni-dedication": {
+      "title": "Lorenzoni, Il cantiere orseoliano di Torcello (1992)",
+      "url": "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/#Il_cantiere_orseoliano_di_Torcello",
+      "rights": "Istituto della Enciclopedia Italiana."
+    }
+  },
+  "readings": {
+    "lazzarini-pertusi": {
+      "label": "Lazzarini / Pertusi",
+      "date": {
+        "en": "639 (dedication under this reading)",
+        "it": "639 (dedicazione secondo questa lettura)"
+      },
+      "dateGrade": "A",
+      "note": {
+        "en": "Lazzarini and Pertusi attribute the stone to the first church at Torcello. Grade A refers to the dedication date recorded on the stone from the regnal year of Heraclius and the indiction. The stone names no place, so the link to Torcello remains inferred (C). The floor’s date is inferred from the excavated phase (C). The original studies by Lazzarini and Pertusi could not be checked directly online.",
+        "it": "Lazzarini e Pertusi attribuiscono la pietra alla prima chiesa di Torcello. Il grado A riguarda la data di dedicazione attestata dall’anno di regno di Eraclio e dall’indizione incisi sulla pietra. L’epigrafe non nomina il luogo, quindi il legame con Torcello resta inferito (C). Il pavimento si data separatamente in base alla fase individuata dagli scavi (C). Non è stato possibile consultare direttamente online gli studi originali di Lazzarini e Pertusi."
+      },
+      "sourceIds": ["torcello-inscription-readings", "torcello-gelichi-inscription", "torcello-lorenzoni-dedication"]
+    },
+    "cessi": {
+      "label": "Cessi",
+      "date": {
+        "en": "Late seventh or early eighth century",
+        "it": "Fine del VII o inizio dell’VIII secolo"
+      },
+      "dateGrade": "C",
+      "note": {
+        "en": "Cessi proposed that the stone came from Cittanova and was reused at Torcello. On that reading 639 dates a dedication at Cittanova. The Torcello church phase is inferred from the local excavations (C). Cessi’s 1944 account could not be checked directly online.",
+        "it": "Cessi propose che la pietra provenisse da Cittanova e che fosse stata reimpiegata a Torcello. Secondo questa lettura il 639 data una dedicazione a Cittanova. La fase della chiesa di Torcello si deduce dagli scavi locali (C). Non è stato possibile consultare direttamente online il testo di Cessi del 1944."
+      },
+      "sourceIds": ["torcello-inscription-readings", "torcello-scavata-church-sequence"]
+    },
+    "gelichi": {
+      "label": "Gelichi",
+      "date": {
+        "en": "Late seventh or early eighth century",
+        "it": "Fine del VII o inizio dell’VIII secolo"
+      },
+      "dateGrade": "C",
+      "note": {
+        "en": "Gelichi questions the stone’s origin and authenticity. He proposes that the bishop may have moved to Torcello in the second half of the seventh century, consistent with the baptistery excavations. The church date shown here follows the excavated phase (C).",
+        "it": "Gelichi mette in dubbio la provenienza e l’autenticità della pietra. Propone che il vescovo possa essersi trasferito a Torcello nella seconda metà del VII secolo, in accordo con gli scavi del battistero. La data della chiesa qui indicata segue la fase individuata dagli scavi (C)."
+      },
+      "sourceIds": ["torcello-gelichi-inscription", "torcello-scavata-church-sequence"]
+    }
+  }
+}

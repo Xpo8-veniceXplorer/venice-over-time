@@ -28,6 +28,20 @@ test('every attribute inspection is a valid style and survives an edition link',
   assert.equal(readState('?view=3d&inspect=invalid', eras, places).inspection, '')
   assert.equal(readState('?view=historic&era=1846&inspect=roof', eras, places).inspection, '')
 })
+
+test('every per-building review colour is defined, including grade N', () => {
+  // An undefined colour in the lookup stalls the 3D review view (the monument's roof is N).
+  const literals = value => Array.isArray(value)
+    ? value[0] === 'literal' && value[1] && typeof value[1] === 'object' && !Array.isArray(value[1]) ? [value[1]] : value.flatMap(literals)
+    : []
+  for (const era of eras) for (const grade of evidenceAttributes) {
+    for (const layer of cityStyle(era, {grade}).layers.filter(layer => layer.type === 'fill-extrusion')) {
+      for (const table of literals(layer.paint['fill-extrusion-color'])) {
+        for (const [id, colour] of Object.entries(table)) assert.equal(typeof colour, 'string', `${era.id} ${grade} ${layer.id} ${id}`)
+      }
+    }
+  }
+})
 test('fixed cameras and both readers resolve across the complete route and all editions', () => {
   for (const [id] of reviewRoute) {
     const place = places.find(p => p.id === id)
@@ -46,7 +60,10 @@ test('schematic transport volumes use the evidence grades in their individual fe
   const walls = cityStyle('1846', {grade:'date'}).layers.find(layer => layer.id === 'city-buildings')
   const colors = walls.paint['fill-extrusion-color']
   assert.equal(colors[1][2][1]['atlas-transport-1'], gradeColors.C)
-  assert.equal(colors.at(-1), gradeColors.D)
+  // Pipeline walls take their own date grade. Every other wall falls back to the ordinary record.
+  const [operator, input, ...cases] = colors.at(-1)
+  assert.deepEqual([operator, input], ['match', ['get', 'date_grade']])
+  assert.deepEqual(cases, ['A', gradeColors.A, 'B', gradeColors.B, 'C', gradeColors.C, 'D', gradeColors.D, gradeColors.D])
 })
 
 test('individually researched tile walls use the grades in their dated cards', () => {
@@ -78,10 +95,11 @@ test('Appearance keeps the base water grade on the shoreline over a subdued wate
     assert.equal(outline, gradeColors[evidenceGrade(era.id, 'modern-water', 'appearance')])
     assert.equal(layer('city-quays', 'appearance').paint['line-color'], outline)
     assert.equal(appearance['fill-color'], '#f4f9fb')
-    assert.equal(water()['fill-color'], '#709b98')
+    assert.equal(water()['fill-color'], '#5d918d')
     for (const grade of evidenceAttributes.filter(attribute => attribute !== 'appearance')) {
       assert.equal(water(grade)['fill-color'], gradeColors[evidenceGrade(era.id, 'modern-water', grade)])
-      assert.equal(water(grade)['fill-outline-color'], water()['fill-outline-color'])
+      // The grade views keep the original shoreline outline; the normal render's kerbs replace it.
+      assert.equal(water(grade)['fill-outline-color'], era.id === '1997' ? undefined : '#637a6d')
     }
   }
 })

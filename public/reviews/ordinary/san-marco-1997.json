@@ -1,0 +1,3084 @@
+{
+ "area": "san-marco",
+ "edition": "1997",
+ "run": "san-marco-1997-wave2-c0246a4",
+ "reviewedRevision": "c0246a4b338e871fcb53876a78bf10ad235c8851",
+ "inventoryComplete": false,
+ "population": 813,
+ "sampled": 41,
+ "mandatory": [
+  "campanile-cap-replacement",
+  "campanile-di-san-marco",
+  "campanile-di-san-marco-1902",
+  "campanile-di-san-marco-1912",
+  "fenice-fire-footprint",
+  "fondaco-1505-fire",
+  "fondaco-2016-intervention",
+  "fondaco-dei-tedeschi",
+  "giorgio-harbor-wall-depictions",
+  "giorgio-palladian-church",
+  "giorgio-teatro-verde-1954",
+  "san-giorgio-maggiore",
+  "san-giorgio-maggiore-1791",
+  "san-giorgio-maggiore-1951"
+ ],
+ "drawCommand": "node scripts/city-audit-tiles.mjs | uv run --with 'shapely==2.2.0' python scripts/city-audit-inventory.py --area san-marco --era 1997 --run san-marco-1997-wave2-c0246a4 | node scripts/evidence-audit.mjs sample -",
+ "drawSHA256": "9a7410e1974a0a21b798b166b3be2e812f007639357847e9229907da2512cbb0",
+ "drawSHA256Covers": "SHA-256 of the sampled IDs in draw order, serialised as Python json.dumps(list) with its default separators (\", \").",
+ "aerialFrames": [
+  "AIMA August 1996, frames 128130w and 127160w (ortofoto_bn_94)",
+  "MASE colour, 9 July 1998, frames 128130 and 127160 (ortofoto_colore_00)"
+ ],
+ "outcomes": {
+  "pass": "The source supports the stated grade.",
+  "fail": "The evidence contradicts the stated grade, above or below.",
+  "hold": "A disclosed placeholder D where no better source was checked. Not counted as a failure.",
+  "record-defect": "The grade is supported, but the published reasoning or sources are incomplete. Not counted as a failure."
+ },
+ "tally": {
+  "pass": 231,
+  "fail": 8,
+  "hold": 4,
+  "record-defect": 3,
+  "checked": 246,
+  "failurePercent": 3.25
+ },
+ "sample": [
+  {
+   "rank": 1,
+   "id": "osm-20223010-b8ace48ee5ff9271",
+   "anchor": [
+    12.336755,
+    45.435621
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-type-median",
+   "evidenceKey": "y4",
+   "tileHeight": 16.27,
+   "aerial": "consistent",
+   "aerialBbox": [
+    12.336174,
+    45.435221,
+    12.337327,
+    45.43603
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline has no matched neighbour and takes the casa cohort median, 16.27 m. The tile matches it."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The July 1998 frame shows a roof at the outline; its pitch and covering cannot be read at this scale."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type casa inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. A roof fills the outline in the August 1996 and July 1998 frames."
+    }
+   }
+  },
+  {
+   "rank": 2,
+   "id": "osm-3321261780-84b466979dde33fe",
+   "anchor": [
+    12.34476,
+    45.429338
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "osm-height",
+   "evidenceKey": "y0",
+   "tileHeight": 7,
+   "aerial": "consistent",
+   "aerialBbox": [
+    12.344183,
+    45.428933,
+    12.345335,
+    45.429741
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline takes the explicit OpenStreetMap height 7 m of way/813890687 (overlap 0.6708). The tile matches it. Persistence and the tag's convention keep it at C."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The July 1998 frame shows a roof at the outline; its pitch and covering cannot be read at this scale."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type casa inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. A roof fills the outline in the August 1996 and July 1998 frames."
+    }
+   }
+  },
+  {
+   "rank": 3,
+   "id": "osm-19269730-2523fcab52a3c159",
+   "anchor": [
+    12.33968,
+    45.435467
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-block-median",
+   "evidenceKey": "y4",
+   "tileHeight": 15.24,
+   "aerial": "inconclusive",
+   "aerialBbox": [
+    12.339106,
+    45.435065,
+    12.340258,
+    45.435874
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The outline is too small to separate from the joined roofs in the August 1996 and July 1998 frames. Neither frame contradicts it."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The outline is too small to separate from the joined roofs in the August 1996 and July 1998 frames. Neither frame contradicts it."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline takes the median eaves of 7 CTRN-matched neighbours in the same block, 15.24 m. The tile matches it."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The roof is too small to read in the frames."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type casa inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. The outline is too small to separate from the joined roofs in the August 1996 and July 1998 frames. Neither frame contradicts it."
+    }
+   }
+  },
+  {
+   "rank": 4,
+   "id": "osm-18041640-794f36f4ebdd980d",
+   "anchor": [
+    12.337382,
+    45.435559
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "osm-levels",
+   "evidenceKey": "y2",
+   "tileHeight": 18.85,
+   "aerial": "consistent",
+   "aerialBbox": [
+    12.336653,
+    45.435164,
+    12.337805,
+    45.435973
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline converts 5 tagged storeys of way/138801818 at 3.7692 m to 18.85 m (overlap 0.9756). The tile matches it."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The July 1998 frame shows a roof at the outline; its pitch and covering cannot be read at this scale."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type casa inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. A roof fills the outline in the August 1996 and July 1998 frames."
+    }
+   }
+  },
+  {
+   "rank": 5,
+   "id": "osm-19269730-ab179e8ad2e66812",
+   "anchor": [
+    12.332413,
+    45.43575
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-block-median",
+   "evidenceKey": "y4",
+   "tileHeight": 12.96,
+   "aerial": "inconclusive",
+   "aerialBbox": [
+    12.331834,
+    45.435344,
+    12.332986,
+    45.436153
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The outline is too small to separate from the joined roofs in the August 1996 and July 1998 frames. Neither frame contradicts it."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The outline is too small to separate from the joined roofs in the August 1996 and July 1998 frames. Neither frame contradicts it."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline takes the median eaves of 2 CTRN-matched neighbours in the same block, 12.965 m. The tile matches it."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The roof is too small to read in the frames."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type casa inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. The outline is too small to separate from the joined roofs in the August 1996 and July 1998 frames. Neither frame contradicts it."
+    }
+   }
+  },
+  {
+   "rank": 6,
+   "id": "osm-8108088212-fff9be87f88c691c",
+   "anchor": [
+    12.3391,
+    45.433427
+   ],
+   "heightSource": "atlas-modern-massing",
+   "heightMethod": null,
+   "evidenceKey": null,
+   "tileHeight": 17,
+   "aerial": "consistent",
+   "aerialBbox": [
+    12.338524,
+    45.433022,
+    12.339676,
+    45.433831
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The glazed roof over the Zecca court is present in both frames."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The glazed roof over the Zecca court is present in both frames."
+    },
+    "height": {
+     "declaredGrade": "D",
+     "outcome": "fail",
+     "sourceIds": [
+      "today",
+      "arpav-ctrn-edifici"
+     ],
+     "basis": "The tile keeps the earlier 17 m massing at grade D. The 1997 pipeline holds 17.0 m from osm-height at grade C for the same outline, so more than the presence of built land is known."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "1997"
+     ],
+     "basis": "Schematic cap from the district record. The glazed roof over the Zecca court is present in both frames."
+    },
+    "appearance": {
+     "declaredGrade": "D",
+     "outcome": "hold",
+     "sourceIds": [
+      "today",
+      "1997"
+     ],
+     "basis": "The wall falls back to the district record, whose appearance D is disclosed as a placeholder. No dated colour or frontage source for this component was checked."
+    },
+    "date": {
+     "declaredGrade": "D",
+     "outcome": "fail",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "Grade D says nothing is known beyond built land. The component is kept as special:dated-stock and stands in the August 1996 and July 1998 frames. Persistence supports C at least."
+    }
+   }
+  },
+  {
+   "rank": 7,
+   "id": "osm-19269730-b31557adfafde7e0",
+   "anchor": [
+    12.338208,
+    45.436182
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "arpav-ctrn-edifici",
+   "evidenceKey": "y1",
+   "tileHeight": 15.07,
+   "aerial": "consistent",
+   "aerialBbox": [
+    12.337649,
+    45.435785,
+    12.338801,
+    45.436593
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline carries the eaves 15.07 m of CTRN record 2841962, which matches the outline. The tile matches it. Persistence from a later survey keeps it at C."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The July 1998 frame shows a roof at the outline; its pitch and covering cannot be read at this scale."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type casa inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. A roof fills the outline in the August 1996 and July 1998 frames."
+    }
+   }
+  },
+  {
+   "rank": 8,
+   "id": "osm-1388006700-48b7afe3943b91cb",
+   "anchor": [
+    12.3373,
+    45.437213
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "osm-height",
+   "evidenceKey": "y0",
+   "tileHeight": 18,
+   "aerial": "inconclusive",
+   "aerialBbox": [
+    12.336724,
+    45.436809,
+    12.337877,
+    45.437618
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The outline is too small to separate from the joined roofs in the August 1996 and July 1998 frames. Neither frame contradicts it."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The outline is too small to separate from the joined roofs in the August 1996 and July 1998 frames. Neither frame contradicts it."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline takes the explicit OpenStreetMap height 18 m of way/450112726 (overlap 0.9671). The tile matches it. Persistence and the tag's convention keep it at C."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The roof is too small to read in the frames."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type casa inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. The outline is too small to separate from the joined roofs in the August 1996 and July 1998 frames. Neither frame contradicts it."
+    }
+   }
+  },
+  {
+   "rank": 9,
+   "id": "osm-19269730-65224abf4dab8f13",
+   "anchor": [
+    12.338043,
+    45.436329
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-block-median",
+   "evidenceKey": "y4",
+   "tileHeight": 15.07,
+   "aerial": "consistent",
+   "aerialBbox": [
+    12.337558,
+    45.435932,
+    12.33871,
+    45.436741
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline takes the median eaves of 1 CTRN-matched neighbours in the same block, 15.07 m. The tile matches it."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The July 1998 frame shows a roof at the outline; its pitch and covering cannot be read at this scale."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type palazzo inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. A roof fills the outline in the August 1996 and July 1998 frames."
+    }
+   }
+  },
+  {
+   "rank": 10,
+   "id": "osm-19269730-c033c472fc213cf7",
+   "anchor": [
+    12.335274,
+    45.432555
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-type-median",
+   "evidenceKey": "y4",
+   "tileHeight": 16.27,
+   "aerial": "consistent",
+   "aerialBbox": [
+    12.334698,
+    45.43215,
+    12.33585,
+    45.432959
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline has no matched neighbour and takes the casa cohort median, 16.27 m. The tile matches it."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The July 1998 frame shows a roof at the outline; its pitch and covering cannot be read at this scale."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type casa inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. A roof fills the outline in the August 1996 and July 1998 frames."
+    }
+   }
+  },
+  {
+   "rank": 11,
+   "id": "osm-20658830-b818462088a70d73",
+   "anchor": [
+    12.337176,
+    45.433587
+   ],
+   "heightSource": "atlas-modern-massing",
+   "heightMethod": null,
+   "evidenceKey": null,
+   "tileHeight": 20,
+   "aerial": "consistent",
+   "aerialBbox": [
+    12.336599,
+    45.433184,
+    12.337751,
+    45.433992
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The long range at the west end of the Piazza is present in both frames."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The long range at the west end of the Piazza is present in both frames."
+    },
+    "height": {
+     "declaredGrade": "D",
+     "outcome": "fail",
+     "sourceIds": [
+      "today",
+      "arpav-ctrn-edifici"
+     ],
+     "basis": "The tile keeps the earlier 20 m massing at grade D. The 1997 pipeline holds 19.93 m from arpav-ctrn-edifici at grade C for the same outline, so more than the presence of built land is known."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "1997"
+     ],
+     "basis": "Schematic cap from the district record. The long range at the west end of the Piazza is present in both frames."
+    },
+    "appearance": {
+     "declaredGrade": "D",
+     "outcome": "hold",
+     "sourceIds": [
+      "today",
+      "1997"
+     ],
+     "basis": "The wall falls back to the district record, whose appearance D is disclosed as a placeholder. No dated colour or frontage source for this component was checked."
+    },
+    "date": {
+     "declaredGrade": "D",
+     "outcome": "fail",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "Grade D says nothing is known beyond built land. The component is kept as special:dated-stock and stands in the August 1996 and July 1998 frames. Persistence supports C at least."
+    }
+   }
+  },
+  {
+   "rank": 12,
+   "id": "osm-18041640-7b2757eda19391af",
+   "anchor": [
+    12.33665,
+    45.437072
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "osm-levels",
+   "evidenceKey": "y2",
+   "tileHeight": 18.85,
+   "aerial": "consistent",
+   "aerialBbox": [
+    12.336076,
+    45.436672,
+    12.337228,
+    45.437481
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline converts 5 tagged storeys of way/138802075 at 3.7692 m to 18.85 m (overlap 0.9627). The tile matches it."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The July 1998 frame shows a roof at the outline; its pitch and covering cannot be read at this scale."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type casa inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. A roof fills the outline in the August 1996 and July 1998 frames."
+    }
+   }
+  },
+  {
+   "rank": 13,
+   "id": "osm-18041640-2c037624d5f33427",
+   "anchor": [
+    12.337169,
+    45.434722
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "osm-levels",
+   "evidenceKey": "y2",
+   "tileHeight": 18.85,
+   "aerial": "consistent",
+   "aerialBbox": [
+    12.336608,
+    45.43429,
+    12.33776,
+    45.435098
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline converts 5 tagged storeys of way/138803624 at 3.7692 m to 18.85 m (overlap 0.8125). The tile matches it."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The July 1998 frame shows a roof at the outline; its pitch and covering cannot be read at this scale."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type palazzo inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. A roof fills the outline in the August 1996 and July 1998 frames."
+    }
+   }
+  },
+  {
+   "rank": 14,
+   "id": "osm-20658890-f4eb64c810a6f325",
+   "anchor": [
+    12.337402,
+    45.437057
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "osm-height",
+   "evidenceKey": "y0",
+   "tileHeight": 22,
+   "aerial": "inconclusive",
+   "aerialBbox": [
+    12.336826,
+    45.436652,
+    12.337978,
+    45.437461
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The outline is too small to separate from the joined roofs in the August 1996 and July 1998 frames. Neither frame contradicts it."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The outline is too small to separate from the joined roofs in the August 1996 and July 1998 frames. Neither frame contradicts it."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline takes the explicit OpenStreetMap height 22 m of way/450112693 (overlap 0.9328). The tile matches it. Persistence and the tag's convention keep it at C."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The roof is too small to read in the frames."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type casa inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. The outline is too small to separate from the joined roofs in the August 1996 and July 1998 frames. Neither frame contradicts it."
+    }
+   }
+  },
+  {
+   "rank": 15,
+   "id": "osm-19269730-02d228514c33cf4b",
+   "anchor": [
+    12.331929,
+    45.43346
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-block-median",
+   "evidenceKey": "y4",
+   "tileHeight": 12.6,
+   "aerial": "consistent",
+   "aerialBbox": [
+    12.331153,
+    45.433041,
+    12.332305,
+    45.43385
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline takes the median eaves of 3 CTRN-matched neighbours in the same block, 12.6 m. The tile matches it."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The July 1998 frame shows a roof at the outline; its pitch and covering cannot be read at this scale."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type palazzo inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. A roof fills the outline in the August 1996 and July 1998 frames."
+    }
+   }
+  },
+  {
+   "rank": 16,
+   "id": "osm-1388006700-16a30fa84342ad7e",
+   "anchor": [
+    12.330805,
+    45.433011
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "osm-height",
+   "evidenceKey": "y0",
+   "tileHeight": 17.6,
+   "aerial": "inconclusive",
+   "aerialBbox": [
+    12.330228,
+    45.432605,
+    12.33138,
+    45.433413
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The outline is too small to separate from the joined roofs in the August 1996 and July 1998 frames. Neither frame contradicts it."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The outline is too small to separate from the joined roofs in the August 1996 and July 1998 frames. Neither frame contradicts it."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline takes the explicit OpenStreetMap height 17.6 m of way/899610551 (overlap 0.9531). The tile matches it. Persistence and the tag's convention keep it at C."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The roof is too small to read in the frames."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type casa inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. The outline is too small to separate from the joined roofs in the August 1996 and July 1998 frames. Neither frame contradicts it."
+    }
+   }
+  },
+  {
+   "rank": 17,
+   "id": "osm-1388015090-7bd81f0e3d0466bb",
+   "anchor": [
+    12.337116,
+    45.437353
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "osm-height",
+   "evidenceKey": "y0",
+   "tileHeight": 18,
+   "aerial": "consistent",
+   "aerialBbox": [
+    12.336598,
+    45.436943,
+    12.33775,
+    45.437751
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline takes the explicit OpenStreetMap height 18 m of way/449429899 (overlap 0.8048). The tile matches it. Persistence and the tag's convention keep it at C."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The July 1998 frame shows a roof at the outline; its pitch and covering cannot be read at this scale."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type casa inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. A roof fills the outline in the August 1996 and July 1998 frames."
+    }
+   }
+  },
+  {
+   "rank": 18,
+   "id": "osm-20223010-8baa0b3c78e213e4",
+   "anchor": [
+    12.337092,
+    45.435096
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-type-median",
+   "evidenceKey": "y4",
+   "tileHeight": 16.27,
+   "aerial": "consistent",
+   "aerialBbox": [
+    12.336518,
+    45.434692,
+    12.33767,
+    45.435501
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline has no matched neighbour and takes the casa cohort median, 16.27 m. The tile matches it."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The July 1998 frame shows a roof at the outline; its pitch and covering cannot be read at this scale."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type casa inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. A roof fills the outline in the August 1996 and July 1998 frames."
+    }
+   }
+  },
+  {
+   "rank": 19,
+   "id": "osm-1388006700-3a08aae8e59214a9",
+   "anchor": [
+    12.337469,
+    45.437163
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "osm-height",
+   "evidenceKey": "y0",
+   "tileHeight": 18,
+   "aerial": "inconclusive",
+   "aerialBbox": [
+    12.336893,
+    45.43676,
+    12.338046,
+    45.437568
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The outline is too small to separate from the joined roofs in the August 1996 and July 1998 frames. Neither frame contradicts it."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The outline is too small to separate from the joined roofs in the August 1996 and July 1998 frames. Neither frame contradicts it."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline takes the explicit OpenStreetMap height 18 m of way/450112711 (overlap 0.9336). The tile matches it. Persistence and the tag's convention keep it at C."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The roof is too small to read in the frames."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type casa inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. The outline is too small to separate from the joined roofs in the August 1996 and July 1998 frames. Neither frame contradicts it."
+    }
+   }
+  },
+  {
+   "rank": 20,
+   "id": "osm-18041640-c2b4310f9b26c644",
+   "anchor": [
+    12.337207,
+    45.437242
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "osm-height",
+   "evidenceKey": "y0",
+   "tileHeight": 19,
+   "aerial": "consistent",
+   "aerialBbox": [
+    12.336631,
+    45.436837,
+    12.337783,
+    45.437646
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline takes the explicit OpenStreetMap height 19 m of way/138801189 (overlap 0.9519). The tile matches it. Persistence and the tag's convention keep it at C."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The July 1998 frame shows a roof at the outline; its pitch and covering cannot be read at this scale."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type casa inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. A roof fills the outline in the August 1996 and July 1998 frames."
+    }
+   }
+  },
+  {
+   "rank": 21,
+   "id": "osm-4515968782-41ae909638d4ec4f",
+   "anchor": [
+    12.338969,
+    45.435817
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "arpav-ctrn-edifici",
+   "evidenceKey": "y1",
+   "tileHeight": 13.67,
+   "aerial": "consistent",
+   "aerialBbox": [
+    12.338394,
+    45.435413,
+    12.339546,
+    45.436221
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline carries the eaves 13.67 m of CTRN record 2848520, which matches the outline. The tile matches it. Persistence from a later survey keeps it at C."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The July 1998 frame shows a roof at the outline; its pitch and covering cannot be read at this scale."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type casa inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. A roof fills the outline in the August 1996 and July 1998 frames."
+    }
+   }
+  },
+  {
+   "rank": 22,
+   "id": "osm-176512880-62958d7e851d725a",
+   "anchor": [
+    12.340398,
+    45.434569
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "osm-height",
+   "evidenceKey": "y0",
+   "tileHeight": 28,
+   "aerial": "consistent",
+   "aerialBbox": [
+    12.339823,
+    45.434166,
+    12.340975,
+    45.434974
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The strip beside the Basilica domes is present in both frames."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The strip beside the Basilica domes is present in both frames."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline takes the explicit OpenStreetMap height 28 m of way/810476267 (overlap 0.7302). The tile matches it. Persistence and the tag's convention keep it at C."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The July 1998 frame shows a roof at the outline; its pitch and covering cannot be read at this scale."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type casa inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. The strip beside the Basilica domes is present in both frames."
+    }
+   }
+  },
+  {
+   "rank": 23,
+   "id": "osm-19269730-80a19c75c557c281",
+   "anchor": [
+    12.336351,
+    45.432937
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-block-median",
+   "evidenceKey": "y4",
+   "tileHeight": 19.27,
+   "aerial": "consistent",
+   "aerialBbox": [
+    12.335709,
+    45.432528,
+    12.336861,
+    45.433336
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline takes the median eaves of 2 CTRN-matched neighbours in the same block, 19.27 m. The tile matches it."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The July 1998 frame shows a roof at the outline; its pitch and covering cannot be read at this scale."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type casa inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. A roof fills the outline in the August 1996 and July 1998 frames."
+    }
+   }
+  },
+  {
+   "rank": 24,
+   "id": "osm-1388416750-6b514aece62a07f7",
+   "anchor": [
+    12.343897,
+    45.428177
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "osm-height",
+   "evidenceKey": "y0",
+   "tileHeight": 10,
+   "aerial": "consistent",
+   "aerialBbox": [
+    12.343324,
+    45.427771,
+    12.344476,
+    45.42858
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The long range above the Giardinetti is present in both frames."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The long range above the Giardinetti is present in both frames."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline takes the explicit OpenStreetMap height 10 m of way/813809019 (overlap 0.9876). The tile matches it. Persistence and the tag's convention keep it at C."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The July 1998 frame shows a roof at the outline; its pitch and covering cannot be read at this scale."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type casa inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. The long range above the Giardinetti is present in both frames."
+    }
+   }
+  },
+  {
+   "rank": 25,
+   "id": "osm-20658830-098f20bba8cb9b90",
+   "anchor": [
+    12.337548,
+    45.438203
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "arpav-ctrn-edifici",
+   "evidenceKey": "y1",
+   "tileHeight": 19.43,
+   "aerial": "consistent",
+   "aerialBbox": [
+    12.336972,
+    45.437799,
+    12.338124,
+    45.438608
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline carries the eaves 19.43 m of CTRN record 2846769, which matches the outline. The tile matches it. Persistence from a later survey keeps it at C."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The July 1998 frame shows a roof at the outline; its pitch and covering cannot be read at this scale."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type casa inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. A roof fills the outline in the August 1996 and July 1998 frames."
+    }
+   }
+  },
+  {
+   "rank": 26,
+   "id": "osm-20223010-c62d79bec2b3e616",
+   "anchor": [
+    12.329449,
+    45.432316
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "osm-height",
+   "evidenceKey": "y0",
+   "tileHeight": 15,
+   "aerial": "consistent-1996",
+   "aerialBbox": [
+    12.328864,
+    45.431928,
+    12.330016,
+    45.432736
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 frame. The service returned an error for the July 1998 tile."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 frame. The service returned an error for the July 1998 tile."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline takes the explicit OpenStreetMap height 15 m of way/813478297 (overlap 0.955). The tile matches it. Persistence and the tag's convention keep it at C."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The roof is too small to read in the frames."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type casa inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. A roof fills the outline in the August 1996 frame. The service returned an error for the July 1998 tile."
+    }
+   }
+  },
+  {
+   "rank": 27,
+   "id": "osm-1388044142-902de595b8a5f9ae",
+   "anchor": [
+    12.340061,
+    45.435738
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "osm-levels",
+   "evidenceKey": "y2",
+   "tileHeight": 15.08,
+   "aerial": "consistent",
+   "aerialBbox": [
+    12.33948,
+    45.435326,
+    12.340632,
+    45.436135
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline converts 4 tagged storeys of way/138804414 at 3.7692 m to 15.08 m (overlap 0.9572). The tile matches it."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The July 1998 frame shows a roof at the outline; its pitch and covering cannot be read at this scale."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type casa inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. A roof fills the outline in the August 1996 and July 1998 frames."
+    }
+   }
+  },
+  {
+   "rank": 28,
+   "id": "osm-4310035210-db166034ea9143d6",
+   "anchor": [
+    12.337448,
+    45.438043
+   ],
+   "heightSource": "atlas-modern-massing",
+   "heightMethod": null,
+   "evidenceKey": null,
+   "tileHeight": 30,
+   "aerial": "consistent",
+   "aerialBbox": [
+    12.336889,
+    45.43763,
+    12.338042,
+    45.438439
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The tower outline sits on the same roof in both frames."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The tower outline sits on the same roof in both frames."
+    },
+    "height": {
+     "declaredGrade": "D",
+     "outcome": "fail",
+     "sourceIds": [
+      "today",
+      "arpav-ctrn-edifici"
+     ],
+     "basis": "The tile keeps the earlier 30 m massing at grade D. The 1997 pipeline holds 30.1536 m from osm-levels at grade C for the same outline, so more than the presence of built land is known."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "1997"
+     ],
+     "basis": "Schematic cap from the district record. The tower outline sits on the same roof in both frames."
+    },
+    "appearance": {
+     "declaredGrade": "D",
+     "outcome": "hold",
+     "sourceIds": [
+      "today",
+      "1997"
+     ],
+     "basis": "The wall falls back to the district record, whose appearance D is disclosed as a placeholder. No dated colour or frontage source for this component was checked."
+    },
+    "date": {
+     "declaredGrade": "D",
+     "outcome": "fail",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "Grade D says nothing is known beyond built land. The component is kept as special:landmark-silhouette and stands in the August 1996 and July 1998 frames. Persistence supports C at least."
+    }
+   }
+  },
+  {
+   "rank": 29,
+   "id": "osm-19269730-c6e49f66692295bb",
+   "anchor": [
+    12.335848,
+    45.434191
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-block-median",
+   "evidenceKey": "y4",
+   "tileHeight": 14.87,
+   "aerial": "consistent",
+   "aerialBbox": [
+    12.335297,
+    45.433766,
+    12.336449,
+    45.434575
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline takes the median eaves of 1 CTRN-matched neighbours in the same block, 14.87 m. The tile matches it."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The July 1998 frame shows a roof at the outline; its pitch and covering cannot be read at this scale."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type palazzo inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. A roof fills the outline in the August 1996 and July 1998 frames."
+    }
+   }
+  },
+  {
+   "rank": 30,
+   "id": "osm-4515722212-43b58cb18895dbc7",
+   "anchor": [
+    12.337037,
+    45.435821
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-block-median",
+   "evidenceKey": "y4",
+   "tileHeight": 16.08,
+   "aerial": "consistent",
+   "aerialBbox": [
+    12.336487,
+    45.435386,
+    12.337639,
+    45.436194
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline takes the median eaves of 1 CTRN-matched neighbours in the same block, 16.08 m. The tile matches it."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The July 1998 frame shows a roof at the outline; its pitch and covering cannot be read at this scale."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type casa inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. A roof fills the outline in the August 1996 and July 1998 frames."
+    }
+   }
+  },
+  {
+   "rank": 31,
+   "id": "osm-19269990-0a7420c0e42e63c8",
+   "anchor": [
+    12.335576,
+    45.435946
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "osm-levels",
+   "evidenceKey": "y2",
+   "tileHeight": 11.31,
+   "aerial": "inconclusive",
+   "aerialBbox": [
+    12.335001,
+    45.435542,
+    12.336153,
+    45.436351
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The outline is too small to separate from the joined roofs in the August 1996 and July 1998 frames. Neither frame contradicts it."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The outline is too small to separate from the joined roofs in the August 1996 and July 1998 frames. Neither frame contradicts it."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline converts 3 tagged storeys of way/1395284407 at 3.7692 m to 11.31 m (overlap 0.9434). The tile matches it."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The roof is too small to read in the frames."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type casa inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. The outline is too small to separate from the joined roofs in the August 1996 and July 1998 frames. Neither frame contradicts it."
+    }
+   }
+  },
+  {
+   "rank": 32,
+   "id": "osm-19269990-e609e66a05e66746",
+   "anchor": [
+    12.335514,
+    45.436008
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "osm-levels",
+   "evidenceKey": "y2",
+   "tileHeight": 11.31,
+   "aerial": "inconclusive",
+   "aerialBbox": [
+    12.334937,
+    45.435603,
+    12.336089,
+    45.436412
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The outline is too small to separate from the joined roofs in the August 1996 and July 1998 frames. Neither frame contradicts it."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The outline is too small to separate from the joined roofs in the August 1996 and July 1998 frames. Neither frame contradicts it."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline converts 3 tagged storeys of way/1395284408 at 3.7692 m to 11.31 m (overlap 0.936). The tile matches it."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The roof is too small to read in the frames."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type casa inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. The outline is too small to separate from the joined roofs in the August 1996 and July 1998 frames. Neither frame contradicts it."
+    }
+   }
+  },
+  {
+   "rank": 33,
+   "id": "osm-1388418100-f4bcdcdec87b4f26",
+   "anchor": [
+    12.329395,
+    45.432839
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "osm-height",
+   "evidenceKey": "y0",
+   "tileHeight": 9.1,
+   "aerial": "consistent",
+   "aerialBbox": [
+    12.328886,
+    45.432494,
+    12.330038,
+    45.433303
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline takes the explicit OpenStreetMap height 9.1 m of way/138841810 (overlap 0.9735). The tile matches it. Persistence and the tag's convention keep it at C."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The July 1998 frame shows a roof at the outline; its pitch and covering cannot be read at this scale."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type casa inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. A roof fills the outline in the August 1996 and July 1998 frames."
+    }
+   }
+  },
+  {
+   "rank": 34,
+   "id": "osm-19269730-c2b41b554cdd374d",
+   "anchor": [
+    12.338708,
+    45.435241
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-block-median",
+   "evidenceKey": "y4",
+   "tileHeight": 15.24,
+   "aerial": "consistent",
+   "aerialBbox": [
+    12.338229,
+    45.434825,
+    12.339381,
+    45.435634
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline takes the median eaves of 7 CTRN-matched neighbours in the same block, 15.24 m. The tile matches it."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The July 1998 frame shows a roof at the outline; its pitch and covering cannot be read at this scale."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type palazzo inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. A roof fills the outline in the August 1996 and July 1998 frames."
+    }
+   }
+  },
+  {
+   "rank": 35,
+   "id": "osm-19269730-d64e4c7c1894e840",
+   "anchor": [
+    12.335884,
+    45.437324
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-block-median",
+   "evidenceKey": "y4",
+   "tileHeight": 18.66,
+   "aerial": "consistent",
+   "aerialBbox": [
+    12.335317,
+    45.43691,
+    12.336469,
+    45.437718
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline takes the median eaves of 3 CTRN-matched neighbours in the same block, 18.66 m. The tile matches it."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The July 1998 frame shows a roof at the outline; its pitch and covering cannot be read at this scale."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type casa inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. A roof fills the outline in the August 1996 and July 1998 frames."
+    }
+   }
+  },
+  {
+   "rank": 36,
+   "id": "osm-19270180-59e08e0bc789bc84",
+   "anchor": [
+    12.339539,
+    45.434498
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "osm-render-height",
+   "evidenceKey": "t1",
+   "tileHeight": 24,
+   "aerial": "consistent",
+   "aerialBbox": [
+    12.338968,
+    45.434088,
+    12.34012,
+    45.434896
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The roof strip between the Basilica domes is present in both frames."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The roof strip between the Basilica domes is present in both frames."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The tile keeps the 24 m height the extract renders from OpenStreetMap tags for this tall component instead of the pipeline's 18.46 m ctrn-block-median, as the bake documents for church, tower and palace components."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "record-defect",
+     "sourceIds": [
+      "today"
+     ],
+     "basis": "The tile draws a flat cap over a strip between the Basilica domes. The July 1998 frame shows pale roofs there, not tiles, and the cited Today key t1 gives no roof reasoning or source beyond the extract."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "record-defect",
+     "sourceIds": [
+      "today"
+     ],
+     "basis": "The wall cites the Today evidence key t1, whose note covers only the height. No façade is drawn (type none). The grade is not contradicted, but its reasoning is missing."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "record-defect",
+     "sourceIds": [
+      "today"
+     ],
+     "basis": "Present in both frames, so C is supported. The cited Today key t1 does not state that the outline is carried back to 1997."
+    }
+   }
+  },
+  {
+   "rank": 37,
+   "id": "osm-20717560-7cc2d7664e555cf8",
+   "anchor": [
+    12.337684,
+    45.438166
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "arpav-ctrn-edifici",
+   "evidenceKey": "y1",
+   "tileHeight": 12.61,
+   "aerial": "consistent",
+   "aerialBbox": [
+    12.337106,
+    45.437783,
+    12.338258,
+    45.438592
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline carries the eaves 12.61 m of CTRN record 2849517, which matches the outline. The tile matches it. Persistence from a later survey keeps it at C."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The July 1998 frame shows a roof at the outline; its pitch and covering cannot be read at this scale."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type casa inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. A roof fills the outline in the August 1996 and July 1998 frames."
+    }
+   }
+  },
+  {
+   "rank": 38,
+   "id": "osm-19269730-baf291574d4071c9",
+   "anchor": [
+    12.32922,
+    45.433577
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-type-median",
+   "evidenceKey": "y4",
+   "tileHeight": 18.96,
+   "aerial": "consistent",
+   "aerialBbox": [
+    12.328538,
+    45.433206,
+    12.32969,
+    45.434015
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. A roof fills the outline in the August 1996 and July 1998 frames."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline has no matched neighbour and takes the palazzo cohort median, 18.96 m. The tile matches it."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The July 1998 frame shows a roof at the outline; its pitch and covering cannot be read at this scale."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type palazzo inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. A roof fills the outline in the August 1996 and July 1998 frames."
+    }
+   }
+  },
+  {
+   "rank": 39,
+   "id": "osm-20717560-ab54434b8a757d26",
+   "anchor": [
+    12.344081,
+    45.429302
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-block-median",
+   "evidenceKey": "y4",
+   "tileHeight": 15.04,
+   "aerial": "consistent",
+   "aerialBbox": [
+    12.343507,
+    45.428901,
+    12.344659,
+    45.42971
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The long arcade range on the Piazza is present in both frames."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The long arcade range on the Piazza is present in both frames."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline takes the median eaves of 5 CTRN-matched neighbours in the same block, 15.04 m. The tile matches it."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The July 1998 frame shows a roof at the outline; its pitch and covering cannot be read at this scale."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type casa inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. The long arcade range on the Piazza is present in both frames."
+    }
+   }
+  },
+  {
+   "rank": 40,
+   "id": "osm-4486533400-f240d826dbf8dc25",
+   "anchor": [
+    12.331719,
+    45.433117
+   ],
+   "heightSource": "period-city-1997",
+   "heightMethod": "ctrn-block-median",
+   "evidenceKey": "y4",
+   "tileHeight": 12.6,
+   "aerial": "inconclusive",
+   "aerialBbox": [
+    12.331143,
+    45.432712,
+    12.332295,
+    45.433521
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The outline is too small to separate from the joined roofs in the August 1996 and July 1998 frames. Neither frame contradicts it."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The outline is too small to separate from the joined roofs in the August 1996 and July 1998 frames. Neither frame contradicts it."
+    },
+    "height": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "arpav-ctrn-edifici",
+      "today"
+     ],
+     "basis": "The 1997 pipeline takes the median eaves of 3 CTRN-matched neighbours in the same block, 12.6 m. The tile matches it."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "trincanato-housing"
+     ],
+     "basis": "Generated pitched roof inferred from type. The roof is too small to read in the frames."
+    },
+    "appearance": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "trincanato-housing"
+     ],
+     "basis": "Façade type casa inferred from size, height and tags with Trincanato's domestic typology. The materials section cites its sources."
+    },
+    "date": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The modern outline is carried back as an approximate envelope. The outline is too small to separate from the joined roofs in the August 1996 and July 1998 frames. Neither frame contradicts it."
+    }
+   }
+  },
+  {
+   "rank": 41,
+   "id": "osm-4310035210-625805bb65f483db",
+   "anchor": [
+    12.339906,
+    45.43439
+   ],
+   "heightSource": "atlas-modern-massing",
+   "heightMethod": null,
+   "evidenceKey": null,
+   "tileHeight": 30,
+   "aerial": "consistent",
+   "aerialBbox": [
+    12.339404,
+    45.433989,
+    12.340557,
+    45.434797
+   ],
+   "attributes": {
+    "position": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The Basilica dome is present in both frames."
+    },
+    "footprint": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "The 15 November 2026 outline is carried back to 1997. The Basilica dome is present in both frames."
+    },
+    "height": {
+     "declaredGrade": "D",
+     "outcome": "fail",
+     "sourceIds": [
+      "today",
+      "arpav-ctrn-edifici"
+     ],
+     "basis": "The tile keeps the earlier 30 m massing at grade D. The 1997 pipeline holds 18.46 m from ctrn-block-median at grade C for the same outline, so more than the presence of built land is known."
+    },
+    "roof": {
+     "declaredGrade": "C",
+     "outcome": "pass",
+     "sourceIds": [
+      "today",
+      "1997"
+     ],
+     "basis": "Schematic cap from the district record. The Basilica dome is present in both frames."
+    },
+    "appearance": {
+     "declaredGrade": "D",
+     "outcome": "hold",
+     "sourceIds": [
+      "today",
+      "1997"
+     ],
+     "basis": "The wall falls back to the district record, whose appearance D is disclosed as a placeholder. No dated colour or frontage source for this component was checked."
+    },
+    "date": {
+     "declaredGrade": "D",
+     "outcome": "fail",
+     "sourceIds": [
+      "today",
+      "mase-orthophoto-1994-1998"
+     ],
+     "basis": "Grade D says nothing is known beyond built land. The component is kept as special:landmark-silhouette and stands in the August 1996 and July 1998 frames. Persistence supports C at least."
+    }
+   }
+  }
+ ]
+}

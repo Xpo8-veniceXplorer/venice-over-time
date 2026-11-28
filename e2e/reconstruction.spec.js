@@ -180,7 +180,7 @@ test('a sampled building reopens at its recorded camera with a readable feature 
   await page.goto('/?era=1846&view=3d')
   await page.locator('[data-review]').click()
   await page.locator('#sample-chooser summary').click()
-  const sample = page.locator('#sample-form option').first()
+  const sample = page.locator('#sample-form option:not([disabled])').first()
   await expect(sample).toBeAttached()
   const id = await sample.getAttribute('value')
   await page.locator('#sample-form button').click()
@@ -191,7 +191,7 @@ test('a sampled building reopens at its recorded camera with a readable feature 
   await expect(page.getByRole('dialog')).toContainText(id)
 })
 
-test('Dorsoduro 1846 draw 9 opens on its active wall', async ({ page }) => {
+test('Dorsoduro 1846 draw 9 keeps its shared camera and explains the omitted volume', async ({ page }) => {
   const id = 'osm-1388413090-8089bb8fb4fe4e99'
   const city = page.locator('#geography')
   const record = page.getByRole('dialog')
@@ -199,7 +199,9 @@ test('Dorsoduro 1846 draw 9 opens on its active wall', async ({ page }) => {
   await page.locator('[data-review]').click()
   await page.locator('#sample-chooser summary').click()
   await page.locator('#sample-form select').selectOption(id)
+  await expect(page.locator('#sample-form option:checked')).toContainText('Modern volume omitted in 1846')
   await page.locator('#sample-form button').click()
+  await expect(page.locator('#review-key')).toContainText('Modern volume omitted in 1846')
 
   const shared = new URL(page.url())
   expect(shared.searchParams.get('building')).toBe(id)
@@ -208,13 +210,15 @@ test('Dorsoduro 1846 draw 9 opens on its active wall', async ({ page }) => {
   await expect(city).toHaveAttribute('aria-busy', 'false')
   await page.locator('[data-open-building]').click()
   await expect(record).toContainText(id)
+  await expect(record).toContainText('The 1846 model omits the entire modern building volume.')
+  await expect(record).toContainText('ASVE_MA_003278')
 
-  shared.searchParams.delete('inspect')
-  shared.searchParams.delete('building')
+  shared.pathname = '/it/'
   await page.goto(shared.href)
   await expect(city).toHaveAttribute('aria-busy', 'false')
-  await city.locator('.maplibregl-canvas').click()
-  await expect(record).toContainText(id)
+  await page.locator('[data-open-building]').click()
+  await expect(record).toContainText('Il modello del 1846 omette l’intero volume moderno.')
+  await expect(record).toContainText('ASVE_MA_003278')
 })
 
 test('a phone-sized map frames a dated tracing and opens its Italian source record', async ({page}) => {
@@ -337,8 +341,8 @@ test('foreground 1997 San Giorgio crown owns clicks through the vector and mesh 
       [491, 156], [480, 147, background], [489, 237, belfry],
       [670, 257, 'osm-3978244582-ff984173b2dd1d17'], [730, 352, 'osm-8136074620-274cb794dee9ebe2'],
     ] },
-    { zoom: 17.5, inspection: '&inspect=height', crown: [[480, 156]], controls: [[491, 156], [480, 147, background]] },
-    { zoom: 17.5, italian: true, crown: [[480, 147]], controls: [[498, 309, belfry]] },
+    { zoom: 17.5, inspection: '&inspect=height', crown: [[480, 156]], controls: [[491, 156], [480, 145, background]] },
+    { zoom: 17.5, italian: true, crown: [[480, 156]], controls: [[489, 237, belfry]] },
   ]
   for (const { zoom, inspection = '', italian, crown, controls } of cases) {
     // Select a different place so the San Giorgio label does not cover the taper.
@@ -403,13 +407,13 @@ for (const locale of ['en', 'it']) {
     await select(698, 389, lot1) // Roof.
     await select(662, 542, 'osm-1388412270-6bd10960692c2b5b')
     await open('12.31679,45.42677,15.50,55,210')
-    await select(638, italian ? 357 : 366, lot1, true)
+    await select(638, 366, lot1, true)
     await open(canal)
-    await select(italian ? 559 : 560, italian ? 341 : 350, lot1) // Detached polygon with the same id.
-    await select(525, italian ? 305 : 313, 'ctrn-2826089-50b43dfb8db4f620')
+    await select(560, 350, lot1) // Detached polygon with the same id.
+    await select(525, 313, 'ctrn-2826089-50b43dfb8db4f620')
     await open(courtyard, '1997')
-    await select(632, italian ? 360 : 369, 'giudecca-ex-fregnan-lot-1-ctrn-2826081-1997')
+    await select(632, 369, 'giudecca-ex-fregnan-lot-1-ctrn-2826081-1997')
     await open('12.31679,45.42677,17.90,45,210', '1997', '&inspect=tracings')
-    await select(656, italian ? 346 : 355, 'giudecca-ex-fregnan-lot-1-ctrn-2826081-1997', true)
+    await select(656, 355, 'giudecca-ex-fregnan-lot-1-ctrn-2826081-1997', true)
   })
 }

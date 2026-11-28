@@ -2,6 +2,7 @@ import OpenSeadragon from 'openseadragon'
 import woodcutControls from '../data/woodcut-controls.json' with { type: 'json' }
 import { modernStyle } from './modern.js'
 import { releasePath } from './release-path.js'
+import { icon } from './markup.js'
 import './print.css'
 
 // Fractions of the uncropped Cleveland impression.
@@ -32,15 +33,15 @@ export function mountPrint(container, {place, locale, onSelect}) {
   const root = document.createElement('section')
   root.className = 'woodcut'
   root.innerHTML = `
-    <img class="woodcut-overview" src="${releasePath('/prints/1500-v1/9/0_0.webp')}" alt="${t.alt}">
+    <div class="woodcut-window"><img class="woodcut-overview" src="${releasePath('/prints/1500-v1/9/0_0.webp')}" alt="${t.alt}"></div>
     <div class="woodcut-plane"></div>
     <div class="woodcut-tools">
-      <button type="button" disabled data-zoom="1.6" aria-label="${t.zoomIn}">+</button>
-      <button type="button" disabled data-zoom="0.625" aria-label="${t.zoomOut}">−</button>
-      <button type="button" disabled data-fit>${t.fit}</button>
+      <button type="button" disabled data-zoom="1.6" aria-label="${t.zoomIn}" title="${t.zoomIn}">${icon('plus')}</button>
+      <button type="button" disabled data-zoom="0.625" aria-label="${t.zoomOut}" title="${t.zoomOut}">${icon('minus')}</button>
+      <button type="button" disabled data-fit>${icon('fit')}<span>${t.fit}</span></button>
     </div>
     <details class="woodcut-locator">
-      <summary>${t.locator}</summary>
+      <summary>${icon('near')}<span>${t.locator}</span></summary>
       <div class="woodcut-map"></div>
       <a class="woodcut-place" target="_blank" rel="noreferrer"></a>
       <small class="woodcut-map-credit"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · <a href="https://openfreemap.org/">OpenFreeMap</a></small>
@@ -50,6 +51,7 @@ export function mountPrint(container, {place, locale, onSelect}) {
   container.replaceChildren(root)
 
   const plane = /** @type {HTMLDivElement} */ (root.querySelector('.woodcut-plane'))
+  const frame = root.querySelector('.woodcut-window')
   const note = root.querySelector('p')
   const buttons = root.querySelector('.woodcut-tools').querySelectorAll('button')
   const locator = root.querySelector('details')
@@ -62,11 +64,25 @@ export function mountPrint(container, {place, locale, onSelect}) {
   let marker
   let loadingLocator = false
   let printFailed = false
+  // Whether the view is headed for the whole print, so a resize can fit it again.
+  let whole = false
+  // OpenSeadragon moves the view itself while it resizes; those moves do not count.
+  let resizing = false
   const overlays = []
+  // The print fills the stage under the floating cards. Its whole-print view
+  // fits the open window between them, which print.css lays out.
+  function margins() {
+    const outer = root.getBoundingClientRect()
+    const inner = frame.getBoundingClientRect()
+    return {
+      left: inner.left - outer.left, top: inner.top - outer.top,
+      right: outer.right - inner.right, bottom: outer.bottom - inner.bottom,
+    }
+  }
   const viewer = OpenSeadragon({
     element: plane, drawer: 'canvas', showNavigationControl: false,
     keyboardNavEnabled: true, constrainDuringPan: true, visibilityRatio: 0.7,
-    animationTime: reduced ? 0 : 0.35, blendTime: reduced ? 0 : 0.1,
+    animationTime: reduced ? 0 : 0.6, springStiffness: 7.5, blendTime: reduced ? 0 : 0.25,
     minZoomImageRatio: 0.9, maxZoomPixelRatio: 2,
     tileSources: {
       width: 8192, height: 3943, tileSize: 1024, tileOverlap: 0, minLevel: 9, maxLevel: 13,
@@ -86,39 +102,58 @@ export function mountPrint(container, {place, locale, onSelect}) {
     const chosen = lookup()
     const occupied = []
     const ordered = chosen ? [chosen, ...overlays.filter(pin => pin !== chosen)] : overlays
+    // Pins outside the open window or under a shown card sit behind the cards;
+    // the Places list still reaches them.
+    const { left, top, right, bottom } = margins()
+    const area = plane.getBoundingClientRect()
+    const cards = [...document.querySelectorAll('#places, #detail')]
+      .filter(card => card instanceof HTMLElement && card.offsetParent && getComputedStyle(card).visibility !== 'hidden')
+      .map(card => card.getBoundingClientRect())
     for (const pin of ordered) {
       const position = viewer.viewport.pixelFromPoint(pin.location, true)
       // A close-up reveals the adjacent buildings in San Marco. At city scale they overlap.
       const visible = occupied.every(other => position.distanceTo(other) >= 40)
+      const [x, y] = [area.left + position.x, area.top + position.y]
+      const open = position.x >= left && position.x <= area.width - right && position.y >= top &&
+        position.y <= area.height - bottom && !cards.some(card => x >= card.left && x <= card.right && y >= card.top && y <= card.bottom)
       pin.button.style.visibility = visible ? 'visible' : 'hidden'
+      if (!open && document.activeElement === pin.button) viewer.canvas.focus()
+      pin.button.tabIndex = open ? 0 : -1
       pin.button.setAttribute('aria-pressed', String(pin === chosen))
       if (visible) occupied.push(position)
     }
   }
 
-  function focus() {
+  function focus(immediately = true) {
     const target = lookup()
     if (target) {
       const zoom = Math.min(viewer.viewport.getMaxZoom(), Math.max(4, viewer.viewport.getHomeZoom() * 4))
-      viewer.viewport.zoomTo(zoom, null, true)
-      viewer.viewport.panTo(target.location, true)
-      viewer.viewport.applyConstraints(true)
+      viewer.viewport.zoomTo(zoom, null, immediately)
+      viewer.viewport.panTo(target.location, immediately)
+      viewer.viewport.applyConstraints(immediately)
     } else {
-      viewer.viewport.goHome(true)
+      viewer.viewport.goHome(immediately)
     }
     positionPins()
   }
 
   viewer.addOnceHandler('open', () => {
+    viewer.viewport.setMargins(margins())
     for (const button of buttons) button.disabled = false
     const image = viewer.world.getItemAt(0)
+    const sheet = document.createElement('div')
+    sheet.className = 'woodcut-sheet'
+    viewer.addOverlay({element: sheet, location: image.getBounds()})
     for (const point of points) {
       const button = document.createElement('button')
+      const label = document.createElement('span')
       button.type = 'button'
       button.className = 'woodcut-pin'
       button.dataset.printPlace = point.id
       button.setAttribute('aria-label', point.name)
-      button.textContent = point.name
+      label.className = 'woodcut-pin-name'
+      label.textContent = point.name
+      button.append(label)
       button.addEventListener('click', event => {
         // Pointer activation is handled by the canvas; keyboard/assistive clicks have detail 0.
         if (event.detail === 0) onSelect(point.id)
@@ -137,7 +172,30 @@ export function mountPrint(container, {place, locale, onSelect}) {
     }
   })
   viewer.addHandler('animation', positionPins)
-  viewer.addHandler('resize', positionPins)
+  // The zoom and centre read here are the targets of the move just started.
+  const headed = () => {
+    if (resizing) return
+    const { viewport } = viewer
+    const home = viewport.getHomeBounds()
+    whole = Math.abs(viewport.getZoom() / viewport.getHomeZoom() - 1) < 0.01 &&
+      viewport.getCenter().distanceTo(home.getCenter()) < home.width / 100
+  }
+  viewer.addHandler('zoom', headed)
+  viewer.addHandler('pan', headed)
+  viewer.addHandler('resize', () => { resizing = true })
+  // Opening, closing or filtering Places or the place sheet can cover pins without moving the print.
+  const cardsChange = new MutationObserver(positionPins)
+  cardsChange.observe(document.getElementById('app') ?? root, { attributes: true, attributeFilter: ['class'] })
+  const cardsResize = new ResizeObserver(positionPins)
+  for (const card of document.querySelectorAll('#places, #detail')) cardsResize.observe(card)
+  // OpenSeadragon restores its own centre and zoom after 'after-resize', so refit once it is done.
+  viewer.addHandler('after-resize', () => queueMicrotask(() => {
+    resizing = false
+    if (disposed) return
+    viewer.viewport.setMargins(margins())
+    if (whole) viewer.viewport.goHome(true)
+    positionPins()
+  }))
   viewer.addOnceHandler('tile-drawn', () => { root.querySelector('img').hidden = true })
   viewer.addHandler('tile-load-failed', () => { printFailed = true; report() })
   for (const button of buttons) {
@@ -181,7 +239,8 @@ export function mountPrint(container, {place, locale, onSelect}) {
     }
   }
   locator.addEventListener('toggle', showLocator)
-  locator.open = root.clientHeight >= 390
+  // The locator opens by itself only where print.css gives it a column of its own.
+  locator.open = window.matchMedia('(min-width: 761px) and (min-height: 50em)').matches
   updateLocator()
   report()
 
@@ -191,10 +250,12 @@ export function mountPrint(container, {place, locale, onSelect}) {
       selected = next
       updateLocator()
       report()
-      if (overlays.length) focus()
+      if (overlays.length) focus(reduced)
     },
     destroy() {
       disposed = true
+      cardsChange.disconnect()
+      cardsResize.disconnect()
       viewer.destroy()
       map?.remove()
       root.remove()

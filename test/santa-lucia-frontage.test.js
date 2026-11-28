@@ -1,14 +1,18 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { evidenceSources, featureEvidence } from '../src/city-evidence.js'
+import { cityStyle } from '../src/city-style.js'
+import { gradeColors } from '../src/grade-colors.js'
 import { featureCard } from '../src/review-reader.js'
-import { santaLuciaFrontageEvidence, santaLuciaFrontageId } from '../src/santa-lucia-frontage-evidence.js'
+import { santaLucia1913Locator, santaLucia1913LocatorLayer, santaLuciaFrontageEvidence, santaLuciaFrontageId } from '../src/santa-lucia-frontage-evidence.js'
 
 const terminus = 'atlas-transport-2'
 const singley = 'santa-lucia-singley-1896'
 const postcard = 'santa-lucia-postcard-1909'
 const photoplan = 'santa-lucia-photoplan-1911'
 const bertoja = 'santa-lucia-bertoja-1866'
+const railwayPlan = 'santa-lucia-goods-plan-1926'
+const archive = 'santa-lucia-old-passenger-building-archive'
 
 test('the modeled canal elevation has its own c. 1886 evidence card', () => {
   const record = featureEvidence('c1886', santaLuciaFrontageId)
@@ -78,5 +82,51 @@ test('nearby transport proxies and adjacent editions keep their evidence records
   for (const edition of ['c1886', '1913']) {
     assert.equal(santaLuciaFrontageEvidence(edition, 'atlas-transport-3'), undefined)
     assert.equal(featureEvidence(edition, 'atlas-transport-3').sourceIds.includes(singley), false)
+  }
+})
+
+test('the registered upper trace is a line locator in the 1913 city view', () => {
+  globalThis.location ??= new URL('https://example.org/')
+  const style = cityStyle('1913')
+  const layer = style.layers.find(({ id }) => id === santaLucia1913LocatorLayer)
+  assert.equal(layer.type, 'line')
+  assert.deepEqual(style.sources[layer.source].data, {
+    type: 'Feature',
+    properties: { id: 'santa-lucia-1913-upper-frontage' },
+    geometry: { type: 'LineString', coordinates: [[12.32123349, 45.440521403], [12.321998196, 45.441232975]] },
+  })
+  assert.ok(layer.paint['line-dasharray'].length > 0)
+  for (const [grade, expected] of [['position', 'C'], ['footprint', 'D'], ['height', 'D'], ['roof', 'D'], ['appearance', 'C'], ['date', 'C']]) {
+    const graded = cityStyle('1913', { grade }).layers.find(({ id }) => id === layer.id)
+    assert.equal(graded.paint['line-color'], gradeColors[expected])
+  }
+  const id = santaLucia1913Locator.properties.id
+  for (const edition of ['c1863', 'c1886', '1997', 'today']) {
+    assert.equal(cityStyle(edition).sources[layer.source], undefined)
+    assert.equal(featureEvidence(edition, id), undefined)
+  }
+  assert.equal(cityStyle('1913', { cadastre: true }).sources[layer.source], undefined)
+  assert.equal(cityStyle('1913', { tracings: true }).sources[layer.source], undefined)
+})
+
+test('the upper trace card scopes near-period observations and ground and height holds in both languages', () => {
+  const id = santaLucia1913Locator.properties.id
+  const record = featureEvidence('1913', id)
+  assert.equal(record.state, 'present')
+  assert.deepEqual(Object.values(record.attributes).map(({ grade }) => grade), ['C', 'D', 'D', 'D', 'C', 'C'])
+  assert.deepEqual(record.attributes.position.sourceIds, [photoplan, railwayPlan, '1913'])
+  assert.deepEqual(record.attributes.appearance.sourceIds, [postcard])
+  assert.ok(record.attributes.footprint.sourceIds.includes(archive))
+  assert.ok(record.attributes.height.sourceIds.includes(archive))
+  assert.equal(evidenceSources[railwayPlan].record, '07_02_0015_00_0017.tif')
+  assert.equal(evidenceSources[archive].record, '07_01_2425')
+  for (const [locale, span, gap, rms, southwest, northeast, miss, arches, ground, level] of [
+    ['en', '99.17 m', '104.62 m', '3.82 m', '4.75 m', '7.26 m', '15.97 m', 'seven large round-headed openings', 'dated, dimensioned survey', 'quay level'],
+    ['it', '99,17 m', '104,62 m', '3,82 m', '4,75 m', '7,26 m', '15,97 m', 'sette grandi aperture a tutto sesto', 'rilievo quotato e datato', 'riferimento altimetrico della riva'],
+  ]) {
+    const card = featureCard('1913', id, locale)
+    for (const fragment of [id, span, gap, rms, southwest, northeast, miss, arches, ground, level, '1926', evidenceSources[railwayPlan].url, evidenceSources[archive].url]) {
+      assert.ok(card.includes(fragment), fragment)
+    }
   }
 })

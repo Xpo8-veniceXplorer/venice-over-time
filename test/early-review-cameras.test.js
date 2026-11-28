@@ -32,7 +32,7 @@ test('early overview and boundary cameras repeat by area', () => {
   for (const row of early) {
     for (const approach of ['overview','boundary']) {
       const photo = row.photos.find(photo => photo.approach === approach)
-      const scope = photo.area ? '/area' : row.eraId === '421' && row.area === 'northern-lagoon' && approach === 'overview' ? '/421' : ''
+      const scope = photo.area ? '/area' : photo.frame ? '/frame' : ''
       const key = row.area + '/' + approach + scope
       if (cameras.has(key)) assert.deepEqual(photo.camera, cameras.get(key), key)
       else cameras.set(key, photo.camera)
@@ -46,7 +46,7 @@ test('every gallery link reopens its dated camera and active place', () => {
   for (const photo of records.flatMap(row => row.photos)) {
     if (photo.area) assert.deepEqual([photo.area, photo.place], ['lido-mainland-edge', ''])
     else assert.ok(placesForEra(photo.eraId).some(place => place.id === photo.place), photo.file)
-    const url = stateURL({era:photo.eraId, place:photo.place, area:photo.area, view:'3d', camera:photo.camera,
+    const url = stateURL({era:photo.eraId, place:photo.place, area:photo.area, view:'3d', camera:photo.camera, frame:photo.frame,
       inspection:photo.trace ? 'tracings' : '', trace:photo.trace, water:photo.water, reading:photo.reading, arcades:photo.arcades}, 'https://example.org/')
     const state = readState(url.search, editions('en'), allPlaces)
     const savedCenter = photo.camera.center.map(coordinate => Number(coordinate.toFixed(5)))
@@ -54,6 +54,8 @@ test('every gallery link reopens its dated camera and active place', () => {
     assert.equal(state.era, photo.eraId, photo.file)
     assert.equal(state.place, photo.place, photo.file)
     assert.equal(state.area, photo.area ?? '', photo.file)
+    assert.equal(state.frame, photo.frame ?? '', photo.file)
+    assert.equal(url.searchParams.has('cam'), !photo.frame, photo.file)
     assert.equal(state.view, '3d', photo.file)
     assert.equal(state.trace, photo.trace ?? '', photo.file)
     assert.equal(state.arcades, photo.arcades ?? '', photo.file)
@@ -91,8 +93,8 @@ test('northern review frames follow the published sites and describe the dated e
     assert.deepEqual(boundary.camera.center, places.find(place => place.id === boundary.place).coordinate)
     if (altinum && ['421', 'c540'].includes(row.eraId)) {
       assert.equal(altinum.camera.pitch, 0)
-      assert.match(altinum.caption, /Seven overview markers.*approximately/)
-      assert.match(altinum.caption, row.eraId === '421' ? /possible episcopal church/ : /excavated dimensions.*Campo Rialto/)
+      assert.match(altinum.caption, /Traced outlines follow the registered 2007 aerial survey plan/)
+      assert.match(altinum.caption, row.eraId === '421' ? /possible episcopal church/ : /excavated dimensions.*Ghiacciaia survey locality, east of Campo Rialto/)
       assert.doesNotMatch(altinum.caption, /height|roof|elevation/)
       assert.deepEqual(torcello.camera.center, places.find(place => place.id === torcello.place).coordinate)
     }
@@ -102,9 +104,29 @@ test('northern review frames follow the published sites and describe the dated e
       assert.match(torcello.caption, /church floor.*baptistery/)
       const port = row.photos.find(photo => photo.approach === 'torcello port')
       assert.equal(port?.place, 'early-torcello')
-      assert.match(port.caption, row.eraId === 'c700' ? /quay and housing find locations/ : /house floor.*hearth/)
+      assert.match(port.caption, row.eraId === 'c700' ? /quay and housing find locations/ : /Area 5000.*stripping and abandonment/)
       assert.equal(row.photos.find(photo => photo.approach === 'ammiana')?.place, 'early-ammiana')
     }
+  }
+})
+
+test('the northern 421 overview can share a fitted frame or a navigated camera', () => {
+  const overview = early.find(row => row.area === 'northern-lagoon' && row.eraId === '421')
+    .photos.find(photo => photo.approach === 'overview')
+  const base = 'https://example.org/it/'
+  const fitted = stateURL({ ...overview, era:'421', view:'3d' }, base)
+  assert.equal(fitted.searchParams.get('frame'), 'northern-lagoon')
+  assert.equal(fitted.searchParams.get('cam'), null)
+  const exact = { center:[12.46167,45.50336], zoom:13.2, pitch:22, bearing:0 }
+  const shared = stateURL({ ...overview, era:'421', view:'3d', camera:exact }, base)
+  const state = readState(shared.search, editions('it'), allPlaces)
+  assert.deepEqual(state.camera, exact)
+  assert.equal(state.frame, 'northern-lagoon')
+
+  for (const [key, value] of [['era','c540'], ['place','early-ammiana']]) {
+    const unrelated = new URL(shared)
+    unrelated.searchParams.set(key, value)
+    assert.equal(readState(unrelated.search, editions('it'), allPlaces).frame, '')
   }
 })
 

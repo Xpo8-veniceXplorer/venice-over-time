@@ -1,0 +1,58 @@
+{
+  "area": "rivoalto",
+  "edition": "c540",
+  "key": "rivoalto/c540",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent atlas review (GPT Sol)",
+  "date": "2026-11-27",
+  "record": "/reviews/district-audits/rivoalto-c540-independent.json",
+  "note": {
+    "en": "The c. 540 scene represents the central area as schematic tidal ground. The reader distinguishes Cassiodorus’s letter of 537–538 from its surviving medieval copy and explains the uncertainty about its setting. The competing dates for early activity at Olivolo remain visible in the terrain evidence.",
+    "it": "La scena del 540 circa rappresenta l’area centrale come un ambiente di marea schematico. Il testo distingue la lettera di Cassiodoro del 537–538 dalla copia medievale che la tramanda e spiega l’incertezza sul luogo descritto. La scheda del terreno riporta le diverse datazioni della prima frequentazione di Olivolo."
+  },
+  "method": {
+    "en": "Independent review by GPT Sol (gpt-6.2-sol, high reasoning effort), a different model family from the author, in three rounds on PR #226. The reviewer read the scene data, the English and Italian reader text and the cited publications, and ran lint, typecheck, the unit tests, the polygon audit and the record hash checks.",
+    "it": "Revisione indipendente di GPT Sol (gpt-6.2-sol, ragionamento elevato), di una famiglia di modelli diversa da quella dell’autore, in tre tornate sulla PR #226. Il revisore ha letto i dati della scena, i testi in inglese e in italiano e le pubblicazioni citate, e ha eseguito lint, verifica dei tipi, test unitari, verifica dei poligoni e controllo delle impronte dei rapporti."
+  },
+  "pullRequest": 226,
+  "reviewedHead": "7052f351db7021a4e30785c0b10bd5a8f77996ba",
+  "reasons": [
+    "The audit shows 14 terrain cells and zero site polygons. The future Piazza is an orientation point and the shoreline remains approximate.",
+    "Both reader versions distinguish the date of Cassiodorus’s letter from that of the manuscript witness and preserve the uncertainty about its setting. The terrain card and research chapter give the three Olivolo readings."
+  ],
+  "openItems": [
+    "Obtain the Olivolo phase plans and dated local shoreline sections tied to ZMPS."
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "status": "corrections-required"
+    },
+    {
+      "round": 2,
+      "status": "passed"
+    },
+    {
+      "round": 3,
+      "status": "passed"
+    }
+  ],
+  "stageRecords": {
+    "research": "/reviews/district-audits/rivoalto-c540-research.json",
+    "artist": "/reviews/district-audits/rivoalto-c540-artist.json",
+    "editor": "/reviews/district-audits/rivoalto-c540-editor.json",
+    "archaeology": "/reviews/district-audits/rivoalto-c540-archaeology.json"
+  },
+  "supersedesIndependent": "/reviews/district-audits/rivoalto-c540.json",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent atlas review (GPT Sol)",
+    "date": "2026-11-27",
+    "note": {
+      "en": "The c. 540 scene represents the central area as schematic tidal ground. The reader distinguishes Cassiodorus’s letter of 537–538 from its surviving medieval copy and explains the uncertainty about its setting. The competing dates for early activity at Olivolo remain visible in the terrain evidence.",
+      "it": "La scena del 540 circa rappresenta l’area centrale come un ambiente di marea schematico. Il testo distingue la lettera di Cassiodoro del 537–538 dalla copia medievale che la tramanda e spiega l’incertezza sul luogo descritto. La scheda del terreno riporta le diverse datazioni della prima frequentazione di Olivolo."
+    },
+    "record": "/reviews/district-audits/rivoalto-c540-independent.json"
+  }
+}

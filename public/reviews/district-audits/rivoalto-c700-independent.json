@@ -1,0 +1,59 @@
+{
+  "area": "rivoalto",
+  "edition": "c700",
+  "key": "rivoalto/c700",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent atlas review (GPT Sol)",
+  "date": "2026-11-27",
+  "record": "/reviews/district-audits/rivoalto-c700-independent.json",
+  "note": {
+    "en": "Four flat locators identify dated reclamation works on the islands of Rivoalto. The San Marco core marks a probable canal fill, and the Olivolo pin explains the competing chronologies around 700. The trench positions, bank outlines and canal course remain approximate.",
+    "it": "Quattro segni in pianta localizzano le opere di bonifica datate sulle isole di Rivoalto. Il carotaggio di San Marco indica un probabile interramento di canale, mentre il punto di Olivolo illustra le diverse cronologie intorno al 700. Le posizioni delle trincee, i profili delle sponde e il tracciato del canale restano approssimativi."
+  },
+  "method": {
+    "en": "Independent review by GPT Sol (gpt-6.2-sol, high reasoning effort), a different model family from the author, in three rounds on PR #226. The reviewer read the scene data, the English and Italian reader text and the cited publications, and ran lint, typecheck, the unit tests, the polygon audit and the record hash checks.",
+    "it": "Revisione indipendente di GPT Sol (gpt-6.2-sol, ragionamento elevato), di una famiglia di modelli diversa da quella dell’autore, in tre tornate sulla PR #226. Il revisore ha letto i dati della scena, i testi in inglese e in italiano e le pubblicazioni citate, e ha eseguito lint, verifica dei tipi, test unitari, verifica dei poligoni e controllo delle impronte dei rapporti."
+  },
+  "pullRequest": 226,
+  "reviewedHead": "7052f351db7021a4e30785c0b10bd5a8f77996ba",
+  "reasons": [
+    "Four flat reclamation locators have date A from structural samples. The BS4 canal-fill locator has date C from dated finds. The ducal centre is absent.",
+    "The bilingual Olivolo pin cites the western excavation and both accounts of the revised chronology. The workpaper records the placement limits of the four reclamation locators and the outstanding trench-plan request."
+  ],
+  "openItems": [
+    "Obtain and georeference the four trench plans, with held-out residuals.",
+    "Obtain the San Marco core drawings and the full Olivolo excavation report."
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "status": "corrections-required"
+    },
+    {
+      "round": 2,
+      "status": "passed"
+    },
+    {
+      "round": 3,
+      "status": "passed"
+    }
+  ],
+  "stageRecords": {
+    "research": "/reviews/district-audits/rivoalto-c700-research.json",
+    "artist": "/reviews/district-audits/rivoalto-c700-artist.json",
+    "editor": "/reviews/district-audits/rivoalto-c700-editor.json",
+    "archaeology": "/reviews/district-audits/rivoalto-c700-archaeology.json"
+  },
+  "supersedesIndependent": "/reviews/district-audits/rivoalto-c700.json",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent atlas review (GPT Sol)",
+    "date": "2026-11-27",
+    "note": {
+      "en": "Four flat locators identify dated reclamation works on the islands of Rivoalto. The San Marco core marks a probable canal fill, and the Olivolo pin explains the competing chronologies around 700. The trench positions, bank outlines and canal course remain approximate.",
+      "it": "Quattro segni in pianta localizzano le opere di bonifica datate sulle isole di Rivoalto. Il carotaggio di San Marco indica un probabile interramento di canale, mentre il punto di Olivolo illustra le diverse cronologie intorno al 700. Le posizioni delle trincee, i profili delle sponde e il tracciato del canale restano approssimativi."
+    },
+    "record": "/reviews/district-audits/rivoalto-c700-independent.json"
+  }
+}

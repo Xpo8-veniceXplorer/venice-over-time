@@ -1,5 +1,8 @@
 import { addReference, bilingual as bi } from './evidence-sources.js'
 
+export const fondacoTurchiId = 'fondaco-dei-turchi'
+export const fondacoTurchiEdition = 'c1863'
+
 const book = 'https://books.google.com/books?id=DFxHAAAAYAAJ'
 const rights = bi('Public domain', 'Pubblico dominio')
 const existingView = addReference('fondaco-turchi-1860-plate-i', 'Sagredo & Berchet, Il Fondaco dei Turchi in Venezia · Tavola I (1860)',

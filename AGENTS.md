@@ -2,11 +2,24 @@
 
 ## Parallel agents
 
-When working through a plan or backlog, such as [the citywide plan](docs/citywide-3d-delivery-plan.md), keep at least 10 subagents running at the same time until the backlog is empty.
+When working through a plan or backlog, such as [the citywide plan](docs/citywide-3d-delivery-plan.md), run one agent for each independent backlog item whose files no other agent is editing. Measure progress by accepted area–editions (out of 86) and merged PRs, not by how many agents are running. An area–edition counts as accepted once `data/city-reviews.json` records `passed` for its research, artist, editor and independent stages, and for archaeology from 421 to c. 840. Agents send their review decisions and evidence records to the coordinator, who records them.
 
-- When a subagent finishes, start the next backlog item in the same step so the count never drops.
-- No two agents edit the same file. Give each agent its own files or its own worktree. Only the coordinating thread edits shared registries such as `data/tracing-publication.json`, and it does the merging.
+- When a subagent finishes, start the next backlog item in the same step.
+- No two agents edit the same file. Give each agent its own files or its own worktree. Only the coordinating thread edits shared registries such as `data/tracing-publication.json` and `data/city-reviews.json` and merges changes to them. One agent per wave, named by the coordinator, re-bakes `public/city/tiles` and `public/roofscape`. A PR that changes an input to the bake merges together with its re-baked surfaces, tiles and roofs, or waits for that wave's re-bake.
+- Build the ordinary city with citywide pipelines graded honestly, then refine where a dated source exists. Model an individual ordinary frontage only where a dated depiction shows it. Detailed sites follow the plan's evidence rules, except that the grade-D rule below takes precedence. Record holds, exclusions and evidence limits as rows in the relevant data or inventory file inside a larger PR, not as a PR of their own. Batch reader text by area–edition.
+- Keep about 10 PRs open at most. Merge before opening more. The coordinator can open an extra slot for a PR that unblocks others.
 - Split verification and review work by district and hand it to agents too, instead of running it in the coordinating thread.
-- Put the running count in every progress update.
+- Put the accepted area–edition count, the open PR count and the running agent count in every progress update.
+- Grade D may appear in a detailed site only for the height and roof of a feature dated before 900. Every other detailed-site attribute is A, B or C with its reasoning recorded.
 - No work waits for a human specialist. Build each district–edition once its research is adequate (see the plan's Research before modeling), and have an agent that did not produce it run the independent review. Record any human specialist's review alongside when one exists.
 - Archive permissions and physical device runs still need people. Record them as open and keep the agents on everything else.
+
+## Publishing
+
+The repository has no GitHub CI. The local checks below take about 10 seconds and are the merge gate.
+
+- A change that touches no shared registry ships without the coordinating thread. The agent that produces it branches from the latest `origin/main`, runs `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`, and opens the PR. The independent reviewer merges it once the review passes.
+- Before merging, rebase on the latest `origin/main`. If it moved, run the four checks again.
+- The coordinating thread does not repeat a check that an agent logged against the same commit.
+- Never commit logs, test output, build output, check screenshots, staging copies, absolute home-directory paths or anything under `.worktrees/`. Quote the relevant check results in the PR body instead.
+- Once a PR merges, delete its check's staging copy and build output.

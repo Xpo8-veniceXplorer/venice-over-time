@@ -3,6 +3,7 @@ import test from 'node:test'
 import giudeccaModern from '../data/district-work/giudecca-modern.json' with { type: 'json' }
 import { appearanceSection } from '../src/appearance-reader.js'
 import { editions, places } from '../src/catalog.js'
+import { wallTone } from '../src/city-tones.js'
 import { evidenceAttributes, featureEvidence } from '../src/city-evidence.js'
 import { appearanceFor, periodAppearanceSources } from '../src/period-materials.js'
 import { featureCard, reviewPanel, traceCard } from '../src/review-reader.js'
@@ -27,7 +28,7 @@ test('ordinary building picks show localised materials, a swatch, façade and in
     assert.ok(markup)
     assert.equal((card.split('<details data-appearance-evidence>')[0].match(/<dt>/g) ?? []).length, 6)
     assert.equal((markup.match(/<dt>/g) ?? []).length, 5)
-    for (const [index, field] of Object.keys(appearance).entries()) {
+    for (const [index, field] of ['wall', 'trim', 'roof', 'colour', 'facade'].entries()) {
       const fieldRow = row(markup, labels[index])
       assert.ok(fieldRow?.includes(descriptions[index]), labels[index])
       assert.match(fieldRow, /C · (Inferred|Inferito)/)
@@ -54,9 +55,22 @@ test('residential frontage and the edition palette disclose different evidence i
     assert.match(card, type)
     assert.match(card, analogy)
     assert.match(card, date)
-    const fallback = featureCard('today', 'ordinary-building', locale, { ...house, building_id: 'ctrn-unmatched' })
-    assert.doesNotMatch(fallback, /Façade type|Tipo di facciata/)
+    const buildingId = 'ctrn-unmatched-c8'
+    const fallback = featureCard('today', 'ordinary-building', locale, { ...house, building_id: buildingId })
+    assert.doesNotMatch(fallback, /Residential frontage|Fronte residenziale/)
+    assert.match(fallback, /House \(casa\) · C · Inferred|Casa · C · Inferito/)
     assert.match(fallback, palette)
+    const colourRow = row(fallback, locale === 'en' ? 'Wall colour' : 'Colore dei muri')
+    const roofRow = row(fallback, locale === 'en' ? 'Roof material' : 'Materiale della copertura')
+    const { colour, roof } = appearanceFor('today')
+    const swatch = wallTone('today', buildingId).colour
+    assert.notEqual(swatch, colour.value)
+    assert.ok(colourRow.includes(`style="background:${swatch}"`))
+    for (const [fieldRow, field] of [[colourRow, colour], [roofRow, roof]]) {
+      assert.match(fieldRow, /C · (Inferred|Inferito)/)
+      assert.ok(fieldRow.includes(escape(field.note[locale])))
+      assert.ok(fieldRow.includes(escape(periodAppearanceSources[field.sourceIds[0]].url)))
+    }
   }
 })
 
@@ -121,7 +135,7 @@ test('the selected landmark in the review panel shows its own dated appearance e
       featureCard('today', 'ordinary-building', locale, { ...wall, building_id: 'osm-813451654' }),
       featureCard('1997', 'ordinary-building', locale, { ...wall, building_id: 'osm-1388002230-a86c8f2c25ac6043' }),
     ]
-    assert.equal(featureEvidence('1500', 'santa-maria-della-salute').state, 'absent')
+    assert.equal(featureEvidence('1500', 'santa-maria-della-salute').state, 'inferred')
     for (const card of excluded) {
       assert.ok(card.length)
       assert.doesNotMatch(card, section)
@@ -185,11 +199,11 @@ test('Accademia shows dated bridge materials and keeps the colour swatch inferre
   }
 })
 
-test('the Altinum card confines observed trachyte to the foundation and presents unknown floor and walls', () => {
+test('the Altinum card confines observed trachyte to the foundation and infers the floor and walls', () => {
   const id = 'altinum-episcopal-church'
-  for (const [locale, foundation, colour, floor, wall, unknown, observed, schematic] of [
-    ['en', 'Southwest foundation material', 'Foundation display colour', 'Hall floor material', 'Wall material', 'Unknown material · D', 'Observed', /4 m corner patch and 0\.45 m display band are schematic/],
-    ['it', 'Materiale della fondazione sud-occidentale', 'Tinta illustrativa della fondazione', 'Materiale del pavimento dell’aula', 'Materiale dei muri', 'Materiale ignoto · D', 'Osservato', /riquadro di 4 m e la fascia di 0,45 m sono schematici/],
+  for (const [locale, foundation, colour, floor, wall, mosaic, masonry, observed, schematic] of [
+    ['en', 'Southwest foundation material', 'Foundation display colour', 'Hall floor material', 'Wall material', 'Mosaic · C', 'Masonry · C', 'Observed', /4 m corner patch and 0\.45 m display band are schematic/],
+    ['it', 'Materiale della fondazione sud-occidentale', 'Tinta illustrativa della fondazione', 'Materiale del pavimento dell’aula', 'Materiale dei muri', 'Mosaico · C', 'Muratura · C', 'Osservato', /riquadro di 4 m e la fascia di 0,45 m sono schematici/],
   ]) {
     const markup = earlyFeatureCard(id, 'c540', 'forlati', locale)
     assert.match(row(markup, foundation), /trachyt|trachit/)
@@ -197,9 +211,10 @@ test('the Altinum card confines observed trachyte to the foundation and presents
     assert.match(row(markup, foundation), schematic)
     assert.equal((markup.match(/ · A · /g) ?? []).length, 1)
     assert.match(row(markup, colour), /#645f59.* · C · /)
-    assert.ok(row(markup, wall).includes(unknown))
-    assert.ok(row(markup, floor).includes(unknown))
+    assert.ok(row(markup, wall).includes(masonry), row(markup, wall))
+    assert.ok(row(markup, floor).includes(mosaic), row(markup, floor))
     assert.match(row(markup, floor), /3001060\.htm/)
+    assert.match(row(markup, floor), /90695/)
   }
 })
 

@@ -1,0 +1,61 @@
+{
+  "area": "rivoalto",
+  "edition": "c840",
+  "key": "rivoalto/c840",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent atlas review (GPT Sol)",
+  "date": "2026-11-27",
+  "record": "/reviews/district-audits/rivoalto-c840-independent.json",
+  "note": {
+    "en": "The c. 840 scene shows an inferred ducal enclosure and four readings of the first San Marco. Dorigo’s plan with an atrium is the default. All eight ducal records grade the schematic heights and roofs D and the other four attributes C. The reader explains the limits of the church evidence and identifies the sources for the nearby sites.",
+    "it": "La scena dell’840 circa mostra una cinta ducale ipotetica e quattro letture della prima chiesa di San Marco. La pianta con atrio proposta da Dorigo è la lettura iniziale. Tutte e otto le schede del centro ducale assegnano il grado D alle altezze e alle coperture schematiche e il grado C agli altri quattro attributi. Il testo espone i limiti delle fonti per la chiesa e indica quelle relative ai siti vicini."
+  },
+  "method": {
+    "en": "Independent review by GPT Sol (gpt-6.2-sol, high reasoning effort), a different model family from the author, in three rounds on PR #226. The reviewer read the scene data, the English and Italian reader text and the cited publications, and ran lint, typecheck, the unit tests, the polygon audit and the record hash checks.",
+    "it": "Revisione indipendente di GPT Sol (gpt-6.2-sol, ragionamento elevato), di una famiglia di modelli diversa da quella dell’autore, in tre tornate sulla PR #226. Il revisore ha letto i dati della scena, i testi in inglese e in italiano e le pubblicazioni citate, e ha eseguito lint, verifica dei tipi, test unitari, verifica dei poligoni e controllo delle impronte dei rapporti."
+  },
+  "pullRequest": 226,
+  "reviewedHead": "7052f351db7021a4e30785c0b10bd5a8f77996ba",
+  "reasons": [
+    "The eight ducal records satisfy the owner’s grade-D rule. The four church readings switch independently of the palace, and Dorigo’s plan with the atrium opens by default.",
+    "The documents support the places and church project. The basilica timber model assigns no sample to the first church, so the modeled date stays C. The Herzner alternative discloses its reliance on Lorenzoni.",
+    "San Lorenzo’s first church retains date A from structural timbers. Ca’ Vendramin’s pottery supports date C, and roof N describes the flat locator. The evidence for San Zaccaria distinguishes the later pavement from the lower fragment of uncertain date."
+  ],
+  "openItems": [
+    "Consult Herzner’s original article and Martinelli’s sample positions when available.",
+    "Obtain the Vendramin pile context and identify the primary attestation for the 832 consecration.",
+    "Obtain benchmarked San Marco core logs and trench sections to refine the local shoreline."
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "status": "corrections-required"
+    },
+    {
+      "round": 2,
+      "status": "corrections-required"
+    },
+    {
+      "round": 3,
+      "status": "passed"
+    }
+  ],
+  "stageRecords": {
+    "research": "/reviews/district-audits/rivoalto-c840-research.json",
+    "artist": "/reviews/district-audits/rivoalto-c840-artist.json",
+    "editor": "/reviews/district-audits/rivoalto-c840-editor.json",
+    "archaeology": "/reviews/district-audits/rivoalto-c840-archaeology.json"
+  },
+  "supersedesIndependent": "/reviews/district-audits/rivoalto-c840.json",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent atlas review (GPT Sol)",
+    "date": "2026-11-27",
+    "note": {
+      "en": "The c. 840 scene shows an inferred ducal enclosure and four readings of the first San Marco. Dorigo’s plan with an atrium is the default. All eight ducal records grade the schematic heights and roofs D and the other four attributes C. The reader explains the limits of the church evidence and identifies the sources for the nearby sites.",
+      "it": "La scena dell’840 circa mostra una cinta ducale ipotetica e quattro letture della prima chiesa di San Marco. La pianta con atrio proposta da Dorigo è la lettura iniziale. Tutte e otto le schede del centro ducale assegnano il grado D alle altezze e alle coperture schematiche e il grado C agli altri quattro attributi. Il testo espone i limiti delle fonti per la chiesa e indica quelle relative ai siti vicini."
+    },
+    "record": "/reviews/district-audits/rivoalto-c840-independent.json"
+  }
+}

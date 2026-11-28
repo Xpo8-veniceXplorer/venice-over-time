@@ -40,7 +40,7 @@ test('the Altinum roof and the landscape beside it open their own evidence', asy
   }
 })
 
-for (const [path, wallY, roofY, ridgeY] of [['/', 354, 318, 284], ['/it/', 345, 310, 276]]) {
+for (const [path, wallY, roofY, ridgeY] of [['/', 354, 318, 284], ['/it/', 354, 318, 284]]) {
   test(`1500 Santa Margherita keeps the window comparison on the wall (${path})`, async ({ page }) => {
     await page.goto(`${path}?era=1500&view=3d&cam=12.32327,45.43516,18,45,90`)
     await expect(map(page)).toHaveAttribute('aria-busy', 'false')
@@ -60,9 +60,10 @@ for (const [path, wallY, roofY, ridgeY] of [['/', 354, 318, 284], ['/it/', 345, 
 test('c. 1863 overview roofs open the frontmost building and its roof evidence', async ({ page }) => {
   const dialog = page.getByRole('dialog')
   const roofNote = 'The slope, ridge and covering of this individual roof remain unverified.'
-  for (const [bearing, x, owner] of [
-    [160, 645, 'osm-18041640-cc04045c71c55f0d'],
-    [270, 647, 'osm-19269730-0eb783a5bfcc2ff4'],
+  // From 1846 the 1808 parcels are the frontmost roofs at these pixels.
+  for (const [bearing, x, y, owner] of [
+    [160, 645, 369, 'epfl1808-8604'],
+    [270, 647, 366, 'epfl1808-8599'],
   ]) {
     await page.goto(`/?era=c1863&view=3d&cam=12.34165,45.43714,14.6,55,${bearing}`)
     await expect(map(page)).toHaveAttribute('aria-busy', 'false')
@@ -70,7 +71,7 @@ test('c. 1863 overview roofs open the frontmost building and its roof evidence',
     await page.addStyleTag({ content: '#geography { width: 1280px; height: 576px; }' })
     const canvas = map(page).locator('canvas').first()
     await expect(canvas).toHaveAttribute('height', '576')
-    await page.mouse.click(x, 369)
+    await page.mouse.click(x, y)
     await expect(dialog.locator('.record-id')).toHaveText(`c1863 / ${owner}`)
     await expect(dialog.getByText(roofNote)).toHaveCount(1)
     await expect(dialog.locator('a[href$="/GEO0002960"]')).toHaveCount(0)
@@ -78,9 +79,9 @@ test('c. 1863 overview roofs open the frontmost building and its roof evidence',
     await expect(dialog).toBeHidden()
   }
 
-  // An exposed wall on the second building still opens that building's wall card.
-  await page.mouse.click(651, 372)
-  await expect(dialog.locator('.record-id')).toHaveText('c1863 / osm-19269730-0eb783a5bfcc2ff4')
+  // An exposed wall on the second building, now its 1808 parcel, still opens that building's wall card.
+  await page.mouse.click(652, 374)
+  await expect(dialog.locator('.record-id')).toHaveText('c1863 / epfl1808-8596')
   await expect(dialog.getByText(roofNote)).toHaveCount(0)
   await page.keyboard.press('Escape')
   await expect(dialog).toBeHidden()
@@ -90,9 +91,19 @@ test('c. 1863 overview roofs open the frontmost building and its roof evidence',
   await expect(dialog.locator('a[href$="/GEO0002960"]')).toHaveCount(1)
 })
 
+test('a c. 1863 roof raised by a dated construction opens its building and cites the event', async ({ page }) => {
+  // Seen from above, the centre ray meets the Macello di San Giobbe roof next to its eave.
+  await page.goto('/?era=c1863&view=3d&cam=12.31751315,45.44434403,18,0,0')
+  await expect(map(page)).toHaveAttribute('aria-busy', 'false')
+  await clickMapCenter(page)
+  const dialog = page.getByRole('dialog')
+  await expect(dialog.locator('.record-id')).toHaveText('c1863 / osm-18047380-4d563db149ddc73c')
+  await expect(dialog.locator('a[href="https://www.conoscerevenezia.it/?p=44585"]').first()).toBeAttached()
+})
+
 for (const [path, roofY, wallY, title] of [
   ['/', 334, 358, 'Palazzo Dolfin in the 1912 autochrome'],
-  ['/it/', 326, 350, 'Palazzo Dolfin nell’autocromia del 1912'],
+  ['/it/', 334, 358, 'Palazzo Dolfin nell’autocromia del 1912'],
 ]) {
   test(`1913 Dolfin roof and photographed strip open distinct evidence (${path})`, async ({ page }) => {
     await page.goto(`${path}?era=1913&view=3d&cam=12.33602,45.43957,18.00,60.0,58.0`)
@@ -184,12 +195,15 @@ for (const fail of [false, true]) {
 }
 
 for (const era of ['1846', 'c1863', 'c1886', '1913', '1997']) {
-  for (const [path, roofY, ridgeX, ridgeY] of [['/', 291, 640, 290], ['/it/', 287, 642, 281]]) {
+  for (const [path, roofY, ridgeX, ridgeY] of [['/', 291, 640, 290], ['/it/', 291, 640, 290]]) {
     test(`${era} parcel 2091 keeps its lane evidence on the wall (${path})`, async ({ page }) => {
       await page.goto(`${path}?era=${era}&view=3d&cam=12.33739,45.43659,18,60,44`)
       await expect(map(page)).toHaveAttribute('aria-busy', 'false')
       const dialog = page.getByRole('dialog')
-      for (const [x, y, wall] of [[627, 350, true], [640, roofY, false], [ridgeX, ridgeY, false]]) {
+      // In 1997 the height pipeline raises the house in front of the lane face, so only the roof picks remain in view.
+      // From 1846 to 1913 parcel 6942, which replaces a wall kept only for retired listed edges, hides the lower face.
+      const picks = [[628, 326, true], [640, roofY, false], [ridgeX, ridgeY, false]].filter(([, , wall]) => era !== '1997' || !wall)
+      for (const [x, y, wall] of picks) {
         await page.mouse.click(x, y)
         await expect(dialog.locator('.record-id')).toHaveText(`${era} / osm-4492680980-d07a8da04fae4d6d`)
         const note = dialog.getByText(/Ramo Calle de Mezo/)
@@ -200,4 +214,22 @@ for (const era of ['1846', 'c1863', 'c1886', '1913', '1997']) {
       }
     })
   }
+}
+
+for (const [path, wallY, slopeY, ridgeY] of [['/', 342, 294, 301], ['/it/', 342, 294, 301]]) {
+  test(`c. 1729 San Polo keeps the sill comparison on the wall (${path})`, async ({ page }) => {
+    await page.goto(`${path}?era=c1729&view=3d&place=campo-san-polo&cam=12.32845,45.43920,18,55,0`)
+    await expect(map(page)).toHaveAttribute('aria-busy', 'false')
+    const dialog = page.getByRole('dialog')
+    // The taller c. 1729 block roof unit from 1808 parcel 823 hides the eastern part of the face and roof.
+    for (const [x, y, wall] of [[564, wallY + 8, true], [596, slopeY, false], [588, ridgeY, false], [624, slopeY - 12, false]]) {
+      await page.mouse.click(x, y)
+      await expect(dialog.locator('.record-id')).toHaveText('c1729 / osm-66393180-ac9f027d075e5f18')
+      const note = dialog.getByText(/horizontal sills and fine surrounds|davanzali chiari e le cornici sottili/)
+      if (wall) await expect(note.first()).toBeAttached()
+      else await expect(note).toHaveCount(0)
+      await page.keyboard.press('Escape')
+      await expect(dialog).toBeHidden()
+    }
+  })
 }

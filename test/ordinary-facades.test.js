@@ -5,15 +5,24 @@ import { VectorTile } from '@mapbox/vector-tile'
 import { createExpression } from '@maplibre/maplibre-gl-style-spec'
 import maplibregl from 'maplibre-gl'
 import Pbf from 'pbf'
-import { Color, Scene, ShaderLib } from 'three'
+import { Color, Raycaster, Scene, ShaderLib, Vector3 } from 'three'
 import { cannaregioHouse } from '../src/cannaregio-c1863-facade.js'
 import { evidenceEditionIds } from '../src/city-evidence.js'
 import { cityStyle } from '../src/city-style.js'
-import { domesticFacadeFor, domesticIdsFor } from '../src/domestic-facades.js'
+import { trimTone, wallTone } from '../src/city-tones.js'
+import { domesticCohorts, domesticFacadeFor, domesticIdsFor } from '../src/domestic-facades.js'
 import { fregnanCourtyard, fregnanWallId, giudeccaFacadeWall } from '../src/giudecca-domestic-facades.js'
 import { attachFregnanCourtyard, attachOrdinaryFacades } from '../src/ordinary-facades.js'
+import { condulmer1997 } from '../src/ordinary-review.js'
 import { appearanceFor as periodAppearance, periodMaterials } from '../src/period-materials.js'
 import { featureCard, traceCard } from '../src/review-reader.js'
+import { dolfin1913 } from '../src/rialto-right-bank-1913.js'
+import { rialtoTodayFrontage } from '../src/rialto-today-frontage.js'
+import { ramoQuintoTodayFrontage } from '../src/ramo-quinto-today-frontage.js'
+import { campo1501Frontage } from '../src/santa-croce-campo-frontage.js'
+import { typeFacadeFor } from '../src/facade-types.js'
+import facadeTypes from '../data/facade-types.json' with { type: 'json' }
+import { wallAt } from './support/tile-walls.js'
 
 globalThis.location ??= new URL('https://example.com')
 
@@ -153,9 +162,14 @@ test('complete canonical wall edges are rendered once through a buffered tile se
   assert.equal(geometry.attributes.position.count, 16)
   assert.equal(geometry.index.count, 24)
   const expectedLength = (right - left) / extent / scale
-  const { facadePosition, facadeLayout, facadeTrim, position, normal, color } = geometry.attributes
+  const { facadePosition, facadeLayout, facadeTrim, facadeStone, position, normal, color } = geometry.attributes
   const expectedColour = new Color('#c59f76')
   assert.ok(Math.abs(color.getX(0) - expectedColour.r) < 1e-6)
+  // The stone trim takes the building's tone from the 1500 palette.
+  const stone = new Color(trimTone('1500', 'osm-trial-house').colour).toArray()
+  for (let i = 0; i < facadeStone.count; i++) {
+    assert.ok([facadeStone.getX(i), facadeStone.getY(i), facadeStone.getZ(i)].every((value, c) => Math.abs(value - stone[c]) < 1e-6))
+  }
 
   const centre = MercatorCoordinate.fromLngLat(lngLat((left + right) / 2, (2900 + 3030) / 2))
   const centreX = (centre.x - origin.x) / scale
@@ -171,7 +185,6 @@ test('complete canonical wall edges are rendered once through a buffered tile se
   }
   const uniforms = compile(material)
   assert.ok(uniforms.facadePeriod.value.z > 0)
-  assert.ok(uniforms.facadeStone.value.equals(new Color(periodMaterials['istrian-stone'].baseColor)))
   const snapshot = wallLayouts(geometry)
   assert.equal(snapshot.filter(wall => wall.entrance).length, 1)
   dispose()
@@ -299,7 +312,8 @@ const dorsoduroTile = { x: 35011, y: 23462, z: 16 }
 test('Santa Margherita’s pointed pair replaces only the central upper bay of the 1500 canal-facing edge', () => {
   const features = buildingTile(dorsoduroTile)
   const house = featureFor(features, santaMargheritaWall, 0)
-  const neighbour = featureFor(features, 'osm-20804300-8dabc2798fe59aa9', 0)
+  // The block roof unit that replaced the neighbouring stock wall in 1500.
+  const neighbour = drawnAt(features, 'osm-20804300-8dabc2798fe59aa9', 0)
   const sanPantalon = featureFor(features, 'osm-20901570-91fafa324e975931', 0)
   const grid = ({ x, y }) => [Math.round(x * extent), Math.round(y * extent)]
   const wallRing = house.geometry.coordinates[0].map(point => grid(MercatorCoordinate.fromLngLat(point)))
@@ -349,7 +363,7 @@ test('Santa Margherita’s 1500 wall card links the comparison and keeps parcel 
   const features = buildingTile(dorsoduroTile)
   const wall = featureFor(features, santaMargheritaWall, 0)
   const controls = ['roof', 'ridge'].map(tier => featureFor(features, santaMargheritaWall, 0, tier))
-  controls.push(featureFor(features, 'osm-20804300-8dabc2798fe59aa9', 0),
+  controls.push(drawnAt(features, 'osm-20804300-8dabc2798fe59aa9', 0),
     featureFor(features, 'osm-20901570-91fafa324e975931', 0))
   for (const [locale, grade, pair, dimensions, roof] of [
     ['en', 'C · Inferred', 'paired pointed upper windows', 'window dimensions and spacing, doorway position', 'form and position of any chimney or altana'],
@@ -434,6 +448,143 @@ test('Ramo Quinto’s later photograph appears only on the exact 1997 ground-lev
   }
 })
 
+test('Today draws and picks the four photographed levels on the exact Ramo Quinto east edge at close zoom', () => {
+  const house = ramoQuintoTodayFrontage
+  const tile = { x: 35009, y: 23463, z: 16 }
+  const features = buildingTile(tile)
+  const wall = featureFor(features, house.wallId, 7)
+  const coordinates = ([x, y]) => new MercatorCoordinate(x / extent, y / extent).toLngLat().toArray()
+  assert.deepEqual(wall.geometry.coordinates[0].slice(2, 4), [coordinates(house.start), coordinates(house.end)])
+  // The signed 1997 wall shares the Today outline and keeps its review grades.
+  const wall1997 = featureFor(features, house.wallId, 6)
+  assert.notEqual(wall1997, wall)
+  assert.deepEqual(wall1997.geometry, wall.geometry)
+  assert.equal(wall1997.properties.appearance_grade, 'D')
+
+  const scene = new Scene()
+  const map = mapWith(features, 16)
+  map.bounds = new LngLatBounds([12.3123, 45.4318], [12.3140, 45.4328])
+  const release = attachOrdinaryFacades(map, scene, 'today', origin, scale, periodAppearance)
+  assert.equal(scene.getObjectByName(house.id), undefined)
+  map.zoom = 17
+  map.emit('zoom')
+  const face = scene.getObjectByName(house.id)
+  assert.ok(face)
+  assert.ok(face.material.opacity > 0 && face.material.opacity < 1)
+  map.zoom = 18
+  map.emit('zoom')
+  assert.equal(face.material.opacity, 1)
+
+  const local = ([x, y]) => new Vector3((x / extent - origin.x) / scale, (origin.y - y / extent) / scale, 0)
+  const start = local(house.start)
+  const end = local(house.end)
+  const along = end.clone().sub(start)
+  const outward = new Vector3(-along.y, along.x, 0).normalize()
+  const spans = scene.children.filter(mesh => mesh.geometry.userData.domesticFacades).flatMap(mesh => wallLayouts(mesh.geometry))
+  assert.ok(spans.length)
+  assert.ok(!spans.some(({ start: a, end: b }) =>
+    start.distanceTo(new Vector3(...a)) < .001 && end.distanceTo(new Vector3(...b)) < .001))
+
+  function pick(u, v, side = 1) {
+    const from = start.clone().addScaledVector(along, u).addScaledVector(outward, side * 2)
+    from.z = house.height * v
+    return new Raycaster(from, outward.clone().multiplyScalar(-side)).intersectObject(face)[0]
+  }
+  const swatch = (hit) => new Color().fromBufferAttribute(face.geometry.attributes.color, hit.face.a).getHexString()
+  for (const height of [.20, .44, .67, .87]) {
+    const hit = pick(.265, height)
+    assert.equal(hit.object.userData.facadeId, house.id)
+    assert.equal(swatch(hit), '282722')
+    assert.equal(swatch(pick(.292, height)), '39433e')
+  }
+  assert.equal(swatch(pick(.267, .369)), 'd7c9ac')
+  assert.equal(swatch(pick(.773, .20)), '282722')
+  assert.equal(swatch(pick(.913, .20)), '282722')
+  assert.equal(swatch(pick(.733, .20)), 'af604a')
+  assert.equal(swatch(pick(.5, .55)), 'af604a')
+  for (const [u, v, side] of [[.5, 1.01, 1], [.5, -.01, 1], [-.01, .5, 1], [1.01, .5, 1], [.5, .5, -1]]) {
+    assert.equal(pick(u, v, side), undefined)
+  }
+  map.zoom = 16
+  map.emit('zoom')
+  assert.equal(scene.getObjectByName(house.id), undefined)
+  release()
+
+  map.zoom = 18
+  const roof = featureFor(features, house.wallId, 7, 'roof')
+  const riosa = featureFor(features, 'osm-20804300-16cd6fba9e7834f1', 7)
+  const differentRing = { ...riosa, properties: wall.properties }
+  for (const [edition, controls] of [['1997', features], ['today', [roof, riosa, differentRing, features[120]]]]) {
+    map.features = controls
+    const release = attachOrdinaryFacades(map, scene, edition, origin, scale, periodAppearance)
+    assert.equal(scene.getObjectByName(house.id), undefined)
+    release()
+  }
+})
+
+test('Ramo Quinto Today links the photo in both languages only for a pick on wall 121’s east face', () => {
+  const { id, wallId } = ramoQuintoTodayFrontage
+  const tile = buildingTile({ x: 35009, y: 23463, z: 16 })
+  const wall = featureFor(tile, wallId, 7).properties
+  const roof = featureFor(tile, wallId, 7, 'roof').properties
+  const riosa = featureFor(tile, 'osm-20804300-16cd6fba9e7834f1', 7).properties
+  const marker = /data-ramo-quinto-today-frontage/
+  for (const [locale, phrases] of [
+    ['en', ['B · Depicted', 'C · Inferred', 'D · Unresolved', '18 December 2017', 'four levels', '22.19 m', 'Continuity after the photograph', 'pigments']],
+    ['it', ['B · Raffigurato', 'C · Inferito', 'D · Da verificare', '18 dicembre 2017', 'quattro livelli', '22,19 m', 'continuità dell’aspetto', 'pigmenti']],
+  ]) {
+    const render = (edition, properties) => featureCard(edition, 'ordinary-building', locale, properties)
+    const selected = render('today', { ...wall, facade_id: id }).match(/<details data-ramo-quinto-today-frontage>[\s\S]*?<\/details>/)?.[0]
+    assert.ok(selected)
+    for (const phrase of [...phrases, '10:06:26', 'DSC_5898.JPG', 'Alfonso Bussolin', 'CC BY-NC-SA 4.0',
+      '138843252 v4', '16/35009/23463', '(2384, 920)', '(2392, 1132)']) assert.ok(selected.includes(phrase), phrase)
+
+    assert.doesNotMatch(render('today', wall), marker)
+    for (const control of [roof, riosa, tile[120].properties, { ...wall, first: 6 }, { ...wall, last: 8 }]) {
+      assert.doesNotMatch(render('today', { ...control, facade_id: id }), marker)
+    }
+    assert.doesNotMatch(render('1997', { ...tile[120].properties, facade_id: id }), marker)
+  }
+})
+
+test('Formenti–Riosa ties the later plan to one 1997 building and retains the east façade hold', () => {
+  const wallId = 'osm-20804300-16cd6fba9e7834f1'
+  const edition = evidenceEditionIds.indexOf('1997')
+  const walls = buildingTile({ x: 35009, y: 23463, z: 16 }).map(feature => feature.properties)
+    .filter(p => p.tier === 'wall' && p.base === 0 && p.first === edition && p.last === edition)
+  const wall = walls.find(p => p.building_id === wallId)
+  assert.ok(wall)
+  const controlIds = ['osm-20804300-d25f92ec62ccd8de', 'osm-20804300-22dc23d32e279751', 'osm-23758210-5a87741a9a27bc49']
+  const controls = walls.filter(p => controlIds.includes(p.building_id))
+  assert.equal(controls.length, controlIds.length)
+
+  const packet = JSON.parse(readFileSync(new URL('../data/district-work/dorsoduro-1997-ordinary-review.json', import.meta.url)))
+  const download = JSON.parse(readFileSync(new URL('../public/reviews/ordinary/dorsoduro-1997.json', import.meta.url)))
+  const { attributes } = packet.profiles['formenti-riosa']
+  assert.deepEqual(download.profiles['formenti-riosa'], attributes)
+  assert.deepEqual(download.sources, packet.sources)
+  assert.equal(attributes.appearance.grade, 'D')
+  assert.equal(attributes.position.grade, 'C')
+  const sources = ['santa-marta-dalla-mora-2021', 'santa-marta-circe-h2'].map(id => packet.sources[id])
+  for (const [locale, direction, hold] of [
+    ['en', 'The east face of building 35 onto Calle Larga Riosa', '17 September 1997 remain unverified'],
+    ['it', 'il prospetto est dell’edificio 35 su Calle Larga Riosa', '17 settembre 1997 restano da verificare'],
+  ]) {
+    const html = featureCard('1997', 'ordinary-building', locale, wall)
+    assert.ok(html.includes(direction))
+    assert.ok(html.includes(hold))
+    assert.doesNotMatch(html, /data-appearance-evidence|<img/)
+    for (const source of sources) {
+      assert.ok(html.includes(source.title[locale]))
+      assert.ok(html.includes(source.url))
+      assert.ok(!featureCard('today', 'ordinary-building', locale, wall).includes(source.url))
+      for (const other of controls) {
+        assert.ok(!featureCard('1997', 'ordinary-building', locale, other).includes(source.url))
+      }
+    }
+  }
+})
+
 test('Formenti South’s later photographs appear only on its signed 1997 wall card', () => {
   const tile = buildingTile({ x: 35009, y: 23463, z: 16 }).map(feature => feature.properties)
   const wallId = 'osm-20804300-22dc23d32e279751'
@@ -475,6 +626,194 @@ test('Formenti South’s later photographs appear only on its signed 1997 wall c
       for (const p of parts) {
         assert.doesNotMatch(featureCard(era, 'ordinary-building', locale, p), section)
       }
+    }
+  }
+})
+
+test('Formenti South’s Today wall card describes only the photographed strips', () => {
+  const tile = buildingTile({ x: 35009, y: 23463, z: 16 })
+  const wallId = 'osm-20804300-22dc23d32e279751'
+  const today = evidenceEditionIds.indexOf('today')
+  const parts = tile.filter(({ properties: p }) => p.building_id === wallId)
+  const [wall1997, wallToday] = parts.filter(({ properties: p }) => p.tier === 'wall')
+
+  assert.equal(wall1997.properties.first, evidenceEditionIds.indexOf('1997'))
+  assert.equal(wall1997.properties.last, wall1997.properties.first)
+  assert.equal(wall1997.properties.appearance_grade, 'D')
+  assert.equal(wallToday.properties.first, today)
+  assert.equal(wallToday.properties.last, today)
+  assert.deepEqual(wallToday.geometry, wall1997.geometry)
+
+  const neighborIds = [
+    'osm-20804300-4e946e77c3432c3c', 'osm-20804300-53dc9ee65759e2ef', 'osm-20804300-16cd6fba9e7834f1',
+  ]
+  const neighbors = tile.filter(({ properties: p }) =>
+    p.tier === 'wall' && p.base === 0 && p.first === today && p.last === today && neighborIds.includes(p.building_id))
+  assert.deepEqual(new Set(neighbors.map(({ properties: p }) => p.building_id)), new Set(neighborIds))
+
+  const section = /<details data-formenti-south-today-evidence>[\s\S]*?<\/details>/
+  const wall = wallToday.properties
+  for (const [locale, ...details] of [
+    ['en', '18 December 2017', 'B · Depicted', 'pale yellow wall', 'light surrounds', 'northeast corner',
+      'part of the west face', 'D · Unresolved', 'Full elevations', 'wall and surround materials'],
+    ['it', '18 dicembre 2017', 'B · Raffigurato', 'superficie giallo chiaro', 'cornici chiare', 'angolo nord-est',
+      'parte del prospetto ovest', 'D · Da verificare', 'prospetti completi', 'materiali della parete e delle cornici'],
+  ]) {
+    const card = featureCard('today', 'ordinary-building', locale, wall)
+    assert.ok(card.includes(`today / ${wallId}`))
+    const evidence = card.match(section)?.[0]
+    assert.ok(evidence, locale)
+    for (const detail of [...details, 'Alfonso Bussolin', 'CC BY-NC-SA 4.0', 'DSC_5898.JPG', 'DSC_5892.JPG']) {
+      assert.ok(evidence.includes(detail), detail)
+    }
+    assert.doesNotMatch(evidence, /<img|1997/)
+
+    for (const { properties } of [...parts.filter(part => part !== wallToday), ...neighbors]) {
+      assert.doesNotMatch(featureCard('today', 'ordinary-building', locale, properties), section)
+    }
+    for (const properties of [{ ...wall, base: 1 }, { ...wall, first: today - 1 }, { ...wall, last: today - 1 }]) {
+      assert.doesNotMatch(featureCard('today', 'ordinary-building', locale, properties), section)
+    }
+    for (const era of evidenceEditionIds.filter(era => era !== 'today')) {
+      assert.doesNotMatch(featureCard(era, 'ordinary-building', locale, wall), section)
+    }
+    assert.doesNotMatch(featureCard('1997', 'ordinary-building', locale, wall1997.properties), section)
+  }
+})
+
+test('the two Case Nuove observations stay with their dated 1997 wall cards in both languages', () => {
+  const tile = buildingTile({ x: 35009, y: 23463, z: 16 }).map(feature => feature.properties)
+  const edition = evidenceEditionIds.indexOf('1997')
+  const signed = p => p.first === edition && p.last === edition
+  const section = /<details data-case-nuove-frontage-evidence>[\s\S]*?<\/details>/
+  const cases = [
+    ['osm-20804300-54775d1d87447d9a', 'Entrance steps are visible at its north end', 'All’estremità nord si vedono i gradini'],
+    ['osm-20804300-4e946e77c3432c3c', 'beside the northwest downpipe', 'accanto al pluviale dell’angolo nord-ovest'],
+  ]
+
+  for (const [id, en, it] of cases) {
+    const parts = tile.filter(p => p.building_id === id)
+    const walls = parts.filter(p => signed(p) && p.tier === 'wall' && p.base === 0)
+    assert.equal(walls.length, 1, id)
+    const [wall] = walls
+    assert.deepEqual(parts.filter(signed).map(p => p.tier).sort(), ['ridge', 'roof', 'wall'])
+    assert.ok(parts.some(p => p.tier === 'wall' && p.last === evidenceEditionIds.indexOf('today')))
+    for (const locale of ['en', 'it']) {
+      const card = featureCard('1997', 'ordinary-building', locale, wall)
+      const evidence = card.match(section)?.[0]
+      assert.ok(evidence)
+      const labels = locale === 'it'
+        ? ['18 dicembre 2017', 'B · Raffigurato', it, '17 settembre 1997 resta da verificare (grado D)']
+        : ['18 December 2017', 'B · Depicted', en, '17 September 1997 remains unverified (grade D)']
+      for (const detail of [...labels, 'Alfonso Bussolin', 'CC BY-NC-SA 4.0', 'DSC_5892.JPG']) {
+        assert.ok(evidence.includes(detail), detail)
+      }
+      assert.doesNotMatch(card, /data-appearance-evidence|<img/)
+      assert.match(card, /\/reviews\/ordinary\/dorsoduro-1997\.json" download/)
+      const other = cases.find(([otherId]) => id !== otherId)
+      assert.ok(!evidence.includes(other[locale === 'it' ? 2 : 1]))
+      for (const p of [...parts.filter(p => p !== wall), { ...wall, base: 1 }]) {
+        assert.doesNotMatch(featureCard('1997', 'ordinary-building', locale, p), section)
+      }
+      for (const era of evidenceEditionIds.filter(era => era !== '1997')) {
+        assert.doesNotMatch(featureCard(era, 'ordinary-building', locale, wall), section)
+      }
+    }
+  }
+})
+
+test('all 22 September 1997 wall dispositions match their shipped wall and district download', () => {
+  const edition = evidenceEditionIds.indexOf('1997')
+  const tiles = [[35009, 23462], [35009, 23463], [35010, 23461], [35010, 23462],
+    [35011, 23462], [35012, 23460], [35012, 23461]]
+  const signedWalls = tiles.flatMap(([x, y]) => buildingTile({ x, y, z: 16 }))
+    .map(feature => feature.properties)
+    .filter(p => p.first === edition && p.last === edition && p.tier === 'wall' && p.base === 0)
+  const photoSection = /<details data-(?:case-nuove|formenti-south|ramo-quinto|santa-croce)-frontage-evidence>/g
+  const seen = new Set()
+  let tileWalls = 0
+  for (const [area, wallCount, photoDates] of [
+    ['dorsoduro', 16, Array(4).fill('2017-12-18')],
+    ['santa-croce', 6, ['2006-09-21', '2007-08-13', '2015-05']],
+  ]) {
+    const name = area + '-1997'
+    const packet = JSON.parse(readFileSync(new URL(`../data/district-work/${name}-ordinary-review.json`, import.meta.url)))
+    const download = JSON.parse(readFileSync(new URL(`../public/reviews/ordinary/${name}.json`, import.meta.url)))
+    const dispositions = Object.entries(packet.wallDispositions)
+    assert.deepEqual(download.wallDispositions, packet.wallDispositions)
+    assert.equal(dispositions.length, wallCount)
+    assert.deepEqual(dispositions.flatMap(([, row]) => row.laterPhoto ? [row.laterPhoto.date] : []).sort(), photoDates)
+
+    for (const [id, { research, laterPhoto }] of dispositions) {
+      assert.ok(!seen.has(id), id)
+      seen.add(id)
+      assert.ok(domesticCohorts[id].some(([district, mask]) => district === area && (mask & (1 << edition))), id)
+      assert.equal(Number(Boolean(research)) + Number(Boolean(laterPhoto)), id === condulmer1997.buildingId ? 2 : 1, id)
+      if (laterPhoto) assert.equal(laterPhoto.grade, 'B')
+      for (const detail of [research, laterPhoto].filter(Boolean)) {
+        assert.ok(detail.note.en && detail.note.it && detail.sourceIds.length, id)
+        for (const sourceId of detail.sourceIds) {
+          assert.ok(packet.sources[sourceId]?.url, sourceId)
+          assert.deepEqual(download.sources[sourceId], packet.sources[sourceId])
+        }
+      }
+      const { profile } = download.records[id]
+      assert.ok(packet.profiles[profile].ids.includes(id), id)
+      assert.equal(download.profiles[profile].appearance.grade, 'D', id)
+      const walls = signedWalls.filter(p => p.building_id === id)
+      assert.ok(walls.length, id)
+      tileWalls += walls.length
+      for (const wall of walls) {
+        assert.equal(wall.ordinary_review, profile, id)
+        assert.equal(wall.appearance_grade, 'D', id)
+        assert.equal(domesticFacadeFor('1997', wall), undefined, id)
+        for (const locale of ['en', 'it']) {
+          const selected = laterPhoto?.edge ? { ...wall, facade_id: laterPhoto.edge.id } : wall
+          const card = featureCard('1997', 'ordinary-building', locale, selected)
+          assert.equal(card.match(photoSection)?.length ?? 0, Number(Boolean(laterPhoto)), id)
+        }
+      }
+    }
+  }
+  assert.equal(tileWalls, 28)
+  for (const id of ['osm-20804300-16cd6fba9e7834f1', 'osm-18047380-aa91d5a16d30a405']) {
+    assert.ok(!seen.has(id), id)
+  }
+})
+
+test('Condulmer’s 2015 evidence is limited to the registered canal face of the signed 1997 wall', () => {
+  const { buildingId, editionIndex, laterPhoto: { edge } } = condulmer1997
+  const features = buildingTile({ x: 35010, y: 23461, z: 16 })
+  const signed = p => p.first === editionIndex && p.last === editionIndex
+  const wall = features.find(({ properties: p }) => p.building_id === buildingId && p.tier === 'wall' && signed(p))
+  const roof = features.find(({ properties: p }) => p.building_id === buildingId && p.tier === 'roof' && signed(p))
+  const neighbor = features.find(({ properties: p }) => p.building_id === 'osm-20804300-3fdd99c3d0fb8a43' &&
+    p.tier === 'wall' && signed(p))
+  assert.equal(edge.id, 'e3')
+  assert.deepEqual(edge.endpoints, wall.geometry.coordinates[0].slice(3, 5))
+  const section = /<details data-santa-croce-frontage-evidence>[\s\S]*?<\/details>/
+  const picked = { ...wall.properties, facade_id: edge.id }
+  for (const [locale, date, depicted, held, works] of [
+    ['en', 'May 2015', 'B · Depicted', '17 September 1997 remains unverified (grade D)', 'rebuilding and raising'],
+    ['it', 'maggio 2015', 'B · Raffigurato', '17 settembre 1997 resta da verificare (grado D)', 'rifacimento e il rialzo'],
+  ]) {
+    const card = featureCard('1997', 'ordinary-building', locale, picked)
+    const evidence = card.match(section)?.[0]
+    assert.ok(evidence)
+    for (const detail of [date, depicted, held, works, '264', 'Didier Descouens', 'CC BY-SA 4.0',
+      'Q02-05.pdf#page=4', 'Q02-06.pdf#page=2']) assert.ok(evidence.includes(detail), detail)
+    assert.doesNotMatch(evidence, /263|<img|\d+ (?:May|maggio) 2015/)
+    assert.doesNotMatch(card, /data-appearance-evidence/)
+    assert.match(card, /\/reviews\/ordinary\/santa-croce-1997\.json" download/)
+    for (const field of ['position', 'footprint', 'height', 'roof', 'appearance', 'date']) {
+      assert.equal(wall.properties[field + '_grade'], 'D', field)
+    }
+    for (const properties of [wall.properties, { ...picked, facade_id: 'e2' }, { ...picked, base: 1 },
+      { ...picked, last: 7 }, { ...roof.properties, facade_id: edge.id }, { ...neighbor.properties, facade_id: edge.id }]) {
+      assert.doesNotMatch(featureCard('1997', 'ordinary-building', locale, properties), section)
+    }
+    for (const era of evidenceEditionIds.filter(era => era !== '1997')) {
+      assert.doesNotMatch(featureCard(era, 'ordinary-building', locale, picked), section)
     }
   }
 })
@@ -631,7 +970,7 @@ test('the shipped Rialto tile supplies distinct ordinary walls and profiles for 
   for (const era of Object.keys(profiles)) {
     const scene = new Scene()
     const dispose = attachOrdinaryFacades(mapWith(features, 17.5), scene, era, origin, scale, periodAppearance)
-    const historic = scene.children.find(mesh => mesh.geometry.userData.domesticFacades.batch === 'historic')
+    const historic = scene.children.find(mesh => mesh.geometry.userData.domesticFacades?.batch === 'historic')
     assert.ok(historic)
     const { geometry, material } = historic
     counts.set(era, geometry.index.count)
@@ -664,6 +1003,99 @@ function featureFor(features, id, edition, tier = 'wall') {
   assert.ok(feature, id)
   return feature
 }
+
+/** The wall drawn in an edition at the anchor of a stock wall that the block roof units or the 1808 parcels replaced. */
+function drawnAt(features, id, edition) {
+  const anchor = features.find(({ properties: p }) => p.building_id === id && p.tier === 'wall').properties
+  const successor = wallAt([anchor.building_lon, anchor.building_lat], edition)
+  assert.ok(successor, `${id} / ${edition}`)
+  return featureFor(features, successor.properties.building_id, edition)
+}
+
+test('Today Santa Croce 1501 draws only on the campo edge of the dated tile wall', () => {
+  const { id, wallId, edge, wallHeight } = campo1501Frontage
+  const tile = { x: 35012, y: 23461, z: 16 }
+  const features = buildingTile(tile)
+  const [start, end] = edge.map(point => MercatorCoordinate.fromLngLat(point))
+  const [a, b] = [start, end].map(({ x, y }) => new Vector3((x - origin.x) / scale, (origin.y - y) / scale, 0))
+  const tangent = b.clone().sub(a)
+  const outward = new Vector3(tangent.y, -tangent.x, 0).normalize()
+  const target = featureFor(features, wallId, 7)
+  const rear = features.find(feature => feature.properties.building_id === wallId &&
+    feature.properties.first === 7 && feature.properties.tier === 'wall' && feature !== target)
+  const survey = featureFor(features, 'ctrn-2843144-0b682140ef1d16bc', 7)
+  const next = featureFor(features, 'osm-20223010-6cee6aed19801351', 7)
+  const historical = featureFor(features, wallId, 6)
+  assert.equal(target.properties.height, wallHeight)
+  assert.equal(historical.properties.appearance_grade, 'D')
+  assert.ok(rear)
+  assert.ok(target.geometry.coordinates[0].slice(1).some((point, i) =>
+    JSON.stringify([point, target.geometry.coordinates[0][i]]) === JSON.stringify(edge)))
+
+  const scene = new Scene()
+  const map = mapWith([next, survey, rear, historical, target], 18)
+  map.bounds = new LngLatBounds([12.3274, 45.4402], [12.3282, 45.4408])
+  const dispose = attachOrdinaryFacades(map, scene, 'today', origin, scale, periodAppearance)
+  const [mesh] = scene.children.filter(mesh => mesh.userData.facadeId === id)
+  assert.ok(mesh)
+  assert.equal(mesh.material.opacity, 1)
+
+  function colour(u, z, side = 1) {
+    const point = a.clone().addScaledVector(tangent, u).addScaledVector(outward, side)
+    point.z = z
+    const [hit] = new Raycaster(point, outward.clone().multiplyScalar(-side), 0, 1)
+      .intersectObject(mesh)
+    return hit && new Color().fromBufferAttribute(mesh.geometry.attributes.color, hit.face.a).getHexString()
+  }
+
+  assert.equal(colour(.50, 5), 'cfb377')
+  assert.equal(colour(.33, 5), '303632')
+  assert.equal(colour(.76, 5), '303632')
+  assert.equal(colour(.44, 5), 'cfb377')
+  assert.equal(colour(.33, 3.8), 'ddd3bb')
+  assert.equal(colour(.39, 11.6), '303632')
+  assert.equal(colour(.85, 8), '303632')
+  for (const [u, z, side] of [[.50, 1, 1], [.5, 15, 1], [1.06, 8, 1], [-.06, 8, 1], [.5, 8, -1]]) {
+    assert.equal(colour(u, z, side), undefined)
+  }
+  dispose()
+  assert.equal(scene.children.length, 0)
+
+  map.features = [next, survey, rear, historical]
+  const detach = attachOrdinaryFacades(map, scene, 'today', origin, scale, periodAppearance)
+  assert.ok(scene.children.every(mesh => mesh.userData.facadeId !== id))
+  detach()
+  map.features.push(target)
+  const historicalOnly = attachOrdinaryFacades(map, scene, '1997', origin, scale, periodAppearance)
+  assert.ok(scene.children.every(mesh => mesh.userData.facadeId !== id))
+  historicalOnly()
+
+  for (const [era, present, absent] of [['today', [target, rear, next, survey], historical], ['1997', [historical], target]]) {
+    const layer = cityStyle(era).layers.find(({ id }) => id === 'city-buildings')
+    const filter = createExpression(layer.filter)
+    assert.equal(filter.result, 'success')
+    for (const { properties } of present) assert.equal(filter.value.evaluate({ zoom: 18 }, { type: 3, properties }), true)
+    assert.equal(filter.value.evaluate({ zoom: 18 }, { type: 3, properties: absent.properties }), false)
+  }
+
+  for (const [locale, depicted, inferred, date] of [
+    ['en', 'B · Depicted', 'C · Inferred', '21 September 2006'],
+    ['it', 'B · Raffigurato', 'C · Inferito', '21 settembre 2006'],
+  ]) {
+    const section = /<details data-santa-croce-campo-1501 open>[\s\S]*?<\/details>/
+    const picked = { ...target.properties, facade_id: id }
+    const html = featureCard('today', 'ordinary-building', locale, picked).match(section)?.[0]
+    assert.ok(html)
+    for (const text of [depicted, inferred, date, '331813870/history/2', '762194307/history/5', 'CC BY-SA 4.0']) {
+      assert.ok(html.includes(text), text)
+    }
+    for (const properties of [target.properties, rear.properties, { ...picked, tier: 'roof' },
+      { ...next.properties, facade_id: id }]) {
+      assert.doesNotMatch(featureCard('today', 'ordinary-building', locale, properties), section)
+    }
+    assert.doesNotMatch(featureCard('1997', 'ordinary-building', locale, { ...historical.properties, facade_id: id }), section)
+  }
+})
 
 test('both shipped Fregnan polygons retain the city paint and only the courtyard edge receives concrete backing', () => {
   const tiles = [{ x: 17505, y: 11732, z: 15 }, { x: 35010, y: 23464, z: 16 }]
@@ -699,13 +1131,13 @@ test('both shipped Fregnan polygons retain the city paint and only the courtyard
     assert.equal(face.visible, true)
     for (const { properties } of walls) {
       assert.equal(properties.height, fregnanCourtyard.height)
-      assert.equal(paint1997(properties, zoom), periodAppearance('1997').colour.value)
+      assert.equal(paint1997(properties, zoom), wallTone('1997', properties.building_id).colour)
     }
     for (const properties of [
       ...walls.map(wall => wall.properties),
       featureFor(features, fregnanWallId, 7, 'roof').properties,
       featureFor(features, 'osm-20804210-7fffe6c949b2c3d5', 7).properties, // Lot 2
-    ]) assert.equal(paint(properties, zoom), periodAppearance('today').colour.value)
+    ]) assert.equal(paint(properties, zoom), wallTone('today', properties.building_id).colour)
   }
   dispose()
   assert.equal(scene.children.length, 0)
@@ -763,6 +1195,103 @@ test('Rialto wall finishes match the close shader, extrusion and bilingual evide
   }
 })
 
+test('Today places the photographed windows and trim on the short Rialto edge in the normal scene', () => {
+  const house = rialtoTodayFrontage
+  const features = buildingTile(west)
+  const wall = featureFor(features, house.wallId, 7)
+  assert.deepEqual(wall.geometry.coordinates[0].slice(0, 2), [lngLat(2923, 3231), lngLat(3029, 3188)])
+  assert.equal(paintFor('today')(wall.properties, 18), '#b56a51')
+
+  const scene = new Scene()
+  const map = mapWith(features, 16)
+  const release = attachOrdinaryFacades(map, scene, 'today', origin, scale, periodAppearance)
+  assert.equal(scene.children.length, 0)
+  map.zoom = 18
+  map.emit('zoom')
+  const face = scene.getObjectByName(house.id)
+  assert.ok(face)
+  assert.equal(face.userData.facadeId, house.id)
+  assert.equal(face.material.opacity, 1)
+
+  const local = ([x, y]) => new Vector3((x / extent - origin.x) / scale, (origin.y - y / extent) / scale, 0)
+  const start = local(house.start)
+  const along = local(house.end).sub(start)
+  const outward = new Vector3(-along.y, along.x, 0).normalize()
+  const batch = scene.children.filter(mesh => mesh.geometry.userData.domesticFacades)
+  assert.ok(batch.length)
+  const spans = batch.flatMap(mesh => wallLayouts(mesh.geometry))
+  assert.ok(!spans.some(({ start: a, end: b }) =>
+    start.distanceTo(new Vector3(...a)) < .001 && start.clone().add(along).distanceTo(new Vector3(...b)) < .001))
+
+  function swatch(u, belowEaves, side = 1) {
+    const from = start.clone().addScaledVector(along, u).addScaledVector(outward, side * 2)
+    from.z = house.height - belowEaves
+    const [hit] = new Raycaster(from, outward.clone().multiplyScalar(-side)).intersectObject(face)
+    return hit && new Color().fromBufferAttribute(face.geometry.attributes.color, hit.face.a).getHexString()
+  }
+  for (const u of [.257, .713]) {
+    assert.equal(swatch(u, 2), '4c473d')
+    assert.equal(swatch(u, 5.4), '4c473d')
+    assert.equal(swatch(u, 7.5), '4c473d')
+    assert.equal(swatch(u - .09, 7.5), '6d7355')
+    assert.equal(swatch(u, 10.85), 'e0d6c0')
+  }
+  assert.equal(swatch(.5, 7.5), 'd6c6a9')
+  assert.equal(swatch(.5, .6), 'e0d6c0')
+  assert.equal(swatch(.713, 11.35), 'd6c6a9')
+  assert.equal(swatch(.716, 11.8), '4c473d')
+  assert.equal(swatch(.716, 12.8), '4c473d')
+  assert.equal(swatch(.716, 13.2), 'd6c6a9')
+  assert.equal(swatch(.257, 11.8), 'd6c6a9')
+  for (const [u, below, side] of [[.5, -.2, 1], [.5, house.height + .1, 1], [-.01, 4, 1], [1.01, 4, 1], [.5, 4, -1]]) {
+    assert.equal(swatch(u, below, side), undefined)
+  }
+  map.zoom = 16
+  map.emit('zoom')
+  assert.equal(scene.children.length, 0)
+  release()
+
+  for (const era of evidenceEditionIds.filter(id => id !== 'today')) {
+    const release = attachOrdinaryFacades(mapWith(features, 18), scene, era, origin, scale, periodAppearance)
+    assert.equal(scene.getObjectByName(house.id), undefined)
+    release()
+  }
+  const roof = featureFor(features, house.wallId, 7, 'roof')
+  const releaseRoof = attachOrdinaryFacades(mapWith([roof], 18), scene, 'today', origin, scale, periodAppearance)
+  assert.equal(scene.getObjectByName(house.id), undefined)
+  releaseRoof()
+})
+
+test('the photographed Rialto elevation has bilingual evidence for one surface and edition', () => {
+  const { id, wallId } = rialtoTodayFrontage
+  const features = buildingTile(west)
+  const wall = featureFor(features, wallId, 7).properties
+  const roof = featureFor(features, wallId, 7, 'roof').properties
+  const hotel = featureFor(features, 'osm-1388022190-95b07b2addc3ff60', 7).properties
+  const camerlenghi = featureFor(features, 'ctrn-2850058-e0d93454b513f347', 7).properties
+  const dolfin = featureFor(features, dolfin1913.wallId, 5).properties
+  const named = /data-rialto-today-frontage/
+  for (const [locale, text] of [
+    ['en', ['B · Depicted', 'C · Inferred', 'D · Unresolved', '5 April 2024', '11 December 2024', 'crown of a lower arch', 'the rest of the lower arch', 'uses of individual floors']],
+    ['it', ['B · Raffigurato', 'C · Inferito', 'D · Da verificare', '5 aprile 2024', '11 dicembre 2024', 'la sommità di un altro arco', 'il resto dell’arco inferiore', 'usi dei singoli piani']],
+  ]) {
+    const render = (era, properties) => featureCard(era, 'ordinary-building', locale, properties)
+    const pick = { ...wall, facade_id: id }
+    const card = render('today', pick)
+    assert.match(card, named)
+    for (const phrase of [...text, '2847779', 'openstreetmap.org/way/450089509', 'Pont_du_Rialto_vu_depuis_le_grand_canal.jpg', 'Ponte_di_Rialto_Venice_1.jpg']) {
+      assert.ok(card.includes(phrase), phrase)
+    }
+    assert.doesNotMatch(render('today', wall), named)
+    for (const properties of [roof, hotel, camerlenghi, dolfin]) {
+      assert.doesNotMatch(render('today', { ...properties, facade_id: id }), named)
+    }
+    for (const era of evidenceEditionIds.filter(id => id !== 'today')) {
+      assert.doesNotMatch(render(era, pick), named)
+    }
+  }
+})
+
 test('a real footprint keeps its finish across buffered tile fragments and lower-zoom tiles', () => {
   const id = 'osm-20658890-f098128518a0a95e'
   const tiles = [west, { ...west, y: west.y + 1 }, { x: 17506, y: 11730, z: 15 }]
@@ -777,7 +1306,7 @@ test('a real footprint keeps its finish across buffered tile fragments and lower
 
 test('the finish trial skips named non-house forms, roofs, outside walls and other editions', () => {
   const features = buildingTile(west)
-  const outside = featureFor(features, 'osm-20223010-34168c03afb53da1', 0)
+  const outside = drawnAt(features, 'osm-20223010-34168c03afb53da1', 0)
   const sanBartolomeo = featureFor(features, 'osm-1388006700-23c82af9fe860342', 0)
   const camerlenghi = featureFor(features, 'ctrn-2850058-e0d93454b513f347', 7)
   const rialtoFerry = featureFor(features, 'osm-1388002230-18500f85a49267fe', 7)
@@ -790,7 +1319,7 @@ test('the finish trial skips named non-house forms, roofs, outside walls and oth
     ['today', camerlenghi], ['today', rialtoFerry], ['1846', ordinary], ['1997', ordinary],
   ]) {
     assert.equal(periodAppearance(era, properties.building_id, properties).wall.illustrative, undefined)
-    assert.equal(paintFor(era)(properties, 17.5), periodAppearance(era).colour.value)
+    assert.equal(paintFor(era)(properties, 17.5), wallTone(era, properties.building_id).colour)
   }
   for (const [era, feature] of [['1500', sanBartolomeo], ['today', camerlenghi], ['today', rialtoFerry]]) {
     const scene = new Scene()
@@ -808,8 +1337,11 @@ test('dated Castello façades use the same inference in the scene, card and grad
   const tile = { x: Math.floor(x * 2 ** 16), y: Math.floor(y * 2 ** 16), z: 16 }
   const features = buildingTile(tile)
   const id = 'osm-19269990-186390ab3cb28184'
-  const house = features.find(({ properties: p }) => p.building_id === id && p.tier === 'wall' && p.first === 0)
+  const house = features.find(({ properties: p }) => p.building_id === id && p.tier === 'wall' && p.first <= 1 && p.last >= 1)
   assert.ok(house)
+  // In 1500 a block roof unit stands at the house anchor. Only c. 1729 keeps the dated stock wall.
+  const unit = drawnAt(features, id, 0)
+  assert.equal(unit.properties.height_source, 'period-city-blocks')
   const map = mapWith(features, 18)
   map.bounds = new LngLatBounds([12.3432, 45.4366], [12.3453, 45.4382])
   const scene = new Scene()
@@ -829,7 +1361,10 @@ test('dated Castello façades use the same inference in the scene, card and grad
   for (const [locale, grade, source] of [['en', 'C · Inferred', '1740 register'], ['it', 'C · Inferito', 'Catastici del 1740']]) {
     const html = featureCard('c1729', 'ordinary-building', locale, house.properties)
     assert.ok(html.includes(grade) && html.includes(source))
-    assert.doesNotMatch(featureCard('1500', 'ordinary-building', locale, house.properties), /Façade type|Tipo di facciata/)
+    const early = featureCard('1500', 'ordinary-building', locale, unit.properties)
+    assert.doesNotMatch(early, /1740 register|Catastici del 1740/)
+    const { value } = typeFacadeFor('1500', unit.properties)
+    assert.ok(early.includes(`${facadeTypes.types[value].label[locale]} · C · ${locale === 'it' ? 'Inferito' : 'Inferred'}`), locale)
   }
   const grade = paintFor('c1729', { grade: 'appearance' })
   assert.equal(grade(house.properties, 18), '#c69338')
@@ -840,7 +1375,7 @@ test('the c. 1729 Castello doorway and sills are limited to the Salizada dei Gre
   const id = 'osm-18041640-1fdfa0129a69ae6f'
   const wall = featureFor(features, id, 1)
   const roof = featureFor(features, id, 1, 'roof')
-  const neighbour = featureFor(features, 'osm-20223010-441d38e403698df0', 1)
+  const neighbour = drawnAt(features, 'osm-20223010-441d38e403698df0', 1)
   const otherRange = featureFor(features, 'osm-20223010-4d073c9cbcd833a1', 1)
   const edge = [[143422956, 96101804], [143423068, 96101856]]
   const grid = ([lng, lat]) => {
@@ -860,7 +1395,7 @@ test('the c. 1729 Castello doorway and sills are limited to the Salizada dei Gre
   ]
   for (const era of ['1500', 'c1729', '1846', '1913']) {
     const remove = attachOrdinaryFacades(map, scene, era, origin, scale, periodAppearance)
-    const block = scene.children.find(mesh => mesh.geometry.userData.domesticFacades.batch === 'block')
+    const block = scene.children.find(mesh => mesh.geometry.userData.domesticFacades?.batch === 'block')
     const detailed = block ? wallLayouts(block.geometry).filter(({ entrance }) => entrance === 1) : []
     if (era === 'c1729') {
       assert.equal(block.material.customProgramCacheKey(), 'c1729-block-facades')
@@ -896,6 +1431,71 @@ test('the c. 1729 Castello doorway and sills are limited to the Salizada dei Gre
       assert.doesNotMatch(featureCard(era, 'ordinary-building', locale, facadePick), /NG127/)
     }
   }
+})
+
+test('San Polo’s dated ordinary fronts share the real tile wall, geometry and bilingual card', () => {
+  const features = buildingTile({ x: 35012, y: 23461, z: 16 })
+  const blockId = 'osm-20223010-43d4ed3fa41ff253'
+  const laneId = 'osm-66393180-ac9f027d075e5f18'
+  const map = mapWith(features, 18.5)
+  map.bounds = new LngLatBounds([12.3276, 45.4386], [12.3293, 45.4398])
+  const cases = [
+    { edition: '1500', index: 0, id: blockId, other: laneId, batch: 'block', trim: 2,
+      detail: { en: /Paired pointed windows/, it: /coppie di finestre a sesto acuto/ },
+      source: /miracolo-della-reliquia-della-croce-in-campo-san-lio/ },
+    { edition: 'c1729', index: 1, id: laneId, other: blockId, batch: 'historic', trim: 3,
+      detail: { en: /Single rectangular windows with pale sills/, it: /finestre rettangolari singole con davanzali chiari/ },
+      source: /the-mouth-of-the-grand-canal-looking-west/ },
+  ]
+  for (const { edition, index, id, other, batch, trim, detail, source } of cases) {
+    const { geometry: footprint, properties } = featureFor(features, id, index)
+    const scene = new Scene()
+    const remove = attachOrdinaryFacades(map, scene, edition, origin, scale, periodAppearance)
+    const mesh = scene.children.find(({ geometry }) => geometry.userData.domesticFacades.buildings.includes(id))
+    assert.ok(mesh, id)
+    assert.equal(mesh.geometry.userData.domesticFacades.batch, batch)
+    for (const { geometry } of scene.children) {
+      assert.ok(geometry.attributes.facadeTrim.array.every(value => value < 2 || value === trim))
+    }
+    const { facadeTrim, facadeLayout, position } = mesh.geometry.attributes
+    const strips = Array.from({ length: facadeTrim.count / 4 }, (_, i) => i * 4)
+      .filter(i => facadeTrim.getX(i) === trim)
+    assert.ok(strips.length > 0)
+    assert.ok(strips.every(i => [1, 2, 3].every(j => facadeTrim.getX(i + j) === trim)))
+    const ring = footprint.coordinates[0].map(coordinate => {
+      const p = MercatorCoordinate.fromLngLat(coordinate)
+      return [(p.x - origin.x) / scale, (origin.y - p.y) / scale]
+    })
+    for (const vertex of strips.flatMap(i => [i, i + 1])) {
+      assert.ok(ring.some(([x, y]) => Math.hypot(position.getX(vertex) - x, position.getY(vertex) - y) < 0.001))
+    }
+    if (edition === '1500') {
+      assert.ok(strips.some(i => facadeLayout.getZ(i) > 1 && facadeLayout.getX(i) >= 4.1))
+      assert.ok(strips.every(i => facadeLayout.getW(i) === 0))
+    }
+    compile(mesh.material)
+    remove()
+
+    for (const [locale, grade] of [['en', /C · Inferred/], ['it', /C · Inferito/]]) {
+      const card = featureCard(edition, 'ordinary-building', locale, properties)
+      for (const expected of [detail[locale], grade, source]) assert.match(card, expected)
+      assert.match(card, /(?:Istrian stone|Pietra d’Istria) · C/)
+      assert.doesNotMatch(card, /2356|altana/)
+      const alternate = cases.find(candidate => candidate.id === other).edition
+      for (const adjacent of [alternate, '1846']) {
+        assert.doesNotMatch(featureCard(adjacent, 'ordinary-building', locale, properties), detail[locale])
+      }
+      for (const changed of [{ tier: 'roof' }, { base: 1 }, { ordinary_review: true }]) {
+        assert.doesNotMatch(featureCard(edition, 'ordinary-building', locale, { ...properties, ...changed }), detail[locale])
+      }
+    }
+  }
+  const scene = new Scene()
+  const remove = attachOrdinaryFacades(map, scene, '1846', origin, scale, periodAppearance)
+  for (const { geometry } of scene.children) {
+    assert.ok(geometry.attributes.facadeTrim.array.every(trim => trim < 2))
+  }
+  remove()
 })
 
 test('Querena’s house adds one exact canal front only at close range in c. 1863', () => {
@@ -990,16 +1590,21 @@ test('a cadastral edge adds only its windows and keeps Castello’s whole-wall a
   }
 })
 
-test('a matched edge on an unaudited wall retains the whole-wall grade and omits trim', () => {
-  const properties = { building_id: 'osm-19269730-0e7f27eed43ce3fc', tier: 'wall',
+test('a matched edge on an unaudited wall keeps the extrusion tone and whole-wall grade and omits trim', () => {
+  const properties = { building_id: 'osm-19269730-c484ce7b8d4ff34b', tier: 'wall',
     first: 0, last: 7, height: 5, base: 0, height_source: 'atlas-modern-massing' }
   const house = featureFor(buildingTile({ x: 35013, y: 23462, z: 16 }), properties.building_id, 2)
   const map = mapWith([house], 18)
-  map.bounds = new LngLatBounds([12.3365, 45.4365], [12.3375, 45.4375])
+  map.bounds = new LngLatBounds([12.3367, 45.4347], [12.3377, 45.4356])
   const scene = new Scene()
   const dispose = attachOrdinaryFacades(map, scene, '1846', origin, scale, periodAppearance)
   assert.equal(scene.children.length, 1)
-  assert.deepEqual([...scene.children[0].geometry.attributes.facadeTrim.array], [0, 0, 0, 0])
+  const { color, facadeTrim } = scene.children[0].geometry.attributes
+  assert.deepEqual([...facadeTrim.array], [0, 0, 0, 0])
+  const hex = paintFor('1846')(house.properties, 18)
+  assert.notEqual(hex, periodAppearance('1846').colour.value)
+  const rgb = new Color(hex).toArray().map(Math.fround)
+  assert.deepEqual([...color.array], [...rgb, ...rgb, ...rgb, ...rgb])
   dispose()
 
   for (const [locale, attribute, field] of [['en', 'Appearance', 'Façade type'], ['it', 'Aspetto', 'Tipo di facciata']]) {
@@ -1008,7 +1613,7 @@ test('a matched edge on an unaudited wall retains the whole-wall grade and omits
     const materials = card.split('data-appearance-evidence>')[1].split('</dl>')[0]
     assert.deepEqual(materials.match(/<dt>[^<]+/g), ['<dt>' + field])
     assert.match(materials, /C · (Inferred|Inferito)/)
-    assert.ok(materials.includes('2050'))
+    assert.ok(materials.includes('1736'))
   }
 })
 
@@ -1049,10 +1654,11 @@ test('parcel 2091 illustrates only the west lane face with the shipped adjoining
   const house = featureFor(features, id, 2)
   const roof = featureFor(features, id, 2, 'roof')
   const today = featureFor(features, id, 7)
-  const opposite = featureFor(features, 'osm-18041640-b6933ad9a9ee9524', 2)
+  // From 1846 the 1808 parcels replace the opposite and south stock walls across the lane.
+  const opposite = featureFor(features, 'epfl1808-6931', 2)
   const north = featureFor(features, 'osm-4514402262-b35e76efb527ef26', 2)
   const east = featureFor(features, 'osm-20223010-aae9f2d4f2aabcbd', 2)
-  const south = featureFor(features, 'osm-1388006700-ceeae8ad5c611b94', 2)
+  const south = featureFor(features, 'epfl1808-6929', 2)
   const grid = ({ x, y }) => [Math.round(x * extent), Math.round(y * extent)]
   const ring = house.geometry.coordinates[0].map(point => grid(MercatorCoordinate.fromLngLat(point)))
   const westEdge = [[143417116, 96100804], [143417144, 96100764]]

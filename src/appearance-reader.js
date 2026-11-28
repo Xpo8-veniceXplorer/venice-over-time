@@ -1,5 +1,6 @@
+import facadeTypes from '../data/facade-types.json' with { type: 'json' }
 import { periodAppearanceSources } from './period-materials.js'
-import { escape as h } from './template.js'
+import { escape as h } from './markup.js'
 
 const words = {
   en: {
@@ -9,7 +10,7 @@ const words = {
     bridgeFields: { wall: 'Visible bridge material', colour: 'Bridge colour' },
     fields: { wall: 'Wall material', trim: 'Trim material', roof: 'Roof material', colour: 'Wall colour', facade: 'Façade type',
       foundation: 'Southwest foundation material', foundationColour: 'Foundation display colour', floor: 'Hall floor material',
-      upperWall: 'Upper wall material', surface: 'Material indicated by the marker' },
+      upperWall: 'Upper wall material', surface: 'Material indicated by the marker', tread: 'Stair tread material', treadColour: 'Tread display colour' },
     grades: { A: 'Measured', B: 'Depicted', C: 'Inferred', D: 'Placeholder' },
     inferredColour: 'Illustrative colour inferred from period materials and finishes.',
     illustrativeFinish: 'Illustrative finish inferred from frontage types around Rialto. The finish of this building remains unknown.',
@@ -21,7 +22,7 @@ const words = {
     bridgeFields: { wall: 'Materiale visibile del ponte', colour: 'Colore del ponte' },
     fields: { wall: 'Materiale dei muri', trim: 'Materiale delle cornici', roof: 'Materiale della copertura', colour: 'Colore dei muri', facade: 'Tipo di facciata',
       foundation: 'Materiale della fondazione sud-occidentale', foundationColour: 'Tinta illustrativa della fondazione', floor: 'Materiale del pavimento dell’aula',
-      upperWall: 'Materiale dell’alzato superiore', surface: 'Materiale indicato dal segno in pianta' },
+      upperWall: 'Materiale dell’alzato superiore', surface: 'Materiale indicato dal segno in pianta', tread: 'Materiale delle pedate', treadColour: 'Tinta illustrativa delle pedate' },
     grades: { A: 'Misurato', B: 'Raffigurato', C: 'Inferito', D: 'Segnaposto' },
     inferredColour: 'Tinta indicativa dedotta dai materiali e dalle finiture dell’epoca.',
     illustrativeFinish: 'Finitura indicativa dedotta dai tipi di facciata attorno a Rialto. La finitura di questo edificio resta sconosciuta.',
@@ -38,6 +39,7 @@ const materialNames = {
   'plastered-timber': ['Plastered timber', 'Legno intonacato'],
   masonry: ['Masonry', 'Muratura'],
   'compacted-clay': ['Compacted clay', 'Argilla battuta'],
+  'yellow-clay-make-up': ['Yellow clay make-up', 'Riporto di argilla gialla'],
   shingle: ['Wood shingles', 'Scandole di legno'],
   'reused-roman-brick': ['Reused Roman brick', 'Laterizi romani di reimpiego'],
   'roman-road-paving': ['Roman stone paving', 'Basolato romano'],
@@ -57,11 +59,13 @@ const materialNames = {
   regalzier: ['Regalzier', 'Regalzier'],
   'lime-plaster': ['Lime plaster', 'Intonaco a calce'],
   cocciopesto: ['Cocciopesto', 'Cocciopesto'],
+  mosaic: ['Mosaic', 'Mosaico'],
   marmorino: ['Marmorino', 'Marmorino'],
   iron: ['Iron', 'Ferro'],
   'patinated-bronze': ['Patinated bronze', 'Bronzo patinato'],
   'sheet-metal': ['Sheet metal', 'Lamiera'],
   'prefabricated-reinforced-concrete': ['Prefabricated reinforced concrete', 'Calcestruzzo armato prefabbricato'],
+  'gilded-copper': ['Gilded copper', 'Rame dorato'],
 }
 
 const facadeNames = {
@@ -82,6 +86,7 @@ const facadeNames = {
   'residential-frontage': ['Residential frontage', 'Fronte residenziale'],
   'residential-block': ['Residential block', 'Corpo residenziale'],
   'sacca-fisola-housing': ['Sacca Fisola estate housing', 'Edilizia residenziale di Sacca Fisola'],
+  ...Object.fromEntries(Object.entries(facadeTypes.types).map(([type, { label }]) => [type, [label.en, label.it]])),
 }
 
 /** @typedef {ReturnType<typeof import('./period-materials.js').appearanceFor>} Appearance */
@@ -115,7 +120,7 @@ export function appearanceSection(appearance, locale, fields = ['wall', 'trim', 
   return `<details data-appearance-evidence><summary>${h(bridge ? t.bridgeTitle : t.title)}</summary>
     <dl class="attribute-grades">${fields.map(field => {
       const { value, grade, sourceIds, illustrative, note: evidenceNote } = appearance[field]
-      const colour = field === 'colour' || field === 'foundationColour'
+      const colour = ['colour', 'foundationColour', 'treadColour'].includes(field)
       let label = h(value)
       if (field === 'facade') label = h(facadeNames[value][language])
       else if (!colour) label = h(materialNames[value][language])

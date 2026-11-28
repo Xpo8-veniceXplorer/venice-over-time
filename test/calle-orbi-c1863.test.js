@@ -7,6 +7,7 @@ import { evidenceEditionIds } from '../src/city-evidence.js'
 import { domesticFacadeFor } from '../src/domestic-facades.js'
 import { appearanceFieldsFor } from '../src/period-materials.js'
 import { featureCard } from '../src/review-reader.js'
+import { wallAt } from './support/tile-walls.js'
 
 const wallId = 'osm-19269730-cd36371d1833614f'
 const edition = 'c1863'
@@ -47,9 +48,10 @@ test('the c. 1863 inspector describes the depicted bridge corner in English and 
 })
 
 test('the c. 1863 note belongs to the selected ground wall in that edition alone', () => {
-  const vitturi = parts.find(part => part.building_id === 'osm-20223010-5d944044b8bf9c26' &&
+  // From 1846 the 1808 parcels replace the stock walls osm-20223010-5d944044b8bf9c26 and osm-19269730-8d0259e77eb9c94d.
+  const vitturi = parts.find(part => part.building_id === 'epfl1808-8604' &&
     part.tier === 'wall' && active(part, editionIndex))
-  const malipieroBlock = tileParts(23462).find(part => part.building_id === 'osm-19269730-8d0259e77eb9c94d' &&
+  const malipieroBlock = tileParts(23462).find(part => part.building_id === 'epfl1808-8712' &&
     part.tier === 'wall' && active(part, editionIndex))
   const upper = house.filter(part => part.tier !== 'wall' && active(part, editionIndex))
   assert.ok(vitturi && malipieroBlock)
@@ -62,7 +64,9 @@ test('the c. 1863 note belongs to the selected ground wall in that edition alone
     assert.doesNotMatch(featureCard(edition, 'modern-water', locale, wall), section)
     for (const [index, era] of evidenceEditionIds.entries()) {
       if (era === edition) continue
-      const eraWall = house.find(part => part.tier === 'wall' && active(part, index))
+      // In 1500 and c. 1729 the block roof unit at the house anchor replaces the stock wall.
+      const eraWall = house.find(part => part.tier === 'wall' && active(part, index)) ??
+        (index <= 1 ? wallAt([wall.building_lon, wall.building_lat], index)?.properties : undefined)
       assert.ok(eraWall, era)
       assert.doesNotMatch(featureCard(era, 'ordinary-building', locale, eraWall), section, era)
     }

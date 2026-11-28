@@ -71,7 +71,8 @@ test('Ferrari’s roofless monument uses the 1887 inauguration and qualified evi
     }
     assert.match(record.note.en, /Ettore Ferrari/)
     assert.match(record.note.it, /1887/)
-    assert.deepEqual(Object.values(record.attributes).map(({ grade }) => grade), ['B', 'C', 'D', 'B', 'C', 'B'])
+    // An open-air sculpture has no roof (grade N).
+    assert.deepEqual(Object.values(record.attributes).map(({ grade }) => grade), ['B', 'C', 'D', 'N', 'C', 'B'])
     assert.ok(record.sourceIds.every(sourceId => evidenceSources[sourceId]?.url))
     assert.equal(evidenceSources['vittorio-emanuele-osm'].rights.en, 'ODbL 1.0')
   }

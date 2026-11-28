@@ -34,7 +34,7 @@ test('baseline separates candidate work volumes from the pilot and difficult sit
   assert.equal(baseline.ordinaryFeatureEditionEntries, 56)
   assert.equal(baseline.rows.length, 56)
   assert.equal(baseline.principalSiteEditionReviews, 64)
-  assert.equal(baseline.principalSiteForms, 15)
+  assert.equal(baseline.principalSiteForms, 16)
   assert.equal(baseline.accademiaPilot.states['1846'], 'absent')
   assert.equal(baseline.rialtoPilot.uniqueModeledForms, 2)
   assert.equal(baseline.accademiaPilot.editionReviews, 8)

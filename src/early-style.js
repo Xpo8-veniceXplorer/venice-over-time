@@ -1,36 +1,85 @@
 import medievalWaterwayBanks from '../data/early-lagoon/waterway-banks.json' with { type: 'json' }
 import { earlyLandscape } from './early-landscape.js'
 import { earlyPiazzaId, earlyPiazzaPattern } from './early-piazza.js'
-import { earlySiteFeatures } from './early-sites.js'
+import { sanNicoloId } from './early-san-nicolo.js'
+import { arsenaleMeshIds } from './early-arsenale-ids.js'
+import { castelloArsenaleBanks, earlySiteFeatures, santaCroceGround, santaCroceHousing } from './early-sites.js'
+import { earlyTextureSprite, texture, texturesSupported } from './early-textures.js'
 import { gradeColors } from './grade-colors.js'
 import { arcadeModelsFor } from './grand-canal-arcades.js'
-import { palmieriHouse, palmieriTowers } from './early-palmieri.js'
+import { palmieriHouse, palmieriTowers } from './early-palmieri-evidence.js'
 import { donatoBrickColour, donatoId } from './murano-donato.js'
 import { appearanceFieldsFor, appearanceFor, periodMaterials } from './period-materials.js'
 import { defaultChurchReading } from './state.js'
 
-const waterColor = '#84a8a3'
-const channelColor = '#6a9691'
-const bankColor = '#597f79'
-const landColor = '#b8b48f'
-const marshColor = '#889b75'
-const mudflatColor = '#b39e84'
+export { northernLagoonSiteBounds } from './early-sites.js'
 
-/** @type {import('maplibre-gl').ExpressionSpecification} */
-const basinWaterway = ['in', ['get', 'id'], ['literal', ['medieval-grand-canal', 'medieval-giudecca-channel']]]
+// Each water scenario shifts the lagoon's tone: paler and siltier at low water,
+// deeper and cooler at high water. Ground classes keep one hue across all three.
+// Settled and reclaimed ground stands above the tidal range, so low water leaves it as at working water.
+const palettes = {
+  low: { water: '#6c968e', sea: '#4c7c80', shallows: '#a9c0a4', land: '#b9b38b', marsh: '#8b9762', mudflat: '#ada189', settled: '#b5a98c', dune: '#cbbf9c' },
+  working: { water: '#5d8c88', sea: '#44767d', shallows: '#93b5a6', land: '#b4af89', marsh: '#82905d', mudflat: '#a2967f', settled: '#b5a98c', dune: '#c7bb98' },
+  high: { water: '#518280', sea: '#3c6e78', shallows: '#83aba2', land: '#afab87', marsh: '#7a8a5b', mudflat: '#988d7a', settled: '#b0a488', dune: '#c2b694' },
+}
+const bankColor = '#56786f'
+
+// Ground shown as lived-on rather than wild: dated settlement cells in every edition,
+// and the Rivoalto islands once the medieval city covers them.
+const settlementZones = ['san-marco-settlement-ground', 'torcello-cathedral-ground', 'torcello-port', 'san-francesco-monastery-ground']
+// The barrier islands between the lagoon and the sea read as dunes.
+const dunes = ['lido-barrier', 'east-barrier']
+const cityZones = ['rivoalto-north', 'rivoalto-south', 'rivoalto-flats', 'dorsoduro-flats', 'olivolo', 'rialto-east-bank', 'rialto-west-bank']
+
+/** Blend two hex colours. */
+function mix(from, to, share) {
+  const channel = (colour, i) => Number.parseInt(colour.slice(1 + i * 2, 3 + i * 2), 16)
+  return '#' + [0, 1, 2].map(i => Math.round(channel(from, i) + (channel(to, i) - channel(from, i)) * share)
+    .toString(16).padStart(2, '0')).join('')
+}
+
+/** A world-scaled length in pixels: `value` metres at every zoom, never under `minimum` pixels. */
+function metres(value, minimum = 0, maximum = Infinity) {
+  // At this latitude one pixel at zoom 0 covers about 54.9 km.
+  const at = zoom => Math.sign(value) * Math.min(maximum, Math.max(minimum, Math.abs(value) * 2 ** zoom / 54900))
+  // A capped width stops growing at the zoom where it reaches the cap.
+  const cap = Math.log2(maximum * 54900 / Math.abs(value))
+  /** @type {import('maplibre-gl').ExpressionSpecification} */
+  const width = cap > 9 && cap < 18
+    ? ['interpolate', ['exponential', 2], ['zoom'], 9, at(9), cap, at(cap), 18, at(18)]
+    : ['interpolate', ['exponential', 2], ['zoom'], 9, at(9), 18, at(18)]
+  return width
+}
+// Wide shore strokes stay within the GeoJSON tiles' 128-pixel buffer, so they do
+// not end at tile edges: half of a 240-pixel line reaches 120 pixels.
+const bufferedWidth = 240
+
+const bankedWaterways = ['medieval-grand-canal']
+// Keep the dated site records in the evidence inventory. The terrain draws
+// these surfaces so the water scenario can change their appearance.
+const giudeccaTerrainOverlays = [
+  'medieval-giudecca-channel', 'medieval-spinale-settled-core', 'medieval-giudecca-back-marsh',
+  'medieval-giudecca-west-convent-ground', 'medieval-giudecca-back-fill',
+]
 
 /** @type {import('maplibre-gl').ExpressionSpecification} */
 const hasVolume = ['>', ['number', ['get', 'height'], 0], ['number', ['get', 'base'], 0]]
 
 // These Rivoalto polygons mark the locations of trenches and documentary evidence.
-/** @type {import('maplibre-gl').ExpressionSpecification} */
-const siteMarker = ['all', ['!', hasVolume], ['any',
-  ['==', ['get', 'kind'], 'block'],
-  ['in', ['get', 'id'], ['literal', [
-    'ca-foscari-reclamation', 'malibran-reclamation', 'ex-cinema-reclamation',
-    'san-lorenzo-reclamation', 'san-lorenzo-vineyards', 'olivolo-castle',
-  ]]],
-]]
+const markerIds = [
+  'ca-foscari-reclamation', 'malibran-reclamation', 'ex-cinema-reclamation',
+  'san-lorenzo-reclamation', 'san-lorenzo-vineyards', 'olivolo-castle', 'san-marco-canal-fill',
+]
+// The bank tops of the c. 840 reclaimed patches are unknown, so high water shows them as markers.
+const reclaimedGroundIds = ['ca-foscari', 'malibran', 'ex-cinema', 'san-lorenzo'].map(site => site + '-reclaimed-ground')
+
+/** @param {string} water @returns {import('maplibre-gl').ExpressionSpecification} */
+function siteMarkerFor(water) {
+  return ['all', ['!', hasVolume], ['any',
+    ['==', ['get', 'kind'], 'block'],
+    ['in', ['get', 'id'], ['literal', water === 'high' ? [...markerIds, ...reclaimedGroundIds] : markerIds]],
+  ]]
+}
 
 function markerTint(hex) {
   const rgb = Number.parseInt(hex.slice(1), 16)
@@ -52,21 +101,107 @@ export function earlyStyle(eraId, {
   water = 'working', reading = defaultChurchReading, flat = false, grade = '', terrainReference = false, arcades = '',
 } = {}) {
   const landscape = earlyLandscape(terrainReference ? '1500' : eraId, water)
+  const siteMarker = siteMarkerFor(water)
   const banks = !terrainReference && Object.hasOwn(medievalWaterwayBanks, eraId) ? medievalWaterwayBanks[eraId] : null
   const materialOrColourGrade = grade === 'material' || grade === 'colour'
   const landscapeGrade = grade && !terrainReference && !materialOrColourGrade
+  // Inspection views keep plain fills so the grade colours read without texture.
+  const painterly = !grade || terrainReference
+  const textured = painterly && texturesSupported()
+  const colors = palettes[water] ?? palettes.working
+  const channelColor = colors.water
+  const shallows = water === 'low' ? 160 : water === 'high' ? 90 : 120
   /** @type {import('maplibre-gl').ExpressionSpecification} */
   const definiteLandscape = ['!=', ['get', 'uncertain'], true]
+  /** @type {import('maplibre-gl').ExpressionSpecification} */
+  const ground = ['in', ['get', 'classification'], ['literal', ['land', 'marsh', 'mudflat']]]
+  /** @type {import('maplibre-gl').ExpressionSpecification} */
+  const classColor = ['match', ['get', 'classification'],
+    'land', colors.land, 'marsh', colors.marsh, 'mudflat', colors.mudflat, channelColor]
+  const medieval = terrainReference || eraId === 'c1200' || eraId === 'c1346'
+  // Altinum was still a Roman town until the sixth century.
+  const settledZones = [...settlementZones, ...(medieval ? cityZones : []), ...(eraId === '421' || eraId === 'c540' ? ['altinum'] : [])]
+  /** @type {import('maplibre-gl').ExpressionSpecification} */
+  const settled = ['all', ['==', ['get', 'classification'], 'land'], ['in', ['get', 'zone'], ['literal', settledZones]]]
+  /** @type {import('maplibre-gl').ExpressionSpecification} */
+  const dune = ['all', ['==', ['get', 'classification'], 'land'], ['in', ['get', 'zone'], ['literal', dunes]]]
+  /** @type {import('maplibre-gl').ExpressionSpecification} */
+  const groundColor = ['case', settled, colors.settled, dune, colors.dune, classColor]
   /** @type {import('maplibre-gl').LineLayerSpecification['paint']} */
   const landscapeEdge = {
-    'line-color': ['match', ['get', 'kind'], 'land', '#7c815f', 'marsh', '#5c7555',
-      'mudflat', '#8c7965', 'channel', bankColor, '#6b8880'],
-    'line-opacity': 0.5,
-    'line-width': ['interpolate', ['linear'], ['zoom'], 9, 0.5, 17, 1.2],
+    'line-color': ['match', ['get', 'kind'], 'land', '#7f7c58', 'marsh', '#56694a',
+      'mudflat', '#86765f', 'channel', bankColor, '#6b8880'],
+    // Water cells meet without a seam; the soft shore layers carry the waterline.
+    'line-opacity': painterly ? ['match', ['get', 'kind'], 'channel', 0, 0.22] : 0.5,
+    'line-width': ['interpolate', ['linear'], ['zoom'], 9, 0.5, 17, 1],
   }
+  /** @param {string} name @param {import('maplibre-gl').ExpressionSpecification} filter @param {number} opacity
+   * @returns {import('maplibre-gl').FillLayerSpecification[]} */
+  const textureLayer = (name, filter, opacity, source = 'early-landscape') => {
+    if (!textured) return []
+    const id = (source === 'early-sites' ? 'early-site-texture-' : 'early-texture-') + name
+    const paint = (/** @type {string} */ image) => /** @type {import('maplibre-gl').FillLayerSpecification['paint']} */ ({
+      // No feature has a texture property. Reading one makes MapLibre collect the pattern
+      // per drawn feature, so a tile packs only the textures its features use.
+      'fill-pattern': ['image', ['coalesce', ['get', 'texture'], texture(image)]],
+      'fill-opacity': ['interpolate', ['linear'], ['zoom'], 11, opacity * 0.45, 14, opacity * 0.85, 16, opacity],
+    })
+    // Separate zoom ranges, rather than a zoom expression, so each tile packs one version of each texture.
+    return [
+      { id: id + '-far', type: 'fill', source, filter, maxzoom: 15, paint: paint(name + '-far') },
+      { id, type: 'fill', source, filter, minzoom: 15, paint: paint(name) },
+    ]
+  }
+  /** @type {import('maplibre-gl').LayerSpecification[]} */
+  const scenery = painterly ? [
+    // The open Adriatic reads deeper than the lagoon and fades into it at the inlets.
+    {
+      id: 'early-sea', type: 'fill', source: 'early-landscape',
+      filter: ['==', ['get', 'zone'], 'adriatic'], paint: { 'fill-color': colors.sea },
+    },
+    {
+      id: 'early-sea-fade', type: 'line', source: 'early-landscape',
+      filter: ['==', ['get', 'zone'], 'adriatic'],
+      layout: { 'line-join': 'round' },
+      paint: {
+        'line-color': colors.sea, 'line-width': metres(240, 2, bufferedWidth), 'line-blur': metres(240, 2, bufferedWidth),
+        'line-opacity': 0.8,
+      },
+    },
+    ...textureLayer('water', ['==', ['get', 'classification'], 'channel'], 0.75),
+    // Shallows: opaque bands that pale towards every shore. Opaque bands overlap at
+    // corners without the wedges that one wide translucent blur leaves there.
+    ...[1, 0.74, 0.52, 0.34, 0.2, 0.09].map((reach, index, bands) => /** @type {import('maplibre-gl').LineLayerSpecification} */ ({
+      id: 'early-shallows-' + index, type: 'line', source: 'early-landscape', filter: ground,
+      layout: { 'line-join': 'round' },
+      paint: {
+        'line-color': mix(channelColor, colors.shallows, (index + 1) / bands.length),
+        // Capping each band in proportion keeps their spacing at close zoom.
+        'line-width': metres(shallows * reach, 1 + bands.length - index, bufferedWidth * reach),
+        'line-blur': metres(shallows * 0.07, 1),
+      },
+    })),
+    {
+      id: 'early-ground', type: 'fill', source: 'early-landscape', filter: ground,
+      paint: { 'fill-color': groundColor },
+    },
+    ...textureLayer('mudflat', ['==', ['get', 'classification'], 'mudflat'], 0.9),
+    ...textureLayer('marsh', ['==', ['get', 'classification'], 'marsh'], 1),
+    ...textureLayer('land', ['all', ['==', ['get', 'classification'], 'land'], ['!', settled], ['!', dune]], 0.85),
+    ...textureLayer('dune', dune, 0.9),
+    ...textureLayer('settled', settled, 0.9),
+    // Each ground class bleeds past its outline over its neighbours' texture, so
+    // shores and class boundaries blend instead of meeting on a hard edge.
+    {
+      id: 'early-ground-fade', type: 'line', source: 'early-landscape', filter: ground,
+      layout: { 'line-join': 'round' },
+      paint: { 'line-color': groundColor, 'line-width': metres(26, 2), 'line-blur': metres(26, 2), 'line-opacity': 0.75 },
+    },
+  ] : []
   /** @type {import('maplibre-gl').StyleSpecification} */
   const style = {
     version: 8,
+    ...(textured && { sprite: earlyTextureSprite }),
     sources: {
       'early-landscape': {
         type: 'geojson',
@@ -78,30 +213,31 @@ export function earlyStyle(eraId, {
           })),
         } : landscape,
       },
-      ...(banks ? { 'early-waterway-banks': { type: 'geojson', data: banks } } : {}),
+      ...(banks ? { 'early-waterway-banks': { type: 'geojson', data: eraId === 'c1346'
+        ? { ...banks, features: [...banks.features, ...castelloArsenaleBanks] } : banks } } : {}),
     },
-    light: { anchor: 'map', color: '#fff9ef', intensity: 0.33, position: [1.4, 320, 52] },
+    // Warm afternoon light from the south-west over the lagoon.
+    light: { anchor: 'map', color: '#fff0d6', intensity: 0.5, position: [1.15, 210, 40] },
     layers: [
-      { id: 'early-water', type: 'background', paint: { 'background-color': waterColor } },
+      { id: 'early-water', type: 'background', paint: { 'background-color': channelColor } },
       {
         id: 'early-landscape', type: 'fill', source: 'early-landscape',
         filter: ['==', ['geometry-type'], 'Polygon'],
         paint: {
-          'fill-color': landscapeGrade ? gradeColor('review_grade') : ['match', ['get', 'classification'],
-            'land', landColor, 'marsh', marshColor, 'mudflat', mudflatColor,
-            'channel', channelColor, waterColor],
+          'fill-color': landscapeGrade ? gradeColor('review_grade') : classColor,
           'fill-antialias': false,
         },
       },
+      ...scenery,
       {
         id: 'early-landscape-ink', type: 'line', source: 'early-landscape',
         filter: banks ? ['all', definiteLandscape, ['!', ['in', ['get', 'zone'],
-          ['literal', ['medieval-grand-canal', 'san-marco-basin']]]]] : definiteLandscape,
+          ['literal', ['medieval-grand-canal', 'san-marco-basin', 'giudecca-channel']]]]] : definiteLandscape,
         paint: landscapeEdge,
       },
       ...(banks ? [/** @type {import('maplibre-gl').LineLayerSpecification} */ ({
         id: 'early-landscape-waterway-banks', type: 'line', source: 'early-waterway-banks',
-        filter: ['==', ['get', 'kind'], 'channel'], paint: landscapeEdge,
+        filter: ['==', ['get', 'kind'], 'channel'], paint: { ...landscapeEdge, 'line-opacity': 0.5 },
       })] : []),
       {
         id: 'early-landscape-uncertainty', type: 'line', source: 'early-landscape',
@@ -112,12 +248,18 @@ export function earlyStyle(eraId, {
   }
   if (terrainReference) return style
   const sites = earlySiteFeatures(eraId, reading, arcades)
+  const lateMedieval = eraId === 'c1346'
   style.sources['early-sites'] = {
     type: 'geojson',
+    // At regional zoom GeoJSON simplification drops the narrow Sparesera alignment.
+    ...(eraId === '421' && { tolerance: 0 }),
     data: {
       ...sites,
       features: sites.features.map(feature => {
         const { properties } = feature
+        if (lateMedieval && properties.id === santaCroceGround) return {
+          ...feature, properties: { ...properties, terrainOverlay: true },
+        }
         const volume = properties.height > (properties.base ?? 0)
         const fields = appearanceFieldsFor(eraId, properties.id)
         const exactColour = fields.includes('colour')
@@ -130,8 +272,13 @@ export function earlyStyle(eraId, {
           properties.material === 'brick' ? (eraId === 'c1346' ? 'gothic-brick' : 'altinella-brick') : undefined
         return {
           ...feature,
+          ...(properties.id === santaCroceHousing && water === 'high' && feature.geometry.type === 'MultiPolygon'
+            // Both western examples overlap terrain classified as marsh in this scenario.
+            ? { geometry: { ...feature.geometry, coordinates: feature.geometry.coordinates.slice(2) } } : {}),
           properties: {
             ...properties,
+            // The separately rendered gable carries the group's grade-C roof evidence.
+            ...(grade === 'roof' && properties.id === santaCroceHousing && { roof_grade: 'D' }),
             wall_colour: properties.id === donatoId ? donatoBrickColour :
               material && !exactColour ? periodMaterials[material].baseColor : colour.value,
             material_grade: surface?.grade ?? wall.grade,
@@ -158,15 +305,20 @@ export function earlyStyle(eraId, {
   /** @type {import('maplibre-gl').ExpressionSpecification} */
   const naturalSiteColor = ['case', hasVolume, ['get', 'wall_colour'],
     siteMarker, ['coalesce', ['get', 'surfaceColour'], 'rgba(121, 94, 80, 0.16)'],
-    ['match', ['get', 'kind'], 'water', channelColor, 'marsh', marshColor,
-      'surface', ['get', 'surfaceColour'], landColor]]
+    ['match', ['get', 'kind'], 'water', channelColor, 'marsh', colors.marsh,
+      'surface', ['get', 'surfaceColour'], colors.settled]]
+  /** @type {import('maplibre-gl').ExpressionSpecification} */
+  const separateBank = ['any', ['boolean', ['get', 'separateBankLine'], false],
+    ['in', ['get', 'id'], ['literal', eraId === 'c1200'
+      ? [...bankedWaterways, 'medieval-cannaregio-channel'] : bankedWaterways]]]
   const gradeProperty = grade + '_grade'
   /** @type {import('maplibre-gl').ExpressionSpecification} */
   const siteColor = materialOrColourGrade ? ['case', ['has', gradeProperty], gradeColor(gradeProperty), naturalSiteColor]
     : grade ? gradeColor(gradeProperty) : naturalSiteColor
   style.layers.push({
     id: 'early-site', type: 'fill', source: 'early-sites',
-    filter: ['==', ['geometry-type'], 'Polygon'],
+    filter: ['all', ['==', ['geometry-type'], 'Polygon'],
+      ['!', ['in', ['get', 'id'], ['literal', giudeccaTerrainOverlays]]]],
     layout: {
       // Dated waterways cut local ground. Site evidence and structures sit above both.
       'fill-sort-key': ['case', hasVolume, 3, ['boolean', ['get', 'surfaceDetail'], false], 2.5,
@@ -174,11 +326,67 @@ export function earlyStyle(eraId, {
     },
     paint: {
       'fill-color': siteColor,
-      'fill-outline-color': ['case', basinWaterway, 'transparent', siteMarker, 'rgba(91, 79, 63, 0.48)',
+      ...(lateMedieval && { 'fill-opacity': ['case', ['boolean', ['get', 'terrainOverlay'], false], grade ? 0.5 : 0.16, 1] }),
+      'fill-outline-color': ['case', separateBank, 'transparent', siteMarker, 'rgba(91, 79, 63, 0.48)',
         ['match', ['get', 'kind'], 'water', bankColor, 'marsh', '#6f8565',
           'land', 'rgba(124, 129, 95, 0.5)', 'transparent']],
     },
   })
+  if (eraId === '421') style.layers.push({
+    id: 'early-site-outline', type: 'line', source: 'early-sites', maxzoom: 14,
+    layout: { 'line-join': 'round' },
+    paint: {
+      'line-color': grade ? siteColor : ['case', ['has', 'surfaceColour'], '#8a684b', '#5b4f3f'],
+      'line-width': 1.5,
+      'line-opacity': ['interpolate', ['linear'], ['zoom'], 13, 0.85, 14, 0],
+    },
+  })
+  /** @type {import('maplibre-gl').ExpressionSpecification} */
+  const siteKind = ['all', ['!', hasVolume], ['!', siteMarker], ['!', ['boolean', ['get', 'terrainOverlay'], false]],
+    ['!', ['in', ['get', 'id'], ['literal', giudeccaTerrainOverlays]]]]
+  if (painterly) style.layers.push(
+    ...textureLayer('settled', ['all', siteKind, ['==', ['get', 'kind'], 'land']], 0.9, 'early-sites'),
+    ...textureLayer('marsh', ['all', siteKind, ['==', ['get', 'kind'], 'marsh']], 1, 'early-sites'),
+    // Dated waterways and footprints return above the ground textures.
+    {
+      id: 'early-site-water', type: 'fill', source: 'early-sites', filter: ['all', siteKind, ['==', ['get', 'kind'], 'water']],
+      paint: { 'fill-color': channelColor, 'fill-outline-color': ['case', separateBank, 'transparent', bankColor] },
+    },
+    // Dated canals stay plain inside their banks: an outline band would also cross
+    // each open mouth where a canal meets other water.
+    ...textureLayer('water', ['all', siteKind, ['==', ['get', 'kind'], 'water']], 0.75, 'early-sites'),
+    {
+      id: 'early-site-surface', type: 'fill', source: 'early-sites', filter: ['==', ['get', 'kind'], 'surface'],
+      paint: { 'fill-color': ['get', 'surfaceColour'] },
+    },
+    {
+      id: 'early-site-footprint', type: 'fill', source: 'early-sites', filter: hasVolume,
+      paint: { 'fill-color': ['get', 'wall_colour'] },
+    },
+    // Evidence markers: a pale halo lifts each outline off textured ground.
+    {
+      id: 'early-site-marker-halo', type: 'line', source: 'early-sites', filter: siteMarker,
+      layout: { 'line-join': 'round' },
+      paint: {
+        'line-color': '#f6eedb', 'line-width': metres(10, 3), 'line-offset': metres(5, 1.5),
+        'line-blur': metres(10, 3), 'line-opacity': 0.6,
+      },
+    },
+    {
+      id: 'early-site-marker-edge', type: 'line', source: 'early-sites', filter: siteMarker,
+      layout: { 'line-join': 'round' },
+      paint: { 'line-color': '#6a5641', 'line-width': ['interpolate', ['linear'], ['zoom'], 12, 0.8, 17, 1.6], 'line-opacity': 0.7 },
+    },
+    // A soft contact shadow seats each structure on its ground.
+    {
+      id: 'early-site-shadow', type: 'line', source: 'early-sites', filter: hasVolume,
+      layout: { 'line-join': 'round' },
+      paint: {
+        'line-color': '#2b2519', 'line-width': metres(8, 2), 'line-offset': metres(4, 1),
+        'line-blur': metres(8, 2), 'line-opacity': 0.42,
+      },
+    },
+  )
   if (eraId === 'c1346' && !grade) style.layers.push({
     id: earlyPiazzaPattern,
     type: 'fill',
@@ -194,8 +402,8 @@ export function earlyStyle(eraId, {
   if (!flat) style.layers.push({
     id: 'early-site-volume', type: 'fill-extrusion', source: 'early-sites',
     filter: ['all', ['==', ['geometry-type'], 'Polygon'], hasVolume,
-      ['!', ['in', ['get', 'id'], ['literal', ['altinum-episcopal-church', donatoId, palmieriHouse, palmieriTowers,
-        ...Object.keys(arcadeModelsFor(eraId))]]]]],
+      ['!', ['in', ['get', 'id'], ['literal', ['altinum-episcopal-church', donatoId, palmieriHouse, palmieriTowers, sanNicoloId,
+        ...arsenaleMeshIds, ...Object.keys(arcadeModelsFor(eraId))]]]]],
     paint: {
       'fill-extrusion-color': siteColor,
       'fill-extrusion-height': ['number', ['get', 'upper_wall_base'], ['get', 'height'], 0],
@@ -227,5 +435,15 @@ export function earlyStyle(eraId, {
       },
     },
   )
+  if (sites.features.some(({ properties }) => properties.kind === 'locator')) style.layers.push({
+    id: 'early-site-locator', type: 'circle', source: 'early-sites',
+    filter: ['==', ['get', 'kind'], 'locator'],
+    paint: {
+      'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 3, 18, 7],
+      'circle-color': grade && !materialOrColourGrade ? gradeColor(gradeProperty) : '#e4d5b9',
+      'circle-stroke-color': '#64513e',
+      'circle-stroke-width': 1.5,
+    },
+  })
   return style
 }

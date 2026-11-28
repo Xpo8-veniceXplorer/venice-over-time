@@ -1,0 +1,3003 @@
+{
+  "area": "giudecca",
+  "edition": "1913",
+  "date": "2026-11-26",
+  "reviewer": "Independent fixed-packet research",
+  "status": "corrections-required",
+  "draw": {
+    "run": "source-verification-8058ed684a30-1",
+    "sha256": "9573e82a325325b0cca788c5577f841cf19524fea25d275237fb2a2d1ccd569e",
+    "recordHref": "../building-draws.json",
+    "inventoryComplete": false,
+    "population": 371,
+    "ordinaryCount": 30,
+    "mandatoryCount": 11
+  },
+  "historicalScore": {
+    "status": "pending",
+    "expectedAttributes": 246,
+    "recordedAttributes": 246,
+    "grades": {
+      "B": 13,
+      "C": 52,
+      "D": 151,
+      "N": 30
+    }
+  },
+  "note": {
+    "en": "The 1913 Giudecca fixed sample covers 30 ordinary walls and 11 mandatory features and events. Dated sources locate the Redentore, industrial roof groups and reclaimed land patches. Exact ordinary walls, dimensions, finishes and construction dates remain open. The historical score is provisional.",
+    "it": "Il campione fissato per la Giudecca nel 1913 comprende 30 muri ordinari e 11 elementi o eventi obbligatori. Le fonti datate localizzano il Redentore, gruppi di coperture industriali e lembi di bonifica. Per gli edifici ordinari restano da verificare tracciati murari, misure, finiture e date di costruzione. Il punteggio storico è provvisorio."
+  },
+  "gradeKey": {
+    "en": "B marks dated observation or documentary attribution within the stated scope. C marks approximate correspondence or inferred continuity. D marks an unresolved claim. N marks an inapplicable attribute. The grades below concern the evidence in this audit. The frozen source inventory is incomplete.",
+    "it": "B indica un’osservazione datata o un’attribuzione documentaria nei limiti indicati. C indica una corrispondenza approssimativa o una continuità dedotta. D indica un’attribuzione da verificare. N indica un attributo non pertinente. I gradi riguardano i riscontri di questa verifica. L’inventario fissato delle fonti è incompleto."
+  },
+  "ordinaryLimits": {
+    "en": "The frozen baseline in slot 5 has all 30 exact wall and cap IDs and 21 ridge IDs. All walls have base 0 and grade D stock heights. The schematic caps are 0.95 m above modeled eaves and ridges are 1.80 m above eaves where present. All 30 footprint, height, wall material, colour, trim, opening and exact date claims remain D. Six partial overhead matches have grade C roof form. Complete eave lines, pitch, covering and measured ridge heights remain D. Four water conflicts and nine different-cover conflicts need dated local checks. Ten records are site or block locators. The frozen draw 9 anchor misses the released wall.",
+    "it": "Nello slot 5 della versione di riferimento fissata sono attivi tutti i 30 ID dei muri e delle coperture di base e 21 ID di colmo. I muri hanno base 0 e altezze schematiche di grado D. Le coperture schematiche superano la gronda di 0,95 m e i colmi presenti di 1,80 m. Per tutti i 30 rimangono D perimetro, altezza, materiali e colori dei muri, cornici, aperture e data esatta. Sei corrispondenze parziali dall’alto hanno grado C per la forma del tetto. Restano D gronde complete, pendenze, manti e quote misurate dei colmi. Quattro conflitti con l’acqua e nove con altre coperture del suolo richiedono riscontri datati e locali. Dieci schede localizzano un sito o un isolato. Il punto fissato del n. 9 cade fuori dal muro pubblicato."
+  },
+  "sourceLimits": {
+    "en": "The 1911 photoplan shows roofs, yards and land/water at 1:2,500. Frame dates and production publication terms remain open. Seams, relief and changed controls limit the three local fits. The east fit uses two points including a dome. The reproduction clips the southern islets at y=4344. The Baedeker plan was published in 1913 and the field survey and engraving dates are unknown. Its held-out whole-sheet P90 is 71 m. The 2012 AGEA orthophotos are modern locators. The October 1912 autochrome inventory yielded no identified Giudecca frontage. The five mandatory revision polygons are schematic. Their release rings differ from the separate guide traces.",
+    "it": "Il fotopiano del 1911 mostra tetti, corti e il rapporto tra terra e acqua alla scala 1:2.500. Restano aperte le date dei fotogrammi e le condizioni per la pubblicazione nell’atlante. Cuciture, rilievo dei tetti e modifiche ai riferimenti limitano le tre registrazioni locali. Quella orientale usa due punti, di cui uno su una cupola. La riproduzione taglia gli isolotti meridionali a y=4344. La guida Baedeker uscì nel 1913. Restano ignote le date di rilievo e incisione. Il P90 indipendente dell’intero foglio è di 71 m. Le ortofoto AGEA del 2012 localizzano il tessuto moderno. L’inventario delle autocromie dell’ottobre 1912 non ha individuato fronti della Giudecca. I cinque poligoni obbligatori delle revisioni sono schematici e differiscono dai tracciati della guida."
+  },
+  "registration": {
+    "note": {
+      "en": "Source pixels project the original frozen anchors. The 1911 local transforms map full-resolution (x, y) to metres east and south of 12.32° E, 45.426° N as (a*x − b*y + e0, b*x + a*y + s0). The longitude and latitude scales are 78,127.344 and 111,319.491 m/degree. The Baedeker fit scales scan pixels by 1500/2125 and applies a local shift of 37.2 m west and 12.0 m north.",
+      "it": "I pixel delle fonti derivano dai punti originali fissati. Le trasformazioni locali del fotopiano convertono (x, y) a piena risoluzione in metri verso est e sud da 12,32° E, 45,426° N con (a*x − b*y + e0, b*x + a*y + s0). Le scale di longitudine e latitudine sono 78.127,344 e 111.319,491 m/grado. La registrazione Baedeker scala i pixel della scansione di 1500/2125 e applica uno spostamento locale di 37,2 m verso ovest e 12,0 m verso nord."
+    },
+    "photoplan": {
+      "width": 7416,
+      "height": 4344,
+      "fits": {
+        "W": {
+          "a": 0.628996,
+          "b": 0.267407,
+          "e0": -365.998,
+          "s0": -3173.597,
+          "heldOutMeters": [
+            11.3,
+            13.1
+          ]
+        },
+        "M": {
+          "a": 0.654352,
+          "b": 0.305511,
+          "e0": -290.199,
+          "s0": -3374.428,
+          "heldOutMeters": [
+            23.5,
+            8.0,
+            19.6
+          ]
+        },
+        "E": {
+          "a": 0.517137,
+          "b": 0.202266,
+          "e0": -142.062,
+          "s0": -2505.667,
+          "heldOutMeters": [
+            17.9,
+            44.3
+          ]
+        }
+      }
+    },
+    "baedeker": {
+      "width": 2125,
+      "height": 1525,
+      "localControlPixels": [
+        [
+          671,
+          1269
+        ],
+        [
+          869,
+          1340
+        ]
+      ],
+      "heldOutMeters": [
+        26.5,
+        53.8,
+        28.3,
+        21.9,
+        43.8
+      ]
+    },
+    "tileReading": {
+      "zoom": 16,
+      "editionSlot": 5,
+      "xRange": [
+        35009,
+        35015
+      ],
+      "yRange": [
+        23463,
+        23466
+      ],
+      "extent": 4096,
+      "groundMetersPerExtentUnit": 0.10478,
+      "wallIds": 30,
+      "capIds": 30,
+      "ridgeIds": 21,
+      "wallHits": 39,
+      "capHits": 38,
+      "ridgeHits": 33,
+      "interiorWallHits": 34,
+      "interiorCapHits": 33,
+      "interiorRidgeHits": 30
+    },
+    "sourceIds": [
+      "tardivo",
+      "baedeker-plan",
+      "district-registration",
+      "agea-2012",
+      "autochromes-1912"
+    ]
+  },
+  "ordinary": [
+    {
+      "id": "osm-19269850-c3bc16dc4a18df12",
+      "anchor": [
+        12.340669,
+        45.425381
+      ],
+      "baedekerPixel": [
+        1316,
+        1369
+      ],
+      "photoplanPixel": [
+        4635,
+        3165
+      ],
+      "photoplanFit": "E",
+      "releasedModel": {
+        "wallHits": [
+          "35014/23464#400",
+          "35014/23465#250"
+        ],
+        "areaM2": 1833.5,
+        "spanMeters": [
+          67.9,
+          74.2
+        ],
+        "wallMeters": 5.0,
+        "capMeters": 5.95,
+        "ridgeMeters": 6.8,
+        "editionSlots": [
+          0,
+          6
+        ]
+      },
+      "disposition": "water-conflict",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Large U-shaped eastern shore block in the later image. Its anchor lies well into photographed water and the modern ring overlays water under the E fit. The 1913 guide also places the anchor offshore. Verify the reclamation boundary before carrying back any part of the 1,834 m² footprint.",
+        "it": "Grande isolato a U sulla riva orientale nell’immagine più tarda. Con la registrazione E il punto e la sagoma moderna cadono nell’acqua del fotopiano. Anche la guida pone il punto al largo. Verificare il limite della bonifica prima di attribuire al 1913 il perimetro di 1.834 m²."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan",
+        "atlas-modern-massing",
+        "agea-2012"
+      ]
+    },
+    {
+      "id": "osm-23827960-62b3f8429dc64cd2",
+      "anchor": [
+        12.322031,
+        45.426603
+      ],
+      "baedekerPixel": [
+        613,
+        1295
+      ],
+      "photoplanPixel": [
+        2485,
+        3882
+      ],
+      "photoplanFit": "W",
+      "releasedModel": {
+        "wallHits": [
+          "35011/23464#446"
+        ],
+        "areaM2": 409.2,
+        "spanMeters": [
+          23.1,
+          45.3
+        ],
+        "wallMeters": 5.0,
+        "capMeters": 5.95,
+        "ridgeMeters": 6.8,
+        "editionSlots": [
+          0,
+          7
+        ]
+      },
+      "disposition": "block-locator",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Convertite side, east of San Biagio. Both sources place a built and garden block here. The narrow modern shape crosses dark court fabric and small roof edges. A plan of the prison and surrounding properties is needed to identify the wall.",
+        "it": "Presso le Convertite, a est di San Biagio. Entrambe le fonti localizzano un isolato con edifici e orti. La sagoma moderna attraversa una corte scura e piccoli margini di copertura. Serve una pianta del carcere e delle proprietà vicine per identificare il muro."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan",
+        "atlas-modern-massing",
+        "agea-2012"
+      ]
+    },
+    {
+      "id": "osm-23828290-0bdce4fe47a4761a",
+      "anchor": [
+        12.338423,
+        45.423906
+      ],
+      "baedekerPixel": [
+        1230,
+        1444
+      ],
+      "photoplanPixel": [
+        4449,
+        3556
+      ],
+      "photoplanFit": "E",
+      "releasedModel": {
+        "wallHits": [
+          "35014/23465#184"
+        ],
+        "areaM2": 2687.8,
+        "spanMeters": [
+          109.8,
+          62.4
+        ],
+        "wallMeters": 8.0,
+        "capMeters": 8.95,
+        "ridgeMeters": 9.8,
+        "editionSlots": [
+          0,
+          6
+        ]
+      },
+      "disposition": "water-conflict",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "The 2,688 m² rear-shore industrial envelope is outside the visible 1911 bank. The guide plots it at the shore transition with plan registration uncertainty. Locate the waterfront expansion and industry permit before accepting the large proxy.",
+        "it": "L’ingombro industriale di 2.688 m² sulla riva interna cade oltre la sponda visibile nel 1911. La guida lo colloca al margine d’acqua, entro l’incertezza della registrazione. Occorrono gli atti dell’ampliamento della riva e la licenza industriale."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan",
+        "atlas-modern-massing",
+        "agea-2012"
+      ]
+    },
+    {
+      "id": "osm-7917867142-19c04422da87f907",
+      "anchor": [
+        12.320824,
+        45.42528
+      ],
+      "baedekerPixel": [
+        566,
+        1363
+      ],
+      "photoplanPixel": [
+        2442,
+        4135
+      ],
+      "photoplanFit": "W",
+      "releasedModel": {
+        "wallHits": [
+          "35010/23465#58"
+        ],
+        "areaM2": 172.0,
+        "spanMeters": [
+          22.6,
+          15.5
+        ],
+        "wallMeters": 11.6,
+        "capMeters": 12.55,
+        "ridgeMeters": 13.4,
+        "editionSlots": [
+          0,
+          7
+        ]
+      },
+      "disposition": "site-locator",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "The small modern OSM greenhouse lies by the Convertite rear court. There is a light rectilinear area and a larger roof/court range in 1911. Neither isolates that small greenhouse. The modeled 11.6 m height and form require their own date evidence.",
+        "it": "La piccola serra moderna di OSM è presso la corte interna delle Convertite. Nel 1911 si vedono un rettangolo chiaro e un corpo più ampio con tetto o corte. Altezza schematica di 11,6 m e forma della singola serra restano da datare."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan",
+        "atlas-modern-massing",
+        "agea-2012",
+        "osm-greenhouse"
+      ]
+    },
+    {
+      "id": "osm-1388413220-d1b4dc2e316ea2c8",
+      "anchor": [
+        12.321543,
+        45.424365
+      ],
+      "baedekerPixel": [
+        592,
+        1411
+      ],
+      "photoplanPixel": [
+        2576,
+        4240
+      ],
+      "photoplanFit": "W",
+      "releasedModel": {
+        "wallHits": [
+          "35011/23465#483"
+        ],
+        "areaM2": 70.4,
+        "spanMeters": [
+          13.4,
+          9.6
+        ],
+        "wallMeters": 10.5,
+        "capMeters": 11.45,
+        "ridgeMeters": null,
+        "editionSlots": [
+          0,
+          7
+        ]
+      },
+      "disposition": "different-cover",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "The projected stock wall sits on the dark cultivated rear ground near the southern quay in 1911. The industrial outline seen on the modern comparison needs an exact construction date or an earlier building plan.",
+        "it": "Sul fotopiano il muro schematico ricade sul terreno scuro coltivato presso la riva meridionale. Per l’ingombro industriale della ripresa moderna occorrono una data di costruzione o una pianta precedente."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan",
+        "atlas-modern-massing",
+        "agea-2012"
+      ]
+    },
+    {
+      "id": "osm-23828290-ba67c136cd577d96",
+      "anchor": [
+        12.333917,
+        45.425287
+      ],
+      "baedekerPixel": [
+        1061,
+        1370
+      ],
+      "photoplanPixel": [
+        3758,
+        3529
+      ],
+      "photoplanFit": "E",
+      "releasedModel": {
+        "wallHits": [
+          "35013/23464#169",
+          "35013/23465#338"
+        ],
+        "areaM2": 274.8,
+        "spanMeters": [
+          30.6,
+          24.4
+        ],
+        "wallMeters": 8.0,
+        "capMeters": 8.95,
+        "ridgeMeters": 9.8,
+        "editionSlots": [
+          0,
+          7
+        ]
+      },
+      "disposition": "block-locator",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "North end of Rio de la Croce. The modern pin lies near the angle of the quay. Roof fragments, wall and hardstanding occupy the vicinity in the photoplan. One short stock return overlaps the bank under the E fit. Verify the quay and prison boundary before identifying the face.",
+        "it": "All’imbocco nord del rio de la Croce il punto moderno è vicino all’angolo della riva. Nel fotopiano si distinguono tetti, muro e suolo pavimentato. Un breve risvolto del modello raggiunge la sponda secondo E. Verificare i limiti della riva e del carcere."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan",
+        "atlas-modern-massing",
+        "agea-2012"
+      ]
+    },
+    {
+      "id": "osm-490573610-5d1c90bb0d3eeb81",
+      "anchor": [
+        12.32246,
+        45.426912
+      ],
+      "baedekerPixel": [
+        630,
+        1280
+      ],
+      "photoplanPixel": [
+        2510,
+        3817
+      ],
+      "photoplanFit": "W",
+      "releasedModel": {
+        "wallHits": [
+          "35011/23464#167"
+        ],
+        "areaM2": 388.5,
+        "spanMeters": [
+          33.5,
+          21.4
+        ],
+        "wallMeters": 15.0,
+        "capMeters": 15.95,
+        "ridgeMeters": 16.8,
+        "editionSlots": [
+          0,
+          5
+        ]
+      },
+      "disposition": "block-locator",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Behind the north frontage west of Sant’Eufemia. The stock bar spans a roof/court transition in 1911. The 15 m eaves and 0–5 slot cut supply no dated rebuilding or demolition evidence.",
+        "it": "Dietro il fronte settentrionale a ovest di Sant’Eufemia. Il volume schematico attraversa un passaggio tra copertura e corte nel 1911. La gronda modellata a 15 m e la validità negli slot 0–5 lasciano aperte le date di ricostruzione o demolizione."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan",
+        "atlas-modern-massing",
+        "agea-2012"
+      ]
+    },
+    {
+      "id": "osm-23827960-cf8562949d45dfe1",
+      "anchor": [
+        12.324985,
+        45.425948
+      ],
+      "baedekerPixel": [
+        724,
+        1331
+      ],
+      "photoplanPixel": [
+        2833,
+        3843
+      ],
+      "photoplanFit": "M",
+      "releasedModel": {
+        "wallHits": [
+          "35011/23464#510"
+        ],
+        "areaM2": 89.6,
+        "spanMeters": [
+          11.3,
+          16.8
+        ],
+        "wallMeters": 5.0,
+        "capMeters": 5.95,
+        "ridgeMeters": null,
+        "editionSlots": [
+          0,
+          7
+        ]
+      },
+      "disposition": "partial-roof",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "One narrow roof fragment follows the direction of the modern bar behind the Palanca frontage. Closely adjoining roofs and the offset at Ponte Piccolo leave its ends and attachment to the adjoining property open.",
+        "it": "Uno stretto tratto di tetto segue l’orientamento del volume moderno dietro il fronte della Palanca. Tetti contigui e scarto presso Ponte Piccolo lasciano aperti le estremità e il raccordo alla proprietà vicina."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan",
+        "atlas-modern-massing",
+        "agea-2012"
+      ]
+    },
+    {
+      "id": "osm-1388010670-43eb866cb603c690",
+      "anchor": [
+        12.332069,
+        45.424969
+      ],
+      "baedekerPixel": [
+        991,
+        1385
+      ],
+      "photoplanPixel": [
+        3591,
+        3656
+      ],
+      "photoplanFit": "M",
+      "releasedModel": {
+        "wallHits": [
+          "35012/23465#633",
+          "35013/23465#487"
+        ],
+        "areaM2": 24.7,
+        "spanMeters": [
+          7.1,
+          8.7
+        ],
+        "wallMeters": 10.5,
+        "capMeters": 11.45,
+        "ridgeMeters": null,
+        "editionSlots": [
+          0,
+          7
+        ]
+      },
+      "disposition": "anchor-mismatch",
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "The frozen anchor lands 18.57 m outside the 24.7 m² active triangular fragment. The second tile hit is entirely in the buffer. The atlas uses an interior point to frame the fragment. Its historical attribution remains open. The nearby Redentore photograph documents the church.",
+        "it": "Il punto fissato si trova 18,57 m fuori dal frammento triangolare attivo di 24,7 m². Il secondo riscontro nel tassello adiacente ricade interamente nel margine. L’atlante usa un punto interno per inquadrare il frammento. La sua attribuzione storica resta aperta. La fotografia del Redentore documenta la chiesa vicina."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan",
+        "atlas-modern-massing",
+        "agea-2012",
+        "redentore-photo"
+      ],
+      "viewerTarget": {
+        "anchor": [
+          12.33201,
+          45.42476
+        ],
+        "wallHit": "35012/23465#633",
+        "savedAnchorOutsideMeters": 18.57,
+        "insideMeters": 1.84,
+        "note": {
+          "en": "The atlas camera uses the measured interior point of the released triangular fragment. Historical attribution is unresolved.",
+          "it": "L’inquadratura dell’atlante usa il punto interno misurato nel frammento triangolare pubblicato. L’attribuzione storica resta aperta."
+        }
+      }
+    },
+    {
+      "id": "osm-20804210-6788b4e20ae19c40",
+      "anchor": [
+        12.337834,
+        45.425302
+      ],
+      "baedekerPixel": [
+        1209,
+        1371
+      ],
+      "photoplanPixel": [
+        4270,
+        3326
+      ],
+      "photoplanFit": "E",
+      "releasedModel": {
+        "wallHits": [
+          "35013/23465#264",
+          "35014/23464#255",
+          "35014/23465#164"
+        ],
+        "areaM2": 230.3,
+        "spanMeters": [
+          23.5,
+          18.9
+        ],
+        "wallMeters": 11.0,
+        "capMeters": 11.95,
+        "ridgeMeters": 12.8,
+        "editionSlots": [
+          0,
+          5
+        ]
+      },
+      "disposition": "different-cover",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "A modern Campo di Marte housing-end footprint overlays long cultivated strips in the 1911 sector, behind the older frontage. The locality’s IACP chronology begins in 1919–21. Verify the lot and the age of its specific return.",
+        "it": "L’estremità di un edificio moderno di Campo di Marte si sovrappone a lunghe parcelle coltivate dietro il fronte più antico nel 1911. Il primo programma IACP locale risale al 1919–21. Restano da identificare il lotto e la data del risvolto."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan",
+        "atlas-modern-massing",
+        "agea-2012",
+        "campo-di-marte"
+      ]
+    },
+    {
+      "id": "osm-23827960-a8ac917897bca167",
+      "anchor": [
+        12.32511,
+        45.424514
+      ],
+      "baedekerPixel": [
+        727,
+        1405
+      ],
+      "photoplanPixel": [
+        2939,
+        4038
+      ],
+      "photoplanFit": "M",
+      "releasedModel": {
+        "wallHits": [
+          "35011/23465#416"
+        ],
+        "areaM2": 329.0,
+        "spanMeters": [
+          21.4,
+          31.9
+        ],
+        "wallMeters": 5.0,
+        "capMeters": 5.95,
+        "ridgeMeters": 6.8,
+        "editionSlots": [
+          0,
+          6
+        ]
+      },
+      "disposition": "partial-roof",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "One rectangular roof near the north side of the oblique rear passage is a candidate. The west control uncertainty covers adjacent ranges. Seek a pre-conversion plot plan to resolve shared walls and the roof-facing edge.",
+        "it": "Una copertura rettangolare presso il lato nord del passaggio obliquo interno è una corrispondenza possibile. Lo scarto della registrazione interessa anche i corpi adiacenti. Serve una pianta anteriore alla riconversione per distinguere muri in comune e bordo di copertura."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan",
+        "atlas-modern-massing",
+        "agea-2012"
+      ]
+    },
+    {
+      "id": "osm-23827960-2299b4335bc31478",
+      "anchor": [
+        12.324579,
+        45.424551
+      ],
+      "baedekerPixel": [
+        707,
+        1403
+      ],
+      "photoplanPixel": [
+        2884,
+        4057
+      ],
+      "photoplanFit": "M",
+      "releasedModel": {
+        "wallHits": [
+          "35011/23465#336"
+        ],
+        "areaM2": 292.5,
+        "spanMeters": [
+          23.9,
+          26.6
+        ],
+        "wallMeters": 5.0,
+        "capMeters": 5.95,
+        "ridgeMeters": 6.8,
+        "editionSlots": [
+          0,
+          6
+        ]
+      },
+      "disposition": "block-locator",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Several narrow end ranges occupy the rear block. The angular modern polygon overlaps more than one tonal strip or yard. An address or architectural plan is needed to attribute the wall and distinguish its two returns.",
+        "it": "Nel retro dell’isolato si vedono diverse testate strette. La sagoma angolare moderna attraversa più fasce tonali o corti. Un indirizzo o una pianta edilizia permetterebbe di attribuire il muro e distinguere i due risvolti."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan",
+        "atlas-modern-massing",
+        "agea-2012"
+      ]
+    },
+    {
+      "id": "osm-23827960-d81fbf672239da6e",
+      "anchor": [
+        12.322927,
+        45.424845
+      ],
+      "baedekerPixel": [
+        645,
+        1387
+      ],
+      "photoplanPixel": [
+        2691,
+        4106
+      ],
+      "photoplanFit": "W",
+      "releasedModel": {
+        "wallHits": [
+          "35011/23465#240"
+        ],
+        "areaM2": 78.0,
+        "spanMeters": [
+          11.7,
+          10.9
+        ],
+        "wallMeters": 5.0,
+        "capMeters": 5.95,
+        "ridgeMeters": null,
+        "editionSlots": [
+          0,
+          7
+        ]
+      },
+      "disposition": "site-locator",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Small interior volume east of the Sant’Eufemia rio by the registration seam. Tree or yard texture, a wall line and nearby roofs combine in this patch. Establish the small outbuilding on a dated plan.",
+        "it": "Piccolo volume interno a est del rio di Sant’Eufemia presso la cucitura del mosaico. Nella zona si mescolano vegetazione o corte, un muro e tetti vicini. Cercare l’annesso isolato in una pianta datata."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan",
+        "atlas-modern-massing",
+        "agea-2012"
+      ]
+    },
+    {
+      "id": "osm-23827960-19ee8f7924767dde",
+      "anchor": [
+        12.324907,
+        45.42618
+      ],
+      "baedekerPixel": [
+        721,
+        1319
+      ],
+      "photoplanPixel": [
+        2810,
+        3814
+      ],
+      "photoplanFit": "M",
+      "releasedModel": {
+        "wallHits": [
+          "35011/23464#515"
+        ],
+        "areaM2": 242.8,
+        "spanMeters": [
+          18.1,
+          27.2
+        ],
+        "wallMeters": 5.0,
+        "capMeters": 5.95,
+        "ridgeMeters": 6.8,
+        "editionSlots": [
+          0,
+          5
+        ]
+      },
+      "disposition": "partial-roof",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "A longitudinal fragment follows part of the lane-side run behind Palanca. The two ends meet divided roofs or yard edges. The 0–5 cutoff and present apartment use leave the individual alteration date open.",
+        "it": "Un tratto longitudinale segue parte della fila lungo la calle dietro la Palanca. Le due estremità raggiungono divisioni dei tetti o margini di corte. Gli slot 0–5 e l’uso abitativo odierno lasciano aperta la data delle singole modifiche."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan",
+        "atlas-modern-massing",
+        "agea-2012"
+      ]
+    },
+    {
+      "id": "osm-1388010670-559ed6003bcc1dee",
+      "anchor": [
+        12.334054,
+        45.4245
+      ],
+      "baedekerPixel": [
+        1065,
+        1411
+      ],
+      "photoplanPixel": [
+        3833,
+        3669
+      ],
+      "photoplanFit": "E",
+      "releasedModel": {
+        "wallHits": [
+          "35013/23465#475"
+        ],
+        "areaM2": 1596.7,
+        "spanMeters": [
+          49.0,
+          79.6
+        ],
+        "wallMeters": 10.5,
+        "capMeters": 11.45,
+        "ridgeMeters": 12.3,
+        "editionSlots": [
+          0,
+          5
+        ]
+      },
+      "disposition": "different-cover",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "The large H-shaped stock component near the Santa Croce complex intersects an older north court range, open court and narrow south fabric. The 1911 institutional outline needs parcel and phase reconciliation. The guide’s prison label identifies the site.",
+        "it": "La grande sagoma moderna a H presso Santa Croce attraversa un corpo settentrionale più antico, la corte aperta e un corpo stretto a sud. La guida localizza il carcere. Il perimetro del 1911 richiede un confronto con le parcelle e le fasi edilizie."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan",
+        "atlas-modern-massing",
+        "agea-2012"
+      ]
+    },
+    {
+      "id": "osm-20804210-f6b825433fc2760c",
+      "anchor": [
+        12.327991,
+        45.424604
+      ],
+      "baedekerPixel": [
+        836,
+        1402
+      ],
+      "photoplanPixel": [
+        3215,
+        3893
+      ],
+      "photoplanFit": "M",
+      "releasedModel": {
+        "wallHits": [
+          "35012/23465#307"
+        ],
+        "areaM2": 101.2,
+        "spanMeters": [
+          12.6,
+          13.4
+        ],
+        "wallMeters": 11.0,
+        "capMeters": 11.95,
+        "ridgeMeters": 12.8,
+        "editionSlots": [
+          0,
+          6
+        ]
+      },
+      "disposition": "partial-roof",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Small roof candidate at the transverse rio and west side of Rio del Ponte Longo. A corner and a roof patch remain visible in 1911. The area crosses the fit’s lower held-out zone. Measure the canal-end wall against a dated plan.",
+        "it": "Possibile tetto in piccolo presso il rio trasversale e la sponda ovest del rio del Ponte Longo. Nel 1911 sono visibili un angolo e un tratto di copertura. In questa zona i controlli indipendenti mostrano scarti. Misurare il muro sul rio su una pianta datata."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan",
+        "atlas-modern-massing",
+        "agea-2012",
+        "junghans-plan"
+      ]
+    },
+    {
+      "id": "osm-23827960-6ba7b616f2b26396",
+      "anchor": [
+        12.3238,
+        45.424177
+      ],
+      "baedekerPixel": [
+        677,
+        1422
+      ],
+      "photoplanPixel": [
+        2832,
+        4145
+      ],
+      "photoplanFit": "M",
+      "releasedModel": {
+        "wallHits": [
+          "35011/23465#303"
+        ],
+        "areaM2": 156.5,
+        "spanMeters": [
+          11.7,
+          23.4
+        ],
+        "wallMeters": 5.0,
+        "capMeters": 5.95,
+        "ridgeMeters": 6.8,
+        "editionSlots": [
+          0,
+          6
+        ]
+      },
+      "disposition": "block-locator",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Near the later industrial shore. A mottled yard and narrow alternating roof strips are visible in 1911. The modern 5 m bar cannot be isolated from adjacent work sheds.",
+        "it": "Presso la successiva riva industriale il fotopiano del 1911 mostra una corte irregolare e fasce strette di tetti alternati. Il volume schematico di 5 m resta indistinto dai capannoni vicini."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan",
+        "atlas-modern-massing",
+        "agea-2012"
+      ]
+    },
+    {
+      "id": "osm-19269850-fc650c387607e7e5",
+      "anchor": [
+        12.339223,
+        45.423953
+      ],
+      "baedekerPixel": [
+        1260,
+        1442
+      ],
+      "photoplanPixel": [
+        4550,
+        3506
+      ],
+      "photoplanFit": "E",
+      "releasedModel": {
+        "wallHits": [
+          "35014/23465#241"
+        ],
+        "areaM2": 102.8,
+        "spanMeters": [
+          12.6,
+          16.3
+        ],
+        "wallMeters": 5.0,
+        "capMeters": 5.95,
+        "ridgeMeters": null,
+        "editionSlots": [
+          0,
+          7
+        ]
+      },
+      "disposition": "water-conflict",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "A small late-image shore volume reaches into broad 1911 water at the east end. The guide supplies a separate offshore context. Test the quay and stock polygon jointly with #3.",
+        "it": "Un piccolo volume della ripresa più tarda sporge nell’acqua visibile nel 1911 all’estremità orientale. Anche la guida indica una posizione al largo. Verificare insieme la banchina e le sagome di questo sito e del n. 3."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan",
+        "atlas-modern-massing",
+        "agea-2012"
+      ]
+    },
+    {
+      "id": "osm-1388413220-c15482248d960440",
+      "anchor": [
+        12.320573,
+        45.424709
+      ],
+      "baedekerPixel": [
+        556,
+        1392
+      ],
+      "photoplanPixel": [
+        2452,
+        4232
+      ],
+      "photoplanFit": "W",
+      "releasedModel": {
+        "wallHits": [
+          "35010/23465#36"
+        ],
+        "areaM2": 68.0,
+        "spanMeters": [
+          11.3,
+          10.9
+        ],
+        "wallMeters": 10.5,
+        "capMeters": 11.45,
+        "ridgeMeters": null,
+        "editionSlots": [
+          0,
+          7
+        ]
+      },
+      "disposition": "different-cover",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "The small modern industrial footprint meets a bright mixed yard or shore surface on the 1911 overlay. Old working terraces provide a setting. The individual height and stock notch require a dated dock drawing.",
+        "it": "Il piccolo ingombro industriale moderno ricade su una superficie chiara di corte o riva nel 1911. I terrazzi di lavoro documentano il contesto. Altezza e rientranza richiedono un disegno datato della banchina."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan",
+        "atlas-modern-massing",
+        "agea-2012",
+        "municipal-archive"
+      ]
+    },
+    {
+      "id": "osm-1388412270-afbac94f0d06d704",
+      "anchor": [
+        12.324057,
+        45.425724
+      ],
+      "baedekerPixel": [
+        689,
+        1342
+      ],
+      "photoplanPixel": [
+        2757,
+        3917
+      ],
+      "photoplanFit": "M",
+      "releasedModel": {
+        "wallHits": [
+          "35011/23464#340"
+        ],
+        "areaM2": 96.5,
+        "spanMeters": [
+          11.3,
+          15.1
+        ],
+        "wallMeters": 8.0,
+        "capMeters": 8.95,
+        "ridgeMeters": null,
+        "editionSlots": [
+          0,
+          7
+        ]
+      },
+      "disposition": "block-locator",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Near the later Teatro Junghans area. One compact light patch meets the built strip, but its area is smaller than the registration spread and adjoining fabric shares the edge. Check against the industrial existing-state drawings before assigning a roof.",
+        "it": "Presso il successivo Teatro Junghans una piccola area chiara tocca la fascia edificata. L’area è minore dello scarto di registrazione e il bordo è comune a edifici contigui. Verificare i disegni industriali dello stato di fatto prima di identificare un tetto."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan",
+        "atlas-modern-massing",
+        "agea-2012",
+        "junghans-plan"
+      ]
+    },
+    {
+      "id": "osm-1388412270-1ec4b039acdc5717",
+      "anchor": [
+        12.322733,
+        45.425869
+      ],
+      "baedekerPixel": [
+        639,
+        1334
+      ],
+      "photoplanPixel": [
+        2605,
+        3961
+      ],
+      "photoplanFit": "W",
+      "releasedModel": {
+        "wallHits": [
+          "35011/23464#344"
+        ],
+        "areaM2": 154.7,
+        "spanMeters": [
+          16.8,
+          15.1
+        ],
+        "wallMeters": 8.0,
+        "capMeters": 8.95,
+        "ridgeMeters": 9.8,
+        "editionSlots": [
+          0,
+          7
+        ]
+      },
+      "disposition": "block-locator",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "The anchor lies by the Convertite–Sant’Eufemia junction and stock geometry overlaps the south bank beside the industrial area. The 1911 bank and structures locate the reach. The wall and its openings require a dated factory or quay plan.",
+        "it": "Il punto ricade presso la confluenza Convertite–Sant’Eufemia. La sagoma moderna raggiunge la sponda meridionale presso l’area industriale. Sponda ed edifici nel 1911 localizzano questo tratto. Per muro e aperture serve una pianta datata della fabbrica o della banchina."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan",
+        "atlas-modern-massing",
+        "agea-2012"
+      ]
+    },
+    {
+      "id": "osm-20804210-37c1471ceb986023",
+      "anchor": [
+        12.338405,
+        45.424901
+      ],
+      "baedekerPixel": [
+        1230,
+        1392
+      ],
+      "photoplanPixel": [
+        4374,
+        3371
+      ],
+      "photoplanFit": "E",
+      "releasedModel": {
+        "wallHits": [
+          "35014/23465#153"
+        ],
+        "areaM2": 539.3,
+        "spanMeters": [
+          30.6,
+          49.0
+        ],
+        "wallMeters": 11.0,
+        "capMeters": 11.95,
+        "ridgeMeters": 12.8,
+        "editionSlots": [
+          0,
+          6
+        ]
+      },
+      "disposition": "different-cover",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "A conspicuous short light roof occurs near the 1911 inner shore. The modern long residential wall extends beyond that patch into distinct ground. Identify the earlier light roof on a period plan before modeling a replacement.",
+        "it": "Una breve copertura chiara è visibile presso la riva interna del 1911. Il lungo muro residenziale moderno prosegue oltre, su altro terreno. Identificare la copertura più antica su una pianta dell’epoca prima di proporre una sostituzione."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan",
+        "atlas-modern-massing",
+        "agea-2012",
+        "campo-di-marte"
+      ]
+    },
+    {
+      "id": "osm-1388413220-6ca34b880f86079a",
+      "anchor": [
+        12.318742,
+        45.426117
+      ],
+      "baedekerPixel": [
+        488,
+        1319
+      ],
+      "photoplanPixel": [
+        2170,
+        4102
+      ],
+      "photoplanFit": "W",
+      "releasedModel": {
+        "wallHits": [
+          "35010/23464#601"
+        ],
+        "areaM2": 450.5,
+        "spanMeters": [
+          51.1,
+          29.2
+        ],
+        "wallMeters": 10.5,
+        "capMeters": 11.45,
+        "ridgeMeters": 12.3,
+        "editionSlots": [
+          0,
+          7
+        ]
+      },
+      "disposition": "different-cover",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "South of the main Molino block near the Lavraneri. The modern footprint traverses different parts of a larger band of parallel 1911 industrial roofs. Its residential division, factory association and dates remain open.",
+        "it": "Sul lato sud del nucleo principale del Molino, verso il Lavraneri, l’ingombro moderno attraversa più parti di una fascia di tetti industriali paralleli del 1911. Suddivisione residenziale, rapporto con la fabbrica e date restano aperti."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan",
+        "atlas-modern-massing",
+        "agea-2012",
+        "stucky-history"
+      ]
+    },
+    {
+      "id": "osm-23758100-621e59d089cb903a",
+      "anchor": [
+        12.339302,
+        45.425041
+      ],
+      "baedekerPixel": [
+        1264,
+        1386
+      ],
+      "photoplanPixel": [
+        4481,
+        3299
+      ],
+      "photoplanFit": "E",
+      "releasedModel": {
+        "wallHits": [
+          "35014/23464#169",
+          "35014/23465#92"
+        ],
+        "areaM2": 1066.2,
+        "spanMeters": [
+          74.2,
+          65.0
+        ],
+        "wallMeters": 15.0,
+        "capMeters": 15.95,
+        "ridgeMeters": 16.8,
+        "editionSlots": [
+          0,
+          6
+        ]
+      },
+      "disposition": "different-cover",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "The large modern L crosses garden strips and the 1911 shore break under the E fit. The Campo di Marte housing scheme and later redevelopment provide a dated lead for identifying the distinct phases. It needs an exact block-to-plan match.",
+        "it": "La grande L moderna attraversa fasce di orti e il margine della riva del 1911 con la registrazione E. Il progetto residenziale di Campo di Marte e la riqualificazione più tarda danno riferimenti cronologici. Serve la corrispondenza con il singolo isolato nella pianta."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan",
+        "atlas-modern-massing",
+        "agea-2012",
+        "campo-di-marte",
+        "campo-di-marte-redevelopment"
+      ]
+    },
+    {
+      "id": "osm-1388412270-f17c4cb851aa0d92",
+      "anchor": [
+        12.318549,
+        45.427217
+      ],
+      "baedekerPixel": [
+        482,
+        1262
+      ],
+      "photoplanPixel": [
+        2079,
+        3946
+      ],
+      "photoplanFit": "W",
+      "releasedModel": {
+        "wallHits": [
+          "35010/23464#428"
+        ],
+        "areaM2": 470.2,
+        "spanMeters": [
+          44.4,
+          26.0
+        ],
+        "wallMeters": 8.0,
+        "capMeters": 8.95,
+        "ridgeMeters": 9.8,
+        "editionSlots": [
+          0,
+          6
+        ]
+      },
+      "disposition": "partial-roof",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "A west–east bar aligns with a visible 1911 roof on the Lavraneri side, behind the main Molino Stucky landmark. Neither this anchor nor #23 lies within the separate flat c. 1886 traced group. Dating the walls requires an identified construction phase.",
+        "it": "Un volume orientato est–ovest è allineato a una copertura del 1911 verso il Lavraneri, dietro il Molino Stucky. Il punto, come quello del n. 23, cade fuori dal gruppo tracciato del ca. 1886. L’identificazione del tetto lascia aperta la data dei muri."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan",
+        "atlas-modern-massing",
+        "agea-2012",
+        "stucky-history",
+        "stucky-proposal"
+      ]
+    },
+    {
+      "id": "osm-23828290-103473736392c1dd",
+      "anchor": [
+        12.337269,
+        45.423446
+      ],
+      "baedekerPixel": [
+        1186,
+        1467
+      ],
+      "photoplanPixel": [
+        4331,
+        3701
+      ],
+      "photoplanFit": "E",
+      "releasedModel": {
+        "wallHits": [
+          "35013/23465#350",
+          "35014/23465#179"
+        ],
+        "areaM2": 583.8,
+        "spanMeters": [
+          59.5,
+          29.8
+        ],
+        "wallMeters": 8.0,
+        "capMeters": 8.95,
+        "ridgeMeters": 9.8,
+        "editionSlots": [
+          0,
+          6
+        ]
+      },
+      "disposition": "water-conflict",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "The current kindergarten bar projects beyond the visible 1911 bank beside the mosaic seam. Its guide location lies at the bottom margin near water. A shore registration closer to the parcel and a school or reclamation record are needed to omit or replace the bar. The nearby 1928 asylum project is an archival lead with no exact lot match in this pass.",
+        "it": "Il corpo dell’asilo odierno oltrepassa la riva visibile del 1911 presso la cucitura del mosaico. Nella guida è al margine inferiore vicino all’acqua. Servono un controllo locale della riva e atti scolastici o di bonifica. Il progetto di asilo del 1928 è una pista da verificare sul lotto."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan",
+        "atlas-modern-massing",
+        "agea-2012",
+        "osm-kindergarten",
+        "campo-di-marte"
+      ]
+    },
+    {
+      "id": "osm-23827960-1d371c82b24e7afa",
+      "anchor": [
+        12.320437,
+        45.426771
+      ],
+      "baedekerPixel": [
+        553,
+        1286
+      ],
+      "photoplanPixel": [
+        2306,
+        3929
+      ],
+      "photoplanFit": "W",
+      "releasedModel": {
+        "wallHits": [
+          "35010/23464#498"
+        ],
+        "areaM2": 31.3,
+        "spanMeters": [
+          6.3,
+          8.4
+        ],
+        "wallMeters": 5.0,
+        "capMeters": 5.95,
+        "ridgeMeters": null,
+        "editionSlots": [
+          0,
+          7
+        ]
+      },
+      "disposition": "block-locator",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "A 31 m² proxy next to the east side of San Biagio and north side of the Convertite. The near-date image shows a roof and court transition at this junction. The stock polygon is smaller than local fit uncertainty and east of the mill.",
+        "it": "Volume schematico di 31 m² a est di San Biagio e sul lato nord delle Convertite. Il fotopiano mostra un passaggio tra tetti e corte. La sagoma è più piccola dell’incertezza locale e si trova a est del Molino."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan",
+        "atlas-modern-massing",
+        "agea-2012"
+      ]
+    },
+    {
+      "id": "osm-19269850-1aab6469954cccf9",
+      "anchor": [
+        12.328012,
+        45.425466
+      ],
+      "baedekerPixel": [
+        838,
+        1357
+      ],
+      "photoplanPixel": [
+        3161,
+        3772
+      ],
+      "photoplanFit": "M",
+      "releasedModel": {
+        "wallHits": [
+          "35012/23464#516",
+          "35012/23465#575"
+        ],
+        "areaM2": 405.2,
+        "spanMeters": [
+          21.0,
+          51.1
+        ],
+        "wallMeters": 5.0,
+        "capMeters": 5.95,
+        "ridgeMeters": 6.8,
+        "editionSlots": [
+          0,
+          6
+        ]
+      },
+      "disposition": "partial-roof",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "A narrow longitudinal roof run west of Ponte Longo is visible. The atlas spans two tile interiors and several apparent seams in the built row. Confirm the shared wall and roof breaks with a dated frontage or parcel plan.",
+        "it": "A ovest di Ponte Longo si vede una stretta fila longitudinale di tetti. La sagoma attraversa due tasselli e più divisioni apparenti lungo la fila. Verificare il muro comune e le discontinuità delle coperture con un prospetto o una pianta datata."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan",
+        "atlas-modern-massing",
+        "agea-2012"
+      ]
+    },
+    {
+      "id": "osm-1388412270-223da441a639b4ab",
+      "anchor": [
+        12.326678,
+        45.424772
+      ],
+      "baedekerPixel": [
+        787,
+        1393
+      ],
+      "photoplanPixel": [
+        3076,
+        3930
+      ],
+      "photoplanFit": "M",
+      "releasedModel": {
+        "wallHits": [
+          "35011/23465#199",
+          "35012/23465#404"
+        ],
+        "areaM2": 251.8,
+        "spanMeters": [
+          21.8,
+          14.7
+        ],
+        "wallMeters": 8.0,
+        "capMeters": 8.95,
+        "ridgeMeters": 9.8,
+        "editionSlots": [
+          0,
+          7
+        ]
+      },
+      "disposition": "different-cover",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "On the south side of the transverse rio west of Ponte Longo. The small stock shape overlaps part of a longer industrial roof and edge changes. Compare the Junghans existing-state plan and later work layers before assigning the present break to 1913.",
+        "it": "Sul lato sud del rio trasversale a ovest di Ponte Longo. La piccola sagoma moderna si sovrappone a parte di una copertura industriale più lunga e a margini modificati. Verificare stato di fatto e interventi più tardi della Junghans prima di datare il taglio odierno al 1913."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan",
+        "atlas-modern-massing",
+        "agea-2012",
+        "junghans-plan"
+      ]
+    },
+    {
+      "id": "osm-23827960-070a460089f3ab14",
+      "anchor": [
+        12.326162,
+        45.423704
+      ],
+      "baedekerPixel": [
+        766,
+        1447
+      ],
+      "photoplanPixel": [
+        3095,
+        4103
+      ],
+      "photoplanFit": "M",
+      "releasedModel": {
+        "wallHits": [
+          "35011/23465#411"
+        ],
+        "areaM2": 171.0,
+        "spanMeters": [
+          38.6,
+          21.8
+        ],
+        "wallMeters": 5.0,
+        "capMeters": 5.95,
+        "ridgeMeters": null,
+        "editionSlots": [
+          0,
+          7
+        ]
+      },
+      "disposition": "different-cover",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "The later angular stock polygon crosses an open or industrial yard edge in 1911. Present OSM labels the corresponding outline a bunker. The Junghans history dates the nearby semicircular factory addition to 1943. The bunker’s own construction date and its relationship to the works stay open.",
+        "it": "La sagoma angolare più tarda attraversa il margine di un’area aperta o di una corte industriale nel 1911. OSM identifica oggi un bunker. La cronologia Junghans data al 1943 il vicino ampliamento semicircolare. Data del bunker e rapporto con la fabbrica restano aperti."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan",
+        "atlas-modern-massing",
+        "agea-2012",
+        "osm-bunker",
+        "junghans-history"
+      ]
+    }
+  ],
+  "mandatory": [
+    {
+      "id": "il-redentore",
+      "kind": "landmark",
+      "grades": {
+        "position": "B",
+        "footprint": "C",
+        "height": "D",
+        "roof": "B",
+        "appearance": "C",
+        "date": "B"
+      },
+      "note": {
+        "en": "Active landmark. The photoplan clearly shows the main nave/dome sequence and the smaller rear roof group at the church. The standing church and its mapped ground geometry support the approximate footprint comparison. The church roof form is visible in 1911 and in the pre-1900 front photograph. The latter directly shows the dressed stone front, layered pediments, column capitals, niches, portal and approach. Their continuity to 1913 is inferred, while tint, rear surfaces, roof covering, exact wall perimeter and initial height datum remain open. The July 1961 CISA plan gives about 28.4–28.9 m across the nave and side chapels, versus 28.8 m in the model. This comparison constrains width at that section.",
+        "it": "Il fotopiano distingue navata, cupola e il gruppo minore di coperture sul retro. La chiesa esistente e la pianta rilevata nel 1961 permettono un confronto approssimativo in pianta, con 28,4–28,9 m contro 28,8 m nel modello. La fotografia del 1851–1900 documenta il rivestimento a conci, i frontoni sovrapposti, i capitelli, le nicchie, il portale e la scalinata. La permanenza nel 1913 è dedotta. Restano aperti pigmenti, superfici posteriori, manto, perimetro esatto e quota di riferimento per le altezze."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker-plan",
+        "redentore-photo",
+        "redentore-cisa",
+        "redentore-corner"
+      ]
+    },
+    {
+      "id": "il-redentore-1577",
+      "kind": "event",
+      "grades": {
+        "position": "C",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "note": {
+        "en": "Retrospective construction event. Preserve work beginning in 1577 at the named site. The event dates the start of the church, with physical findings carried by the landmark record.",
+        "it": "Evento retrospettivo. L’avvio dei lavori nel 1577 riguarda il sito della chiesa. L’evento data l’inizio del cantiere. Le osservazioni edilizie sono riportate nella scheda del monumento."
+      },
+      "sourceIds": [
+        "redentore-corner",
+        "redentore-history"
+      ]
+    },
+    {
+      "id": "il-redentore-1592",
+      "kind": "event",
+      "grades": {
+        "position": "C",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "note": {
+        "en": "Retrospective consecration event. Preserve 27 September 1592 as the consecration reported by Corner. The event supports active church presence by the 1913 edition.",
+        "it": "Evento retrospettivo. Corner riporta la consacrazione del 27 settembre 1592. La data documenta la presenza della chiesa prima dell’edizione del 1913."
+      },
+      "sourceIds": [
+        "redentore-corner"
+      ]
+    },
+    {
+      "id": "sacca-fisola-1886",
+      "kind": "event",
+      "grades": {
+        "position": "C",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "note": {
+        "en": "Retrospective cartographic observation. The c. 1886 guide depicts separate northern and southern reclamation. The precise survey date and earlier deposit sequence stay open. The 1911 photoplan independently shows the interval of water.",
+        "it": "Osservazione cartografica retrospettiva. La guida del ca. 1886 distingue la bonifica settentrionale da quella meridionale. Restano aperte la data del rilievo e la sequenza dei primi depositi. Il fotopiano del 1911 mostra il tratto d’acqua intermedio."
+      },
+      "sourceIds": [
+        "baedeker-c1886",
+        "tardivo"
+      ]
+    },
+    {
+      "id": "sacca-fisola-1956",
+      "kind": "event",
+      "grades": {
+        "position": "C",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "note": {
+        "en": "Future proposal in the 1913 chronology. Preserve 1956 as the reported IACP/UNRRA-Casa proposal. Occupancy and lot construction have their own dates.",
+        "it": "Proposta successiva al 1913. Il 1956 si riferisce alla proposta IACP/UNRRA-Casa. Costruzione dei singoli lotti e occupazione hanno date proprie."
+      },
+      "sourceIds": [
+        "sacca-housing"
+      ]
+    },
+    {
+      "id": "sacca-fisola-before-housing",
+      "kind": "water",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "N",
+        "roof": "N",
+        "appearance": "D",
+        "date": "B"
+      },
+      "note": {
+        "en": "Active `water` base mask, slots 0–5. Keep the pre-housing scene with separate land patches. The broad water cut is a display shape. The 1911 image directly shows reclaimed land, warehouse and gardens within the overall study area. The perimeter of early deposits and the limits of dry land through the edition sequence require local registration.",
+        "it": "Maschera d’acqua attiva negli slot 0–5. I lembi di terra separati precedono le abitazioni pubbliche. Il margine ampio della maschera è schematico. Nel 1911 si distinguono bonifica, magazzino e orti. Servono controlli locali per limitare i depositi e le terre emerse nelle diverse edizioni."
+      },
+      "sourceIds": [
+        "released-revisions",
+        "tardivo",
+        "sacca-housing"
+      ]
+    },
+    {
+      "id": "sacca-fisola-housing-construction",
+      "kind": "event",
+      "grades": {
+        "position": "C",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "note": {
+        "en": "Future event. Preserve 1960–74 for the reported IACP programme after the 1956 proposals. The modern housing investigation distinguishes the 1989 and 1998 ex-Fregnan lots separately.",
+        "it": "Evento successivo al 1913. Il 1960–74 riguarda il programma IACP dopo le proposte del 1956. I lotti ex Fregnan del 1989 e del 1998 appartengono a fasi distinte."
+      },
+      "sourceIds": [
+        "sacca-housing",
+        "sacca-fregnan"
+      ]
+    },
+    {
+      "id": "sacca-fisola-north-patch",
+      "kind": "reclaimed-land",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "N",
+        "roof": "N",
+        "appearance": "D",
+        "date": "B"
+      },
+      "note": {
+        "en": "Active reclaimed polygon, slots 4–5. The 1911 image confirms a dry block with a large roof, quay and garden plots. Under W the production polygon spans approximately (1522, 3731)–(2061, 4178) and the separate guide trace spans (1534, 3746)–(2000, 4197). The visibly cultivated photo margin extends farther west and south. Keep the land patch and reopen its outline at local scale. The observed roof belongs to this patch at group scale.",
+        "it": "Lembo bonificato attivo negli slot 4–5. Il fotopiano del 1911 mostra terreno emerso, una grande copertura, banchina e orti. Con W il poligono pubblicato occupa circa (1522, 3731)–(2061, 4178), mentre il tracciato della guida occupa (1534, 3746)–(2000, 4197). I terreni coltivati visibili proseguono verso ovest e sud. Verificare il contorno e attribuire la copertura per ora al gruppo."
+      },
+      "sourceIds": [
+        "released-revisions",
+        "tardivo",
+        "baedeker-plan"
+      ]
+    },
+    {
+      "id": "san-biagio-patch-1",
+      "kind": "reclaimed-land",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "N",
+        "roof": "N",
+        "appearance": "D",
+        "date": "B"
+      },
+      "note": {
+        "en": "Active western reclaimed patch, slot 5. The guide shows the first separate southern form. Production ring W box (1654, 4239)–(1823, 4480). Below the northern sacca the photo shows a small western tip across a narrow opening, but the south of the ring is beyond the reproduction. Retain the map depiction. Exact footprint and cut/opening dates stay open.",
+        "it": "Lembo occidentale attivo nello slot 5. La guida raffigura la prima forma meridionale separata. Il poligono pubblicato secondo W occupa (1654, 4239)–(1823, 4480). Sotto la sacca settentrionale la foto mostra una piccola punta a ovest oltre una stretta apertura. La riproduzione taglia il lato sud. Perimetro esatto e date dei tagli e passaggi d’acqua restano aperti."
+      },
+      "sourceIds": [
+        "released-revisions",
+        "tardivo",
+        "baedeker-plan"
+      ]
+    },
+    {
+      "id": "san-biagio-patch-2",
+      "kind": "reclaimed-land",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "N",
+        "roof": "N",
+        "appearance": "D",
+        "date": "B"
+      },
+      "note": {
+        "en": "Active central reclaimed patch, slot 5. The guide shows the middle form. Production ring W box (1756, 4238)–(1902, 4422). The cropped photo shows adjacent land divided by water south of the northern patch. The apparent north edges drift relative to the production ring in the W fit. The source image and map support the distinction at group scale.",
+        "it": "Lembo centrale attivo nello slot 5. La guida raffigura la forma intermedia. Il poligono pubblicato secondo W occupa (1756, 4238)–(1902, 4422). La parte visibile del fotopiano mostra terra separata dall’acqua a sud del lembo settentrionale. I bordi nord apparenti divergono dal poligono. Le fonti sostengono la distinzione a scala di gruppo."
+      },
+      "sourceIds": [
+        "released-revisions",
+        "tardivo",
+        "baedeker-plan"
+      ]
+    },
+    {
+      "id": "san-biagio-patch-3",
+      "kind": "reclaimed-land",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "N",
+        "roof": "N",
+        "appearance": "D",
+        "date": "B"
+      },
+      "note": {
+        "en": "Active eastern reclaimed patch, slot 5. The guide shows the broader, east-pointing form. Production ring W box (1859, 4235)–(2056, 4372). The photographed sector includes a long pale strip and several short roof-like surfaces beside water. The lower tip is cropped. The 1909 waste station account identifies one southern islet, with the individual patch and facility perimeter open.",
+        "it": "Lembo orientale attivo nello slot 5. La guida raffigura una forma più larga, rivolta a est. Il poligono pubblicato secondo W occupa (1859, 4235)–(2056, 4372). Il fotopiano mostra una striscia chiara e più brevi superfici simili a tetti presso l’acqua. La punta sud è tagliata. La stazione dei rifiuti del 1909 è attestata in un isolotto meridionale. Restano da identificare il singolo lembo e il perimetro dell’impianto."
+      },
+      "sourceIds": [
+        "released-revisions",
+        "tardivo",
+        "baedeker-plan",
+        "san-biagio-1909"
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "en": "The 1913 model omits draws 1, 3, 10, 18, 22 and 24 and provisionally withholds draw 26. See easternShore for the evidence and unresolved plans and boundaries at each site.",
+      "it": "Il modello del 1913 omette i nn. 1, 3, 10, 18, 22 e 24 ed esclude in via provvisoria il n. 26. La sezione easternShore riporta i riscontri e le piante e i limiti ancora da verificare per ciascun sito."
+    },
+    {
+      "en": "The draw 9 viewer target now falls inside the released wall. Seek a dated wall record for that fragment and a separate period elevation, surface-work record and measured datum for the Redentore.",
+      "it": "Il punto d’inquadratura del n. 9 ricade ora nel muro pubblicato. Cercare un documento datato per il frammento e, per il Redentore, un prospetto d’epoca, documenti sui rivestimenti e una quota di riferimento misurata."
+    },
+    {
+      "en": "The model omits the 1984–86 Lavraneri housing at draw 23 in 1913. Western Industry records the 1911 shed group there, the 45–47 m roof observation at draw 25 and the holds at draws 4, 5, 19, 29 and 30. Tie Stucky’s rear ranges to approved or executed plans before assigning wall lines, heights or construction phases.",
+      "it": "Il modello del 1913 omette le abitazioni del 1984–86 al Lavraneri, n. 23. La sezione westernIndustry riporta il gruppo di capannoni del 1911 al n. 23, il tratto di copertura di 45–47 m al n. 25 e le verifiche aperte ai nn. 4, 5, 19, 29 e 30. Per attribuire perimetri, altezze o fasi costruttive ai corpi posteriori del Molino Stucky occorrono piante approvate o eseguite."
+    },
+    {
+      "en": "Register the 1839–40 Sacca Fisola plans and the 1909 works parcel with permanent shore controls. Seek a complete southern frame or survey to date the gaps, northern warehouse and dry-land edges. Keep later housing proposals, construction and occupancy dated separately.",
+      "it": "Registrare le piante di Sacca Fisola del 1839–40 e la particella delle opere del 1909 con riferimenti stabili di riva. Cercare un fotogramma meridionale completo o un rilievo per datare le aperture d’acqua, il magazzino settentrionale e i margini emersi. Mantenere distinte le date di proposta, costruzione e occupazione delle abitazioni più tarde."
+    }
+  ],
+  "sources": {
+    "tardivo": {
+      "title": {
+        "en": "Tardivo balloon photoplan, 1911",
+        "it": "Fotopiano da pallone di Tardivo, 1911"
+      },
+      "url": "https://www.conoscerevenezia.it/?p=123301",
+      "credit": "Comune di Venezia, CC BY-NC-SA 4.0",
+      "image": "https://www.conoscerevenezia.it/wp-content/uploads/2026/01/Fotopiano-1911.jpg",
+      "sha256": "ce2bc2cd9fceba7d8384bdc843ffb37e59f0f557a586a7b532785c8f483b77ff"
+    },
+    "baedeker-plan": {
+      "title": {
+        "en": "Baedeker, Venice guidebook plan, 1913",
+        "it": "Baedeker, pianta di Venezia, 1913"
+      },
+      "url": "https://maps.lib.utexas.edu/maps/historical/venezia_italy_1913.jpg",
+      "sha256": "4589313dc262a6e2ee03fb5cb7bbc4563aa50e6512444553e306bc31031a6847"
+    },
+    "atlas-modern-massing": {
+      "title": {
+        "en": "Released atlas walls and generated roofs",
+        "it": "Muri pubblicati e coperture generate dall’atlante"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00/docs/city-geography.md"
+    },
+    "agea-2012": {
+      "title": {
+        "en": "AGEA 2012 orthophotography metadata",
+        "it": "Metadati delle ortofoto AGEA del 2012"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00/data/venice-aerial-dates.json"
+    },
+    "autochromes-1912": {
+      "title": {
+        "en": "October 1912 Venice autochromes inventory",
+        "it": "Inventario delle autocromie veneziane dell’ottobre 1912"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00/docs/period-appearance.md#october-1912-venice-autochromes"
+    },
+    "district-registration": {
+      "title": {
+        "en": "Giudecca district source and registration record",
+        "it": "Registro delle fonti e della georeferenziazione della Giudecca"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00/docs/district-work/giudecca.md#trace-references-and-registration"
+    },
+    "released-revisions": {
+      "title": {
+        "en": "Released land and water revision geometry",
+        "it": "Geometrie pubblicate delle revisioni di terra e acqua"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00/public/city/revisions.geojson",
+      "sha256": "c3480633fb3cc142c06ba41a27caead1f4c7b66c919f16d4a9b9240eed1d6e0d"
+    },
+    "redentore-photo": {
+      "title": {
+        "en": "Rijksmuseum RP-F-F02137, Redentore, 1851–1900",
+        "it": "Rijksmuseum RP-F-F02137, Redentore, 1851–1900"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Venezia-Chiesa_del_redentore_alla_Giudecca,_RP-F-F02137.jpg",
+      "credit": "Rijksmuseum, CC0"
+    },
+    "redentore-cisa": {
+      "title": {
+        "en": "CISA R0000105, measured plan, July 1961",
+        "it": "CISA R0000105, pianta rilevata, luglio 1961"
+      },
+      "url": "https://mediateca.palladiomuseum.org/palladio/immagine.php?id=6487"
+    },
+    "redentore-corner": {
+      "title": {
+        "en": "Corner account of the Redentore",
+        "it": "Notizie di Corner sul Redentore"
+      },
+      "url": "https://www.conoscerevenezia.it/?p=24543"
+    },
+    "redentore-history": {
+      "title": {
+        "en": "Redentore church history",
+        "it": "Storia della chiesa del Redentore"
+      },
+      "url": "https://www.venice-tourism.com/en/luoghi/dorsoduro-district/redentores-church"
+    },
+    "baedeker-c1886": {
+      "title": {
+        "en": "Baedeker guide map, c. 1886",
+        "it": "Pianta della guida Baedeker, ca. 1886"
+      },
+      "url": "https://www.loc.gov/item/2001620482/"
+    },
+    "sacca-housing": {
+      "title": {
+        "en": "Sacca Fisola reclamation and IACP housing chronology",
+        "it": "Cronologia delle bonifiche e delle abitazioni IACP a Sacca Fisola"
+      },
+      "url": "https://www.conoscerevenezia.it/?p=42565"
+    },
+    "sacca-fregnan": {
+      "title": {
+        "en": "Ex-Fregnan lot chronology",
+        "it": "Cronologia dei lotti ex Fregnan"
+      },
+      "url": "https://www.conoscerevenezia.it/?p=42609"
+    },
+    "san-biagio-1909": {
+      "title": {
+        "en": "Municipal sanitary station, 1909",
+        "it": "Stazione sanitaria comunale, 1909"
+      },
+      "url": "https://www.conoscerevenezia.it/?p=45973"
+    },
+    "campo-di-marte": {
+      "title": {
+        "en": "Campo di Marte, initial IACP lots",
+        "it": "Campo di Marte, primi lotti IACP"
+      },
+      "url": "https://www.conoscerevenezia.it/?p=43137"
+    },
+    "campo-di-marte-redevelopment": {
+      "title": {
+        "en": "Campo di Marte redevelopment",
+        "it": "Riqualificazione del Campo di Marte"
+      },
+      "url": "https://www.conoscerevenezia.it/?p=43133"
+    },
+    "junghans-history": {
+      "title": {
+        "en": "Junghans industrial chronology",
+        "it": "Cronologia industriale della Junghans"
+      },
+      "url": "https://www.conoscerevenezia.it/?p=5304"
+    },
+    "junghans-plan": {
+      "title": {
+        "en": "Zucchi, Junghans existing-state plan for later conversion",
+        "it": "Zucchi, stato di fatto della Junghans per la successiva riconversione"
+      },
+      "url": "https://www.zucchiarchitetti.com/projects/residential/er007/"
+    },
+    "stucky-history": {
+      "title": {
+        "en": "Molino Stucky construction and enlargement",
+        "it": "Costruzione e ampliamenti del Molino Stucky"
+      },
+      "url": "https://www.conoscerevenezia.it/?p=5314"
+    },
+    "stucky-proposal": {
+      "title": {
+        "en": "Wullekopf, proposed 8,000-ton silo, 1905",
+        "it": "Wullekopf, progetto di silo da 8.000 tonnellate, 1905"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:1905_Ernst_Wullekopf_watercolor_and_pen_on_cardboard_43_cm_x_53_cm_Projekt_zu_einem_Silospeicher_von_8000_Tonnen_f%C3%BCr_Herrn_G._Stucky_(Venedig).jpg"
+    },
+    "municipal-archive": {
+      "title": {
+        "en": "Venice municipal historical archive",
+        "it": "Archivio storico del Comune di Venezia"
+      },
+      "url": "https://www.comune.venezia.it/it/content/archivio-storico"
+    },
+    "osm-greenhouse": {
+      "title": {
+        "en": "Modern OSM greenhouse",
+        "it": "Serra nella cartografia OSM moderna"
+      },
+      "url": "https://www.openstreetmap.org/way/791786714",
+      "credit": "© OpenStreetMap contributors, ODbL 1.0"
+    },
+    "osm-kindergarten": {
+      "title": {
+        "en": "Modern OSM kindergarten",
+        "it": "Asilo nella cartografia OSM moderna"
+      },
+      "url": "https://www.openstreetmap.org/way/141985254",
+      "credit": "© OpenStreetMap contributors, ODbL 1.0"
+    },
+    "osm-bunker": {
+      "title": {
+        "en": "Modern OSM bunker locator",
+        "it": "Bunker nella cartografia OSM moderna"
+      },
+      "url": "https://www.openstreetmap.org/way/1278448411",
+      "credit": "© OpenStreetMap contributors, ODbL 1.0"
+    },
+    "cucchini-1905": {
+      "title": {
+        "en": "Cucchini, lagoon hydrographic chart published in 1905 (1:138,000)",
+        "it": "Cucchini, carta idrografica della laguna pubblicata nel 1905 (1:138.000)"
+      },
+      "url": "https://archive.org/details/CUB0222127/page/n30/mode/1up"
+    },
+    "tardivo-image": {
+      "title": {
+        "en": "1911 photoplan, full-resolution image",
+        "it": "Fotopiano del 1911, immagine a piena risoluzione"
+      },
+      "url": "https://www.conoscerevenezia.it/wp-content/uploads/2026/01/Fotopiano-1911.jpg"
+    },
+    "tramontin-boatyard": {
+      "title": {
+        "en": "Tramontin boatyard history",
+        "it": "Storia dello squero Tramontin"
+      },
+      "url": "https://www.conoscerevenezia.it/?p=46948"
+    },
+    "sousa-campo-di-marte": {
+      "title": {
+        "en": "Sousa, IACP chronology and Campo di Marte competition aerial",
+        "it": "Sousa, cronologia IACP e veduta aerea del concorso per Campo di Marte"
+      },
+      "url": "https://hdl.handle.net/10216/118120"
+    },
+    "cca-campo-di-marte": {
+      "title": {
+        "en": "CCA, 1984–85 Campo di Marte competition records",
+        "it": "CCA, documenti del concorso per Campo di Marte del 1984–85"
+      },
+      "url": "https://www.cca.qc.ca/en/search/details/collection/object/485074"
+    },
+    "gabbiano-site": {
+      "title": {
+        "en": "Mapped Gabbiano nursery site",
+        "it": "Sede cartografata dell’asilo nido Gabbiano"
+      },
+      "url": "https://www.openstreetmap.org/way/925917363"
+    },
+    "lavraneri-iacp": {
+      "title": {
+        "en": "ArchiDiAP · Gino Valle’s IACP housing, 1984–86",
+        "it": "ArchiDiAP · Abitazioni IACP di Gino Valle, 1984–86"
+      },
+      "url": "https://archidiap.com/opera/complesso-di-abitazioni-popolari-alla-giudecca/"
+    },
+    "lavraneri-iacp-plan": {
+      "title": {
+        "en": "IACP ground-floor plan, L’industria delle costruzioni 186, 1987",
+        "it": "Pianta IACP del piano terra, L’industria delle costruzioni 186, 1987"
+      },
+      "url": "https://archidiap.com/beta/assets/uploads/2018/04/Giudecca_PT-1200x849.jpg"
+    },
+    "lavraneri-iacp-aerial": {
+      "title": {
+        "en": "IACP estate from the air, Lotus International 51, 1986",
+        "it": "Vista aerea del complesso IACP, Lotus International 51, 1986"
+      },
+      "url": "https://archidiap.com/beta/assets/uploads/2018/04/40287993742_037625b016_z.jpg"
+    },
+    "stucky-first-mill": {
+      "title": {
+        "en": "First Stucky mill, c. 1886 guide tracing",
+        "it": "Primo Molino Stucky, tracciato della guida del ca. 1886"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00/data/district-work/giudecca-molini-stucky-c1886.json"
+    },
+    "stucky-academy": {
+      "title": {
+        "en": "Accademia di Modena · Stucky mill chronology",
+        "it": "Accademia di Modena · Cronologia del Molino Stucky"
+      },
+      "url": "https://accademiasla-mo.it/it/news/il-molino-stucky-l-evoluzione-di-un-complesso-produttivo-veneziano"
+    },
+    "baedeker-1903": {
+      "title": {
+        "en": "Baedeker, 1903 Venice plate",
+        "it": "Baedeker, tavola di Venezia del 1903"
+      },
+      "url": "https://archive.org/details/italyhandbookfor00karl_1/page/n401/mode/1up"
+    },
+    "baedeker-1909": {
+      "title": {
+        "en": "Baedeker, 1909 Venice plate",
+        "it": "Baedeker, tavola di Venezia del 1909"
+      },
+      "url": "https://archive.org/details/italyfromalpston0000unse/page/n147/mode/1up"
+    },
+    "junghans-existing-plan": {
+      "title": {
+        "en": "CZA · Existing-condition plan, 1996–97 competition record",
+        "it": "CZA · Pianta dello stato di fatto, concorso del 1996–97"
+      },
+      "url": "https://www.zucchiarchitetti.com/projects/urban-design/pu002/"
+    },
+    "junghans-schools": {
+      "title": {
+        "en": "Giudecca schools · Project approved 8 May 1907",
+        "it": "Scuole della Giudecca · Progetto approvato l’8 maggio 1907"
+      },
+      "url": "https://www.conoscerevenezia.it/?p=42617"
+    },
+    "convertite-garden": {
+      "title": {
+        "en": "Prison garden project, started 1994",
+        "it": "Progetto di coltivazione nel carcere, avviato nel 1994"
+      },
+      "url": "https://www.rioteradeipensieri.org/en/what-we-do/organic-produce-garden/"
+    },
+    "lavraneri-roof-modern": {
+      "title": {
+        "en": "Present Lavraneri outline, OSM way 791786729",
+        "it": "Sagoma odierna al Lavraneri, tracciato OSM 791786729"
+      },
+      "url": "https://www.openstreetmap.org/way/791786729"
+    },
+    "convertite-south-roof": {
+      "title": {
+        "en": "Modern southern outbuilding, OSM way 138843486",
+        "it": "Annesso meridionale moderno, tracciato OSM 138843486"
+      },
+      "url": "https://www.openstreetmap.org/way/138843486"
+    },
+    "convertite-shore-roof": {
+      "title": {
+        "en": "Modern shore range, OSM way 791786711",
+        "it": "Corpo moderno presso la riva, tracciato OSM 791786711"
+      },
+      "url": "https://www.openstreetmap.org/way/791786711"
+    }
+  },
+  "easternShore": {
+    "research": {
+      "commit": "e9907ea5",
+      "workpaper": ".worktrees/merged-delegate-evidence/giudecca-1913-eastern-shore-and-campo.md",
+      "fixedPacket": ".worktrees/merged-delegate-evidence/giudecca-1913-fixed-packet.md"
+    },
+    "editionSlot": 5,
+    "note": {
+      "en": "Six stock volumes and their roofs are omitted, and the Gabbiano bar at draw 26 is provisionally withheld. This leaves local volumes unmodeled. The 1911 photoplan and the 1913 guide support cultivated and mixed rear ground at sector scale. The hydrographic chart published in 1905 shows the general shape of the eastern peninsula. Its survey date is unspecified, and the scale cannot resolve a parcel. The 1915 boatyard authorization, 1919–21 IACP phase and 1931 extension concern later works. The earlier lot lines, shoreline and fill dates remain open. The releasedModel fields and tile counts record the frozen audit baseline.",
+      "it": "Sei volumi indicativi e le loro coperture sono omessi. Il corpo Gabbiano del n. 26 è escluso in via provvisoria. I volumi locali restano senza modello. Il fotopiano del 1911 e la guida del 1913 documentano orti e terreni misti sul retro a scala di settore. La carta idrografica pubblicata nel 1905 mostra la forma generale della penisola orientale. La data del rilievo è ignota e la scala non consente di distinguere le particelle. L’autorizzazione dello squero del 1915, la fase IACP del 1919–21 e l’ampliamento del 1931 riguardano opere successive. Restano da verificare i limiti dei lotti, la linea di riva e le date di interramento. I campi releasedModel e i conteggi dei tasselli documentano il modello di riferimento del campione fissato."
+    },
+    "gradeOrder": [
+      "position",
+      "wallFootprint",
+      "height",
+      "roof",
+      "wallMaterials",
+      "trim",
+      "openings",
+      "exactFeatureDate"
+    ],
+    "grades": [
+      "C",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+    ],
+    "registration": {
+      "coefficientOrder": [
+        "a",
+        "b",
+        "e0",
+        "s0"
+      ],
+      "fits": {
+        "E": [
+          0.517136246,
+          0.202265148,
+          -142.062118,
+          -2505.663565
+        ],
+        "F": [
+          0.516531967,
+          0.207413215,
+          -127.36566,
+          -2528.055068
+        ],
+        "G": [
+          0.499419145,
+          0.136824189,
+          -306.573553,
+          -2199.068283
+        ]
+      },
+      "distanceFitOrder": [
+        "E",
+        "F",
+        "G"
+      ],
+      "note": {
+        "en": "Signed distances are rounded photo comparisons, positive waterward. E and F are local fits. G is a ground-only stress test. E misses the held-out quay bend by 17.9 m. E, F and G miss the approximate eastern court by 44.3, 47.1 and 99.6 m. These offsets describe individual checks. The photoplan seam near x = 4313 intersects the apparent bank near y = 3550–3597.",
+        "it": "Le distanze con segno sono confronti arrotondati con il fotopiano, positivi verso l’acqua. E e F sono allineamenti locali. G è una prova di sensibilità con soli punti a terra. Lo scarto di E alla svolta di riva esclusa dall’allineamento è 17,9 m. Gli scarti di E, F e G presso la corte orientale approssimata sono 44,3, 47,1 e 99,6 m. Gli scarti riguardano i singoli controlli. La giunzione del fotopiano presso x = 4313 interseca la riva apparente attorno a y = 3550–3597."
+      }
+    },
+    "sites": {
+      "osm-19269850-c3bc16dc4a18df12": {
+        "draw": 1,
+        "model": "omitted",
+        "title": {
+          "en": "Eastern extension, U-shaped block",
+          "it": "Ampliamento orientale, isolato a U"
+        },
+        "note": {
+          "en": "The 1911 photoplan puts the anchor 75–80 m offshore in the two local fits. The guide also places it offshore, and later aerials locate the U on the modern eastern extension. In fit E the nearest end is only 25 m beyond the apparent bank. The earlier edge and the status of that end remain open pending reclamation and building plans for Calle Saon and Campalto.",
+          "it": "Nei due allineamenti locali del fotopiano del 1911 il punto cade 75–80 m al largo. Anche la guida lo colloca in acqua. Le riprese più tarde situano l’isolato a U sull’ampliamento orientale moderno. Con l’allineamento E l’estremità più vicina cade a soli 25 m dalla riva apparente. Il margine storico e la natura del terreno presso quell’estremità restano da verificare negli atti di bonifica ed edilizi di Calle Saon e Campalto."
+        },
+        "anchorWaterwardMeters": [
+          75,
+          80,
+          126
+        ],
+        "ringWaterwardMeters": [
+          [
+            25,
+            93
+          ],
+          [
+            29,
+            98
+          ],
+          [
+            76,
+            144
+          ]
+        ],
+        "sourceIds": [
+          "tardivo-image",
+          "baedeker-plan",
+          "cucchini-1905",
+          "agea-2012",
+          "municipal-archive"
+        ]
+      },
+      "osm-23828290-0bdce4fe47a4761a": {
+        "draw": 3,
+        "model": "omitted",
+        "title": {
+          "en": "Campalto industrial envelope",
+          "it": "Ingombro industriale di Campalto"
+        },
+        "note": {
+          "en": "The anchor lies 60–65 m offshore in the local photoplan fits. The nearest tip is 33 m beyond the apparent bank in fit E, and the 1913 guide marks a narrow coloured range nearby. An older shore building is possible. Match the 1915 Tramontin squero concession at civic 935A and the separate foundry grants at civic 934 to their plans before assigning any outline. The concession dates authorization, and the date and extent of any fill remain open.",
+          "it": "Nei due allineamenti locali del fotopiano il punto cade 60–65 m al largo. Con l’allineamento E l’estremità più vicina cade a 33 m dalla riva apparente. La guida del 1913 raffigura una stretta fascia colorata nelle vicinanze. È possibile una costruzione di riva più antica. Servono le piante della concessione del 1915 per lo squero Tramontin al civico 935A e dei separati atti per la fonderia al civico 934. La concessione data l’autorizzazione. Data ed estensione di eventuali interramenti restano aperte."
+        },
+        "anchorWaterwardMeters": [
+          60,
+          65,
+          96
+        ],
+        "ringWaterwardMeters": [
+          [
+            33,
+            104
+          ],
+          [
+            40,
+            109
+          ],
+          [
+            65,
+            148
+          ]
+        ],
+        "sourceIds": [
+          "tardivo-image",
+          "baedeker-plan",
+          "tramontin-boatyard",
+          "campo-di-marte",
+          "municipal-archive"
+        ]
+      },
+      "osm-20804210-6788b4e20ae19c40": {
+        "draw": 10,
+        "model": "omitted",
+        "title": {
+          "en": "Campo di Marte housing return",
+          "it": "Risvolto residenziale di Campo di Marte"
+        },
+        "note": {
+          "en": "The whole outline falls inland across cultivated divisions and mixed rear ground in both local photoplan fits and stays inland in the stress test. The guide marks gardens in this sector. A short bar is visible beside a housing court in later aerials. The 1919–21 IACP programme dates the group. Its signed plan and building list are needed to date this individual return.",
+          "it": "L’intera sagoma ricade nell’entroterra, tra suddivisioni coltivate e terreni misti sul retro, sia nei due allineamenti locali del fotopiano sia nella prova di sensibilità. La guida indica orti in questo settore. Nelle riprese più tarde si vede un breve corpo accanto a una corte residenziale. Il programma IACP del 1919–21 data il complesso. Per datare il singolo risvolto occorrono la pianta firmata e l’elenco dei fabbricati."
+        },
+        "anchorWaterwardMeters": [
+          -88,
+          -83,
+          -46
+        ],
+        "ringWaterwardMeters": [
+          [
+            -98,
+            -79
+          ],
+          [
+            -92,
+            -74
+          ],
+          [
+            -57,
+            -36
+          ]
+        ],
+        "sourceIds": [
+          "tardivo-image",
+          "baedeker-plan",
+          "campo-di-marte",
+          "sousa-campo-di-marte",
+          "agea-2012"
+        ]
+      },
+      "osm-19269850-fc650c387607e7e5": {
+        "draw": 18,
+        "model": "omitted",
+        "title": {
+          "en": "Shore volume at Calle Michelangelo",
+          "it": "Volume di riva presso Calle Michelangelo"
+        },
+        "note": {
+          "en": "The entire wall outline lies at least 83 m waterward of the apparent 1911 bank in fit E. Fit F and the stress test put it farther offshore. The 1913 guide also locates the anchor in water. This is the strongest whole-footprint water conflict in the sample. The quay, any foundation or shed and the southern end of Calle Michelangelo need a dated plan and a separate check from draw 3.",
+          "it": "L’intera sagoma muraria cade almeno 83 m al largo della riva apparente del 1911 con l’allineamento E. L’allineamento F e la prova di sensibilità la collocano ancora più al largo. Anche la guida del 1913 pone il punto in acqua. È il contrasto con l’acqua più marcato del campione per un’intera sagoma. Per la banchina, eventuali fondazioni o tettoie e il tratto meridionale di Calle Michelangelo serve una pianta datata e una verifica distinta dal n. 3."
+        },
+        "anchorWaterwardMeters": [
+          91,
+          96,
+          135
+        ],
+        "ringWaterwardMeters": [
+          [
+            83,
+            99
+          ],
+          [
+            88,
+            105
+          ],
+          [
+            127,
+            143
+          ]
+        ],
+        "sourceIds": [
+          "tardivo-image",
+          "baedeker-plan",
+          "cucchini-1905",
+          "municipal-archive"
+        ]
+      },
+      "osm-20804210-37c1471ceb986023": {
+        "draw": 22,
+        "model": "omitted",
+        "title": {
+          "en": "Short light roof at Campo di Marte",
+          "it": "Breve copertura chiara a Campo di Marte"
+        },
+        "note": {
+          "en": "A shorter, light-toned roof is visible in the 1911 photoplan crop from (4320, 3320) to (4388, 3390), beside open ground. It partly overlaps the long housing outline in fit E. Fit F shifts the outline toward the bank, and the stress test changes the anchor’s side of the shore. The roof’s owner, ground outline, dimensions and continuity into 1913 remain unresolved.",
+          "it": "Nel ritaglio del fotopiano del 1911 da (4320, 3320) a (4388, 3390) si vede una breve copertura chiara accanto a terreno aperto. Con l’allineamento E si sovrappone in parte alla lunga sagoma residenziale. L’allineamento F sposta la sagoma verso la riva e nella prova di sensibilità il punto passa dall’altro lato della riva. Restano da definire la proprietà della copertura, il perimetro a terra, le misure e la permanenza nel 1913."
+        },
+        "anchorWaterwardMeters": [
+          -25,
+          -20,
+          15
+        ],
+        "ringWaterwardMeters": [
+          [
+            -50,
+            -1
+          ],
+          [
+            -45,
+            4
+          ],
+          [
+            -8,
+            39
+          ]
+        ],
+        "sourceIds": [
+          "tardivo-image",
+          "baedeker-plan",
+          "campo-di-marte",
+          "agea-2012"
+        ],
+        "roofObservation": {
+          "sourceId": "tardivo-image",
+          "sourceDate": 1911,
+          "pixelCrop": [
+            [
+              4320,
+              3320
+            ],
+            [
+              4388,
+              3390
+            ]
+          ]
+        }
+      },
+      "osm-23758100-621e59d089cb903a": {
+        "draw": 24,
+        "model": "omitted",
+        "title": {
+          "en": "Campo di Marte redevelopment, L-shaped block",
+          "it": "Riqualificazione di Campo di Marte, isolato a L"
+        },
+        "note": {
+          "en": "The modern L straddles the 1911 bank in both local fits. The guide puts the anchor in the cultivated sector. The August 1996 and July 1998 aerials show a group around a court where the 2012 aerial shows the L. Bertanza’s reported 1931 IACP extension is a lead for the earlier court. The pre-demolition lot, replacement ATER lot, early bank and internal wall lines remain open.",
+          "it": "La L moderna attraversa la riva del 1911 nei due allineamenti locali. La guida colloca il punto nel settore coltivato. Le riprese aeree di agosto 1996 e luglio 1998 mostrano un gruppo attorno a una corte dove la ripresa del 2012 mostra la L. L’ampliamento IACP del 1931 attribuito a Bertanza è una pista per la corte precedente. Restano da verificare il lotto prima della demolizione, il lotto sostitutivo ATER, la riva più antica e le divisioni murarie interne."
+        },
+        "anchorWaterwardMeters": [
+          12,
+          17,
+          62
+        ],
+        "ringWaterwardMeters": [
+          [
+            -48,
+            32
+          ],
+          [
+            -43,
+            37
+          ],
+          [
+            -1,
+            82
+          ]
+        ],
+        "sourceIds": [
+          "tardivo-image",
+          "baedeker-plan",
+          "campo-di-marte",
+          "sousa-campo-di-marte",
+          "cca-campo-di-marte",
+          "agea-2012"
+        ]
+      },
+      "osm-23828290-103473736392c1dd": {
+        "draw": 26,
+        "model": "provisionally-withheld",
+        "title": {
+          "en": "Gabbiano nursery bar",
+          "it": "Corpo dell’asilo nido Gabbiano"
+        },
+        "note": {
+          "en": "The nursery is provisionally withheld in 1913. Its anchor is 49–54 m waterward in the local photoplan fits and near water at the guide’s lower margin. The nearest point approaches 42 m of the apparent bank, within the 44.3 m eastern court check error, and the photo seam crosses the search area. Match the Gabbiano lot to nursery and reclamation records. The documented 1928–30 Immacolata di Lourdes asylum is a separate archival lead.",
+          "it": "Il corpo dell’asilo è escluso in via provvisoria nel 1913. Nei due allineamenti locali del fotopiano il punto cade 49–54 m al largo e nella guida è vicino all’acqua al margine inferiore. Il punto più vicino alla riva apparente dista 42 m, entro lo scarto di 44,3 m del controllo presso la corte orientale. La giunzione del fotopiano attraversa la zona. Il lotto Gabbiano va identificato negli atti dell’asilo e di bonifica. L’asilo Immacolata di Lourdes, documentato nel 1928–30, è una pista archivistica distinta."
+        },
+        "anchorWaterwardMeters": [
+          49,
+          54,
+          83
+        ],
+        "ringWaterwardMeters": [
+          [
+            42,
+            56
+          ],
+          [
+            47,
+            60
+          ],
+          [
+            75,
+            90
+          ]
+        ],
+        "sourceIds": [
+          "tardivo-image",
+          "baedeker-plan",
+          "gabbiano-site",
+          "osm-kindergarten",
+          "campo-di-marte",
+          "municipal-archive"
+        ]
+      }
+    }
+  },
+  "westernIndustry": {
+    "research": {
+      "commit": "c041c997575f53d09d147da167f985b8c20eb021",
+      "workpaper": ".worktrees/merged-delegate-evidence/giudecca-1913-western-industrial-ranges.md"
+    },
+    "editionSlot": 5,
+    "note": {
+      "en": "Draw 23 records a documented modern building omission. The other six sites retain schematic stock geometry. Exact 1913 walls, heights, complete roof profiles, coverings, materials, finishes, trim, openings and continuity remain grade D. Grade C applies to the photographed roof groups at draws 23 and 29 and the partial roof at draw 25.",
+      "it": "Al n. 23 si omette un edificio moderno documentato. Negli altri sei siti la geometria resta indicativa. Per il 1913 restano di grado D perimetri murari, altezze, profili completi dei tetti, manti, materiali, finiture, cornici, aperture e continuità. Sono di grado C i gruppi di coperture fotografati ai nn. 23 e 29 e il tratto di copertura al n. 25."
+    },
+    "registration": {
+      "sourceId": "tardivo-image",
+      "note": {
+        "en": "W2 and J2 use the same photoplan pixel origin and metre plane as the fixed audit fits W and M. Relief, seams and control choice affect the projected bounds.",
+        "it": "W2 e J2 usano la stessa origine in pixel e lo stesso piano metrico degli allineamenti W e M della verifica iniziale. Rilievo, giunzioni e scelta dei punti di controllo incidono sui limiti proiettati."
+      },
+      "W2": {
+        "a": 0.6286601,
+        "b": 0.2854719,
+        "e0": -295.8103015,
+        "s0": -3209.8186741,
+        "heldOutMeters": [
+          14.2,
+          11.3,
+          19.2
+        ]
+      },
+      "J2": {
+        "a": 0.6703457,
+        "b": 0.2633849,
+        "e0": -494.9496421,
+        "s0": -3313.8978244,
+        "heldOutMeters": [
+          13.8,
+          13.6
+        ]
+      }
+    },
+    "stuckyPhases": {
+      "note": {
+        "en": "The 1883–84 notices place Stucky and Samassa’s works at San Biagio. The flat c. 1886 hatch depicts the first mill group at guide scale. Accounts differ on the early bodies and the reported second mill of 1890. The 1895–97 silo campaign, Wullekopf’s 1905 proposal, reported 1907 works and 1920–25 warehouse extension have distinct evidence. Similar 1903 and 1909 guide plates locate the mill at guide scale. A dated works or land plan is needed to assign the 1911 rear ranges to a construction phase.",
+        "it": "Le notizie del 1883–84 localizzano le opere di Stucky e Samassa a San Biagio. Il retino del ca. 1886 rappresenta il primo nucleo alla scala della guida. Le ricostruzioni divergono sui primi corpi e sul secondo mulino riferito al 1890. La campagna dei silos del 1895–97, la proposta di Wullekopf del 1905, le opere riferite al 1907 e l’ampliamento del magazzino del 1920–25 hanno riscontri distinti. Le simili tavole del 1903 e del 1909 localizzano il mulino alla scala della guida. Serve una pianta datata delle opere o dei terreni per attribuire a una fase i corpi posteriori fotografati nel 1911."
+      },
+      "sourceIds": [
+        "stucky-first-mill",
+        "stucky-history",
+        "stucky-academy",
+        "stucky-proposal",
+        "baedeker-1903",
+        "baedeker-1909",
+        "municipal-archive"
+      ]
+    },
+    "sites": {
+      "osm-1388413220-6ca34b880f86079a": {
+        "draw": 23,
+        "model": "omitted",
+        "title": {
+          "en": "Lavraneri IACP row and 1911 shed group",
+          "it": "Fila IACP al Lavraneri e gruppo di capannoni del 1911"
+        },
+        "note": {
+          "en": "Gino Valle’s IACP estate was built in 1984–86. The ground-floor plan shows the four-unit row at lower right. The 1986 aerial and 2012 image locate the same row. The atlas omits this stock outline and roof in 1913. The 1911 photoplan records a broader group of parallel industrial roofs here. Shed divisions, ground walls, heights, ownership and attribution to a Stucky phase remain open.",
+          "it": "Il complesso IACP di Gino Valle fu costruito nel 1984–86. La pianta del piano terra mostra la fila di quattro unità in basso a destra, riconoscibile anche nella fotografia aerea del 1986 e nell’immagine del 2012. L’atlante omette questa sagoma e la relativa copertura nel 1913. Il fotopiano del 1911 documenta qui un gruppo più ampio di tetti industriali paralleli. Restano aperti le divisioni tra capannoni, i muri a terra, le altezze, la proprietà e l’attribuzione a una fase del Molino Stucky."
+        },
+        "sourceIds": [
+          "lavraneri-iacp",
+          "lavraneri-iacp-plan",
+          "lavraneri-iacp-aerial",
+          "agea-2012",
+          "tardivo-image",
+          "stucky-history"
+        ],
+        "housing": {
+          "designYears": [
+            1980,
+            1986
+          ],
+          "constructionYears": [
+            1984,
+            1986
+          ],
+          "planPublicationYear": 1987,
+          "planPixelCrop": [
+            [
+              550,
+              577
+            ],
+            [
+              980,
+              671
+            ]
+          ],
+          "aerialYear": 1986,
+          "aerialPixelCrop": [
+            [
+              263,
+              251
+            ],
+            [
+              392,
+              328
+            ]
+          ]
+        },
+        "roofObservation": {
+          "sourceId": "tardivo-image",
+          "sourceDate": 1911,
+          "grade": "C",
+          "scope": "roof-group",
+          "pixelEnvelope": [
+            [
+              2056,
+              4096
+            ],
+            [
+              2133,
+              4094
+            ],
+            [
+              2218,
+              4094
+            ],
+            [
+              2221,
+              4155
+            ],
+            [
+              2056,
+              4154
+            ]
+          ],
+          "boundsWgs84": {
+            "W": [
+              12.3176501,
+              45.4256964,
+              12.3191597,
+              45.4264262
+            ],
+            "W2": [
+              12.3175791,
+              45.4256739,
+              12.3191019,
+              45.4264303
+            ]
+          }
+        }
+      },
+      "osm-1388412270-f17c4cb851aa0d92": {
+        "draw": 25,
+        "model": "held",
+        "title": {
+          "en": "Partial Lavraneri roof bar",
+          "it": "Tratto di copertura al Lavraneri"
+        },
+        "note": {
+          "en": "Two tone breaks register a light roof bar about 45–47 m long in the 1911 photoplan under fits W and W2. It approaches the yard and canal on the Lavraneri side. The northern return, ridge, exact walls and height remain open. The c. 1886 guide hatch lies apart from both western outlines. The 1905 silo proposal, reported 1907 works and 1920–25 extension leave the roof bar’s attribution and 1913 continuity unresolved.",
+          "it": "Due stacchi di tono individuano nel fotopiano del 1911 un tratto di copertura chiara lungo circa 45–47 m con W e W2. Si avvicina al piazzale e al canale dal lato del Lavraneri. Restano da definire il risvolto a nord, il colmo, il perimetro murario e l’altezza. Il retino del ca. 1886 è distinto da entrambe le sagome occidentali. La proposta del silo del 1905, le opere riferite al 1907 e l’ampliamento del 1920–25 lasciano aperte l’attribuzione e la permanenza del tratto nel 1913."
+        },
+        "sourceIds": [
+          "tardivo-image",
+          "lavraneri-roof-modern",
+          "stucky-first-mill",
+          "stucky-history",
+          "stucky-proposal"
+        ],
+        "roofObservation": {
+          "sourceId": "tardivo-image",
+          "sourceDate": 1911,
+          "grade": "C",
+          "scope": "partial-roof",
+          "apparentLengthMeters": [
+            45,
+            47
+          ],
+          "pixelLines": [
+            [
+              [
+                2048,
+                3960
+              ],
+              [
+                2116,
+                3958
+              ]
+            ],
+            [
+              [
+                2048,
+                3944
+              ],
+              [
+                2114,
+                3942
+              ]
+            ]
+          ],
+          "boundsWgs84": {
+            "W": [
+              12.3182497,
+              45.4270618,
+              12.3188427,
+              45.4273042
+            ],
+            "W2": [
+              12.3182236,
+              45.4270557,
+              12.3188205,
+              45.4273092
+            ]
+          },
+          "stockWallOverlapPercent": {
+            "W": 69,
+            "W2": 64
+          }
+        }
+      },
+      "osm-1388412270-223da441a639b4ab": {
+        "draw": 29,
+        "model": "held",
+        "title": {
+          "en": "Pallada bank roof group",
+          "it": "Gruppo di coperture sulla riva della Pallada"
+        },
+        "note": {
+          "en": "The 1911 photoplan shows roof or yard edges on the south bank of Rio della Pallada. Fit J2 shifts the modern outline 11.8 m inland relative to M. The CZA existing-condition plan associated with the 1996–97 competition shows a continuous north factory range. The exact 1913 wall, division, height and construction date remain open.",
+          "it": "Il fotopiano del 1911 mostra bordi di coperture o corti sulla riva sud del rio della Pallada. J2 sposta la sagoma moderna di 11,8 m verso l’interno rispetto a M. La pianta dello stato di fatto CZA, del concorso del 1996–97, mostra un corpo di fabbrica settentrionale continuo. Restano aperti il perimetro esatto nel 1913, la suddivisione, l’altezza e la data di costruzione."
+        },
+        "sourceIds": [
+          "tardivo-image",
+          "junghans-existing-plan",
+          "junghans-plan",
+          "junghans-history"
+        ],
+        "roofObservation": {
+          "sourceId": "tardivo-image",
+          "sourceDate": 1911,
+          "grade": "C",
+          "scope": "roof-group",
+          "pixelLines": [
+            [
+              [
+                3024,
+                3937
+              ],
+              [
+                3059,
+                3927
+              ]
+            ],
+            [
+              [
+                3070,
+                3926
+              ],
+              [
+                3125,
+                3914
+              ]
+            ]
+          ],
+          "apparentLengthsMeters": [
+            [
+              26,
+              26
+            ],
+            [
+              40,
+              41
+            ]
+          ],
+          "fitShiftMeters": 11.8
+        }
+      },
+      "osm-23827960-070a460089f3ab14": {
+        "draw": 30,
+        "model": "held",
+        "title": {
+          "en": "School-side yard and later L-shaped outline",
+          "it": "Area presso le scuole e sagoma a L più tarda"
+        },
+        "note": {
+          "en": "The 1911 fits place the outline across mixed garden and yard ground near the school enclosure. The school project was approved on 8 May 1907. The later CZA plan places the L on the school-ground side. The modern map identifies an abandoned bunker. The reported 1943 works date the semicircular factory farther east. The L’s walls, height, use and date remain open.",
+          "it": "Gli allineamenti del 1911 collocano la sagoma tra orto e corte, presso il recinto scolastico. Il progetto delle scuole fu approvato l’8 maggio 1907. La pianta CZA più tarda colloca la L sul lato delle scuole. La mappa moderna indica un bunker abbandonato. Le opere riferite al 1943 riguardano la fabbrica semicircolare più a est. Restano aperti il perimetro, l’altezza, l’uso e la data della L."
+        },
+        "sourceIds": [
+          "tardivo-image",
+          "junghans-schools",
+          "junghans-existing-plan",
+          "osm-bunker",
+          "junghans-history"
+        ]
+      },
+      "osm-7917867142-19c04422da87f907": {
+        "draw": 4,
+        "model": "held",
+        "title": {
+          "en": "Convertite rear garden",
+          "it": "Orto dietro le Convertite"
+        },
+        "note": {
+          "en": "The 1911 photoplan locates cultivation and the Convertite rear court. The 1913 guide labels the prison. The prison garden project began in 1994 and the present greenhouse was mapped in 2020. Its installation date, 1913 wall lines and height remain open.",
+          "it": "Il fotopiano del 1911 localizza il terreno coltivato e la corte interna delle Convertite. La guida del 1913 indica il carcere. Il progetto dell’orto carcerario iniziò nel 1994 e la serra odierna fu mappata nel 2020. Restano aperti la data d’installazione, il perimetro murario nel 1913 e l’altezza."
+        },
+        "sourceIds": [
+          "tardivo-image",
+          "baedeker-plan",
+          "convertite-garden",
+          "osm-greenhouse"
+        ]
+      },
+      "osm-1388413220-d1b4dc2e316ea2c8": {
+        "draw": 5,
+        "model": "held",
+        "title": {
+          "en": "Cultivated plots behind the Convertite yards",
+          "it": "Appezzamenti coltivati dietro le corti delle Convertite"
+        },
+        "note": {
+          "en": "The 1911 photoplan shows cultivated rear ground and plot divisions in W and a plot or lane transition in W2. The 11.5 m fit shift is comparable to the short dimension of the modern outbuilding. A coherent roof, exact walls, height and construction by 1913 remain unverified.",
+          "it": "Il fotopiano del 1911 mostra terreno coltivato e divisioni tra appezzamenti con W, e un margine di appezzamento o passaggio con W2. Lo spostamento di 11,5 m è paragonabile al lato corto dell’annesso moderno. Una copertura riconoscibile, il perimetro, l’altezza e la costruzione entro il 1913 restano da verificare."
+        },
+        "sourceIds": [
+          "tardivo-image",
+          "agea-2012",
+          "convertite-south-roof"
+        ]
+      },
+      "osm-1388413220-c15482248d960440": {
+        "draw": 19,
+        "model": "held",
+        "title": {
+          "en": "Convertite shore working ground",
+          "it": "Area di lavoro sulla riva delle Convertite"
+        },
+        "note": {
+          "en": "The 1911 western fits place the site by bright working ground and the shore-yard or enclosure break. The 2012 image identifies a small gabled industrial range in the modern comparison. The 1913 wall returns, height, construction date and workshop or dock use remain open.",
+          "it": "Gli allineamenti occidentali del 1911 collocano il sito presso una chiara area di lavoro e il margine tra riva, corte e recinto. L’immagine del 2012 individua un piccolo corpo industriale moderno con tetto a due falde. Restano aperti i risvolti murari, l’altezza, la data di costruzione e l’uso come officina o struttura di riva nel 1913."
+        },
+        "sourceIds": [
+          "tardivo-image",
+          "agea-2012",
+          "convertite-shore-roof",
+          "municipal-archive"
+        ]
+      }
+    }
+  }
+}

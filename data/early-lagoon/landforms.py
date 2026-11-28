@@ -14,13 +14,13 @@ LEVELS = {
     "1500": (-0.8, -0.65, -0.45),
 }
 
-MEDIEVAL_PACKET = Path(__file__).resolve().parents[1] / "early-medieval.json"
-MEDIEVAL_RIALTO = {
+MEDIEVAL_PACKET = json.loads(
+    (Path(__file__).resolve().parents[1] / "early-medieval.json").read_text(encoding="utf-8")
+)
+MEDIEVAL_SURFACES = {
     feature["properties"]["id"]: feature["geometry"]["coordinates"]
-    for feature in json.loads(MEDIEVAL_PACKET.read_text(encoding="utf-8"))["features"]
-    if feature["properties"]["id"] in {
-        "medieval-rialto-west-bank", "medieval-rialto-east-bank", "medieval-grand-canal",
-    }
+    for feature in MEDIEVAL_PACKET["features"]
+    if feature["properties"]["kind"] in {"land", "marsh", "water"}
 }
 
 TORCELLO_EXCAVATION_VICINITY = [
@@ -170,7 +170,7 @@ LAND_FORMS = [
     ]),
     # The 421 Sparesera marker sits over the regional model. The excavated
     # raised ground lacks a registered shoreline and site elevation for 421.
-    ("lio-piccolo-bank", "Lio Piccolo excavated bank vicinity", "Area della riva scavata di Lio Piccolo",
+    ("lio-piccolo-bank", "Lio Piccolo site vicinity", "Dintorni del sito di Lio Piccolo",
      "lio-villa north2025", (None,.51,None,None,None,None), [
         (12.48258,45.49296),(12.48277,45.49288),(12.48302,45.49295),
         (12.48298,45.49318),(12.48268,45.49316),
@@ -193,9 +193,38 @@ LAND_FORMS = [
     ]),
     # Reuse the principal banks and canal in the dated Rialto packet.
     ("rialto-west-bank", "Rialto market bank", "Riva del mercato di Rialto", "med-dorigo med-paolino",
-     (None,None,None,None,.8,.8,None), MEDIEVAL_RIALTO["medieval-rialto-west-bank"][0]),
+     (None,None,None,None,.8,.8,None), MEDIEVAL_SURFACES["medieval-rialto-west-bank"][0]),
     ("rialto-east-bank", "Rialto east bank", "Riva orientale di Rialto", "med-dorigo med-paolino",
-     (None,None,None,None,.8,.8,None), MEDIEVAL_RIALTO["medieval-rialto-east-bank"][0][0]),
+     (None,None,None,None,.8,.8,None), MEDIEVAL_SURFACES["medieval-rialto-east-bank"][0][0]),
+    # The tidal apron replaces the regional Dorsoduro surface where it runs
+    # across the west mouth or south of the dated Giudecca channel.
+    ("giudecca-shoals", "Giudecca tidal flats", "Velme della Giudecca",
+     "giudecca-settlement giudecca-woodcut", (None,None,None,None,-.24,-.26,None), [
+        (12.308,45.4325),(12.312,45.43225),(12.317,45.431),(12.321,45.4299),
+        (12.324,45.4285),(12.3313,45.427),(12.3381,45.42655),(12.342,45.42735),
+        (12.342,45.425),(12.334,45.4241),(12.3282,45.4239),(12.32,45.42465),
+        (12.310,45.4248),
+    ]),
+    ("giudecca-back-marsh", "Marsh behind Spinale", "Barena alle spalle di Spinale",
+     "giudecca-settlement giudecca-woodcut", (None,None,None,None,.10,.10,None),
+     MEDIEVAL_SURFACES["medieval-giudecca-back-marsh"][0]),
+    ("giudecca-settled-core", "Sant’Eufemia settled ground", "Suolo dell’abitato di Sant’Eufemia",
+     "giudecca-eufemia med-paolino", (None,None,None,None,.75,.75,None),
+     MEDIEVAL_SURFACES["medieval-spinale-settled-core"][0]),
+    ("giudecca-west-church", "Ground near Santi Biagio e Cataldo", "Suolo presso i Santi Biagio e Cataldo",
+     "giudecca-cataldo giudecca-woodcut", (None,None,None,None,.75,None,None), [
+        (12.31897,45.42788),(12.31925,45.42768),(12.31987,45.42769),
+        (12.32013,45.42797),(12.31978,45.42816),(12.31916,45.42812),
+    ]),
+    ("giudecca-west-convent", "Ground of the western convent", "Suolo del convento occidentale",
+     "giudecca-cataldo giudecca-woodcut", (None,None,None,None,None,.75,None),
+     MEDIEVAL_SURFACES["medieval-giudecca-west-convent-ground"][0]),
+    ("giudecca-back-fill", "Possible garden ground behind Spinale", "Possibili orti alle spalle di Spinale",
+     "giudecca-settlement giudecca-woodcut", (None,None,None,None,None,.75,None),
+     MEDIEVAL_SURFACES["medieval-giudecca-back-fill"][0]),
+    ("giudecca-channel", "Giudecca Canal · rivus vicanus", "Canale della Giudecca · rivus vicanus",
+     "giudecca-eufemia med-paolino", (None,None,None,None,-1.35,-1.35,None),
+     MEDIEVAL_SURFACES["medieval-giudecca-channel"][0]),
     # The post-Ziani basin widens seaward of the Molo and joins the canal mouth.
     ("san-marco-basin", "San Marco basin", "Bacino di San Marco", "palazzo-muve san-marco-phases central2017",
      (None,None,None,None,-1.35,-1.35,None), [
@@ -206,7 +235,14 @@ LAND_FORMS = [
         (12.34022,45.43125),
     ]),
     ("medieval-grand-canal", "Grand Canal · rivus altus", "Canal Grande · rivus altus", "med-dorigo med-paolino",
-     (None,None,None,None,-1.35,-1.35,None), MEDIEVAL_RIALTO["medieval-grand-canal"][0]),
+     (None,None,None,None,-1.35,-1.35,None), MEDIEVAL_SURFACES["medieval-grand-canal"][0]),
+]
+
+# Uncertainty sector within the broad Olivolo proxy, north of the episcopal
+# precinct. The mask sets the scope of this model change, rather than a bank.
+CASTELLO_EAST_SECTOR = [
+    (12.349,45.438), (12.3552,45.43705), (12.358,45.43645),
+    (12.365,45.43635), (12.365,45.443), (12.349,45.443),
 ]
 
 # Widths are full widths in metres. River paths reflect approximate entry

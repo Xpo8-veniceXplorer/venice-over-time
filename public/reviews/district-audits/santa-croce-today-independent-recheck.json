@@ -1,0 +1,33 @@
+{
+  "area": "santa-croce",
+  "edition": "today",
+  "key": "santa-croce/today",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent atlas re-check · Santa Croce Today (GPT Sol)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/santa-croce-today-independent-recheck.json",
+  "note": {
+    "en": "The shipped tiles show triangular and fragmented walls derived from all 34 sampled CTRN footprints. CTRN cuts also remove 16.1–66.8% of the mapped outline on 11 sampled OSM walls, and the generated roofs inherit the distorted outlines. The revised score is 93 of 462 failed checks (20.13%), above the 2% threshold.",
+    "it": "Le tessere pubblicate mostrano muri triangolari o frammentati derivati da tutte le 34 sagome CTRN campionate. I ritagli CTRN sottraggono inoltre dal 16,1% al 66,8% della sagoma cartografata di 11 muri OSM del campione, e le coperture generate ne riprendono le deformazioni. Il punteggio aggiornato è di 93 verifiche non superate su 462 (20,13%), oltre la soglia del 2%."
+  },
+  "supersedes": "/reviews/district-audits/santa-croce-today-independent.json",
+  "trigger": "The Dorsoduro Today audit (PR #246) found the pinned CTRN snapshot data/ctrn-venice.json.gz degenerate: of 30,832 footprints, 18,551 have at most 2 unique vertices, 11,749 have exactly three unique vertices (54 of them with zero area) and 532 have 4 or more. Today draws 586 of 1,236 Santa Croce walls (47%) from it.",
+  "evidence": {
+    "score": {
+      "checks": 462,
+      "failed": 93,
+      "fraction": 0.2013,
+      "threshold": 0.02
+    },
+    "failures": "45 footprint failures, 45 corresponding roof failures and the three roof applicability failures recorded in the original editor audit. All 34 ctrn- draw entries fail footprint and roof. OSM draw entries 21, 24, 27, 31, 34, 35, 40, 51, 61, 65 and 67 fail both. Entries 2, 3, 8, 16 and 38 lose 0.26–7.77% and provisionally keep grade C.",
+    "examples": [
+      "ctrn-2838573-8286a7042315abdf renders as three disconnected wall and roof pieces in 16/35011/23461",
+      "ctrn-2842971-1efcc7315cedf0ae occupies 66.75% of the earlier outline of osm-20901570-c39e0a984043bd9e",
+      "triangles near both fixed camera centres: ctrn-2838779-88a968191605dcfb and ctrn-2833381-c86634746b123c64"
+    ],
+    "method": "Decoded shipped z16 walls and roofs, clipped to tile cores and joined by stable ID; compared with the pinned CTRN snapshot, the pinned OSM stock before survey cuts and same-ID 1997 walls; reproduced all 1,343 frozen IDs with the largest-overlap inventory and re-scored with scripts/evidence-audit.mjs."
+  },
+  "draw": "/reviews/ordinary/santa-croce-today.json",
+  "correctionsNeeded": "Repair the Today survey outlines (task C1) and re-bake, then re-draw and re-audit the row."
+}

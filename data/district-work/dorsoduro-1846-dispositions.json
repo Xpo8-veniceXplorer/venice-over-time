@@ -1,0 +1,72 @@
+{
+  "sheets": {
+    "II": {"reference": "ASVE_MA_003276", "url": "https://asve.arianna4.cloud/patrimonio/4def7c27-fdd7-471c-8d1a-0eac45023bfd"},
+    "IV": {"reference": "ASVE_MA_003278", "url": "https://asve.arianna4.cloud/patrimonio/dd5fecb0-8f8e-4b93-9ff5-85eb30261b2e"},
+    "V": {"reference": "ASVE_MA_003279", "url": "https://asve.arianna4.cloud/patrimonio/06f972de-bfb7-47d7-ac91-a7b391bbd35f"},
+    "IX": {"reference": "ASVE_MA_003283", "url": "https://asve.arianna4.cloud/patrimonio/be4f7c40-1b25-474e-b4da-8732dd5039b4"}
+  },
+  "sites": {
+    "osm-918676790-eab8851370d77912": {
+      "draw": 2,
+      "sheet": "II",
+      "status": "opening",
+      "title": {"en": "Corte del Gallo", "it": "Corte del Gallo"},
+      "note": {
+        "en": "Sheet II shows the open passage at Corte del Gallo west of lot 438. The 1846 model omits the modern one-storey volume to keep that passage open. The small contact on the east belongs to the adjoining building range. Its exact edge awaits a measured trace.",
+        "it": "Il foglio II mostra il passaggio aperto di Corte del Gallo a ovest del mappale 438. Il modello del 1846 omette il volume moderno a un piano e mantiene aperto il passaggio. Il piccolo contatto a est appartiene al corpo di fabbrica adiacente. Il suo limite esatto resta da rilevare."
+      }
+    },
+    "osm-1388413090-8089bb8fb4fe4e99": {
+      "draw": 9,
+      "sheet": "IV",
+      "status": "excluded",
+      "title": {"en": "Santa Marta foreshore", "it": "Spiaggia di Santa Marta"},
+      "note": {
+        "en": "Sheet IV shows open beach south of Arzere sopra Canal and lagoon beyond its curved shoreline. The 1846 model omits the entire modern building volume. The line marks the approximate beach–lagoon boundary on the plan. Its ground position and the first date of the modern building remain unresolved.",
+        "it": "Il foglio IV mostra la spiaggia libera a sud di Arzere sopra Canal e, oltre la riva curva, la laguna. Il modello del 1846 omette l’intero volume moderno. La linea indica il limite approssimativo tra spiaggia e laguna sulla pianta. Restano da verificare la sua posizione sul terreno e la data di costruzione dell’edificio moderno."
+      },
+      "shoreline": [[12.313813, 45.431912], [12.314037, 45.431896], [12.314269, 45.431905], [12.3145, 45.43193], [12.31472, 45.43196], [12.31502, 45.432006], [12.315379, 45.432069]]
+    },
+    "osm-19269730-8ec069ed9a82285c": {
+      "draw": 13,
+      "sheet": "IX",
+      "status": "excluded",
+      "title": {"en": "Calle dello Squero, lot 2154", "it": "Calle dello Squero, mappale 2154"},
+      "note": {
+        "en": "Sheet IX shows an open approach at the east end of lot 2154, reaching the west bank of Rio de le Toresele. The 1846 model omits the modern rectangle and keeps the adjacent western building distinct. The date of the later structure remains unresolved.",
+        "it": "Il foglio IX mostra un accesso aperto all’estremità est del mappale 2154, fino alla riva occidentale del Rio de le Toresele. Il modello del 1846 omette il rettangolo moderno e mantiene distinto l’edificio adiacente a ovest. La data della costruzione successiva resta da verificare."
+      }
+    },
+    "osm-18047380-5de24e257b730fcc": {
+      "draw": 15,
+      "sheet": "V",
+      "status": "excluded",
+      "title": {"en": "Open lots east of Calle Contarini", "it": "Terreni liberi a est di Calle Contarini"},
+      "note": {
+        "en": "Sheet V shows open ground across the lot lines east of Calle Contarini, chiefly in lot 457 and part of 458. The 1846 model omits the entire modern infill. The precise lot contacts and the infill date remain unresolved.",
+        "it": "Il foglio V mostra terreno libero oltre i confini dei mappali a est di Calle Contarini, soprattutto nel 457 e in parte nel 458. Il modello del 1846 omette l’intero fabbricato moderno. I contatti esatti tra i mappali e la data della costruzione restano da verificare."
+      }
+    },
+    "osm-18047380-0d31956532b3c7d0": {
+      "draw": 17,
+      "sheet": "II",
+      "status": "opening",
+      "title": {"en": "Campiello del Magazen, court 400", "it": "Campiello del Magazen, corte 400"},
+      "note": {
+        "en": "Sheet II depicts court 400 as an open recess between built lots 398, 399 and 401. The 1846 model keeps the court open by omitting the modern hut. The exact wall returns at lots 398 and 401 remain unresolved.",
+        "it": "Il foglio II raffigura la corte 400 come uno spazio aperto tra i mappali edificati 398, 399 e 401. Il modello del 1846 mantiene aperta la corte e omette il manufatto moderno. Il tracciato esatto dei muri di risvolto dei mappali 398 e 401 resta da verificare."
+      }
+    },
+    "osm-19269850-2ae5f2658f045afe": {
+      "draw": 28,
+      "sheet": "IX",
+      "status": "partial-plan",
+      "title": {"en": "Calle del Zuccaro, Spirito Santo court", "it": "Calle del Zuccaro, corte dello Spirito Santo"},
+      "note": {
+        "en": "Sheet IX shows a small built part at the north end of the court near lots 2220, 2233 and 2235. The dot locates that part approximately. The 1846 model omits the modern volume and leaves the southern court open. The small part’s lot number, outline, height and roof remain unresolved.",
+        "it": "Il foglio IX mostra una piccola parte edificata all’estremità nord della corte presso i mappali 2220, 2233 e 2235. Il punto ne indica la posizione approssimativa. Il modello del 1846 omette il volume moderno e lascia aperta la parte meridionale della corte. Il numero di mappale, il perimetro, l’altezza e la copertura della piccola parte edificata restano da verificare."
+      },
+      "locator": [12.33146, 45.42898]
+    }
+  }
+}

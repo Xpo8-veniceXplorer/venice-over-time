@@ -1,14 +1,17 @@
 import maplibregl from 'maplibre-gl'
-import { BufferGeometry, Float32BufferAttribute, ShapeUtils, Vector2 } from 'three'
+import { BufferGeometry, ConeGeometry, ExtrudeGeometry, Float32BufferAttribute, Shape, ShapeUtils, Vector2 } from 'three'
 import { caDaMosto } from './ca-da-mosto.js'
 import { ordinaryEarlyRoof } from './early-appearance.js'
 import { earlyArcadeLandmarks } from './early-arcades.js'
+import { arsenaleMeshIds, earlyArsenaleLandmarks } from './early-arsenale.js'
 import { earlyDonatoLandmarks } from './early-donato.js'
 import { earlyDucalLandmarks } from './early-ducal.js'
 import { earlyPalmieriLandmarks, palmieriHouse, palmieriTowers } from './early-palmieri.js'
+import { sanNicoloAisles, sanNicoloApse, sanNicoloBearing, sanNicoloFront, sanNicoloId, sanNicoloLength } from './early-san-nicolo.js'
 import { earlySiteFeatures } from './early-sites.js'
 import { createPeriodSceneLayer as renderLandmarks } from './engraving.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
+import { donatoId } from './murano-donato.js'
 import { appearanceFor } from './period-materials.js'
 
 const altinumHall = 'altinum-episcopal-church'
@@ -44,6 +47,40 @@ export function earlyAltinumLandmarks(features) {
       geometry.box(0, 0, foundationBand, width, length, height - foundationBand, 'wall')
       geometry.gable(0, 0, height, width, length, roofRise, 'wall', 'roof')
       return geometry.finish('Inferred episcopal hall at Altinum')
+    },
+  }]
+}
+
+/** @param {ReturnType<typeof earlySiteFeatures>['features']} features
+ * @returns {ReturnType<typeof earlyAltinumLandmarks>} */
+function earlySanNicoloLandmarks(features) {
+  if (!features.some(({ properties }) => properties.id === sanNicoloId)) return []
+  return [{
+    id: sanNicoloId,
+    coordinate: sanNicoloFront,
+    bearing: sanNicoloBearing,
+    pickable: true,
+    build(overview) {
+      const geometry = new LandmarkGeometry(overview)
+      for (const { centre, radius } of sanNicoloAisles) {
+        const outline = [[centre - radius, 0], [centre + radius, 0], ...sanNicoloApse(centre, radius)]
+        const shape = new Shape(outline.map(([x, y]) => new Vector2(x, y)))
+        const walls = new ExtrudeGeometry(shape, { depth: centre === 0 ? 9 : 6.75, bevelEnabled: false })
+        if (centre === 0) {
+          geometry.add(walls, 'wall')
+          geometry.gable(0, sanNicoloLength / 2, 9, radius * 2, sanNicoloLength, 2, 'wall', 'roof')
+          const apseCap = new ConeGeometry(radius, 2, 16, 1, false, Math.PI / 2, Math.PI)
+          geometry.add(apseCap.rotateX(Math.PI / 2).translate(0, sanNicoloLength, 10), 'roof')
+        } else {
+          const vertices = walls.getAttribute('position')
+          for (let i = 0; i < vertices.count; i++) {
+            if (vertices.getZ(i) > 0) vertices.setZ(i, 6.75 + (7 - Math.abs(vertices.getX(i))) * 0.25)
+          }
+          walls.computeVertexNormals()
+          geometry.add(walls, 'wall', 'roof')
+        }
+      }
+      return geometry.finish('Romanesque basilica of San Nicolò al Lido')
     },
   }]
 }
@@ -128,10 +165,12 @@ export function earlySceneLandmarks(eraId, features, reading, arcades = '', wate
   return [
     ...earlyDucalLandmarks(eraId, reading),
     ...earlyAltinumLandmarks(features),
+    ...earlySanNicoloLandmarks(features),
     ...earlyDorsoduroRoofs(features),
-    ...earlyDonatoLandmarks(features),
+    ...earlyDonatoLandmarks(eraId, features),
     ...earlyArcadeLandmarks(eraId, arcades),
     ...earlyPalmieriLandmarks(features),
+    ...earlyArsenaleLandmarks(features),
     ...earlyOrdinaryRoofs(eraId, features, water),
   ]
 }
@@ -142,10 +181,17 @@ export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', wa
     [properties.id, properties[grade + '_grade']])) : undefined
   const landmarks = earlySceneLandmarks(eraId, features, reading, arcades, water)
   const hallAppearance = grade === 'appearance' && grades?.has(altinumHall) ? appearanceFor(eraId, altinumHall) : undefined
+  const donatoAppearance = eraId === 'c1200' && grades?.has(donatoId) ? appearanceFor(eraId, donatoId) : undefined
   return renderLandmarks(landmarks, grades ? (id, tone) => {
-    if (ordinaryEarlyRoof(eraId, id) && (grade === 'material' || grade === 'colour')) {
-      if (grade === 'colour') return 'C'
+    if (id === donatoId && donatoAppearance && ['appearance', 'material', 'colour'].includes(grade)) {
+      if (tone === 'donato-roof' || tone === 'donato-nave') return 'D'
+      if (grade !== 'material') return donatoAppearance.colour.grade
+      return (tone === 'donato-marble' ? donatoAppearance.trim : donatoAppearance.wall).grade
+    }
+    if ((id === sanNicoloId || arsenaleMeshIds.includes(id) || ordinaryEarlyRoof(eraId, id)) &&
+      (grade === 'material' || grade === 'colour')) {
       const appearance = appearanceFor(eraId, id)
+      if (grade === 'colour') return appearance.colour.grade
       return tone === 'roof' ? appearance.roof.grade : appearance.wall.grade
     }
     if ([caDaMosto, palmieriHouse, palmieriTowers].includes(id) && ['appearance', 'material', 'colour'].includes(grade)) {

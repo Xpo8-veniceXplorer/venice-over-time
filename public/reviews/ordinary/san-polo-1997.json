@@ -1,0 +1,2520 @@
+{
+  "version": 1,
+  "area": "san-polo",
+  "edition": "1997",
+  "editionIndex": 6,
+  "record": "/reviews/district-audits/san-polo-1997-editor.json",
+  "frozenDraws": [
+    {
+      "run": "source-verification-8058ed684a30-1",
+      "file": "/reviews/building-draws.json",
+      "population": 320,
+      "ordinary": 30,
+      "mandatory": 7,
+      "note": "Published packet; its fixed-sample findings are in /reviews/district-audits/san-polo-1997.json and stay as recorded."
+    }
+  ],
+  "draw": {
+    "run": "san-polo-1997-wave2-c0246a4b",
+    "drawnAt": "c0246a4b338e871fcb53876a78bf10ad235c8851",
+    "reviewedRevision": "aac86f4f8c83de37b573544e50619a20d1ef0ac3",
+    "revisionNote": "The tiles, roofscape and data/period-city are identical at both revisions; the reader grades were re-run on the reviewed revision with the same result.",
+    "eraId": "1997",
+    "area": "san-polo",
+    "inventoryComplete": true,
+    "population": 321,
+    "populationSha256": "4cd03612a99221eee8f23bfff1e6d0e3ae927bd94210ff2d27427f92bd49c459",
+    "populationHashInput": "Sorted ordinary IDs joined by newlines.",
+    "sampling": "auditPlan in scripts/evidence-audit.mjs: rank by SHA-256 of [area, era, run, id], take 5% rounded up, at least 30.",
+    "ordinary": [
+      {
+        "draw": 1,
+        "id": "osm-20223010-9bc228c2fedcee53",
+        "anchor": [
+          12.329051,
+          45.43775
+        ]
+      },
+      {
+        "draw": 2,
+        "id": "osm-20223010-54bfc881731a438c",
+        "anchor": [
+          12.335202,
+          45.43842
+        ]
+      },
+      {
+        "draw": 3,
+        "id": "osm-19269730-109f1f03d2fcde98",
+        "anchor": [
+          12.329504,
+          45.436596
+        ]
+      },
+      {
+        "draw": 4,
+        "id": "osm-19269730-2325b1cacd32f5c5",
+        "anchor": [
+          12.330331,
+          45.43708
+        ]
+      },
+      {
+        "draw": 5,
+        "id": "osm-19269730-b01ec28d62872147",
+        "anchor": [
+          12.332629,
+          45.440503
+        ]
+      },
+      {
+        "draw": 6,
+        "id": "osm-20223010-3dc05c105fc909f9",
+        "anchor": [
+          12.330079,
+          45.436988
+        ]
+      },
+      {
+        "draw": 7,
+        "id": "osm-19269730-42919d58dd06998b",
+        "anchor": [
+          12.333045,
+          45.438491
+        ]
+      },
+      {
+        "draw": 8,
+        "id": "osm-20804300-9c6cfb4d93f9f7f2",
+        "anchor": [
+          12.323839,
+          45.438194
+        ]
+      },
+      {
+        "draw": 9,
+        "id": "osm-21069800-ff80a2dd0b27c3d2",
+        "anchor": [
+          12.333517,
+          45.437407
+        ]
+      },
+      {
+        "draw": 10,
+        "id": "osm-18047380-f24ce89a3b8ff6c6",
+        "anchor": [
+          12.323163,
+          45.438156
+        ]
+      },
+      {
+        "draw": 11,
+        "id": "osm-19269730-cecb6fadb969e0a5",
+        "anchor": [
+          12.330252,
+          45.43634
+        ]
+      },
+      {
+        "draw": 12,
+        "id": "osm-19269730-119dc34f8d71f249",
+        "anchor": [
+          12.328683,
+          45.439564
+        ]
+      },
+      {
+        "draw": 13,
+        "id": "osm-19269730-1ba6497730037fcc",
+        "anchor": [
+          12.328833,
+          45.435973
+        ]
+      },
+      {
+        "draw": 14,
+        "id": "osm-19269730-38f2478c00ec5973",
+        "anchor": [
+          12.32859,
+          45.438471
+        ]
+      },
+      {
+        "draw": 15,
+        "id": "osm-1388430950-e98c7e7b8d7dc461",
+        "anchor": [
+          12.325119,
+          45.437048
+        ]
+      },
+      {
+        "draw": 16,
+        "id": "osm-19269730-2a5f093d569f106f",
+        "anchor": [
+          12.331803,
+          45.439447
+        ]
+      },
+      {
+        "draw": 17,
+        "id": "osm-20223010-bb268864c13a68d3",
+        "anchor": [
+          12.330583,
+          45.4373
+        ]
+      },
+      {
+        "draw": 18,
+        "id": "osm-8154422150-2896174feb968c54",
+        "anchor": [
+          12.325943,
+          45.43663
+        ]
+      },
+      {
+        "draw": 19,
+        "id": "osm-20223010-41cb858c4c004334",
+        "anchor": [
+          12.329104,
+          45.439212
+        ]
+      },
+      {
+        "draw": 20,
+        "id": "osm-18047380-33043af8240075fb",
+        "anchor": [
+          12.326771,
+          45.436515
+        ]
+      },
+      {
+        "draw": 21,
+        "id": "osm-19269730-807bfd05921e4394",
+        "anchor": [
+          12.331512,
+          45.437257
+        ]
+      },
+      {
+        "draw": 22,
+        "id": "osm-19269730-c59d6d3d67a3dbec",
+        "anchor": [
+          12.332834,
+          45.437326
+        ]
+      },
+      {
+        "draw": 23,
+        "id": "osm-19269730-b2739173ca103e06",
+        "anchor": [
+          12.329521,
+          45.436111
+        ]
+      },
+      {
+        "draw": 24,
+        "id": "osm-66393180-9c34c415057217f8",
+        "anchor": [
+          12.329905,
+          45.437121
+        ]
+      },
+      {
+        "draw": 25,
+        "id": "osm-1388418192-1c93c42468588003",
+        "anchor": [
+          12.325833,
+          45.436839
+        ]
+      },
+      {
+        "draw": 26,
+        "id": "osm-19269730-7ce3236fc5247ffb",
+        "anchor": [
+          12.333193,
+          45.43976
+        ]
+      },
+      {
+        "draw": 27,
+        "id": "osm-18047380-afae6cba9f4e89fe",
+        "anchor": [
+          12.324823,
+          45.436698
+        ]
+      },
+      {
+        "draw": 28,
+        "id": "osm-19269730-86e756dd8e65ec96",
+        "anchor": [
+          12.333785,
+          45.439255
+        ]
+      },
+      {
+        "draw": 29,
+        "id": "osm-19269730-81c1c071aa70ac53",
+        "anchor": [
+          12.328412,
+          45.437624
+        ]
+      },
+      {
+        "draw": 30,
+        "id": "osm-19269730-f8fa4c1a59236bd5",
+        "anchor": [
+          12.334278,
+          45.439001
+        ]
+      }
+    ],
+    "mandatory": [
+      "ponte-di-rialto",
+      "ponte-di-rialto-1500",
+      "ponte-di-rialto-1588",
+      "ponte-di-rialto-1590",
+      "ponte-di-rialto-1592",
+      "ponte-di-rialto-1729",
+      "ponte-di-rialto-2016"
+    ],
+    "score": {
+      "status": "corrections-required",
+      "expected": 222,
+      "checked": 222,
+      "failed": 5,
+      "failureRate": 0.0225
+    },
+    "findings": [
+      {
+        "id": "osm-20223010-9bc228c2fedcee53",
+        "draw": 1,
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 1. The 15 November 2026 OpenFreeMap outline is carried back (IoU 0.998 with the 1997 pipeline outline). AIMA August 1996 and MASE 9 July 1998: A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-20223010-9bc228c2fedcee53",
+        "draw": 1,
+        "attribute": "footprint",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 1. The modern outline is used as an approximate envelope. A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-20223010-9bc228c2fedcee53",
+        "draw": 1,
+        "attribute": "height",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 1. Wall 15.08 m equals the pipeline row (osm-levels). OSM way/410353937 tags building:levels=4; 4 × 3.7692 m per storey = 15.08 m (calibration on 134 surveyed buildings, held-out mean error 1.85 m, docs/period-city-modern.md). CTRN units overlap 41% of the wall with a weighted median eaves of 22.20 m (-7.12 m). The difference exceeds twice the storey-model RMSE (2.63 m), but the units cover less than half of the wall; flagged for local review."
+      },
+      {
+        "id": "osm-20223010-9bc228c2fedcee53",
+        "draw": 1,
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 1. The tiles draw a schematic cap and ridge generated from the outline, reasoned from the domestic typology (trincanato-housing). Roof presence matches the aerials; pitch and ridge direction are unverified."
+      },
+      {
+        "id": "osm-20223010-9bc228c2fedcee53",
+        "draw": 1,
+        "attribute": "appearance",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 1. Façade type palazzo from the pipeline's tag, size and height rule, with the edition palette (period-palette-samples, MASE 1998 roofs) cited in the appearance section."
+      },
+      {
+        "id": "osm-20223010-9bc228c2fedcee53",
+        "draw": 1,
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 1. Persistence from the 2026 outline to 17 September 1997, supported by roof presence in August 1996 and 9 July 1998; the post-1997 inventory lists no San Polo change."
+      },
+      {
+        "id": "osm-20223010-54bfc881731a438c",
+        "draw": 2,
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 2. The 15 November 2026 OpenFreeMap outline is carried back (IoU 0.999 with the 1997 pipeline outline). AIMA August 1996 and MASE 9 July 1998: A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-20223010-54bfc881731a438c",
+        "draw": 2,
+        "attribute": "footprint",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 2. The modern outline is used as an approximate envelope. A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-20223010-54bfc881731a438c",
+        "draw": 2,
+        "attribute": "height",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 2. Wall 15.08 m equals the pipeline row (osm-levels). OSM relation/4182882 tags building:levels=4; 4 × 3.7692 m per storey = 15.08 m (calibration on 134 surveyed buildings, held-out mean error 1.85 m, docs/period-city-modern.md). CTRN units overlap 58% of the wall with a weighted median eaves of 14.28 m (+0.80 m)."
+      },
+      {
+        "id": "osm-20223010-54bfc881731a438c",
+        "draw": 2,
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 2. The tiles draw a schematic cap and ridge generated from the outline, reasoned from the domestic typology (trincanato-housing). Roof presence matches the aerials; pitch and ridge direction are unverified."
+      },
+      {
+        "id": "osm-20223010-54bfc881731a438c",
+        "draw": 2,
+        "attribute": "appearance",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 2. Façade type palazzo from the pipeline's tag, size and height rule, with the edition palette (period-palette-samples, MASE 1998 roofs) cited in the appearance section."
+      },
+      {
+        "id": "osm-20223010-54bfc881731a438c",
+        "draw": 2,
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 2. Persistence from the 2026 outline to 17 September 1997, supported by roof presence in August 1996 and 9 July 1998; the post-1997 inventory lists no San Polo change."
+      },
+      {
+        "id": "osm-19269730-109f1f03d2fcde98",
+        "draw": 3,
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 3. The 15 November 2026 OpenFreeMap outline is carried back (IoU 0.998 with the 1997 pipeline outline). AIMA August 1996 and MASE 9 July 1998: A roof group with inner courts fills the multipart outline along the canal in both frames."
+      },
+      {
+        "id": "osm-19269730-109f1f03d2fcde98",
+        "draw": 3,
+        "attribute": "footprint",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 3. The modern outline is used as an approximate envelope. A roof group with inner courts fills the multipart outline along the canal in both frames."
+      },
+      {
+        "id": "osm-19269730-109f1f03d2fcde98",
+        "draw": 3,
+        "attribute": "height",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 3. Wall 16.52 m equals the pipeline's CTRN type median for a palazzo with no tag and no qualifying survey hit. CTRN units overlap 24% of the wall with a weighted median eaves of 14.68 m (+1.84 m)."
+      },
+      {
+        "id": "osm-19269730-109f1f03d2fcde98",
+        "draw": 3,
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 3. The tiles draw a schematic cap and ridge generated from the outline, reasoned from the domestic typology (trincanato-housing). Roof presence matches the aerials; pitch and ridge direction are unverified."
+      },
+      {
+        "id": "osm-19269730-109f1f03d2fcde98",
+        "draw": 3,
+        "attribute": "appearance",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 3. Façade type palazzo from the pipeline's tag, size and height rule, with the edition palette (period-palette-samples, MASE 1998 roofs) cited in the appearance section."
+      },
+      {
+        "id": "osm-19269730-109f1f03d2fcde98",
+        "draw": 3,
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 3. Persistence from the 2026 outline to 17 September 1997, supported by roof presence in August 1996 and 9 July 1998; the post-1997 inventory lists no San Polo change."
+      },
+      {
+        "id": "osm-19269730-2325b1cacd32f5c5",
+        "draw": 4,
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 4. The 15 November 2026 OpenFreeMap outline is carried back (IoU 1.0 with the 1997 pipeline outline). AIMA August 1996 and MASE 9 July 1998: Roofs fill the narrow outline in both frames; its own edges are not distinct."
+      },
+      {
+        "id": "osm-19269730-2325b1cacd32f5c5",
+        "draw": 4,
+        "attribute": "footprint",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 4. The modern outline is used as an approximate envelope. Roofs fill the narrow outline in both frames; its own edges are not distinct."
+      },
+      {
+        "id": "osm-19269730-2325b1cacd32f5c5",
+        "draw": 4,
+        "attribute": "height",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 4. Wall 13.99 m equals the pipeline's CTRN type median for a casa with no tag and no qualifying survey hit. CTRN units overlap 34% of the wall with a weighted median eaves of 12.30 m (+1.69 m)."
+      },
+      {
+        "id": "osm-19269730-2325b1cacd32f5c5",
+        "draw": 4,
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 4. The tiles draw a schematic cap generated from the outline, reasoned from the domestic typology (trincanato-housing). Roof presence matches the aerials; pitch and ridge direction are unverified."
+      },
+      {
+        "id": "osm-19269730-2325b1cacd32f5c5",
+        "draw": 4,
+        "attribute": "appearance",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 4. Façade type casa from the pipeline's tag, size and height rule, with the edition palette (period-palette-samples, MASE 1998 roofs) cited in the appearance section."
+      },
+      {
+        "id": "osm-19269730-2325b1cacd32f5c5",
+        "draw": 4,
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 4. Persistence from the 2026 outline to 17 September 1997, supported by roof presence in August 1996 and 9 July 1998; the post-1997 inventory lists no San Polo change."
+      },
+      {
+        "id": "osm-19269730-b01ec28d62872147",
+        "draw": 5,
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 5. The 15 November 2026 OpenFreeMap outline is carried back (IoU 0.995 with the 1997 pipeline outline). AIMA August 1996 and MASE 9 July 1998: A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-19269730-b01ec28d62872147",
+        "draw": 5,
+        "attribute": "footprint",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 5. The modern outline is used as an approximate envelope. A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-19269730-b01ec28d62872147",
+        "draw": 5,
+        "attribute": "height",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 5. Wall 13.99 m equals the pipeline's CTRN type median for a casa with no tag and no qualifying survey hit. CTRN units overlap 47% of the wall with a weighted median eaves of 15.17 m (-1.18 m)."
+      },
+      {
+        "id": "osm-19269730-b01ec28d62872147",
+        "draw": 5,
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 5. The tiles draw a schematic cap and ridge generated from the outline, reasoned from the domestic typology (trincanato-housing). Roof presence matches the aerials; pitch and ridge direction are unverified."
+      },
+      {
+        "id": "osm-19269730-b01ec28d62872147",
+        "draw": 5,
+        "attribute": "appearance",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 5. Façade type casa from the pipeline's tag, size and height rule, with the edition palette (period-palette-samples, MASE 1998 roofs) cited in the appearance section."
+      },
+      {
+        "id": "osm-19269730-b01ec28d62872147",
+        "draw": 5,
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 5. Persistence from the 2026 outline to 17 September 1997, supported by roof presence in August 1996 and 9 July 1998; the post-1997 inventory lists no San Polo change."
+      },
+      {
+        "id": "osm-20223010-3dc05c105fc909f9",
+        "draw": 6,
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 6. The 15 November 2026 OpenFreeMap outline is carried back (IoU 0.999 with the 1997 pipeline outline). AIMA August 1996 and MASE 9 July 1998: A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-20223010-3dc05c105fc909f9",
+        "draw": 6,
+        "attribute": "footprint",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 6. The modern outline is used as an approximate envelope. A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-20223010-3dc05c105fc909f9",
+        "draw": 6,
+        "attribute": "height",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 6. Wall 15.08 m equals the pipeline row (osm-levels). OSM way/138843130 tags building:levels=4; 4 × 3.7692 m per storey = 15.08 m (calibration on 134 surveyed buildings, held-out mean error 1.85 m, docs/period-city-modern.md). CTRN units overlap 32% of the wall with a weighted median eaves of 13.25 m (+1.83 m)."
+      },
+      {
+        "id": "osm-20223010-3dc05c105fc909f9",
+        "draw": 6,
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 6. The tiles draw a schematic cap and ridge generated from the outline, reasoned from the domestic typology (trincanato-housing). Roof presence matches the aerials; pitch and ridge direction are unverified."
+      },
+      {
+        "id": "osm-20223010-3dc05c105fc909f9",
+        "draw": 6,
+        "attribute": "appearance",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 6. Façade type casa from the pipeline's tag, size and height rule, with the edition palette (period-palette-samples, MASE 1998 roofs) cited in the appearance section."
+      },
+      {
+        "id": "osm-20223010-3dc05c105fc909f9",
+        "draw": 6,
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 6. Persistence from the 2026 outline to 17 September 1997, supported by roof presence in August 1996 and 9 July 1998; the post-1997 inventory lists no San Polo change."
+      },
+      {
+        "id": "osm-19269730-42919d58dd06998b",
+        "draw": 7,
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 7. The 15 November 2026 OpenFreeMap outline is carried back (IoU 1.0 with the 1997 pipeline outline). AIMA August 1996 and MASE 9 July 1998: A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-19269730-42919d58dd06998b",
+        "draw": 7,
+        "attribute": "footprint",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 7. The modern outline is used as an approximate envelope. A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-19269730-42919d58dd06998b",
+        "draw": 7,
+        "attribute": "height",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 7. Wall 13.99 m equals the pipeline's CTRN type median for a casa with no tag and no qualifying survey hit. CTRN units overlap 41% of the wall with a weighted median eaves of 12.87 m (+1.12 m)."
+      },
+      {
+        "id": "osm-19269730-42919d58dd06998b",
+        "draw": 7,
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 7. The tiles draw a schematic cap and ridge generated from the outline, reasoned from the domestic typology (trincanato-housing). Roof presence matches the aerials; pitch and ridge direction are unverified."
+      },
+      {
+        "id": "osm-19269730-42919d58dd06998b",
+        "draw": 7,
+        "attribute": "appearance",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 7. Façade type casa from the pipeline's tag, size and height rule, with the edition palette (period-palette-samples, MASE 1998 roofs) cited in the appearance section."
+      },
+      {
+        "id": "osm-19269730-42919d58dd06998b",
+        "draw": 7,
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 7. Persistence from the 2026 outline to 17 September 1997, supported by roof presence in August 1996 and 9 July 1998; the post-1997 inventory lists no San Polo change."
+      },
+      {
+        "id": "osm-20804300-9c6cfb4d93f9f7f2",
+        "draw": 8,
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 8. The 15 November 2026 OpenFreeMap outline is carried back (IoU 1.0 with the 1997 pipeline outline). AIMA August 1996 and MASE 9 July 1998: A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-20804300-9c6cfb4d93f9f7f2",
+        "draw": 8,
+        "attribute": "footprint",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 8. The modern outline is used as an approximate envelope. A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-20804300-9c6cfb4d93f9f7f2",
+        "draw": 8,
+        "attribute": "height",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 8. Wall 15 m equals the explicit OSM height on way/1012376903 (height=15, overlap 0.9374) in data/period-city/osm-tags.json.gz. No CTRN unit overlaps the wall, so no survey comparison is possible."
+      },
+      {
+        "id": "osm-20804300-9c6cfb4d93f9f7f2",
+        "draw": 8,
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 8. The tiles draw a schematic cap generated from the outline, reasoned from the domestic typology (trincanato-housing). Roof presence matches the aerials; pitch and ridge direction are unverified."
+      },
+      {
+        "id": "osm-20804300-9c6cfb4d93f9f7f2",
+        "draw": 8,
+        "attribute": "appearance",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 8. Façade type casa from the pipeline's tag, size and height rule, with the edition palette (period-palette-samples, MASE 1998 roofs) cited in the appearance section."
+      },
+      {
+        "id": "osm-20804300-9c6cfb4d93f9f7f2",
+        "draw": 8,
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 8. Persistence from the 2026 outline to 17 September 1997, supported by roof presence in August 1996 and 9 July 1998; the post-1997 inventory lists no San Polo change."
+      },
+      {
+        "id": "osm-21069800-ff80a2dd0b27c3d2",
+        "draw": 9,
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 9. The 15 November 2026 OpenFreeMap outline is carried back (IoU 0.997 with the 1997 pipeline outline). AIMA August 1996 and MASE 9 July 1998: The outline covers part of a larger courtyard roof in both frames. The tile outline carries a zero-area spike."
+      },
+      {
+        "id": "osm-21069800-ff80a2dd0b27c3d2",
+        "draw": 9,
+        "attribute": "footprint",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 9. The modern outline is used as an approximate envelope. The outline covers part of a larger courtyard roof in both frames. The tile outline carries a zero-area spike."
+      },
+      {
+        "id": "osm-21069800-ff80a2dd0b27c3d2",
+        "draw": 9,
+        "attribute": "height",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 9. Wall 17.85 m equals the pipeline's median eaves of survey-matched neighbours in the same connected block. CTRN units overlap 90% of the wall with a weighted median eaves of 16.70 m (+1.15 m)."
+      },
+      {
+        "id": "osm-21069800-ff80a2dd0b27c3d2",
+        "draw": 9,
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 9. The tiles draw a schematic cap and ridge generated from the outline, reasoned from the domestic typology (trincanato-housing). Roof presence matches the aerials; pitch and ridge direction are unverified."
+      },
+      {
+        "id": "osm-21069800-ff80a2dd0b27c3d2",
+        "draw": 9,
+        "attribute": "appearance",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 9. Façade type casa from the pipeline's tag, size and height rule, with the edition palette (period-palette-samples, MASE 1998 roofs) cited in the appearance section."
+      },
+      {
+        "id": "osm-21069800-ff80a2dd0b27c3d2",
+        "draw": 9,
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 9. Persistence from the 2026 outline to 17 September 1997, supported by roof presence in August 1996 and 9 July 1998; the post-1997 inventory lists no San Polo change."
+      },
+      {
+        "id": "osm-18047380-f24ce89a3b8ff6c6",
+        "draw": 10,
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 10. The 15 November 2026 OpenFreeMap outline is carried back (IoU 1.0 with the 1997 pipeline outline). AIMA August 1996 and MASE 9 July 1998: Both wings of the U-shaped outline match roof ranges either side of a narrow gap in both frames."
+      },
+      {
+        "id": "osm-18047380-f24ce89a3b8ff6c6",
+        "draw": 10,
+        "attribute": "footprint",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 10. The modern outline is used as an approximate envelope. Both wings of the U-shaped outline match roof ranges either side of a narrow gap in both frames."
+      },
+      {
+        "id": "osm-18047380-f24ce89a3b8ff6c6",
+        "draw": 10,
+        "attribute": "height",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 10. Wall 16.52 m equals the pipeline's CTRN type median for a palazzo with no tag and no qualifying survey hit. CTRN units overlap 43% of the wall with a weighted median eaves of 19.85 m (-3.33 m)."
+      },
+      {
+        "id": "osm-18047380-f24ce89a3b8ff6c6",
+        "draw": 10,
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 10. The tiles draw a schematic cap and ridge generated from the outline, reasoned from the domestic typology (trincanato-housing). Roof presence matches the aerials; pitch and ridge direction are unverified."
+      },
+      {
+        "id": "osm-18047380-f24ce89a3b8ff6c6",
+        "draw": 10,
+        "attribute": "appearance",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 10. Façade type palazzo from the pipeline's tag, size and height rule, with the edition palette (period-palette-samples, MASE 1998 roofs) cited in the appearance section."
+      },
+      {
+        "id": "osm-18047380-f24ce89a3b8ff6c6",
+        "draw": 10,
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 10. Persistence from the 2026 outline to 17 September 1997, supported by roof presence in August 1996 and 9 July 1998; the post-1997 inventory lists no San Polo change."
+      },
+      {
+        "id": "osm-19269730-cecb6fadb969e0a5",
+        "draw": 11,
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 11. The 15 November 2026 OpenFreeMap outline is carried back (IoU 0.999 with the 1997 pipeline outline). AIMA August 1996 and MASE 9 July 1998: A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-19269730-cecb6fadb969e0a5",
+        "draw": 11,
+        "attribute": "footprint",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 11. The modern outline is used as an approximate envelope. A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-19269730-cecb6fadb969e0a5",
+        "draw": 11,
+        "attribute": "height",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 11. Wall 16.52 m equals the pipeline's CTRN type median for a palazzo with no tag and no qualifying survey hit. CTRN units overlap 32% of the wall with a weighted median eaves of 17.97 m (-1.45 m)."
+      },
+      {
+        "id": "osm-19269730-cecb6fadb969e0a5",
+        "draw": 11,
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 11. The tiles draw a schematic cap and ridge generated from the outline, reasoned from the domestic typology (trincanato-housing). Roof presence matches the aerials; pitch and ridge direction are unverified."
+      },
+      {
+        "id": "osm-19269730-cecb6fadb969e0a5",
+        "draw": 11,
+        "attribute": "appearance",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 11. Façade type palazzo from the pipeline's tag, size and height rule, with the edition palette (period-palette-samples, MASE 1998 roofs) cited in the appearance section."
+      },
+      {
+        "id": "osm-19269730-cecb6fadb969e0a5",
+        "draw": 11,
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 11. Persistence from the 2026 outline to 17 September 1997, supported by roof presence in August 1996 and 9 July 1998; the post-1997 inventory lists no San Polo change."
+      },
+      {
+        "id": "osm-19269730-119dc34f8d71f249",
+        "draw": 12,
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 12. The 15 November 2026 OpenFreeMap outline is carried back (IoU 1.0 with the 1997 pipeline outline). AIMA August 1996 and MASE 9 July 1998: A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-19269730-119dc34f8d71f249",
+        "draw": 12,
+        "attribute": "footprint",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 12. The modern outline is used as an approximate envelope. A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-19269730-119dc34f8d71f249",
+        "draw": 12,
+        "attribute": "height",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 12. Wall 13.99 m equals the pipeline's CTRN type median for a casa with no tag and no qualifying survey hit. No CTRN unit overlaps the wall, so no survey comparison is possible."
+      },
+      {
+        "id": "osm-19269730-119dc34f8d71f249",
+        "draw": 12,
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 12. The tiles draw a schematic cap and ridge generated from the outline, reasoned from the domestic typology (trincanato-housing). Roof presence matches the aerials; pitch and ridge direction are unverified."
+      },
+      {
+        "id": "osm-19269730-119dc34f8d71f249",
+        "draw": 12,
+        "attribute": "appearance",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 12. Façade type casa from the pipeline's tag, size and height rule, with the edition palette (period-palette-samples, MASE 1998 roofs) cited in the appearance section."
+      },
+      {
+        "id": "osm-19269730-119dc34f8d71f249",
+        "draw": 12,
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 12. Persistence from the 2026 outline to 17 September 1997, supported by roof presence in August 1996 and 9 July 1998; the post-1997 inventory lists no San Polo change."
+      },
+      {
+        "id": "osm-19269730-1ba6497730037fcc",
+        "draw": 13,
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 13. The 15 November 2026 OpenFreeMap outline is carried back (IoU 1.0 with the 1997 pipeline outline). AIMA August 1996 and MASE 9 July 1998: Inconclusive. The outline lies on the east edge of a garden, in deep shade in 1996. With WMS registration offsets of up to about 5 m no separate roof can be isolated."
+      },
+      {
+        "id": "osm-19269730-1ba6497730037fcc",
+        "draw": 13,
+        "attribute": "footprint",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 13. The modern outline is used as an approximate envelope. Inconclusive. The outline lies on the east edge of a garden, in deep shade in 1996. With WMS registration offsets of up to about 5 m no separate roof can be isolated."
+      },
+      {
+        "id": "osm-19269730-1ba6497730037fcc",
+        "draw": 13,
+        "attribute": "height",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 13. Wall 23.2 m equals the pipeline's median eaves of survey-matched neighbours in the same connected block. CTRN units overlap 4% of the wall with a weighted median eaves of 13.11 m (+10.09 m). The difference exceeds twice the storey-model RMSE (2.63 m), but the units cover less than half of the wall; flagged for local review."
+      },
+      {
+        "id": "osm-19269730-1ba6497730037fcc",
+        "draw": 13,
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 13. The tiles draw a schematic cap generated from the outline, reasoned from the domestic typology (trincanato-housing). Neither aerial resolves a roof at this garden-edge outline, so roof presence rests on the 2026 outline alone; pitch and ridge direction are unverified."
+      },
+      {
+        "id": "osm-19269730-1ba6497730037fcc",
+        "draw": 13,
+        "attribute": "appearance",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 13. Façade type casa from the pipeline's tag, size and height rule, with the edition palette (period-palette-samples, MASE 1998 roofs) cited in the appearance section."
+      },
+      {
+        "id": "osm-19269730-1ba6497730037fcc",
+        "draw": 13,
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 13. Persistence to 17 September 1997 is inferred from the 2026 outline and from the surrounding block, whose roofs recur in August 1996 and 9 July 1998. The outline itself is unresolved in both frames, so the inference carries no direct aerial confirmation. The post-1997 inventory lists no San Polo change."
+      },
+      {
+        "id": "osm-19269730-38f2478c00ec5973",
+        "draw": 14,
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 14. The 15 November 2026 OpenFreeMap outline is carried back (IoU 0.99 with the 1997 pipeline outline). AIMA August 1996 and MASE 9 July 1998: A dark, shaded interior surrounded by higher roofs in both frames is consistent with the low structure that the OSM tag gives."
+      },
+      {
+        "id": "osm-19269730-38f2478c00ec5973",
+        "draw": 14,
+        "attribute": "footprint",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 14. The modern outline is used as an approximate envelope. A dark, shaded interior surrounded by higher roofs in both frames is consistent with the low structure that the OSM tag gives."
+      },
+      {
+        "id": "osm-19269730-38f2478c00ec5973",
+        "draw": 14,
+        "attribute": "height",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 14. Wall 4.2 m equals the explicit OSM height on way/1012380618 (height=4.2, overlap 0.9311) in data/period-city/osm-tags.json.gz. CTRN units overlap 90% of the wall with a weighted median eaves of 15.90 m (-11.70 m). The difference exceeds twice the storey-model RMSE (2.63 m); flagged for local review. CTRN unit 2843424 alone covers about 81% of the wall and all intersecting units about 90%, yet only 22% of unit 2843424 lies on it. The 4.2 m OSM tag is traceable and the pipeline method gives C; the shaded interior in both aerials is consistent with a low structure but does not establish its 1997 height, which stays unresolved against the survey."
+      },
+      {
+        "id": "osm-19269730-38f2478c00ec5973",
+        "draw": 14,
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 14. The tiles draw a schematic cap generated from the outline, reasoned from the domestic typology (trincanato-housing). Roof presence matches the aerials; pitch and ridge direction are unverified."
+      },
+      {
+        "id": "osm-19269730-38f2478c00ec5973",
+        "draw": 14,
+        "attribute": "appearance",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 14. Façade type casa from the pipeline's tag, size and height rule, with the edition palette (period-palette-samples, MASE 1998 roofs) cited in the appearance section."
+      },
+      {
+        "id": "osm-19269730-38f2478c00ec5973",
+        "draw": 14,
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 14. Persistence from the 2026 outline to 17 September 1997, supported by roof presence in August 1996 and 9 July 1998; the post-1997 inventory lists no San Polo change."
+      },
+      {
+        "id": "osm-1388430950-e98c7e7b8d7dc461",
+        "draw": 15,
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 15. The 15 November 2026 OpenFreeMap outline is carried back (IoU 0.963 with the 1997 pipeline outline). AIMA August 1996 and MASE 9 July 1998: A bright round dome sits in the outline in both frames."
+      },
+      {
+        "id": "osm-1388430950-e98c7e7b8d7dc461",
+        "draw": 15,
+        "attribute": "footprint",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 15. The modern outline is used as an approximate envelope. A bright round dome sits in the outline in both frames."
+      },
+      {
+        "id": "osm-1388430950-e98c7e7b8d7dc461",
+        "draw": 15,
+        "attribute": "height",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 15. Wall 26 m equals the explicit OSM height on way/815455016 (height=26, overlap 0.9368) in data/period-city/osm-tags.json.gz. No CTRN unit overlaps the wall, so no survey comparison is possible."
+      },
+      {
+        "id": "osm-1388430950-e98c7e7b8d7dc461",
+        "draw": 15,
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": false,
+        "record": "Draw 15. Fails. The tiles draw a 0.95 m schematic cap over a 26 m wall. OSM tags a 4.5 m metal dome on this part, and both aerials show a bright round dome."
+      },
+      {
+        "id": "osm-1388430950-e98c7e7b8d7dc461",
+        "draw": 15,
+        "attribute": "appearance",
+        "grade": "C",
+        "supportsGrade": false,
+        "record": "Draw 15. Fails. The wall is the drum of the dome of the Chiesa di San Rocco: OSM way 815455016 is a part of building relation 11197554 (Chiesa di San Rocco), tagged roof:shape=dome and roof:material=metal. The card gives it a house (casa) façade with ground-floor door and upper windows, and clay roof tiles."
+      },
+      {
+        "id": "osm-1388430950-e98c7e7b8d7dc461",
+        "draw": 15,
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 15. Persistence from the 2026 outline to 17 September 1997, supported by roof presence in August 1996 and 9 July 1998; the post-1997 inventory lists no San Polo change."
+      },
+      {
+        "id": "osm-19269730-2a5f093d569f106f",
+        "draw": 16,
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 16. The 15 November 2026 OpenFreeMap outline is carried back (IoU 0.992 with the 1997 pipeline outline). AIMA August 1996 and MASE 9 July 1998: Light roofs with chimney shadows fill the outline in both frames; its north-west edge borders a light open area."
+      },
+      {
+        "id": "osm-19269730-2a5f093d569f106f",
+        "draw": 16,
+        "attribute": "footprint",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 16. The modern outline is used as an approximate envelope. Light roofs with chimney shadows fill the outline in both frames; its north-west edge borders a light open area."
+      },
+      {
+        "id": "osm-19269730-2a5f093d569f106f",
+        "draw": 16,
+        "attribute": "height",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 16. Wall 13.99 m equals the pipeline's CTRN type median for a casa with no tag and no qualifying survey hit. CTRN units overlap 44% of the wall with a weighted median eaves of 19.93 m (-5.94 m). The difference exceeds twice the storey-model RMSE (2.63 m), but the units cover less than half of the wall; flagged for local review."
+      },
+      {
+        "id": "osm-19269730-2a5f093d569f106f",
+        "draw": 16,
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 16. The tiles draw a schematic cap and ridge generated from the outline, reasoned from the domestic typology (trincanato-housing). Roof presence matches the aerials; pitch and ridge direction are unverified."
+      },
+      {
+        "id": "osm-19269730-2a5f093d569f106f",
+        "draw": 16,
+        "attribute": "appearance",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 16. Façade type casa from the pipeline's tag, size and height rule, with the edition palette (period-palette-samples, MASE 1998 roofs) cited in the appearance section."
+      },
+      {
+        "id": "osm-19269730-2a5f093d569f106f",
+        "draw": 16,
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 16. Persistence from the 2026 outline to 17 September 1997, supported by roof presence in August 1996 and 9 July 1998; the post-1997 inventory lists no San Polo change."
+      },
+      {
+        "id": "osm-20223010-bb268864c13a68d3",
+        "draw": 17,
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 17. The 15 November 2026 OpenFreeMap outline is carried back (IoU 0.999 with the 1997 pipeline outline). AIMA August 1996 and MASE 9 July 1998: A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-20223010-bb268864c13a68d3",
+        "draw": 17,
+        "attribute": "footprint",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 17. The modern outline is used as an approximate envelope. A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-20223010-bb268864c13a68d3",
+        "draw": 17,
+        "attribute": "height",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 17. Wall 15.08 m equals the pipeline row (osm-levels). OSM relation/2289123 tags building:levels=4; 4 × 3.7692 m per storey = 15.08 m (calibration on 134 surveyed buildings, held-out mean error 1.85 m, docs/period-city-modern.md). CTRN units overlap 4% of the wall with a weighted median eaves of 16.76 m (-1.68 m)."
+      },
+      {
+        "id": "osm-20223010-bb268864c13a68d3",
+        "draw": 17,
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 17. The tiles draw a schematic cap and ridge generated from the outline, reasoned from the domestic typology (trincanato-housing). Roof presence matches the aerials; pitch and ridge direction are unverified."
+      },
+      {
+        "id": "osm-20223010-bb268864c13a68d3",
+        "draw": 17,
+        "attribute": "appearance",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 17. Façade type casa from the pipeline's tag, size and height rule, with the edition palette (period-palette-samples, MASE 1998 roofs) cited in the appearance section."
+      },
+      {
+        "id": "osm-20223010-bb268864c13a68d3",
+        "draw": 17,
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 17. Persistence from the 2026 outline to 17 September 1997, supported by roof presence in August 1996 and 9 July 1998; the post-1997 inventory lists no San Polo change."
+      },
+      {
+        "id": "osm-8154422150-2896174feb968c54",
+        "draw": 18,
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 18. The 15 November 2026 OpenFreeMap outline is carried back (IoU 0.995 with the 1997 pipeline outline). AIMA August 1996 and MASE 9 July 1998: A roof fills the outline at the same place in both frames. The card shows the Today record t1, whose note explains only the height and omits the carry-back to 1997 (correction 1997-walls-with-today-record); the evidence itself supports C."
+      },
+      {
+        "id": "osm-8154422150-2896174feb968c54",
+        "draw": 18,
+        "attribute": "footprint",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 18. The modern outline is used as an approximate envelope. A roof fills the outline at the same place in both frames. The card shows the Today record t1, whose note explains only the height and omits the carry-back to 1997 (correction 1997-walls-with-today-record); the evidence itself supports C."
+      },
+      {
+        "id": "osm-8154422150-2896174feb968c54",
+        "draw": 18,
+        "attribute": "height",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 18. Wall 30 m is the OpenFreeMap render height from OSM way 815442215 (a Frari building part, height=30). The pipeline row has only a type median (13.995 m), so the bake keeps the tagged height (docs/period-city.md, Grades). CTRN units overlap 9% of the wall with a weighted median eaves of 27.30 m (+2.70 m)."
+      },
+      {
+        "id": "osm-8154422150-2896174feb968c54",
+        "draw": 18,
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 18. The tiles draw a schematic cap generated from the outline, reasoned from the domestic typology (trincanato-housing). Roof presence matches the aerials; pitch and ridge direction are unverified. The card shows the Today record t1, whose note explains only the height and omits the carry-back to 1997 (correction 1997-walls-with-today-record); the evidence itself supports C."
+      },
+      {
+        "id": "osm-8154422150-2896174feb968c54",
+        "draw": 18,
+        "attribute": "appearance",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 18. Façade type none: no house façade is drawn on this church component. The wall and roof palette cite the sampled edition palettes and the MASE 1998 roofs in the appearance section."
+      },
+      {
+        "id": "osm-8154422150-2896174feb968c54",
+        "draw": 18,
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 18. Persistence from the 2026 outline to 17 September 1997, supported by roof presence in August 1996 and 9 July 1998; the post-1997 inventory lists no San Polo change. The card shows the Today record t1, whose note explains only the height and omits the carry-back to 1997 (correction 1997-walls-with-today-record); the evidence itself supports C."
+      },
+      {
+        "id": "osm-20223010-41cb858c4c004334",
+        "draw": 19,
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 19. The 15 November 2026 OpenFreeMap outline is carried back (IoU 0.997 with the 1997 pipeline outline). AIMA August 1996 and MASE 9 July 1998: A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-20223010-41cb858c4c004334",
+        "draw": 19,
+        "attribute": "footprint",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 19. The modern outline is used as an approximate envelope. A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-20223010-41cb858c4c004334",
+        "draw": 19,
+        "attribute": "height",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 19. Wall 15.08 m equals the pipeline row (osm-levels). OSM relation/2289133 tags building:levels=4; 4 × 3.7692 m per storey = 15.08 m (calibration on 134 surveyed buildings, held-out mean error 1.85 m, docs/period-city-modern.md). CTRN units overlap 38% of the wall with a weighted median eaves of 15.53 m (-0.45 m)."
+      },
+      {
+        "id": "osm-20223010-41cb858c4c004334",
+        "draw": 19,
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 19. The tiles draw a schematic cap and ridge generated from the outline, reasoned from the domestic typology (trincanato-housing). Roof presence matches the aerials; pitch and ridge direction are unverified."
+      },
+      {
+        "id": "osm-20223010-41cb858c4c004334",
+        "draw": 19,
+        "attribute": "appearance",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 19. Façade type palazzo from the pipeline's tag, size and height rule, with the edition palette (period-palette-samples, MASE 1998 roofs) cited in the appearance section."
+      },
+      {
+        "id": "osm-20223010-41cb858c4c004334",
+        "draw": 19,
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 19. Persistence from the 2026 outline to 17 September 1997, supported by roof presence in August 1996 and 9 July 1998; the post-1997 inventory lists no San Polo change."
+      },
+      {
+        "id": "osm-18047380-33043af8240075fb",
+        "draw": 20,
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 20. The 15 November 2026 OpenFreeMap outline is carried back (IoU 0.995 with the 1997 pipeline outline). AIMA August 1996 and MASE 9 July 1998: A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-18047380-33043af8240075fb",
+        "draw": 20,
+        "attribute": "footprint",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 20. The modern outline is used as an approximate envelope. A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-18047380-33043af8240075fb",
+        "draw": 20,
+        "attribute": "height",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 20. Wall 16.52 m equals the pipeline's CTRN type median for a palazzo with no tag and no qualifying survey hit. CTRN units overlap 19% of the wall with a weighted median eaves of 13.04 m (+3.48 m)."
+      },
+      {
+        "id": "osm-18047380-33043af8240075fb",
+        "draw": 20,
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 20. The tiles draw a schematic cap and ridge generated from the outline, reasoned from the domestic typology (trincanato-housing). Roof presence matches the aerials; pitch and ridge direction are unverified."
+      },
+      {
+        "id": "osm-18047380-33043af8240075fb",
+        "draw": 20,
+        "attribute": "appearance",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 20. Façade type palazzo from the pipeline's tag, size and height rule, with the edition palette (period-palette-samples, MASE 1998 roofs) cited in the appearance section."
+      },
+      {
+        "id": "osm-18047380-33043af8240075fb",
+        "draw": 20,
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 20. Persistence from the 2026 outline to 17 September 1997, supported by roof presence in August 1996 and 9 July 1998; the post-1997 inventory lists no San Polo change."
+      },
+      {
+        "id": "osm-19269730-807bfd05921e4394",
+        "draw": 21,
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 21. The 15 November 2026 OpenFreeMap outline is carried back (IoU 1.0 with the 1997 pipeline outline). AIMA August 1996 and MASE 9 July 1998: A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-19269730-807bfd05921e4394",
+        "draw": 21,
+        "attribute": "footprint",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 21. The modern outline is used as an approximate envelope. A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-19269730-807bfd05921e4394",
+        "draw": 21,
+        "attribute": "height",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 21. Wall 13.99 m equals the pipeline's CTRN type median for a casa with no tag and no qualifying survey hit. CTRN units overlap 2% of the wall with a weighted median eaves of 14.12 m (-0.13 m)."
+      },
+      {
+        "id": "osm-19269730-807bfd05921e4394",
+        "draw": 21,
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 21. The tiles draw a schematic cap and ridge generated from the outline, reasoned from the domestic typology (trincanato-housing). Roof presence matches the aerials; pitch and ridge direction are unverified."
+      },
+      {
+        "id": "osm-19269730-807bfd05921e4394",
+        "draw": 21,
+        "attribute": "appearance",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 21. Façade type casa from the pipeline's tag, size and height rule, with the edition palette (period-palette-samples, MASE 1998 roofs) cited in the appearance section."
+      },
+      {
+        "id": "osm-19269730-807bfd05921e4394",
+        "draw": 21,
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 21. Persistence from the 2026 outline to 17 September 1997, supported by roof presence in August 1996 and 9 July 1998; the post-1997 inventory lists no San Polo change."
+      },
+      {
+        "id": "osm-19269730-c59d6d3d67a3dbec",
+        "draw": 22,
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 22. The 15 November 2026 OpenFreeMap outline is carried back (IoU 0.994 with the 1997 pipeline outline). AIMA August 1996 and MASE 9 July 1998: A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-19269730-c59d6d3d67a3dbec",
+        "draw": 22,
+        "attribute": "footprint",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 22. The modern outline is used as an approximate envelope. A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-19269730-c59d6d3d67a3dbec",
+        "draw": 22,
+        "attribute": "height",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 22. Wall 17.85 m equals the pipeline's median eaves of survey-matched neighbours in the same connected block. CTRN units overlap 39% of the wall with a weighted median eaves of 13.90 m (+3.95 m)."
+      },
+      {
+        "id": "osm-19269730-c59d6d3d67a3dbec",
+        "draw": 22,
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 22. The tiles draw a schematic cap and ridge generated from the outline, reasoned from the domestic typology (trincanato-housing). Roof presence matches the aerials; pitch and ridge direction are unverified."
+      },
+      {
+        "id": "osm-19269730-c59d6d3d67a3dbec",
+        "draw": 22,
+        "attribute": "appearance",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 22. Façade type palazzo from the pipeline's tag, size and height rule, with the edition palette (period-palette-samples, MASE 1998 roofs) cited in the appearance section."
+      },
+      {
+        "id": "osm-19269730-c59d6d3d67a3dbec",
+        "draw": 22,
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 22. Persistence from the 2026 outline to 17 September 1997, supported by roof presence in August 1996 and 9 July 1998; the post-1997 inventory lists no San Polo change."
+      },
+      {
+        "id": "osm-19269730-b2739173ca103e06",
+        "draw": 23,
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 23. The 15 November 2026 OpenFreeMap outline is carried back (IoU 0.995 with the 1997 pipeline outline). AIMA August 1996 and MASE 9 July 1998: A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-19269730-b2739173ca103e06",
+        "draw": 23,
+        "attribute": "footprint",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 23. The modern outline is used as an approximate envelope. A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-19269730-b2739173ca103e06",
+        "draw": 23,
+        "attribute": "height",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 23. Wall 23.2 m equals CTRN unit 2841221 eaves 23.2 m, carried back to 1997 (pipeline B) and published at C. CTRN units overlap 60% of the wall with a weighted median eaves of 23.20 m (+0.00 m)."
+      },
+      {
+        "id": "osm-19269730-b2739173ca103e06",
+        "draw": 23,
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 23. The tiles draw a schematic cap and ridge generated from the outline, reasoned from the domestic typology (trincanato-housing). Roof presence matches the aerials; pitch and ridge direction are unverified."
+      },
+      {
+        "id": "osm-19269730-b2739173ca103e06",
+        "draw": 23,
+        "attribute": "appearance",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 23. Façade type palazzo from the pipeline's tag, size and height rule, with the edition palette (period-palette-samples, MASE 1998 roofs) cited in the appearance section."
+      },
+      {
+        "id": "osm-19269730-b2739173ca103e06",
+        "draw": 23,
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 23. Persistence from the 2026 outline to 17 September 1997, supported by roof presence in August 1996 and 9 July 1998; the post-1997 inventory lists no San Polo change."
+      },
+      {
+        "id": "osm-66393180-9c34c415057217f8",
+        "draw": 24,
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 24. The 15 November 2026 OpenFreeMap outline is carried back (IoU 0.992 with the 1997 pipeline outline). AIMA August 1996 and MASE 9 July 1998: A small light structure at the canal edge sits in the outline in both frames."
+      },
+      {
+        "id": "osm-66393180-9c34c415057217f8",
+        "draw": 24,
+        "attribute": "footprint",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 24. The modern outline is used as an approximate envelope. A small light structure at the canal edge sits in the outline in both frames."
+      },
+      {
+        "id": "osm-66393180-9c34c415057217f8",
+        "draw": 24,
+        "attribute": "height",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 24. Wall 9.63 m equals the pipeline's median eaves of survey-matched neighbours in the same connected block. No CTRN unit overlaps the wall, so no survey comparison is possible."
+      },
+      {
+        "id": "osm-66393180-9c34c415057217f8",
+        "draw": 24,
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 24. The tiles draw a schematic cap generated from the outline, reasoned from the domestic typology (trincanato-housing). Roof presence matches the aerials; pitch and ridge direction are unverified."
+      },
+      {
+        "id": "osm-66393180-9c34c415057217f8",
+        "draw": 24,
+        "attribute": "appearance",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 24. Façade type casa from the pipeline's tag, size and height rule, with the edition palette (period-palette-samples, MASE 1998 roofs) cited in the appearance section."
+      },
+      {
+        "id": "osm-66393180-9c34c415057217f8",
+        "draw": 24,
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 24. Persistence from the 2026 outline to 17 September 1997, supported by roof presence in August 1996 and 9 July 1998; the post-1997 inventory lists no San Polo change."
+      },
+      {
+        "id": "osm-1388418192-1c93c42468588003",
+        "draw": 25,
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 25. The 15 November 2026 OpenFreeMap outline is carried back (IoU 0.998 with the 1997 pipeline outline). AIMA August 1996 and MASE 9 July 1998: The outline follows part of the Frari church roof in both frames. The card shows the Today record t1, whose note explains only the height and omits the carry-back to 1997 (correction 1997-walls-with-today-record); the evidence itself supports C."
+      },
+      {
+        "id": "osm-1388418192-1c93c42468588003",
+        "draw": 25,
+        "attribute": "footprint",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 25. The modern outline is used as an approximate envelope. The outline follows part of the Frari church roof in both frames. The card shows the Today record t1, whose note explains only the height and omits the carry-back to 1997 (correction 1997-walls-with-today-record); the evidence itself supports C."
+      },
+      {
+        "id": "osm-1388418192-1c93c42468588003",
+        "draw": 25,
+        "attribute": "height",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 25. Wall 28 m is the OpenFreeMap render height from OSM way 138841819 (Basilica dei Frari outline, height=28). The pipeline row has only a type median (13.995 m), so the bake keeps the tagged height (docs/period-city.md, Grades). CTRN units overlap 45% of the wall with a weighted median eaves of 20.29 m (+7.71 m). The difference exceeds twice the storey-model RMSE (2.63 m), but the units cover less than half of the wall; flagged for local review."
+      },
+      {
+        "id": "osm-1388418192-1c93c42468588003",
+        "draw": 25,
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 25. The tiles draw a schematic cap and ridge generated from the outline, reasoned from the domestic typology (trincanato-housing). Roof presence matches the aerials; pitch and ridge direction are unverified. The card shows the Today record t1, whose note explains only the height and omits the carry-back to 1997 (correction 1997-walls-with-today-record); the evidence itself supports C."
+      },
+      {
+        "id": "osm-1388418192-1c93c42468588003",
+        "draw": 25,
+        "attribute": "appearance",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 25. Façade type none: no house façade is drawn on this church component. The wall and roof palette cite the sampled edition palettes and the MASE 1998 roofs in the appearance section."
+      },
+      {
+        "id": "osm-1388418192-1c93c42468588003",
+        "draw": 25,
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 25. Persistence from the 2026 outline to 17 September 1997, supported by roof presence in August 1996 and 9 July 1998; the post-1997 inventory lists no San Polo change. The card shows the Today record t1, whose note explains only the height and omits the carry-back to 1997 (correction 1997-walls-with-today-record); the evidence itself supports C."
+      },
+      {
+        "id": "osm-19269730-7ce3236fc5247ffb",
+        "draw": 26,
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 26. The 15 November 2026 OpenFreeMap outline is carried back (IoU 1.0 with the 1997 pipeline outline). AIMA August 1996 and MASE 9 July 1998: A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-19269730-7ce3236fc5247ffb",
+        "draw": 26,
+        "attribute": "footprint",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 26. The modern outline is used as an approximate envelope. A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-19269730-7ce3236fc5247ffb",
+        "draw": 26,
+        "attribute": "height",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 26. Wall 16.52 m equals the pipeline's CTRN type median for a palazzo with no tag and no qualifying survey hit. CTRN units overlap 27% of the wall with a weighted median eaves of 12.25 m (+4.27 m)."
+      },
+      {
+        "id": "osm-19269730-7ce3236fc5247ffb",
+        "draw": 26,
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 26. The tiles draw a schematic cap and ridge generated from the outline, reasoned from the domestic typology (trincanato-housing). Roof presence matches the aerials; pitch and ridge direction are unverified."
+      },
+      {
+        "id": "osm-19269730-7ce3236fc5247ffb",
+        "draw": 26,
+        "attribute": "appearance",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 26. Façade type palazzo from the pipeline's tag, size and height rule, with the edition palette (period-palette-samples, MASE 1998 roofs) cited in the appearance section."
+      },
+      {
+        "id": "osm-19269730-7ce3236fc5247ffb",
+        "draw": 26,
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 26. Persistence from the 2026 outline to 17 September 1997, supported by roof presence in August 1996 and 9 July 1998; the post-1997 inventory lists no San Polo change."
+      },
+      {
+        "id": "osm-18047380-afae6cba9f4e89fe",
+        "draw": 27,
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 27. The 15 November 2026 OpenFreeMap outline is carried back (IoU 1.0 with the 1997 pipeline outline). AIMA August 1996 and MASE 9 July 1998: A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-18047380-afae6cba9f4e89fe",
+        "draw": 27,
+        "attribute": "footprint",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 27. The modern outline is used as an approximate envelope. A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-18047380-afae6cba9f4e89fe",
+        "draw": 27,
+        "attribute": "height",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 27. Wall 17.83 m equals CTRN unit 2836992 eaves 17.83 m, carried back to 1997 (pipeline B) and published at C. CTRN units overlap 57% of the wall with a weighted median eaves of 17.99 m (-0.16 m)."
+      },
+      {
+        "id": "osm-18047380-afae6cba9f4e89fe",
+        "draw": 27,
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 27. The tiles draw a schematic cap and ridge generated from the outline, reasoned from the domestic typology (trincanato-housing). Roof presence matches the aerials; pitch and ridge direction are unverified."
+      },
+      {
+        "id": "osm-18047380-afae6cba9f4e89fe",
+        "draw": 27,
+        "attribute": "appearance",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 27. Façade type casa from the pipeline's tag, size and height rule, with the edition palette (period-palette-samples, MASE 1998 roofs) cited in the appearance section."
+      },
+      {
+        "id": "osm-18047380-afae6cba9f4e89fe",
+        "draw": 27,
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 27. Persistence from the 2026 outline to 17 September 1997, supported by roof presence in August 1996 and 9 July 1998; the post-1997 inventory lists no San Polo change."
+      },
+      {
+        "id": "osm-19269730-86e756dd8e65ec96",
+        "draw": 28,
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 28. The 15 November 2026 OpenFreeMap outline is carried back (IoU 1.0 with the 1997 pipeline outline). AIMA August 1996 and MASE 9 July 1998: A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-19269730-86e756dd8e65ec96",
+        "draw": 28,
+        "attribute": "footprint",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 28. The modern outline is used as an approximate envelope. A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-19269730-86e756dd8e65ec96",
+        "draw": 28,
+        "attribute": "height",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 28. Wall 13.99 m equals the pipeline's CTRN type median for a casa with no tag and no qualifying survey hit. CTRN units overlap 49% of the wall with a weighted median eaves of 14.28 m (-0.29 m)."
+      },
+      {
+        "id": "osm-19269730-86e756dd8e65ec96",
+        "draw": 28,
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 28. The tiles draw a schematic cap and ridge generated from the outline, reasoned from the domestic typology (trincanato-housing). Roof presence matches the aerials; pitch and ridge direction are unverified."
+      },
+      {
+        "id": "osm-19269730-86e756dd8e65ec96",
+        "draw": 28,
+        "attribute": "appearance",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 28. Façade type casa from the pipeline's tag, size and height rule, with the edition palette (period-palette-samples, MASE 1998 roofs) cited in the appearance section."
+      },
+      {
+        "id": "osm-19269730-86e756dd8e65ec96",
+        "draw": 28,
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 28. Persistence from the 2026 outline to 17 September 1997, supported by roof presence in August 1996 and 9 July 1998; the post-1997 inventory lists no San Polo change."
+      },
+      {
+        "id": "osm-19269730-81c1c071aa70ac53",
+        "draw": 29,
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 29. The 15 November 2026 OpenFreeMap outline is carried back (IoU 0.999 with the 1997 pipeline outline). AIMA August 1996 and MASE 9 July 1998: A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-19269730-81c1c071aa70ac53",
+        "draw": 29,
+        "attribute": "footprint",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 29. The modern outline is used as an approximate envelope. A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-19269730-81c1c071aa70ac53",
+        "draw": 29,
+        "attribute": "height",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 29. Wall 16.52 m equals the pipeline's CTRN type median for a palazzo with no tag and no qualifying survey hit. CTRN units overlap 3% of the wall with a weighted median eaves of 18.05 m (-1.53 m)."
+      },
+      {
+        "id": "osm-19269730-81c1c071aa70ac53",
+        "draw": 29,
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 29. The tiles draw a schematic cap and ridge generated from the outline, reasoned from the domestic typology (trincanato-housing). Roof presence matches the aerials; pitch and ridge direction are unverified."
+      },
+      {
+        "id": "osm-19269730-81c1c071aa70ac53",
+        "draw": 29,
+        "attribute": "appearance",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 29. Façade type palazzo from the pipeline's tag, size and height rule, with the edition palette (period-palette-samples, MASE 1998 roofs) cited in the appearance section."
+      },
+      {
+        "id": "osm-19269730-81c1c071aa70ac53",
+        "draw": 29,
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 29. Persistence from the 2026 outline to 17 September 1997, supported by roof presence in August 1996 and 9 July 1998; the post-1997 inventory lists no San Polo change."
+      },
+      {
+        "id": "osm-19269730-f8fa4c1a59236bd5",
+        "draw": 30,
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 30. The 15 November 2026 OpenFreeMap outline is carried back (IoU 0.998 with the 1997 pipeline outline). AIMA August 1996 and MASE 9 July 1998: A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-19269730-f8fa4c1a59236bd5",
+        "draw": 30,
+        "attribute": "footprint",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 30. The modern outline is used as an approximate envelope. A roof fills the outline at the same place in both frames."
+      },
+      {
+        "id": "osm-19269730-f8fa4c1a59236bd5",
+        "draw": 30,
+        "attribute": "height",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 30. Wall 13.99 m equals the pipeline's CTRN type median for a casa with no tag and no qualifying survey hit. CTRN units overlap 42% of the wall with a weighted median eaves of 14.06 m (-0.07 m)."
+      },
+      {
+        "id": "osm-19269730-f8fa4c1a59236bd5",
+        "draw": 30,
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 30. The tiles draw a schematic cap and ridge generated from the outline, reasoned from the domestic typology (trincanato-housing). Roof presence matches the aerials; pitch and ridge direction are unverified."
+      },
+      {
+        "id": "osm-19269730-f8fa4c1a59236bd5",
+        "draw": 30,
+        "attribute": "appearance",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 30. Façade type casa from the pipeline's tag, size and height rule, with the edition palette (period-palette-samples, MASE 1998 roofs) cited in the appearance section."
+      },
+      {
+        "id": "osm-19269730-f8fa4c1a59236bd5",
+        "draw": 30,
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Draw 30. Persistence from the 2026 outline to 17 September 1997, supported by roof presence in August 1996 and 9 July 1998; the post-1997 inventory lists no San Polo change."
+      },
+      {
+        "id": "ponte-di-rialto",
+        "draw": "mandatory",
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Detailed site. OSM relation 2289364 (ponte-di-rialto-osm) fixes the crossing; the Landsat scene of 17 September 1997 (source 1997) is cited."
+      },
+      {
+        "id": "ponte-di-rialto",
+        "draw": "mandatory",
+        "attribute": "footprint",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Detailed site. The model is 48 m long and 21.5 m wide; Italia.it (rialto-size) gives 48 m and 22 m. The 31.8 m span is uncited (Structurae via English Wikipedia gives 31.80 m, Italian Wikipedia 28 m; correction rialto-span)."
+      },
+      {
+        "id": "ponte-di-rialto",
+        "draw": "mandatory",
+        "attribute": "height",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Detailed site. Italia.it gives a height of up to 7.5 m; the modelled arch reaches 6.96 m at the intrados and the deck 8.45 m at the crown."
+      },
+      {
+        "id": "ponte-di-rialto",
+        "draw": "mandatory",
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": false,
+        "record": "Detailed site. Fails. The roof row cites only Italia.it (rialto-size), which does not describe the shop-row or central roofs; no dated depiction of the roofs is cited for this edition (correction rialto-roof-source)."
+      },
+      {
+        "id": "ponte-di-rialto",
+        "draw": "mandatory",
+        "attribute": "appearance",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Detailed site. Italia.it describes the white arcaded silhouette; the white Istrian stone is inferred for September 1997."
+      },
+      {
+        "id": "ponte-di-rialto",
+        "draw": "mandatory",
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Detailed site. The stone bridge stands from 1588–1592 (events below), so it is present in September 1997."
+      },
+      {
+        "id": "ponte-di-rialto-1500",
+        "draw": "mandatory",
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Dated event at the crossing mapped by OSM relation 2289364."
+      },
+      {
+        "id": "ponte-di-rialto-1500",
+        "draw": "mandatory",
+        "attribute": "footprint",
+        "grade": "N",
+        "supportsGrade": true,
+        "record": "N: a dated event has no footprint of its own; the bridge record carries it."
+      },
+      {
+        "id": "ponte-di-rialto-1500",
+        "draw": "mandatory",
+        "attribute": "height",
+        "grade": "N",
+        "supportsGrade": true,
+        "record": "N: a dated event has no height of its own; the bridge record carries it."
+      },
+      {
+        "id": "ponte-di-rialto-1500",
+        "draw": "mandatory",
+        "attribute": "roof",
+        "grade": "N",
+        "supportsGrade": true,
+        "record": "N: a dated event has no roof of its own; the bridge record carries it."
+      },
+      {
+        "id": "ponte-di-rialto-1500",
+        "draw": "mandatory",
+        "attribute": "appearance",
+        "grade": "N",
+        "supportsGrade": true,
+        "record": "N: a dated event has no appearance of its own; the bridge record carries it."
+      },
+      {
+        "id": "ponte-di-rialto-1500",
+        "draw": "mandatory",
+        "attribute": "date",
+        "grade": "B",
+        "supportsGrade": true,
+        "record": "Dated event. Jacopo de’ Barbari’s woodcut, dated 1500 (Cleveland Museum of Art 1949.565), shows the timber crossing."
+      },
+      {
+        "id": "ponte-di-rialto-1588",
+        "draw": "mandatory",
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Dated event at the crossing mapped by OSM relation 2289364."
+      },
+      {
+        "id": "ponte-di-rialto-1588",
+        "draw": "mandatory",
+        "attribute": "footprint",
+        "grade": "N",
+        "supportsGrade": true,
+        "record": "N: a dated event has no footprint of its own; the bridge record carries it."
+      },
+      {
+        "id": "ponte-di-rialto-1588",
+        "draw": "mandatory",
+        "attribute": "height",
+        "grade": "N",
+        "supportsGrade": true,
+        "record": "N: a dated event has no height of its own; the bridge record carries it."
+      },
+      {
+        "id": "ponte-di-rialto-1588",
+        "draw": "mandatory",
+        "attribute": "roof",
+        "grade": "N",
+        "supportsGrade": true,
+        "record": "N: a dated event has no roof of its own; the bridge record carries it."
+      },
+      {
+        "id": "ponte-di-rialto-1588",
+        "draw": "mandatory",
+        "attribute": "appearance",
+        "grade": "N",
+        "supportsGrade": true,
+        "record": "N: a dated event has no appearance of its own; the bridge record carries it."
+      },
+      {
+        "id": "ponte-di-rialto-1588",
+        "draw": "mandatory",
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Dated event. Conoscere Venezia (after Malgarotto) gives the Senate decree of 7 January 1588; Italia.it gives 1588. Status record-needed: no archival record is cited."
+      },
+      {
+        "id": "ponte-di-rialto-1590",
+        "draw": "mandatory",
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Dated event at the crossing mapped by OSM relation 2289364."
+      },
+      {
+        "id": "ponte-di-rialto-1590",
+        "draw": "mandatory",
+        "attribute": "footprint",
+        "grade": "N",
+        "supportsGrade": true,
+        "record": "N: a dated event has no footprint of its own; the bridge record carries it."
+      },
+      {
+        "id": "ponte-di-rialto-1590",
+        "draw": "mandatory",
+        "attribute": "height",
+        "grade": "N",
+        "supportsGrade": true,
+        "record": "N: a dated event has no height of its own; the bridge record carries it."
+      },
+      {
+        "id": "ponte-di-rialto-1590",
+        "draw": "mandatory",
+        "attribute": "roof",
+        "grade": "N",
+        "supportsGrade": true,
+        "record": "N: a dated event has no roof of its own; the bridge record carries it."
+      },
+      {
+        "id": "ponte-di-rialto-1590",
+        "draw": "mandatory",
+        "attribute": "appearance",
+        "grade": "N",
+        "supportsGrade": true,
+        "record": "N: a dated event has no appearance of its own; the bridge record carries it."
+      },
+      {
+        "id": "ponte-di-rialto-1590",
+        "draw": "mandatory",
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": false,
+        "record": "Dated event. Fails the date standard (one primary record or two independent sources). The only account is Conoscere Venezia quoting the chronicle cited by Malgarotto: pedestrians crossed in August 1590. Other secondary accounts give the completion as 1588–1592 (Veneziaunica), 1591 or 1592 (rialto-bridge.com) or 1588–1591 (English Wikipedia, Antonio da Ponte), so the date is not corroborated. Status record-needed."
+      },
+      {
+        "id": "ponte-di-rialto-1592",
+        "draw": "mandatory",
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Dated event at the crossing mapped by OSM relation 2289364."
+      },
+      {
+        "id": "ponte-di-rialto-1592",
+        "draw": "mandatory",
+        "attribute": "footprint",
+        "grade": "N",
+        "supportsGrade": true,
+        "record": "N: a dated event has no footprint of its own; the bridge record carries it."
+      },
+      {
+        "id": "ponte-di-rialto-1592",
+        "draw": "mandatory",
+        "attribute": "height",
+        "grade": "N",
+        "supportsGrade": true,
+        "record": "N: a dated event has no height of its own; the bridge record carries it."
+      },
+      {
+        "id": "ponte-di-rialto-1592",
+        "draw": "mandatory",
+        "attribute": "roof",
+        "grade": "N",
+        "supportsGrade": true,
+        "record": "N: a dated event has no roof of its own; the bridge record carries it."
+      },
+      {
+        "id": "ponte-di-rialto-1592",
+        "draw": "mandatory",
+        "attribute": "appearance",
+        "grade": "N",
+        "supportsGrade": true,
+        "record": "N: a dated event has no appearance of its own; the bridge record carries it."
+      },
+      {
+        "id": "ponte-di-rialto-1592",
+        "draw": "mandatory",
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": false,
+        "record": "Dated event. Fails the date standard. Only Conoscere Venezia (Malgarotto) dates the completion of the 24 shops to 1592; the accounts above disagree on 1591 or 1592 for the end of the works. Status record-needed."
+      },
+      {
+        "id": "ponte-di-rialto-1729",
+        "draw": "mandatory",
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Dated event at the crossing mapped by OSM relation 2289364."
+      },
+      {
+        "id": "ponte-di-rialto-1729",
+        "draw": "mandatory",
+        "attribute": "footprint",
+        "grade": "N",
+        "supportsGrade": true,
+        "record": "N: a dated event has no footprint of its own; the bridge record carries it."
+      },
+      {
+        "id": "ponte-di-rialto-1729",
+        "draw": "mandatory",
+        "attribute": "height",
+        "grade": "N",
+        "supportsGrade": true,
+        "record": "N: a dated event has no height of its own; the bridge record carries it."
+      },
+      {
+        "id": "ponte-di-rialto-1729",
+        "draw": "mandatory",
+        "attribute": "roof",
+        "grade": "N",
+        "supportsGrade": true,
+        "record": "N: a dated event has no roof of its own; the bridge record carries it."
+      },
+      {
+        "id": "ponte-di-rialto-1729",
+        "draw": "mandatory",
+        "attribute": "appearance",
+        "grade": "N",
+        "supportsGrade": true,
+        "record": "N: a dated event has no appearance of its own; the bridge record carries it."
+      },
+      {
+        "id": "ponte-di-rialto-1729",
+        "draw": "mandatory",
+        "attribute": "date",
+        "grade": "B",
+        "supportsGrade": true,
+        "record": "Dated event. Ughi’s plan, published c. 1729 (Library of Congress 2006629148), labels the Ponte di Rialto with its shop blocks."
+      },
+      {
+        "id": "ponte-di-rialto-2016",
+        "draw": "mandatory",
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Dated event at the crossing mapped by OSM relation 2289364."
+      },
+      {
+        "id": "ponte-di-rialto-2016",
+        "draw": "mandatory",
+        "attribute": "footprint",
+        "grade": "N",
+        "supportsGrade": true,
+        "record": "N: a dated event has no footprint of its own; the bridge record carries it."
+      },
+      {
+        "id": "ponte-di-rialto-2016",
+        "draw": "mandatory",
+        "attribute": "height",
+        "grade": "N",
+        "supportsGrade": true,
+        "record": "N: a dated event has no height of its own; the bridge record carries it."
+      },
+      {
+        "id": "ponte-di-rialto-2016",
+        "draw": "mandatory",
+        "attribute": "roof",
+        "grade": "N",
+        "supportsGrade": true,
+        "record": "N: a dated event has no roof of its own; the bridge record carries it."
+      },
+      {
+        "id": "ponte-di-rialto-2016",
+        "draw": "mandatory",
+        "attribute": "appearance",
+        "grade": "N",
+        "supportsGrade": true,
+        "record": "N: a dated event has no appearance of its own; the bridge record carries it."
+      },
+      {
+        "id": "ponte-di-rialto-2016",
+        "draw": "mandatory",
+        "attribute": "date",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Dated event. The OTB Foundation project page says the restoration was completed in the second half of 2016. Status record-needed. The event follows this edition."
+      }
+    ],
+    "populationIds": [
+      "osm-1388002230-0951b83b783380bd",
+      "osm-1388006700-6e4423d6ac97e063",
+      "osm-1388418100-b7bf4a9fb940902e",
+      "osm-1388418192-0bb877bd5dd0eb53",
+      "osm-1388418192-15e339ba72eecb2e",
+      "osm-1388418192-1c93c42468588003",
+      "osm-1388418192-420312cc0d5316af",
+      "osm-1388418192-8247dad1a7002aff",
+      "osm-1388418192-824f3ce9d630bdaa",
+      "osm-1388420550-9a76f1edd0c9f1a9",
+      "osm-1388420550-a86beaf91728c9fd",
+      "osm-1388430950-e98c7e7b8d7dc461",
+      "osm-1388437500-3d67f76079bec580",
+      "osm-1388437500-a4595043605d1312",
+      "osm-1388438570-0245ede1eb5c2648",
+      "osm-1575710792-f6fa751025c864d2",
+      "osm-176512880-ac545bc7724b5fd3",
+      "osm-18041640-00867737931da28c",
+      "osm-18041640-0c350d162b15ec17",
+      "osm-18041640-0e0d0464e16f8eb1",
+      "osm-18041640-238afc8835ea305f",
+      "osm-18041640-2f1fffadaaeb99ca",
+      "osm-18041640-6b135a39c2e97239",
+      "osm-18041640-7f3ae4710600f000",
+      "osm-18041640-ad1ed85fce4e8716",
+      "osm-18041640-be5b1c6a7a1ffa86",
+      "osm-18041640-cf2fae6265d90b77",
+      "osm-18041640-d1c1aa13857ec020",
+      "osm-18041640-ece8dc5b7a2e7fd2",
+      "osm-18047380-16164a26ad235aea",
+      "osm-18047380-1d8c83ebeb291f80",
+      "osm-18047380-2a622adc172b8686",
+      "osm-18047380-2fb8126867d546e8",
+      "osm-18047380-327371ce371fec78",
+      "osm-18047380-33043af8240075fb",
+      "osm-18047380-352a1bcc80b9639b",
+      "osm-18047380-36ca9dcb5e7661c0",
+      "osm-18047380-39d9feeb2e0c289a",
+      "osm-18047380-3a44871b0f7a420f",
+      "osm-18047380-3b92e850c771411a",
+      "osm-18047380-4601a67d040baf4a",
+      "osm-18047380-4871c1808e712f80",
+      "osm-18047380-4e171c0b370169a9",
+      "osm-18047380-4f4103da61de6ce8",
+      "osm-18047380-508f7c170335d2a3",
+      "osm-18047380-50e0117f9ff5fda3",
+      "osm-18047380-52dd129dd5bd8125",
+      "osm-18047380-5689518a734a44d3",
+      "osm-18047380-580d9f4a47a39ad0",
+      "osm-18047380-6028fb21113d796f",
+      "osm-18047380-6053d891e41d40d8",
+      "osm-18047380-6c8d2946ce02f8d0",
+      "osm-18047380-7333c2f279073e08",
+      "osm-18047380-8686289de732c3a6",
+      "osm-18047380-8ddb27de3a731ab7",
+      "osm-18047380-8e0404572c795000",
+      "osm-18047380-91625149183f05ac",
+      "osm-18047380-9352f56dd88876d5",
+      "osm-18047380-994433349f8efd8e",
+      "osm-18047380-9e5c7a926406b05a",
+      "osm-18047380-a6d479aeff0cec47",
+      "osm-18047380-a81c6da81d52657c",
+      "osm-18047380-afae6cba9f4e89fe",
+      "osm-18047380-b0c96d9fb5c3140d",
+      "osm-18047380-b17731797fa03660",
+      "osm-18047380-b8a50516021c79ca",
+      "osm-18047380-bb164f76e2591a38",
+      "osm-18047380-c22762f5d7787581",
+      "osm-18047380-c51f1ad8de68c739",
+      "osm-18047380-c5c7c83b5d490a69",
+      "osm-18047380-c9f480fa664586e2",
+      "osm-18047380-cc3cecaddd5e905a",
+      "osm-18047380-d5408d554b4511e7",
+      "osm-18047380-d54da381e2887894",
+      "osm-18047380-e93e5167771a4be5",
+      "osm-18047380-ea34a2b0852d11ff",
+      "osm-18047380-eaeeababbb4b2702",
+      "osm-18047380-f24ce89a3b8ff6c6",
+      "osm-18047380-f5d2452bca8f9b8c",
+      "osm-18047380-f6f200dbf5147d65",
+      "osm-18047380-f93c46e818b11ca2",
+      "osm-18047380-fd6dd2c4b2964682",
+      "osm-18047380-fefc199c333dabe9",
+      "osm-19269730-00b0180a1c80e2b9",
+      "osm-19269730-0125e9744435d2ca",
+      "osm-19269730-01530511fb61b831",
+      "osm-19269730-02f85c510687a0a7",
+      "osm-19269730-0430d6d0a7b0ccd9",
+      "osm-19269730-081d8868695c2ae8",
+      "osm-19269730-0c669d3238a45d46",
+      "osm-19269730-0c71ee538ffde68f",
+      "osm-19269730-0e239830214b33d2",
+      "osm-19269730-0ed7f8c5b061db42",
+      "osm-19269730-0f5f1bdb9ff7f72b",
+      "osm-19269730-109f1f03d2fcde98",
+      "osm-19269730-10c0467efe8903d5",
+      "osm-19269730-119dc34f8d71f249",
+      "osm-19269730-123061fd9978096e",
+      "osm-19269730-1318f87424cc5805",
+      "osm-19269730-158e87da4bc45df2",
+      "osm-19269730-15e7a23b1481dbe8",
+      "osm-19269730-16bf76a3cfc8f548",
+      "osm-19269730-193b943210a2dfaf",
+      "osm-19269730-197ec3240f6d958e",
+      "osm-19269730-1a5c000a1d7d7121",
+      "osm-19269730-1a69e8cfe281283f",
+      "osm-19269730-1ba6497730037fcc",
+      "osm-19269730-1c56ec5e633cf57b",
+      "osm-19269730-1cd40416f4091774",
+      "osm-19269730-1efb9a8d217e7210",
+      "osm-19269730-2325b1cacd32f5c5",
+      "osm-19269730-2a5f093d569f106f",
+      "osm-19269730-2e43e7990ba49836",
+      "osm-19269730-2ee5a655c3b0029b",
+      "osm-19269730-2ff527968b379930",
+      "osm-19269730-32425442f366b502",
+      "osm-19269730-3384bfb5c9dd2a66",
+      "osm-19269730-338f7f5e7cc67302",
+      "osm-19269730-340a9dbf7e342722",
+      "osm-19269730-349545f7b48c22fa",
+      "osm-19269730-34b3d7049a7cc2b1",
+      "osm-19269730-360f8e6e8d7651bc",
+      "osm-19269730-3654fb1753e4d923",
+      "osm-19269730-385e5a9de4919207",
+      "osm-19269730-38e0a601cbbe1e3f",
+      "osm-19269730-38f2478c00ec5973",
+      "osm-19269730-3bb8ea02ee9057cc",
+      "osm-19269730-3da0fd2de4db98aa",
+      "osm-19269730-3dc28f7e552d85f8",
+      "osm-19269730-3f59bf1ae7643795",
+      "osm-19269730-3f77cfd368b7edbc",
+      "osm-19269730-40cabd11791df156",
+      "osm-19269730-42919d58dd06998b",
+      "osm-19269730-43943efa95ef50ce",
+      "osm-19269730-4519f07180d3e7b7",
+      "osm-19269730-4557db946d683b72",
+      "osm-19269730-45a61c58c28d634a",
+      "osm-19269730-45dfd96cbee54d2f",
+      "osm-19269730-46761328914815a2",
+      "osm-19269730-4b16e26c351458a2",
+      "osm-19269730-4bc94b895d4464d4",
+      "osm-19269730-4f6581c018782e47",
+      "osm-19269730-552dd31a7d01460e",
+      "osm-19269730-559c051b8b12c53e",
+      "osm-19269730-567be6022ba0c60b",
+      "osm-19269730-5913bc72c230e2d4",
+      "osm-19269730-5a1533c59ac796e7",
+      "osm-19269730-5a298ef7dddbf63c",
+      "osm-19269730-5bc3b20299c1e7d2",
+      "osm-19269730-5f0bb5db7e8641ad",
+      "osm-19269730-634f908e68a5947f",
+      "osm-19269730-63e86b461f5813f8",
+      "osm-19269730-6406310db97b6b7f",
+      "osm-19269730-658f66d172102a5d",
+      "osm-19269730-67e55fa946445048",
+      "osm-19269730-6a7c33f13dd3ce7b",
+      "osm-19269730-74faa3b34b50e899",
+      "osm-19269730-7552686957c0ed56",
+      "osm-19269730-79f20b0bb4c96e02",
+      "osm-19269730-7a19dd353161f5ba",
+      "osm-19269730-7ce3236fc5247ffb",
+      "osm-19269730-7d0af3dc471f70a3",
+      "osm-19269730-7e16c54971bda50b",
+      "osm-19269730-7e6aa585ec1bc872",
+      "osm-19269730-8049e0ef6fab1c49",
+      "osm-19269730-807bfd05921e4394",
+      "osm-19269730-80c93e01e8185c3e",
+      "osm-19269730-8121bd5bf5be3395",
+      "osm-19269730-81c1c071aa70ac53",
+      "osm-19269730-86e756dd8e65ec96",
+      "osm-19269730-87d97b67c43dc098",
+      "osm-19269730-880776734e730c2a",
+      "osm-19269730-88496c0519f0da8e",
+      "osm-19269730-8867fc44ba900fb9",
+      "osm-19269730-88cff33fcd6a707d",
+      "osm-19269730-8adc3407b09e0f9f",
+      "osm-19269730-8bf21d300781b300",
+      "osm-19269730-8ebdaa058a5d5507",
+      "osm-19269730-8fb6e810545a43a9",
+      "osm-19269730-9274534fe0fdf8fe",
+      "osm-19269730-9643ea31d3fc78b8",
+      "osm-19269730-968b1003ab107237",
+      "osm-19269730-97248b3422704053",
+      "osm-19269730-99da435f73808df0",
+      "osm-19269730-9b955450809ace27",
+      "osm-19269730-a14866809253f121",
+      "osm-19269730-a3def7ed4b39be31",
+      "osm-19269730-a48835a596cf489a",
+      "osm-19269730-a52d6f67904b386c",
+      "osm-19269730-a5e32e5807260639",
+      "osm-19269730-a90fa6b4e522425e",
+      "osm-19269730-ad8d6f0b9de23e35",
+      "osm-19269730-af7ab2acb8814155",
+      "osm-19269730-b01ec28d62872147",
+      "osm-19269730-b1621958cfb7f118",
+      "osm-19269730-b2739173ca103e06",
+      "osm-19269730-b2c221aebdd69899",
+      "osm-19269730-b5bc93b0da3a9087",
+      "osm-19269730-b726157bfe85b137",
+      "osm-19269730-b7b46986ea62beb4",
+      "osm-19269730-b9a371ff56b27d28",
+      "osm-19269730-b9f3f289e81c6b2b",
+      "osm-19269730-ba5aed5c1f36b915",
+      "osm-19269730-ba89a3c334406f4f",
+      "osm-19269730-bcaab0f381bc575c",
+      "osm-19269730-bd594a296dd11ad2",
+      "osm-19269730-c00ed523670b8dd3",
+      "osm-19269730-c352585972f1bfb8",
+      "osm-19269730-c42c6e008b9c1f03",
+      "osm-19269730-c458b1687fc7e6cc",
+      "osm-19269730-c46bfc7284f61568",
+      "osm-19269730-c59d6d3d67a3dbec",
+      "osm-19269730-c6afd10b1ac6523e",
+      "osm-19269730-c6c7a0c87499e38c",
+      "osm-19269730-c8f914e0ec157afd",
+      "osm-19269730-c921f493f974a4bd",
+      "osm-19269730-cecb6fadb969e0a5",
+      "osm-19269730-cf6c0304973536df",
+      "osm-19269730-d151a21da5abcd13",
+      "osm-19269730-d326d421d900a1dc",
+      "osm-19269730-d3a897651c0626a0",
+      "osm-19269730-d4f6c44acd1ff1c0",
+      "osm-19269730-d6dd355a7eff2b04",
+      "osm-19269730-d8f07d422f19b6ce",
+      "osm-19269730-d9d2513d56e6da57",
+      "osm-19269730-d9ec16e7f0903d17",
+      "osm-19269730-da36989ee078d6f0",
+      "osm-19269730-da8c80639717f5b0",
+      "osm-19269730-db407b8b675e7dde",
+      "osm-19269730-dce49dc573e26dcd",
+      "osm-19269730-de188b4cb7da9581",
+      "osm-19269730-dfa2ba2d27f98b35",
+      "osm-19269730-e0ccda3d0651d01c",
+      "osm-19269730-e4170e0ac6399686",
+      "osm-19269730-e4e6fafd3dd50e4f",
+      "osm-19269730-e93d134c17a10cb0",
+      "osm-19269730-ec1bac521f76099f",
+      "osm-19269730-ee4be349c1032d4e",
+      "osm-19269730-f0ef9d2ff8f8451a",
+      "osm-19269730-f174436913a7145c",
+      "osm-19269730-f1bb140de840461e",
+      "osm-19269730-f1db1fc5cc137d95",
+      "osm-19269730-f1e68ac6040f8e90",
+      "osm-19269730-f58b779338acbdc7",
+      "osm-19269730-f8fa4c1a59236bd5",
+      "osm-19269730-f9c19a96fba4d580",
+      "osm-19269730-fbe133afd54fff1f",
+      "osm-19269730-fc6c4d5b391891ad",
+      "osm-19269730-fe85f6567c368f2a",
+      "osm-19269990-0671d9a22cd0f6b9",
+      "osm-19269990-0f41ec2fda59daaa",
+      "osm-19269990-4f68ea29cf443768",
+      "osm-19269990-72d060cb983b52a8",
+      "osm-19269990-7ad6075d130cf0ca",
+      "osm-19269990-9d6ec9168e2d7a56",
+      "osm-19269990-c7abeda4a098908e",
+      "osm-19269990-cb927b3b32e42ace",
+      "osm-19269990-d4205d3ab356bad5",
+      "osm-19269990-d983e2e31e90b589",
+      "osm-19269990-dc2c4571cbde35f4",
+      "osm-19269990-dffaa4ad6b3f7195",
+      "osm-19270230-1b4206e05e4392df",
+      "osm-19270230-2be978ad4ac962de",
+      "osm-19270230-2f0e0b6f4ccef09f",
+      "osm-20223010-0214e61b2837db60",
+      "osm-20223010-099036a6c46982ca",
+      "osm-20223010-0acb22d51ecf8e3a",
+      "osm-20223010-34168c03afb53da1",
+      "osm-20223010-3dc05c105fc909f9",
+      "osm-20223010-41cb858c4c004334",
+      "osm-20223010-43403c88699cf773",
+      "osm-20223010-43d4ed3fa41ff253",
+      "osm-20223010-54bfc881731a438c",
+      "osm-20223010-60281718823b8583",
+      "osm-20223010-6c71da7327feea01",
+      "osm-20223010-840141d9c545a769",
+      "osm-20223010-997559174a5f4716",
+      "osm-20223010-9bc228c2fedcee53",
+      "osm-20223010-ab252193576053e7",
+      "osm-20223010-b3321fe27fbe4ec1",
+      "osm-20223010-b9c34f4a5d1594dc",
+      "osm-20223010-bb268864c13a68d3",
+      "osm-20223010-bd70ade0ae3a8d89",
+      "osm-20223010-d31b965f9a443717",
+      "osm-20223010-e052f24780c30191",
+      "osm-20223010-f22088f54be03b65",
+      "osm-20658830-b636ec5df8fcc9bb",
+      "osm-20717560-863167b90d968d29",
+      "osm-20717560-86aa7525803ae7fc",
+      "osm-20804300-0826c827b44f64ff",
+      "osm-20804300-6734289786fce85d",
+      "osm-20804300-9c6cfb4d93f9f7f2",
+      "osm-20804300-bbcb52c30cc7b14a",
+      "osm-20804400-451ea5aaf2dad819",
+      "osm-20804400-9456ab74c627d26f",
+      "osm-20901570-9b3e2ccdfb63018b",
+      "osm-21069800-62431b71c45ab818",
+      "osm-21069800-ab17ba5f52b389e9",
+      "osm-21069800-ac3da539f30021d8",
+      "osm-21069800-aeeb8ce835197d92",
+      "osm-21069800-ff80a2dd0b27c3d2",
+      "osm-23733090-01b6debfe66b1099",
+      "osm-23733090-9be4dadad314430d",
+      "osm-23733090-ad1f13793c504048",
+      "osm-23733090-b713303eb1e0eb0b",
+      "osm-23758130-55fcc5d94c3bd6a8",
+      "osm-23758130-c2b15e59b641413e",
+      "osm-560545670-0ae86ffde2660bec",
+      "osm-66393180-1527f1a8e9f436f4",
+      "osm-66393180-9c34c415057217f8",
+      "osm-66393180-ac9f027d075e5f18",
+      "osm-8154422150-0217af1ded36a8b9",
+      "osm-8154422150-1889a9fe7f363cd6",
+      "osm-8154422150-2896174feb968c54",
+      "osm-8154422150-a95052559413544c",
+      "osm-8154422150-afa27acbf39ab501",
+      "osm-8154422202-d4c62db875f9a624",
+      "osm-8154550122-d49104f3144d64fa",
+      "osm-8156214902-98e771def32ff67f",
+      "san-polo-pescaria-stalon-1997",
+      "san-polo-pescaria-wholesale-loggia-1997"
+    ],
+    "inventoryCheck": {
+      "en": "The 321 IDs are distinct stable IDs from the z16 tiles, clipped to each tile core and assigned to San Polo by largest overlap; 4 also touch another area. scripts/city-audit-inventory.py excludes transport volumes, piers and the modelled 1886–1913 market and Arsenale volumes. The two 1997 market volumes stay in the population; the draw did not select them, so they are checked as supplementary mandatory records.",
+      "it": "I 321 identificativi sono codici stabili distinti delle tessere z16, ritagliati al nucleo di ciascuna tessera e assegnati a San Polo per sovrapposizione maggiore; 4 toccano anche un’altra zona. scripts/city-audit-inventory.py esclude volumi di trasporto, pontili e i volumi modellati del mercato e dell’Arsenale del 1886–1913. I due volumi del mercato del 1997 restano nella popolazione; il campione non li ha estratti, perciò sono verificati come voci obbligatorie aggiuntive."
+    }
+  },
+  "aerialComparison": {
+    "method": {
+      "en": "Each sampled wall, joined from its z16 fragments, was outlined in red over crops of the flights below and inspected at about 0.4 m per pixel. The service limits a request to 2,048 pixels, so each flight was fetched in a west and an east half and stitched. Registration offsets of a few metres remain.",
+      "it": "Ogni muro campionato, ricomposto dai frammenti z16, è stato tracciato in rosso sui ritagli delle riprese elencate e osservato a circa 0,4 m per pixel. Il servizio limita le richieste a 2.048 pixel, perciò ogni ripresa è stata scaricata in due metà, ovest ed est, e ricomposta. Restano scarti di registrazione di alcuni metri."
+    },
+    "requests": {
+      "aima1996": {
+        "west": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG:4326&LAYERS=OI.ORTOIMMAGINI.1994.32&STYLES=&BBOX=12.3224,45.4348,12.3296,45.4409&WIDTH=1425&HEIGHT=1725&FORMAT=image/png",
+        "east": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG:4326&LAYERS=OI.ORTOIMMAGINI.1994.32&STYLES=&BBOX=12.3296,45.4348,12.3368,45.4409&WIDTH=1425&HEIGHT=1725&FORMAT=image/png"
+      },
+      "mase1998": {
+        "west": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG:4326&LAYERS=OI.ORTOIMMAGINI.2000.32&STYLES=&BBOX=12.3224,45.4348,12.3296,45.4409&WIDTH=1425&HEIGHT=1725&FORMAT=image/png",
+        "east": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG:4326&LAYERS=OI.ORTOIMMAGINI.2000.32&STYLES=&BBOX=12.3296,45.4348,12.3368,45.4409&WIDTH=1425&HEIGHT=1725&FORMAT=image/png"
+      }
+    }
+  },
+  "supplementaryMandatory": {
+    "ids": [
+      "san-polo-pescaria-stalon-1997",
+      "san-polo-pescaria-wholesale-loggia-1997"
+    ],
+    "reason": "Both dated market volumes of PR #150 belong to the ordinary population (see populationIds) but carry their own record. scripts/evidence-audit.mjs scores only the coverage row's mandatory IDs, so these twelve checks are listed here and added to the combined score.",
+    "findings": [
+      {
+        "id": "san-polo-pescaria-stalon-1997",
+        "draw": "supplementary",
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Stalon, retail fish market. The card’s C paragraph: the August 1996 and 9 July 1998 aerials bracket the date and support two approximate roof envelopes with an open notch (PR #150)."
+      },
+      {
+        "id": "san-polo-pescaria-stalon-1997",
+        "draw": "supplementary",
+        "attribute": "footprint",
+        "grade": "D",
+        "supportsGrade": false,
+        "record": "Stalon, retail fish market. Fails the grade D rule. The footprint inspector grades the market ground walls D (test/san-polo-market-1997.test.js) and the card says the ground-wall lines remain unverified; only the roof envelope is graded C. The 1913 record of the same building, san-polo-pescaria-stalon-1913, grades its footprint C, and the 1907 building stands in 1997."
+      },
+      {
+        "id": "san-polo-pescaria-stalon-1997",
+        "draw": "supplementary",
+        "attribute": "height",
+        "grade": "D",
+        "supportsGrade": false,
+        "record": "Stalon, retail fish market. Fails the grade D rule. The card grades the 5 m wall height D as schematic, but the 1907 Pescheria buildings stand in 1997 (event pescheria-rebuilt, date A) and the 1913 record of the same building, san-polo-pescaria-stalon-1913, is drawn at 12 m with height C from the 1908 report."
+      },
+      {
+        "id": "san-polo-pescaria-stalon-1997",
+        "draw": "supplementary",
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Stalon, retail fish market. The card’s C paragraph gives the roof axis from the change of slope in both aerials; pitch, eaves and covering stay in its D limits."
+      },
+      {
+        "id": "san-polo-pescaria-stalon-1997",
+        "draw": "supplementary",
+        "attribute": "appearance",
+        "grade": "D",
+        "supportsGrade": false,
+        "record": "Stalon, retail fish market. Fails the grade D rule. The card holds façade materials, finishes and openings at D, but the 1908 photographs and the 1915 view it cites show the building, and san-polo-pescaria-stalon-1913 grades appearance B from them."
+      },
+      {
+        "id": "san-polo-pescaria-stalon-1997",
+        "draw": "supplementary",
+        "attribute": "date",
+        "grade": "none",
+        "supportsGrade": false,
+        "record": "Stalon, retail fish market. Fails. The card states no date grade. The pescheria-rebuilt event (1901–1908, date A, Breda 1908) dates the building."
+      },
+      {
+        "id": "san-polo-pescaria-wholesale-loggia-1997",
+        "draw": "supplementary",
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Pescheria, wholesale fish market. The card’s C paragraph: the August 1996 and 9 July 1998 aerials bracket the date and support two approximate roof envelopes with an open notch (PR #150)."
+      },
+      {
+        "id": "san-polo-pescaria-wholesale-loggia-1997",
+        "draw": "supplementary",
+        "attribute": "footprint",
+        "grade": "D",
+        "supportsGrade": false,
+        "record": "Pescheria, wholesale fish market. Fails the grade D rule. The footprint inspector grades the market ground walls D (test/san-polo-market-1997.test.js) and the card says the ground-wall lines remain unverified; only the roof envelope is graded C. The 1913 record of the same building, san-polo-pescaria-wholesale-loggia-1913, grades its footprint C, and the 1907 building stands in 1997."
+      },
+      {
+        "id": "san-polo-pescaria-wholesale-loggia-1997",
+        "draw": "supplementary",
+        "attribute": "height",
+        "grade": "D",
+        "supportsGrade": false,
+        "record": "Pescheria, wholesale fish market. Fails the grade D rule. The card grades the 5 m wall height D as schematic, but the 1907 Pescheria buildings stand in 1997 (event pescheria-rebuilt, date A) and the 1913 record of the same building, san-polo-pescaria-wholesale-loggia-1913, is drawn at 12 m with height C from the 1908 report."
+      },
+      {
+        "id": "san-polo-pescaria-wholesale-loggia-1997",
+        "draw": "supplementary",
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Pescheria, wholesale fish market. The card’s C paragraph gives the roof axis from the change of slope in both aerials; pitch, eaves and covering stay in its D limits."
+      },
+      {
+        "id": "san-polo-pescaria-wholesale-loggia-1997",
+        "draw": "supplementary",
+        "attribute": "appearance",
+        "grade": "D",
+        "supportsGrade": false,
+        "record": "Pescheria, wholesale fish market. Fails the grade D rule. The card holds façade materials, finishes and openings at D, but the 1908 photographs and the 1915 view it cites show the building, and san-polo-pescaria-wholesale-loggia-1913 grades appearance B from them."
+      },
+      {
+        "id": "san-polo-pescaria-wholesale-loggia-1997",
+        "draw": "supplementary",
+        "attribute": "date",
+        "grade": "none",
+        "supportsGrade": false,
+        "record": "Pescheria, wholesale fish market. Fails. The card states no date grade. The pescheria-rebuilt event (1901–1908, date A, Breda 1908) dates the building."
+      }
+    ],
+    "combinedScore": {
+      "expected": 234,
+      "failed": 13,
+      "failureRate": 0.0556,
+      "status": "corrections-required"
+    }
+  }
+}

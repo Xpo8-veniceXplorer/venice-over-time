@@ -1,379 +1,202 @@
-import { dieciSaviChimney } from './dieci-savi-chimney.js'
+import { roofFittingCard } from './roof-fitting-evidence.js'
+import dorsoduroTodayAudit from '../public/reviews/district-audits/dorsoduro-today.json' with { type: 'json' }
 import castello1500Inspector from '../data/district-work/castello-1500-inspector.json' with { type: 'json' }
-import { sanLorenzo1500 } from './san-lorenzo-evidence.js'
-import { sanSimeonPlates, sanSimeonWalls } from './san-simeon-1913-evidence.js'
 import castello1913Inspector from '../data/district-work/castello-1913-inspector.json' with { type: 'json' }
+import sanPolo1913Audit from '../public/reviews/district-audits/san-polo-1913.json' with { type: 'json' }
 import tracingRightsIt from '../data/tracing-rights-it.json' with { type: 'json' }
-import { calleOrbiWallId, domesticFacadeFor } from './domestic-facades.js'
+import { calleOrbiWallId, domesticFacadeFor, parcelFrontageRequiresHit } from './domestic-facades.js'
+import { typeFacadeFor } from './facade-types.js'
+import { pipelineEvidence } from './pipeline-evidence.js'
+import { ordinarySources } from './stock-sources.js'
 import { santaCroceFrontage } from './santa-croce-c1729-frontage.js'
 import { isRialtoNonHouse } from './rialto-ordinary-finishes.js'
 import { appearanceSection } from './appearance-reader.js'
-import { barbarigoFrontage, barbarigoSources } from './barbarigo-1913-evidence.js'
-import { bragora1913 } from './bragora-1913-frontage.js'
 import { balbiId, balbiSurfaces, balbiWallId } from './balbi-evidence.js'
-import { alaNapoleonicaId } from './ala-napoleonica-1913.js'
-import { rightBankAutochrome, rightBankComparison, rightBankFrontageFor } from './rialto-right-bank-1913.js'
 import { bovolo } from './bovolo.js'
-import { paradisoHouse, paradisoLink, paradisoSources } from './paradiso-house.js'
+import { paradisoHouse, paradisoLink } from './paradiso-house.js'
 import { fregnanWallId, giudeccaFacadeEvidence } from './giudecca-domestic-facades.js'
-import { santElenaFrontage } from './sant-elena-frontage.js'
 import { giudeccaRoofColour, giudeccaRoofColourEvidence } from './giudecca-roof-colour.js'
 import { escape as h } from './template.js'
-import { coverageRows, evidenceAttributes, evidenceEditionIds, evidenceSources, featureEvidence } from './city-evidence.js'
-import { cadastre1808 } from './cadastre-1808.js'
+import { areaReviewNotes, attributeName, cadastreCredit, gradeLegend, words } from './review-common.js'
+import { botera1500Appearance, coverageRows, evidenceAttributes, evidenceSources, featureEvidence, giudeccaC1729TraceNotes } from './city-evidence.js'
+import { evidenceCardsFor } from './evidence-cards/index.js'
+import { evidenceEditionIds } from './evidence-editions.js'
 import { sites } from './evidence-landmarks.js'
 import { grandCanalMouthAppearance, grandCanalMouthSource, hasGrandCanalMouthView } from './grand-canal-mouth.js'
-import { giudeccaEarlyFrontage } from './giudecca-early-frontages.js'
+import { giudeccaEarlyFrontage } from './giudecca-early-frontage-evidence.js'
 import { appearanceFieldsFor, appearanceFor } from './period-materials.js'
-import { gradeColors } from './review-style.js'
 import { reviewRoute } from './review-cameras.js'
-import { santaSofiaFrontageHolds } from './santa-sofia-frontage-evidence.js'
 import { releasePath } from './release-path.js'
-import { ordinaryReviewAreas, ordinaryReviewDownload, ordinaryReviewSource } from './ordinary-review.js'
-import { giustinianRecanatiGate } from './giustinian-recanati-1913.js'
-import { grana1913Frontage } from './grana-1913-frontage.js'
-import { pontePiccoloFrontage } from './ponte-piccolo-frontage.js'
+import { giudecca1913Audit, giudecca1913Disposition, giudecca1913DispositionLabel, giudecca1913Source, giudecca1913Target } from './giudecca-1913-audit.js'
+import { condulmer1997, dorsoduroLaterPhoto, ordinaryReviewAreas, ordinaryReviewDownload, ordinaryReviewSource } from './ordinary-review.js'
 import { earlyDomesticFacade } from './early-domestic-facades.js'
 import { sanLucaFrontage } from './san-luca-frontage.js'
+import { dorsoduro1846Disposition, dorsoduro1846Palette } from './dorsoduro-1846-ordinary.js'
+import { marketRoof1997, sanPoloMarket1997 } from './san-polo-market-1997.js'
+import { grassiGardenDisposition } from './grassi-garden-1913.js'
 
-const words = {
-  en: {
-    notApplicable: 'Not applicable',
-    tracings: 'Period tracings', traceNote: 'Select a provisional outline to read its dated source. The background shows modern waterways.',
-    traceGo: 'Find a traced feature', unavailable: 'The tracing records could not load.',
-    sample: 'Working-model building sample', draws: 'Download the working-model samples', candidateAudit: 'The district reports audit the proposed 1846 geometry. This chooser selects buildings already visible in the working model.', buildingOffscreen: 'Pan back to the sampled building or wait for its tile to load.',
-    overview: 'District overview', boundaryView: 'View across the boundary',
-    inventory: 'Download all 86 area–edition records', districtData: 'District tracings, all editions (GeoJSON)', extentReport: 'Download measured tracing coverage',
-    buildingsTraced: 'Building outlines', blocksTraced: 'Block outlines',
-    tracedArea: 'Provisional tracings within the modern district', uncoveredArea: 'Area without a period tracing',
-    noTraces: 'No district tracings are registered for this edition.', sourceDate: 'Source edition',
-    title: 'Inspect the reconstruction', style: 'Map layer', materials: 'Period materials', cadastre: '1808 parcel survey',
-    attrs: ['Position', 'Footprint', 'Height', 'Roof', 'Appearance', 'Date'],
-    grades: ['Measured', 'Depicted', 'Inferred', 'Placeholder'], legend: 'Evidence grades', gradingNote: 'A requires a measurement for the edition or its nearest bracketing dates. B applies to an attribute visible in a dated plan, view or photograph.',
-    lead: 'Primary record or independent corroboration needed', depiction: 'Period depiction', contemporary: 'Contemporary written record',
-    coordinateSource: 'Coordinate source', sources: 'Evidence and rights', change: 'Dated changes', coverage: 'District coverage',
-    approvals: 'Independent review', pending: 'Pending', apply: 'Show on map', approach: 'Landmark approaches',
-    route: 'Follow the Grand Canal and lagoon', go: 'Go to view', record: 'Feature record',
-    measured: 'The atlas uses the regional footprint and eaves survey where it overlaps the modern mapped fabric. The survey date of this building and continuity to this edition remain uncertain.',
-    inspector: 'Select a parcel to read its record. The 1808 survey is visible at zoom 14 and closer.',
-    evidence: 'Inspect a building or water feature on the map for its record.',
-    waterAppearance: 'The shoreline colour shows the base water grade. Select the water for its record.',
-    candidate: 'Sources awaiting verification', survey: 'Values from the regional survey in metres (base / eaves / height)',
-    parcel: 'Parcel', benchmarks: 'Rooftop orbit benchmark', dense: 'Dense landmark · Rialto',
-    boundary: 'District boundary · Accademia', running: 'Measuring the orbit…', interrupted: 'The orbit was interrupted.',
-    reported: 'Rendered frames per second', timings: 'Frame time in milliseconds (median / p95 / slowest)', raw: 'Measurement record',
-  },
-  it: {
-    notApplicable: 'Non applicabile',
-    tracings: 'Tracciati storici', traceNote: 'Seleziona un tracciato provvisorio per consultarne la fonte datata. Sullo sfondo sono visibili i corsi d’acqua attuali.',
-    traceGo: 'Trova una geometria tracciata', unavailable: 'Impossibile caricare le schede dei tracciati.',
-    sample: 'Campione di edifici del modello', draws: 'Scarica i campioni del modello', candidateAudit: 'I rapporti dei distretti verificano le geometrie proposte per il 1846. Questo elenco permette di selezionare edifici già visibili nel modello.', buildingOffscreen: 'Torna all’edificio del campione o attendi il caricamento del tassello.',
-    overview: 'Veduta della zona', boundaryView: 'Veduta del confine',
-    inventory: 'Scarica tutte le 86 schede zona–edizione', districtData: 'Tracciati della zona, tutte le edizioni (GeoJSON)', extentReport: 'Scarica le misure di copertura dei tracciati',
-    buildingsTraced: 'Sagome di edifici', blocksTraced: 'Sagome di isolati',
-    tracedArea: 'Tracciati provvisori entro i confini attuali della zona', uncoveredArea: 'Area priva di tracciati storici',
-    noTraces: 'Per questa edizione non sono registrati tracciati delle zone.', sourceDate: 'Edizione della fonte',
-    title: 'Esamina la ricostruzione', style: 'Livello della mappa', materials: 'Materiali d’epoca', cadastre: 'Catasto napoleonico del 1808 (particelle)',
-    attrs: ['Posizione', 'Sagoma in pianta', 'Altezza', 'Tetto', 'Aspetto', 'Data'],
-    grades: ['Misurato', 'Raffigurato', 'Inferito', 'Segnaposto'], legend: 'Gradi di riscontro', gradingNote: 'A richiede una misura riferibile all’edizione o ai rilievi più vicini prima e dopo la sua data. B indica un attributo visibile in una pianta, una veduta o una fotografia datata.',
-    lead: 'Serve una fonte primaria o una conferma indipendente', depiction: 'Raffigurazione d’epoca', contemporary: 'Testimonianza scritta coeva',
-    coordinateSource: 'Fonte delle coordinate', corroboration: 'Fonte di riscontro',
-    sources: 'Fonti e diritti', change: 'Cambiamenti datati', coverage: 'Copertura per zona',
-    approvals: 'Revisione indipendente', pending: 'In attesa', apply: 'Mostra sulla mappa', approach: 'Vedute del monumento',
-    route: 'Segui il Canal Grande e la laguna', go: 'Vai alla veduta', record: 'Scheda della geometria',
-    measured: 'L’atlante riusa sagome in pianta e quote di gronda del rilievo regionale dove coincidono con il costruito cartografato. Restano da verificare la data del rilievo del singolo edificio e la sua corrispondenza allo stato dell’edizione.',
-    inspector: 'Seleziona una particella per leggerne la scheda. Il catasto del 1808 è visibile dal livello di zoom 14.',
-    evidence: 'Seleziona un edificio o un elemento idrografico sulla mappa per leggerne la scheda.',
-    waterAppearance: 'Il colore della riva indica il grado della base idrica. Seleziona l’acqua per consultarne la scheda.',
-    candidate: 'Fonti da verificare', survey: 'Valori del rilievo regionale in metri (quota al piede / quota di gronda / altezza relativa)',
-    parcel: 'Particella', benchmarks: 'Misura dell’orbita sui tetti', dense: 'Area monumentale · Rialto',
-    boundary: 'Confine tra sestieri · Accademia', running: 'Misurazione dell’orbita…', interrupted: 'Misurazione interrotta.',
-    reported: 'Fotogrammi al secondo', timings: 'Tempo per fotogramma in millisecondi (mediana / p95 / massimo)', raw: 'Dati della misurazione',
-  },
+export { areaReviewNotes, attributeName, cadastreCredit, gradeLegend }
+export { reviewWords } from './review-common.js'
+
+export function fixedSampleDisposition(eraId, id) {
+  return grassiGardenDisposition(eraId, id) ?? dorsoduro1846Disposition(eraId, id)
 }
-export const reviewWords = locale => words[locale]
 
 function sourceLinks(ids, locale, eraId = '', area = undefined) {
   return ids.map(id => sourceLink(ordinaryReviewSource(eraId, id, area) ?? evidenceSources[id], locale)).join('')
 }
 
 function sourceLink(source, locale) {
-  return `<li><a href="${h(source.url)}" target="_blank" rel="noopener">${h(source.title[locale])}</a> · ${h(source.rights[locale])}</li>`
+  const credit = source.rights?.[locale] ?? source.credit
+  return `<li><a href="${h(source.url)}" target="_blank" rel="noopener">${h(source.title[locale])}</a>${credit ? ' · ' + h(credit) : ''}</li>`
 }
 
-const sanGiorgioTowerNote = {
-  en: 'Two sheets from Silvio Mazzoleni’s 1970 survey put the roof seat around 56–57 m and the cladding apex around 69–70.5 m above the respective drawn church grades. The reading envelopes are 54–59 m for the seat and 66–73 m for the apex. The two readings give a rise of 13.3–13.5 m within a 12–15 m envelope. The model uses a 13.3 m rise and an approximate local zero transferred from the drawn church grade. The tower threshold, vertical offset and tie to ZMPS remain unknown. Bon’s August 1997 photograph shows green cladding, a pale open belfry, a balustrade and the summit angel. Exact hues and member dimensions remain unverified. The model omits the replacement bronze, collar and mount because their dimensions are unverified.',
-  it: 'Due tavole del rilievo di Silvio Mazzoleni del 1970 collocano l’imposta della copertura a circa 56–57 m e la punta del rivestimento a circa 69–70,5 m sopra i rispettivi piani di campagna disegnati per la chiesa. Gli intervalli di lettura sono 54–59 m per l’imposta e 66–73 m per la punta. Le due letture danno un rialzo di 13,3–13,5 m entro un intervallo di 12–15 m. Il modello usa un rialzo di 13,3 m e uno zero locale ricavato in modo approssimativo dal piano di campagna disegnato per la chiesa. Restano ignoti la quota della soglia del campanile, lo scarto altimetrico e il raccordo allo ZMPS. La fotografia di Bon dell’agosto 1997 mostra il rivestimento verde, la cella campanaria chiara e aperta, la balaustra e l’angelo sommitale. Le tinte esatte e le dimensioni degli elementi restano da verificare. Il modello omette la copia in bronzo, il collare e il supporto perché le loro dimensioni non sono verificate.',
+const dorsoduroTodayAuditPath = '/reviews/district-audits/dorsoduro-today.json'
+const dorsoduroTodayDraws = new Map(
+  [...dorsoduroTodayAudit.previousOrdinary, ...dorsoduroTodayAudit.ordinary].map(record => [record.id, record]),
+)
+const roofDispositions = {
+  observed: { en: 'Observed at the stated scale', it: 'Osservata alla scala indicata' },
+  partial: { en: 'Partial correspondence', it: 'Corrispondenza parziale' },
+  held: { en: 'Attribution on hold', it: 'Attribuzione in sospeso' },
 }
 
-const sanGiorgioTowerPhoto = {
-  title: { en: 'Bon · San Giorgio Maggiore, August 1997', it: 'Bon · San Giorgio Maggiore, agosto 1997' },
-  url: 'https://commons.wikimedia.org/wiki/File:Venice_(178278658).jpg',
-  rights: { en: 'CC BY 2.0', it: 'CC BY 2.0' },
+function dorsoduroTodayDownload(locale) {
+  return `<a href="${h(releasePath(dorsoduroTodayAuditPath))}" download>${h(words[locale].fixedAudit)}</a>`
 }
 
-const chioveretePhoto = {
-  title: { en: 'Lothar John · Ramo de le Chioverete', it: 'Lothar John · Ramo de le Chioverete' },
-  url: 'https://commons.wikimedia.org/wiki/File:Santa_Croce,_30100_Venezia,_Italy_-_panoramio_(52).jpg',
-  rights: { en: 'Panoramio / Wikimedia Commons · CC BY-SA 3.0', it: 'Panoramio / Wikimedia Commons · CC BY-SA 3.0' },
-}
-
-function chiovereteFrontageSection(locale) {
+function dorsoduroTodayRoofCard(record, locale) {
   const it = locale === 'it'
-  const title = it ? 'Fotografia successiva · 21 aprile 2009' : 'Later photograph · 21 April 2009'
-  const observation = it
-    ? 'Nel tratto visibile del prospetto sud-est sul Ramo de le Chioverete, in primo piano a sinistra, si vedono finestre rettangolari ai livelli inferiori, aperture ad arco più in alto e un balcone aggettante con balaustra.'
-    : 'The visible part of the southeast frontage on Ramo de le Chioverete, in the left foreground, shows rectangular lower windows, arched openings above and a projecting balustraded balcony.'
-  const limit = it
-    ? 'L’aspetto del prospetto al 17 settembre 1997 resta da verificare (grado D).'
-    : 'The frontage appearance on 17 September 1997 remains unverified (grade D).'
-  return `<details data-chioverete-frontage-evidence><summary>${h(title)}</summary>
-    <p><strong>B · ${h(words[locale].grades[1])}</strong> · ${h(observation)}</p>
-    <p>${h(limit)}</p><ul>${sourceLink(chioveretePhoto, locale)}</ul></details>`
+  const drawLabel = it ? 'Estrazione n.' : 'Draw'
+  const comparison = 'comparison' in record ? dorsoduroTodayAudit.comparisons[record.comparison] : undefined
+  const sources = dorsoduroTodayAudit.sources
+  const sourceIds = [...new Set([...record.sourceIds, ...(comparison?.sourceIds ?? []), 'osm'])]
+  const imagery = record.sourceIds
+    .filter(id => ['agea-2012', 'biennale-2014', 'worldview-2025', 'lg01-2025'].includes(id))
+    .map(id => sources[id].title[locale]).join(' · ')
+  const title = 'title' in record ? record.title[locale] : dorsoduroTodayAudit.title[locale]
+  const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 })
+  const height = 'height' in record ? record.height : undefined
+  const heights = height?.grade === 'C'
+    ? [height.footM, height.eavesM, height.relativeM].map(m => number.format(m)).join(' / ') + ' m'
+    : height ? number.format(height.wallTopM) + ' m' : ''
+  const heightLabel = height?.grade === 'C' ? 'ARPAV · piede / gronda / altezza' :
+    it ? 'Sommità schematica del muro' : 'Stock wall top'
+  return `<details data-dorsoduro-today-draw="${record.draw}" open>
+    <summary>${h(title)} · ${h(drawLabel)} ${record.draw}</summary>
+    <p>${h(record.id)} · WGS84 ${h(record.anchor.map(coordinate => coordinate.toFixed(6)).join(', '))}</p>
+    ${'disposition' in record ? `<p><b>${h(roofDispositions[record.disposition][locale])}</b></p>` : ''}
+    <p>${h(imagery)}</p>
+    <p>${h(record.note[locale])}</p>
+    ${comparison ? `<h4>${h(comparison.title[locale])}</h4><p>${h(comparison.note[locale])}</p>
+      <p>${h(comparison.measurements[locale])}</p>` : ''}
+    ${height ? `<p>${h(heightLabel)} · ${h(heights)} · ${h(height.grade)}</p>` : ''}
+    ${height?.grade === 'D' ? `<p>${h(it
+      ? 'La pipeline delle altezze di Oggi ha poi sostituito questo valore provvisorio. Il grado dell’altezza riportato più sotto descrive il muro come è disegnato ora.'
+      : 'The Today height pipeline has since replaced this placeholder. The height grade below describes the wall as drawn now.')}</p>` : ''}
+    <p>${h(it
+      ? 'Restano da verificare le quote di gronda attuali e il riferimento altimetrico. La continuità dopo l’ultima ripresa rimane un’inferenza.'
+      : 'Present measured eaves and the vertical datum remain unresolved. Continuity after the last image remains inferred.')}</p>
+    <p>${dorsoduroTodayDownload(locale)}</p>
+    <details><summary>${h(words[locale].sources)}</summary><ul>${sourceIds
+      .map(id => {
+        const source = sources[id]
+        return `<li><a href="${h(source.url)}" target="_blank" rel="noopener">${h(source.title[locale])}</a></li>`
+      }).join('')}</ul></details></details>`
 }
 
-const ramoQuintoPhoto = {
-  title: { en: 'Alfonso Bussolin · Ramo Quinto de le Case Nove', it: 'Alfonso Bussolin · Ramo Quinto de le Case Nove' },
-  url: 'https://www.conoscerevenezia.it/wp-content/uploads/photo-gallery/CSDD1983/DSC_5898.JPG',
-  rights: { en: 'Conoscere Venezia · CC BY-NC-SA 4.0', it: 'Conoscere Venezia · CC BY-NC-SA 4.0' },
+function historicalNoteCard(note, locale) {
+  return `<details data-historical-note><summary>${h(note.title[locale])}</summary>
+    ${note.note[locale].split('\n\n').map(paragraph => `<p>${h(paragraph)}</p>`).join('')}
+    <ul>${note.sources.map(source => sourceLink(source, locale)).join('')}</ul></details>`
 }
 
-function ramoQuintoFrontageSection(locale) {
-  const it = locale === 'it'
-  const title = it ? 'Fotografia successiva · 18 dicembre 2017' : 'Later photograph · 18 December 2017'
-  const observation = it
-    ? 'Sulla facciata est dell’edificio sul lato ovest del Ramo Quinto si vedono quattro file di finestre rettangolari, imposte scure e cornici chiare su una superficie rossastra.'
-    : 'The east face of the block on the west side of Ramo Quinto shows four rows of rectangular windows, dark shutters and light trim against a reddish wall surface.'
-  const limit = it
-    ? 'Al 17 settembre 1997 restano da verificare le aperture, le finiture e l’altezza di questa facciata (grado D).'
-    : 'The openings, finishes and height of this wall on 17 September 1997 remain unverified (grade D).'
-  return `<details data-ramo-quinto-frontage-evidence><summary>${h(title)}</summary>
-    <p><strong>B · ${h(words[locale].grades[1])}</strong> · ${h(observation)}</p>
-    <p>${h(limit)}</p><ul>${sourceLink(ramoQuintoPhoto, locale)}</ul></details>`
+const gradeIndex = { measured: 0, depicted: 1, inferred: 2, placeholder: 3 }
+
+/** @param {import('./evidence-cards/index.js').GradeLabel} label @param {'en' | 'it'} locale */
+function gradeLabel(label, locale) {
+  return label === 'unresolved' ? words[locale].unresolved : words[locale].grades[gradeIndex[label]]
 }
 
-const formentiSouthEdition = evidenceEditionIds.indexOf('1997')
-const formentiSouthPhotos = [
-  {
-    title: { en: 'Alfonso Bussolin · Case Nuove, looking west', it: 'Alfonso Bussolin · Case Nuove, vista verso ovest' },
-    url: ramoQuintoPhoto.url,
-    rights: ramoQuintoPhoto.rights,
-  },
-  {
-    title: { en: 'Alfonso Bussolin · Case Nuove, looking east', it: 'Alfonso Bussolin · Case Nuove, vista verso est' },
-    url: 'https://www.conoscerevenezia.it/wp-content/uploads/photo-gallery/CSDD1983/DSC_5892.JPG',
-    rights: ramoQuintoPhoto.rights,
-  },
-]
-
-function formentiSouthFrontageSection(locale) {
-  const it = locale === 'it'
-  const title = it ? 'Fotografie successive · 18 dicembre 2017' : 'Later photographs · 18 December 2017'
-  const observation = it
-    ? 'Guardando verso ovest lungo Calle de le Case Nuove, l’edificio oltre il corpo rosso del Ramo Quinto mostra aperture rettangolari con cornici chiare su una superficie giallo chiaro presso l’angolo nord-est. La ripresa in senso opposto mostra un tratto del prospetto ovest con aperture rettangolari.'
-    : 'Looking west along Calle de le Case Nuove, the block beyond the red Ramo Quinto building shows rectangular openings with light surrounds against a pale yellow wall surface near its northeast corner. The reverse view shows a strip of the west façade with rectangular openings.'
-  const limit = it
-    ? 'Al 17 settembre 1997 restano da verificare le aperture, i materiali e i colori di muri e cornici, il numero di piani e la quota di gronda (grado D).'
-    : 'The openings, wall and trim materials and colours, storey count and eaves height on 17 September 1997 remain unverified (grade D).'
-  return `<details data-formenti-south-frontage-evidence><summary>${h(title)}</summary>
-    <p><strong>B · ${h(words[locale].grades[1])}</strong> · ${h(observation)}</p>
-    <p>${h(limit)}</p><ul>${formentiSouthPhotos.map(source => sourceLink(source, locale)).join('')}</ul></details>`
+/** @param {import('./evidence-cards/index.js').CardSource[]} sources @param {'en' | 'it'} locale */
+function cardSourceLinks(sources, locale) {
+  return sources.map(source => typeof source === 'string' ? sourceLinks([source], locale) : sourceLink(source, locale)).join('')
 }
 
-const santaCroceFrontages = new Map([
-  ['osm-20223010-fe01fa54505a6669', {
-    date: { en: '21 September 2006', it: '21 settembre 2006' },
-    observation: {
-      en: 'Visible upper-floor openings above the Capitan Uncino awning on Campo San Giacomo dall’Orio (Santa Croce 1501) are rectangular.',
-      it: 'Le aperture visibili ai piani superiori, sopra la tenda del Capitan Uncino sul campo San Giacomo dall’Orio (Santa Croce 1501), sono rettangolari.',
-    },
-    source: {
-      title: { en: 'Manfred Heyde · Campo San Giacomo dall’Orio', it: 'Manfred Heyde · Campo San Giacomo dall’Orio' },
-      url: 'https://commons.wikimedia.org/wiki/File:Venice_Campo_S._Giacomo_dell_Orio.jpg',
-      rights: { en: 'Wikimedia Commons · CC BY-SA 4.0', it: 'Wikimedia Commons · CC BY-SA 4.0' },
-    },
-  }],
-  ['osm-20804300-8ce3c9e69bebc9af', {
-    date: { en: '13 August 2007', it: '13 agosto 2007' },
-    observation: {
-      en: 'The visible part of the Rio Novo frontage south of Sotoportego de Cà Bernardo shows rectangular upper-floor openings above the wooden bridge at Tre Ponti.',
-      it: 'Nel tratto visibile del prospetto sul rio Novo, a sud del sotoportego de Cà Bernardo, si vedono aperture rettangolari ai piani superiori, sopra il ponte di legno dei Tre Ponti.',
-    },
-    source: {
-      title: { en: 'Michael Paraskevas · Rio Novo at Tre Ponti', it: 'Michael Paraskevas · Rio Novo ai Tre Ponti' },
-      url: 'https://commons.wikimedia.org/wiki/File:Hotel_Arlecchino_Venezia_-_Rio_Nuovo_-_panoramio.jpg',
-      rights: { en: 'Panoramio / Wikimedia Commons · CC BY-SA 3.0', it: 'Panoramio / Wikimedia Commons · CC BY-SA 3.0' },
-    },
-  }],
-])
+/** @param {import('./evidence-cards/index.js').CardBlock} block @param {'en' | 'it'} locale */
+function cardBlock(block, locale) {
+  if ('paragraphs' in block) return block.paragraphs[locale].split('\n\n').map(paragraph => `<p>${h(paragraph)}</p>`).join('')
+  if ('findings' in block) return `<dl class="attribute-grades">${block.findings.map(({ label, grade, gradeLabel: key, note, sources }) => {
+    const summary = h(grade) + (key ? ' · ' + h(gradeLabel(key, locale)) : '')
+    return `<div><dt>${h(label[locale])}</dt><dd>${block.nested
+      ? `<details><summary>${summary}</summary><p>${h(note[locale])}</p>${sources?.length ? `<ul>${cardSourceLinks(sources, locale)}</ul>` : ''}</details>`
+      : `<strong>${summary}</strong> · ${h(note[locale])}`}</dd></div>`
+  }).join('')}</dl>`
+  if ('view' in block) {
+    const href = releasePath(locale === 'it' ? '/it/' : '/') + '?' + new URLSearchParams(block.view.params)
+    return `<p><a href="${h(href)}">${h(block.view.label[locale])}</a></p>`
+  }
+  if ('link' in block) return `<p><a href="${h(releasePath(block.link.path))}">${h(block.link.label[locale])}</a></p>`
+  const grade = block.grade ? `<strong>${h(block.grade)}${block.label ? ' · ' + h(gradeLabel(block.label, locale)) : ''}</strong> · ` : ''
+  return `<p>${grade}${h(block.text[locale])}</p>`
+}
 
-function santaCroceFrontageSection({ date, observation, source }, locale) {
+/** @param {import('./evidence-cards/index.js').EvidenceCard} card @param {'en' | 'it'} locale */
+function cardBlocks(card, locale) {
+  return (card.blocks ?? []).map(block => cardBlock(block, locale)).join('')
+}
+
+/** A collapsible evidence section inside a record. @param {import('./evidence-cards/index.js').EvidenceCard} card @param {'en' | 'it'} locale */
+function evidenceSection(card, locale) {
+  const sources = card.sources?.length ? (card.sourcesHeading ? `<h3>${h(words[locale].sources)}</h3>` : '') +
+    `<ul>${cardSourceLinks(card.sources, locale)}</ul>` : ''
+  return `<details data-${card.marker}${card.open ? ' open' : ''}><summary>${h(card.title[locale])}</summary>${cardBlocks(card, locale)}${sources}</details>`
+}
+
+/** A whole feature record. @param {import('./evidence-cards/index.js').EvidenceCard} card @param {string} eraId @param {'en' | 'it'} locale */
+function evidenceRecord(card, eraId, locale) {
+  const heading = h(words[locale].sources)
+  const sources = `<ul>${cardSourceLinks(card.sources, locale)}</ul>`
+  return `<h3>${h(card.title[locale])}</h3><p class="record-id">${h(eraId)} / ${h(card.recordId)}</p>${cardBlocks(card, locale)}${
+    card.sourcesDetails ? `<details><summary>${heading}</summary>${sources}</details>` : `<h3>${heading}</h3>${sources}`}`
+}
+
+/** Appearance evidence that replaces the period-material section. @param {import('./evidence-cards/index.js').EvidenceCard} card */
+function appearanceCard(card, eraId, properties, locale) {
+  if (!card.periodRoof) return evidenceSection(card, locale)
+  const { roof } = appearanceFor(eraId, properties.building_id)
+  return appearanceSection({ roof: { ...roof, note: card.periodRoof } }, locale, ['roof'])
+}
+
+const caseNuovePhotoWalls = new Set(['osm-20804300-54775d1d87447d9a', 'osm-20804300-4e946e77c3432c3c'])
+
+function photographDate(date, locale) {
+  const language = locale === 'it' ? 'it' : 'en-GB'
+  const value = new Date(date)
+  if (/^\d{4}-\d{2}$/.test(date)) return value.toLocaleDateString(language, { month: 'long', year: 'numeric', timeZone: 'UTC' })
+  return value.toLocaleDateString(language, { dateStyle: 'long', timeZone: 'UTC' })
+}
+
+function caseNuoveFrontageSection({ date, grade, note, sourceIds }, locale) {
   const it = locale === 'it'
   const title = it ? 'Fotografia successiva' : 'Later photograph'
+  const taken = photographDate(date, locale)
   const limit = it
     ? 'L’aspetto del prospetto al 17 settembre 1997 resta da verificare (grado D).'
     : 'The frontage appearance on 17 September 1997 remains unverified (grade D).'
-  return `<details data-santa-croce-frontage-evidence><summary>${h(title)} · ${h(date[locale])}</summary>
-    <p><strong>B · ${h(words[locale].grades[1])}</strong> · ${h(observation[locale])}</p>
-    <p>${h(limit)}</p><ul>${sourceLink(source, locale)}</ul></details>`
+  return `<details data-case-nuove-frontage-evidence><summary>${h(title)} · ${h(taken)}</summary>
+    <p><strong>${h(grade)} · ${h(words[locale].grades[1])}</strong> · ${h(note[locale])}</p>
+    <p>${h(limit)}</p><ul>${sourceLinks(sourceIds, locale, '1997', 'dorsoduro')}</ul></details>`
 }
 
-const santaCroceEdition = evidenceEditionIds.indexOf('1997')
+const edition1997 = evidenceEditionIds.indexOf('1997')
 
-/** @param {import('./rialto-right-bank-1913.js').RightBankFrontage} frontage */
-function rightBankFrontageSection({ name, facade, roof, model }, locale) {
-  const it = locale === 'it'
-  const title = it ? `${name} nell’autocromia del 1912` : `${name} in the 1912 autochrome`
-  const scope = it
-    ? 'L’autocromia dell’ottobre 1912 mostra solo una parte del prospetto sul Canal Grande. L’altezza del muro nell’atlante è schematica.'
-    : 'The October 1912 autochrome shows only part of the Grand Canal elevation. The atlas wall height is schematic.'
-  const limits = it
-    ? 'Restano da verificare le tinte esatte, i materiali, la quota di gronda, i risvolti e le parti del tetto fuori campo.'
-    : 'Exact colours, materials, eaves height, returns and unseen roof surfaces remain unresolved.'
-  const depicted = it ? 'B · Raffigurato' : 'B · Depicted'
-  return `<details data-rialto-right-bank-evidence><summary>${h(title)}</summary>
-    <p>${h(scope)}</p>${model ? `<p>${h(model[locale])}</p>` : ''}<dl class="attribute-grades">
-      <div><dt>${it ? 'Prospetto visibile' : 'Visible elevation'}</dt><dd><strong>${depicted}</strong> · ${h(facade[locale])}</dd></div>
-      ${roof ? `<div><dt>${it ? 'Sagoma visibile del tetto' : 'Visible roof silhouette'}</dt><dd><strong>${depicted}</strong> · ${h(roof[locale])}</dd></div>` : ''}
-      <div><dt>${it ? 'Limiti del riscontro' : 'Evidence limits'}</dt><dd><strong>${it ? 'D · Da verificare' : 'D · Unresolved'}</strong> · ${h(limits)}</dd></div>
-    </dl><ul>${sourceLink(rightBankAutochrome, locale)}${sourceLink(rightBankComparison, locale)}</ul></details>`
-}
-
-const queriniEdition = evidenceEditionIds.indexOf('1913')
-const queriniSources = [
-  {
-    title: {
-      en: 'Auguste Léon · October 1912 · A 4 028 (IF56355)',
-      it: 'Auguste Léon · ottobre 1912 · A 4 028 (IF56355)',
-    },
-    url: 'https://collections.albert-kahn.hauts-de-seine.fr/document/campielo-querimi-a-cote-de-l-eglise-santa-maria-formosa/617a7a43cf8b8968b337e732',
-    rights: { en: 'Archives de la Planète, musée Albert-Kahn · CC0', it: 'Archives de la Planète, musée Albert-Kahn · CC0' },
-  },
-  {
-    title: {
-      en: 'Lothar John · 6 May 2013 · location comparison',
-      it: 'Lothar John · 6 maggio 2013 · confronto per la localizzazione',
-    },
-    url: 'https://commons.wikimedia.org/wiki/File:Castello,_30100_Venezia,_Italy_-_panoramio_(110).jpg',
-    rights: { en: 'Wikimedia Commons · CC BY-SA 3.0', it: 'Wikimedia Commons · CC BY-SA 3.0' },
-  },
-  {
-    title: {
-      en: 'Abxbay · 11 August 2017 · location comparison',
-      it: 'Abxbay · 11 agosto 2017 · confronto per la localizzazione',
-    },
-    url: 'https://commons.wikimedia.org/wiki/File:Priv_bridge_on_clo_querini.jpg',
-    rights: { en: 'Wikimedia Commons · CC BY-SA 4.0', it: 'Wikimedia Commons · CC BY-SA 4.0' },
-  },
-]
-
-function queriniFrontageSection(locale) {
-  const it = locale === 'it'
-  const title = it ? 'Campiello Querini Stampalia · prospetto sud sulla piazzetta' : 'Campiello Querini Stampalia · south façade facing the square'
-  const scope = it
-    ? 'L’autocromia dell’ottobre 1912 guida il modello 3D del tratto di muro sulla piazzetta presso l’angolo con il rio, vicino all’attuale civico Castello 5258. Il riscontro catastale del 1808 riguarda il muro ovest sul Rio del Mondo Novo.'
-    : 'The October 1912 autochrome guides the 3D treatment of the square-facing wall fragment by the canal corner, near the present-day Castello 5258 address. The 1808 parcel evidence concerns the west wall along Rio del Mondo Novo.'
-  const observation = it
-    ? 'Nel tratto vicino all’angolo si vedono due finestre con imposte al piano superiore, un’apertura con inferriata al piano terra e una breve fascia di copertura dall’aspetto di coppi. La parete appare grigio crema chiaro, con una fascia più grigia e marezzata alla base.'
-    : 'The fragment near the corner shows two upper shuttered windows, a low barred opening and a short strip of tiled-looking roof. The wall appears pale cream-grey, with a mottled greyer band at the base.'
-  const limits = it
-    ? 'L’altezza di 5 m del muro e la geometria della copertura nel modello sono schematiche. Le tinte e le posizioni delle aperture nel modello sono indicative. Restano da accertare l’altezza e la quota di gronda storiche, i materiali, le tinte esatte, la forma della copertura e l’aspetto nel 1913. La posizione della porta, del corpo rialzato e delle altre aperture fotografate rispetto al limite cartografato resta incerta, così come le aperture e le finiture del muro sul rio.'
-    : 'The atlas wall height of 5 m and the roof geometry are schematic. The rendered shades and opening positions are illustrative. Historic wall and eaves heights, materials, exact colours, roof form and appearance in 1913 remain unresolved. The positions of the doorway, raised bay and other photographed openings relative to the mapped wall boundary are uncertain. The canal wall’s openings and finishes remain unknown.'
-  return `<details data-querini-1913-evidence><summary>${h(title)}</summary>
-    <p>${h(scope)}</p><p><strong>B · ${h(words[locale].grades[1])}</strong> · ${h(observation)}</p>
-    <p><strong>D · ${it ? 'Da verificare' : 'Unresolved'}</strong> · ${h(limits)}</p>
-    <ul>${queriniSources.map(source => sourceLink(source, locale)).join('')}</ul></details>`
-}
-
-const sanSimeonEdition = evidenceEditionIds.indexOf('1913')
-const bragoraEdition = evidenceEditionIds.indexOf(bragora1913.edition)
-const bragoraAutochrome = {
-  title: {
-    en: 'Auguste Léon, Place Bandiera et Moro, October 1912 · A 4 010 (IF56337)',
-    it: 'Auguste Léon, Place Bandiera et Moro, ottobre 1912 · A 4 010 (IF56337)',
-  },
-  url: 'https://collections.albert-kahn.hauts-de-seine.fr/document/place-bandiera-et-moro/617a7a43cf8b8968b337e658',
-  rights: {
-    en: 'Archives de la Planète, Département des Hauts-de-Seine, musée Albert-Kahn · CC0',
-    it: 'Archives de la Planète, Département des Hauts-de-Seine, musée Albert-Kahn · CC0',
-  },
-}
-
-const bragoraFrontage = {
-  en: {
-    title: 'Domestic frontage at Campo Bandiera e Moro',
-    scope: `The October 1912 autochrome shows the northern part of the west elevation on the east side of the campo, across the alley from Palazzo Gritti Badoer. The 1913 detail uses approximate positions and dimensions on the larger schematic block, whose placeholder wall height is ${bragora1913.height} m.`,
-    findings: [
-      ['Visible wall finish and colour', 'B · Depicted', 'The plate shows a weathered, muted reddish-brown finish with pale worn patches near the ground, light narrow surrounds and darker shutters around some rectangular openings.'],
-      ['Façade and roof details', 'B · Depicted', 'The plate shows three upper window rows over the ground floor, two clear entrances and three dormer-like projections on the visible tiled-looking roof slope. Laundry obscures several openings and the right edge cuts off the rest of the frontage.'],
-      ['Materials', 'C · Inferred', 'Lime plaster, stone surrounds and clay roof tiles are plausible readings. The binder, stone type, and tile fabric are uncertain.'],
-      ['Exact shades and unseen surfaces', 'D · Unresolved', 'Lighting, weathering and the scan cast limit colour precision. The southern part of the west elevation, the side and courtyard walls, and most of the roof are outside this view.'],
-    ],
-  },
-  it: {
-    title: 'Fronte residenziale in Campo Bandiera e Moro',
-    scope: `L’autocromia dell’ottobre 1912 mostra il tratto nord del prospetto ovest, sul lato orientale del campo, oltre la calle che lo separa da Palazzo Gritti Badoer. I dettagli del 1913 hanno posizioni e dimensioni indicative sull’isolato schematico più esteso, con muri di altezza convenzionale pari a ${bragora1913.height} m.`,
-    findings: [
-      ['Finitura e colore visibili', 'B · Raffigurato', 'La lastra mostra una finitura bruno-rossastra attenuata e degradata, con chiazze chiare vicino a terra, cornici sottili e chiare e imposte più scure in corrispondenza di alcune aperture rettangolari.'],
-      ['Dettagli della facciata e del tetto', 'B · Raffigurato', 'La lastra mostra tre file di finestre sopra il piano terra, due ingressi ben visibili e tre sporgenze simili ad abbaini sulla falda che appare rivestita di tegole. Il bucato nasconde alcune aperture e il margine destro taglia il resto del prospetto.'],
-      ['Materiali', 'C · Inferito', 'Intonaco a calce, cornici in pietra e tegole in cotto sono letture plausibili. Restano incerti il legante, il tipo di pietra e l’impasto delle tegole.'],
-      ['Tinte esatte e superfici fuori campo', 'D · Da verificare', 'Illuminazione, degrado e dominante della scansione limitano la precisione cromatica. Restano fuori campo il tratto sud del prospetto ovest, le pareti laterali e dei cortili e gran parte della copertura.'],
-    ],
-  },
-}
-
-function bragoraFrontageSection(locale) {
-  const record = bragoraFrontage[locale]
-  return `<details data-bragora-frontage-evidence><summary>${h(record.title)}</summary>
-    <p>${h(record.scope)}</p>
-    <dl class="attribute-grades">${record.findings.map(([label, grade, note]) =>
-      `<div><dt>${h(label)}</dt><dd><strong>${h(grade)}</strong> · ${h(note)}</dd></div>`).join('')}</dl>
-    <ul>${sourceLink(bragoraAutochrome, locale)}</ul></details>`
-}
-
-const barbarigoEdition = evidenceEditionIds.indexOf(barbarigoFrontage.edition)
-
-function barbarigoFrontageSection(locale) {
-  const it = locale === 'it'
-  const title = it ? 'Palazzo Barbarigo della Terrazza sul Rio di San Polo' : 'Palazzo Barbarigo della Terrazza on the Rio di San Polo'
-  const scope = it
-    ? 'L’autocromia di Auguste Léon dell’ottobre 1912 mostra la parte bassa del prospetto principale, guardando lungo il rio verso l’interno. La lastra offre un confronto per l’edizione del 1913. L’atlante rappresenta un isolato più esteso, con un muro di altezza convenzionale pari a 5 m.'
-    : 'Auguste Léon’s October 1912 autochrome shows the lower main façade looking inland along the rio. The plate provides a comparison for the 1913 edition. The atlas uses a larger block with a schematic 5 m wall.'
-  const observation = it
-    ? 'Nei tratti visibili si vedono il portale ad arco sull’acqua, le aperture ovali ai lati, il balcone su mensole, le cornici chiare, la finitura grigio-bruna smorzata e le grate scure.'
-    : 'The visible details include the arched water portal, flanking oval openings, bracketed balcony, pale trim, muted grey-brown wall finish and dark grilles.'
-  const treatment = it
-    ? 'A distanza ravvicinata il modello riprende forme e contrasti del tratto visibile sul rio. Le tinte e le quote del disegno sono indicative.'
-    : 'At close zoom the model shows the forms and contrasts of the visible section along the rio. The rendered shades and vertical layout are illustrative.'
-  const limits = it
-    ? 'Restano da verificare le tinte esatte, la composizione dei materiali, l’altezza e l’aspetto nel 1913. La parte alta del prospetto, la copertura e l’ala sul Canal Grande sono fuori campo.'
-    : 'Exact colours, material composition, height and appearance in 1913 remain unresolved. The upper façade, the roof and the Grand Canal wing are outside the frame.'
-  return `<details data-barbarigo-1913-evidence><summary>${h(title)}</summary>
-    <p>${h(scope)}</p><p><strong>B · ${h(words[locale].grades[1])}</strong> · ${h(observation)}</p>
-    <p><strong>D · ${it ? 'Da verificare' : 'Unresolved'}</strong> · ${h(limits)}</p>
-    <p>${h(treatment)}</p><ul>${barbarigoSources.map(source => sourceLink(source, locale)).join('')}</ul></details>`
-}
-
-const calleOrbiSource = {
-  title: { en: 'Giambattista Cecchini · Santa Maria Formosa (1863), Marciana 138.c.64',
-    it: 'Giambattista Cecchini · Santa Maria Formosa (1863), Marciana 138.c.64' },
-  url: 'https://www.europeana.eu/item/447/GEO0002960',
-  rights: { en: 'Citation only.', it: 'Solo citazione.' },
-}
-
-function calleOrbiFrontageSection(locale) {
-  const it = locale === 'it'
-  const title = it ? 'Calle dei Orbi presso il ponte · 1863 circa' : 'Calle dei Orbi by the bridge · c. 1863'
-  const observation = it
-    ? 'Nella veduta di Giambattista Cecchini, catalogata al 1863, la casa all’imbocco del Ponte de Ruga Giuffa dal campo presenta due aperture superiori ad arco a tutto sesto. Più in basso un balcone gira l’angolo sul lato del rio.'
-    : 'Giambattista Cecchini’s plate, catalogued to 1863, shows two round-headed upper openings on the house at the campo approach to Ponte de Ruga Giuffa. Below them, a balcony wraps around the corner onto the canal side.'
-  const limits = it
-    ? 'La veduta documenta questo tratto d’angolo. Restano da verificare la disposizione completa delle aperture, le dimensioni, i materiali, il colore e la data di realizzazione delle aperture e del balcone.'
-    : 'The view documents this corner fragment. The full opening layout, dimensions, materials, colour and installation date of the openings and balcony remain unverified.'
-  return `<details data-calle-orbi-c1863-evidence><summary>${h(title)}</summary>
-    <p><strong>B · ${h(words[locale].grades[1])}</strong> · ${h(observation)}</p>
-    <p><strong>D · ${it ? 'Da verificare' : 'Unresolved'}</strong> · ${h(limits)}</p>
-    <ul>${sourceLink(calleOrbiSource, locale)}</ul></details>`
+function condulmerFrontageSection(locale) {
+  const { laterPhoto, research, edition } = condulmer1997
+  const title = locale === 'it' ? 'Fotografia successiva' : 'Later photograph'
+  return `<details data-santa-croce-frontage-evidence><summary>${h(title)} · ${h(photographDate(laterPhoto.date, locale))}</summary>
+    <p><strong>${h(laterPhoto.grade)} · ${h(words[locale].grades[1])}</strong> · ${h(laterPhoto.note[locale])}</p>
+    <p>${h(research.note[locale])}</p><ul>${sourceLinks([...laterPhoto.sourceIds, ...research.sourceIds], locale, edition, 'santa-croce')}</ul></details>`
 }
 
 const roofComparisonSource = {
@@ -425,18 +248,8 @@ export function bovoloCard(locale) {
     <button class="notes" data-bovolo-locate>${h(bovolo.locate[locale])}</button></section>`
 }
 
-export function gradeLegend(locale) {
-  return Object.entries(gradeColors).map(([grade, color], index) =>
-    `<span class="grade-key"><i style="background:${color}" aria-hidden="true"></i>${grade} · ${h(words[locale].grades[index])}</span>`).join('')
-}
 
-export function attributeName(attribute, locale) {
-  return words[locale].attrs[evidenceAttributes.indexOf(attribute)]
-}
 
-export function cadastreCredit() {
-  return `<a href="${cadastre1808.doi}">${h(cadastre1808.credit)}</a> · <a href="${cadastre1808.license}">CC BY 4.0</a>`
-}
 
 const geometryUseStatusIt = new Map([
   ['No known restrictions', 'Nessuna restrizione nota'],
@@ -446,6 +259,8 @@ const geometryUseStatusIt = new Map([
 export function traceCard(eraId, trace, sources, locale) {
   const t = words[locale]
   const appearance = giudeccaFacadeEvidence(eraId, trace.id)
+  const historicalNote = eraId === 'c1729' && Object.hasOwn(giudeccaC1729TraceNotes, trace.id)
+    ? giudeccaC1729TraceNotes[trace.id] : undefined
   return `<div class="review-panel"><h2>${h(trace.label[locale])}</h2><p>${h(trace.note[locale])}</p>
       <p class="record-id">${h(eraId)} / ${h(trace.id)}</p><dl class="attribute-grades">${evidenceAttributes.map(attr =>
         `<div><dt>${h(attributeName(attr, locale))}</dt><dd>${h(trace.grades[attr])}</dd></div>`).join('')}</dl>
@@ -466,69 +281,122 @@ export function traceCard(eraId, trace, sources, locale) {
         return `<li><a href="${h(source.url)}">${h(source.title)}</a>
           ${role}<br>${h(rights)}</li>`
       }).join('')}</ul>${appearance ? appearanceSection(appearance, locale) : ''}
-      ${giudeccaRoofColourSection(eraId, trace.id, locale)}</div>`
+      ${evidenceCardsFor('trace', eraId, { trace: trace.id }).map(card => evidenceSection(card, locale)).join('')}
+      ${giudeccaRoofColourSection(eraId, trace.id, locale)}${historicalNote ? historicalNoteCard(historicalNote, locale) : ''}</div>`
 }
 
-function paradisoCard(locale) {
-  const it = locale === 'it'
-  const plan = it
-    ? 'La particella 723 del foglio Castello II (serie catastale austriaca, 1838–1846) raffigura una sagoma sul rio, a nord-ovest del Ponte del Paradiso. La particella 2692 del 1808 e il civico 5744 aiutano a localizzarla.'
-    : 'Lot 723 on sheet Castello II (Austrian cadastral series, 1838–1846) depicts a canal-side footprint northwest of Ponte del Paradiso. The 1808 parcel 2692 and civic address 5744 help locate it.'
-  const form = it
-    ? 'Nel taccuino del 1849–50 Ruskin annota tre aperture strette e una più larga, tutte del suo secondo ordine. Lo schizzo a fronte di p. 5 mostra la più larga a destra. A p. 65 è disegnata la porta d’acqua a sesto acuto.'
-    : 'In his 1849–50 notebook Ruskin records three narrow openings and a wider one, all of his second order. The sketch facing p. 5 shows the wider one at right. On p. 65 he draws the pointed water door.'
-  const inference = it
-    ? 'Per il 1846 si ipotizza la continuità delle quattro aperture. La loro posizione è approssimativa sul muro dell’atlante, che accorpa più particelle. La porta d’acqua è documentata nella fonte.'
-    : 'The model infers continuity of the four openings back to 1846. Their position is approximate on the atlas wall, which spans several parcels. The water door is documented in the source.'
-  const limits = it
-    ? 'Contrasto e tinte del modello sono indicativi. Restano da verificare le quote e le larghezze, le finiture, la copertura e gli altri prospetti.'
-    : 'Model contrast and colours are illustrative. Opening elevations and widths, finishes, the roof and other elevations remain unverified.'
-  return `<h3>${h(paradisoHouse.title[locale])}</h3>
-    <p class="record-id">1846 / ${h(paradisoHouse.id)} / ${h(paradisoHouse.wallId)}</p>
-    <p><b>B · ${h(words[locale].grades[1])}</b> · ${h(form)} ${h(plan)}</p>
-    <p><b>C · ${h(words[locale].grades[2])}</b> · ${h(inference)}</p>
-    <p><b>D · ${h(words[locale].grades[3])}</b> · ${h(limits)}</p>
-    <p><a href="${h(paradisoLink(locale))}">${it ? 'Veduta 3D del fronte' : '3D view of the frontage'}</a></p>
-    <details><summary>${h(words[locale].sources)}</summary><ul>${paradisoSources.map(source => sourceLink(source, locale)).join('')}</ul></details>`
+function giudeccaAuditLink(locale) {
+  return `<a href="${h(releasePath(giudecca1913Audit.record))}" download>${h(giudecca1913Audit.label[locale])}</a>`
+}
+
+const santaCroce1913DrawIds = new Set([
+  'osm-20901570-41c26caf054b131b',
+  'osm-20804300-5652869f1f7e461d',
+  'osm-8176808360-747f362c1293cebd',
+  'osm-18047380-410130edb3059d4f',
+])
+
+export function santaCroce1913SamplePath(eraId, id) {
+  if (eraId === '1913' && santaCroce1913DrawIds.has(id))
+    return releasePath('/reviews/district-audits/santa-croce-1913.json')
+}
+
+export function santaCroce1913SampleCard(audit, id, locale) {
+  const index = audit.ordinary.findIndex(row => row.id === id)
+  const row = audit.ordinary[index]
+  if (!row?.title) return
+  const t = words[locale]
+  const drawLabel = locale === 'it' ? 'Estrazione n.' : 'Draw'
+  const downloadLabel = locale === 'it' ? 'Scarica la verifica del campione' : 'Download the fixed-sample audit'
+  return `<h3>${h(row.title[locale])}</h3>
+    <p class="record-id">1913 / ${h(row.id)} / ${h(drawLabel)} ${index + 1}</p>
+    <p>${h(row.note[locale])}</p>
+    <dl class="attribute-grades">${evidenceAttributes.map((attribute, i) =>
+      `<div><dt>${h(t.attrs[i])}</dt><dd>${h(row.grades[attribute])}</dd></div>`).join('')}</dl>
+    <h3>${h(t.sources)}</h3><ul>${row.sourceIds.map(sourceId => {
+      const source = audit.sources[sourceId]
+      const credit = source.credit ? ' · ' + h(source.credit) : ''
+      return `<li><a href="${h(source.url)}" target="_blank" rel="noopener">${h(source.title[locale])}</a>${credit}</li>`
+    }).join('')}</ul>
+    <p><a href="${h(santaCroce1913SamplePath('1913', row.id))}" download>${h(downloadLabel)}</a></p>`
 }
 
 export function featureCard(eraId, featureId, locale, properties = {}) {
-  if (eraId === giustinianRecanatiGate.edition && featureId === giustinianRecanatiGate.id) {
-    const { id, wallId, title, depicted, registration, limits, sources } = giustinianRecanatiGate
+  if (featureId === 'roof-fitting') return roofFittingCard(eraId, properties, locale)
+  const marketId = properties.building_id
+  const market = featureId === 'ordinary-building' && marketRoof1997(eraId, marketId)
+  if (market) {
     const { grades, sources: sourceHeading } = words[locale]
-    return `<h3>${h(title[locale])}</h3><p class="record-id">${h(eraId)} / ${h(id)} / ${h(wallId)}</p>
-      <p><strong>B · ${h(grades[1])}</strong> · ${h(depicted[locale])}</p>
-      <p><strong>C · ${h(grades[2])}</strong> · ${h(registration[locale])}</p>
-      <p><strong>D · ${locale === 'it' ? 'Da verificare' : 'Unresolved'}</strong> · ${h(limits[locale])}</p>
-      <h3>${h(sourceHeading)}</h3><ul>${sources.map(source => sourceLink(source, locale)).join('')}</ul>`
+    return `<h3>${h(market.label[locale])}</h3><p class="record-id">${h(eraId)} / ${h(marketId)}</p>
+      <p><strong>C · ${h(grades[2])}</strong> · ${h(sanPoloMarket1997.position[locale])} ${h(market.form[locale])}</p>
+      <p><strong>D · ${h(grades[3])}</strong> · ${h(sanPoloMarket1997.limits[locale])}</p>
+      <h3>${h(sourceHeading)}</h3><ul>${[...sanPoloMarket1997.aerials, ...market.sources].map(source =>
+        sourceLink(source, locale)).join('')}</ul>`
   }
-  if (eraId === sanLorenzo1500.edition && featureId === sanLorenzo1500.id) {
-    const { id, title, findings, sources } = sanLorenzo1500
-    return `<h3>${h(title[locale])}</h3><p class="record-id">${h(eraId)} / ${h(id)}</p>
-      <dl class="attribute-grades">${findings.map(({ label, grade, note }) =>
-        `<div><dt>${h(label[locale])}</dt><dd><strong>${h(grade)}</strong> · ${h(note[locale])}</dd></div>`).join('')}</dl>
-      <h3>${h(words[locale].sources)}</h3><ul>${sources.map(source => sourceLink(source, locale)).join('')}</ul>`
-  }
+  const record = evidenceCardsFor('card', eraId, { feature: featureId, properties })[0]
+  if (record) return evidenceRecord(record, eraId, locale)
   const t = words[locale]
-  const registeredFrontage = [pontePiccoloFrontage, grana1913Frontage].find(frontage =>
-    eraId === frontage.edition && properties.building_id === frontage.wallId && properties.facade_id === frontage.id)
-  if (registeredFrontage && featureId === 'ordinary-building' && properties.tier === 'wall') {
-    const { id, wallId, title, depicted, registration, limits, sources } = registeredFrontage
-    return `<h3>${h(title[locale])}</h3><p class="record-id">${h(eraId)} / ${h(wallId)} / ${h(id)}</p>
-      <p><strong>B · ${h(t.grades[1])}</strong> · ${h(depicted[locale])}</p>
-      <p><strong>C · ${h(t.grades[2])}</strong> · ${h(registration[locale])}</p>
-      <p><strong>D · ${h(t.grades[3])}</strong> · ${h(limits[locale])}</p>
-      <h3>${h(t.sources)}</h3><ul>${sources.map(source => sourceLink(source, locale)).join('')}</ul>`
+  const sampleId = properties.building_id ?? featureId
+  const giudeccaSite = giudecca1913Disposition(eraId, sampleId)
+  if (giudeccaSite) {
+    return `<h3>${h(giudecca1913DispositionLabel(giudeccaSite, locale))}</h3>
+      <p class="record-id">${h(eraId)} / ${h(sampleId)}</p>
+      <p>${h(giudeccaSite.note[locale])}</p>
+      <h3>${h(t.sources)}</h3>
+      <ul>${giudeccaSite.sourceIds.map(id => {
+        const source = giudecca1913Source(id)
+        return `<li><a href="${h(source.url)}" target="_blank" rel="noopener">${h(source.title[locale])}</a></li>`
+      }).join('')}</ul>
+      <p>${giudeccaAuditLink(locale)}</p>`
   }
-  if (eraId === paradisoHouse.edition && featureId === 'ordinary-building' &&
-      properties.tier === 'wall' && properties.building_id === paradisoHouse.wallId) {
-    return paradisoCard(locale)
+  const garden = grassiGardenDisposition(eraId, sampleId)
+  if (garden) {
+    const drawLabel = locale === 'it' ? 'Estrazione n.' : 'Draw'
+    return `<h3>${h(garden.title[locale])}</h3>
+      <p class="record-id">${h(eraId)} / ${h(sampleId)} / ${h(drawLabel)} ${garden.draw}</p>
+      <p><strong>B</strong> · ${h(garden.chronology[locale])}</p>
+      <p><strong>C</strong> · ${h(garden.disposition[locale])}</p>
+      <p><strong>D</strong> · ${h(garden.holds[locale])}</p>
+      <h3>${h(t.sources)}</h3>
+      <ul>${sourceLink({ ...garden.history, url: garden.historyUrl[locale] }, locale)}${sourceLink(garden.photoplan, locale)}</ul>
+      <p><a href="${h(releasePath('/reviews/building-draws.json'))}" download>${h(t.draws)}</a></p>`
+  }
+  if (eraId === sanPolo1913Audit.edition) {
+    const index = sanPolo1913Audit.ordinary.findIndex(row => row.id === sampleId && row.title)
+    if (index >= 0) {
+      const { title, note, grades, sourceIds } = sanPolo1913Audit.ordinary[index]
+      const drawLabel = locale === 'it' ? 'Estrazione n.' : 'Draw'
+      const auditLink = releasePath('/reviews/district-audits/san-polo-1913.json')
+      return `<h3>${h(title[locale])}</h3>
+        <p class="record-id">${h(eraId)} / ${h(sampleId)} / ${h(drawLabel)} ${index + 1}</p>
+        <p>${h(note[locale])}</p>
+        <dl class="attribute-grades">${evidenceAttributes.map((attr, i) =>
+          `<div><dt>${h(t.attrs[i])}</dt><dd>${h(grades[attr])} · ${h(t.grades[['A', 'B', 'C', 'D'].indexOf(grades[attr])])}</dd></div>`).join('')}</dl>
+        <h3>${h(t.sources)}</h3><ul>${sourceIds.map(id => sourceLink(sanPolo1913Audit.sources[id], locale)).join('')}</ul>
+        <p><a href="${h(auditLink)}" download>${locale === 'it' ? 'Scarica la verifica del campione' : 'Download the fixed-sample audit'}</a></p>`
+    }
+  }
+  const disposition = dorsoduro1846Disposition(eraId, sampleId)
+  if (disposition) {
+    const { title, note, draw, sourceIds } = disposition
+    const download = releasePath(ordinaryReviewDownload(eraId, 'dorsoduro'))
+    const drawLabel = locale === 'it' ? 'Estrazione n.' : 'Draw'
+    return `<h3>${h(title[locale])}</h3>
+      <p class="record-id">${h(eraId)} / ${h(sampleId)} / ${h(drawLabel)} ${draw}</p>
+      <p>${h(note[locale])}</p>
+      <ul>${sourceLinks(sourceIds, locale, eraId, 'dorsoduro')}</ul>
+      <p><a href="${h(download)}" download>${h(locale === 'it' ? 'Scarica i riscontri sugli edifici ordinari' : 'Download ordinary building evidence')}</a></p>`
   }
   if (eraId === '1913' && featureId === 'modern-water' && String(properties.id) === '138999284') {
     const slot = castello1913Inspector.records.find(record => record.modernWaterId === 138999284)
     return traceCard(eraId, slot, castello1913Inspector.sources, locale)
   }
-  const f = featureEvidence(eraId, properties.building_id) || featureEvidence(eraId, featureId)
+  const dorsoduroTodayDraw = eraId === dorsoduroTodayAudit.edition && dorsoduroTodayDraws.get(sampleId)
+  const botera = eraId === '1500' && featureId === 'ordinary-building' &&
+    properties.tier === 'wall' && properties.building_id === botera1500Appearance.wallId &&
+    properties.facade_id === botera1500Appearance.facadeId
+    ? botera1500Appearance : undefined
+  const f = pipelineEvidence(properties, featureEvidence(eraId, properties.building_id) || featureEvidence(eraId, featureId))
   const measured = Boolean(properties.height_source_id)
   const genericMeasured = measured && f?.id === 'ordinary-building'
   if (!f) return ''
@@ -537,32 +405,16 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     ? domesticFacadeFor(eraId, properties) : undefined
   const giudeccaFacade = domestic?.variant === 'giudecca' ? giudeccaFacadeEvidence(eraId,
     properties.building_id === fregnanWallId ? properties.facade_id : properties.building_id) : undefined
-  const inferredFacade = domestic?.facade
+  const inferredFacade = parcelFrontageRequiresHit(eraId, domestic?.parcelEdges) &&
+    properties.facade_id !== properties.building_id ? undefined : domestic?.facade
+  const generated = featureId === 'ordinary-building' && f.id === 'ordinary-building' ? typeFacadeFor(eraId, properties) : undefined
+  const auditedDorsoduro1846 = eraId === '1846' && f.area === 'dorsoduro' && f.ordinaryReview
   const exactWall = featureId === 'ordinary-building' && properties.tier === 'wall' && properties.building_id
     ? appearanceFieldsFor(eraId, properties.building_id) : []
-  const sanSimeon = eraId === '1913' && featureId === 'ordinary-building' &&
-    properties.tier === 'wall' && properties.base === 0 &&
-    properties.first <= sanSimeonEdition && properties.last >= sanSimeonEdition
-    ? sanSimeonWalls.get(properties.building_id) : undefined
-  if (sanSimeon) {
-    const grades = { B: t.grades[1], C: t.grades[2], D: locale === 'it' ? 'Da verificare' : 'Unresolved' }
-    appearance = `<details data-san-simeon-1913-evidence><summary>${locale === 'it' ? 'Autocromie dell’ottobre 1912' : 'October 1912 autochromes'}</summary>
-      <dl class="attribute-grades">${sanSimeon.findings.map(({ label, grade, note }) =>
-        `<div><dt>${h(label[locale])}</dt><dd><details>
-          <summary>${h(grade)} · ${h(grades[grade])}</summary>
-          <p>${h(note[locale])}</p></details></dd></div>`).join('')}</dl>
-      <h3>${h(t.sources)}</h3><ul>${sanSimeonPlates.map(source => sourceLink(source, locale)).join('')}</ul></details>`
-  } else if (eraId === bragora1913.edition && featureId === 'ordinary-building' && properties.tier === 'wall' && properties.base === 0 &&
-      properties.first <= bragoraEdition && properties.last >= bragoraEdition &&
-      properties.building_id === bragora1913.wallId) {
-    appearance = bragoraFrontageSection(locale)
-  } else if (featureId === 'ordinary-building' && properties.building_id === dieciSaviChimney.featureId &&
-      (eraId === '1500' || eraId === 'c1729')) {
-    const { roof } = appearanceFor(eraId, properties.building_id)
-    appearance = appearanceSection({ roof: { ...roof, note: {
-      en: 'The selected roof slopes use the clay tiles inferred for this edition. The historical covering at this footprint is unknown.',
-      it: 'Le falde selezionate usano i coppi ipotizzati per questa edizione. Il manto storico in questo punto resta sconosciuto.',
-    } } }, locale, ['roof'])
+  const selection = { feature: featureId, properties, parcelEdges: Boolean(domestic?.parcelEdges) }
+  const override = evidenceCardsFor('appearance', eraId, selection)[0]
+  if (override) {
+    appearance = appearanceCard(override, eraId, properties, locale)
   } else if (exactWall.length) {
     appearance = appearanceSection(appearanceFor(eraId, properties.building_id, properties), locale, exactWall)
   } else if (domestic?.laneFrontage && properties.facade_id !== sanLucaFrontage.id) {
@@ -584,6 +436,11 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     appearance = appearanceSection(giudeccaFacade, locale)
   } else if (domestic?.variant === 'rialto') {
     appearance = appearanceSection(appearanceFor(eraId, properties.building_id, properties), locale)
+  } else if (auditedDorsoduro1846) {
+    const palette = dorsoduro1846Palette()
+    appearance = appearanceSection(properties.tier === 'wall'
+      ? { ...palette, facade: domestic?.parcelEdges ? inferredFacade : undefined }
+      : { roof: palette.roof }, locale)
   } else if (inferredFacade) {
     const finish = appearanceFor(eraId, properties.building_id, properties)
     const facadeOnly = domestic.variant === 'block' || Boolean(domestic.parcelEdges)
@@ -608,7 +465,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   } else if (featureId === 'ordinary-building' && f.id === 'ordinary-building' &&
       properties.tier === 'wall' && properties.base === 0 && properties.height > 0 &&
       !isRialtoNonHouse(properties.building_id) &&
-      ['atlas-modern-massing', 'arpav-ctrn-edifici'].includes(properties.height_source)) {
+      ordinarySources.includes(properties.height_source)) {
     const { wall, roof, colour } = appearanceFor(eraId, properties.building_id, properties)
     appearance = appearanceSection({
       wall: { ...wall, note: {
@@ -617,6 +474,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
       } },
       roof,
       colour,
+      ...(generated && { facade: generated }),
     }, locale)
   } else if (properties.id === f.id && Object.hasOwn(sites, f.id) && ['present', 'inferred'].includes(f.state)) {
     const fields = appearanceFieldsFor(eraId, f.id)
@@ -626,8 +484,9 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     const roof = earlyDomesticFacade(eraId, sanLucaFrontage.wallId)?.appearance.roof
     if (roof) appearance = appearanceSection({ roof }, locale)
   }
-  if (eraId === 'c1863' && featureId === 'ordinary-building' && ['roof', 'ridge'].includes(properties.tier) &&
-      (properties.building_id === calleOrbiWallId || properties.schematicRoof)) {
+  if (featureId === 'ordinary-building' && ['roof', 'ridge'].includes(properties.tier) &&
+      ((eraId === '1846' && !auditedDorsoduro1846) ||
+       (eraId === 'c1863' && (properties.building_id === calleOrbiWallId || properties.schematicRoof)))) {
     const roof = appearanceFor(eraId).roof
     appearance = appearanceSection({ roof: { ...roof, note: {
       en: 'The covering illustrates the period roof type. The slope, ridge and covering of this individual roof remain unverified.',
@@ -651,92 +510,59 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     appearance += `<details data-appearance-evidence><summary>${h(title[locale])}</summary>
       <p>${h(notes[locale])}</p><ul>${sourceLinks([grandCanalMouthSource.id], locale)}</ul></details>`
   }
-  if (eraId === '1500' && featureId === 'ordinary-building' && properties.tier === 'wall' &&
-      properties.base === 0 && properties.first === 0 && properties.last >= 0 &&
-      Object.hasOwn(santaSofiaFrontageHolds, properties.building_id)) {
-    const { area, building, court, note, sources } = santaSofiaFrontageHolds[properties.building_id]
-    const metres = new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-    const title = locale === 'it' ? 'Fronte di Santa Sofia · aspetto da verificare' : 'Santa Sofia waterfront · appearance on hold'
-    const group = locale === 'it'
-      ? 'B · La xilografia del 1500 raffigura una schiera lungo il Canal Grande. C · La pianta di Ughi colloca il tratto tra Campo Santa Sofia e il rio dei Santi Apostoli.'
-      : 'B · The 1500 woodcut depicts a row along the Grand Canal. C · Ughi’s plan locates the reach between Campo Santa Sofia and the Rio dei Santi Apostoli.'
-    const measured = locale === 'it'
-      ? `Dei ${metres.format(area)} m² della sagoma moderna, ${metres.format(building)} m² ricadono nelle particelle edificate del fronte e ${metres.format(court)} m² nelle corti del catasto del 1808.`
-      : `Of the ${metres.format(area)} m² modern footprint, ${metres.format(building)} m² overlaps the frontage’s built parcels and ${metres.format(court)} m² overlaps courts in the 1808 cadastre.`
-    const status = locale === 'it'
-      ? 'D · Prospetto, altezze, aperture, copertura e finiture del singolo edificio nel 1500 restano da verificare.'
-      : 'D · The individual 1500 elevation, heights, openings, roof and finishes remain unresolved.'
-    appearance += `<details data-santa-sofia-hold><summary>${h(title)}</summary>
-      <p>${h(group)}</p><p>${h(measured)}</p><p>${h(note[locale])}</p><p>${h(status)}</p>
-      <ul>${sourceLinks(['1500', 'c1729', 'cadastre-1808', 'today'], locale)}${sources.map(source => sourceLink(source, locale)).join('')}</ul></details>`
-  }
+  for (const card of evidenceCardsFor('section', eraId, selection)) appearance += evidenceSection(card, locale)
   if (eraId === bovolo.edition && featureId === 'ordinary-building' && properties.building_id === bovolo.wallId) {
     appearance += bovoloCard(locale)
   }
-  if (eraId === barbarigoFrontage.edition && featureId === 'ordinary-building' && properties.building_id === barbarigoFrontage.wallId &&
-      properties.tier === 'wall' && properties.base === 0 &&
-      properties.first <= barbarigoEdition && properties.last >= barbarigoEdition) appearance += barbarigoFrontageSection(locale)
   if (eraId === '1997' && featureId === 'ordinary-building' && properties.tier === 'wall' &&
-      properties.base === 0 && properties.building_id === 'osm-20804300-53dc9ee65759e2ef') {
-    appearance += ramoQuintoFrontageSection(locale)
+      properties.base === 0 && properties.first === edition1997 && properties.last === edition1997 &&
+      caseNuovePhotoWalls.has(properties.building_id)) {
+    const photo = dorsoduroLaterPhoto(properties.building_id)
+    if (photo) appearance += caseNuoveFrontageSection(photo, locale)
   }
-  if (eraId === '1997' && featureId === 'ordinary-building' && properties.tier === 'wall' &&
-      properties.base === 0 && properties.building_id === 'osm-20804300-22dc23d32e279751' &&
-      properties.first === formentiSouthEdition && properties.last === formentiSouthEdition) {
-    appearance += formentiSouthFrontageSection(locale)
-  }
-  const laterFrontage = eraId === '1997' && featureId === 'ordinary-building' && properties.tier === 'wall' &&
-    properties.building_id === 'osm-18047380-aa91d5a16d30a405' ? chiovereteFrontageSection(locale) : ''
-  const rightBankFrontage = featureId === 'ordinary-building' ? rightBankFrontageFor(eraId, properties) : undefined
-  if (rightBankFrontage) appearance += rightBankFrontageSection(rightBankFrontage, locale)
-  if (eraId === '1997' && featureId === 'ordinary-building' && properties.tier === 'wall' &&
-      properties.base === 0 && properties.first <= santaCroceEdition && properties.last >= santaCroceEdition) {
-    const frontage = santaCroceFrontages.get(properties.building_id)
-    if (frontage) appearance += santaCroceFrontageSection(frontage, locale)
-  }
-  if (eraId === '1913' && featureId === 'ordinary-building' &&
-      properties.building_id === 'osm-19269730-e441812e00ec301d' && properties.tier === 'wall' && properties.base === 0 &&
-      properties.first <= queriniEdition && properties.last >= queriniEdition) appearance += queriniFrontageSection(locale)
-  if (eraId === 'c1863' && featureId === 'ordinary-building' &&
-      properties.building_id === calleOrbiWallId && domestic?.parcelEdges) {
-    appearance += calleOrbiFrontageSection(locale)
-  }
-  if (eraId === santElenaFrontage.edition && featureId === 'ordinary-building' && properties.tier === 'wall' &&
-      properties.facade_id === santElenaFrontage.id && properties.building_id === santElenaFrontage.wallId) {
-    const { title, observation, placement, limits, sources } = santElenaFrontage
-    appearance += `<details data-sant-elena-frontage open><summary>${h(title[locale])}</summary>
-      <p><strong>B</strong> · ${h(observation[locale])}</p>
-      <p><strong>C</strong> · ${h(placement[locale])}</p>
-      <p><strong>D</strong> · ${h(limits[locale])}</p>
-      <ul>${sources.map(source => sourceLink(source, locale)).join('')}</ul></details>`
+  if (eraId === '1997' && featureId === 'ordinary-building' && properties.tier === 'wall' && properties.base === 0 &&
+      properties.building_id === condulmer1997.buildingId && properties.first === edition1997 && properties.last === edition1997 &&
+      properties.facade_id === condulmer1997.laterPhoto.edge.id) appearance += condulmerFrontageSection(locale)
+  if (f.arsenaleDial) {
+    const { title, grade, note, sourceIds } = f.arsenaleDial
+    appearance += `<details data-arsenale-dial-evidence open><summary>${h(title[locale])}</summary>
+      <p><strong>${h(grade)} · ${h(t.grades[1])}</strong> · ${h(note[locale])}</p>
+      <ul>${sourceLinks(sourceIds, locale)}</ul></details>`
   }
   const fitting = f.roofFitting
   const ordinaryDownload = f.ordinaryReview && ordinaryReviewDownload(eraId, f.area)
   const ordinaryEra = ordinaryDownload ? eraId : ''
   const ordinaryArea = ordinaryDownload ? f.area : undefined
-  const towerNote = eraId === '1997' && properties.height_source === 'san-giorgio-1970-local-model'
-    ? sanGiorgioTowerNote[locale] : undefined
+  const intro = evidenceCardsFor('intro', eraId, selection)[0]
   const modelHeight = properties.wall_height
+  const giudeccaTarget = giudecca1913Target(eraId, sampleId)
   const downloadLabel = locale === 'it' ? 'Scarica i riscontri sugli edifici ordinari' : 'Download ordinary building evidence'
-  const modelLabel = locale === 'it' ? 'Altezza schematica del muro' : 'Schematic wall height'
-  return `<h3>${h(sanSimeon?.title[locale] ?? f.form[locale])}</h3>
-    <p>${h(towerNote ?? (genericMeasured ? t.measured : f.note[locale]))}</p>
+  // A pipeline height on a reviewed wall is graded and no longer schematic.
+  const modelLabel = ['A', 'B', 'C'].includes(String(properties.height_grade))
+    ? (locale === 'it' ? 'Altezza del muro' : 'Wall height')
+    : (locale === 'it' ? 'Altezza schematica del muro' : 'Schematic wall height')
+  return `<h3>${h(override?.heading?.[locale] ?? f.form[locale])}</h3>
+    <p>${h(intro?.text[locale] ?? (genericMeasured ? t.measured : f.note[locale]))}</p>
     <p class="record-id">${h(eraId)} / ${h(properties.building_id || properties.id || f.id)}</p>
-    ${towerNote ? `<ul>${sourceLink(sanGiorgioTowerPhoto, locale)}</ul>` : ''}
+    ${evidenceCardsFor('record', eraId, selection).map(card => evidenceSection(card, locale)).join('')}
+    ${giudeccaTarget ? `<p>${h(giudeccaTarget.note[locale])} ${giudeccaAuditLink(locale)}</p>` : ''}
+    ${dorsoduroTodayDraw ? dorsoduroTodayRoofCard(dorsoduroTodayDraw, locale) : ''}
+    ${intro?.sources?.length ? `<ul>${cardSourceLinks(intro.sources, locale)}</ul>` : ''}
     ${ordinaryDownload ? `<p>${Number.isFinite(modelHeight) ? h(modelLabel) + ' · ' + h(new Intl.NumberFormat(locale).format(modelHeight)) + ' m · ' : ''}<a href="${h(releasePath(ordinaryDownload))}" download>${h(downloadLabel)}</a></p>` : ''}
     ${properties.height_source_id ? `<p>${h(t.survey)} · ${h([properties.survey_foot_m, properties.survey_eaves_m, properties.survey_height_m].join(' / '))}<br>ARPAV · ${h(properties.height_source_id)}</p>` : ''}
     <dl class="attribute-grades">${evidenceAttributes.map((attr, index) => {
-      const inferred = attr === 'appearance' && !f.ordinaryReview && !domestic?.parcelEdges
+      const inferred = attr === 'appearance' && !botera && !f.ordinaryReview && !domestic?.parcelEdges
         ? (domestic?.canalHouse?.appearance.facade ?? inferredFacade) : undefined
-      const observedGrade = attr === 'height' && f.id !== balbiId ? properties.height_grade :
-        attr === 'roof' && towerNote ? properties.roof_grade : undefined
-      const grade = inferred?.grade ?? observedGrade ?? f.attributes[attr].grade
+      const observedGrade = attr === 'height' && f.id !== balbiId && !auditedDorsoduro1846 ? properties.height_grade :
+        attr === 'roof' && intro?.tileRoofGrade ? properties.roof_grade : undefined
+      const attribute = attr === 'appearance' && botera ? botera : f.attributes[attr]
+      const grade = inferred?.grade ?? observedGrade ?? attribute.grade
       const gradeLabel = grade === 'N' ? t.notApplicable : t.grades[['A', 'B', 'C', 'D'].indexOf(grade)]
       const regional = genericMeasured && ['height','position','footprint'].includes(attr)
-      const attrSources = regional ? [properties.height_source, 'today'] : f.attributes[attr].sourceIds
-      return `<div><dt>${h(t.attrs[index])}</dt><dd><details><summary>${h(grade)} · ${h(gradeLabel)}</summary><p>${h(inferred ? inferred.note[locale] : regional ? t.measured : f.attributes[attr].note[locale])}</p>${inferred ? '' : `<ul>${sourceLinks(attrSources, locale, ordinaryEra, ordinaryArea)}</ul>`}</details></dd></div>`
+      const attrSources = regional ? [properties.height_source, 'today'] : attribute.sourceIds
+      return `<div><dt>${h(t.attrs[index])}</dt><dd><details><summary>${h(grade)} · ${h(gradeLabel)}</summary><p>${h(inferred ? inferred.note[locale] : regional ? t.measured : attribute.note[locale])}</p>${inferred ? '' : `<ul>${sourceLinks(attrSources, locale, ordinaryEra, ordinaryArea)}</ul>`}</details></dd></div>`
     }).join('')}</dl>
-    ${appearance}${laterFrontage}
+    ${appearance}
     ${giudeccaRoofColourSection(eraId, properties.building_id || f.id, locale)}
     ${fitting ? `<details data-roof-fitting-evidence><summary>${h(fitting.title[locale])}</summary>
       <dl class="attribute-grades">${fitting.attributes.map(({ label, grade, note, sourceIds }) =>
@@ -744,38 +570,10 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
         <p>${h(note[locale])}</p>${sourceIds.length ? `<ul>${sourceLinks(sourceIds, locale)}</ul>` : ''}</details></dd></div>`
       ).join('')}</dl></details>` : ''}
     ${f.events.length ? `<details><summary>${h(t.change)}</summary><ul>${f.events.map(e =>
-      `<li><b>${h(e.earliest)}${e.earliest === e.latest ? '' : '–' + h(e.latest)}</b> · ${h(e.title[locale])}<p>${h(e.note[locale])}</p><small>${h(e.status === 'period-depiction' ? t.depiction : e.status === 'contemporary-record' ? t.contemporary : t.lead)}</small><ul>${sourceLinks(e.sourceIds, locale)}</ul></li>`).join('')}</ul></details>` : ''}
+      `<li><b>${h(e.earliest)}${e.earliest === e.latest ? '' : '–' + h(e.latest)}</b> · ${h(e.title[locale])}<p>${h(e.note[locale])}</p><small>${h(e.status === 'period-depiction' ? t.depiction : e.status === 'contemporary-record' ? t.contemporary : e.status === 'corroborated' ? t.corroborated : t.lead)}</small><ul>${sourceLinks(e.sourceIds, locale)}</ul></li>`).join('')}</ul></details>` : ''}
     <details><summary>${h(t.sources)}</summary><ul>${sourceLinks([...new Set([...f.sourceIds, ...(measured ? [properties.height_source] : [])])], locale, ordinaryEra, ordinaryArea)}</ul></details>`
 }
 
-export function areaReviewNotes(review, locale) {
-  const it = locale === 'it'
-  const labels = {
-    research: it ? 'Ricerca' : 'Research',
-    artist: it ? 'Verifica del modello' : 'Model review',
-    editor: it ? 'Verifica del campione' : 'Sample audit',
-    independent: words[locale].approvals,
-    archaeology: it ? 'Revisione archeologica (facoltativa)' : 'Archaeology review (optional)',
-    specialist: it ? 'Revisione specialistica facoltativa' : 'Optional specialist review',
-    italian: it ? 'Revisione linguistica facoltativa' : 'Optional Italian language review',
-  }
-  const statuses = {
-    pending: words[locale].pending,
-    passed: it ? 'Approvata' : 'Passed',
-    'corrections-required': it ? 'Correzioni necessarie' : 'Corrections required',
-  }
-  return Object.entries(labels).map(([stage, label]) => {
-    const decision = review[stage]
-    if (!decision || (decision.status === 'pending' && !['independent', 'archaeology'].includes(stage))) return ''
-    const { status, reviewer, date, record } = decision
-    const reference = typeof record === 'string' && /^\/reviews\/[a-z0-9/-]+\.json$/.test(record)
-      ? `<a href="${h(releasePath(record))}">${it ? 'Rapporto' : 'Review report'}</a>` : h(record ?? '')
-    const evidence = reviewer ? ` · ${h(reviewer)} · ${h(date)} · ${reference}` : ''
-    const note = decision.note?.[locale]
-    const update = decision.followUp?.[locale]
-    return `<p data-review-stage="${stage}">${h(label)} · ${h(statuses[status])}${evidence}</p>${note ? `<p>${h(note)}</p>` : ''}${update ? `<p><b>${it ? 'Verifica successiva' : 'Follow-up check'}</b> · ${h(update)}</p>` : ''}`
-  }).join('')
-}
 
 function balbiCoverageLinks(locale) {
   const path = releasePath(locale === 'it' ? '/it/' : '/')
@@ -799,6 +597,12 @@ export function reviewPanel(era, place, places, inspection, locale) {
   const ordinaryDownloadLabel = locale === 'it' ? 'Scarica i riscontri sugli edifici ordinari' : 'Download ordinary building evidence'
   const choice = (value, label) => `<option value="${h(value)}"${inspection === value ? ' selected' : ''}>${h(label)}</option>`
   const rows = coverageRows.filter(row => row.eraId === era.id)
+  const fixedPacketLabel = locale === 'it' ? 'Scarica la verifica del campione' : 'Download the fixed-sample audit'
+  const sampleAudit = rows.find(row => row.fixedPacketAudit &&
+    ((row.areaId === 'san-marco' && era.id === '1913') || (row.areaId === 'san-polo' && era.id === '1997')))
+  const sampleAuditDownload = sampleAudit
+    ? ` · <a href="${h(releasePath(sampleAudit.fixedPacketAudit.record))}" download>${h(fixedPacketLabel + ' · ' + sampleAudit.area)}</a>`
+    : ''
   const ordinaryDownloads = ordinaryReviewAreas(era.id).map(area => {
     const name = rows.find(row => row.areaId === area)?.area ?? area
     return ` · <a href="${h(releasePath(ordinaryReviewDownload(era.id, area)))}" download>${h(ordinaryDownloadLabel + ' · ' + name)}</a>`
@@ -810,9 +614,9 @@ export function reviewPanel(era, place, places, inspection, locale) {
     <details><summary>${h(t.legend)}</summary><p class="grade-legend">${gradeLegend(locale)}</p><p>${h(t.gradingNote)}</p></details>
     <details id="trace-chooser"><summary>${h(t.traceGo)}</summary><div></div></details>
     ${featureCard(era.id, place.id, locale, { id: place.id })}
-    ${era.id === '1913' && place.id === 'piazza-san-marco' ? `<details>
-      <summary>${h(featureEvidence(era.id, alaNapoleonicaId).form[locale])}</summary>
-      ${featureCard(era.id, alaNapoleonicaId, locale)}</details>` : ''}
+    ${evidenceCardsFor('place', era.id, { place: place.id }).map(({ feature }) => `<details>
+      <summary>${h(featureEvidence(era.id, feature).form[locale])}</summary>
+      ${featureCard(era.id, feature, locale)}</details>`).join('')}
     <details id="district-coverage"><summary>${h(t.coverage)} · ${h(era.label)}</summary><p><a href="${releasePath('/reviews/coverage.json')}" download>${h(t.inventory)}</a> · <a href="${releasePath('/reviews/traced-extents.json')}" download>${h(t.extentReport)}</a></p>${rows.map(row => {
       const sanMarco1500 = row.areaId === 'san-marco' && era.id === '1500'
       const sourceIds = sanMarco1500
@@ -826,12 +630,16 @@ export function reviewPanel(era, place, places, inspection, locale) {
           ? `<button class="notes" data-bovolo-entry>${h(bovolo.entry[locale])}</button>` : ''}
         ${row.gaps.filter(gap => gap[locale] !== row.geometry[locale]).map(gap => `<p>${h(gap[locale])}</p>`).join('')}
         ${sanMarco1500 ? `<p>${h(sanMarco1500FootprintNote[locale])}</p>` : ''}
-        ${row.historicalNote ? `<details data-historical-note><summary>${h(row.historicalNote.title[locale])}</summary>
-          <p>${h(row.historicalNote.note[locale])}</p>
-          <ul>${row.historicalNote.sources.map(source => sourceLink(source, locale)).join('')}</ul></details>` : ''}
+        ${row.historicalNote ? historicalNoteCard(row.historicalNote, locale) : ''}
+        ${row.additionalHistoricalNotes?.map(note => historicalNoteCard(note, locale)).join('') ?? ''}
         <div class="model-actions"><button class="notes" data-district="${h(row.areaId)}" data-approach="overview">${h(t.overview)}</button>
           <button class="notes" data-district="${h(row.areaId)}" data-approach="boundary">${h(t.boundaryView)}</button></div>
+        ${row.fixedPacketAudit ? `<p>${h(row.fixedPacketAudit.note[locale])}</p>
+          <p><a href="${h(releasePath(row.fixedPacketAudit.record))}" download>${h(fixedPacketLabel)}</a></p>` : ''}
+        ${row.areaId === dorsoduroTodayAudit.area && era.id === dorsoduroTodayAudit.edition
+          ? `<p>${dorsoduroTodayDownload(locale)}</p>` : ''}
         ${areaReviewNotes(row.review, locale)}
+        ${row.fixedAudit ? `<p><a href="${h(releasePath(row.fixedAudit.record))}" download>${h(t.fixedAudit)}</a></p>` : ''}
         ${row.areaId === 'castello' && castelloInspector ? `<p>${h(castelloInspector.note[locale])}</p>
           <details><summary>${locale === 'it' ? 'Confronti e questioni aperte' : 'Comparisons and open questions'}</summary>
           ${castelloInspector.records.map(record => traceCard(era.id, record, castelloInspector.sources, locale)).join('')}</details>` : ''}
@@ -840,7 +648,7 @@ export function reviewPanel(era, place, places, inspection, locale) {
           <li><a href="https://archive.org/details/gri_venetiacitta00sans/page/n281/mode/1up" target="_blank" rel="noopener">Francesco Sansovino · Venetia città nobilissima et singolare (1581), IX, f. 143v</a></li>` : ''}</ul></details>
         ${row.candidateSourceIds.length ? `<details><summary>${h(t.candidate)}</summary><ul>${sourceLinks(row.candidateSourceIds, locale)}</ul></details>` : ''}</section>`
     }).join('')}</details>
-    <details id="sample-chooser"><summary>${h(t.sample)} · ${h(era.label)}</summary><p>${era.id === '1846' ? h(t.candidateAudit) + ' ' : ''}<a href="${releasePath('/reviews/building-draws.json')}" download>${h(t.draws)}</a>${ordinaryDownloads}</p><div></div></details>
+    <details id="sample-chooser"><summary>${h(t.sample)} · ${h(era.label)}</summary><p>${era.id === '1846' ? h(t.candidateAudit) + ' ' : ''}<a href="${releasePath('/reviews/building-draws.json')}" download>${h(t.draws)}</a>${ordinaryDownloads}${sampleAuditDownload}${era.id === '1913' ? ' · ' + giudeccaAuditLink(locale) : ''}</p><div></div></details>
     <h3>${h(t.approach)}</h3><div class="model-actions">${['first','second','third'].map((approach,i) =>
       `<button class="notes" data-approach="${approach}" aria-label="${h(t.approach)} ${i + 1}">${i + 1}</button>`).join('')}</div>
     <form id="route-form"><label>${h(t.route)} <select name="stop">${reviewRoute.map(([id]) => {

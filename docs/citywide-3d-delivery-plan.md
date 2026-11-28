@@ -69,10 +69,11 @@ Accuracy means every visible form can be traced to evidence of its date, and the
 
 | Grade | Meaning | Where it may appear |
 | --- | --- | --- |
-| A · Measured | A survey of the edition's date or the nearest bracketing dates fixes the attribute: a cadastral sheet, aerial photograph, LiDAR or measured drawing. | Anywhere |
+| A · Measured | A survey of the edition's date or the nearest bracketing dates fixes the attribute: a cadastral sheet, aerial photograph, LiDAR or measured drawing. For a date, a primary record or a scientific date fixes it. | Anywhere |
 | B · Depicted | A dated view, photograph or plan shows the attribute without measuring it. | Anywhere, with the source cited |
-| C · Inferred | Reasoned from building type, neighboring evidence or persistence from a later survey, with the reasoning recorded. | Ordinary buildings and secondary details of landmarks |
-| D · Placeholder | Nothing is known beyond the presence of built land. | Distant massing only. Never in a detailed site, and highlighted in review. |
+| C · Inferred | Reasoned from building type, neighboring evidence or persistence from a later survey, with the reasoning recorded. | Anywhere, with the reasoning recorded |
+| D · Placeholder | Nothing is known beyond the presence of built land. | Distant massing, and ordinary buildings where nothing more is known. In a detailed site, only the height and roof of a feature dated before 900. Highlighted in review. |
+| N · Not applicable | The feature has no such attribute, such as the footprint of a label or material sample, or the roof of open ground, water or paving. | Anywhere, with the reason. Never for position or date. |
 
 **Proposed targets.**
 
@@ -87,12 +88,12 @@ Accuracy means every visible form can be traced to evidence of its date, and the
 - **Ordinary houses follow their type.** A façade laid out from the building type of its date, with its colour from the dated plaster studies, is grade C, with the type and study cited. Replace it wherever a dated depiction shows the real frontage.
 - **Paintings have a purpose.** Painters moved viewpoints and adjusted buildings. Check each painted frontage against the plan or print of the same date before using it.
 - **Nothing appears before its date.** A material or form appears only from its first supported date, such as Istrian stone trim from the second half of the 13th century and *marmorino* from the 15th. [Dated forms that must not appear early](period-appearance.md#dated-forms-that-must-not-appear-early)
-- **Excavated material is evidence.** Before 900, an excavated material is grade A at the excavated part. Its colour and the roof above it stay C.
+- **Excavated material is evidence.** Before 900, an excavated material is grade A at the excavated part. Its colour stays C, and the roof above it C or D.
 
 **Evidence before 1500.** The grades stay the same. These rules apply them to archaeology and documents.
 
-- **No pictures before 900.** Grade B is unavailable for 421 to c. 840. An excavated or imaged part of a structure is grade A for position and footprint, taken from its published plan with a recorded georeferencing residual. Its date is A when tree rings or radiocarbon date a structural element, and C when pottery or finds date it. No excavation preserves a wall height or roof, so elevations stay C or D.
-- **Documents date places, not shapes.** A will, pact or chronicle can grade a place's presence and date. It gives no position or form unless it describes one. An unlocated place such as Metamauco is a label, never geometry.
+- **No pictures before 900.** Grade B is unavailable for 421 to c. 840. An excavated or imaged part of a structure is grade A for position and footprint, taken from its published plan with a recorded georeferencing residual. Its date is A when tree rings or radiocarbon date a structural element, and C when pottery or finds date it. No excavation preserves a wall height or roof, so heights and roofs stay C or D. They are the only attributes of a detailed site that may be D. Every other applicable attribute of a detailed site is A, B or C, with its reasoning recorded.
+- **Documents date places, not shapes.** A will, pact or chronicle can grade a place's presence and date. A primary document that dates a structure grades its date A. A secondary source that reports the date grades it C. A document gives no position or form unless it describes one. An unlocated place such as Metamauco is a label, never geometry.
 - **Water has a range.** Each edition has low, working and high water surfaces from the measured index points. Land that changes class between them is drawn as uncertain shoreline, and the source note states its area.
 - **Legend is text.** The 421 founding, the Paduan consuls and the first church at Rialto appear only in the edition note, with their first written sources. The edition is labelled "legendary".
 - **Contested readings stay switchable.** The default follows the best-supported reading. Each alternative carries its citations, such as the four proposed plans of the first San Marco.
@@ -141,7 +142,7 @@ Each date shows Venice in the materials and colours of its time. Up close, house
 | Edition | How it looks | Appearance evidence | Check from a saved camera |
 | --- | --- | --- | --- |
 | 421 and c. 540 | Altinum in weathered Roman brick and stone with tiled roofs. The lagoon sites in timber, wattle and plastered daub, with thatched roofs. Torcello's warehouses of reused Roman brick by c. 540. | Excavated materials. No picture survives, so colours and roofs stay C. | At Torcello the houses read as timber and thatch. No white stone appears in the lagoon. |
-| c. 700 and c. 840 | Wattle banks and timber houses with plastered walls on the reclaimed ground. Thatch or shingle roofs, unresolved. In c. 840 the ducal enclosure reads as masonry and the first San Marco has four possible forms. | Excavated fabric informs the scene. The enclosure's masonry is C. Its rock type, source and colour are D. | From the Molo, the castrum reads as stone among timber houses. |
+| c. 700 and c. 840 | Wattle banks and timber houses with plastered walls on the reclaimed ground. Thatch or shingle roofs, unresolved. In c. 840 the ducal enclosure reads as masonry and the first San Marco has four possible forms. | Excavated fabric informs the scene. The enclosure's masonry and colour are C, inferred from the wall Galli recorded inside the Doge's Palace. Its rock type and quarry are unidentified, so the model shows generic masonry. Roof coverings may stay D. | From the Molo, the castrum reads as stone among timber houses. |
 | c. 1200 | A mostly timber city with straw and shingle roofs outside the parish cores, beside masonry houses of small *altinella* brick and the first tiled roofs. Marble-faced arcades on the Veneto-Byzantine palaces. San Marco in brick and marble with low domes. Herringbone brick in the Piazza. No Istrian stone. | Dorigo's deeds, surviving dated fabric and the plaster studies | On the Grand Canal at Ca' Loredan and Ca' Farsetti, marble frontages stand beside timber houses. |
 | c. 1346 | Larger Gothic brick, red *regalzier* with white false joints, the first Istrian stone at bases, column bases and window frames, and more tiled roofs. San Marco with its marble skin, tall lead domes and gilded horses. The Doge's Palace basin wing unfinished. | The same, with the Sant'Alipio mosaic for San Marco's west front | From the basin, the lead domes and red Gothic fronts read clearly. The palace has no finished lozenge wall. |
 | 1500 | Red, pink and ochre plaster and *regalzier*, white Istrian stone trim and quays, tall inverted-cone chimneys, timber *altane* and tiled roofs. The timber Rialto. The campanile with its temporary plank roof. | The True Cross canvases of 1496–1501, checked against the woodcut | From Carpaccio's viewpoint at Rialto, the chimneys, bridge and frontages match his canvas. |
@@ -204,7 +205,7 @@ Each edition from 1500 delivers a navigable scene for the six sestieri and Giude
 
 - **Research first.** Read Cassiodorus's letter to the maritime tribunes, *Variae* 12.24. It was written in 537–538 and survives in 13th-century copies. It supports scattered houses on wattle-built ground, boats tied to walls and salt pans at grade C. Record Dorigo's doubt that it describes this lagoon. Confirm Altinum's state from the forum and Campo Rialto excavations. No destruction layer dated to Attila's invasion of 452 has been found.
 - **Establish the geography.** Raise the water to about −1.7 m. Test the late-Roman flooding of the landward belt. Add the Piave Vecchia entering the northern lagoon after its 6th-century avulsion.
-- **Build the changes since 421.** Add Torcello's late 5th-century plinth warehouse and its 6th-century bank and port quarter. At Lio Piccolo, replace the timber foundation marker with two foundation markers for the proposed open courtyard. Keep Altinum occupied, and lower a monument only where a published date for its stripping supports it. Leave the centre empty, apart from an optional contested marker at Olivolo.
+- **Build the changes since 421.** Add Torcello's plinth warehouse, possibly begun in the 6th century, and its 6th-century bank and port quarter. At Lio Piccolo, replace the timber foundation marker with two foundation markers for the proposed open courtyard. Keep Altinum occupied, and lower a monument only where a published date for its stripping supports it. Leave the centre empty, apart from an optional contested marker at Olivolo.
 - **Accept the scene.** From the same camera at Torcello, the warehouse and bank appear. The note gives the letter's writing date and its manuscript date separately.
 
 ### c. 700 · The first reclamation at Rivoalto
@@ -239,7 +240,7 @@ Each edition from 1500 delivers a navigable scene for the six sestieri and Giude
 
 - **Research first.** Order the Marciana master of Fra Paolino's plan (Lat. Z. 399, fol. 7r). Check whether Vat. lat. 1960 holds a second copy, because its fol. 270v may be his plan of Rome. The plan's date is contested between the 1320s and 1346, and its geometry may be older. Date each label by its building's own record.
 - **Establish the geography.** Raise the water to about −0.8 m. Fit the plan topologically to about 60 church symbols and publish the held-out residuals. Use it for which churches, islands and canals existed, not for footprints. The Fondamente Nove do not exist yet.
-- **Build the changes since c. 1200.** Raise the basilica's outer domes and add the horses. Replace the crossing with the 1255 timber bridge on piles. Start the Doge's Palace basin wing (1340) and the baptistery. Show the Frari and Santi Giovanni e Paolo as building sites. Add the Arsenale Nuovo basin (1325), Ca' da Mosto and the towered frontage of Ca' Palmieri-Pesaro, later the Fondaco dei Turchi.
+- **Build the changes since c. 1200.** Raise the basilica's outer domes and add the horses. Replace the crossing with the 1255 timber bridge on piles. Start the Doge's Palace basin wing (1340) and Dandolo's fitting-out of the older Baptistery. Show the Frari and Santi Giovanni e Paolo as building sites. Add the Arsenale Nuovo basin (1325), Ca' da Mosto and the towered frontage of Ca' Palmieri-Pesaro, later the Fondaco dei Turchi.
 - **Accept the scene.** The palace's Piazzetta front is still Ziani's, and the campanile keeps its spire. Switching to 1500 replaces the spire with the plank roof and adds the Gothic Piazzetta wing.
 
 ### 1500 · Venice in de’ Barbari’s woodcut
@@ -386,7 +387,7 @@ Keep one coverage inventory from kickoff to release. Each row names the area, ed
 ### Citywide release checks
 
 - **Coverage and chronology.** All 86 area–edition entries have reviewed geometry, source coverage and documented approximations. Confirm an open-to-filled canal, reclaimed land, a structure that appears, and one whose silhouette persists. The eight sites have approved forms or historically supported absences for each date. Publish the coverage notes for weak areas.
-- **Accuracy.** Every feature has source IDs and a grade for each attribute. Every area–edition passed its applicable audit and its independent review. Every cadastral sheet meets the footprint target or states its measured error. No grade D attribute appears in a detailed site.
+- **Accuracy.** Every feature has source IDs and a grade for each attribute. Every area–edition passed its applicable audit and its independent review. Every cadastral sheet meets the footprint target or states its measured error. No grade D attribute appears in a detailed site, except the height or roof of a feature dated before 900. `test/detailed-site-grades.test.js` checks the eleven sites in all fourteen editions.
 - **Before 1500.**
   - The 421 edition shows its legendary label and the legend's first written sources.
   - Every early feature traces to an excavation, core, document or surviving building, or is shown as inferred.

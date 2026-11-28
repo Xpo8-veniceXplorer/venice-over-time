@@ -33,8 +33,9 @@ function tile(y) {
 
 const features = [...tile(23461), ...tile(23462)]
 const house = features.filter(({ properties }) => properties.building_id === wallId)
+// The block roof units replace the stock wall in 1500 and c. 1729, so the wall starts with the 1846 run.
 const wall = house.find(({ properties, tile }) =>
-  tile.y === 23461 && properties.tier === 'wall' && properties.first === 0)
+  tile.y === 23461 && properties.tier === 'wall' && properties.first <= 3 && properties.last >= 3)
 
 function mount(edition, source = features, initialZoom = 18) {
   const listeners = new Map()

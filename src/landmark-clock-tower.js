@@ -1,4 +1,5 @@
 import { LandmarkGeometry } from './landmark-geometry.js'
+import { clockTower1500Id } from './san-marco-1500-landmarks.js'
 
 function centralClockTower(overview) {
   // Keep the arch, dial and terrace legible at both city detail levels.
@@ -53,7 +54,7 @@ function centralClockTower(overview) {
 
 /** @type {{id: string, coordinate: [number, number], bearing: number, build: (overview: boolean) => import('three').Group}} */
 export const clockTower1500 = {
-  id: 'san-marco-clock-tower-core-1500',
+  id: clockTower1500Id,
   coordinate: [12.338939, 45.43474],
   bearing: -31.6,
   build: centralClockTower,

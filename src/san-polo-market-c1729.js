@@ -29,8 +29,7 @@ function rectangle(path, left, bottom, right, top) {
   return path
 }
 
-// This shallow frontage shows the documented openings. The interior layout
-// and the number and depth of bays are illustrative.
+// The openings, number and depth of bays are illustrative.
 function frontage(length, materials) {
   const group = new Group()
   const count = Math.round(length / 3.65)

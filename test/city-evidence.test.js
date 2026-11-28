@@ -5,7 +5,7 @@ import {
   coverageFor, coverageRows, detailedSiteIds, evidenceAttributes, evidenceEditionIds,
   evidenceGrade, evidenceSources, featureEvidence, revisionIds,
 } from '../src/city-evidence.js'
-import { featureCard } from '../src/review-reader.js'
+import { featureCard, santaCroce1913SampleCard, santaCroce1913SamplePath } from '../src/review-reader.js'
 import { reconstructionNotes } from '../src/reconstruction-notes.js'
 import { auditPlan, auditResult, mandatoryAuditIds, sheetResiduals } from '../scripts/evidence-audit.mjs'
 
@@ -35,6 +35,31 @@ test('the c. 1729 Fabbriche Nuove model is included in the San Polo audit draw',
   }
 })
 
+test('the c. 1729 Fabbriche Nuove card distinguishes its placement from the pictured Vecchie', () => {
+  const id = 'san-polo-c1729-fabbriche-bank-range'
+  const { attributes, sourceIds } = featureEvidence('c1729', id)
+  assert.deepEqual(attributes.position.sourceIds, ['sp1729-ughi', 'sp1729-epfl', 'sp1729-osm-fabbriche'])
+  assert.equal(attributes.position.grade, 'C')
+  assert.equal(attributes.date.grade, 'B')
+  assert.deepEqual(attributes.date.sourceIds, ['sp1729-ughi', 'sp1729-canaletto-look-north'])
+  assert.ok(sourceIds.includes('sp1729-canaletto-north'))
+  for (const attribute of ['height', 'roof', 'appearance']) {
+    assert.equal(attributes[attribute].grade, 'D')
+    assert.deepEqual(attributes[attribute].sourceIds, [])
+  }
+  for (const [locale, length, limit] of [
+    ['en', '84.09 m', /apron perimeter/],
+    ['it', '84,09 m', /perimetro dello spazio aperto/],
+  ]) {
+    const card = featureCard('c1729', id, locale)
+    assert.ok(card.includes(length))
+    assert.match(card, /RCIN 400668.*Fabbriche Vecchie/)
+    assert.match(card, limit)
+    assert.ok(card.includes(evidenceSources['sp1729-canaletto-north'].url))
+    assert.ok(coverageFor('c1729', 'san-polo').gaps.some(gap => limit.test(gap[locale])))
+  }
+})
+
 test('eight detailed sites trace all six attributes and their dated events', () => {
   assert.equal(detailedSiteIds.length, 8)
   for (const era of evidenceEditionIds) {
@@ -43,7 +68,8 @@ test('eight detailed sites trace all six attributes and their dated events', () 
       assert.ok(record.form.en && record.form.it && record.note.en && record.note.it)
       assert.deepEqual(Object.keys(record.attributes), evidenceAttributes)
       for (const attribute of evidenceAttributes) {
-        assert.match(evidenceGrade(era, id, attribute), /^[ABC]$/)
+        const grade = evidenceGrade(era, id, attribute)
+        assert.match(grade, /^[ABC]$/)
         assert.ok(record.attributes[attribute].sourceIds.length)
       }
       for (const event of record.events) {
@@ -79,6 +105,47 @@ test('eight detailed sites trace all six attributes and their dated events', () 
   assert.equal(featureEvidence('1500', 'san-stae').attributes.appearance.grade, 'C')
 })
 
+test('the c. 1886 Campanile height cites the 1852 guide’s total height', () => {
+  const { height } = featureEvidence('c1886', 'campanile-di-san-marco').attributes
+  const guide = 'campanile-selvatico-lazari-1852'
+  assert.equal(height.grade, 'C')
+  assert.deepEqual(height.sourceIds, [guide, 'campanile-hallwyl-107357'])
+  assert.match(evidenceSources[guide].url, /archive\.org\/details\/guidaartisticae00selvgoog\/page\/n59\//)
+  assert.match(height.note.en, /98\.6 m.*99\.2 m/)
+  assert.match(height.note.it, /98,6 m.*99,2 m/)
+  for (const locale of ['en', 'it']) assert.ok(featureCard('c1886', 'campanile-di-san-marco', locale).includes(evidenceSources[guide].url))
+})
+
+test('the rebuilt Campanile cites the west belfry photograph only for 1913', () => {
+  const id = 'campanile-di-san-marco'
+  const photo = 'campanile-loc-2002716890'
+  const { height, appearance } = featureEvidence('1913', id).attributes
+  assert.deepEqual(height.sourceIds, ['campanile-cap', 'campanile-donghi-1913'])
+  assert.equal(appearance.grade, 'B')
+  assert.deepEqual(appearance.sourceIds, [photo])
+  assert.match(evidenceSources[photo].url, /loc\.gov\/item\/2002716890\/$/)
+  for (const [locale, dimensions, bays] of [
+    ['en', /53\.75 m.*98\.6 m.*schematic/, /four open round-headed bays.*other faces/],
+    ['it', /53,75 m.*98,6 m.*schematiche/, /quattro campate aperte ad arco a tutto sesto.*altri lati/],
+  ]) {
+    assert.match(height.note[locale], dimensions)
+    assert.match(appearance.note[locale], bays)
+    const card = featureCard('1913', id, locale)
+    assert.match(card, dimensions)
+    assert.match(card, bays)
+    assert.ok(card.includes(evidenceSources[photo].url))
+    const notes = reconstructionNotes('1913', id, locale)
+    assert.match(notes.place, dimensions)
+    assert.match(notes.place, bays)
+    assert.equal(notes.url, evidenceSources[photo].url)
+    assert.equal(notes.credit, 'Library of Congress · LCCN 2002716890')
+    for (const era of ['c1886', '1997', 'today']) {
+      assert.ok(!featureEvidence(era, id).sourceIds.includes(photo))
+      assert.doesNotMatch(reconstructionNotes(era, id, locale).place, bays)
+    }
+  }
+})
+
 test('Fondaco appearance applies dated evidence to the corresponding editions', () => {
   const fondaco = era => featureEvidence(era, 'fondaco-dei-tedeschi')
   const ughi = fondaco('c1729')
@@ -94,6 +161,28 @@ test('Fondaco appearance applies dated evidence to the corresponding editions', 
   assert.match(aerial.form.it, /copertura del cortile ipotizzata/)
   assert.deepEqual(aerial.attributes.roof.sourceIds, ['mase-orthophoto-1994-1998'])
   assert.deepEqual(fondaco('today').attributes.appearance.sourceIds, ['fondaco-oma'])
+
+  const { height, appearance, roof } = fondaco('1913').attributes
+  assert.equal(height.grade, 'D')
+  assert.deepEqual(height.sourceIds, [])
+  assert.deepEqual([appearance.grade, roof.grade], ['C', 'C'])
+  assert.deepEqual(appearance.sourceIds, ['fondaco-1913-filippi'])
+  assert.deepEqual(roof.sourceIds, ['fondaco-1913-molteni'])
+  for (const era of ['1500', 'c1729', '1846', 'c1863', 'c1886', '1997', 'today']) {
+    assert.ok(fondaco(era).sourceIds.every(id => !id.startsWith('fondaco-1913-')), era)
+  }
+  const id = 'fondaco-dei-tedeschi'
+  for (const [locale, cover, note] of [
+    ['en', /iron-and-glass skylight/, /p\. 46 and note 92/],
+    ['it', /lucernario in ferro e vetro/, /p\. 46 e nota 92/],
+  ]) {
+    const card = featureCard('1913', id, locale, { id })
+    assert.match(card, /Tomaso Filippi.*p\. 45/)
+    assert.match(card, /Elisabetta Molteni/)
+    assert.match(card, note)
+    assert.match(card, cover)
+    assert.doesNotMatch(card, /modeled open|cortile scoperto|<img\b/)
+  }
 })
 
 test('ordinary La Fenice cards link the exact footprint and ridge evidence in both languages', () => {
@@ -194,7 +283,7 @@ test('Accademia platform decks are scoped and sourced as an approximate Today su
     assert.equal(auditPlan({ eraId, area: 'dorsoduro', run: 'decks', ordinaryIds: [] }).mandatory.includes(id), active)
   }
   const evidence = featureEvidence('today', id)
-  assert.deepEqual(Object.values(evidence.attributes).map(attribute => attribute.grade), ['C', 'C', 'D', 'D', 'C', 'C'])
+  assert.deepEqual(Object.values(evidence.attributes).map(attribute => attribute.grade), ['C', 'C', 'D', 'N', 'C', 'C'])
   assert.deepEqual(evidence.sourceIds.map(sourceId => evidenceSources[sourceId].url), [
     'https://www.openstreetmap.org/way/136340702/history/5',
     'https://www.openstreetmap.org/way/352859826/history/4',
@@ -386,6 +475,32 @@ test('the published building packets cover the current mandatory IDs', () => {
   }
 })
 
+test('the four Santa Croce 1913 sample cards match the downloadable audit', () => {
+  const record = '/reviews/district-audits/santa-croce-1913.json'
+  const audit = JSON.parse(readFileSync(new URL('../public' + record, import.meta.url), 'utf8'))
+  const draws = [
+    [4, 'osm-20901570-41c26caf054b131b'],
+    [6, 'osm-20804300-5652869f1f7e461d'],
+    [12, 'osm-8176808360-747f362c1293cebd'],
+    [22, 'osm-18047380-410130edb3059d4f'],
+  ]
+  for (const [locale, label] of [['en', 'Draw'], ['it', 'Estrazione n.']]) {
+    for (const [draw, id] of draws) {
+      const row = audit.ordinary[draw - 1]
+      assert.equal(row.id, id)
+      assert.equal(santaCroce1913SamplePath('1913', id), record)
+      const card = santaCroce1913SampleCard(audit, id, locale)
+      assert.ok(card.includes(`1913 / ${id} / ${label} ${draw}`))
+      assert.ok(card.includes(row.note[locale]))
+      assert.equal((card.match(/<dd>D<\/dd>/g) ?? []).length, 6)
+      assert.ok(card.includes(`${record}" download`))
+      for (const sourceId of row.sourceIds) assert.ok(card.includes(audit.sources[sourceId].url))
+      assert.equal(santaCroce1913SamplePath('1997', id), undefined)
+    }
+    assert.equal(santaCroce1913SamplePath('1913', audit.ordinary[0].id), undefined)
+  }
+})
+
 test('the 1500 Redentore locator and place notes share bilingual evidence', () => {
   const id = 'redentore-pre-church-site'
   assert.deepEqual(evidenceEditionIds.filter(era => revisionIds(era).includes(id)), ['1500'])
@@ -402,5 +517,12 @@ test('the 1500 Redentore locator and place notes share bilingual evidence', () =
     assert.match(card, /154856677\/history\/12/)
     assert.match(reconstructionNotes('1500', 'il-redentore', locale).place, chronology)
     assert.match(reconstructionNotes('c1729', 'il-redentore', locale).place, /1592/)
+  }
+})
+
+test('Via Garibaldi is graded as paving, without a height or roof', () => {
+  for (const eraId of ['c1886', '1913', '1997', 'today']) {
+    const { attributes } = featureEvidence(eraId, 'via-garibaldi')
+    assert.deepEqual(evidenceAttributes.map(attribute => attributes[attribute].grade), ['C', 'C', 'N', 'N', 'C', 'C'])
   }
 })

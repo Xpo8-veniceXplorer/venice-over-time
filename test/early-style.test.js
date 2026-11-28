@@ -1,23 +1,64 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { Color, createExpression, featureFilter, validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
+import { Color, createExpression, createPropertyExpression, featureFilter, latest, validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
+import { editions, placeForEra } from '../src/catalog.js'
 import { earlyEditionIds } from '../src/early-editions.js'
+import { earlyFeatureCard, earlyLandscapeCard, earlyStory } from '../src/early-reader.js'
 import { earlyLandscape } from '../src/early-landscape.js'
-import { earlySiteFeatures } from '../src/early-sites.js'
+import { earlySiteFeatures, earlySiteRecord, santaCroceGround, santaCroceHousing, torcelloHouses } from '../src/early-sites.js'
 import { earlyStyle } from '../src/early-style.js'
+import { earlyTextureSprite } from '../src/early-textures.js'
 import { gradeColors } from '../src/grade-colors.js'
 import { appearanceFor, periodMaterials } from '../src/period-materials.js'
+import { torcelloHouseReading } from '../src/state.js'
+
+/** Build styles as a browser with the canvas APIs the textures need would. */
+function withTextures(run) {
+  const saved = [globalThis.OffscreenCanvas, globalThis.createImageBitmap]
+  globalThis.OffscreenCanvas = class {}
+  globalThis.createImageBitmap = async () => ({})
+  try {
+    return run()
+  } finally {
+    [globalThis.OffscreenCanvas, globalThis.createImageBitmap] = saved
+  }
+}
+
+test('textures load as one version per zoom range, and only where the browser can draw them', () => {
+  for (const id of earlyEditionIds) {
+    const style = withTextures(() => earlyStyle(id))
+    assert.deepEqual(style.sprite, earlyTextureSprite)
+    const lagoon = (/** @type {any} */ layer) => String(layer.paint?.['fill-pattern'] ?? '').startsWith('lagoon:') ||
+      JSON.stringify(layer.paint?.['fill-pattern'] ?? '').includes('lagoon:')
+    const patterned = style.layers.filter(lagoon)
+    assert.ok(patterned.length, id)
+    for (const layer of patterned) {
+      // A zoom-dependent pattern would pack the close and wide versions into the same tile,
+      // and a constant one would be packed into every tile, so it must read the feature.
+      const pattern = createPropertyExpression(layer.paint['fill-pattern'], latest.paint_fill['fill-pattern'])
+      assert.equal(pattern.result, 'success', layer.id)
+      assert.equal(pattern.value.kind, 'source', layer.id)
+      const image = pattern.value.evaluate({ zoom: 14 }, { type: 3, properties: {} }).name
+      assert.ok((layer.maxzoom === 15) !== (layer.minzoom === 15), layer.id)
+      assert.equal(image.endsWith('-far'), layer.maxzoom === 15, layer.id)
+    }
+    const plain = earlyStyle(id)
+    assert.equal(plain.sprite, undefined)
+    assert.ok(!plain.layers.some(lagoon), id)
+  }
+})
 
 test('all early editions load only landscape and dated sites in both views', () => {
   for (const id of earlyEditionIds) {
-    const scene = earlyStyle(id)
-    const flat = earlyStyle(id, { flat: true })
+    const scene = withTextures(() => earlyStyle(id))
+    const flat = withTextures(() => earlyStyle(id, { flat: true }))
     for (const style of [scene, flat]) {
       assert.deepEqual(validateStyleMin(style), [], id)
       assert.deepEqual(Object.keys(style.sources), ['early-landscape',
         ...(['c1200', 'c1346'].includes(id) ? ['early-waterway-banks'] : []), 'early-sites'])
       assert.equal(style.layers[0].id, 'early-water')
-      assert.equal(style.sprite, undefined)
+      // Only the locally generated texture sprite; no basemap sprite or glyphs load.
+      assert.deepEqual(style.sprite, earlyTextureSprite)
       assert.equal(style.glyphs, undefined)
       assert.deepEqual(style.sources['early-landscape'].data, earlyLandscape(id))
       const sites = style.sources['early-sites'].data.features
@@ -108,18 +149,22 @@ test('medieval canal mouths share the basin color and use separate bank lines', 
 
   for (const era of ['c1200', 'c1346']) {
     for (const water of ['low', 'working', 'high']) {
-      const style = earlyStyle(era, { water })
+      const style = withTextures(() => earlyStyle(era, { water }))
       const layer = id => style.layers.find(layer => layer.id === id)
       const landscape = style.sources['early-landscape'].data.features
       const sites = style.sources['early-sites'].data.features
       const basin = landscape.find(({ properties }) => properties.zone === 'san-marco-basin').properties
       const canal = landscape.find(({ properties }) => properties.zone === 'medieval-grand-canal').properties
+      const giudecca = landscape.find(({ properties }) => properties.zone === 'giudecca-channel').properties
       const bank = landscape.find(({ properties }) => properties.zone === 'rialto-east-bank').properties
       const color = paint(layer('early-landscape'), 'fill-color', basin)
       const ink = layer('early-landscape-ink')
-      assert.ok(!passes(ink, basin, 3) && !passes(ink, canal, 3))
+      assert.ok(!passes(ink, basin, 3) && !passes(ink, canal, 3) && !passes(ink, giudecca, 3))
+      assert.equal(paint(layer('early-landscape'), 'fill-color', giudecca), color)
       assert.ok(passes(ink, bank, 3))
-      for (const id of ['medieval-grand-canal', 'medieval-giudecca-channel']) {
+      const waterways = ['medieval-grand-canal']
+      if (era === 'c1200') waterways.push('medieval-cannaregio-channel')
+      for (const id of waterways) {
         const { properties } = sites.find(feature => feature.properties.id === id)
         assert.ok(passes(layer('early-site'), properties, 3), id)
         assert.equal(paint(layer('early-site'), 'fill-color', properties), color, id)
@@ -130,6 +175,18 @@ test('medieval canal mouths share the basin color and use separate bank lines', 
           feature.properties.kind === kind)
         assert.ok(passes(layer(id), properties, 2), id)
       }
+      const overlays = sites.filter(({ properties }) => properties.site === 'medieval-giudecca' && properties.height === 0)
+      assert.equal(overlays.length, era === 'c1200' ? 3 : 4)
+      assert.ok(overlays.every(({ properties }) => !passes(layer('early-site'), properties, 3)))
+      // Nor do the texture and water passes redraw them.
+      const passesOnSites = style.layers.filter(({ id, source }) => source === 'early-sites' &&
+        /^early-site-(texture|water$)/.test(id))
+      assert.ok(passesOnSites.length >= 7)
+      for (const pass of passesOnSites) {
+        assert.ok(overlays.every(({ properties }) => !passes(pass, properties, 3)), pass.id)
+      }
+      const buildings = sites.filter(({ properties }) => properties.site === 'medieval-giudecca' && properties.height > 0)
+      assert.ok(buildings.length && buildings.every(({ properties }) => passes(layer('early-site-volume'), properties, 3)))
     }
   }
 })
@@ -168,7 +225,8 @@ test('rendered walls follow dated materials and site evidence in plan and volume
     ['c1346', 'medieval-rialto-timber-decks', 'timber'],
   ]
   for (const [eraId, id, material, displayColour = periodMaterials[material].baseColor] of cases) {
-    const style = earlyStyle(eraId)
+    // The c. 540 timber houses are the selectable earlier reading.
+    const style = earlyStyle(eraId, { arcades: id === torcelloHouses ? torcelloHouseReading : '' })
     const { properties } = style.sources['early-sites'].data.features.find(feature => feature.properties.id === id)
     for (const layer of style.layers.filter(layer => ['early-site', 'early-site-volume'].includes(layer.id))) {
       const feature = { type: 3, properties }
@@ -190,7 +248,8 @@ test('excavated material and inferred colour are independently inspectable', () 
   const excavatedWalls = 'lio-piccolo-brick-courtyard'
   assert.equal(evaluate('c540', 'material', excavatedWalls), gradeColors.D)
   assert.equal(evaluate('c540', 'colour', excavatedWalls), gradeColors.C)
-  assert.equal(evaluate('c540', 'roof', excavatedWalls), gradeColors.D)
+  assert.equal(evaluate('c540', 'roof', excavatedWalls), '#dedcd4')
+  assert.equal(evaluate('421', 'roof', 'lio-piccolo-timber-building'), gradeColors.D)
   const warehouse = 'torcello-port-warehouse'
   assert.equal(evaluate('c540', 'material', warehouse, 'early-site-volume'), gradeColors.C)
   assert.equal(evaluate('c540', 'colour', warehouse, 'early-site-volume'), gradeColors.C)
@@ -214,4 +273,97 @@ test('Rivoalto terrain without a roof uses the ungraded fill in roof inspection'
   const expr = createExpression(fill, { type: 'color' })
   assert.equal(expr.result, 'success')
   assert.equal(expr.value.evaluate({ zoom: 14 }, { properties: fields }).toString(), Color.parse('#dedcd4').toString())
+})
+
+test('the northern 421 roof map distinguishes inapplicable roof subjects from unresolved ones', () => {
+  const style = earlyStyle('421', { grade: 'roof' })
+  const cases = [
+    ['early-landscape', '421-treporti-flats-1', 'review_grade', 'N'],
+    ['early-sites', 'san-francesco-north-bank-palisades', 'roof_grade', 'N'],
+    ['early-sites', 'lio-piccolo-timber-building', 'roof_grade', 'D'],
+  ]
+  for (const [source, id, key, grade] of cases) {
+    const { properties } = style.sources[source].data.features.find(feature => feature.properties.id === id)
+    const layer = style.layers.find(layer => layer.source === source && layer.type === 'fill')
+    const expr = createExpression(layer.paint['fill-color'], { type: 'color' })
+    assert.equal(expr.result, 'success')
+    assert.equal(properties[key], grade)
+    assert.equal(expr.value.evaluate({ zoom: 14 }, { properties }).toString(),
+      Color.parse(grade === 'N' ? '#dedcd4' : gradeColors.D).toString())
+  }
+})
+
+test('Santa Croce presence markers open bilingual records and carry no building shape', () => {
+  const locators = [
+    ['medieval-santa-croce-public-store', '', [/1321.*medieval branch/, /1321.*rio medievale/]],
+    ['medieval-san-giacomo-dallorio', 'san-giacomo-dallorio', [/rebuilding to 1225/, /1225 l’inizio della ricostruzione/]],
+    ['medieval-san-stae', 'san-stae', [/1127.*1331.*1709/, /1127.*1331.*1709/]],
+    ['medieval-san-zan-degola', 'san-giovanni-decollato', [/1007.*twelfth.*thirteenth/, /1007.*XII.*XIII/]],
+  ]
+  for (const flat of [false, true]) {
+    const style = earlyStyle('c1346', { flat })
+    const features = style.sources['early-sites'].data.features
+    const marker = featureFilter(style.layers.find(layer => layer.id === 'early-site-locator').filter)
+    for (const [id, placeId, expected] of locators) {
+      const { geometry, properties } = features.find(feature => feature.properties.id === id)
+      assert.equal(geometry.type, 'Point')
+      assert.equal(properties.height, 0)
+      assert.ok(marker.filter({ zoom: 18 }, { type: 1, properties }))
+      assert.equal(Boolean(earlySiteRecord(id, 'c1200')), id === 'medieval-san-stae')
+      assert.equal(earlySiteRecord(id, '1500'), undefined)
+      for (const [index, locale] of ['en', 'it'].entries()) {
+        const card = earlyFeatureCard(id, 'c1346', undefined, locale)
+        assert.match(card, expected[index])
+        assert.doesNotMatch(card, /data-appearance-evidence/)
+        if (!placeId) continue
+        const place = placeForEra('c1346', placeId, locale)
+        assert.deepEqual(place.coordinate, geometry.coordinates)
+        const [observation] = place.observations
+        const era = editions(locale).find(({ id }) => id === 'c1346')
+        const story = earlyStory(era, place, observation, { water: 'working' }, locale, '#terrain')
+        assert.match(story, expected[index])
+        assert.ok(story.includes('data-review-feature="' + id + '"'))
+      }
+    }
+  }
+})
+
+test('Santa Croce shows high-water marsh through the parish envelope and omits the two western examples', () => {
+  const ground = (style, id) => style.sources['early-landscape'].data.features.find(feature => feature.id === id)
+  const site = (style, id) => style.sources['early-sites'].data.features.find(feature => feature.properties.id === id)
+  const working = earlyStyle('c1346')
+  for (const water of ['low', 'working', 'high']) {
+    const style = earlyStyle('c1346', { water })
+    const layer = style.layers.find(({ id }) => id === 'early-site')
+    const opacity = createExpression(layer.paint['fill-opacity']).value
+    const parish = site(style, santaCroceGround)
+    const houses = site(style, santaCroceHousing)
+    const parts = site(working, santaCroceHousing).geometry.coordinates
+    assert.deepEqual(houses.geometry.coordinates, water === 'high' ? parts.slice(2) : parts)
+    assert.equal(parish.properties.terrainOverlay, true)
+    assert.ok(opacity.evaluate({ zoom: 18 }, { type: 3, properties: parish.properties }) < 1)
+    assert.deepEqual([parish.properties.footprint_grade, parish.properties.date_grade], ['D', 'D'])
+    assert.deepEqual([houses.properties.footprint_grade, houses.properties.date_grade], ['D', 'D'])
+    const flat = ground(style, 'c1346-rivoalto-flats-1').properties
+    assert.equal(flat.classification, water === 'high' ? 'marsh' : 'land')
+    assert.deepEqual([flat.grades.position, flat.grades.footprint, flat.grades.date], ['C', 'D', 'D'])
+    const canal = 'medieval-grand-canal'
+    const bed = ground(style, 'c1346-medieval-grand-canal-1').properties
+    assert.equal(site(style, canal).properties.footprint_grade, bed.grades.footprint)
+    assert.equal(bed.grades.footprint, 'D')
+  }
+  assert.equal(site(earlyStyle('c1346', { grade: 'roof' }), santaCroceHousing).properties.roof_grade, 'D')
+  assert.equal(earlySiteRecord(santaCroceHousing, 'c1346').properties.grades.roof, 'C')
+  const c1200 = site(earlyStyle('c1200', { water: 'high' }), santaCroceGround).properties
+  assert.equal(c1200.terrainOverlay, undefined)
+  assert.deepEqual([c1200.footprint_grade, c1200.date_grade], ['C', 'C'])
+  for (const locale of ['en', 'it']) {
+    const era = editions(locale).find(({ id }) => id === 'c1346')
+    assert.match(earlyFeatureCard(santaCroceGround, 'c1346', undefined, locale),
+      locale === 'en' ? /western margin.*marsh/ : /margine occidentale.*palude/)
+    assert.match(earlyFeatureCard(santaCroceHousing, 'c1346', undefined, locale),
+      locale === 'en' ? /6[.]5 m.*clay tiles.*four flat tops/ : /6,5 m.*coppi.*quattro sommità/)
+    assert.match(earlyLandscapeCard('c1346-rivoalto-flats-1', era, { water: 'high' }, locale),
+      locale === 'en' ? /across the lagoon/ : /tutta la laguna/)
+  }
 })

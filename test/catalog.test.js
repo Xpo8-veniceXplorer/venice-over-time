@@ -122,8 +122,10 @@ test('the northern place notes follow the evidence available in each edition', (
     torcello: [
       [/Fifth-century walls.*near the later cathedral/, /Muri del V secolo.*presso la futura cattedrale/],
       [/25 × 11 m is inferred/, /25 × 11 m del magazzino è ipotetica/],
-      [/639 inscription to Torcello remains disputed/, /epigrafe del 639 resta discussa/],
-      [/narrow clay floor.*864–867/, /stretto battuto d’argilla.*864–867/],
+      [/separate Area 6000.*plank floor.*639 inscription to Torcello remains disputed/,
+        /distinto saggio dell’Area 6000.*assito.*epigrafe del 639 resta discussa/],
+      [/stripping and abandonment.*early ninth century.*864–867/,
+        /spoliazione e l’abbandono.*inizio del IX secolo.*864–867/],
       [/rebuilding Santa Maria Assunta in 1008/, /ricostruzione di Santa Maria Assunta nel 1008/],
       [/rebuilding Santa Maria Assunta in 1008/, /ricostruzione di Santa Maria Assunta nel 1008/],
     ],

@@ -1,0 +1,764 @@
+{
+  "area": "rivoalto",
+  "edition": "c540",
+  "key": "rivoalto/c540",
+  "stage": "editor",
+  "status": "passed",
+  "reviewer": "Atlas historical editor · Rivoalto 421–c. 840 (Claude)",
+  "date": "2026-11-27",
+  "record": "/reviews/district-audits/rivoalto-c540-editor.json",
+  "note": {
+    "en": "All 14 terrain cells were checked against their sources, and all 84 stored grades are supported. The future Piazza marker said the square lay on the lagoon shore. It now says the shoreline there around 540 is unknown, as the D terrain dates require. About 9.82 km² changes class between the low and high water scenarios.",
+    "it": "Le 14 unità di terreno sono state verificate sulle fonti e tutti gli 84 gradi registrati risultano sostenuti. Il segno della futura Piazza indicava la piazza sulla riva lagunare. Ora dice che la linea di riva in quel punto intorno al 540 è ignota, come richiedono le date D del terreno. Circa 9,82 km² cambiano classe tra lo scenario basso e quello alto."
+  },
+  "provenance": {
+    "en": "Run by the implementation agent that made this branch’s corrections. Independence comes from the separate independent stage, run by a reviewer from another model family.",
+    "it": "Eseguito dall’agente che ha apportato le correzioni di questo ramo. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
+  },
+  "branch": "t3/rivoalto-four-editions-acceptance",
+  "reviewedFiles": {
+    "data/early-rivoalto.json": "2923826dfd504872a92a62aada2c1453c678d6c66f64c3c15c9da9d1aba6e5da",
+    "data/early-ducal.json": "6c643cdce63d2777ba50535b47988e2fc4427673d9d959ae184d2627990e8d01",
+    "data/early-pact.json": "716e668bec1b2f57ba67b13cfbc10b7b6be479bbb0485acc22f1e63ee7bdb7e8",
+    "data/early-lagoon/geometry.json": "abaaae76f29a19f39aba16c67867a24e8b9df88dfd755845f0d937142bccbae3",
+    "data/early-lagoon/sources.json": "fa9605ad04a6cb767caf3eee765e5058c4a6018f019f3b846b99e59e1fbf8ecb",
+    "data/period-appearance.json": "34a75619dbb92afd6ac72890c0684f9dc03d442bafd72cf66f3dc63712e197d0",
+    "src/early-landscape.js": "f33e04127d8f4f6a6290286c38abe736b615daab4e907a9f326a4fac574c60cc",
+    "src/early-landscape-sources.js": "933f14deab10bae4ed3f466a40a613efaa38bcbe66bf8739fac6bc6369e7b0ff",
+    "src/early-editions.js": "677e047a6965cf9db55fd09343e3b0e5790ff93b5afad54a15fbee11a1a37567",
+    "src/catalog.js": "005828c762ba54a559eea763e0313cd5519bf960dd687e43111fdb0b9f15b387"
+  },
+  "gradeScore": {
+    "storedSlots": 84,
+    "notApplicable": 14,
+    "applicable": 70,
+    "correctedInThisBranch": 0,
+    "failingAfterCorrection": 0,
+    "failurePercentBeforeCorrection": 0.0,
+    "failurePercentAfterCorrection": 0
+  },
+  "checks": {
+    "sites": 0,
+    "terrainCells": 14,
+    "scenarioChecks": 42,
+    "scenarioChecksPassed": 42,
+    "sensitiveCells": 12,
+    "engineeringErrors": 0,
+    "waterLevelsMZMPS": {
+      "low": -2,
+      "working": -1.7,
+      "high": -1.1
+    }
+  },
+  "findings": [
+    {
+      "id": "c540-dorsoduro-flats-1",
+      "layer": "terrain",
+      "zone": "dorsoduro-flats",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Ammerman et al. 2017 and 1999 support tidal ground and channels in the central lagoon at broad scale. No dated local outline."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored partition of the scene extent. No dated outline or held-out residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic surface from the regional model. No dated local elevation tied to the 1897 datum."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "supported",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No depiction or excavated surface for this cell. The class tint follows the water scenario."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No local dating of this cell’s class at the edition date."
+        }
+      },
+      "scenarios": {
+        "low": "marsh",
+        "working": "mudflat",
+        "high": "channel"
+      },
+      "scenarioChecks": true,
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-olivolo-1",
+      "layer": "terrain",
+      "zone": "olivolo",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999",
+        "landscape/fortiOlivolo540",
+        "landscape/gliozzoOlivolo"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Ammerman et al. 2017 and 1999 support tidal ground and channels in the central lagoon at broad scale; Gliozzo et al. 2025, Forti pp. 88–89 and Ammerman et al. 2017 give three starts for the first waterfront activity on the island. No dated local outline."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored partition of the scene extent. No dated outline or held-out residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic surface from the regional model. No dated local elevation tied to the 1897 datum."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "supported",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No depiction or excavated surface for this cell. The class tint follows the water scenario."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No local dating of this cell’s class at the edition date."
+        }
+      },
+      "scenarios": {
+        "low": "land",
+        "working": "marsh",
+        "high": "mudflat"
+      },
+      "scenarioChecks": true,
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-olivolo-channel-1",
+      "layer": "terrain",
+      "zone": "olivolo-channel",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/palaeochannels"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Illustrative course. Madricardo and Donnici 2014 is a bibliographic record with no dated local centreline."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored partition of the scene extent. No dated outline or held-out residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic surface from the regional model. No dated local elevation tied to the 1897 datum."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "supported",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No depiction or excavated surface for this cell. The class tint follows the water scenario."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No local dating of this cell’s class at the edition date."
+        }
+      },
+      "scenarios": {
+        "low": "channel",
+        "working": "channel",
+        "high": "channel"
+      },
+      "scenarioChecks": true,
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-rivoalto-channel-1",
+      "layer": "terrain",
+      "zone": "rivoalto-channel",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/palaeochannels"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Illustrative course. Madricardo and Donnici 2014 is a bibliographic record with no dated local centreline."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored partition of the scene extent. No dated outline or held-out residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic surface from the regional model. No dated local elevation tied to the 1897 datum."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "supported",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No depiction or excavated surface for this cell. The class tint follows the water scenario."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No local dating of this cell’s class at the edition date."
+        }
+      },
+      "scenarios": {
+        "low": "channel",
+        "working": "channel",
+        "high": "channel"
+      },
+      "scenarioChecks": true,
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-rivoalto-flats-1",
+      "layer": "terrain",
+      "zone": "rivoalto-flats",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus540"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Ammerman et al. 2017 and 1999 support tidal ground and channels in the central lagoon at broad scale. No dated local outline."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored partition of the scene extent. No dated outline or held-out residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic surface from the regional model. No dated local elevation tied to the 1897 datum."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "supported",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No depiction or excavated surface for this cell. The class tint follows the water scenario."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No local dating of this cell’s class at the edition date."
+        }
+      },
+      "scenarios": {
+        "low": "marsh",
+        "working": "mudflat",
+        "high": "channel"
+      },
+      "scenarioChecks": true,
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-rivoalto-flats-2",
+      "layer": "terrain",
+      "zone": "rivoalto-flats",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus540"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Ammerman et al. 2017 and 1999 support tidal ground and channels in the central lagoon at broad scale. No dated local outline."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored partition of the scene extent. No dated outline or held-out residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic surface from the regional model. No dated local elevation tied to the 1897 datum."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "supported",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No depiction or excavated surface for this cell. The class tint follows the water scenario."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No local dating of this cell’s class at the edition date."
+        }
+      },
+      "scenarios": {
+        "low": "marsh",
+        "working": "mudflat",
+        "high": "channel"
+      },
+      "scenarioChecks": true,
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-rivoalto-flats-3",
+      "layer": "terrain",
+      "zone": "rivoalto-flats",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus540"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Ammerman et al. 2017 and 1999 support tidal ground and channels in the central lagoon at broad scale. No dated local outline."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored partition of the scene extent. No dated outline or held-out residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic surface from the regional model. No dated local elevation tied to the 1897 datum."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "supported",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No depiction or excavated surface for this cell. The class tint follows the water scenario."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No local dating of this cell’s class at the edition date."
+        }
+      },
+      "scenarios": {
+        "low": "marsh",
+        "working": "mudflat",
+        "high": "channel"
+      },
+      "scenarioChecks": true,
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-rivoalto-flats-4",
+      "layer": "terrain",
+      "zone": "rivoalto-flats",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus540"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Ammerman et al. 2017 and 1999 support tidal ground and channels in the central lagoon at broad scale. No dated local outline."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored partition of the scene extent. No dated outline or held-out residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic surface from the regional model. No dated local elevation tied to the 1897 datum."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "supported",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No depiction or excavated surface for this cell. The class tint follows the water scenario."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No local dating of this cell’s class at the edition date."
+        }
+      },
+      "scenarios": {
+        "low": "marsh",
+        "working": "mudflat",
+        "high": "channel"
+      },
+      "scenarioChecks": true,
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-rivoalto-flats-5",
+      "layer": "terrain",
+      "zone": "rivoalto-flats",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus540"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Ammerman et al. 2017 and 1999 support tidal ground and channels in the central lagoon at broad scale. No dated local outline."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored partition of the scene extent. No dated outline or held-out residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic surface from the regional model. No dated local elevation tied to the 1897 datum."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "supported",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No depiction or excavated surface for this cell. The class tint follows the water scenario."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No local dating of this cell’s class at the edition date."
+        }
+      },
+      "scenarios": {
+        "low": "marsh",
+        "working": "mudflat",
+        "high": "channel"
+      },
+      "scenarioChecks": true,
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-rivoalto-flats-6",
+      "layer": "terrain",
+      "zone": "rivoalto-flats",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus540"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Ammerman et al. 2017 and 1999 support tidal ground and channels in the central lagoon at broad scale. No dated local outline."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored partition of the scene extent. No dated outline or held-out residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic surface from the regional model. No dated local elevation tied to the 1897 datum."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "supported",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No depiction or excavated surface for this cell. The class tint follows the water scenario."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No local dating of this cell’s class at the edition date."
+        }
+      },
+      "scenarios": {
+        "low": "marsh",
+        "working": "mudflat",
+        "high": "channel"
+      },
+      "scenarioChecks": true,
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-rivoalto-north-1",
+      "layer": "terrain",
+      "zone": "rivoalto-north",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Ammerman et al. 2017 and 1999 support tidal ground and channels in the central lagoon at broad scale. No dated local outline."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored partition of the scene extent. No dated outline or held-out residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic surface from the regional model. No dated local elevation tied to the 1897 datum."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "supported",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No depiction or excavated surface for this cell. The class tint follows the water scenario."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No local dating of this cell’s class at the edition date."
+        }
+      },
+      "scenarios": {
+        "low": "land",
+        "working": "marsh",
+        "high": "mudflat"
+      },
+      "scenarioChecks": true,
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-rivoalto-north-2",
+      "layer": "terrain",
+      "zone": "rivoalto-north",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Ammerman et al. 2017 and 1999 support tidal ground and channels in the central lagoon at broad scale. No dated local outline."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored partition of the scene extent. No dated outline or held-out residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic surface from the regional model. No dated local elevation tied to the 1897 datum."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "supported",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No depiction or excavated surface for this cell. The class tint follows the water scenario."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No local dating of this cell’s class at the edition date."
+        }
+      },
+      "scenarios": {
+        "low": "land",
+        "working": "marsh",
+        "high": "mudflat"
+      },
+      "scenarioChecks": true,
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-rivoalto-south-1",
+      "layer": "terrain",
+      "zone": "rivoalto-south",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Ammerman et al. 2017 and 1999 support tidal ground and channels in the central lagoon at broad scale. No dated local outline."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored partition of the scene extent. No dated outline or held-out residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic surface from the regional model. No dated local elevation tied to the 1897 datum."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "supported",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No depiction or excavated surface for this cell. The class tint follows the water scenario."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No local dating of this cell’s class at the edition date."
+        }
+      },
+      "scenarios": {
+        "low": "land",
+        "working": "marsh",
+        "high": "mudflat"
+      },
+      "scenarioChecks": true,
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-rivoalto-south-2",
+      "layer": "terrain",
+      "zone": "rivoalto-south",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Ammerman et al. 2017 and 1999 support tidal ground and channels in the central lagoon at broad scale. No dated local outline."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored partition of the scene extent. No dated outline or held-out residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic surface from the regional model. No dated local elevation tied to the 1897 datum."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "supported",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No depiction or excavated surface for this cell. The class tint follows the water scenario."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No local dating of this cell’s class at the edition date."
+        }
+      },
+      "scenarios": {
+        "low": "land",
+        "working": "marsh",
+        "high": "mudflat"
+      },
+      "scenarioChecks": true,
+      "engineeringErrors": []
+    }
+  ],
+  "resolvedCorrections": [
+    {
+      "id": "piazza-shore-claim",
+      "resolution": "The marker no longer places the square on the lagoon shore; it says the shoreline there around 540 is unknown."
+    }
+  ],
+  "placesChecked": [
+    {
+      "id": "ponte-di-rialto",
+      "label": "Rialto tidal flats",
+      "verdict": "locator in a working-channel cell"
+    },
+    {
+      "id": "piazza-san-marco",
+      "label": "Future site of Piazza San Marco",
+      "verdict": "orientation point; corrected text"
+    }
+  ],
+  "bilingual": "English and Italian terrain cards, the Rivoalto limit note and the Piazza text compared for sense.",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Atlas historical editor · Rivoalto 421–c. 840 (Claude)",
+    "date": "2026-11-27",
+    "note": {
+      "en": "All 14 terrain cells were checked against their sources, and all 84 stored grades are supported. The future Piazza marker said the square lay on the lagoon shore. It now says the shoreline there around 540 is unknown, as the D terrain dates require. About 9.82 km² changes class between the low and high water scenarios.",
+      "it": "Le 14 unità di terreno sono state verificate sulle fonti e tutti gli 84 gradi registrati risultano sostenuti. Il segno della futura Piazza indicava la piazza sulla riva lagunare. Ora dice che la linea di riva in quel punto intorno al 540 è ignota, come richiedono le date D del terreno. Circa 9,82 km² cambiano classe tra lo scenario basso e quello alto."
+    },
+    "record": "/reviews/district-audits/rivoalto-c540-editor.json"
+  }
+}

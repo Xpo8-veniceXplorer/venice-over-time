@@ -1,0 +1,123 @@
+{
+  "area": "lido-mainland-edge",
+  "edition": "421",
+  "key": "lido-mainland-edge/421",
+  "stage": "archaeology",
+  "status": "corrections-required",
+  "reviewer": "Atlas archaeology check R-LME (Claude Opus 5.5)",
+  "date": "2026-11-27",
+  "reviewedRevision": "8a174b41d47f587234260b782669892562ac40c0",
+  "blocking": {
+    "en": "The low and high water surfaces are editorial scenario choices without a derivation from measured index points with indicative ranges, which the accuracy standard requires. The same gap applies to every early edition, so it needs a lagoon-wide derivation.",
+    "it": "Le superfici dell’acqua bassa e alta sono scelte editoriali di scenario, non derivate da punti indice misurati con i relativi intervalli indicativi, come richiede lo standard di accuratezza. La stessa lacuna riguarda tutte le edizioni antiche e richiede una derivazione per l’intera laguna."
+  },
+  "note": {
+    "en": "No dated site is shown for this edition. The readings for the barrier, the mainland margin and the Medoacus match Favero and Serandrei Barbero (1983) and Bondesan and Furlanetto (2012). Calaon reports that excavation at present-day Malamocco reaches no further back than the twelfth century, which supports leaving the Lido without a site marker. Corrections are still required: the working level is consistent with an editorial interpolation between Ammerman et al.’s estimates, but the low and high water bounds have no derivation from measured index points.",
+    "it": "Per questa edizione non sono raffigurati siti datati. Le letture del cordone litoraneo, del margine di terraferma e del Medoacus concordano con Favero e Serandrei Barbero (1983) e con Bondesan e Furlanetto (2012). Secondo Calaon gli scavi nel borgo attuale di Malamocco non risalgono oltre il XII secolo, per questo nell’edizione 421 non è raffigurato alcun sito datato sul Lido. Restano necessarie correzioni: il livello di riferimento è coerente con un’interpolazione editoriale tra le stime di Ammerman et al., ma i limiti basso e alto non derivano da punti indice misurati."
+  },
+  "scope": "Each archaeological and geomorphological reading shown for the area–edition, checked against its published report.",
+  "readings": [
+    {
+      "id": "barrier",
+      "reading": "A littoral barrier separates the lagoon from the Adriatic.",
+      "appliesTo": [
+        "421-adriatic-1",
+        "421-east-barrier-1",
+        "421-lido-barrier-1",
+        "421-lido-barrier-2"
+      ],
+      "report": {
+        "id": "landscape/north1983",
+        "title": "Favero and Serandrei Barbero (1983), Oscillazioni del livello del mare ed evoluzione paleogeografica della laguna di Venezia",
+        "url": "https://caiscuola.cai.it/wp-content/uploads/2022/08/favero.pdf",
+        "record": "pp. 84, 85 and 100",
+        "access": "Open PDF; text extracted and read.",
+        "finding": "p. 84: a 50 cm change in sea level can submerge or expose 50% of the lagoon basin, and the first sector against the coast is of littoral sands. p. 85: in the fourth sector, nearest the mainland, the base of the lagoon deposits lies about 2.5 m deep or less, and Roman building remains show that lagoon water invaded it after the marine ingression at the end of the Roman period, or later in some zones. p. 100: the late Roman transgression submerged settlements; a brief, rapid fall in sea level favoured the emergence of lagoon floors in the seventh century."
+      },
+      "record": "p. 84",
+      "verdict": "consistent",
+      "note": "Littoral sands lie against the coast; the barrier’s width and phase are schematic (footprint and date D)."
+    },
+    {
+      "id": "mainland-margin",
+      "reading": "The mainland-side sector was invaded by the lagoon after the late Roman transgression.",
+      "appliesTo": [
+        "421-landward-marsh-1",
+        "421-landward-marsh-2",
+        "421-landward-marsh-3"
+      ],
+      "report": {
+        "id": "landscape/north1983",
+        "title": "Favero and Serandrei Barbero (1983), Oscillazioni del livello del mare ed evoluzione paleogeografica della laguna di Venezia",
+        "url": "https://caiscuola.cai.it/wp-content/uploads/2022/08/favero.pdf",
+        "record": "pp. 84, 85 and 100",
+        "access": "Open PDF; text extracted and read.",
+        "finding": "p. 84: a 50 cm change in sea level can submerge or expose 50% of the lagoon basin, and the first sector against the coast is of littoral sands. p. 85: in the fourth sector, nearest the mainland, the base of the lagoon deposits lies about 2.5 m deep or less, and Roman building remains show that lagoon water invaded it after the marine ingression at the end of the Roman period, or later in some zones. p. 100: the late Roman transgression submerged settlements; a brief, rapid fall in sea level favoured the emergence of lagoon floors in the seventh century."
+      },
+      "record": "pp. 85, 100",
+      "verdict": "consistent",
+      "note": "The landward cells change class across the water scenarios rather than claiming a dated shoreline."
+    },
+    {
+      "id": "medoacus",
+      "reading": "The Medoacus reached the lagoon at its western margin.",
+      "appliesTo": [
+        "421-western-flats-1",
+        "421-western-flats-2",
+        "421-western-flats-3",
+        "421-western-flats-4",
+        "421-western-flats-5",
+        "421-western-flats-6"
+      ],
+      "report": {
+        "id": "landscape/rivers",
+        "title": "Bondesan and Furlanetto (2012), Rivers and the Venice Lagoon",
+        "url": "https://doi.org/10.4000/geomorphologie.9815",
+        "record": "§§8, 12–14 and 17",
+        "access": "Open article (OpenEdition); read.",
+        "finding": "§12: the Boion ridge probably coincides with the Medoacus, which Livy describes with its mouth and course inside the lagoon. §13: the 1143 Paduan diversion brought the Brenta into the lagoon at the S. Ilario monastery delta, and a later branch flowed out south of Fusina. §14: the Fusina mouth was closed in 1438–1439. §17: the Piave Vecchia formed by a sixth-century avulsion. §8: the 45 first-level maps were georeferenced with RMS errors generally under 200 m."
+      },
+      "record": "§12",
+      "verdict": "consistent",
+      "note": "The local mouth position is unresolved; no river channel is drawn."
+    },
+    {
+      "id": "water-level",
+      "reading": "Provisional lagoon-wide mean sea-level scenarios on ZMPS: working -1.8 m, with editorial low and high bounds of -2.2 and -1.3 m.",
+      "appliesTo": [
+        "all cells"
+      ],
+      "report": {
+        "id": "landscape/datum",
+        "title": "Zanchettin et al. (2021), Sea-level rise in Venice",
+        "url": "https://doi.org/10.5194/nhess-21-2643-2021",
+        "record": "§2.1 and abstract",
+        "access": "Open article; read.",
+        "finding": "ZMPS is the mean tide level of 1884–1909, central year 1897, adopted in 1910. Relative sea level rose about 2.5 mm/yr over the last 150 years."
+      },
+      "record": "§2.1",
+      "verdict": "open: bounds not derived from measured index points",
+      "note": "Zanchettin §2.1 verifies the ZMPS datum. The working level is compared with an editorial interpolation between Ammerman et al. 2017, p. 1625 estimates (research record, water.verification). The low and high values are editorial bounds with no index-point derivation. The dated observations reopened (Housley et al. 2004; Favero and Serandrei Barbero p. 100; Fontana et al. p. 16) are activity levels or regional context and do not fix it. The reader presents the three levels as provisional model sensitivity, not dated flooding."
+    },
+    {
+      "id": "lido-settlement",
+      "reading": "No dated settlement is shown on the Lido.",
+      "appliesTo": [
+        "none"
+      ],
+      "report": {
+        "id": "metamauco",
+        "title": "Calaon (2021), lecture transcription, Ateneo Veneto",
+        "url": "https://ateneoveneto.org/wp-content/uploads/2022/01/TRASCRIZIONE-LEZIONE-CALAON.pdf",
+        "record": "PDF p. 17",
+        "access": "Open PDF; text extracted and read.",
+        "finding": "Malamocco on the Lido has been excavated extensively and its stratigraphy goes back no further than the twelfth century. Metamauco is probably a polyfocal site linking places such as Sant’Ilario with places along the Medoacus. At Fusina 1, excavated in 1997, piles give a structure radiocarbon-dated to the eighth century; decorated timber planks recall ninth-century sculpture."
+      },
+      "record": "PDF p. 17",
+      "verdict": "consistent",
+      "note": "Excavation at present-day Malamocco reaches no further back than the 12th century. Metamauco remains unlocated."
+    }
+  ],
+  "previousReviews": [],
+  "record": "/reviews/district-audits/lido-mainland-edge-421-archaeology.json"
+}

@@ -1,3 +1,4 @@
+import { BoxGeometry, ExtrudeGeometry, Matrix4, Shape } from 'three'
 import { LandmarkGeometry } from './landmark-geometry.js'
 import { redentoreEntranceDetails } from './giudecca-early-frontages.js'
 
@@ -46,14 +47,57 @@ function cross(g, x, y, z, height) {
   g.box(x, y, z + height * 0.64, height * 0.64, 0.2, 0.2, 'ink')
 }
 
-export function salute(overview = false, depictedSurfaces = false) {
+function saluteDrum1913(g, radius, base, height) {
+  const halfBay = Math.PI / 16
+  const halfBayWidth = radius * Math.sin(halfBay)
+  const halfWidth = 1.2
+  const sill = 0.8
+  const head = 8
+  const depth = 0.7
+  // The dark backing gives the jambs a schematic recess.
+  const backing = new BoxGeometry(3.4, 0.2, head - sill + 0.4)
+    .translate(0, radius - depth, base + (head + sill) / 2)
+
+  // Each arch straddles two facets of the existing 32-sided drum.
+  const faces = [-1, 1].map(side => {
+    const wall = new Shape()
+    wall.moveTo(0, 0)
+    wall.lineTo(side * halfBayWidth, 0)
+    wall.lineTo(side * halfBayWidth, height)
+    wall.lineTo(0, height)
+    wall.lineTo(0, head)
+    for (let step = 1; step <= 6; step++) {
+      const angle = step * Math.PI / 12
+      wall.lineTo(side * halfWidth * Math.sin(angle), head - halfWidth * (1 - Math.cos(angle)))
+    }
+    wall.lineTo(side * halfWidth, sill)
+    wall.lineTo(0, sill)
+    wall.closePath()
+    return new ExtrudeGeometry(wall, { depth, bevelEnabled: false })
+      .applyMatrix4(new Matrix4().makeShear(0, side * Math.tan(halfBay / 2), 0, 0, 0, 0))
+      .rotateX(Math.PI / 2).translate(0, radius, base)
+  })
+  for (let i = 0; i < 16; i++) {
+    const turn = (2 * i + 1) * halfBay - Math.PI / 2
+    for (const face of faces) {
+      g.add(face.clone().rotateZ(turn).translate(0, 12, 0), 'stone')
+    }
+    g.add(backing.clone().rotateZ(turn).translate(0, 12, 0), 'ink')
+  }
+  for (const face of faces) face.dispose()
+  backing.dispose()
+}
+
+export function salute(overview = false, depictedSurfaces = false, drumOpenings = false) {
   const g = new LandmarkGeometry(overview)
   const surfaceTone = (tone, id) => depictedSurfaces ? tone + ':' + id : tone
   plinth(g, 0, 33.7, 23, 8, 7, 0.24)
   g.round(0, 12, 0, 21.4, 21.4, 1.9, 'trim', 8, Math.PI / 8)
   g.round(0, 12, 1.9, 20.45, 20.45, 19.6, 'stone', 8, Math.PI / 8)
   g.round(0, 12, 21.5, 19.35, 18.3, 1.8, 'trim', 8, Math.PI / 8)
-  g.round(0, 12, 23.3, 13.0, 13.0, 9.25, surfaceTone('stone', 'principal-drum-wall'), 32)
+  const drumRadius = 13
+  if (drumOpenings) saluteDrum1913(g, drumRadius, 23.3, 9.25)
+  else g.round(0, 12, 23.3, drumRadius, drumRadius, 9.25, surfaceTone('stone', 'principal-drum-wall'), 32)
   g.round(0, 12, 32.55, 13.45, 13.45, 0.8)
   // Diedo, Tav. 214. From the outer springing to D is 71 Venetian feet.
   // B–C spans 24 feet and C–D spans the 11-foot timber lantern cap.
@@ -76,9 +120,11 @@ export function salute(overview = false, depictedSurfaces = false) {
       g.beam([d0 * cos, 12 + d0 * sin, z0], [d1 * cos, 12 + d1 * sin, z1], 1.55, 1.55, 'trim')
     }
     finial(g, cos * 18.45, 12 + sin * 18.45, 22, 1.18)
-    for (const offset of [-0.16, 0.16]) {
+    // Keep the paired trim on the buttress piers beside the 1913 openings.
+    const trimOffset = drumOpenings ? 0.075 : 0.16
+    for (const offset of [-trimOffset, trimOffset]) {
       const angle = theta + offset
-      g.round(Math.cos(angle) * 13.0, 12 + Math.sin(angle) * 13.0, 23.6, 0.45, 0.35, 8.85, 'trim', 8)
+      g.round(Math.cos(angle) * drumRadius, 12 + Math.sin(angle) * drumRadius, 23.6, 0.45, 0.35, 8.85, 'trim', 8)
     }
     for (let j = 0; j < 6; j++) {
       const a = Math.PI / 2 * j / 6
@@ -147,24 +193,85 @@ export function redentore(overview = false, periodFrontage = false) {
   return g.finish('Il Redentore')
 }
 
+/** Extrudes a profile of [y, z] points along local X, centred on x. */
+function alongX(g, points, x, length, tone) {
+  g.profile(points, -x, length, tone, tone, Math.PI / 2)
+}
+
+// Centroid of the mapped bell tower, OSM way 1041600655, in the San Stae
+// frame. The EPFL 1808 tower polygon lies 2.2 m away, so every edition keeps
+// the tower here.
+export const sanStaeBellTowerSite = [-7.3, -16.2]
+
+// The 1500 woodcut, as read by Veneziamuseo, shows the old church with its
+// façade on the salizada, its apse on the Rio de San Stae and its left flank
+// to the Grand Canal. Local -X faces the salizada. The crenellated tower
+// without a roof stands right of the façade, on the mapped bell-tower site.
+function medievalSanStae(g) {
+  const [west, east, south, north] = [-11, 15, -12, 6]
+  const length = east - west
+  const middle = (west + east) / 2
+  const centre = (south + north) / 2
+  g.box(middle, centre, 0, length, north - south, 7, 'brick')
+  g.box(middle, centre, 7, length, 8, 3.6, 'brick')
+  alongX(g, [[centre - 4.3, 10.6], [centre + 4.3, 10.6], [centre, 13.6]], middle, length + 0.6, 'roof')
+  for (const side of [-1, 1]) {
+    const outer = centre + side * 9.3
+    const inner = centre + side * 4
+    alongX(g, [[outer, 7], [inner, 7], [inner, 9.2]], middle, length + 0.4, 'roof')
+  }
+  g.round(east, centre, 0, 3.6, 3.6, 8.6, 'brick', 10)
+  const door = [[centre - 1.4, 0], [centre + 1.4, 0]]
+  for (let i = 0; i <= 10; i++) {
+    const angle = Math.PI * i / 10
+    door.push([centre + 1.4 * Math.cos(angle), 3.8 + 1.4 * Math.sin(angle)])
+  }
+  alongX(g, door, west - 0.1, 0.24, 'ink')
+
+  const [x, y] = sanStaeBellTowerSite
+  const [size, height] = [6.9, 21]
+  g.box(x, y, 0, size, size, height, 'brick')
+  // The merlons are the depicted feature. One notched parapet per face keeps
+  // them at both detail levels.
+  const half = size / 2
+  const parapet = [[-half, height], [half, height]]
+  for (const centre of [2.95, 0.98, -0.98, -2.95]) {
+    const [left, right] = [centre - 0.5, centre + 0.5]
+    if (right < half) parapet.push([right, height + 0.3])
+    parapet.push([right, height + 1.2], [left, height + 1.2])
+    if (left > -half) parapet.push([left, height + 0.3])
+  }
+  for (const side of [-1, 1]) {
+    g.profile(parapet.map(([a, z]) => [x + a, z]), y + side * (half - 0.3), 0.6, 'brick')
+    alongX(g, parapet.map(([a, z]) => [y + a, z]), x + side * (half - 0.3), 0.6, 'brick')
+  }
+  if (g.overview) return
+  for (const offset of [-2.2, 2.2]) {
+    g.archedPanel(x + offset, y - size / 2 - 0.1, 15.2, 1.2, 3.6)
+    g.archedPanel(x + offset, y + size / 2 + 0.1, 15.2, 1.2, 3.6)
+  }
+}
+
 export function sanStae(earlier, overview = false, portal = false) {
   const g = new LandmarkGeometry(overview)
   if (earlier) {
-    g.box(0, -1.0, 0, 15, 30, 10.4, 'brick')
-    g.gable(0, -1, 10.4, 15.8, 30.6, 5.3)
-    g.archedPanel(0, 14.14, 0.6, 2.8, 5.2)
-    g.round(0, 14.19, 8.0, 0.98, 0.98, 0.37, 'trim', 10)
-    g.box(-9.2, -12.85, 0, 5.35, 5.9, 18.3, 'brick')
-    g.round(-9.2, -12.85, 18.3, 4.1, 0.15, 5.1, 'roof', 4, Math.PI / 4)
-    return g.finish('Inferred medieval San Stae')
+    medievalSanStae(g)
+    return g.finish('Inferred medieval San Stae, nave parallel to the canal')
   }
 
+  // The nave ends at the bell tower's front face, 0.3 m from the mapped rear
+  // wall. OSM and the 1808 register both map the chancel about 10 m wide, with
+  // the tower against its west wall, so the chancel and its roof stop there too.
+  const [towerX, towerY] = sanStaeBellTowerSite
+  // The shaft is 4.7 by 4.6 m.
+  const rear = towerY + 2.3
+  const chancelWidth = -2 * (towerX + 2.35)
   plinth(g, 0, 18.5, 19.5, 4.2, 4, 0.2)
-  g.box(0, 1.5, 0, 23, 34.5, 14.7, 'brick')
-  g.box(0, 1.5, 0, 15.6, 34.65, 18.4, 'brick')
-  g.gable(0, 1.5, 18.4, 16.5, 34.85, 4.75)
-  g.box(0, -17, 0, 15.1, 8.3, 12.15, 'brick')
-  g.gable(0, -17, 12.15, 15.7, 8.8, 3.8)
+  g.box(0, (rear + 18.75) / 2, 0, 23, 18.75 - rear, 14.7, 'brick')
+  g.box(0, (rear + 18.825) / 2, 0, 15.6, 18.825 - rear, 18.4, 'brick')
+  g.gable(0, (rear + 18.925) / 2, 18.4, 16.5, 18.925 - rear, 4.75)
+  g.box(0, -17, 0, chancelWidth, 8.3, 12.15, 'brick')
+  g.gable(0, -17, 12.15, chancelWidth, 8.8, 2.5)
   for (const side of [-1, 1]) {
     for (let i = 0; i < 4; i++) {
       g.box(side * 11.55, -10 + i * 7.6, 1.5, 0.6, 0.7, 12.86, 'trim')
@@ -192,11 +299,11 @@ export function sanStae(earlier, overview = false, portal = false) {
   pediment(g, 19.9, 16.92, 21.32, 4.4, 1.93)
   for (const x of [-10, 0, 10]) finial(g, x, 19.9, x === 0 ? 21.42 : 17.04, 1.2)
 
-  g.box(-10.15, 13.2, 0, 4.7, 4.6, 24.2, 'brick')
-  g.box(-10.15, 13.2, 24.2, 5.03, 4.93, 0.75)
-  g.box(-10.15, 13.2, 24.95, 4.72, 4.65, 3.95, 'stone')
-  g.archedPanel(-10.15, 15.57, 25.45, 1.6, 2.85)
-  g.round(-10.15, 13.2, 28.9, 3.65, 0.18, 4.22, 'lead', 4, Math.PI / 4)
-  cross(g, -10.15, 13.2, 33.12, 1.25)
+  g.box(towerX, towerY, 0, 4.7, 4.6, 24.2, 'brick')
+  g.box(towerX, towerY, 24.2, 5.03, 4.93, 0.75)
+  g.box(towerX, towerY, 24.95, 4.72, 4.65, 3.95, 'stone')
+  g.archedPanel(towerX, towerY + 2.37, 25.45, 1.6, 2.85)
+  g.round(towerX, towerY, 28.9, 3.65, 0.18, 4.22, 'lead', 4, Math.PI / 4)
+  cross(g, towerX, towerY, 33.12, 1.25)
   return g.finish('San Stae with Rossi’s façade')
 }
