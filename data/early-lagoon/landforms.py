@@ -91,6 +91,16 @@ LAND_FORMS = [
     ("treporti-flats", "Treporti shoals", "Bassifondi di Treporti", "north2025 north2017", -.30, [
         (12.462,45.485),(12.478,45.478),(12.495,45.482),(12.503,45.490),(12.490,45.500),(12.475,45.502),
     ]),
+    # The barrier's lagoon front at the San Nicolò monastery, founded in 1053–1063. It carries the
+    # schematic inner shore out to the precinct and basilica ground with a nominal 15 m margin
+    # (about 14 m after rounding), between two points on the barrier edge 300 m south-west and
+    # 450 m north-east of its bend. The barrier below wins where they overlap, and the cell takes
+    # the barrier's height.
+    ("san-nicolo-shore", "Lido shore at San Nicolò", "Riva del Lido a San Nicolò",
+     "basins san-nicolo-lazzaretto san-nicolo-merlo villehardouin", (None,None,None,None,1.45,1.45,None), [
+        (12.37779,45.42379),(12.37967,45.42813),(12.37977,45.42821),(12.38131,45.42867),
+        (12.38414,45.42882),(12.3815,45.4255),
+    ]),
     ("lido-barrier", "Lido barrier", "Cordone litoraneo del Lido", "basins works", 1.45, [
         (12.30,45.33),(12.327,45.358),(12.345,45.386),(12.360,45.406),(12.380,45.426),
         (12.405,45.443),(12.418,45.436),(12.391,45.419),(12.372,45.4),(12.356,45.38),
