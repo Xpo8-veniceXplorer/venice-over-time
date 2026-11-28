@@ -52,7 +52,7 @@ EPFL reports weaker alignment at water edges. Independent sheet-by-sheet registr
 | Edition | Pipeline walls | `height_source` | Kept with earlier massing |
 | --- | --- | --- | --- |
 | 1846–1913 | 15,431 parcel wall runs from 15,062 of the 15,950 records | `epfl-1808-parcels` | See the next table |
-| 17 September 1997 | 6,104 stock IDs | `period-city-1997` | 92 walls: 55 landmarks and dated stock, 24 signed individual reviews and 13 with their own records |
+| 17 September 1997 | 6,101 stock IDs | `period-city-1997` | 92 walls: 55 landmarks and dated stock, 24 signed individual reviews and 13 with their own records |
 | Today | 5,852 stock IDs. CTRN survey walls are unchanged | `period-city-today` | 179 walls: 106 Rialto pilot finishes, 50 landmarks, dated stock and the market, and 23 with their own records |
 
 Of the 888 parcel records that draw no wall, 262 lie mostly under kept walls, 272 under landmark cutouts, dated water or masks, 288 are cut to slivers under the 18 m² floor for cut parts (whole records need 4 m²), and 66 are removed by dated events from 1846. Parcels whose 1808 register entry lists a church, bell tower, oratory or chapel take `facade_type: none`, and their note says so. Thirteen 1997 stock IDs have no 1997 pipeline row, so they carry the Today estimate back, and their note says so.
@@ -70,7 +70,7 @@ The bake classifies each modern stock wall in each edition. Counts are for 1846 
 | On ground made after 1808 | 76 | 116 | Less than half of the outline lies on 1808 register land, for example the port and rail yards. No parcel exists there |
 | Individual treatment | 284 | 297 | Evidence cards, frontage modules, held walls, Giudecca and Grassi garden dispositions, appearance and evidence records, the 1913 Frari and San Giorgio wall variants, the Biennale pavilion reviews, and 277 listed domestic façades from the 1808 Sommarioni (cohorts and matched parcel edges) |
 | Dated and landmark stock | 27 | 27 | Walls with a dated first edition in the bake (Procuratie Vecchie and Nuove, Clock Tower wings, Libreria, Ala Napoleonica and the La Fenice theatre parts), the 1846 Carmini church, the c. 1863 Fondaco dei Turchi relief wall and the 1913 Camerlenghi frontage |
-| Dated construction | 28 | 27 | Stock inside the dated site of the Macello di San Giobbe (1841–43) and the Ala Napoleonica (1810–66). Today height, date grade from the event |
+| Dated construction | 28 | 27 | Stock inside the dated site of the Macello di San Giobbe (1841–43) and the Ala Napoleonica (1810–66). Today height. The date row takes its grade and source from the event |
 | Carried back | 475 | 473 | Components inside an 1808 church, bell-tower or chapel parcel, slender towers of at least 20 m on register land, and components of at least 20 m inside one 1808 parcel. The storey rule describes housing, so they take their Today height (grade C) and the parcel remainder keeps its pipeline height |
 
 Kept walls, special volumes and landmarks cut the parcels where they stand. The parcels also take the dated water and ground surfaces, the landmark cutouts and each edition's water: modern water less dated ground, plus dated water. The masks that only hide the modern extract's later neighbourhoods (Santa Marta and the rail yards, the ACTV platforms, Teatro Verde, Molino Stucky and the Corderie) do not apply to the parcels.
@@ -87,6 +87,7 @@ Kept walls, special volumes and landmarks cut the parcels where they stand. The 
 | `wall_variant` Frari crown and shaft, San Giorgio crossing | 1913 | Kept as landmark anchors. The parcels are cut around them |
 | Castello 1913 ordinary review | 1913 | Of its 1,068 block and unlocated walls, 849 are retired. 107 are carried back with pipeline values, lose the placeholder review on the tiles and in the reader, and are listed under `supersededInBake` in the download. 112 keep the review: 59 on post-1808 ground, 45 with individual treatment and 8 outside the coverage. The two Biennale pavilions are kept. Its five omissions mask the parcels |
 | Dorsoduro and Santa Croce 1997 reviews | 1997 | IDs persist. Pipeline height, packet grades for the other attributes. Named profiles and walls with a signed disposition keep their massing |
+| [Post-1997 inventory](../data/period-city/post-1997.json) `omit` entries | 1997 | The 1997 pipeline has no record for them, so they draw nothing in 1997 instead of carrying the Today estimate back: the Marittima People Mover station (opened 2010), the Isonzo terminal and the northeast Tronchetto building (`omittedIn1997`). The Santa Croce 1997 download lists the two it reviewed under `omittedInBake`. The Tronchetto market ferry cover first appears in Today already |
 | Dorsoduro 1846 fixed sample | 1846 | Its stock walls are retired except draws with matched parcel edges. The draw file marks them frozen |
 | Pensieri street, Castello c. 1886 ropewalk, Pescheria, transport volumes, Giudecca 1997 trim, San Giorgio 1997 tower, La Fenice | All | Unchanged. They cut the parcels where they stand |
 | First editions of the Piazza stock, Libreria and ferry platforms | 0–7 | Unchanged |
@@ -94,7 +95,7 @@ Kept walls, special volumes and landmarks cut the parcels where they stand. The 
 
 ### Dated events
 
-The bake reads [`events.json`](../data/period-city/events.json) and [`event-ways.json`](../data/period-city/event-ways.json), the OpenStreetMap ways the events name (fetched 27 November 2026, ODbL). Each change follows its `effect` slots. Walls cite events in `event_ids`: a parcel cites a demolition in the editions where it still stands and a street cut in the editions after it. The dated water also masks the modern stock in its editions. The new dated surfaces are listed in [`event-surfaces.json`](../data/period-city/event-surfaces.json).
+The bake reads [`events.json`](../data/period-city/events.json) and [`event-ways.json`](../data/period-city/event-ways.json), the OpenStreetMap ways the events name (fetched 27 November 2026, ODbL). Each change follows its `effect` slots. Walls, with their roofs and ridges, cite events in `event_ids`: a parcel cites a demolition in the editions where it still stands and a street cut in the editions after it. The dated water also masks the modern stock in its editions. The new dated surfaces are listed in [`event-surfaces.json`](../data/period-city/event-surfaces.json).
 
 | Event | Application |
 | --- | --- |

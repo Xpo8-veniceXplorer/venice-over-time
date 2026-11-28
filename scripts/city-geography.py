@@ -390,10 +390,10 @@ def building(first, last, footprint, height, tone, building_id, anchor, *, wall_
     lng, lat = geographic(anchor.x, anchor.y)
     body = dict(first=first, last=last, tone=tone, building_id=building_id, roof_grade=evidence.pop('roof_grade', 'C'),
                 height_grade=evidence.pop('height_grade'))
-    # Pipeline roofs and ridges resolve to the same evidence and grades as their wall.
+    # Pipeline roofs and ridges resolve to the same evidence, grades and dated events as their wall.
     if 'evidence_id' in evidence:
         body.update({key: evidence.pop(key) for key in ('evidence_id', 'position_grade', 'footprint_grade',
-                                                        'appearance_grade', 'date_grade')})
+                                                        'appearance_grade', 'date_grade', 'event_ids') if key in evidence})
     buildings.append(feature(footprint, coordinate_decimals=wall_decimals, tier='wall', base=base, height=height, **body,
                              building_lon=round(lng, 6), building_lat=round(lat, 6), **evidence))
     if flat_cap:
@@ -1168,6 +1168,8 @@ if __name__ == '__main__':
     modern, carried_back, modern_sources = bake.modern_heights(buildings, bespoke, named_reviews(ROOT), special_stock,
                                                                evidence)
     apply_ordinary_reviews(ROOT, buildings)
+    # After the review variants, so that a reviewed wall loses its 1997 run too.
+    bake.retire(buildings, {identifier: {6} for identifier in modern['omitted']})
     # Ordinary-review omissions in 1913 mask the parcels like omit_stock.
     castello_review = json.loads((ROOT / 'data/district-work/castello-1913-ordinary-review.json').read_text())
     omitted_footprints[5].extend(project(make_valid(shape(item['geometry']))) for item in buildings
@@ -1214,7 +1216,7 @@ if __name__ == '__main__':
         parcel_sources = json.load(source)['sources']
     evidence.write({**modern_sources, **parcel_sources})
     parcels['frozenDraws'] = bake.freeze_draws(buildings, parcels.pop('byEdition'), project)
-    mark_superseded(ROOT, parcels.pop('restyled'))
+    mark_superseded(ROOT, parcels.pop('restyled'), modern['omitted'])
     bake.write_overrides(parcels, bespoke, modern, carried_back, event_water,
                          {edition: len(footprints) for edition, footprints in omitted_footprints.items()},
                          sorted(held_variants))

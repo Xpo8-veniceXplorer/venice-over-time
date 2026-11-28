@@ -24,6 +24,9 @@ ORIGIN = (12.335, 45.435)
 METERS_PER_WORLD = 2 * math.pi * 6371008.8 * math.cos(math.radians(ORIGIN[1]))
 CHUNK_SIZE = 540
 QUANTIZATION = 16
+# The wall properties that the inspector reads for a pipeline roof (src/engraving.js pipelineTags).
+PIPELINE_TAGS = {'evidence_id', 'event_ids', 'position_grade', 'footprint_grade', 'height_grade', 'roof_grade',
+                 'appearance_grade', 'date_grade'}
 
 
 def mercator_y(lat):
@@ -219,6 +222,11 @@ def main():
                     if taper_colour:
                         reference.append(dict(surface_colour=taper_colour, height_source=props['height_source'],
                                               height_grade=props['height_grade'], roof_grade=props['roof_grade']))
+                    # A reviewed pipeline roof keeps its wall's evidence key, grades and events, because a
+                    # quantized eave can lie outside the vector wall that the picker would otherwise read.
+                    tags = {key: value for key, value in {**props, **variant}.items() if key in PIPELINE_TAGS}
+                    if review and 'evidence_id' in tags:
+                        reference.extend([tags] if taper_colour else [None, tags])
                     references.append(reference)
                 faces.extend(positions)
                 ridges.extend(strokes)

@@ -64,6 +64,7 @@ REGISTRY = {
     'osm-2026-11-15-tags': 'today', 'aima-1996-08': 'mase-orthophoto-1994-1998', 'junghans-a2-a3': 'junghans-a2-a3',
     'trincanato-housing': 'trincanato-housing',
 }
+EVENT_REFERENCE = 'period-city-event-'
 REFERENCES = {
     'ASVE_MA_003229': ('Austrian cadastre, San Marco II', 'Catasto austriaco, San Marco II'),
     'mase-1998-07-09': ('MASE colour orthophoto, 9 July 1998', 'Ortofoto a colori MASE, 9 luglio 1998'),
@@ -321,6 +322,9 @@ class Evidence:
     def source(self, identifier):
         if identifier in REGISTRY:
             return REGISTRY[identifier]
+        # The reader registers each recorded event's source under this prefix (src/pipeline-evidence.js).
+        if identifier.startswith(EVENT_REFERENCE) and identifier[len(EVENT_REFERENCE):] in self.events:
+            return identifier
         if identifier not in REFERENCES:
             raise ValueError(f'Unregistered pipeline source: {identifier}')
         self.references[identifier] = identifier
@@ -392,7 +396,8 @@ def restyle(buildings, plan):
                 if tier == 'wall':
                     segment.update(changes, height=height)
                 else:
-                    segment.update({key: value for key, value in changes.items() if key.endswith('_grade') or key == 'evidence_id'},
+                    segment.update({key: value for key, value in changes.items()
+                                    if key.endswith('_grade') or key in ('evidence_id', 'event_ids')},
                                    base=round(props['base'] + shift, 2), height=round(props['height'] + shift, 2))
             revised.append(dict(item, properties=segment))
             start = end + 1
@@ -406,8 +411,12 @@ def modern_heights(buildings, bespoke, reviewed, special, evidence):
     city1997 = {item['id']: item['properties'] for item in collection['features']}
     with gzip.open(DATA / 'today-heights.json.gz', 'rt') as source:
         today = json.load(source)
+    # The 1997 pipeline leaves out the stock that its post-1997 inventory dates after the edition.
+    absent = {identifier: row['id'] for row in json.loads((DATA / 'post-1997.json').read_text())['entries']
+              if row['action'] == 'omit' for identifier in row['buildingIds']}
     plans = {6: {}, 7: {}}
     kept = {6: {}, 7: {}}
+    omitted = {}
     fallback = set()
     for item in buildings:
         props = item['properties']
@@ -420,6 +429,9 @@ def modern_heights(buildings, bespoke, reviewed, special, evidence):
             individual = [reason for reason in bespoke.get(edition, {}).get(identifier, [])
                           if reason not in ('domestic-facade:historic', 'domestic-facade:block')]
             if not active(props, edition) or identifier in plans[edition]:
+                continue
+            if edition == 6 and identifier in absent:
+                omitted[identifier] = absent[identifier]
                 continue
             reason = ('individual:' + ','.join(individual) if individual else
                       'signed-review' if (edition, identifier) in reviewed else
@@ -457,7 +469,8 @@ def modern_heights(buildings, bespoke, reviewed, special, evidence):
         restyle(buildings, {identifier: ({edition}, changes, height)
                             for identifier, (changes, height) in plans[edition].items()})
     return dict(applied={edition: len(plans[edition]) for edition in (6, 7)},
-                kept={edition: dict(sorted(kept[edition].items())) for edition in (6, 7)}), \
+                kept={edition: dict(sorted(kept[edition].items())) for edition in (6, 7)},
+                omitted=dict(sorted(omitted.items()))), \
         sorted(fallback), dict(collection['sources'])
 
 
@@ -578,7 +591,7 @@ def integrate_parcels(buildings, periods, context, masks, omitted, bespoke, extr
                             ('it', 'Il sito datato contiene questa sagoma moderna, che fornisce la pianta da quella data. L’altezza è la stima odierna, nell’ipotesi che l’edificio sia rimasto.'))}
                 key = evidence.key('e', 'event', note, {
                     'position': ['openstreetmap'], 'footprint': ['openstreetmap'], 'height': height_ids,
-                    'roof': ['openstreetmap'], 'appearance': ['openstreetmap'], 'date': ['epfl-1808']})
+                    'roof': ['openstreetmap'], 'appearance': ['openstreetmap'], 'date': [EVENT_REFERENCE + site]})
                 changes = dict(height_source=EVENT_SOURCE, height_method=row['source'], event_ids=site,
                                facade_type=modern_facade(row['type'], row['source']), evidence_id=key,
                                **grades({attribute: 'C' for attribute in ATTRIBUTES}, date=event['dateGrade']))
@@ -730,6 +743,7 @@ def write_overrides(parcels, bespoke, modern, carried_back, event_water, omitted
         eventSurfaces=event_water,
         pipelineHeights={eras[edition]: count for edition, count in sorted(modern['applied'].items())},
         modernKept={eras[edition]: rows for edition, rows in sorted(modern['kept'].items())},
+        omittedIn1997=modern['omitted'],
         carriedBackTo1997=carried_back,
         parcelWalls=parcels['parcelRuns'],
         frozenDraws=parcels['frozenDraws'],

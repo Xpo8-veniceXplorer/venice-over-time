@@ -29,7 +29,7 @@ import { marketRoof1997 } from './san-polo-market-1997.js'
 
 /** The evidence key and attribute grades that a pipeline wall passes to its roof picks. @param {Record<string, any>} properties */
 function pipelineTags(properties) {
-  return Object.fromEntries(['evidence_id', 'position_grade', 'footprint_grade', 'height_grade', 'roof_grade',
+  return Object.fromEntries(['evidence_id', 'event_ids', 'position_grade', 'footprint_grade', 'height_grade', 'roof_grade',
     'appearance_grade', 'date_grade'].filter(key => properties[key] !== undefined).map(key => [key, properties[key]]))
 }
 
@@ -542,7 +542,8 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
       }
       if (eraId === 'c1886' && review?.id !== parcel2091WallId) return
       if (review) {
-        const evidence = under && under.building_id === review.id ? pipelineTags(under) : {}
+        // The roof bake records the wall's evidence, since a quantized eave can lie outside the vector wall.
+        const evidence = review.tags ?? (under && under.building_id === review.id ? pipelineTags(under) : {})
         return { ...evidence, building_id: review.id, tier: 'roof', ordinary_review: review.profile, wall_height: review.wallHeight, ...review.surface }
       }
       // Resolve unreviewed roofs where the ordinary wall fallback would select a photographed frontage.

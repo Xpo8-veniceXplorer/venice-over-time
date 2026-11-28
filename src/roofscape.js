@@ -15,7 +15,8 @@ const { MercatorCoordinate } = maplibregl
 
 /** @typedef {[string, number, number, number, number, number, number]} Chunk */
 /** @typedef {{ surface_colour: string, height_source: string, height_grade: string, roof_grade: string }} RoofSurface */
-/** @typedef {[string, number, number, number, number, string | null, number, RoofSurface?]} RoofReference */
+/** @typedef {Record<string, string>} RoofTags */
+/** @typedef {[string, number, number, number, number, string | null, number, (RoofSurface | null)?, RoofTags?]} RoofReference */
 /** @typedef {[number, number, number, number[], number[], (string | RoofReference[])?, RoofReference[]?]} RoofBatch */
 /** @typedef {{origin:[number,number], quantization:number, chunks:Chunk[]}} RoofIndex */
 /** @type {Map<string, Promise<RoofIndex | RoofBatch[]>>} */
@@ -128,12 +129,12 @@ export function roofscapeBuffers(batches, edition, quantization) {
         }
         const reference = references[referenceIndex]
         if (reference && reference[1] <= i) {
-          const [id, , , , , profile, wallHeight, surface] = reference
+          const [id, , , , , profile, wallHeight, surface, tags] = reference
           if (surface) faceColor = surfaceColor ??= new Color(surface.surface_colour)
           const end = positions.length / 9
           const last = ordinaryReviews.at(-1)
           if (last?.id === id && last.end === end && last.wallHeight === wallHeight) last.end++
-          else ordinaryReviews.push({ start: end, end: end + 1, id, profile, wallHeight, ...(surface && { surface }) })
+          else ordinaryReviews.push({ start: end, end: end + 1, id, profile, wallHeight, ...(surface && { surface }), ...(tags && { tags }) })
         }
       }
       for (let j = i; j < i + 9; j++) positions.push(vertices[j] / quantization)

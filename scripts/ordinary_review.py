@@ -95,8 +95,9 @@ def apply_ordinary_reviews(root, buildings):
         (directory / f'{key}.json').write_text(json.dumps(export, ensure_ascii=False, separators=(',', ':')) + '\n')
 
 
-def mark_superseded(root, restyled):
-    """Record in each review download the walls whose reviewed placeholder the 1846–1913 integration replaced."""
+def mark_superseded(root, restyled, omitted_1997):
+    """Record in each review download the walls whose reviewed placeholder the pipelines replaced or removed.
+    The 1997 removals name their entry in data/period-city/post-1997.json."""
     directory = root / 'public' / 'reviews' / 'ordinary'
     for edition, key in PACKETS:
         path = directory / f'{key}.json'
@@ -104,7 +105,10 @@ def mark_superseded(root, restyled):
         superseded = {identifier: dict(height_source=source, height=height)
                       for identifier, (editions, source, height) in sorted(restyled.items())
                       if edition in editions and identifier in export['records']}
-        export.pop('supersededInBake', None)
-        if superseded:
-            export['supersededInBake'] = superseded
+        omitted = {identifier: dict(post1997=entry) for identifier, entry in sorted(omitted_1997.items())
+                   if edition == 6 and identifier in export['records']}
+        for name, rows in (('supersededInBake', superseded), ('omittedInBake', omitted)):
+            export.pop(name, None)
+            if rows:
+                export[name] = rows
         path.write_text(json.dumps(export, ensure_ascii=False, separators=(',', ':')) + '\n')

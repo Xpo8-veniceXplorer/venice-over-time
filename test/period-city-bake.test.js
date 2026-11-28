@@ -6,9 +6,11 @@ import tileEvidence from '../data/period-city/tile-evidence.json' with { type: '
 import events from '../data/period-city/events.json' with { type: 'json' }
 import eventWays from '../data/period-city/event-ways.json' with { type: 'json' }
 import eventSurfaces from '../data/period-city/event-surfaces.json' with { type: 'json' }
+import post1997 from '../data/period-city/post-1997.json' with { type: 'json' }
 import { evidenceCards } from '../src/evidence-cards/index.js'
 import { facadeTypeFor, typeFacadeEligible } from '../src/facade-types.js'
 import { featureCard } from '../src/review-reader.js'
+import { roofscapeBuffers } from '../src/roofscape.js'
 import { noFacade, parcelSources } from '../src/stock-sources.js'
 import { keptClass, overrides } from './support/bake-overrides.js'
 import { insideRing, tileFeatures, wallAt } from './support/tile-walls.js'
@@ -135,6 +137,80 @@ test('stock walls carried back over a district review show the pipeline values e
     assert.deepEqual(grades, attributes.map(attribute => wall[attribute + '_grade']), locale)
     assert.doesNotMatch(card, /castello-1913\.json/)
   }
+})
+
+const pipelineTags = ['evidence_id', 'event_ids', ...attributes.map(attribute => attribute + '_grade')]
+
+test('pipeline roofs and ridges carry the dated events of their wall', () => {
+  const walls = new Map(overview.filter(p => p.tier === 'wall' && p.evidence_id).map(p => [`${p.building_id}/${p.first}/${p.last}`, p]))
+  let dated = 0
+  for (const roof of overview.filter(p => p.tier !== 'wall' && p.evidence_id)) {
+    const wall = walls.get(`${roof.building_id}/${roof.first}/${roof.last}`)
+    if (!wall) continue
+    assert.equal(roof.event_ids, wall.event_ids, `${roof.building_id} / ${roof.tier}`)
+    if (wall.event_ids) dated++
+  }
+  assert.ok(dated > 20)
+  const paternian = overview.filter(p => p.building_id === 'epfl1808-2937')
+  assert.deepEqual([...new Set(paternian.map(p => p.event_ids))], ['campo-manin-san-paternian'])
+})
+
+test('reviewed roofs keep the evidence of their wall where the eave leaves the vector outline', () => {
+  const directory = new URL('../public/roofscape/', import.meta.url)
+  const chunks = readdirSync(directory).filter(file => file.endsWith('.json.gz'))
+    .map(file => JSON.parse(gunzipSync(readFileSync(new URL(file, directory))).toString()))
+  const walls = overview.filter(p => p.tier === 'wall' && p.evidence_id)
+  // A batch is [first, last, tone, faces, ridges, keyed ID?, references?].
+  const references = batch => batch.slice(5).find(Array.isArray) ?? []
+  let checked = 0
+  for (const batch of chunks.flat()) {
+    const [first, last] = batch
+    for (const [id, , , , , profile, , , tags] of references(batch)) {
+      const wall = profile && walls.find(p => p.building_id === id && p.first <= first && p.last >= last)
+      if (!wall) continue
+      assert.deepEqual(tags, Object.fromEntries(pipelineTags.filter(key => wall[key] !== undefined).map(key => [key, wall[key]])), id)
+      checked++
+    }
+  }
+  assert.ok(checked > 100)
+  // The reader passes them to the pick. This roof's eave lies outside its z16 wall at 12.30615176, 45.43408314.
+  const id = 'osm-23758210-e3bd5b8e6110a45b'
+  const chunk = chunks.find(batches => batches.some(batch => references(batch).some(([building]) => building === id)))
+  const review = roofscapeBuffers(chunk, 6, 16).ordinaryReviews.find(range => range.id === id)
+  assert.equal(review.tags.evidence_id, walls.find(p => p.building_id === id && p.first <= 6 && p.last >= 6).evidence_id)
+  assert.equal(review.tags.height_grade, 'C')
+})
+
+test('a building raised by a dated construction cites the event for its date', () => {
+  const wall = overview.find(p => p.building_id === 'osm-23257520-9934ac90104b1d6f' && p.tier === 'wall' && p.first === 2)
+  assert.equal(wall.event_ids, 'macello-san-giobbe')
+  assert.deepEqual(tileEvidence.records[wall.evidence_id].sources.date, ['period-city-event-macello-san-giobbe'])
+  for (const [locale, label] of [['en', 'Date'], ['it', 'Data']]) {
+    const card = featureCard('1846', 'ordinary-building', locale, wall)
+    const start = card.indexOf(`<dt>${label}</dt>`)
+    const row = card.slice(start, card.indexOf('</dd>', start))
+    assert.match(row, /<summary>B · /, locale)
+    assert.ok(row.includes(tileEvidence.events['macello-san-giobbe'].source.url), locale)
+    assert.ok(!row.includes('zenodo'), locale)
+  }
+})
+
+test('stock that the post-1997 inventory omits draws nothing in 1997 and stays in Today', () => {
+  const absent = post1997.entries.filter(({ action }) => action === 'omit').flatMap(({ id, buildingIds }) =>
+    buildingIds.map(building => [building, id]))
+  assert.ok(absent.length >= 3)
+  const download = JSON.parse(readFileSync(new URL('../public/reviews/ordinary/santa-croce-1997.json', import.meta.url), 'utf8'))
+  for (const [building, entry] of absent) {
+    const tiers = overview.filter(p => p.building_id === building)
+    assert.deepEqual(tiers.filter(p => p.first <= 6 && p.last >= 6).map(p => p.tier), [], building)
+    assert.ok(tiers.some(p => p.tier === 'wall' && p.first <= 7 && p.last >= 7), building)
+    // A district review of the placeholder names the removal in its download.
+    if (Object.hasOwn(download.records, building)) assert.deepEqual(download.omittedInBake[building], { post1997: entry })
+  }
+  // The Tronchetto market ferry cover first appears in Today, so only the other three had a 1997 run to remove.
+  assert.deepEqual(Object.entries(overrides.omittedIn1997).sort(),
+    absent.filter(([building]) => building !== 'osm-18047380-48ac382ff9f5bcdf').sort())
+  assert.ok(Object.keys(download.omittedInBake).length >= 2)
 })
 
 test('no ordinary wall keeps a placeholder height in 1846–Today outside the documented exceptions', () => {
