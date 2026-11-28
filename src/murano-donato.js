@@ -12,8 +12,8 @@ export const donatoBrickColour = '#a28761'
 export const donatoEras = ['c1200', 'c1346']
 
 export const donato1200Note = bi(
-  'The Romanesque apse has seven lower blind niches and an open upper gallery. Ruskin recorded yellow and red brick, marble shafts and the pattern of the lower inlaid band before the nineteenth-century works. The model simplifies the trim and uses approximate colours and heights. The nave and roof provide schematic context. The window arrangement, the original finish of the upper band, the medieval railing and the roof covering remain uncertain.',
-  'L’abside romanica presenta sette nicchie cieche inferiori e una loggia aperta. Prima dei lavori ottocenteschi Ruskin documentò i laterizi gialli e rossi, i fusti marmorei e la disposizione degli intarsi della fascia inferiore. Il modello semplifica i dettagli decorativi e usa tinte e altezze indicative. Navata e tetto sono schematici. Restano incerti la disposizione delle finestre, la finitura originaria della fascia superiore, la balaustra medievale e il manto della copertura.',
+  'The Romanesque apse has seven lower blind niches and an open upper gallery. Position and date (C) carry the surviving apse back: the outline is registered on the standing church, and Dorigo assigns the apse arcading to the Romanesque rebuilding. Ruskin recorded yellow and red brick, marble shafts and the pattern of the lower inlaid band before the nineteenth-century works. The model simplifies the trim and uses approximate colours and heights. The nave and roof provide schematic context. The window arrangement, the original finish of the upper band, the medieval railing and the roof covering remain uncertain.',
+  'L’abside romanica presenta sette nicchie cieche inferiori e una loggia aperta. Posizione e data (C) riportano indietro l’abside conservata: il perimetro è collocato sulla chiesa esistente e Dorigo attribuisce la partitura ad archi dell’abside alla ricostruzione romanica. Prima dei lavori ottocenteschi Ruskin documentò i laterizi gialli e rossi, i fusti marmorei e la disposizione degli intarsi della fascia inferiore. Il modello semplifica i dettagli decorativi e usa tinte e altezze indicative. Navata e tetto sono schematici. Restano incerti la disposizione delle finestre, la finitura originaria della fascia superiore, la balaustra medievale e il manto della copertura.',
 )
 export const donatoPavement = {
   label: bi('Interior mosaic pavement', 'Pavimento musivo interno'),
@@ -102,10 +102,10 @@ export const donatoPacket = {
       height: 14.1,
       label: bi('Santi Maria e Donato · Canal-facing apse', 'Santi Maria e Donato · Abside sul canale'),
       note: bi(
-        'Both editions show the Romanesque apse with seven lower niches and an open upper gallery. Brick and marble are documented (B). The ochre, red and pale tones are approximate (C). The nave and roof profiles provide schematic context. Window openings, gallery railing and individual inlays are unresolved in these editions.',
-        'Entrambe le edizioni mostrano l’abside romanica con sette nicchie inferiori e una loggia aperta. Laterizio e marmo sono documentati (B). I toni ocra, rossi e chiari sono indicativi (C). I profili della navata e del tetto sono schematici. Finestre, balaustra della loggia e singoli intarsi restano incerti per queste date.',
+        'Both editions show the Romanesque apse with seven lower niches and an open upper gallery. Position and date (C) carry the surviving apse back: the outline is registered on the standing church, and Dorigo assigns the apse arcading to the Romanesque rebuilding. Brick and marble are documented (B). The ochre, red and pale tones are approximate (C). The nave and roof profiles provide schematic context. Window openings, gallery railing and individual inlays are unresolved in these editions.',
+        'Entrambe le edizioni mostrano l’abside romanica con sette nicchie inferiori e una loggia aperta. Posizione e data (C) riportano indietro l’abside conservata: il perimetro è collocato sulla chiesa esistente e Dorigo attribuisce la partitura ad archi dell’abside alla ricostruzione romanica. Laterizio e marmo sono documentati (B). I toni ocra, rossi e chiari sono indicativi (C). I profili della navata e del tetto sono schematici. Finestre, balaustra della loggia e singoli intarsi restano incerti per queste date.',
       ),
-      grades: { position: 'B', footprint: 'C', height: 'C', roof: 'D', appearance: 'C', date: 'B' },
+      grades: { position: 'C', footprint: 'C', height: 'C', roof: 'D', appearance: 'C', date: 'C' },
       sourceIds: ['dorigo', 'ruskin', 'ponti', 'rossi', 'pavement', 'locator'],
       site: 'medieval-murano-glass',
     },

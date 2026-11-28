@@ -180,8 +180,8 @@ test('northern and Lido terrain and open ground in c. 1200 and c. 1346 grade the
 
 test('the Murano and Malamocco village records keep the same grades in c. 1200 and c. 1346', () => {
   for (const [id, grades] of [
-    ['medieval-murano-donato-ground', ['C', 'C', 'N', 'N', 'D', 'C']],
-    ['medieval-murano-donato-blocks', ['C', 'C', 'C', 'D', 'D', 'C']],
+    ['medieval-murano-donato-ground', ['C', 'C', 'D', 'N', 'D', 'C']],
+    ['medieval-murano-donato-blocks', ['C', 'D', 'D', 'D', 'D', 'C']],
     ['medieval-new-malamocco-ground', ['C', 'D', 'D', 'N', 'D', 'C']],
     ['medieval-new-malamocco-blocks', ['C', 'D', 'D', 'D', 'D', 'C']],
   ]) {
@@ -193,5 +193,14 @@ test('the Murano and Malamocco village records keep the same grades in c. 1200 a
       assert.match(properties.note.en, eraId === 'c1200' ? /around 1200/ : /around 1346/, `${eraId}/${id}`)
       assert.match(properties.note.it, eraId === 'c1200' ? /1200/ : /1346/, `${eraId}/${id}`)
     }
+  }
+})
+
+test('the Murano apse carries its position and date back from the standing church at grade C', () => {
+  for (const eraId of ['c1200', 'c1346']) {
+    const { grades, note } = earlySiteRecord('medieval-murano-donato-apse', eraId).properties
+    assert.deepEqual([grades.position, grades.date], ['C', 'C'], eraId)
+    assert.match(note.en, /Position and date \(C\) carry the surviving apse back/, eraId)
+    assert.match(note.it, /Posizione e data \(C\) riportano indietro l’abside conservata/, eraId)
   }
 })
