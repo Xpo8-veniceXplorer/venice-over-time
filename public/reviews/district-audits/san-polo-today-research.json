@@ -1,0 +1,145 @@
+{
+  "area": "san-polo",
+  "edition": "today",
+  "key": "san-polo/today",
+  "stage": "research",
+  "status": "corrections-required",
+  "reviewer": "Atlas research review · San Polo 1997 and Today (Claude Opus 5.5)",
+  "date": "2026-11-28",
+  "reviewedRevision": "aac86f4f8c83de37b573544e50619a20d1ef0ac3",
+  "record": "/reviews/district-audits/san-polo-today-research.json",
+  "note": {
+    "en": "The Today sources are registered and dated, but the CTRN outlines are not usable as footprints: the snapshot was read from the map service at coarse scales, and 617 of San Polo’s 642 survey units are stored as triangles. A close-scale reading failed on 28 November 2026 because the ARPAV server reset the connection. The regional 2024 orthophoto service also timed out, so 2012 remains the latest aerial comparator.",
+    "it": "Le fonti per l’edizione attuale sono registrate e datate, ma i contorni CTRN non sono utilizzabili come sagome: l’estratto è stato letto dal servizio cartografico a scale ridotte e 617 delle 642 unità rilevate a San Polo sono memorizzate come triangoli. Una lettura a scala ravvicinata non è riuscita il 28 novembre 2026 perché il server ARPAV ha interrotto la connessione. Anche il servizio regionale dell’ortofoto 2024 non ha risposto, per cui il confronto aereo più recente resta quello del 2012."
+  },
+  "provenance": {
+    "en": "Run by the agent that drew the sample and wrote these records. Independence comes from the separate independent stage, run by a reviewer from another model family.",
+    "it": "Eseguito dall’agente che ha estratto il campione e redatto queste schede. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
+  },
+  "branch": "t3/audit-san-polo-1997-today",
+  "reviewedFiles": {
+    "data/period-city/tile-evidence.json": "c2b04c8bd130deeb95eb8ca7134a76df2013b46750fb5f79a5b906917b344430",
+    "data/period-city/city-1997.geojson.gz": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654",
+    "data/period-city/today-heights.json.gz": "c4fef27018d397fb91eebbae6e4eb3e420bf3f3b573d0c40a952b72bdd9549e7",
+    "data/period-city/osm-tags.json.gz": "33683d83fd81dc2d2b62875863e57f7e4505386eee81034449a4c6bedce0b8c6",
+    "data/period-city/events.json": "9071d4ee3a939ca7c00e09a97029463f1d1b29a647a024409bf3801c99bd4252",
+    "data/period-city/post-1997.json": "8fa33937450b976d9b8827f78e91209ee8a9ee378293f01c1c32804faad9a6d6",
+    "data/period-city/1997-aerial-checks.json": "d613186be20501bf9196d9b91a67f5229b96f1f063ab6f4c0bb93785c24cbfd4",
+    "data/period-city/bake-overrides.json": "9b8099ba648b8f8c25904eeae878018a08e86f93b40476fdae17eb70653fe520",
+    "data/ctrn-venice.json.gz": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce",
+    "data/district-work/san-polo-market-1997.json": "3e8ac803e737d9df947ef410d9278d09fb968a5e44140652bdd8b123a8e8ec34",
+    "src/evidence-landmarks.js": "c6b0437b732b8ace5f8070723c5a1fefec54c498ddc494839c50aac903300b60",
+    "src/pipeline-evidence.js": "a70b12fa4ac36b72c1261fbac0b686ab4bbdb0b38b934ba96425f0d1c7a61f42",
+    "public/city/tiles/16 (sorted path and bytes)": "e7a728e6d19149b94b5d7bd48f9477631e3ac98cb39ab718376d536c09951e28"
+  },
+  "scope": "Source register and dated event list for the San Polo production area in the Today edition.",
+  "sources": [
+    {
+      "id": "today",
+      "title": "OpenFreeMap extract of OpenStreetMap, pinned 15 November 2026",
+      "date": "2026-11-15",
+      "url": "https://www.openstreetmap.org/copyright",
+      "role": "Stock outlines in both editions",
+      "assessment": "Registered with ODbL terms (src/evidence-sources.js, public/modern/CREDITS.txt). Adequate for modern outlines at C."
+    },
+    {
+      "id": "osm-tags",
+      "title": "OSM tag snapshot data/period-city/osm-tags.json.gz",
+      "date": "2026-11-15",
+      "url": "https://wiki.openstreetmap.org/wiki/Key:height",
+      "role": "Explicit heights and storey counts",
+      "assessment": "Stores the matched way, tags and overlap; every sampled tag height was traced to it. It keeps no name, date or roof tags, so church parts and their roof shapes were checked against the OSM API."
+    },
+    {
+      "id": "period-city-today",
+      "title": "Today height lookup, data/period-city/today-heights.json.gz",
+      "date": "2026-11",
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/docs/period-city-modern.md",
+      "role": "Heights of every Today stock wall",
+      "assessment": "The tiles match it for all 13 sampled OSM walls."
+    },
+    {
+      "id": "arpav-ctrn-edifici",
+      "title": "ARPAV CTRN Edifici, snapshot data/ctrn-venice.json.gz",
+      "date": "base 2007 or earlier, database date 2020-05-16",
+      "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "role": "Survey units drawn as Today walls, with their eaves",
+      "assessment": "Inadequate as footprints. The snapshot was read through WMS GetFeatureInfo at coarse scales; 617 of the 642 San Polo units drawn in Today are three-vertex rings. Their eaves remain usable at C."
+    },
+    {
+      "id": "pcn-orthophoto-2012",
+      "title": "AGEA colour orthophoto",
+      "date": "2012-05-30 and 2012-06-16",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_12.map&service=WMS&request=GetCapabilities",
+      "role": "Latest aerial comparator and Today roof palette",
+      "assessment": "Fourteen years before the edition; used for roof presence at the 48 sampled walls."
+    },
+    {
+      "id": "veneto-orthophoto-2024",
+      "title": "Regione Veneto orthophoto 2024",
+      "date": "2024",
+      "url": "https://idt2-geoserver.regione.veneto.it/geoserver/ows?service=WMS&request=GetCapabilities",
+      "role": "Today aerial comparator named by the plan",
+      "assessment": "Refused connections on 27 November 2026 and timed out on 28 November 2026. Not acquired."
+    },
+    {
+      "id": "trincanato-housing",
+      "title": "Trincanato, Venezia minore (1948), and Maretto (1986)",
+      "date": "1948, 1986",
+      "url": "https://opac.sbn.it/bid/RAV0233192",
+      "role": "Façade types",
+      "assessment": "Typology for illustrative house façades; it does not describe churches or bell towers."
+    },
+    {
+      "id": "rialto-size",
+      "title": "Italia.it, Ponte di Rialto",
+      "date": "undated web page",
+      "url": "https://www.italia.it/it/veneto/venezia/ponte-di-rialto",
+      "role": "Stone bridge dimensions",
+      "assessment": "Read on 28 November 2026: 48 m long, 22 m wide, up to 7.5 m high, stone bridge from 1588. No span and no roof description. A measured survey is still needed (lead rialto-iuav-survey)."
+    },
+    {
+      "id": "ponte-di-rialto events",
+      "title": "Conoscere Venezia (Malgarotto) and OTB Foundation",
+      "date": "read 28 November 2026",
+      "url": "https://www.conoscerevenezia.it/?p=22584",
+      "role": "Dates of the stone bridge and its restoration",
+      "assessment": "Conoscere Venezia gives the Senate decree of 7 January 1588, pedestrians in August 1590 and the shops in 1592. The OTB page dates the restoration’s completion to the second half of 2016."
+    }
+  ],
+  "events": {
+    "eventList": "No San Polo event in data/period-city/events.json dates after 1913. The Rialto restoration completed in the second half of 2016 (OTB Foundation) is in the bridge record; it changes no outline.",
+    "completenessCheck": {
+      "query": "The same Overpass start_date query as the 1997 research record.",
+      "limits": "It searches tagged buildings only and misses the 1901–1908 Pescheria rebuild, so it does not establish completeness.",
+      "whatBoundsThisRow": "Today is drawn from the 15 November 2026 extract, so no dated change has to be removed from it; the 2016 restoration changes no outline."
+    }
+  },
+  "gaps": [
+    {
+      "id": "ctrn-close-scale",
+      "en": "Re-read the 642 CTRN units at close scale (scripts/ctrn-heights.py already does so for five Arsenale units). The ARPAV GeoServer reset every connection on 28 November 2026; retry before the next Today bake.",
+      "it": "Rileggere a scala ravvicinata le 642 unità CTRN (scripts/ctrn-heights.py lo fa già per cinque unità dell’Arsenale). Il 28 novembre 2026 il GeoServer ARPAV ha interrotto ogni connessione; riprovare prima del prossimo bake di Oggi."
+    },
+    {
+      "id": "veneto-orthophoto-2024",
+      "en": "Acquire the regional 2024 orthophoto for the Today roof and appearance checks once the service answers.",
+      "it": "Acquisire l’ortofoto regionale 2024 per le verifiche di tetti e aspetto di Oggi quando il servizio risponde."
+    },
+    {
+      "id": "rialto-measured-survey",
+      "en": "As for 1997: the bridge needs a measured survey for its principal dimensions.",
+      "it": "Come per il 1997: il ponte richiede un rilievo quotato per le misure principali."
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Atlas research review · San Polo 1997 and Today (Claude Opus 5.5)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "The Today sources are registered and dated, but the CTRN outlines are not usable as footprints: the snapshot was read from the map service at coarse scales, and 617 of San Polo’s 642 survey units are stored as triangles. A close-scale reading failed on 28 November 2026 because the ARPAV server reset the connection. The regional 2024 orthophoto service also timed out, so 2012 remains the latest aerial comparator.",
+      "it": "Le fonti per l’edizione attuale sono registrate e datate, ma i contorni CTRN non sono utilizzabili come sagome: l’estratto è stato letto dal servizio cartografico a scale ridotte e 617 delle 642 unità rilevate a San Polo sono memorizzate come triangoli. Una lettura a scala ravvicinata non è riuscita il 28 novembre 2026 perché il server ARPAV ha interrotto la connessione. Anche il servizio regionale dell’ortofoto 2024 non ha risposto, per cui il confronto aereo più recente resta quello del 2012."
+    },
+    "record": "/reviews/district-audits/san-polo-today-research.json"
+  }
+}

@@ -1,0 +1,1405 @@
+{
+  "area": "san-polo",
+  "edition": "today",
+  "key": "san-polo/today",
+  "stage": "editor",
+  "status": "corrections-required",
+  "reviewer": "Atlas historical editor · San Polo 1997 and Today (Claude Opus 5.5)",
+  "date": "2026-11-28",
+  "reviewedRevision": "aac86f4f8c83de37b573544e50619a20d1ef0ac3",
+  "record": "/reviews/district-audits/san-polo-today-editor.json",
+  "note": {
+    "en": "The draw of 48 of 950 ordinary walls and 9 mandatory records gives 342 attribute checks, of which 78 fail (22.8%). All 35 sampled survey units derive from three-vertex rings, so their footprints and roofs fail. The San Giovanni Elemosinario bell tower carries a house façade, the Rialto roofs lack a source, two bridge dates are uncorroborated, and the Palazzo dei Dieci Savi and its neighbour keep height and appearance D although more is known.",
+    "it": "Il campione di 48 dei 950 muri ordinari e le 9 voci obbligatorie danno 342 verifiche, di cui 78 non superate (22,8%). Tutte le 35 unità di rilievo campionate derivano da anelli di tre vertici, perciò sagome e tetti non superano la verifica. Il campanile di San Giovanni Elemosinario ha una facciata da casa, i tetti del ponte di Rialto non hanno fonte, due date del ponte non sono confermate, e il Palazzo dei Dieci Savi e l’edificio vicino mantengono altezza e aspetto D benché se ne sappia di più."
+  },
+  "provenance": {
+    "en": "Run by the agent that drew the sample and wrote these records. Independence comes from the separate independent stage, run by a reviewer from another model family.",
+    "it": "Eseguito dall’agente che ha estratto il campione e redatto queste schede. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
+  },
+  "branch": "t3/audit-san-polo-1997-today",
+  "reviewedFiles": {
+    "data/period-city/tile-evidence.json": "c2b04c8bd130deeb95eb8ca7134a76df2013b46750fb5f79a5b906917b344430",
+    "data/period-city/city-1997.geojson.gz": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654",
+    "data/period-city/today-heights.json.gz": "c4fef27018d397fb91eebbae6e4eb3e420bf3f3b573d0c40a952b72bdd9549e7",
+    "data/period-city/osm-tags.json.gz": "33683d83fd81dc2d2b62875863e57f7e4505386eee81034449a4c6bedce0b8c6",
+    "data/period-city/events.json": "9071d4ee3a939ca7c00e09a97029463f1d1b29a647a024409bf3801c99bd4252",
+    "data/period-city/post-1997.json": "8fa33937450b976d9b8827f78e91209ee8a9ee378293f01c1c32804faad9a6d6",
+    "data/period-city/1997-aerial-checks.json": "d613186be20501bf9196d9b91a67f5229b96f1f063ab6f4c0bb93785c24cbfd4",
+    "data/period-city/bake-overrides.json": "9b8099ba648b8f8c25904eeae878018a08e86f93b40476fdae17eb70653fe520",
+    "data/ctrn-venice.json.gz": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce",
+    "data/district-work/san-polo-market-1997.json": "3e8ac803e737d9df947ef410d9278d09fb968a5e44140652bdd8b123a8e8ec34",
+    "src/evidence-landmarks.js": "c6b0437b732b8ace5f8070723c5a1fefec54c498ddc494839c50aac903300b60",
+    "src/pipeline-evidence.js": "a70b12fa4ac36b72c1261fbac0b686ab4bbdb0b38b934ba96425f0d1c7a61f42",
+    "public/city/tiles/16 (sorted path and bytes)": "e7a728e6d19149b94b5d7bd48f9477631e3ac98cb39ab718376d536c09951e28"
+  },
+  "scope": "Editor sample audit: 48 ordinary walls drawn by auditPlan and all 9 mandatory records, six attributes each, traced to their sources.",
+  "run": "san-polo-today-wave2-c0246a4b",
+  "drawFile": "/reviews/ordinary/san-polo-today.json",
+  "method": {
+    "en": "Heights were traced from the tile to the Today lookup or the CTRN eaves. Every sampled outline was overlaid on the 9 July 1998 and 2012 orthophotos, and each CTRN wall was compared with its stored survey ring.",
+    "it": "Le altezze sono state ricondotte dalla tessera alla tabella di Oggi o alla gronda CTRN. Ogni sagoma campionata è stata sovrapposta alle ortofoto del 9 luglio 1998 e del 2012 e ogni muro CTRN è stato confrontato con l’anello di rilievo memorizzato."
+  },
+  "thresholdFailedAttributeFraction": 0.02,
+  "score": {
+    "status": "corrections-required",
+    "expected": 342,
+    "checked": 342,
+    "failed": 78,
+    "failureRate": 0.2281
+  },
+  "failuresByAttribute": {
+    "footprint": 35,
+    "roof": 36,
+    "appearance": 3,
+    "date": 2,
+    "height": 2
+  },
+  "failures": [
+    {
+      "id": "ctrn-2848314-8a4fb30043a6019d",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 1. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2848314 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2848314-8a4fb30043a6019d",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 1. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ctrn-2849948-539fb20b168241ee",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 2. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2849948 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2849948-539fb20b168241ee",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 2. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ctrn-2838281-178c9ad37370957b",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 3. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2838281 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2838281-178c9ad37370957b",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 3. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ctrn-2833660-980d6924537db34e",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 5. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2833660 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2833660-980d6924537db34e",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 5. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ctrn-2843430-10783b10f3017a21",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 6. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2843430 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2843430-10783b10f3017a21",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 6. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ctrn-2841319-561f8721f30c68c1",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 7. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841319 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2841319-561f8721f30c68c1",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 7. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ctrn-2838482-df578bc0335f1f2d",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 8. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2838482 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (8 vertices, intersection over union 0.788 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2838482-df578bc0335f1f2d",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 8. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ctrn-2833940-7d7eab5d28368bcd",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 10. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2833940 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2833940-7d7eab5d28368bcd",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 10. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ctrn-2846321-3ffa604bd41995fc",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 11. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846321 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2846321-3ffa604bd41995fc",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 11. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ctrn-2842270-416d6d79b58ff1fa",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 12. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2842270 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2842270-416d6d79b58ff1fa",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 12. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ctrn-2840566-6a36f08f5a263b83",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 13. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2840566 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (4 vertices, intersection over union 0.985 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2840566-6a36f08f5a263b83",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 13. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ctrn-2847505-420cf8c8d2d7378a",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 14. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2847505 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2847505-420cf8c8d2d7378a",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 14. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ctrn-2834509-22e2fe43788fc18a",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 15. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2834509 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2834509-22e2fe43788fc18a",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 15. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ctrn-2843813-f8b5fe5341cf23ff",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 16. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2843813 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2843813-f8b5fe5341cf23ff",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 16. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ctrn-2847033-66d9fec9d4ef330a",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 18. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2847033 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (4 vertices, intersection over union 0.973 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2847033-66d9fec9d4ef330a",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 18. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ctrn-2841445-a62d525d43236258",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 19. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841445 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2841445-a62d525d43236258",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 19. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ctrn-2844109-d50eefecdc583373",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 20. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2844109 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2844109-d50eefecdc583373",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 20. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ctrn-2841133-6ad54b188eb769ed",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 21. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841133 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2841133-6ad54b188eb769ed",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 21. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ctrn-2846305-05a528b2343ed559",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 22. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846305 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (4 vertices, intersection over union 0.396 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2846305-05a528b2343ed559",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 22. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ctrn-2841435-1de14e54171b8b40",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 23. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841435 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2841435-1de14e54171b8b40",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 23. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ctrn-2838481-a85cf6c86ea4a509",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 26. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2838481 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (6 vertices, intersection over union 0.985 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2838481-a85cf6c86ea4a509",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 26. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ctrn-2842032-f584e2b0f6e345e3",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 28. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2842032 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2842032-f584e2b0f6e345e3",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 28. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ctrn-2834520-148714155051d8c8",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 30. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2834520 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (3 vertices, intersection over union 0.491 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2834520-148714155051d8c8",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 30. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "osm-8156214902-98e771def32ff67f",
+      "attribute": "appearance",
+      "grade": "C",
+      "record": "Draw 31. Fails. OSM way 815621490 is a 34 m building part with a pyramidal tiled roof, the top of the San Giovanni Elemosinario bell tower at 12.33231, 45.43805. The card gives it a house (casa) façade with a ground-floor door and evenly spaced windows."
+    },
+    {
+      "id": "ctrn-2846303-ea0346073236c3a3",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 32. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846303 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2846303-ea0346073236c3a3",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 32. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ctrn-2841221-e20c7ecec62bee5e",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 33. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841221 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2841221-e20c7ecec62bee5e",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 33. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ctrn-2846142-de82ab990645c60f",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 34. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846142 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2846142-de82ab990645c60f",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 34. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ctrn-2838472-0f1c060064aa6f2a",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 38. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2838472 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2838472-0f1c060064aa6f2a",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 38. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ctrn-2842035-3b58608b34d45aa9",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 39. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2842035 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2842035-3b58608b34d45aa9",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 39. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ctrn-2841256-50d28a4d8cf808c0",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 40. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841256 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2841256-50d28a4d8cf808c0",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 40. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ctrn-2841087-bb11d8bc2ece93ef",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 41. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841087 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (4+3 vertices, intersection over union 0.74 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2841087-bb11d8bc2ece93ef",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 41. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ctrn-2840498-3e44d33cd98f49a0",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 43. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2840498 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2840498-3e44d33cd98f49a0",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 43. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ctrn-2847090-25e46aa8f22c090f",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 44. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2847090 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2847090-25e46aa8f22c090f",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 44. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ctrn-2846998-60543348715ed2e9",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 45. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846998 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2846998-60543348715ed2e9",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 45. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ctrn-2839331-f56b11722a784f9e",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 47. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2839331 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2839331-f56b11722a784f9e",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 47. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ctrn-2841835-229de35b19841859",
+      "attribute": "footprint",
+      "grade": "C",
+      "record": "Draw 48. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841835 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+    },
+    {
+      "id": "ctrn-2841835-229de35b19841859",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 48. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+    },
+    {
+      "id": "ponte-di-rialto",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Detailed site. Fails. The roof row cites only Italia.it (rialto-size), which does not describe the shop-row or central roofs; no dated depiction of the roofs is cited for this edition (correction rialto-roof-source)."
+    },
+    {
+      "id": "ponte-di-rialto-1590",
+      "attribute": "date",
+      "grade": "C",
+      "record": "Dated event. Fails the date standard (one primary record or two independent sources). The only account is Conoscere Venezia quoting the chronicle cited by Malgarotto: pedestrians crossed in August 1590. Other secondary accounts give the completion as 1588–1592 (Veneziaunica), 1591 or 1592 (rialto-bridge.com) or 1588–1591 (English Wikipedia, Antonio da Ponte), so the date is not corroborated. Status record-needed."
+    },
+    {
+      "id": "ponte-di-rialto-1592",
+      "attribute": "date",
+      "grade": "C",
+      "record": "Dated event. Fails the date standard. Only Conoscere Venezia (Malgarotto) dates the completion of the 24 shops to 1592; the accounts above disagree on 1591 or 1592 for the end of the works. Status record-needed."
+    },
+    {
+      "id": "osm-20223010-54bfc881731a438c",
+      "attribute": "height",
+      "grade": "D",
+      "record": "Fails the grade D rule. The wall keeps the 15 m atlas-modern-massing height at D, but OSM tags building:levels=4 and the Today pipeline gives 15.08 m at C (data/period-city/today-heights.json.gz)."
+    },
+    {
+      "id": "osm-20223010-54bfc881731a438c",
+      "attribute": "appearance",
+      "grade": "D",
+      "record": "Fails the grade D rule. The record says the finish remains unresolved and grades it D, but the Palazzo dei Dieci Savi is photographed and the type-and-palette rule gives C."
+    },
+    {
+      "id": "osm-20223010-ab252193576053e7",
+      "attribute": "height",
+      "grade": "D",
+      "record": "Fails the grade D rule. The 15 m wall is graded D, but OSM tags building:levels=4 and the Today pipeline gives 15.08 m at C."
+    },
+    {
+      "id": "osm-20223010-ab252193576053e7",
+      "attribute": "appearance",
+      "grade": "D",
+      "record": "Fails the grade D rule. Generic materials are graded D where the type-and-palette rule gives C."
+    }
+  ],
+  "flags": [
+    {
+      "draw": 24,
+      "id": "osm-19269730-8121bd5bf5be3395",
+      "en": "The type median 13.99 m lies 5.36 m below CTRN unit 2845293, which covers 31% of the wall.",
+      "it": "La mediana di tipo di 13,99 m è 5,36 m sotto l’unità CTRN 2845293, che copre il 31% del muro."
+    },
+    {
+      "draw": 35,
+      "id": "osm-19269730-3da0fd2de4db98aa",
+      "en": "The 23.2 m block median exceeds the only overlapping CTRN unit (14.35 m, 3% of the wall).",
+      "it": "La mediana d’isolato di 23,2 m supera l’unica unità CTRN sovrapposta (14,35 m, 3% del muro)."
+    }
+  ],
+  "crossDistrict": "Castello Today and Dorsoduro Today hold their survey triangles. Open PR #245 traced its 34 sampled Santa Croce triangles to the same generalized source and accepted their schematic roofs on that basis. This audit holds them because the rendered outline does not represent the surveyed footprint, and the 1998 and 2012 overlays show its diagonals crossing roof planes.",
+  "bakeCorrections": [
+    {
+      "id": "ctrn-triangles",
+      "attribute": "footprint, roof",
+      "count": 617,
+      "ids": [
+        "ctrn-2828440-7afbdf1206261c76",
+        "ctrn-2828441-005dd46ab90ddca9",
+        "ctrn-2833660-980d6924537db34e",
+        "ctrn-2833666-b89e543f6a14635f",
+        "ctrn-2833669-2bee457d82d3fab3",
+        "ctrn-2833674-ee0afe3270f53d64",
+        "ctrn-2833931-cdccdd53fedc09fc",
+        "ctrn-2833933-d3c7f54dabd8a686",
+        "ctrn-2833940-7d7eab5d28368bcd",
+        "ctrn-2833942-ed67718905b675e6",
+        "ctrn-2833945-d16bfe1849213aa3",
+        "ctrn-2833949-7dab02b2f435dd47",
+        "ctrn-2834507-b26de115b26ba43f",
+        "ctrn-2834509-22e2fe43788fc18a",
+        "ctrn-2834515-699ef6e107673eea",
+        "ctrn-2834518-3e7184f1f45112a4",
+        "ctrn-2834519-af23bf28d8cfb454",
+        "ctrn-2834520-148714155051d8c8",
+        "ctrn-2836295-f4c07e7d7d2e9f4c",
+        "ctrn-2836871-65d99800cc666b1b",
+        "ctrn-2836880-c13522683f08a12f",
+        "ctrn-2836889-075b33c363164989",
+        "ctrn-2836990-3689cd5ee160ee95",
+        "ctrn-2836992-9268269f8dce7b89",
+        "ctrn-2836996-b75699068d646607",
+        "ctrn-2836997-c0992d23c7c9fc68",
+        "ctrn-2837008-ae1df86ac5977843",
+        "ctrn-2837009-7b10e68e415e4cf9",
+        "ctrn-2837016-0a8d7e9cfbe016e8",
+        "ctrn-2837059-f854d0e969a7536d",
+        "ctrn-2837063-af0cdc134ce366d2",
+        "ctrn-2837067-ef07f337a826d986",
+        "ctrn-2837072-50172dc32580d162",
+        "ctrn-2837075-be681888102b8bd2",
+        "ctrn-2837077-c58c71df9975714c",
+        "ctrn-2837078-745501a2295fa528",
+        "ctrn-2837083-6f167952027ae9b3",
+        "ctrn-2837089-19f9a8ec081998e1",
+        "ctrn-2837102-aa5794ecf44466e0",
+        "ctrn-2837120-e45eab51cc59680a",
+        "ctrn-2837314-9af1eb40f3a57a58",
+        "ctrn-2837326-05e5941da631dcbb",
+        "ctrn-2837330-16a2bdb554853957",
+        "ctrn-2837333-f096e55c3ffbf5d5",
+        "ctrn-2837337-632fa4d17c0443f1",
+        "ctrn-2837339-d4f0a4f7731c4646",
+        "ctrn-2837340-6ecfdd3cbb111394",
+        "ctrn-2837342-37d898699915a112",
+        "ctrn-2837346-bdacd9e27deea9b9",
+        "ctrn-2837363-a5710a01603573db",
+        "ctrn-2837365-45c1baba38e0cd28",
+        "ctrn-2837368-8e920e9357096e80",
+        "ctrn-2837437-761ad2847aa372b5",
+        "ctrn-2837439-5ae723fb4394b669",
+        "ctrn-2837442-ebe29a44b6ea386a",
+        "ctrn-2837447-213aeb60b7f225ef",
+        "ctrn-2837663-ef4a3fa40b12f661",
+        "ctrn-2837667-2e08cf619fc8a413",
+        "ctrn-2837671-90ef9cb90fbd8b50",
+        "ctrn-2837674-5c95a306df75fb9c",
+        "ctrn-2837682-a1feb1d9de59b35a",
+        "ctrn-2837684-8787e9fd6fab595d",
+        "ctrn-2837712-aee837969788b57e",
+        "ctrn-2837715-cd8f4b6fb23b4610",
+        "ctrn-2837728-8c359973789cceb2",
+        "ctrn-2837767-d2ce33dccb0ab906",
+        "ctrn-2837772-c0d082814af60b77",
+        "ctrn-2838222-40955a21392b3bd2",
+        "ctrn-2838232-9d8af17199b26e69",
+        "ctrn-2838234-db4aaf580b667959",
+        "ctrn-2838273-5ac21a60d105b819",
+        "ctrn-2838276-bb6f935b14f5447a",
+        "ctrn-2838281-178c9ad37370957b",
+        "ctrn-2838303-b7b5290387007f5a",
+        "ctrn-2838304-8d87fcc7217cab3a",
+        "ctrn-2838308-a9f0387943c23689",
+        "ctrn-2838311-7f607c653c1cbcb9",
+        "ctrn-2838314-8dceb0df5c7465cb",
+        "ctrn-2838456-3f7176b9696a84a7",
+        "ctrn-2838472-0f1c060064aa6f2a",
+        "ctrn-2838473-e74948b56902663c",
+        "ctrn-2838476-152a7b9b98e98cf5",
+        "ctrn-2838477-62b980cb48097283",
+        "ctrn-2838478-df1e8ede614449a0",
+        "ctrn-2838481-a85cf6c86ea4a509",
+        "ctrn-2838482-df578bc0335f1f2d",
+        "ctrn-2838487-1e58504b2aeb0ea3",
+        "ctrn-2838498-eb130809b163c8c1",
+        "ctrn-2838501-9afa0ef774cfbca7",
+        "ctrn-2838524-758a0e302ac5d78b",
+        "ctrn-2838532-f27c28077fb0b463",
+        "ctrn-2838538-90eaa6bb13b53c2c",
+        "ctrn-2838628-9619f03e606d7139",
+        "ctrn-2838629-6c5e60d0b87821f1",
+        "ctrn-2838645-bffd1729b511f2ae",
+        "ctrn-2838649-09f3368a1e2543fa",
+        "ctrn-2838650-c9fa1d4540f4413f",
+        "ctrn-2838651-1f5eb1f1bb51bf6b",
+        "ctrn-2838656-9babe0f073f3fd2b",
+        "ctrn-2838918-6503f278b992bfdc",
+        "ctrn-2838919-26eeccb29421c85e",
+        "ctrn-2838926-ccdad7d20a66d12b",
+        "ctrn-2838927-aacbe3cf1da2eebc",
+        "ctrn-2838931-dc001f5c64b7a0ad",
+        "ctrn-2838938-5613bb3b96a44f8c",
+        "ctrn-2838939-022e92062dbdfdda",
+        "ctrn-2838940-fd1dcbe1c7b0e003",
+        "ctrn-2839319-239a1a487b99b577",
+        "ctrn-2839320-2e19862e1146db92",
+        "ctrn-2839325-014a776511c939a7",
+        "ctrn-2839331-f56b11722a784f9e",
+        "ctrn-2839333-00c4fbff4a55f67a",
+        "ctrn-2839339-67425f569725bd38",
+        "ctrn-2839341-c1fe9b9d4199246e",
+        "ctrn-2839648-28956c4b943cc1e5",
+        "ctrn-2839862-9a45085a3fd02381",
+        "ctrn-2839863-9317a714d90a4951",
+        "ctrn-2839871-3e71c067bc3e21b0",
+        "ctrn-2839873-51049348e16c06e0",
+        "ctrn-2839880-f5a5cac983875cc4",
+        "ctrn-2839895-7ba411497bf4a7d8",
+        "ctrn-2839897-650270c1a4bad580",
+        "ctrn-2839898-42ef45784d285073",
+        "ctrn-2839904-14f659043603b8dc",
+        "ctrn-2839984-c58f79452f464e72",
+        "ctrn-2840011-d5197a5a14066c5f",
+        "ctrn-2840012-c11407ed28aae652",
+        "ctrn-2840014-5404d7acef1c2cc8",
+        "ctrn-2840018-05ce37739069423b",
+        "ctrn-2840022-6dd14f7531d98ee1",
+        "ctrn-2840023-a9ec60f558af6c29",
+        "ctrn-2840028-fff939b59271a812",
+        "ctrn-2840146-c482de976fa3fc00",
+        "ctrn-2840148-b4882540bd176608",
+        "ctrn-2840151-84d5e4ef24ede813",
+        "ctrn-2840201-fe4d93d21f73509d",
+        "ctrn-2840202-17024b34912e71a0",
+        "ctrn-2840204-1c40b895e535ceee",
+        "ctrn-2840205-92c381b2f93a0d0c",
+        "ctrn-2840207-9ee5a0a7738b625c",
+        "ctrn-2840210-e03aa02f3a9bb952",
+        "ctrn-2840217-ee32a778f647f918",
+        "ctrn-2840249-629e1bafa4a091f0",
+        "ctrn-2840253-74ccee6aa8e55cf2",
+        "ctrn-2840254-d32485553e1e4b62",
+        "ctrn-2840262-a9541d4321d72ac1",
+        "ctrn-2840275-87ba7a9a5e613c6d",
+        "ctrn-2840314-0335e6970578d6f8",
+        "ctrn-2840321-bf0d9910b4f1992a",
+        "ctrn-2840324-ba59826c3c0973c6",
+        "ctrn-2840325-29b924318c7cba57",
+        "ctrn-2840331-8e1df05dfca46218",
+        "ctrn-2840333-57ede843526300d5",
+        "ctrn-2840334-0adfe12176fc5781",
+        "ctrn-2840337-8d9dcff796e37830",
+        "ctrn-2840339-e9a60b891df5ca89",
+        "ctrn-2840341-08d0450b717ceee7",
+        "ctrn-2840349-26d143bb69af1c04",
+        "ctrn-2840351-98a90162e408eb09",
+        "ctrn-2840353-b944681b00524268",
+        "ctrn-2840356-62aabf501eb3a3af",
+        "ctrn-2840357-21245985a0a8a6d2",
+        "ctrn-2840383-5bf5348239f27625",
+        "ctrn-2840384-7cdb73eb7ef14061",
+        "ctrn-2840385-ed77818a8be64ad0",
+        "ctrn-2840395-74af7347aedcf662",
+        "ctrn-2840400-960110ed16c6132c",
+        "ctrn-2840406-2851a892acad3264",
+        "ctrn-2840415-09bdb6aeca86b17b",
+        "ctrn-2840420-c3270717c7ecc994",
+        "ctrn-2840421-f887a2a368be5aa9",
+        "ctrn-2840422-d83099efe1a1f996",
+        "ctrn-2840432-07695a26c53fe624",
+        "ctrn-2840438-618fe1de13adce83",
+        "ctrn-2840443-0eac014d3a004ef8",
+        "ctrn-2840456-b2020cb627509320",
+        "ctrn-2840460-c53f4b2177a260e1",
+        "ctrn-2840463-262ea37edf80c2c7",
+        "ctrn-2840468-f2db4ad498e0b3b5",
+        "ctrn-2840470-1b29875d59267bd1",
+        "ctrn-2840476-30b156af47da9080",
+        "ctrn-2840497-375ca9556dc565e2",
+        "ctrn-2840498-3e44d33cd98f49a0",
+        "ctrn-2840502-3d654ac12cf19be6",
+        "ctrn-2840508-0bfbd23e5c8db7ae",
+        "ctrn-2840509-799e5fa81fb04aa8",
+        "ctrn-2840511-b31280905c5badbd",
+        "ctrn-2840514-fc94bdeea8a8a386",
+        "ctrn-2840519-b57d0aea2ddc90f0",
+        "ctrn-2840521-c7d0c36a355619d2",
+        "ctrn-2840523-c5ffec059c9bf3cb",
+        "ctrn-2840525-2d5f515a24903ee1",
+        "ctrn-2840529-669b1b6a9e64a815",
+        "ctrn-2840531-3dd2f8891d2e9116",
+        "ctrn-2840545-845bf9c2c02ac41e",
+        "ctrn-2840563-4180a29d4b524f90",
+        "ctrn-2840566-6a36f08f5a263b83",
+        "ctrn-2840816-1c370d50ad45b0f3",
+        "ctrn-2840818-5bf6d2e864bc8bf9",
+        "ctrn-2840823-bcca3c0c1392ffd4",
+        "ctrn-2841079-0ddbe5e3d6ebf405",
+        "ctrn-2841085-ba123029b767581e",
+        "ctrn-2841087-bb11d8bc2ece93ef",
+        "ctrn-2841094-14da0bc71f8aeb4a",
+        "ctrn-2841096-6cefdb6570cf78a0",
+        "ctrn-2841104-868411e9dbd53565",
+        "ctrn-2841105-21b5603b149fb144",
+        "ctrn-2841120-855f66f16842694c",
+        "ctrn-2841121-7bfc3e40be95a38d",
+        "ctrn-2841124-c317a9eb91d07952",
+        "ctrn-2841125-2c63be199a32fbe8",
+        "ctrn-2841126-053ca66c22771686",
+        "ctrn-2841129-d6eab74c49389dd0",
+        "ctrn-2841130-39c677c9bcc990f5",
+        "ctrn-2841133-6ad54b188eb769ed",
+        "ctrn-2841146-0a3cd4c38c0e8c5a",
+        "ctrn-2841157-ae2191658175a53e",
+        "ctrn-2841165-5896b84e02f3ba79",
+        "ctrn-2841167-1051136bee6b9b32",
+        "ctrn-2841179-b2f0b724c66fe0f0",
+        "ctrn-2841183-36a86ff851154489",
+        "ctrn-2841184-56d8c0d74a863a97",
+        "ctrn-2841192-fd2e6e06a2a8e0ea",
+        "ctrn-2841196-d52c7306aed693b2",
+        "ctrn-2841198-e065ba43c7166918",
+        "ctrn-2841200-1977696a14053c4c",
+        "ctrn-2841211-50d4b7a0d8302ae2",
+        "ctrn-2841215-0956b48eabf0c2bb",
+        "ctrn-2841217-f4da54bbc9bb90a8",
+        "ctrn-2841218-3aa40d90d5c3f541",
+        "ctrn-2841220-dc172a396d607e0e",
+        "ctrn-2841221-e20c7ecec62bee5e",
+        "ctrn-2841222-288a3079e1e15ca3",
+        "ctrn-2841228-f3496b838beac9e5",
+        "ctrn-2841230-c5d621371634dbb6",
+        "ctrn-2841231-ac7ad4f7e878eb5d",
+        "ctrn-2841243-e8db04b6752c765a",
+        "ctrn-2841250-dca9453ed5373e41",
+        "ctrn-2841256-50d28a4d8cf808c0",
+        "ctrn-2841261-cc6d8b64daa19df5",
+        "ctrn-2841271-cb6b8a666cceed6b",
+        "ctrn-2841289-61dd467a52b2793d",
+        "ctrn-2841301-2c66aac0bc603d9d",
+        "ctrn-2841306-8cd2ed1963297d13",
+        "ctrn-2841319-561f8721f30c68c1",
+        "ctrn-2841327-0fbcfbd624bf00e2",
+        "ctrn-2841329-e938573c81a7405b",
+        "ctrn-2841330-1d9e6d623a941b53",
+        "ctrn-2841332-b80d3eee903c5c48",
+        "ctrn-2841336-a624a36115c75bec",
+        "ctrn-2841337-7879b63223858a9b",
+        "ctrn-2841338-b365d789d0a887fd",
+        "ctrn-2841356-aa79c972b78caa2f",
+        "ctrn-2841380-b0bcadef75baa304",
+        "ctrn-2841391-d7efcdf5010ef63b",
+        "ctrn-2841394-a247a2b3ca6640c9",
+        "ctrn-2841401-acfcce1f3716022d",
+        "ctrn-2841408-7b4c8555174735a1",
+        "ctrn-2841409-6e0f597709a0f5fe",
+        "ctrn-2841410-58dfe082606d1ad5",
+        "ctrn-2841412-b30f50d9cec91250",
+        "ctrn-2841414-b6b919181f8a8299",
+        "ctrn-2841415-f978a6913a9abe02",
+        "ctrn-2841428-a7e6b1d393a2981f",
+        "ctrn-2841435-1de14e54171b8b40",
+        "ctrn-2841436-6211fab649bbed9e",
+        "ctrn-2841442-388000a9f39a821e",
+        "ctrn-2841445-a62d525d43236258",
+        "ctrn-2841447-34fff9b3a6c43a46",
+        "ctrn-2841448-5b69760039887070",
+        "ctrn-2841450-66a74352875846f0",
+        "ctrn-2841459-649eb166b7e050c6",
+        "ctrn-2841473-b77792bc7f72e126",
+        "ctrn-2841474-35eef1c9702db6d4",
+        "ctrn-2841475-e6da891a795ef23a",
+        "ctrn-2841476-ac5bfa9000af694f",
+        "ctrn-2841479-d502a1f44c473982",
+        "ctrn-2841483-7bf16567cbb72d0f",
+        "ctrn-2841485-411124c8e954230b",
+        "ctrn-2841487-aa99690568af4aca",
+        "ctrn-2841494-b1dd2fb891d20dc1",
+        "ctrn-2841497-69b706078055e624",
+        "ctrn-2841507-bb47bca0873948d2",
+        "ctrn-2841510-38262b596146883c",
+        "ctrn-2841513-7dd49918b1dd81d4",
+        "ctrn-2841526-0d1a7d35626aa5c6",
+        "ctrn-2841533-ad9677b712ccec75",
+        "ctrn-2841540-84dd449bf5b3d31b",
+        "ctrn-2841552-ce0ebe5374e91054",
+        "ctrn-2841554-9793d7bcce013200",
+        "ctrn-2841557-7e58568af5dfeef1",
+        "ctrn-2841569-69c1c61133cd6136",
+        "ctrn-2841570-b52442516cba9091",
+        "ctrn-2841571-0db798c99d39e624",
+        "ctrn-2841578-52a2f4a846214aab",
+        "ctrn-2841586-44402c13965e8c9f",
+        "ctrn-2841587-ca156c1f0c0bda8b",
+        "ctrn-2841591-2d506ebd208fd833",
+        "ctrn-2841593-451827762a2ce05f",
+        "ctrn-2841609-3f671b08c9e66ee1",
+        "ctrn-2841610-03224705436645d4",
+        "ctrn-2841611-ce821f0fd2a4104f",
+        "ctrn-2841612-af5e8ba0f45ee9c3",
+        "ctrn-2841617-9533487d314eb46a",
+        "ctrn-2841618-1f46002c3724cf37",
+        "ctrn-2841619-62366fca6ba31b28",
+        "ctrn-2841816-3bacd67bcbf37d04",
+        "ctrn-2841823-3078a08d2b653016",
+        "ctrn-2841828-a6af5f90e4d92620",
+        "ctrn-2841831-4b061908bf2354b8",
+        "ctrn-2841835-229de35b19841859",
+        "ctrn-2841836-8265c583b62eb67d",
+        "ctrn-2841841-d3f6710ec90d4206",
+        "ctrn-2841844-02067ea597659917",
+        "ctrn-2841845-9b61734a1a711074",
+        "ctrn-2841847-3dad2388911c7d10",
+        "ctrn-2841991-4ff80f989151193e",
+        "ctrn-2841992-bf8c314c5f71ddf0",
+        "ctrn-2842026-adf35d2db093d20c",
+        "ctrn-2842032-f584e2b0f6e345e3",
+        "ctrn-2842033-8336907915c923ee",
+        "ctrn-2842035-3b58608b34d45aa9",
+        "ctrn-2842036-2e67b736a8ba5baa",
+        "ctrn-2842063-07c19c4c114b76df",
+        "ctrn-2842068-9b34352f4b356d04",
+        "ctrn-2842086-8704aef856304a85",
+        "ctrn-2842087-680e7e15e0bf20d9",
+        "ctrn-2842104-6e0a39c5bcfc0ec2",
+        "ctrn-2842105-db19ab80586380a6",
+        "ctrn-2842110-e80e51f003f1e4cf",
+        "ctrn-2842120-9c1791024ed55742",
+        "ctrn-2842152-dfe33be1355f8d9d",
+        "ctrn-2842154-962ab5d853aaa259",
+        "ctrn-2842157-e8ad378d6d1c9593",
+        "ctrn-2842160-445cd6bb18b68560",
+        "ctrn-2842161-bf1659ef84d13c3a",
+        "ctrn-2842169-ffdf68a7c1412c86",
+        "ctrn-2842171-fb6a27d9542fbfbe",
+        "ctrn-2842270-416d6d79b58ff1fa",
+        "ctrn-2842274-441c460e27839a13",
+        "ctrn-2842291-8b41051fc2947eb1",
+        "ctrn-2842868-27f03cfc3e3cbab4",
+        "ctrn-2843159-b23fd98c1802ff42",
+        "ctrn-2843164-9e370a3ec4b06586",
+        "ctrn-2843414-1b371968994ac993",
+        "ctrn-2843417-72cccfbeb1e52084",
+        "ctrn-2843418-0871923cd206f696",
+        "ctrn-2843421-54b90429864aa9ab",
+        "ctrn-2843424-9337c72d24a9ee46",
+        "ctrn-2843426-b56623fbbd8db3ad",
+        "ctrn-2843430-10783b10f3017a21",
+        "ctrn-2843439-e53e53781907bed5",
+        "ctrn-2843452-eecd825949fe25f4",
+        "ctrn-2843455-471510098541c8c0",
+        "ctrn-2843456-ac915b600e00a38e",
+        "ctrn-2843458-5c65814bffb76ca0",
+        "ctrn-2843465-191c106807ab74ec",
+        "ctrn-2843470-2272c2312dead230",
+        "ctrn-2843473-030dcf4cf849cf1c",
+        "ctrn-2843484-11a15e11c5caaabd",
+        "ctrn-2843495-0bcfa96bfeb8a2df",
+        "ctrn-2843498-69be375e4e6739e2",
+        "ctrn-2843500-13a3af5af71ea4a9",
+        "ctrn-2843507-4b390a522bf8a042",
+        "ctrn-2843515-50d444e40dee1a5a",
+        "ctrn-2843528-15ccfd6d002cc8f8",
+        "ctrn-2843533-e3728fda14828f7e",
+        "ctrn-2843535-edff17a22472e12f",
+        "ctrn-2843562-2d6d40e150d33aae",
+        "ctrn-2843813-f8b5fe5341cf23ff",
+        "ctrn-2843944-725d21c43d5d1e6e",
+        "ctrn-2843950-eabf8ae2f5288244",
+        "ctrn-2843951-b0c8493675b72711",
+        "ctrn-2843952-c3239a7387a125b2",
+        "ctrn-2843956-8f91a58da6bb9d47",
+        "ctrn-2843960-3bcad73c8aa0a32d",
+        "ctrn-2843964-25f7568c4d1cebd2",
+        "ctrn-2844037-4b51482b9b8161e0",
+        "ctrn-2844042-e3e309facf4b786d",
+        "ctrn-2844054-62eb98ae0efc5da2",
+        "ctrn-2844069-69285bf30825663f",
+        "ctrn-2844072-168879d2cf188211",
+        "ctrn-2844080-0b3252dd31c820d9",
+        "ctrn-2844086-351d729f54f67fc5",
+        "ctrn-2844090-a7333e018c56bbb8",
+        "ctrn-2844102-4001a64a63ba8068",
+        "ctrn-2844104-e88d29ec59f7d7f9",
+        "ctrn-2844105-c0d2962dc411c3f8",
+        "ctrn-2844108-6c4f64eb18d6983c",
+        "ctrn-2844109-d50eefecdc583373",
+        "ctrn-2844118-f1f27e0bb293a9ca",
+        "ctrn-2844126-3fffabd1f184ff28",
+        "ctrn-2844127-e7f9a6e2fb478f17",
+        "ctrn-2844130-bd0108d4978ad89d",
+        "ctrn-2844141-ad46b3d3e67359bf",
+        "ctrn-2844194-2edd491415deabe1",
+        "ctrn-2844196-ce940d86e7b1c3e6",
+        "ctrn-2844199-cd2fed7bf794d444",
+        "ctrn-2844716-ebb20137bcf91d59",
+        "ctrn-2845194-f4ec0604bf146dc4",
+        "ctrn-2845196-94649a589060e676",
+        "ctrn-2845276-31cdda03d2f62874",
+        "ctrn-2845280-134a8a9101b0ec86",
+        "ctrn-2845283-2dc3d58b49d359ba",
+        "ctrn-2845284-ed939ba5ec12f8ff",
+        "ctrn-2845291-df575a8b63ab8b33",
+        "ctrn-2845294-8b885464e581032b",
+        "ctrn-2845296-cd26cffaa2c7a122",
+        "ctrn-2845298-2e5a44c8d1bc1d6c",
+        "ctrn-2845661-d2eb5becb0705a7d",
+        "ctrn-2845664-871edde9c324a749",
+        "ctrn-2845669-63e97b09eb79b719",
+        "ctrn-2845673-b781daca3d725415",
+        "ctrn-2845680-81b9d6e354796c64",
+        "ctrn-2845681-0b6f6951e335447a",
+        "ctrn-2845683-936ec5fc84720363",
+        "ctrn-2845738-7e74ae803eeccd19",
+        "ctrn-2846132-22c88f43d8b39ae9",
+        "ctrn-2846142-de82ab990645c60f",
+        "ctrn-2846143-c51ace03baccc769",
+        "ctrn-2846297-05f3d3cdeca89569",
+        "ctrn-2846301-45cd7cf8ec574328",
+        "ctrn-2846303-ea0346073236c3a3",
+        "ctrn-2846305-05a528b2343ed559",
+        "ctrn-2846309-3eb2aaeee5413170",
+        "ctrn-2846319-b5b2478018ab74c8",
+        "ctrn-2846320-36f4182ba458788c",
+        "ctrn-2846321-3ffa604bd41995fc",
+        "ctrn-2846322-99dd3794f4fee894",
+        "ctrn-2846323-031647d240f92dcf",
+        "ctrn-2846346-377f2c9e1d077c57",
+        "ctrn-2846348-c9530791f9c68c32",
+        "ctrn-2846351-fdbb02ab852c9fa7",
+        "ctrn-2846775-3a7ae6976a9f7504",
+        "ctrn-2846779-731e9afbf5192d46",
+        "ctrn-2846780-30f0097dc18bf765",
+        "ctrn-2846782-1f149e13ef4b6239",
+        "ctrn-2846786-bdf0d703d390251b",
+        "ctrn-2846788-504ca99824570b0a",
+        "ctrn-2846792-aa2b4704f5f37a6f",
+        "ctrn-2846793-1a59b5e861678d6b",
+        "ctrn-2846795-c470d13d850a44e8",
+        "ctrn-2846796-89c91112668357e7",
+        "ctrn-2846962-8622a9d6099f1b42",
+        "ctrn-2846968-7b1557233f8f4a7a",
+        "ctrn-2846971-74cc03cb0d6375a3",
+        "ctrn-2846975-9efbefc72719f4de",
+        "ctrn-2846983-eef6acc9427fea7f",
+        "ctrn-2846996-19768f5c3dd2679b",
+        "ctrn-2846998-60543348715ed2e9",
+        "ctrn-2847006-62039110394f8411",
+        "ctrn-2847008-b7d6c104e85a386b",
+        "ctrn-2847018-09e689ccec006958",
+        "ctrn-2847019-47439192e5f4091d",
+        "ctrn-2847022-6abe725dff30dd6b",
+        "ctrn-2847023-d9fb45d8699b7f0e",
+        "ctrn-2847024-f3a686e50c4c717c",
+        "ctrn-2847025-7a9b9b8ef99eb88c",
+        "ctrn-2847027-a1aaea91bff7d737",
+        "ctrn-2847029-87506ce6d20010ba",
+        "ctrn-2847030-bf1c4a49a59d3b02",
+        "ctrn-2847033-66d9fec9d4ef330a",
+        "ctrn-2847034-b7c483e3df46913f",
+        "ctrn-2847089-4c4a0b25e5155dcb",
+        "ctrn-2847090-25e46aa8f22c090f",
+        "ctrn-2847092-6b69a77b5619d522",
+        "ctrn-2847093-8530048a6697318d",
+        "ctrn-2847094-f5eb17b156cd690d",
+        "ctrn-2847099-1c83be8c3eee7bc5",
+        "ctrn-2847144-63c35f7b05dca650",
+        "ctrn-2847146-0f25d46402186140",
+        "ctrn-2847159-fb65d6ef7b19a4b8",
+        "ctrn-2847166-ea938777f6308b88",
+        "ctrn-2847176-3dd02f12abb45858",
+        "ctrn-2847178-9390a3f64d68e6b6",
+        "ctrn-2847180-944381ab16f20861",
+        "ctrn-2847196-6106b5bcdc7f2529",
+        "ctrn-2847200-86afb5fe539604b0",
+        "ctrn-2847204-2add43fa0589fbdd",
+        "ctrn-2847207-901a50a9226d57c0",
+        "ctrn-2847208-00afa0659da5a298",
+        "ctrn-2847209-f2e87c006596757d",
+        "ctrn-2847211-62ce3d968d05f5ba",
+        "ctrn-2847212-5067ee8a7defd697",
+        "ctrn-2847214-4a5049334b2b3b37",
+        "ctrn-2847220-f7df2dacf449c976",
+        "ctrn-2847221-2076223d84c306a8",
+        "ctrn-2847224-54a7d3ddf8263679",
+        "ctrn-2847225-7feb77c337de39ec",
+        "ctrn-2847228-d84e0f189232580e",
+        "ctrn-2847279-c97ff7376454cc55",
+        "ctrn-2847282-5756bac456b6f9d2",
+        "ctrn-2847496-b92ad5cbd0f5a3be",
+        "ctrn-2847498-06c861f071f7a34e",
+        "ctrn-2847501-8c1a86bcca581b6a",
+        "ctrn-2847502-26bc4a503a0b76a3",
+        "ctrn-2847505-420cf8c8d2d7378a",
+        "ctrn-2847508-10514e38126a1d40",
+        "ctrn-2847509-08ad7c852260ac51",
+        "ctrn-2847645-6659de76f7a0dea0",
+        "ctrn-2847648-64714aacb2ec4dee",
+        "ctrn-2847655-3b8b23fc69a54b10",
+        "ctrn-2847660-41d896507b5357eb",
+        "ctrn-2847661-dde73184b155fff0",
+        "ctrn-2847662-fc36570819a7c3b0",
+        "ctrn-2847667-b5ff977c01d6e483",
+        "ctrn-2847670-1fc0dbbddbdf9c13",
+        "ctrn-2847671-65ee18ba489567f2",
+        "ctrn-2847675-7b8b05628e1fc90c",
+        "ctrn-2847681-af02e25503a71676",
+        "ctrn-2847687-d322d5107837cf5a",
+        "ctrn-2847689-8b9e9879eaa03bc9",
+        "ctrn-2847692-44db8002e66e4d57",
+        "ctrn-2847700-8113cc6b4404dce5",
+        "ctrn-2847705-36d017a50a060080",
+        "ctrn-2847706-b8a06ac0a8b1d60b",
+        "ctrn-2847707-32c0e3aafec78119",
+        "ctrn-2847709-133467078b7bc9dd",
+        "ctrn-2847961-75386c56795a84f3",
+        "ctrn-2847962-29a4c6dca6f66670",
+        "ctrn-2847963-462fc861cdccba78",
+        "ctrn-2847968-f8ef762b1b52e873",
+        "ctrn-2847970-1e400b41c908b3f5",
+        "ctrn-2847972-47aeb7e29a1b60ff",
+        "ctrn-2847977-ef3d92922a78b072",
+        "ctrn-2847979-2e7fcec617daba59",
+        "ctrn-2847980-bb03f803a06948ec",
+        "ctrn-2847981-e4d2a498755bdfb7",
+        "ctrn-2847983-7d0a6a66f548d794",
+        "ctrn-2848297-66907fad24b0c229",
+        "ctrn-2848304-d74b46d27a68808e",
+        "ctrn-2848306-2977e2c4b1cfdeac",
+        "ctrn-2848309-97dbdc166fb6ede6",
+        "ctrn-2848310-7c34922f26dcca08",
+        "ctrn-2848313-d5ec48e4f85b5b32",
+        "ctrn-2848314-8a4fb30043a6019d",
+        "ctrn-2848316-5b1d545a3bccc331",
+        "ctrn-2848317-c1d1b8e3a51f4ca3",
+        "ctrn-2848320-3947476556161c83",
+        "ctrn-2848322-49c93a56b3fb10ea",
+        "ctrn-2848323-769543830385740e",
+        "ctrn-2848324-a4fd2a668a45832f",
+        "ctrn-2848326-c6ff2d688d83e7c9",
+        "ctrn-2848327-3946ce7f683b0169",
+        "ctrn-2848328-26c891b9d1a250f8",
+        "ctrn-2848329-510007c64ce778f7",
+        "ctrn-2848330-e11c523836c3b162",
+        "ctrn-2848877-e447302455619066",
+        "ctrn-2848879-f993b2d2224bc17d",
+        "ctrn-2848886-20606e4561852cda",
+        "ctrn-2848887-a5cf8cbf3d18957c",
+        "ctrn-2849703-52ed4183789d0e10",
+        "ctrn-2849710-66ba6af5da218ae8",
+        "ctrn-2849793-2eb9341398e8482e",
+        "ctrn-2849797-7522694858c6b83a",
+        "ctrn-2849804-22d62f426169c54b",
+        "ctrn-2849807-4d6f578bfecbeacb",
+        "ctrn-2849813-7cf30082b1b6580e",
+        "ctrn-2849819-202279a4d77828f1",
+        "ctrn-2849831-1475b001d0364223",
+        "ctrn-2849834-bc33bdbdacb5db42",
+        "ctrn-2849840-bc0dd5b2b035806e",
+        "ctrn-2849841-0b8fbcbc0ed48303",
+        "ctrn-2849842-5615bbc295cdcba6",
+        "ctrn-2849843-d397627ac6fddaed",
+        "ctrn-2849845-5d3d10a51d79c89f",
+        "ctrn-2849846-a424fed64288a70f",
+        "ctrn-2849847-d0723b31d558a062",
+        "ctrn-2849848-91e81115b6b88315",
+        "ctrn-2849850-ec21b57675be1576",
+        "ctrn-2849854-e97b652cacc24126",
+        "ctrn-2849859-659eb74890556896",
+        "ctrn-2849860-3bdd0e7466cec8d6",
+        "ctrn-2849863-3686a7be1cd31c1e",
+        "ctrn-2849864-d138c9894423650c",
+        "ctrn-2849866-9c772fcd520adb67",
+        "ctrn-2849888-b86995634e9671ad",
+        "ctrn-2849891-5d7907000ca46aae",
+        "ctrn-2849892-88ff936a71ce31c1",
+        "ctrn-2849893-ea92fd807ac0525e",
+        "ctrn-2849906-7d7ff3bea4da1f28",
+        "ctrn-2849911-713a28b9ef38f386",
+        "ctrn-2849914-373397a79e67b52d",
+        "ctrn-2849928-4ce6d9e303ef381b",
+        "ctrn-2849930-21a18ad2293dc21f",
+        "ctrn-2849933-30a26155de28c1e5",
+        "ctrn-2849938-cdb2f3a8aea739a6",
+        "ctrn-2849941-6f863fbb1224f561",
+        "ctrn-2849946-72977b4376e0d1fb",
+        "ctrn-2849948-539fb20b168241ee",
+        "ctrn-2849956-9b3142aa814290ab",
+        "ctrn-2849961-1155bb5c33cbfd04",
+        "ctrn-2849962-eb6130269e85cbc9",
+        "ctrn-2849964-33c93edc47a06a69",
+        "ctrn-2849968-06745e0292ea6e51",
+        "ctrn-2849977-cfd8cfa3701bb242",
+        "ctrn-2849980-8a3df7ecb3bc2d97",
+        "ctrn-2849985-a18dd259b1484480",
+        "ctrn-2849990-d7bcd1e2206507d1",
+        "ctrn-2849996-b1cde2102568a8cf",
+        "ctrn-2850005-ea07b6a2cf110276",
+        "ctrn-2850007-c38ccd6a8e43681f",
+        "ctrn-2850011-dcf275263f4635af",
+        "ctrn-2850017-fc23ca598e972862",
+        "ctrn-2850019-78840d3cdf99e0f1",
+        "ctrn-2850024-17dfa72292a5ba30",
+        "ctrn-2850032-9ed37c1548c51dc8",
+        "ctrn-2850033-2474dc20b267ea1a",
+        "ctrn-2850036-8b4b34fa91fd633e",
+        "ctrn-2850041-d1de23a4491eb370",
+        "ctrn-2850045-eb4cdaf1d87f98db",
+        "ctrn-2850046-cb19cc2bbd9509dc",
+        "ctrn-2850050-3833ed987c422474",
+        "ctrn-2850051-ff58c0c9fd7d7826",
+        "ctrn-2850052-e1360864bd22bc11",
+        "ctrn-2850053-9ce802a8e3eadab4",
+        "ctrn-2859930-ea47ca343faff7d0"
+      ],
+      "renderedSample": "Of the 35 sampled units, 28 render their three-vertex source ring unchanged and 7 render a remnant clipped by neighbouring volumes (draws 8, 13, 18, 22, 26, 30, 41; intersection over union 0.40–0.99 with the ring). Both forms derive from the generalized ring.",
+      "fix": {
+        "en": "Re-read ARPAV v_edifici at close scale, as scripts/ctrn-heights.py already does for five Arsenale units, and rebuild the Today CTRN walls from the full outlines. Until then, draw the matched OSM outline with the CTRN eaves (as the 1997 pipeline does) and keep the triangle only as a height source. The ARPAV GeoServer reset every connection on 28 November 2026.",
+        "it": "Rileggere ARPAV v_edifici a scala ravvicinata, come scripts/ctrn-heights.py fa già per cinque unità dell’Arsenale, e ricostruire i muri CTRN di Oggi dai contorni completi. Nel frattempo disegnare la sagoma OSM associata con la gronda CTRN, come fa la pipeline del 1997, e usare il triangolo solo come fonte dell’altezza. Il 28 novembre 2026 il GeoServer ARPAV ha interrotto ogni connessione."
+      }
+    },
+    {
+      "id": "church-part-facade-types",
+      "attribute": "appearance",
+      "ids": [
+        {
+          "id": "osm-8154422202-d4c62db875f9a624",
+          "osm": "way 815442220",
+          "what": "Frari bell tower, top part (min_height 55, height 61, pyramidal metal roof)",
+          "facadeType": "casa",
+          "editions": [
+            "1997",
+            "today"
+          ]
+        },
+        {
+          "id": "osm-8154422150-0217af1ded36a8b9",
+          "osm": "way 815442226",
+          "what": "Frari church part (height 30, gabled tiled roof)",
+          "facadeType": "palazzo",
+          "editions": [
+            "1997",
+            "today"
+          ]
+        },
+        {
+          "id": "osm-1388430950-e98c7e7b8d7dc461",
+          "osm": "way 815455016",
+          "what": "San Rocco church, dome drum (height 26, metal dome)",
+          "facadeType": "casa",
+          "editions": [
+            "1997",
+            "today"
+          ]
+        },
+        {
+          "id": "osm-8154550122-d49104f3144d64fa",
+          "osm": "way 815455012",
+          "what": "San Rocco church part (height 26)",
+          "facadeType": "casa",
+          "editions": [
+            "1997"
+          ]
+        },
+        {
+          "id": "osm-1388437500-a4595043605d1312",
+          "osm": "way 815455017",
+          "what": "San Rocco church part (height 20)",
+          "facadeType": "casa",
+          "editions": [
+            "1997",
+            "today"
+          ]
+        },
+        {
+          "id": "osm-8156214902-98e771def32ff67f",
+          "osm": "way 815621490",
+          "what": "San Giovanni Elemosinario bell tower, top part (height 34, pyramidal tiled roof)",
+          "facadeType": "casa",
+          "editions": [
+            "1997",
+            "today"
+          ]
+        }
+      ],
+      "fix": {
+        "en": "In scripts/period_city/modern.py facade_type(), a building part of an OSM church or bell-tower relation, or a part at least 20 m tall on a footprint under 150 m², should map to none (or tower) instead of casa or palazzo, so the bake draws no house façade on it. Keep the OSM roof:shape (dome, pyramidal) for its roof. Re-bake 1997 and Today.",
+        "it": "In scripts/period_city/modern.py facade_type(), una parte di edificio appartenente a una relazione OSM di chiesa o campanile, o una parte alta almeno 20 m su un’impronta inferiore a 150 m², dovrebbe ricevere none (o tower) invece di casa o palazzo, così che il bake non vi disegni una facciata domestica. Mantenere il roof:shape OSM (cupola, piramide) per la copertura. Rifare il bake del 1997 e di Oggi."
+      }
+    },
+    {
+      "id": "frari-bell-tower-massing",
+      "attribute": "height",
+      "ids": [
+        {
+          "id": "osm-1575710792-f6fa751025c864d2",
+          "what": "Frari bell tower shaft, drawn at the 38 m render-height cap (pipeline row: 13.995 m type median)"
+        },
+        {
+          "id": "osm-8154422202-d4c62db875f9a624",
+          "what": "Frari bell tower top part, drawn from 0 to 61 m although OSM tags min_height 55"
+        }
+      ],
+      "source": {
+        "title": "Basilica dei Frari, Il campanile",
+        "url": "https://www.basilicadeifrari.it/il-campanile/",
+        "read": "2026-11-28",
+        "states": "Built 1361–1396 by Jacopo and Pier Paolo Celega; reaches 70 m, the tallest in Venice after San Marco; the lead pyramid lost to lightning in 1490 was replaced by the present polygonal drum crown."
+      },
+      "fix": {
+        "en": "Honour OSM min_height for building parts, so the top part starts at 55 m, and lift the 38 m cap where tagged parts of the same relation reach higher, or model the Frari bell tower as a landmark. The basilica gives an overall height of 70 m, while the OSM parts reach 61 m; that difference stays an open measurement. Applies to 1997 and Today.",
+        "it": "Rispettare il min_height OSM delle parti di edificio, così che la parte sommitale parta da 55 m, e superare il limite di 38 m dove le parti etichettate della stessa relazione salgono più in alto, oppure modellare il campanile dei Frari come monumento. La basilica indica un’altezza complessiva di 70 m, mentre le parti OSM arrivano a 61 m; la differenza resta una misura da verificare. Vale per il 1997 e per Oggi."
+      }
+    },
+    {
+      "id": "today-kept-massing-grade-d",
+      "attribute": "height (and appearance on the two mandatory walls)",
+      "ids": [
+        {
+          "id": "osm-18041640-d1c1aa13857ec020",
+          "kept": 19,
+          "pipeline": 18.85,
+          "source": "osm-levels",
+          "class": "Rialto pilot finish"
+        },
+        {
+          "id": "osm-18041640-ad1ed85fce4e8716",
+          "kept": 19,
+          "pipeline": 13.59,
+          "source": "CTRN 2847701 eaves",
+          "class": "Rialto pilot finish"
+        },
+        {
+          "id": "osm-20223010-0214e61b2837db60",
+          "kept": 15,
+          "pipeline": 15.08,
+          "source": "osm-levels",
+          "class": "Rialto pilot finish"
+        },
+        {
+          "id": "osm-20223010-b9c34f4a5d1594dc",
+          "kept": 15,
+          "pipeline": 15.08,
+          "source": "osm-levels",
+          "class": "Rialto pilot finish"
+        },
+        {
+          "id": "osm-20717560-86aa7525803ae7fc",
+          "kept": 13,
+          "pipeline": 10.03,
+          "source": "ctrn-block-median",
+          "class": "Rialto pilot finish"
+        },
+        {
+          "id": "osm-20717560-863167b90d968d29",
+          "kept": 13,
+          "pipeline": 13.0,
+          "source": "osm-height",
+          "class": "Rialto pilot finish"
+        },
+        {
+          "id": "osm-20223010-54bfc881731a438c",
+          "kept": 15,
+          "pipeline": 15.08,
+          "source": "osm-levels",
+          "class": "mandatory: Palazzo dei Dieci Savi"
+        },
+        {
+          "id": "osm-20223010-ab252193576053e7",
+          "kept": 15,
+          "pipeline": 15.08,
+          "source": "osm-levels",
+          "class": "mandatory: reviewed roof by Rialto"
+        }
+      ],
+      "held": [
+        {
+          "id": "osm-19269730-46761328914815a2",
+          "note": "held market wall, 5 m; the pipeline type median (16.52 m palazzo) does not fit a market shed, so it stays held"
+        },
+        {
+          "id": "osm-19269730-14165384c0729b4b",
+          "note": "market stock under the 1997 market roofs, 5 m; stays with the market packet"
+        }
+      ],
+      "fix": {
+        "en": "Grade D is reserved for ordinary buildings where nothing beyond built land is known. Give the eight walls their Today pipeline height at C (four kept heights already lie within 0.2 m of it; osm-18041640-ad1ed85fce4e8716 is 5.41 m above its CTRN eaves), keeping their façades. Give the two mandatory walls a type-and-palette appearance at C or the photographed evidence their cards already cite.",
+        "it": "Il grado D è riservato agli edifici ordinari di cui si conosce soltanto la presenza. Assegnare agli otto muri l’altezza della pipeline di Oggi con grado C (quattro altezze mantenute distano già meno di 0,2 m; osm-18041640-ad1ed85fce4e8716 supera di 5,41 m la gronda CTRN), conservandone le facciate. Dare ai due muri obbligatori un aspetto di grado C da tipo e tavolozza, oppure i riscontri fotografici già citati nelle loro schede."
+      }
+    },
+    {
+      "id": "today-overlapping-volumes",
+      "attribute": "footprint",
+      "ids": [
+        {
+          "a": "ctrn-2838919-26eeccb29421c85e",
+          "b": "osm-18047380-f24ce89a3b8ff6c6",
+          "overlapM2": 49.6
+        },
+        {
+          "a": "ctrn-2838498-eb130809b163c8c1",
+          "b": "osm-18047380-508f7c170335d2a3",
+          "overlapM2": 20.9
+        }
+      ],
+      "fix": {
+        "en": "Cut the stock wall by the survey unit, as the bake does elsewhere, so that one volume stands on each piece of ground. The remaining overlaps in San Polo are seam slivers of 3.3 m² or less.",
+        "it": "Ritagliare il muro esistente con l’unità di rilievo, come fa il bake altrove, così che su ogni porzione di suolo sorga un solo volume. Le altre sovrapposizioni a San Polo sono lembi di giunzione di 3,3 m² o meno."
+      }
+    }
+  ],
+  "otherCorrections": [
+    {
+      "id": "rialto-roof-source",
+      "ids": [
+        "ponte-di-rialto"
+      ],
+      "fix": {
+        "en": "The roof row of the stone bridge cites only Italia.it, which does not describe the roofs. Cite a dated depiction of the shop-row and central roofs: the 9 July 1998 orthophoto for 1997 and a dated photograph for Today (src/evidence-landmarks.js or landmarkDepictions).",
+        "it": "La riga della copertura del ponte in pietra cita solo Italia.it, che non descrive i tetti. Citare una rappresentazione datata delle coperture delle botteghe e di quella centrale: l’ortofoto del 9 luglio 1998 per il 1997 e una fotografia datata per Oggi (src/evidence-landmarks.js o landmarkDepictions)."
+      }
+    },
+    {
+      "id": "rialto-span",
+      "ids": [
+        "ponte-di-rialto"
+      ],
+      "fix": {
+        "en": "The model’s 31.8 m span is uncited. English Wikipedia gives 31.80 m citing Structurae; Italian Wikipedia gives 28 m. Cite the span, publish the 28 m alternative reading in the note and replace both with the IUAV survey (lead rialto-iuav-survey) once acquired.",
+        "it": "La luce di 31,8 m del modello non ha citazione. Wikipedia in inglese indica 31,80 m citando Structurae; Wikipedia in italiano 28 m. Citare la luce, pubblicare nella nota la lettura alternativa di 28 m e sostituire entrambe con il rilievo IUAV (pista rialto-iuav-survey) una volta acquisito."
+      }
+    },
+    {
+      "id": "rialto-stone-note",
+      "ids": [
+        "ponte-di-rialto"
+      ],
+      "fix": {
+        "en": "The bridge note opens with the timber crossing’s supports in every stone edition. Keep that sentence for 1500 and give the stone editions only the stone-arch sentence.",
+        "it": "La nota del ponte apre con i sostegni del ponte ligneo anche nelle edizioni in pietra. Tenere quella frase per il 1500 e lasciare alle edizioni in pietra solo la frase sull’arcata."
+      }
+    }
+  ],
+  "inventoryComplete": true,
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Atlas historical editor · San Polo 1997 and Today (Claude Opus 5.5)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "The draw of 48 of 950 ordinary walls and 9 mandatory records gives 342 attribute checks, of which 78 fail (22.8%). All 35 sampled survey units derive from three-vertex rings, so their footprints and roofs fail. The San Giovanni Elemosinario bell tower carries a house façade, the Rialto roofs lack a source, two bridge dates are uncorroborated, and the Palazzo dei Dieci Savi and its neighbour keep height and appearance D although more is known.",
+      "it": "Il campione di 48 dei 950 muri ordinari e le 9 voci obbligatorie danno 342 verifiche, di cui 78 non superate (22,8%). Tutte le 35 unità di rilievo campionate derivano da anelli di tre vertici, perciò sagome e tetti non superano la verifica. Il campanile di San Giovanni Elemosinario ha una facciata da casa, i tetti del ponte di Rialto non hanno fonte, due date del ponte non sono confermate, e il Palazzo dei Dieci Savi e l’edificio vicino mantengono altezza e aspetto D benché se ne sappia di più."
+    },
+    "record": "/reviews/district-audits/san-polo-today-editor.json"
+  }
+}

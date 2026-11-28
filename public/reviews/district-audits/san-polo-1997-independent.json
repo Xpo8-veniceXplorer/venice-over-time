@@ -1,0 +1,73 @@
+{
+  "area": "san-polo",
+  "edition": "1997",
+  "key": "san-polo/1997",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent atlas review · San Polo 1997 and Today (GPT-6.2 Sol)",
+  "date": "2026-11-28",
+  "reviewedRevision": "37988a5623ca55f4d47bb3f7359ee40d2b098c55",
+  "record": "/reviews/district-audits/san-polo-1997-independent.json",
+  "note": {
+    "en": "The standard draw fails 5 of 222 checks (2.3%), above the 2% threshold, and the supplementary market checks add eight failures for 13 of 234. Two Rialto dates lack corroboration, and the market walls fail on footprint, height, appearance and date. The fixed frames were checked from the published tiles, not the live scene.",
+    "it": "Il campione ordinario non supera 5 verifiche su 222 (2,3%), oltre la soglia del 2%, e le verifiche aggiuntive del mercato aggiungono otto esiti negativi, per 13 su 234. Due date del ponte di Rialto non sono confermate e i muri del mercato non superano le verifiche di sagoma, altezza, aspetto e data. Le inquadrature fisse sono state controllate sulle tessere pubblicate, non sulla scena dal vivo."
+  },
+  "provenance": {
+    "en": "Verdict given by GPT-6.2 Sol, a model family different from the research, artist and editor stages, and transcribed by the author of PR #248. The reviewer made no edits.",
+    "it": "Verdetto espresso da GPT-6.2 Sol, di una famiglia di modelli diversa da quella delle fasi di ricerca, artistica e redazionale, e trascritto dall’autore della PR #248. Il revisore non ha apportato modifiche."
+  },
+  "pullRequest": 248,
+  "method": {
+    "en": "GPT-6.2 Sol reviewed PR #248 in its own detached checkout over three rounds. It rebuilt both populations and draws from the published tiles, reproduced the scores with scripts/evidence-audit.mjs, compared the sampled walls with the stored CTRN survey rings and the 1996, 1998 and 2012 orthophotos, read the OSM tags of the church parts, and checked the event list and bridge record. It checked the fixed San Polo overview, boundary and Rialto frames by projecting the published tiles into them; it did not inspect the live rendered scene.",
+    "it": "GPT-6.2 Sol ha esaminato la PR #248 in tre turni, in una propria copia separata. Ha ricostruito popolazioni e campioni dalle tessere pubblicate, riprodotto i punteggi con scripts/evidence-audit.mjs, confrontato i muri campionati con gli anelli di rilievo CTRN memorizzati e con le ortofoto del 1996, del 1998 e del 2012, letto gli attributi OSM delle parti di chiese e verificato l’elenco degli eventi e la scheda del ponte. Ha controllato le inquadrature fisse di San Polo (veduta d’insieme, confine e Rialto) proiettandovi le tessere pubblicate; non ha esaminato la scena visualizzata dal vivo."
+  },
+  "reviewerReasons": "The standard draw failed 5 of 222 checks, already above the 2% threshold. The supplementary market checks add eight failures, bringing the total to 13 of 234. The recorded model and evidence corrections are still needed before a fresh draw.",
+  "auditRecords": [
+    "/reviews/district-audits/san-polo-1997-research.json",
+    "/reviews/district-audits/san-polo-1997-artist.json",
+    "/reviews/district-audits/san-polo-1997-editor.json",
+    "/reviews/ordinary/san-polo-1997.json"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "head": "04bb015e",
+      "prVerdict": "CHANGES",
+      "rowVerdicts": {
+        "1997": "CORRECTIONS-REQUIRED",
+        "today": "CORRECTIONS-REQUIRED"
+      },
+      "summary": "Two blockers (the uncorroborated 1590 and 1592 Rialto dates; the dated 1997 market volumes) and four shoulds (draws 13 and 14, the completeness search, rendered versus source CTRN outlines, the Frari height source)."
+    },
+    {
+      "round": 2,
+      "head": "ab93e589",
+      "prVerdict": "CHANGES",
+      "rowVerdicts": {
+        "1997": "CORRECTIONS-REQUIRED",
+        "today": "CORRECTIONS-REQUIRED"
+      },
+      "summary": "One blocker (the market ground-wall footprints are graded D) and two shoulds (the inventory note; draws 13, 18 and 26 are clipped)."
+    },
+    {
+      "round": 3,
+      "head": "37988a56",
+      "prVerdict": "APPROVE",
+      "rowVerdicts": {
+        "1997": "CORRECTIONS-REQUIRED",
+        "today": "CORRECTIONS-REQUIRED"
+      },
+      "summary": "All round-2 findings resolved; the records match the regenerated inventories and the decoded walls."
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent atlas review · San Polo 1997 and Today (GPT-6.2 Sol)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "The standard draw fails 5 of 222 checks (2.3%), above the 2% threshold, and the supplementary market checks add eight failures for 13 of 234. Two Rialto dates lack corroboration, and the market walls fail on footprint, height, appearance and date. The fixed frames were checked from the published tiles, not the live scene.",
+      "it": "Il campione ordinario non supera 5 verifiche su 222 (2,3%), oltre la soglia del 2%, e le verifiche aggiuntive del mercato aggiungono otto esiti negativi, per 13 su 234. Due date del ponte di Rialto non sono confermate e i muri del mercato non superano le verifiche di sagoma, altezza, aspetto e data. Le inquadrature fisse sono state controllate sulle tessere pubblicate, non sulla scena dal vivo."
+    },
+    "record": "/reviews/district-audits/san-polo-1997-independent.json"
+  }
+}

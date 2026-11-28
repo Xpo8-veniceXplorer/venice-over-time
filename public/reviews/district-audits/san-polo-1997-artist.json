@@ -1,0 +1,241 @@
+{
+  "area": "san-polo",
+  "edition": "1997",
+  "key": "san-polo/1997",
+  "stage": "artist",
+  "status": "corrections-required",
+  "reviewer": "Atlas artist check · San Polo 1997 and Today (Claude Opus 5.5)",
+  "date": "2026-11-28",
+  "reviewedRevision": "aac86f4f8c83de37b573544e50619a20d1ef0ac3",
+  "record": "/reviews/district-audits/san-polo-1997-artist.json",
+  "note": {
+    "en": "All 321 ordinary IDs render, and 1,176 of their 1,182 wall, roof and ridge picks open six graded attributes with sources. The two 1997 market roofs show a two-paragraph summary instead. Six church and bell-tower parts at the Frari, San Rocco and San Giovanni Elemosinario carry house or palazzo façades, and the Frari bell tower’s shaft is capped at 38 m. Thirteen tall components show the Today record without the 1997 carry-back.",
+    "it": "Tutti i 321 edifici ordinari sono visualizzati e 1.176 dei 1.182 elementi di muro, tetto e colmo aprono sei attributi graduati con le fonti. Le due coperture del mercato del 1997 mostrano invece un riepilogo in due paragrafi. Sei parti di chiese e campanili ai Frari, a San Rocco e a San Giovanni Elemosinario hanno facciate da casa o da palazzo e la canna del campanile dei Frari è limitata a 38 m. Tredici elementi alti mostrano la scheda dell’edizione attuale senza il riporto al 1997."
+  },
+  "provenance": {
+    "en": "Run by the agent that drew the sample and wrote these records. Independence comes from the separate independent stage, run by a reviewer from another model family.",
+    "it": "Eseguito dall’agente che ha estratto il campione e redatto queste schede. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
+  },
+  "branch": "t3/audit-san-polo-1997-today",
+  "reviewedFiles": {
+    "data/period-city/tile-evidence.json": "c2b04c8bd130deeb95eb8ca7134a76df2013b46750fb5f79a5b906917b344430",
+    "data/period-city/city-1997.geojson.gz": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654",
+    "data/period-city/today-heights.json.gz": "c4fef27018d397fb91eebbae6e4eb3e420bf3f3b573d0c40a952b72bdd9549e7",
+    "data/period-city/osm-tags.json.gz": "33683d83fd81dc2d2b62875863e57f7e4505386eee81034449a4c6bedce0b8c6",
+    "data/period-city/events.json": "9071d4ee3a939ca7c00e09a97029463f1d1b29a647a024409bf3801c99bd4252",
+    "data/period-city/post-1997.json": "8fa33937450b976d9b8827f78e91209ee8a9ee378293f01c1c32804faad9a6d6",
+    "data/period-city/1997-aerial-checks.json": "d613186be20501bf9196d9b91a67f5229b96f1f063ab6f4c0bb93785c24cbfd4",
+    "data/period-city/bake-overrides.json": "9b8099ba648b8f8c25904eeae878018a08e86f93b40476fdae17eb70653fe520",
+    "data/ctrn-venice.json.gz": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce",
+    "data/district-work/san-polo-market-1997.json": "3e8ac803e737d9df947ef410d9278d09fb968a5e44140652bdd8b123a8e8ec34",
+    "src/evidence-landmarks.js": "c6b0437b732b8ace5f8070723c5a1fefec54c498ddc494839c50aac903300b60",
+    "src/pipeline-evidence.js": "a70b12fa4ac36b72c1261fbac0b686ab4bbdb0b38b934ba96425f0d1c7a61f42",
+    "public/city/tiles/16 (sorted path and bytes)": "e7a728e6d19149b94b5d7bd48f9477631e3ac98cb39ab718376d536c09951e28"
+  },
+  "scope": "Mechanical check of every rendered San Polo wall, roof and ridge feature active in slot 6 at z16, through featureCard in English, plus the mandatory records through featureEvidence.",
+  "method": "scripts/city-audit-tiles.mjs | scripts/city-audit-inventory.py --area san-polo --era 1997; each tile feature rendered with featureCard(\"1997\", \"ordinary-building\", \"en\", properties) and parsed for six attribute rows with a grade and source links. Overlaps measured between distinct IDs active in the slot (shapely 2.2.0).",
+  "ordinaryIds": 321,
+  "picks": {
+    "wall": 406,
+    "roof": 398,
+    "ridge": 378
+  },
+  "picksWithSixGrades": 1176,
+  "readerGradesOnWalls": {
+    "position": {
+      "C": 404
+    },
+    "footprint": {
+      "C": 404
+    },
+    "height": {
+      "C": 403,
+      "D": 1
+    },
+    "roof": {
+      "C": 404
+    },
+    "appearance": {
+      "C": 403,
+      "D": 1
+    },
+    "date": {
+      "C": 394,
+      "B": 9,
+      "D": 1
+    }
+  },
+  "gradeD": {
+    "en": "One held market wall (osm-19269730-46761328914815a2, 5 m) keeps height, appearance and date D under the general 1997 record; the two market roofs show D for their limits. Both are held with the market packet.",
+    "it": "Un muro del mercato in sospeso (osm-19269730-46761328914815a2, 5 m) mantiene altezza, aspetto e data D secondo la scheda generale del 1997; le due coperture del mercato indicano D per i loro limiti. Entrambi restano in sospeso con il pacchetto del mercato."
+  },
+  "overlaps": "Two seam slivers of 2.7 and 2.1 m² between distinct IDs; no double volumes.",
+  "mandatoryFeatures": "ponte-di-rialto opens six C rows with sources; its six events carry dates and sources.",
+  "findings": [
+    {
+      "id": "market-roof-cards-1997",
+      "ids": [
+        "san-polo-pescaria-stalon-1997",
+        "san-polo-pescaria-wholesale-loggia-1997"
+      ],
+      "fix": {
+        "en": "The reader shows these six picks as a C paragraph and a D paragraph. Add per-attribute grades to data/district-work/san-polo-market-1997.json and render six rows in the market branch of featureCard.",
+        "it": "Il lettore mostra questi sei elementi con un paragrafo C e uno D. Aggiungere i gradi per attributo a data/district-work/san-polo-market-1997.json e mostrare sei righe nel ramo del mercato di featureCard."
+      },
+      "en": "Six picks lack per-attribute grades.",
+      "it": "Sei elementi non hanno gradi per attributo."
+    },
+    {
+      "id": "market-volumes-1997",
+      "attribute": "footprint, height, appearance, date",
+      "ids": [
+        {
+          "id": "san-polo-pescaria-stalon-1997",
+          "carryFrom": "san-polo-pescaria-stalon-1913"
+        },
+        {
+          "id": "san-polo-pescaria-wholesale-loggia-1997",
+          "carryFrom": "san-polo-pescaria-wholesale-loggia-1913"
+        }
+      ],
+      "fix": {
+        "en": "The 1907 Pescheria buildings stand in 1997, yet the two 1997 volumes are drawn at 5 m with ground-wall footprint, height and appearance D and no date grade. Carry the 1913 records forward: footprint C, 12 m with height C, appearance B from the 1908 photographs and 1915 view, and date from the pescheria-rebuilt event (A), keeping the 1997 roof envelopes and notch from PR #150.",
+        "it": "Gli edifici della Pescheria del 1907 esistono nel 1997, ma i due volumi del 1997 sono disegnati a 5 m con sagoma dei muri a terra, altezza e aspetto D e senza grado per la data. Riportare in avanti le schede del 1913: sagoma C, 12 m con altezza C, aspetto B dalle fotografie del 1908 e dalla veduta del 1915, data dall’evento pescheria-rebuilt (A), mantenendo le sagome delle coperture e il varco del 1997 della PR #150."
+      }
+    },
+    {
+      "id": "church-part-facade-types",
+      "attribute": "appearance",
+      "ids": [
+        {
+          "id": "osm-8154422202-d4c62db875f9a624",
+          "osm": "way 815442220",
+          "what": "Frari bell tower, top part (min_height 55, height 61, pyramidal metal roof)",
+          "facadeType": "casa",
+          "editions": [
+            "1997",
+            "today"
+          ]
+        },
+        {
+          "id": "osm-8154422150-0217af1ded36a8b9",
+          "osm": "way 815442226",
+          "what": "Frari church part (height 30, gabled tiled roof)",
+          "facadeType": "palazzo",
+          "editions": [
+            "1997",
+            "today"
+          ]
+        },
+        {
+          "id": "osm-1388430950-e98c7e7b8d7dc461",
+          "osm": "way 815455016",
+          "what": "San Rocco church, dome drum (height 26, metal dome)",
+          "facadeType": "casa",
+          "editions": [
+            "1997",
+            "today"
+          ]
+        },
+        {
+          "id": "osm-8154550122-d49104f3144d64fa",
+          "osm": "way 815455012",
+          "what": "San Rocco church part (height 26)",
+          "facadeType": "casa",
+          "editions": [
+            "1997"
+          ]
+        },
+        {
+          "id": "osm-1388437500-a4595043605d1312",
+          "osm": "way 815455017",
+          "what": "San Rocco church part (height 20)",
+          "facadeType": "casa",
+          "editions": [
+            "1997",
+            "today"
+          ]
+        },
+        {
+          "id": "osm-8156214902-98e771def32ff67f",
+          "osm": "way 815621490",
+          "what": "San Giovanni Elemosinario bell tower, top part (height 34, pyramidal tiled roof)",
+          "facadeType": "casa",
+          "editions": [
+            "1997",
+            "today"
+          ]
+        }
+      ],
+      "fix": {
+        "en": "In scripts/period_city/modern.py facade_type(), a building part of an OSM church or bell-tower relation, or a part at least 20 m tall on a footprint under 150 m², should map to none (or tower) instead of casa or palazzo, so the bake draws no house façade on it. Keep the OSM roof:shape (dome, pyramidal) for its roof. Re-bake 1997 and Today.",
+        "it": "In scripts/period_city/modern.py facade_type(), una parte di edificio appartenente a una relazione OSM di chiesa o campanile, o una parte alta almeno 20 m su un’impronta inferiore a 150 m², dovrebbe ricevere none (o tower) invece di casa o palazzo, così che il bake non vi disegni una facciata domestica. Mantenere il roof:shape OSM (cupola, piramide) per la copertura. Rifare il bake del 1997 e di Oggi."
+      }
+    },
+    {
+      "id": "frari-bell-tower-massing",
+      "attribute": "height",
+      "ids": [
+        {
+          "id": "osm-1575710792-f6fa751025c864d2",
+          "what": "Frari bell tower shaft, drawn at the 38 m render-height cap (pipeline row: 13.995 m type median)"
+        },
+        {
+          "id": "osm-8154422202-d4c62db875f9a624",
+          "what": "Frari bell tower top part, drawn from 0 to 61 m although OSM tags min_height 55"
+        }
+      ],
+      "source": {
+        "title": "Basilica dei Frari, Il campanile",
+        "url": "https://www.basilicadeifrari.it/il-campanile/",
+        "read": "2026-11-28",
+        "states": "Built 1361–1396 by Jacopo and Pier Paolo Celega; reaches 70 m, the tallest in Venice after San Marco; the lead pyramid lost to lightning in 1490 was replaced by the present polygonal drum crown."
+      },
+      "fix": {
+        "en": "Honour OSM min_height for building parts, so the top part starts at 55 m, and lift the 38 m cap where tagged parts of the same relation reach higher, or model the Frari bell tower as a landmark. The basilica gives an overall height of 70 m, while the OSM parts reach 61 m; that difference stays an open measurement. Applies to 1997 and Today.",
+        "it": "Rispettare il min_height OSM delle parti di edificio, così che la parte sommitale parta da 55 m, e superare il limite di 38 m dove le parti etichettate della stessa relazione salgono più in alto, oppure modellare il campanile dei Frari come monumento. La basilica indica un’altezza complessiva di 70 m, mentre le parti OSM arrivano a 61 m; la differenza resta una misura da verificare. Vale per il 1997 e per Oggi."
+      }
+    },
+    {
+      "id": "1997-walls-with-today-record",
+      "attribute": "position, footprint, roof, date (reasoning)",
+      "ids": [
+        "osm-1388418192-0bb877bd5dd0eb53",
+        "osm-1388418192-15e339ba72eecb2e",
+        "osm-1388418192-1c93c42468588003",
+        "osm-1388418192-420312cc0d5316af",
+        "osm-1388418192-8247dad1a7002aff",
+        "osm-1388418192-824f3ce9d630bdaa",
+        "osm-1388437500-3d67f76079bec580",
+        "osm-1575710792-f6fa751025c864d2",
+        "osm-176512880-ac545bc7724b5fd3",
+        "osm-8154422150-1889a9fe7f363cd6",
+        "osm-8154422150-2896174feb968c54",
+        "osm-8154422150-a95052559413544c",
+        "osm-8154422150-afa27acbf39ab501"
+      ],
+      "fix": {
+        "en": "These 1997 walls take the tall-component render height and the Today evidence key t1, so the card shows the Today form label and a note that omits the carry-back to 1997. Give osm-render-height walls in slot 6 a city-1997 evidence record that states the carry-back, or extend the per-attribute note of open PR #245 (which covers only height_source period-city-today) to them.",
+        "it": "Questi muri del 1997 usano l’altezza di resa dei componenti alti e la chiave t1 dell’edizione attuale, perciò la scheda mostra l’etichetta di Oggi e una nota che omette il riporto al 1997. Assegnare ai muri osm-render-height dello slot 6 una scheda city-1997 che dichiari il riporto, oppure estendere a essi la nota per attributo della PR #245 ancora aperta, che copre solo height_source period-city-today."
+      }
+    }
+  ],
+  "visual": {
+    "method": "Release build of aac86f4f served locally and captured in Chrome at 1280 × 800: the fixed San Polo district overview and boundary cameras, the Rialto route camera, and close views of the Frari, San Rocco and San Giovanni Elemosinario. Not committed.",
+    "observed": {
+      "en": "The 1997 overview reads as varied pipeline heights with schematic roofs; no floating geometry, double roofs or buildings in canals. The tall church components rise above the fabric as plain blocks at overview distance.",
+      "it": "La veduta d’insieme del 1997 mostra altezze variate della pipeline con tetti schematici; nessuna geometria sospesa, doppia copertura o edificio nei canali. Gli elementi alti delle chiese emergono dal tessuto come blocchi semplici alla distanza d’insieme."
+    },
+    "pageErrors": 0
+  },
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Atlas artist check · San Polo 1997 and Today (Claude Opus 5.5)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "All 321 ordinary IDs render, and 1,176 of their 1,182 wall, roof and ridge picks open six graded attributes with sources. The two 1997 market roofs show a two-paragraph summary instead. Six church and bell-tower parts at the Frari, San Rocco and San Giovanni Elemosinario carry house or palazzo façades, and the Frari bell tower’s shaft is capped at 38 m. Thirteen tall components show the Today record without the 1997 carry-back.",
+      "it": "Tutti i 321 edifici ordinari sono visualizzati e 1.176 dei 1.182 elementi di muro, tetto e colmo aprono sei attributi graduati con le fonti. Le due coperture del mercato del 1997 mostrano invece un riepilogo in due paragrafi. Sei parti di chiese e campanili ai Frari, a San Rocco e a San Giovanni Elemosinario hanno facciate da casa o da palazzo e la canna del campanile dei Frari è limitata a 38 m. Tredici elementi alti mostrano la scheda dell’edizione attuale senza il riporto al 1997."
+    },
+    "record": "/reviews/district-audits/san-polo-1997-artist.json"
+  }
+}
