@@ -91,6 +91,7 @@ function torcelloHouseControls(state, locale) {
   const it = locale === 'it'
   const housley = north.sources['housley-2004']
   const reading = north.sources['torcello-house-reinterpretation-2014']
+  const area5000 = north.sources['torcello-scavata-area-5000']
   return `<section class="model-note" aria-labelledby="torcello-houses-heading">
     <h3 id="torcello-houses-heading">${it ? 'Lettura delle fondazioni a nord della basilica' : 'Reading of the footings north of the basilica'}</h3>
     <p>${it
@@ -104,7 +105,7 @@ function torcelloHouseControls(state, locale) {
         </select>
       </label>
     </div>
-    ${storyCitation(housley.url, housley.title)}${storyCitation(reading.url, reading.title)}
+    ${storyCitation(housley.url, housley.title)}${storyCitation(reading.url, reading.title)}${storyCitation(area5000.url, area5000.title)}
     ${state.houses === torcelloHouseReading ? `<div class="model-actions"><button class="notes" data-review-feature="${torcelloHouses}">${it ? 'Case lignee' : 'Timber houses'}</button></div>` : ''}
   </section>`
 }
