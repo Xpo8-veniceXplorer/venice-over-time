@@ -33,14 +33,15 @@ const pending = []
 // Grade N marks an attribute the feature does not have. A label draws no form, the Piazza
 // paving patch is a material sample whose edges claim no extent, and open ground, water,
 // paving and roofless structures have no roof.
+const openBridges = new Set(['ponte-dell-accademia', 'ponte-delle-guglie'])
 const roofless = new Set(['altinum-city-wall', 'altinum-forum', 'altinum-theatre', 'altinum-amphitheatre',
   'altinum-canal-alignment', 'altinum-campo-rialto-late', 'torcello-late-roman-occupation', 'torcello-port-bank',
   'torcello-port-bank-evidence'])
 function notApplicable({ id, kind, attribute }) {
   const base = attribute.split('.')[0]
   if (kind === 'locator') return !['position', 'date'].includes(base)
-  if (base === 'roof') return ['land', 'water', 'marsh', 'surface'].includes(kind) || roofless.has(id)
-  if (base === 'height') return ['land', 'surface'].includes(kind)
+  if (base === 'roof') return ['land', 'water', 'marsh', 'surface', 'bridge'].includes(kind) || roofless.has(id)
+  if (base === 'height') return ['land', 'surface', 'water'].includes(kind)
   return base === 'footprint' && id === earlyPiazzaId
 }
 
@@ -76,8 +77,10 @@ function gradeRows() {
   }
   for (const era of evidenceEditionIds) {
     for (const id of detailedSiteIds) {
-      const { attributes } = featureEvidence(era, id)
-      for (const attribute of evidenceAttributes) add([id], era, id, attribute, attributes[attribute].grade)
+      const { attributes, state } = featureEvidence(era, id)
+      // A bridge without shops has an open deck, and before it opens the site is open water.
+      const kind = state === 'absent' ? 'water' : openBridges.has(id) ? 'bridge' : undefined
+      for (const attribute of evidenceAttributes) add([id], era, id, attribute, attributes[attribute].grade, kind)
       addFields([id], era, id)
     }
   }

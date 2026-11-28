@@ -46,11 +46,20 @@
           "it": "I pedoni attraversano il nuovo arco"
         },
         "text": {
-          "en": "A chronicle cited by Giovanni Malgarotto records pedestrians using the stone bridge in August. The shops were still being finished.",
-          "it": "Una cronaca citata da Giovanni Malgarotto registra il passaggio dei pedoni sul ponte in pietra in agosto. I lavori per le botteghe erano ancora in corso."
+          "en": "A chronicle cited by Giovanni Malgarotto records pedestrians using the stone bridge in August. The shops were still being finished. No second source confirms the month, and the bridge’s own inscription is dated 1591.",
+          "it": "Una cronaca citata da Giovanni Malgarotto registra il passaggio dei pedoni sul ponte in pietra in agosto. I lavori per le botteghe erano ancora in corso. Nessuna seconda fonte conferma il mese, e l’iscrizione sul ponte è datata 1591."
         },
         "source": "Conoscere Venezia",
-        "url": "https://www.conoscerevenezia.it/?p=22584"
+        "url": "https://www.conoscerevenezia.it/?p=22584",
+        "citations": [
+          {
+            "title": {
+              "en": "Inscription dated 1591 · Wikimedia Commons",
+              "it": "Iscrizione datata 1591 · Wikimedia Commons"
+            },
+            "url": "https://commons.wikimedia.org/wiki/File:Inscription_Ponte_Rialto.jpg"
+          }
+        ]
       },
       {
         "year": 1592,
@@ -59,11 +68,20 @@
           "it": "Le botteghe sul ponte in pietra"
         },
         "text": {
-          "en": "Malgarotto dates completion of the twenty-four shops to 1592. They stood in four blocks linked by arches at the centre of the crossing.",
-          "it": "Malgarotto data al 1592 il completamento delle ventiquattro botteghe. Erano riunite in quattro corpi collegati da archi sul piazzale centrale."
+          "en": "Malgarotto dates completion of the twenty-four shops to 1592. They stood in four blocks linked by arches at the centre of the crossing. Other accounts end the works in 1591 or 1592, and the bridge’s inscription is dated 1591, so the shop date rests on his account alone.",
+          "it": "Malgarotto data al 1592 il completamento delle ventiquattro botteghe. Erano riunite in quattro corpi collegati da archi sul piazzale centrale. Altri resoconti chiudono i lavori nel 1591 o nel 1592 e l’iscrizione sul ponte è datata 1591, perciò la data delle botteghe si basa solo sul suo resoconto."
         },
         "source": "Conoscere Venezia",
-        "url": "https://www.conoscerevenezia.it/?p=22584"
+        "url": "https://www.conoscerevenezia.it/?p=22584",
+        "citations": [
+          {
+            "title": {
+              "en": "Inscription dated 1591 · Wikimedia Commons",
+              "it": "Iscrizione datata 1591 · Wikimedia Commons"
+            },
+            "url": "https://commons.wikimedia.org/wiki/File:Inscription_Ponte_Rialto.jpg"
+          }
+        ]
       },
       {
         "year": 1729,
@@ -288,7 +306,16 @@
           "it": "Il vecchio campanile crollò su sé stesso il 14 luglio. Le vedute anteriori a questa data mostrano la torre precedente a quella attuale."
         },
         "source": "Procuratoria di San Marco",
-        "url": "https://www.basilicasanmarco.it/basilica/campanile-2/"
+        "url": "https://www.basilicasanmarco.it/basilica/campanile-2/",
+        "citations": [
+          {
+            "title": {
+              "en": "Donghi · Giornale del Genio Civile, 1913, p. 362",
+              "it": "Donghi · Giornale del Genio Civile, 1913, p. 362"
+            },
+            "url": "https://elparondecasa.net/wp-content/uploads/2021/06/daniele-donghi-campanile-di-san-marco-el-paron-de-casa-venezia1600-download-pdf.pdf#page=43"
+          }
+        ]
       },
       {
         "year": 1912,
@@ -301,7 +328,16 @@
           "it": "Il campanile ricostruito fu inaugurato il 25 aprile, festa di San Marco, dieci anni dopo il crollo."
         },
         "source": "Procuratoria di San Marco",
-        "url": "https://www.basilicasanmarco.it/basilica/campanile-2/"
+        "url": "https://www.basilicasanmarco.it/basilica/campanile-2/",
+        "citations": [
+          {
+            "title": {
+              "en": "Donghi · Giornale del Genio Civile, 1913, p. 362",
+              "it": "Donghi · Giornale del Genio Civile, 1913, p. 362"
+            },
+            "url": "https://elparondecasa.net/wp-content/uploads/2021/06/daniele-donghi-campanile-di-san-marco-el-paron-de-casa-venezia1600-download-pdf.pdf#page=43"
+          }
+        ]
       }
     ]
   },
@@ -330,20 +366,38 @@
           "it": "Il campanile del monastero risale a quest’anno e segna il profilo dell’isola di fronte a Palazzo Ducale."
         },
         "source": "Venice Tourism",
-        "url": "https://www.venice-tourism.com/en/luoghi/dorsoduro-district/island-san-giorgio-maggiore"
+        "url": "https://www.venice-tourism.com/en/luoghi/dorsoduro-district/island-san-giorgio-maggiore",
+        "citations": [
+          {
+            "title": {
+              "en": "Levi · I campanili di Venezia, 1890, p. 42",
+              "it": "Levi · I campanili di Venezia, 1890, p. 42"
+            },
+            "url": "https://archive.org/details/icampanilidivene00levi/page/n43/mode/1up"
+          }
+        ]
       },
       {
         "year": 1951,
         "title": {
-          "en": "A new use for the monastery",
-          "it": "Un nuovo uso per il monastero"
+          "en": "A foundation for the monastery",
+          "it": "Una fondazione per il monastero"
         },
         "text": {
-          "en": "The Giorgio Cini Foundation took over the monastery and its grounds. The island became a centre for cultural work.",
-          "it": "La Fondazione Giorgio Cini ottenne l’uso del monastero e delle sue aree. L’isola divenne un centro di attività culturali."
+          "en": "Vittorio Cini established the Giorgio Cini Foundation. It restored the monastery and its grounds and made the island a centre for cultural work.",
+          "it": "Vittorio Cini istituì la Fondazione Giorgio Cini, che restaurò il monastero e le sue aree e fece dell’isola un centro di attività culturali."
         },
         "source": "Venice Tourism",
-        "url": "https://www.venice-tourism.com/en/luoghi/dorsoduro-district/island-san-giorgio-maggiore"
+        "url": "https://www.venice-tourism.com/en/luoghi/dorsoduro-district/island-san-giorgio-maggiore",
+        "citations": [
+          {
+            "title": {
+              "en": "Ministry of Culture · Teatro Verde record",
+              "it": "Ministero della cultura · scheda del Teatro Verde"
+            },
+            "url": "https://censimentoarchitetturecontemporanee.cultura.gov.it/scheda-opera?id=4627"
+          }
+        ]
       }
     ]
   },
@@ -1101,7 +1155,16 @@
           "it": "La chiesa di Santa Lucia fu demolita per far posto alla stazione ferroviaria, che ne conservò il nome."
         },
         "source": "Venice Tourism",
-        "url": "https://www.venice-tourism.com/en/places/cannaregio-district/church-san-geremia-and-grave-santa-lucia"
+        "url": "https://www.venice-tourism.com/en/places/cannaregio-district/church-san-geremia-and-grave-santa-lucia",
+        "citations": [
+          {
+            "title": {
+              "en": "Tassini · Edifici di Venezia, 1885",
+              "it": "Tassini · Edifici di Venezia, 1885"
+            },
+            "url": "https://www.conoscerevenezia.it/?p=2364"
+          }
+        ]
       },
       {
         "year": 1934,
@@ -1110,11 +1173,20 @@
           "it": "Un nuovo progetto per la stazione"
         },
         "text": {
-          "en": "Virgilio Vallot won the competition for a new station building. The design continued to evolve, with the final scheme completed after the war.",
-          "it": "Virgilio Vallot vinse il concorso per il nuovo fabbricato della stazione. Il progetto continuò a evolversi e la soluzione definitiva fu completata nel dopoguerra."
+          "en": "Virgilio Vallot won the 1934 competition for a new station building. The jury’s report of 6 July 1935 gave him first place by four votes to three. The design continued to evolve, with the final scheme completed after the war.",
+          "it": "Virgilio Vallot vinse il concorso del 1934 per il nuovo fabbricato della stazione. La relazione della commissione del 6 luglio 1935 gli assegnò il primo posto con quattro voti contro tre. Il progetto continuò a evolversi e la soluzione definitiva fu completata nel dopoguerra."
         },
         "source": "Grandi Stazioni Rail",
-        "url": "https://www.grandistazioni.it/it/le-nostre-stazioni/venezia-s--lucia.html"
+        "url": "https://www.grandistazioni.it/it/le-nostre-stazioni/venezia-s--lucia.html",
+        "citations": [
+          {
+            "title": {
+              "en": "Jury report, 6 July 1935 · Iuav Archivio Progetti",
+              "it": "Relazione della commissione, 6 luglio 1935 · Archivio Progetti Iuav"
+            },
+            "url": "https://web.archive.org/web/20240712155337/https://www5.iuav.it/homepage/webgraphics/IUAV-PAGINE.INTERNE/IUAV-MOSTREONLINE/VALLOT/vallot.htm"
+          }
+        ]
       }
     ]
   },

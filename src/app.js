@@ -149,7 +149,10 @@ function placeList() {
       .join('') || '<p>' + t.empty + '</p>'
 }
 function citations(observation) {
-  return `<a class="citation" href="${h(observation.url)}" target="_blank" rel="noopener">${icon('book')}<span>${h(observation.source)}</span><span aria-hidden="true">↗</span></a>`
+  const sources = [{ url: observation.url, title: observation.source },
+    ...(observation.citations ?? []).map(source => ({ url: source.url, title: source.title[locale] }))]
+  return sources.map(({ url, title }) =>
+    `<a class="citation" href="${h(url)}" target="_blank" rel="noopener">${icon('book')}<span>${h(title)}</span><span aria-hidden="true">↗</span></a>`).join('')
 }
 function positionReviewButton() {
   const story = $('story')

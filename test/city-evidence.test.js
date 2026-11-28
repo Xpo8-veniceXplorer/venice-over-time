@@ -69,7 +69,9 @@ test('eight detailed sites trace all six attributes and their dated events', () 
       assert.deepEqual(Object.keys(record.attributes), evidenceAttributes)
       for (const attribute of evidenceAttributes) {
         const grade = evidenceGrade(era, id, attribute)
-        assert.match(grade, /^[ABC]$/)
+        // An open bridge deck has no roof, and an open channel no height or roof.
+        if (grade === 'N') assert.ok(['height', 'roof'].includes(attribute) && record.attributes[attribute].note.en, `${era} ${id} ${attribute}`)
+        else assert.match(grade, /^[ABC]$/)
         assert.ok(record.attributes[attribute].sourceIds.length)
       }
       for (const event of record.events) {
@@ -193,8 +195,11 @@ test('ordinary La Fenice cards link the exact footprint and ridge evidence in bo
   assert.equal(record?.state, 'present')
   assert.deepEqual(record.attributes.footprint.sourceIds, [osm])
   assert.deepEqual(record.attributes.height.sourceIds, [osm])
-  assert.equal(record.attributes.height.grade, 'D')
+  // Explicit OpenStreetMap heights are C, and the theatre's chronology dates the rebuilt tower.
+  assert.deepEqual(Object.values(record.attributes).map(({ grade }) => grade), ['B', 'B', 'C', 'B', 'C', 'C'])
   assert.deepEqual(record.attributes.roof.sourceIds, [osm, agea])
+  assert.deepEqual(record.attributes.date.sourceIds, ['fenice-reconstruction-chronology', agea])
+  assert.match(evidenceSources['fenice-reconstruction-chronology'].limits.en, /8 May 2004/)
   for (const era of evidenceEditionIds.slice(0, -1)) assert.equal(featureEvidence(era, id), undefined)
 
   for (const locale of ['en', 'it']) {
@@ -203,7 +208,8 @@ test('ordinary La Fenice cards link the exact footprint and ridge evidence in bo
     assert.match(card, /813451654 v1.*ODbL 1\.0/)
     assert.match(card, /api\.openstreetmap\.org\/api\/0\.6\/way\/813451654\/1/)
     assert.match(card, /AGEA 2012/)
-    assert.match(card, locale === 'en' ? /28\.0 m.*7\.6 m.*schematic/ : /28,0 m.*7,6 m.*schematici/)
+    assert.match(card, locale === 'en' ? /28\.0 m.*7\.6 m.*height tags/ : /28,0 m.*7,6 m.*tag di altezza/)
+    assert.match(card, locale === 'en' ? /14 December 2003.*8 May 2004/ : /14 dicembre 2003.*8 maggio 2004/)
     assert.match(card, locale === 'en' ? /height datum.*independent measurements/ : /riferimento altimetrico.*misure indipendenti/)
     assert.match(card, locale === 'en' ? /acquisition day at La Fenice remains unverified/ : /giorno della ripresa alla Fenice resta da verificare/)
   }
@@ -294,14 +300,17 @@ test('Accademia platform decks are scoped and sourced as an approximate Today su
 
 test('each modeled fish-market feature keeps its dated trace grades and mandatory review', () => {
   const packet = JSON.parse(readFileSync(new URL('../data/district-work/san-polo-market-1886-1913.json', import.meta.url), 'utf8'))
-  for (const { properties: { id, first, grades, sourceIds } } of packet.features) {
+  for (const { properties: { id, first, grades, sourceIds, kind } } of packet.features) {
     for (const [index, era] of evidenceEditionIds.entries()) {
       const plan = auditPlan({ eraId: era, area: packet.area, run: 'market', ordinaryIds: [] })
       assert.equal(plan.mandatory.includes(id), index === first, id)
     }
     const record = featureEvidence(evidenceEditionIds[first], id)
     assert.deepEqual(record.sourceIds, sourceIds)
-    for (const attribute of evidenceAttributes) assert.equal(record.attributes[attribute].grade, grades[attribute])
+    // Open market ground has no roof (grade N).
+    for (const attribute of evidenceAttributes) {
+      assert.equal(record.attributes[attribute].grade, attribute === 'roof' && kind === 'land' ? 'N' : grades[attribute])
+    }
   }
 })
 

@@ -167,9 +167,9 @@ placeEvents['san-giorgio-maggiore'].unshift(
 )
 placeEvents['san-giorgio-maggiore'].push(
   datedEvent('giorgio-teatro-verde-1954', 1954, 1954,
-    'Construction of Teatro Verde', 'Costruzione del Teatro Verde',
-    bi('The open-air theatre dates to 1954. Its building proxy is excluded from the six scenes through 1913.', 'Il teatro all’aperto risale al 1954. Il suo volume schematico è escluso dalle sei scene fino al 1913.'),
-    ['san-giorgio-maggiore-1951', 'giorgio-teatro-verde-osm']),
+    'Inauguration of Teatro Verde', 'Inaugurazione del Teatro Verde',
+    bi('The open-air theatre was inaugurated on 11 July 1954. Its building proxy is excluded from the six scenes through 1913.', 'Il teatro all’aperto fu inaugurato l’11 luglio 1954. Il suo volume schematico è escluso dalle sei scene fino al 1913.'),
+    ['san-giorgio-maggiore-1951', 'giorgio-cini-census', 'giorgio-teatro-verde-osm'], 'corroborated'),
 )
 
 const approximate = bi('The traced extent follows district-scale maps or the modern reference. Confirm exact edges on local sheets or aerials.', 'L’estensione tracciata segue piante a scala di quartiere o il riferimento moderno. Verificare i margini esatti su fogli locali o riprese aeree.')
@@ -188,7 +188,7 @@ function preDockWater(edition, sources, footprint, date, note) {
   return {
     ...revision('castello', edition, edition, 'Lagoon off the Arsenale before the dry docks',
       'Laguna davanti all’Arsenale prima dei bacini di carenaggio', [...sources, 'arsenale-works'], [docks], note),
-    grades: { position: 'C', footprint, height: 'D', roof: 'D', appearance: 'B', date },
+    grades: { position: 'C', footprint, height: 'D', roof: 'N', appearance: 'B', date },
   }
 }
 
@@ -280,7 +280,7 @@ export const revisions = {
       [pensieriGeometry, pensieriSurvey], [pensieriFill], bi(
         'The 1846 survey shows a street on the filled canal. This flat outline follows the 1808 channel and crossing. Paving, street level and the exact limits of the old mouth remain uncertain.',
         'Il rilievo del 1846 mostra una strada sul rio interrato. La sagoma piana segue il rio e l’attraversamento del 1808. Pavimentazione, quota stradale e limiti esatti dell’antica foce restano incerti.')),
-    grades: { position: 'C', footprint: 'C', height: 'D', roof: 'D', appearance: 'B', date: 'B' },
+    grades: { position: 'C', footprint: 'C', height: 'D', roof: 'N', appearance: 'B', date: 'B' },
     attributes: {
       position: { grade: 'C', sourceIds: [pensieriGeometry, pensieriSurvey], note: bi(
         'Combatti locates the filled corridor along the former canal.',
@@ -291,9 +291,9 @@ export const revisions = {
       height: { grade: 'D', sourceIds: [], note: bi(
         'The surface is flat in the model. The historical street level is unknown.',
         'Nel modello la superficie è piana. La quota storica della strada è sconosciuta.') },
-      roof: { grade: 'D', sourceIds: [], note: bi(
-        'The open street has no modeled roof.',
-        'La strada è all’aperto e il modello non prevede coperture.') },
+      roof: { grade: 'N', sourceIds: [], note: bi(
+        'The open street has no roof.',
+        'La strada è all’aperto e non ha copertura.') },
       appearance: { grade: 'B', sourceIds: [pensieriSurvey], note: bi(
         'The depiction supports the street class. The paving and its finish remain unknown.',
         'La pianta documenta la presenza della strada. Pavimentazione e finitura restano sconosciute.') },
@@ -330,8 +330,12 @@ export const revisions = {
   'santelena-parade-ground': revision('castello', 4, 5, 'Sant’Elena parade ground', 'Piazza d’armi di Sant’Elena', ['c1886', '1913']),
   'eastern-castello-before-gardens': revision('castello', 0, 1, 'Eastern Castello before the gardens', 'Castello orientale prima dei giardini', ['c1729', '1846']),
   giardini: revision('castello', 2, 5, 'Giardini waterfront', 'Fronte d’acqua dei Giardini', ['1846', '1913'], giardini),
-  'giardini-first-pavilions': revision('castello', 5, 5, 'First exhibition buildings', 'Primi edifici espositivi', ['1913'], giardini,
-    bi('The 1895 exhibition and 1907 pavilion establish early buildings. Check each footprint and roof against a dated pavilion record.', 'L’esposizione del 1895 e il padiglione del 1907 documentano i primi edifici. Verificare ogni pianta e copertura sui documenti datati dei padiglioni.')),
+  // The label and note describe the pavilions, whose roofs remain to be checked, so the roof keeps a grade.
+  'giardini-first-pavilions': {
+    ...revision('castello', 5, 5, 'First exhibition buildings', 'Primi edifici espositivi', ['1913'], giardini,
+      bi('The 1895 exhibition and 1907 pavilion establish early buildings. Check each footprint and roof against a dated pavilion record.', 'L’esposizione del 1895 e il padiglione del 1907 documentano i primi edifici. Verificare ogni pianta e copertura sui documenti datati dei padiglioni.')),
+    grades: { position: 'C', footprint: 'C', height: 'C', roof: 'C', appearance: 'C', date: 'C' },
+  },
   'arsenale-basin-divider': revision('castello', 0, 3, 'Divider between the Arsenale basins', 'Isola divisoria fra le darsene dell’Arsenale', ['c1863', 'arsenale-works'], [basin]),
   'arsenale-before-dry-docks': preDockWater(0, ['1500', 'c1729', 'today'], 'D', 'C', bi(
     'De’ Barbari shows open lagoon beyond the Arsenale enclosure. The map uses Ughi’s later bank as a schematic guide at the site of the future dry docks. The 1500 shoreline and openings remain uncertain. The revision joins the surrounding lagoon above San Pietro.',
@@ -350,7 +354,7 @@ export const revisions = {
       ['arsenale-works', 'c1886', 'today'], [], bi(
         'The 1880 and 1881 works plans show Maggiore and Minore with open water to the east. Piemonte belongs to the 1903–1917 expansion. The guidebook inset obscures the local shore. The scene uses a schematic edge between the paired docks and the later headland. Construction progress in 1913 remains uncertain.',
         'Le piante dei lavori del 1880 e del 1881 mostrano il Maggiore e il Minore con acque aperte a est. Il Piemonte appartiene all’ampliamento del 1903–1917. Il riquadro della guida nasconde la riva. La scena usa un margine schematico tra i due bacini e il promontorio successivo. Resta incerto lo stato dei lavori nel 1913.')),
-    grades: { position: 'C', footprint: 'D', height: 'D', roof: 'D', appearance: 'B', date: 'C' },
+    grades: { position: 'C', footprint: 'D', height: 'D', roof: 'N', appearance: 'B', date: 'C' },
   },
   'arsenale-darsena-channels': revision('castello', 0, 3, 'Arsenale channels before the basin works', 'Canali dell’Arsenale prima dei lavori alle darsene', ['c1863', 'arsenale-works'], [basin]),
   'san-giorgio-before-harbor-wall': revision('san-marco', 0, 1,
@@ -363,7 +367,7 @@ export const revisions = {
       ['1500', 'c1729', 'cadastre-1808', '1846', 'today'], placeEvents['via-garibaldi'], bi(
         'Ughi shows an open canal between two fondamente. In the c. 1729 scene the reconstructed reach connects at Calle Loredana to the eastern reach retained in the modern base map. The connection is schematic. Bridge dimensions, quay heights and exact bank lines remain uncertain. The western reach was filled in 1807, and the plan revised through 1846 labels the street Strada Eugenia.',
         'Ughi mostra un rio aperto fra due fondamenta. Nella ricostruzione del 1729 circa il tratto ricostruito si raccorda presso calle Loredana al tratto orientale conservato nella cartografia moderna. Il raccordo è schematico. Restano incerte le dimensioni dei ponti, le quote delle rive e l’allineamento esatto delle sponde. Il tratto occidentale fu interrato nel 1807 e la pianta aggiornata fino al 1846 indica la via come Strada Eugenia.')),
-    grades: { position: 'C', footprint: 'C', height: 'D', roof: 'D', appearance: 'B', date: 'B' },
+    grades: { position: 'C', footprint: 'C', height: 'D', roof: 'N', appearance: 'B', date: 'B' },
   },
 }
 
@@ -416,7 +420,16 @@ const monumentSources = [
       limits: bi('Shows the standing monument from the west and the alignment with the quay. The view is unscaled.',
         'Mostra il monumento da ovest e il suo allineamento con la riva. La veduta è priva di scala.'),
     }),
+  addReference('vittorio-emanuele-restoration-2011', 'Monumento a Vittorio Emanuele II · I luoghi della memoria, p. 256', 'Presidenza del Consiglio dei Ministri · MiBAC, 2011',
+    'https://web.archive.org/web/20151003094215/http://www.beniculturali.it/mibac/multimedia/MiBAC/documents/1332243637579_LuoghiMemoria_web.pdf', {
+      record: 'p. 256', publication: bi('2011', '2011'), acquisition: 'inspected',
+      limits: bi('The restoration record of the Unità Tecnica di Missione gives the dimensions as a 5.25 × 6.84 m base, a 4.50 m statue and 10.00 m overall. It does not say which parts the base figure covers or where the overall height is measured to.',
+        'La scheda di restauro dell’Unità Tecnica di Missione indica come dimensioni un basamento di 5,25 × 6,84 m, una statua di 4,50 m e un’altezza totale di 10,00 m. Non precisa a quali parti si riferisca la misura del basamento né il punto a cui è riferita l’altezza totale.'),
+    }),
 ]
+const monumentHeight = bi(
+  'The 2011 restoration record gives a 4.50 m statue and 10.00 m overall, and Wikidata repeats the overall and base figures. The model raises the pedestal to 5.50 m and scales the bronze group to 4.50 m, reaching 10.00 m. The record’s rounded figures do not state their measurement points, so the height is C. The monument is unchanged since 1887, so the same height applies to every edition.',
+  'La scheda di restauro del 2011 indica una statua di 4,50 m e un’altezza totale di 10,00 m, e Wikidata riporta le misure complessive e del basamento. Il modello alza il piedistallo a 5,50 m e scala il gruppo bronzeo a 4,50 m, raggiungendo 10,00 m. Le misure arrotondate della scheda non indicano i punti di riferimento, perciò l’altezza è C. Il monumento è invariato dal 1887 e la stessa altezza vale per ogni edizione.')
 
 export const modeledVolumes = {
   ...waterfrontVolumes,
@@ -427,12 +440,15 @@ export const modeledVolumes = {
   'atlas-transport-5': revision('castello', 5, 5, 'Schematic exhibition pavilion', 'Padiglione espositivo schematico', ['1913'], giardini),
   'vittorio-emanuele-ii-monument': {
     ...revision('castello', 5, 7, 'Monument to Vittorio Emanuele II', 'Monumento a Vittorio Emanuele II', monumentSources, [], bi(
-      'Ettore Ferrari’s equestrian monument on the Riva degli Schiavoni was inaugurated in 1887. The roofless model shows a stepped stone plinth, horse and rider, and lower bronze groups. Dimensions are schematic.',
-      'Il monumento equestre di Ettore Ferrari sulla Riva degli Schiavoni fu inaugurato nel 1887. Il modello a cielo aperto raffigura un basamento in pietra a gradini, cavallo e cavaliere e i gruppi bronzei inferiori. Le dimensioni sono schematiche.')),
-    grades: { position: 'B', footprint: 'C', height: 'D', roof: 'N', appearance: 'C', date: 'B' },
-    attributes: { roof: { grade: 'N', sourceIds: [], note: bi(
-      'The monument is an open-air sculpture on a plinth, so it has no roof.',
-      'Il monumento è una scultura all’aperto su un basamento, quindi non ha copertura.') } },
+      'Ettore Ferrari’s equestrian monument on the Riva degli Schiavoni was inaugurated in 1887. The roofless model shows a stepped stone plinth, horse and rider, and lower bronze groups, 10.00 m high overall as the 2011 restoration record gives. The record’s 5.25 × 6.84 m base is smaller than the model’s 8.9 × 6.2 m lowest step, and it does not say which parts it covers, so the plan dimensions remain schematic.',
+      'Il monumento equestre di Ettore Ferrari sulla Riva degli Schiavoni fu inaugurato nel 1887. Il modello a cielo aperto raffigura un basamento in pietra a gradini, cavallo e cavaliere e i gruppi bronzei inferiori, alto in tutto 10,00 m come indica la scheda di restauro del 2011. Il basamento di 5,25 × 6,84 m della scheda è minore del gradino inferiore del modello, di 8,9 × 6,2 m, e la scheda non precisa a quali parti si riferisca, perciò le misure in pianta restano schematiche.')),
+    grades: { position: 'B', footprint: 'C', height: 'C', roof: 'N', appearance: 'C', date: 'B' },
+    attributes: {
+      height: { grade: 'C', sourceIds: ['vittorio-emanuele-restoration-2011', 'vittorio-emanuele-photochrom'], note: monumentHeight },
+      roof: { grade: 'N', sourceIds: [], note: bi(
+        'The monument is an open-air sculpture on a plinth, so it has no roof.',
+        'Il monumento è una scultura all’aperto su un basamento, quindi non ha copertura.') },
+    },
   },
 }
 
@@ -443,10 +459,11 @@ for (const packet of [fishMarket, arsenale]) {
     })
   }
   for (const { properties } of packet.features) {
-    const { id, first, last, label, sourceIds, note, grades, height } = properties
+    const { id, first, last, label, sourceIds, note, grades, height, kind } = properties
     if (packet === arsenale && height === 0) continue
     const registry = height > 0 ? modeledVolumes : revisions
-    registry[id] = { area: packet.area, first, last, label, sourceIds, note, grades, events: [] }
+    // Open market ground has no roof (grade N).
+    registry[id] = { area: packet.area, first, last, label, sourceIds, note, grades: kind === 'land' ? { ...grades, roof: 'N' } : grades, events: [] }
   }
 }
 

@@ -12,7 +12,7 @@ import { areaReview } from './area-review.js'
 export { reviewStages } from './area-review.js'
 import { addReference, bilingual as bi, evidenceSources } from './evidence-sources.js'
 import sanPoloMarket from '../data/san-polo-market-c1729.json' with { type: 'json' }
-import { sites, positionSources, placeEvents, detailedSiteIds, campanile1886Photo, campanile1886Note, sanStaeRebuilt } from './evidence-landmarks.js'
+import { sites, siteEvidence, positionSources, placeEvents, detailedSiteIds, campanile1886Photo, campanile1886Note, sanStaeRebuilt } from './evidence-landmarks.js'
 import { revisions, modeledVolumes } from './evidence-revisions.js'
 import { campanile1913Dimensions, landmarkDepictions, landmarkResearch, salute1913DrumEvidence } from './landmark-references.js'
 import { giudecca1997FeatureIds, giudeccaEvidence } from './giudecca-evidence.js'
@@ -85,8 +85,20 @@ const ordinaryNotes = [
   bi('Ordinary forms combine OpenStreetMap with ARPAV building outlines and eaves. Regional survey dates vary. Inspect an individual building to distinguish a reused measurement from estimated massing.', 'Le forme ordinarie combinano OpenStreetMap con sagome e quote di gronda ARPAV. Le date di rilievo variano. Selezionando un edificio si distinguono le misure riutilizzate dalle stime dei volumi.'),
 ]
 
+const openDeck = bi('The bridge deck is open, so it has no roof.', 'L’impalcato del ponte è scoperto e non ha copertura.')
+const openChannel = bi('The structure is absent in this edition, and the open channel has no height or roof.',
+  'In questa edizione la struttura è assente e il canale aperto non ha altezza né copertura.')
+const openSurface = bi('This revision is an open surface of water, ground, paving, deck or track, so it has no roof.',
+  'Questa revisione è una superficie scoperta d’acqua, di terreno, di pavimentazione, di passerella o di binari, perciò non ha copertura.')
+
 const gambaraWallId = 'osm-19269730-c4878cc25064f2d5'
 const feniceStageHouseId = 'osm-813451654'
+const feniceChronology = addReference('fenice-reconstruction-chronology', 'La Fenice and Malibran history', 'Fondazione Teatro La Fenice',
+  'https://www.teatrolafenice.it/en/la-fenice-foundation/la-fenice-malibran-history/', {
+    acquisition: 'inspected',
+    limits: bi('The theatre’s chronology lists the reconstruction of the scenic tower with a new stage machine among the rebuilding works. It records the second contract, awarded on 5 October 2001, the reopening on 14 December 2003 and final delivery on 8 May 2004. It gives no height for the tower.',
+      'La cronologia del teatro elenca la ricostruzione della torre scenica con una nuova macchina scenica tra i lavori di ricostruzione. Registra il secondo appalto, aggiudicato il 5 ottobre 2001, la riapertura del 14 dicembre 2003 e la consegna definitiva dell’8 maggio 2004. Non indica l’altezza della torre.'),
+  })
 
 const clockOutline = addReference('san-marco-clock-core-osm', 'OpenStreetMap · way 812556579 v3',
   'OpenStreetMap contributors', 'https://www.openstreetmap.org/way/812556579/history/3', {
@@ -319,7 +331,7 @@ export function featureEvidence(eraId, id) {
     const sourceIds = [...new Set([positionSources[id], ...visualIds, ...dateIds])]
     const fondaco1913 = id === 'fondaco-dei-tedeschi' && eraId === '1913' ? fondaco1913Evidence : undefined
     const record = entry(id, site.area, current.state, frontage?.title ?? current.label,
-      current.grades, sourceIds, fondaco1913?.note ?? site.gap, events)
+      current.grades, sourceIds, fondaco1913?.note ?? current.note ?? site.gap, events)
     record.attributes.position.sourceIds = [positionSources[id], eraId]
     record.attributes.footprint.sourceIds = [...new Set([positionSources[id], ...visualIds])]
     record.attributes.date.sourceIds = dateIds
@@ -339,9 +351,14 @@ export function featureEvidence(eraId, id) {
       const absentNote = bi('The structure is absent in this edition. The grade applies to the open site interpretation.', 'La struttura è assente in questa edizione. Il grado riguarda la ricostruzione del sito libero.')
       for (const attribute of ['height', 'roof']) record.attributes[attribute].note = absentNote
     }
+    // The depictions that show the open deck or channel give the reason for grade N.
+    for (const attribute of ['height', 'roof']) {
+      if (record.attributes[attribute].grade === 'N') record.attributes[attribute].note = current.state === 'absent' ? openChannel : openDeck
+    }
     for (const [attribute, sourceId] of Object.entries(landmarkDepictions[id]?.[eraId] ?? {})) {
       record.attributes[attribute] = { grade: 'B', sourceIds: [sourceId], note: evidenceSources[sourceId].limits }
     }
+    Object.assign(record.attributes, siteEvidence[id]?.[eraId])
     if (id === 'santa-maria-della-salute' && eraId === '1913') {
       record.attributes.appearance = salute1913DrumEvidence
     }
@@ -376,8 +393,10 @@ export function featureEvidence(eraId, id) {
     const { area, first, last, label, note, events } = revision
     const sourceIds = [...new Set([...revision.sourceIds, ...events.flatMap(({ sourceIds }) => sourceIds)])]
     const state = edition >= first && edition <= last ? 'present' : 'outside-edition'
-    const grades = revision.grades ? evidenceAttributes.map(attribute => revision.grades[attribute]) : volume ? 'CCDDDC' : 'CCCCCC'
+    // Revisions are flat surfaces of water, ground, paving, decks or track, so by default they have no roof.
+    const grades = revision.grades ? evidenceAttributes.map(attribute => revision.grades[attribute]) : volume ? 'CCDDDC' : 'CCCNCC'
     const record = entry(id, area, state, label, grades, sourceIds, note, events)
+    if (!volume && record.attributes.roof.grade === 'N') record.attributes.roof.note = openSurface
     Object.assign(record.attributes, revision.attributes)
     return record
   }
@@ -450,18 +469,27 @@ export function featureEvidence(eraId, id) {
   if (eraId === 'today' && id === feniceStageHouseId) {
     const osm = 'fenice-osm-way'
     const agea = 'fenice-agea-2012'
+    const chronology = feniceChronology
     const height = bi(
-      'The 28.0 m eaves and 7.6 m rise are schematic, based on the heights mapped in OpenStreetMap. The height datum and independent measurements remain unverified.',
-      'La gronda a 28,0 m e il rialzo al colmo di 7,6 m sono schematici e derivano dalle altezze cartografate in OpenStreetMap. Restano da verificare il riferimento altimetrico e le misure indipendenti.')
+      'The 28.0 m eaves and 7.6 m rise follow the height tags of OpenStreetMap way 813451654 v1. The atlas grades explicit OpenStreetMap heights C, and the drawn wall takes that grade at the next Today bake. The height datum and independent measurements remain unverified.',
+      'La gronda a 28,0 m e il rialzo al colmo di 7,6 m seguono i tag di altezza dell’elemento lineare 813451654 v1 di OpenStreetMap. L’atlante assegna il grado C alle altezze esplicite di OpenStreetMap e il muro disegnato riceverà quel grado con il prossimo bake di Oggi. Restano da verificare il riferimento altimetrico e le misure indipendenti.')
     const roof = bi(
       'OpenStreetMap tags a gable with its ridge along the short axis. The AGEA 2012 orthophoto corroborates the ridge direction. The acquisition day at La Fenice remains unverified.',
       'I tag di OpenStreetMap indicano un tetto a due falde con il colmo lungo l’asse corto. L’ortofoto AGEA 2012 conferma la direzione del colmo. Il giorno della ripresa alla Fenice resta da verificare.')
-    const record = entry(id, 'san-marco', 'present', bi('La Fenice stage house', 'Torre scenica della Fenice'), 'BBDBDD', [osm, agea], bi(
-      'OpenStreetMap way 813451654 v1 (ODbL 1.0) supplies the footprint and gable tags. The AGEA 2012 orthophoto corroborates the ridge direction. The 28.0 m eaves and 7.6 m rise are schematic values derived from the OSM tags.',
-      'L’elemento lineare 813451654 v1 di OpenStreetMap (ODbL 1.0) fornisce la sagoma e i tag del tetto a due falde. L’ortofoto AGEA 2012 conferma la direzione del colmo. La gronda a 28,0 m e il rialzo al colmo di 7,6 m sono valori schematici ricavati dai tag OSM.'), [])
+    const appearance = bi(
+      'The rebuilt stage house stands in the AGEA 2012 orthophoto. No dated colour photograph of its walls is cited, so the finish is inferred.',
+      'La torre scenica ricostruita compare nell’ortofoto AGEA 2012. Non è citata alcuna fotografia a colori datata dei suoi muri, perciò la finitura è dedotta.')
+    const date = bi(
+      'The theatre’s chronology places the rebuilt scenic tower in the reconstruction after the 1996 fire, whose second contract was awarded in October 2001, with the reopening on 14 December 2003 and final delivery on 8 May 2004. The contract files were not read, so the date is C.',
+      'La cronologia del teatro colloca la torre scenica ricostruita nei lavori successivi al rogo del 1996, il cui secondo appalto fu aggiudicato nell’ottobre 2001, con la riapertura del 14 dicembre 2003 e la consegna definitiva dell’8 maggio 2004. I documenti contrattuali non sono stati consultati, perciò la data è C.')
+    const record = entry(id, 'san-marco', 'present', bi('La Fenice stage house', 'Torre scenica della Fenice'), 'BBCBCC', [osm, agea, chronology], bi(
+      'OpenStreetMap way 813451654 v1 (ODbL 1.0) supplies the footprint, the gable and the heights. The AGEA 2012 orthophoto corroborates the ridge direction. The theatre’s chronology dates the rebuilt scenic tower to the 2001–2004 reconstruction.',
+      'L’elemento lineare 813451654 v1 di OpenStreetMap (ODbL 1.0) fornisce la sagoma, il tetto a due falde e le altezze. L’ortofoto AGEA 2012 conferma la direzione del colmo. La cronologia del teatro data la torre scenica ricostruita ai lavori del 2001–2004.'), [])
     for (const attribute of ['position', 'footprint', 'height']) record.attributes[attribute].sourceIds = [osm]
     record.attributes.height.note = height
-    record.attributes.roof.note = roof
+    record.attributes.roof = { grade: 'B', sourceIds: [osm, agea], note: roof }
+    record.attributes.appearance = { grade: 'C', sourceIds: [agea], note: appearance }
+    record.attributes.date = { grade: 'C', sourceIds: [chronology, agea], note: date }
     return record
   }
   if (eraId === 'today' && id === sanPoloRoof.buildingId) {

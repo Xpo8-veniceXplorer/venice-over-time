@@ -68,11 +68,14 @@ test('Ferrari’s roofless monument uses the 1887 inauguration and qualified evi
         ['landmark-bronze', 'landmark-stone', 'landmark-trim'])
       const top = tone => new Box3().setFromObject(model.children.find(child => child.material.name === 'landmark-' + tone)).max.z
       assert.ok(top('bronze') > top('trim') + 2)
+      // The 2011 restoration record: a 4.50 m statue on a pedestal, 10.00 m overall.
+      assert.ok(Math.abs(new Box3().setFromObject(model).max.z - 10) < 0.05)
+      assert.ok(Math.abs(top('trim') - 5.5) < 0.01)
     }
     assert.match(record.note.en, /Ettore Ferrari/)
     assert.match(record.note.it, /1887/)
     // An open-air sculpture has no roof (grade N).
-    assert.deepEqual(Object.values(record.attributes).map(({ grade }) => grade), ['B', 'C', 'D', 'N', 'C', 'B'])
+    assert.deepEqual(Object.values(record.attributes).map(({ grade }) => grade), ['B', 'C', 'C', 'N', 'C', 'B'])
     assert.ok(record.sourceIds.every(sourceId => evidenceSources[sourceId]?.url))
     assert.equal(evidenceSources['vittorio-emanuele-osm'].rights.en, 'ODbL 1.0')
   }

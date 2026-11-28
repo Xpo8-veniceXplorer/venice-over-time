@@ -71,8 +71,8 @@ const landmarks = {
       it: 'La pianta di Ughi documenta le scale e i percorsi tra i blocchi di botteghe. L’arcata in pietra e le facciate sono semplificate.',
     },
     { from: 1846, sourceYear: 1592,
-      en: 'Pedestrians were crossing the stone arch by 1590. The model shows the shop rows completed in 1592, with simplified façades.',
-      it: 'I pedoni attraversavano l’arcata in pietra già nel 1590. Il modello mostra le file di botteghe completate nel 1592, con facciate semplificate.',
+      en: 'The bridge’s inscription is dated 1591. One account has pedestrians crossing the stone arch in August 1590 and the shops completed in 1592. The model shows the completed shop rows with simplified façades.',
+      it: 'L’iscrizione sul ponte è datata 1591. Secondo un resoconto i pedoni attraversavano l’arcata in pietra già nell’agosto 1590 e le botteghe furono completate nel 1592. Il modello mostra le file di botteghe completate, con facciate semplificate.',
     },
   ],
   'campanile-di-san-marco': [
