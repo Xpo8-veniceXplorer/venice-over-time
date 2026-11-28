@@ -8,8 +8,8 @@
  "date": "2026-11-28",
  "record": "/reviews/district-audits/san-marco-today-artist.json",
  "note": {
-  "en": "All 2,097 walls and the three mandatory records open a card with six grades and sources in both languages, but the geometry needs correction. 1,204 CTRN survey walls are triangles from the generalised map service and draw triangular prisms through the roofs. The San Giorgio bell tower drops from about 69 m in 1997 to a 38 m placeholder, and Teatro Verde stands as a 19 m roofed block.",
-  "it": "Tutti i 2.097 muri e i tre record obbligatori aprono una scheda con sei gradi e fonti nelle due lingue, ma la geometria va corretta. 1.204 muri del rilievo CTRN sono triangoli prodotti dal servizio cartografico generalizzato e disegnano prismi triangolari attraverso i tetti. Il campanile di San Giorgio scende da circa 69 m nel 1997 a un volume provvisorio di 38 m, e il Teatro Verde appare come un blocco coperto alto 19 m."
+  "en": "All 2,096 ordinary walls, the La Fenice stage house and the three mandatory records open a card with six grades and sources in both languages, but the geometry needs correction. 1,204 CTRN survey walls are triangles from the generalised map service and draw triangular prisms through the roofs. The San Giorgio bell tower drops from about 69 m in 1997 to a 38 m placeholder, and Teatro Verde stands as a 19 m roofed block.",
+  "it": "Tutti i 2.096 muri ordinari, la torre scenica della Fenice e i tre record obbligatori aprono una scheda con sei gradi e fonti nelle due lingue, ma la geometria va corretta. 1.204 muri del rilievo CTRN sono triangoli prodotti dal servizio cartografico generalizzato e disegnano prismi triangolari attraverso i tetti. Il campanile di San Giorgio scende da circa 69 m nel 1997 a un volume provvisorio di 38 m, e il Teatro Verde appare come un blocco coperto alto 19 m."
  },
  "provenance": {
   "en": "Run by the audit agent for this branch, which changed no geometry or evidence data. Independence comes from the separate independent stage, run by a reviewer from another model family.",
@@ -38,9 +38,10 @@
  },
  "checks": {
   "walls": 2097,
+  "ordinaryWalls": 2096,
   "cardsWithSixGradesAndSourcesEN": 2097,
   "cardsWithSixGradesAndSourcesIT": 2097,
-  "mandatoryFeatureRecords": 3,
+  "mandatoryFeatureRecords": 4,
   "method": "featureCard() from src/review-reader.js rendered for every San Marco wall in the edition at zoom 16, parsing the six graded attributes and their source links in both locales. Appearance attributes on inferred façades list their sources in the materials section.",
   "heightSources": {
    "arpav-ctrn-edifici": 1369,
@@ -67,8 +68,8 @@
   "reviewer": "Atlas artist check · San Marco 1997 and Today (Claude)",
   "date": "2026-11-28",
   "note": {
-   "en": "All 2,097 walls and the three mandatory records open a card with six grades and sources in both languages, but the geometry needs correction. 1,204 CTRN survey walls are triangles from the generalised map service and draw triangular prisms through the roofs. The San Giorgio bell tower drops from about 69 m in 1997 to a 38 m placeholder, and Teatro Verde stands as a 19 m roofed block.",
-   "it": "Tutti i 2.097 muri e i tre record obbligatori aprono una scheda con sei gradi e fonti nelle due lingue, ma la geometria va corretta. 1.204 muri del rilievo CTRN sono triangoli prodotti dal servizio cartografico generalizzato e disegnano prismi triangolari attraverso i tetti. Il campanile di San Giorgio scende da circa 69 m nel 1997 a un volume provvisorio di 38 m, e il Teatro Verde appare come un blocco coperto alto 19 m."
+   "en": "All 2,096 ordinary walls, the La Fenice stage house and the three mandatory records open a card with six grades and sources in both languages, but the geometry needs correction. 1,204 CTRN survey walls are triangles from the generalised map service and draw triangular prisms through the roofs. The San Giorgio bell tower drops from about 69 m in 1997 to a 38 m placeholder, and Teatro Verde stands as a 19 m roofed block.",
+   "it": "Tutti i 2.096 muri ordinari, la torre scenica della Fenice e i tre record obbligatori aprono una scheda con sei gradi e fonti nelle due lingue, ma la geometria va corretta. 1.204 muri del rilievo CTRN sono triangoli prodotti dal servizio cartografico generalizzato e disegnano prismi triangolari attraverso i tetti. Il campanile di San Giorgio scende da circa 69 m nel 1997 a un volume provvisorio di 38 m, e il Teatro Verde appare come un blocco coperto alto 19 m."
   },
   "record": "/reviews/district-audits/san-marco-today-artist.json"
  }

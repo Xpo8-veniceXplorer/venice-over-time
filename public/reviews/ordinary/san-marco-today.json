@@ -4,7 +4,7 @@
  "run": "san-marco-today-wave2-c0246a4",
  "reviewedRevision": "c0246a4b338e871fcb53876a78bf10ad235c8851",
  "inventoryComplete": false,
- "population": 2097,
+ "population": 2096,
  "sampled": 105,
  "mandatory": [
   "campanile-cap-replacement",
@@ -19,7 +19,14 @@
   "giorgio-teatro-verde-1954",
   "san-giorgio-maggiore",
   "san-giorgio-maggiore-1791",
-  "san-giorgio-maggiore-1951"
+  "san-giorgio-maggiore-1951",
+  "osm-813451654"
+ ],
+ "excludedFromPopulation": [
+  {
+   "id": "osm-813451654",
+   "reason": "The La Fenice stage house has its own record in src/city-evidence.js, so it is audited with the mandatory records. scripts/city-audit-inventory.py still counts it (2,097); without it the draw keeps the same 105 IDs."
+  }
  ],
  "drawCommand": "node scripts/city-audit-tiles.mjs | uv run --with 'shapely==2.2.0' python scripts/city-audit-inventory.py --area san-marco --era today --run san-marco-today-wave2-c0246a4 | node scripts/evidence-audit.mjs sample -",
  "drawSHA256": "3f6ed3b549da5326676d636ce42bc1962ca6d96ba3d58e7eaaf98dc96b26c93e",
@@ -1435,7 +1442,7 @@
      "sourceIds": [
       "today"
      ],
-     "basis": "Teatro Verde, the open-air theatre on San Giorgio. The outline sits on a roof in the May–June 2012 colour frame."
+     "basis": "Teatro Verde, the open-air theatre on San Giorgio. The outline follows its open cavea in the 2012 frame."
     },
     "footprint": {
      "declaredGrade": "C",
@@ -1443,7 +1450,7 @@
      "sourceIds": [
       "today"
      ],
-     "basis": "The outline follows the cavea in the 2012 frame."
+     "basis": "The outline follows the open tiers of seats in the 2012 frame."
     },
     "height": {
      "declaredGrade": "C",
@@ -1451,7 +1458,7 @@
      "sourceIds": [
       "today"
      ],
-     "basis": "The pipeline gives the citywide palazzo median (19.09 m) because it rejects heights under 2 m. OpenStreetMap tags the matching stage part at 0.75 m (way/583886151), and the 2012 frame shows open tiers of seats."
+     "basis": "The sampled cavea has no height tag and no matched survey neighbour, so the pipeline gives it the citywide palazzo median (19.09 m). The 2012 frame shows open tiers of seats far below that. The separate stage part (osm-1187146480-4c6625b99b41efb0) carries an OpenStreetMap height of 0.75 m (way/583886151), which the pipeline rejects below 2 m and also replaces with the median."
     },
     "roof": {
      "declaredGrade": "C",

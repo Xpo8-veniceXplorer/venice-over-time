@@ -8,8 +8,8 @@
  "date": "2026-11-28",
  "record": "/reviews/district-audits/san-marco-1997-research.json",
  "note": {
-  "en": "The 1997 register dates every layer: Landsat 5 of 17 September 1997, AIMA frames of August 1996 and MASE colour frames of 9 July 1998, confirmed by the flight index at six San Marco points, the IUAV frames of 31 August 1999, the CTRN eaves and the 15 November 2026 extract. The post-1997 inventory records La Fenice, and no other change appeared in the sample or on San Giorgio. Six of the ten dated events rest on a single secondary web page and need a primary record or a second independent source.",
-  "it": "Il registro del 1997 data ogni livello: Landsat 5 del 17 settembre 1997, i fotogrammi AIMA dell’agosto 1996 e quelli a colori MASE del 9 luglio 1998, confermati dall’indice dei voli in sei punti di San Marco, i fotogrammi IUAV del 31 agosto 1999, le gronde CTRN e l’estratto del 15 novembre 2026. L’inventario successivo al 1997 registra la Fenice e nel campione e a San Giorgio non è emerso nessun altro cambiamento. Sei dei dieci eventi datati poggiano su una sola pagina web secondaria e richiedono un documento primario o una seconda fonte indipendente."
+  "en": "The 1997 register dates every layer: Landsat 5 of 17 September 1997, AIMA frames of August 1996 and MASE colour frames of 9 July 1998, confirmed by the flight index at six San Marco points, the IUAV frames of 31 August 1999, the CTRN eaves and the 15 November 2026 extract. The reader’s ten events were reconciled with the 27 San Marco events of the citywide inventory. Five events rest on a single secondary page, Donghi’s 1913 report confirms the Campanile dates that the cards do not yet cite, and the 1984–86 rebuild of the Accademia bridge is missing from both lists.",
+  "it": "Il registro del 1997 data ogni livello: Landsat 5 del 17 settembre 1997, i fotogrammi AIMA dell’agosto 1996 e quelli a colori MASE del 9 luglio 1998, confermati dall’indice dei voli in sei punti di San Marco, i fotogrammi IUAV del 31 agosto 1999, le gronde CTRN e l’estratto del 15 novembre 2026. I dieci eventi della scheda sono stati confrontati con i 27 eventi di San Marco dell’inventario cittadino. Cinque eventi poggiano su una sola pagina secondaria, la relazione di Donghi del 1913 conferma le date del campanile che le schede non citano ancora, e la ricostruzione del ponte dell’Accademia del 1984–86 manca da entrambi gli elenchi."
  },
  "provenance": {
   "en": "Run by the audit agent for this branch, which changed no geometry or evidence data. Independence comes from the separate independent stage, run by a reviewer from another model family.",
@@ -53,66 +53,373 @@
   {
    "id": "campanile-cap-replacement",
    "dates": "1489–1513",
-   "outcome": "pass",
-   "basis": "The first-state woodcut (Cleveland 1949.565) depicts the cap in 1500 and the Procuratoria records the 1513 spire. Two independent sources."
+   "outcome": "fail",
+   "basis": "The first-state woodcut shows the interim cap in 1500 but cannot date its endpoints. The 1489 lightning strike and the 1513 spire rest on the Procuratoria’s web page alone.",
+   "inventoryEvent": null
   },
   {
    "id": "campanile-di-san-marco-1902",
    "dates": "1902",
-   "outcome": "fail",
-   "basis": "Only the Procuratoria’s web page. Needs a primary record, such as the 1902 municipal or press report, or a second independent source like Donghi 1913, which the atlas already cites for the height."
+   "outcome": "record-defect",
+   "basis": "The date is supported: Donghi 1913, Giornale del Genio Civile, p. 362, \"Dati statistici\" (https://elparondecasa.net/wp-content/uploads/2021/06/daniele-donghi-campanile-di-san-marco-el-paron-de-casa-venezia1600-download-pdf.pdf), read on 28 November 2026 lists “Caduta del campanile, 14 luglio 1902”. The event card still cites only the Procuratoria’s web page.",
+   "inventoryEvent": "campanile-collapse"
   },
   {
    "id": "campanile-di-san-marco-1912",
    "dates": "1912",
-   "outcome": "fail",
-   "basis": "Only the Procuratoria’s web page. Needs the inauguration record or a second independent source."
+   "outcome": "record-defect",
+   "basis": "The date is supported: Donghi 1913, Giornale del Genio Civile, p. 362, \"Dati statistici\" (https://elparondecasa.net/wp-content/uploads/2021/06/daniele-donghi-campanile-di-san-marco-el-paron-de-casa-venezia1600-download-pdf.pdf), read on 28 November 2026 lists “Inaugurazione del nuovo Campanile, 25 aprile 1912”. The event card still cites only the Procuratoria’s web page.",
+   "inventoryEvent": "campanile-rebuilt"
   },
   {
    "id": "fondaco-1505-fire",
    "dates": "1505",
    "outcome": "fail",
-   "basis": "Only a tourism web page. Sanudo’s diaries record the fire and would supply the primary record."
+   "basis": "Only a tourism web page. Sanudo’s diaries record the fire and would supply the primary record.",
+   "inventoryEvent": null
   },
   {
    "id": "fondaco-2016-intervention",
    "dates": "2016",
    "outcome": "pass",
-   "basis": "OMA’s own project record documents the conversion it designed. A primary record of the intervention."
+   "basis": "OMA’s own project record documents the conversion it designed. A primary record of the intervention.",
+   "inventoryEvent": null
   },
   {
    "id": "giorgio-palladian-church",
    "dates": "1565–1611",
    "outcome": "pass",
-   "basis": "The CISA Palladio catalogue dates the project and façade from documents. The 1500 woodcut shows the preceding complex."
+   "basis": "The CISA Palladio catalogue dates the project and façade from documents. The 1500 woodcut shows the preceding complex.",
+   "inventoryEvent": "san-giorgio-maggiore-church"
   },
   {
    "id": "giorgio-harbor-wall-depictions",
    "dates": "1729–1841",
    "outcome": "pass",
-   "basis": "Dated plans (Ughi, the 1841 correction sheet, the 1846 plan) bracket the first depiction. Period depictions."
+   "basis": "Dated plans (Ughi, the 1841 correction sheet, the 1846 plan) bracket the first depiction. Period depictions.",
+   "inventoryEvent": "san-giorgio-harbour-wall"
   },
   {
    "id": "san-giorgio-maggiore-1791",
    "dates": "1791",
    "outcome": "fail",
-   "basis": "Only a tourism web page. Levi’s 1890 survey of the campanili, which the atlas already cites for the tower, could supply an independent source."
+   "basis": "Only a tourism web page. Levi’s 1890 survey of the campanili, which the atlas already cites for the tower, could supply an independent source.",
+   "inventoryEvent": null
   },
   {
    "id": "san-giorgio-maggiore-1951",
    "dates": "1951",
    "outcome": "fail",
-   "basis": "Only a tourism web page. Needs the Fondazione Giorgio Cini’s founding record."
+   "basis": "Only a tourism web page. Needs the Fondazione Giorgio Cini’s founding record.",
+   "inventoryEvent": null
   },
   {
    "id": "giorgio-teatro-verde-1954",
    "dates": "1954",
    "outcome": "fail",
-   "basis": "A tourism web page and an OpenStreetMap outline, which dates nothing. Needs a Cini Foundation or contemporary record."
+   "basis": "A tourism web page and an OpenStreetMap outline, which dates nothing. Needs a Cini Foundation or contemporary record. The citywide event teatro-verde rests on the same page.",
+   "inventoryEvent": "teatro-verde"
   }
  ],
+ "intervalEvents": [
+  {
+   "id": "accademia-timber-bridge",
+   "dates": "1932–1933",
+   "outcome": "pass",
+   "basis": "Revellini’s scholarly account quotes Miozzi’s dated report of 24 March 1932 (quoted, not inspected). The 1997 crossing is drawn as the wood-clad arch; Dorsoduro owns the site and San Marco checked its northern landing."
+  },
+  {
+   "id": "teatro-verde",
+   "dates": "1954",
+   "outcome": "fail",
+   "basis": "One tourism page, as for giorgio-teatro-verde-1954.",
+   "geometry": {
+    "outcome": "fail",
+    "basis": "Both components draw as a roofed block of about 19 m (palazzo cohort median) where the August 1996 and July 1998 frames show open tiers of seats. Listed under bakeCorrections."
+   }
+  },
+  {
+   "id": "fenice-fire-1996",
+   "dates": "1996",
+   "outcome": "pass",
+   "basis": "Two independent accounts in the inventory, and Teatro La Fenice, La Fenice and Malibran history (https://www.teatrolafenice.it/en/la-fenice-foundation/la-fenice-malibran-history/), read on 28 November 2026 gives 29 January 1996.",
+   "geometry": {
+    "outcome": "pass",
+    "basis": "The 1997 scene draws the fire-damaged parts as the fenice-fire-footprint outlines, audited in mandatoryFindings."
+   }
+  },
+  {
+   "id": "fenice-reconstruction",
+   "dates": "1996–2003",
+   "outcome": "record-defect",
+   "basis": "Only Italian Wikipedia is cited, and the event ends in 2003. Teatro La Fenice, La Fenice and Malibran history (https://www.teatrolafenice.it/en/la-fenice-foundation/la-fenice-malibran-history/), read on 28 November 2026 gives the call for bids on 7 September 1996, the handover for the inaugural week on 8 December 2003, and final delivery on 8 May 2004. Both dates fall before Today, so no slot changes."
+  }
+ ],
+ "missingEvents": [
+  {
+   "id": "accademia-reconstruction-1984-1986",
+   "dates": "1984–1986",
+   "lead": "Italian Wikipedia, Ponte dell’Accademia (oldid 151428944): rebuilt in 1984–86 to a design by Ballio, Creazza, Jogna and Turrini, with a steel structure clad in timber. A secondary lead that needs the works record.",
+   "effect": "No change of form between 1913 and 1997 beyond the 1933 timber arch, but the 1997 and Today crossing is the rebuilt structure."
+  }
+ ],
+ "eventReconciliation": {
+  "inventoryEvents": 27,
+  "readerEvents": 10,
+  "readerOnly": [
+   "campanile-cap-replacement",
+   "fondaco-1505-fire",
+   "fondaco-2016-intervention",
+   "san-giorgio-maggiore-1791",
+   "san-giorgio-maggiore-1951"
+  ],
+  "inventoryOnly": [
+   "rio-de-san-paternian-fill",
+   "rio-dei-assassini-fill",
+   "rio-de-la-mandola-fill",
+   "rio-de-le-colonne-fill",
+   "procuratie-nuove-site-cleared",
+   "procuratie-nuove-built",
+   "libreria-sansoviniana-built",
+   "rialto-stone-bridge",
+   "palazzo-grassi-built",
+   "fenice-first-theatre",
+   "san-geminiano-demolished",
+   "ala-napoleonica-built",
+   "granai-di-terranova-demolished",
+   "giardini-reali-laid-out",
+   "fenice-fire-1836",
+   "fenice-rebuilt-1837",
+   "accademia-iron-bridge",
+   "campo-manin-san-paternian",
+   "via-xxii-marzo-cut",
+   "accademia-timber-bridge",
+   "fenice-fire-1996",
+   "fenice-reconstruction"
+  ],
+  "rows": [
+   {
+    "id": "rio-de-san-paternian-fill",
+    "dates": "1710–1776",
+    "appliesFromSlot": 2,
+    "presentInEdition": true,
+    "readerEvent": null,
+    "audit": "carried forward, dated in its own edition"
+   },
+   {
+    "id": "rio-dei-assassini-fill",
+    "dates": "1798",
+    "appliesFromSlot": 2,
+    "presentInEdition": true,
+    "readerEvent": null,
+    "audit": "carried forward, dated in its own edition"
+   },
+   {
+    "id": "rio-de-la-mandola-fill",
+    "dates": "1782–1791",
+    "appliesFromSlot": 2,
+    "presentInEdition": true,
+    "readerEvent": null,
+    "audit": "carried forward, dated in its own edition"
+   },
+   {
+    "id": "rio-de-le-colonne-fill",
+    "dates": "1837–1844",
+    "appliesFromSlot": 2,
+    "presentInEdition": true,
+    "readerEvent": null,
+    "audit": "carried forward, dated in its own edition"
+   },
+   {
+    "id": "procuratie-nuove-site-cleared",
+    "dates": "1581–1591",
+    "appliesFromSlot": 1,
+    "presentInEdition": true,
+    "readerEvent": null,
+    "audit": "carried forward, dated in its own edition"
+   },
+   {
+    "id": "procuratie-nuove-built",
+    "dates": "1583–1660",
+    "appliesFromSlot": 1,
+    "presentInEdition": true,
+    "readerEvent": null,
+    "audit": "carried forward, dated in its own edition"
+   },
+   {
+    "id": "libreria-sansoviniana-built",
+    "dates": "1537–1588",
+    "appliesFromSlot": 1,
+    "presentInEdition": true,
+    "readerEvent": null,
+    "audit": "carried forward, dated in its own edition"
+   },
+   {
+    "id": "rialto-stone-bridge",
+    "dates": "1588–1592",
+    "appliesFromSlot": 1,
+    "presentInEdition": true,
+    "readerEvent": null,
+    "audit": "carried forward, dated in its own edition"
+   },
+   {
+    "id": "san-giorgio-maggiore-church",
+    "dates": "1565–1611",
+    "appliesFromSlot": 1,
+    "presentInEdition": true,
+    "readerEvent": "giorgio-palladian-church",
+    "audit": "carried forward, dated in its own edition"
+   },
+   {
+    "id": "palazzo-grassi-built",
+    "dates": "1748–1772",
+    "appliesFromSlot": 2,
+    "presentInEdition": true,
+    "readerEvent": null,
+    "audit": "carried forward, dated in its own edition"
+   },
+   {
+    "id": "fenice-first-theatre",
+    "dates": "1790–1792",
+    "appliesFromSlot": 2,
+    "presentInEdition": true,
+    "readerEvent": null,
+    "audit": "carried forward, dated in its own edition"
+   },
+   {
+    "id": "san-geminiano-demolished",
+    "dates": "1807",
+    "appliesFromSlot": 2,
+    "presentInEdition": true,
+    "readerEvent": null,
+    "audit": "carried forward, dated in its own edition"
+   },
+   {
+    "id": "ala-napoleonica-built",
+    "dates": "1810–1866",
+    "appliesFromSlot": 2,
+    "presentInEdition": true,
+    "readerEvent": null,
+    "audit": "carried forward, dated in its own edition"
+   },
+   {
+    "id": "granai-di-terranova-demolished",
+    "dates": "1808",
+    "appliesFromSlot": 2,
+    "presentInEdition": true,
+    "readerEvent": null,
+    "audit": "carried forward, dated in its own edition"
+   },
+   {
+    "id": "giardini-reali-laid-out",
+    "dates": "1815–1817",
+    "appliesFromSlot": 2,
+    "presentInEdition": true,
+    "readerEvent": null,
+    "audit": "carried forward, dated in its own edition"
+   },
+   {
+    "id": "san-giorgio-harbour-wall",
+    "dates": "1729–1841",
+    "appliesFromSlot": 2,
+    "presentInEdition": true,
+    "readerEvent": "giorgio-harbor-wall-depictions",
+    "audit": "carried forward, dated in its own edition"
+   },
+   {
+    "id": "fenice-fire-1836",
+    "dates": "1836",
+    "appliesFromSlot": 2,
+    "presentInEdition": true,
+    "readerEvent": null,
+    "audit": "carried forward, dated in its own edition"
+   },
+   {
+    "id": "fenice-rebuilt-1837",
+    "dates": "1837",
+    "appliesFromSlot": 2,
+    "presentInEdition": true,
+    "readerEvent": null,
+    "audit": "carried forward, dated in its own edition"
+   },
+   {
+    "id": "accademia-iron-bridge",
+    "dates": "1854",
+    "appliesFromSlot": 3,
+    "presentInEdition": true,
+    "readerEvent": null,
+    "audit": "carried forward, dated in its own edition"
+   },
+   {
+    "id": "campo-manin-san-paternian",
+    "dates": "1871",
+    "appliesFromSlot": 4,
+    "presentInEdition": true,
+    "readerEvent": null,
+    "audit": "carried forward, dated in its own edition"
+   },
+   {
+    "id": "via-xxii-marzo-cut",
+    "dates": "1880",
+    "appliesFromSlot": 4,
+    "presentInEdition": true,
+    "readerEvent": null,
+    "audit": "carried forward, dated in its own edition"
+   },
+   {
+    "id": "campanile-collapse",
+    "dates": "1902",
+    "appliesFromSlot": 5,
+    "presentInEdition": true,
+    "readerEvent": "campanile-di-san-marco-1902",
+    "audit": "carried forward, dated in its own edition"
+   },
+   {
+    "id": "campanile-rebuilt",
+    "dates": "1902–1912",
+    "appliesFromSlot": 5,
+    "presentInEdition": true,
+    "readerEvent": "campanile-di-san-marco-1912",
+    "audit": "carried forward, dated in its own edition"
+   },
+   {
+    "id": "accademia-timber-bridge",
+    "dates": "1932–1933",
+    "appliesFromSlot": 6,
+    "presentInEdition": true,
+    "readerEvent": null,
+    "audit": "interval"
+   },
+   {
+    "id": "teatro-verde",
+    "dates": "1954",
+    "appliesFromSlot": 6,
+    "presentInEdition": true,
+    "readerEvent": "giorgio-teatro-verde-1954",
+    "audit": "interval"
+   },
+   {
+    "id": "fenice-fire-1996",
+    "dates": "1996",
+    "appliesFromSlot": 6,
+    "presentInEdition": true,
+    "readerEvent": null,
+    "audit": "interval"
+   },
+   {
+    "id": "fenice-reconstruction",
+    "dates": "1996–2003",
+    "appliesFromSlot": 7,
+    "presentInEdition": false,
+    "readerEvent": null,
+    "audit": "interval"
+   }
+  ],
+  "slotCheck": "Every San Marco inventory event lists this edition in its after slots, matching the drawn state."
+ },
  "missingSources": [
-  "A primary record or second independent source for the six events marked fail in eventList. Places observations hold one source each, so adding a second needs a schema change in data/places.json.",
+  "A primary record or second independent source for the five events marked fail in eventList, and the Donghi 1913 citation on the two Campanile cards. Places observations hold one source each, so adding a second needs a schema change in data/places.json.",
+  "A works record for the 1984–86 reconstruction of the Accademia bridge (missingEvents).",
   "The state of La Fenice on 17 September 1997: a dated site photograph or works record for the standing masonry and any temporary cover.",
   "Full-resolution 1997–1999 regional frames, which need an institutional request (docs/city-survey-evidence.md)."
  ],
@@ -122,8 +429,8 @@
   "reviewer": "Atlas research review · San Marco 1997 and Today (Claude)",
   "date": "2026-11-28",
   "note": {
-   "en": "The 1997 register dates every layer: Landsat 5 of 17 September 1997, AIMA frames of August 1996 and MASE colour frames of 9 July 1998, confirmed by the flight index at six San Marco points, the IUAV frames of 31 August 1999, the CTRN eaves and the 15 November 2026 extract. The post-1997 inventory records La Fenice, and no other change appeared in the sample or on San Giorgio. Six of the ten dated events rest on a single secondary web page and need a primary record or a second independent source.",
-   "it": "Il registro del 1997 data ogni livello: Landsat 5 del 17 settembre 1997, i fotogrammi AIMA dell’agosto 1996 e quelli a colori MASE del 9 luglio 1998, confermati dall’indice dei voli in sei punti di San Marco, i fotogrammi IUAV del 31 agosto 1999, le gronde CTRN e l’estratto del 15 novembre 2026. L’inventario successivo al 1997 registra la Fenice e nel campione e a San Giorgio non è emerso nessun altro cambiamento. Sei dei dieci eventi datati poggiano su una sola pagina web secondaria e richiedono un documento primario o una seconda fonte indipendente."
+   "en": "The 1997 register dates every layer: Landsat 5 of 17 September 1997, AIMA frames of August 1996 and MASE colour frames of 9 July 1998, confirmed by the flight index at six San Marco points, the IUAV frames of 31 August 1999, the CTRN eaves and the 15 November 2026 extract. The reader’s ten events were reconciled with the 27 San Marco events of the citywide inventory. Five events rest on a single secondary page, Donghi’s 1913 report confirms the Campanile dates that the cards do not yet cite, and the 1984–86 rebuild of the Accademia bridge is missing from both lists.",
+   "it": "Il registro del 1997 data ogni livello: Landsat 5 del 17 settembre 1997, i fotogrammi AIMA dell’agosto 1996 e quelli a colori MASE del 9 luglio 1998, confermati dall’indice dei voli in sei punti di San Marco, i fotogrammi IUAV del 31 agosto 1999, le gronde CTRN e l’estratto del 15 novembre 2026. I dieci eventi della scheda sono stati confrontati con i 27 eventi di San Marco dell’inventario cittadino. Cinque eventi poggiano su una sola pagina secondaria, la relazione di Donghi del 1913 conferma le date del campanile che le schede non citano ancora, e la ricostruzione del ponte dell’Accademia del 1984–86 manca da entrambi gli elenchi."
   },
   "record": "/reviews/district-audits/san-marco-1997-research.json"
  }

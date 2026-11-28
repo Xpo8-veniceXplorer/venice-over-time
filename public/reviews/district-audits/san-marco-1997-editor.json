@@ -8,8 +8,8 @@
  "date": "2026-11-28",
  "record": "/reviews/district-audits/san-marco-1997-editor.json",
  "note": {
-  "en": "In draw san-marco-1997-wave2-c0246a4, 41 of 813 walls and 14 mandatory records, 8 of 246 sampled attributes fail (3.3%). Four walls that keep earlier massing publish height D and date D, although the pipeline holds a grade C height for each and their presence is documented. All 37 pipeline heights match their tag, storey count or CTRN record, and the August 1996 and July 1998 frames contradict no outline. San Giorgio keeps D for height, roof and appearance with a note about 1500 only, and six of ten events lack a primary record.",
-  "it": "Nell’estrazione san-marco-1997-wave2-c0246a4, 41 degli 813 muri e 14 record obbligatori, 8 dei 246 attributi campionati non superano la verifica (3,3%). Quattro muri che conservano il volume precedente pubblicano altezza D e data D, benché la pipeline disponga per ciascuno di un’altezza di grado C e la loro presenza sia documentata. Tutte le 37 altezze della pipeline corrispondono all’attributo, al numero di piani o al record CTRN, e i fotogrammi dell’agosto 1996 e del luglio 1998 non contraddicono nessuna sagoma. San Giorgio mantiene D per altezza, copertura e aspetto con una nota che riguarda solo il 1500, e sei eventi su dieci non hanno un documento primario."
+  "en": "In draw san-marco-1997-wave2-c0246a4, 41 of 813 walls and 14 mandatory records, 8 of 246 sampled attributes fail (3.3%). Four walls that keep earlier massing publish height D and date D, although the pipeline holds a grade C height for each and their presence is documented. All 37 pipeline heights match their tag, storey count or CTRN record, and the August 1996 and July 1998 frames contradict no outline. San Giorgio keeps D for height, roof and appearance with a note about 1500 only, Teatro Verde draws as a roofed 19 m block over its open seating, and five events lack a primary record or a second independent source.",
+  "it": "Nell’estrazione san-marco-1997-wave2-c0246a4, 41 degli 813 muri e 14 record obbligatori, 8 dei 246 attributi campionati non superano la verifica (3,3%). Quattro muri che conservano il volume precedente pubblicano altezza D e data D, benché la pipeline disponga per ciascuno di un’altezza di grado C e la loro presenza sia documentata. Tutte le 37 altezze della pipeline corrispondono all’attributo, al numero di piani o al record CTRN, e i fotogrammi dell’agosto 1996 e del luglio 1998 non contraddicono nessuna sagoma. San Giorgio mantiene D per altezza, copertura e aspetto con una nota che riguarda solo il 1500, il Teatro Verde appare come un blocco coperto di 19 m sopra la cavea scoperta, e cinque eventi non hanno un documento primario né una seconda fonte indipendente."
  },
  "provenance": {
   "en": "Run by the audit agent for this branch, which changed no geometry or evidence data. Independence comes from the separate independent stage, run by a reviewer from another model family.",
@@ -47,10 +47,10 @@
  },
  "gradeScore": {
   "ordinary": {
-   "pass": 232,
+   "pass": 231,
    "fail": 8,
    "hold": 4,
-   "record-defect": 2,
+   "record-defect": 3,
    "checked": 246,
    "failurePercent": 3.25
   },
@@ -61,8 +61,11 @@
    "recordDefects": 1
   },
   "events": {
-   "checked": 10,
-   "failed": 6
+   "checked": 13,
+   "failed": 5,
+   "recordDefects": 3,
+   "geometryFailed": 1,
+   "missing": 1
   },
   "threshold": "More than 2% of sampled ordinary attributes failing returns the batch for correction."
  },
@@ -181,62 +184,114 @@
   {
    "id": "campanile-cap-replacement",
    "dates": "1489–1513",
-   "outcome": "pass",
-   "basis": "The first-state woodcut (Cleveland 1949.565) depicts the cap in 1500 and the Procuratoria records the 1513 spire. Two independent sources."
+   "outcome": "fail",
+   "basis": "The first-state woodcut shows the interim cap in 1500 but cannot date its endpoints. The 1489 lightning strike and the 1513 spire rest on the Procuratoria’s web page alone.",
+   "inventoryEvent": null
   },
   {
    "id": "campanile-di-san-marco-1902",
    "dates": "1902",
-   "outcome": "fail",
-   "basis": "Only the Procuratoria’s web page. Needs a primary record, such as the 1902 municipal or press report, or a second independent source like Donghi 1913, which the atlas already cites for the height."
+   "outcome": "record-defect",
+   "basis": "The date is supported: Donghi 1913, Giornale del Genio Civile, p. 362, \"Dati statistici\" (https://elparondecasa.net/wp-content/uploads/2021/06/daniele-donghi-campanile-di-san-marco-el-paron-de-casa-venezia1600-download-pdf.pdf), read on 28 November 2026 lists “Caduta del campanile, 14 luglio 1902”. The event card still cites only the Procuratoria’s web page.",
+   "inventoryEvent": "campanile-collapse"
   },
   {
    "id": "campanile-di-san-marco-1912",
    "dates": "1912",
-   "outcome": "fail",
-   "basis": "Only the Procuratoria’s web page. Needs the inauguration record or a second independent source."
+   "outcome": "record-defect",
+   "basis": "The date is supported: Donghi 1913, Giornale del Genio Civile, p. 362, \"Dati statistici\" (https://elparondecasa.net/wp-content/uploads/2021/06/daniele-donghi-campanile-di-san-marco-el-paron-de-casa-venezia1600-download-pdf.pdf), read on 28 November 2026 lists “Inaugurazione del nuovo Campanile, 25 aprile 1912”. The event card still cites only the Procuratoria’s web page.",
+   "inventoryEvent": "campanile-rebuilt"
   },
   {
    "id": "fondaco-1505-fire",
    "dates": "1505",
    "outcome": "fail",
-   "basis": "Only a tourism web page. Sanudo’s diaries record the fire and would supply the primary record."
+   "basis": "Only a tourism web page. Sanudo’s diaries record the fire and would supply the primary record.",
+   "inventoryEvent": null
   },
   {
    "id": "fondaco-2016-intervention",
    "dates": "2016",
    "outcome": "pass",
-   "basis": "OMA’s own project record documents the conversion it designed. A primary record of the intervention."
+   "basis": "OMA’s own project record documents the conversion it designed. A primary record of the intervention.",
+   "inventoryEvent": null
   },
   {
    "id": "giorgio-palladian-church",
    "dates": "1565–1611",
    "outcome": "pass",
-   "basis": "The CISA Palladio catalogue dates the project and façade from documents. The 1500 woodcut shows the preceding complex."
+   "basis": "The CISA Palladio catalogue dates the project and façade from documents. The 1500 woodcut shows the preceding complex.",
+   "inventoryEvent": "san-giorgio-maggiore-church"
   },
   {
    "id": "giorgio-harbor-wall-depictions",
    "dates": "1729–1841",
    "outcome": "pass",
-   "basis": "Dated plans (Ughi, the 1841 correction sheet, the 1846 plan) bracket the first depiction. Period depictions."
+   "basis": "Dated plans (Ughi, the 1841 correction sheet, the 1846 plan) bracket the first depiction. Period depictions.",
+   "inventoryEvent": "san-giorgio-harbour-wall"
   },
   {
    "id": "san-giorgio-maggiore-1791",
    "dates": "1791",
    "outcome": "fail",
-   "basis": "Only a tourism web page. Levi’s 1890 survey of the campanili, which the atlas already cites for the tower, could supply an independent source."
+   "basis": "Only a tourism web page. Levi’s 1890 survey of the campanili, which the atlas already cites for the tower, could supply an independent source.",
+   "inventoryEvent": null
   },
   {
    "id": "san-giorgio-maggiore-1951",
    "dates": "1951",
    "outcome": "fail",
-   "basis": "Only a tourism web page. Needs the Fondazione Giorgio Cini’s founding record."
+   "basis": "Only a tourism web page. Needs the Fondazione Giorgio Cini’s founding record.",
+   "inventoryEvent": null
   },
   {
    "id": "giorgio-teatro-verde-1954",
    "dates": "1954",
    "outcome": "fail",
-   "basis": "A tourism web page and an OpenStreetMap outline, which dates nothing. Needs a Cini Foundation or contemporary record."
+   "basis": "A tourism web page and an OpenStreetMap outline, which dates nothing. Needs a Cini Foundation or contemporary record. The citywide event teatro-verde rests on the same page.",
+   "inventoryEvent": "teatro-verde"
+  }
+ ],
+ "intervalEventFindings": [
+  {
+   "id": "accademia-timber-bridge",
+   "dates": "1932–1933",
+   "outcome": "pass",
+   "basis": "Revellini’s scholarly account quotes Miozzi’s dated report of 24 March 1932 (quoted, not inspected). The 1997 crossing is drawn as the wood-clad arch; Dorsoduro owns the site and San Marco checked its northern landing."
+  },
+  {
+   "id": "teatro-verde",
+   "dates": "1954",
+   "outcome": "fail",
+   "basis": "One tourism page, as for giorgio-teatro-verde-1954.",
+   "geometry": {
+    "outcome": "fail",
+    "basis": "Both components draw as a roofed block of about 19 m (palazzo cohort median) where the August 1996 and July 1998 frames show open tiers of seats. Listed under bakeCorrections."
+   }
+  },
+  {
+   "id": "fenice-fire-1996",
+   "dates": "1996",
+   "outcome": "pass",
+   "basis": "Two independent accounts in the inventory, and Teatro La Fenice, La Fenice and Malibran history (https://www.teatrolafenice.it/en/la-fenice-foundation/la-fenice-malibran-history/), read on 28 November 2026 gives 29 January 1996.",
+   "geometry": {
+    "outcome": "pass",
+    "basis": "The 1997 scene draws the fire-damaged parts as the fenice-fire-footprint outlines, audited in mandatoryFindings."
+   }
+  },
+  {
+   "id": "fenice-reconstruction",
+   "dates": "1996–2003",
+   "outcome": "record-defect",
+   "basis": "Only Italian Wikipedia is cited, and the event ends in 2003. Teatro La Fenice, La Fenice and Malibran history (https://www.teatrolafenice.it/en/la-fenice-foundation/la-fenice-malibran-history/), read on 28 November 2026 gives the call for bids on 7 September 1996, the handover for the inaugural week on 8 December 2003, and final delivery on 8 May 2004. Both dates fall before Today, so no slot changes."
+  }
+ ],
+ "missingEvents": [
+  {
+   "id": "accademia-reconstruction-1984-1986",
+   "dates": "1984–1986",
+   "lead": "Italian Wikipedia, Ponte dell’Accademia (oldid 151428944): rebuilt in 1984–86 to a design by Ballio, Creazza, Jogna and Turrini, with a steel structure clad in timber. A secondary lead that needs the works record.",
+   "effect": "No change of form between 1913 and 1997 beyond the 1933 timber arch, but the 1997 and Today crossing is the rebuilt structure."
   }
  ],
  "aerialCheck": {
@@ -1100,7 +1155,7 @@
     "roof",
     "appearance"
    ],
-   "problem": "Teatro Verde, the open-air theatre of 1954, takes the palazzo cohort median (18.96 m in 1997, 19.09 m Today) because the pipeline rejects heights under 2 m. OpenStreetMap tags the stage part at 0.75 m.",
+   "problem": "Teatro Verde, the open-air theatre of 1954, draws as a roofed palazzo block (18.96 m in 1997, 19.09 m Today). The cavea has no height tag and takes the palazzo cohort median; the stage part is tagged 0.75 m, which the pipeline rejects below 2 m.",
    "fix": "Draw the stage and cavea low and roofless from the tagged parts, with façade type none."
   }
  ],
@@ -1112,8 +1167,13 @@
   },
   {
    "file": "data/places.json and src/evidence-landmarks.js",
-   "id": "six events",
-   "fix": "Let observations hold more than one source and add the primary records named in eventFindings."
+   "id": "reader events",
+   "fix": "Let observations hold more than one source, cite Donghi 1913 p. 362 on the 1902 and 1912 Campanile events, and add the primary records named in eventFindings."
+  },
+  {
+   "file": "data/period-city/events.json",
+   "id": "fenice-reconstruction, teatro-verde, campanile-collapse, campanile-rebuilt",
+   "fix": "Cite the theatre’s own chronology and end the reconstruction at 8 May 2004; add Donghi 1913 to the Campanile events; replace the tourism page for Teatro Verde. Add the 1984–86 Accademia reconstruction."
   }
  ],
  "registryEntry": {
@@ -1121,8 +1181,8 @@
   "reviewer": "Atlas historical editor · San Marco 1997 and Today (Claude)",
   "date": "2026-11-28",
   "note": {
-   "en": "In draw san-marco-1997-wave2-c0246a4, 41 of 813 walls and 14 mandatory records, 8 of 246 sampled attributes fail (3.3%). Four walls that keep earlier massing publish height D and date D, although the pipeline holds a grade C height for each and their presence is documented. All 37 pipeline heights match their tag, storey count or CTRN record, and the August 1996 and July 1998 frames contradict no outline. San Giorgio keeps D for height, roof and appearance with a note about 1500 only, and six of ten events lack a primary record.",
-   "it": "Nell’estrazione san-marco-1997-wave2-c0246a4, 41 degli 813 muri e 14 record obbligatori, 8 dei 246 attributi campionati non superano la verifica (3,3%). Quattro muri che conservano il volume precedente pubblicano altezza D e data D, benché la pipeline disponga per ciascuno di un’altezza di grado C e la loro presenza sia documentata. Tutte le 37 altezze della pipeline corrispondono all’attributo, al numero di piani o al record CTRN, e i fotogrammi dell’agosto 1996 e del luglio 1998 non contraddicono nessuna sagoma. San Giorgio mantiene D per altezza, copertura e aspetto con una nota che riguarda solo il 1500, e sei eventi su dieci non hanno un documento primario."
+   "en": "In draw san-marco-1997-wave2-c0246a4, 41 of 813 walls and 14 mandatory records, 8 of 246 sampled attributes fail (3.3%). Four walls that keep earlier massing publish height D and date D, although the pipeline holds a grade C height for each and their presence is documented. All 37 pipeline heights match their tag, storey count or CTRN record, and the August 1996 and July 1998 frames contradict no outline. San Giorgio keeps D for height, roof and appearance with a note about 1500 only, Teatro Verde draws as a roofed 19 m block over its open seating, and five events lack a primary record or a second independent source.",
+   "it": "Nell’estrazione san-marco-1997-wave2-c0246a4, 41 degli 813 muri e 14 record obbligatori, 8 dei 246 attributi campionati non superano la verifica (3,3%). Quattro muri che conservano il volume precedente pubblicano altezza D e data D, benché la pipeline disponga per ciascuno di un’altezza di grado C e la loro presenza sia documentata. Tutte le 37 altezze della pipeline corrispondono all’attributo, al numero di piani o al record CTRN, e i fotogrammi dell’agosto 1996 e del luglio 1998 non contraddicono nessuna sagoma. San Giorgio mantiene D per altezza, copertura e aspetto con una nota che riguarda solo il 1500, il Teatro Verde appare come un blocco coperto di 19 m sopra la cavea scoperta, e cinque eventi non hanno un documento primario né una seconda fonte indipendente."
   },
   "record": "/reviews/district-audits/san-marco-1997-editor.json"
  }

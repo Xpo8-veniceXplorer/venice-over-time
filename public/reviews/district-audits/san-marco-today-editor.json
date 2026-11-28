@@ -8,8 +8,8 @@
  "date": "2026-11-28",
  "record": "/reviews/district-audits/san-marco-today-editor.json",
  "note": {
-  "en": "In draw san-marco-today-wave2-c0246a4, 105 of 2,097 walls and 13 mandatory records, 135 of 630 sampled attributes fail (21.4%). 65 of the 72 sampled CTRN walls are triangles, so their footprint and roof fail. Teatro Verde fails height, roof and appearance, and two Rialto finishes keep height D although measured or tagged heights exist. Every other sampled height matches its source. San Giorgio’s record and the six events fail as in 1997.",
-  "it": "Nell’estrazione san-marco-today-wave2-c0246a4, 105 dei 2.097 muri e 13 record obbligatori, 135 dei 630 attributi campionati non superano la verifica (21,4%). 65 dei 72 muri CTRN campionati sono triangoli, per cui impronta e copertura non superano la verifica. Il Teatro Verde non supera altezza, copertura e aspetto, e due finiture di Rialto mantengono l’altezza D benché esistano altezze misurate o indicate negli attributi. Tutte le altre altezze campionate corrispondono alla fonte. La scheda di San Giorgio e i sei eventi non superano la verifica come nel 1997."
+  "en": "In draw san-marco-today-wave2-c0246a4, 105 of 2,096 walls and 14 mandatory records, 135 of 630 sampled attributes fail (21.4%). 65 of the 72 sampled CTRN walls are triangles, so their footprint and roof fail. Teatro Verde fails height, roof and appearance, and two Rialto finishes keep height D although measured or tagged heights exist. Every other sampled height matches its source. The La Fenice stage house publishes D for height, appearance and date despite its tagged heights and the theatre’s reconstruction record, and San Giorgio’s record and five events fail as in 1997.",
+  "it": "Nell’estrazione san-marco-today-wave2-c0246a4, 105 dei 2.096 muri e 14 record obbligatori, 135 dei 630 attributi campionati non superano la verifica (21,4%). 65 dei 72 muri CTRN campionati sono triangoli, per cui impronta e copertura non superano la verifica. Il Teatro Verde non supera altezza, copertura e aspetto, e due finiture di Rialto mantengono l’altezza D benché esistano altezze misurate o indicate negli attributi. Tutte le altre altezze campionate corrispondono alla fonte. La torre scenica della Fenice pubblica D per altezza, aspetto e data nonostante le altezze indicate negli attributi e la documentazione della ricostruzione del teatro, e la scheda di San Giorgio e cinque eventi non superano la verifica come nel 1997."
  },
  "provenance": {
   "en": "Run by the audit agent for this branch, which changed no geometry or evidence data. Independence comes from the separate independent stage, run by a reviewer from another model family.",
@@ -38,9 +38,9 @@
  },
  "draw": {
   "run": "san-marco-today-wave2-c0246a4",
-  "population": 2097,
+  "population": 2096,
   "sampled": 105,
-  "mandatory": 13,
+  "mandatory": 14,
   "recordHref": "../ordinary/san-marco-today.json",
   "drawSHA256": "3f6ed3b549da5326676d636ce42bc1962ca6d96ba3d58e7eaaf98dc96b26c93e",
   "command": "node scripts/city-audit-tiles.mjs | uv run --with 'shapely==2.2.0' python scripts/city-audit-inventory.py --area san-marco --era today --run san-marco-today-wave2-c0246a4 | node scripts/evidence-audit.mjs sample -"
@@ -55,14 +55,17 @@
    "failurePercent": 21.43
   },
   "mandatoryFeatures": {
-   "checked": 18,
-   "failed": 3,
+   "checked": 24,
+   "failed": 6,
    "holds": 0,
    "recordDefects": 0
   },
   "events": {
-   "checked": 10,
-   "failed": 6
+   "checked": 11,
+   "failed": 5,
+   "recordDefects": 3,
+   "geometryFailed": 0,
+   "missing": 1
   },
   "threshold": "More than 2% of sampled ordinary attributes failing returns the batch for correction."
  },
@@ -148,68 +151,126 @@
     }
    },
    "recordDefect": "The shared note describes only the 1500 proxy. A 1997 and a Today form need their own note."
+  },
+  {
+   "id": "osm-813451654",
+   "label": "La Fenice stage house (src/city-evidence.js)",
+   "grades": "BBDBDD",
+   "attributes": {
+    "position": {
+     "outcome": "pass",
+     "basis": "OpenStreetMap way 813451654 v1 maps the present outline."
+    },
+    "footprint": {
+     "outcome": "pass",
+     "basis": "Same mapped outline."
+    },
+    "height": {
+     "outcome": "fail",
+     "basis": "D says nothing is known, but the record draws 28.0 m eaves and a 7.6 m rise from the OpenStreetMap height tags. The atlas grades explicit OSM heights C elsewhere."
+    },
+    "roof": {
+     "outcome": "pass",
+     "basis": "The gable tags and the 2012 orthophoto agree on the ridge direction."
+    },
+    "appearance": {
+     "outcome": "fail",
+     "basis": "The rebuilt stage house is fully visible in the 2012 frame and in current photographs; D, nothing known, is contradicted. No colour source is cited, so C is the supportable grade."
+    },
+    "date": {
+     "outcome": "fail",
+     "basis": "D is contradicted by the reconstruction record: Teatro La Fenice, La Fenice and Malibran history (https://www.teatrolafenice.it/en/la-fenice-foundation/la-fenice-malibran-history/), read on 28 November 2026 describes the rebuilt scenic tower and dates final delivery to 8 May 2004."
+    }
+   },
+   "basis": "Excluded from the ordinary population because it has its own record."
   }
  ],
  "eventFindings": [
   {
    "id": "campanile-cap-replacement",
    "dates": "1489–1513",
-   "outcome": "pass",
-   "basis": "The first-state woodcut (Cleveland 1949.565) depicts the cap in 1500 and the Procuratoria records the 1513 spire. Two independent sources."
+   "outcome": "fail",
+   "basis": "The first-state woodcut shows the interim cap in 1500 but cannot date its endpoints. The 1489 lightning strike and the 1513 spire rest on the Procuratoria’s web page alone.",
+   "inventoryEvent": null
   },
   {
    "id": "campanile-di-san-marco-1902",
    "dates": "1902",
-   "outcome": "fail",
-   "basis": "Only the Procuratoria’s web page. Needs a primary record, such as the 1902 municipal or press report, or a second independent source like Donghi 1913, which the atlas already cites for the height."
+   "outcome": "record-defect",
+   "basis": "The date is supported: Donghi 1913, Giornale del Genio Civile, p. 362, \"Dati statistici\" (https://elparondecasa.net/wp-content/uploads/2021/06/daniele-donghi-campanile-di-san-marco-el-paron-de-casa-venezia1600-download-pdf.pdf), read on 28 November 2026 lists “Caduta del campanile, 14 luglio 1902”. The event card still cites only the Procuratoria’s web page.",
+   "inventoryEvent": "campanile-collapse"
   },
   {
    "id": "campanile-di-san-marco-1912",
    "dates": "1912",
-   "outcome": "fail",
-   "basis": "Only the Procuratoria’s web page. Needs the inauguration record or a second independent source."
+   "outcome": "record-defect",
+   "basis": "The date is supported: Donghi 1913, Giornale del Genio Civile, p. 362, \"Dati statistici\" (https://elparondecasa.net/wp-content/uploads/2021/06/daniele-donghi-campanile-di-san-marco-el-paron-de-casa-venezia1600-download-pdf.pdf), read on 28 November 2026 lists “Inaugurazione del nuovo Campanile, 25 aprile 1912”. The event card still cites only the Procuratoria’s web page.",
+   "inventoryEvent": "campanile-rebuilt"
   },
   {
    "id": "fondaco-1505-fire",
    "dates": "1505",
    "outcome": "fail",
-   "basis": "Only a tourism web page. Sanudo’s diaries record the fire and would supply the primary record."
+   "basis": "Only a tourism web page. Sanudo’s diaries record the fire and would supply the primary record.",
+   "inventoryEvent": null
   },
   {
    "id": "fondaco-2016-intervention",
    "dates": "2016",
    "outcome": "pass",
-   "basis": "OMA’s own project record documents the conversion it designed. A primary record of the intervention."
+   "basis": "OMA’s own project record documents the conversion it designed. A primary record of the intervention.",
+   "inventoryEvent": null
   },
   {
    "id": "giorgio-palladian-church",
    "dates": "1565–1611",
    "outcome": "pass",
-   "basis": "The CISA Palladio catalogue dates the project and façade from documents. The 1500 woodcut shows the preceding complex."
+   "basis": "The CISA Palladio catalogue dates the project and façade from documents. The 1500 woodcut shows the preceding complex.",
+   "inventoryEvent": "san-giorgio-maggiore-church"
   },
   {
    "id": "giorgio-harbor-wall-depictions",
    "dates": "1729–1841",
    "outcome": "pass",
-   "basis": "Dated plans (Ughi, the 1841 correction sheet, the 1846 plan) bracket the first depiction. Period depictions."
+   "basis": "Dated plans (Ughi, the 1841 correction sheet, the 1846 plan) bracket the first depiction. Period depictions.",
+   "inventoryEvent": "san-giorgio-harbour-wall"
   },
   {
    "id": "san-giorgio-maggiore-1791",
    "dates": "1791",
    "outcome": "fail",
-   "basis": "Only a tourism web page. Levi’s 1890 survey of the campanili, which the atlas already cites for the tower, could supply an independent source."
+   "basis": "Only a tourism web page. Levi’s 1890 survey of the campanili, which the atlas already cites for the tower, could supply an independent source.",
+   "inventoryEvent": null
   },
   {
    "id": "san-giorgio-maggiore-1951",
    "dates": "1951",
    "outcome": "fail",
-   "basis": "Only a tourism web page. Needs the Fondazione Giorgio Cini’s founding record."
+   "basis": "Only a tourism web page. Needs the Fondazione Giorgio Cini’s founding record.",
+   "inventoryEvent": null
   },
   {
    "id": "giorgio-teatro-verde-1954",
    "dates": "1954",
    "outcome": "fail",
-   "basis": "A tourism web page and an OpenStreetMap outline, which dates nothing. Needs a Cini Foundation or contemporary record."
+   "basis": "A tourism web page and an OpenStreetMap outline, which dates nothing. Needs a Cini Foundation or contemporary record. The citywide event teatro-verde rests on the same page.",
+   "inventoryEvent": "teatro-verde"
+  }
+ ],
+ "intervalEventFindings": [
+  {
+   "id": "fenice-reconstruction",
+   "dates": "1996–2003",
+   "outcome": "record-defect",
+   "basis": "Only Italian Wikipedia is cited, and the event ends in 2003. Teatro La Fenice, La Fenice and Malibran history (https://www.teatrolafenice.it/en/la-fenice-foundation/la-fenice-malibran-history/), read on 28 November 2026 gives final delivery on 8 May 2004. The Today stage house is audited in mandatoryFindings."
+  }
+ ],
+ "missingEvents": [
+  {
+   "id": "accademia-reconstruction-1984-1986",
+   "dates": "1984–1986",
+   "lead": "Italian Wikipedia, Ponte dell’Accademia (oldid 151428944): rebuilt in 1984–86 to a design by Ballio, Creazza, Jogna and Turrini, with a steel structure clad in timber. A secondary lead that needs the works record.",
+   "effect": "No change of form between 1913 and 1997 beyond the 1933 timber arch, but the 1997 and Today crossing is the rebuilt structure."
   }
  ],
  "aerialCheck": {
@@ -3237,7 +3298,7 @@
     "roof",
     "appearance"
    ],
-   "problem": "Teatro Verde, the open-air theatre of 1954, takes the palazzo cohort median (18.96 m in 1997, 19.09 m Today) because the pipeline rejects heights under 2 m. OpenStreetMap tags the stage part at 0.75 m.",
+   "problem": "Teatro Verde, the open-air theatre of 1954, draws as a roofed palazzo block (18.96 m in 1997, 19.09 m Today). The cavea has no height tag and takes the palazzo cohort median; the stage part is tagged 0.75 m, which the pipeline rejects below 2 m.",
    "fix": "Draw the stage and cavea low and roofless from the tagged parts, with façade type none."
   }
  ],
@@ -3249,8 +3310,23 @@
   },
   {
    "file": "data/places.json and src/evidence-landmarks.js",
-   "id": "six events",
-   "fix": "Let observations hold more than one source and add the primary records named in eventFindings."
+   "id": "reader events",
+   "fix": "Let observations hold more than one source, cite Donghi 1913 p. 362 on the 1902 and 1912 Campanile events, and add the primary records named in eventFindings."
+  },
+  {
+   "file": "data/period-city/events.json",
+   "id": "fenice-reconstruction, teatro-verde, campanile-collapse, campanile-rebuilt",
+   "fix": "Cite the theatre’s own chronology and end the reconstruction at 8 May 2004; add Donghi 1913 to the Campanile events; replace the tourism page for Teatro Verde. Add the 1984–86 Accademia reconstruction."
+  },
+  {
+   "file": "src/city-evidence.js",
+   "id": "osm-813451654 (La Fenice stage house)",
+   "fix": "Height C from the OSM tags, appearance C, and date from the theatre’s reconstruction chronology, with the note updated."
+  },
+  {
+   "file": "scripts/city-audit-inventory.py",
+   "id": "osm-813451654",
+   "fix": "Exclude the stage house from the Today ordinary population, as for the other walls with their own records."
   }
  ],
  "registryEntry": {
@@ -3258,8 +3334,8 @@
   "reviewer": "Atlas historical editor · San Marco 1997 and Today (Claude)",
   "date": "2026-11-28",
   "note": {
-   "en": "In draw san-marco-today-wave2-c0246a4, 105 of 2,097 walls and 13 mandatory records, 135 of 630 sampled attributes fail (21.4%). 65 of the 72 sampled CTRN walls are triangles, so their footprint and roof fail. Teatro Verde fails height, roof and appearance, and two Rialto finishes keep height D although measured or tagged heights exist. Every other sampled height matches its source. San Giorgio’s record and the six events fail as in 1997.",
-   "it": "Nell’estrazione san-marco-today-wave2-c0246a4, 105 dei 2.097 muri e 13 record obbligatori, 135 dei 630 attributi campionati non superano la verifica (21,4%). 65 dei 72 muri CTRN campionati sono triangoli, per cui impronta e copertura non superano la verifica. Il Teatro Verde non supera altezza, copertura e aspetto, e due finiture di Rialto mantengono l’altezza D benché esistano altezze misurate o indicate negli attributi. Tutte le altre altezze campionate corrispondono alla fonte. La scheda di San Giorgio e i sei eventi non superano la verifica come nel 1997."
+   "en": "In draw san-marco-today-wave2-c0246a4, 105 of 2,096 walls and 14 mandatory records, 135 of 630 sampled attributes fail (21.4%). 65 of the 72 sampled CTRN walls are triangles, so their footprint and roof fail. Teatro Verde fails height, roof and appearance, and two Rialto finishes keep height D although measured or tagged heights exist. Every other sampled height matches its source. The La Fenice stage house publishes D for height, appearance and date despite its tagged heights and the theatre’s reconstruction record, and San Giorgio’s record and five events fail as in 1997.",
+   "it": "Nell’estrazione san-marco-today-wave2-c0246a4, 105 dei 2.096 muri e 14 record obbligatori, 135 dei 630 attributi campionati non superano la verifica (21,4%). 65 dei 72 muri CTRN campionati sono triangoli, per cui impronta e copertura non superano la verifica. Il Teatro Verde non supera altezza, copertura e aspetto, e due finiture di Rialto mantengono l’altezza D benché esistano altezze misurate o indicate negli attributi. Tutte le altre altezze campionate corrispondono alla fonte. La torre scenica della Fenice pubblica D per altezza, aspetto e data nonostante le altezze indicate negli attributi e la documentazione della ricostruzione del teatro, e la scheda di San Giorgio e cinque eventi non superano la verifica come nel 1997."
   },
   "record": "/reviews/district-audits/san-marco-today-editor.json"
  }
