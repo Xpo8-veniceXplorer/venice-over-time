@@ -2702,8 +2702,8 @@
       "osm-918676790-f9b3d53e9a7b9ee2"
     ],
     "inventoryCheck": {
-      "en": "The 730 IDs are distinct stable IDs of the published walls, clipped at tile seams and assigned to Santa Croce by largest overlap; 15 also touch another area and 2 owned elsewhere touch Santa Croce. The count matches docs/city-production-inventory.md. Ten of them belong to buildings that did not exist in September 1997; they are scored as failures and listed under bakeCorrections.",
-      "it": "I 730 identificativi sono codici stabili distinti dei muri pubblicati, ritagliati ai bordi delle tessere e assegnati a Santa Croce per sovrapposizione prevalente; 15 toccano anche un’altra area e 2 assegnati altrove toccano Santa Croce. Il conteggio coincide con docs/city-production-inventory.md. Dieci appartengono a edifici che nel settembre 1997 non esistevano; sono conteggiati come non superati ed elencati in bakeCorrections."
+      "en": "The 730 IDs are distinct stable IDs of the published walls, clipped at tile seams and assigned to Santa Croce by largest overlap; 15 also touch another area and 2 owned elsewhere touch Santa Croce. The count matches docs/city-production-inventory.md. Ten of them belong to buildings that did not exist in September 1997. Two of those entered the draw and account for 12 failed attribute checks; all ten are listed under bakeCorrections for the next bake.",
+      "it": "I 730 identificativi sono codici stabili distinti dei muri pubblicati, ritagliati ai bordi delle tessere e assegnati a Santa Croce per sovrapposizione prevalente; 15 toccano anche un’altra area e 2 assegnati altrove toccano Santa Croce. Il conteggio coincide con docs/city-production-inventory.md. Dieci appartengono a edifici che nel settembre 1997 non esistevano. Due di questi sono entrati nel campione e danno 12 verifiche non superate; tutti e dieci sono elencati in bakeCorrections per il prossimo calcolo."
     }
   }
 }
