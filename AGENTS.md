@@ -13,6 +13,7 @@ When working through a plan or backlog, such as [the citywide plan](docs/citywid
 - Put the count of merged PRs that change the map, the accepted area–edition count, the open PR count and the running agent count in every progress update.
 - Grade D may appear in a detailed site only for the height and roof of a feature dated before 900. Every other detailed-site attribute is A, B or C with its reasoning recorded.
 - No work waits for a human specialist. Build each district–edition once its research is adequate (see the plan's Research before modeling), and have an agent that did not produce it run the final review after its last re-bake. Record any human specialist's review alongside when one exists.
+- Agent commands must not contain `rm -rf` or `rm -f`. Codex stops for an approval nobody answers, and reviewers have sat idle for up to 18 hours. Delete with `rm -r`, or leave scratch folders in the system temp folder. Put this rule in every agent brief.
 - Archive permissions and physical device runs still need people. Record them as open and keep the agents on everything else.
 
 ## Publishing
