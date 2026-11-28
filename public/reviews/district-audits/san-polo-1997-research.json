@@ -1,0 +1,185 @@
+{
+  "area": "san-polo",
+  "edition": "1997",
+  "key": "san-polo/1997",
+  "stage": "research",
+  "status": "passed",
+  "reviewer": "Atlas research review · San Polo 1997 and Today (Claude Opus 5.5)",
+  "date": "2026-11-28",
+  "reviewedRevision": "aac86f4f8c83de37b573544e50619a20d1ef0ac3",
+  "record": "/reviews/district-audits/san-polo-1997-research.json",
+  "note": {
+    "en": "The 1997 row rests on registered, dated sources: the 15 November 2026 map extract carried back, the CTRN eaves, the August 1996 and 9 July 1998 aerials and the 17 September 1997 Landsat scene. The event list has no San Polo change between 1913 and 1997, and an OpenStreetMap date query found none. The Rialto bridge’s dimensions still rest on a tourism page, and the IUAV survey remains to be acquired.",
+    "it": "La riga del 1997 si basa su fonti registrate e datate: l’estrazione cartografica del 15 novembre 2026 riportata indietro, le gronde CTRN, le ortofoto di agosto 1996 e del 9 luglio 1998 e la scena Landsat del 17 settembre 1997. L’elenco degli eventi non registra trasformazioni a San Polo tra il 1913 e il 1997 e una ricerca per data in OpenStreetMap non ne ha trovate. Le misure del ponte di Rialto si basano ancora su una pagina turistica e il rilievo IUAV resta da acquisire."
+  },
+  "provenance": {
+    "en": "Run by the agent that drew the sample and wrote these records. Independence comes from the separate independent stage, run by a reviewer from another model family.",
+    "it": "Eseguito dall’agente che ha estratto il campione e redatto queste schede. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
+  },
+  "branch": "t3/audit-san-polo-1997-today",
+  "reviewedFiles": {
+    "data/period-city/tile-evidence.json": "c2b04c8bd130deeb95eb8ca7134a76df2013b46750fb5f79a5b906917b344430",
+    "data/period-city/city-1997.geojson.gz": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654",
+    "data/period-city/today-heights.json.gz": "c4fef27018d397fb91eebbae6e4eb3e420bf3f3b573d0c40a952b72bdd9549e7",
+    "data/period-city/osm-tags.json.gz": "33683d83fd81dc2d2b62875863e57f7e4505386eee81034449a4c6bedce0b8c6",
+    "data/period-city/events.json": "9071d4ee3a939ca7c00e09a97029463f1d1b29a647a024409bf3801c99bd4252",
+    "data/period-city/post-1997.json": "8fa33937450b976d9b8827f78e91209ee8a9ee378293f01c1c32804faad9a6d6",
+    "data/period-city/1997-aerial-checks.json": "d613186be20501bf9196d9b91a67f5229b96f1f063ab6f4c0bb93785c24cbfd4",
+    "data/period-city/bake-overrides.json": "9b8099ba648b8f8c25904eeae878018a08e86f93b40476fdae17eb70653fe520",
+    "data/ctrn-venice.json.gz": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce",
+    "data/district-work/san-polo-market-1997.json": "3e8ac803e737d9df947ef410d9278d09fb968a5e44140652bdd8b123a8e8ec34",
+    "src/evidence-landmarks.js": "9f77ce93f71994c4f8336ac91c5df47efa53aa48141296cc9d98623350726c2c",
+    "src/pipeline-evidence.js": "2f0620cd2ee6170ee2deb7c3ebfa9159ea9216e8f7c9ddb676b83f77cef9b31d",
+    "public/city/tiles/16 (sorted path and bytes)": "e7a728e6d19149b94b5d7bd48f9477631e3ac98cb39ab718376d536c09951e28"
+  },
+  "scope": "Source register and dated event list for the San Polo production area on 17 September 1997, after the pipeline heights of PR #239.",
+  "supersedes": {
+    "record": "/reviews/district-audits/san-polo-1997.json",
+    "gitBlob": "0016bd13a084420ccf6c8f875762912564fda6fc",
+    "status": "corrections-required",
+    "reviewer": "San Polo September 1997 fixed-sample research",
+    "date": "2026-11-26",
+    "reason": {
+      "en": "That record reviewed the placeholder massing (height D) that PR #239 replaced with pipeline heights. Its frozen draw and findings stay published unchanged.",
+      "it": "Quella scheda esaminava le masse provvisorie (altezza D) che la PR #239 ha sostituito con le altezze della pipeline. Il campione fisso e i relativi riscontri restano pubblicati senza modifiche."
+    }
+  },
+  "sources": [
+    {
+      "id": "today",
+      "title": "OpenFreeMap extract of OpenStreetMap, pinned 15 November 2026",
+      "date": "2026-11-15",
+      "url": "https://www.openstreetmap.org/copyright",
+      "role": "Stock outlines in both editions",
+      "assessment": "Registered with ODbL terms (src/evidence-sources.js, public/modern/CREDITS.txt). Adequate for modern outlines at C."
+    },
+    {
+      "id": "osm-tags",
+      "title": "OSM tag snapshot data/period-city/osm-tags.json.gz",
+      "date": "2026-11-15",
+      "url": "https://wiki.openstreetmap.org/wiki/Key:height",
+      "role": "Explicit heights and storey counts",
+      "assessment": "Stores the matched way, tags and overlap; every sampled tag height was traced to it. It keeps no name, date or roof tags, so church parts and their roof shapes were checked against the OSM API."
+    },
+    {
+      "id": "arpav-ctrn-edifici",
+      "title": "ARPAV CTRN Edifici",
+      "date": "base 2007 or earlier, database date 2020-05-16",
+      "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "role": "Eaves elevations carried back to 1997 and neighbour medians",
+      "assessment": "CC BY 3.0. Heights only in 1997; carried values stay C. Survey dates per building are unknown."
+    },
+    {
+      "id": "period-city-1997",
+      "title": "17 September 1997 stock reconstruction, data/period-city/city-1997.geojson.gz",
+      "date": "2026-11",
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/docs/period-city-modern.md",
+      "role": "Heights, grades and notes of every 1997 stock wall",
+      "assessment": "Reproducible from pinned inputs. The tiles match it for all sampled walls except the 13 tall components whose render height the bake keeps."
+    },
+    {
+      "id": "mase-orthophoto-1994-1998",
+      "title": "AIMA monochrome orthophoto, frames 127160w and 128130w",
+      "date": "1996-08",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities",
+      "role": "Roof presence before the target date",
+      "assessment": "Flight dates in data/venice-aerial-dates.json. All 30 sampled outlines were overlaid; 29 match a roof and one is inconclusive."
+    },
+    {
+      "id": "mase-1998-07-09",
+      "title": "MASE colour orthophoto, frames 127160 and 128130",
+      "date": "1998-07-09",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities",
+      "role": "Roof presence after the target date; 1997 roof palette",
+      "assessment": "Brackets the target with the 1996 frames. The same overlays were made on it."
+    },
+    {
+      "id": "1997",
+      "title": "Landsat 5 TM scene LT05_L2SP_191029_19970917_02_T1",
+      "date": "1997-09-17",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LT05_L2SP_191029_19970917_02_T1",
+      "role": "Land and water on the target date",
+      "assessment": "30 m pixels; supports the district’s land and water, not buildings."
+    },
+    {
+      "id": "1997-aerial-checks",
+      "title": "Pipeline spot checks, data/period-city/1997-aerial-checks.json",
+      "date": "2026-11",
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/data/period-city/1997-aerial-checks.json",
+      "role": "Independent roof comparisons",
+      "assessment": "Eight San Polo envelopes: six consistent, two inconclusive."
+    },
+    {
+      "id": "post-1997",
+      "title": "Post-1997 inventory, data/period-city/post-1997.json",
+      "date": "2026-11",
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/data/period-city/post-1997.json",
+      "role": "Changes after 17 September 1997 removed from the modern stock",
+      "assessment": "Sixteen entries, none in San Polo."
+    },
+    {
+      "id": "san-polo-market-1997",
+      "title": "September 1997 market roof correction, PR #150",
+      "date": "1996-08 and 1998-07-09 aerials",
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/pull/150",
+      "role": "Stalon and wholesale Pescheria roofs",
+      "assessment": "Two approximate roof envelopes with the open notch; the reader shows them without per-attribute grades (correction market-roof-cards-1997)."
+    },
+    {
+      "id": "trincanato-housing",
+      "title": "Trincanato, Venezia minore (1948), and Maretto (1986)",
+      "date": "1948, 1986",
+      "url": "https://opac.sbn.it/bid/RAV0233192",
+      "role": "Façade types",
+      "assessment": "Typology for illustrative house façades; it does not describe churches or bell towers."
+    },
+    {
+      "id": "rialto-size",
+      "title": "Italia.it, Ponte di Rialto",
+      "date": "undated web page",
+      "url": "https://www.italia.it/it/veneto/venezia/ponte-di-rialto",
+      "role": "Stone bridge dimensions",
+      "assessment": "Read on 28 November 2026: 48 m long, 22 m wide, up to 7.5 m high, stone bridge from 1588. No span and no roof description. A measured survey is still needed (lead rialto-iuav-survey)."
+    },
+    {
+      "id": "ponte-di-rialto events",
+      "title": "Conoscere Venezia (Malgarotto) and OTB Foundation",
+      "date": "read 28 November 2026",
+      "url": "https://www.conoscerevenezia.it/?p=22584",
+      "role": "Dates of the stone bridge and its restoration",
+      "assessment": "Conoscere Venezia gives the Senate decree of 7 January 1588, pedestrians in August 1590 and the shops in 1592. The OTB page dates the restoration’s completion to the second half of 2016."
+    }
+  ],
+  "events": {
+    "eventList": "data/period-city/events.json lists ten San Polo events: seven canal fills between 1776 and 1847, the stone Rialto bridge (1588–1592), the Pescheria iron canopy (1884) and the Pescheria loggia (1901–1908). All precede 1913; the 1913→1997 and after-1997 buckets for San Polo are empty (docs/period-city-events.md).",
+    "landmarkEvents": "The Rialto bridge record lists 1500, 1588, 1590, 1592, 1729 and 2016. The sources read on 28 November 2026 support each date; 1588, 1590, 1592 and 2016 keep their record-needed status.",
+    "completenessCheck": "An Overpass query for buildings with start_date in 45.4335–45.4415 N, 12.3205–12.3375 E returned 200 tagged buildings; the two dated after 1900 lie outside San Polo (Procuratie Vecchie, Ca’ Rezzonico). The post-1997 inventory lists no San Polo site."
+  },
+  "gaps": [
+    {
+      "id": "rialto-measured-survey",
+      "en": "The stone bridge’s principal dimensions come from a tourism page and the span from no cited source. Acquire the IUAV survey (lead rialto-iuav-survey) or another measured drawing.",
+      "it": "Le misure principali del ponte in pietra provengono da una pagina turistica e la luce da nessuna fonte citata. Acquisire il rilievo IUAV (pista rialto-iuav-survey) o un altro disegno quotato."
+    },
+    {
+      "id": "rialto-1590-1592-primary",
+      "en": "The 1590 and 1592 dates rest on one secondary account (Malgarotto via Conoscere Venezia). They date the c. 1729 change, not the 1997 state.",
+      "it": "Le date del 1590 e del 1592 si basano su un solo resoconto secondario (Malgarotto tramite Conoscere Venezia). Datano la trasformazione del 1729 circa, non lo stato del 1997."
+    },
+    {
+      "id": "september-1997-colour",
+      "en": "No colour source of September 1997 exists in the register; the August 1996 monochrome and 9 July 1998 colour frames bracket it. The CIRCE 1999 footprints have empty image URLs.",
+      "it": "Nel registro non esiste una fonte a colori del settembre 1997; i fotogrammi in bianco e nero di agosto 1996 e a colori del 9 luglio 1998 la racchiudono. Le impronte CIRCE del 1999 hanno indirizzi delle immagini vuoti."
+    }
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Atlas research review · San Polo 1997 and Today (Claude Opus 5.5)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "The 1997 row rests on registered, dated sources: the 15 November 2026 map extract carried back, the CTRN eaves, the August 1996 and 9 July 1998 aerials and the 17 September 1997 Landsat scene. The event list has no San Polo change between 1913 and 1997, and an OpenStreetMap date query found none. The Rialto bridge’s dimensions still rest on a tourism page, and the IUAV survey remains to be acquired.",
+      "it": "La riga del 1997 si basa su fonti registrate e datate: l’estrazione cartografica del 15 novembre 2026 riportata indietro, le gronde CTRN, le ortofoto di agosto 1996 e del 9 luglio 1998 e la scena Landsat del 17 settembre 1997. L’elenco degli eventi non registra trasformazioni a San Polo tra il 1913 e il 1997 e una ricerca per data in OpenStreetMap non ne ha trovate. Le misure del ponte di Rialto si basano ancora su una pagina turistica e il rilievo IUAV resta da acquisire."
+    },
+    "record": "/reviews/district-audits/san-polo-1997-research.json"
+  }
+}
