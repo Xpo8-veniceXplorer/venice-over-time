@@ -118,7 +118,7 @@ function siteRecords(era, rows, sources) {
         record.errors.push('inconsistent-extrusion')
       }
       records.push({
-        ...record, site: properties.site, reading: properties.reading ?? null, kind: properties.kind,
+        ...record, site: properties.site, reading: properties.reading ?? properties.alternative ?? null, kind: properties.kind,
         baseM: properties.base ?? 0, heightM: properties.height, note: properties.note,
       })
     }

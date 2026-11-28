@@ -34,7 +34,8 @@ const pending = []
 // paving patch is a material sample whose edges claim no extent, and open ground, water,
 // paving and roofless structures have no roof.
 const roofless = new Set(['altinum-city-wall', 'altinum-forum', 'altinum-theatre', 'altinum-amphitheatre',
-  'altinum-canal-alignment', 'torcello-late-roman-occupation'])
+  'altinum-canal-alignment', 'altinum-campo-rialto-late', 'torcello-late-roman-occupation', 'torcello-port-bank',
+  'torcello-port-bank-evidence'])
 function notApplicable({ id, kind, attribute }) {
   const base = attribute.split('.')[0]
   if (kind === 'locator') return !['position', 'date'].includes(base)

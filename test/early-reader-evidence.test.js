@@ -10,7 +10,7 @@ import { earlyEditionNotes, earlyFeatureCard, earlyLandscapeCard, earlyReview, e
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { earlyStyle } from '../src/early-style.js'
 import { appearanceFieldsFor } from '../src/period-materials.js'
-import { churchReadings, readState, stateURL, waterLevels } from '../src/state.js'
+import { churchReadings, readState, stateURL, torcelloHouseReading, waterLevels } from '../src/state.js'
 import { escape } from '../src/template.js'
 
 test('c. 540 Notes distinguish Cassiodorus’s letter from the manuscript transcribed by Fontes Istrie', () => {
@@ -141,8 +141,11 @@ test('the northern 421 reader labels inapplicable roofs and keeps current notes 
     assert.match(north, /San Francesco del Deserto/)
     assert.doesNotMatch(north, /31-cell|31 unità|common excavation reference|riferimento di scavo comune/)
     assert.doesNotMatch(review('c540'), /Current release|Edizione attuale/)
-    for (const suffix of ['-research', '-artist', '-editor', '']) {
-      assert.ok(north.includes(`href="${prefix}${suffix}.json">${locale === 'it' ? 'Rapporto storico' : 'Historical review report'}</a>`))
+    // The links follow the recorded decisions, so the coordinator can record the stage reruns.
+    for (const stage of ['research', 'artist', 'editor', 'independent']) {
+      const { record } = reviewRecords['northern-lagoon/421'][stage]
+      assert.ok(record.startsWith(prefix))
+      assert.ok(north.includes(`href="${record}">${locale === 'it' ? 'Rapporto storico' : 'Historical review report'}</a>`), stage)
     }
 
     const roof = locale === 'it' ? 'Tetto' : 'Roof'
@@ -245,8 +248,9 @@ test('Ammiana’s first two editions show dated locators with source limits in b
   ]
   for (const [eraId, id, sourceIds, en, it] of phases) {
     const { properties, sources } = earlySiteRecord(id, eraId)
+    // The possible villa had a roof whose form is unknown. Reclaimed ground has none.
     assert.deepEqual(properties.grades, {
-      position: 'C', footprint: 'D', height: 'D', roof: 'D', appearance: 'D', date: 'C',
+      position: 'C', footprint: 'D', height: 'D', roof: eraId === '421' ? 'D' : 'N', appearance: 'D', date: 'C',
     })
     assert.deepEqual(appearanceFieldsFor(eraId, id), [])
     const eras = editions('en')
@@ -446,14 +450,14 @@ test('early appearance evidence follows exact dated volumes and modeled finishes
     ['en', 'Wall material', 'Trim material', 'Roof material', 'Wall colour'],
     ['it', 'Materiale dei muri', 'Materiale delle cornici', 'Materiale della copertura', 'Colore dei muri'],
   ]) {
-    const fields = (id, era, reading = 'forlati') => {
-      const markup = earlyFeatureCard(id, era, reading, locale)
+    const fields = (id, era, reading = 'forlati', arcades = '') => {
+      const markup = earlyFeatureCard(id, era, reading, locale, arcades)
       const evidence = markup.split('<details data-appearance-evidence>')[1]
       return [...(evidence ?? '').split('</dl>')[0].matchAll(/<dt>([^<]+)<[/]dt>/g)].map(match => match[1])
     }
     assert.deepEqual(fields('torcello-port-warehouse', 'c540'), [wall, roof, colour,
       locale === 'it' ? 'Materiale dell’alzato superiore' : 'Upper wall material'])
-    assert.deepEqual(fields('torcello-north-timber-houses', 'c540'), [wall, colour])
+    assert.deepEqual(fields('torcello-north-timber-houses', 'c540', 'forlati', torcelloHouseReading), [wall, colour])
     assert.deepEqual(fields('ducal-basilica', 'c1200'), [wall, roof, colour])
     assert.deepEqual(fields('ducal-basilica', 'c1346'), [wall, trim, roof, colour])
     assert.deepEqual(fields('ducal-basilica-west-marble', 'c1346'), [wall, trim, colour])

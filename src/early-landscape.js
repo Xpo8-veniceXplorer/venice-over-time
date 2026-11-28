@@ -283,6 +283,8 @@ const rivoaltoTerrainGrades = {
   'c840-san-marco-tidal-basin-2': { date: 'D', position: 'D' },
 }
 
+const before900 = new Set(['421', 'c540', 'c700', 'c840'])
+
 // These early northern cells have broad context but no dated shorelines.
 const northScenarioZones = new Set([
   'altinum', 'ammiana', 'ammiana-motta', 'costanziaco', 'costanziaco-la-cura',
@@ -427,6 +429,8 @@ export function earlyLandscape(eraId, water = 'working') {
           uncertain,
           grades: {
             ...featureGrades, ...lidoTerrainGrades[properties.id],
+            // Terrain has no roof. Every Rivoalto, northern and Lido cell before 900 carries N.
+            ...(before900.has(eraId) ? { roof: 'N' } : {}),
             // Terrain has no roof, as in the 421 and c540 Rivoalto cells.
             ...(rivoaltoTerrainGrades[properties.id] ? { roof: 'N', ...rivoaltoTerrainGrades[properties.id] } : {}),
             ...(medievalGround ? { date: 'D' } : {}),

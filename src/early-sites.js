@@ -40,19 +40,6 @@ const packets = [north, rivoalto, ducal, medievalPacket, castelloPacket, earlyPi
   }],
 }]
 
-// Scope these historical-editor corrections to 421; later editions retain their grades.
-// The Altinum monuments keep their stored date grade in 421 and c. 540: each note gives the
-// evidence for the monument's presence in 421 and its survival to c. 540.
-const site421Grades = {
-  'altinum-city-wall': { roof: 'N' },
-  'altinum-forum': { roof: 'N' },
-  'altinum-theatre': { roof: 'N' },
-  'altinum-amphitheatre': { roof: 'N' },
-  'altinum-canal-alignment': { roof: 'N' },
-  'lio-piccolo-timber-building': { appearance: 'D' },
-  'san-francesco-north-bank-palisades': { roof: 'N' },
-}
-
 export const santaCroceGround = 'medieval-santa-croce-parish-ground'
 export const santaCroceHousing = 'medieval-santa-croce-late'
 
@@ -98,14 +85,17 @@ function propertiesForEra(properties, era) {
   const medievalEvidence = era === 'c1200' ? medieval.c1200SiteEvidence[properties.id]
     : era === 'c1346' ? medieval.c1346SiteEvidence[properties.id] : undefined
   if (medievalEvidence) return { ...properties, ...medievalEvidence }
-  const correction = era === '421' ? site421Grades[properties.id] : null
-  return correction ? { ...properties, grades: { ...properties.grades, ...correction } } : properties
+  return properties
 }
 
-// An omitted arcade reading includes all evidence records for the atlas inventories.
+export const torcelloHouses = 'torcello-north-timber-houses'
+
+// An omitted arcade reading includes all evidence records for the atlas inventories. The same argument
+// carries the edition's other alternative readings, such as the c. 540 Torcello houses.
 function visible(properties, era, reading, arcades) {
   return properties.eras.includes(era) && (!properties.reading || properties.reading === reading) &&
-    (era !== 'c1200' || properties.id !== loredan || arcades === undefined || arcades === arcadeReading)
+    (era !== 'c1200' || properties.id !== loredan || arcades === undefined || arcades === arcadeReading) &&
+    (!properties.alternative || arcades === undefined || arcades === properties.alternative)
 }
 
 export function earlySiteRecord(id, era, reading = defaultChurchReading, arcades = undefined, inscription = undefined) {

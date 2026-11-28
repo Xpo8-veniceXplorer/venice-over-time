@@ -1,0 +1,67 @@
+{
+  "area": "northern-lagoon",
+  "edition": "421",
+  "key": "northern-lagoon/421",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent atlas review (GPT Sol)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/northern-lagoon-421-independent.json",
+  "note": {
+    "en": "Registered plans locate Roman remains at Altinum, and approximate markers show sparse late Roman activity at Torcello and elsewhere in the northern lagoon. Eighteen cells covering about 79.0 km² change class across the provisional water scenarios. The water levels still need a derivation from measured index points.",
+    "it": "Le piante georeferenziate localizzano i resti romani di Altino, e simboli approssimativi indicano una frequentazione tardoromana sporadica a Torcello e in altri siti della laguna settentrionale. Diciotto unità, per circa 79,0 km², cambiano classe tra gli scenari idrici provvisori. I livelli dell’acqua devono ancora essere ricavati da punti indice misurati."
+  },
+  "method": {
+    "en": "Independent review by GPT Sol (gpt-6.2-sol, high reasoning effort), a different model family from the author, in three rounds on PR #240. The reviewer read the scene data, the English and Italian reader text, the stage records and the cited publications it could reach, and ran lint, typecheck, the unit tests, the build, the polygon audit and the record hash checks.",
+    "it": "Revisione indipendente di GPT Sol (gpt-6.2-sol, ragionamento elevato), di una famiglia di modelli diversa da quella dell’autore, in tre tornate sulla PR #240. Il revisore ha letto i dati della scena, i testi in inglese e in italiano, le schede delle fasi di revisione e le pubblicazioni citate che ha potuto consultare, e ha eseguito lint, verifica dei tipi, test unitari, build, verifica dei poligoni e controllo delle impronte delle schede."
+  },
+  "pullRequest": 240,
+  "reviewedHead": "2621288e863986a18e859e486e1e07fadc931a4f",
+  "reasons": [
+    "The registered Altinum plans and the qualified late antique markers support the scene.",
+    "The San Francesco del Deserto notes and terrain cards attribute the palisade phases to the excavators and the AMS dates to a boat in the adjoining trench (Housley et al., p. 148, checked directly).",
+    "The editorial water levels (task W1) are the only remaining blocker."
+  ],
+  "openItems": [
+    "W1 and a rerun of the sensitivity audit, with the published counts and areas updated.",
+    "Surveyed Altinum control points and levels.",
+    "Reuse terms for the Sparesera coordinates.",
+    "Re-reading Calaon et al. 2019 and Cottica et al. 2026."
+  ],
+  "blocker": "The low, working and high water levels are editorial, not derived from measured index points. Task W1 (PR #234) derives them; re-check this row after it merges.",
+  "rounds": [
+    {
+      "round": 1,
+      "pullRequestVerdict": "changes",
+      "rowStatus": "corrections-required"
+    },
+    {
+      "round": 2,
+      "pullRequestVerdict": "changes",
+      "rowStatus": "corrections-required"
+    },
+    {
+      "round": 3,
+      "pullRequestVerdict": "approve",
+      "rowStatus": "corrections-required",
+      "reason": "water levels only"
+    }
+  ],
+  "stageRecords": {
+    "research": "/reviews/district-audits/northern-lagoon-421-research-rerun.json",
+    "artist": "/reviews/district-audits/northern-lagoon-421-artist-rerun.json",
+    "editor": "/reviews/district-audits/northern-lagoon-421-editor-rerun.json",
+    "archaeology": "/reviews/district-audits/northern-lagoon-421-archaeology.json"
+  },
+  "supersedesIndependent": "/reviews/district-audits/northern-lagoon-421.json",
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent atlas review (GPT Sol)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "Registered plans locate Roman remains at Altinum, and approximate markers show sparse late Roman activity at Torcello and elsewhere in the northern lagoon. Eighteen cells covering about 79.0 km² change class across the provisional water scenarios. The water levels still need a derivation from measured index points.",
+      "it": "Le piante georeferenziate localizzano i resti romani di Altino, e simboli approssimativi indicano una frequentazione tardoromana sporadica a Torcello e in altri siti della laguna settentrionale. Diciotto unità, per circa 79,0 km², cambiano classe tra gli scenari idrici provvisori. I livelli dell’acqua devono ancora essere ricavati da punti indice misurati."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-421-independent.json"
+  }
+}

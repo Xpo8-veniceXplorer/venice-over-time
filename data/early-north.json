@@ -956,7 +956,7 @@
           "position": "A",
           "footprint": "A",
           "height": "D",
-          "roof": "D",
+          "roof": "N",
           "appearance": "C",
           "date": "C"
         },
@@ -1021,7 +1021,7 @@
           "position": "C",
           "footprint": "C",
           "height": "D",
-          "roof": "D",
+          "roof": "N",
           "appearance": "C",
           "date": "C"
         },
@@ -1075,7 +1075,7 @@
           "position": "A",
           "footprint": "A",
           "height": "D",
-          "roof": "D",
+          "roof": "N",
           "appearance": "C",
           "date": "C"
         },
@@ -1193,7 +1193,7 @@
           "position": "A",
           "footprint": "A",
           "height": "D",
-          "roof": "D",
+          "roof": "N",
           "appearance": "C",
           "date": "C"
         },
@@ -1491,7 +1491,7 @@
           "position": "A",
           "footprint": "A",
           "height": "D",
-          "roof": "D",
+          "roof": "N",
           "appearance": "C",
           "date": "C"
         },
@@ -1620,7 +1620,7 @@
           "position": "C",
           "footprint": "C",
           "height": "D",
-          "roof": "D",
+          "roof": "N",
           "appearance": "C",
           "date": "C"
         },
@@ -1760,7 +1760,7 @@
           "position": "C",
           "footprint": "C",
           "height": "D",
-          "roof": "D",
+          "roof": "N",
           "appearance": "D",
           "date": "C"
         },
@@ -1842,8 +1842,8 @@
           "it": "Torcello · Magazzino portuale"
         },
         "note": {
-          "en": "Area 5000 exposed just over 3 m of reused Roman brick foundation and a canal-side plinth with a base about 0.8 × 0.8 m. Finds in the foundation trenches suggest a possible sixth-century start. Pottery beneath the proposed portico (US 5155) attests use in the second half of the seventh century. The 25 × 11 m plan and position are inferred. The model uses an illustrative single-storey height of 4 m. Calaon compares the warehouse with Warehouse 17 at Classe, whose published reconstruction shows a two-pitched main roof and a lower covered loading frontage. The form and dimensions of the Torcello roof remain unresolved.",
-          "it": "Nell’Area 5000 sono emersi poco più di 3 m di fondazione in laterizi romani di reimpiego e un plinto sul lato del canale con base di circa 0,8 × 0,8 m. I reperti nelle fosse di fondazione suggeriscono un possibile impianto nel VI secolo. Le ceramiche sotto il portico ipotizzato (US 5155) attestano l’uso nella seconda metà del VII secolo. La pianta di 25 × 11 m e la posizione sono ipotetiche. Il modello rappresenta un solo piano con un’altezza indicativa di 4 m. Calaon propone un confronto con il magazzino 17 di Classe, la cui ricostruzione pubblicata mostra un tetto principale a due falde e una copertura più bassa sul fronte di carico. La forma e le dimensioni della copertura a Torcello restano incerte."
+          "en": "Area 5000 exposed just over 3 m of reused Roman brick foundation and a canal-side plinth with a base about 0.8 × 0.8 m. Finds in the foundation trenches suggest a possible sixth-century start. Pottery beneath the proposed portico (US 5155) attests use in the second half of the seventh century. The 25 × 11 m plan and position are inferred. The model uses an illustrative single-storey height of 4 m. Calaon compares the warehouse with Warehouse 17 at Classe, whose published reconstruction shows a two-pitched main roof and a lower covered loading frontage. The form and dimensions of the Torcello roof remain unresolved. Calaon also identifies the earlier reused-brick structures north of the basilica with the warehouse. Their earlier reading as timber houses can be selected on the Torcello card.",
+          "it": "Nell’Area 5000 sono emersi poco più di 3 m di fondazione in laterizi romani di reimpiego e un plinto sul lato del canale con base di circa 0,8 × 0,8 m. I reperti nelle fosse di fondazione suggeriscono un possibile impianto nel VI secolo. Le ceramiche sotto il portico ipotizzato (US 5155) attestano l’uso nella seconda metà del VII secolo. La pianta di 25 × 11 m e la posizione sono ipotetiche. Il modello rappresenta un solo piano con un’altezza indicativa di 4 m. Calaon propone un confronto con il magazzino 17 di Classe, la cui ricostruzione pubblicata mostra un tetto principale a due falde e una copertura più bassa sul fronte di carico. La forma e le dimensioni della copertura a Torcello restano incerte. Calaon riconduce al magazzino anche le strutture più antiche in laterizi di reimpiego a nord della basilica. La loro precedente lettura come case lignee si può selezionare nella scheda di Torcello."
         },
         "grades": {
           "position": "C",
@@ -1898,7 +1898,7 @@
           "position": "C",
           "footprint": "C",
           "height": "D",
-          "roof": "D",
+          "roof": "N",
           "appearance": "C",
           "date": "C"
         },
@@ -1945,7 +1945,7 @@
           "position": "C",
           "footprint": "C",
           "height": "D",
-          "roof": "D",
+          "roof": "N",
           "appearance": "C",
           "date": "C"
         },
@@ -1987,6 +1987,7 @@
       },
       "properties": {
         "id": "torcello-north-timber-houses",
+        "alternative": "timber-houses",
         "eras": [
           "c540"
         ],
@@ -1997,8 +1998,8 @@
           "it": "Torcello · Case lignee a nord della basilica"
         },
         "note": {
-          "en": "These illustrative volumes follow the earlier interpretation of sixth-century timber houses north of the basilica. Calaon later proposed identifying the earlier reused-brick structures with the warehouse, pending wider excavation. The number, exact plans, heights and simultaneous existence of these houses and the warehouse remain uncertain.",
-          "it": "Questi volumi illustrativi seguono la precedente interpretazione di case lignee del VI secolo a nord della basilica. Calaon ha successivamente proposto di identificare le strutture più antiche in laterizi di reimpiego con il magazzino, in attesa di scavi più estesi. Numero, piante esatte, altezze e contemporaneità delle case e del magazzino restano incerti."
+          "en": "These illustrative volumes follow the earlier interpretation of sixth-century timber houses north of the basilica. Calaon later proposed identifying the earlier reused-brick structures with the warehouse, pending wider excavation. The number, exact plans, heights and simultaneous existence of these houses and the warehouse remain uncertain. The scene shows them only when this earlier reading is selected. The warehouse beside them rests on the separate Area 5000 excavation of 2012–2013 and stays in this reading. Its inferred plan may overlap these footings.",
+          "it": "Questi volumi illustrativi seguono la precedente interpretazione di case lignee del VI secolo a nord della basilica. Calaon ha successivamente proposto di identificare le strutture più antiche in laterizi di reimpiego con il magazzino, in attesa di scavi più estesi. Numero, piante esatte, altezze e contemporaneità delle case e del magazzino restano incerti. La scena le mostra solo se si seleziona questa lettura precedente. Il magazzino accanto si basa sullo scavo distinto dell’Area 5000 del 2012–2013 e resta anche in questa lettura. La sua pianta ipotetica potrebbe sovrapporsi a queste fondazioni."
         },
         "grades": {
           "position": "C",
@@ -2540,7 +2541,7 @@
           "position": "C",
           "footprint": "D",
           "height": "D",
-          "roof": "D",
+          "roof": "N",
           "appearance": "D",
           "date": "C"
         },
@@ -2590,7 +2591,7 @@
           "position": "C",
           "footprint": "D",
           "height": "D",
-          "roof": "D",
+          "roof": "N",
           "appearance": "D",
           "date": "D"
         },
@@ -2682,15 +2683,15 @@
           "it": "San Francesco del Deserto · Sito delle palizzate della sponda nord"
         },
         "note": {
-          "en": "Excavation north of the church found successive timber revetments from the late fourth to early sixth centuries. Radiocarbon dates support the sequence. The marker locates the excavation vicinity. The plan of the revetment in 421 is uncertain.",
-          "it": "Lo scavo a nord della chiesa ha individuato rinforzi lignei successivi tra la fine del IV e l’inizio del VI secolo. Le datazioni al radiocarbonio sostengono la sequenza. Il simbolo indica la zona dello scavo. Il tracciato del rinforzo nel 421 resta incerto."
+          "en": "Excavation north of the church found successive timber revetments, which the investigators date from the late fourth to the early sixth century. In the adjoining 1993 trench, AMS dates on the pegs of a boat place its construction between AD 425 and 550. The marker locates the excavation vicinity. The plan of the revetment in 421 is uncertain.",
+          "it": "Lo scavo a nord della chiesa ha individuato rinforzi lignei successivi, che gli scavatori datano tra la fine del IV e l’inizio del VI secolo. Nel saggio adiacente del 1993 le datazioni AMS sui cavicchi di un’imbarcazione ne collocano la costruzione tra il 425 e il 550 d.C. Il simbolo indica la zona dello scavo. Il tracciato del rinforzo nel 421 resta incerto."
         },
         "grades": {
           "position": "C",
           "footprint": "D",
           "height": "D",
-          "roof": "D",
-          "appearance": "D",
+          "roof": "N",
+          "appearance": "C",
           "date": "C"
         },
         "sourceIds": [
@@ -2730,14 +2731,14 @@
           "it": "San Francesco del Deserto · Conservazione incerta delle palizzate"
         },
         "note": {
-          "en": "Excavation north of the church found successive timber revetments from the late fourth to early sixth centuries. Radiocarbon dates support that sequence. The marker locates the excavated area. Survival around 540 is uncertain.",
-          "it": "Lo scavo a nord della chiesa ha individuato rinforzi lignei successivi tra la fine del IV e l’inizio del VI secolo. Le datazioni al radiocarbonio sostengono la sequenza. Il simbolo indica la zona dello scavo. La conservazione attorno al 540 resta incerta."
+          "en": "Excavation north of the church found successive timber revetments, which the investigators date from the late fourth to the early sixth century. In the adjoining 1993 trench, AMS dates on the pegs of a boat place its construction between AD 425 and 550. The marker locates the excavated area. Survival around 540 is uncertain.",
+          "it": "Lo scavo a nord della chiesa ha individuato rinforzi lignei successivi, che gli scavatori datano tra la fine del IV e l’inizio del VI secolo. Nel saggio adiacente del 1993 le datazioni AMS sui cavicchi di un’imbarcazione ne collocano la costruzione tra il 425 e il 550 d.C. Il simbolo indica la zona dello scavo. La conservazione attorno al 540 resta incerta."
         },
         "grades": {
           "position": "C",
           "footprint": "D",
           "height": "D",
-          "roof": "D",
+          "roof": "N",
           "appearance": "D",
           "date": "C"
         },
