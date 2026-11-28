@@ -79,18 +79,21 @@ export function nearestRank(values, p) {
 /** Fit and held-out residuals for one sheet, in metres. */
 export function sheetResults(datum, sheet) {
   const affine = fitSheet(datum, sheet)
-  const points = sheet.points.map(({ id, group, pixel, coordinate }) => {
+  const residuals = sheet.points.map(({ id, group, pixel, coordinate }) => {
     const [pe, pn] = pixelToLocal(affine, pixel)
     const [e, n] = toLocal(datum, coordinate)
-    return { id, group, errorM: round(Math.hypot(pe - e, pn - n)), eastNorthResidualM: [round(pe - e), round(pn - n)] }
+    return { id, group, east: pe - e, north: pn - n, error: Math.hypot(pe - e, pn - n) }
   })
+  const points = residuals.map(({ id, group, east, north, error }) =>
+    ({ id, group, errorM: round(error), eastNorthResidualM: [round(east), round(north)] }))
+  // Summaries use the unrounded errors and round only the published value.
   const summary = group => {
-    const errors = points.filter(point => point.group === group).map(({ errorM }) => errorM)
+    const errors = residuals.filter(point => point.group === group).map(({ error }) => error)
     return {
       count: errors.length,
       rmsM: round(Math.sqrt(errors.reduce((sum, e) => sum + e * e, 0) / errors.length)),
-      p90M: nearestRank(errors, 0.9),
-      maxM: Math.max(...errors),
+      p90M: round(nearestRank(errors, 0.9)),
+      maxM: round(Math.max(...errors)),
     }
   }
   const [a, b] = [affine.east[1], affine.north[1]]

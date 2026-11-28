@@ -13,8 +13,8 @@ test('the first church and baptistery at Torcello have inferred footprints and p
       assert.deepEqual([grades.height, grades.roof], ['D', 'D'], `${era}/${id}`)
     }
     for (const [locale, church, baptistery] of [
-      ['en', /inside the later cathedral, on its axis \(C\).*could not be consulted online/, /octagonal exterior.*sized to the mapped remains \(C\)/],
-      ['it', /interno alla cattedrale successiva e allineato al suo asse \(C\).*consultare online/, /perimetro esterno ottagonale.*commisurato a essi \(C\)/],
+      ['en', /inside the later cathedral, on its axis \(C\).*could not be consulted online/, /simplified envelope centred on and sized to the mapped remains, and an octagonal exterior is one proposed form \(C\)/],
+      ['it', /interno alla cattedrale successiva e allineato al suo asse \(C\).*consultare online/, /ingombro semplificato.*commisurato a essi; un perimetro esterno ottagonale è una delle forme proposte \(C\)/],
     ]) {
       assert.match(earlyFeatureCard('torcello-cathedral-first', era, undefined, locale), church)
       assert.match(earlyFeatureCard('torcello-baptistery-first', era, undefined, locale), baptistery)

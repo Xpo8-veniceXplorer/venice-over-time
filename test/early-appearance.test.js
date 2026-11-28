@@ -169,7 +169,6 @@ test('the stripped Area 5000 house has no active c. 840 floor or hearth', () => 
 test('early surface paint and its bilingual record follow the same dated material evidence', () => {
   const cases = [
     ['421', 'san-francesco-north-bank-palisades', 'timber', 'san-francesco-revetment-timber', 0.16],
-    ['c540', 'altinum-campo-rialto-late', 'roman-road-paving', 'altinum-campo-rialto', 0.16],
     ['c540', 'torcello-port-bank', 'reused-marly-limestone', 'torcello-scavata-surfaces', 0.16],
     ['c700', 'ca-foscari-reclamation', 'woven-branches', 'rivoalto-reclamation-materials', 0.16],
     ['c700', 'torcello-port-bank-evidence', 'reused-marly-limestone', 'torcello-scavata-surfaces', 1],

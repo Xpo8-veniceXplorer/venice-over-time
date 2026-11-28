@@ -94,7 +94,7 @@ test('northern review frames follow the published sites and describe the dated e
     if (altinum && ['421', 'c540'].includes(row.eraId)) {
       assert.equal(altinum.camera.pitch, 0)
       assert.match(altinum.caption, /Traced outlines follow the registered 2007 aerial survey plan/)
-      assert.match(altinum.caption, row.eraId === '421' ? /possible episcopal church/ : /excavated dimensions.*Campo Rialto/)
+      assert.match(altinum.caption, row.eraId === '421' ? /possible episcopal church/ : /excavated dimensions.*Ghiacciaia survey locality, east of Campo Rialto/)
       assert.doesNotMatch(altinum.caption, /height|roof|elevation/)
       assert.deepEqual(torcello.camera.center, places.find(place => place.id === torcello.place).coordinate)
     }

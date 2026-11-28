@@ -143,7 +143,7 @@ function earlyRecord(row, era) {
     if (era.year <= 540) {
       const church = eraId === '421'
         ? 'A separate marker locates the possible episcopal church near Via Sant’Eliodoro.'
-        : 'The episcopal hall uses excavated dimensions at an approximate location. A shaded area marks the Ghiacciaia locality of Campo Rialto.'
+        : 'The episcopal hall uses excavated dimensions at an approximate location. A shaded area marks the Ghiacciaia survey locality, east of Campo Rialto.'
       add('altinum', comparisonCameras.altinum, `${altinumMarkers} ${church}`, { place:'early-altinum' })
     }
     if (eraId === 'c700' || eraId === 'c840') {

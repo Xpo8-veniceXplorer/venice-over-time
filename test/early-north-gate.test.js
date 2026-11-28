@@ -5,7 +5,7 @@ import { finishLandmarkMesh } from '../src/engraving.js'
 import north from '../data/early-north.json' with { type: 'json' }
 import { earlyAltinumLandmarks } from '../src/early-reconstruction.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
-import { readControls, traceGeometry } from '../scripts/altinum-registration.mjs'
+import { anchorCoordinate, readControls, traceGeometry } from '../scripts/altinum-registration.mjs'
 
 function visibleFeature(id, era) {
   const feature = earlySiteFeatures(era).features.find(({ properties }) => properties.id === id)
@@ -73,6 +73,9 @@ test('the harbour gate follows the excavated tower and court dimensions at the p
   assert.ok(Math.abs(side(0, 1) - 23.8) < 0.1)
   assert.ok(Math.abs(side(1, 2) - 7.4) < 0.1)
   assert.ok(Math.abs(side(4, 5) - 9) < 0.1)
+  // The northern front's midpoint is the gate mark carried through the aerial plan's registration.
+  const [lon, lat] = anchorCoordinate(readControls(), 'altinum-harbour-gate')
+  assert.ok(Math.abs((ring[0][0] + ring[1][0]) / 2 - lon) < 2e-6 && Math.abs((ring[0][1] + ring[1][1]) / 2 - lat) < 2e-6)
 })
 
 test('the episcopal hall is a volume only in c. 540', () => {
