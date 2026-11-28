@@ -427,7 +427,10 @@ export const modeledVolumes = {
     ...revision('castello', 5, 7, 'Monument to Vittorio Emanuele II', 'Monumento a Vittorio Emanuele II', monumentSources, [], bi(
       'Ettore Ferrari’s equestrian monument on the Riva degli Schiavoni was inaugurated in 1887. The roofless model shows a stepped stone plinth, horse and rider, and lower bronze groups. Dimensions are schematic.',
       'Il monumento equestre di Ettore Ferrari sulla Riva degli Schiavoni fu inaugurato nel 1887. Il modello a cielo aperto raffigura un basamento in pietra a gradini, cavallo e cavaliere e i gruppi bronzei inferiori. Le dimensioni sono schematiche.')),
-    grades: { position: 'B', footprint: 'C', height: 'D', roof: 'B', appearance: 'C', date: 'B' },
+    grades: { position: 'B', footprint: 'C', height: 'D', roof: 'N', appearance: 'C', date: 'B' },
+    attributes: { roof: { grade: 'N', sourceIds: [], note: bi(
+      'The monument is an open-air sculpture on a plinth, so it has no roof.',
+      'Il monumento è una scultura all’aperto su un basamento, quindi non ha copertura.') } },
   },
 }
 

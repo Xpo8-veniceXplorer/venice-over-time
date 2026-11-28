@@ -28,6 +28,20 @@ test('every attribute inspection is a valid style and survives an edition link',
   assert.equal(readState('?view=3d&inspect=invalid', eras, places).inspection, '')
   assert.equal(readState('?view=historic&era=1846&inspect=roof', eras, places).inspection, '')
 })
+
+test('every per-building review colour is defined, including grade N', () => {
+  // An undefined colour in the lookup stalls the 3D review view (the monument's roof is N).
+  const literals = value => Array.isArray(value)
+    ? value[0] === 'literal' && value[1] && typeof value[1] === 'object' && !Array.isArray(value[1]) ? [value[1]] : value.flatMap(literals)
+    : []
+  for (const era of eras) for (const grade of evidenceAttributes) {
+    for (const layer of cityStyle(era, {grade}).layers.filter(layer => layer.type === 'fill-extrusion')) {
+      for (const table of literals(layer.paint['fill-extrusion-color'])) {
+        for (const [id, colour] of Object.entries(table)) assert.equal(typeof colour, 'string', `${era.id} ${grade} ${layer.id} ${id}`)
+      }
+    }
+  }
+})
 test('fixed cameras and both readers resolve across the complete route and all editions', () => {
   for (const [id] of reviewRoute) {
     const place = places.find(p => p.id === id)
