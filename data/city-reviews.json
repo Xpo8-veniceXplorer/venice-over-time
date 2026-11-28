@@ -2,13 +2,13 @@
   "castello/1500": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent atlas review · Castello 1500 (Codex)",
-      "date": "2026-11-24",
-      "record": "/reviews/district-audits/castello-1500.json",
+      "reviewer": "Independent final review · Castello (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "Four flat comparisons show offshore lagoon water, the interiors of the Vecchia and Nuova basins and a strip of the Arsenale divider. Ten records explain the remaining source conflicts in the inspector. Ughi’s held-out P90 is 67.21 m and the local San Pietro check differs by 39.24 m. The exact banks, ordinary buildings, height, roofs, materials and colours remain open. The normal scene still carries the outline of the later Piemonte dock.",
-        "it": "Quattro tracciati planimetrici illustrano l’acqua lagunare al largo, l’interno delle darsene Vecchia e Nuova e una fascia dell’isola divisoria dell’Arsenale. Dieci schede descrivono gli altri conflitti tra le fonti. Per Ughi lo scarto al 90º percentile sui punti di verifica è 67,21 m. Il controllo locale a San Pietro dà uno scarto di 39,24 m. Restano incerti rive esatte, edilizia ordinaria, altezze, coperture, materiali e colori. Nella scena ordinaria compare ancora il contorno del successivo bacino Piemonte."
-      }
+        "en": "The 12 sampled roof units match their 1808 parcels and the 1500 storey rule, and the one failed attribute, the San Lorenzo bridge roof graded B, is now N. The boundary camera shows five modern vaporetto pontoons and pier roofs on the Riva drawn as 6–12 m buildings standing in the water. Removing them needs the next bake.",
+        "it": "Le 12 unità di tetto del campione corrispondono alle particelle del 1808 e alla regola dei piani del 1500, e l’unico attributo errato, la copertura del ponte di San Lorenzo con grado B, è ora N. L’inquadratura del confine mostra cinque pontili moderni dei vaporetti e coperture di imbarcaderi sulla Riva, disegnati come edifici di 6–12 m in acqua. Per rimuoverli serve la prossima rigenerazione dei tasselli."
+      },
+      "record": "/reviews/district-audits/castello-1500-independent-final.json"
     }
   },
   "san-polo/1846": {
@@ -25,50 +25,50 @@
   },
   "santa-croce/1846": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent atlas review b620746d",
-      "date": "2026-11-23",
-      "record": "/reviews/district-audits/santa-croce-1846.json",
+      "status": "passed",
+      "reviewer": "Independent final review · santa-croce (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "All 68 sampled walls lack lot-level evidence for their 1846 outline and continuity. At Campo San Stae the one withheld point inside the control area differs by 1.89 m. Combatti depicts Rio Terà dei Pensieri as a continuous street. The paving and former canal mouth remain uncertain.",
-        "it": "Per tutti i 68 edifici campionati manca un riscontro particellare della sagoma e della continuità nel 1846. A Campo San Stae l’unico punto di verifica interno all’area di controllo presenta uno scarto di 1,89 m. Combatti raffigura Rio Terà dei Pensieri come strada continua. Restano incerti la pavimentazione e lo sbocco del rio interrato."
-      }
+        "en": "The sample of 12 of 1,580 walls and all 23 mandatory records gives 210 attribute checks, of which 4 fail (1.90%), within the 2% threshold. The 1808 parcel at Santa Chiara (epfl1808-2706) draws in ten fragments under the kept modern police headquarters outline, a bake correction recorded here, and the Isola and Sant’Andrea fill years lack corroboration. Every other sampled wall falls on built ground on the registered 1846 plan, and the fixed views show nothing visibly wrong.",
+        "it": "Il campione di 12 muri su 1.580 e tutte le 23 voci obbligatorie danno 210 verifiche, di cui 4 non superate (1,90%), entro la soglia del 2%. La particella del 1808 a Santa Chiara (epfl1808-2706) è disegnata in dieci frammenti sotto la sagoma moderna della questura mantenuta dal calcolo, una correzione annotata qui, e gli anni dell’interramento dei rii dell’Isola e di Sant’Andrea non sono confermati. Ogni altro muro del campione ricade su area edificata nella pianta del 1846 georeferenziata e le viste fisse non mostrano errori visibili."
+      },
+      "record": "/reviews/district-audits/santa-croce-1846-independent-final.json"
     }
   },
   "dorsoduro/1846": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent atlas review b0849af5",
-      "date": "2026-11-23",
-      "record": "/reviews/district-audits/dorsoduro-1846.json",
+      "status": "passed",
+      "reviewer": "Independent final review · dorsoduro (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "All 115 sampled outlines reproduce earlier parcels. Their individual continuity to 1846 is unverified. Local registration checks range from 10.19 to 33.90 m. Campo di Marte and Rio dei Secchi have no western checkpoints. The existing Calle Gambara courtyard remains open in the scene.",
-        "it": "Le 115 sagome campionate riproducono particelle anteriori. La continuità di ciascuna fino al 1846 resta da verificare. Gli scarti locali di registrazione variano da 10,19 a 33,90 m. A ovest mancano punti di verifica per Campo di Marte e il Rio dei Secchi. La corte di Calle Gambara rimane aperta nel modello."
-      }
+        "en": "Twelve sampled walls follow their 1808 parcels, with outline overlaps of 0.98 or better, and their storey-rule heights at grade C. The Salute, the open channel before the 1854 bridge, the Carmini bell tower and the four canals still open are graded and sourced, and the canals filled by 1846 are streets. The fixed cameras show no visible errors.",
+        "it": "Le dodici murature del campione seguono le particelle del 1808, con sovrapposizioni dei contorni di 0,98 o più, e le altezze della regola dei piani al grado C. La Salute, il canale libero prima del ponte del 1854, il campanile dei Carmini e i quattro rii ancora aperti hanno gradi e fonti, e i rii interrati entro il 1846 sono strade. Le inquadrature fisse non mostrano errori visibili."
+      },
+      "record": "/reviews/district-audits/dorsoduro-1846-independent-final.json"
     }
   },
   "castello/1846": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent atlas review 81401c01",
-      "date": "2026-11-23",
+      "reviewer": "Independent final review · Castello (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "Of 810 checks on 135 proposed building parcels, 405 lack adequate evidence for the footprint, appearance or continuity in 1846. Four eastern checkpoints differ by about 35 m at P90. At Campo dei Greci, five checks give a local P90 of 2.34 m against the 1808 cadastre. The court beside lots 1720 and 1718 is an inferred flat tracing.",
-        "it": "Su 810 verifiche relative a 135 particelle proposte, 405 non dispongono di prove sufficienti per la sagoma, l’aspetto o la continuità nel 1846. Per quattro punti di controllo nella parte orientale lo scarto al 90º percentile è di circa 35 m. A Campo dei Greci cinque punti danno uno scarto locale al 90º percentile di 2,34 m rispetto al catasto del 1808. La corte presso i mappali 1720 e 1718 è un tracciato planimetrico inferito."
+        "en": "In the seeded sample of 12 parcel walls, one wall fails three attributes: a 1 m wide strip of the San Francesco della Vigna church parcel stands 24 m tall beside the carried-back nave. The cause recurs on 24 church and bell-tower parcels from 1846 to 1913, and seven modern pontoons and pier roofs, five of them in the boundary camera, are drawn as 6–12 m buildings in the water. Both corrections need the next bake.",
+        "it": "Nel campione con seme fisso di 12 muri particellari, un muro non conferma tre attributi: una striscia larga 1 m della particella della chiesa di San Francesco della Vigna si alza per 24 m accanto alla navata riportata indietro. La stessa causa ricorre su 24 particelle di chiese e campanili dal 1846 al 1913, e sette pontili e coperture di imbarcaderi moderni, cinque dei quali nell’inquadratura del confine, sono disegnati come edifici di 6–12 m in acqua. Entrambe le correzioni richiedono la prossima rigenerazione dei tasselli."
       },
-      "record": "/reviews/district-audits/castello-1846.json"
+      "record": "/reviews/district-audits/castello-1846-independent-final.json"
     }
   },
   "san-marco/1846": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent atlas review 6799dc14",
-      "date": "2026-11-23",
+      "reviewer": "Independent final review · san-marco (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "All 117 sampled parcels lack evidence for their full outline and continuity in 1846. At Riva del Ferro, three local checks give a P90 of 3.94 m. On San Marco IV, four checks outside the control area give 12.44 m. The Colonne tracing follows two reaches of the former canal, with a gap between them. Both mouths are approximate.",
-        "it": "Per tutte le 117 particelle campionate restano da verificare la sagoma completa e la continuità nel 1846. A Riva del Ferro tre riscontri locali danno un P90 di 3,94 m. Sul foglio San Marco IV quattro punti di verifica esterni all’area di controllo danno un P90 di 12,44 m. Il tracciato delle Colonne segue due tratti dell’ex rio, separati da un’interruzione. Entrambi gli sbocchi sono approssimativi."
+        "en": "Eleven of the 12 sampled walls match their 1808 parcels and the storey rule, but the wall of the Mint is a 36 m² remnant of its 1,174 m² parcel that still claims the full outline, the housing storey rule and a house façade. With the Fondaco height, which cited no measurement and now cites the CTRN survey, 4 of 101 attributes fail. Fixing the Mint, with the 57 remnants and 22 public buildings that share its causes, needs a re-bake; the San Giorgio card now describes the scene from c. 1729 to 1913.",
+        "it": "Undici dei 12 muri del campione corrispondono alle particelle del 1808 e alla regola dei piani, ma il muro della Zecca è un residuo di 36 m² della particella di 1.174 m² e riporta ancora l’intera sagoma, la regola dei piani delle abitazioni e una facciata da casa. Con l’altezza del Fondaco, che non citava alcuna misura e ora cita il rilievo CTRN, 4 attributi su 101 non sono conformi. La correzione della Zecca, estesa ai 57 residui e ai 22 edifici pubblici con le stesse cause, richiede una nuova elaborazione; la scheda di San Giorgio descrive ora la scena dal 1729 circa al 1913."
       },
-      "record": "/reviews/district-audits/san-marco-1846.json"
+      "record": "/reviews/district-audits/san-marco-1846-independent-final.json"
     }
   },
   "cannaregio/1846": {
@@ -266,13 +266,13 @@
   "san-marco/1500": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent atlas review 282ff208",
-      "date": "2026-11-24",
+      "reviewer": "Independent final review · san-marco (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "Five canal reaches and two open spaces can be traced approximately from the 1500 woodcut and later cadastral outlines. The three proposed building groups still lack support for their full footprint. Local checks of the woodcut reach 31 m at the Piazzetta and 77 m at Rialto.",
-        "it": "Cinque tratti di canale e due spazi aperti sono tracciabili in modo approssimativo confrontando la xilografia del 1500 con le sagome catastali successive. Per i tre gruppi di edifici proposti manca un riscontro del perimetro completo. Gli scarti locali della xilografia raggiungono 31 m alla Piazzetta e 77 m a Rialto."
+        "en": "The 1500 scene leaves the old south side of the Piazza and the Piazzetta front of the future Libreria as open ground, although the atlas dates their clearance to 1537–1591, so the row needs a traced footprint and a re-bake. In the sample, the parcel of the Teatro San Benedetto, built in 1755, is drawn as one 15.5 m block, and a modern shelter on San Giorgio claims C grades that the site record gives as D (6 of 125 attributes fail). The campanile under its timber cap and the medieval north arcade hold.",
+        "it": "Nella scena del 1500 il vecchio lato meridionale della Piazza e il fronte della Piazzetta dove sorgerà la Libreria restano spazi vuoti, benché l’atlante dati il loro sgombero al 1537–1591; la sezione richiede quindi il tracciato della pianta e una nuova elaborazione. Nel campione, la particella del Teatro San Benedetto, costruito nel 1755, è resa come un unico volume di 15,5 m e una tettoia moderna a San Giorgio riporta gradi C che la scheda del sito indica come D (6 attributi su 125 non conformi). Il campanile con la copertura provvisoria in legno e il porticato medievale sul lato nord risultano confermati."
       },
-      "record": "/reviews/district-audits/san-marco-1500.json"
+      "record": "/reviews/district-audits/san-marco-1500-independent-final.json"
     }
   },
   "giudecca/today": {
@@ -290,13 +290,13 @@
   "dorsoduro/1997": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent atlas review (GPT Sol)",
+      "reviewer": "Independent final review · dorsoduro (Claude)",
       "date": "2026-11-28",
       "note": {
-        "en": "The 1997 scene still shows the Santa Marta Cubo court of 2017–2019, and the event list lacks both that change and the Santa Marta estates from 1924. Under the 27 November rule the packet’s D grades fail where the pipeline records a C inference. A port shed and two huts carry housing median heights. The row returns for a re-bake.",
-        "it": "La scena del 1997 mostra ancora la corte del Cubo di Santa Marta del 2017–2019, e nell’elenco degli eventi mancano sia questa trasformazione sia le case di Santa Marta dal 1924. Secondo la regola del 27 novembre i gradi D della scheda non sono confermati dove la pipeline registra un’inferenza di grado C. Un magazzino portuale e due capanni hanno mediane abitative. Il settore torna a una nuova elaborazione."
+        "en": "The corrections of PR #265 hold: churches, huts and industrial buildings take their own types, the Cubo court is closed and the bulk profiles take the pipeline grades. But the signed packet still grades 18 walls D where the 1997 pipeline records a C inference, and the Calle Gambara wall keeps D grades and a 5 m placeholder where the pipeline estimates 19.33 m from the surveyed eaves. A sampled wall fails on five attributes, 5.2% of those checked, so the row stays open until the next bake applies these corrections.",
+        "it": "Le correzioni della PR #265 reggono: chiese, capanni ed edifici industriali hanno i propri tipi, la corte del Cubo è chiusa e i profili generici seguono i gradi della pipeline. La scheda firmata assegna però ancora il grado D a 18 murature per cui la pipeline del 1997 registra un’inferenza di grado C, e il muro di calle Gambara conserva gradi D e un’altezza provvisoria di 5 m dove la pipeline stima 19,33 m dalle gronde rilevate. Un muro del campione non regge su cinque attributi, il 5,2% di quelli verificati, perciò il settore resta aperto finché la prossima elaborazione non applica queste correzioni."
       },
-      "record": "/reviews/district-audits/dorsoduro-1997-independent.json"
+      "record": "/reviews/district-audits/dorsoduro-1997-independent-final.json"
     },
     "research": {
       "status": "corrections-required",
@@ -540,37 +540,37 @@
   "castello/1913": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent atlas review CD-ordinary-PR5",
-      "date": "2026-11-24",
+      "reviewer": "Independent final review · Castello (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "The ordinary corrections are suitable for the working preview. A fresh sample of 54 walls found no unsupported claims in 324 grade checks. Four later Giardini volumes were removed from 1913. The 1909 German predecessor remains documented without a verified outline. The survey date, wall lines, heights and roofs remain unresolved, and the district stays open for full release.",
-        "it": "Le correzioni agli edifici ordinari sono adatte all’anteprima di lavoro. Un nuovo campione di 54 muri non ha riscontrato attribuzioni prive di riscontro nelle 324 verifiche dei gradi. Quattro volumi successivi dei Giardini sono stati rimossi dal 1913. Il predecessore tedesco del 1909 è documentato, ma la sua sagoma resta da verificare. Restano incerti la data del rilievo, i tracciati murari, le altezze e i tetti. La pubblicazione completa del settore resta in sospeso."
+        "en": "The 12 sampled parcel walls hold their grades. Six attributes failed: the C footprint, height, roof and appearance of the first exhibition buildings and the C footprints of the two schematic exhibition volumes, which no dated plan traces; all are now D. The boundary camera shows eight modern pontoons, pier roofs and a boathouse drawn as 6–12 m buildings in the water, and the church-parcel remainders found in 1846 recur, so both corrections need the next bake.",
+        "it": "I 12 muri particellari del campione confermano i propri gradi. Sei attributi erano errati: pianta, altezza, copertura e aspetto C dei primi edifici espositivi e le piante C dei due volumi espositivi schematici, che nessuna pianta datata traccia; ora sono tutti D. L’inquadratura del confine mostra otto pontili, coperture di imbarcaderi e una rimessa per barche moderni disegnati come edifici di 6–12 m in acqua, e ricorrono i residui delle particelle di chiese rilevati nel 1846: entrambe le correzioni richiedono la prossima rigenerazione dei tasselli."
       },
-      "record": "/reviews/district-audits/castello-1913-ordinary-reaudit.json"
+      "record": "/reviews/district-audits/castello-1913-independent-final.json"
     }
   },
   "san-marco/c1200": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent visual and picking reviewer (Codex)",
-      "date": "2026-11-24",
+      "status": "passed",
+      "reviewer": "Independent final review · san-marco (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "The gilt copper spire is readable in three tower views. The two west-facing frames show the low domes and the entrance without horses, consistent with their arrival after 1204. Appearance inspection preserves the grade palette. Spire hue, profile and total height remain inferred. The proposed square boundaries remain outside the accepted subset.",
-        "it": "La cuspide rivestita di rame dorato è leggibile in tre vedute del campanile. Le due vedute occidentali mostrano le cupole basse e la facciata priva dei cavalli, giunti dopo il 1204. La modalità di verifica dell’aspetto conserva i colori dei gradi. Tonalità, profilo e altezza complessiva della cuspide rimangono dedotti. I limiti proposti della piazza restano esclusi dal sottoinsieme accettato."
+        "en": "A seeded draw of 12 roof units and open plots and all 13 site features, including the ducal centre, hold their grades: heights follow the research storeys and Dorigo’s masonry dimensions, and no attribute of the detailed site is D. The roofs of the Rialto bank and the San Giorgio ground, graded D on ground that has none, are corrected to not applicable (2 of 150 attributes). The fixed views show the low domes, the gilt campanile spire and no floating or anachronistic geometry.",
+        "it": "In un’estrazione con seme fisso di 12 unità di tetto e lotti liberi e in tutti i 13 elementi di sito, compreso il centro ducale, i gradi risultano confermati: le altezze seguono i piani indicati dalla ricerca e le misure di Dorigo per la muratura, e nessun attributo del sito di dettaglio è D. Le coperture della riva di Rialto e del suolo di San Giorgio, classificate D su un terreno che non ne ha, sono corrette come non applicabili (2 attributi su 150). Le viste fisse mostrano le cupole basse, la cuspide dorata del campanile e nessun volume sospeso o anacronistico."
       },
-      "record": "/reviews/district-audits/san-marco-c1200.json"
+      "record": "/reviews/district-audits/san-marco-c1200-independent-final.json"
     }
   },
   "san-marco/c1346": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent visual and picking reviewer (Codex)",
-      "date": "2026-11-24",
+      "status": "passed",
+      "reviewer": "Independent final review · san-marco (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "The gilt copper spire is readable in three tower views. Four horses are visible on the close west front; the Sant’Alipio depiction supports their appearance, and their exact mounting remains inferred. Appearance inspection preserves the grade palette. Spire hue, profile and total height remain inferred. The proposed square boundaries remain outside the accepted subset.",
-        "it": "La cuspide rivestita di rame dorato è leggibile in tre vedute del campanile. Quattro cavalli sono visibili nel dettaglio della facciata occidentale; il mosaico di Sant’Alipio ne sostiene l’aspetto, mentre il montaggio preciso rimane dedotto. La modalità di verifica dell’aspetto conserva i colori dei gradi. Tonalità, profilo e altezza complessiva della cuspide rimangono dedotti. I limiti proposti della piazza restano esclusi dal sottoinsieme accettato."
+        "en": "A seeded draw of 12 roof units and open plots and all 18 site features, including the Gothic works of the ducal centre, hold their grades, and no attribute of the detailed site is D. The roofs of the Rialto bank, the Grand Canal and the San Giorgio ground, graded D on ground or water that has none, are corrected to not applicable (3 of 180 attributes). The fixed views show the lead-covered domes and the basin arcade under construction, with no visible errors.",
+        "it": "In un’estrazione con seme fisso di 12 unità di tetto e lotti liberi e in tutti i 18 elementi di sito, comprese le opere gotiche del centro ducale, i gradi risultano confermati e nessun attributo del sito di dettaglio è D. Le coperture della riva di Rialto, del Canal Grande e del suolo di San Giorgio, classificate D su terreno o acqua che non ne hanno, sono corrette come non applicabili (3 attributi su 180). Le viste fisse mostrano le cupole rivestite di piombo e il porticato sul bacino in costruzione, senza errori visibili."
       },
-      "record": "/reviews/district-audits/san-marco-c1346.json"
+      "record": "/reviews/district-audits/san-marco-c1346-independent-final.json"
     }
   },
   "san-polo/c1200": {
@@ -599,26 +599,26 @@
   },
   "santa-croce/c1200": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent visual and picking reviewer (Codex)",
-      "date": "2026-11-24",
+      "status": "passed",
+      "reviewer": "Independent final review · santa-croce (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "Trusted map clicks in English and Italian confirmed footprint and date grade D for the original Santa Croce parish group. Notes, sources, all other grades and geometry match the baseline. The cited context locates activity at district scale; precise parcels and individual construction dates remain unresolved.",
-        "it": "Le selezioni effettive sulla mappa in inglese e italiano confermano il grado D per sagoma e datazione del gruppo parrocchiale originale di Santa Croce. Note, fonti, altri gradi e geometria coincidono con la base. Le fonti inquadrano l’attività a scala di quartiere; particelle precise e date dei singoli edifici restano irrisolte."
+        "en": "The sample of 12 of 1,014 houses and all 7 mandatory records gives 114 attribute checks; the one failure, roof D on the Luprio and San Giacomo ground where N applies, is fixed in this PR and re-checked. Every sampled house lies inside the dated c. 1200 edge and its 1500 unit, outside the canals, with storeys, height and materials within its setting’s research range. The fixed views at working water show no floating, water-borne or anachronistic geometry.",
+        "it": "Il campione di 12 case su 1.014 e tutte le 7 voci obbligatorie danno 114 verifiche; l’unica non superata, la copertura D del suolo di Luprio e San Giacomo dove spetta N, è corretta in questa PR e ricontrollata. Ogni casa del campione ricade nel margine datato del 1200 circa e nella sua unità del 1500, fuori dai rii, con piani, altezza e materiali entro l’intervallo della ricerca per il suo contesto. Le viste fisse a livello d’acqua di lavoro non mostrano volumi sospesi, in acqua o anacronistici."
       },
-      "record": "/reviews/district-audits/santa-croce-c1200.json"
+      "record": "/reviews/district-audits/santa-croce-c1200-independent-final.json"
     }
   },
   "santa-croce/c1346": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent visual and picking reviewer (Codex)",
-      "date": "2026-11-24",
+      "status": "passed",
+      "reviewer": "Independent final review · santa-croce (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "Trusted map clicks in English and Italian confirmed footprint and date grade D for the original Santa Croce parish group. Notes, sources, all other grades and geometry match the baseline. The cited context locates activity at district scale; precise parcels and individual construction dates remain unresolved.",
-        "it": "Le selezioni effettive sulla mappa in inglese e italiano confermano il grado D per sagoma e datazione del gruppo parrocchiale originale di Santa Croce. Note, fonti, altri gradi e geometria coincidono con la base. Le fonti inquadrano l’attività a scala di quartiere; particelle precise e date dei singoli edifici restano irrisolte."
+        "en": "The sample of 12 of 1,213 houses and all 14 mandatory records gives 156 attribute checks. The 13 failures, the roof of the Luprio and San Giacomo ground and the footprint, height, roof and appearance of three locators, carried D where N applies; they are fixed in this PR and re-checked. Every sampled house lies inside the dated c. 1346 edge and its 1500 unit, outside the canals, with storeys, height and materials within its setting’s research range, and the fixed views show no floating, water-borne or anachronistic geometry.",
+        "it": "Il campione di 12 case su 1.213 e tutte le 14 voci obbligatorie danno 156 verifiche. Le 13 non superate, la copertura del suolo di Luprio e San Giacomo e pianta, altezza, copertura e aspetto di tre segnaposto, avevano D dove spetta N; sono corrette in questa PR e ricontrollate. Ogni casa del campione ricade nel margine datato del 1346 circa e nella sua unità del 1500, fuori dai rii, con piani, altezza e materiali entro l’intervallo della ricerca, e le viste fisse non mostrano volumi sospesi, in acqua o anacronistici."
       },
-      "record": "/reviews/district-audits/santa-croce-c1346.json"
+      "record": "/reviews/district-audits/santa-croce-c1346-independent-final.json"
     }
   },
   "rivoalto/c700": {
@@ -779,30 +779,26 @@
   },
   "san-marco/1997": {
     "independent": {
-      "reviewer": "Independent San Marco 1997 workpaper reviewer",
-      "date": "2026-11-24",
-      "status": "corrections-required",
-      "record": "/reviews/district-audits/san-marco-1997.json",
+      "status": "passed",
+      "reviewer": "Independent final review · san-marco (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "On the audited revision, 106 of 246 ordinary-building attributes had support, 138 remained open and two finished La Fenice roofs failed. Three plans qualify for flat comparison in 1997. The district’s dated footprints, eaves and ordinary roof forms still require evidence.",
-        "it": "Nella versione verificata, su 246 attributi degli edifici ordinari 106 avevano riscontri, 138 restavano aperti e due coperture finite della Fenice non hanno superato la verifica. Tre piante sono ammesse al confronto in piano per il 1997. Per le sagome, le gronde e le forme dei tetti ordinari del sestiere occorrono ancora riscontri datati."
+        "en": "All 12 sampled walls take their CTRN or OpenStreetMap heights as their records state. The earlier audit’s corrections hold: the 52 kept walls and 38 tall components carry 1997 pipeline grades and keys, Teatro Verde is no longer a roofed block, and San Giorgio’s tower follows the 1970 survey. The Fondaco height, which still cited only an orthophoto, now cites the CTRN survey of the standing building (1 of 106 attributes, fixed), and the fixed views show no visible errors.",
+        "it": "Tutti i 12 muri del campione hanno le altezze CTRN od OpenStreetMap indicate nelle schede. Le correzioni della verifica precedente risultano applicate: i 52 muri mantenuti e i 38 corpi alti hanno gradi e chiavi della pipeline del 1997, il Teatro Verde non è più un volume coperto e il campanile di San Giorgio segue il rilievo del 1970. L’altezza del Fondaco, che citava ancora solo un’ortofoto, cita ora il rilievo CTRN dell’edificio esistente (1 attributo su 106, corretto), e le viste fisse non mostrano errori visibili."
       },
-      "followUp": {
-        "en": "The 1997 scene marks the burned auditorium and the inner Apollinee range with flat outlines based on their modern locations. The extent and height of the masonry that survived the fire remain uncertain, as does the presence of temporary roof cover on 17 September 1997. All three provisional flat plans opened their own records in English and Italian. Twenty clicks inside the San Giorgio church plan selected the church within the larger island outline.",
-        "it": "La scena del 1997 localizza la sala teatrale incendiata e il corpo interno delle Sale Apollinee con contorni in piano ricavati dalle posizioni attuali. Restano incerte l’estensione e l’altezza delle murature superstiti, così come l’eventuale presenza di coperture provvisorie il 17 settembre 1997. Tutte e tre le planimetrie provvisorie hanno aperto la propria scheda in italiano e in inglese. Venti clic dentro la pianta della chiesa di San Giorgio hanno selezionato la chiesa all’interno del più ampio contorno dell’isola."
-      }
+      "record": "/reviews/district-audits/san-marco-1997-independent-final.json"
     }
   },
   "santa-croce/1997": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent atlas review · Santa Croce 1997 and Today (GPT Sol)",
+      "status": "passed",
+      "reviewer": "Independent final review · santa-croce (Claude)",
       "date": "2026-11-28",
       "note": {
-        "en": "The 1996 and 1998 aerials show open ground at two sampled sites occupied in the 1997 scene, and the attribute audit exceeds the 2% limit.",
-        "it": "Le riprese aeree del 1996 e del 1998 mostrano aree libere in due siti campionati che risultano edificati nella scena del 1997, e la verifica degli attributi supera la soglia del 2%."
+        "en": "Under the owner’s rule 4 this review re-checks only the 19 attributes that failed the editor audit and the walls of its bake corrections, and all now hold. Terminal 103 and the Piazzale Roma government building draw only in Today, and the Rio Novo date rests on the dated 1933 photograph, read in the archived thesis. The Santa Lucia dates have Tassini’s 1863 account and the 1935 jury report, and the causeway, deck and absent bridge have roof N.",
+        "it": "Secondo la regola 4 del committente, questa revisione ricontrolla solo i 19 attributi non superati nella verifica del curatore e i muri delle sue correzioni di calcolo, e ora risultano tutti sostenuti. Il Terminal 103 e l’edificio pubblico di Piazzale Roma compaiono solo in Oggi, e la data del Rio Novo poggia sulla fotografia datata del 1933, letta nella tesi archiviata. Le date di Santa Lucia hanno il resoconto di Tassini del 1863 e la relazione della giuria del 1935, e ponte stradale, passerella e ponte assente hanno copertura N."
       },
-      "record": "/reviews/district-audits/santa-croce-1997-independent.json"
+      "record": "/reviews/district-audits/santa-croce-1997-independent-final.json"
     },
     "research": {
       "status": "corrections-required",
@@ -953,38 +949,38 @@
   },
   "dorsoduro/c1346": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent atlas reviewer (Codex)",
-      "date": "2026-11-24",
-      "record": "/reviews/district-audits/dorsoduro-c1346.json",
+      "status": "passed",
+      "reviewer": "Independent final review · dorsoduro (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "Two representative timber houses illustrate the San Gregorio parish at grade C. Documents support house types and a local tile supply. The parcels, individual roofs, canal banks and other district buildings still need dated spatial evidence.",
-        "it": "Due case lignee rappresentative illustrano la parrocchia di San Gregorio al grado C. I documenti attestano tipologie abitative e la disponibilità locale di tegole. Per le singole particelle, le coperture, le rive e gli altri edifici del sestiere occorrono ancora riscontri spaziali datati."
-      }
+        "en": "The twelve sampled houses and plots follow the c. 1346 method, and the five parish churches, the Mendicoli campanile, the four San Gregorio, Zattere and Punta della Trinità features and the seven dated canal fills are graded and sourced. Ten terrain attributes, the roofs of the Dorsoduro shore, the Grand Canal and the Rivoalto flats, were graded D although terrain has no roof, 4.3% of those checked. Every medieval terrain cell now grades its roof N, and the re-check passes.",
+        "it": "Le dodici case e i lotti del campione seguono il metodo del 1346 circa, e le cinque chiese parrocchiali, il campanile dei Mendicoli, i quattro elementi di San Gregorio, delle Zattere e di Punta della Trinità e i sette rii interrati datati hanno gradi e fonti. Dieci attributi del terreno, le coperture della riva di Dorsoduro, del Canal Grande e delle piane di Rivoalto, avevano il grado D benché il terreno non abbia copertura: il 4,3% degli attributi verificati. Ora ogni cella di terreno medievale porta N per la copertura, e la nuova verifica è superata."
+      },
+      "record": "/reviews/district-audits/dorsoduro-c1346-independent-final.json"
     }
   },
   "castello/today": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent Castello 1997 and Today scene audit",
-      "date": "2026-11-24",
-      "record": "/reviews/district-audits/castello-today.json",
+      "reviewer": "Independent final review · Castello (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "Three close-scale CTRN units near the Giardini use approximate grade C ground outlines. The atlas reuses the survey eaves as provisional wall tops and draws schematic roofs. The full 561-unit batch remains held. The source snapshot generalized 551 of those units to triangles. Capture dates, vertical datum, roof measurements and independent district accuracy remain open.",
-        "it": "Tre unità CTRN a grande scala presso i Giardini usano perimetri approssimativi a terra di grado C. L’atlante riutilizza le quote di gronda del rilievo come sommità provvisorie dei muri e mostra coperture schematiche. Il lotto completo di 561 unità resta sospeso. L’estratto di partenza generalizzava 551 unità riducendole a triangoli. Restano da verificare le date di rilievo, il riferimento altimetrico, le misure delle coperture e l’accuratezza del sestiere con controlli indipendenti."
-      }
+        "en": "In the seeded sample of 12, one attribute fails: an 8,970 m² Arsenale component that OpenStreetMap maps as industrial takes a house façade. As in 1997, the Fondamente Nove and Sant’Elena ferry piers stand in the water as 11.56 m house blocks. Both causes lie in the modern pipeline’s building classes and need the next bake.",
+        "it": "Nel campione con seme fisso di 12 edifici un attributo non è confermato: un volume di 8.970 m² nell’Arsenale, che OpenStreetMap classifica come industriale, riceve una facciata da abitazione. Come nel 1997, i pontili delle Fondamente Nove e di Sant’Elena sorgono in acqua come blocchi abitativi di 11,56 m. Entrambe le cause risiedono nelle classi edilizie della pipeline moderna e richiedono la prossima rigenerazione dei tasselli."
+      },
+      "record": "/reviews/district-audits/castello-today-independent-final.json"
     }
   },
   "castello/1997": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent Castello 1997 and Today scene audit",
-      "date": "2026-11-24",
-      "record": "/reviews/district-audits/castello-1997.json",
+      "reviewer": "Independent final review · Castello (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "The four registered comparisons support broad land and water extent or provisional building locations. The district review calls for dated footprints, eaves, roof sections and frontage evidence before changing the ordinary 1997 scene. The earlier Campo Ruga candidate remains held.",
-        "it": "I quattro confronti registrati documentano l’estensione generale delle terre e delle acque o la posizione approssimativa degli edifici. Prima di modificare la scena ordinaria del 1997, la revisione del sestiere richiede sagome, quote di gronda, sezioni delle coperture e documentazione datata dei fronti. La proposta precedente per Campo Ruga resta sospesa."
-      }
+        "en": "In the seeded sample of 12, one attribute fails: the Lamierini workshop in the Arsenale takes a house façade, as untagged Arsenale buildings do. Two ferry piers tagged only as buildings, at the Fondamente Nove and Sant’Elena, stand in the water as 11.56 m house blocks. Both causes lie in the modern pipeline’s building classes and need the next bake.",
+        "it": "Nel campione con seme fisso di 12 edifici un attributo non è confermato: l’officina dei Lamierini nell’Arsenale riceve una facciata da abitazione, come gli altri edifici dell’Arsenale senza classe. Due pontili classificati solo come edifici, alle Fondamente Nove e a Sant’Elena, sorgono in acqua come blocchi abitativi di 11,56 m. Entrambe le cause risiedono nelle classi edilizie della pipeline moderna e richiedono la prossima rigenerazione dei tasselli."
+      },
+      "record": "/reviews/district-audits/castello-1997-independent-final.json"
     }
   },
   "cannaregio/today": {
@@ -1072,13 +1068,13 @@
     },
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent atlas review (GPT Sol)",
+      "reviewer": "Independent final review · dorsoduro (Claude)",
       "date": "2026-11-28",
       "note": {
-        "en": "The fixed boundary view shows fragmented rooflines from triangular CTRN survey walls, which also cut the neighbouring stock walls. All 85 listed church components draw house façades. The editor score fails the 2% threshold, and the event list does not document the Cubo change between 1997 and Today. The row returns for a re-bake.",
-        "it": "L’inquadratura fissa sul confine mostra linee di copertura frammentate, dovute ai muri di rilievo CTRN triangolari, che tagliano anche i muri OSM vicini. Tutti gli 85 elementi di chiese elencati mostrano facciate domestiche. Il punteggio del curatore supera la soglia del 2%, e l’elenco degli eventi non documenta la trasformazione del Cubo tra il 1997 e Oggi. Il settore torna a una nuova elaborazione."
+        "en": "Twelve sampled walls keep their mapped outlines at B and pipeline heights at C, and the corrections of PR #265 hold: no survey triangles remain, church components draw no house façades, and huts and industrial buildings take their own types. The Accademia bridge, its landing footways, the Salute and its landing are graded and sourced. The held Calle Gambara wall still draws a 5 m placeholder where the pipeline estimates 19.33 m from the surveyed eaves, so the row stays open until the next bake gives it that height.",
+        "it": "Le dodici murature del campione mantengono le sagome cartografate al grado B e le altezze della pipeline al grado C, e le correzioni della PR #265 reggono: non restano triangoli del rilievo, gli elementi delle chiese non hanno facciate domestiche, e capanni ed edifici industriali hanno i propri tipi. Il ponte dell’Accademia, le passerelle dell’approdo, la Salute e il suo approdo hanno gradi e fonti. Il muro di calle Gambara, in sospeso, conserva un’altezza provvisoria di 5 m dove la pipeline stima 19,33 m dalle gronde rilevate, perciò il settore resta aperto finché la prossima elaborazione non gli assegna quell’altezza."
       },
-      "record": "/reviews/district-audits/dorsoduro-today-independent.json"
+      "record": "/reviews/district-audits/dorsoduro-today-independent-final.json"
     }
   },
   "san-marco/1913": {
@@ -1091,6 +1087,16 @@
         "en": "The released scene shows the Palazzo Grassi garden, the rebuilt Campanile’s west openings and the San Giorgio crossing dome. The 1913 height of the San Giorgio campanile and the western breakwater alignment still require evidence.",
         "it": "La scena pubblicata mostra il giardino di Palazzo Grassi, le aperture occidentali del campanile di San Marco ricostruito e la cupola della crociera di San Giorgio. Restano da accertare l’altezza del campanile di San Giorgio nel 1913 e il tracciato occidentale del frangiflutti."
       }
+    },
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent final review · san-marco (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "A Libreria component over the Mint’s parcel is drawn as kept modern massing at 13 m with height and date D, although the Today survey measures 16.32 m and the atlas dates the Libreria to 1537–1588; with the Fondaco’s unsourced height D, 3 of 100 attributes fail. The Fondaco height now cites the CTRN survey at C, but the 79 kept walls in San Marco need a re-bake. The rebuilt campanile, measured by Donghi in June 1913, holds at A.",
+        "it": "Un corpo della Libreria sulla particella della Zecca è reso come volume moderno mantenuto a 13 m, con altezza e data D, mentre il rilievo attuale indica 16,32 m e l’atlante data la Libreria al 1537–1588; con l’altezza D senza fonte del Fondaco, 3 attributi su 100 non sono conformi. L’altezza del Fondaco cita ora il rilievo CTRN con grado C, ma i 79 muri mantenuti a San Marco richiedono una nuova elaborazione. Il campanile ricostruito, misurato da Donghi nel giugno 1913, conferma il grado A."
+      },
+      "record": "/reviews/district-audits/san-marco-1913-independent-final.json"
     }
   },
   "san-polo/1997": {
@@ -1167,14 +1173,14 @@
       "record": "/reviews/district-audits/santa-croce-today-editor.json"
     },
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent atlas re-check · Santa Croce Today (GPT Sol)",
+      "status": "passed",
+      "reviewer": "Independent final review · santa-croce (Claude)",
       "date": "2026-11-28",
       "note": {
-        "en": "The shipped tiles show triangular and fragmented walls derived from all 34 sampled CTRN footprints. CTRN cuts also remove 16.1–66.8% of the mapped outline on 11 sampled OSM walls, and the generated roofs inherit the distorted outlines. The revised score is 93 of 462 failed checks (20.13%), above the 2% threshold.",
-        "it": "Le tessere pubblicate mostrano muri triangolari o frammentati derivati da tutte le 34 sagome CTRN campionate. I ritagli CTRN sottraggono inoltre dal 16,1% al 66,8% della sagoma cartografata di 11 muri OSM del campione, e le coperture generate ne riprendono le deformazioni. Il punteggio aggiornato è di 93 verifiche non superate su 462 (20,13%), oltre la soglia del 2%."
+        "en": "Under the owner’s rule 4 this review re-checks only the 93 checks failed in the independent re-check and the three roof grades failed in the editor audit, and all now hold. The 34 CTRN draws resolve to whole OpenStreetMap outlines, every height that names a CTRN record equals its eaves, and the 16 cut walls are whole again; the 15 that also stand in 1997 match their 1997 outlines and roofs, and the Terminal 103 wall stands only in Today. The bridge, causeway and deck have roof N.",
+        "it": "Secondo la regola 4 del committente, questa revisione ricontrolla solo le 93 verifiche non superate nel ricontrollo indipendente e i tre gradi di copertura non superati nella verifica del curatore, e ora risultano tutti sostenuti. I 34 muri CTRN estratti corrispondono a sagome OpenStreetMap intere, ogni altezza che indica un record CTRN coincide con la sua gronda e i 16 muri ritagliati sono di nuovo interi; i 15 presenti anche nel 1997 coincidono con le sagome e le coperture di quell’anno, mentre il muro del Terminal 103 compare solo in Oggi. Ponte, ponte stradale e passerella hanno copertura N."
       },
-      "record": "/reviews/district-audits/santa-croce-today-independent-recheck.json"
+      "record": "/reviews/district-audits/santa-croce-today-independent-final.json"
     }
   },
   "san-polo/today": {
@@ -1217,6 +1223,246 @@
         "it": "La verifica non supera 78 controlli su 342 (22,8%). Gli anelli di rilievo generalizzati e i loro residui ritagliati causano 70 esiti negativi di sagoma e tetto nei 35 muri di rilievo campionati, e i due muri rilevati presso Rialto mantengono gradi D non giustificati. Le inquadrature fisse sono state controllate sulle tessere pubblicate, non sulla scena dal vivo."
       },
       "record": "/reviews/district-audits/san-polo-today-independent.json"
+    }
+  },
+  "castello/c1200": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · Castello (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "A seeded draw of 12 of 1,950 Castello roof units and open plots, with the medieval Arsenale, the Castello grounds and three parish churches, found five failed attributes: ground, marsh and channel patches graded D for a roof they do not have. They are now N, as in c. 1346, and the re-check of those five passes. Every sampled house follows the documented setting, storey, height and covering rules, and the fixed cameras show nothing wrong.",
+        "it": "Un’estrazione con seme fisso di 12 tra 1.950 unità di tetto e lotti liberi di Castello, con l’Arsenale medievale, i terreni di Castello e tre chiese parrocchiali, ha trovato cinque attributi errati: terreni, barene e un canale con grado D per una copertura che non hanno. Ora sono N, come nel 1346 circa, e la nuova verifica dei cinque è positiva. Ogni casa del campione segue le regole documentate di ambito, piani, altezza e copertura, e le inquadrature fisse non mostrano errori."
+      },
+      "record": "/reviews/district-audits/castello-c1200-independent-final.json"
+    }
+  },
+  "castello/c1346": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · Castello (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "A seeded draw of 12 of 2,679 Castello roof units and open plots, with the walled Arsenale Vecchio and Nuovo, the Santi Giovanni e Paolo works, the Castello grounds and five parish churches, found no attribute that fails its stated grade. Every sampled house follows the documented setting, storey, height and covering rules, and the fixed cameras show no floating, water-borne or anachronistic form. The schematic Zanipolo works, the San Biagio stores and the church type remain the documented approximations.",
+        "it": "Un’estrazione con seme fisso di 12 tra 2.679 unità di tetto e lotti liberi di Castello, con l’Arsenale Vecchio e Nuovo murati, il cantiere dei Santi Giovanni e Paolo, i terreni di Castello e cinque chiese parrocchiali, non ha trovato alcun attributo in contrasto con il grado dichiarato. Ogni casa del campione segue le regole documentate di ambito, piani, altezza e copertura, e le inquadrature fisse non mostrano forme sospese, sull’acqua o anacronistiche. Il cantiere schematico dei Santi Giovanni e Paolo, i magazzini di San Biagio e il tipo delle chiese restano le approssimazioni documentate."
+      },
+      "record": "/reviews/district-audits/castello-c1346-independent-final.json"
+    }
+  },
+  "castello/c1729": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent final review · Castello (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The 12 sampled roof units match their 1808 parcels and the eaves carried back from the parcel baseline, and every mandatory record holds its grade. The boundary camera shows modern vaporetto pontoons and pier roofs drawn as 6–12 m buildings in the water, seven in all with the two at the Fondamente Nove. Removing them needs the next bake.",
+        "it": "Le 12 unità di tetto del campione corrispondono alle particelle del 1808 e alle gronde riprese dal modello particellare, e ogni scheda obbligatoria conferma il proprio grado. L’inquadratura del confine mostra pontili moderni dei vaporetti e coperture di imbarcaderi disegnati come edifici di 6–12 m in acqua, sette in tutto con i due delle Fondamente Nove. Per rimuoverli serve la prossima rigenerazione dei tasselli."
+      },
+      "record": "/reviews/district-audits/castello-c1729-independent-final.json"
+    }
+  },
+  "castello/c1863": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent final review · Castello (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "In the seeded sample of 12 parcel walls, one wall fails three attributes: a 9.3 m stub, the part of the San Pietro di Castello bell-tower parcel that the carried-back campanile does not cover, stands against the tower under the housing storey rule. The cause recurs on 24 church and bell-tower parcels from 1846 to 1913, and seven modern pontoons and pier roofs are drawn as 6–12 m buildings in the water. Both corrections need the next bake.",
+        "it": "Nel campione con seme fisso di 12 muri particellari, un muro non conferma tre attributi: un moncone di 9,3 m, la parte della particella del campanile di San Pietro di Castello non coperta dalla torre riportata indietro, sorge addossato alla torre secondo la regola dei piani delle abitazioni. La stessa causa ricorre su 24 particelle di chiese e campanili dal 1846 al 1913, e sette pontili e coperture di imbarcaderi moderni sono disegnati come edifici di 6–12 m in acqua. Entrambe le correzioni richiedono la prossima rigenerazione dei tasselli."
+      },
+      "record": "/reviews/district-audits/castello-c1863-independent-final.json"
+    }
+  },
+  "castello/c1886": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent final review · Castello (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The 12 sampled parcel walls and the mandatory records, including the Corderie and the Sant’Elena parade ground, hold their grades. The boundary camera shows the modern pontoons and pier roofs drawn as 6–12 m buildings in the water, eight in all with a boathouse in the Arsenale, and the church-parcel remainders found in 1846 recur here. Both corrections need the next bake.",
+        "it": "I 12 muri particellari del campione e le schede obbligatorie, comprese le Corderie e la piazza d’armi di Sant’Elena, confermano i propri gradi. L’inquadratura del confine mostra i pontili e le coperture di imbarcaderi moderni disegnati come edifici di 6–12 m in acqua, otto in tutto con una rimessa per barche nell’Arsenale, e qui ricorrono i residui delle particelle di chiese rilevati nel 1846. Entrambe le correzioni richiedono la prossima rigenerazione dei tasselli."
+      },
+      "record": "/reviews/district-audits/castello-c1886-independent-final.json"
+    }
+  },
+  "san-marco/c1729": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent final review · san-marco (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The c. 1729 Piazza lacks San Geminiano at its west end, demolished only in 1807, so the row needs a traced footprint and a re-bake. In the sample a Rialto wall kept for its façade shows height, appearance and date D, although the 1808 register, the Today survey and its own Canaletto-based finish support C, a cause that 117 San Marco walls share. With the Fondaco height, which cited no measurement and now cites the CTRN survey, 4 of 119 attributes fail; the Procuratie Nuove, the Libreria and the spired campanile hold.",
+        "it": "Nella Piazza del 1729 circa manca San Geminiano sul lato occidentale, demolita solo nel 1807; la sezione richiede quindi il tracciato della pianta e una nuova elaborazione. Nel campione un muro di Rialto mantenuto per la facciata riporta altezza, aspetto e data D, mentre il catasto del 1808, il rilievo attuale e la sua stessa finitura basata su Canaletto giustificano il grado C, una causa comune a 117 muri di San Marco. Con l’altezza del Fondaco, che non citava alcuna misura e ora cita il rilievo CTRN, 4 attributi su 119 non sono conformi; le Procuratie Nuove, la Libreria e il campanile con la cuspide risultano confermati."
+      },
+      "record": "/reviews/district-audits/san-marco-c1729-independent-final.json"
+    }
+  },
+  "san-marco/c1863": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · san-marco (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "All 12 sampled walls match their 1808 parcels and the storey rule, and the campanile and San Giorgio hold their grades and dated events; the Fondaco height, which cited no measurement, now cites the CTRN survey (1 of 100 attributes, fixed). The San Giorgio card, which described only the 1500 proxy, now describes the scene from c. 1729 to 1913. The fixed views show the iron Accademia bridge of 1854 and no visible errors; the San Giorgio bell tower stays a placeholder block, as its D height states.",
+        "it": "Tutti i 12 muri del campione corrispondono alle particelle del 1808 e alla regola dei piani, e il campanile e San Giorgio confermano gradi ed eventi datati; l’altezza del Fondaco, che non citava alcuna misura, cita ora il rilievo CTRN (1 attributo su 100, corretto). La scheda di San Giorgio, che descriveva solo il sostituto del 1500, descrive ora la scena dal 1729 circa al 1913. Le viste fisse mostrano il ponte in ferro dell’Accademia del 1854 e nessun errore visibile; il campanile di San Giorgio resta un volume segnaposto, come indica il grado D dell’altezza."
+      },
+      "record": "/reviews/district-audits/san-marco-c1863-independent-final.json"
+    }
+  },
+  "san-marco/c1886": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · san-marco (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Eleven of the 12 sampled walls hold; a part of San Giorgio’s church shows date D although the site record dates the church from 1565, which is listed for the next bake. With the Fondaco height, which cited no measurement and now cites the CTRN survey, 2 of 100 attributes fail, within the 2% threshold. The campanile follows the 1852 guide and the 1883 album, and the fixed views show no visible errors beyond the San Giorgio bell tower’s disclosed placeholder.",
+        "it": "Undici dei 12 muri del campione risultano confermati; una parte della chiesa di San Giorgio riporta la data D, mentre la scheda del sito data la chiesa dal 1565, ed è segnalata per la prossima elaborazione. Con l’altezza del Fondaco, che non citava alcuna misura e ora cita il rilievo CTRN, 2 attributi su 100 non sono conformi, entro la soglia del 2%. Il campanile segue la guida del 1852 e l’album del 1883, e le viste fisse non mostrano errori visibili oltre al volume segnaposto dichiarato del campanile di San Giorgio."
+      },
+      "record": "/reviews/district-audits/san-marco-c1886-independent-final.json"
+    }
+  },
+  "san-marco/today": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent final review · san-marco (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The La Fenice stage house still carries height D in the tiles, a correction the earlier audit asked for that #265 did not apply, and the Santa Maria del Giglio ferry shelter is drawn as a closed block; both need a re-bake. The San Giorgio card still described a 38 m tower that #265 had replaced with the 1970 survey model, and the Fondaco height cited no measurement; both now grade height C (4 of 106 attributes failed, two fixed). The other earlier corrections hold, including the removal of 1,204 triangular survey walls.",
+        "it": "La torre scenica della Fenice riporta ancora l’altezza D nelle tessere, una correzione chiesta dalla verifica precedente che la #265 non ha applicato, e la pensilina dell’imbarcadero di Santa Maria del Giglio è resa come un volume chiuso; entrambe richiedono una nuova elaborazione. La scheda di San Giorgio descriveva ancora un campanile di 38 m, che la #265 aveva sostituito con il modello del rilievo del 1970, e l’altezza del Fondaco non citava alcuna misura; entrambe hanno ora il grado C (4 attributi su 106 non conformi, due corretti). Le altre correzioni precedenti risultano applicate, compresa la rimozione di 1.204 muri triangolari del rilievo."
+      },
+      "record": "/reviews/district-audits/san-marco-today-independent-final.json"
+    }
+  },
+  "dorsoduro/c1200": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · dorsoduro (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "A seeded draw of nine houses and three open plots follows the method of the c. 1200 block groups: each lies inside its 1500 unit, takes the setting, storeys, walls and covering the rules give it, and touches no canal or church. The Angelo Raffaele, San Gregorio and Carità churches, the six dated canal fills and the absence of the Accademia bridge and the Salute are graded and sourced. The Dorsoduro shore carried an inapplicable roof grade D, now N with every other medieval terrain cell.",
+        "it": "Un’estrazione con seme fisso di nove case e tre lotti liberi rispetta il metodo degli isolati del 1200 circa: ognuno ricade nella propria unità del 1500, riceve l’ambito, i piani, le pareti e la copertura previsti dalle regole e non tocca canali né chiese. Le chiese dell’Angelo Raffaele, di San Gregorio e della Carità, i sei rii interrati datati e l’assenza del ponte dell’Accademia e della Salute hanno gradi e fonti. La riva di Dorsoduro aveva per la copertura un grado D non pertinente, ora N come ogni altra cella di terreno medievale."
+      },
+      "record": "/reviews/district-audits/dorsoduro-c1200-independent-final.json"
+    }
+  },
+  "dorsoduro/1500": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · dorsoduro (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Twelve sampled roof units match their 1500 block-group outlines and storey-rule heights at grade C. The Trinità precinct stands on the Salute site, the Grand Canal is open where the Accademia bridge will cross, and the seven canals filled later are open water. The fixed cameras show no floating, doubled or anachronistic buildings.",
+        "it": "Le dodici unità di tetto del campione corrispondono ai contorni degli isolati del 1500 e alle altezze della regola dei piani, al grado C. Sul sito della Salute sorge il recinto della Trinità, il Canal Grande è libero dove passerà il ponte dell’Accademia, e i sette rii interrati in seguito sono acqua. Le inquadrature fisse non mostrano edifici sospesi, doppi o anacronistici."
+      },
+      "record": "/reviews/district-audits/dorsoduro-1500-independent-final.json"
+    }
+  },
+  "dorsoduro/c1729": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · dorsoduro (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Twelve sampled roof units match their c. 1729 block-group outlines and heights at grade C. The Salute with both domes, Palazzo Balbi and the open channel where the Accademia bridge will cross are graded and sourced, and the seven canals filled later are still water. The fixed cameras show no visible errors.",
+        "it": "Le dodici unità di tetto del campione corrispondono ai contorni e alle altezze degli isolati del 1729 circa, al grado C. La Salute con le due cupole, palazzo Balbi e il canale libero dove passerà il ponte dell’Accademia hanno gradi e fonti, e i sette rii interrati in seguito sono ancora acqua. Le inquadrature fisse non mostrano errori visibili."
+      },
+      "record": "/reviews/district-audits/dorsoduro-c1729-independent-final.json"
+    }
+  },
+  "dorsoduro/c1863": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · dorsoduro (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Twelve sampled parcel walls match their 1808 outlines and storey-rule heights at grade C. Neville’s iron bridge of 1854 crosses at the Accademia, the Salute is unchanged, and the Ca’ Canal fill of 1862–63 is a street while three canals filled later are still open. The fixed cameras show no visible errors.",
+        "it": "Le dodici murature particellari del campione corrispondono ai contorni del 1808 e alle altezze della regola dei piani, al grado C. Il ponte in ferro di Neville del 1854 attraversa il canale all’Accademia, la Salute è invariata, e il rio di Ca’ Canal, interrato nel 1862–63, è una strada, mentre tre rii destinati a essere interrati più tardi sono ancora aperti. Le inquadrature fisse non mostrano errori visibili."
+      },
+      "record": "/reviews/district-audits/dorsoduro-c1863-independent-final.json"
+    }
+  },
+  "dorsoduro/c1886": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · dorsoduro (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Twelve sampled parcel walls match their 1808 outlines and heights at grade C, and the one partial outline gives way to the Palazzo Balbi model. The iron Accademia bridge and the Salute are graded and sourced, and of the dated fills only the Rio dei Sechi is still open. The fixed cameras show no visible errors.",
+        "it": "Le dodici murature particellari del campione corrispondono ai contorni del 1808 e alle altezze, al grado C, e l’unico contorno parziale cede il posto al modello di palazzo Balbi. Il ponte in ferro dell’Accademia e la Salute hanno gradi e fonti, e dei rii interrati datati resta aperto solo il rio dei Sechi. Le inquadrature fisse non mostrano errori visibili."
+      },
+      "record": "/reviews/district-audits/dorsoduro-c1886-independent-final.json"
+    }
+  },
+  "dorsoduro/1913": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · dorsoduro (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Twelve sampled parcel walls match their 1808 outlines and heights at grade C. The iron Accademia bridge is compared with a photograph of about 1900 and the Salute drum with Baedeker’s 1913 count, both at B, and the Rio dei Sechi is still open. The fixed cameras show no visible errors.",
+        "it": "Le dodici murature particellari del campione corrispondono ai contorni del 1808 e alle altezze, al grado C. Il ponte in ferro dell’Accademia è confrontato con una fotografia del 1900 circa e il tamburo della Salute con il conteggio del Baedeker del 1913, entrambi al grado B, e il rio dei Sechi è ancora aperto. Le inquadrature fisse non mostrano errori visibili."
+      },
+      "record": "/reviews/district-audits/dorsoduro-1913-independent-final.json"
+    }
+  },
+  "santa-croce/1500": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent final review · santa-croce (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The sample of 12 of 1,574 roof units and all 22 mandatory records gives 204 attribute checks, of which 2 fail (0.98%): the uncorroborated fill years of the Isola and Sant’Andrea canals. The fixed boundary view and close views show later buildings carried back with their Today heights: the San Simeon Piccolo rotunda (1718–1738), the Tolentini church (1591–1602) and Ca’ Pesaro (1628–1710). Sixteen walls must leave 1500 at the next bake, so the row stays corrections-required.",
+        "it": "Il campione di 12 unità di tetto su 1.574 e tutte le 22 voci obbligatorie danno 204 verifiche, di cui 2 non superate (0,98%): gli anni non confermati dell’interramento dei rii dell’Isola e di Sant’Andrea. La vista fissa di confine e le viste ravvicinate mostrano edifici successivi riportati con l’altezza odierna: la rotonda di San Simeon Piccolo (1718–1738), la chiesa dei Tolentini (1591–1602) e Ca’ Pesaro (1628–1710). Sedici muri vanno tolti dal 1500 nel prossimo calcolo, perciò la riga resta da correggere."
+      },
+      "record": "/reviews/district-audits/santa-croce-1500-independent-final.json"
+    }
+  },
+  "santa-croce/c1729": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent final review · santa-croce (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The sample of 12 of 1,578 roof units and all 23 mandatory records gives 210 attribute checks, of which 2 fail (0.95%): the uncorroborated fill years of the Isola and Sant’Andrea canals. Every sampled unit falls on built ground on Ughi’s registered plan, but the fixed boundary view shows San Simeon Piccolo’s completed rotunda, begun in 1718 and consecrated in 1738. Its two walls must change at the next bake, so the row stays corrections-required.",
+        "it": "Il campione di 12 unità di tetto su 1.578 e tutte le 23 voci obbligatorie danno 210 verifiche, di cui 2 non superate (0,95%): gli anni non confermati dell’interramento dei rii dell’Isola e di Sant’Andrea. Ogni unità del campione ricade su area edificata nella pianta di Ughi georeferenziata, ma la vista fissa di confine mostra compiuta la rotonda di San Simeon Piccolo, iniziata nel 1718 e consacrata nel 1738. I suoi due muri vanno corretti nel prossimo calcolo, perciò la riga resta da correggere."
+      },
+      "record": "/reviews/district-audits/santa-croce-c1729-independent-final.json"
+    }
+  },
+  "santa-croce/c1863": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · santa-croce (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The sample of 12 of 1,589 walls and all 20 mandatory records gives 192 attribute checks, of which 2 fail (1.04%): the uncorroborated fill years of the Isola and Sant’Andrea canals. Every sampled wall falls on built ground on the registered Ettling plan within its stated error, and each parcel height follows the 1808 storey rule, and San Simeon Grande’s nave keeps its CTRN eaves height of 8.93 m. The fixed views show no floating, water-borne or anachronistic geometry.",
+        "it": "Il campione di 12 muri su 1.589 e tutte le 20 voci obbligatorie danno 192 verifiche, di cui 2 non superate (1,04%): gli anni non confermati dell’interramento dei rii dell’Isola e di Sant’Andrea. Ogni muro del campione ricade su area edificata nella pianta di Ettling georeferenziata, entro l’errore dichiarato, e ogni altezza delle particelle segue la regola dei piani del 1808, mentre la navata di San Simeon Grande conserva la quota di gronda CTRN di 8,93 m. Le viste fisse non mostrano volumi sospesi, in acqua o anacronistici."
+      },
+      "record": "/reviews/district-audits/santa-croce-c1863-independent-final.json"
+    }
+  },
+  "santa-croce/c1886": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · santa-croce (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The sample of 12 of 1,596 walls and all 20 mandatory records gives 192 attribute checks, of which 2 fail (1.04%): the uncorroborated fill years of the Isola and Sant’Andrea canals. Every sampled wall falls on built ground on the registered guide plan of about 1886 within its stated error, and each height follows the 1808 storey rule. The fixed views show no floating, water-borne or anachronistic geometry.",
+        "it": "Il campione di 12 muri su 1.596 e tutte le 20 voci obbligatorie danno 192 verifiche, di cui 2 non superate (1,04%): gli anni non confermati dell’interramento dei rii dell’Isola e di Sant’Andrea. Ogni muro del campione ricade su area edificata nella pianta di guida del 1886 circa georeferenziata, entro l’errore dichiarato, e ogni altezza segue la regola dei piani del 1808. Le viste fisse non mostrano volumi sospesi, in acqua o anacronistici."
+      },
+      "record": "/reviews/district-audits/santa-croce-c1886-independent-final.json"
+    }
+  },
+  "santa-croce/1913": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · santa-croce (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The sample of 12 of 1,592 walls and all 20 mandatory records gives 192 attribute checks, of which 2 fail (1.04%): the uncorroborated fill years of the Isola and Sant’Andrea canals. Every sampled wall falls on built ground on the registered 1913 guide plan within its stated error, and each height follows the 1808 storey rule. The fixed views show no floating, water-borne or anachronistic geometry.",
+        "it": "Il campione di 12 muri su 1.592 e tutte le 20 voci obbligatorie danno 192 verifiche, di cui 2 non superate (1,04%): gli anni non confermati dell’interramento dei rii dell’Isola e di Sant’Andrea. Ogni muro del campione ricade su area edificata nella pianta di guida del 1913 georeferenziata, entro l’errore dichiarato, e ogni altezza segue la regola dei piani del 1808. Le viste fisse non mostrano volumi sospesi, in acqua o anacronistici."
+      },
+      "record": "/reviews/district-audits/santa-croce-1913-independent-final.json"
     }
   }
 }

@@ -702,18 +702,6 @@ const riosaEvidenceNote = {
   ],
 }
 
-const castello1500AuditFollowUp = {
-  note: bi(
-    'Four flat comparisons show offshore lagoon water, the interiors of the Vecchia and Nuova basins and a strip of the Arsenale divider. Ten records explain the remaining source conflicts in the inspector. Ughi’s held-out P90 is 67.21 m and the local San Pietro check differs by 39.24 m. The exact banks, ordinary buildings, height, roofs, materials and colours remain open.',
-    'Quattro tracciati planimetrici illustrano l’acqua lagunare al largo, l’interno delle darsene Vecchia e Nuova e una fascia dell’isola divisoria dell’Arsenale. Dieci schede descrivono gli altri conflitti tra le fonti. Per Ughi lo scarto al 90º percentile sui punti di verifica è 67,21 m. Il controllo locale a San Pietro dà uno scarto di 39,24 m. Restano incerti rive esatte, edilizia ordinaria, altezze, coperture, materiali e colori.',
-  ),
-  followUp: bi(
-    '26 November 2026. The normal 1500 scene shows open lagoon over the site of the later Piemonte dock and headland. The camera check after release #24 confirmed it in flat and 3D views. Today shows the dock, and its outline can appear on the modern reference map in Period Tracings.',
-    '26 novembre 2026. Nella scena ordinaria del 1500 la laguna aperta copre l’area del futuro bacino Piemonte e della penisola adiacente. Il controllo dopo l’aggiornamento n. 24 lo ha confermato nelle viste in pianta e in 3D. Il bacino compare nella scena Oggi e il suo contorno può apparire sulla carta moderna di riferimento dei Tracciati storici.',
-  ),
-  download: true,
-}
-
 const fixedPacketAudits = {
   'san-marco/1913': {
     record: '/reviews/district-audits/san-marco-1913.json',
@@ -771,9 +759,6 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
     const sourceIds = [...new Set([...geometry.sourceIds, ...(datedGap?.sources ?? []),
       ...[...detailed, ...relatedRevisions, ...activeVolumes, ...localWalls, ...localSurfaces].flatMap((id) => featureEvidence(eraId, id).sourceIds)])]
     const { review, status } = areaReview(areaId, eraId)
-    if (areaId === 'castello' && eraId === '1500') {
-      review.independent = { ...review.independent, ...castello1500AuditFollowUp }
-    }
     return {
       area: name, areaId, eraId, extent, owner: name,
       review, status,

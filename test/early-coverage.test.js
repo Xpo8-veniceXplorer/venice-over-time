@@ -27,7 +27,6 @@ const pending = { status: 'pending', reviewer: null, date: null, record: null }
 const earlyPath = '/reviews/early-coverage.json'
 const latePath = '/district-tracings/coverage.json'
 const combinedPath = '/reviews/coverage.json'
-const castello1500AuditPath = '/reviews/district-audits/castello-1500.json'
 const cannaregio1913AuditPath = '/reviews/district-audits/cannaregio-1913.json'
 const fixedAuditPath = '/reviews/district-audits/cannaregio-1997.json'
 
@@ -59,18 +58,7 @@ function checkInventories(early, late, combined) {
     const registered = areaReview(row.areaId, row.eraId).review
     for (const [stage, { recordHref, ...decision }] of Object.entries(review)) {
       const { recordHref: lateHref, ...lateDecision } = lateReview[stage]
-      if (row.areaId === 'castello' && row.eraId === '1500' && stage === 'independent') {
-        const { note, download, followUp, ...originalDecision } = decision
-        const { note: originalNote, ...originalRegistration } = registered.independent
-        assert.deepEqual(originalDecision, originalRegistration)
-        assert.equal(download, true)
-        assert.ok(originalNote.en.startsWith(note.en))
-        assert.ok(originalNote.it.startsWith(note.it))
-        assert.match(followUp.en, /^26 November 2026\. The normal 1500 scene shows open lagoon/)
-        assert.match(followUp.it, /^26 novembre 2026\. Nella scena ordinaria del 1500 la laguna aperta/)
-      } else {
-        assert.deepEqual(decision, registered[stage])
-      }
+      assert.deepEqual(decision, registered[stage])
       assert.deepEqual(lateDecision, decision)
       if (!decision.record?.startsWith('/reviews/')) {
         assert.equal(recordHref, undefined)
@@ -325,13 +313,6 @@ async function checkDownloads(origin, prefix) {
       assert.deepEqual({ reviewer, date, status, note }, {
         reviewer: report.reviewer, date: report.date, status: report.status, note: report.note,
       })
-      if (record === castello1500AuditPath) {
-        assert.deepEqual(report.originalAudit.registryEntry.independent, areaReview('castello', '1500').review.independent)
-        assert.equal(report.followUp.date, '2026-11-26')
-        assert.equal(report.followUp.sceneCheckDate, '2026-11-25')
-        assert.match(report.followUp.note.en, /open lagoon/)
-        assert.match(report.followUp.note.it, /laguna aperta/)
-      }
       reports.set(url.pathname, { eraId: row.eraId, note, releaseNotes: row.releaseNotes, download, followUp })
     }
   }
