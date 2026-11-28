@@ -31,6 +31,8 @@ WOODCUT = 'de-barbari-1500'
 UGHI = 'ughi-c1729'
 CATASTICI = 'catastici-1740-study'
 EVENTS = 'citywide-dated-events'
+# These events date an enclosure, not the houses inside it (see each event's dateNote), so they annotate without masking.
+ENCLOSURES = {'ghetto-novissimo'}
 SOURCE_PAGE = 'https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/9fb47e09'
 PERIOD_SOURCES = {
     WOODCUT: dict(title='Jacopo de’ Barbari, View of Venice (1500)', url='https://www.clevelandart.org/art/1949.565'),
@@ -146,8 +148,11 @@ def edition_events(events, slot, epfl, osm, repository):
                 masks[identifier] = polygons({'after', 'both'}, {'reclaimed'})
         elif kind == 'construction':
             footprint = polygons({'after', 'both'}, BLOCK_LAND | {OSM})
-            if before:
+            if before and identifier not in ENCLOSURES:
                 masks[identifier] = footprint
+                predecessor = polygons({'before'}, {'block'})
+                if not predecessor.is_empty:
+                    drawn[identifier] = predecessor
             elif not footprint.is_empty:
                 retained[identifier] = footprint
         elif kind in {'demolition', 'canal-cut'} and before:
@@ -383,6 +388,8 @@ def build(epfl_features, parcel_features, sources, catastici):
                 height = round(median(row['properties']['height'] for row in roof_rows), 2) if roof_rows else 2 * STOREY
                 storeys = round(median(row['properties']['storeys'] for row in roof_rows)) if roof_rows else 2
                 props.update(height=height, storeys=storeys, roof='pitched', ridge_deg=ridge)
+                props['sources']['height'] = sorted({*TYPOLOGY, *(key for row in roof_rows
+                                                                  for key in row['properties']['sources']['height'])})
                 block_rows.append((geom, props))
                 output.extend(roof_rows)
                 event_counts.update(linked)
@@ -401,6 +408,7 @@ def build(epfl_features, parcel_features, sources, catastici):
                 height = matches[0][0]['height'] if matches else 2 * STOREY
                 props.update(height=height, storeys=round(height / STOREY), roof='pitched',
                              ridge_deg=frontage(geom, frontage_tree)[0])
+                props['sources']['height'] = sorted({*TYPOLOGY, *(key for _, ids in matches for key in ids)})
                 block_rows.append((geom, props))
                 by_area[area].update(blockGroups=1, traceMatches=bool(matches))
                 event_counts.update([key])

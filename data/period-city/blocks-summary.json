@@ -4,7 +4,6 @@
       "arsenale-dry-docks",
       "dogana-da-mar-built",
       "fenice-first-theatre",
-      "ghetto-novissimo",
       "giardini-napoleonici-reclamation",
       "libreria-sansoviniana-built",
       "palazzo-grassi-built",
@@ -39,11 +38,11 @@
       "via-eugenia-fill",
       "zitelle-built"
     ],
-    "blockGroups": 1228,
+    "blockGroups": 1226,
     "byArea": {
       "cannaregio": {
-        "blockGroups": 298,
-        "roofUnits": 4070,
+        "blockGroups": 295,
+        "roofUnits": 4086,
         "traceMatches": 4
       },
       "castello": {
@@ -52,9 +51,9 @@
         "traceMatches": 0
       },
       "dorsoduro": {
-        "blockGroups": 209,
+        "blockGroups": 210,
         "roofUnits": 2726,
-        "traceMatches": 16
+        "traceMatches": 17
       },
       "giudecca": {
         "blockGroups": 2,
@@ -79,9 +78,9 @@
     },
     "events": {
       "campo-manin-san-paternian": 1,
-      "dogana-da-mar-built": 7,
+      "dogana-da-mar-built": 8,
       "fenice-first-theatre": 2,
-      "ghetto-novissimo": 4,
+      "ghetto-novissimo": 1,
       "giardini-napoleonici-reclamation": 5,
       "libreria-sansoviniana-built": 4,
       "palazzo-grassi-built": 2,
@@ -109,8 +108,8 @@
       "trinita-cleared-for-salute": 4,
       "via-eugenia-fill": 8
     },
-    "gzipBytes": 2486364,
-    "roofUnits": 15841,
+    "gzipBytes": 2489475,
+    "roofUnits": 15857,
     "traceOverlap": {
       "cannaregio-ca-doro-site-1500": {
         "block-21530260538e325b": 1.0
@@ -293,7 +292,7 @@
       "santa-lucia-church-demolished": 1,
       "via-eugenia-fill": 8
     },
-    "gzipBytes": 2477719,
+    "gzipBytes": 2478355,
     "roofUnits": 15926,
     "traceOverlap": {
       "cannaregio-calle-ghetto-novo-bank-block-1729": {

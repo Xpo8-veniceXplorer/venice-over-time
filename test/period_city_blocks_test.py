@@ -2,6 +2,7 @@
 
 import gzip
 import json
+import re
 import unittest
 
 from shapely import union_all
@@ -52,6 +53,28 @@ class PeriodBlocksTest(unittest.TestCase):
             self.assertEqual(props['first'], slot)
             masks, _, _, _ = edition_events([event], slot, {}, {}, repository)
             self.assertTrue(water.equals(masks[event['id']]))
+
+    def test_enclosure_annotates_its_houses_without_masking_them(self):
+        event = next(row for row in self.events if row['id'] == 'ghetto-novissimo')
+        features = [item for ref in event['geometryRef'] for item in ref['features']]
+        epfl = {item['id']: ('building', box(10 * index, 0, 10 * index + 5, 5)) for index, item in enumerate(features)}
+        masks, retained, _, _ = edition_events([event], 0, epfl, {}, {})
+        self.assertNotIn(event['id'], masks)
+        self.assertIn(event['id'], retained)
+        geometry_ids = {str(item['geometryId']) for item in features}
+        roofed = [{match[1] for row in rows if (match := re.match(r'roof-epfl1808-(\d+)-', row['properties']['id']))
+                   and match[1] in geometry_ids} for rows in self.collections]
+        self.assertGreaterEqual(len(roofed[1]), 16)
+        self.assertEqual(roofed[0], roofed[1])
+
+    def test_construction_restores_its_linked_predecessor_trace(self):
+        repository, _ = load_packets({})
+        event = next(row for row in self.events if row['id'] == 'dogana-da-mar-built')
+        _, _, drawn, _ = edition_events([event], 0, {}, {}, repository)
+        self.assertIn(event['id'], drawn)
+        groups = [row['properties'] for row in self.collections[0]
+                  if row['properties']['id'] == 'block-before-dogana-da-mar-built']
+        self.assertEqual([group['traces'] for group in groups], [['dorsoduro-early-dogana-1500']])
 
     def test_ids_ignore_winding_and_start_vertex(self):
         a = box(1, 2, 3, 4)

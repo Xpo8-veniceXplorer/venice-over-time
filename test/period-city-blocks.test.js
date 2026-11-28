@@ -26,6 +26,7 @@ for (const [slot, edition] of editions.entries()) {
     const blocks = new Map(features.filter(({ properties }) => properties.kind === 'block-group')
       .map(({ properties }) => [properties.id, properties]))
     const roofCounts = new Map()
+    const heightSources = new Map()
 
     const counts = Object.fromEntries(Object.keys(summary[edition].byArea).map(area => [
       area, { blockGroups: 0, roofUnits: 0, traceMatches: 0 },
@@ -67,11 +68,14 @@ for (const [slot, edition] of editions.entries()) {
         assert.ok(p.note.en.includes('subdivision follows 1808 parcels; period subdivision unknown'))
         assert.ok(!('catastici1740_entries' in p))
         roofCounts.set(p.block_id, (roofCounts.get(p.block_id) ?? 0) + 1)
+        heightSources.set(p.block_id, new Set([...heightSources.get(p.block_id) ?? [], ...p.sources.height]))
         counts[p.area].roofUnits++
       }
     }
     for (const p of blocks.values()) {
       if ('catastici1740_entries' in p) assert.ok(roofCounts.get(p.id) > 1)
+      // A group height summarizes its roof units, so it cites every source behind their heights.
+      for (const id of heightSources.get(p.id) ?? []) assert.ok(p.sources.height.includes(id), `${p.id}: ${id}`)
     }
     assert.equal(blocks.size, summary[edition].blockGroups)
     assert.equal(features.length - blocks.size, summary[edition].roofUnits)
