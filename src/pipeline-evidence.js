@@ -32,7 +32,8 @@ const forms = {
 
 /**
  * The reader record for a pipeline wall, built on the record the atlas would otherwise show.
- * A signed ordinary review keeps its own grades except for the pipeline height.
+ * A review still drawn on the wall keeps its own grades except for the pipeline height. A district
+ * review of the earlier placeholder, which the bake removed from the wall, gives way to the pipeline.
  * @template {{ form: Localized, note: Localized, attributes: Record<string, { grade: string, sourceIds: string[], note: Localized }>,
  *   sourceIds: string[], events: unknown[], ordinaryReview?: boolean }} T
  * @param {Record<string, unknown>} properties @param {T | undefined} base @returns {T | undefined}
@@ -47,10 +48,10 @@ export function pipelineEvidence(properties, base) {
     grade: String(properties[attribute + '_grade'] ?? base.attributes[attribute].grade),
     sourceIds: record.sources[attribute] ?? [], note,
   }]))
-  if (base.ordinaryReview) return { ...base, attributes: { ...base.attributes, height: attributes.height } }
+  if (base.ordinaryReview && properties.ordinary_review) return { ...base, attributes: { ...base.attributes, height: attributes.height } }
   const dated = String(properties.event_ids ?? '').split(',').filter(id => Object.hasOwn(events, id)).map(id => events[id])
   return {
-    ...base, form: forms[/** @type {keyof typeof forms} */ (record.kind)] ?? base.form, note, attributes,
+    ...base, ordinaryReview: false, form: forms[/** @type {keyof typeof forms} */ (record.kind)] ?? base.form, note, attributes,
     sourceIds: [...new Set(Object.values(record.sources).flat())], events: [...base.events, ...dated],
   }
 }

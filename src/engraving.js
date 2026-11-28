@@ -520,9 +520,9 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
       if (gradenigoWall && hit.object.userData.gradenigoFrontage) return { ...gradenigoWall.properties, gradenigoFrontage: true }
       const review = hit.object.userData.ordinaryReviews.find(range =>
         hit.faceIndex >= range.start && hit.faceIndex < range.end)
+      const under = wallUnderRoof(hit, map)?.properties
       if (eraId === 'c1863' || !review) {
         // A neighbor can be first along the click ray behind the visible ridge.
-        const under = wallUnderRoof(hit, map)?.properties
         const owner = review?.id ?? under?.building_id
         // Pipeline roofs keep the evidence key and grades of the wall they cover.
         const evidence = under && under.building_id === owner ? pipelineTags(under) : {}
@@ -542,7 +542,8 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
       }
       if (eraId === 'c1886' && review?.id !== parcel2091WallId) return
       if (review) {
-        return { building_id: review.id, tier: 'roof', ordinary_review: review.profile, wall_height: review.wallHeight, ...review.surface }
+        const evidence = under && under.building_id === review.id ? pipelineTags(under) : {}
+        return { ...evidence, building_id: review.id, tier: 'roof', ordinary_review: review.profile, wall_height: review.wallHeight, ...review.surface }
       }
       // Resolve unreviewed roofs where the ordinary wall fallback would select a photographed frontage.
       const firstBuilding = features.find(feature => feature.layer.id === 'city-buildings')
