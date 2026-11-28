@@ -8,8 +8,8 @@
     "it": "Castello · oggi · campione di edifici ordinari"
   },
   "note": {
-    "en": "Fixed draw of 167 ordinary buildings from 3,332, each traced to its height source. CTRN triangles corrupt the footprints and roofs of 146 draws.",
-    "it": "Estrazione fissa di 167 edifici ordinari su 3.332, ciascuno ricondotto alla fonte dell’altezza. I triangoli CTRN alterano pianta e copertura di 146 estrazioni."
+    "en": "Fixed draw of 167 ordinary buildings from 3,332, each traced to its height source. CTRN survey walls, mostly triangles, corrupt the footprints and roofs of 146 draws.",
+    "it": "Estrazione fissa di 167 edifici ordinari su 3.332, ciascuno ricondotto alla fonte dell’altezza. I muri del rilievo CTRN, per lo più triangoli, alterano pianta e copertura di 146 estrazioni."
   },
   "reviewedRevision": "c0246a4b338e871fcb53876a78bf10ad235c8851",
   "tilesTree": "684a6f12318404213554dca4545e966b6941b439",
@@ -3561,7 +3561,7 @@
         "id": "osm-18041640-b097bffa5f71f4ee",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 19.4 m² (7.3%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 19.4 m² (7.3%) of the cited outline, 19.4 m² (7.3%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-18041640-b097bffa5f71f4ee",
@@ -3633,7 +3633,7 @@
         "id": "osm-20223010-417ed9328ff73093",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 410.9 m² (35.1%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 410.9 m² (35.1%) of the cited outline, 344.5 m² (29.4%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-20223010-417ed9328ff73093",
@@ -3921,7 +3921,7 @@
         "id": "osm-19222710-3e4b07aed8ce5242",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 124.4 m² (52.9%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 124.4 m² (52.9%) of the cited outline, 124.4 m² (52.9%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-19222710-3e4b07aed8ce5242",
@@ -3993,7 +3993,7 @@
         "id": "osm-8134516540-6558f8430ddb4c1c",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 157.5 m² (64.0%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 157.5 m² (64.0%) of the cited outline, 0.6 m² (0.3%) of it from triangle-derived units. The replacing units are not triangles, but they leave only a wedge or sliver of the cited outline (2012 frame)."
       },
       {
         "id": "osm-8134516540-6558f8430ddb4c1c",
@@ -4065,7 +4065,7 @@
         "id": "osm-23733150-dc63986b1bc649dc",
         "attribute": "footprint",
         "supportsGrade": true,
-        "record": "The rendered wall keeps the cited outline (CTRN cut 0.6%)."
+        "record": "The rendered wall keeps the cited outline (CTRN survey walls replace 1.4 m² (0.6%) of the cited outline, 1.4 m² (0.7%) of it from triangle-derived units)."
       },
       {
         "id": "osm-23733150-dc63986b1bc649dc",
@@ -4101,7 +4101,7 @@
         "id": "osm-19269730-bb6f46fe62958b7f",
         "attribute": "footprint",
         "supportsGrade": true,
-        "record": "The rendered wall keeps the cited outline (CTRN cut 0.0%)."
+        "record": "The rendered wall keeps the cited outline (CTRN survey walls replace 0 m² (0.0%) of the cited outline, 0 m² (0.0%) of it from triangle-derived units)."
       },
       {
         "id": "osm-19269730-bb6f46fe62958b7f",
@@ -4209,7 +4209,7 @@
         "id": "osm-19269730-67d0ce8bdd08e7a7",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 20.3 m² (12.9%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 20.3 m² (12.9%) of the cited outline, 20.3 m² (12.9%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-19269730-67d0ce8bdd08e7a7",
@@ -4281,7 +4281,7 @@
         "id": "osm-20223010-d84836ce2a3707f3",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 71.2 m² (58.5%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 71.2 m² (58.5%) of the cited outline, 71.2 m² (58.5%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-20223010-d84836ce2a3707f3",
@@ -4317,7 +4317,7 @@
         "id": "osm-20223010-d940d3baae96245e",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 412.3 m² (78.3%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 412.3 m² (78.3%) of the cited outline, 35.2 m² (6.7%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-20223010-d940d3baae96245e",
@@ -4353,7 +4353,7 @@
         "id": "osm-20716090-320a742ae4132b0b",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 130.2 m² (36.2%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 130.2 m² (36.1%) of the cited outline, 130.2 m² (36.1%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-20716090-320a742ae4132b0b",
@@ -4461,7 +4461,7 @@
         "id": "osm-20716090-c40377c8744a871d",
         "attribute": "footprint",
         "supportsGrade": true,
-        "record": "The rendered wall keeps the cited outline (CTRN cut 0.0%)."
+        "record": "The rendered wall keeps the cited outline (CTRN survey walls replace 0 m² (0.0%) of the cited outline, 0 m² (0.0%) of it from triangle-derived units)."
       },
       {
         "id": "osm-20716090-c40377c8744a871d",
@@ -4605,7 +4605,7 @@
         "id": "osm-20716090-0d7751d899fd7498",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 143.7 m² (31.5%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 143.7 m² (31.5%) of the cited outline, 143.7 m² (31.5%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-20716090-0d7751d899fd7498",
@@ -4893,7 +4893,7 @@
         "id": "osm-20223010-4d5f0dc1e73e7251",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 395.4 m² (43.4%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 395.4 m² (43.4%) of the cited outline, 211.8 m² (23.2%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-20223010-4d5f0dc1e73e7251",
@@ -4965,7 +4965,7 @@
         "id": "osm-21069800-d6b5fd89a85e9ceb",
         "attribute": "footprint",
         "supportsGrade": true,
-        "record": "The rendered wall keeps the cited outline (CTRN cut 0.3%)."
+        "record": "The rendered wall keeps the cited outline (CTRN survey walls replace 0.2 m² (0.3%) of the cited outline, 0.2 m² (0.3%) of it from triangle-derived units)."
       },
       {
         "id": "osm-21069800-d6b5fd89a85e9ceb",
@@ -5073,7 +5073,7 @@
         "id": "osm-4492680980-0a4ffebbfb020eaa",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 14.7 m² (38.2%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 14.7 m² (38.2%) of the cited outline, 14.7 m² (38.2%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-4492680980-0a4ffebbfb020eaa",
@@ -5109,7 +5109,7 @@
         "id": "osm-20223010-851309370d53980d",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 311.1 m² (49.1%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 311.1 m² (49.0%) of the cited outline, 121.8 m² (19.2%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-20223010-851309370d53980d",
@@ -5181,7 +5181,7 @@
         "id": "osm-19270040-919cce34fde221f4",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 74.5 m² (42.9%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 74.5 m² (42.9%) of the cited outline, 74.5 m² (42.9%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-19270040-919cce34fde221f4",
@@ -5397,7 +5397,7 @@
         "id": "osm-19269730-0e01efb474c661b8",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 154.2 m² (61.4%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 154.2 m² (61.4%) of the cited outline, 154.2 m² (61.4%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-19269730-0e01efb474c661b8",
@@ -5505,7 +5505,7 @@
         "id": "osm-20223010-ad2bb690f152cc28",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 538.6 m² (77.5%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 538.6 m² (77.5%) of the cited outline, 23.4 m² (3.4%) of it from triangle-derived units. The replacing units are not triangles, but they leave only a wedge or sliver of the cited outline (2012 frame)."
       },
       {
         "id": "osm-20223010-ad2bb690f152cc28",
@@ -5541,7 +5541,7 @@
         "id": "osm-19269730-b5a780dbf007d020",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 2271.0 m² (64.3%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 2271.0 m² (64.3%) of the cited outline, 484.3 m² (13.7%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-19269730-b5a780dbf007d020",
@@ -5577,7 +5577,7 @@
         "id": "osm-20716090-486da2f1a6724569",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 362.7 m² (12.2%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 362.7 m² (12.2%) of the cited outline, 362.7 m² (12.2%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-20716090-486da2f1a6724569",
@@ -5649,7 +5649,7 @@
         "id": "osm-20716090-59b9b36da68c6fa5",
         "attribute": "footprint",
         "supportsGrade": true,
-        "record": "The rendered wall keeps the cited outline (CTRN cut 0.0%)."
+        "record": "The rendered wall keeps the cited outline (CTRN survey walls replace 0.0 m² (0.0%) of the cited outline, 0.0 m² (0.0%) of it from triangle-derived units)."
       },
       {
         "id": "osm-20716090-59b9b36da68c6fa5",
@@ -5721,7 +5721,7 @@
         "id": "osm-19222710-08ed896232f7d27d",
         "attribute": "footprint",
         "supportsGrade": true,
-        "record": "The rendered wall keeps the cited outline (CTRN cut 0.0%)."
+        "record": "The rendered wall keeps the cited outline (CTRN survey walls replace 0 m² (0.0%) of the cited outline, 0 m² (0.0%) of it from triangle-derived units)."
       },
       {
         "id": "osm-19222710-08ed896232f7d27d",
@@ -5865,7 +5865,7 @@
         "id": "osm-20716090-1674bd3e571ca698",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 158.1 m² (58.5%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 158.1 m² (58.5%) of the cited outline, 158.1 m² (58.5%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-20716090-1674bd3e571ca698",
@@ -5901,7 +5901,7 @@
         "id": "osm-19269730-eafcd965bbf33646",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 176.3 m² (41.0%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 176.3 m² (41.0%) of the cited outline, 176.3 m² (41.0%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-19269730-eafcd965bbf33646",
@@ -6045,7 +6045,7 @@
         "id": "osm-19269730-3ec819bc30dc178f",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 44.1 m² (42.1%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 44.1 m² (42.1%) of the cited outline, 44.1 m² (42.1%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-19269730-3ec819bc30dc178f",
@@ -6081,7 +6081,7 @@
         "id": "osm-19269730-6e476f5a68f46e97",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 32.7 m² (24.4%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 32.7 m² (24.4%) of the cited outline, 32.7 m² (24.4%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-19269730-6e476f5a68f46e97",
@@ -6153,7 +6153,7 @@
         "id": "osm-20716090-fd7ea244c426e7d0",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 196.9 m² (40.9%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 196.9 m² (40.9%) of the cited outline, 196.9 m² (40.9%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-20716090-fd7ea244c426e7d0",
@@ -6225,7 +6225,7 @@
         "id": "osm-19269730-b9394c85c8cd9067",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 6.8 m² (8.5%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 6.8 m² (8.5%) of the cited outline, 6.8 m² (8.5%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-19269730-b9394c85c8cd9067",
@@ -6261,7 +6261,7 @@
         "id": "osm-20716090-4ccfdd1237d47766",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 21.6 m² (9.6%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 21.6 m² (9.6%) of the cited outline, 21.6 m² (9.6%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-20716090-4ccfdd1237d47766",
@@ -6297,7 +6297,7 @@
         "id": "osm-20658830-11bfb88e72cdf1e9",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 478.8 m² (83.3%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 478.8 m² (83.3%) of the cited outline, 478.8 m² (83.3%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-20658830-11bfb88e72cdf1e9",
@@ -6513,7 +6513,7 @@
         "id": "osm-19270230-762f1cc47ef5e4d3",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 38.8 m² (6.5%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 38.8 m² (6.5%) of the cited outline, 38.8 m² (6.5%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-19270230-762f1cc47ef5e4d3",
@@ -6621,7 +6621,7 @@
         "id": "osm-19269730-2e2ba18ccb1094a7",
         "attribute": "footprint",
         "supportsGrade": true,
-        "record": "The rendered wall keeps the cited outline (CTRN cut 0.0%)."
+        "record": "The rendered wall keeps the cited outline (CTRN survey walls replace 0.0 m² (0.0%) of the cited outline, 0 m² (0.0%) of it from triangle-derived units)."
       },
       {
         "id": "osm-19269730-2e2ba18ccb1094a7",
@@ -6657,7 +6657,7 @@
         "id": "osm-20716090-54a377d8802b44aa",
         "attribute": "footprint",
         "supportsGrade": true,
-        "record": "The rendered wall keeps the cited outline (CTRN cut 4.2%)."
+        "record": "The rendered wall keeps the cited outline (CTRN survey walls replace 5.0 m² (4.2%) of the cited outline, 5.0 m² (4.2%) of it from triangle-derived units)."
       },
       {
         "id": "osm-20716090-54a377d8802b44aa",
@@ -6729,7 +6729,7 @@
         "id": "osm-20716090-b142ada9942eadef",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 131.7 m² (35.4%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 131.7 m² (35.3%) of the cited outline, 131.7 m² (35.4%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-20716090-b142ada9942eadef",
@@ -6801,7 +6801,7 @@
         "id": "osm-20223010-0df90af845e7f27e",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 870.6 m² (45.7%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 870.6 m² (45.7%) of the cited outline, 338.7 m² (17.8%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-20223010-0df90af845e7f27e",
@@ -6909,7 +6909,7 @@
         "id": "osm-19222710-238e6b4d4d9c402f",
         "attribute": "footprint",
         "supportsGrade": true,
-        "record": "The rendered wall keeps the cited outline (CTRN cut 0.0%)."
+        "record": "The rendered wall keeps the cited outline (CTRN survey walls replace 0 m² (0.0%) of the cited outline, 0 m² (0.0%) of it from triangle-derived units)."
       },
       {
         "id": "osm-19222710-238e6b4d4d9c402f",
@@ -6981,7 +6981,7 @@
         "id": "osm-19269730-8efa1f43558ed226",
         "attribute": "footprint",
         "supportsGrade": true,
-        "record": "The rendered wall keeps the cited outline (CTRN cut 0.0%)."
+        "record": "The rendered wall keeps the cited outline (CTRN survey walls replace 0 m² (0.0%) of the cited outline, 0 m² (0.0%) of it from triangle-derived units)."
       },
       {
         "id": "osm-19269730-8efa1f43558ed226",
@@ -7125,7 +7125,7 @@
         "id": "osm-20223010-cb89f32f7fe9e2eb",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 27.8 m² (19.5%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 27.8 m² (19.5%) of the cited outline, 26.7 m² (18.7%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-20223010-cb89f32f7fe9e2eb",
@@ -7197,7 +7197,7 @@
         "id": "osm-19222710-bc413392e8f3a9d6",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 138.8 m² (15.1%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 138.8 m² (15.0%) of the cited outline, 138.8 m² (15.0%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-19222710-bc413392e8f3a9d6",
@@ -7233,7 +7233,7 @@
         "id": "osm-20716090-cb341ce86b49c7f8",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 39.5 m² (6.0%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 39.5 m² (6.0%) of the cited outline, 39.5 m² (6.0%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-20716090-cb341ce86b49c7f8",
@@ -7269,7 +7269,7 @@
         "id": "osm-20223010-f752d997288bcf44",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 31.1 m² (32.8%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 31.1 m² (32.8%) of the cited outline, 31.1 m² (32.8%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-20223010-f752d997288bcf44",
@@ -7557,7 +7557,7 @@
         "id": "osm-1388013580-70b240aa790fbe8f",
         "attribute": "footprint",
         "supportsGrade": true,
-        "record": "The rendered wall keeps the cited outline (CTRN cut 0.0%)."
+        "record": "The rendered wall keeps the cited outline (CTRN survey walls replace 0.0 m² (0.0%) of the cited outline, 0.0 m² (0.0%) of it from triangle-derived units)."
       },
       {
         "id": "osm-1388013580-70b240aa790fbe8f",
@@ -7629,7 +7629,7 @@
         "id": "osm-20716090-e8c9080782e40c98",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 167.5 m² (61.5%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 167.5 m² (61.5%) of the cited outline, 167.5 m² (61.5%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-20716090-e8c9080782e40c98",
@@ -7701,7 +7701,7 @@
         "id": "osm-19222710-82f8a103ecb62466",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 147.1 m² (11.3%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 147.1 m² (11.3%) of the cited outline, 147.1 m² (11.3%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-19222710-82f8a103ecb62466",
@@ -7737,7 +7737,7 @@
         "id": "osm-20716090-6602486a8f00629c",
         "attribute": "footprint",
         "supportsGrade": true,
-        "record": "The rendered wall keeps the cited outline (CTRN cut 0.0%)."
+        "record": "The rendered wall keeps the cited outline (CTRN survey walls replace 0 m² (0.0%) of the cited outline, 0 m² (0.0%) of it from triangle-derived units)."
       },
       {
         "id": "osm-20716090-6602486a8f00629c",
@@ -7773,7 +7773,7 @@
         "id": "osm-19269730-1ac5024c11267641",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 21.8 m² (30.9%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 21.8 m² (30.9%) of the cited outline, 21.8 m² (30.9%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-19269730-1ac5024c11267641",
@@ -7881,7 +7881,7 @@
         "id": "osm-20716090-09ca2623e15e809b",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 160.5 m² (43.2%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 160.5 m² (43.2%) of the cited outline, 160.5 m² (43.2%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-20716090-09ca2623e15e809b",
@@ -7917,7 +7917,7 @@
         "id": "osm-23733250-0fd4bba794338a54",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 881.7 m² (14.8%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 881.7 m² (14.8%) of the cited outline, 881.7 m² (14.8%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-23733250-0fd4bba794338a54",
@@ -8205,7 +8205,7 @@
         "id": "osm-20716090-b74a5cf04dee20eb",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 4602.4 m² (46.7%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 4602.4 m² (46.7%) of the cited outline, 4602.4 m² (46.7%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-20716090-b74a5cf04dee20eb",
@@ -8385,7 +8385,7 @@
         "id": "osm-20716090-611cfe5711ede93b",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 81.1 m² (19.7%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 81.1 m² (19.7%) of the cited outline, 81.1 m² (19.7%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-20716090-611cfe5711ede93b",
@@ -8493,7 +8493,7 @@
         "id": "osm-19269730-11c2729dee75a355",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 33.1 m² (27.2%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 33.1 m² (27.2%) of the cited outline, 33.1 m² (27.2%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-19269730-11c2729dee75a355",
@@ -8637,7 +8637,7 @@
         "id": "osm-20223010-e7cce653bd91162e",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 334.9 m² (69.6%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 334.9 m² (69.6%) of the cited outline, 0.0 m² (0.0%) of it from triangle-derived units. The replacing units are not triangles, but they leave only a wedge or sliver of the cited outline (2012 frame)."
       },
       {
         "id": "osm-20223010-e7cce653bd91162e",
@@ -8673,7 +8673,7 @@
         "id": "osm-20716090-7996126e6bd80af0",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 181.4 m² (44.0%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 181.4 m² (44.0%) of the cited outline, 181.4 m² (44.0%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-20716090-7996126e6bd80af0",
@@ -8709,7 +8709,7 @@
         "id": "osm-20716090-8f181d7e15dfa2c9",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 138.0 m² (12.5%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 138.0 m² (12.5%) of the cited outline, 138.0 m² (12.5%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-20716090-8f181d7e15dfa2c9",
@@ -8745,7 +8745,7 @@
         "id": "osm-19222710-5e7442ef8cfa00d0",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 68.6 m² (5.0%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 68.6 m² (5.0%) of the cited outline, 68.6 m² (5.0%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-19222710-5e7442ef8cfa00d0",
@@ -8853,7 +8853,7 @@
         "id": "osm-19269990-99fae0838165c1d4",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 30.1 m² (29.8%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 30.1 m² (29.8%) of the cited outline, 30.1 m² (29.8%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-19269990-99fae0838165c1d4",
@@ -8925,7 +8925,7 @@
         "id": "osm-20223010-c790d39ed5887798",
         "attribute": "footprint",
         "supportsGrade": true,
-        "record": "The rendered wall keeps the cited outline (CTRN cut 0.0%)."
+        "record": "The rendered wall keeps the cited outline (CTRN survey walls replace 0.0 m² (0.0%) of the cited outline, 0.0 m² (0.0%) of it from triangle-derived units)."
       },
       {
         "id": "osm-20223010-c790d39ed5887798",
@@ -8961,7 +8961,7 @@
         "id": "osm-19269730-8efdc49d51285c1a",
         "attribute": "footprint",
         "supportsGrade": true,
-        "record": "The rendered wall keeps the cited outline (CTRN cut 0.0%)."
+        "record": "The rendered wall keeps the cited outline (CTRN survey walls replace 0 m² (0.0%) of the cited outline, 0 m² (0.0%) of it from triangle-derived units)."
       },
       {
         "id": "osm-19269730-8efdc49d51285c1a",
@@ -9033,7 +9033,7 @@
         "id": "osm-19222710-e7c40c8bd117e50f",
         "attribute": "footprint",
         "supportsGrade": true,
-        "record": "The rendered wall keeps the cited outline (CTRN cut 0.0%)."
+        "record": "The rendered wall keeps the cited outline (CTRN survey walls replace 0 m² (0.0%) of the cited outline, 0 m² (0.0%) of it from triangle-derived units)."
       },
       {
         "id": "osm-19222710-e7c40c8bd117e50f",
@@ -9069,7 +9069,7 @@
         "id": "osm-20716090-f004040b8edeef5e",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 49.0 m² (16.4%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 49.0 m² (16.4%) of the cited outline, 49.0 m² (16.4%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-20716090-f004040b8edeef5e",
@@ -9357,7 +9357,7 @@
         "id": "osm-19270230-461a935c71171bb1",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 41.4 m² (37.1%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 41.4 m² (37.1%) of the cited outline, 41.4 m² (37.1%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-19270230-461a935c71171bb1",
@@ -9501,7 +9501,7 @@
         "id": "osm-8145948922-b8f40a98ecf9bc86",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 1316.4 m² (98.2%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 1316.4 m² (98.2%) of the cited outline, 0.0 m² (0.0%) of it from triangle-derived units. The replacing units are not triangles, but they leave only a wedge or sliver of the cited outline (2012 frame)."
       },
       {
         "id": "osm-8145948922-b8f40a98ecf9bc86",
@@ -9537,7 +9537,7 @@
         "id": "osm-19269730-59d82e5ad592b245",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "CTRN triangles replace 207.5 m² (21.8%) of the cited outline, so the wall is drawn with triangular notches."
+        "record": "CTRN survey walls replace 207.5 m² (21.8%) of the cited outline, 207.5 m² (21.8%) of it from triangle-derived units. The wall is drawn with triangular notches."
       },
       {
         "id": "osm-19269730-59d82e5ad592b245",
@@ -10479,13 +10479,13 @@
         "id": "vittorio-emanuele-ii-monument",
         "attribute": "height",
         "supportsGrade": false,
-        "record": "Recorded D. Two dated views show the monument and Wikidata Q21141739 (from Italian Wikipedia) gives a 10.00 m total height on a 5.25 × 6.84 m base. D is not permitted for a modeled landmark. The schematic model reaches about 8.7 m."
+        "record": "Recorded D. D is not permitted for a modeled landmark that two dated views show. The model reaches 8.73 m. Wikidata Q21141739 gives a 10.00 m total height on a 5.25 × 6.84 m base, imported from an uncited Italian Wikipedia infobox, so that figure is provisional."
       },
       {
         "id": "vittorio-emanuele-ii-monument",
         "attribute": "roof",
-        "supportsGrade": true,
-        "record": "Supported by the OSM way, the photochrom, the 2022 photograph and Treccani (inauguration 1887)."
+        "supportsGrade": false,
+        "record": "Recorded B, but the monument is an open-air sculpture with no roof. Corrected to N in this branch (src/evidence-revisions.js)."
       },
       {
         "id": "vittorio-emanuele-ii-monument",
@@ -10503,8 +10503,8 @@
     "toolScore": {
       "status": "pending",
       "checked": 1158,
-      "failed": 297,
-      "failureRate": 0.25648
+      "failed": 298,
+      "failureRate": 0.25734
     }
   },
   "score": {
@@ -10518,7 +10518,7 @@
     },
     "mandatoryApplicable": 76,
     "mandatoryNotApplicable": 80,
-    "mandatoryFailedBeforeCorrection": 3,
+    "mandatoryFailedBeforeCorrection": 4,
     "mandatoryFailedAfterCorrection": 1,
     "combinedApplicable": 1078,
     "combinedFailedAfterCorrection": 295,
@@ -10555,6 +10555,8 @@
       },
       "cutShare": 0.073,
       "cutM2": 19.4,
+      "triangleCutShare": 0.073,
+      "triangleCutM2": 19.4,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -10563,7 +10565,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 19.4 m² (7.3%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 19.4 m² (7.3%) of the cited outline, 19.4 m² (7.3%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -10655,6 +10657,8 @@
       },
       "cutShare": 0.351,
       "cutM2": 410.9,
+      "triangleCutShare": 0.294,
+      "triangleCutM2": 344.5,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -10663,7 +10667,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 410.9 m² (35.1%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 410.9 m² (35.1%) of the cited outline, 344.5 m² (29.4%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -11061,6 +11065,8 @@
       },
       "cutShare": 0.529,
       "cutM2": 124.4,
+      "triangleCutShare": 0.529,
+      "triangleCutM2": 124.4,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -11069,7 +11075,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 124.4 m² (52.9%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 124.4 m² (52.9%) of the cited outline, 124.4 m² (52.9%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -11161,6 +11167,8 @@
       },
       "cutShare": 0.64,
       "cutM2": 157.5,
+      "triangleCutShare": 0.003,
+      "triangleCutM2": 0.6,
       "inspected2012": true,
       "url2012": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_12.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.342046%2C45.438836%2C12.342634%2C45.439248&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2012.32",
       "attributes": {
@@ -11170,7 +11178,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 157.5 m² (64.0%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 157.5 m² (64.0%) of the cited outline, 0.6 m² (0.3%) of it from triangle-derived units. The replacing units are not triangles, but they leave only a wedge or sliver of the cited outline (2012 frame)."
         },
         "height": {
           "supportsGrade": true,
@@ -11262,6 +11270,8 @@
       },
       "cutShare": 0.006,
       "cutM2": 1.4,
+      "triangleCutShare": 0.006,
+      "triangleCutM2": 1.4,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -11270,7 +11280,7 @@
         },
         "footprint": {
           "supportsGrade": true,
-          "basis": "The rendered wall keeps the cited outline (CTRN cut 0.6%)."
+          "basis": "The rendered wall keeps the cited outline (CTRN survey walls replace 1.4 m² (0.6%) of the cited outline, 1.4 m² (0.7%) of it from triangle-derived units)."
         },
         "height": {
           "supportsGrade": true,
@@ -11310,7 +11320,9 @@
         "date": "C"
       },
       "cutShare": 0.0,
-      "cutM2": 0.0,
+      "cutM2": 0,
+      "triangleCutShare": 0.0,
+      "triangleCutM2": 0,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -11319,7 +11331,7 @@
         },
         "footprint": {
           "supportsGrade": true,
-          "basis": "The rendered wall keeps the cited outline (CTRN cut 0.0%)."
+          "basis": "The rendered wall keeps the cited outline (CTRN survey walls replace 0 m² (0.0%) of the cited outline, 0 m² (0.0%) of it from triangle-derived units)."
         },
         "height": {
           "supportsGrade": true,
@@ -11462,6 +11474,8 @@
       },
       "cutShare": 0.129,
       "cutM2": 20.3,
+      "triangleCutShare": 0.129,
+      "triangleCutM2": 20.3,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -11470,7 +11484,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 20.3 m² (12.9%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 20.3 m² (12.9%) of the cited outline, 20.3 m² (12.9%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -11562,6 +11576,8 @@
       },
       "cutShare": 0.585,
       "cutM2": 71.2,
+      "triangleCutShare": 0.585,
+      "triangleCutM2": 71.2,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -11570,7 +11586,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 71.2 m² (58.5%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 71.2 m² (58.5%) of the cited outline, 71.2 m² (58.5%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -11611,6 +11627,8 @@
       },
       "cutShare": 0.783,
       "cutM2": 412.3,
+      "triangleCutShare": 0.067,
+      "triangleCutM2": 35.2,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -11619,7 +11637,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 412.3 m² (78.3%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 412.3 m² (78.3%) of the cited outline, 35.2 m² (6.7%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -11658,8 +11676,10 @@
         "appearance": "C",
         "date": "C"
       },
-      "cutShare": 0.362,
+      "cutShare": 0.361,
       "cutM2": 130.2,
+      "triangleCutShare": 0.361,
+      "triangleCutM2": 130.2,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -11668,7 +11688,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 130.2 m² (36.2%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 130.2 m² (36.1%) of the cited outline, 130.2 m² (36.1%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -11810,7 +11830,9 @@
         "date": "C"
       },
       "cutShare": 0.0,
-      "cutM2": 0.0,
+      "cutM2": 0,
+      "triangleCutShare": 0.0,
+      "triangleCutM2": 0,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -11819,7 +11841,7 @@
         },
         "footprint": {
           "supportsGrade": true,
-          "basis": "The rendered wall keeps the cited outline (CTRN cut 0.0%)."
+          "basis": "The rendered wall keeps the cited outline (CTRN survey walls replace 0 m² (0.0%) of the cited outline, 0 m² (0.0%) of it from triangle-derived units)."
         },
         "height": {
           "supportsGrade": true,
@@ -12012,6 +12034,8 @@
       },
       "cutShare": 0.315,
       "cutM2": 143.7,
+      "triangleCutShare": 0.315,
+      "triangleCutM2": 143.7,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -12020,7 +12044,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 143.7 m² (31.5%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 143.7 m² (31.5%) of the cited outline, 143.7 m² (31.5%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -12411,6 +12435,8 @@
       },
       "cutShare": 0.434,
       "cutM2": 395.4,
+      "triangleCutShare": 0.232,
+      "triangleCutM2": 211.8,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -12419,7 +12445,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 395.4 m² (43.4%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 395.4 m² (43.4%) of the cited outline, 211.8 m² (23.2%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -12510,6 +12536,8 @@
       },
       "cutShare": 0.003,
       "cutM2": 0.2,
+      "triangleCutShare": 0.003,
+      "triangleCutM2": 0.2,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -12518,7 +12546,7 @@
         },
         "footprint": {
           "supportsGrade": true,
-          "basis": "The rendered wall keeps the cited outline (CTRN cut 0.3%)."
+          "basis": "The rendered wall keeps the cited outline (CTRN survey walls replace 0.2 m² (0.3%) of the cited outline, 0.2 m² (0.3%) of it from triangle-derived units)."
         },
         "height": {
           "supportsGrade": true,
@@ -12660,6 +12688,8 @@
       },
       "cutShare": 0.382,
       "cutM2": 14.7,
+      "triangleCutShare": 0.382,
+      "triangleCutM2": 14.7,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -12668,7 +12698,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 14.7 m² (38.2%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 14.7 m² (38.2%) of the cited outline, 14.7 m² (38.2%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -12707,8 +12737,10 @@
         "appearance": "C",
         "date": "C"
       },
-      "cutShare": 0.491,
+      "cutShare": 0.49,
       "cutM2": 311.1,
+      "triangleCutShare": 0.192,
+      "triangleCutM2": 121.8,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -12717,7 +12749,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 311.1 m² (49.1%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 311.1 m² (49.0%) of the cited outline, 121.8 m² (19.2%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -12808,6 +12840,8 @@
       },
       "cutShare": 0.429,
       "cutM2": 74.5,
+      "triangleCutShare": 0.429,
+      "triangleCutM2": 74.5,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -12816,7 +12850,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 74.5 m² (42.9%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 74.5 m² (42.9%) of the cited outline, 74.5 m² (42.9%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -13108,6 +13142,8 @@
       },
       "cutShare": 0.614,
       "cutM2": 154.2,
+      "triangleCutShare": 0.614,
+      "triangleCutM2": 154.2,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -13116,7 +13152,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 154.2 m² (61.4%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 154.2 m² (61.4%) of the cited outline, 154.2 m² (61.4%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -13257,6 +13293,8 @@
       },
       "cutShare": 0.775,
       "cutM2": 538.6,
+      "triangleCutShare": 0.034,
+      "triangleCutM2": 23.4,
       "inspected2012": true,
       "url2012": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_12.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.339734%2C45.438033%2C12.340412%2C45.438509&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2012.32",
       "attributes": {
@@ -13266,7 +13304,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 538.6 m² (77.5%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 538.6 m² (77.5%) of the cited outline, 23.4 m² (3.4%) of it from triangle-derived units. The replacing units are not triangles, but they leave only a wedge or sliver of the cited outline (2012 frame)."
         },
         "height": {
           "supportsGrade": true,
@@ -13307,6 +13345,8 @@
       },
       "cutShare": 0.643,
       "cutM2": 2271.0,
+      "triangleCutShare": 0.137,
+      "triangleCutM2": 484.3,
       "inspected2012": true,
       "url2012": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_12.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.342995%2C45.434091%2C12.344588%2C45.435208&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2012.32",
       "attributes": {
@@ -13316,7 +13356,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 2271.0 m² (64.3%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 2271.0 m² (64.3%) of the cited outline, 484.3 m² (13.7%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -13357,6 +13397,8 @@
       },
       "cutShare": 0.122,
       "cutM2": 362.7,
+      "triangleCutShare": 0.122,
+      "triangleCutM2": 362.7,
       "inspected2012": true,
       "url2012": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_12.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.358826%2C45.433681%2C12.360256%2C45.434685&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2012.32",
       "attributes": {
@@ -13366,7 +13408,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 362.7 m² (12.2%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 362.7 m² (12.2%) of the cited outline, 362.7 m² (12.2%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -13457,6 +13499,8 @@
       },
       "cutShare": 0.0,
       "cutM2": 0.0,
+      "triangleCutShare": 0.0,
+      "triangleCutM2": 0.0,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -13465,7 +13509,7 @@
         },
         "footprint": {
           "supportsGrade": true,
-          "basis": "The rendered wall keeps the cited outline (CTRN cut 0.0%)."
+          "basis": "The rendered wall keeps the cited outline (CTRN survey walls replace 0.0 m² (0.0%) of the cited outline, 0.0 m² (0.0%) of it from triangle-derived units)."
         },
         "height": {
           "supportsGrade": true,
@@ -13555,7 +13599,9 @@
         "date": "C"
       },
       "cutShare": 0.0,
-      "cutM2": 0.0,
+      "cutM2": 0,
+      "triangleCutShare": 0.0,
+      "triangleCutM2": 0,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -13564,7 +13610,7 @@
         },
         "footprint": {
           "supportsGrade": true,
-          "basis": "The rendered wall keeps the cited outline (CTRN cut 0.0%)."
+          "basis": "The rendered wall keeps the cited outline (CTRN survey walls replace 0 m² (0.0%) of the cited outline, 0 m² (0.0%) of it from triangle-derived units)."
         },
         "height": {
           "supportsGrade": true,
@@ -13756,6 +13802,8 @@
       },
       "cutShare": 0.585,
       "cutM2": 158.1,
+      "triangleCutShare": 0.585,
+      "triangleCutM2": 158.1,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -13764,7 +13812,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 158.1 m² (58.5%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 158.1 m² (58.5%) of the cited outline, 158.1 m² (58.5%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -13805,6 +13853,8 @@
       },
       "cutShare": 0.41,
       "cutM2": 176.3,
+      "triangleCutShare": 0.41,
+      "triangleCutM2": 176.3,
       "inspected2012": true,
       "url2012": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_12.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.346397%2C45.434673%2C12.347114%2C45.435176&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2012.32",
       "attributes": {
@@ -13814,7 +13864,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 176.3 m² (41.0%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 176.3 m² (41.0%) of the cited outline, 176.3 m² (41.0%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -14005,6 +14055,8 @@
       },
       "cutShare": 0.421,
       "cutM2": 44.1,
+      "triangleCutShare": 0.421,
+      "triangleCutM2": 44.1,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -14013,7 +14065,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 44.1 m² (42.1%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 44.1 m² (42.1%) of the cited outline, 44.1 m² (42.1%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -14054,6 +14106,8 @@
       },
       "cutShare": 0.244,
       "cutM2": 32.7,
+      "triangleCutShare": 0.244,
+      "triangleCutM2": 32.7,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -14062,7 +14116,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 32.7 m² (24.4%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 32.7 m² (24.4%) of the cited outline, 32.7 m² (24.4%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -14153,6 +14207,8 @@
       },
       "cutShare": 0.409,
       "cutM2": 196.9,
+      "triangleCutShare": 0.409,
+      "triangleCutM2": 196.9,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -14161,7 +14217,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 196.9 m² (40.9%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 196.9 m² (40.9%) of the cited outline, 196.9 m² (40.9%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -14252,6 +14308,8 @@
       },
       "cutShare": 0.085,
       "cutM2": 6.8,
+      "triangleCutShare": 0.085,
+      "triangleCutM2": 6.8,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -14260,7 +14318,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 6.8 m² (8.5%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 6.8 m² (8.5%) of the cited outline, 6.8 m² (8.5%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -14301,6 +14359,8 @@
       },
       "cutShare": 0.096,
       "cutM2": 21.6,
+      "triangleCutShare": 0.096,
+      "triangleCutM2": 21.6,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -14309,7 +14369,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 21.6 m² (9.6%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 21.6 m² (9.6%) of the cited outline, 21.6 m² (9.6%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -14350,6 +14410,8 @@
       },
       "cutShare": 0.833,
       "cutM2": 478.8,
+      "triangleCutShare": 0.833,
+      "triangleCutM2": 478.8,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -14358,7 +14420,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 478.8 m² (83.3%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 478.8 m² (83.3%) of the cited outline, 478.8 m² (83.3%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -14650,6 +14712,8 @@
       },
       "cutShare": 0.065,
       "cutM2": 38.8,
+      "triangleCutShare": 0.065,
+      "triangleCutM2": 38.8,
       "inspected2012": true,
       "url2012": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_12.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.344088%2C45.439569%2C12.345067%2C45.440256&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2012.32",
       "attributes": {
@@ -14659,7 +14723,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 38.8 m² (6.5%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 38.8 m² (6.5%) of the cited outline, 38.8 m² (6.5%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -14800,6 +14864,8 @@
       },
       "cutShare": 0.0,
       "cutM2": 0.0,
+      "triangleCutShare": 0.0,
+      "triangleCutM2": 0,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -14808,7 +14874,7 @@
         },
         "footprint": {
           "supportsGrade": true,
-          "basis": "The rendered wall keeps the cited outline (CTRN cut 0.0%)."
+          "basis": "The rendered wall keeps the cited outline (CTRN survey walls replace 0.0 m² (0.0%) of the cited outline, 0 m² (0.0%) of it from triangle-derived units)."
         },
         "height": {
           "supportsGrade": true,
@@ -14849,6 +14915,8 @@
       },
       "cutShare": 0.042,
       "cutM2": 5.0,
+      "triangleCutShare": 0.042,
+      "triangleCutM2": 5.0,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -14857,7 +14925,7 @@
         },
         "footprint": {
           "supportsGrade": true,
-          "basis": "The rendered wall keeps the cited outline (CTRN cut 4.2%)."
+          "basis": "The rendered wall keeps the cited outline (CTRN survey walls replace 5.0 m² (4.2%) of the cited outline, 5.0 m² (4.2%) of it from triangle-derived units)."
         },
         "height": {
           "supportsGrade": true,
@@ -14946,8 +15014,10 @@
         "appearance": "C",
         "date": "C"
       },
-      "cutShare": 0.354,
+      "cutShare": 0.353,
       "cutM2": 131.7,
+      "triangleCutShare": 0.353,
+      "triangleCutM2": 131.7,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -14956,7 +15026,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 131.7 m² (35.4%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 131.7 m² (35.3%) of the cited outline, 131.7 m² (35.4%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -15047,6 +15117,8 @@
       },
       "cutShare": 0.457,
       "cutM2": 870.6,
+      "triangleCutShare": 0.178,
+      "triangleCutM2": 338.7,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -15055,7 +15127,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 870.6 m² (45.7%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 870.6 m² (45.7%) of the cited outline, 338.7 m² (17.8%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -15196,7 +15268,9 @@
         "date": "C"
       },
       "cutShare": 0.0,
-      "cutM2": 0.0,
+      "cutM2": 0,
+      "triangleCutShare": 0.0,
+      "triangleCutM2": 0,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -15205,7 +15279,7 @@
         },
         "footprint": {
           "supportsGrade": true,
-          "basis": "The rendered wall keeps the cited outline (CTRN cut 0.0%)."
+          "basis": "The rendered wall keeps the cited outline (CTRN survey walls replace 0 m² (0.0%) of the cited outline, 0 m² (0.0%) of it from triangle-derived units)."
         },
         "height": {
           "supportsGrade": true,
@@ -15295,7 +15369,9 @@
         "date": "C"
       },
       "cutShare": 0.0,
-      "cutM2": 0.0,
+      "cutM2": 0,
+      "triangleCutShare": 0.0,
+      "triangleCutM2": 0,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -15304,7 +15380,7 @@
         },
         "footprint": {
           "supportsGrade": true,
-          "basis": "The rendered wall keeps the cited outline (CTRN cut 0.0%)."
+          "basis": "The rendered wall keeps the cited outline (CTRN survey walls replace 0 m² (0.0%) of the cited outline, 0 m² (0.0%) of it from triangle-derived units)."
         },
         "height": {
           "supportsGrade": true,
@@ -15495,6 +15571,8 @@
       },
       "cutShare": 0.195,
       "cutM2": 27.8,
+      "triangleCutShare": 0.187,
+      "triangleCutM2": 26.7,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -15503,7 +15581,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 27.8 m² (19.5%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 27.8 m² (19.5%) of the cited outline, 26.7 m² (18.7%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -15592,8 +15670,10 @@
         "appearance": "C",
         "date": "C"
       },
-      "cutShare": 0.151,
+      "cutShare": 0.15,
       "cutM2": 138.8,
+      "triangleCutShare": 0.15,
+      "triangleCutM2": 138.8,
       "inspected2012": true,
       "url2012": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_12.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.359164%2C45.428076%2C12.360777%2C45.429208&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2012.32",
       "attributes": {
@@ -15603,7 +15683,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 138.8 m² (15.1%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 138.8 m² (15.0%) of the cited outline, 138.8 m² (15.0%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -15644,6 +15724,8 @@
       },
       "cutShare": 0.06,
       "cutM2": 39.5,
+      "triangleCutShare": 0.06,
+      "triangleCutM2": 39.5,
       "inspected2012": true,
       "url2012": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_12.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.361723%2C45.428993%2C12.362585%2C45.429597&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2012.32",
       "attributes": {
@@ -15653,7 +15735,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 39.5 m² (6.0%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 39.5 m² (6.0%) of the cited outline, 39.5 m² (6.0%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -15694,6 +15776,8 @@
       },
       "cutShare": 0.328,
       "cutM2": 31.1,
+      "triangleCutShare": 0.328,
+      "triangleCutM2": 31.1,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -15702,7 +15786,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 31.1 m² (32.8%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 31.1 m² (32.8%) of the cited outline, 31.1 m² (32.8%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -16095,6 +16179,8 @@
       },
       "cutShare": 0.0,
       "cutM2": 0.0,
+      "triangleCutShare": 0.0,
+      "triangleCutM2": 0.0,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -16103,7 +16189,7 @@
         },
         "footprint": {
           "supportsGrade": true,
-          "basis": "The rendered wall keeps the cited outline (CTRN cut 0.0%)."
+          "basis": "The rendered wall keeps the cited outline (CTRN survey walls replace 0.0 m² (0.0%) of the cited outline, 0.0 m² (0.0%) of it from triangle-derived units)."
         },
         "height": {
           "supportsGrade": true,
@@ -16194,6 +16280,8 @@
       },
       "cutShare": 0.615,
       "cutM2": 167.5,
+      "triangleCutShare": 0.615,
+      "triangleCutM2": 167.5,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -16202,7 +16290,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 167.5 m² (61.5%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 167.5 m² (61.5%) of the cited outline, 167.5 m² (61.5%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -16293,6 +16381,8 @@
       },
       "cutShare": 0.113,
       "cutM2": 147.1,
+      "triangleCutShare": 0.113,
+      "triangleCutM2": 147.1,
       "inspected2012": true,
       "url2012": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_12.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.365092%2C45.427075%2C12.366216%2C45.427864&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2012.32",
       "attributes": {
@@ -16302,7 +16392,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 147.1 m² (11.3%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 147.1 m² (11.3%) of the cited outline, 147.1 m² (11.3%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -16342,7 +16432,9 @@
         "date": "C"
       },
       "cutShare": 0.0,
-      "cutM2": 0.0,
+      "cutM2": 0,
+      "triangleCutShare": 0.0,
+      "triangleCutM2": 0,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -16351,7 +16443,7 @@
         },
         "footprint": {
           "supportsGrade": true,
-          "basis": "The rendered wall keeps the cited outline (CTRN cut 0.0%)."
+          "basis": "The rendered wall keeps the cited outline (CTRN survey walls replace 0 m² (0.0%) of the cited outline, 0 m² (0.0%) of it from triangle-derived units)."
         },
         "height": {
           "supportsGrade": true,
@@ -16392,6 +16484,8 @@
       },
       "cutShare": 0.309,
       "cutM2": 21.8,
+      "triangleCutShare": 0.309,
+      "triangleCutM2": 21.8,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -16400,7 +16494,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 21.8 m² (30.9%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 21.8 m² (30.9%) of the cited outline, 21.8 m² (30.9%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -16541,6 +16635,8 @@
       },
       "cutShare": 0.432,
       "cutM2": 160.5,
+      "triangleCutShare": 0.432,
+      "triangleCutM2": 160.5,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -16549,7 +16645,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 160.5 m² (43.2%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 160.5 m² (43.2%) of the cited outline, 160.5 m² (43.2%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -16590,6 +16686,8 @@
       },
       "cutShare": 0.148,
       "cutM2": 881.7,
+      "triangleCutShare": 0.148,
+      "triangleCutM2": 881.7,
       "inspected2012": true,
       "url2012": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_12.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.350570%2C45.431790%2C12.352546%2C45.433177&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2012.32",
       "attributes": {
@@ -16599,7 +16697,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 881.7 m² (14.8%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 881.7 m² (14.8%) of the cited outline, 881.7 m² (14.8%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -16990,6 +17088,8 @@
       },
       "cutShare": 0.467,
       "cutM2": 4602.4,
+      "triangleCutShare": 0.467,
+      "triangleCutM2": 4602.4,
       "inspected2012": true,
       "url2012": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_12.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.351343%2C45.433155%2C12.354216%2C45.435171&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2012.32",
       "attributes": {
@@ -16999,7 +17099,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 4602.4 m² (46.7%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 4602.4 m² (46.7%) of the cited outline, 4602.4 m² (46.7%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -17240,6 +17340,8 @@
       },
       "cutShare": 0.197,
       "cutM2": 81.1,
+      "triangleCutShare": 0.197,
+      "triangleCutM2": 81.1,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -17248,7 +17350,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 81.1 m² (19.7%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 81.1 m² (19.7%) of the cited outline, 81.1 m² (19.7%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -17389,6 +17491,8 @@
       },
       "cutShare": 0.272,
       "cutM2": 33.1,
+      "triangleCutShare": 0.272,
+      "triangleCutM2": 33.1,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -17397,7 +17501,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 33.1 m² (27.2%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 33.1 m² (27.2%) of the cited outline, 33.1 m² (27.2%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -17588,6 +17692,8 @@
       },
       "cutShare": 0.696,
       "cutM2": 334.9,
+      "triangleCutShare": 0.0,
+      "triangleCutM2": 0.0,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -17596,7 +17702,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 334.9 m² (69.6%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 334.9 m² (69.6%) of the cited outline, 0.0 m² (0.0%) of it from triangle-derived units. The replacing units are not triangles, but they leave only a wedge or sliver of the cited outline (2012 frame)."
         },
         "height": {
           "supportsGrade": true,
@@ -17637,6 +17743,8 @@
       },
       "cutShare": 0.44,
       "cutM2": 181.4,
+      "triangleCutShare": 0.44,
+      "triangleCutM2": 181.4,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -17645,7 +17753,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 181.4 m² (44.0%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 181.4 m² (44.0%) of the cited outline, 181.4 m² (44.0%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -17686,6 +17794,8 @@
       },
       "cutShare": 0.125,
       "cutM2": 138.0,
+      "triangleCutShare": 0.125,
+      "triangleCutM2": 138.0,
       "inspected2012": true,
       "url2012": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_12.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.351600%2C45.431351%2C12.352848%2C45.432227&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2012.32",
       "attributes": {
@@ -17695,7 +17805,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 138.0 m² (12.5%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 138.0 m² (12.5%) of the cited outline, 138.0 m² (12.5%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -17736,6 +17846,8 @@
       },
       "cutShare": 0.05,
       "cutM2": 68.6,
+      "triangleCutShare": 0.05,
+      "triangleCutM2": 68.6,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -17744,7 +17856,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 68.6 m² (5.0%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 68.6 m² (5.0%) of the cited outline, 68.6 m² (5.0%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -17885,6 +17997,8 @@
       },
       "cutShare": 0.298,
       "cutM2": 30.1,
+      "triangleCutShare": 0.298,
+      "triangleCutM2": 30.1,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -17893,7 +18007,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 30.1 m² (29.8%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 30.1 m² (29.8%) of the cited outline, 30.1 m² (29.8%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -17984,6 +18098,8 @@
       },
       "cutShare": 0.0,
       "cutM2": 0.0,
+      "triangleCutShare": 0.0,
+      "triangleCutM2": 0.0,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -17992,7 +18108,7 @@
         },
         "footprint": {
           "supportsGrade": true,
-          "basis": "The rendered wall keeps the cited outline (CTRN cut 0.0%)."
+          "basis": "The rendered wall keeps the cited outline (CTRN survey walls replace 0.0 m² (0.0%) of the cited outline, 0.0 m² (0.0%) of it from triangle-derived units)."
         },
         "height": {
           "supportsGrade": true,
@@ -18032,7 +18148,9 @@
         "date": "C"
       },
       "cutShare": 0.0,
-      "cutM2": 0.0,
+      "cutM2": 0,
+      "triangleCutShare": 0.0,
+      "triangleCutM2": 0,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -18041,7 +18159,7 @@
         },
         "footprint": {
           "supportsGrade": true,
-          "basis": "The rendered wall keeps the cited outline (CTRN cut 0.0%)."
+          "basis": "The rendered wall keeps the cited outline (CTRN survey walls replace 0 m² (0.0%) of the cited outline, 0 m² (0.0%) of it from triangle-derived units)."
         },
         "height": {
           "supportsGrade": true,
@@ -18131,7 +18249,9 @@
         "date": "C"
       },
       "cutShare": 0.0,
-      "cutM2": 0.0,
+      "cutM2": 0,
+      "triangleCutShare": 0.0,
+      "triangleCutM2": 0,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -18140,7 +18260,7 @@
         },
         "footprint": {
           "supportsGrade": true,
-          "basis": "The rendered wall keeps the cited outline (CTRN cut 0.0%)."
+          "basis": "The rendered wall keeps the cited outline (CTRN survey walls replace 0 m² (0.0%) of the cited outline, 0 m² (0.0%) of it from triangle-derived units)."
         },
         "height": {
           "supportsGrade": true,
@@ -18181,6 +18301,8 @@
       },
       "cutShare": 0.164,
       "cutM2": 49.0,
+      "triangleCutShare": 0.164,
+      "triangleCutM2": 49.0,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -18189,7 +18311,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 49.0 m² (16.4%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 49.0 m² (16.4%) of the cited outline, 49.0 m² (16.4%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -18580,6 +18702,8 @@
       },
       "cutShare": 0.371,
       "cutM2": 41.4,
+      "triangleCutShare": 0.371,
+      "triangleCutM2": 41.4,
       "inspected2012": false,
       "attributes": {
         "position": {
@@ -18588,7 +18712,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 41.4 m² (37.1%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 41.4 m² (37.1%) of the cited outline, 41.4 m² (37.1%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,
@@ -18779,6 +18903,8 @@
       },
       "cutShare": 0.982,
       "cutM2": 1316.4,
+      "triangleCutShare": 0.0,
+      "triangleCutM2": 0.0,
       "inspected2012": true,
       "url2012": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_12.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.345401%2C45.437018%2C12.346170%2C45.437558&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2012.32",
       "attributes": {
@@ -18788,7 +18914,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 1316.4 m² (98.2%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 1316.4 m² (98.2%) of the cited outline, 0.0 m² (0.0%) of it from triangle-derived units. The replacing units are not triangles, but they leave only a wedge or sliver of the cited outline (2012 frame)."
         },
         "height": {
           "supportsGrade": true,
@@ -18829,6 +18955,8 @@
       },
       "cutShare": 0.218,
       "cutM2": 207.5,
+      "triangleCutShare": 0.218,
+      "triangleCutM2": 207.5,
       "inspected2012": true,
       "url2012": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_12.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.346582%2C45.433937%2C12.347749%2C45.434756&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2012.32",
       "attributes": {
@@ -18838,7 +18966,7 @@
         },
         "footprint": {
           "supportsGrade": false,
-          "basis": "CTRN triangles replace 207.5 m² (21.8%) of the cited outline, so the wall is drawn with triangular notches."
+          "basis": "CTRN survey walls replace 207.5 m² (21.8%) of the cited outline, 207.5 m² (21.8%) of it from triangle-derived units. The wall is drawn with triangular notches."
         },
         "height": {
           "supportsGrade": true,

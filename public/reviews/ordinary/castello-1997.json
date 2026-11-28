@@ -4328,13 +4328,13 @@
         "id": "vittorio-emanuele-ii-monument",
         "attribute": "height",
         "supportsGrade": false,
-        "record": "Recorded D. Two dated views show the monument and Wikidata Q21141739 (from Italian Wikipedia) gives a 10.00 m total height on a 5.25 × 6.84 m base. D is not permitted for a modeled landmark. The schematic model reaches about 8.7 m."
+        "record": "Recorded D. D is not permitted for a modeled landmark that two dated views show. The model reaches 8.73 m. Wikidata Q21141739 gives a 10.00 m total height on a 5.25 × 6.84 m base, imported from an uncited Italian Wikipedia infobox, so that figure is provisional."
       },
       {
         "id": "vittorio-emanuele-ii-monument",
         "attribute": "roof",
-        "supportsGrade": true,
-        "record": "Supported by the OSM way, the photochrom, the 2022 photograph and Treccani (inauguration 1887)."
+        "supportsGrade": false,
+        "record": "Recorded B, but the monument is an open-air sculpture with no roof. Corrected to N in this branch (src/evidence-revisions.js)."
       },
       {
         "id": "vittorio-emanuele-ii-monument",
@@ -4352,8 +4352,8 @@
     "toolScore": {
       "status": "pending",
       "checked": 498,
-      "failed": 7,
-      "failureRate": 0.01406
+      "failed": 8,
+      "failureRate": 0.01606
     }
   },
   "score": {
@@ -4365,7 +4365,7 @@
     },
     "mandatoryApplicable": 51,
     "mandatoryNotApplicable": 75,
-    "mandatoryFailedBeforeCorrection": 8,
+    "mandatoryFailedBeforeCorrection": 9,
     "mandatoryFailedAfterCorrection": 6,
     "combinedApplicable": 429,
     "combinedFailedAfterCorrection": 10,

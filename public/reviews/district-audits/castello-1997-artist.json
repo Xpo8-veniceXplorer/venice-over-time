@@ -135,7 +135,7 @@
         "appearance",
         "date"
       ],
-      "fix": "Omit the 2015 pavilion wall from slot 6 with a data/period-city/post-1997.json entry (action omit, completed 12 April 2015, source https://www.archdaily.com/618303/denton-corker-marshall-completes-new-australian-pavilion-in-venice), and add the event to data/period-city/events.json (before 0–6, after 7). Draw the 1988 Cox pavilion in 1997 only once its outline is digitized from the 9 July 1998 frame or a Biennale plan; until then leave the site open."
+      "fix": "Omit the 2015 pavilion wall from slot 6 with a data/period-city/post-1997.json entry (action omit, completed by 12 April 2015, source https://www.archdaily.com/618303/denton-corker-marshall-completes-new-australian-pavilion-in-venice), and add the event to data/period-city/events.json (before 0–6, after 7). Draw the 1988 Cox pavilion in 1997 only once its outline is digitized from the 9 July 1998 frame or a Biennale plan; until then leave the site open."
     },
     {
       "ids": [

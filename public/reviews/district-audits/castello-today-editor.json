@@ -8,8 +8,8 @@
   "date": "2026-11-28",
   "record": "/reviews/district-audits/castello-today-editor.json",
   "note": {
-    "en": "A fixed draw of 167 from 3,332 ordinary buildings was checked. Every height matches its stated source. 97 of 103 CTRN units have a generalized outline, 95 of them a triangle, that cuts across the roofs in the 2012 orthophoto, and the triangles notch 49 of 64 sampled map outlines. Footprint and roof fail for all of these, and two façade types fail. 29.3% of sampled attributes fail. Via Garibaldi is corrected here.",
-    "it": "È stata verificata un’estrazione fissa di 167 edifici su 3.332. Tutte le altezze corrispondono alla fonte indicata. 97 delle 103 unità CTRN hanno una sagoma semplificata, in 95 casi un triangolo, che attraversa le coperture nell’ortofoto del 2012, e i triangoli intaccano 49 delle 64 sagome cartografiche estratte. Pianta e copertura risultano errate in tutti questi casi, e due tipi di facciata sono errati. Il 29,3% degli attributi estratti non è confermato. Via Garibaldi è corretta in questo ramo."
+    "en": "A fixed draw of 167 from 3,332 ordinary buildings was checked. Every height matches its stated source. 97 of 103 CTRN units have a generalized outline, 95 of them a triangle, that cuts across the roofs in the 2012 orthophoto. Survey walls notch 49 of 64 sampled map outlines, through triangles in 45. Footprint and roof fail for all of these, and two façade types fail. 29.3% of sampled attributes fail. Via Garibaldi and the monument’s roof are corrected here.",
+    "it": "È stata verificata un’estrazione fissa di 167 edifici su 3.332. Tutte le altezze corrispondono alla fonte indicata. 97 delle 103 unità CTRN hanno una sagoma semplificata, in 95 casi un triangolo, che attraversa le coperture nell’ortofoto del 2012. I muri del rilievo intaccano 49 delle 64 sagome cartografiche estratte, in 45 casi con triangoli. Pianta e copertura risultano errate in tutti questi casi, e due tipi di facciata sono errati. Il 29,3% degli attributi estratti non è confermato. Via Garibaldi e la copertura del monumento sono corrette in questo ramo."
   },
   "provenance": {
     "en": "Run by the audit agent for this branch. It made the one correction recorded here. Independence comes from the separate independent stage, run by a reviewer from another model family.",
@@ -51,7 +51,7 @@
     },
     "mandatoryApplicable": 76,
     "mandatoryNotApplicable": 80,
-    "mandatoryFailedBeforeCorrection": 3,
+    "mandatoryFailedBeforeCorrection": 4,
     "mandatoryFailedAfterCorrection": 1,
     "combinedApplicable": 1078,
     "combinedFailedAfterCorrection": 295,
@@ -59,10 +59,11 @@
     "threshold": 2
   },
   "toolScore": {
-    "status": "pending (inventoryComplete false); corrections-required if complete",
-    "expected": 1158,
-    "failed": 297,
-    "failureRate": 0.25648
+    "status": "pending",
+    "checked": 1158,
+    "failed": 298,
+    "failureRate": 0.25734,
+    "note": "scripts/evidence-audit.mjs score on the planned ordinary and mandatory IDs with inventoryComplete false. It counts the five non-date attributes of each event record as checked, scores the shipped state before this branch’s corrections, and leaves out the pavilion found by research, which is not in the plan."
   },
   "mandatoryFindings": [
     {
@@ -1140,14 +1141,15 @@
       "attribute": "height",
       "applicable": true,
       "supportsGrade": false,
-      "record": "Recorded D. Two dated views show the monument and Wikidata Q21141739 (from Italian Wikipedia) gives a 10.00 m total height on a 5.25 × 6.84 m base. D is not permitted for a modeled landmark. The schematic model reaches about 8.7 m."
+      "record": "Recorded D. D is not permitted for a modeled landmark that two dated views show. The model reaches 8.73 m. Wikidata Q21141739 gives a 10.00 m total height on a 5.25 × 6.84 m base, imported from an uncited Italian Wikipedia infobox, so that figure is provisional."
     },
     {
       "id": "vittorio-emanuele-ii-monument",
       "attribute": "roof",
       "applicable": true,
-      "supportsGrade": true,
-      "record": "Supported by the OSM way, the photochrom, the 2022 photograph and Treccani (inauguration 1887)."
+      "supportsGrade": false,
+      "correctedInThisBranch": true,
+      "record": "Recorded B, but the monument is an open-air sculpture with no roof. Corrected to N in this branch (src/evidence-revisions.js)."
     },
     {
       "id": "vittorio-emanuele-ii-monument",
@@ -1168,6 +1170,11 @@
     {
       "id": "via-garibaldi",
       "resolution": "Height and roof changed from C to N with a bilingual reason in src/evidence-revisions.js; test/city-evidence.test.js covers c. 1886 to Today."
+    },
+    {
+      "id": "vittorio-emanuele-ii-monument",
+      "attribute": "roof",
+      "resolution": "Roof changed from B to N with a bilingual reason in src/evidence-revisions.js (the model is an open-air sculpture); test/riva-monument.test.js covers 1913 to Today. src/review-style.js now colours an N-graded volume grey like revisions and landmarks; test/scene-review.test.js checks every per-building review colour."
     }
   ],
   "openCorrections": [
@@ -1175,7 +1182,7 @@
       "id": "vittorio-emanuele-ii-monument",
       "attribute": "height",
       "source": "https://www.wikidata.org/wiki/Q21141739",
-      "fix": "Rescale src/city-landmarks.js vittorioEmanueleMonument() to the published 10.00 m total and 5.25 × 6.84 m base, then grade height C citing the published dimension. It also affects 1913."
+      "fix": "Find a cited measurement of the monument. Wikidata’s 10.00 m total and 5.25 × 6.84 m base come from an uncited Italian Wikipedia infobox and are provisional; the model in src/city-landmarks.js reaches 8.73 m. Then rescale if needed and grade the height C or better. It also affects 1913."
     }
   ],
   "bakeCorrections": [
@@ -1191,12 +1198,13 @@
     },
     {
       "ids": [
-        "806 of 1,185 OSM stock walls in Castello lose at least 5% of their outline to CTRN triangles; 226,682 of 685,605 m²"
+        "806 of 1,185 OSM stock walls in Castello lose at least 5% of their outline to CTRN survey walls, 727 of them to triangle-derived units alone; 226,682 of 685,605 m² of stock outline, 156,525 m² of it triangle-derived"
       ],
       "attribute": [
         "footprint",
         "roof"
       ],
+      "method": "For each Castello OSM stock ID, its rendered 1997 footprint (the same ID and outline, with no survey walls) intersected with the union of the Today ctrn-* wall fragments, both clipped to their tile cores and measured in UTM 33N. A unit counts as triangle-derived when its snapshot polygon has three distinct vertices.",
       "fix": "Resolved by the CTRN change above: the stock walls then keep their whole outlines."
     },
     {
@@ -1228,11 +1236,12 @@
   },
   "bilingual": "English and Italian notes of the six stage records and the Via Garibaldi reason were compared for sense.",
   "visual": {
-    "method": "Release builds of origin/main c0246a4b and of this branch, served locally and captured in Chrome at 1280 × 800 from the fixed Castello overview and boundary cameras (src/review-cameras.js), in the normal view and the height and roof review views, for 1997 and Today. Images were compared pixel by pixel.",
+    "method": "Release builds of origin/main c0246a4b and of this branch, served locally and captured in Chrome at 1280 × 800 from the fixed Castello overview and boundary cameras (src/review-cameras.js), in the normal view and the height, roof and footprint review views, for 1997 and Today. Images were compared pixel by pixel.",
     "changed": [
-      "Height and roof review views, overview camera: the Via Garibaldi street line changes from the C colour to the grey used for N."
+      "Height and roof review views, overview camera: the Via Garibaldi street line changes from the C colour to the grey used for N.",
+      "Roof review view, overview and boundary cameras: the Vittorio Emanuele II monument changes from the B blue to the N grey. Before the src/review-style.js fix the roof view never finished loading, because the per-building colour table had no colour for N."
     ],
-    "unchanged": "The normal views and the boundary camera are identical, apart from anti-aliasing in the timeline strip of one 1997 capture.",
+    "unchanged": "The normal and footprint views are identical, apart from anti-aliasing in the timeline strip of one 1997 capture.",
     "pageErrors": 0,
     "e2e": "e2e/viewer.spec.js, e2e/reconstruction.spec.js, e2e/tracing-selection.spec.js, e2e/scene-interaction.spec.js and e2e/inspector-chunk.spec.js: 65 passed in Chrome"
   },
@@ -1241,8 +1250,8 @@
     "reviewer": "Atlas historical editor · Castello 1997 and Today (Claude)",
     "date": "2026-11-28",
     "note": {
-      "en": "A fixed draw of 167 from 3,332 ordinary buildings was checked. Every height matches its stated source. 97 of 103 CTRN units have a generalized outline, 95 of them a triangle, that cuts across the roofs in the 2012 orthophoto, and the triangles notch 49 of 64 sampled map outlines. Footprint and roof fail for all of these, and two façade types fail. 29.3% of sampled attributes fail. Via Garibaldi is corrected here.",
-      "it": "È stata verificata un’estrazione fissa di 167 edifici su 3.332. Tutte le altezze corrispondono alla fonte indicata. 97 delle 103 unità CTRN hanno una sagoma semplificata, in 95 casi un triangolo, che attraversa le coperture nell’ortofoto del 2012, e i triangoli intaccano 49 delle 64 sagome cartografiche estratte. Pianta e copertura risultano errate in tutti questi casi, e due tipi di facciata sono errati. Il 29,3% degli attributi estratti non è confermato. Via Garibaldi è corretta in questo ramo."
+      "en": "A fixed draw of 167 from 3,332 ordinary buildings was checked. Every height matches its stated source. 97 of 103 CTRN units have a generalized outline, 95 of them a triangle, that cuts across the roofs in the 2012 orthophoto. Survey walls notch 49 of 64 sampled map outlines, through triangles in 45. Footprint and roof fail for all of these, and two façade types fail. 29.3% of sampled attributes fail. Via Garibaldi and the monument’s roof are corrected here.",
+      "it": "È stata verificata un’estrazione fissa di 167 edifici su 3.332. Tutte le altezze corrispondono alla fonte indicata. 97 delle 103 unità CTRN hanno una sagoma semplificata, in 95 casi un triangolo, che attraversa le coperture nell’ortofoto del 2012. I muri del rilievo intaccano 49 delle 64 sagome cartografiche estratte, in 45 casi con triangoli. Pianta e copertura risultano errate in tutti questi casi, e due tipi di facciata sono errati. Il 29,3% degli attributi estratti non è confermato. Via Garibaldi e la copertura del monumento sono corrette in questo ramo."
     },
     "record": "/reviews/district-audits/castello-today-editor.json"
   }

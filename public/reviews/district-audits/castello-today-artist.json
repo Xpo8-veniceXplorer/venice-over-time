@@ -135,12 +135,13 @@
     },
     {
       "ids": [
-        "806 of 1,185 OSM stock walls in Castello lose at least 5% of their outline to CTRN triangles; 226,682 of 685,605 m²"
+        "806 of 1,185 OSM stock walls in Castello lose at least 5% of their outline to CTRN survey walls, 727 of them to triangle-derived units alone; 226,682 of 685,605 m² of stock outline, 156,525 m² of it triangle-derived"
       ],
       "attribute": [
         "footprint",
         "roof"
       ],
+      "method": "For each Castello OSM stock ID, its rendered 1997 footprint (the same ID and outline, with no survey walls) intersected with the union of the Today ctrn-* wall fragments, both clipped to their tile cores and measured in UTM 33N. A unit counts as triangle-derived when its snapshot polygon has three distinct vertices.",
       "fix": "Resolved by the CTRN change above: the stock walls then keep their whole outlines."
     },
     {

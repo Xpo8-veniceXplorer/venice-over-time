@@ -8,8 +8,8 @@
   "date": "2026-11-28",
   "record": "/reviews/district-audits/castello-1997-editor.json",
   "note": {
-    "en": "A fixed draw of 63 from 1,251 ordinary buildings was checked against the August 1996 and July 1998 flights. Every height matches its stated source. Four façade types fail: three merged blocks of houses and a workshop hall are given palace fronts. The dated changes and the Arsenale gateway hold, except Via Garibaldi, corrected here to N for height and roof, and the monument’s D height against a published 10 m. The 2015 Australian pavilion drawn in 1997 fails five attributes. 2.33% of checked attributes fail.",
-    "it": "Un’estrazione fissa di 63 edifici su 1.251 è stata confrontata con i voli dell’agosto 1996 e del luglio 1998. Tutte le altezze corrispondono alla fonte indicata. Quattro tipi di facciata sono errati: tre isolati di case accorpati e un capannone ricevono un fronte da palazzo. Le trasformazioni datate e la porta dell’Arsenale sono confermate, salvo via Garibaldi, qui corretta in N per altezza e copertura, e l’altezza D del monumento a fronte dei 10 m pubblicati. Il padiglione australiano del 2015 disegnato nel 1997 è errato in cinque attributi. Il 2,33% degli attributi verificati non è confermato."
+    "en": "A fixed draw of 63 from 1,251 ordinary buildings was checked against the August 1996 and July 1998 flights. Every height matches its stated source. Four façade types fail: three merged blocks of houses and a workshop hall are given palace fronts. The dated changes and the Arsenale gateway hold. Via Garibaldi and the monument’s roof are corrected here to N. The monument’s D height stays open. The 2015 Australian pavilion drawn in 1997 fails five attributes. 2.33% of checked attributes fail.",
+    "it": "Un’estrazione fissa di 63 edifici su 1.251 è stata confrontata con i voli dell’agosto 1996 e del luglio 1998. Tutte le altezze corrispondono alla fonte indicata. Quattro tipi di facciata sono errati: tre isolati di case accorpati e un capannone ricevono un fronte da palazzo. Le trasformazioni datate e la porta dell’Arsenale sono confermate. Via Garibaldi e la copertura del monumento sono qui corrette in N. L’altezza D del monumento resta da risolvere. Il padiglione australiano del 2015 disegnato nel 1997 è errato in cinque attributi. Il 2,33% degli attributi verificati non è confermato."
   },
   "provenance": {
     "en": "Run by the audit agent for this branch. It made the one correction recorded here. Independence comes from the separate independent stage, run by a reviewer from another model family.",
@@ -49,7 +49,7 @@
     },
     "mandatoryApplicable": 51,
     "mandatoryNotApplicable": 75,
-    "mandatoryFailedBeforeCorrection": 8,
+    "mandatoryFailedBeforeCorrection": 9,
     "mandatoryFailedAfterCorrection": 6,
     "combinedApplicable": 429,
     "combinedFailedAfterCorrection": 10,
@@ -57,11 +57,11 @@
     "threshold": 2
   },
   "toolScore": {
-    "status": "pending (inventoryComplete false)",
-    "expected": 498,
-    "failed": 7,
-    "failureRate": 0.01406,
-    "note": "evidence-audit score counts the five non-date attributes of each event record as checked and leaves out the pavilion found by research, which is not in the plan."
+    "status": "pending",
+    "checked": 498,
+    "failed": 8,
+    "failureRate": 0.01606,
+    "note": "scripts/evidence-audit.mjs score on the planned ordinary and mandatory IDs with inventoryComplete false. It counts the five non-date attributes of each event record as checked, scores the shipped state before this branch’s corrections, and leaves out the pavilion found by research, which is not in the plan."
   },
   "mandatoryFindings": [
     {
@@ -887,14 +887,15 @@
       "attribute": "height",
       "applicable": true,
       "supportsGrade": false,
-      "record": "Recorded D. Two dated views show the monument and Wikidata Q21141739 (from Italian Wikipedia) gives a 10.00 m total height on a 5.25 × 6.84 m base. D is not permitted for a modeled landmark. The schematic model reaches about 8.7 m."
+      "record": "Recorded D. D is not permitted for a modeled landmark that two dated views show. The model reaches 8.73 m. Wikidata Q21141739 gives a 10.00 m total height on a 5.25 × 6.84 m base, imported from an uncited Italian Wikipedia infobox, so that figure is provisional."
     },
     {
       "id": "vittorio-emanuele-ii-monument",
       "attribute": "roof",
       "applicable": true,
-      "supportsGrade": true,
-      "record": "Supported by the OSM way, the photochrom, the 2022 photograph and Treccani (inauguration 1887)."
+      "supportsGrade": false,
+      "correctedInThisBranch": true,
+      "record": "Recorded B, but the monument is an open-air sculpture with no roof. Corrected to N in this branch (src/evidence-revisions.js)."
     },
     {
       "id": "vittorio-emanuele-ii-monument",
@@ -955,7 +956,7 @@
       "attribute": "date",
       "applicable": true,
       "supportsGrade": false,
-      "record": "ArchDaily (12 April 2015) reports that the new pavilion was completed and replaces Philip Cox’s 1988 structure. The building drawn did not exist in 1997.",
+      "record": "ArchDaily reports on 12 April 2015 that the new pavilion was completed and replaces Philip Cox’s 1988 structure, so it was completed by that date. The building drawn did not exist in 1997.",
       "addedBy": "research: dated change missing from the event list"
     }
   ],
@@ -963,6 +964,11 @@
     {
       "id": "via-garibaldi",
       "resolution": "Height and roof changed from C to N with a bilingual reason in src/evidence-revisions.js; test/city-evidence.test.js covers c. 1886 to Today."
+    },
+    {
+      "id": "vittorio-emanuele-ii-monument",
+      "attribute": "roof",
+      "resolution": "Roof changed from B to N with a bilingual reason in src/evidence-revisions.js (the model is an open-air sculpture); test/riva-monument.test.js covers 1913 to Today. src/review-style.js now colours an N-graded volume grey like revisions and landmarks; test/scene-review.test.js checks every per-building review colour."
     }
   ],
   "openCorrections": [
@@ -970,7 +976,7 @@
       "id": "vittorio-emanuele-ii-monument",
       "attribute": "height",
       "source": "https://www.wikidata.org/wiki/Q21141739",
-      "fix": "Rescale src/city-landmarks.js vittorioEmanueleMonument() to the published 10.00 m total and 5.25 × 6.84 m base, then grade height C citing the published dimension. It also affects 1913."
+      "fix": "Find a cited measurement of the monument. Wikidata’s 10.00 m total and 5.25 × 6.84 m base come from an uncited Italian Wikipedia infobox and are provisional; the model in src/city-landmarks.js reaches 8.73 m. Then rescale if needed and grade the height C or better. It also affects 1913."
     }
   ],
   "bakeCorrections": [
@@ -985,7 +991,7 @@
         "appearance",
         "date"
       ],
-      "fix": "Omit the 2015 pavilion wall from slot 6 with a data/period-city/post-1997.json entry (action omit, completed 12 April 2015, source https://www.archdaily.com/618303/denton-corker-marshall-completes-new-australian-pavilion-in-venice), and add the event to data/period-city/events.json (before 0–6, after 7). Draw the 1988 Cox pavilion in 1997 only once its outline is digitized from the 9 July 1998 frame or a Biennale plan; until then leave the site open."
+      "fix": "Omit the 2015 pavilion wall from slot 6 with a data/period-city/post-1997.json entry (action omit, completed by 12 April 2015, source https://www.archdaily.com/618303/denton-corker-marshall-completes-new-australian-pavilion-in-venice), and add the event to data/period-city/events.json (before 0–6, after 7). Draw the 1988 Cox pavilion in 1997 only once its outline is digitized from the 9 July 1998 frame or a Biennale plan; until then leave the site open."
     },
     {
       "ids": [
@@ -1020,11 +1026,12 @@
   },
   "bilingual": "English and Italian notes of the six stage records and the Via Garibaldi reason were compared for sense.",
   "visual": {
-    "method": "Release builds of origin/main c0246a4b and of this branch, served locally and captured in Chrome at 1280 × 800 from the fixed Castello overview and boundary cameras (src/review-cameras.js), in the normal view and the height and roof review views, for 1997 and Today. Images were compared pixel by pixel.",
+    "method": "Release builds of origin/main c0246a4b and of this branch, served locally and captured in Chrome at 1280 × 800 from the fixed Castello overview and boundary cameras (src/review-cameras.js), in the normal view and the height, roof and footprint review views, for 1997 and Today. Images were compared pixel by pixel.",
     "changed": [
-      "Height and roof review views, overview camera: the Via Garibaldi street line changes from the C colour to the grey used for N."
+      "Height and roof review views, overview camera: the Via Garibaldi street line changes from the C colour to the grey used for N.",
+      "Roof review view, overview and boundary cameras: the Vittorio Emanuele II monument changes from the B blue to the N grey. Before the src/review-style.js fix the roof view never finished loading, because the per-building colour table had no colour for N."
     ],
-    "unchanged": "The normal views and the boundary camera are identical, apart from anti-aliasing in the timeline strip of one 1997 capture.",
+    "unchanged": "The normal and footprint views are identical, apart from anti-aliasing in the timeline strip of one 1997 capture.",
     "pageErrors": 0,
     "e2e": "e2e/viewer.spec.js, e2e/reconstruction.spec.js, e2e/tracing-selection.spec.js, e2e/scene-interaction.spec.js and e2e/inspector-chunk.spec.js: 65 passed in Chrome"
   },
@@ -1033,8 +1040,8 @@
     "reviewer": "Atlas historical editor · Castello 1997 and Today (Claude)",
     "date": "2026-11-28",
     "note": {
-      "en": "A fixed draw of 63 from 1,251 ordinary buildings was checked against the August 1996 and July 1998 flights. Every height matches its stated source. Four façade types fail: three merged blocks of houses and a workshop hall are given palace fronts. The dated changes and the Arsenale gateway hold, except Via Garibaldi, corrected here to N for height and roof, and the monument’s D height against a published 10 m. The 2015 Australian pavilion drawn in 1997 fails five attributes. 2.33% of checked attributes fail.",
-      "it": "Un’estrazione fissa di 63 edifici su 1.251 è stata confrontata con i voli dell’agosto 1996 e del luglio 1998. Tutte le altezze corrispondono alla fonte indicata. Quattro tipi di facciata sono errati: tre isolati di case accorpati e un capannone ricevono un fronte da palazzo. Le trasformazioni datate e la porta dell’Arsenale sono confermate, salvo via Garibaldi, qui corretta in N per altezza e copertura, e l’altezza D del monumento a fronte dei 10 m pubblicati. Il padiglione australiano del 2015 disegnato nel 1997 è errato in cinque attributi. Il 2,33% degli attributi verificati non è confermato."
+      "en": "A fixed draw of 63 from 1,251 ordinary buildings was checked against the August 1996 and July 1998 flights. Every height matches its stated source. Four façade types fail: three merged blocks of houses and a workshop hall are given palace fronts. The dated changes and the Arsenale gateway hold. Via Garibaldi and the monument’s roof are corrected here to N. The monument’s D height stays open. The 2015 Australian pavilion drawn in 1997 fails five attributes. 2.33% of checked attributes fail.",
+      "it": "Un’estrazione fissa di 63 edifici su 1.251 è stata confrontata con i voli dell’agosto 1996 e del luglio 1998. Tutte le altezze corrispondono alla fonte indicata. Quattro tipi di facciata sono errati: tre isolati di case accorpati e un capannone ricevono un fronte da palazzo. Le trasformazioni datate e la porta dell’Arsenale sono confermate. Via Garibaldi e la copertura del monumento sono qui corrette in N. L’altezza D del monumento resta da risolvere. Il padiglione australiano del 2015 disegnato nel 1997 è errato in cinque attributi. Il 2,33% degli attributi verificati non è confermato."
     },
     "record": "/reviews/district-audits/castello-1997-editor.json"
   }
