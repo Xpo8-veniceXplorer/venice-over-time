@@ -560,6 +560,8 @@ def edition_water(context, periods, edition):
 
 
 TALL_TYPES = {'church', 'tower'}
+# A cut block unit must be at least 3 m wide to stand.
+CUT_HALF_WIDTH = 1.5
 # src/ordinary-facades.js draws a façade on an edge with 1.35 m of open ground in front of it.
 FACADE_CLEARANCE = 1.5
 ARSENALE_BASINS = {'castello-darsena-novissima-c1729', 'castello-darsena-nuova-c1729', 'castello-darsena-vecchia-c1729'}
@@ -956,21 +958,34 @@ def integrate_blocks(buildings, periods, context, carryback, masks, omitted, bes
     emitted = defaultdict(int)
     hidden = defaultdict(lambda: defaultdict(int))
     parcel_records = {props['id']: props for props, _ in carryback.parcels}
+    parcel_areas = {props['id']: geometry.area for props, geometry in carryback.parcels}
     for edition in BLOCK_EDITIONS:
         categories, tree = cutters[edition]
         for props, geometry in units[edition]:
             identifier = props['id']
             group = props['kind'] == 'block-group'
+            parcel = None if group else identifier[len('roof-'):-len(props['block_id']) - 1]
+            # Where the export's mask for a later construction took most of the 1808 parcel, the parcel belongs to
+            # that building, such as the Procuratie Nuove in 1500, and its remaining strips are not drawn.
+            later = [event_id for event_id in props['events'] if context.events[event_id]['kind'] == 'construction'
+                     and edition in context.slots(event_id, 'before')]
+            if later and parcel in parcel_areas and geometry.area < 0.5 * parcel_areas[parcel]:
+                hidden[edition]['later-construction'] += 1
+                continue
             nearby = tree.query(geometry, predicate='intersects')
             visible = geometry.difference(union_all(tree.geometries.take(nearby))) if len(nearby) else geometry
-            parts = substantial(visible, PARCEL_MIN_AREA if visible.equals(geometry) else MIN_AREA)
+            # A cut remainder narrower than about 3 m would stand as a thin wall along the edge of a kept building,
+            # a landmark site or a canal, where the 1808 outline and the modern one disagree by a metre or two. The
+            # pieces of a unit that the export's event masks already split are held to the same width.
+            whole = visible.equals(geometry) and geometry.geom_type == 'Polygon'
+            parts = [part for part in substantial(visible, PARCEL_MIN_AREA if whole else MIN_AREA)
+                     if whole or not part.buffer(-CUT_HALF_WIDTH).is_empty]
             if not parts:
                 cover = defaultdict(float)
                 for index in nearby:
                     cover[categories[index]] += geometry.intersection(tree.geometries[index]).area
                 hidden[edition][max(cover, key=cover.get) if cover else 'sliver'] += 1
                 continue
-            parcel = None if group else identifier[len('roof-'):-len(props['block_id']) - 1]
             religious = context.religious.get(geometry_id(parcel)) if parcel else None
             note = props['note']
             height = props['height']
