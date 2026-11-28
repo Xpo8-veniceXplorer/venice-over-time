@@ -35,15 +35,6 @@ export const earlyLandscapeSources = {
       it: 'La lettera del 537–538 descrive abitazioni sparse e terreni trattenuti da rami intrecciati. Offre un quadro regionale senza localizzare attività a Rivoalto o Olivolo.',
     },
   },
-  // Housley et al., p. 148: the AMS dates are on a boat from the adjoining 1993 trench, not on the palisades.
-  // Overrides the note in data/early-lagoon/sources.json, which task W1 owns; fold it in there after W1 merges.
-  'sfd-banks': {
-    ...sources['sfd-banks'],
-    note: {
-      en: 'Excavation context for the palisades on the north side of San Francesco del Deserto. The investigators phase them from the late fourth to the early sixth century. The AMS dates in the paper come from a boat in the adjoining 1993 trench.',
-      it: 'Contesto di scavo delle palizzate sul lato nord di San Francesco del Deserto. Gli scavatori le datano per fasi tra la fine del IV e l’inizio del VI secolo. Le datazioni AMS dell’articolo provengono da un’imbarcazione del saggio adiacente del 1993.',
-    },
-  },
 }
 
 export const rivoalto540Limit = {
