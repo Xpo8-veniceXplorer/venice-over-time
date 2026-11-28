@@ -11005,33 +11005,29 @@
       }
     },
     {
-      "id": "teatro-san-cassiano-built",
+      "id": "teatro-san-cassiano-rebuilt",
       "title": {
-        "en": "Teatro San Cassiano built",
-        "it": "Costruzione del Teatro San Cassiano"
+        "en": "Teatro San Cassiano rebuilt and lengthened",
+        "it": "Ricostruzione e allungamento del Teatro San Cassiano"
       },
       "kind": "construction",
       "area": [
         "santa-croce"
       ],
-      "earliest": 1580,
-      "latest": 1581,
-      "primaryRecord": {
-        "title": "Letters of Ettore Tron to Alfonso II d’Este (4 January 1580 more veneto) and of Paolo Mori (7 October 1581)",
-        "url": null,
-        "note": "Cited by both encyclopedia entries. Not inspected.",
-        "inspected": false
-      },
+      "earliest": 1763,
+      "latest": 1763,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopedia entries date the new theatre by its inaugural opera of 1763 and cite no building record.",
       "secondarySources": [
         {
           "title": "Wikipedia (it), Teatro San Cassiano",
           "url": "https://it.wikipedia.org/wiki/Teatro_San_Cassiano",
-          "note": "The Tron theatre for comedies is first recorded in 1581; it burnt in 1629 and 1633 and opened as an opera house in 1637."
+          "note": "The Tron theatre is first recorded in 1581, burnt in 1629 and 1633 and opened for opera in 1637. The “new” theatre of 1763, inaugurated with La morte di Dimone, was lengthened for a deeper stage by demolishing two houses."
         },
         {
           "title": "Wikipedia (en), Teatro San Cassiano",
           "url": "https://en.wikipedia.org/wiki/Teatro_San_Cassiano",
-          "note": "Cites Paolo Mori’s letter of 7 October 1581 on the two purpose-built theatres at San Cassiano."
+          "note": "The new theatre of 1763 extended the length of the building by demolishing two small houses; the whole building was demolished in 1812."
         }
       ],
       "geometryRef": [
@@ -11048,13 +11044,13 @@
         }
       ],
       "dateGrade": "C",
-      "dateNote": "The first theatre on the site is recorded in 1581; the hall of 1808 is its rebuilding after the fires of 1629 and 1633, which no edition separates. Register: Reg. 6, p. 43, parcel 10376.",
+      "dateNote": "The 1808 hall is the theatre lengthened in 1763, so the outline stands from 1846 only. A shorter theatre stood on part of it from 1581 (the letters of Ettore Tron, dated 4 January 1580 more veneto, that is 1581, and of Paolo Mori, 7 October 1581, which were not read), but no source maps it. Register: Reg. 6, p. 43, parcel 10376.",
       "effect": {
         "before": [
-          0
+          0,
+          1
         ],
         "after": [
-          1,
           2,
           3,
           4,

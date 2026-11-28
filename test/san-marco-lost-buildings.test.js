@@ -88,6 +88,25 @@ test('footprints are closed rings inside the Piazza area and the San Marco produ
   }
 })
 
+test('roof ridges follow a wall of the footprint, and the church gables face the Piazza', () => {
+  const bearing = ([ax, ay], [bx, by]) => ((Math.atan2(bx - ax, by - ay) * 180 / Math.PI) % 180 + 180) % 180
+  const apart = (a, b) => Math.min(Math.abs(a - b), 180 - Math.abs(a - b))
+  for (const { geometry, properties: p } of lost.features) {
+    const { roof } = p
+    if (roof.form === 'pyramid') {
+      assert.equal(roof.ridgeDeg, undefined, p.id)
+      continue
+    }
+    assert.ok(Number.isFinite(roof.ridgeDeg) && roof.ridgeDeg >= 0 && roof.ridgeDeg < 180, `${p.id}: ridgeDeg`)
+    const ring = geometry.coordinates[0].map(metres)
+    const edges = ring.slice(1).map((point, index) => bearing(ring[index], point))
+    assert.ok(edges.some(edge => apart(edge, roof.ridgeDeg) < 10), `${p.id}: ridge ${roof.ridgeDeg} follows no wall`)
+    if (roof.gableFaces === 'east') assert.ok(apart(roof.ridgeDeg, 90) < 30, `${p.id}: an east gable needs an east–west ridge`)
+    if (roof.form === 'lean-to') assert.ok(['north', 'east', 'south', 'west'].includes(roof.highSide), `${p.id}: highSide`)
+    if (roof.ridges !== undefined) assert.ok(roof.form === 'hip' && Number.isInteger(roof.ridges) && roof.ridges > 1, `${p.id}: ridges`)
+  }
+})
+
 test('buildings of the same edition do not overlap', () => {
   const rings = lost.features.map(({ geometry, properties }) => ({ properties, ring: geometry.coordinates[0].map(metres) }))
   for (const [index, a] of rings.entries()) {
@@ -129,17 +148,33 @@ test('edition slots follow the events that date each building and none outlives 
 })
 
 test('the theatre halls of the 1808 register are dated so the bake can remove them before they were built', () => {
-  const halls = new Map([[9185, 'way/7386'], [10055, 'way/8210'], [4173, 'way/12377'], [14557, 'way/5622'],
-    [11623, 'way/6902'], [7773, 'way/13121'], [420, 'way/15690']])
-  for (const [geometryId, way] of halls) {
-    const dated = events.filter(event => event.kind === 'construction' && event.geometryRef.some(ref => ref.type === 'epfl-1808' &&
-      ref.role === 'after' && ref.features.some(feature => feature.id === way && feature.geometryId === geometryId)))
-    assert.equal(dated.length, 1, `hall ${geometryId}`)
-    const [event] = dated
-    for (const [slot, year] of editionYears.entries()) {
-      if (year < event.earliest) assert.ok(event.effect.before.includes(slot), `${event.id}: slot ${slot}`)
-    }
-    assert.ok(event.effect.before.includes(0), `${event.id} stands in 1500`)
+  // Every hall that the register names as a theatre, with the parts of each the event must mask.
+  const halls = {
+    'teatro-san-benedetto-built': [['way/7386', 9185]],
+    'teatro-sant-angelo-built': [['way/8007', 10033], ['way/8008', 10044], ['way/8210', 10055]],
+    'teatro-san-moise-built': [['way/5622', 14557]],
+    'teatro-san-samuele-built': [['way/6902', 11623]],
+    'teatro-san-luca-built': [['way/12377', 4173]],
+    'teatro-san-giovanni-grisostomo-built': [['way/13121', 7773]],
+    'teatro-san-cassiano-rebuilt': [['way/15690', 420]],
   }
+  const key = ([id, geometryId]) => `${id}:${geometryId}`
+  for (const [id, parts] of Object.entries(halls)) {
+    const event = byEvent.get(id)
+    assert.equal(event?.kind, 'construction', id)
+    const named = event.geometryRef.filter(ref => ref.type === 'epfl-1808' && ref.role === 'after')
+      .flatMap(ref => ref.features.map(feature => key([feature.id, feature.geometryId])))
+    assert.deepEqual(named.sort(), parts.map(key).sort(), id)
+    for (const [slot, year] of editionYears.entries()) {
+      if (year < event.earliest) assert.ok(event.effect.before.includes(slot), `${id}: slot ${slot}`)
+    }
+    assert.ok(event.effect.before.includes(0), `${id} stands in 1500`)
+  }
+  const all = Object.values(halls).flat().map(key)
+  const dated = events.flatMap(event => event.geometryRef.filter(ref => ref.type === 'epfl-1808' && ref.role === 'after')
+    .flatMap(ref => ref.features.map(feature => key([feature.id, feature.geometryId]))))
+  for (const part of all) assert.equal(dated.filter(item => item === part).length, 1, part)
+  // San Benedetto opened in 1755 and San Cassiano was lengthened to its 1808 outline in 1763.
   assert.deepEqual(byEvent.get('teatro-san-benedetto-built').effect.before, [0, 1])
+  assert.deepEqual(byEvent.get('teatro-san-cassiano-rebuilt').effect.before, [0, 1])
 })

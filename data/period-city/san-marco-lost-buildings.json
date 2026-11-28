@@ -123,8 +123,12 @@
    "it": "Il portico e la loggia delle Procuratie medievali raffigurati da Bellini e de’ Barbari, ai 9,3 m del modello del fronte nord. Non misurato."
   },
   "woodcut-relative": {
-   "en": "Estimated from relative heights in the woodcut against the 9.3 m arcade range and the Campanile beside it. Not measured.",
-   "it": "Stimato dalle altezze relative nella veduta rispetto al portico di 9,3 m e al Campanile vicini. Non misurato."
+   "en": "Estimated from the heights of the low buildings west of the Piazzetta in the woodcut, against the Campanile and the 9.3 m arcade range. The individual buildings cannot be told apart there. Not measured.",
+   "it": "Stimato dalle altezze degli edifici bassi a ovest della Piazzetta nella veduta, rispetto al Campanile e al portico di 9,3 m. Lì i singoli edifici non si distinguono. Non misurato."
+  },
+  "geminiano-relative": {
+   "en": "Estimated in proportion to the 9.3 m arcade beside it, in the woodcut and in the reconstruction of di Lenardo et al. (2025, fig. 6). Not measured.",
+   "it": "Stimato in proporzione al portico di 9,3 m accanto, nella veduta e nella ricostruzione di di Lenardo et al. (2025, fig. 6). Non misurato."
   },
   "lean-to": {
    "en": "Single-storey lean-to sheds against the inns, as the sources call them. Not measured.",
@@ -141,6 +145,10 @@
   "procuratie-height": {
    "en": "Taken equal to the adjoining Procuratie range, which Canaletto and the 2025 reconstruction show the wing continued: 20 m from the atlas’s Today heights, and 20.5 m for the Procuratie Nuove wing scaled in Canaletto. Not measured.",
    "it": "Pari al corpo contiguo delle Procuratie, che secondo Canaletto e la ricostruzione del 2025 l’ala proseguiva: 20 m dalle altezze attuali dell’atlante e 20,5 m per l’ala delle Procuratie Nuove proporzionata su Canaletto. Non misurato."
+  },
+  "pitched-type": {
+   "en": "Pitched tile roofs, as the woodcut shows on the low buildings west of the Piazzetta; the individual roofs cannot be told apart, and pitch and ridge are schematic.",
+   "it": "Tetti a falde in coppi, come la veduta li mostra sugli edifici bassi a ovest della Piazzetta; i singoli tetti non si distinguono, e pendenza e colmo sono schematici."
   },
   "woodcut-roofs": {
    "en": "Pitched tile roofs as the woodcut shows them; pitch, ridge lines and divisions are schematic.",
@@ -178,9 +186,17 @@
    "en": "Bellini (1496) shows the arcade, the Gothic windows and, on the hospice, the crenellated parapet.",
    "it": "Bellini (1496) mostra il portico, le finestre gotiche e, sull’ospizio, il parapetto merlato."
   },
-  "woodcut-1500": {
-   "en": "Depicted in the 1500 woodcut.",
-   "it": "Raffigurato nella veduta del 1500."
+  "woodcut-geminiano": {
+   "en": "Di Lenardo et al. (2025, fig. 7) and Balletti et al. (2020) identify the Gothic front, with its pinnacles, and the bell tower at the west end of the Piazza in the 1500 woodcut.",
+   "it": "Di Lenardo et al. (2025, fig. 7) e Balletti et al. (2020) riconoscono nella veduta del 1500 la facciata gotica con i pinnacoli e il campanile all’estremità occidentale della Piazza."
+  },
+  "woodcut-granai": {
+   "en": "Di Lenardo et al. (2025, fig. 7) identify the crenellated front of the four granaries, with tiers of small windows, in the foreground of the woodcut’s view of the Piazza’s west side.",
+   "it": "Di Lenardo et al. (2025, fig. 7) riconoscono in primo piano, nella veduta del lato occidentale della Piazza, il fronte merlato dei quattro granai con file di piccole finestre."
+  },
+  "arcade-carried": {
+   "en": "The arcade, loggia and merlons of the medieval north range, which Bellini and de’ Barbari show, carried round the corner as in the reconstruction of di Lenardo et al. (2025, fig. 6). The wing itself is not identified in a depiction.",
+   "it": "Il portico, la loggia e la merlatura del fronte nord medievale, raffigurati da Bellini e de’ Barbari, proseguiti oltre l’angolo come nella ricostruzione di di Lenardo et al. (2025, fig. 6). L’ala in sé non è riconosciuta in una veduta."
   },
   "canaletto-1724": {
    "en": "Canaletto (1723–24) shows the two-order Istrian-stone front with its pediment, side scrolls, pinnacles and round window, between the five arches of the Procuratie Vecchie wing and the arcade of the Procuratie Nuove wing.",
@@ -190,17 +206,29 @@
    "en": "A low commercial range is visible, but the individual buildings cannot be told apart; finish inferred from the type.",
    "it": "Si vede un corpo basso di botteghe, ma i singoli edifici non si distinguono; finitura dedotta dal tipo."
   },
-  "woodcut-dated": {
-   "en": "Standing in the dated woodcut of 1500; its removal is dated by the cited event.",
-   "it": "In piedi nella veduta datata del 1500; la rimozione è datata dall’evento citato."
+  "bellini-dated": {
+   "en": "Bellini’s Procession of 1496 shows them: the encyclopedia’s caption, after the studies it cites, identifies the hospice beside the Campanile and the procurators’ houses in the foreground. Their removal is dated by the cited event.",
+   "it": "La Processione di Bellini del 1496 li raffigura: la didascalia dell’enciclopedia, sulla base degli studi citati, riconosce l’ospizio accanto al Campanile e le case dei procuratori in primo piano. La rimozione è datata dall’evento citato."
+  },
+  "geminiano-dated": {
+   "en": "Identified in the 1500 woodcut by di Lenardo et al. (2025, fig. 7) and Balletti et al. (2020); the rebuilding that removed it is dated by the cited event.",
+   "it": "Riconosciuto nella veduta del 1500 da di Lenardo et al. (2025, fig. 7) e da Balletti et al. (2020); la ricostruzione che lo sostituì è datata dall’evento citato."
+  },
+  "reconstruction-dated": {
+   "en": "Part of the west end around 1500 in the reconstruction of di Lenardo et al. (2025, figs. 1 and 6), not identified in a dated depiction; its removal is dated by the cited event.",
+   "it": "Parte del lato occidentale intorno al 1500 nella ricostruzione di di Lenardo et al. (2025, figg. 1 e 6), non riconosciuta in una veduta datata; la rimozione è datata dall’evento citato."
   },
   "textual-dated": {
    "en": "Recorded on the site until the cited event, which dates its removal.",
    "it": "Documentato sul sito fino all’evento citato, che ne data la rimozione."
   },
   "granai-dated": {
-   "en": "Standing in the dated woodcut of 1500 and until their demolition in 1806–08 for the Giardini Reali, which the cited event dates.",
-   "it": "In piedi nella veduta datata del 1500 e fino alla demolizione del 1806–08 per i Giardini Reali, datata dall’evento citato."
+   "en": "Identified in the 1500 woodcut by di Lenardo et al. (2025, fig. 7), and standing until their demolition in 1806–08 for the Giardini Reali, which the cited event dates.",
+   "it": "Riconosciuti nella veduta del 1500 da di Lenardo et al. (2025, fig. 7), e in piedi fino alla demolizione del 1806–08 per i Giardini Reali, datata dall’evento citato."
+  },
+  "pn-wing-corner": {
+   "en": "The Ala Napoleonica front south of the church is 32.9 m long, and the point-cloud reconstruction of di Lenardo et al. (2025) gives about 24 m for Longhena’s seven bays. The remaining 8.9 m is drawn as the corner where the wing met the main range of the Procuratie Nuove, which the Ala footprint also covers; its extent is inferred.",
+   "it": "Il fronte dell’Ala Napoleonica a sud della chiesa misura 32,9 m e la ricostruzione sulla nuvola di punti di di Lenardo et al. (2025) assegna circa 24 m alle sette arcate di Longhena. I restanti 8,9 m sono disegnati come l’angolo in cui l’ala si univa al corpo principale delle Procuratie Nuove, anch’esso compreso nell’impronta dell’Ala; la sua estensione è dedotta."
   },
   "c1729-dated": {
    "en": "Shown by Ughi (c. 1729) and Canaletto (1723–24); its removal is dated by the cited event.",
@@ -494,7 +522,7 @@
     "ridgeHeight": 17.5,
     "roof": {
      "form": "gable",
-     "ridge": "long-axis"
+     "ridgeDeg": 66.6
     },
     "grades": {
      "position": "C",
@@ -510,7 +538,7 @@
      "height": "bellini-arcade",
      "roof": "woodcut-roofs",
      "appearance": "bellini-1496",
-     "date": "woodcut-dated"
+     "date": "bellini-dated"
     },
     "sourceIds": [
      "dilenardo-2025",
@@ -570,7 +598,8 @@
     "ridgeHeight": 19.5,
     "roof": {
      "form": "hip",
-     "parapet": "crenellated"
+     "parapet": "crenellated",
+     "ridgeDeg": 160.2
     },
     "grades": {
      "position": "C",
@@ -586,7 +615,7 @@
      "height": "bellini-arcade",
      "roof": "crenellated-roof",
      "appearance": "bellini-1496",
-     "date": "woodcut-dated"
+     "date": "bellini-dated"
     },
     "sourceIds": [
      "dilenardo-2025",
@@ -654,24 +683,24 @@
     "ridgeHeight": 11.5,
     "roof": {
      "form": "gable",
-     "ridge": "long-axis",
-     "parapet": "crenellated"
+     "parapet": "crenellated",
+     "ridgeDeg": 161.3
     },
     "grades": {
      "position": "C",
      "footprint": "C",
      "height": "C",
      "roof": "C",
-     "appearance": "B",
-     "date": "B"
+     "appearance": "C",
+     "date": "C"
     },
     "gradeReasons": {
      "position": "fig1-plan",
      "footprint": "fig1-plan",
      "height": "medieval-arcade",
      "roof": "woodcut-roofs",
-     "appearance": "woodcut-1500",
-     "date": "woodcut-dated"
+     "appearance": "arcade-carried",
+     "date": "reconstruction-dated"
     },
     "sourceIds": [
      "dilenardo-2025",
@@ -747,24 +776,24 @@
     "ridgeHeight": 11.5,
     "roof": {
      "form": "gable",
-     "ridge": "long-axis",
-     "parapet": "crenellated"
+     "parapet": "crenellated",
+     "ridgeDeg": 161.3
     },
     "grades": {
      "position": "C",
      "footprint": "C",
      "height": "C",
      "roof": "C",
-     "appearance": "B",
-     "date": "B"
+     "appearance": "C",
+     "date": "C"
     },
     "gradeReasons": {
      "position": "fig1-plan",
      "footprint": "fig1-plan",
      "height": "medieval-arcade",
      "roof": "woodcut-roofs",
-     "appearance": "woodcut-1500",
-     "date": "woodcut-dated"
+     "appearance": "arcade-carried",
+     "date": "reconstruction-dated"
     },
     "sourceIds": [
      "dilenardo-2025",
@@ -831,8 +860,8 @@
     "ridgeHeight": 17.0,
     "roof": {
      "form": "gable",
-     "ridge": "across",
-     "gableFaces": "east"
+     "gableFaces": "east",
+     "ridgeDeg": 71.3
     },
     "grades": {
      "position": "C",
@@ -845,10 +874,10 @@
     "gradeReasons": {
      "position": "fig1-plan",
      "footprint": "fig1-plan",
-     "height": "woodcut-relative",
+     "height": "geminiano-relative",
      "roof": "gothic-gable",
-     "appearance": "woodcut-1500",
-     "date": "woodcut-dated"
+     "appearance": "woodcut-geminiano",
+     "date": "geminiano-dated"
     },
     "sourceIds": [
      "dilenardo-2025",
@@ -920,10 +949,10 @@
     "gradeReasons": {
      "position": "tower-woodcut",
      "footprint": "tower-woodcut",
-     "height": "woodcut-relative",
+     "height": "geminiano-relative",
      "roof": "spire",
-     "appearance": "woodcut-1500",
-     "date": "woodcut-dated"
+     "appearance": "woodcut-geminiano",
+     "date": "geminiano-dated"
     },
     "sourceIds": [
      "barbari-1500",
@@ -981,7 +1010,7 @@
     "ridgeHeight": 13.0,
     "roof": {
      "form": "gable",
-     "ridge": "long-axis"
+     "ridgeDeg": 160.5
     },
     "grades": {
      "position": "C",
@@ -989,15 +1018,15 @@
      "height": "C",
      "roof": "C",
      "appearance": "C",
-     "date": "B"
+     "date": "C"
     },
     "gradeReasons": {
      "position": "zone-plan",
      "footprint": "zone-plan",
      "height": "woodcut-relative",
-     "roof": "woodcut-roofs",
+     "roof": "pitched-type",
      "appearance": "type-only",
-     "date": "woodcut-dated"
+     "date": "textual-dated"
     },
     "sourceIds": [
      "marciana-zones",
@@ -1056,7 +1085,8 @@
     "ridgeHeight": 5.0,
     "roof": {
      "form": "lean-to",
-     "highSide": "west"
+     "highSide": "west",
+     "ridgeDeg": 160.5
     },
     "grades": {
      "position": "C",
@@ -1130,7 +1160,7 @@
     "ridgeHeight": 14.0,
     "roof": {
      "form": "gable",
-     "ridge": "long-axis"
+     "ridgeDeg": 160.5
     },
     "grades": {
      "position": "C",
@@ -1138,15 +1168,15 @@
      "height": "C",
      "roof": "C",
      "appearance": "C",
-     "date": "B"
+     "date": "C"
     },
     "gradeReasons": {
      "position": "zone-plan",
      "footprint": "zone-plan",
      "height": "woodcut-relative",
-     "roof": "woodcut-roofs",
+     "roof": "pitched-type",
      "appearance": "type-only",
-     "date": "woodcut-dated"
+     "date": "textual-dated"
     },
     "sourceIds": [
      "marciana-zones",
@@ -1205,7 +1235,7 @@
     "ridgeHeight": 13.0,
     "roof": {
      "form": "gable",
-     "ridge": "long-axis"
+     "ridgeDeg": 70.0
     },
     "grades": {
      "position": "C",
@@ -1213,15 +1243,15 @@
      "height": "C",
      "roof": "C",
      "appearance": "C",
-     "date": "B"
+     "date": "C"
     },
     "gradeReasons": {
      "position": "zecca-site",
      "footprint": "zecca-site",
      "height": "woodcut-relative",
-     "roof": "woodcut-roofs",
+     "roof": "pitched-type",
      "appearance": "type-only",
-     "date": "woodcut-dated"
+     "date": "textual-dated"
     },
     "sourceIds": [
      "atlas-today",
@@ -1280,8 +1310,8 @@
     "roof": {
      "form": "hip",
      "ridges": 2,
-     "ridge": "parallel-to-basin",
-     "parapet": "crenellated"
+     "parapet": "crenellated",
+     "ridgeDeg": 72.9
     },
     "grades": {
      "position": "C",
@@ -1296,7 +1326,7 @@
      "footprint": "granai-survey",
      "height": "granai-tiers",
      "roof": "granai-roofs",
-     "appearance": "woodcut-1500",
+     "appearance": "woodcut-granai",
      "date": "granai-dated"
     },
     "sourceIds": [
@@ -1357,8 +1387,8 @@
     "roof": {
      "form": "hip",
      "ridges": 2,
-     "ridge": "parallel-to-basin",
-     "parapet": "crenellated"
+     "parapet": "crenellated",
+     "ridgeDeg": 72.9
     },
     "grades": {
      "position": "C",
@@ -1373,7 +1403,7 @@
      "footprint": "granai-survey",
      "height": "granai-tiers",
      "roof": "granai-roofs",
-     "appearance": "woodcut-1500",
+     "appearance": "woodcut-granai",
      "date": "granai-dated"
     },
     "sourceIds": [
@@ -1434,8 +1464,8 @@
     "roof": {
      "form": "hip",
      "ridges": 2,
-     "ridge": "parallel-to-basin",
-     "parapet": "crenellated"
+     "parapet": "crenellated",
+     "ridgeDeg": 72.9
     },
     "grades": {
      "position": "C",
@@ -1450,7 +1480,7 @@
      "footprint": "granai-survey",
      "height": "granai-tiers",
      "roof": "granai-roofs",
-     "appearance": "woodcut-1500",
+     "appearance": "woodcut-granai",
      "date": "granai-dated"
     },
     "sourceIds": [
@@ -1511,8 +1541,8 @@
     "roof": {
      "form": "hip",
      "ridges": 2,
-     "ridge": "parallel-to-basin",
-     "parapet": "crenellated"
+     "parapet": "crenellated",
+     "ridgeDeg": 72.9
     },
     "grades": {
      "position": "C",
@@ -1527,7 +1557,7 @@
      "footprint": "granai-survey",
      "height": "granai-tiers",
      "roof": "granai-roofs",
-     "appearance": "woodcut-1500",
+     "appearance": "woodcut-granai",
      "date": "granai-dated"
     },
     "sourceIds": [
@@ -1587,12 +1617,12 @@
     "ridgeHeight": 24.8,
     "roof": {
      "form": "gable",
-     "ridge": "across",
      "gableFaces": "east",
      "dome": {
       "apex": 26.0,
       "note": "Central dome over the crossing; diameter unknown, apex kept below the sightline over the pediment in Canaletto’s view."
-     }
+     },
+     "ridgeDeg": 71.3
     },
     "grades": {
      "position": "C",
@@ -1684,8 +1714,8 @@
     "ridgeHeight": 23.0,
     "roof": {
      "form": "gable",
-     "ridge": "long-axis",
-     "parapet": "crenellated"
+     "parapet": "crenellated",
+     "ridgeDeg": 161.3
     },
     "grades": {
      "position": "C",
@@ -1767,8 +1797,8 @@
      "it": "Procuratie Nuove · ala ovest"
     },
     "note": {
-     "en": "Longhena’s seven arches of the Procuratie Nuove from the south corner to San Geminiano, finished about 1660. They were demolished for the Ala Napoleonica.",
-     "it": "Le sette arcate delle Procuratie Nuove di Longhena dall’angolo sud a San Geminiano, completate verso il 1660. Furono demolite per l’Ala Napoleonica."
+     "en": "Longhena’s seven arches of the Procuratie Nuove from the south corner to San Geminiano, finished about 1660, with the corner where they met the main range. They were demolished for the Ala Napoleonica.",
+     "it": "Le sette arcate delle Procuratie Nuove di Longhena dall’angolo sud a San Geminiano, completate verso il 1660, con l’angolo in cui si univano al corpo principale. Furono demolite per l’Ala Napoleonica."
     },
     "first": 1,
     "last": 1,
@@ -1778,8 +1808,8 @@
     "ridgeHeight": 23.5,
     "roof": {
      "form": "gable",
-     "ridge": "long-axis",
-     "parapet": "balustrade"
+     "parapet": "balustrade",
+     "ridgeDeg": 161.3
     },
     "grades": {
      "position": "C",
@@ -1790,8 +1820,8 @@
      "date": "B"
     },
     "gradeReasons": {
-     "position": "ala-split",
-     "footprint": "ala-split",
+     "position": "pn-wing-corner",
+     "footprint": "pn-wing-corner",
      "height": "procuratie-height",
      "roof": "procuratie-roof",
      "appearance": "canaletto-1724",
