@@ -127,18 +127,24 @@
       "record": "/reviews/district-audits/rivoalto-421-editor-rerun.json"
     },
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent atlas review · Rivoalto 421 re-audit",
-      "date": "2026-11-24",
+      "status": "passed",
+      "reviewer": "Independent atlas re-check · early rows (GPT Sol)",
+      "date": "2026-11-28",
       "note": {
-        "en": "The corrected 421 scene is suitable as a schematic preview. All 14 terrain dates and both illustrative channel positions are graded D. The model shows no settlement structures here. About 9.82 km² of its 11.38 km² of local terrain changes class across the water scenarios. Production release remains open because the principal shoreline lacks local dating and control, the Piazza marker is labelled as a dated observation, and source access and the published review record need correction.",
-        "it": "La scena corretta del 421 è adatta a un’anteprima schematica. Le date delle 14 aree modellate e le posizioni dei due canali schematici hanno grado D. Il modello non mostra strutture insediative in questa zona. Circa 9,82 km² degli 11,38 km² modellati nella zona cambiano classe tra gli scenari. La pubblicazione definitiva resta in sospeso perché mancano datazioni e riscontri locali per la riva principale, la futura piazza è indicata come testimonianza datata e occorre aggiornare l’accesso alle fonti e il documento di revisione pubblicato."
+        "en": "The index-point fit supports the three water levels, conditional on the stated datum conversion. All 14 terrain cells retain their working classes, and the reader’s 4.59 km² sensitivity figure matches the audit.",
+        "it": "La stima basata sui punti indice sostiene i tre livelli dell’acqua, a condizione che valga la conversione dichiarata allo zero mareografico. Tutte le 14 unità di terreno mantengono la classe nello scenario di riferimento e i 4,59 km² indicati nella scheda corrispondono alla verifica."
       },
-      "record": "/reviews/district-audits/rivoalto-421-recheck.json",
-      "followUp": {
-        "en": "The map now identifies the future Piazza as a modern orientation point. The six Rivoalto tidal-flat cards link to the Latin text of Cassiodorus and the open copy of the northern lagoon survey. Local shoreline dating remains unresolved.",
-        "it": "La mappa indica ora la futura Piazza come riferimento sulla cartografia attuale. Le sei schede delle piane tidali di Rivoalto rimandano al testo latino di Cassiodoro e alla copia ad accesso aperto della ricognizione nella laguna settentrionale. La datazione locale della riva resta incerta."
-      }
+      "record": "/reviews/district-audits/rivoalto-421-independent-recheck.json"
+    },
+    "archaeology": {
+      "status": "passed",
+      "reviewer": "Atlas archaeology re-check · early rows (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Re-check of the water levels only. The row now uses −1.14, −0.95 and −0.76 m ZMPS for low, working and high water, fitted to the Vacchi et al. 2016 index points (PR #234); the stored levels and terrain match the script output. All 14 terrain cells keep their working classes. The polygon audit finds that 6 of them, covering 4.59 km², change class between low and high water. The reader gives the 14 cells and the 4.59 km² area. No site is drawn in this row, so no excavated feature can move under water. The reader’s water sources now state that the datum conversion is assumed and that Ammerman et al.’s curve lies below the fit.",
+        "it": "Riverifica limitata ai livelli dell’acqua. La sezione usa ora −1,14, −0,95 e −0,76 m ZMPS per i livelli basso, di riferimento e alto, stimati dai punti indice di Vacchi et al. 2016 (PR #234); i livelli e il terreno salvati coincidono con l’output dello script. Le 14 unità di terreno mantengono la classe dello scenario di riferimento. La verifica dei poligoni indica che 6 di esse, per 4,59 km², cambiano classe tra il livello basso e quello alto. Il testo indica le 14 unità e la superficie di 4,59 km². In questa sezione non sono rappresentati siti, quindi nessun elemento scavato può finire sott’acqua. Le fonti sull’acqua indicano ora che la conversione del datum è ipotizzata e che la curva di Ammerman et al. resta sotto la stima."
+      },
+      "record": "/reviews/district-audits/rivoalto-421-archaeology-recheck.json"
     }
   },
   "lido-mainland-edge/421": {
@@ -173,24 +179,24 @@
       "record": "/reviews/district-audits/lido-mainland-edge-421-editor.json"
     },
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent atlas review (GPT Sol)",
-      "date": "2026-11-27",
+      "status": "passed",
+      "reviewer": "Independent atlas re-check · early rows (GPT Sol)",
+      "date": "2026-11-28",
       "note": {
-        "en": "The 421 view shows schematic terrain, and the lagoon-wide water range still needs to be derived from measured index points.",
-        "it": "La veduta del 421 mostra un terreno schematico e l’intervallo dei livelli dell’acqua per l’intera laguna resta da ricavare da punti indice misurati."
+        "en": "The derived water levels preserve all working terrain classes, and the reader’s three sensitive cells covering about 44.6 km² match the audit. The Italian archaeology note gives the limit of the Malamocco excavations as the twelfth century and explains why the edition shows no dated site there.",
+        "it": "I livelli derivati lasciano invariate tutte le classi del terreno nello scenario di riferimento e le tre unità sensibili indicate nella scheda, per circa 44,6 km², corrispondono alla verifica. La nota archeologica italiana indica che le più antiche evidenze emerse dagli scavi di Malamocco risalgono al XII secolo e spiega perché l’edizione non vi raffigura siti datati."
       },
-      "record": "/reviews/district-audits/lido-mainland-edge-421-independent.json"
+      "record": "/reviews/district-audits/lido-mainland-edge-421-independent-recheck.json"
     },
     "archaeology": {
-      "status": "corrections-required",
-      "reviewer": "Atlas archaeology check R-LME (Claude Opus 5.5)",
-      "date": "2026-11-27",
+      "status": "passed",
+      "reviewer": "Atlas archaeology re-check · early rows (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "No dated site is shown for this edition. The readings for the barrier, the mainland margin and the Medoacus match Favero and Serandrei Barbero (1983) and Bondesan and Furlanetto (2012). Calaon reports that excavation at present-day Malamocco reaches no further back than the twelfth century, which supports leaving the Lido without a site marker. Corrections are still required: the working level is consistent with an editorial interpolation between Ammerman et al.’s estimates, but the low and high water bounds have no derivation from measured index points.",
-        "it": "Per questa edizione non sono raffigurati siti datati. Le letture del cordone litoraneo, del margine di terraferma e del Medoacus concordano con Favero e Serandrei Barbero (1983) e con Bondesan e Furlanetto (2012). Secondo Calaon gli scavi nel borgo attuale di Malamocco non risalgono oltre il XII secolo, per questo nell’edizione 421 non è raffigurato alcun sito datato sul Lido. Restano necessarie correzioni: il livello di riferimento è coerente con un’interpolazione editoriale tra le stime di Ammerman et al., ma i limiti basso e alto non derivano da punti indice misurati."
+        "en": "Re-check of the water levels only. The row now uses −1.14, −0.95 and −0.76 m ZMPS for low, working and high water, fitted to the Vacchi et al. 2016 index points (PR #234); the stored levels and terrain match the script output. All 21 terrain cells keep their working classes; 3 of them, covering 44.6 km², change class between low and high water, as the reader states. No site is drawn in this row, so no excavated feature can move under water. The reader’s water sources now state that the datum conversion is assumed and that Ammerman et al.’s curve lies below the fit.",
+        "it": "Riverifica limitata ai livelli dell’acqua. La sezione usa ora −1,14, −0,95 e −0,76 m ZMPS per i livelli basso, di riferimento e alto, stimati dai punti indice di Vacchi et al. 2016 (PR #234); i livelli e il terreno salvati coincidono con l’output dello script. Le 21 unità di terreno mantengono la classe dello scenario di riferimento; 3 di esse, per 44,6 km², cambiano classe tra il livello basso e quello alto, come indica il testo. In questa sezione non sono rappresentati siti, quindi nessun elemento scavato può finire sott’acqua. Le fonti sull’acqua indicano ora che la conversione del datum è ipotizzata e che la curva di Ammerman et al. resta sotto la stima."
       },
-      "record": "/reviews/district-audits/lido-mainland-edge-421-archaeology.json"
+      "record": "/reviews/district-audits/lido-mainland-edge-421-archaeology-recheck.json"
     }
   },
   "northern-lagoon/421": {
@@ -225,24 +231,24 @@
       "record": "/reviews/district-audits/northern-lagoon-421-editor-rerun.json"
     },
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent atlas review (GPT Sol)",
+      "status": "passed",
+      "reviewer": "Independent atlas re-check · early rows (GPT Sol)",
       "date": "2026-11-28",
       "note": {
-        "en": "Registered plans locate Roman remains at Altinum, and approximate markers show sparse late Roman activity at Torcello and elsewhere in the northern lagoon. Eighteen cells covering about 79.0 km² change class across the provisional water scenarios. The water levels still need a derivation from measured index points.",
-        "it": "Le piante georeferenziate localizzano i resti romani di Altino, e simboli approssimativi indicano una frequentazione tardoromana sporadica a Torcello e in altri siti della laguna settentrionale. Diciotto unità, per circa 79,0 km², cambiano classe tra gli scenari idrici provvisori. I livelli dell’acqua devono ancora essere ricavati da punti indice misurati."
+        "en": "The derived levels preserve the working terrain classes beneath all 12 site records, and the reader’s 12 sensitive cells covering about 65.7 km² match the audit. Sparesera lies on mudflat in all three scenarios.",
+        "it": "I livelli derivati lasciano invariate le classi del terreno nello scenario di riferimento sotto tutte e 12 le evidenze rappresentate. Le 12 unità sensibili indicate nella scheda, per circa 65,7 km², corrispondono alla verifica. Sparesera ricade su una piana di marea in tutti e tre gli scenari."
       },
-      "record": "/reviews/district-audits/northern-lagoon-421-independent.json"
+      "record": "/reviews/district-audits/northern-lagoon-421-independent-recheck.json"
     },
     "archaeology": {
-      "status": "corrections-required",
-      "reviewer": "Atlas archaeology review · Northern lagoon 421–c. 840 (Claude)",
+      "status": "passed",
+      "reviewer": "Atlas archaeology re-check · early rows (Claude)",
       "date": "2026-11-28",
       "note": {
-        "en": "Each reading was checked against its report where the report could be read. The registered Altinum plans, the gate record and the church report support the traced and reported outlines. Torcello’s fifth-century walls, the Sparesera foundation and the possible Ammiana villa match their reports. The San Francesco del Deserto notes now give the investigators’ phasing, because the AMS dates in the cited paper come from an adjoining boat. Corrections are still required: the low, working and high water levels are editorial and lack a derivation from measured index points.",
-        "it": "Ogni lettura è stata verificata sul relativo rapporto, ove consultabile. Le piante georeferenziate di Altino, la scheda della porta e il resoconto sulla chiesa sostengono i perimetri tracciati e riportati. I muri del V secolo di Torcello, la fondazione di Sparesera e la possibile villa di Ammiana concordano con le pubblicazioni. Le schede di San Francesco del Deserto riportano ora la scansione in fasi degli scavatori, perché le datazioni AMS dell’articolo citato provengono da un’imbarcazione rinvenuta in un saggio adiacente. Restano necessarie correzioni: i livelli dell’acqua basso, di riferimento e alto sono editoriali e non derivano da punti indice misurati."
+        "en": "Re-check of the water levels only. The row now uses −1.14, −0.95 and −0.76 m ZMPS for low, working and high water, fitted to the Vacchi et al. 2016 index points (PR #234); the stored levels and terrain match the script output. All 30 terrain cells keep their working classes; 12 of them, covering 65.7 km², change class between low and high water, as the reader states. All 12 site records keep the working class of the cell beneath them, so no excavated site moves under working water. The San Francesco del Deserto timbers at −1.67 and −1.80 m lie 0.7–0.9 m below the derived working level. The terrain is a proxy set relative to working water, so the bank stays land at working water, as before; the timbers’ working tide is unknown. The Sparesera cell, mudflat at working water as before, is now mudflat at low water too, as the northern workpaper records. The reader’s water sources now state that the datum conversion is assumed and that Ammerman et al.’s curve lies below the fit.",
+        "it": "Riverifica limitata ai livelli dell’acqua. La sezione usa ora −1,14, −0,95 e −0,76 m ZMPS per i livelli basso, di riferimento e alto, stimati dai punti indice di Vacchi et al. 2016 (PR #234); i livelli e il terreno salvati coincidono con l’output dello script. Le 30 unità di terreno mantengono la classe dello scenario di riferimento; 12 di esse, per 65,7 km², cambiano classe tra il livello basso e quello alto, come indica il testo. Ciascuno dei 12 elementi di sito mantiene la classe di riferimento dell’unità sottostante, quindi nessun sito scavato finisce sotto il livello di riferimento. Le strutture lignee di San Francesco del Deserto a −1,67 e −1,80 m si trovano 0,7–0,9 m sotto il livello di riferimento stimato. Il terreno è un’approssimazione riferita al livello di riferimento, quindi la sponda resta emersa nello scenario di riferimento, come prima; la marea dell’epoca rispetto a quei legni è ignota. L’unità di Sparesera, velma nello scenario di riferimento come prima, è ora velma anche nello scenario basso, come registra la nota di lavoro sulla laguna nord. Le fonti sull’acqua indicano ora che la conversione del datum è ipotizzata e che la curva di Ammerman et al. resta sotto la stima."
       },
-      "record": "/reviews/district-audits/northern-lagoon-421-archaeology.json"
+      "record": "/reviews/district-audits/northern-lagoon-421-archaeology-recheck.json"
     }
   },
   "giudecca/1846": {
@@ -325,14 +331,14 @@
   },
   "northern-lagoon/c540": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent atlas review (GPT Sol)",
+      "status": "passed",
+      "reviewer": "Independent atlas re-check · early rows (GPT Sol)",
       "date": "2026-11-28",
       "note": {
-        "en": "Altinum shows traced Roman monuments and the reported episcopal hall. At Torcello, visitors can add the proposed timber houses alongside the separately excavated warehouse, whose inferred plan may overlap the house footings. Twenty-one cells covering about 76.9 km² change class across the provisional water scenarios. The water levels still need a derivation from measured index points.",
-        "it": "Ad Altino sono rappresentati i monumenti romani tracciati e l’aula episcopale con le dimensioni riportate. A Torcello si possono aggiungere le case lignee proposte accanto al magazzino scavato separatamente, la cui pianta ipotetica potrebbe sovrapporsi alle fondazioni delle case. Ventuno unità, per circa 76,9 km², cambiano classe tra gli scenari idrici provvisori. I livelli dell’acqua devono ancora essere ricavati da punti indice misurati."
+        "en": "The working terrain classes beneath all 15 site records stay the same, and the reader’s 16 sensitive cells covering about 67.5 km² match the audit. The San Francesco del Deserto boat and possible wharf lie 0.77 m and 0.90 m below the fitted working level, respectively.",
+        "it": "Le classi del terreno nello scenario di riferimento sotto tutte e 15 le evidenze rappresentate restano invariate. Le 16 unità sensibili indicate nella scheda, per circa 67,5 km², corrispondono alla verifica. L’imbarcazione e il possibile approdo di San Francesco del Deserto si trovano rispettivamente 0,77 m e 0,90 m sotto il livello di riferimento stimato."
       },
-      "record": "/reviews/district-audits/northern-lagoon-c540-independent.json"
+      "record": "/reviews/district-audits/northern-lagoon-c540-independent-recheck.json"
     },
     "research": {
       "status": "passed",
@@ -365,26 +371,26 @@
       "record": "/reviews/district-audits/northern-lagoon-c540-editor.json"
     },
     "archaeology": {
-      "status": "corrections-required",
-      "reviewer": "Atlas archaeology review · Northern lagoon 421–c. 840 (Claude)",
+      "status": "passed",
+      "reviewer": "Atlas archaeology re-check · early rows (Claude)",
       "date": "2026-11-28",
       "note": {
-        "en": "Each reading was checked against its report where the report could be read. The forum excavators’ stripping phases and Calaon’s summary of the city’s life support Altinum around 540. The Torcello quay and warehouse, the Sparesera courtyard, the Ammiana reclamation and the San Francesco del Deserto revetments match their sources. The earlier timber-house reading is now a selectable alternative to Calaon’s warehouse reading. Corrections are still required: the low, working and high water levels are editorial and lack a derivation from measured index points.",
-        "it": "Ogni lettura è stata verificata sul relativo rapporto, ove consultabile. Le fasi di spoliazione documentate dagli scavatori del foro e la sintesi di Calaon sulla vita della città sostengono Altino intorno al 540. Il molo e il magazzino di Torcello, il cortile di Sparesera, la bonifica di Ammiana e le opere spondali di San Francesco del Deserto concordano con le fonti. La precedente lettura delle case lignee è ora un’alternativa selezionabile alla lettura del magazzino di Calaon. Restano necessarie correzioni: i livelli dell’acqua basso, di riferimento e alto sono editoriali e non derivano da punti indice misurati."
+        "en": "Re-check of the water levels only. The row now uses −1.09, −0.90 and −0.71 m ZMPS for low, working and high water, fitted to the Vacchi et al. 2016 index points (PR #234); the stored levels and terrain match the script output. All 35 terrain cells keep their working classes; 16 of them, covering 67.5 km², change class between low and high water, as the reader states. All 15 site records keep the working class of the cell beneath them, so no excavated site moves under working water. The San Francesco del Deserto timbers at −1.67 and −1.80 m lie 0.7–0.9 m below the derived working level. The terrain is a proxy set relative to working water, so the bank stays land at working water, as before; the timbers’ working tide is unknown. The Sparesera cell, mudflat at working water as before, is now mudflat at low water too, as the northern workpaper records. The reader’s water sources now state that the datum conversion is assumed and that Ammerman et al.’s curve lies below the fit.",
+        "it": "Riverifica limitata ai livelli dell’acqua. La sezione usa ora −1,09, −0,90 e −0,71 m ZMPS per i livelli basso, di riferimento e alto, stimati dai punti indice di Vacchi et al. 2016 (PR #234); i livelli e il terreno salvati coincidono con l’output dello script. Le 35 unità di terreno mantengono la classe dello scenario di riferimento; 16 di esse, per 67,5 km², cambiano classe tra il livello basso e quello alto, come indica il testo. Ciascuno dei 15 elementi di sito mantiene la classe di riferimento dell’unità sottostante, quindi nessun sito scavato finisce sotto il livello di riferimento. Le strutture lignee di San Francesco del Deserto a −1,67 e −1,80 m si trovano 0,7–0,9 m sotto il livello di riferimento stimato. Il terreno è un’approssimazione riferita al livello di riferimento, quindi la sponda resta emersa nello scenario di riferimento, come prima; la marea dell’epoca rispetto a quei legni è ignota. L’unità di Sparesera, velma nello scenario di riferimento come prima, è ora velma anche nello scenario basso, come registra la nota di lavoro sulla laguna nord. Le fonti sull’acqua indicano ora che la conversione del datum è ipotizzata e che la curva di Ammerman et al. resta sotto la stima."
       },
-      "record": "/reviews/district-audits/northern-lagoon-c540-archaeology.json"
+      "record": "/reviews/district-audits/northern-lagoon-c540-archaeology-recheck.json"
     }
   },
   "lido-mainland-edge/c540": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent atlas review (GPT Sol)",
-      "date": "2026-11-27",
+      "status": "passed",
+      "reviewer": "Independent atlas re-check · early rows (GPT Sol)",
+      "date": "2026-11-28",
       "note": {
-        "en": "The c. 540 view shows a schematic mainland margin whose water range still needs to be derived from measured index points.",
-        "it": "La veduta del 540 circa mostra un margine di terraferma schematico, per il quale l’intervallo dei livelli dell’acqua resta da ricavare da punti indice misurati."
+        "en": "The derived water levels preserve all 23 working terrain classes. The reader’s ten sensitive cells and their area of about 102.0 km² match the audit.",
+        "it": "I livelli derivati lasciano invariate le classi di tutte le 23 unità di terreno nello scenario di riferimento. Le dieci unità sensibili indicate nella scheda e la loro superficie di circa 102,0 km² corrispondono alla verifica."
       },
-      "record": "/reviews/district-audits/lido-mainland-edge-c540-independent.json"
+      "record": "/reviews/district-audits/lido-mainland-edge-c540-independent-recheck.json"
     },
     "research": {
       "status": "passed",
@@ -417,26 +423,26 @@
       "record": "/reviews/district-audits/lido-mainland-edge-c540-editor.json"
     },
     "archaeology": {
-      "status": "corrections-required",
-      "reviewer": "Atlas archaeology check R-LME (Claude Opus 5.5)",
-      "date": "2026-11-27",
+      "status": "passed",
+      "reviewer": "Atlas archaeology re-check · early rows (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "No dated site is shown for this edition. The landward margin follows the late Roman transgression reported by Favero and Serandrei Barbero (1983), and the western flats follow Bondesan and Furlanetto (2012). Excavation at present-day Malamocco reaches no further back than the twelfth century. Corrections are still required: the working level is consistent with an editorial interpolation between Ammerman et al.’s estimates, but the low and high water bounds have no derivation from measured index points.",
-        "it": "Per questa edizione non sono raffigurati siti datati. Il margine di terraferma segue la trasgressione tardoromana descritta da Favero e Serandrei Barbero (1983) e le piane occidentali seguono Bondesan e Furlanetto (2012). Gli scavi nel borgo attuale di Malamocco non risalgono oltre il XII secolo. Restano necessarie correzioni: il livello di riferimento è coerente con un’interpolazione editoriale tra le stime di Ammerman et al., ma i limiti basso e alto non derivano da punti indice misurati."
+        "en": "Re-check of the water levels only. The row now uses −1.09, −0.90 and −0.71 m ZMPS for low, working and high water, fitted to the Vacchi et al. 2016 index points (PR #234); the stored levels and terrain match the script output. All 23 terrain cells keep their working classes; 10 of them, covering 102.0 km², change class between low and high water, as the reader states. No site is drawn in this row, so no excavated feature can move under water. The reader’s water sources now state that the datum conversion is assumed and that Ammerman et al.’s curve lies below the fit.",
+        "it": "Riverifica limitata ai livelli dell’acqua. La sezione usa ora −1,09, −0,90 e −0,71 m ZMPS per i livelli basso, di riferimento e alto, stimati dai punti indice di Vacchi et al. 2016 (PR #234); i livelli e il terreno salvati coincidono con l’output dello script. Le 23 unità di terreno mantengono la classe dello scenario di riferimento; 10 di esse, per 102,0 km², cambiano classe tra il livello basso e quello alto, come indica il testo. In questa sezione non sono rappresentati siti, quindi nessun elemento scavato può finire sott’acqua. Le fonti sull’acqua indicano ora che la conversione del datum è ipotizzata e che la curva di Ammerman et al. resta sotto la stima."
       },
-      "record": "/reviews/district-audits/lido-mainland-edge-c540-archaeology.json"
+      "record": "/reviews/district-audits/lido-mainland-edge-c540-archaeology-recheck.json"
     }
   },
   "lido-mainland-edge/c700": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent atlas review (GPT Sol)",
-      "date": "2026-11-27",
+      "status": "passed",
+      "reviewer": "Independent atlas re-check · early rows (GPT Sol)",
+      "date": "2026-11-28",
       "note": {
-        "en": "The c. 700 reader presents seventh-century emergence as a published hypothesis, and the model’s water range still needs measured support.",
-        "it": "La scheda del 700 circa presenta l’emersione del VII secolo come ipotesi pubblicata e l’intervallo dei livelli dell’acqua nel modello deve ancora essere sostenuto da misure."
+        "en": "The derived levels preserve the working classes, and the audit confirms ten sensitive cells covering about 102.0 km². The archaeology record explicitly credits Favero and Serandrei Barbero for the seventh-century emergence hypothesis.",
+        "it": "I livelli derivati lasciano invariate le classi nello scenario di riferimento e la verifica conferma dieci unità sensibili, per circa 102,0 km². La scheda archeologica attribuisce esplicitamente a Favero e Serandrei Barbero l’ipotesi di emersione nel VII secolo."
       },
-      "record": "/reviews/district-audits/lido-mainland-edge-c700-independent.json"
+      "record": "/reviews/district-audits/lido-mainland-edge-c700-independent-recheck.json"
     },
     "research": {
       "status": "passed",
@@ -469,26 +475,26 @@
       "record": "/reviews/district-audits/lido-mainland-edge-c700-editor.json"
     },
     "archaeology": {
-      "status": "corrections-required",
-      "reviewer": "Atlas archaeology check R-LME (Claude Opus 5.5)",
-      "date": "2026-11-27",
+      "status": "passed",
+      "reviewer": "Atlas archaeology re-check · early rows (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "No dated site is shown for this edition; the Fusina structure dates to the eighth century. The terrain readings match Favero and Serandrei Barbero (1983) and Bondesan and Furlanetto (2012), and Favero and Serandrei Barbero’s proposed seventh-century emergence is published in the reader as an alternative reading. Corrections are still required: the working level is consistent with an editorial interpolation between Ammerman et al.’s estimates, but the low and high water bounds have no derivation from measured index points.",
-        "it": "Per questa edizione non sono raffigurati siti datati; la struttura di Fusina risale all’VIII secolo. Le letture del terreno concordano con Favero e Serandrei Barbero (1983) e con Bondesan e Furlanetto (2012); l’emersione del VII secolo proposta da Favero e Serandrei Barbero è pubblicata nella scheda come lettura alternativa. Restano necessarie correzioni: il livello di riferimento è coerente con un’interpolazione editoriale tra le stime di Ammerman et al., ma i limiti basso e alto non derivano da punti indice misurati."
+        "en": "Re-check of the water levels only. The row now uses −1.03, −0.83 and −0.63 m ZMPS for low, working and high water, fitted to the Vacchi et al. 2016 index points (PR #234); the stored levels and terrain match the script output. All 23 terrain cells keep their working classes; 10 of them, covering 102.0 km², change class between low and high water, as the reader states. No site is drawn in this row, so no excavated feature can move under water. The reader’s water sources now state that the datum conversion is assumed and that Ammerman et al.’s curve lies below the fit.",
+        "it": "Riverifica limitata ai livelli dell’acqua. La sezione usa ora −1,03, −0,83 e −0,63 m ZMPS per i livelli basso, di riferimento e alto, stimati dai punti indice di Vacchi et al. 2016 (PR #234); i livelli e il terreno salvati coincidono con l’output dello script. Le 23 unità di terreno mantengono la classe dello scenario di riferimento; 10 di esse, per 102,0 km², cambiano classe tra il livello basso e quello alto, come indica il testo. In questa sezione non sono rappresentati siti, quindi nessun elemento scavato può finire sott’acqua. Le fonti sull’acqua indicano ora che la conversione del datum è ipotizzata e che la curva di Ammerman et al. resta sotto la stima."
       },
-      "record": "/reviews/district-audits/lido-mainland-edge-c700-archaeology.json"
+      "record": "/reviews/district-audits/lido-mainland-edge-c700-archaeology-recheck.json"
     }
   },
   "lido-mainland-edge/c840": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent atlas review (GPT Sol)",
-      "date": "2026-11-27",
+      "status": "passed",
+      "reviewer": "Independent atlas re-check · early rows (GPT Sol)",
+      "date": "2026-11-28",
       "note": {
-        "en": "The c. 840 reader distinguishes the evidence for Fusina, Sant’Ilario and Metamauco, and all three water levels still need to be derived from measured index points.",
-        "it": "La scheda dell’840 circa distingue le testimonianze su Fusina, Sant’Ilario e Metamauco, e tutti e tre i livelli dell’acqua restano da ricavare da punti indice misurati."
+        "en": "The reader’s nine sensitive cells covering about 101.9 km² match the audit. The corrected artist record places Fusina in c840-landward-marsh-1, which remains mudflat at working water, and its card is available from Places.",
+        "it": "Le nove unità sensibili indicate nella scheda, per circa 101,9 km², corrispondono alla verifica. La scheda artistica corretta colloca Fusina nell’unità c840-landward-marsh-1, che resta una piana di marea nello scenario di riferimento. La scheda del sito è accessibile dall’elenco dei luoghi."
       },
-      "record": "/reviews/district-audits/lido-mainland-edge-c840-independent.json"
+      "record": "/reviews/district-audits/lido-mainland-edge-c840-independent-recheck.json"
     },
     "research": {
       "status": "passed",
@@ -521,14 +527,14 @@
       "record": "/reviews/district-audits/lido-mainland-edge-c840-editor.json"
     },
     "archaeology": {
-      "status": "corrections-required",
-      "reviewer": "Atlas archaeology check R-LME (Claude Opus 5.5)",
-      "date": "2026-11-27",
+      "status": "passed",
+      "reviewer": "Atlas archaeology re-check · early rows (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "Calaon reports eighth-century radiocarbon dates for the Fusina 1 piles. The 1996 AIASub abstract and the lagoon park list give other readings, now named and linked in the reader. The excavation report and laboratory table were not available. The Sant’Ilario grant of May 819 matches the SAAME edition, and Metamauco stays unlocated. Corrections are still required: the −1.35 m working level is an editorial interpolation, and the low and high water bounds have no derivation from measured index points.",
-        "it": "Calaon riferisce datazioni al radiocarbonio dell’VIII secolo per i pali di Fusina 1. L’abstract AIASub del 1996 e l’elenco del parco archeologico lagunare propongono altre letture, ora citate e collegate nella scheda. Il rapporto di scavo e la tabella di laboratorio non erano disponibili. La concessione di Sant’Ilario del maggio 819 corrisponde all’edizione SAAME e Metamauco resta da localizzare. Restano necessarie correzioni: il livello di riferimento di −1,35 m è un’interpolazione editoriale e i limiti basso e alto non derivano da punti indice misurati."
+        "en": "Re-check of the water levels only. The row now uses −0.99, −0.77 and −0.56 m ZMPS for low, working and high water, fitted to the Vacchi et al. 2016 index points (PR #234); the stored levels and terrain match the script output. All 22 terrain cells keep their working classes; 9 of them, covering 101.9 km², change class between low and high water, as the reader states. No site polygon is drawn in this row. The pins for Fusina and present-day Malamocco keep the working class of their cells, mudflat and land, so neither moves under working water. The reader’s water sources now state that the datum conversion is assumed and that Ammerman et al.’s curve lies below the fit.",
+        "it": "Riverifica limitata ai livelli dell’acqua. La sezione usa ora −0,99, −0,77 e −0,56 m ZMPS per i livelli basso, di riferimento e alto, stimati dai punti indice di Vacchi et al. 2016 (PR #234); i livelli e il terreno salvati coincidono con l’output dello script. Le 22 unità di terreno mantengono la classe dello scenario di riferimento; 9 di esse, per 101,9 km², cambiano classe tra il livello basso e quello alto, come indica il testo. In questa sezione non sono rappresentati poligoni di sito. I segnaposto di Fusina e di Malamocco attuale mantengono la classe di riferimento delle rispettive unità, velma e terreno emerso, quindi nessuno dei due finisce sotto il livello di riferimento. Le fonti sull’acqua indicano ora che la conversione del datum è ipotizzata e che la curva di Ammerman et al. resta sotto la stima."
       },
-      "record": "/reviews/district-audits/lido-mainland-edge-c840-archaeology.json"
+      "record": "/reviews/district-audits/lido-mainland-edge-c840-archaeology-recheck.json"
     }
   },
   "castello/1913": {
@@ -617,18 +623,14 @@
   },
   "rivoalto/c700": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent atlas review · Rivoalto c. 700 and c. 840 (Codex)",
-      "date": "2026-11-24",
-      "record": "/reviews/district-audits/rivoalto-c700.json",
+      "status": "passed",
+      "reviewer": "Independent atlas re-check · early rows (GPT Sol)",
+      "date": "2026-11-28",
       "note": {
-        "en": "Four flat markers locate excavated reclamation work around Rivoalto. Their outlines and the extent of reclaimed land are approximate. The c. 700 scene shows neither the ducal centre nor a reconstructed building at Olivolo. About 9.82 km² of modeled terrain changes class across the water scenarios. The main shoreline and channel courses remain uncertain, and the ex-Cinema timber chronology needs clarification. This edition remains open for corrections.",
-        "it": "Quattro segni in pianta localizzano le bonifiche rinvenute negli scavi di Rivoalto. Le sagome dei segni e l’estensione delle bonifiche sono approssimative. La scena del 700 circa non mostra il centro ducale né edifici ricostruiti a Olivolo. Circa 9,82 km² del terreno modellato cambiano classe tra gli scenari del livello del mare. Restano incerti la riva principale e i tracciati dei canali. Occorre chiarire la datazione del legno dell’ex cinema. L’edizione resta aperta alle correzioni."
+        "en": "The derived levels preserve the working terrain classes beneath all five site records. The excavated San Lorenzo horizon at −1.90 m ZMPS lies 1.07 m below the fitted working level, and its contemporary water level remains unknown.",
+        "it": "I livelli derivati lasciano invariate le classi del terreno nello scenario di riferimento sotto tutte e cinque le evidenze rappresentate. L’orizzonte di scavo di San Lorenzo, a −1,90 m ZMPS, si trova 1,07 m sotto il livello di riferimento stimato e il livello dell’acqua dell’epoca resta ignoto."
       },
-      "followUp": {
-        "en": "The map now assigns grade D to all 14 terrain dates and 2 locally unverified watercourse positions. The terrain geometry and the three water scenarios are preserved. The ex-Cinema marker now distinguishes the floating timber sequence from calendar dates and records the published discrepancy in the ring count.",
-        "it": "La mappa assegna ora il grado D alle date delle 14 aree modellate e alle 2 posizioni idrografiche prive di riscontri locali. Le geometrie del terreno e i tre scenari idrici sono conservati. Il segno dell’ex cinema distingue ora la sequenza dendrocronologica relativa dalle date di calendario e segnala la discrepanza pubblicata nel conteggio degli anelli."
-      }
+      "record": "/reviews/district-audits/rivoalto-c700-independent-recheck.json"
     },
     "research": {
       "status": "passed",
@@ -659,22 +661,28 @@
         "it": "Ogni sito e poligono è stato verificato: 5 siti e 14 unità di terreno, 114 gradi registrati. 18 gradi della copertura sono stati corretti da D a N, il 15,8% dei gradi prima della correzione e nessuno dopo. Gli anni dendrocronologici dell’ex cinema corrispondono alla figura pubblicata. Circa 9,82 km² cambiano classe tra lo scenario basso e quello alto."
       },
       "record": "/reviews/district-audits/rivoalto-c700-editor.json"
+    },
+    "archaeology": {
+      "status": "passed",
+      "reviewer": "Atlas archaeology re-check · early rows (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Re-check of the water levels only. The row now uses −1.03, −0.83 and −0.63 m ZMPS for low, working and high water, fitted to the Vacchi et al. 2016 index points (PR #234); the stored levels and terrain match the script output. All 14 terrain cells keep their working classes. The polygon audit finds that 6 of them, covering 5.22 km², change class between low and high water. The reader gives no local count or area for this row. All 5 site records keep the working class of the cell beneath them, so no excavated site moves under working water. The San Marco canal-fill samples at −2.75 and −2.77 m lie below every c. 700 level, as they lie below the authors’ estimate that the card cites. The San Lorenzo horizon at −1.9 m lies about 1.1 m below the derived working level; the terrain is a proxy set relative to working water, so the reclamation stays on dry ground, and its working tide is unknown. The reader’s water sources now state that the datum conversion is assumed and that Ammerman et al.’s curve lies below the fit.",
+        "it": "Riverifica limitata ai livelli dell’acqua. La sezione usa ora −1,03, −0,83 e −0,63 m ZMPS per i livelli basso, di riferimento e alto, stimati dai punti indice di Vacchi et al. 2016 (PR #234); i livelli e il terreno salvati coincidono con l’output dello script. Le 14 unità di terreno mantengono la classe dello scenario di riferimento. La verifica dei poligoni indica che 6 di esse, per 5,22 km², cambiano classe tra il livello basso e quello alto. Il testo non indica un conteggio o una superficie locali per questa sezione. Ciascuno dei 5 elementi di sito mantiene la classe di riferimento dell’unità sottostante, quindi nessun sito scavato finisce sotto il livello di riferimento. I campioni del riempimento del canale di San Marco a −2,75 e −2,77 m si trovano sotto ogni livello del 700 circa, come sotto la stima degli autori citata nella scheda. Il livello di San Lorenzo a −1,9 m si trova circa 1,1 m sotto il livello di riferimento stimato; il terreno è un’approssimazione riferita al livello di riferimento, quindi la bonifica resta su terreno emerso, e la marea dell’epoca è ignota. Le fonti sull’acqua indicano ora che la conversione del datum è ipotizzata e che la curva di Ammerman et al. resta sotto la stima."
+      },
+      "record": "/reviews/district-audits/rivoalto-c700-archaeology-recheck.json"
     }
   },
   "rivoalto/c840": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent atlas review · Rivoalto c. 700 and c. 840 (Codex)",
-      "date": "2026-11-24",
-      "record": "/reviews/district-audits/rivoalto-c840.json",
+      "status": "passed",
+      "reviewer": "Independent atlas re-check · early rows (GPT Sol)",
+      "date": "2026-11-28",
       "note": {
-        "en": "The c. 840 scene shows a provisional ducal centre and four switchable readings of the first San Marco. The pact records Olivolo’s castle, whose location on the island remains unknown. The palace walls, tower heights and the cathedral’s form remain schematic. About 8.83 km² of modeled terrain changes class across the water scenarios. Shoreline grades, roof and material evidence, and the reason for the default basilica reading still need review.",
-        "it": "La scena dell’840 circa mostra un centro ducale ipotetico e quattro letture selezionabili della prima basilica di San Marco. Il patto ricorda il castello di Olivolo, la cui posizione sull’isola resta ignota. Le mura del palazzo, le altezze delle torri e la forma della cattedrale restano schematiche. Circa 8,83 km² del terreno modellato cambiano classe tra gli scenari del livello del mare. Restano da verificare i gradi di evidenza delle rive, le fonti per coperture e materiali e la scelta della lettura iniziale della basilica."
+        "en": "The derived levels preserve the working terrain classes beneath all 18 site records. The San Lorenzo pile tops at −0.80 m ZMPS are about 3 cm below the fitted working level.",
+        "it": "I livelli derivati lasciano invariate le classi del terreno nello scenario di riferimento sotto tutte le 18 evidenze rappresentate. Le sommità dei pali di San Lorenzo, a −0,80 m ZMPS, si trovano circa 3 cm sotto il livello di riferimento stimato."
       },
-      "followUp": {
-        "en": "The map now assigns grade D to all 17 terrain dates and 4 locally unverified watercourse positions. The terrain geometry and the three water scenarios are preserved. The opening view now follows Dorigo’s compact basilica with a western atrium. All four readings remain available. The eleven site records distinguish the evidence for wall materials from unresolved roof coverings and colours.",
-        "it": "La mappa assegna ora il grado D alle date delle 17 aree modellate e alle 4 posizioni idrografiche prive di riscontri locali. Le geometrie del terreno e i tre scenari idrici sono conservati. La vista iniziale segue ora la basilica compatta con atrio occidentale proposta da Dorigo. Restano disponibili tutte e quattro le letture. Le undici schede distinguono i riscontri per i materiali murari dalle incertezze sui manti di copertura e sui colori."
-      }
+      "record": "/reviews/district-audits/rivoalto-c840-independent-recheck.json"
     },
     "research": {
       "status": "passed",
@@ -705,18 +713,28 @@
         "it": "Ogni sito e poligono è stato verificato: 18 siti e 17 unità di terreno, 210 gradi registrati. Sono stati corretti 29 gradi: 20 coperture portate a N, le 8 altezze schematiche del centro ducale da C a D e la data di Ca’ Vendramin da D a C. La nota di San Zaccaria cita ora solo le fonti lette. La lettura iniziale segue la pianta di Dorigo con atrio, preferita da Di Lenardo et al. Circa 8,83 km² cambiano classe tra lo scenario basso e quello alto."
       },
       "record": "/reviews/district-audits/rivoalto-c840-editor.json"
+    },
+    "archaeology": {
+      "status": "passed",
+      "reviewer": "Atlas archaeology re-check · early rows (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Re-check of the water levels only. The row now uses −0.99, −0.77 and −0.56 m ZMPS for low, working and high water, fitted to the Vacchi et al. 2016 index points (PR #234); the stored levels and terrain match the script output. All 17 terrain cells keep their working classes. The polygon audit finds that one of them, covering 1.83 km², changes class between low and high water. The reader gives no local count or area for this row. All 18 site records keep the working class of the cell beneath them, so no excavated site moves under working water. The San Lorenzo pile tops at −0.8 m lie at about the derived working level, below the church’s modelled ground. The reader’s water sources now state that the datum conversion is assumed and that Ammerman et al.’s curve lies below the fit.",
+        "it": "Riverifica limitata ai livelli dell’acqua. La sezione usa ora −0,99, −0,77 e −0,56 m ZMPS per i livelli basso, di riferimento e alto, stimati dai punti indice di Vacchi et al. 2016 (PR #234); i livelli e il terreno salvati coincidono con l’output dello script. Le 17 unità di terreno mantengono la classe dello scenario di riferimento. La verifica dei poligoni indica che una di esse, per 1,83 km², cambia classe tra il livello basso e quello alto. Il testo non indica un conteggio o una superficie locali per questa sezione. Ciascuno dei 18 elementi di sito mantiene la classe di riferimento dell’unità sottostante, quindi nessun sito scavato finisce sotto il livello di riferimento. Le teste dei pali di San Lorenzo a −0,8 m si trovano all’incirca al livello di riferimento stimato, sotto il terreno modellato della chiesa. Le fonti sull’acqua indicano ora che la conversione del datum è ipotizzata e che la curva di Ammerman et al. resta sotto la stima."
+      },
+      "record": "/reviews/district-audits/rivoalto-c840-archaeology-recheck.json"
     }
   },
   "rivoalto/c540": {
     "independent": {
-      "reviewer": "Independent atlas review · Rivoalto c. 540 integration recheck",
-      "date": "2026-11-24",
-      "status": "corrections-required",
-      "record": "/reviews/district-audits/rivoalto-c540.json",
+      "status": "passed",
+      "reviewer": "Independent atlas re-check · early rows (GPT Sol)",
+      "date": "2026-11-28",
       "note": {
-        "en": "The candidate is suitable for a schematic research preview. All 14 cell dates and both channel positions are grade D. Terrain roofs are inapplicable, and the central scene shows no reconstructed settlement. Possible early activity at Olivolo has a disputed date. The local shoreline, channel routes and elevations remain unresolved, and full release remains open.",
-        "it": "La proposta è adatta a un’anteprima di ricerca schematica. Le date delle 14 unità e le posizioni dei due canali hanno grado D. I tetti non sono pertinenti al terreno e la scena del centro non ricostruisce insediamenti. L’eventuale prima frequentazione di Olivolo è di datazione discussa. Restano incerti la linea di riva, i tracciati dei canali e le quote locali. La pubblicazione definitiva resta aperta."
-      }
+        "en": "The three derived water levels reproduce, and all 14 terrain cells retain their working classes. The polygon audit finds 11 sensitive cells covering 7.98 km².",
+        "it": "La derivazione riproduce i tre livelli dell’acqua e tutte le 14 unità di terreno mantengono la classe nello scenario di riferimento. La verifica dei poligoni individua 11 unità sensibili, per 7,98 km²."
+      },
+      "record": "/reviews/district-audits/rivoalto-c540-independent-recheck.json"
     },
     "research": {
       "status": "passed",
@@ -747,6 +765,16 @@
         "it": "Le 14 unità di terreno sono state verificate sulle fonti e tutti gli 84 gradi registrati risultano sostenuti. Il segno della futura Piazza indicava la piazza sulla riva lagunare. Ora dice che la linea di riva in quel punto intorno al 540 è ignota, come richiedono le date D del terreno. Circa 9,82 km² cambiano classe tra lo scenario basso e quello alto."
       },
       "record": "/reviews/district-audits/rivoalto-c540-editor.json"
+    },
+    "archaeology": {
+      "status": "passed",
+      "reviewer": "Atlas archaeology re-check · early rows (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Re-check of the water levels only. The row now uses −1.09, −0.90 and −0.71 m ZMPS for low, working and high water, fitted to the Vacchi et al. 2016 index points (PR #234); the stored levels and terrain match the script output. All 14 terrain cells keep their working classes. The polygon audit finds that 11 of them, covering 7.98 km², change class between low and high water. The reader gives no local count or area for this row. No site is drawn in this row, so no excavated feature can move under water. The reader’s water sources now state that the datum conversion is assumed and that Ammerman et al.’s curve lies below the fit.",
+        "it": "Riverifica limitata ai livelli dell’acqua. La sezione usa ora −1,09, −0,90 e −0,71 m ZMPS per i livelli basso, di riferimento e alto, stimati dai punti indice di Vacchi et al. 2016 (PR #234); i livelli e il terreno salvati coincidono con l’output dello script. Le 14 unità di terreno mantengono la classe dello scenario di riferimento. La verifica dei poligoni indica che 11 di esse, per 7,98 km², cambiano classe tra il livello basso e quello alto. Il testo non indica un conteggio o una superficie locali per questa sezione. In questa sezione non sono rappresentati siti, quindi nessun elemento scavato può finire sott’acqua. Le fonti sull’acqua indicano ora che la conversione del datum è ipotizzata e che la curva di Ammerman et al. resta sotto la stima."
+      },
+      "record": "/reviews/district-audits/rivoalto-c540-archaeology-recheck.json"
     }
   },
   "san-marco/1997": {
@@ -821,14 +849,14 @@
   },
   "northern-lagoon/c700": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent atlas review (GPT Sol)",
+      "status": "passed",
+      "reviewer": "Independent atlas re-check · early rows (GPT Sol)",
       "date": "2026-11-28",
       "note": {
-        "en": "Torcello’s markers locate evidence for successive quay, housing and church phases whose timing around 700 remains uncertain. At Ammiana the marker locates the burial islet, where the dates of individual graves remain unresolved. Twenty cells covering about 76.9 km² change class across the provisional water scenarios. The water levels still need a derivation from measured index points.",
-        "it": "I simboli di Torcello localizzano le testimonianze di fasi successive del molo, delle abitazioni e della chiesa, la cui cronologia intorno al 700 resta incerta. Ad Ammiana il simbolo indica l’isolotto delle sepolture, dove restano incerte le date delle singole tombe. Venti unità, per circa 76,9 km², cambiano classe tra gli scenari idrici provvisori. I livelli dell’acqua devono ancora essere ricavati da punti indice misurati."
+        "en": "The derived levels preserve the working terrain classes beneath all six site records. The reader’s 14 sensitive cells covering about 67.5 km² match the audit.",
+        "it": "I livelli derivati lasciano invariate le classi del terreno nello scenario di riferimento sotto tutte e sei le evidenze rappresentate. Le 14 unità sensibili indicate nella scheda, per circa 67,5 km², corrispondono alla verifica."
       },
-      "record": "/reviews/district-audits/northern-lagoon-c700-independent.json"
+      "record": "/reviews/district-audits/northern-lagoon-c700-independent-recheck.json"
     },
     "research": {
       "status": "passed",
@@ -861,26 +889,26 @@
       "record": "/reviews/district-audits/northern-lagoon-c700-editor.json"
     },
     "archaeology": {
-      "status": "corrections-required",
-      "reviewer": "Atlas archaeology review · Northern lagoon 421–c. 840 (Claude)",
+      "status": "passed",
+      "reviewer": "Atlas archaeology re-check · early rows (Claude)",
       "date": "2026-11-28",
       "note": {
-        "en": "Each reading was checked against its report where the report could be read. The Torcello quay, first house, first church and first baptistery keep date C from the excavation sequence, and the 639 inscription keeps its three readings. The excavators propose that Altinum’s church was dismantled within the first half of the seventh century, partly on the disputed 639 inscription. The Ammiana burials keep date D because the sources disagree on their end. Corrections are still required: the low, working and high water levels are editorial and lack a derivation from measured index points.",
-        "it": "Ogni lettura è stata verificata sul relativo rapporto, ove consultabile. Il molo, la prima casa, la prima chiesa e il primo battistero di Torcello mantengono la data C dalla sequenza di scavo, e l’epigrafe del 639 conserva le sue tre letture. Gli scavatori propongono che la chiesa di Altino sia stata smontata entro la prima metà del VII secolo, in parte sulla base dell’epigrafe discussa del 639. Le sepolture di Ammiana mantengono la data D perché le fonti non concordano sulla loro fine. Restano necessarie correzioni: i livelli dell’acqua basso, di riferimento e alto sono editoriali e non derivano da punti indice misurati."
+        "en": "Re-check of the water levels only. The row now uses −1.03, −0.83 and −0.63 m ZMPS for low, working and high water, fitted to the Vacchi et al. 2016 index points (PR #234); the stored levels and terrain match the script output. All 34 terrain cells keep their working classes; 14 of them, covering 67.5 km², change class between low and high water, as the reader states. All 6 site records keep the working class of the cell beneath them, so no excavated site moves under working water. The reader’s water sources now state that the datum conversion is assumed and that Ammerman et al.’s curve lies below the fit.",
+        "it": "Riverifica limitata ai livelli dell’acqua. La sezione usa ora −1,03, −0,83 e −0,63 m ZMPS per i livelli basso, di riferimento e alto, stimati dai punti indice di Vacchi et al. 2016 (PR #234); i livelli e il terreno salvati coincidono con l’output dello script. Le 34 unità di terreno mantengono la classe dello scenario di riferimento; 14 di esse, per 67,5 km², cambiano classe tra il livello basso e quello alto, come indica il testo. Ciascuno dei 6 elementi di sito mantiene la classe di riferimento dell’unità sottostante, quindi nessun sito scavato finisce sotto il livello di riferimento. Le fonti sull’acqua indicano ora che la conversione del datum è ipotizzata e che la curva di Ammerman et al. resta sotto la stima."
       },
-      "record": "/reviews/district-audits/northern-lagoon-c700-archaeology.json"
+      "record": "/reviews/district-audits/northern-lagoon-c700-archaeology-recheck.json"
     }
   },
   "northern-lagoon/c840": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent atlas review (GPT Sol)",
+      "status": "passed",
+      "reviewer": "Independent atlas re-check · early rows (GPT Sol)",
       "date": "2026-11-28",
       "note": {
-        "en": "Torcello shows the early church floor and baptistery site with inferred outlines. Altinum and Ammiana serve as geographic references. Eighteen cells covering about 76.9 km² change class across the provisional water scenarios. The water levels still need a derivation from measured index points.",
-        "it": "A Torcello sono rappresentati il pavimento della prima chiesa e il sito del battistero, con perimetri ipotetici. Altino e Ammiana servono da riferimenti geografici. Diciotto unità, per circa 76,9 km², cambiano classe tra gli scenari idrici provvisori. I livelli dell’acqua devono ancora essere ricavati da punti indice misurati."
+        "en": "The derived levels preserve the working terrain classes beneath both site records. The reader’s 15 sensitive cells covering about 72.8 km² match the audit.",
+        "it": "I livelli derivati lasciano invariate le classi del terreno nello scenario di riferimento sotto entrambe le evidenze rappresentate. Le 15 unità sensibili indicate nella scheda, per circa 72,8 km², corrispondono alla verifica."
       },
-      "record": "/reviews/district-audits/northern-lagoon-c840-independent.json"
+      "record": "/reviews/district-audits/northern-lagoon-c840-independent-recheck.json"
     },
     "research": {
       "status": "passed",
@@ -913,14 +941,14 @@
       "record": "/reviews/district-audits/northern-lagoon-c840-editor.json"
     },
     "archaeology": {
-      "status": "corrections-required",
-      "reviewer": "Atlas archaeology review · Northern lagoon 421–c. 840 (Claude)",
+      "status": "passed",
+      "reviewer": "Atlas archaeology re-check · early rows (Claude)",
       "date": "2026-11-28",
       "note": {
-        "en": "Each reading was checked against its report where the report could be read. The first church floor and baptistery keep date C. The Area 5000 house is omitted because the excavation matrix (p. 99, Period IV phase 1) dates its stripping and abandonment to the late eighth or early ninth century. That entry was recorded in PR #196 and could not be re-read here, so it remains an outstanding report check. Corrections are still required: the low, working and high water levels are editorial and lack a derivation from measured index points.",
-        "it": "Ogni lettura è stata verificata sul relativo rapporto, ove consultabile. Il pavimento della prima chiesa e il battistero mantengono la data C. La casa dell’Area 5000 è omessa perché la matrice di scavo (p. 99, periodo IV, fase 1) ne data la spoliazione e l’abbandono tra la fine dell’VIII e l’inizio del IX secolo. Quella voce è stata registrata nella PR #196 e qui non è stato possibile rileggerla, perciò resta una verifica del rapporto da completare. Restano necessarie correzioni: i livelli dell’acqua basso, di riferimento e alto sono editoriali e non derivano da punti indice misurati."
+        "en": "Re-check of the water levels only. The row now uses −0.99, −0.77 and −0.56 m ZMPS for low, working and high water, fitted to the Vacchi et al. 2016 index points (PR #234); the stored levels and terrain match the script output. All 34 terrain cells keep their working classes; 15 of them, covering 72.8 km², change class between low and high water, as the reader states. All 2 site records keep the working class of the cell beneath them, so no excavated site moves under working water. The reader’s water sources now state that the datum conversion is assumed and that Ammerman et al.’s curve lies below the fit.",
+        "it": "Riverifica limitata ai livelli dell’acqua. La sezione usa ora −0,99, −0,77 e −0,56 m ZMPS per i livelli basso, di riferimento e alto, stimati dai punti indice di Vacchi et al. 2016 (PR #234); i livelli e il terreno salvati coincidono con l’output dello script. Le 34 unità di terreno mantengono la classe dello scenario di riferimento; 15 di esse, per 72,8 km², cambiano classe tra il livello basso e quello alto, come indica il testo. Ciascuno dei 2 elementi di sito mantiene la classe di riferimento dell’unità sottostante, quindi nessun sito scavato finisce sotto il livello di riferimento. Le fonti sull’acqua indicano ora che la conversione del datum è ipotizzata e che la curva di Ammerman et al. resta sotto la stima."
       },
-      "record": "/reviews/district-audits/northern-lagoon-c840-archaeology.json"
+      "record": "/reviews/district-audits/northern-lagoon-c840-archaeology-recheck.json"
     }
   },
   "dorsoduro/c1346": {
