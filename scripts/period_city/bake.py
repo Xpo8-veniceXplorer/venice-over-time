@@ -498,6 +498,11 @@ def integrate_parcels(buildings, periods, context, masks, omitted, bespoke, extr
     for event_id in ('campo-manin-san-paternian', 'santa-lucia-church-demolished'):
         removals[event_id] = [context.epfl[item['id']][1] for ref in context.events[event_id]['geometryRef']
                               if ref['type'] == 'epfl-1808' for item in ref['features']]
+    # The traced c. 1886 yard extent clears the houses for the first station. It has no building footprint.
+    station, = (ref for ref in context.events['santa-lucia-first-station']['geometryRef'] if ref['type'] == 'repo')
+    cannaregio = json.loads((ROOT / station['file']).read_text())['features']
+    removals['santa-lucia-first-station'] = [project(shape(item['geometry'])) for item in cannaregio
+                                             if item['properties']['id'] in station['ids']]
     sites = {event_id: union_all([context.way(way) for way in ways]) for event_id, ways in CONSTRUCTIONS.items()}
     for event_id in sites:
         removals[event_id] = [sites[event_id]]
