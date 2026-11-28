@@ -153,7 +153,12 @@
   "events": {
     "eventList": "data/period-city/events.json lists ten San Polo events: seven canal fills between 1776 and 1847, the stone Rialto bridge (1588–1592), the Pescheria iron canopy (1884) and the Pescheria loggia (1901–1908). All precede 1913; the 1913→1997 and after-1997 buckets for San Polo are empty (docs/period-city-events.md).",
     "landmarkEvents": "The Rialto bridge record lists 1500, 1588, 1590, 1592, 1729 and 2016. The sources read on 28 November 2026 support each date; 1588, 1590, 1592 and 2016 keep their record-needed status.",
-    "completenessCheck": "An Overpass query for buildings with start_date in 45.4335–45.4415 N, 12.3205–12.3375 E returned 200 tagged buildings; the two dated after 1900 lie outside San Polo (Procuratie Vecchie, Ca’ Rezzonico). The post-1997 inventory lists no San Polo site."
+    "completenessCheck": {
+      "query": "Overpass API, 28 November 2026: [out:json][timeout:60];nwr[\"building\"][\"start_date\"](45.4335,12.3205,45.4415,12.3375);out tags center;",
+      "result": "Returned 200 tagged buildings; the two dated after 1900 lie outside San Polo (Procuratie Vecchie, Ca’ Rezzonico).",
+      "limits": "This searches only buildings that carry a start_date tag. It misses the documented 1901–1908 Pescheria rebuild, a local positive control, and it cannot find demolitions or alterations. It does not establish completeness.",
+      "whatBoundsThisRow": "The 1997 row is drawn from the 2026 stock carried back, so only changes after 17 September 1997 alter it. The post-1997 inventory lists no San Polo site, and 29 of the 30 sampled outlines match a roof in the August 1996 and 9 July 1998 frames (the thirtieth is unresolved). A check of 1913–1997 changes against a source that also records demolition and alteration remains open; it bears on the 1913 row."
+    }
   },
   "gaps": [
     {
@@ -163,8 +168,8 @@
     },
     {
       "id": "rialto-1590-1592-primary",
-      "en": "The 1590 and 1592 dates rest on one secondary account (Malgarotto via Conoscere Venezia). They date the c. 1729 change, not the 1997 state.",
-      "it": "Le date del 1590 e del 1592 si basano su un solo resoconto secondario (Malgarotto tramite Conoscere Venezia). Datano la trasformazione del 1729 circa, non lo stato del 1997."
+      "en": "The 1590 and 1592 dates rest on one secondary account (Malgarotto via Conoscere Venezia), and other accounts give 1591 or 1592 for completion, so both fail the date standard in the editor sample. Locate the chronicle Malgarotto cites or the Provveditori sopra la fabbrica del ponte records. The bridge’s presence in 1997 does not depend on these dates.",
+      "it": "Le date del 1590 e del 1592 si basano su un solo resoconto secondario (Malgarotto tramite Conoscere Venezia) e altri resoconti indicano il 1591 o il 1592 per il completamento, perciò entrambe non superano la verifica delle date nel campione. Occorre individuare la cronaca citata da Malgarotto o gli atti dei Provveditori sopra la fabbrica del ponte. La presenza del ponte nel 1997 non dipende da queste date."
     },
     {
       "id": "september-1997-colour",

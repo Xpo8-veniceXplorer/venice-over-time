@@ -278,11 +278,11 @@
       "ponte-di-rialto-2016"
     ],
     "score": {
-      "status": "passed",
+      "status": "corrections-required",
       "expected": 222,
       "checked": 222,
-      "failed": 3,
-      "failureRate": 0.0135
+      "failed": 5,
+      "failureRate": 0.0225
     },
     "findings": [
       {
@@ -891,7 +891,7 @@
         "attribute": "roof",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 13. The tiles draw a schematic cap generated from the outline, reasoned from the domestic typology (trincanato-housing). Roof presence matches the aerials; pitch and ridge direction are unverified."
+        "record": "Draw 13. The tiles draw a schematic cap generated from the outline, reasoned from the domestic typology (trincanato-housing). Neither aerial resolves a roof at this garden-edge outline, so roof presence rests on the 2026 outline alone; pitch and ridge direction are unverified."
       },
       {
         "id": "osm-19269730-1ba6497730037fcc",
@@ -907,7 +907,7 @@
         "attribute": "date",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 13. Persistence from the 2026 outline to 17 September 1997, supported by roof presence in August 1996 and 9 July 1998; the post-1997 inventory lists no San Polo change."
+        "record": "Draw 13. Persistence to 17 September 1997 is inferred from the 2026 outline and from the surrounding block, whose roofs recur in August 1996 and 9 July 1998. The outline itself is unresolved in both frames, so the inference carries no direct aerial confirmation. The post-1997 inventory lists no San Polo change."
       },
       {
         "id": "osm-19269730-38f2478c00ec5973",
@@ -931,7 +931,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 14. Wall 4.2 m equals the explicit OSM height on way/1012380618 (height=4.2, overlap 0.9311) in data/period-city/osm-tags.json.gz. CTRN units overlap 90% of the wall with a weighted median eaves of 15.90 m (-11.70 m). The difference exceeds twice the storey-model RMSE (2.63 m); flagged for local review."
+        "record": "Draw 14. Wall 4.2 m equals the explicit OSM height on way/1012380618 (height=4.2, overlap 0.9311) in data/period-city/osm-tags.json.gz. CTRN units overlap 90% of the wall with a weighted median eaves of 15.90 m (-11.70 m). The difference exceeds twice the storey-model RMSE (2.63 m); flagged for local review. CTRN unit 2843424 alone covers about 81% of the wall and all intersecting units about 90%, yet only 22% of unit 2843424 lies on it. The 4.2 m OSM tag is traceable and the pipeline method gives C; the shaded interior in both aerials is consistent with a low structure but does not establish its 1997 height, which stays unresolved against the survey."
       },
       {
         "id": "osm-19269730-38f2478c00ec5973",
@@ -1914,8 +1914,8 @@
         "draw": "mandatory",
         "attribute": "date",
         "grade": "C",
-        "supportsGrade": true,
-        "record": "Dated event. Conoscere Venezia quotes the chronicle cited by Malgarotto: pedestrians crossed in August 1590. One secondary account; status record-needed."
+        "supportsGrade": false,
+        "record": "Dated event. Fails the date standard (one primary record or two independent sources). The only account is Conoscere Venezia quoting the chronicle cited by Malgarotto: pedestrians crossed in August 1590. Other secondary accounts give the completion as 1588–1592 (Veneziaunica), 1591 or 1592 (rialto-bridge.com) or 1588–1591 (English Wikipedia, Antonio da Ponte), so the date is not corroborated. Status record-needed."
       },
       {
         "id": "ponte-di-rialto-1592",
@@ -1962,8 +1962,8 @@
         "draw": "mandatory",
         "attribute": "date",
         "grade": "C",
-        "supportsGrade": true,
-        "record": "Dated event. Conoscere Venezia (Malgarotto) dates completion of the 24 shops to 1592. One secondary account; status record-needed."
+        "supportsGrade": false,
+        "record": "Dated event. Fails the date standard. Only Conoscere Venezia (Malgarotto) dates the completion of the 24 shops to 1592; the accounts above disagree on 1591 or 1592 for the end of the works. Status record-needed."
       },
       {
         "id": "ponte-di-rialto-1729",
@@ -2404,6 +2404,117 @@
         "west": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG:4326&LAYERS=OI.ORTOIMMAGINI.2000.32&STYLES=&BBOX=12.3224,45.4348,12.3296,45.4409&WIDTH=1425&HEIGHT=1725&FORMAT=image/png",
         "east": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG:4326&LAYERS=OI.ORTOIMMAGINI.2000.32&STYLES=&BBOX=12.3296,45.4348,12.3368,45.4409&WIDTH=1425&HEIGHT=1725&FORMAT=image/png"
       }
+    }
+  },
+  "supplementaryMandatory": {
+    "ids": [
+      "san-polo-pescaria-stalon-1997",
+      "san-polo-pescaria-wholesale-loggia-1997"
+    ],
+    "reason": "Both dated market volumes of PR #150 belong to the ordinary population (see populationIds) but carry their own record. scripts/evidence-audit.mjs scores only the coverage row's mandatory IDs, so these twelve checks are listed here and added to the combined score.",
+    "findings": [
+      {
+        "id": "san-polo-pescaria-stalon-1997",
+        "draw": "supplementary",
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Stalon, retail fish market. The card’s C paragraph: the August 1996 and 9 July 1998 aerials bracket the date and support two approximate roof envelopes with an open notch (PR #150)."
+      },
+      {
+        "id": "san-polo-pescaria-stalon-1997",
+        "draw": "supplementary",
+        "attribute": "footprint",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Stalon, retail fish market. The envelope follows the 1913 outline san-polo-pescaria-stalon-1913, clipped at the notch; both aerials support it approximately."
+      },
+      {
+        "id": "san-polo-pescaria-stalon-1997",
+        "draw": "supplementary",
+        "attribute": "height",
+        "grade": "D",
+        "supportsGrade": false,
+        "record": "Stalon, retail fish market. Fails the grade D rule. The card grades the 5 m wall height D as schematic, but the 1907 Pescheria buildings stand in 1997 (event pescheria-rebuilt, date A) and the 1913 record of the same building, san-polo-pescaria-stalon-1913, is drawn at 12 m with height C from the 1908 report."
+      },
+      {
+        "id": "san-polo-pescaria-stalon-1997",
+        "draw": "supplementary",
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Stalon, retail fish market. The card’s C paragraph gives the roof axis from the change of slope in both aerials; pitch, eaves and covering stay in its D limits."
+      },
+      {
+        "id": "san-polo-pescaria-stalon-1997",
+        "draw": "supplementary",
+        "attribute": "appearance",
+        "grade": "D",
+        "supportsGrade": false,
+        "record": "Stalon, retail fish market. Fails the grade D rule. The card holds façade materials, finishes and openings at D, but the 1908 photographs and the 1915 view it cites show the building, and san-polo-pescaria-stalon-1913 grades appearance B from them."
+      },
+      {
+        "id": "san-polo-pescaria-stalon-1997",
+        "draw": "supplementary",
+        "attribute": "date",
+        "grade": "none",
+        "supportsGrade": false,
+        "record": "Stalon, retail fish market. Fails. The card states no date grade. The pescheria-rebuilt event (1901–1908, date A, Breda 1908) dates the building."
+      },
+      {
+        "id": "san-polo-pescaria-wholesale-loggia-1997",
+        "draw": "supplementary",
+        "attribute": "position",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Pescheria, wholesale fish market. The card’s C paragraph: the August 1996 and 9 July 1998 aerials bracket the date and support two approximate roof envelopes with an open notch (PR #150)."
+      },
+      {
+        "id": "san-polo-pescaria-wholesale-loggia-1997",
+        "draw": "supplementary",
+        "attribute": "footprint",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Pescheria, wholesale fish market. The envelope follows the 1913 outline san-polo-pescaria-wholesale-loggia-1913, clipped at the notch; both aerials support it approximately."
+      },
+      {
+        "id": "san-polo-pescaria-wholesale-loggia-1997",
+        "draw": "supplementary",
+        "attribute": "height",
+        "grade": "D",
+        "supportsGrade": false,
+        "record": "Pescheria, wholesale fish market. Fails the grade D rule. The card grades the 5 m wall height D as schematic, but the 1907 Pescheria buildings stand in 1997 (event pescheria-rebuilt, date A) and the 1913 record of the same building, san-polo-pescaria-wholesale-loggia-1913, is drawn at 12 m with height C from the 1908 report."
+      },
+      {
+        "id": "san-polo-pescaria-wholesale-loggia-1997",
+        "draw": "supplementary",
+        "attribute": "roof",
+        "grade": "C",
+        "supportsGrade": true,
+        "record": "Pescheria, wholesale fish market. The card’s C paragraph gives the roof axis from the change of slope in both aerials; pitch, eaves and covering stay in its D limits."
+      },
+      {
+        "id": "san-polo-pescaria-wholesale-loggia-1997",
+        "draw": "supplementary",
+        "attribute": "appearance",
+        "grade": "D",
+        "supportsGrade": false,
+        "record": "Pescheria, wholesale fish market. Fails the grade D rule. The card holds façade materials, finishes and openings at D, but the 1908 photographs and the 1915 view it cites show the building, and san-polo-pescaria-wholesale-loggia-1913 grades appearance B from them."
+      },
+      {
+        "id": "san-polo-pescaria-wholesale-loggia-1997",
+        "draw": "supplementary",
+        "attribute": "date",
+        "grade": "none",
+        "supportsGrade": false,
+        "record": "Pescheria, wholesale fish market. Fails. The card states no date grade. The pescheria-rebuilt event (1901–1908, date A, Breda 1908) dates the building."
+      }
+    ],
+    "combinedScore": {
+      "expected": 234,
+      "failed": 11,
+      "failureRate": 0.047,
+      "status": "corrections-required"
     }
   }
 }

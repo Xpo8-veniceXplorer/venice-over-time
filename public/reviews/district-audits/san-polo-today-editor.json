@@ -9,8 +9,8 @@
   "reviewedRevision": "aac86f4f8c83de37b573544e50619a20d1ef0ac3",
   "record": "/reviews/district-audits/san-polo-today-editor.json",
   "note": {
-    "en": "The draw of 48 of 950 ordinary walls and 9 mandatory records gives 342 attribute checks, of which 76 fail (22.2%). All 35 sampled survey units are triangles, so their footprints and roofs fail. The San Giovanni Elemosinario bell tower carries a house façade, the Rialto roofs lack a source, and the Palazzo dei Dieci Savi and its neighbour keep height and appearance D although more is known.",
-    "it": "Il campione di 48 dei 950 muri ordinari e le 9 voci obbligatorie danno 342 verifiche, di cui 76 non superate (22,2%). Tutte le 35 unità di rilievo campionate sono triangoli, perciò sagome e tetti non superano la verifica. Il campanile di San Giovanni Elemosinario ha una facciata da casa, i tetti del ponte di Rialto non hanno fonte, e il Palazzo dei Dieci Savi e l’edificio vicino mantengono altezza e aspetto D benché se ne sappia di più."
+    "en": "The draw of 48 of 950 ordinary walls and 9 mandatory records gives 342 attribute checks, of which 78 fail (22.8%). All 35 sampled survey units derive from three-vertex rings, so their footprints and roofs fail. The San Giovanni Elemosinario bell tower carries a house façade, the Rialto roofs lack a source, two bridge dates are uncorroborated, and the Palazzo dei Dieci Savi and its neighbour keep height and appearance D although more is known.",
+    "it": "Il campione di 48 dei 950 muri ordinari e le 9 voci obbligatorie danno 342 verifiche, di cui 78 non superate (22,8%). Tutte le 35 unità di rilievo campionate derivano da anelli di tre vertici, perciò sagome e tetti non superano la verifica. Il campanile di San Giovanni Elemosinario ha una facciata da casa, i tetti del ponte di Rialto non hanno fonte, due date del ponte non sono confermate, e il Palazzo dei Dieci Savi e l’edificio vicino mantengono altezza e aspetto D benché se ne sappia di più."
   },
   "provenance": {
     "en": "Run by the agent that drew the sample and wrote these records. Independence comes from the separate independent stage, run by a reviewer from another model family.",
@@ -44,13 +44,14 @@
     "status": "corrections-required",
     "expected": 342,
     "checked": 342,
-    "failed": 76,
-    "failureRate": 0.2222
+    "failed": 78,
+    "failureRate": 0.2281
   },
   "failuresByAttribute": {
     "footprint": 35,
     "roof": 36,
     "appearance": 3,
+    "date": 2,
     "height": 2
   },
   "failures": [
@@ -58,277 +59,277 @@
       "id": "ctrn-2848314-8a4fb30043a6019d",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 1. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2848314 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 1. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2848314 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2848314-8a4fb30043a6019d",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 1. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 1. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ctrn-2849948-539fb20b168241ee",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 2. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2849948 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 2. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2849948 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2849948-539fb20b168241ee",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 2. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 2. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ctrn-2838281-178c9ad37370957b",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 3. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2838281 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 3. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2838281 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2838281-178c9ad37370957b",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 3. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 3. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ctrn-2833660-980d6924537db34e",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 5. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2833660 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 5. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2833660 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2833660-980d6924537db34e",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 5. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 5. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ctrn-2843430-10783b10f3017a21",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 6. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2843430 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 6. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2843430 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2843430-10783b10f3017a21",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 6. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 6. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ctrn-2841319-561f8721f30c68c1",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 7. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841319 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 7. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841319 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2841319-561f8721f30c68c1",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 7. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 7. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ctrn-2838482-df578bc0335f1f2d",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 8. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2838482 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 8. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2838482 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (8 vertices, intersection over union 0.788 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2838482-df578bc0335f1f2d",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 8. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 8. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ctrn-2833940-7d7eab5d28368bcd",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 10. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2833940 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 10. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2833940 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2833940-7d7eab5d28368bcd",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 10. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 10. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ctrn-2846321-3ffa604bd41995fc",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 11. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846321 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 11. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846321 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2846321-3ffa604bd41995fc",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 11. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 11. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ctrn-2842270-416d6d79b58ff1fa",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 12. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2842270 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 12. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2842270 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2842270-416d6d79b58ff1fa",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 12. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 12. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ctrn-2840566-6a36f08f5a263b83",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 13. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2840566 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 13. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2840566 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2840566-6a36f08f5a263b83",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 13. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 13. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ctrn-2847505-420cf8c8d2d7378a",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 14. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2847505 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 14. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2847505 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2847505-420cf8c8d2d7378a",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 14. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 14. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ctrn-2834509-22e2fe43788fc18a",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 15. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2834509 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 15. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2834509 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2834509-22e2fe43788fc18a",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 15. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 15. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ctrn-2843813-f8b5fe5341cf23ff",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 16. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2843813 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 16. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2843813 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2843813-f8b5fe5341cf23ff",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 16. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 16. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ctrn-2847033-66d9fec9d4ef330a",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 18. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2847033 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 18. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2847033 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2847033-66d9fec9d4ef330a",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 18. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 18. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ctrn-2841445-a62d525d43236258",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 19. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841445 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 19. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841445 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2841445-a62d525d43236258",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 19. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 19. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ctrn-2844109-d50eefecdc583373",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 20. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2844109 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 20. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2844109 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2844109-d50eefecdc583373",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 20. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 20. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ctrn-2841133-6ad54b188eb769ed",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 21. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841133 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 21. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841133 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2841133-6ad54b188eb769ed",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 21. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 21. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ctrn-2846305-05a528b2343ed559",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 22. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846305 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 22. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846305 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (4 vertices, intersection over union 0.396 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2846305-05a528b2343ed559",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 22. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 22. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ctrn-2841435-1de14e54171b8b40",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 23. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841435 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 23. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841435 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2841435-1de14e54171b8b40",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 23. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 23. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ctrn-2838481-a85cf6c86ea4a509",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 26. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2838481 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 26. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2838481 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2838481-a85cf6c86ea4a509",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 26. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 26. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ctrn-2842032-f584e2b0f6e345e3",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 28. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2842032 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 28. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2842032 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2842032-f584e2b0f6e345e3",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 28. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 28. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ctrn-2834520-148714155051d8c8",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 30. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2834520 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 30. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2834520 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (3 vertices, intersection over union 0.491 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2834520-148714155051d8c8",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 30. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 30. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "osm-8156214902-98e771def32ff67f",
@@ -340,151 +341,163 @@
       "id": "ctrn-2846303-ea0346073236c3a3",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 32. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846303 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 32. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846303 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2846303-ea0346073236c3a3",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 32. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 32. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ctrn-2841221-e20c7ecec62bee5e",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 33. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841221 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 33. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841221 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2841221-e20c7ecec62bee5e",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 33. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 33. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ctrn-2846142-de82ab990645c60f",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 34. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846142 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 34. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846142 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2846142-de82ab990645c60f",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 34. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 34. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ctrn-2838472-0f1c060064aa6f2a",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 38. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2838472 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 38. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2838472 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2838472-0f1c060064aa6f2a",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 38. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 38. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ctrn-2842035-3b58608b34d45aa9",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 39. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2842035 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 39. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2842035 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2842035-3b58608b34d45aa9",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 39. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 39. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ctrn-2841256-50d28a4d8cf808c0",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 40. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841256 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 40. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841256 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2841256-50d28a4d8cf808c0",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 40. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 40. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ctrn-2841087-bb11d8bc2ece93ef",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 41. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841087 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 41. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841087 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (4+3 vertices, intersection over union 0.74 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2841087-bb11d8bc2ece93ef",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 41. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 41. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ctrn-2840498-3e44d33cd98f49a0",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 43. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2840498 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 43. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2840498 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2840498-3e44d33cd98f49a0",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 43. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 43. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ctrn-2847090-25e46aa8f22c090f",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 44. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2847090 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 44. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2847090 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2847090-25e46aa8f22c090f",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 44. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 44. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ctrn-2846998-60543348715ed2e9",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 45. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846998 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 45. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846998 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2846998-60543348715ed2e9",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 45. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 45. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ctrn-2839331-f56b11722a784f9e",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 47. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2839331 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 47. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2839331 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2839331-f56b11722a784f9e",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 47. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 47. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ctrn-2841835-229de35b19841859",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 48. Fails. The wall is a triangle: the WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841835 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md). Overlaid on the 1998 and 2012 orthophotos its edges cross roof planes. The card states the regional survey footprint, which the triangle does not represent."
+      "record": "Draw 48. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841835 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2841835-229de35b19841859",
       "attribute": "roof",
       "grade": "C",
-      "record": "Draw 48. Fails. The generated roof follows the triangular outline, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
+      "record": "Draw 48. Fails. The generated roof follows the outline derived from the triangle, so its slopes cross the roof planes visible in the 2012 orthophoto instead of approximating one roof."
     },
     {
       "id": "ponte-di-rialto",
       "attribute": "roof",
       "grade": "C",
       "record": "Detailed site. Fails. The roof row cites only Italia.it (rialto-size), which does not describe the shop-row or central roofs; no dated depiction of the roofs is cited for this edition (correction rialto-roof-source)."
+    },
+    {
+      "id": "ponte-di-rialto-1590",
+      "attribute": "date",
+      "grade": "C",
+      "record": "Dated event. Fails the date standard (one primary record or two independent sources). The only account is Conoscere Venezia quoting the chronicle cited by Malgarotto: pedestrians crossed in August 1590. Other secondary accounts give the completion as 1588–1592 (Veneziaunica), 1591 or 1592 (rialto-bridge.com) or 1588–1591 (English Wikipedia, Antonio da Ponte), so the date is not corroborated. Status record-needed."
+    },
+    {
+      "id": "ponte-di-rialto-1592",
+      "attribute": "date",
+      "grade": "C",
+      "record": "Dated event. Fails the date standard. Only Conoscere Venezia (Malgarotto) dates the completion of the 24 shops to 1592; the accounts above disagree on 1591 or 1592 for the end of the works. Status record-needed."
     },
     {
       "id": "osm-20223010-54bfc881731a438c",
@@ -525,6 +538,7 @@
       "it": "La mediana d’isolato di 23,2 m supera l’unica unità CTRN sovrapposta (14,35 m, 3% del muro)."
     }
   ],
+  "crossDistrict": "Castello Today and Dorsoduro Today hold their survey triangles. Open PR #245 traced its 34 sampled Santa Croce triangles to the same generalized source and accepted their schematic roofs on that basis. This audit holds them because the rendered outline does not represent the surveyed footprint, and the 1998 and 2012 overlays show its diagonals crossing roof planes.",
   "bakeCorrections": [
     {
       "id": "ctrn-triangles",
@@ -1149,6 +1163,7 @@
         "ctrn-2850053-9ce802a8e3eadab4",
         "ctrn-2859930-ea47ca343faff7d0"
       ],
+      "renderedSample": "Of the 35 sampled units, 28 render their three-vertex source ring unchanged and 7 render a remnant clipped by neighbouring volumes (draws 8, 13, 18, 22, 26, 30, 41; intersection over union 0.40–0.99 with the ring). Both forms derive from the generalized ring.",
       "fix": {
         "en": "Re-read ARPAV v_edifici at close scale, as scripts/ctrn-heights.py already does for five Arsenale units, and rebuild the Today CTRN walls from the full outlines. Until then, draw the matched OSM outline with the CTRN eaves (as the 1997 pipeline does) and keep the triangle only as a height source. The ARPAV GeoServer reset every connection on 28 November 2026.",
         "it": "Rileggere ARPAV v_edifici a scala ravvicinata, come scripts/ctrn-heights.py fa già per cinque unità dell’Arsenale, e ricostruire i muri CTRN di Oggi dai contorni completi. Nel frattempo disegnare la sagoma OSM associata con la gronda CTRN, come fa la pipeline del 1997, e usare il triangolo solo come fonte dell’altezza. Il 28 novembre 2026 il GeoServer ARPAV ha interrotto ogni connessione."
@@ -1236,9 +1251,15 @@
           "what": "Frari bell tower top part, drawn from 0 to 61 m although OSM tags min_height 55"
         }
       ],
+      "source": {
+        "title": "Basilica dei Frari, Il campanile",
+        "url": "https://www.basilicadeifrari.it/il-campanile/",
+        "read": "2026-11-28",
+        "states": "Built 1361–1396 by Jacopo and Pier Paolo Celega; reaches 70 m, the tallest in Venice after San Marco; the lead pyramid lost to lightning in 1490 was replaced by the present polygonal drum crown."
+      },
       "fix": {
-        "en": "Honour OSM min_height for building parts and lift the 38 m cap where tagged parts of the same relation reach higher, or model the Frari bell tower as a landmark. The shaft then reaches the 55 m base of the top part. Applies to 1997 and Today.",
-        "it": "Rispettare il min_height OSM delle parti di edificio e superare il limite di 38 m dove le parti etichettate della stessa relazione salgono più in alto, oppure modellare il campanile dei Frari come monumento. La canna arriva allora ai 55 m della base della parte sommitale. Vale per il 1997 e per Oggi."
+        "en": "Honour OSM min_height for building parts, so the top part starts at 55 m, and lift the 38 m cap where tagged parts of the same relation reach higher, or model the Frari bell tower as a landmark. The basilica gives an overall height of 70 m, while the OSM parts reach 61 m; that difference stays an open measurement. Applies to 1997 and Today.",
+        "it": "Rispettare il min_height OSM delle parti di edificio, così che la parte sommitale parta da 55 m, e superare il limite di 38 m dove le parti etichettate della stessa relazione salgono più in alto, oppure modellare il campanile dei Frari come monumento. La basilica indica un’altezza complessiva di 70 m, mentre le parti OSM arrivano a 61 m; la differenza resta una misura da verificare. Vale per il 1997 e per Oggi."
       }
     },
     {
@@ -1376,8 +1397,8 @@
     "reviewer": "Atlas historical editor · San Polo 1997 and Today (Claude Opus 5.5)",
     "date": "2026-11-28",
     "note": {
-      "en": "The draw of 48 of 950 ordinary walls and 9 mandatory records gives 342 attribute checks, of which 76 fail (22.2%). All 35 sampled survey units are triangles, so their footprints and roofs fail. The San Giovanni Elemosinario bell tower carries a house façade, the Rialto roofs lack a source, and the Palazzo dei Dieci Savi and its neighbour keep height and appearance D although more is known.",
-      "it": "Il campione di 48 dei 950 muri ordinari e le 9 voci obbligatorie danno 342 verifiche, di cui 76 non superate (22,2%). Tutte le 35 unità di rilievo campionate sono triangoli, perciò sagome e tetti non superano la verifica. Il campanile di San Giovanni Elemosinario ha una facciata da casa, i tetti del ponte di Rialto non hanno fonte, e il Palazzo dei Dieci Savi e l’edificio vicino mantengono altezza e aspetto D benché se ne sappia di più."
+      "en": "The draw of 48 of 950 ordinary walls and 9 mandatory records gives 342 attribute checks, of which 78 fail (22.8%). All 35 sampled survey units derive from three-vertex rings, so their footprints and roofs fail. The San Giovanni Elemosinario bell tower carries a house façade, the Rialto roofs lack a source, two bridge dates are uncorroborated, and the Palazzo dei Dieci Savi and its neighbour keep height and appearance D although more is known.",
+      "it": "Il campione di 48 dei 950 muri ordinari e le 9 voci obbligatorie danno 342 verifiche, di cui 78 non superate (22,8%). Tutte le 35 unità di rilievo campionate derivano da anelli di tre vertici, perciò sagome e tetti non superano la verifica. Il campanile di San Giovanni Elemosinario ha una facciata da casa, i tetti del ponte di Rialto non hanno fonte, due date del ponte non sono confermate, e il Palazzo dei Dieci Savi e l’edificio vicino mantengono altezza e aspetto D benché se ne sappia di più."
     },
     "record": "/reviews/district-audits/san-polo-today-editor.json"
   }

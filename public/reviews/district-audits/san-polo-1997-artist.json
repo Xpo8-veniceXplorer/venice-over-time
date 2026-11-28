@@ -86,6 +86,24 @@
       "it": "Sei elementi non hanno gradi per attributo."
     },
     {
+      "id": "market-volumes-1997",
+      "attribute": "height, appearance, date",
+      "ids": [
+        {
+          "id": "san-polo-pescaria-stalon-1997",
+          "carryFrom": "san-polo-pescaria-stalon-1913"
+        },
+        {
+          "id": "san-polo-pescaria-wholesale-loggia-1997",
+          "carryFrom": "san-polo-pescaria-wholesale-loggia-1913"
+        }
+      ],
+      "fix": {
+        "en": "The 1907 Pescheria buildings stand in 1997, yet the two 1997 volumes are drawn at 5 m with height and appearance D and no date grade. Carry the 1913 records forward: 12 m with height C, appearance B from the 1908 photographs and 1915 view, and date from the pescheria-rebuilt event (A), keeping the 1997 roof envelopes and notch from PR #150.",
+        "it": "Gli edifici della Pescheria del 1907 esistono nel 1997, ma i due volumi del 1997 sono disegnati a 5 m con altezza e aspetto D e senza grado per la data. Riportare in avanti le schede del 1913: 12 m con altezza C, aspetto B dalle fotografie del 1908 e dalla veduta del 1915, data dall’evento pescheria-rebuilt (A), mantenendo le sagome delle coperture e il varco del 1997 della PR #150."
+      }
+    },
+    {
       "id": "church-part-facade-types",
       "attribute": "appearance",
       "ids": [
@@ -167,9 +185,15 @@
           "what": "Frari bell tower top part, drawn from 0 to 61 m although OSM tags min_height 55"
         }
       ],
+      "source": {
+        "title": "Basilica dei Frari, Il campanile",
+        "url": "https://www.basilicadeifrari.it/il-campanile/",
+        "read": "2026-11-28",
+        "states": "Built 1361–1396 by Jacopo and Pier Paolo Celega; reaches 70 m, the tallest in Venice after San Marco; the lead pyramid lost to lightning in 1490 was replaced by the present polygonal drum crown."
+      },
       "fix": {
-        "en": "Honour OSM min_height for building parts and lift the 38 m cap where tagged parts of the same relation reach higher, or model the Frari bell tower as a landmark. The shaft then reaches the 55 m base of the top part. Applies to 1997 and Today.",
-        "it": "Rispettare il min_height OSM delle parti di edificio e superare il limite di 38 m dove le parti etichettate della stessa relazione salgono più in alto, oppure modellare il campanile dei Frari come monumento. La canna arriva allora ai 55 m della base della parte sommitale. Vale per il 1997 e per Oggi."
+        "en": "Honour OSM min_height for building parts, so the top part starts at 55 m, and lift the 38 m cap where tagged parts of the same relation reach higher, or model the Frari bell tower as a landmark. The basilica gives an overall height of 70 m, while the OSM parts reach 61 m; that difference stays an open measurement. Applies to 1997 and Today.",
+        "it": "Rispettare il min_height OSM delle parti di edificio, così che la parte sommitale parta da 55 m, e superare il limite di 38 m dove le parti etichettate della stessa relazione salgono più in alto, oppure modellare il campanile dei Frari come monumento. La basilica indica un’altezza complessiva di 70 m, mentre le parti OSM arrivano a 61 m; la differenza resta una misura da verificare. Vale per il 1997 e per Oggi."
       }
     },
     {

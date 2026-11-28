@@ -9,8 +9,8 @@
   "reviewedRevision": "aac86f4f8c83de37b573544e50619a20d1ef0ac3",
   "record": "/reviews/district-audits/san-polo-today-artist.json",
   "note": {
-    "en": "All 3,375 wall, roof and ridge picks of the 950 ordinary IDs open six graded attributes with sources. 617 survey units are drawn as triangles from a generalized snapshot, and their roofs cross the real roof planes. The church and bell-tower façade types and the 38 m Frari shaft recur. Ten walls keep height D from their earlier massing, eight of them with a C estimate in the pipeline, and two survey units overlap stock walls by 50 and 21 m².",
-    "it": "Tutti i 3.375 elementi di muro, tetto e colmo dei 950 edifici ordinari aprono sei attributi graduati con le fonti. 617 unità di rilievo sono disegnate come triangoli da un estratto generalizzato e i loro tetti attraversano le falde reali. Si ripetono i tipi di facciata su chiese e campanili e la canna dei Frari a 38 m. Dieci muri mantengono l’altezza D delle masse precedenti, otto dei quali con una stima C nella pipeline, e due unità di rilievo si sovrappongono a muri esistenti per 50 e 21 m²."
+    "en": "All 3,375 wall, roof and ridge picks of the 950 ordinary IDs open six graded attributes with sources. 617 survey units come from three-vertex rings in a generalized snapshot and are drawn as those triangles or clipped remnants of them, with roofs that cross the real roof planes. The church and bell-tower façade types and the 38 m Frari shaft recur. Ten walls keep height D from their earlier massing, eight of them with a C estimate in the pipeline, and two survey units overlap stock walls by 50 and 21 m².",
+    "it": "Tutti i 3.375 elementi di muro, tetto e colmo dei 950 edifici ordinari aprono sei attributi graduati con le fonti. 617 unità di rilievo derivano da anelli di tre vertici di un estratto generalizzato e sono disegnate come quei triangoli o come loro residui ritagliati, con tetti che attraversano le falde reali. Si ripetono i tipi di facciata su chiese e campanili e la canna dei Frari a 38 m. Dieci muri mantengono l’altezza D delle masse precedenti, otto dei quali con una stima C nella pipeline, e due unità di rilievo si sovrappongono a muri esistenti per 50 e 21 m²."
   },
   "provenance": {
     "en": "Run by the agent that drew the sample and wrote these records. Independence comes from the separate independent stage, run by a reviewer from another model family.",
@@ -691,6 +691,7 @@
         "ctrn-2850053-9ce802a8e3eadab4",
         "ctrn-2859930-ea47ca343faff7d0"
       ],
+      "renderedSample": "Of the 35 sampled units, 28 render their three-vertex source ring unchanged and 7 render a remnant clipped by neighbouring volumes (draws 8, 13, 18, 22, 26, 30, 41; intersection over union 0.40–0.99 with the ring). Both forms derive from the generalized ring.",
       "fix": {
         "en": "Re-read ARPAV v_edifici at close scale, as scripts/ctrn-heights.py already does for five Arsenale units, and rebuild the Today CTRN walls from the full outlines. Until then, draw the matched OSM outline with the CTRN eaves (as the 1997 pipeline does) and keep the triangle only as a height source. The ARPAV GeoServer reset every connection on 28 November 2026.",
         "it": "Rileggere ARPAV v_edifici a scala ravvicinata, come scripts/ctrn-heights.py fa già per cinque unità dell’Arsenale, e ricostruire i muri CTRN di Oggi dai contorni completi. Nel frattempo disegnare la sagoma OSM associata con la gronda CTRN, come fa la pipeline del 1997, e usare il triangolo solo come fonte dell’altezza. Il 28 novembre 2026 il GeoServer ARPAV ha interrotto ogni connessione."
@@ -778,9 +779,15 @@
           "what": "Frari bell tower top part, drawn from 0 to 61 m although OSM tags min_height 55"
         }
       ],
+      "source": {
+        "title": "Basilica dei Frari, Il campanile",
+        "url": "https://www.basilicadeifrari.it/il-campanile/",
+        "read": "2026-11-28",
+        "states": "Built 1361–1396 by Jacopo and Pier Paolo Celega; reaches 70 m, the tallest in Venice after San Marco; the lead pyramid lost to lightning in 1490 was replaced by the present polygonal drum crown."
+      },
       "fix": {
-        "en": "Honour OSM min_height for building parts and lift the 38 m cap where tagged parts of the same relation reach higher, or model the Frari bell tower as a landmark. The shaft then reaches the 55 m base of the top part. Applies to 1997 and Today.",
-        "it": "Rispettare il min_height OSM delle parti di edificio e superare il limite di 38 m dove le parti etichettate della stessa relazione salgono più in alto, oppure modellare il campanile dei Frari come monumento. La canna arriva allora ai 55 m della base della parte sommitale. Vale per il 1997 e per Oggi."
+        "en": "Honour OSM min_height for building parts, so the top part starts at 55 m, and lift the 38 m cap where tagged parts of the same relation reach higher, or model the Frari bell tower as a landmark. The basilica gives an overall height of 70 m, while the OSM parts reach 61 m; that difference stays an open measurement. Applies to 1997 and Today.",
+        "it": "Rispettare il min_height OSM delle parti di edificio, così che la parte sommitale parta da 55 m, e superare il limite di 38 m dove le parti etichettate della stessa relazione salgono più in alto, oppure modellare il campanile dei Frari come monumento. La basilica indica un’altezza complessiva di 70 m, mentre le parti OSM arrivano a 61 m; la differenza resta una misura da verificare. Vale per il 1997 e per Oggi."
       }
     },
     {
@@ -893,8 +900,8 @@
     "reviewer": "Atlas artist check · San Polo 1997 and Today (Claude Opus 5.5)",
     "date": "2026-11-28",
     "note": {
-      "en": "All 3,375 wall, roof and ridge picks of the 950 ordinary IDs open six graded attributes with sources. 617 survey units are drawn as triangles from a generalized snapshot, and their roofs cross the real roof planes. The church and bell-tower façade types and the 38 m Frari shaft recur. Ten walls keep height D from their earlier massing, eight of them with a C estimate in the pipeline, and two survey units overlap stock walls by 50 and 21 m².",
-      "it": "Tutti i 3.375 elementi di muro, tetto e colmo dei 950 edifici ordinari aprono sei attributi graduati con le fonti. 617 unità di rilievo sono disegnate come triangoli da un estratto generalizzato e i loro tetti attraversano le falde reali. Si ripetono i tipi di facciata su chiese e campanili e la canna dei Frari a 38 m. Dieci muri mantengono l’altezza D delle masse precedenti, otto dei quali con una stima C nella pipeline, e due unità di rilievo si sovrappongono a muri esistenti per 50 e 21 m²."
+      "en": "All 3,375 wall, roof and ridge picks of the 950 ordinary IDs open six graded attributes with sources. 617 survey units come from three-vertex rings in a generalized snapshot and are drawn as those triangles or clipped remnants of them, with roofs that cross the real roof planes. The church and bell-tower façade types and the 38 m Frari shaft recur. Ten walls keep height D from their earlier massing, eight of them with a C estimate in the pipeline, and two survey units overlap stock walls by 50 and 21 m².",
+      "it": "Tutti i 3.375 elementi di muro, tetto e colmo dei 950 edifici ordinari aprono sei attributi graduati con le fonti. 617 unità di rilievo derivano da anelli di tre vertici di un estratto generalizzato e sono disegnate come quei triangoli o come loro residui ritagliati, con tetti che attraversano le falde reali. Si ripetono i tipi di facciata su chiese e campanili e la canna dei Frari a 38 m. Dieci muri mantengono l’altezza D delle masse precedenti, otto dei quali con una stima C nella pipeline, e due unità di rilievo si sovrappongono a muri esistenti per 50 e 21 m²."
     },
     "record": "/reviews/district-audits/san-polo-today-artist.json"
   }
