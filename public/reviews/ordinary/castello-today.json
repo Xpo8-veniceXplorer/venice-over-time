@@ -17694,7 +17694,8 @@
       "cutM2": 334.9,
       "triangleCutShare": 0.0,
       "triangleCutM2": 0.0,
-      "inspected2012": false,
+      "inspected2012": true,
+      "url2012": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_12.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.344278%2C45.435752%2C12.345150%2C45.436364&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2012.32",
       "attributes": {
         "position": {
           "supportsGrade": true,

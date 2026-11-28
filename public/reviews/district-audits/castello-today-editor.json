@@ -8,8 +8,8 @@
   "date": "2026-11-28",
   "record": "/reviews/district-audits/castello-today-editor.json",
   "note": {
-    "en": "A fixed draw of 167 from 3,332 ordinary buildings was checked. Every height matches its stated source. 97 of 103 CTRN units have a generalized outline, 95 of them a triangle, that cuts across the roofs in the 2012 orthophoto. Survey walls notch 49 of 64 sampled map outlines, through triangles in 45. Footprint and roof fail for all of these, and two façade types fail. 29.3% of sampled attributes fail. Via Garibaldi and the monument’s roof are corrected here.",
-    "it": "È stata verificata un’estrazione fissa di 167 edifici su 3.332. Tutte le altezze corrispondono alla fonte indicata. 97 delle 103 unità CTRN hanno una sagoma semplificata, in 95 casi un triangolo, che attraversa le coperture nell’ortofoto del 2012. I muri del rilievo intaccano 49 delle 64 sagome cartografiche estratte, in 45 casi con triangoli. Pianta e copertura risultano errate in tutti questi casi, e due tipi di facciata sono errati. Il 29,3% degli attributi estratti non è confermato. Via Garibaldi e la copertura del monumento sono corrette in questo ramo."
+    "en": "A fixed draw of 167 from 3,332 ordinary buildings was checked. Every height matches its stated source. 97 of 103 CTRN units have a generalized outline, 95 of them a triangle; the 18 of these viewed on the 2012 orthophoto all cut across roofs. Survey walls remove at least 5% of 49 of the 64 sampled map outlines, and triangles alone do so for 45. Footprint and roof fail for all of these, and two façade types fail. 29.3% of sampled attributes fail. Via Garibaldi and the monument’s roof are corrected here.",
+    "it": "È stata verificata un’estrazione fissa di 167 edifici su 3.332. Tutte le altezze corrispondono alla fonte indicata. 97 delle 103 unità CTRN hanno una sagoma semplificata, in 95 casi un triangolo; le 18 esaminate sull’ortofoto del 2012 attraversano tutte le coperture. I muri del rilievo sottraggono almeno il 5% a 49 delle 64 sagome cartografiche estratte, e i soli triangoli a 45. Pianta e copertura risultano errate in tutti questi casi, e due tipi di facciata sono errati. Il 29,3% degli attributi estratti non è confermato. Via Garibaldi e la copertura del monumento sono corrette in questo ramo."
   },
   "provenance": {
     "en": "Run by the audit agent for this branch. It made the one correction recorded here. Independence comes from the separate independent stage, run by a reviewer from another model family.",
@@ -1232,7 +1232,7 @@
   ],
   "imagery": {
     "2012": "MASE colour, OI.ORTOIMMAGINI.2012.32",
-    "method": "38 draws were viewed with the shipped outline overlaid: 16 triangle units, the 8 non-triangle units and the 14 non-domestic stock walls. All 103 CTRN draws were also measured against their snapshot polygons, and all 64 stock draws against the CTRN area cut from their cited outlines."
+    "method": "39 draws were viewed with the shipped outline overlaid: 16 triangle units, the 8 non-triangle units (2 of them failing), the 14 non-domestic stock walls and stock draw 142. The geometry checks cover the whole sample: all 103 CTRN draws were measured against their snapshot polygons, and all 64 stock draws against the CTRN area cut from their cited outlines (failure at a cut of at least 5%)."
   },
   "bilingual": "English and Italian notes of the six stage records and the Via Garibaldi reason were compared for sense.",
   "visual": {
@@ -1250,8 +1250,8 @@
     "reviewer": "Atlas historical editor · Castello 1997 and Today (Claude)",
     "date": "2026-11-28",
     "note": {
-      "en": "A fixed draw of 167 from 3,332 ordinary buildings was checked. Every height matches its stated source. 97 of 103 CTRN units have a generalized outline, 95 of them a triangle, that cuts across the roofs in the 2012 orthophoto. Survey walls notch 49 of 64 sampled map outlines, through triangles in 45. Footprint and roof fail for all of these, and two façade types fail. 29.3% of sampled attributes fail. Via Garibaldi and the monument’s roof are corrected here.",
-      "it": "È stata verificata un’estrazione fissa di 167 edifici su 3.332. Tutte le altezze corrispondono alla fonte indicata. 97 delle 103 unità CTRN hanno una sagoma semplificata, in 95 casi un triangolo, che attraversa le coperture nell’ortofoto del 2012. I muri del rilievo intaccano 49 delle 64 sagome cartografiche estratte, in 45 casi con triangoli. Pianta e copertura risultano errate in tutti questi casi, e due tipi di facciata sono errati. Il 29,3% degli attributi estratti non è confermato. Via Garibaldi e la copertura del monumento sono corrette in questo ramo."
+      "en": "A fixed draw of 167 from 3,332 ordinary buildings was checked. Every height matches its stated source. 97 of 103 CTRN units have a generalized outline, 95 of them a triangle; the 18 of these viewed on the 2012 orthophoto all cut across roofs. Survey walls remove at least 5% of 49 of the 64 sampled map outlines, and triangles alone do so for 45. Footprint and roof fail for all of these, and two façade types fail. 29.3% of sampled attributes fail. Via Garibaldi and the monument’s roof are corrected here.",
+      "it": "È stata verificata un’estrazione fissa di 167 edifici su 3.332. Tutte le altezze corrispondono alla fonte indicata. 97 delle 103 unità CTRN hanno una sagoma semplificata, in 95 casi un triangolo; le 18 esaminate sull’ortofoto del 2012 attraversano tutte le coperture. I muri del rilievo sottraggono almeno il 5% a 49 delle 64 sagome cartografiche estratte, e i soli triangoli a 45. Pianta e copertura risultano errate in tutti questi casi, e due tipi di facciata sono errati. Il 29,3% degli attributi estratti non è confermato. Via Garibaldi e la copertura del monumento sono corrette in questo ramo."
     },
     "record": "/reviews/district-audits/castello-today-editor.json"
   }
