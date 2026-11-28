@@ -32,11 +32,16 @@ function wallsAt(lng, lat) {
 const results = []
 for (const packet of packets.filter(p => ['today','1997'].includes(p.eraId))) {
   const edition = packet.eraId === 'today' ? 7 : 6
-  for (const [id, lng, lat] of packet.ordinary) {
+  // A frozen row names the wall now drawn at its anchor (public/reviews/building-draws.json).
+  const successors = packet.frozen?.successors ?? {}
+  for (const [sampled, lng, lat] of packet.ordinary) {
+    const id = Object.hasOwn(successors, sampled) ? successors[sampled] : sampled
+    if (!id) continue
     const wall = wallsAt(lng,lat).find(p => p.building_id === id && p.first <= edition && edition <= p.last)
     if (!wall) throw new Error('Sample wall missing in its edition at its saved anchor: ' + id)
-    const row = {area:packet.area, edition:packet.eraId, id, heightM:wall.height}
-    if (wall.height_source === 'arpav-ctrn-edifici') {
+    const row = {area:packet.area, edition:packet.eraId, id, ...(id !== sampled && {sampled}), heightM:wall.height}
+    // CTRN survey volumes, and stock walls whose pipeline height is a CTRN eaves record (height_source_id).
+    if (wall.height_source === 'arpav-ctrn-edifici' || wall.height_method === 'arpav-ctrn-edifici') {
       const record = survey.get(String(wall.height_source_id))
       if (!Number.isFinite(record?.gronda)) throw new Error('Missing ARPAV eaves: ' + id)
       Object.assign(row, {sourceId:wall.height_source_id, eavesM:record.gronda,

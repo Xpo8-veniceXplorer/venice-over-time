@@ -37,7 +37,8 @@ for (const column of readdirSync(zoomPath)) {
       if (typeof id !== 'string' || !id) throw new Error(`Stable building ID missing at ${zoom}/${x}/${y}:${index}`)
       const { geometry } = feature.toGeoJSON(x, y, zoom)
       const anchor = [feature.properties.building_lon, feature.properties.building_lat]
-      const fragment = { id, first, last, bounds, geometry, anchor, height: feature.properties.height }
+      const { height, height_method: method, height_source_id: sourceId } = feature.properties
+      const fragment = { id, first, last, bounds, geometry, anchor, height, ...(method === 'arpav-ctrn-edifici' && { sourceId }) }
       if (!process.stdout.write(JSON.stringify(fragment) + '\n')) await once(process.stdout, 'drain')
     }
   }
