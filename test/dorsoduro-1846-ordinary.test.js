@@ -12,6 +12,7 @@ import { cityStyle } from '../src/city-style.js'
 import { domesticFacadeFor } from '../src/domestic-facades.js'
 import { featureCard } from '../src/review-reader.js'
 import { gradeColors } from '../src/review-style.js'
+import { keptClass } from './support/bake-overrides.js'
 
 globalThis.location ??= new URL('https://example.org')
 const edition = '1846'
@@ -66,7 +67,11 @@ test('Dorsoduro 1846 download matches the frozen ordinary draw and the reader gr
 })
 
 test('normal cards and grade colors agree for the released wall, roof and ridge tiers', () => {
-  for (const drawNumber of [1, 5, 10, 19]) {
+  // The 1808 parcels replace draw 1's stock wall, so the draw file keeps it as a frozen sample.
+  const [frozenId] = draw.ordinary[0]
+  assert.deepEqual(tileParts(1), [])
+  assert.equal(draw.frozen.successors[frozenId], 'epfl1808-16009')
+  for (const drawNumber of [5, 10, 19]) {
     const expected = 'CDDDDD'
     const parts = tileParts(drawNumber)
     assert.ok(parts.some(properties => properties.tier === 'wall'))
@@ -130,9 +135,13 @@ test('all six modern proxies clear the 1846 wall, roof and ridge tiles at every 
   for (const drawNumber of disputeDraws) {
     for (const zoom of [12, 13, 14, 15, 16]) {
       assert.deepEqual(tileParts(drawNumber, zoom), [], `draw ${drawNumber} at z${zoom}`)
+      // From c. 1863 the proxies return unless the 1808 parcels replace them (data/period-city/bake-overrides.json).
+      const [id] = draw.ordinary[drawNumber - 1]
       for (const edition of [editionIndex - 1, editionIndex + 1]) {
         const tiers = tileParts(drawNumber, zoom, edition).map(({ tier }) => tier)
-        assert.ok(tiers.includes('wall') && tiers.includes('roof'), `draw ${drawNumber} at z${zoom} in edition ${edition}`)
+        const kept = edition < 2 || Boolean(keptClass(edition, id))
+        assert.equal(tiers.includes('wall') && tiers.includes('roof'), kept, `draw ${drawNumber} at z${zoom} in edition ${edition}`)
+        if (!kept) assert.deepEqual(tiers, [], `draw ${drawNumber} at z${zoom} in edition ${edition}`)
       }
     }
   }

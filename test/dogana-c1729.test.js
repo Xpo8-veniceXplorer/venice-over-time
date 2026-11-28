@@ -15,7 +15,8 @@ const { MercatorCoordinate } = maplibregl
 const tile = new URL('../public/city/tiles/16/35013/23463.pbf', import.meta.url)
 const buildings = new VectorTile(new Pbf(readFileSync(tile))).layers.buildings
 const warehouse = Array.from({ length: buildings.length }, (_, index) => buildings.feature(index))
-  .filter(({ properties: p }) => p.building_id === 'osm-19269730-6bfe1bc016e5b557' && p.first === 0 && p.last === 5)
+  // From 1846 the 1808 parcels replace the modern warehouse outline.
+  .filter(({ properties: p }) => p.building_id === 'osm-19269730-6bfe1bc016e5b557' && p.first === 0 && p.last === 1)
 const wall = warehouse.find(({ properties }) => properties.tier === 'wall').toGeoJSON(35013, 23463, 16)
 const roof = warehouse.find(({ properties }) => properties.tier === 'roof')
 const title = /Dogana da Mar · belvedere/

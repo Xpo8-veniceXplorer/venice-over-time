@@ -49,7 +49,8 @@ test('the arched front fits the dated east-bank wall below the roof', () => {
 })
 
 test('both evidence cards attach the photograph to the selected frontage', () => {
-  const neighbor = active.find(({ properties: p }) => p.tier === 'wall' && p.building_id === 'osm-19269730-f6512d7715b4c8e9')
+  // The 1808 parcel that replaced the neighbouring stock wall osm-19269730-f6512d7715b4c8e9 from 1846.
+  const neighbor = active.find(({ properties: p }) => p.tier === 'wall' && p.building_id === 'epfl1808-9317')
   const roof = active.find(({ properties: p }) => p.tier === 'roof' && p.building_id === wallId)
   for (const [locale, month, grade] of [['en', 'October', 'Inferred'], ['it', 'ottobre', 'Inferito']]) {
     const card = featureCard(edition, id, locale)

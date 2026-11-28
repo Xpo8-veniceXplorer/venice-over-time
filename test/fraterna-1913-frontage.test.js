@@ -9,6 +9,7 @@ import { Color, Matrix4, OrthographicCamera, Raycaster, Vector3 } from 'three'
 import { fraternaFrontage } from '../src/fraterna-1913-frontage.js'
 import { featureCard } from '../src/review-reader.js'
 import { installSceneDoubles } from './support/scene-entry.js'
+import { wallAt } from './support/tile-walls.js'
 
 const { edge, id, wallId } = fraternaFrontage
 const tile = { x: 35015, y: 23462, z: 16 }
@@ -22,7 +23,8 @@ const active = index => features.filter(({ properties: p }) => p.first <= index 
 const at1913 = active(5)
 const host = (tier, index = 5) => active(index).find(({ properties: p }) => p.building_id === wallId && p.tier === tier)
 const [wall, roof, ridge] = ['wall', 'roof', 'ridge'].map(tier => host(tier))
-const neighbors = ['osm-19269990-181421c05162c7ab', 'osm-20223010-1716eab5c61ac19d'].map(id =>
+// From 1846 the 1808 parcel epfl1808-9205 replaces the stock neighbour osm-20223010-1716eab5c61ac19d.
+const neighbors = ['osm-19269990-181421c05162c7ab', 'epfl1808-9205'].map(id =>
   at1913.find(({ properties: p }) => p.building_id === id && p.tier === 'wall'))
 const survey = active(7).find(({ properties: p }) => p.building_id === 'ctrn-2853584-ecc1c509bd146356' && p.tier === 'wall')
 const source = /IF56361/
@@ -43,7 +45,9 @@ test('Fraterna appearance and attribution belong to one October 1912 fragment in
       assert.ok(html.includes(term), term)
     }
     assert.doesNotMatch(featureCard('1913', 'ordinary-building', locale, wall.properties), source)
-    for (const feature of [roof, ridge, ...neighbors, host('wall', 4), host('wall', 6), survey]) {
+    // In c. 1886 the 1808 parcel at the wall anchor replaces the stock wall.
+    const before = wallAt([wall.properties.building_lon, wall.properties.building_lat], 4)
+    for (const feature of [roof, ridge, ...neighbors, before, host('wall', 6), survey]) {
       assert.doesNotMatch(featureCard('1913', 'ordinary-building', locale, { ...feature.properties, facade_id: id }), source)
     }
     for (const edition of ['c1886', '1997', 'today']) {

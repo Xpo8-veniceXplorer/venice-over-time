@@ -11,11 +11,13 @@ import { attachSanSimeonFrontage } from '../src/san-simeon-frontage.js'
 
 const portico = 'osm-20804300-0bbe2e9068a1bad4'
 const rotunda = 'osm-8154422150-df3a776b84ba4d50'
+// From 1846 the bell tower is carried back as a persisted component and the 1808 parcels replace
+// the stock walls osm-20804300-466aa400f2779f56, osm-1388417330-5e41a04c513e187e and osm-18047380-a35b6bb4fae52b1c.
 const excluded = [
   'osm-1388427630-ad93f98f5abd95ec',
-  'osm-20804300-466aa400f2779f56',
-  'osm-1388417330-5e41a04c513e187e',
-  'osm-18047380-a35b6bb4fae52b1c',
+  'epfl1808-1755',
+  'epfl1808-15932',
+  'epfl1808-1760',
 ]
 const marker = /data-san-simeon-1913-evidence/
 const edition = evidenceEditionIds.indexOf('1913')
@@ -173,7 +175,8 @@ test('adjacent buildings, roof tiers and other editions lack the church inspecto
     [portico, rotunda].includes(properties.building_id))
   assert.deepEqual(excludedTiers.map(({ properties }) => properties.tier).sort(), ['ridge', 'roof', 'roof'])
   const neighbours = active.filter(({ properties }) => properties.tier === 'wall' && excluded.includes(properties.building_id))
-  assert.equal(neighbours.length, excluded.length)
+  // A parcel can reach the tile as more than one wall part.
+  assert.equal(new Set(neighbours.map(({ properties }) => properties.building_id)).size, excluded.length)
   for (const locale of ['en', 'it']) {
     for (const feature of [...neighbours, ...excludedTiers]) {
       assert.doesNotMatch(featureCard('1913', 'ordinary-building', locale, feature.properties), marker)

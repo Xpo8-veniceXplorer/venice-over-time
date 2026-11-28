@@ -47,9 +47,10 @@ test('the c. 1863 inspector describes the depicted bridge corner in English and 
 })
 
 test('the c. 1863 note belongs to the selected ground wall in that edition alone', () => {
-  const vitturi = parts.find(part => part.building_id === 'osm-20223010-5d944044b8bf9c26' &&
+  // From 1846 the 1808 parcels replace the stock walls osm-20223010-5d944044b8bf9c26 and osm-19269730-8d0259e77eb9c94d.
+  const vitturi = parts.find(part => part.building_id === 'epfl1808-8604' &&
     part.tier === 'wall' && active(part, editionIndex))
-  const malipieroBlock = tileParts(23462).find(part => part.building_id === 'osm-19269730-8d0259e77eb9c94d' &&
+  const malipieroBlock = tileParts(23462).find(part => part.building_id === 'epfl1808-8712' &&
     part.tier === 'wall' && active(part, editionIndex))
   const upper = house.filter(part => part.tier !== 'wall' && active(part, editionIndex))
   assert.ok(vitturi && malipieroBlock)

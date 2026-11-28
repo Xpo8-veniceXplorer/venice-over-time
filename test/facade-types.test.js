@@ -214,20 +214,23 @@ test('the inspector reports the drawn type at grade C with its typology sources'
   const facade = typeFacadeFor('1846', properties)
   assert.equal(facade.grade, 'C')
   assert.equal(facade.value, types.get(id).type)
-  assert.match(facade.note.en, /inferred from the wall height\./)
+  // The 1808 parcel volumes carry the pipeline's façade type.
+  assert.equal(properties.height_source, 'epfl-1808-parcels')
+  assert.equal(facade.value, properties.facade_type)
+  assert.match(facade.note.en, /The city tiles assign this type\./)
   assert.ok(facade.sourceIds.includes('lazzarini-istrian-stone'))
   const label = data.types[facade.value].label
   for (const [locale, grade] of [['en', 'C · Inferred'], ['it', 'C · Inferito']]) {
     const card = featureCard('1846', 'ordinary-building', locale, properties)
     assert.ok(card.includes(`${label[locale]} · ${grade}`), locale)
-    // The whole-wall grade stays with the ordinary-building record, as in the grade map.
-    assert.match(card, /<dt>(?:Appearance|Aspetto)<\/dt><dd><details><summary>D · /)
+    // The whole-wall grade is the parcel's own appearance grade, as in the grade map.
+    assert.match(card, new RegExp(`<dt>(?:Appearance|Aspetto)</dt><dd><details><summary>${properties.appearance_grade} · `))
     assert.ok(card.includes('https://opac.sbn.it/bid/'))
   }
   // A wall without a drawn strip, or after teardown, reports the type it would draw with.
   const undrawn = walls.find(({ properties: p }) => typeFacadeEligible('1846', p) && !types.has(p.building_id))
   assert.ok(undrawn)
-  assert.equal(typeFacadeFor('1846', undrawn.properties).value, inferFacadeType(undrawn.properties))
+  assert.equal(typeFacadeFor('1846', undrawn.properties).value, facadeTypeFor(undrawn.properties).type)
   dispose()
   assert.equal(typeFacadeFor('1846', properties).value, types.get(id).type)
 })
@@ -236,8 +239,8 @@ test('a building keeps the type it first draws with, whatever tiles load and in 
   const cases = [
     // The anchor part is whole in 35009, and another part lies in 35010.
     ['today', 'osm-23827960-29248c1918f3cdab', 35009, 35010, 23464],
-    // Whole in 35010, where its anchor lies, and cut in 35009.
-    ['1846', 'osm-18047380-4235ff7623a260db', 35010, 35009, 23463],
+    // An 1808 parcel whole in 35010, where its anchor lies, and cut in 35009.
+    ['1846', 'epfl1808-3488', 35010, 35009, 23463],
     // The anchor lies in 35019, and no tile holds the anchor part uncut.
     ['today', 'osm-19222710-9baaca4d3d59c621', 35019, 35018, 23464],
   ]

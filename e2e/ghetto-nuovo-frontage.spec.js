@@ -2,12 +2,18 @@ import { expect, test } from '@playwright/test'
 
 const wall = 'osm-22985720-c726e98f86a3f8f3'
 const memorial = 'osm-918676790-613b6fd1ef402241'
+// The 1997 and Today height pipelines raise the house north of the wall into these views.
+const neighbour = 'osm-19269730-e7f7cb324a58f165'
 const camera = 'view=3d&place=ghetto-novo&cam=12.32656,45.44547,18.00,60,315'
+const picks = {
+  today: [[620, 278, wall], [683, 332, neighbour], [591, 321, neighbour]],
+  1997: [[632, 272, wall], [683, 332, memorial], [591, 321, neighbour]],
+}
 
-for (const [path, frontY, picks, photographDate, todayLimits, comparisonLimits] of [
-  ['/', 315, [[620, 278, wall], [683, 332, memorial], [591, 321, wall]], '22 May 2014', 'Dimensions, surround material and exact colours remain unresolved.',
+for (const [path, frontY, photographDate, todayLimits, comparisonLimits] of [
+  ['/', 315, '22 May 2014', 'Dimensions, surround material and exact colours remain unresolved.',
     'The openings, finishes and colours of the elevation on 17 September 1997 remain unresolved.'],
-  ['/it/', 315, [[620, 278, wall], [683, 332, memorial], [591, 321, wall]], '22 maggio 2014', 'Restano da verificare dimensioni, materiale delle cornici e colori esatti.',
+  ['/it/', 315, '22 maggio 2014', 'Restano da verificare dimensioni, materiale delle cornici e colori esatti.',
     'Restano da verificare aperture, finiture e colori del prospetto al 17 settembre 1997.'],
 ]) {
   test(`Ghetto Nuovo apartment wall picks show the evidence for each edition (${path})`, async ({ page }) => {
@@ -17,7 +23,7 @@ for (const [path, frontY, picks, photographDate, todayLimits, comparisonLimits] 
       await page.goto(`${path}?era=${era}&${camera}`)
       await expect(page.locator('#geography')).toHaveAttribute('aria-busy', 'false')
 
-      for (const [x, y, id] of picks) {
+      for (const [x, y, id] of picks[era]) {
         await page.mouse.click(x, y)
         await expect(dialog.locator('.record-id')).toHaveText(`${era} / ${id}`)
         await expect(frontage).toHaveCount(0)
@@ -44,6 +50,7 @@ test('the adjacent 1913 frontage keeps its own evidence', async ({ page }) => {
   await expect(page.locator('#geography')).toHaveAttribute('aria-busy', 'false')
   await page.mouse.click(640, 315)
   const dialog = page.getByRole('dialog')
-  await expect(dialog.locator('.record-id')).toHaveText(`1913 / ${wall}`)
+  // From 1846 the 1808 parcel stands where the modern apartment wall is drawn later.
+  await expect(dialog.locator('.record-id')).toHaveText('1913 / epfl1808-12874')
   await expect(dialog.locator('[data-ghetto-nuovo-frontage]')).toHaveCount(0)
 })

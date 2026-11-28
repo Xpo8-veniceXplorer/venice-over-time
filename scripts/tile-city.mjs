@@ -55,14 +55,15 @@ try {
         // Resolve dated evidence after clipping so an edition split leaves
         // the spatial index and simplification of every other wall intact.
         const features = tile.features.flatMap(feature => {
-          const { ordinary_variants, spire_apex, ...tags } = feature.tags
+          // The roof bake reads the ridge bearing. The tiles do not need it.
+          const { ordinary_variants, spire_apex, ridge_deg, ...tags } = feature.tags
           if (spire_apex !== undefined && heights) {
             if (!heights.has(feature)) return []
             tags.height = heights.get(feature)
           }
           return ordinary_variants
             ? ordinary_variants.map(variant => ({ ...feature, tags: { ...tags, ...variant } }))
-            : spire_apex === undefined ? [feature] : [{ ...feature, tags }]
+            : spire_apex === undefined && ridge_deg === undefined ? [feature] : [{ ...feature, tags }]
         })
         const buffer = fromGeojsonVt({ buildings: { features } }, { extent, version: 2 })
         writeFileSync(join(column, `${y}.pbf`), buffer)

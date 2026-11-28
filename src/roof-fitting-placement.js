@@ -3,6 +3,7 @@ import rules from '../data/roof-fitting-rules.json' with { type: 'json' }
 import { domesticFacadeFor } from './domestic-facades.js'
 import { appearanceFor } from './period-materials.js'
 import { isRialtoNonHouse } from './rialto-ordinary-finishes.js'
+import { noFacade, ordinarySources } from './stock-sources.js'
 
 const { MercatorCoordinate } = maplibregl
 const tileCount = 2 ** 16
@@ -75,10 +76,10 @@ function inside(polygon, lng, lat) {
 export function ordinaryRoofFitting(wall, eraId, origin, scale, roofHeight, reserved,
   defaultFacade = appearanceFor(eraId).facade.value) {
   const { building_id: id, building_lon: lng, building_lat: lat, height: wallHeight, landmark_anchor: landmark,
-    roofless, height_source: source } = wall.properties
+    roofless, height_source: source, facade_type: facadeType } = wall.properties
   const { minimumWallHeight, maximumWallHeight, maxRoofRise } = rules.placement
   if (!id || reserved.has(id) || landmark || roofless ||
-      !['atlas-modern-massing', 'arpav-ctrn-edifici'].includes(source) ||
+      !ordinarySources.includes(source) || facadeType === noFacade ||
       !(wallHeight >= minimumWallHeight && wallHeight <= maximumWallHeight) ||
       !Number.isFinite(lng) || !Number.isFinite(lat) ||
       isRialtoNonHouse(id)) return

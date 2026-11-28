@@ -2,6 +2,7 @@ import accademiaConnections from '../data/accademia-platform-connections.json' w
 import ferryPiers from '../data/ferry-pier-evidence.json' with { type: 'json' }
 import fishMarket from '../data/district-work/san-polo-market-1886-1913.json' with { type: 'json' }
 import arsenale from '../data/district-work/castello-c1886-arsenale.json' with { type: 'json' }
+import eventSurfaces from '../data/period-city/event-surfaces.json' with { type: 'json' }
 import { giudecca1846Revisions } from './giudecca-1846-evidence.js'
 import { giudecca1863Revisions } from './giudecca-1863-evidence.js'
 import { cadastre1808 } from './cadastre-1808.js'
@@ -222,7 +223,22 @@ addReference('redentore-osm-site', 'Il Redentore', 'OpenStreetMap · way 1548566
       'La chiesa attuale localizza il sito e permette di individuare le due porzioni di volume moderno omesse per il 1500.'),
   })
 
+// Water and ground that the dated event list adds to 1846–1913 (scripts/period_city/bake.py).
+const eventRevisions = Object.fromEntries(eventSurfaces.map(row => {
+  const sourceId = addReference('period-city-event-' + row.event, row.source.title, '', row.source.url)
+  const range = row.earliest === row.latest ? String(row.earliest) : `${row.earliest}–${row.latest}`
+  const event = { id: 'period-city-' + row.event, earliest: row.earliest, latest: row.latest, title: row.title, sourceIds: [sourceId],
+    status: row.dateGrade === 'A' ? 'contemporary-record' : 'lead',
+    note: bi(`The dated event list places this change in ${range}, with date grade ${row.dateGrade}.`,
+      `L’elenco degli eventi datati colloca questa trasformazione nel ${range}, con grado della data ${row.dateGrade}.`) }
+  return [row.id, {
+    ...revision(row.area, row.first, row.last, row.title.en, row.title.it, ['cadastre-1808', sourceId], [event], bi(row.note.en, row.note.it)),
+    grades: { position: 'C', footprint: 'C', height: 'N', roof: 'N', appearance: 'C', date: row.dateGrade },
+  }]
+}))
+
 export const revisions = {
+  ...eventRevisions,
   ...waterfrontRevisions,
   ...giudecca1846Revisions,
   ...giudecca1863Revisions,

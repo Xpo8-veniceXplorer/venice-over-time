@@ -27,6 +27,12 @@ import { santaCroceFrontage } from './santa-croce-c1729-frontage.js'
 import { hasSanLucaFrontage, sanLucaFrontage } from './san-luca-frontage.js'
 import { marketRoof1997 } from './san-polo-market-1997.js'
 
+/** The evidence key and attribute grades that a pipeline wall passes to its roof picks. @param {Record<string, any>} properties */
+function pipelineTags(properties) {
+  return Object.fromEntries(['evidence_id', 'event_ids', 'position_grade', 'footprint_grade', 'height_grade', 'roof_grade',
+    'appearance_grade', 'date_grade'].filter(key => properties[key] !== undefined).map(key => [key, properties[key]]))
+}
+
 const registeredFacadeWalls = new Map([
   [fregnanCourtyard.id, fregnanWallId],
   [pontePiccoloFrontage.id, pontePiccoloFrontage.wallId],
@@ -267,6 +273,15 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
     return owner && owners.every(wall => wall.properties.building_id === owner.properties.building_id) ? owner : undefined
   }
 
+  function wallUnderRoofInterior(roof, map) {
+    // A quantized eave can overhang the wall. Sample the interior of the same roof triangle.
+    if (!(roof.object instanceof THREE.Mesh) || !roof.face) return
+    const { a, b, c } = roof.face
+    const position = roof.object.geometry.getAttribute('position')
+    const center = new THREE.Triangle().setFromAttributeAndIndices(position, a, b, c).getMidpoint(new THREE.Vector3())
+    return wallUnderRoof(roof, map, roof.object.localToWorld(center))
+  }
+
   function extrusionsForVisibleMesh(point, map, hit, wallId) {
     const layers = ['city-buildings', 'city-roofs', 'city-ridges'].filter(layer => map.getLayer(layer))
     const features = map.queryRenderedFeatures([point.x, point.y], { layers })
@@ -468,14 +483,7 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
       if (eraId === 'today' && wall?.layer.id === 'city-buildings' && wall.properties.building_id === formentiSouthWallId) {
         const roof = pick(point, canvas, part => part.userData.ordinaryReviews)
         if (roof && !extrusionBeforeMesh(wall, roof, localToMercator)) {
-          let owner = wallUnderRoof(roof, map)
-          if (!owner && roof.object instanceof THREE.Mesh && roof.face) {
-            // A quantized eave can overhang the wall. Sample the interior of the same roof triangle.
-            const { a, b, c } = roof.face
-            const position = roof.object.geometry.getAttribute('position')
-            const center = new THREE.Triangle().setFromAttributeAndIndices(position, a, b, c).getMidpoint(new THREE.Vector3())
-            owner = wallUnderRoof(roof, map, roof.object.localToWorld(center))
-          }
+          const owner = wallUnderRoof(roof, map) ?? wallUnderRoofInterior(roof, map)
           return { building_id: owner?.properties.building_id, tier: 'roof' }
         }
       }
@@ -514,26 +522,33 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
       if (gradenigoWall && hit.object.userData.gradenigoFrontage) return { ...gradenigoWall.properties, gradenigoFrontage: true }
       const review = hit.object.userData.ordinaryReviews.find(range =>
         hit.faceIndex >= range.start && hit.faceIndex < range.end)
+      const under = wallUnderRoof(hit, map)?.properties
       if (eraId === 'c1863' || !review) {
         // A neighbor can be first along the click ray behind the visible ridge.
-        const owner = review?.id ?? wallUnderRoof(hit, map)?.properties.building_id
+        const owner = review?.id ?? under?.building_id
+        // Pipeline roofs keep the evidence key and grades of the wall they cover.
+        const evidence = under && under.building_id === owner ? pipelineTags(under) : {}
         if (resolveOrdinaryRoof && eraId !== '1846') {
           if (!owner) {
             // Quantized eaves can project just outside the footprint. Use the visible vector roof.
             const vectorRoof = features.find(feature => ['city-roofs', 'city-ridges'].includes(feature.layer.id))
             if (vectorRoof?.properties.building_id) return { ...vectorRoof.properties, schematicRoof: true }
+            const inner = wallUnderRoofInterior(hit, map)?.properties
+            if (inner) return { ...pipelineTags(inner), building_id: inner.building_id, tier: 'roof', schematicRoof: true }
           }
-          return { building_id: owner, tier: 'roof', schematicRoof: true }
+          return { ...evidence, building_id: owner, tier: 'roof', schematicRoof: true }
         }
         const frontWall = features.find(feature => feature.layer.id === 'city-buildings')
         if (owner && (resolveOrdinaryRoof || owner === parcel2091WallId || frontWall?.properties.building_id === parcel2091WallId ||
             marketRoof1997(eraId, frontWall?.properties.building_id))) {
-          return { building_id: owner, tier: 'roof', schematicRoof: true }
+          return { ...evidence, building_id: owner, tier: 'roof', schematicRoof: true }
         }
       }
       if (eraId === 'c1886' && review?.id !== parcel2091WallId) return
       if (review) {
-        return { building_id: review.id, tier: 'roof', ordinary_review: review.profile, wall_height: review.wallHeight, ...review.surface }
+        // The roof bake records the wall's evidence, since a quantized eave can lie outside the vector wall.
+        const evidence = review.tags ?? (under && under.building_id === review.id ? pipelineTags(under) : {})
+        return { ...evidence, building_id: review.id, tier: 'roof', ordinary_review: review.profile, wall_height: review.wallHeight, ...review.surface }
       }
       // Resolve unreviewed roofs where the ordinary wall fallback would select a photographed frontage.
       const firstBuilding = features.find(feature => feature.layer.id === 'city-buildings')

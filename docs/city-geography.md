@@ -1,6 +1,6 @@
 # Rebuilding the dated geography
 
-The eight scenes use a shared OpenStreetMap extract for schematic building fabric. The generator joins outlines across source tile boundaries, preserves taller overlapping building parts, and clips ordinary buildings around separately modeled sites and period water. Today uses individual ARPAV survey footprints and eaves where the outlines agree with the modern building fabric. Dated polygons and lines describe selected earlier canals, basins, reclaimed islands and railway works. See the [survey evidence](city-survey-evidence.md) and [edition sources](city-sources.md).
+The eight scenes use a shared OpenStreetMap extract for schematic building fabric. From 1846 to 1913 the EPFL 1808 parcel volumes replace it inside the six sestieri, and 1997 and Today take the pipeline heights. [Integration, overrides and dated events](period-city.md#in-the-city-bake) The generator joins outlines across source tile boundaries, preserves taller overlapping building parts, and clips ordinary buildings around separately modeled sites and period water. Today uses individual ARPAV survey footprints and eaves where the outlines agree with the modern building fabric. Dated polygons and lines describe selected earlier canals, basins, reclaimed islands and railway works. See the [survey evidence](city-survey-evidence.md) and [edition sources](city-sources.md).
 
 The two rectangular roofs west of the Accademia crossing are present-day ACTV boarding platforms. The source extract grouped their roofs with buildings, which produced two houses in the 1846 open-channel view. The city and roof bake excludes these two footprints from historical masonry across the seven historical editions. The August 1996 orthophoto shows waterfront activity, but the precise configurations and heights of both contemporary shelters in the historical editions remain unverified. The Today view retains their schematic volumes. [Western platform](https://www.openstreetmap.org/way/138842534) · [Eastern platform](https://www.openstreetmap.org/way/138842420)
 
@@ -10,16 +10,18 @@ The c. 1886 Pescheria shows the legible band of the iron canopy as a flat projec
 
 In September 1997 the model replaces the compound Pescaria proxy with separate roofs for the retail Stalon beside the Rio de le Becarie and the wholesale Pescheria at the Grand Canal. The August 1996 and July 1998 aerials support the two main envelopes, the open break and the approximately 038° Stalon ridge trend. The wholesale roof uses a short hipped ridge along the canal frontage, with the 1908 and 1915 views as form comparisons. The 5 m walls carry the stock display height. Exact roof edges, ridge endpoints, pitch, eaves, covering, colours, façades and ground walls remain grade D. The chooser resolves the frozen San Polo row 24 to both roofs in 1997. [Roof evidence and versioned comparison outlines](../data/district-work/san-polo-market-1997.json)
 
-Run the following commands at the repository root after installing the Node dependencies. The Python scripts use Shapely 2.2.0. Both output sets must be generated from the same intermediate file so buildings and roofs agree at each date.
+Run the following commands at the repository root after installing the Node dependencies. The Python scripts use Shapely 2.2.0. Both output sets must be generated from the same intermediate file so buildings and roofs agree at each date. The first run downloads the pinned EPFL 1808 geometries and register entries into the ignored `.cache/` directory and checks their SHA-256.
 
 ```sh
 uv run --with 'shapely==2.2.0' python scripts/city-geography.py --keep-buildings
 uv run --with 'shapely==2.2.0' python scripts/roofscape-build.py
+node scripts/shore-tiles.mjs
+node scripts/period-city-draws.mjs
 rm .city-buildings.geojson
 npm test
 ```
 
-Commit the revised surface file and building tiles under `public/city/` together with the affected roof chunks and index under `public/roofscape/`. The temporary GeoJSON is only needed for the bake. The running atlas loads the resulting assets from its own static host.
+Commit the revised surface file, shore lines and building tiles under `public/city/` together with the affected roof chunks and index under `public/roofscape/`. Commit the bake records under `data/period-city/` (`bake-overrides.json`, `tile-evidence.json` and `event-surfaces.json`), the ordinary review downloads, and the fixed draws in `public/reviews/building-draws.json` with the district audit pins that the last command updates. The temporary GeoJSON is only needed for the bake. The running atlas loads the resulting assets from its own static host.
 
 The checked-in ARPAV snapshot makes the city bake independent of the live service. These commands refresh the snapshot and the aerial flight-date checks.
 

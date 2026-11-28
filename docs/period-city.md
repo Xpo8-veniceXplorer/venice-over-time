@@ -44,3 +44,82 @@ The export has **14 carried-back heights, 3,713 neighbouring estimates and 12,22
 The two Austrian concordance observations marked `match` supply grade A footprint and grade B position in this export. Their notes restrict the agreement to the principal plan and point to the sheet references. The San Marco II comparison has a 3.94 m P90 on three held-out points, and the Dorsoduro VI comparison has no local metric registration. Dorsoduro VI also shows lots 1943–1945 subdividing 1808 parcel 14636 by Calle Gambara. Its grade-C export, `epfl1808-5162`, keeps the licensed 1808 outline and records the observed subdivision, whose physical extent and date remain unresolved. Published comparisons at San Polo and Santa Croce leave whole-outline correspondences unresolved. All other grades are C. [Rialto and Accademia concordance](rialto-accademia-parcel-check.md) · [San Polo and Santa Croce checks](cadastre.md#santa-croce-iii-and-san-polo-ii-comparisons)
 
 EPFL reports weaker alignment at water edges. Independent sheet-by-sheet registration, exact dates of individual Austrian corrections, and written reproduction clearance remain open. The export uses licensed EPFL coordinates and cites the Austrian archive. Its gzip is **1,036,753 bytes**. [Alignment and archive clearance](cadastre.md)
+
+## In the city bake
+
+`scripts/city-geography.py` draws these parcels in 1846, c. 1863, c. 1886 and 1913 inside the six sestieri, and gives 1997 and Today the heights from the [modern pipeline](period-city-modern.md). [`scripts/period_city/bake.py`](../scripts/period_city/bake.py) does the integration. It writes [`bake-overrides.json`](../data/period-city/bake-overrides.json), which records the class of every stock wall it kept, the parcels each event removed and the walls that keep their earlier massing in 1997 and Today. Each pipeline wall carries `height_source`, the six attribute grades, `facade_type` and an `evidence_id`. The key resolves its bilingual note and per-attribute sources in [`tile-evidence.json`](../data/period-city/tile-evidence.json), which the inspector reads.
+
+| Edition | Pipeline walls | `height_source` | Kept with earlier massing |
+| --- | --- | --- | --- |
+| 1846–1913 | 15,431 parcel wall runs from 15,062 of the 15,950 records | `epfl-1808-parcels` | See the next table |
+| 17 September 1997 | 6,101 stock IDs | `period-city-1997` | 92 walls: 55 landmarks and dated stock, 24 signed individual reviews and 13 with their own records |
+| Today | 5,852 stock IDs. CTRN survey walls are unchanged | `period-city-today` | 179 walls: 106 Rialto pilot finishes, 50 landmarks, dated stock and the market, and 23 with their own records |
+
+Of the 888 parcel records that draw no wall, 262 lie mostly under kept walls, 272 under landmark cutouts, dated water or masks, 288 are cut to slivers under the 18 m² floor for cut parts (whole records need 4 m²), and 66 are removed by dated events from 1846. Parcels whose 1808 register entry lists a church, bell tower, oratory or chapel take `facade_type: none`, and their note says so. Thirteen 1997 stock IDs have no 1997 pipeline row, so they carry the Today estimate back, and their note says so.
+
+**Grades.** Parcel walls keep the pipeline's six grades. The modern pipeline labels a measured CTRN eaves A in Today and B in 1997, and an OSM height B. The atlas publishes all of these at C: its survey evidence grades CTRN carried forward to Today C, the accuracy standard grades persistence from a later survey C, and an OSM tag measures less closely than the survey. The 1997 position, footprint, roof, appearance and date grades follow the 1997 pipeline. The signed Dorsoduro and Santa Croce 1997 packets keep their own grades for every attribute except height, which the pipeline supersedes. The review hook in [`scripts/ordinary_review.py`](../scripts/ordinary_review.py) records the pipeline height in each wall model of their downloads. Where the Today lookup has only a block or type median for a component that the extract tags at 20 m or more, the wall keeps the tagged height (`height_method: osm-render-height`, grade C). This applies to 124 church, tower and palace components.
+
+### Stock kept in 1846–1913
+
+The bake classifies each modern stock wall in each edition. Counts are for 1846 and 1913.
+
+| Class | 1846 | 1913 | Treatment |
+| --- | ---: | ---: | --- |
+| Retired | 4,011 | 4,004 | Replaced by the parcels |
+| Outside the 1808 coverage | 736 | 743 | Giudecca, Sacca Fisola, San Giorgio Maggiore, San Michele, the Stazione Marittima and the Sant’Elena trace keep their stock walls and scenes. The cadastre does not map them |
+| On ground made after 1808 | 76 | 116 | Less than half of the outline lies on 1808 register land, for example the port and rail yards. No parcel exists there |
+| Individual treatment | 284 | 297 | Evidence cards, frontage modules, held walls, Giudecca and Grassi garden dispositions, appearance and evidence records, the 1913 Frari and San Giorgio wall variants, the Biennale pavilion reviews, and 277 listed domestic façades from the 1808 Sommarioni (cohorts and matched parcel edges) |
+| Dated and landmark stock | 27 | 27 | Walls with a dated first edition in the bake (Procuratie Vecchie and Nuove, Clock Tower wings, Libreria, Ala Napoleonica and the La Fenice theatre parts), the 1846 Carmini church, the c. 1863 Fondaco dei Turchi relief wall and the 1913 Camerlenghi frontage |
+| Dated construction | 28 | 27 | Stock inside the dated site of the Macello di San Giobbe (1841–43) and the Ala Napoleonica (1810–66). Today height. The date row takes its grade and source from the event |
+| Carried back | 475 | 473 | Components inside an 1808 church, bell-tower or chapel parcel, slender towers of at least 20 m on register land, and components of at least 20 m inside one 1808 parcel. The storey rule describes housing, so they take their Today height (grade C) and the parcel remainder keeps its pipeline height |
+
+Kept walls, special volumes and landmarks cut the parcels where they stand. The parcels also take the dated water and ground surfaces, the landmark cutouts and each edition's water: modern water less dated ground, plus dated water. The masks that only hide the modern extract's later neighbourhoods (Santa Marta and the rail yards, the ACTV platforms, Teatro Verde, Molino Stucky and the Corderie) do not apply to the parcels.
+
+### Overrides
+
+| Override | Edition | What the bake does now |
+| --- | --- | --- |
+| `omit_stock` San Marco draw 29 (Grassi theatre) | 1913 | The omitted footprint masks the parcels, so the garden stays open |
+| `omit_stock` Dorsoduro 1846 dispositions (six sites) | 1846 | Masks. The frozen Dorsoduro sample keeps its download |
+| `omit_stock` Carmini lantern and shaft | 1846 | Masks under the Carmini tower model. The church wall is kept |
+| `omit_stock` Zecca roof part | c. 1886 | Mask over the open court |
+| `omit_stock` Giudecca scenes and the 1913 Giudecca audit | 1846, c. 1863, 1913 | Unchanged, outside the coverage |
+| `wall_variant` Frari crown and shaft, San Giorgio crossing | 1913 | Kept as landmark anchors. The parcels are cut around them |
+| Castello 1913 ordinary review | 1913 | Of its 1,068 block and unlocated walls, 849 are retired. 107 are carried back with pipeline values, lose the placeholder review on the tiles and in the reader, and are listed under `supersededInBake` in the download. 112 keep the review: 59 on post-1808 ground, 45 with individual treatment and 8 outside the coverage. The two Biennale pavilions are kept. Its five omissions mask the parcels |
+| Dorsoduro and Santa Croce 1997 reviews | 1997 | IDs persist. Pipeline height, packet grades for the other attributes. Named profiles and walls with a signed disposition keep their massing |
+| [Post-1997 inventory](../data/period-city/post-1997.json) `omit` entries | 1997 | The 1997 pipeline has no record for them, so they draw nothing in 1997 instead of carrying the Today estimate back: the Marittima People Mover station (opened 2010), the Isonzo terminal and the northeast Tronchetto building (`omittedIn1997`). The Santa Croce 1997 download lists the two it reviewed under `omittedInBake`. The Tronchetto market ferry cover first appears in Today already |
+| Dorsoduro 1846 fixed sample | 1846 | Its stock walls are retired except draws with matched parcel edges. The draw file marks them frozen |
+| Pensieri street, Castello c. 1886 ropewalk, Pescheria, transport volumes, Giudecca 1997 trim, San Giorgio 1997 tower, La Fenice | All | Unchanged. They cut the parcels where they stand |
+| First editions of the Piazza stock, Libreria and ferry platforms | 0–7 | Unchanged |
+| Landmark silhouettes and domes, San Polo market 1997, parcel 2091 lane roof, Formenti South Today, ex-Fregnan envelope, San Giorgio tower | 1997, Today | Keep their massing |
+
+### Dated events
+
+The bake reads [`events.json`](../data/period-city/events.json) and [`event-ways.json`](../data/period-city/event-ways.json), the OpenStreetMap ways the events name (fetched 27 November 2026, ODbL). Each change follows its `effect` slots. Walls, with their roofs and ridges, cite events in `event_ids`: a parcel cites a demolition in the editions where it still stands and a street cut in the editions after it. The dated water also masks the modern stock in its editions. The new dated surfaces are listed in [`event-surfaces.json`](../data/period-city/event-surfaces.json).
+
+| Event | Application |
+| --- | --- |
+| `strada-nova-cut`, `via-xxii-marzo-cut` | From c. 1886 the parcels are cut by the mapped street, the Strada Nova at its tagged 10 m width. The cut parcels cite the event |
+| `campo-manin-san-paternian`, `santa-lucia-church-demolished` | The named 1808 church, campanile and court parcels are removed from their after slots |
+| `santa-lucia-first-station` | Parcels lying mostly inside the traced c. 1886 yard extent are removed from c. 1863. The station building itself has no usable footprint |
+| `granai-di-terranova-demolished`, `santa-croce-church-demolished`, `san-basilio-demolished` | Parcels lying mostly inside the Giardini Reali, the Giardini Papadopoli and Campo San Basegio are removed from 1846. The campo misses San Basilio, so the Sommarioni entries for the church and its campanile (geometries 15982 and 15983) identify those parcels |
+| `macello-san-giobbe`, `ala-napoleonica-built` | Parcels inside the dated site are removed and the stock inside it is kept from 1846 |
+| Canal fills after 1846: Ognissanti, Ca’ Canal, Gesù e Maria, Sant’Agnese south, Rio Morto, Rio dei Sechi, Isola San Giacomo, Sant’Andrea at Piazzale Roma | The 1808 water polygon (or, where none is named, the 1808 water under the present street) becomes dated water in the before slots from 1846 |
+| `rio-novo-cut`, `rio-de-la-crea-reopened` | The present water on 1808 land stays ground before the cut (1846–1913) or the reopening (1846–1997) |
+| `giardini-napoleonici-*`, `arsenale-*`, `sant-elena-first-reclamation`, `pescheria-*`, Sacca Fisola and San Biagio | Already in the bake's dated surfaces and volumes |
+
+### Known conflicts and decisions
+
+- **Arsenale Piemonte dock, 1913.** Kept as baked. The event defaults to *before*, but the reviewed Castello 1913 inspector record grades the modern slot D and leaves the 1903–17 works open. Changing the land and water needs a dated record of the works.
+- **Rio Morto, 1851 or 1915.** The bake follows the event default, 1915, and shows the canal from 1846 to 1913, using the 1808 water polygon `way/21977`. The 1808 register maps it as water, so no parcel stands there either way. The 1846, Ettling, Wagner & Debes and Baedeker plans would settle it.
+- **Do Ponti streets, 1846.** Both reaches follow the event default (filled in 1818). The bake already shows the streets and the 1808 register has no buildings on them, so nothing changes.
+- **Sant’Elena islet.** Kept as baked. The `historic-santelena-islet` trace lies 312 m west-southwest of the church (OSM way 138800732), which stands in the masked water of 1846–1913. The cadastre does not cover the island, and the 1920s fill polygon in the event list follows the current trace, so moving it needs a registered plan of the island.
+- **Piazzale Roma and the western lagoon.** The dated water `pedestrian-terminal-before-road` (1500–1913) covers 58 parcels (9,423 m²) that the 1808 register maps as buildings, and `western-lagoon-before-port` (1500–c. 1863) covers parts of six. The bake keeps the reviewed water and clips the parcels. A dated plan of the Santa Chiara and Sant’Andrea shore would settle it.
+
+### Open items
+
+- Constructions without a usable footprint: the c. 1863 Santa Lucia station (only the yard extent is traced, which now clears the parcels), the Cotonificio Veneziano (a node) and the Palazzo dell’Esposizione (a guidebook site mark). No geometry is invented.
+- The Napoleonic demolitions of Corpus Domini, Santa Maria dei Servi and Santa Marina are not yet in the event list, so their 1808 parcels still stand in 1846.
+- Ordinary stock outside the 1808 coverage and on post-1808 ground keeps placeholder heights in 1846–1913 (751 and up to 116 IDs).
+- 842 fixed draws in 1846–1913 now refer to retired walls. [`building-draws.json`](../public/reviews/building-draws.json) marks them frozen per packet and names the parcel now at each anchor, and the sample chooser opens it. The Santa Croce 1913 audit pins the earlier draw as `frozenDraw`, because the packet gained six mandatory canal and ground records. The San Marco, San Polo and Giudecca 1913 audits keep their rows. New draws follow in the next wave.
+- The Dorsoduro Today audit recorded placeholder heights for its grade-D draws. The tiles now carry the Today estimates.

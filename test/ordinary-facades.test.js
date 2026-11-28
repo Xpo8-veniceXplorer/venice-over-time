@@ -449,11 +449,13 @@ test('Today draws and picks the four photographed levels on the exact Ramo Quint
   const tile = { x: 35009, y: 23463, z: 16 }
   const features = buildingTile(tile)
   const wall = featureFor(features, house.wallId, 7)
-  assert.equal(wall, features[121])
   const coordinates = ([x, y]) => new MercatorCoordinate(x / extent, y / extent).toLngLat().toArray()
   assert.deepEqual(wall.geometry.coordinates[0].slice(2, 4), [coordinates(house.start), coordinates(house.end)])
-  assert.deepEqual(features[120].geometry, wall.geometry)
-  assert.equal(features[120].properties.appearance_grade, 'D')
+  // The signed 1997 wall shares the Today outline and keeps its review grades.
+  const wall1997 = featureFor(features, house.wallId, 6)
+  assert.notEqual(wall1997, wall)
+  assert.deepEqual(wall1997.geometry, wall.geometry)
+  assert.equal(wall1997.properties.appearance_grade, 'D')
 
   const scene = new Scene()
   const map = mapWith(features, 16)
@@ -1636,10 +1638,11 @@ test('parcel 2091 illustrates only the west lane face with the shipped adjoining
   const house = featureFor(features, id, 2)
   const roof = featureFor(features, id, 2, 'roof')
   const today = featureFor(features, id, 7)
-  const opposite = featureFor(features, 'osm-18041640-b6933ad9a9ee9524', 2)
+  // From 1846 the 1808 parcels replace the opposite and south stock walls across the lane.
+  const opposite = featureFor(features, 'epfl1808-6931', 2)
   const north = featureFor(features, 'osm-4514402262-b35e76efb527ef26', 2)
   const east = featureFor(features, 'osm-20223010-aae9f2d4f2aabcbd', 2)
-  const south = featureFor(features, 'osm-1388006700-ceeae8ad5c611b94', 2)
+  const south = featureFor(features, 'epfl1808-6929', 2)
   const grid = ({ x, y }) => [Math.round(x * extent), Math.round(y * extent)]
   const ring = house.geometry.coordinates[0].map(point => grid(MercatorCoordinate.fromLngLat(point)))
   const westEdge = [[143417116, 96100804], [143417144, 96100764]]

@@ -148,11 +148,12 @@ test('other editions, roof picks and neighbouring walls keep their original evid
     }
     for (const id of [
       camerlenghiId,
-      'osm-19269730-cb6b657f785ee5e4', // Ca’ Zago
-      'osm-4492681122-e94c03d0634ccd76', // Across Campiello del Remer
-      'osm-4492680682-030777197ace4277', // Palazzo Remer
-      'osm-20223010-acec60adca61cc28', // Palazzo Civran
-      'osm-19269990-4106f75f65e8a11a', // Casa Perducci
+      // From 1846 the 1808 parcels replace the stock walls named after each house.
+      'epfl1808-7875', // Ca’ Zago, formerly osm-19269730-cb6b657f785ee5e4
+      'epfl1808-7855', // Across Campiello del Remer, formerly osm-4492681122-e94c03d0634ccd76
+      'epfl1808-7854', // Palazzo Remer, formerly osm-4492680682-030777197ace4277
+      'epfl1808-7832', // Palazzo Civran, formerly osm-20223010-acec60adca61cc28
+      'epfl1808-7825', // Casa Perducci, formerly osm-19269990-4106f75f65e8a11a
       'osm-20658890-61c0d28e6ef70ec8', // Ca’ Ruzzini
     ]) {
       const wall = walls.find(({ building_id }) => building_id === id)

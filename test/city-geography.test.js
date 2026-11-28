@@ -582,9 +582,10 @@ test('the c. 1886 canopy and 1913 Pescheria retain their separate dated geometry
   assert.deepEqual(wallsAt(openGround, 5), [])
   assert.deepEqual(wallsAt(loggia, 4), [])
   assert.deepEqual(wallsAt(loggia, 5), [loggiaId])
-  assert.deepEqual(wallsAt(stalon, 4), ['osm-19269730-14165384c0729b4b'])
+  // The older Stalon area keeps its 1808 parcel in c. 1886, and the 1913 envelope replaces it.
+  assert.deepEqual(wallsAt(stalon, 4), ['epfl1808-150'])
   assert.deepEqual(wallsAt(stalon, 5), [stalonId])
-  for (const edition of [4, 5]) assert.deepEqual(wallsAt(nearbyBuilding, edition), ['osm-18041640-00867737931da28c'])
+  for (const edition of [4, 5]) assert.deepEqual(wallsAt(nearbyBuilding, edition), ['epfl1808-152'])
 })
 
 test('the Redentore locator belongs to the 1500 reconstruction', () => {

@@ -128,14 +128,25 @@ async function checkFixedPacketAudits(origin, prefix, inventories, json) {
       const audit = await json(url)
       const draw = draws.packets.find(packet => packet.area === areaId && packet.eraId === eraId)
       const [population, ordinaryCount, mandatoryCount] = fixedPacketCounts[key]
-      assert.deepEqual(audit.draw, {
-        run: draws.run, sha256: createHash('sha256').update(drawBytes).digest('hex'),
+      // A frozen audit pins the published draw it reviewed. The current packet keeps its ordinary
+      // rows and may add mandatory records, such as dated surfaces from a later bake.
+      const pin = audit.draw ?? audit.frozenDraw
+      const frozen = !audit.draw
+      assert.deepEqual({ ...pin, ...(frozen && { sha256: undefined, source: undefined, blob: undefined, note: undefined }) }, {
+        run: draws.run, sha256: frozen ? undefined : createHash('sha256').update(drawBytes).digest('hex'),
         recordHref: '../building-draws.json', inventoryComplete: false,
         population, ordinaryCount, mandatoryCount,
+        ...(frozen && { source: undefined, blob: undefined, note: undefined }),
       })
+      if (frozen) {
+        assert.match(pin.sha256, /^[0-9a-f]{64}$/)
+        assert.match(pin.source, /^https:\/\/github\.com\/AuvreyDurelle\/vx-interactive-old-map\/blob\/[0-9a-f]{40}\/public\/reviews\/building-draws\.json$/)
+        assert.match(pin.blob, /^[0-9a-f]{40}$/)
+        assert.ok(pin.note.en && pin.note.it && pin.note.en !== pin.note.it)
+      }
       assert.equal(draw.population, population)
-      assert.equal(draws.inventoryComplete, audit.draw.inventoryComplete)
-      assert.equal(new URL(audit.draw.recordHref, url).pathname, prefix + drawPath)
+      assert.equal(draws.inventoryComplete, pin.inventoryComplete)
+      assert.equal(new URL(pin.recordHref, url).pathname, prefix + drawPath)
       assert.equal(audit.area, areaId)
       assert.equal(audit.edition, eraId)
       assert.equal(audit.status, 'corrections-required')
@@ -143,7 +154,8 @@ async function checkFixedPacketAudits(origin, prefix, inventories, json) {
       assert.equal(audit.ordinary.length, ordinaryCount)
       assert.equal(audit.mandatory.length, mandatoryCount)
       assert.deepEqual(audit.ordinary.map(({ id, anchor }) => [id, ...anchor]), draw.ordinary)
-      assert.deepEqual(audit.mandatory.map(({ id }) => id), draw.mandatory)
+      if (frozen) assert.ok(audit.mandatory.every(({ id }) => draw.mandatory.includes(id)))
+      else assert.deepEqual(audit.mandatory.map(({ id }) => id), draw.mandatory)
 
       const fixed = [...audit.ordinary, ...audit.mandatory]
       const all = [...fixed, ...(audit.controls ?? [])]

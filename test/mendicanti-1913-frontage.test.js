@@ -22,14 +22,17 @@ const active = features.filter(({ properties: p }) => p.first <= 5 && p.last >= 
 const getFeature = (id, tier) => active.find(({ properties: p }) => p.building_id === id && p.tier === tier)
 const wall = getFeature(wallId, 'wall')
 const roof = getFeature(wallId, 'roof')
-const gable = getFeature('osm-66393180-b66dcab765ddf6af', 'wall')
-const bridgeNeighbor = getFeature('osm-66393180-263c8552c09a902a', 'wall')
-const dandolo = getFeature('osm-18041640-4e239554adcdb8fb', 'wall')
+// From 1846 the 1808 parcels replace the neighbouring stock walls osm-66393180-b66dcab765ddf6af,
+// osm-66393180-263c8552c09a902a and osm-18041640-4e239554adcdb8fb.
+const gable = getFeature('epfl1808-8457', 'wall')
+const bridgeNeighbor = getFeature('epfl1808-8464', 'wall')
+const dandolo = getFeature('epfl1808-9014', 'wall')
 
 test('the Mendicanti house card gives separate grades for the depicted strip and its proxy', () => {
   const ring = wall.geometry.coordinates[0]
   const { base, height, first, last } = wall.properties
-  assert.deepEqual([base, height, first, last], [0, proxyHeight, 0, 6])
+  // The 1997 height pipeline gives the next edition its own run.
+  assert.deepEqual([base, height, first, last], [0, proxyHeight, 0, 5])
   assert.ok(ring.slice(1).some((point, i) => point.join() === edge[0].join() && ring[i].join() === edge[1].join()))
   const selection = { ...wall.properties, facade_id: id }
   for (const [locale, grades, words] of [
@@ -145,9 +148,10 @@ test('the 1913 atlas binds the relief to the baked face and picks it from Ponte 
     ['upper wall', fromCanal, at(.72, 9), [wall]],
     ['opposite face', at(.70, 3).addScaledVector(outward, -25), at(.70, 3), [wall]],
     ['roof', roofCentre.clone().add(new Vector3(0, .01, 24)), roofCentre, [roof, wall]],
-    ['northern gable', fromCanal, centre(gable, 3), [gable]],
-    ['house next to Ponte Rosso', fromBridge, centre(bridgeNeighbor, 2), [bridgeNeighbor]],
-    ['east-bank Dandolo', fromCanal, centre(dandolo, 3), [dandolo]],
+    // The 1808 parcels around the house are picked from above their own roofs.
+    ['northern gable', centre(gable, 3).add(new Vector3(0, .01, 40)), centre(gable, 3), [gable]],
+    ['house next to Ponte Rosso', centre(bridgeNeighbor, 2).add(new Vector3(0, .01, 40)), centre(bridgeNeighbor, 2), [bridgeNeighbor]],
+    ['east-bank Dandolo', centre(dandolo, 3).add(new Vector3(0, .01, 40)), centre(dandolo, 3), [dandolo]],
   ]) {
     const html = click(from, focus, features)
     assert.ok(html, name)

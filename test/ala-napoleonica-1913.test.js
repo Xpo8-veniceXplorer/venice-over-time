@@ -34,7 +34,8 @@ test('the relief follows the exact Piazza edge and the 1913 style keeps both sto
   assert.equal(front.properties.height, 18)
   globalThis.location ??= new URL('https://example.com')
   const layers = cityStyle(era).layers
-  for (const id of [alaNapoleonicaWallId, rear, 'osm-4528817562-517938c561eb25bb', 'osm-20658830-5d3d78397fd95275']) {
+  // From 1846 the 1808 parcel epfl1808-15803-way-4724 replaces the adjoining stock wall osm-4528817562-517938c561eb25bb.
+  for (const id of [alaNapoleonicaWallId, rear, 'epfl1808-15803-way-4724', 'osm-20658830-5d3d78397fd95275']) {
     for (const [tier, layerId] of [['wall', 'city-buildings'], ['roof', 'city-roofs']]) {
       const feature = active.find(({ properties }) => properties.building_id === id && properties.tier === tier)
       const { filter } = layers.find(({ id }) => id === layerId)

@@ -1,0 +1,50 @@
+// List the modern stock walls that carry their own treatment in 1846–Today.
+// Run from scripts/period_city/bake.py: node scripts/period-city-bespoke.mjs <walls.json>
+// The input holds wall properties before the pipeline integration. The output maps each
+// edition to the wall IDs and the reasons the atlas treats them individually.
+import { readFileSync } from 'node:fs'
+import { log } from 'node:console'
+import { argv } from 'node:process'
+import { hasBespokeFrontage } from '../src/facade-types.js'
+import { domesticFacadeFor, heldWalls } from '../src/domestic-facades.js'
+import { giudecca1913Disposition } from '../src/giudecca-1913-audit.js'
+import { grassiGardenDisposition } from '../src/grassi-garden-1913.js'
+import { appearanceFieldsFor } from '../src/period-materials.js'
+import { featureEvidence } from '../src/city-evidence.js'
+import { evidenceCards } from '../src/evidence-cards/index.js'
+
+const eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
+// Bulk review profiles cover whole districts of placeholder massing. Named profiles are individual.
+const bulkProfiles = new Set(['unlocated', 'block', 'group', 'unverified'])
+const cards = new Set(evidenceCards.flatMap(({ edition, match }) => [edition].flat().flatMap(era =>
+  [match.building ?? match.sample ?? []].flat().map(id => era + '/' + id))))
+
+/** @type {Record<string, Record<string, string[]>>} */
+const keep = {}
+for (const properties of JSON.parse(readFileSync(argv[2], 'utf8'))) {
+  const id = properties.building_id
+  for (const variant of properties.ordinary_variants ?? [{ first: properties.first, last: properties.last }]) {
+    for (let edition = Math.max(2, variant.first); edition <= Math.min(7, variant.last); edition++) {
+      const era = eras[edition]
+      const wall = { ...properties, ...variant }
+      const evidence = featureEvidence(era, id)
+      const domestic = domesticFacadeFor(era, wall)
+      const reasons = [
+        wall.landmark_anchor && 'landmark-anchor',
+        wall.ordinary_review && !bulkProfiles.has(wall.ordinary_review) && 'ordinary-review:' + wall.ordinary_review,
+        hasBespokeFrontage(era, id) && 'frontage',
+        cards.has(era + '/' + id) && 'card',
+        heldWalls.has(id) && 'held',
+        giudecca1913Disposition(era, id) && 'giudecca-1913-disposition',
+        grassiGardenDisposition(era, id) && 'grassi-garden-disposition',
+        appearanceFieldsFor(era, id).length && 'appearance-record',
+        evidence && !evidence.ordinaryReview && 'evidence-record',
+        domestic && 'domestic-facade:' + domestic.variant,
+      ].filter(reason => typeof reason === 'string')
+      if (!reasons.length) continue
+      keep[era] ??= {}
+      keep[era][id] = [...new Set([...(keep[era][id] ?? []), ...reasons])].sort()
+    }
+  }
+}
+log(JSON.stringify(keep))

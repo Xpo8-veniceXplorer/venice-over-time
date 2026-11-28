@@ -13,6 +13,7 @@ import { appearanceFieldsFor } from './period-materials.js'
 import { isRialtoNonHouse } from './rialto-ordinary-finishes.js'
 import { sanLucaFrontage } from './san-luca-frontage.js'
 import { santaCroceFrontage } from './santa-croce-c1729-frontage.js'
+import { noFacade, ordinarySources } from './stock-sources.js'
 
 /** @typedef {'casa' | 'casa-a-schiera' | 'palazzetto' | 'palazzo' | 'institutional' | 'industrial'} FacadeType */
 /** @typedef {'flat' | 'round' | 'pointed'} Arch */
@@ -29,7 +30,6 @@ export const facadeTypeIds = ['casa', 'casa-a-schiera', 'palazzetto', 'palazzo',
 export const facadeTypeEditions = /** @type {Record<string, number>} */ (data.editions)
 export const facadeTypeSources = data.sources
 const rules = /** @type {Record<string, Record<FacadeType, FacadeRule>>} */ (/** @type {unknown} */ (data.rules))
-const ordinarySources = ['atlas-modern-massing', 'arpav-ctrn-edifici']
 // A conservative cutoff: above 32 m the shipped ordinary walls are mostly churches and bell towers at
 // the 38 m massing cap. A few taller surveyed buildings in Today wait with them until the tiles assign a type.
 const houseHeightLimit = 32
@@ -51,6 +51,11 @@ const bespokeFrontages = new Set([
   ...[sanPolo1913Audit, santaCroce1913Audit].flatMap(({ edition, ordinary }) =>
     ordinary.filter(row => 'title' in row).map(row => edition + '/' + row.id)),
 ])
+
+/** Whether a wall has its own frontage module, card or fixed-sample record. @param {string} eraId @param {string} id */
+export function hasBespokeFrontage(eraId, id) {
+  return bespokeFrontages.has(eraId + '/' + id)
+}
 
 /** @param {string} eraId @param {string} type @returns {FacadeRule | undefined} */
 export function facadeTypeRule(eraId, type) {
@@ -96,7 +101,7 @@ export function typeFacadeEligible(eraId, properties) {
     typeof height === 'number' && Number.isFinite(height) && height > 0 &&
     (height <= houseHeightLimit || facadeTypeIds.includes(/** @type {FacadeType} */ (properties.facade_type))) &&
     Number.isInteger(first) && Number.isInteger(last) && Number(first) <= edition && edition <= Number(last) &&
-    ordinarySources.includes(String(source)) && !Object.hasOwn(properties, 'landmark_anchor') &&
+    ordinarySources.includes(String(source)) && properties.facade_type !== noFacade && !Object.hasOwn(properties, 'landmark_anchor') &&
     !Object.hasOwn(properties, 'ordinary_review') && !isRialtoNonHouse(id) && !bespokeFrontages.has(eraId + '/' + id) &&
     !heldWalls.has(id) && !giudecca1913Disposition(eraId, id) && !grassiGardenDisposition(eraId, id) &&
     !appearanceFieldsFor(eraId, id).length && !featureEvidence(eraId, id) && !domesticFacadeFor(eraId, properties)

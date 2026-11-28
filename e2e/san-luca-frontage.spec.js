@@ -41,7 +41,8 @@ test('the San Luca lane wall, roof and neighbor retain their own dated cards', a
 
   await date.selectOption('1846')
   await clickMap(0, -7)
-  await expect(dialog.locator('.record-id')).toHaveText(`1846 / ${wallId}`)
+  // From 1846 the 1808 parcel replaces the stock wall at the lane.
+  await expect(dialog.locator('.record-id')).toHaveText('1846 / epfl1808-4129')
   await expect(dialog).not.toContainText('Calle dei Fabbri')
   await closeCard()
 
