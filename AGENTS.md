@@ -21,6 +21,7 @@ When working through a plan or backlog, such as [the citywide plan](docs/citywid
 The repository has no GitHub CI. The local checks below take about 10 seconds and are the merge gate.
 
 - A change that touches no shared registry ships without the coordinating thread. The agent that produces it branches from the latest `origin/main`, runs `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`, and opens the PR. The independent reviewer merges it once the review passes.
+- Review a PR in at most 2 rounds. The reviewer approves when only nits remain, and the author fixes the nits before merging without another round. If round 2 still finds a blocker, the coordinator decides whether to merge, split or close the PR.
 - Before merging, rebase on the latest `origin/main`. If it moved, run the four checks again.
 - The coordinating thread does not repeat a check that an agent logged against the same commit.
 - Never commit logs, test output, build output, check screenshots, staging copies, absolute home-directory paths or anything under `.worktrees/`. Quote the relevant check results in the PR body instead.
