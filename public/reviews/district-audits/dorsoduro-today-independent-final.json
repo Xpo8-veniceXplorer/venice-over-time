@@ -3,13 +3,13 @@
  "edition": "today",
  "key": "dorsoduro/today",
  "stage": "independent",
- "status": "passed",
+ "status": "corrections-required",
  "reviewer": "Independent final review · dorsoduro (Claude)",
  "date": "2026-11-28",
  "record": "/reviews/district-audits/dorsoduro-today-independent-final.json",
  "note": {
-  "en": "Twelve sampled walls keep their mapped outlines at B and pipeline heights at C, and the corrections of PR #265 hold: no survey triangles remain, church components draw no house façades, and huts and industrial buildings take their own types. The Accademia bridge, its landing footways, the Salute and its landing are graded and sourced. The Calle Gambara wall, held at a 5 m placeholder, is the one attribute left in the row and is listed for the next bake.",
-  "it": "Le dodici murature del campione mantengono le sagome cartografate al grado B e le altezze della pipeline al grado C, e le correzioni della PR #265 reggono: non restano triangoli del rilievo, gli elementi delle chiese non hanno facciate domestiche, e capanni ed edifici industriali hanno i propri tipi. Il ponte dell’Accademia, le passerelle dell’approdo, la Salute e il suo approdo hanno gradi e fonti. Il muro di calle Gambara, in sospeso con un’altezza provvisoria di 5 m, è l’unico attributo rimasto nel settore ed è segnalato per la prossima elaborazione."
+  "en": "Twelve sampled walls keep their mapped outlines at B and pipeline heights at C, and the corrections of PR #265 hold: no survey triangles remain, church components draw no house façades, and huts and industrial buildings take their own types. The Accademia bridge, its landing footways, the Salute and its landing are graded and sourced. The held Calle Gambara wall still draws a 5 m placeholder where the pipeline estimates 19.33 m from the surveyed eaves, so the row stays open until the next bake gives it that height.",
+  "it": "Le dodici murature del campione mantengono le sagome cartografate al grado B e le altezze della pipeline al grado C, e le correzioni della PR #265 reggono: non restano triangoli del rilievo, gli elementi delle chiese non hanno facciate domestiche, e capanni ed edifici industriali hanno i propri tipi. Il ponte dell’Accademia, le passerelle dell’approdo, la Salute e il suo approdo hanno gradi e fonti. Il muro di calle Gambara, in sospeso, conserva un’altezza provvisoria di 5 m dove la pipeline stima 19,33 m dalle gronde rilevate, perciò il settore resta aperto finché la prossima elaborazione non gli assegna quell’altezza."
  },
  "method": {
   "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row, on the shipped tiles of origin/main 0beff464 (unchanged at 5464110d). Twelve ordinary walls were drawn from the decoded tiles with auditPlan’s hash order and run ID, and every mandatory ID from mandatoryAuditIds was added. Each attribute was traced to its reader card, its cited source and the tile geometry, and the row was viewed from its fixed district cameras and the Accademia and Salute approaches in Chrome.",
@@ -55,7 +55,9 @@
   "failureRate": 0.0,
   "threshold": 0.02,
   "visibleErrors": 0,
-  "verdict": "passed",
+  "verdict": "corrections-required",
+  "recheckFailed": 1,
+  "recheckNote": "One re-checked attribute of the earlier audit still fails: the Calle Gambara height.",
   "ordinaryAttributes": 72,
   "mandatoryFeatureAttributes": 30,
   "mandatoryEvents": 7,
@@ -460,6 +462,19 @@
  "findings": [
   {
    "ids": [
+    "osm-19269730-c4878cc25064f2d5"
+   ],
+   "attributes": [
+    "height"
+   ],
+   "stated": {
+    "height": "D"
+   },
+   "finding": "Re-check of today-placeholder-heights from dorsoduro-today-editor.json: the held Calle Gambara wall, a 3,860 m² courtyard block on the Grand Canal about 40 m west of the Accademia bridge foot, still draws a 5 m placeholder with height D on the tile and the card, where the pipeline estimates 19.33 m from the surveyed eaves. The editor asked for the pipeline height unless the hold was still needed; in Today the mapped outline and the survey make it unnecessary.",
+   "resolution": "Needs a re-bake. See bakeCorrections; the same change is listed in dorsoduro-1997-independent-final.json."
+  },
+  {
+   "ids": [
     "osm-20804300-22dc23d32e279751",
     "osm-20804300-53dc9ee65759e2ef"
    ],
@@ -475,21 +490,33 @@
  ],
  "recheck": {
   "scope": "Only the features of the earlier Today editor findings that PR #265 applied: ctrn-triangles, church-components, osm-building-types and today-placeholder-heights.",
-  "result": "CTRN triangles: none of the 917 survey walls is drawn and Today draws no ctrn- wall in Dorsoduro. Church components: the 52 still drawn take facade_type none; the other 33 were survey triangles and are gone. Building types: 27 none, 17 institutional and 9 industrial among the 53. Placeholder heights: osm-4310035210-6881c5498d26d78f takes the 30 m pipeline height; the two Formenti walls keep 15 m from the storey count (holds); the Calle Gambara wall keeps its 5 m hold (non-blocking follow-up)."
+  "result": "CTRN triangles: none of the 917 survey walls is drawn and Today draws no ctrn- wall in Dorsoduro. Church components: the 52 still drawn take facade_type none; the other 33 were survey triangles and are gone. Building types: 27 none, 17 institutional and 9 industrial among the 53. Placeholder heights: osm-4310035210-6881c5498d26d78f takes the 30 m pipeline height; the two Formenti walls keep 15 m from the storey count (holds); the Calle Gambara wall keeps its 5 m hold and fails (bakeCorrections)."
  },
- "bakeCorrections": [],
- "followUps": [
+ "bakeCorrections": [
   {
    "id": "dorsoduro-calle-gambara-placeholder",
-   "blocking": false,
-   "ids": [
-    "osm-19269730-c4878cc25064f2d5"
+   "editions": [
+    "today"
    ],
-   "attribute": "height",
-   "finding": "The held Calle Gambara wall, a 3,860 m² courtyard block on the Grand Canal about 40 m west of the Accademia bridge foot, draws a 5 m placeholder; the tile grades its height D while the generic Today card states C. The pipeline gives 19.33 m from CTRN record 2833869. One attribute of the row, outside the sample. In the second Accademia approach it reads as a low courtyard building rather than a floating, doubled or anachronistic one, so this review does not count it as a visible error, but it is the most conspicuous height in the bridge’s setting.",
-   "change": "Listed with the 1997 bake correction of the same ID in dorsoduro-1997-independent-final.json: drop the individual:held entry in modernKept for Today so the pipeline height applies."
+   "attributes": [
+    "height"
+   ],
+   "problem": {
+    "en": "The held Calle Gambara wall osm-19269730-c4878cc25064f2d5 is drawn at a 5 m placeholder with height D in Today, although the pipeline estimates 19.33 m: the lower median of the eaves of the 39 CTRN records located in the outline (grade A in today-heights, published as C).",
+    "it": "Il muro di calle Gambara osm-19269730-c4878cc25064f2d5, in sospeso, è disegnato in Oggi con un’altezza provvisoria di 5 m e grado D, benché la pipeline stimi 19,33 m: la mediana inferiore delle gronde dei 39 record CTRN che ricadono nella sagoma (grado A in today-heights, pubblicato come C)."
+   },
+   "fix": {
+    "en": "Scope the Calle Gambara entry of heldWalls (src/domestic-facades.js), which scripts/period-city-bespoke.mjs turns into the held reason in every edition, to 1500–1913, so that Today takes the pipeline height and grades, and re-bake. The same change serves 1997.",
+    "it": "Limitare al 1500–1913 la voce di calle Gambara in heldWalls (src/domestic-facades.js), che scripts/period-city-bespoke.mjs traduce nel motivo held in ogni edizione, perché in Oggi si applichino altezza e gradi della pipeline, e rielaborare. La stessa modifica vale per il 1997."
+   },
+   "featureIds": {
+    "today": [
+     "osm-19269730-c4878cc25064f2d5"
+    ]
+   }
   }
  ],
+ "followUps": [],
  "checksRun": [
   "node scripts/city-audit-tiles.mjs | uv run --with shapely==2.2.0 python scripts/city-audit-inventory.py --area dorsoduro --era <era> --run <run> | node scripts/evidence-audit.mjs sample -; the first 12 of the hashed order are the sample.",
   "Reader cards from featureCard and pipelineEvidence for every sampled wall; outline overlap and height against blocks-1500, blocks-c1729, parcels-1846 or city-1997 (shapely 2.2.0, UTM 33N).",
@@ -499,12 +526,12 @@
   "Fixed cameras: scripts/review-cameras.mjs (generateReviewGallery) on a local release build, Dorsoduro overview and boundary plus the Accademia and Salute first, second and third approaches, PLAYWRIGHT_CHROMIUM_CHANNEL=chrome."
  ],
  "registryEntry": {
-  "status": "passed",
+  "status": "corrections-required",
   "reviewer": "Independent final review · dorsoduro (Claude)",
   "date": "2026-11-28",
   "note": {
-   "en": "Twelve sampled walls keep their mapped outlines at B and pipeline heights at C, and the corrections of PR #265 hold: no survey triangles remain, church components draw no house façades, and huts and industrial buildings take their own types. The Accademia bridge, its landing footways, the Salute and its landing are graded and sourced. The Calle Gambara wall, held at a 5 m placeholder, is the one attribute left in the row and is listed for the next bake.",
-   "it": "Le dodici murature del campione mantengono le sagome cartografate al grado B e le altezze della pipeline al grado C, e le correzioni della PR #265 reggono: non restano triangoli del rilievo, gli elementi delle chiese non hanno facciate domestiche, e capanni ed edifici industriali hanno i propri tipi. Il ponte dell’Accademia, le passerelle dell’approdo, la Salute e il suo approdo hanno gradi e fonti. Il muro di calle Gambara, in sospeso con un’altezza provvisoria di 5 m, è l’unico attributo rimasto nel settore ed è segnalato per la prossima elaborazione."
+   "en": "Twelve sampled walls keep their mapped outlines at B and pipeline heights at C, and the corrections of PR #265 hold: no survey triangles remain, church components draw no house façades, and huts and industrial buildings take their own types. The Accademia bridge, its landing footways, the Salute and its landing are graded and sourced. The held Calle Gambara wall still draws a 5 m placeholder where the pipeline estimates 19.33 m from the surveyed eaves, so the row stays open until the next bake gives it that height.",
+   "it": "Le dodici murature del campione mantengono le sagome cartografate al grado B e le altezze della pipeline al grado C, e le correzioni della PR #265 reggono: non restano triangoli del rilievo, gli elementi delle chiese non hanno facciate domestiche, e capanni ed edifici industriali hanno i propri tipi. Il ponte dell’Accademia, le passerelle dell’approdo, la Salute e il suo approdo hanno gradi e fonti. Il muro di calle Gambara, in sospeso, conserva un’altezza provvisoria di 5 m dove la pipeline stima 19,33 m dalle gronde rilevate, perciò il settore resta aperto finché la prossima elaborazione non gli assegna quell’altezza."
   },
   "record": "/reviews/district-audits/dorsoduro-today-independent-final.json"
  }
