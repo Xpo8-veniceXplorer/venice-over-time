@@ -91,6 +91,9 @@ function dorsoduroTodayRoofCard(record, locale) {
     ${comparison ? `<h4>${h(comparison.title[locale])}</h4><p>${h(comparison.note[locale])}</p>
       <p>${h(comparison.measurements[locale])}</p>` : ''}
     ${height ? `<p>${h(heightLabel)} · ${h(heights)} · ${h(height.grade)}</p>` : ''}
+    ${height?.grade === 'D' ? `<p>${h(it
+      ? 'La pipeline delle altezze di Oggi ha poi sostituito questo valore provvisorio. Il grado dell’altezza riportato più sotto descrive il muro come è disegnato ora.'
+      : 'The Today height pipeline has since replaced this placeholder. The height grade below describes the wall as drawn now.')}</p>` : ''}
     <p>${h(it
       ? 'Restano da verificare le quote di gronda attuali e il riferimento altimetrico. La continuità dopo l’ultima ripresa rimane un’inferenza.'
       : 'Present measured eaves and the vertical datum remain unresolved. Continuity after the last image remains inferred.')}</p>
@@ -534,7 +537,10 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   const modelHeight = properties.wall_height
   const giudeccaTarget = giudecca1913Target(eraId, sampleId)
   const downloadLabel = locale === 'it' ? 'Scarica i riscontri sugli edifici ordinari' : 'Download ordinary building evidence'
-  const modelLabel = locale === 'it' ? 'Altezza schematica del muro' : 'Schematic wall height'
+  // A pipeline height on a reviewed wall is graded and no longer schematic.
+  const modelLabel = ['A', 'B', 'C'].includes(String(properties.height_grade))
+    ? (locale === 'it' ? 'Altezza del muro' : 'Wall height')
+    : (locale === 'it' ? 'Altezza schematica del muro' : 'Schematic wall height')
   return `<h3>${h(override?.heading?.[locale] ?? f.form[locale])}</h3>
     <p>${h(intro?.text[locale] ?? (genericMeasured ? t.measured : f.note[locale]))}</p>
     <p class="record-id">${h(eraId)} / ${h(properties.building_id || properties.id || f.id)}</p>
