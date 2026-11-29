@@ -31,7 +31,7 @@
       "area": "cannaregio",
       "status": "outside-target",
       "p90Meters": 3.87,
-      "scope": "The P90 and status describe the matched unchanged houses only. Area-wide compliance is unverified: the search reaches about 8 m, and houses whose outline or surroundings changed are skipped.",
+      "scope": "The P90 and status describe the matched unchanged houses only. Area-wide compliance is unverified: the search starts from offsets up to 8 m on each axis and can miss a larger one, and houses whose outline or surroundings changed are skipped.",
       "reference": "arpav-ctrn",
       "fitIds": [
         "relation/1093",
@@ -512,7 +512,7 @@
       "area": "castello",
       "status": "outside-target",
       "p90Meters": 4.41,
-      "scope": "The P90 and status describe the matched unchanged houses only. Area-wide compliance is unverified: the search reaches about 8 m, and houses whose outline or surroundings changed are skipped.",
+      "scope": "The P90 and status describe the matched unchanged houses only. Area-wide compliance is unverified: the search starts from offsets up to 8 m on each axis and can miss a larger one, and houses whose outline or surroundings changed are skipped.",
       "reference": "arpav-ctrn",
       "fitIds": [
         "relation/111",
@@ -1082,7 +1082,7 @@
       "area": "dorsoduro",
       "status": "outside-target",
       "p90Meters": 3.66,
-      "scope": "The P90 and status describe the matched unchanged houses only. Area-wide compliance is unverified: the search reaches about 8 m, and houses whose outline or surroundings changed are skipped.",
+      "scope": "The P90 and status describe the matched unchanged houses only. Area-wide compliance is unverified: the search starts from offsets up to 8 m on each axis and can miss a larger one, and houses whose outline or surroundings changed are skipped.",
       "reference": "arpav-ctrn",
       "fitIds": [
         "way/10238",
@@ -1500,7 +1500,7 @@
       "area": "san-marco",
       "status": "outside-target",
       "p90Meters": 4.58,
-      "scope": "The P90 and status describe the matched unchanged houses only. Area-wide compliance is unverified: the search reaches about 8 m, and houses whose outline or surroundings changed are skipped.",
+      "scope": "The P90 and status describe the matched unchanged houses only. Area-wide compliance is unverified: the search starts from offsets up to 8 m on each axis and can miss a larger one, and houses whose outline or surroundings changed are skipped.",
       "reference": "arpav-ctrn",
       "fitIds": [
         "way/12379",
@@ -1877,7 +1877,7 @@
       "area": "san-polo",
       "status": "within-target",
       "p90Meters": 2.75,
-      "scope": "The P90 and status describe the matched unchanged houses only. Area-wide compliance is unverified: the search reaches about 8 m, and houses whose outline or surroundings changed are skipped.",
+      "scope": "The P90 and status describe the matched unchanged houses only. Area-wide compliance is unverified: the search starts from offsets up to 8 m on each axis and can miss a larger one, and houses whose outline or surroundings changed are skipped.",
       "reference": "arpav-ctrn",
       "fitIds": [
         "way/13095",
@@ -2249,7 +2249,7 @@
       "area": "santa-croce",
       "status": "outside-target",
       "p90Meters": 4.39,
-      "scope": "The P90 and status describe the matched unchanged houses only. Area-wide compliance is unverified: the search reaches about 8 m, and houses whose outline or surroundings changed are skipped.",
+      "scope": "The P90 and status describe the matched unchanged houses only. Area-wide compliance is unverified: the search starts from offsets up to 8 m on each axis and can miss a larger one, and houses whose outline or surroundings changed are skipped.",
       "reference": "arpav-ctrn",
       "fitIds": [
         "way/10274",
