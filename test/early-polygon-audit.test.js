@@ -51,7 +51,7 @@ test('the medieval terrain audit includes all Giudecca cells and their published
   const report = auditEarlyPolygons()
   const docs = readFileSync(new URL('../docs/early-lagoon.md', import.meta.url), 'utf8')
   // The cells include the built ground of the dated edges, which floods at high water.
-  for (const [eraId, count, changing, areaM2] of [['c1200', 6, 3, 1072489], ['c1346', 15, 11, 1049265]]) {
+  for (const [eraId, count, changing, areaM2] of [['c1200', 6, 3, 1072489], ['c1346', 15, 11, 1049264]]) {
     const edition = report.editions.find(entry => entry.eraId === eraId)
     assert.equal(edition.siteAudit, false)
     assert.deepEqual(edition.errors, [])

@@ -4,7 +4,7 @@ import json
 import math
 from pathlib import Path
 
-from shapely import affinity, line_merge, set_precision
+from shapely import affinity, line_merge, remove_repeated_points, set_precision
 from shapely.geometry import LineString, Polygon, box, mapping, shape
 from shapely.ops import polygonize, unary_union
 from shapely.geometry.polygon import orient
@@ -21,6 +21,8 @@ PRECISION = 0.000001
 # About 4 m east–west and 5.5 m north–south: wider than the 3 m simplification of the edges.
 EDGE_REACH = 0.00005
 EXTENT = set_precision(box(*BOUNDS), PRECISION)
+# Terrain zones drawn from the dated waterways of the site packet in both medieval editions (landforms.py).
+DATED_WATERWAYS = {"medieval-grand-canal", "giudecca-channel"}
 OUTPUT = Path(__file__).with_name("geometry.json")
 
 
@@ -136,15 +138,19 @@ def edition(era, index, levels):
     assigned = partition(era, clipped)
     zone, en, it, refs, elevations = BUILT_GROUND
     if elevations[index] is not None:
-        # The dated edges of built ground win over the regional proxies, one cell per area.
-        clipped[:0] = [(f"{zone}-{area}", en, it, refs, elevations[index], piece)
-                       for area, piece in built_ground(era, clipped, assigned, working).items()]
+        # The dated edges of built ground win over the regional proxies, one cell per area. The dated
+        # waterways they stop at keep the slivers along their shared edges.
+        built = [(f"{zone}-{area}", en, it, refs, elevations[index], piece)
+                 for area, piece in built_ground(era, clipped, assigned, working).items()]
+        clipped = ([zone for zone in clipped if zone[0] in DATED_WATERWAYS] + built +
+                   [zone for zone in clipped if zone[0] not in DATED_WATERWAYS])
         assigned = partition(era, clipped)
 
     features = []
     uncertainty_area = 0
     for zone, en, it, refs, elevation, _ in clipped:
-        pieces = sorted(polygons(unary_union(assigned[zone])), key=lambda piece: piece.bounds)
+        # Noding can leave one vertex twice, a rounding error apart; drop the repeat.
+        pieces = sorted(polygons(remove_repeated_points(unary_union(assigned[zone]), 1e-9)), key=lambda piece: piece.bounds)
         surface = round(working + elevation, 4)
         classifications = [classify(surface, water) for water in levels]
         uncertain = classifications[0] != classifications[-1]

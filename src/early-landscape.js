@@ -316,8 +316,8 @@ const northScenarioNote = {
 
 const castello1346Terrain = {
   'c1346-olivolo-east-flats-1': {
-    en: 'The 1500 view shows open water beyond the far yard. The northern dry docks and the Piemonte expansion belong to much later phases. The dashed sector shows how uncertain low ground could read as marsh, mudflat or open water in the three scenarios. Its limits and elevation are schematic. The medieval shore remains unlocated.',
-    it: 'La veduta del 1500 mostra acque aperte oltre il cantiere. I bacini di carenaggio settentrionali e l’ampliamento del Piemonte appartengono a fasi molto successive. L’area tratteggiata mostra come un terreno basso incerto possa apparire come barena, velma o acqua aperta nei tre scenari. Limiti e quota sono schematici. La riva medievale resta da localizzare.',
+    en: 'The 1500 view shows open water beyond the far yard. The northern dry docks and the Piemonte expansion belong to much later phases. This sector shows how uncertain low ground could read as marsh, mudflat or open water in the three scenarios. Its limits and elevation are schematic. The medieval shore remains unlocated.',
+    it: 'La veduta del 1500 mostra acque aperte oltre il cantiere. I bacini di carenaggio settentrionali e l’ampliamento del Piemonte appartengono a fasi molto successive. Quest’area mostra come un terreno basso incerto possa apparire come barena, velma o acqua aperta nei tre scenari. Limiti e quota sono schematici. La riva medievale resta da localizzare.',
   },
   'c1346-olivolo-1': {
     en: 'The core of the episcopal island gives this cell its broad location. The limits, elevation and extent of firm ground are schematic.',
@@ -397,8 +397,8 @@ const giudeccaTerrain = {
     it: 'Quest’area emersa illustra una possibile bonifica a orto entro il 1346 circa. La veduta del 1500 mostra coltivazioni più tarde. Restano incerte datazione, estensione e quota della bonifica.',
   },
   'giudecca-shoals': {
-    en: 'This low-lying cell surrounds the island and the west end of the canal. Its extent, elevation and date are unresolved. The outline marks sensitivity to the modelled water levels.',
-    it: 'Questa unità a bassa quota circonda l’isola e l’imboccatura occidentale del canale. Restano incerte estensione, quota e datazione. Il contorno indica la sensibilità ai livelli idrici del modello.',
+    en: 'This low-lying cell surrounds the island and the west end of the canal. Its extent, elevation and date are unresolved. Its class changes with the modelled water level.',
+    it: 'Questa unità a bassa quota circonda l’isola e l’imboccatura occidentale del canale. Restano incerte estensione, quota e datazione. La sua classe cambia con il livello idrico del modello.',
   },
 }
 
