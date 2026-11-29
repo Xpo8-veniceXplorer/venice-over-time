@@ -1461,14 +1461,14 @@
   },
   "santa-croce/1913": {
     "independent": {
-      "status": "passed",
-      "reviewer": "Independent final review · santa-croce (Claude)",
-      "date": "2026-11-28",
+      "status": "corrections-required",
+      "reviewer": "Independent follow-up re-check after I4 (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "The sample of 12 of 1,592 walls and all 20 mandatory records gives 192 attribute checks, of which 2 fail (1.04%): the uncorroborated fill years of the Isola and Sant’Andrea canals. Every sampled wall falls on built ground on the registered 1913 guide plan within its stated error, and each height follows the 1808 storey rule. The fixed views show no floating, water-borne or anachronistic geometry.",
-        "it": "Il campione di 12 muri su 1.592 e tutte le 20 voci obbligatorie danno 192 verifiche, di cui 2 non superate (1,04%): gli anni non confermati dell’interramento dei rii dell’Isola e di Sant’Andrea. Ogni muro del campione ricade su area edificata nella pianta di guida del 1913 georeferenziata, entro l’errore dichiarato, e ogni altezza segue la regola dei piani del 1808. Le viste fisse non mostrano volumi sospesi, in acqua o anacronistici."
+        "en": "Of the 37 accepted area–editions that I4’s bake (PR #314, merge 3318b8e7) touched, 36 hold. Santa Croce 1913 needs corrections: in 1913 its two San Simeon Piccolo walls lost the record of their dated rebuilding, and their cards give a wrong reason for their height. In the other rows, the Santa Croce audit draws, the Castello Arsenale grades and types, the kept and roofed walls, the re-exported c. 1200 and c. 1346 houses and the Giudecca ponds all match I4’s outcome record and their evidence.",
+        "it": "Delle 37 aree–edizioni accettate interessate dalla rielaborazione I4 (PR #314, merge 3318b8e7), 36 reggono. Santa Croce 1913 richiede correzioni: nel 1913 i suoi due muri di San Simeon Piccolo hanno perso il record della ricostruzione datata, e le loro schede danno un motivo sbagliato per la loro altezza. Nelle altre righe le estrazioni del campione di Santa Croce, i gradi e i tipi dell’Arsenale di Castello, i muri conservati e quelli con il tetto incluso nell’altezza, le case del 1200 circa e del 1346 circa riesportate e i laghetti della Giudecca concordano con il record di esito di I4 e con le loro evidenze."
       },
-      "record": "/reviews/district-audits/santa-croce-1913-independent-final.json"
+      "record": "/reviews/district-audits/i4-followups-recheck.json"
     }
   },
   "cannaregio/c1200": {
