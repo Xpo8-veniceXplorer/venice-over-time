@@ -98,7 +98,7 @@
     "population": 75,
     "populationNote": "The 75 1500 changes that bake-i2-corrections.json lists for this row’s register-floor-heights entry.",
     "run": "san-polo-1500-final-recheck-cd803964",
-    "drawMethod": "SHA-256 of [\"san-polo\", edition, run, id], ascending; the first 12 IDs.",
+    "drawMethod": "SHA-256 of the UTF-8 JSON array [\"san-polo\", edition, run, id], serialised with a space after each comma and no other whitespace (Python json.dumps defaults), sorted ascending by hex digest; the first 12 IDs.",
     "check": "For each draw, the highest floor named in the register entries of its 1808 geometry (the parser of scripts/period_city/parcels_1846.py, re-implemented) against the wall height in the decoded tiles for the edition, with the passage counted as the ground level under a sottoportico and the one-storey 1500 reduction for housing over two storeys.",
     "sample": [
       {

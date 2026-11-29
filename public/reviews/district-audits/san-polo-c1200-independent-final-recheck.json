@@ -137,7 +137,7 @@
         "form": "house, altinella brick, 2 storeys, 8.88 m, clay tile"
       }
     ],
-    "result": "All 8 hold. None lies on the c. 1200 canals, and none overlaps another unit except c1200-epfl1808-559, which touches its neighbours 560 and 561 by 0.17 m² and 0.09 m², slivers that do not show. The masonry houses take the domus a statio height of the core setting at two storeys, under the 1500 cap, and the timber houses one 3.1 m storey, as docs/period-city-medieval-blocks.md prescribes. The houses removed under palaces fall from 2 to 0 in c. 1200, recomputed from the c. 1346 export (4 units, as documented) and the pre-I2 c. 1200 export (2 houses and 1 plot)."
+    "result": "All 8 hold. None lies on the c. 1200 canals. Three touch neighbouring units by slivers under 0.2 m² that do not show: 559 meets 560 and 561 by 0.17 and 0.09 m², 166 meets 15592 and 167 by 0.03 and 0.006 m², and 15225 meets 15227 by 0.005 m². The masonry houses take the domus a statio height of the core setting at two storeys, under the 1500 cap, and the timber houses one 3.1 m storey, as docs/period-city-medieval-blocks.md prescribes. The houses removed under palaces fall from 2 to 0 in c. 1200, recomputed from the c. 1346 export (4 units, as documented) and the pre-I2 c. 1200 export (2 houses and 1 plot)."
   },
   "docsCorrected": "docs/period-city-medieval-blocks.md still counted 3 palaces and 2 houses removed in c. 1200 and did not say the palaces stand in c. 1346 only. This PR corrects the landmark table row to 0 and 0 and adds the sentence; it changes no data.",
   "followUps": [

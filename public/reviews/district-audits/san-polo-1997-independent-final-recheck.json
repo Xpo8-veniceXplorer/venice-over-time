@@ -8,8 +8,8 @@
   "date": "2026-11-29",
   "record": "/reviews/district-audits/san-polo-1997-independent-final-recheck.json",
   "note": {
-    "en": "The San Rocco drum now stops at 21.5 m under a tapered metal cap that rises to the 26 m OpenStreetMap tags for its dome, and the two market volumes grade appearance C as plain walls. The Rialto events rest on independent records: the closing of the arch in 1590 at B and the completed bridge and shops in 1591 at A.",
-    "it": "Il tamburo di San Rocco ora si ferma a 21,5 m sotto una copertura metallica rastremata che sale fino ai 26 m che OpenStreetMap indica per la sua cupola, e i due volumi del mercato hanno aspetto C come muri semplici. Gli eventi di Rialto poggiano su documenti indipendenti: la chiusura dell’arco nel 1590 con grado B e il ponte compiuto con le botteghe nel 1591 con grado A."
+    "en": "From zoom 15, where the detailed roofs draw, the San Rocco drum stops at 21.5 m under a tapered metal cap that rises to the 26 m OpenStreetMap tags for its dome, and the two market volumes grade appearance C as plain walls. The Rialto events rest on independent records: the closing of the arch in 1590 at B and the completed bridge and shops in 1591 at A.",
+    "it": "Dallo zoom 15, dove si disegnano le coperture di dettaglio, il tamburo di San Rocco si ferma a 21,5 m sotto una copertura metallica rastremata che sale fino ai 26 m che OpenStreetMap indica per la sua cupola, e i due volumi del mercato hanno aspetto C come muri semplici. Gli eventi di Rialto poggiano su documenti indipendenti: la chiusura dell’arco nel 1590 con grado B e il ponte compiuto con le botteghe nel 1591 con grado A."
   },
   "method": {
     "en": "A re-check under owner rule 4 of 28 November, by a Claude agent that built neither the row nor its fixes and was not its final reviewer, on origin/main at cd803964, after the I2 bake (PR #281) and EV2 (PR #282). Only the checks the final review failed, and the features that public/reviews/district-audits/bake-i2-corrections.json records as changed in this row for the same cause, were re-checked, with no fresh sample. Heights were read from the decoded z16 city tiles and the block exports, grades and notes from featureEvidence and the tile evidence records, named floors from the pinned 1808 register entries, and the row was viewed from its fixed cameras on a local release build.",
@@ -44,7 +44,7 @@
       "failed": "C on a flat 0.95 m schematic cap over the 26 m dome drum.",
       "fix": "PR #281 (I2, cause san-rocco)",
       "now": "The wall stops at 21.5 m and a tapered metal cap of 4.5 m rises to 26 m (grades CCCCCC).",
-      "evidence": "OpenStreetMap way 815455016 version 2, the current version, tags building:part, height 26, roof:height 4.5, roof:shape dome and roof:material metal, which the card cites. The tile carries taper_rise 4.5 in the grey metal colour, and the close view shows a grey four-sided cap on the drum with no flat cap or lip beneath it. The note says the curvature is not modelled, so roof C matches. e2e/san-rocco-dome.spec.js opens the cap’s own evidence and passes.",
+      "evidence": "OpenStreetMap way 815455016 version 2, the current version, tags building:part, height 26, roof:height 4.5, roof:shape dome and roof:material metal, which the card cites. The tile carries taper_rise 4.5 in the grey metal colour, and the close view shows a grey four-sided cap on the drum with no flat cap or lip beneath it. Below zoom 15 (roofscapeMinZoom in src/roofscape.js) the detailed roofs are not mounted and the tile’s 0.95 m roof tier at 21.5 m stands in, as for every building at overview zooms. The note says the curvature is not modelled, so roof C matches. e2e/san-rocco-dome.spec.js opens the cap’s own evidence and passes.",
       "decision": "holds"
     },
     {
@@ -104,8 +104,8 @@
     "reviewer": "Independent final re-check · San Polo (Claude)",
     "date": "2026-11-29",
     "note": {
-      "en": "The San Rocco drum now stops at 21.5 m under a tapered metal cap that rises to the 26 m OpenStreetMap tags for its dome, and the two market volumes grade appearance C as plain walls. The Rialto events rest on independent records: the closing of the arch in 1590 at B and the completed bridge and shops in 1591 at A.",
-      "it": "Il tamburo di San Rocco ora si ferma a 21,5 m sotto una copertura metallica rastremata che sale fino ai 26 m che OpenStreetMap indica per la sua cupola, e i due volumi del mercato hanno aspetto C come muri semplici. Gli eventi di Rialto poggiano su documenti indipendenti: la chiusura dell’arco nel 1590 con grado B e il ponte compiuto con le botteghe nel 1591 con grado A."
+      "en": "From zoom 15, where the detailed roofs draw, the San Rocco drum stops at 21.5 m under a tapered metal cap that rises to the 26 m OpenStreetMap tags for its dome, and the two market volumes grade appearance C as plain walls. The Rialto events rest on independent records: the closing of the arch in 1590 at B and the completed bridge and shops in 1591 at A.",
+      "it": "Dallo zoom 15, dove si disegnano le coperture di dettaglio, il tamburo di San Rocco si ferma a 21,5 m sotto una copertura metallica rastremata che sale fino ai 26 m che OpenStreetMap indica per la sua cupola, e i due volumi del mercato hanno aspetto C come muri semplici. Gli eventi di Rialto poggiano su documenti indipendenti: la chiusura dell’arco nel 1590 con grado B e il ponte compiuto con le botteghe nel 1591 con grado A."
     },
     "record": "/reviews/district-audits/san-polo-1997-independent-final-recheck.json"
   }
