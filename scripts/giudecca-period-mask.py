@@ -1,0 +1,520 @@
+"""Trace the Giudecca's built ground on each registered plan of 1500–1913 and list the stock outlines on open ground.
+
+The Giudecca lies outside the 1808 cadastre, so the bake carries its modern outlines back. This script reads the
+registered plan tiles (public/maps/v1), refits each plan locally where the measured residuals require it, traces the
+built ground and lists, per edition, the stock walls that stand on gardens, courts, open shore or water. It writes
+data/period-city/giudecca-period-mask.json, a bake input (docs/period-city.md, "Giudecca period mask").
+
+From the repository root:
+
+    node scripts/city-audit-tiles.mjs > "$TMPDIR/walls.ndjson"
+    uv run --with 'shapely==2.2.0' --with 'pillow==12.0.0' --with 'numpy==2.3.5' --with 'scipy==1.16.3' \
+        python scripts/giudecca-period-mask.py "$TMPDIR/walls.ndjson"
+"""
+
+import json
+import math
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw
+from scipy import ndimage
+from shapely import make_valid, transform, union_all
+from shapely.geometry import MultiPolygon, Polygon, box, mapping, shape
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / 'data/period-city/giudecca-period-mask.json'
+Z = 16
+TILE_X, TILE_Y, TILES_W, TILES_H = 35007, 23463, 9, 4      # z16 tiles over 12.3045–12.3475 E, 45.420–45.432 N
+LAT0, LON0 = 45.426, 12.32                                 # origin of the local metre frame
+MPP = 156543.03392804097 * math.cos(math.radians(LAT0)) / 2 ** Z  # ground metres per z16 pixel
+EDITIONS = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913']
+PLANS = {
+    'c1729': ('ughi-c1729', 'https://www.loc.gov/item/2006629148/'),
+    '1846': ('bpl-1846', 'https://ark.digitalcommonwealth.org/ark:/50959/ht2509636'),
+    'c1863': ('ettling-c1863', 'https://ark.digitalcommonwealth.org/ark:/50959/k643h212m'),
+    'c1886': ('wagner-debes-c1886', 'https://www.loc.gov/item/2001620482/'),
+    '1913': ('baedeker-1913', 'https://maps.lib.utexas.edu/maps/historical/venezia_italy_1913.jpg'),
+}
+# The documented Giudecca translations (docs/district-work/giudecca.md): true ground = atlas placement + shift (E, N m).
+SHIFT = {'c1729': (-15.6, -1.8), '1846': (0.0, 0.0), 'c1863': (0.0, 0.0), 'c1886': (-31.7, 11.6), '1913': (-37.2, 12.0)}
+# The local refit each plan needs: 'none' keeps the documented placement. 1846 and c. 1863 fit worse than the others
+# with it (leave-one-out median 29 and 45 m), so they take a similarity and an affine fit to the picks below.
+MODEL = {'c1729': 'none', '1846': 'similarity', 'c1863': 'affine', 'c1886': 'none', '1913': 'none'}
+# Plan positions of the control features, as global z16 pixels of the registered tiles: rio mouths on the north
+# fondamenta (SB San Biagio, SE Sant'Eufemia, PP Ponte Picolo, PL Ponte Longo, CR Croce), rio junctions (CV
+# Convertite, PA Pallada) and the Redentore church. Picked on the plan tiles at 3x to 6x; features the plan does not
+# show clearly are left out.
+PICKS = {
+    'c1729': {'SB': (8962793, 6006863), 'SE': (8962933.7, 6006931.3), 'CV-SB': (8962762, 6006958),
+              'PP': (8963093.7, 6006998), 'PL': (8963195.3, 6007019.7), 'RED': (8963353.7, 6007061.3),
+              'CR': (8963409.3, 6007048), 'PA-PL': (8963175.3, 6007079.7), 'PA-PP': (8963082, 6007073)},
+    '1846': {'SB': (8962790.3, 6006890.7), 'SE': (8962907, 6006946.3), 'PP': (8963082, 6007003),
+             'PL': (8963188.7, 6007029.7), 'CR': (8963392.7, 6007052), 'RED': (8963338.7, 6007061.3)},
+    'c1863': {'SB': (8962808, 6006839), 'SE': (8962948, 6006920.5), 'PP': (8963103, 6006971.5),
+              'PL': (8963199.5, 6006998), 'CR': (8963412, 6007029), 'CV-SE': (8962925, 6006975.5),
+              'CV-SB': (8962787, 6006941.5), 'PA-PP': (8963064.5, 6007069), 'PA-PL': (8963162, 6007086.5),
+              'RED': (8963349.5, 6007068)},
+    'c1886': {'SB': (8962807.3, 6006860.2), 'SE': (8962944.2, 6006939.7), 'PP': (8963099.5, 6006989.2),
+              'PL': (8963198.8, 6007024.8), 'CR': (8963408.7, 6007051.2), 'RED': (8963346.5, 6007079.8),
+              'CV-SE': (8962926.3, 6007013.3), 'CV-SB': (8962777, 6006957.2), 'PA-PL': (8963174, 6007091.2),
+              'PA-PP': (8963075, 6007079.3)},
+    '1913': {'SB': (8962809.5, 6006862.8), 'SE': (8962945.5, 6006939.2), 'PP': (8963102, 6006991.7),
+             'PL': (8963201.8, 6007024.8), 'CR': (8963411.2, 6007050), 'RED': (8963353, 6007082.5),
+             'CV-SE': (8962928.3, 6007012.8), 'CV-SB': (8962778.5, 6006957.2), 'PA-PL': (8963175.3, 6007092.2),
+             'PA-PP': (8963079.8, 6007080.2)},
+}
+# On the Ughi and 1846 engravings gardens and built ground are both hatched, so their open ground (gardens, courts and
+# the eastern spianada) was traced by hand on the registered tiles at 2x, in global z16 pixels. Built ground is the rest
+# of the plan's land at district scale.
+OPEN = {
+    'c1729': {
+        'U1': [(8962702, 6006878), (8962772, 6006878), (8962769.5, 6006945.5), (8962747, 6006948), (8962739.5, 6007043),
+               (8962687, 6007038), (8962692, 6006953), (8962699.5, 6006908)],
+        'U2': [(8962774.5, 6006878), (8962832, 6006883), (8962837, 6006973), (8962767, 6006963)],
+        'U3': [(8962837, 6006903), (8962907, 6006928), (8962904.5, 6006973), (8962837, 6006968)],
+        'U4': [(8962747, 6006988), (8962832, 6006993), (8962837, 6007078), (8962737, 6007068)],
+        'U5': [(8962822, 6007050.5), (8962899.5, 6007050.5), (8962899.5, 6007108), (8962817, 6007108)],
+        'U6': [(8962907, 6007053), (8962977, 6007048), (8963022, 6007043), (8963022, 6007148), (8962907, 6007148)],
+        'U7': [(8962932, 6006965.5), (8962972, 6006965.5), (8962972, 6007020.5), (8962932, 6007020.5)],
+        'U8': [(8963067, 6007090.5), (8963132, 6007090.5), (8963132, 6007160.5), (8963037, 6007158), (8963047, 6007118)],
+        'U9': [(8962992, 6007110.5), (8963042, 6007108), (8963039.5, 6007128), (8963022, 6007153), (8962992, 6007153)],
+        'U10': [(8963212, 6007040.5), (8963272, 6007040.5), (8963274.5, 6007083), (8963352, 6007083), (8963352, 6007178),
+                (8963172, 6007178), (8963177, 6007093), (8963202, 6007085.5)],
+        'U11': [(8963352, 6007108), (8963397, 6007105.5), (8963397, 6007178), (8963352, 6007178)],
+        'U12': [(8963402, 6007073), (8963432, 6007073), (8963432, 6007098), (8963497, 6007098), (8963497, 6007178),
+                (8963402, 6007178)],
+        'U13': [(8963497, 6007043), (8963572, 6007018), (8963614, 6007022), (8963627, 6006990), (8963692, 6006948),
+                (8963692, 6007163), (8963582, 6007173), (8963497, 6007178)],
+        'U14': [(8963692, 6006945.5), (8963737, 6006913), (8963762, 6006888), (8963784.5, 6006873), (8963792, 6006848),
+                (8963789.5, 6006928), (8963772, 6006978), (8963737, 6007058), (8963692, 6007058)],
+    },
+    '1846': {
+        'G1': [(8962687, 6006898), (8962783, 6006898), (8962764.5, 6006945.5), (8962736, 6007023), (8962724.5, 6007053),
+               (8962682, 6007045.5), (8962674.5, 6006953)],
+        'G2': [(8962774.5, 6006908), (8962882, 6006940.5), (8962869.5, 6006980.5), (8962767, 6006955.5)],
+        'G3': [(8962747, 6006990.5), (8962822, 6007005.5), (8962819.5, 6007078), (8962724.5, 6007065.5), (8962731, 6007033)],
+        'G4': [(8962797, 6007063), (8962864.5, 6007068), (8962867, 6007118), (8962792, 6007108)],
+        'G5': [(8962897, 6007083), (8962954.5, 6007078), (8962972, 6007113), (8962997, 6007118), (8962997, 6007158),
+               (8962897, 6007153)],
+        'G6': [(8962907, 6006974), (8962946, 6006974), (8962946, 6007023), (8962907, 6007023)],
+        'G7': [(8963052, 6007090.5), (8963074.5, 6007093), (8963084.5, 6007125.5), (8963082, 6007163), (8963019.5, 6007163),
+               (8963034.5, 6007128)],
+        'G8': [(8963157, 6007103), (8963212, 6007098), (8963227, 6007095.5), (8963292, 6007070.5), (8963312, 6007070.5),
+               (8963314.5, 6007095.5), (8963352, 6007095.5), (8963352, 6007188), (8963147, 6007180.5), (8963149.5, 6007148)],
+        'G9': [(8963197, 6007058), (8963237, 6007059), (8963237, 6007093), (8963197, 6007093)],
+        'G10': [(8963389.5, 6007073), (8963434.5, 6007078), (8963434.5, 6007115.5), (8963479.5, 6007115.5),
+                (8963479.5, 6007190.5), (8963387, 6007190.5)],
+        'G11': [(8963479.5, 6007068), (8963527, 6007068), (8963527, 6007188), (8963479.5, 6007188)],
+        'G12': [(8963519.5, 6007073), (8963567, 6007053), (8963612, 6007023), (8963692, 6006958), (8963692, 6007178),
+                (8963632, 6007188), (8963527, 6007188)],
+        'G13': [(8963482, 6007048), (8963562, 6007025.5), (8963567, 6007053), (8963519.5, 6007073), (8963482, 6007070.5)],
+        'G15': [(8963692, 6006948), (8963742, 6006903), (8963762, 6006895.5), (8963767, 6006963), (8963754.5, 6007018),
+                (8963727, 6007078), (8963692, 6007078)],
+        'G16': [(8962997, 6007113), (8963014, 6007113), (8963014, 6007153), (8962997, 6007153)],
+    },
+}
+SAN_BIAGIO = ['osm-6180992802-b899c5e9d7b436e1', 'osm-7914047330-35bd0b5c95612dd8']
+# 1913 outlines that the Baedeker reading would retire but that the 1911 photoplan shows under roofs, or on ground it does
+# not show as open, under its recorded local fits W and M. Checked by eye on the photoplan; fit E puts the eastern tip in
+# the water, so the outlines there rest on the Baedeker reading alone.
+PHOTOPLAN_KEEP = {
+    'osm-1388412270-30b64390af0d8406', 'osm-1388412270-30f905a2585d3210', 'osm-1388412270-3c346c280d2529fd',
+    'osm-1388412270-63a0eb1ea5517341', 'osm-1388412270-c76c29473d2d096d', 'osm-1388412270-f17c4cb851aa0d92',
+    'osm-1388413220-5fd35c2671ce3662', 'osm-1388413220-692a8797698a2e8d', 'osm-1388413220-71d78dbf96915327',
+    'osm-1388413220-7d7108d672826519', 'osm-1388413220-93b376de776ee1d6', 'osm-1388413220-abcc979252f7b05f',
+    'osm-1388413220-b2a83901e6bdf77c', 'osm-1388413220-c15482248d960440', 'osm-1388413220-cb417b5021caaaf5',
+    'osm-1388413220-d1b4dc2e316ea2c8', 'osm-1388413220-e2b75646a18598f3', 'osm-1388416750-89cb638b182e603e',
+    'osm-19269850-0b909c3caf7c3271', 'osm-19269850-37a7d2e90b3810e1', 'osm-19269850-607583fab4a3b469',
+    'osm-19269850-6659736242c043f3', 'osm-19269850-a206ae60ff3cfe4c', 'osm-19269850-ed89735425a0c7cb',
+    'osm-20804210-27bf2365db779e06', 'osm-20804210-3444c699aec921ab', 'osm-20804210-a4319efc23f5c70b',
+    'osm-20804210-a687bdcaea51c0fb', 'osm-20804210-dacbc2007e793662', 'osm-20804210-e32f3dad487757cb',
+    'osm-20804210-fe266e30517704e8', 'osm-23758100-535fa3d713d19b41', 'osm-23758100-c2c6c6d48c67ea87',
+    'osm-23827960-1d371c82b24e7afa', 'osm-23827960-26e0e838faae7372', 'osm-23827960-32ea7c4e179a6845',
+    'osm-23827960-3614c1d4831d3017', 'osm-23827960-3e7c8a03ed4a64de', 'osm-23827960-541edba62f46c18a',
+    'osm-23827960-56cc9d62ddeb1072', 'osm-23827960-62b3f8429dc64cd2', 'osm-23827960-7d638c6ffebe9e12',
+    'osm-23827960-855e5ef537ef8dad', 'osm-23827960-984b547e5b898844', 'osm-23827960-9feab509adc14a04',
+    'osm-23827960-cd7be36c876aad43', 'osm-23827960-d572674bbb33d2ce', 'osm-23827960-f0fc5ced9590433e',
+    'osm-23827960-f611ef19bdcce220', 'osm-23828290-9d7b20317fcd2a18', 'osm-23828290-c7629c456f7e4290',
+    'osm-23828290-d8fcfcd2ca270128', 'osm-490573610-5d1c90bb0d3eeb81', 'osm-490573610-98579d1ecc948aeb',
+    'osm-490573610-e701a15846611982', 'osm-490573610-fea7bc36539bd441',
+}
+# An outline retires when at least this share of it lies inside the plan and beyond the tolerance from built ground.
+SHARE = 0.5
+RECHECK = 'public/reviews/district-audits/giudecca-{}-independent-final-recheck.json'
+# Modern non-housing outlines that the re-checks list as needing no plan check (OSM tags from osm-tags.json.gz).
+NON_PLAN = [
+    dict(id='osm-23827960-070a460089f3ab14', editions=EDITIONS, osm='https://www.openstreetmap.org/way/1278448411',
+         reason=dict(en='OpenStreetMap tags this outline building=bunker, a modern structure.',
+                     it='OpenStreetMap descrive questa sagoma come building=bunker, una struttura moderna.')),
+    dict(id='osm-23827960-c52645f0e9d6d07d', editions=EDITIONS[1:], osm='https://www.openstreetmap.org/way/138843073',
+         reason=dict(en='OpenStreetMap tags this outline amenity=boat_storage: a modern boat store, not a house.',
+                     it='OpenStreetMap descrive questa sagoma come amenity=boat_storage: un deposito di barche moderno, non una casa.')),
+    dict(id='osm-7917867142-19c04422da87f907', editions=['1913'], osm='https://www.openstreetmap.org/way/791786714',
+         reason=dict(en='OpenStreetMap tags this outline building=greenhouse, 2 m high: a modern greenhouse, held at 11.6 m.',
+                     it='OpenStreetMap descrive questa sagoma come building=greenhouse, alta 2 m: una serra moderna, mantenuta a 11,6 m.')),
+]
+# Held outlines that the re-checks ask to pass through the same plan check (their decisions are in "checks").
+HELD = {'osm-20804210-9012c7bd7c0d2a73': EDITIONS, 'osm-20804210-f6726d0537930a01': EDITIONS,
+        'osm-1388412270-223da441a639b4ab': ['1913'], 'osm-1388412270-f17c4cb851aa0d92': ['1913'],
+        'osm-1388413220-c15482248d960440': ['1913'], 'osm-1388413220-d1b4dc2e316ea2c8': ['1913']}
+PHOTOPLAN = dict(title='Tardivo balloon photoplan, 1911', url='https://www.conoscerevenezia.it/?p=123301',
+                 image='https://www.conoscerevenezia.it/wp-content/uploads/2026/01/Fotopiano-1911.jpg',
+                 sha256='ce2bc2cd9fceba7d8384bdc843ffb37e59f0f557a586a7b532785c8f483b77ff',
+                 fit='W of public/reviews/district-audits/giudecca-1913.json (held-out 11.3 and 13.1 m)')
+FAI = 'https://fondoambiente.it/luoghi/chiesa-di-santa-maria-della-presentazione-detta-delle-zitelle'
+CISA = 'https://mediateca.palladiomuseum.org/palladio/opera.php?id=10'
+CTRN = 'https://gaia.arpa.veneto.it/layers/geonode:v_edifici'
+# Grade records the re-baker writes onto walls the mask keeps (docs/period-city.md, "Giudecca period mask").
+GRADES = [
+    dict(id='osm-7914047330-35bd0b5c95612dd8', editions=['1913'], attributes=dict(
+        footprint=dict(grade='C', sources=[PHOTOPLAN['url']], note=dict(
+            en='On the 1911 photoplan (fit W) a roof of about the same extent lies under this outline, its sides within about 6 m of the modern ones.',
+            it='Nel fotopiano del 1911 (registrazione W) sotto questa sagoma c’è una copertura di estensione simile, con i lati entro circa 6 m da quelli moderni.')),
+        height=dict(grade='C', sources=[PHOTOPLAN['url'], CTRN], note=dict(
+            en='The CTRN eaves of 23.06 m are carried back, assuming the building persisted. The photoplan’s long shadows show a tall range here but do not measure it, and no dated source gives its 1913 height.',
+            it='La gronda CTRN di 23,06 m è riportata a ritroso, nell’ipotesi che l’edificio sia rimasto. Le lunghe ombre del fotopiano mostrano qui un corpo alto ma non ne danno la misura, e nessuna fonte datata ne riporta l’altezza nel 1913.')))),
+    dict(id='osm-6180992802-b899c5e9d7b436e1', editions=['1913'], attributes=dict(
+        footprint=dict(grade='D', sources=[PHOTOPLAN['url']], note=dict(
+            en='The 1911 photoplan shows built ground of the Stucky group at this point but no separate structure matching the 19 m² modern outline.',
+            it='Il fotopiano del 1911 mostra qui terreno edificato del complesso Stucky, ma nessuna struttura distinta corrispondente alla sagoma moderna di 19 m².')),
+        height=dict(grade='D', sources=[PHOTOPLAN['url'], 'https://www.openstreetmap.org/way/618099280'], note=dict(
+            en='The 33 m height is a modern OpenStreetMap tag. No dated source gives the height of a structure here in 1913.',
+            it='L’altezza di 33 m è un attributo moderno di OpenStreetMap. Nessuna fonte datata indica l’altezza di una struttura in questo punto nel 1913.')))),
+    dict(id='osm-19269850-175f98d4d669b13d', editions=EDITIONS[1:] + ['1997', 'today'], height=16.01, attributes=dict(
+        height=dict(grade='C', sources=[CTRN], surveyIds=['2813309', '2812329', '2813310'], note=dict(
+            en='One outline covers the Zitelle church and its hospice wings (OpenStreetMap relation 2382773). CTRN records 2813309, 2812329 and 2813310, which span the wings, give eaves of 15.95–16.67 m, and the outline is drawn at their median, 16.01 m, not at the lower median of all the records centred in it (7.63 m), most of which are lower ranges of 4.74–9.10 m. The church body under record 2813366 rises to 24.58 m eaves and is not drawn separately: no reachable source gives its footprint (see the roof). The CTRN mapping dates from 2007 or earlier; persistence since the church’s construction is assumed.',
+            it='Un’unica sagoma comprende la chiesa delle Zitelle e le ali dell’ospizio (relazione OpenStreetMap 2382773). I record CTRN 2813309, 2812329 e 2813310, che si estendono sulle ali, danno gronde di 15,95–16,67 m, e la sagoma è disegnata alla loro mediana, 16,01 m, anziché alla mediana inferiore di tutti i record centrati in essa (7,63 m), per lo più corpi bassi di 4,74–9,10 m. Il corpo della chiesa, sotto il record 2813366, sale a 24,58 m di gronda e non è disegnato a parte: nessuna fonte raggiungibile ne dà la sagoma (vedi la copertura). La CTRN risale al 2007 o prima; si presume la permanenza dalla costruzione della chiesa.')),
+        roof=dict(grade='D', sources=[FAI, PHOTOPLAN['url'], CISA, CTRN], note=dict(
+            en='The roof is the bake’s generated roof over the whole outline, so it does not show the church’s roof. FAI describes a large central dome with a lantern and the 1911 photoplan shows it, but no source reachable for this record gives the church body’s footprint or the dome’s size: OpenStreetMap and the provincial buildings layer map the complex as one polygon, the Palladio Museum catalogue lists photographs and book pages but no survey, and ARPAV’s CTRN service, which holds the body’s polygon (record 2813366), refused connections on 29 November 2026.',
+            it='La copertura è quella generata dall’elaborazione sull’intera sagoma, e non mostra quindi quella della chiesa. Il FAI descrive una grande cupola centrale con lanterna e il fotopiano del 1911 la mostra, ma nessuna fonte raggiungibile per questa scheda dà la sagoma del corpo della chiesa o le misure della cupola: OpenStreetMap e lo strato provinciale degli edifici disegnano il complesso come un solo poligono, il catalogo del Palladio Museum elenca fotografie e pagine di libri ma nessun rilievo, e il servizio CTRN di ARPAV, che contiene il poligono del corpo (record 2813366), ha rifiutato le connessioni il 29 novembre 2026.')),
+        appearance=dict(grade='C', sources=[FAI, PHOTOPLAN['url']], note=dict(
+            en='Inferred from type: the walls take the bake’s period palette for masonry. FAI and the 1911 photoplan record the church’s form, a façade between the hospice wings under a central dome, but not its colours.',
+            it='Dedotto dal tipo: i muri prendono la tavolozza d’epoca dell’elaborazione per la muratura. Il FAI e il fotopiano del 1911 documentano la forma della chiesa, una facciata fra le ali dell’ospizio sotto una cupola centrale, ma non i suoi colori.')),
+        date=dict(grade='B', sources=['period-city-event-zitelle-church-built', FAI, CISA], note=dict(
+            en='The church stands from its construction: the Palladio Museum dates the first stone to 1581 and the consecration to 1588, and FAI records the inauguration in 1586 (event zitelle-church-built).',
+            it='La chiesa esiste dalla sua costruzione: il Palladio Museum data la prima pietra al 1581 e la consacrazione al 1588, e il FAI ne registra l’inaugurazione nel 1586 (evento zitelle-church-built).')))),
+]
+ZITELLE_CTRN_REQUEST = ('https://gaia.arpa.veneto.it/geoserver/wms?service=WMS&version=1.1.1&request=GetFeatureInfo'
+                        '&layers=geonode%3Av_edifici&query_layers=geonode%3Av_edifici&srs=EPSG%3A4326'
+                        '&bbox=12.33830%2C45.42620%2C12.34000%2C45.42740&width=256&height=256&x=128&y=128&buffer=60'
+                        '&format=image%2Fpng&info_format=application%2Fjson&feature_count=60')
+
+
+def apply(geometry, function):
+    """A geometry with function(x, y) -> (x, y) applied to every vertex."""
+    return transform(geometry, lambda coords: np.array([function(x, y) for x, y in coords], dtype=float).reshape(-1, 2))
+
+
+def local(lon, lat):
+    """Ground metres east and north of the local origin (Web Mercator scaled to the ground at 45.426° N)."""
+    return ((lon - LON0) / 360 * 2 ** Z * 256 * MPP,
+            (math.log(math.tan(math.radians(lat)) + 1 / math.cos(math.radians(lat)))
+             - math.log(math.tan(math.radians(LAT0)) + 1 / math.cos(math.radians(LAT0)))) / (2 * math.pi) * 2 ** Z * 256 * MPP)
+
+
+def lonlat(e, n):
+    lon = LON0 + e / MPP / (2 ** Z * 256) * 360
+    y0 = math.log(math.tan(math.radians(LAT0)) + 1 / math.cos(math.radians(LAT0)))
+    return lon, math.degrees(math.atan(math.sinh(y0 + n / MPP / (2 ** Z * 256) * 2 * math.pi)))
+
+
+def placed(edition, px, py):
+    """Local metres of a global z16 pixel as the atlas placement and the documented shift put it."""
+    world = 2 ** Z * 256
+    lon = px / world * 360 - 180
+    lat = math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * py / world))))
+    e, n = local(lon, lat)
+    return e + SHIFT[edition][0], n + SHIFT[edition][1]
+
+
+def controls():
+    """Modern positions of the control features, from the published 1997 rio polygons and the Redentore outline."""
+    rios = {item['id']: shape(item['geometry']) for item in json.loads((ROOT / 'data/giudecca-1997.json').read_text())['features']
+            if item['properties']['kind'] == 'water'}
+    out = {}
+    for name, key in [('SB', 'san-biagio'), ('SE', 'sant-eufemia'), ('PP', 'ponte-picolo'), ('PL', 'ponte-longo'), ('CR', 'croce')]:
+        rio = rios['giudecca-rio-' + key]
+        x0, _, x1, y1 = rio.bounds
+        mouth = rio.intersection(box(x0, y1 - 0.00012, x1, y1)).centroid
+        out[name] = (round(mouth.x, 6), round(mouth.y, 6))
+    for name, a, b in [('CV-SE', 'convertite', 'sant-eufemia'), ('CV-SB', 'convertite', 'san-biagio'),
+                       ('PA-PL', 'pallada', 'ponte-longo'), ('PA-PP', 'pallada', 'ponte-picolo')]:
+        junction = rios['giudecca-rio-' + a].intersection(rios['giudecca-rio-' + b]).centroid
+        out[name] = (round(junction.x, 6), round(junction.y, 6))
+    out['RED'] = (12.332389, 45.424969)  # OSM way 154856677 v12 footprint centroid (docs/district-work/giudecca.md)
+    return out
+
+
+def fit(model, plan, ground):
+    """Least-squares fit from plan-placed metres to ground metres, returned as a 3x2 matrix [[a, b], [c, d], [tx, ty]]."""
+    plan, ground = np.asarray(plan, float), np.asarray(ground, float)
+    if model == 'none':
+        return np.array([[1.0, 0.0], [0.0, 1.0], [0.0, 0.0]])
+    if model == 'similarity':
+        rows, values = [], []
+        for (x, y), (u, v) in zip(plan, ground):
+            rows += [[x, -y, 1, 0], [y, x, 0, 1]]
+            values += [u, v]
+        a, b, tx, ty = np.linalg.lstsq(np.array(rows), np.array(values), rcond=None)[0]
+        return np.array([[a, b], [-b, a], [tx, ty]])
+    return np.linalg.lstsq(np.c_[plan, np.ones(len(plan))], ground, rcond=None)[0]
+
+
+def registration(edition, modern):
+    names = list(PICKS[edition])
+    plan = [placed(edition, *PICKS[edition][name]) for name in names]
+    ground = [local(*modern[name]) for name in names]
+    matrix = fit(MODEL[edition], plan, ground)
+    residuals, held_out = [], []
+    for index, name in enumerate(names):
+        residuals.append(float(np.hypot(*(np.r_[plan[index], 1] @ matrix - ground[index]))))
+        keep = [j for j in range(len(names)) if j != index]
+        held = fit(MODEL[edition], [plan[j] for j in keep], [ground[j] for j in keep])
+        held_out.append(float(np.hypot(*(np.r_[plan[index], 1] @ held - ground[index]))))
+    record = dict(model=MODEL[edition], documentedShiftM=list(SHIFT[edition]),
+                  controls=[dict(id=name, modern=list(modern[name]), planPixelZ16=list(PICKS[edition][name]),
+                                 documentedResidualM=round(float(np.hypot(*(np.asarray(plan[i]) - ground[i]))), 1),
+                                 fittedResidualM=round(residuals[i], 1), heldOutResidualM=round(held_out[i], 1))
+                            for i, name in enumerate(names)],
+                  heldOutMedianM=round(float(np.median(held_out)), 1), heldOutMaxM=round(max(held_out), 1))
+    # Tolerance: the held-out median rounded up to 5 m, at least 10 m.
+    record['toleranceM'] = max(10, 5 * math.ceil(record['heldOutMedianM'] / 5))
+    if MODEL[edition] != 'none':
+        record['matrix'] = [[round(float(v), 6) for v in row] for row in matrix]
+    return matrix, record
+
+
+def mosaic(edition):
+    image = Image.new('RGBA', (TILES_W * 256, TILES_H * 256))
+    for dx in range(TILES_W):
+        for dy in range(TILES_H):
+            path = ROOT / f'public/maps/v1/{edition}/{Z}/{TILE_X + dx}/{TILE_Y + dy}.webp'
+            if path.exists():
+                image.paste(Image.open(path).convert('RGBA'), (dx * 256, dy * 256))
+    pixels = np.asarray(image).astype(np.float32)
+    return pixels[..., :3], pixels[..., 3] > 0
+
+
+def disk(radius):
+    y, x = np.ogrid[-radius:radius + 1, -radius:radius + 1]
+    return x * x + y * y <= radius * radius
+
+
+def mean_filter(values, radius):
+    return ndimage.uniform_filter(values, 2 * radius + 1, mode='nearest')
+
+
+def drop_small(mask, pixels):
+    labels, count = ndimage.label(mask)
+    sizes = ndimage.sum(mask, labels, range(1, count + 1))
+    return np.isin(labels, 1 + np.flatnonzero(sizes >= pixels))
+
+
+def to_pixels(edition, matrix, geometry):
+    """A ground geometry (lon/lat) in the plan's mosaic pixels, through the inverse of its registration."""
+    linear, offset = matrix[:2], matrix[2]
+    inverse = np.linalg.inv(linear)
+    world = 2 ** Z * 256
+
+    def point(lon, lat):
+        e, n = (np.asarray(local(lon, lat)) - offset) @ inverse
+        e, n = e - SHIFT[edition][0], n - SHIFT[edition][1]
+        plon, plat = lonlat(e, n)
+        x = (plon + 180) / 360 * world - TILE_X * 256
+        r = math.radians(plat)
+        y = (1 - math.log(math.tan(r) + 1 / math.cos(r)) / math.pi) / 2 * world - TILE_Y * 256
+        return x, y
+    return apply(geometry, point)
+
+
+def to_ground(edition, matrix, geometry):
+    """A mosaic-pixel geometry in local ground metres."""
+    return apply(geometry, lambda x, y: tuple(np.r_[placed(edition, x + TILE_X * 256, y + TILE_Y * 256), 1] @ matrix))
+
+
+def vectorize(mask):
+    """Union of the pixel runs of a boolean mask, in mosaic pixels."""
+    boxes = []
+    for row in range(mask.shape[0]):
+        line = np.r_[False, mask[row], False].astype(np.int8)
+        edges = np.flatnonzero(np.diff(line))
+        boxes += [box(start, row, end, row + 1) for start, end in zip(edges[::2], edges[1::2])]
+    return union_all(boxes) if boxes else Polygon()
+
+
+def island(edition, matrix, shape_px):
+    """The modern Giudecca and Sacca Fisola land in the plan's pixels, as a raster mask."""
+    canvas = Image.new('1', (shape_px[1], shape_px[0]), 0)
+    draw = ImageDraw.Draw(canvas)
+    for item in json.loads((ROOT / 'data/production-areas.geojson').read_text())['features']:
+        if item['properties']['areaId'] != 'giudecca':
+            continue
+        polygon = to_pixels(edition, matrix, shape(item['geometry']))
+        for part in getattr(polygon, 'geoms', [polygon]):
+            draw.polygon(list(part.exterior.coords), fill=1)
+            for hole in part.interiors:
+                draw.polygon(list(hole.coords), fill=0)
+    return np.asarray(canvas, dtype=bool)
+
+
+def built_mask(edition, matrix):
+    rgb, valid = mosaic(edition)
+    red, green, blue = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    if edition in ('c1886', '1913'):
+        # Built ground is printed in salmon. Closing bridges the black lettering over the blocks.
+        built = (red - green > 22) & (red - blue > 30) & (red > 120)
+        built = ndimage.binary_opening(ndimage.binary_closing(built, disk(2)), disk(1))
+    elif edition == 'c1863':
+        # Ettling hatches built ground and leaves open ground plain. The engraved shore band next to open water and
+        # anything off the island are excluded.
+        gray = rgb @ np.array([0.299, 0.587, 0.114], dtype=np.float32)
+        water = ndimage.binary_opening(mean_filter(gray, 4) > 178, disk(6))
+        water = drop_small(water, 20000)
+        land = ndimage.binary_erosion(island(edition, matrix, gray.shape), disk(3))
+        built = (mean_filter(gray, 2) < 150) & land & ~ndimage.binary_dilation(water, disk(12))
+        built = ndimage.binary_opening(built, disk(2))
+    else:
+        return None, valid
+    return drop_small(built & valid, 30), valid
+
+
+def walls(path):
+    """Giudecca stock walls per edition slot 0–5, as local-metre footprints."""
+    areas = [shape(item['geometry']) for item in json.loads((ROOT / 'data/production-areas.geojson').read_text())['features']]
+    owners = [item['properties']['areaId'] for item in json.loads((ROOT / 'data/production-areas.geojson').read_text())['features']]
+    giudecca = union_all([area for area, owner in zip(areas, owners) if owner == 'giudecca'])
+    others = [area for area, owner in zip(areas, owners) if owner != 'giudecca']
+    near = giudecca.buffer(0.002).envelope
+    parts = defaultdict(list)
+    with open(path) as stream:
+        for line in stream:
+            fragment = json.loads(line)
+            if fragment['first'] > 5:
+                continue
+            geometry = shape(fragment['geometry'])
+            if not geometry.intersects(near):
+                continue
+            footprint = make_valid(geometry).intersection(box(*fragment['bounds']))
+            if footprint.area <= 0:
+                continue
+            for slot in range(fragment['first'], min(fragment['last'], 5) + 1):
+                parts[fragment['id'], slot].append(footprint)
+    output = defaultdict(dict)
+    for (identifier, slot), pieces in parts.items():
+        footprint = union_all(pieces)
+        share = footprint.intersection(giudecca).area
+        if share <= 0 or share < max([footprint.intersection(other).area for other in others if other.intersects(footprint)] or [0]):
+            continue
+        output[slot][identifier] = apply(footprint, local)
+    return output
+
+
+def geographic(geometry, digits=7):
+    return mapping(apply(geometry, lambda x, y: tuple(round(v, digits) for v in lonlat(x, y))))
+
+
+def polygons(geometry):
+    parts = [part for part in getattr(geometry, 'geoms', [geometry]) if isinstance(part, Polygon) and not part.is_empty]
+    return MultiPolygon(parts) if parts else MultiPolygon()
+
+
+def main(walls_path):
+    modern = controls()
+    stock = walls(walls_path)
+    # The published traces keep the island and 60 m around it.
+    extent = apply(union_all([shape(item['geometry']) for item in json.loads((ROOT / 'data/production-areas.geojson').read_text())['features']
+                              if item['properties']['areaId'] == 'giudecca']), local).buffer(60)
+    record = dict(registration={}, editions={}, checks={})
+    retired = {}
+    for edition in EDITIONS[1:]:
+        matrix, record['registration'][edition] = registration(edition, modern)
+        tolerance = record['registration'][edition]['toleranceM']
+        built, valid = built_mask(edition, matrix)
+        coverage = to_ground(edition, matrix, vectorize(ndimage.binary_erosion(valid, disk(2))).simplify(1)).buffer(0)
+        if built is None:
+            open_ground = union_all([to_ground(edition, matrix, Polygon([(x - TILE_X * 256, y - TILE_Y * 256) for x, y in ring]))
+                                     for ring in OPEN[edition].values()])
+            ground = coverage.difference(open_ground)
+        else:
+            ground = to_ground(edition, matrix, vectorize(built).simplify(0.6)).buffer(0)
+            open_ground = None
+        near = ground.buffer(tolerance)
+        slot = EDITIONS.index(edition)
+        checks, ids = [], []
+        for identifier, footprint in sorted(stock[slot].items()):
+            area = footprint.area
+            covered = footprint.intersection(coverage).area / area
+            beyond = footprint.intersection(coverage).difference(near).area / area
+            retire = covered >= SHARE and beyond >= SHARE
+            decision = 'retire' if retire else 'keep'
+            if retire and edition == '1913' and (identifier in SAN_BIAGIO or identifier in PHOTOPLAN_KEEP):
+                retire, decision = False, 'keep-photoplan'
+            checks.append([identifier, round(covered, 2), round(beyond, 2), decision])
+            if retire:
+                ids.append(identifier)
+        retired[edition] = ids
+        record['checks'][edition] = checks
+        entry = dict(plan=PLANS[edition][0], url=PLANS[edition][1], toleranceM=tolerance,
+                     coverage=geographic(polygons(coverage.intersection(extent).simplify(4)), 6),
+                     builtGround=geographic(polygons(ground.intersection(extent).simplify(1.5)), 6))
+        if open_ground is not None:
+            entry['openGround'] = geographic(polygons(open_ground.intersection(extent)), 6)
+        record['editions'][edition] = entry
+        print(edition, 'outlines', len(checks), 'retire', len(ids), 'tolerance', tolerance,
+              'held-out median', record['registration'][edition]['heldOutMedianM'], file=sys.stderr)
+    # 1500: de' Barbari's view shows built frontage with cultivated plots behind it (docs/district-work/giudecca.md),
+    # the pattern the Ughi plan maps; ground open on Ughi was not built in 1500.
+    retired['1500'] = sorted(set(retired['c1729']) & set(stock[0]))
+    record['checks']['1500'] = [[identifier, 'retire' if identifier in retired['1500'] else 'keep'] for identifier in sorted(stock[0])]
+    return record, retired
+
+
+REASONS = {
+    '1500': ('De’ Barbari’s 1500 view shows built frontage with cultivated plots behind it (read qualitatively, docs/district-work/giudecca.md), the pattern of the registered Ughi plan; these outlines stand on Ughi’s gardens, courts or open shore.',
+             'La veduta di de’ Barbari del 1500 mostra fronti edificati con orti alle spalle (lettura qualitativa, docs/district-work/giudecca.md), lo stesso schema della pianta registrata di Ughi; queste sagome cadono su giardini, corti o rive aperte di Ughi.'),
+    'c1729': ('These outlines stand on gardens, courts or the open eastern ground of the registered Ughi plan.',
+              'Queste sagome cadono su giardini, corti o sul terreno aperto orientale della pianta registrata di Ughi.'),
+    '1846': ('These outlines stand on gardens, courts or the spianada of the registered 1846 plan.',
+             'Queste sagome cadono su giardini, corti o sulla spianada della pianta registrata del 1846.'),
+    'c1863': ('These outlines stand on ground that the registered Ettling plan leaves unhatched, or on water.',
+              'Queste sagome cadono su terreno che la pianta registrata di Ettling lascia senza tratteggio, o sull’acqua.'),
+    'c1886': ('These outlines stand off the built ground that the registered Wagner & Debes plan prints in red, on gardens, courts or water.',
+              'Queste sagome cadono fuori dal costruito che la pianta registrata di Wagner & Debes stampa in rosso, su giardini, corti o acqua.'),
+    '1913': ('These outlines stand off the built ground that the registered Baedeker plan prints in red, on gardens, courts or water, and the 1911 photoplan shows no roof over them.',
+             'Queste sagome cadono fuori dal costruito che la pianta registrata di Baedeker stampa in rosso, su giardini, corti o acqua, e il fotopiano del 1911 non vi mostra coperture.'),
+}
+
+
+def write(record, retired):
+    rows = [dict(edition=edition, ids=retired[edition], record=RECHECK.format(edition), cause='plan',
+                 reason=REASONS[edition][0], reasonIt=REASONS[edition][1]) for edition in EDITIONS]
+    rows += [dict(edition=edition, ids=[item['id']], record=RECHECK.format(edition), cause='modern-structure',
+                  reason=item['reason']['en'], reasonIt=item['reason']['it'], osm=item['osm'])
+             for item in NON_PLAN for edition in item['editions']]
+    decisions = {edition: {row[0]: row[-1] for row in record['checks'][edition]} for edition in EDITIONS}
+    held = {identifier: {edition: decisions[edition].get(identifier, 'not drawn') for edition in editions}
+            for identifier, editions in HELD.items()}
+    output = dict(
+        note=dict(
+            en='Giudecca lies outside the 1808 cadastre, so the bake carries its modern outlines back. This record traces each edition’s built ground on its registered plan and lists the stock outlines that stand on gardens, courts, open shore or water there. The re-baker retires the listed IDs in the edition named, as for giudecca-plan-retirements.json, and writes the grade records onto the walls named. Written by scripts/giudecca-period-mask.py.',
+            it='La Giudecca è fuori dal catasto del 1808, per cui l’elaborazione vi riporta a ritroso le sagome moderne. Questo documento traccia il costruito di ogni edizione sulla sua pianta registrata ed elenca le sagome che vi cadono su giardini, corti, rive aperte o acqua. Chi rielabora ritira gli ID elencati nell’edizione indicata, come per giudecca-plan-retirements.json, e applica le schede dei gradi ai muri indicati. Prodotto da scripts/giudecca-period-mask.py.'),
+        method=dict(
+            en=f'Plans are the registered tiles in public/maps/v1 at zoom 16. Ughi, c. 1886 and 1913 keep the atlas fit and the documented Giudecca shift; 1846 and c. 1863 are refitted (similarity and affine) to the control picks, because the documented placement misses them by a median of 29 and 45 m. Built ground is the red print of c. 1886 and 1913 and Ettling’s hatching (c. 1863), excluding the engraved shore band; on the Ughi and 1846 engravings, where gardens are hatched too, open ground was traced by hand and built ground is the rest of the sheet, including water. An outline retires in an edition when at least {int(SHARE * 100)}% of it lies on the sheet and farther than the tolerance (the held-out median residual rounded up to 5 m, at least 10 m) from built ground. In 1913 an outline the 1911 photoplan shows under a roof, or on ground it does not show as open, is kept (checks: keep-photoplan). 1500 takes the c. 1729 result. Outlines off a sheet are kept.',
+            it=f'Le piante sono i tasselli registrati di public/maps/v1 allo zoom 16. Ughi, c. 1886 e 1913 mantengono la registrazione dell’atlante e lo spostamento documentato per la Giudecca; 1846 e c. 1863 sono registrate di nuovo (similitudine e affinità) sui punti di controllo, perché la collocazione documentata li manca con mediane di 29 e 45 m. Il costruito è la stampa rossa del c. 1886 e del 1913 e il tratteggio di Ettling (c. 1863), esclusa la fascia incisa della riva; nelle incisioni di Ughi e del 1846, dove anche i giardini sono tratteggiati, il terreno aperto è tracciato a mano e il costruito è il resto del foglio, acqua compresa. Una sagoma è ritirata in un’edizione quando almeno il {int(SHARE * 100)}% cade sul foglio e oltre la tolleranza (la mediana degli scarti indipendenti arrotondata per eccesso a 5 m, almeno 10 m) dal costruito. Nel 1913 resta una sagoma che il fotopiano del 1911 mostra sotto una copertura, o su terreno che non vi appare aperto (checks: keep-photoplan). Il 1500 riprende il risultato del c. 1729. Le sagome fuori dal foglio restano.'),
+        sources=dict(**{plan: dict(edition=edition, url=url) for edition, (plan, url) in PLANS.items()},
+                     **{'de-barbari-1500': dict(edition='1500', url='https://www.clevelandart.org/art/1949.565'),
+                        'tardivo-1911': PHOTOPLAN, 'fai-zitelle': dict(url=FAI), 'cisa-zitelle': dict(url=CISA),
+                        'arpav-ctrn-edifici': dict(url=CTRN, zitelleRequest=ZITELLE_CTRN_REQUEST)}),
+        exceptions=dict(sanBiagio1913=dict(ids=SAN_BIAGIO, note=dict(
+            en='Not retired in 1913: the 1911 photoplan places both inside the built Stucky group. Their grades are in gradeRecords.',
+            it='Non ritirate nel 1913: il fotopiano del 1911 le colloca entrambe nel complesso Stucky costruito. I loro gradi sono in gradeRecords.'))),
+        retirements=rows, gradeRecords=GRADES, heldOutlines=held, **record)
+    OUT.write_text(json.dumps(output, ensure_ascii=False, separators=(',', ':')) + '\n')
+    print(OUT.relative_to(ROOT), sum(len(row['ids']) for row in rows), 'retirements', file=sys.stderr)
+
+
+if __name__ == '__main__':
+    write(*main(sys.argv[1]))
