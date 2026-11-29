@@ -154,7 +154,10 @@ const table = rows => rows?.length
 const count = name => groups[name]?.length ?? 0
 const ownStatuses = Object.entries(Object.groupBy(groups.own ?? [], ({ status, error }) => error ?? String(status)))
   .map(([result, rows]) => `${rows.length} returned ${result}`)
-const commit = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: root }).toString().trim()
+const git = (...args) => execFileSync('git', args, { cwd: root, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim()
+// A main commit outlives a rebased branch, so name the one this checkout is based on.
+let base
+try { base = git('merge-base', 'HEAD', 'origin/main') } catch { base = git('rev-parse', 'HEAD') }
 
 writeFileSync(output, `# Source link check
 
@@ -162,7 +165,7 @@ This page is written by \`scripts/check-links.mjs\` (\`npm run check:links\`). R
 
 The script collects every external URL in \`src/\`, \`index.html\`, \`data/\` and the published records in \`public/\`, including the URLs that modules build when they load. It opens each one with a GET request, reads only the status and follows redirects. It waits ${perHostDelay / 1000} s between requests to the same host and checks at most ${hostsAtOnce} hosts at once. A server error, a timeout or a 429 gets one more try after 5 s. A page that answers 200 for a missing record counts as opened.
 
-Last run: ${new Date().toISOString().slice(0, 10)}, at \`${commit}\`. ${cited.size} URLs on ${byHost.size} hosts.
+Last run: ${new Date().toISOString().slice(0, 10)}, on a checkout based on \`${base.slice(0, 8)}\`. ${cited.size} URLs on ${byHost.size} hosts.
 
 | Result | URLs |
 | --- | --- |
