@@ -928,6 +928,8 @@ class Carryback:
         self.small_omitted = defaultdict(set)
         # Dated stock that first stands with a dated construction, by stock ID (set by scripts/city-geography.py).
         self.stock_events = {}
+        # Kept walls inside a dated construction site, by (ID, edition) after the event (set by kind).
+        self.site_walls = {}
         # (edition, ID) pairs of kept walls whose card falls back to the district record (set by scripts/city-geography.py).
         self.district = set()
         # Grades of the fixed-sample audit draws that a click routes to their audit (src/review-reader.js), by
@@ -953,6 +955,10 @@ class Carryback:
         # or outside the cadastre.
         if site and identifier in today and not individual:
             return 'event:' + site if edition in context.slots(site, 'after') else 'retired'
+        # A wall kept for its own treatment keeps the site's dated construction too, as kept_pipeline gives it
+        # (i4-followups-recheck.json: San Simeon Piccolo lost its 1718–38 rebuilding in 1913).
+        if site and identifier in today and edition in context.slots(site, 'after'):
+            self.site_walls[identifier, edition] = site
         # Outside the six sestieri, an outline that lies mostly on land the 1808 register maps is still covered by it,
         # such as the Santa Chiara block inside the Stazione Marittima area (santa-croce-1846-independent-final.json).
         register = context.register_share(footprint)
@@ -1067,13 +1073,14 @@ class Carryback:
                                         **grades({attribute: 'C' for attribute in ATTRIBUTES})),
             round(row['height'], 2), kept_for)
 
-    def dated_stock(self, identifier, stock_height, kept_for=FACADE):
-        """Changes and height for stock with a dated first edition: its Today height, assuming the building persisted,
-        and the date of its dated construction where the event list has one."""
+    def dated_stock(self, identifier, stock_height, kept_for=FACADE, site=None):
+        """Changes and height for stock with a dated first edition, or a kept wall inside a dated construction site: its
+        Today height, assuming the building persisted, and the date of its dated construction where the event list has
+        one."""
         context, evidence = self.context, self.evidence
         row = today_row(self.today, identifier, stock_height)
         surveyed = row['source'].startswith(('arpav', 'ctrn'))
-        site = self.stock_events.get(identifier)
+        site = site or self.stock_events.get(identifier)
         if site:
             event = context.events[site]
             evidence.event(event)
@@ -1302,9 +1309,12 @@ def kept_pipeline(carryback, classes, pieces, stock_heights, bespoke, special, h
             follows = free
         stock_height = stock_heights[identifier]
         kept_for = kept_treatment(identifier, edition, bespoke, special)
+        # A kept wall inside a dated construction site stands for that construction. Its 1808 cover leaves out the
+        # parcels the event retires, so it is not measured against them.
+        site = carryback.site_walls.get((identifier, edition))
         if special.get(edition, {}).get(identifier) in (FOLLOWS_PIPELINE[1], *SURVEY_FITTED) or \
-                (not follows and identifier in carryback.stock_events):
-            plan[identifier][edition] = carryback.dated_stock(identifier, stock_height, kept_for)
+                (not follows and identifier in carryback.stock_events) or site:
+            plan[identifier][edition] = carryback.dated_stock(identifier, stock_height, kept_for, site)
             continue
         host, share = hosts(edition, footprint)
         if host and share >= REGISTER_SHARE:
