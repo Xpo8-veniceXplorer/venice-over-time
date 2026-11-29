@@ -441,6 +441,38 @@ test('Arsenale walls decided by footprint or on the 1808 basin take the industri
   }
 })
 
+test('the walls the Arsenale record leaves open keep the house type at a placeholder grade', () => {
+  const tiles = [35016, 35017, 35018].flatMap(x => [23461, 23462].flatMap(y => buildingTile({ x, y, z: 16 })))
+  const wallOf = (id, edition) => tiles.find(({ properties: p }) => p.building_id === id && p.tier === 'wall' && p.base === 0 &&
+    p.first <= edition && edition <= p.last)?.properties
+  // 28 walls on the 1808 lagoon, three on the San Daniele parcels and the one beside the submarine. No checkable source
+  // gives their use, so the house type is the pipeline's fallback (castello-1997-independent-final-recheck-i3.json).
+  const open = arsenale.open.flatMap(({ ids }) => ids ?? [])
+  assert.equal(new Set(open).size, 32)
+  for (const [eraId, edition] of [['1997', 6], ['today', 7]]) {
+    for (const id of open) {
+      const wall = wallOf(id, edition)
+      assert.equal(wall?.appearance_grade, 'C', id)
+      const facade = typeFacadeFor(eraId, wall)
+      assert.deepEqual([facade.value, facade.grade], ['casa', 'D'], id)
+      assert.match(facade.note.en, /No checkable source gives this building’s use/, id)
+      assert.match(facade.note.it, /Nessuna fonte verificabile indica l’uso/, id)
+    }
+    // A wall the precinct retypes and a house just outside the precinct keep grade C.
+    for (const id of ['osm-20716090-6dde5f213317fa24', 'osm-20716090-7f2a12080156946e']) {
+      assert.equal(typeFacadeFor(eraId, wallOf(id, edition)).grade, 'C', id)
+    }
+  }
+  // The card grades the appearance and the façade type D in both languages.
+  for (const [locale, appearance, facade] of [['en', '<dt>Appearance</dt><dd><details><summary>D · Placeholder', 'House (casa) · D · Placeholder'],
+    ['it', '<dt>Aspetto</dt><dd><details><summary>D · Segnaposto', 'Casa · D · Segnaposto']]) {
+    for (const [eraId, edition] of [['1997', 6], ['today', 7]]) {
+      const card = featureCard(eraId, 'ordinary-building', locale, wallOf('osm-20716090-c262accf95cabd37', edition))
+      assert.ok(card.includes(appearance) && card.includes(facade), `${eraId} ${locale}`)
+    }
+  }
+})
+
 test('an evidence card about a chimney leaves the wall its generated façade', () => {
   const id = 'osm-20804300-2f35176fd10fb478'
   assert.ok(evidenceCards.some(({ id: card, match }) => card === 'santa-croce-ponte-croce-c1729-chimney' && match.building === id))

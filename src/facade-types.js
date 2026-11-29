@@ -98,6 +98,21 @@ const arsenaleListed = new Map([
   ...arsenale.basinWalls.map(({ id, ...wall }) => /** @type {[string, ListedWall]} */ ([id, { ...wall, basis: 'arsenale-basin' }])),
 ])
 
+// Walls the record leaves open keep the house type the tiles assign, but no checkable source gives their use, so that
+// type is only the pipeline's fallback and their appearance is a placeholder (castello-1997-independent-final-recheck-i3.json).
+export const arsenaleOpenIds = arsenale.open.flatMap(({ ids }) => ids ?? [])
+const arsenaleOpen = new Set(arsenaleOpenIds)
+export const arsenaleEditions = arsenale.editions
+const openNote = {
+  en: ' No checkable source gives this building’s use. It stands beside the Arsenale on ground that the record of the Arsenale precinct leaves open, so the house type is only the pipeline’s fallback and the appearance is a placeholder (D).',
+  it: ' Nessuna fonte verificabile indica l’uso di questo edificio. Sorge accanto all’Arsenale, su un terreno che il record del recinto dell’Arsenale lascia aperto, perciò il tipo abitativo è solo il ripiego della pipeline e l’aspetto è provvisorio (D).',
+}
+
+/** Whether a 1997 or Today pipeline wall is one the Arsenale record leaves open. @param {Record<string, unknown>} properties */
+function arsenaleOpenWall(properties) {
+  return arsenale.heightSources.includes(String(properties.height_source)) && arsenaleOpen.has(String(properties.building_id))
+}
+
 /** @param {number[][]} ring @param {number} x @param {number} y */
 function inRing(ring, x, y) {
   let inside = false
@@ -194,9 +209,10 @@ export function typeFacadeFor(eraId, properties) {
   const trim = trimWidth(eraId, rule) ? data.trimMaterials[rule.trim.material].sourceIds : []
   const listed = arsenaleListed.get(String(properties.building_id))
   const wall = listed?.basis === basis ? listed : undefined
-  const own = { en: wall ? ' ' + wall.note.en : '', it: wall ? ' ' + wall.note.it : '' }
+  const open = basis === 'tiles' && arsenaleOpenWall(properties)
+  const own = { en: wall ? ' ' + wall.note.en : open ? openNote.en : '', it: wall ? ' ' + wall.note.it : open ? openNote.it : '' }
   return {
-    value: type, grade: rule.grade,
+    value: type, grade: /** @type {'C' | 'D'} */ (open ? 'D' : rule.grade),
     sourceIds: /** @type {import('./period-materials.js').SourceId[]} */ ([...rule.sourceIds, ...trim, ...wall?.sourceIds ?? basisSources[basis] ?? []]),
     note: {
       en: `${note.en} ${basisNotes[basis].en}${own.en} Storey heights, window rhythm, doors and stone trim follow the type rule for this date. The dimensions are illustrative, and the elevation of this building remains unverified.`,
@@ -208,11 +224,13 @@ export function typeFacadeFor(eraId, properties) {
 /**
  * A wall retyped as an Arsenale workshop grades its appearance on the type's sources, not on the domestic typology
  * study that its 1997 evidence key cites (castello-1997-independent-final-recheck-2.json, followUps[1]).
- * @template {{sourceIds: string[]}} A
+ * @template {{sourceIds: string[], grade: string, note: {en: string, it: string}}} A
  * @param {string} eraId @param {Record<string, unknown>} properties @param {A} attribute @returns {A}
  */
 export function typeAppearanceAttribute(eraId, properties, attribute) {
   const facade = typeFacadeFor(eraId, properties)
+  // A wall the Arsenale record leaves open grades its appearance as a placeholder, as its façade row does.
+  if (facade?.grade === 'D') return { ...attribute, grade: 'D', note: bilingual(attribute.note.en + openNote.en, attribute.note.it + openNote.it) }
   if (!facade || !facadeTypeFor(properties).basis.startsWith('arsenale-')) return attribute
   // The grade rows cite from the evidence registry, as the pipeline's own references do (pipeline-evidence.js).
   const sourceIds = facade.sourceIds.map(id => {

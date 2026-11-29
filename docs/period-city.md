@@ -217,6 +217,8 @@ The two causes I2 left not applied ([outcome record](../public/reviews/district-
 - the Lamierini drawn in 1500–1913 on 1808 water, with its construction date open;
 - the house types of the 1808 Arsenale parcels in 1846–1913.
 
+No checkable source gives the use of the 32 walls in the first three items, so the house type the tiles give them is only the pipeline’s fallback. The inspector and the appearance review view grade their façade type and appearance D, a placeholder; the tiles still carry C ([Castello 1997 re-check after I3](../public/reviews/district-audits/castello-1997-independent-final-recheck-i3.json)).
+
 **San Giorgio campanile, 1846–1913: the input and steps for I3.** The tower was completed on 24 December 1791 (Levi 1890), so the bake should draw Mazzoleni’s 1970 model in 1846–1913 as well as in 1997 and Today. The reader records are ready. The card `san-giorgio-1846-1913-campanile` in [`san-marco.js`](../src/evidence-cards/san-marco.js) matches `height_source: san-giorgio-1970-local-model` in 1846–1913. It explains the carried-back readings at height C, Levi’s unreconciled 63 m and why the appearance stays D, and cites Levi and Mazzoleni’s sheets R0000084 and R0000083. It replaces the 1913 card that held the stock tower at height D. That card was the reason I2 kept the 1913 tower walls’ massing, so nothing keeps them now. I3 applied these steps (see [The last re-bake](#the-last-re-bake)). Steps for I3:
 
 1. In `san_giorgio_1997()` of `scripts/city-geography.py`, start the model at slot 2, the first slot after `san-giorgio-campanile-rebuilt`:
