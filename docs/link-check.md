@@ -2,9 +2,9 @@
 
 This page is written by `scripts/check-links.mjs` (`npm run check:links`). Run the script again rather than editing the page. It needs the network, so it is not part of `npm test`.
 
-The script collects every external URL in `src/`, `index.html`, `data/` and the published records in `public/`, including the URLs that modules build when they load. It opens each one with a GET request, reads only the status and follows redirects. It waits 1 s between requests to the same host and checks at most 8 hosts at once. A server error, a timeout or a 429 gets one more try after 5 s. A page that answers 200 for a missing record counts as opened.
+The script collects every external URL in `src/`, `index.html`, `data/` and the published records in `public/`, including the URLs that modules build when they load. It opens each one with a GET request, reads only the status and follows up to ten redirects. Every request, each redirect included, waits 1 s after the previous request to the same host, and the script checks at most 8 hosts at once. A 429, a server error or a dropped connection gets one more try after 5 s, or after the server's Retry-After if that is longer, up to two minutes. A page that answers 200 for a missing record counts as opened.
 
-Last run: 2026-11-29, on a checkout based on `0dcb2c65`. 2172 URLs on 237 hosts.
+Last run: 2026-11-29, on a checkout based on `089c013f`. 2172 URLs on 237 hosts.
 
 | Result | URLs |
 | --- | --- |
@@ -86,8 +86,8 @@ Node does not fetch a missing intermediate certificate, as browsers do, so a pag
 | https://chorusvenezia.org/visita/chiesa-di-san-giacomo-dallorio/ | UND_ERR_SOCKET | `data/district-work/santa-croce-giacomo.json`, `data/early-santa-croce.json` and 2 more |
 | https://chorusvenezia.org/visita/chiesa-di-san-stae/ | UND_ERR_SOCKET | `public/reviews/district-audits/santa-croce-1997-independent.json`, `public/reviews/district-audits/santa-croce-today-independent.json` |
 | https://chorusvenezia.org/wp-content/uploads/2022/03/mappa_9481_1_zoom.jpeg | UND_ERR_SOCKET | `public/reviews/district-audits/dorsoduro-today.json` |
-| https://doi.org/10.4995/loggia.2010.3039 | UNABLE_TO_VERIFY_LEAF_SIGNATURE | `src/city-evidence.js`, `src/frari-1913-evidence.js` |
-| https://doi.org/10.6092/1593-2214/53 | UND_ERR_CONNECT_TIMEOUT | `data/early-north.json`, `public/reviews/district-audits/northern-lagoon-421-archaeology.json` and 9 more |
+| https://doi.org/10.4995/loggia.2010.3039 | UNABLE_TO_VERIFY_LEAF_SIGNATURE after a redirect to https://polipapers.upv.es/index.php/loggia/article/view/3039 | `src/city-evidence.js`, `src/frari-1913-evidence.js` |
+| https://doi.org/10.6092/1593-2214/53 | UND_ERR_CONNECT_TIMEOUT after a redirect to https://serena.sharepress.it/index.php/rm/article/view/urn:nbn:it:unina-3084 | `data/early-north.json`, `public/reviews/district-audits/northern-lagoon-421-archaeology.json` and 9 more |
 | https://fondazionegiannipellicani.it/wp-content/uploads/2025/10/venezia-citta-portuale.pdf | UND_ERR_SOCKET | `data/period-city/events.json` |
 | https://idt2-geoserver.regione.veneto.it/geoserver/ows?service=WMS&request=GetCapabilities | UND_ERR_CONNECT_TIMEOUT | `public/reviews/district-audits/san-polo-today-research.json` |
 | https://idt2.regione.veneto.it/portfolio/aereofototeca/ | UND_ERR_CONNECT_TIMEOUT | `src/city-evidence.js`, `src/evidence-sources.js` |
@@ -105,7 +105,7 @@ Node does not fetch a missing intermediate certificate, as browsers do, so a pag
 
 ## The atlas's own repository
 
-These links point into this repository, which is private, so they are counted apart from the others. 41 returned 404, 57 returned 503. Owner action [row 26](human-actions.md#actions) makes them public.
+These links point into this repository, which is private, so they are counted apart from the others. 98 returned 404. Owner action [row 26](human-actions.md#actions) makes them public.
 
 ## Not checked
 
