@@ -1,0 +1,2567 @@
+{
+ "schema": "bake-outcome/1",
+ "id": "bake-i4-corrections",
+ "kind": "bake-outcome",
+ "base": "520121875d72441e0fa86c33ad5a5c9e95d5b12a",
+ "note": {
+  "en": "Outcome of the items of the I4 list in the I4 city bake: the San Marco kept walls that the review of PR #302 found drawn at placeholder heights graded D although their records give a pipeline estimate, the same cause citywide (owner rule 4), the four Santa Croce 1913 fixed-sample draws, the Castello tile grades, the Doge’s Palace review of PR #304 with its two same-cause searches and the wording follow-ups. Giudecca follows once PR #296 merges. Each entry names its source and index, its cause and its outcome (applied, not-applied with the reason, or pending), and, where applied, each changed feature as [id, editions, before, after]. A before or after value gives the wall height in metres, its height_source and its six grades in the order position, footprint, height, roof, appearance, date (· where the wall carries none), with the evidence key and the number of parts where more than one; absent means the wall draws nothing in that edition. refits gives, for each kept wall, the treatment it is kept for, the module that draws it and how it was fitted to the new height. sameCause lists by edition every other feature the cause changed. exempted lists the kept 1500–1913 walls that still keep their earlier massing, with the reason. renumbered lists the walls whose evidence key changed only because records were added or removed. Before values come from a bake of main’s code, which reproduces the tiles committed on main byte for byte.",
+  "it": "Esito delle voci dell’elenco I4 nella rielaborazione della città I4: i muri conservati di San Marco che la revisione della PR #302 ha trovato disegnati ad altezze provvisorie di grado D benché la loro scheda dia una stima della pipeline, la stessa causa in tutta la città (regola 4 del proprietario), le quattro estrazioni del campione fisso di Santa Croce del 1913, i gradi delle tessere di Castello, la revisione di Palazzo Ducale della PR #304 con le sue due ricerche della stessa causa e le correzioni di testo. La Giudecca segue quando la PR #296 sarà unita. Ogni voce indica la fonte e l’indice, la causa e l’esito (applied, not-applied con il motivo, o pending) e, se applicata, ogni elemento modificato come [id, edizioni, prima, dopo]. Un valore prima o dopo dà l’altezza del muro in metri, la sua height_source e i sei gradi nell’ordine posizione, sagoma, altezza, copertura, aspetto, data (· dove il muro non ne ha), con la chiave delle evidenze e il numero di parti se più d’una; absent significa che il muro non è disegnato in quell’edizione. refits indica per ogni muro conservato il trattamento per cui è conservato, il modulo che lo disegna e come è stato adattato alla nuova altezza. sameCause elenca per edizione ogni altro elemento modificato dalla stessa causa. exempted elenca i muri conservati del 1500–1913 che mantengono la volumetria precedente, con il motivo. renumbered elenca i muri la cui chiave delle evidenze è cambiata solo perché sono stati aggiunti o tolti dei record. I valori prima vengono da una rielaborazione con il codice di main, che riproduce byte per byte le tessere pubblicate su main."
+ },
+ "bake": {
+  "chain": [
+   "scripts.period_city.parcels_1846",
+   "scripts.period_city.blocks",
+   "scripts.period_city.medieval_canals",
+   "scripts.period_city.medieval_blocks",
+   "scripts.period_city.modern",
+   "scripts/city-geography.py --keep-buildings",
+   "scripts/roofscape-build.py",
+   "scripts/shore-tiles.mjs",
+   "scripts/period-city-draws.mjs",
+   "scripts/listed-facade-exposure.mjs --write"
+  ],
+  "python": "3.13, shapely 2.2.0, pyproj 3.8.0, -B"
+ },
+ "causes": {
+  "kept-walls": "In 1500–1913 a wall kept for its card, frontage, hold, model or relief whose card would fall back to the district record now stands at the pipeline estimate for its outline (the 1808 roof unit or parcel that covers most of it, its Today height where less than half lies on 1808 records, or the Today height of its dated construction) with that estimate’s grades, under record prefix f, as a wall kept for a listed façade does. The treatment is refitted to the new height (refits). Before I4 such a wall kept its massing at height D with the estimate given beside it (prefix m).",
+  "survey-fitted": "The 1913 Camerlenghi wall, kept for its frontage, takes its Today height, the 16.43 m CTRN eaves that its frontage is fitted to, like dated stock (SURVEY_FITTED). Its 1808 parcel’s 9.3 m housing estimate does not describe the palace.",
+  "sample-draws": "A fixed-sample audit draw that a click routes to its audit keeps the massing the audit describes, with the audit’s grades on the tiles and no evidence key (Carryback.sample_draws: the four titled draws of santa-croce-1913.json).",
+  "arsenale-grades": "The 1997 and Today tiles carry the D grades that the reader gives the walls and the roof the Arsenale precinct record leaves open.",
+  "arsenale-blocks": "Reader change: the 1500 and c. 1729 roof units on the 1808 Arsenale parcels take the industrial type.",
+  "wording": "Text corrections that the re-checks listed as follow-ups.",
+  "doges-palace": "The Doge’s Palace review (PR #304): the palace pieces stand in every edition with their CTRN eaves, tagged roof heights, lead roofs on the three wings, plain pale-stone wings and their own evidence (data/period-city/doges-palace.json).",
+  "roofed-heights": "A wall whose height is an OpenStreetMap total height including the roof takes the eaves of the CTRN record that covers it (scripts/period_city/modern.py).",
+  "giudecca": "Pending F-GIU’s inputs (PR #296)."
+ },
+ "entries": [
+  {
+   "source": "PR #302 review (Sol), the four San Marco rows (I4 list: San Marco 1500, c. 1729, 1846 and 1913, blocking)",
+   "entry": "san-marco/1500",
+   "cause": "kept-walls",
+   "outcome": "applied",
+   "detail": "The San Gallo hold stands at its 1500 roof unit’s 12.4 m and the San Luca frontage at 6.2 m, both graded C.",
+   "changes": [
+    [
+     "osm-18041640-e2969aa41c8d605a",
+     "1500",
+     "19 m atlas-modern-massing CCDCCC m0",
+     "12.4 m period-city-kept CCCCCC f2"
+    ],
+    [
+     "osm-19269990-0a66cfcfbd881ba0",
+     "1500",
+     "11 m atlas-modern-massing CCDCCC m6",
+     "6.2 m period-city-kept CCCCCC f10"
+    ]
+   ],
+   "refits": [
+    {
+     "id": "osm-18041640-e2969aa41c8d605a",
+     "treatment": "hold",
+     "module": "src/domestic-facades.js (heldWalls)",
+     "refit": "The hold keeps the wall free of any façade at any height. Nothing else to refit."
+    },
+    {
+     "id": "osm-19269990-0a66cfcfbd881ba0",
+     "treatment": "frontage",
+     "module": "src/san-luca-frontage.js, src/ordinary-facades.js (lane layout)",
+     "refit": "The lane layout draws its openings at fixed heights. At 9.3 m in c. 1729 both rows fit. At 6.2 m in 1500 the paired pointed windows and the entrance fit and the upper light at 7.0 m has no room, so the 1500 note no longer names it."
+    }
+   ]
+  },
+  {
+   "source": "PR #302 review (Sol), the four San Marco rows (I4 list: San Marco 1500, c. 1729, 1846 and 1913, blocking)",
+   "entry": "san-marco/c1729",
+   "cause": "kept-walls",
+   "outcome": "applied",
+   "detail": "The San Gallo hold stands at the 15.5 m of its roof unit and the San Luca frontage at 9.3 m, both graded C.",
+   "changes": [
+    [
+     "osm-18041640-e2969aa41c8d605a",
+     "c1729",
+     "19 m atlas-modern-massing CCDCCC m1",
+     "15.5 m period-city-kept CCCCCC f3"
+    ],
+    [
+     "osm-19269990-0a66cfcfbd881ba0",
+     "c1729",
+     "11 m atlas-modern-massing CCDCCC m7",
+     "9.3 m period-city-kept CCCCCC f11"
+    ]
+   ],
+   "refits": [
+    {
+     "id": "osm-18041640-e2969aa41c8d605a",
+     "treatment": "hold",
+     "module": "src/domestic-facades.js (heldWalls)",
+     "refit": "The hold keeps the wall free of any façade at any height. Nothing else to refit."
+    },
+    {
+     "id": "osm-19269990-0a66cfcfbd881ba0",
+     "treatment": "frontage",
+     "module": "src/san-luca-frontage.js, src/ordinary-facades.js (lane layout)",
+     "refit": "The lane layout draws its openings at fixed heights. At 9.3 m in c. 1729 both rows fit. At 6.2 m in 1500 the paired pointed windows and the entrance fit and the upper light at 7.0 m has no room, so the 1500 note no longer names it."
+    }
+   ]
+  },
+  {
+   "source": "PR #302 review (Sol), the four San Marco rows (I4 list: San Marco 1500, c. 1729, 1846 and 1913, blocking)",
+   "entry": "san-marco/1846",
+   "cause": "kept-walls",
+   "outcome": "applied",
+   "detail": "The San Gallo hold stands at the 15.5 m of its 1808 parcel, graded C, in 1846–1913.",
+   "changes": [
+    [
+     "osm-18041640-e2969aa41c8d605a",
+     "1846–1913",
+     "19 m atlas-modern-massing CCDCCC m15",
+     "15.5 m period-city-kept CCCCCC f17"
+    ]
+   ],
+   "refits": [
+    {
+     "id": "osm-18041640-e2969aa41c8d605a",
+     "treatment": "hold",
+     "module": "src/domestic-facades.js (heldWalls)",
+     "refit": "The hold keeps the wall free of any façade at any height. Nothing else to refit."
+    }
+   ]
+  },
+  {
+   "source": "PR #302 review (Sol), the four San Marco rows (I4 list: San Marco 1500, c. 1729, 1846 and 1913, blocking)",
+   "entry": "san-marco/1913",
+   "cause": "kept-walls",
+   "outcome": "applied",
+   "detail": "The San Gallo hold stands at 15.5 m and the Ala Napoleonica relief wall at its 19.01 m CTRN eaves in c. 1886 and 1913, as in 1846 and c. 1863, both graded C. The relief is scaled to the wall.",
+   "changes": [
+    [
+     "osm-18041640-e2969aa41c8d605a",
+     "1846–1913",
+     "19 m atlas-modern-massing CCDCCC m15",
+     "15.5 m period-city-kept CCCCCC f17"
+    ],
+    [
+     "osm-1388006700-77e889127e35a22c",
+     "c1886–1913",
+     "18 m atlas-modern-massing CCDCCC m12",
+     "19.01 m period-city-persisted CCCCCC c16"
+    ]
+   ],
+   "refits": [
+    {
+     "id": "osm-18041640-e2969aa41c8d605a",
+     "treatment": "hold",
+     "module": "src/domestic-facades.js (heldWalls)",
+     "refit": "The hold keeps the wall free of any façade at any height. Nothing else to refit."
+    },
+    {
+     "id": "osm-1388006700-77e889127e35a22c",
+     "treatment": "relief",
+     "module": "src/landmark-ala-napoleonica.js, src/ala-napoleonica-1913.js, src/ala-napoleonica-c1886.js, src/city-evidence.js",
+     "refit": "The relief, drawn for an 18 m front, is scaled to the 19.01 m wall (alaNapoleonicaWallHeight). Its c. 1886 and 1913 height records cite the CTRN eaves and grade the height C."
+    }
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-1500-independent-final-recheck-i3.json",
+   "entry": "referredCorrections[0]",
+   "cause": "sample-draws",
+   "outcome": "applied",
+   "detail": "Referred to santa-croce/1913 (I4 list: Santa Croce 1913). The four fixed-sample draws keep the massing their audit describes, and the tiles carry the audit’s DDDDDD grades with no evidence key, so the grade inspection agrees with the audit card a click opens. The pipeline’s C rested on the 1808 parcel and the storey rule for height but on the modern outline for position and footprint, which the audit rejects on direct evidence, so D is written into the tiles rather than kept as C.",
+   "changes": [
+    [
+     "osm-20901570-41c26caf054b131b",
+     "1913",
+     "11 m atlas-modern-massing CCDCCC m32",
+     "11 m atlas-modern-massing DDDDDD"
+    ],
+    [
+     "osm-20804300-5652869f1f7e461d",
+     "1913",
+     "15 m atlas-modern-massing CCDCCC m31",
+     "15 m atlas-modern-massing DDDDDD"
+    ],
+    [
+     "osm-8176808360-747f362c1293cebd",
+     "1913",
+     "16 m atlas-modern-massing CCDCCC m35",
+     "16 m atlas-modern-massing DDDDDD"
+    ],
+    [
+     "osm-18047380-410130edb3059d4f",
+     "1913",
+     "5 m atlas-modern-massing CCDCCC m16",
+     "5 m atlas-modern-massing DDDDDD"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-c1729-independent-final-recheck-i3.json",
+   "entry": "referredCorrections[0]",
+   "cause": "sample-draws",
+   "outcome": "applied",
+   "detail": "Referred to santa-croce/1913 (I4 list: Santa Croce 1913). The four fixed-sample draws keep the massing their audit describes, and the tiles carry the audit’s DDDDDD grades with no evidence key, so the grade inspection agrees with the audit card a click opens. The pipeline’s C rested on the 1808 parcel and the storey rule for height but on the modern outline for position and footprint, which the audit rejects on direct evidence, so D is written into the tiles rather than kept as C.",
+   "changes": [
+    [
+     "osm-20901570-41c26caf054b131b",
+     "1913",
+     "11 m atlas-modern-massing CCDCCC m32",
+     "11 m atlas-modern-massing DDDDDD"
+    ],
+    [
+     "osm-20804300-5652869f1f7e461d",
+     "1913",
+     "15 m atlas-modern-massing CCDCCC m31",
+     "15 m atlas-modern-massing DDDDDD"
+    ],
+    [
+     "osm-8176808360-747f362c1293cebd",
+     "1913",
+     "16 m atlas-modern-massing CCDCCC m35",
+     "16 m atlas-modern-massing DDDDDD"
+    ],
+    [
+     "osm-18047380-410130edb3059d4f",
+     "1913",
+     "5 m atlas-modern-massing CCDCCC m16",
+     "5 m atlas-modern-massing DDDDDD"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-1846-independent-final-recheck-i3.json",
+   "entry": "referredCorrections[0]",
+   "cause": "sample-draws",
+   "outcome": "applied",
+   "detail": "Referred to santa-croce/1913 (I4 list: Santa Croce 1913). The four fixed-sample draws keep the massing their audit describes, and the tiles carry the audit’s DDDDDD grades with no evidence key, so the grade inspection agrees with the audit card a click opens. The pipeline’s C rested on the 1808 parcel and the storey rule for height but on the modern outline for position and footprint, which the audit rejects on direct evidence, so D is written into the tiles rather than kept as C.",
+   "changes": [
+    [
+     "osm-20901570-41c26caf054b131b",
+     "1913",
+     "11 m atlas-modern-massing CCDCCC m32",
+     "11 m atlas-modern-massing DDDDDD"
+    ],
+    [
+     "osm-20804300-5652869f1f7e461d",
+     "1913",
+     "15 m atlas-modern-massing CCDCCC m31",
+     "15 m atlas-modern-massing DDDDDD"
+    ],
+    [
+     "osm-8176808360-747f362c1293cebd",
+     "1913",
+     "16 m atlas-modern-massing CCDCCC m35",
+     "16 m atlas-modern-massing DDDDDD"
+    ],
+    [
+     "osm-18047380-410130edb3059d4f",
+     "1913",
+     "5 m atlas-modern-massing CCDCCC m16",
+     "5 m atlas-modern-massing DDDDDD"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-1913-independent-final-recheck-i3.json",
+   "entry": "referredCorrections[0]",
+   "cause": "sample-draws",
+   "outcome": "applied",
+   "detail": "Referred to santa-croce/1913 (I4 list: Santa Croce 1913). The four fixed-sample draws keep the massing their audit describes, and the tiles carry the audit’s DDDDDD grades with no evidence key, so the grade inspection agrees with the audit card a click opens. The pipeline’s C rested on the 1808 parcel and the storey rule for height but on the modern outline for position and footprint, which the audit rejects on direct evidence, so D is written into the tiles rather than kept as C.",
+   "changes": [
+    [
+     "osm-20901570-41c26caf054b131b",
+     "1913",
+     "11 m atlas-modern-massing CCDCCC m32",
+     "11 m atlas-modern-massing DDDDDD"
+    ],
+    [
+     "osm-20804300-5652869f1f7e461d",
+     "1913",
+     "15 m atlas-modern-massing CCDCCC m31",
+     "15 m atlas-modern-massing DDDDDD"
+    ],
+    [
+     "osm-8176808360-747f362c1293cebd",
+     "1913",
+     "16 m atlas-modern-massing CCDCCC m35",
+     "16 m atlas-modern-massing DDDDDD"
+    ],
+    [
+     "osm-18047380-410130edb3059d4f",
+     "1913",
+     "5 m atlas-modern-massing CCDCCC m16",
+     "5 m atlas-modern-massing DDDDDD"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-1500-independent-final-recheck-i3.json",
+   "entry": "followUps[0] (kept-wall-frontage-italian)",
+   "cause": "wording",
+   "outcome": "applied",
+   "detail": "KEPT_FOR in scripts/period_city/bake.py renders “its frontage” as “il suo fronte”. The m records it named no longer exist: the walls now carry f records, and none repeats “facciata”.",
+   "changes": []
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-c1729-independent-final-recheck-i3.json",
+   "entry": "followUps[0] (kept-wall-frontage-italian)",
+   "cause": "wording",
+   "outcome": "applied",
+   "detail": "KEPT_FOR in scripts/period_city/bake.py renders “its frontage” as “il suo fronte”. The m records it named no longer exist: the walls now carry f records, and none repeats “facciata”.",
+   "changes": []
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-1500-independent-final-recheck-i3.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "lost-buildings-untraced",
+   "outcome": "not-applied",
+   "detail": "Non-blocking. No footprint of the Procuratie Nuove remainder or of the Libreria site behind the inns has been registered on the woodcut, so there is nothing to draw. The reader states the open strip.",
+   "changes": []
+  },
+  {
+   "source": "public/reviews/district-audits/castello-1997-independent-final-recheck-i3.json",
+   "entry": "followUps[0]",
+   "cause": "arsenale-grades",
+   "outcome": "applied",
+   "detail": "The tiles give the 32 walls the Arsenale precinct record leaves open appearance D, as the reader does.",
+   "changes": [
+    [
+     "osm-20716090-13c24a0e13a39ccd",
+     "1997",
+     "7.18 m period-city-1997 CCCCCC y1",
+     "7.18 m period-city-1997 CCCCDC y1"
+    ],
+    [
+     "osm-20716090-141a2097d1875db3",
+     "1997",
+     "5.94 m period-city-1997 CCCCCC y1",
+     "5.94 m period-city-1997 CCCCDC y1"
+    ],
+    [
+     "osm-20716090-2c0cd5e783dc7b94",
+     "1997",
+     "11.62 m period-city-1997 CCCCCC y5",
+     "11.62 m period-city-1997 CCCCDC y5"
+    ],
+    [
+     "osm-20716090-30020d0c9e01e20b",
+     "1997",
+     "8.81 m period-city-1997 CCCCCC y9",
+     "8.81 m period-city-1997 CCCCDC y9"
+    ],
+    [
+     "osm-20716090-37d80b74521ccf3c",
+     "1997",
+     "5.72 m period-city-1997 CCCCCC y1",
+     "5.72 m period-city-1997 CCCCDC y1"
+    ],
+    [
+     "osm-20716090-39f44a439bff5973",
+     "1997",
+     "11.56 m period-city-1997 CCCCCC y9",
+     "11.56 m period-city-1997 CCCCDC y9"
+    ],
+    [
+     "osm-20716090-4189d7377ea4b2c6",
+     "1997",
+     "9.02 m period-city-1997 CCCCCC y5",
+     "9.02 m period-city-1997 CCCCDC y5"
+    ],
+    [
+     "osm-20716090-42767af45ee91f42",
+     "1997",
+     "4.19 m period-city-1997 CCCCCC y1",
+     "4.19 m period-city-1997 CCCCDC y1"
+    ],
+    [
+     "osm-20716090-4369f283e2df1a34",
+     "1997",
+     "11.56 m period-city-1997 CCCCCC y9",
+     "11.56 m period-city-1997 CCCCDC y9"
+    ],
+    [
+     "osm-20716090-525534178f4efcc6",
+     "1997",
+     "7.28 m period-city-1997 CCCCCC y5",
+     "7.28 m period-city-1997 CCCCDC y5"
+    ],
+    [
+     "osm-20716090-58e9a2a9e5507597",
+     "1997",
+     "5.71 m period-city-1997 CCCCCC y1",
+     "5.71 m period-city-1997 CCCCDC y1"
+    ],
+    [
+     "osm-20716090-606f1558f90fd230",
+     "1997",
+     "11.56 m period-city-1997 CCCCCC y9",
+     "11.56 m period-city-1997 CCCCDC y9"
+    ],
+    [
+     "osm-20716090-63792b70eaf07057",
+     "1997",
+     "5.94 m period-city-1997 CCCCCC y1",
+     "5.94 m period-city-1997 CCCCDC y1"
+    ],
+    [
+     "osm-20716090-6602486a8f00629c",
+     "1997",
+     "6.04 m period-city-1997 CCCCCC y5",
+     "6.04 m period-city-1997 CCCCDC y5"
+    ],
+    [
+     "osm-20716090-7285edfe96bc35c9",
+     "1997",
+     "11.56 m period-city-1997 CCCCCC y9",
+     "11.56 m period-city-1997 CCCCDC y9"
+    ],
+    [
+     "osm-20716090-7b5314d0fd24c3f7",
+     "1997",
+     "5.72 m period-city-1997 CCCCCC y1",
+     "5.72 m period-city-1997 CCCCDC y1"
+    ],
+    [
+     "osm-20716090-822d8d7387371ca3",
+     "1997",
+     "5.69 m period-city-1997 CCCCCC y1",
+     "5.69 m period-city-1997 CCCCDC y1"
+    ],
+    [
+     "osm-20716090-8c673c58ce1af241",
+     "1997",
+     "11.56 m period-city-1997 CCCCCC y9",
+     "11.56 m period-city-1997 CCCCDC y9"
+    ],
+    [
+     "osm-20716090-9210602d97ccbe7f",
+     "1997",
+     "8.2 m period-city-1997 CCCCCC y1",
+     "8.2 m period-city-1997 CCCCDC y1"
+    ],
+    [
+     "osm-20716090-9376fe06800942ce",
+     "1997",
+     "12.67 m period-city-1997 CCCCCC y1",
+     "12.67 m period-city-1997 CCCCDC y1"
+    ],
+    [
+     "osm-20716090-9d9fea1bc32921d6",
+     "1997",
+     "11.56 m period-city-1997 CCCCCC y9",
+     "11.56 m period-city-1997 CCCCDC y9"
+    ],
+    [
+     "osm-20716090-a2a7dca8fcefb30c",
+     "1997",
+     "11.56 m period-city-1997 CCCCCC y9",
+     "11.56 m period-city-1997 CCCCDC y9"
+    ],
+    [
+     "osm-20716090-b414dfdbf861680b",
+     "1997",
+     "6.09 m period-city-1997 CCCCCC y1",
+     "6.09 m period-city-1997 CCCCDC y1"
+    ],
+    [
+     "osm-20716090-c9b4341abd432358",
+     "1997",
+     "16.39 m period-city-1997 CCCCCC y5",
+     "16.39 m period-city-1997 CCCCDC y5"
+    ],
+    [
+     "osm-20716090-cd87d0fde873d0ec",
+     "1997",
+     "5.17 m period-city-1997 CCCCCC y1",
+     "5.17 m period-city-1997 CCCCDC y1"
+    ],
+    [
+     "osm-20716090-e45f22c17e8d8252",
+     "1997",
+     "6.07 m period-city-1997 CCCCCC y1",
+     "6.07 m period-city-1997 CCCCDC y1"
+    ],
+    [
+     "osm-20716090-e8c9080782e40c98",
+     "1997",
+     "5.98 m period-city-1997 CCCCCC y1",
+     "5.98 m period-city-1997 CCCCDC y1"
+    ],
+    [
+     "osm-20716090-f004040b8edeef5e",
+     "1997",
+     "6.04 m period-city-1997 CCCCCC y1",
+     "6.04 m period-city-1997 CCCCDC y1"
+    ],
+    [
+     "osm-20716090-2407f596361d7b95",
+     "1997",
+     "3.25 m period-city-1997 CCCCCC y1",
+     "3.25 m period-city-1997 CCCCDC y1"
+    ],
+    [
+     "osm-20716090-b3199d0e77227ba8",
+     "1997",
+     "12.89 m period-city-1997 CCCCCC y5",
+     "12.89 m period-city-1997 CCCCDC y5"
+    ],
+    [
+     "osm-20716090-e6a9746b489478c7",
+     "1997",
+     "14.92 m period-city-1997 CCCCCC y1",
+     "14.92 m period-city-1997 CCCCDC y1"
+    ],
+    [
+     "osm-20716090-c262accf95cabd37",
+     "1997",
+     "11.56 m period-city-1997 CCCCCC y9",
+     "11.56 m period-city-1997 CCCCDC y9"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/castello-1997-independent-final-recheck-i3.json",
+   "entry": "followUps[1]",
+   "cause": "arsenale-grades",
+   "outcome": "applied",
+   "detail": "The tiles give the Galeazze sheds roof D on the wall and roof tiers, as the reader does. The closed roof stays until a dated photograph shows the sheds.",
+   "changes": [
+    [
+     "osm-20716090-99b92ecc6e633c1b",
+     "1997",
+     "8.81 m period-city-1997 CCCCCC y9",
+     "8.81 m period-city-1997 CCCDCC y9"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/castello-1997-independent-final-recheck-i3.json",
+   "entry": "followUps[2]",
+   "cause": "person",
+   "outcome": "not-applied",
+   "detail": "Full-resolution reproductions of the 1880–81 Arsenale works plans need a person (archive-reproduction row of the precinct record).",
+   "changes": []
+  },
+  {
+   "source": "public/reviews/district-audits/castello-today-independent-final-recheck-i3.json",
+   "entry": "followUps[0]",
+   "cause": "arsenale-grades",
+   "outcome": "applied",
+   "detail": "The tiles give the 32 walls the Arsenale precinct record leaves open appearance D, as the reader does.",
+   "changes": [
+    [
+     "osm-20716090-13c24a0e13a39ccd",
+     "today",
+     "7.18 m period-city-today CBCCCC t1",
+     "7.18 m period-city-today CBCCDC t1"
+    ],
+    [
+     "osm-20716090-141a2097d1875db3",
+     "today",
+     "5.94 m period-city-today CBCCCC t1",
+     "5.94 m period-city-today CBCCDC t1"
+    ],
+    [
+     "osm-20716090-2c0cd5e783dc7b94",
+     "today",
+     "11.62 m period-city-today CBCCCC t1",
+     "11.62 m period-city-today CBCCDC t1"
+    ],
+    [
+     "osm-20716090-30020d0c9e01e20b",
+     "today",
+     "8.81 m period-city-today CBCCCC t5",
+     "8.81 m period-city-today CBCCDC t5"
+    ],
+    [
+     "osm-20716090-37d80b74521ccf3c",
+     "today",
+     "5.72 m period-city-today CBCCCC t1",
+     "5.72 m period-city-today CBCCDC t1"
+    ],
+    [
+     "osm-20716090-39f44a439bff5973",
+     "today",
+     "11.56 m period-city-today CBCCCC t6",
+     "11.56 m period-city-today CBCCDC t6"
+    ],
+    [
+     "osm-20716090-4189d7377ea4b2c6",
+     "today",
+     "9.02 m period-city-today CBCCCC t1",
+     "9.02 m period-city-today CBCCDC t1"
+    ],
+    [
+     "osm-20716090-42767af45ee91f42",
+     "today",
+     "4.19 m period-city-today CBCCCC t1",
+     "4.19 m period-city-today CBCCDC t1"
+    ],
+    [
+     "osm-20716090-4369f283e2df1a34",
+     "today",
+     "11.56 m period-city-today CBCCCC t6",
+     "11.56 m period-city-today CBCCDC t6"
+    ],
+    [
+     "osm-20716090-525534178f4efcc6",
+     "today",
+     "7.28 m period-city-today CBCCCC t1",
+     "7.28 m period-city-today CBCCDC t1"
+    ],
+    [
+     "osm-20716090-58e9a2a9e5507597",
+     "today",
+     "5.71 m period-city-today CBCCCC t1",
+     "5.71 m period-city-today CBCCDC t1"
+    ],
+    [
+     "osm-20716090-606f1558f90fd230",
+     "today",
+     "11.56 m period-city-today CBCCCC t6",
+     "11.56 m period-city-today CBCCDC t6"
+    ],
+    [
+     "osm-20716090-63792b70eaf07057",
+     "today",
+     "5.94 m period-city-today CBCCCC t1",
+     "5.94 m period-city-today CBCCDC t1"
+    ],
+    [
+     "osm-20716090-6602486a8f00629c",
+     "today",
+     "6.04 m period-city-today CBCCCC t1",
+     "6.04 m period-city-today CBCCDC t1"
+    ],
+    [
+     "osm-20716090-7285edfe96bc35c9",
+     "today",
+     "11.56 m period-city-today CBCCCC t6",
+     "11.56 m period-city-today CBCCDC t6"
+    ],
+    [
+     "osm-20716090-7b5314d0fd24c3f7",
+     "today",
+     "5.72 m period-city-today CBCCCC t1",
+     "5.72 m period-city-today CBCCDC t1"
+    ],
+    [
+     "osm-20716090-822d8d7387371ca3",
+     "today",
+     "5.69 m period-city-today CBCCCC t1",
+     "5.69 m period-city-today CBCCDC t1"
+    ],
+    [
+     "osm-20716090-8c673c58ce1af241",
+     "today",
+     "11.56 m period-city-today CBCCCC t6",
+     "11.56 m period-city-today CBCCDC t6"
+    ],
+    [
+     "osm-20716090-9210602d97ccbe7f",
+     "today",
+     "8.2 m period-city-today CBCCCC t1",
+     "8.2 m period-city-today CBCCDC t1"
+    ],
+    [
+     "osm-20716090-9376fe06800942ce",
+     "today",
+     "12.67 m period-city-today CBCCCC t1",
+     "12.67 m period-city-today CBCCDC t1"
+    ],
+    [
+     "osm-20716090-9d9fea1bc32921d6",
+     "today",
+     "11.56 m period-city-today CBCCCC t6",
+     "11.56 m period-city-today CBCCDC t6"
+    ],
+    [
+     "osm-20716090-a2a7dca8fcefb30c",
+     "today",
+     "11.56 m period-city-today CBCCCC t6",
+     "11.56 m period-city-today CBCCDC t6"
+    ],
+    [
+     "osm-20716090-b414dfdbf861680b",
+     "today",
+     "6.09 m period-city-today CBCCCC t1",
+     "6.09 m period-city-today CBCCDC t1"
+    ],
+    [
+     "osm-20716090-c9b4341abd432358",
+     "today",
+     "16.39 m period-city-today CBCCCC t1",
+     "16.39 m period-city-today CBCCDC t1"
+    ],
+    [
+     "osm-20716090-cd87d0fde873d0ec",
+     "today",
+     "5.17 m period-city-today CBCCCC t1",
+     "5.17 m period-city-today CBCCDC t1"
+    ],
+    [
+     "osm-20716090-e45f22c17e8d8252",
+     "today",
+     "6.07 m period-city-today CBCCCC t1",
+     "6.07 m period-city-today CBCCDC t1"
+    ],
+    [
+     "osm-20716090-e8c9080782e40c98",
+     "today",
+     "5.98 m period-city-today CBCCCC t1",
+     "5.98 m period-city-today CBCCDC t1"
+    ],
+    [
+     "osm-20716090-f004040b8edeef5e",
+     "today",
+     "6.04 m period-city-today CBCCCC t1",
+     "6.04 m period-city-today CBCCDC t1"
+    ],
+    [
+     "osm-20716090-2407f596361d7b95",
+     "today",
+     "3.25 m period-city-today CBCCCC t1",
+     "3.25 m period-city-today CBCCDC t1"
+    ],
+    [
+     "osm-20716090-b3199d0e77227ba8",
+     "today",
+     "12.89 m period-city-today CBCCCC t1",
+     "12.89 m period-city-today CBCCDC t1"
+    ],
+    [
+     "osm-20716090-e6a9746b489478c7",
+     "today",
+     "14.92 m period-city-today CBCCCC t1",
+     "14.92 m period-city-today CBCCDC t1"
+    ],
+    [
+     "osm-20716090-c262accf95cabd37",
+     "today",
+     "11.56 m period-city-today CBCCCC t6",
+     "11.56 m period-city-today CBCCDC t6"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/castello-today-independent-final-recheck-i3.json",
+   "entry": "followUps[1]",
+   "cause": "arsenale-grades",
+   "outcome": "applied",
+   "detail": "The tiles give the Galeazze sheds roof D on the wall and roof tiers, as the reader does. The closed roof stays until a dated photograph shows the sheds.",
+   "changes": [
+    [
+     "osm-20716090-99b92ecc6e633c1b",
+     "today",
+     "8.81 m period-city-today CBCCCC t5",
+     "8.81 m period-city-today CBCDCC t5"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/castello-today-independent-final-recheck-i3.json",
+   "entry": "followUps[2]",
+   "cause": "person",
+   "outcome": "not-applied",
+   "detail": "Full-resolution reproductions of the 1880–81 Arsenale works plans need a person (archive-reproduction row of the precinct record).",
+   "changes": []
+  },
+  {
+   "source": "public/reviews/district-audits/castello-1846-independent-final-recheck-i3.json",
+   "entry": "followUps[2]",
+   "cause": "arsenale-blocks",
+   "outcome": "applied",
+   "detail": "Reader change, no re-bake: in 1500 and c. 1729 the 43 and 44 house-typed roof units whose anchor lies inside the 1808 Arsenale precinct take the industrial type (basis arsenale-block, appearance C, src/facade-types.js). Their note says that the precinct is that of 1808. The four institutional units keep their type.",
+   "changes": []
+  },
+  {
+   "source": "public/reviews/district-audits/castello-1846-independent-final-recheck-i3.json",
+   "entry": "followUps[0], followUps[1]",
+   "cause": "outside-list",
+   "outcome": "not-applied",
+   "detail": "Outside the I4 list. The Lamierini’s construction date and the use of the wall on the 1808 “Cantieri” water are open in the precinct record. No checkable dated source was found.",
+   "changes": []
+  },
+  {
+   "source": "public/reviews/district-audits/castello-c1863-independent-final-recheck-i3.json",
+   "entry": "followUps[2]",
+   "cause": "arsenale-blocks",
+   "outcome": "applied",
+   "detail": "Reader change, no re-bake: in 1500 and c. 1729 the 43 and 44 house-typed roof units whose anchor lies inside the 1808 Arsenale precinct take the industrial type (basis arsenale-block, appearance C, src/facade-types.js). Their note says that the precinct is that of 1808. The four institutional units keep their type.",
+   "changes": []
+  },
+  {
+   "source": "public/reviews/district-audits/castello-c1863-independent-final-recheck-i3.json",
+   "entry": "followUps[0], followUps[1]",
+   "cause": "outside-list",
+   "outcome": "not-applied",
+   "detail": "Outside the I4 list. The Lamierini’s construction date and the use of the wall on the 1808 “Cantieri” water are open in the precinct record. No checkable dated source was found.",
+   "changes": []
+  },
+  {
+   "source": "public/reviews/district-audits/castello-c1886-independent-final-recheck-i3.json",
+   "entry": "followUps[2]",
+   "cause": "arsenale-blocks",
+   "outcome": "applied",
+   "detail": "Reader change, no re-bake: in 1500 and c. 1729 the 43 and 44 house-typed roof units whose anchor lies inside the 1808 Arsenale precinct take the industrial type (basis arsenale-block, appearance C, src/facade-types.js). Their note says that the precinct is that of 1808. The four institutional units keep their type.",
+   "changes": []
+  },
+  {
+   "source": "public/reviews/district-audits/castello-c1886-independent-final-recheck-i3.json",
+   "entry": "followUps[0], followUps[1]",
+   "cause": "outside-list",
+   "outcome": "not-applied",
+   "detail": "Outside the I4 list. The Lamierini’s construction date and the use of the wall on the 1808 “Cantieri” water are open in the precinct record. No checkable dated source was found.",
+   "changes": []
+  },
+  {
+   "source": "public/reviews/district-audits/castello-1913-independent-final-recheck-i3.json",
+   "entry": "followUps[2]",
+   "cause": "arsenale-blocks",
+   "outcome": "applied",
+   "detail": "Reader change, no re-bake: in 1500 and c. 1729 the 43 and 44 house-typed roof units whose anchor lies inside the 1808 Arsenale precinct take the industrial type (basis arsenale-block, appearance C, src/facade-types.js). Their note says that the precinct is that of 1808. The four institutional units keep their type.",
+   "changes": []
+  },
+  {
+   "source": "public/reviews/district-audits/castello-1913-independent-final-recheck-i3.json",
+   "entry": "followUps[0], followUps[1]",
+   "cause": "outside-list",
+   "outcome": "not-applied",
+   "detail": "Outside the I4 list. The Lamierini’s construction date and the use of the wall on the 1808 “Cantieri” water are open in the precinct record. No checkable dated source was found.",
+   "changes": []
+  },
+  {
+   "source": "public/reviews/district-audits/santa-croce-1500-independent-final-recheck-i3.json",
+   "entry": "followUps[0]",
+   "cause": "wording",
+   "outcome": "applied",
+   "detail": "The palazzo-soranzo-cappello-built source note in data/period-city/events.json says that the it.wikipedia page lists Brusegan and Favaro in its bibliography, without inline notes. Rößler’s page (jc-r.net) was not added as a second source, because it was not verified here.",
+   "changes": []
+  },
+  {
+   "source": "public/reviews/district-audits/santa-croce-c1729-independent-final-recheck-i3.json",
+   "entry": "followUps[0]",
+   "cause": "wording",
+   "outcome": "applied",
+   "detail": "The palazzo-soranzo-cappello-built source note in data/period-city/events.json says that the it.wikipedia page lists Brusegan and Favaro in its bibliography, without inline notes. Rößler’s page (jc-r.net) was not added as a second source, because it was not verified here.",
+   "changes": []
+  },
+  {
+   "source": "public/reviews/district-audits/santa-croce-1500-independent-final-recheck-i3.json",
+   "entry": "followUps[1]",
+   "cause": "wording",
+   "outcome": "applied",
+   "detail": "The 1500 Mocenigo record has its own kind, period-plan, so the card is headed “Palace drawn in its period plan” instead of the generic carried-back heading.",
+   "changes": []
+  },
+  {
+   "source": "I4 list: Giudecca, all rows from 1500 to Today",
+   "entry": "F-GIU inputs (PR #296) and the 16 Giudecca entries of bake-i3-corrections.json",
+   "cause": "giudecca",
+   "outcome": "pending",
+   "detail": "Applied after PR #296 merges, in this PR, before merge.",
+   "changes": []
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-doges-palace-review.json",
+   "entry": "bakeCorrections.items[doge-1] (footprint)",
+   "cause": "doges-palace",
+   "outcome": "applied",
+   "detail": "The Piazzetta wing stands in 1500–1913 and the canal wing in c. 1729–1913 and, as the default the review names, in 1500 as the finished wing with the building-site note (footprint, height and date C). The wings and the three north pieces are kept walls of the palace (bake.PALACE), so they cut the 1808 parcel 15798 and its roof units: epfl1808-15798 and roof-epfl1808-15798-block-828bba769e19bca5 no longer stand, and epfl1808-15798-way-4861 keeps only a 56.1 m² piece in 1846–1913 (24.2 m² as a roof unit in 1500 and c. 1729) outside way 138803915, recorded here. The courtyard pieces are not carried back, and the 1808 courtyard pieces way-4395, way-4476 and way-4819 stay. Check: the wings and north pieces cover 100.00% in 1500, 100.00% in c1729, 100.00% in 1846, 100.00% in c1863, 100.00% in c1886, 100.00% in 1913 of the six pieces’ 5,199 m² Today footprint.",
+   "changes": [
+    [
+     "epfl1808-15798",
+     "1846–1913",
+     "12.4 m epfl-1808-parcels CCCCCC p24 (2 parts)",
+     "absent"
+    ],
+    [
+     "epfl1808-15798-way-4861",
+     "1846–1913",
+     "12.4 m epfl-1808-parcels CCCCCC p9 (2 parts)",
+     "12.4 m epfl-1808-parcels CCCCCC p24 (outline changed)"
+    ],
+    [
+     "osm-4310037190-6f0b0bf09fdbd928",
+     "1500",
+     "absent",
+     "25.95 m period-city-persisted CCCCCC g6"
+    ],
+    [
+     "osm-4310037190-6f0b0bf09fdbd928",
+     "c1729",
+     "absent",
+     "25.95 m period-city-persisted CCCCCC g7"
+    ],
+    [
+     "osm-4310037190-6f0b0bf09fdbd928",
+     "1846–1913",
+     "absent",
+     "25.95 m period-city-persisted CCCCCC g8"
+    ],
+    [
+     "osm-4310037262-9a9c323a96cad073",
+     "1500–1913",
+     "absent",
+     "26.29 m period-city-persisted CCCCCC g4"
+    ],
+    [
+     "osm-4310037262-9a9c323a96cad073",
+     "1997",
+     "28 m period-city-1997 CCCCCC y0",
+     "26.29 m period-city-1997 CCCCCC g5"
+    ],
+    [
+     "osm-4310037262-9a9c323a96cad073",
+     "today",
+     "28 m period-city-today CBCCCC t0",
+     "26.29 m period-city-today CBCCCC g5"
+    ],
+    [
+     "roof-epfl1808-15798-block-828bba769e19bca5",
+     "1500",
+     "9.3 m period-city-blocks CCCCCC b12 (2 parts)",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-15798-block-828bba769e19bca5",
+     "c1729",
+     "12.4 m period-city-blocks CCCCCC b61 (2 parts)",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-15798-way-4861-block-828bba769e19bca5",
+     "1500",
+     "9.3 m period-city-blocks CCCCCC b12 (2 parts)",
+     "9.3 m period-city-blocks CCCCCC b12 (outline changed)"
+    ],
+    [
+     "roof-epfl1808-15798-way-4861-block-828bba769e19bca5",
+     "c1729",
+     "12.4 m period-city-blocks CCCCCC b61 (2 parts)",
+     "12.4 m period-city-blocks CCCCCC b61 (outline changed)"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-doges-palace-review.json",
+   "entry": "bakeCorrections.items[doge-2] (height)",
+   "cause": "doges-palace",
+   "outcome": "applied",
+   "detail": "Every piece takes its CTRN eaves and, where OpenStreetMap tags one, its roof:height as the rise (roof_rise): basin 26.29/31.29 m, Piazzetta 26.29/29.29 m, canal 25.95/29.95 m, osm-176512880-8ef01e446dbacbb0 26.48/30.48 m, osm-1388040650-35c7af70dd15ecc1 25.10/28.10 m. osm-176512880-62958d7e851d725a keeps 28 m and the courtyard pieces their CTRN eaves. Height C in every edition, carried back before 1997.",
+   "changes": [
+    [
+     "osm-1388040650-35c7af70dd15ecc1",
+     "1500–1913",
+     "27 m period-city-persisted CCCCCC c1",
+     "25.1 m period-city-persisted CCCCCC g13"
+    ],
+    [
+     "osm-1388040650-35c7af70dd15ecc1",
+     "1997",
+     "27 m period-city-1997 CCCCCC y0",
+     "25.1 m period-city-1997 CCCCCC g14"
+    ],
+    [
+     "osm-1388040650-35c7af70dd15ecc1",
+     "today",
+     "27 m period-city-today CBCCCC t0",
+     "25.1 m period-city-today CBCCCC g14"
+    ],
+    [
+     "osm-176512880-8ef01e446dbacbb0",
+     "1500",
+     "28 m period-city-persisted CCCCCD c4",
+     "26.48 m period-city-persisted CCCCCC g10"
+    ],
+    [
+     "osm-176512880-8ef01e446dbacbb0",
+     "c1729",
+     "28 m period-city-persisted CCCCCD c4",
+     "26.48 m period-city-persisted CCCCCC g11"
+    ],
+    [
+     "osm-176512880-8ef01e446dbacbb0",
+     "1846–1913",
+     "28 m period-city-persisted CCCCCC c13",
+     "26.48 m period-city-persisted CCCCCC g11"
+    ],
+    [
+     "osm-176512880-8ef01e446dbacbb0",
+     "1997",
+     "28 m period-city-1997 CCCCCC y0",
+     "26.48 m period-city-1997 CCCCCC g12"
+    ],
+    [
+     "osm-176512880-8ef01e446dbacbb0",
+     "today",
+     "28 m period-city-today CBCCCC t0",
+     "26.48 m period-city-today CBCCCC g12"
+    ],
+    [
+     "osm-4308969490-58f59cd31c6c6efb",
+     "1500",
+     "30 m period-city-persisted CCCCCD c4",
+     "26.29 m period-city-persisted CCCCCB g0"
+    ],
+    [
+     "osm-4308969490-58f59cd31c6c6efb",
+     "c1729",
+     "30 m period-city-persisted CCCCCD c4",
+     "26.29 m period-city-persisted CCCCCB g1"
+    ],
+    [
+     "osm-4308969490-58f59cd31c6c6efb",
+     "1846–1913",
+     "30 m period-city-persisted CCCCCC c13",
+     "26.29 m period-city-persisted CCCCCC g2"
+    ],
+    [
+     "osm-4308969490-58f59cd31c6c6efb",
+     "1997",
+     "30 m period-city-1997 CCCCCC y0",
+     "26.29 m period-city-1997 CCCCCC g3"
+    ],
+    [
+     "osm-4308969490-58f59cd31c6c6efb",
+     "today",
+     "30 m period-city-today CBCCCC t0",
+     "26.29 m period-city-today CBCCCC g3"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-doges-palace-review.json",
+   "entry": "bakeCorrections.items[doge-3] (roof covering and colour)",
+   "cause": "doges-palace",
+   "outcome": "applied",
+   "detail": "The three wings take lead in their appearance records (data/period-appearance.json, roof C, with the colour graded in the note: grey in c. 1729 from Canaletto, B; #D8D5D8 today from OpenStreetMap, C; the material’s colour elsewhere, C) and draw lead-coloured roofs in the tiles and the roof meshes (src/doges-palace.js; their roof batches are keyed in scripts/roofscape-build.py). The north pieces keep clay tiles, and the courtyard pieces the pipeline covering.",
+   "changes": []
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-doges-palace-review.json",
+   "entry": "bakeCorrections.items[doge-4] (appearance)",
+   "cause": "doges-palace",
+   "outcome": "applied",
+   "detail": "The review’s fallback: the three wings draw no house window grid (facade_type none) and stand as plain masses in a pale stone tone (wall Istrian stone, colour #ded7c2, C), and their records say that the arcade, loggia, openings and lozenge wall are not drawn. The canal front has its own note and sources. Appearance C on the tiles, graded to what is drawn. Not applied: drawing the arcade under the CTRN arcaded strips and the lozenge wall, which needs renderer work; it stays open.",
+   "changes": []
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-doges-palace-review.json",
+   "entry": "bakeCorrections.items[doge-5] (date and evidence key)",
+   "cause": "doges-palace",
+   "outcome": "applied",
+   "detail": "The palace pieces carry their own records (prefix g, kind palazzo-ducale, form “Palazzo Ducale”) in place of c1, c2, c4, c13, the parcel and block keys and y0/y1/y5/t0/t1. The basin wing’s date is B in 1500 and c. 1729 (de’ Barbari, Canaletto, MUVE); osm-176512880-8ef01e446dbacbb0 is C with the building-site note in 1500; every other date is C.",
+   "changes": []
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-doges-palace-review.json",
+   "entry": "sameCause[0] (parts limited to one 1808 parcel)",
+   "cause": "doges-palace",
+   "outcome": "applied",
+   "detail": "Searched: OSM parts at least 20 m high that the bake did not draw in 1913 and that hold a CTRN arcaded strip (foot at least 3 m) outside the 1808 parcels. On main’s bake the search finds only the Piazzetta wing (145 m² of arcade outside the parcels); after this bake it finds none.",
+   "changes": []
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-doges-palace-review.json",
+   "entry": "sameCause[1] (OSM total height read as eaves)",
+   "cause": "roofed-heights",
+   "outcome": "applied",
+   "detail": "scripts/period_city/modern.py (roofed_parts): a wall whose height is an OpenStreetMap total height, other than a tower or church, takes the eaves of the CTRN record that covers more than half of it where the tag exceeds them by more than 1 m and at most 5 m, one component per record, without changing the block and type medians. 11 components in Today and 1997, three of them palace pieces, and their carry-backs; osm-4501127340-01e4168cbb179e9d falls below 20 m, so in 1846–1913 its 1808 parcel epfl1808-6906 stands in its place. Not applied: 47 churches and towers whose tag exceeds a covering record by 1–5 m, because their tag describes a crown, dome or tower top above the surveyed nave eaves and several carry landmark models; and walls whose tag is lower than the covering record, which is not this cause.",
+   "changes": [
+    [
+     "epfl1808-6906",
+     "1846–1913",
+     "absent",
+     "15.5 m epfl-1808-parcels CCCCCC p221"
+    ],
+    [
+     "osm-1388025550-65e7a55f8fe73e59",
+     "1500–c1729",
+     "23 m period-city-persisted CCCCCD c4",
+     "21.2 m period-city-persisted CCCCCD c3"
+    ],
+    [
+     "osm-1388025550-65e7a55f8fe73e59",
+     "1846–1913",
+     "23 m period-city-persisted CCCCCC c13",
+     "21.2 m period-city-persisted CCCCCC c15"
+    ],
+    [
+     "osm-1388025550-65e7a55f8fe73e59",
+     "1997",
+     "23 m period-city-1997 CCCCCC y0",
+     "21.2 m period-city-1997 CCCCCC y1"
+    ],
+    [
+     "osm-1388025550-65e7a55f8fe73e59",
+     "today",
+     "23 m period-city-today CBCCCC t0",
+     "21.2 m period-city-today CBCCCC t1"
+    ],
+    [
+     "osm-1388025550-a5990fdd7724038e",
+     "1846–1913",
+     "22.75 m period-city-persisted CCCCCC c11",
+     "19.18 m period-city-persisted CCCCCC c7"
+    ],
+    [
+     "osm-1388025550-a5990fdd7724038e",
+     "1997",
+     "22.75 m period-city-1997 CCCCCC y0",
+     "19.18 m period-city-1997 CCCCCC y1"
+    ],
+    [
+     "osm-1388025550-a5990fdd7724038e",
+     "today",
+     "22.75 m period-city-today CBCCCC t0",
+     "19.18 m period-city-today CBCCCC t1"
+    ],
+    [
+     "osm-176512880-7fdafdade04dfb8c",
+     "1500–c1729",
+     "28 m period-city-persisted CCCCCD c4",
+     "25.75 m period-city-persisted CCCCCD c3"
+    ],
+    [
+     "osm-176512880-7fdafdade04dfb8c",
+     "1846–1913",
+     "28 m period-city-persisted CCCCCC c13",
+     "25.75 m period-city-persisted CCCCCC c15"
+    ],
+    [
+     "osm-176512880-7fdafdade04dfb8c",
+     "1997",
+     "28 m period-city-1997 CCCCCC y0",
+     "25.75 m period-city-1997 CCCCCC y1"
+    ],
+    [
+     "osm-176512880-7fdafdade04dfb8c",
+     "today",
+     "28 m period-city-today CBCCCC t0",
+     "25.75 m period-city-today CBCCCC t1"
+    ],
+    [
+     "osm-176512910-07658f2688430445",
+     "c1729–1913",
+     "25 m period-city-persisted CCCCCB c8",
+     "22.97 m period-city-persisted CCCCCB c8"
+    ],
+    [
+     "osm-176512910-07658f2688430445",
+     "1997",
+     "25 m period-city-1997 CCCCCC y0",
+     "22.97 m period-city-1997 CCCCCC y1"
+    ],
+    [
+     "osm-176512910-07658f2688430445",
+     "today",
+     "25 m period-city-today CBCCCC t0",
+     "22.97 m period-city-today CBCCCC t1"
+    ],
+    [
+     "osm-19270180-577c48ac8c278a58",
+     "1997",
+     "24 m period-city-1997 CCCCCC y0",
+     "20.21 m period-city-1997 CCCCCC y1"
+    ],
+    [
+     "osm-19270180-577c48ac8c278a58",
+     "today",
+     "24 m period-city-today CBCCCC t0",
+     "20.21 m period-city-today CBCCCC t1"
+    ],
+    [
+     "osm-20658830-5d3d78397fd95275",
+     "c1729–1913",
+     "20 m period-city-persisted CCCCCC c11",
+     "18.2 m period-city-persisted CCCCCC c7"
+    ],
+    [
+     "osm-20658830-5d3d78397fd95275",
+     "1997",
+     "20 m period-city-1997 CCCCCC y0",
+     "18.2 m period-city-1997 CCCCCC y1"
+    ],
+    [
+     "osm-20658830-5d3d78397fd95275",
+     "today",
+     "20 m period-city-today CBCCCC t0",
+     "18.2 m period-city-today CBCCCC t1"
+    ],
+    [
+     "osm-20717560-3da07eb436e1d220",
+     "1997",
+     "13 m period-city-1997 CCCCCC y0",
+     "10.1 m period-city-1997 CCCCCC y1"
+    ],
+    [
+     "osm-20717560-3da07eb436e1d220",
+     "today",
+     "13 m period-city-today CBCCCC t0",
+     "10.1 m period-city-today CBCCCC t1"
+    ],
+    [
+     "osm-4310036220-7d6cd0d7228a44fc",
+     "c1729–1913",
+     "24 m period-city-persisted CCCCCB c9",
+     "20.59 m period-city-persisted CCCCCB c11"
+    ],
+    [
+     "osm-4310036220-7d6cd0d7228a44fc",
+     "1997",
+     "24 m period-city-1997 CCCCCC y0",
+     "20.59 m period-city-1997 CCCCCC y1"
+    ],
+    [
+     "osm-4310036220-7d6cd0d7228a44fc",
+     "today",
+     "24 m period-city-today CBCCCC t0",
+     "20.59 m period-city-today CBCCCC t1"
+    ],
+    [
+     "osm-4501127340-01e4168cbb179e9d",
+     "1846–1913",
+     "21 m period-city-persisted CCCCCC c2",
+     "absent"
+    ],
+    [
+     "osm-4501127340-01e4168cbb179e9d",
+     "1997",
+     "21 m period-city-1997 CCCCCC y0",
+     "17.37 m period-city-1997 CCCCCC y1"
+    ],
+    [
+     "osm-4501127340-01e4168cbb179e9d",
+     "today",
+     "21 m period-city-today CBCCCC t0",
+     "17.37 m period-city-today CBCCCC t1"
+    ]
+   ]
+  }
+ ],
+ "refits": [
+  {
+   "id": "osm-1388006700-77e889127e35a22c",
+   "treatment": "relief",
+   "module": "src/landmark-ala-napoleonica.js, src/ala-napoleonica-1913.js, src/ala-napoleonica-c1886.js, src/city-evidence.js",
+   "refit": "The relief, drawn for an 18 m front, is scaled to the 19.01 m wall (alaNapoleonicaWallHeight). Its c. 1886 and 1913 height records cite the CTRN eaves and grade the height C."
+  },
+  {
+   "id": "osm-18041640-e2969aa41c8d605a",
+   "treatment": "hold",
+   "module": "src/domestic-facades.js (heldWalls)",
+   "refit": "The hold keeps the wall free of any façade at any height. Nothing else to refit."
+  },
+  {
+   "id": "osm-19269990-0a66cfcfbd881ba0",
+   "treatment": "frontage",
+   "module": "src/san-luca-frontage.js, src/ordinary-facades.js (lane layout)",
+   "refit": "The lane layout draws its openings at fixed heights. At 9.3 m in c. 1729 both rows fit. At 6.2 m in 1500 the paired pointed windows and the entrance fit and the upper light at 7.0 m has no room, so the 1500 note no longer names it."
+  },
+  {
+   "id": "osm-1388414470-b4e983193cce910a",
+   "treatment": "model",
+   "module": "src/carmini-1846.js",
+   "refit": "The campanile model stands from the ground beside the church wall, so nothing depends on the wall height."
+  },
+  {
+   "id": "osm-18041640-8190a9f3167c9a8f",
+   "treatment": "card and frontage",
+   "module": "src/mendicanti-1913-frontage.js, src/evidence-cards/cannaregio.js",
+   "refit": "proxyHeight 19 → 15.5, so the relief still binds to the wall. The relief covers the lowest 6.4 m. The card’s height-and-roof finding gives the parcel estimate at C instead of the 19 m proxy at D."
+  },
+  {
+   "id": "osm-18047380-4ec99163f30016a9",
+   "treatment": "card or frontage",
+   "module": "src/evidence-cards/*.js, src/facade-types.js",
+   "refit": "The card and its frontage name no height and draw at fractions of the wall, so they follow the new height."
+  },
+  {
+   "id": "osm-19269730-13c6cad667f24749",
+   "treatment": "card or frontage",
+   "module": "src/evidence-cards/*.js, src/facade-types.js",
+   "refit": "The card and its frontage name no height and draw at fractions of the wall, so they follow the new height."
+  },
+  {
+   "id": "osm-19269730-1a6ea5d458145f32",
+   "treatment": "card or frontage",
+   "module": "src/evidence-cards/*.js, src/facade-types.js",
+   "refit": "The card and its frontage name no height and draw at fractions of the wall, so they follow the new height."
+  },
+  {
+   "id": "osm-19269730-256e661b6ea044ac",
+   "treatment": "card or frontage",
+   "module": "src/evidence-cards/*.js, src/facade-types.js",
+   "refit": "The card and its frontage name no height and draw at fractions of the wall, so they follow the new height."
+  },
+  {
+   "id": "osm-19269730-46761328914815a2",
+   "treatment": "hold",
+   "module": "src/domestic-facades.js (heldWalls)",
+   "refit": "The hold keeps the wall free of any façade at any height. Nothing else to refit."
+  },
+  {
+   "id": "osm-19269730-6bc29ff16551f6c3",
+   "treatment": "card or frontage",
+   "module": "src/evidence-cards/*.js, src/facade-types.js",
+   "refit": "The card and its frontage name no height and draw at fractions of the wall, so they follow the new height."
+  },
+  {
+   "id": "osm-19269730-6bfe1bc016e5b557",
+   "treatment": "model",
+   "module": "src/dogana-c1729.js, src/dogana-c1729-evidence.js",
+   "refit": "The belvedere, drawn on a 5 m base, is lifted onto the 12.4 m warehouse wall and reaches about 31 m. Its height record (D) says that the present warehouse’s CTRN eaves are about 9 m, so the tower may stand about 3.4 m too high."
+  },
+  {
+   "id": "osm-19269730-821931ceb79590b1",
+   "treatment": "card and frontage",
+   "module": "src/rialto-right-bank-1913.js, src/dolfin-frontage.js, src/evidence-cards/cannaregio.js",
+   "refit": "The two arched rows, drawn for the 5 m proxy, are scaled to the 12.4 m wall (wallHeight). The card names the estimate."
+  },
+  {
+   "id": "osm-19269730-b2739173ca103e06",
+   "treatment": "card and frontage",
+   "module": "src/barbarigo-1913-evidence.js, src/evidence-cards/san-polo.js",
+   "refit": "The photographed lower ensemble keeps the lowest 5 m of the 12.4 m wall. The card names the estimate."
+  },
+  {
+   "id": "osm-19269730-c4878cc25064f2d5",
+   "treatment": "hold",
+   "module": "src/domestic-facades.js (heldWalls)",
+   "refit": "The hold keeps the wall free of any façade at any height. Nothing else to refit."
+  },
+  {
+   "id": "osm-19269730-c711f427fe6cb9bd",
+   "treatment": "card and frontage",
+   "module": "src/mosto-1913.js, src/mosto-1913-frontage.js, src/evidence-cards/cannaregio.js",
+   "refit": "The strip, drawn for the 5 m proxy, is scaled to the 12.4 m wall (wallHeight). The card names the estimate."
+  },
+  {
+   "id": "osm-19269730-cd36371d1833614f",
+   "treatment": "card and frontage",
+   "module": "src/calle-orbi-c1863-frontage.js",
+   "refit": "proxyHeight 5 → 15.5, so the corner openings and balconies still bind. They keep their heights above the foot of the wall."
+  },
+  {
+   "id": "osm-19269730-ce80a21211d73f72",
+   "treatment": "relief",
+   "module": "src/fondaco-turchi-c1863.js, src/fondaco-turchi-evidence.js",
+   "refit": "The lower-arcade relief keeps the lowest 5 m of the 12.4 m wall. Its height note says so."
+  },
+  {
+   "id": "osm-19269730-fc8d0a08642a3cab",
+   "treatment": "card or frontage",
+   "module": "src/evidence-cards/*.js, src/facade-types.js",
+   "refit": "The card and its frontage name no height and draw at fractions of the wall, so they follow the new height."
+  },
+  {
+   "id": "osm-19269990-0f41ec2fda59daaa",
+   "treatment": "frontage",
+   "module": "src/camerlenghi-1913.js, src/city-style.js, src/roofscape.js, scripts/roofscape-build.py",
+   "refit": "The frontage is fitted to the 16.43 m CTRN eaves, which the reader reached by lifting the 11 m wall and its roof. The wall now stands at those eaves like dated stock (SURVEY_FITTED in scripts/period_city/bake.py), so the style lift, the roof lift and the keyed roof batch are removed."
+  },
+  {
+   "id": "osm-19269990-4054f9651a9c2df3",
+   "treatment": "façade and frontage",
+   "module": "src/cannaregio-c1863-facade.js",
+   "refit": "The canal-house openings sit at fractions of the wall height in the shader, so they follow the 9.3 m wall. The note says so."
+  },
+  {
+   "id": "osm-19269990-5ddc7c024f31b27e",
+   "treatment": "card or frontage",
+   "module": "src/evidence-cards/*.js, src/facade-types.js",
+   "refit": "The card and its frontage name no height and draw at fractions of the wall, so they follow the new height."
+  },
+  {
+   "id": "osm-19269990-8886bd4e0fbc6eb1",
+   "treatment": "card or frontage",
+   "module": "src/evidence-cards/*.js, src/facade-types.js",
+   "refit": "The card and its frontage name no height and draw at fractions of the wall, so they follow the new height."
+  },
+  {
+   "id": "osm-20223010-0028a9aabbad89c6",
+   "treatment": "card and frontage",
+   "module": "src/castello-5136-1846-frontage.js, src/evidence-cards/castello.js",
+   "refit": "proxyHeight 15 → 12.4, so the relief and its pick band still bind. The 4.6–8.9 m band fits. The card names the 12.4 m estimate."
+  },
+  {
+   "id": "osm-20223010-54bfc881731a438c",
+   "treatment": "card (roof only)",
+   "module": "src/rialto-coppi-faces.json",
+   "refit": "The roof card’s clay-tile faces are re-keyed to the triangles of the lower roof: 19 faces in each of 1500 and c. 1729, shifted by −5.7 m and −2.6 m."
+  },
+  {
+   "id": "osm-20223010-6caf6755ebc17357",
+   "treatment": "card and frontage",
+   "module": "src/benvenuti-1913.js, src/evidence-cards/cannaregio.js",
+   "refit": "The strip, up to 14.05 m, fits the 15.5 m wall. The card names the estimate."
+  },
+  {
+   "id": "osm-20223010-ad2bb690f152cc28",
+   "treatment": "card or frontage",
+   "module": "src/evidence-cards/*.js, src/facade-types.js",
+   "refit": "The card and its frontage name no height and draw at fractions of the wall, so they follow the new height."
+  },
+  {
+   "id": "osm-20223010-e6d950de06605680",
+   "treatment": "card or frontage",
+   "module": "src/evidence-cards/*.js, src/facade-types.js",
+   "refit": "The card and its frontage name no height and draw at fractions of the wall, so they follow the new height."
+  },
+  {
+   "id": "osm-20804300-0bbe2e9068a1bad4",
+   "treatment": "card and frontage",
+   "module": "src/san-simeon-frontage.js, src/san-simeon-1913-evidence.js",
+   "refit": "The portico face, drawn for a 15 m wall, is scaled to the 18.8 m CTRN eaves, and the drum band starts 3.8 m higher, above the portico roof. The height finding gives the CTRN eaves at C."
+  },
+  {
+   "id": "osm-20804300-2f35176fd10fb478",
+   "treatment": "card or frontage",
+   "module": "src/evidence-cards/*.js, src/facade-types.js",
+   "refit": "The card and its frontage name no height and draw at fractions of the wall, so they follow the new height."
+  },
+  {
+   "id": "osm-20804300-e914268fea54670d",
+   "treatment": "card or frontage",
+   "module": "src/evidence-cards/*.js, src/facade-types.js",
+   "refit": "The card and its frontage name no height and draw at fractions of the wall, so they follow the new height."
+  },
+  {
+   "id": "osm-20901570-76246bef9cc7a54f",
+   "treatment": "card or frontage",
+   "module": "src/evidence-cards/*.js, src/facade-types.js",
+   "refit": "The card and its frontage name no height and draw at fractions of the wall, so they follow the new height."
+  },
+  {
+   "id": "osm-8154422150-df3a776b84ba4d50",
+   "treatment": "card and frontage",
+   "module": "src/san-simeon-1913-evidence.js",
+   "refit": "The 30 m OpenStreetMap height agrees with the drawn height. The height finding gives it at C instead of a placeholder."
+  }
+ ],
+ "sameCause": {
+  "kept-walls": {
+   "1500": [
+    [
+     "osm-19269730-1a6ea5d458145f32",
+     "1500",
+     "5 m atlas-modern-massing CCDCCC m2",
+     "9.3 m period-city-kept CCCCCC f4"
+    ],
+    [
+     "osm-19269730-256e661b6ea044ac",
+     "1500",
+     "5 m atlas-modern-massing CCDCCC m2",
+     "9.3 m period-city-kept CCCCCC f4"
+    ],
+    [
+     "osm-19269730-46761328914815a2",
+     "1500",
+     "5 m atlas-modern-massing CCDCCC m3",
+     "9.3 m period-city-kept CCCCCC f5"
+    ],
+    [
+     "osm-19269730-6bc29ff16551f6c3",
+     "1500",
+     "5 m atlas-modern-massing CCDCCC m2",
+     "9.3 m period-city-kept CCCCCC f4"
+    ],
+    [
+     "osm-19269730-c4878cc25064f2d5",
+     "1500",
+     "5 m atlas-modern-massing CCDCCC m3",
+     "9.3 m period-city-kept CCCCCC f5"
+    ],
+    [
+     "osm-19269730-fc8d0a08642a3cab",
+     "1500",
+     "5 m atlas-modern-massing CCDCCC m2",
+     "9.3 m period-city-kept CCCCCC f4"
+    ],
+    [
+     "osm-19269990-8886bd4e0fbc6eb1",
+     "1500",
+     "11 m atlas-modern-massing CCDCCC m8",
+     "9.3 m period-city-kept CCCCCC f12"
+    ],
+    [
+     "osm-20223010-54bfc881731a438c",
+     "1500",
+     "15 m atlas-modern-massing CCDCCC m9",
+     "9.3 m period-city-kept CCCCCC f13"
+    ]
+   ],
+   "c1729": [
+    [
+     "osm-19269730-46761328914815a2",
+     "c1729",
+     "5 m atlas-modern-massing CCDCCC m4",
+     "12.4 m period-city-kept CCCCCC f6"
+    ],
+    [
+     "osm-19269730-6bfe1bc016e5b557",
+     "c1729",
+     "5 m atlas-modern-massing CCDCCC m5",
+     "12.4 m period-city-kept CCCCCC f7"
+    ],
+    [
+     "osm-19269730-c4878cc25064f2d5",
+     "c1729",
+     "5 m atlas-modern-massing CCDCCC m4",
+     "12.4 m period-city-kept CCCCCC f6"
+    ],
+    [
+     "osm-20223010-54bfc881731a438c",
+     "c1729",
+     "15 m atlas-modern-massing CCDCCC m10",
+     "12.4 m period-city-kept CCCCCC f14"
+    ],
+    [
+     "osm-20804300-2f35176fd10fb478",
+     "c1729",
+     "15 m atlas-modern-massing CCDCCC m10",
+     "12.4 m period-city-kept CCCCCC f14"
+    ],
+    [
+     "osm-20804300-e914268fea54670d",
+     "c1729",
+     "15 m atlas-modern-massing CCDCCC m11",
+     "12.4 m period-city-kept CCCCCC f11"
+    ]
+   ],
+   "1846": [
+    [
+     "osm-1388414470-b4e983193cce910a",
+     "1846",
+     "9 m atlas-modern-massing CCDCCC m13",
+     "12.4 m period-city-kept CCCCCC f15"
+    ],
+    [
+     "osm-19269730-13c6cad667f24749",
+     "1846",
+     "5 m atlas-modern-massing CCDCCC m18",
+     "15.5 m period-city-kept CCCCCC f19"
+    ],
+    [
+     "osm-20223010-0028a9aabbad89c6",
+     "1846",
+     "15 m atlas-modern-massing CCDCCC m26",
+     "12.4 m period-city-kept CCCCCC f19"
+    ],
+    [
+     "osm-20223010-e6d950de06605680",
+     "1846",
+     "15 m atlas-modern-massing CCDCCC m29",
+     "12.4 m period-city-kept CCCCCC f21"
+    ]
+   ],
+   "1846–1913": [
+    [
+     "osm-19269730-46761328914815a2",
+     "1846–1913",
+     "5 m atlas-modern-massing CCDCCC m19",
+     "12.4 m period-city-kept CCCCCC f20"
+    ]
+   ],
+   "c1863": [
+    [
+     "osm-19269730-cd36371d1833614f",
+     "c1863",
+     "5 m atlas-modern-massing CCDCCC m21",
+     "15.5 m period-city-kept CCCCCC f16"
+    ],
+    [
+     "osm-19269730-ce80a21211d73f72",
+     "c1863",
+     "5 m atlas-modern-massing CCDCCC m22",
+     "12.4 m period-city-kept CCCCCC f22"
+    ],
+    [
+     "osm-19269990-4054f9651a9c2df3",
+     "c1863",
+     "11 m atlas-modern-massing CCDCCC m24",
+     "9.3 m period-city-kept CCCCCC f23"
+    ],
+    [
+     "osm-20901570-76246bef9cc7a54f",
+     "c1863",
+     "11 m atlas-modern-massing CCDCCC m33",
+     "12.4 m period-city-kept CCCCCC f21"
+    ]
+   ],
+   "c1863–1913": [
+    [
+     "osm-19269730-c4878cc25064f2d5",
+     "c1863–1913",
+     "5 m atlas-modern-massing CCDCCC m19",
+     "12.4 m period-city-kept CCCCCC f20"
+    ]
+   ],
+   "c1886": [
+    [
+     "osm-19269990-5ddc7c024f31b27e",
+     "c1886",
+     "11 m atlas-modern-massing CCDCCC m25",
+     "18.6 m period-city-kept CCCCCC f19"
+    ],
+    [
+     "osm-20223010-ad2bb690f152cc28",
+     "c1886",
+     "15 m atlas-modern-massing CCDCCC m28",
+     "15.5 m period-city-kept CCCCCC f19"
+    ]
+   ],
+   "1913": [
+    [
+     "osm-18041640-8190a9f3167c9a8f",
+     "1913",
+     "19 m atlas-modern-massing CCDCCC m14",
+     "15.5 m period-city-kept CCCCCC f16"
+    ],
+    [
+     "osm-18047380-4ec99163f30016a9",
+     "1913",
+     "5 m atlas-modern-massing CCDCCC m17",
+     "12.4 m period-city-kept CCCCCC f18"
+    ],
+    [
+     "osm-19269730-821931ceb79590b1",
+     "1913",
+     "5 m atlas-modern-massing CCDCCC m20",
+     "12.4 m period-city-kept CCCCCC f21"
+    ],
+    [
+     "osm-19269730-b2739173ca103e06",
+     "1913",
+     "5 m atlas-modern-massing CCDCCC m20",
+     "12.4 m period-city-kept CCCCCC f21"
+    ],
+    [
+     "osm-19269730-c711f427fe6cb9bd",
+     "1913",
+     "5 m atlas-modern-massing CCDCCC m20",
+     "12.4 m period-city-kept CCCCCC f21"
+    ],
+    [
+     "osm-19269990-0f41ec2fda59daaa",
+     "1913",
+     "11 m atlas-modern-massing CCDCCC m23",
+     "16.43 m period-city-persisted CCCCCC c7"
+    ],
+    [
+     "osm-20223010-6caf6755ebc17357",
+     "1913",
+     "15 m atlas-modern-massing CCDCCC m27",
+     "15.5 m period-city-kept CCCCCC f24"
+    ],
+    [
+     "osm-20804300-0bbe2e9068a1bad4",
+     "1913",
+     "15 m atlas-modern-massing CCDCCC m30",
+     "18.8 m period-city-kept CCCCCC f25"
+    ],
+    [
+     "osm-8154422150-df3a776b84ba4d50",
+     "1913",
+     "30 m atlas-modern-massing CCDCCC m34",
+     "30 m period-city-kept CCCCCC f26"
+    ]
+   ]
+  }
+ },
+ "exempted": {
+  "kept-walls": [
+   [
+    "osm-20804210-9012c7bd7c0d2a73",
+    "1500",
+    "11 m atlas-modern-massing, grades ··DC··",
+    "off the register land: kept by the storey-rule exceptions (held); F-GIU’s held outlines decide it"
+   ],
+   [
+    "osm-20804210-f6726d0537930a01",
+    "1500",
+    "11 m atlas-modern-massing, grades ··DC··",
+    "off the register land: kept by the storey-rule exceptions (held); F-GIU’s held outlines decide it"
+   ],
+   [
+    "osm-19269730-f84b955786ac1f67",
+    "c1729",
+    "5 m atlas-modern-massing, grades ··DC··",
+    "own reader record (evidence-record)"
+   ],
+   [
+    "osm-20804210-9012c7bd7c0d2a73",
+    "c1729",
+    "11 m atlas-modern-massing, grades ··DC··",
+    "off the register land: kept by the storey-rule exceptions (held); F-GIU’s held outlines decide it"
+   ],
+   [
+    "osm-20804210-f6726d0537930a01",
+    "c1729",
+    "11 m atlas-modern-massing, grades ··DC··",
+    "off the register land: kept by the storey-rule exceptions (held); F-GIU’s held outlines decide it"
+   ],
+   [
+    "osm-19269730-c4878cc25064f2d5",
+    "1846",
+    "5 m atlas-modern-massing, grades ··DC··",
+    "own reader record (evidence-record,held)"
+   ],
+   [
+    "osm-20223010-417ed9328ff73093",
+    "1846",
+    "15 m atlas-modern-massing, grades ··DC··",
+    "own reader record (card,frontage)"
+   ],
+   [
+    "osm-20804210-9012c7bd7c0d2a73",
+    "1846",
+    "11 m atlas-modern-massing, grades ··DC··",
+    "off the register land: kept by the storey-rule exceptions (held); F-GIU’s held outlines decide it"
+   ],
+   [
+    "osm-20804210-f6726d0537930a01",
+    "1846",
+    "11 m atlas-modern-massing, grades ··DC··",
+    "off the register land: kept by the storey-rule exceptions (held); F-GIU’s held outlines decide it"
+   ],
+   [
+    "osm-20804210-9012c7bd7c0d2a73",
+    "c1886",
+    "11 m atlas-modern-massing, grades ··DC··",
+    "off the register land: kept by the storey-rule exceptions (held); F-GIU’s held outlines decide it"
+   ],
+   [
+    "osm-20804210-f6726d0537930a01",
+    "c1886",
+    "11 m atlas-modern-massing, grades ··DC··",
+    "off the register land: kept by the storey-rule exceptions (held); F-GIU’s held outlines decide it"
+   ],
+   [
+    "osm-1388412270-223da441a639b4ab",
+    "1913",
+    "8 m atlas-modern-massing, grades ··DC··",
+    "off the register land: kept by the storey-rule exceptions (giudecca-1913-disposition)"
+   ],
+   [
+    "osm-1388412270-f17c4cb851aa0d92",
+    "1913",
+    "8 m atlas-modern-massing, grades ··DC··",
+    "off the register land: kept by the storey-rule exceptions (giudecca-1913-disposition)"
+   ],
+   [
+    "osm-1388413220-c15482248d960440",
+    "1913",
+    "10.5 m atlas-modern-massing, grades ··DC··",
+    "off the register land: kept by the storey-rule exceptions (giudecca-1913-disposition)"
+   ],
+   [
+    "osm-1388413220-d1b4dc2e316ea2c8",
+    "1913",
+    "10.5 m atlas-modern-massing, grades ··DC··",
+    "off the register land: kept by the storey-rule exceptions (giudecca-1913-disposition)"
+   ],
+   [
+    "osm-1575710792-f6fa751025c864d2",
+    "1913",
+    "55 m atlas-modern-massing, grades ··DC··",
+    "landmark anchor: a click opens its landmark"
+   ],
+   [
+    "osm-18047380-39d9feeb2e0c289a",
+    "1913",
+    "5 m atlas-modern-massing, grades ··DC··",
+    "own reader record (frontage)"
+   ],
+   [
+    "osm-18047380-580d9f4a47a39ad0",
+    "1913",
+    "5 m atlas-modern-massing, grades ··DC··",
+    "own reader record (frontage)"
+   ],
+   [
+    "osm-18047380-6053d891e41d40d8",
+    "1913",
+    "5 m atlas-modern-massing, grades ··DC··",
+    "own reader record (frontage)"
+   ],
+   [
+    "osm-19222710-08ed896232f7d27d",
+    "1913",
+    "5 m atlas-modern-massing, grades CDDDDC",
+    "whole-wall audit (british-pavilion) that describes the massing"
+   ],
+   [
+    "osm-19222710-d3eeaee73b1fa277",
+    "1913",
+    "5 m atlas-modern-massing, grades CDDDDC",
+    "whole-wall audit (french-pavilion) that describes the massing"
+   ],
+   [
+    "osm-19269730-38f2478c00ec5973",
+    "1913",
+    "5 m atlas-modern-massing, grades ··DC··",
+    "own reader record (frontage)"
+   ],
+   [
+    "osm-19269730-59581c2d58ee7258",
+    "1913",
+    "5 m atlas-modern-massing, grades CDDDDD",
+    "whole-wall audit (block) that describes the massing"
+   ],
+   [
+    "osm-19269730-5c381bc65f115bdc",
+    "1913",
+    "5 m atlas-modern-massing, grades CDDDDD",
+    "whole-wall audit (block) that describes the massing"
+   ],
+   [
+    "osm-19269730-85198f5bbbd31cdc",
+    "1913",
+    "5 m atlas-modern-massing, grades CDDDDD",
+    "whole-wall audit (block) that describes the massing"
+   ],
+   [
+    "osm-19269730-87304d160c7b11de",
+    "1913",
+    "5 m atlas-modern-massing, grades DDDDDD",
+    "whole-wall audit (unlocated) that describes the massing"
+   ],
+   [
+    "osm-19269730-8efa1f43558ed226",
+    "1913",
+    "5 m atlas-modern-massing, grades CDDDDD",
+    "whole-wall audit (block) that describes the massing"
+   ],
+   [
+    "osm-19269730-9e5f18eabeb82196",
+    "1913",
+    "5 m atlas-modern-massing, grades CDDDDD",
+    "whole-wall audit (block) that describes the massing"
+   ],
+   [
+    "osm-19269730-9eeceed61e81c698",
+    "1913",
+    "5 m atlas-modern-massing, grades CDDDDD",
+    "whole-wall audit (block) that describes the massing"
+   ],
+   [
+    "osm-19269730-9f1b92a1dc432530",
+    "1913",
+    "5 m atlas-modern-massing, grades CDDDDD",
+    "whole-wall audit (block) that describes the massing"
+   ],
+   [
+    "osm-19269730-cc6bcf8a683c3c9a",
+    "1913",
+    "5 m atlas-modern-massing, grades CDDDDD",
+    "whole-wall audit (block) that describes the massing"
+   ],
+   [
+    "osm-19269730-cd36371d1833614f",
+    "1913",
+    "5 m atlas-modern-massing, grades CDDDDD",
+    "whole-wall audit (block) that describes the massing"
+   ],
+   [
+    "osm-19269730-e441812e00ec301d",
+    "1913",
+    "5 m atlas-modern-massing, grades CDDDDD",
+    "whole-wall audit (block) that describes the massing"
+   ],
+   [
+    "osm-19269990-186390ab3cb28184",
+    "1913",
+    "11 m atlas-modern-massing, grades CDDDDD",
+    "whole-wall audit (block) that describes the massing"
+   ],
+   [
+    "osm-19269990-99fae0838165c1d4",
+    "1913",
+    "11 m atlas-modern-massing, grades CDDDDD",
+    "whole-wall audit (block) that describes the massing"
+   ],
+   [
+    "osm-20223010-4503df5cbb82c8ad",
+    "1913",
+    "15 m atlas-modern-massing, grades CDDDDD",
+    "whole-wall audit (block) that describes the massing"
+   ],
+   [
+    "osm-20223010-4d073c9cbcd833a1",
+    "1913",
+    "15 m atlas-modern-massing, grades CDDDDD",
+    "whole-wall audit (block) that describes the massing"
+   ],
+   [
+    "osm-20223010-68ceba423a5d4def",
+    "1913",
+    "15 m atlas-modern-massing, grades CDDDDD",
+    "whole-wall audit (block) that describes the massing"
+   ],
+   [
+    "osm-20223010-856415b0c1cf4b45",
+    "1913",
+    "15 m atlas-modern-massing, grades CDDDDD",
+    "whole-wall audit (block) that describes the massing"
+   ],
+   [
+    "osm-20223010-f752d997288bcf44",
+    "1913",
+    "15 m atlas-modern-massing, grades CDDDDD",
+    "whole-wall audit (block) that describes the massing"
+   ],
+   [
+    "osm-20716090-4ec556dc0b8f389c",
+    "1913",
+    "5 m atlas-modern-massing, grades CDDDDD",
+    "whole-wall audit (block) that describes the massing"
+   ],
+   [
+    "osm-20804210-9012c7bd7c0d2a73",
+    "1913",
+    "11 m atlas-modern-massing, grades ··DC··",
+    "off the register land: kept by the storey-rule exceptions (held); F-GIU’s held outlines decide it"
+   ],
+   [
+    "osm-20804210-f6726d0537930a01",
+    "1913",
+    "11 m atlas-modern-massing, grades ··DC··",
+    "off the register land: kept by the storey-rule exceptions (held); F-GIU’s held outlines decide it"
+   ],
+   [
+    "osm-23179970-6b7eaa357fb45c95",
+    "1913",
+    "15 m atlas-modern-massing, grades CDDDDD",
+    "whole-wall audit (block) that describes the massing"
+   ],
+   [
+    "osm-23733150-8744b8ce59b82bc5",
+    "1913",
+    "11 m atlas-modern-massing, grades CDDDDD",
+    "whole-wall audit (block) that describes the massing"
+   ],
+   [
+    "osm-23827960-070a460089f3ab14",
+    "1913",
+    "5 m atlas-modern-massing, grades ··DC··",
+    "off the register land: kept by the storey-rule exceptions (giudecca-1913-disposition)"
+   ],
+   [
+    "osm-7917867142-19c04422da87f907",
+    "1913",
+    "11.6 m atlas-modern-massing, grades ··DC··",
+    "off the register land: kept by the storey-rule exceptions (giudecca-1913-disposition)"
+   ],
+   [
+    "osm-8154422202-d4c62db875f9a624",
+    "1913",
+    "61 m atlas-modern-massing, grades ··DC··",
+    "landmark anchor: a click opens its landmark"
+   ]
+  ]
+ },
+ "renumbered": [
+  [
+   "osm-1388003650-8ede0ec5631879f3",
+   "1846–1913",
+   "9 m period-city-persisted CCCCCC c11",
+   "9 m period-city-persisted CCCCCC c12"
+  ],
+  [
+   "osm-1388006700-0c0262ed8e4aa500",
+   "1846–1913",
+   "18 m period-city-persisted CCCCCC c11",
+   "18 m period-city-persisted CCCCCC c12"
+  ],
+  [
+   "osm-1388006700-77e889127e35a22c",
+   "1846–c1863",
+   "19.01 m period-city-persisted CCCCCC c15",
+   "19.01 m period-city-persisted CCCCCC c16"
+  ],
+  [
+   "osm-1388008450-2891396c0e54e114",
+   "1846–1913",
+   "20.19 m period-city-persisted CCCCCC c5",
+   "20.19 m period-city-persisted CCCCCC c4"
+  ],
+  [
+   "osm-1388008450-6d67746a153583fe",
+   "1846–1913",
+   "21 m period-city-persisted CCCCCC c13",
+   "21 m period-city-persisted CCCCCC c14"
+  ],
+  [
+   "osm-1388008450-d1372ee27efcf2ea",
+   "1846–1913",
+   "21.01 m period-city-persisted CCCCCC c5",
+   "21.01 m period-city-persisted CCCCCC c4"
+  ],
+  [
+   "osm-1388013470-5134baa0d6344681",
+   "1846–1913",
+   "20 m period-city-persisted CCCCCC c11",
+   "20 m period-city-persisted CCCCCC c12"
+  ],
+  [
+   "osm-1388013470-c4a4dd6cefccd1fa",
+   "1846–1913",
+   "25.75 m period-city-persisted CCCCCC c11",
+   "25.75 m period-city-persisted CCCCCC c12"
+  ],
+  [
+   "osm-1388013470-ecb566745669649d",
+   "1846–1913",
+   "21.1 m period-city-persisted CCCCCC c14",
+   "21.1 m period-city-persisted CCCCCC c15"
+  ],
+  [
+   "osm-1388025550-ad30c53bedd0b2e9",
+   "1846–1913",
+   "22.75 m period-city-persisted CCCCCC c11",
+   "22.75 m period-city-persisted CCCCCC c12"
+  ],
+  [
+   "osm-1388034672-01141bae6b276d47",
+   "1846–1913",
+   "22.78 m period-city-persisted CCCCCC c14",
+   "22.78 m period-city-persisted CCCCCC c15"
+  ],
+  [
+   "osm-1388039152-01b768420bdff8c7",
+   "1997",
+   "13.52 m period-city-1997 CCCCCC y5",
+   "13.52 m period-city-1997 CCCCCC g17"
+  ],
+  [
+   "osm-1388039152-01b768420bdff8c7",
+   "today",
+   "13.52 m period-city-today CBCCCC t1",
+   "13.52 m period-city-today CBCCCC g17"
+  ],
+  [
+   "osm-1388039152-67fa79dc855d598f",
+   "1997",
+   "6.16 m period-city-1997 CCCCCC y1",
+   "6.16 m period-city-1997 CCCCCC g19"
+  ],
+  [
+   "osm-1388039152-67fa79dc855d598f",
+   "today",
+   "6.16 m period-city-today CBCCCC t1",
+   "6.16 m period-city-today CBCCCC g19"
+  ],
+  [
+   "osm-1388039152-84892528758f3987",
+   "1997",
+   "13.48 m period-city-1997 CCCCCC y1",
+   "13.48 m period-city-1997 CCCCCC g18"
+  ],
+  [
+   "osm-1388039152-84892528758f3987",
+   "today",
+   "13.48 m period-city-today CBCCCC t1",
+   "13.48 m period-city-today CBCCCC g18"
+  ],
+  [
+   "osm-1388423982-c5d66f61fa2e476d",
+   "1846–1913",
+   "30.6 m period-city-persisted CCCCCC c5",
+   "30.6 m period-city-persisted CCCCCC c4"
+  ],
+  [
+   "osm-1388432942-13e83a38078f3014",
+   "1500–1913",
+   "45.39 m period-city-persisted CCCCCC c5",
+   "45.39 m period-city-persisted CCCCCC c4"
+  ],
+  [
+   "osm-1388437500-c786234d63c64d5b",
+   "1500–c1729",
+   "20 m period-city-persisted CCCCCD c4",
+   "20 m period-city-persisted CCCCCD c5"
+  ],
+  [
+   "osm-1388437500-c786234d63c64d5b",
+   "1846–1913",
+   "20 m period-city-persisted CCCCCC c13",
+   "20 m period-city-persisted CCCCCC c14"
+  ],
+  [
+   "osm-176512880-62958d7e851d725a",
+   "1500–1913",
+   "28 m period-city-persisted CCCCCC c2",
+   "28 m period-city-persisted CCCCCC g15"
+  ],
+  [
+   "osm-176512880-62958d7e851d725a",
+   "1997",
+   "28 m period-city-1997 CCCCCC y0",
+   "28 m period-city-1997 CCCCCC g16"
+  ],
+  [
+   "osm-176512880-62958d7e851d725a",
+   "today",
+   "28 m period-city-today CBCCCC t0",
+   "28 m period-city-today CBCCCC g16"
+  ],
+  [
+   "osm-176512910-938545cb7f3fb40b",
+   "c1729–1913",
+   "25 m period-city-persisted CCCCCB c8",
+   "25 m period-city-persisted CCCCCB c9"
+  ],
+  [
+   "osm-176512910-b8eaaf018f5ede51",
+   "c1729–1913",
+   "25 m period-city-persisted CCCCCB c8",
+   "25 m period-city-persisted CCCCCB c9"
+  ],
+  [
+   "osm-18041640-fa2965191c639d73",
+   "1500–1913",
+   "20.78 m period-city-persisted CCCCCC c5",
+   "20.78 m period-city-persisted CCCCCC c4"
+  ],
+  [
+   "osm-18047380-48652bbded240ccd",
+   "1846–1913",
+   "20.54 m period-city-persisted CCCCCC c14",
+   "20.54 m period-city-persisted CCCCCC c15"
+  ],
+  [
+   "osm-18047380-844606cba709ec12",
+   "1846–1913",
+   "21.65 m period-city-persisted CCCCCC c14",
+   "21.65 m period-city-persisted CCCCCC c15"
+  ],
+  [
+   "osm-18047380-bf5cba1378f1b392",
+   "1500–1913",
+   "24.66 m period-city-persisted CCCCCC c5",
+   "24.66 m period-city-persisted CCCCCC c4"
+  ],
+  [
+   "osm-19269730-0909081e581c1614",
+   "1846–1913",
+   "20.06 m period-city-persisted CCCCCC c14",
+   "20.06 m period-city-persisted CCCCCC c15"
+  ],
+  [
+   "osm-19269730-0f1fa96540a557b8",
+   "1500",
+   "9.3 m period-city-persisted CCCCCC c17",
+   "9.3 m period-city-persisted CCCCCC c18"
+  ],
+  [
+   "osm-19269730-119dc34f8d71f249",
+   "1846–1913",
+   "23.03 m period-city-persisted CCCCCC c14",
+   "23.03 m period-city-persisted CCCCCC c15"
+  ],
+  [
+   "osm-19269730-20c9d67ae4972b2f",
+   "1846–1913",
+   "20.36 m period-city-persisted CCCCCC c14",
+   "20.36 m period-city-persisted CCCCCC c15"
+  ],
+  [
+   "osm-19269730-557bad9d8382f250",
+   "1846–1913",
+   "26.85 m period-city-persisted CCCCCC c14",
+   "26.85 m period-city-persisted CCCCCC c15"
+  ],
+  [
+   "osm-19269730-5aded2dbd34cd0ee",
+   "1846–1913",
+   "21.02 m period-city-persisted CCCCCC c14",
+   "21.02 m period-city-persisted CCCCCC c15"
+  ],
+  [
+   "osm-19269730-7d6feb2a0cfe350b",
+   "1500–1913",
+   "30.6 m period-city-persisted CCCCCC c5",
+   "30.6 m period-city-persisted CCCCCC c4"
+  ],
+  [
+   "osm-19269730-81d2e2beac69b1ba",
+   "1500",
+   "15.5 m period-city-kept CCCCCC f2",
+   "15.5 m period-city-kept CCCCCC f8"
+  ],
+  [
+   "osm-19269730-8a043ee567f3c280",
+   "1846–1913",
+   "28.84 m period-city-persisted CCCCCC c14",
+   "28.84 m period-city-persisted CCCCCC c15"
+  ],
+  [
+   "osm-19269730-a28f7a8ce35d4865",
+   "1500–1913",
+   "21.9 m period-city-persisted CCCCCC c5",
+   "21.9 m period-city-persisted CCCCCC c4"
+  ],
+  [
+   "osm-19269730-a48835a596cf489a",
+   "1846–1913",
+   "21.63 m period-city-persisted CCCCCC c14",
+   "21.63 m period-city-persisted CCCCCC c15"
+  ],
+  [
+   "osm-19269730-acb4500ff990200c",
+   "1500–1913",
+   "20.23 m period-city-persisted CCCCCC c5",
+   "20.23 m period-city-persisted CCCCCC c4"
+  ],
+  [
+   "osm-19269730-b04a44b0ed5803d2",
+   "1846–1913",
+   "20.06 m period-city-persisted CCCCCC c14",
+   "20.06 m period-city-persisted CCCCCC c15"
+  ],
+  [
+   "osm-19269730-c59d6d3d67a3dbec",
+   "1500",
+   "12.4 m period-city-kept CCCCCC f3",
+   "12.4 m period-city-kept CCCCCC f9"
+  ],
+  [
+   "osm-19269730-d9484ff77eb1f0fd",
+   "1500–1913",
+   "20.07 m period-city-persisted CCCCCC c5",
+   "20.07 m period-city-persisted CCCCCC c4"
+  ],
+  [
+   "osm-19269730-eafcd965bbf33646",
+   "1846–1913",
+   "20.82 m period-city-persisted CCCCCC c14",
+   "20.82 m period-city-persisted CCCCCC c15"
+  ],
+  [
+   "osm-19269730-f84b955786ac1f67",
+   "1846–1913",
+   "23.98 m period-city-persisted CCCCCC c14",
+   "23.98 m period-city-persisted CCCCCC c15"
+  ],
+  [
+   "osm-19269990-03721f818ed2238a",
+   "1846–c1886",
+   "11.64 m period-city-kept CCCCCC c12",
+   "11.64 m period-city-kept CCCCCC c13"
+  ],
+  [
+   "osm-19269990-86ac3ea90855effa",
+   "1846–1913",
+   "21.06 m period-city-persisted CCCCCC c14",
+   "21.06 m period-city-persisted CCCCCC c15"
+  ],
+  [
+   "osm-19269990-b90069ecad870c71",
+   "1846–1913",
+   "10.74 m period-city-kept CCCCCC c12",
+   "10.74 m period-city-kept CCCCCC c13"
+  ],
+  [
+   "osm-19270040-adb4b8f07bdc5cc1",
+   "c1729–1913",
+   "23.37 m period-city-persisted CCCCCC c5",
+   "23.37 m period-city-persisted CCCCCC c4"
+  ],
+  [
+   "osm-19270180-170e6fac5deb5cbc",
+   "c1729–1913",
+   "23.48 m period-city-persisted CCCCCC c5",
+   "23.48 m period-city-persisted CCCCCC c4"
+  ],
+  [
+   "osm-19270180-603d0ee5aeb32bf9",
+   "c1729–1913",
+   "22.95 m period-city-persisted CCCCCC c5",
+   "22.95 m period-city-persisted CCCCCC c4"
+  ],
+  [
+   "osm-19270180-60d6d8401cc9d848",
+   "1500–1913",
+   "22.35 m period-city-persisted CCCCCC c5",
+   "22.35 m period-city-persisted CCCCCC c4"
+  ],
+  [
+   "osm-19270180-e0837ac4253125ce",
+   "c1729–1913",
+   "22.79 m period-city-persisted CCCCCC c5",
+   "22.79 m period-city-persisted CCCCCC c4"
+  ],
+  [
+   "osm-19270230-aaa9b8a3e0f98a0f",
+   "c1729–1913",
+   "16 m period-city-persisted CCCCCB c9",
+   "16 m period-city-persisted CCCCCB c10"
+  ],
+  [
+   "osm-20223010-58c8daf1ed8859a6",
+   "1846–1913",
+   "21.08 m period-city-persisted CCCCCC c14",
+   "21.08 m period-city-persisted CCCCCC c15"
+  ],
+  [
+   "osm-20223010-acec60adca61cc28",
+   "1846–1913",
+   "20.69 m period-city-persisted CCCCCC c14",
+   "20.69 m period-city-persisted CCCCCC c15"
+  ],
+  [
+   "osm-20223010-adbb2b140d5bc0b6",
+   "1846–1913",
+   "21.28 m period-city-persisted CCCCCC c14",
+   "21.28 m period-city-persisted CCCCCC c15"
+  ],
+  [
+   "osm-20223010-c62d79bec2b3e616",
+   "1500–1913",
+   "26.11 m period-city-persisted CCCCCC c5",
+   "26.11 m period-city-persisted CCCCCC c4"
+  ],
+  [
+   "osm-2063332422-12c3c1843ab03ac1",
+   "c1729–1913",
+   "16.32 m period-city-persisted CCCCCB c10",
+   "16.32 m period-city-persisted CCCCCB c11"
+  ],
+  [
+   "osm-2063332422-cf0164ae50bc9d32",
+   "c1729–1913",
+   "7.66 m period-city-persisted CCCCCB c10",
+   "7.66 m period-city-persisted CCCCCB c11"
+  ],
+  [
+   "osm-20658830-443ce010d353ea18",
+   "1846–1913",
+   "21.1 m period-city-persisted CCCCCC c5",
+   "21.1 m period-city-persisted CCCCCC c4"
+  ],
+  [
+   "osm-20658830-696c4dce928bdc64",
+   "1846–1913",
+   "21.26 m period-city-persisted CCCCCC c14",
+   "21.26 m period-city-persisted CCCCCC c15"
+  ],
+  [
+   "osm-20658830-806df2c8340f5f49",
+   "c1729–1913",
+   "20 m period-city-persisted CCCCCC c11",
+   "20 m period-city-persisted CCCCCC c12"
+  ],
+  [
+   "osm-20658830-b818462088a70d73",
+   "1846–1913",
+   "20 m period-city-persisted CCCCCC c16",
+   "20 m period-city-persisted CCCCCC c17"
+  ],
+  [
+   "osm-20658890-1afbb6ea141708f8",
+   "1500–c1729",
+   "22 m period-city-persisted CCCCCD c4",
+   "22 m period-city-persisted CCCCCD c5"
+  ],
+  [
+   "osm-20658890-1afbb6ea141708f8",
+   "1846–1913",
+   "22 m period-city-persisted CCCCCC c13",
+   "22 m period-city-persisted CCCCCC c14"
+  ],
+  [
+   "osm-20658890-61c0d28e6ef70ec8",
+   "1846–1913",
+   "22.04 m period-city-persisted CCCCCC c14",
+   "22.04 m period-city-persisted CCCCCC c15"
+  ],
+  [
+   "osm-20658890-e96ab3eeaed201d2",
+   "1846–1913",
+   "22.55 m period-city-persisted CCCCCC c14",
+   "22.55 m period-city-persisted CCCCCC c15"
+  ],
+  [
+   "osm-20716090-5e99af9e7d322b27",
+   "1846–c1886",
+   "7.57 m period-city-kept CCCCCC c12",
+   "7.57 m period-city-kept CCCCCC c13"
+  ],
+  [
+   "osm-20716090-63ffbbdc4d1da1d7",
+   "1846–1913",
+   "25.47 m period-city-persisted CCCCCC c14",
+   "25.47 m period-city-persisted CCCCCC c15"
+  ],
+  [
+   "osm-20717560-100a0b6442de1661",
+   "1500–1913",
+   "20.67 m period-city-persisted CCCCCC c5",
+   "20.67 m period-city-persisted CCCCCC c4"
+  ],
+  [
+   "osm-20717560-86aa7525803ae7fc",
+   "1500–c1729",
+   "13.31 m period-city-kept CCCCCC c12",
+   "13.31 m period-city-kept CCCCCC c13"
+  ],
+  [
+   "osm-20804400-a116e73cf5daf2e7",
+   "1846–1913",
+   "22.21 m period-city-persisted CCCCCC c5",
+   "22.21 m period-city-persisted CCCCCC c4"
+  ],
+  [
+   "osm-20901590-54fd32631e4451ee",
+   "1846–1913",
+   "25.59 m period-city-persisted CCCCCC c5",
+   "25.59 m period-city-persisted CCCCCC c4"
+  ],
+  [
+   "osm-20901590-b82949c4d8889252",
+   "1846–1913",
+   "21.2 m period-city-persisted CCCCCC c14",
+   "21.2 m period-city-persisted CCCCCC c15"
+  ],
+  [
+   "osm-21069800-ff80a2dd0b27c3d2",
+   "1500",
+   "12.4 m period-city-kept CCCCCC f3",
+   "12.4 m period-city-kept CCCCCC f9"
+  ],
+  [
+   "osm-22985720-e7f11b50f4d36f73",
+   "1846–1913",
+   "20.99 m period-city-persisted CCCCCC c14",
+   "20.99 m period-city-persisted CCCCCC c15"
+  ],
+  [
+   "osm-23733090-6e7ebeb90ce0b4c2",
+   "c1729–1913",
+   "17.34 m period-city-persisted CCCCCB c10",
+   "17.34 m period-city-persisted CCCCCB c11"
+  ],
+  [
+   "osm-4310036220-0596725981fdf3ca",
+   "c1729–1913",
+   "24 m period-city-persisted CCCCCC c11",
+   "24 m period-city-persisted CCCCCC c12"
+  ],
+  [
+   "osm-4310037190-6f0b0bf09fdbd928",
+   "1997",
+   "25.95 m period-city-1997 CCCCCC y1",
+   "25.95 m period-city-1997 CCCCCC g9"
+  ],
+  [
+   "osm-4310037190-6f0b0bf09fdbd928",
+   "today",
+   "25.95 m period-city-today CBCCCC t1",
+   "25.95 m period-city-today CBCCCC g9"
+  ],
+  [
+   "osm-4316137040-7f2229aeb077a9ba",
+   "c1729–1913",
+   "15.17 m period-city-persisted CCCCCB c10",
+   "15.17 m period-city-persisted CCCCCB c11"
+  ],
+  [
+   "osm-4494298920-31d0cd4733efcb23",
+   "1846–1913",
+   "20.79 m period-city-persisted CCCCCC c5",
+   "20.79 m period-city-persisted CCCCCC c4"
+  ],
+  [
+   "osm-4500894290-2f718d4352430e7a",
+   "1846–1913",
+   "31.4 m period-city-persisted CCCCCC c11",
+   "31.4 m period-city-persisted CCCCCC c12"
+  ],
+  [
+   "osm-4525551992-aacab0fcf7c9270e",
+   "1500–1913",
+   "20.09 m period-city-persisted CCCCCC c5",
+   "20.09 m period-city-persisted CCCCCC c4"
+  ],
+  [
+   "osm-560545670-0537fe6116af34c2",
+   "1846–1913",
+   "21.27 m period-city-persisted CCCCCC c5",
+   "21.27 m period-city-persisted CCCCCC c4"
+  ],
+  [
+   "osm-560545670-0816d94ac08c3cc7",
+   "1500–1913",
+   "21.27 m period-city-persisted CCCCCC c5",
+   "21.27 m period-city-persisted CCCCCC c4"
+  ],
+  [
+   "osm-560545670-2aef93b6b33a157d",
+   "1500–1913",
+   "21.27 m period-city-persisted CCCCCC c5",
+   "21.27 m period-city-persisted CCCCCC c4"
+  ],
+  [
+   "osm-560545670-b519a871b34d935a",
+   "1846–1913",
+   "22.9 m period-city-persisted CCCCCC c5",
+   "22.9 m period-city-persisted CCCCCC c4"
+  ],
+  [
+   "osm-560545670-d3fdc0042a99290a",
+   "1500–1913",
+   "21.27 m period-city-persisted CCCCCC c5",
+   "21.27 m period-city-persisted CCCCCC c4"
+  ],
+  [
+   "osm-66393180-0394c13b690598e2",
+   "1500–1913",
+   "31.76 m period-city-persisted CCCCCC c5",
+   "31.76 m period-city-persisted CCCCCC c4"
+  ],
+  [
+   "osm-66393180-59c63bc21782c11b",
+   "1500–c1729",
+   "7.74 m period-city-kept CCCCCC c12",
+   "7.74 m period-city-kept CCCCCC c13"
+  ],
+  [
+   "osm-66393180-f6745b242f33822d",
+   "1500–1913",
+   "21.4 m period-city-persisted CCCCCC c5",
+   "21.4 m period-city-persisted CCCCCC c4"
+  ],
+  [
+   "osm-8108088212-fff9be87f88c691c",
+   "c1729–c1863",
+   "14.1 m period-city-persisted CCCCCB c10",
+   "14.1 m period-city-persisted CCCCCB c11"
+  ],
+  [
+   "osm-8108088212-fff9be87f88c691c",
+   "1913",
+   "14.1 m period-city-persisted CCCCCB c10",
+   "14.1 m period-city-persisted CCCCCB c11"
+  ],
+  [
+   "osm-8125565770-847111eeecd45002",
+   "c1729–1913",
+   "14 m period-city-persisted CCCCCC c11",
+   "14 m period-city-persisted CCCCCC c12"
+  ],
+  [
+   "osm-8134516540-da53e793ec184949",
+   "1846–1913",
+   "35.6 m period-city-persisted CCCCCC c11",
+   "35.6 m period-city-persisted CCCCCC c12"
+  ],
+  [
+   "osm-918676790-ca5b7286e0a78247",
+   "1500–1913",
+   "21.02 m period-city-persisted CCCCCC c5",
+   "21.02 m period-city-persisted CCCCCC c4"
+  ]
+ ]
+}

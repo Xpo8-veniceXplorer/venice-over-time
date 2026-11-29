@@ -12,7 +12,7 @@
       "attached": 25310,
       "componentsByGrade": {
         "B": 2818,
-        "C": 1716
+        "C": 1727
       },
       "fullOutlineRecords": {
         "largestOverlap": 457,
@@ -26,7 +26,7 @@
         "p10ShiftM": -1.81,
         "p90ShiftM": 2.13
       },
-      "recordsUsed": 17835,
+      "recordsUsed": 17846,
       "unambiguous": 15412,
       "unattached": 5521,
       "validRecords": 30831
@@ -36,7 +36,7 @@
       "attached": 25656,
       "componentsByGrade": {
         "A": 2871,
-        "B": 1783
+        "B": 1794
       },
       "fullOutlineRecords": {
         "largestOverlap": 466,
@@ -50,7 +50,7 @@
         "p10ShiftM": -1.81,
         "p90ShiftM": 2.12
       },
-      "recordsUsed": 18099,
+      "recordsUsed": 18110,
       "unambiguous": 15583,
       "unattached": 5175,
       "validRecords": 30831
@@ -113,10 +113,10 @@
           "C": 931
         },
         "bySource": {
-          "arpav-ctrn-edifici": 1306,
+          "arpav-ctrn-edifici": 1307,
           "ctrn-block-median": 107,
           "ctrn-type-median": 141,
-          "osm-height": 53,
+          "osm-height": 52,
           "osm-levels": 123
         },
         "total": 1730
@@ -183,10 +183,10 @@
           "C": 440
         },
         "bySource": {
-          "arpav-ctrn-edifici": 599,
+          "arpav-ctrn-edifici": 609,
           "ctrn-block-median": 35,
           "ctrn-type-median": 59,
-          "osm-height": 109,
+          "osm-height": 99,
           "osm-levels": 12
         },
         "total": 814
@@ -225,16 +225,16 @@
       "C": 3383
     },
     "bySource": {
-      "arpav-ctrn-edifici": 4534,
+      "arpav-ctrn-edifici": 4545,
       "ctrn-block-median": 250,
       "ctrn-type-median": 696,
-      "osm-height": 436,
+      "osm-height": 425,
       "osm-levels": 285
     },
     "total": 6201
   },
   "coverage": {
-    "city1997SurveyPercent": 73.12,
+    "city1997SurveyPercent": 73.29,
     "city1997WithSourcePercent": 100,
     "population": "candidate OSM stock footprint IDs",
     "todaySurveyPercent": 73.28,
@@ -273,10 +273,10 @@
           "C": 369
         },
         "bySource": {
-          "arpav-ctrn-edifici": 1309,
+          "arpav-ctrn-edifici": 1310,
           "ctrn-block-median": 106,
           "ctrn-type-median": 141,
-          "osm-height": 53,
+          "osm-height": 52,
           "osm-levels": 122
         },
         "total": 1731
@@ -348,10 +348,10 @@
           "C": 108
         },
         "bySource": {
-          "arpav-ctrn-edifici": 605,
+          "arpav-ctrn-edifici": 615,
           "ctrn-block-median": 36,
           "ctrn-type-median": 60,
-          "osm-height": 117,
+          "osm-height": 107,
           "osm-levels": 12
         },
         "total": 830
@@ -393,10 +393,10 @@
       "C": 1244
     },
     "bySource": {
-      "arpav-ctrn-edifici": 4654,
+      "arpav-ctrn-edifici": 4665,
       "ctrn-block-median": 251,
       "ctrn-type-median": 702,
-      "osm-height": 453,
+      "osm-height": 442,
       "osm-levels": 291
     },
     "total": 6351
