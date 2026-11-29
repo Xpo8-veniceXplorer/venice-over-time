@@ -2,10 +2,10 @@
  "schema": "bake-outcome/1",
  "id": "bake-i5-corrections",
  "kind": "bake-outcome",
- "base": "50361759856a6659517b5e334ce8492a98e4c20a",
+ "base": "65c5bbbe8ced43b97a66df9cfa0dbc3059341c4d",
  "note": {
-  "en": "Outcome of the items of the I5 list in the I5 city bake: the four San Marco parts that tag their own roof (the eight San Marco re-checks after I4, bakeCorrections[0]) and the same cause among the 24 parts I4 left on OpenStreetMap totals, San Simeon Piccolo’s dated rebuilding in Santa Croce 1913 (i4-followups-recheck.json), the Rialto cutout of F-RIALTO2 (PR #321), the event dates and grades of the source audit (PR #310), and the Giudecca items of the re-check after I4 (PR #322). Each entry names its source and index, its cause and its outcome (applied, already-applied with the PR, or not-applied with the reason), and, where applied, each changed feature as [id, editions, before, after]. A before or after value gives the wall height in metres, its height_source and its six grades in the order position, footprint, height, roof, appearance, date, with the evidence key, the tagged roof the roof bake draws and the number of parts where more than one; absent means the wall draws nothing in that edition. sameCause lists every other feature the tagged-roof cause changed; exempted lists the parts that keep their tag, with the reason. renumbered counts, by key prefix, the wall–editions whose evidence key changed only because records were added. Before values come from a bake of main’s code, which reproduces the tiles committed on main byte for byte.",
-  "it": "Esito delle voci dell’elenco I5 nella rielaborazione della città I5: le quattro parti di San Marco che indicano il proprio tetto (le otto riverifiche di San Marco dopo I4, bakeCorrections[0]) e la stessa causa fra le 24 parti che I4 ha lasciato all’altezza totale di OpenStreetMap, la ricostruzione datata di San Simeon Piccolo a Santa Croce nel 1913 (i4-followups-recheck.json), il ritaglio di Rialto di F-RIALTO2 (PR #321), le date e i gradi degli eventi della verifica delle fonti (PR #310) e le voci della Giudecca della riverifica dopo I4 (PR #322). Ogni voce indica la fonte e l’indice, la causa e l’esito (applied, already-applied con la PR, o not-applied con il motivo) e, se applicata, ogni elemento modificato come [id, edizioni, prima, dopo]. Un valore prima o dopo dà l’altezza del muro in metri, la sua height_source e i sei gradi nell’ordine posizione, sagoma, altezza, copertura, aspetto, data, con la chiave delle evidenze, il tetto indicato che l’elaborazione dei tetti disegna e il numero di parti se più d’una; absent significa che il muro non è disegnato in quell’edizione. sameCause elenca ogni altro elemento modificato dalla causa dei tetti indicati; exempted elenca le parti che mantengono l’attributo, con il motivo. renumbered conta, per prefisso, le coppie muro–edizione la cui chiave è cambiata solo perché sono stati aggiunti record. I valori prima vengono da un’elaborazione del codice di main, che riproduce byte per byte le tessere su main."
+  "en": "Outcome of the items of the I5 list in the I5 city bake: the four San Marco parts that tag their own roof (the eight San Marco re-checks after I4, bakeCorrections[0]) and the same cause among the 24 parts I4 left on OpenStreetMap totals, San Simeon Piccolo’s dated rebuilding in Santa Croce 1913 (i4-followups-recheck.json), the Rialto cutout of F-RIALTO2 (PR #321), the event dates and grades of the source audit (PR #310), and the Giudecca items of the re-check after I4 (PR #322). Each entry names its source and index, its cause and its outcome (applied, already-applied with the PR, or not-applied with the reason), and, where applied, each changed feature as [id, editions, before, after]. A before or after value gives the wall height in metres, its height_source and its six grades in the order position, footprint, height, roof, appearance, date, with the evidence key, the tagged roof the roof bake draws and the number of parts where more than one; absent means the wall draws nothing in that edition. sameCause lists every other feature the tagged-roof cause changed; exempted lists the parts that keep their tag, in every edition where they do, with the reason. renumbered counts, by key prefix, the wall–editions whose evidence key changed only because records were added. Before values come from a bake of main’s code, which reproduces the tiles committed on main byte for byte.",
+  "it": "Esito delle voci dell’elenco I5 nella rielaborazione della città I5: le quattro parti di San Marco che indicano il proprio tetto (le otto riverifiche di San Marco dopo I4, bakeCorrections[0]) e la stessa causa fra le 24 parti che I4 ha lasciato all’altezza totale di OpenStreetMap, la ricostruzione datata di San Simeon Piccolo a Santa Croce nel 1913 (i4-followups-recheck.json), il ritaglio di Rialto di F-RIALTO2 (PR #321), le date e i gradi degli eventi della verifica delle fonti (PR #310) e le voci della Giudecca della riverifica dopo I4 (PR #322). Ogni voce indica la fonte e l’indice, la causa e l’esito (applied, already-applied con la PR, o not-applied con il motivo) e, se applicata, ogni elemento modificato come [id, edizioni, prima, dopo]. Un valore prima o dopo dà l’altezza del muro in metri, la sua height_source e i sei gradi nell’ordine posizione, sagoma, altezza, copertura, aspetto, data, con la chiave delle evidenze, il tetto indicato che l’elaborazione dei tetti disegna e il numero di parti se più d’una; absent significa che il muro non è disegnato in quell’edizione. sameCause elenca ogni altro elemento modificato dalla causa dei tetti indicati; exempted elenca le parti che mantengono l’attributo, in ogni edizione in cui lo fanno, con il motivo. renumbered conta, per prefisso, le coppie muro–edizione la cui chiave è cambiata solo perché sono stati aggiunti record. I valori prima vengono da un’elaborazione del codice di main, che riproduce byte per byte le tessere su main."
  },
  "bake": {
   "chain": [
@@ -218,7 +218,7 @@
    "entry": "bakeCorrections[0]",
    "cause": "tagged-roofs",
    "outcome": "applied",
-   "detail": "The four parts stand at their eaves: San Moisè 19.73 m and the Calle Larga part 20.53 m from their own CTRN records, San Fantin 15.5 m and La Fenice’s west stage range 28 m from the tagged height less the tagged roof, graded C. San Moisè, San Fantin and the Calle Larga part take the tagged roof. La Fenice’s range stands without a roof: the theatre’s history records the stage devastated by the fire of 29 January 1996 and the perimeter walls propped, and the AIMA orthophoto of August 1996 and the MASE orthophoto of 9 July 1998 show the burnt stage block open with no roof over the range; its roof and ridge caps are dropped and its height and roof are graded C.",
+   "detail": "The four parts stand at their eaves: San Moisè 19.73 m and the Calle Larga part 20.53 m from their own CTRN records, San Fantin 15.5 m and La Fenice’s west stage range 28 m from the tagged height less the tagged roof, graded C. San Moisè, San Fantin and the Calle Larga part take the tagged roof. La Fenice’s range stands as an open perimeter of schematic 0.6 m walls at the inferred 28 m, without a roof: the theatre’s history records the stage devastated by the fire of 29 January 1996 and the perimeter walls propped, and the AIMA orthophoto of August 1996 and the MASE orthophoto of 9 July 1998 show the burnt stage block open with no roof over the range. Its cap and ridge tiers are dropped, and its card gives the modern eaves estimate and the fire evidence as separate statements, with height and roof graded C.",
    "changes": [
     [
      "osm-1388025550-c18bd917c55a731f",
@@ -242,7 +242,7 @@
      "osm-4500894290-2f718d4352430e7a",
      "1997",
      "31.4 m period-city-1997 CCCCCC y0",
-     "28 m period-city-1997 CCCCCC y7 (no roof)"
+     "28 m period-city-1997 CCCCCC y7 (open perimeter, no roof)"
     ]
    ]
   },
@@ -334,7 +334,7 @@
    "entry": "126 field changes over 49 events",
    "cause": "event-sources",
    "outcome": "applied",
-   "detail": "Every from value was checked against data/period-city/events.json before writing; all 126 matched (the second ex-Fregnan lot’s effectNote was absent, which the list records as null). Date grades go from A 10, B 49, C 112 to A 12, B 38, C 121. Ten ranges move: the Dogana from 1682 to 1676, the campanile rebuilding from 1902 to 1903, the Teatro Verde from 1954 to 1952, the Junghans conversion to 2003, the second ex-Fregnan lot from 1998 to 1995, the Ponte della Costituzione from 2007 to 2003, the Zitelle to 1581–1588, the Accademia iron bridge from 1854 to 1852, the Cox pavilion from 1987 to 1988 and the Biennale palace from 1895 to 1894. None crosses an edition year, so no wall appears or disappears and no effect changes; 1997 falls inside the ex-Fregnan works, which the new effectNote records with the default unchanged. The walls these events date take the new date grades.",
+   "detail": "Every from value was checked against data/period-city/events.json before writing; all 126 matched (the second ex-Fregnan lot’s effectNote was absent, which the list records as null). Date grades go from A 10, B 49, C 112 to A 12, B 38, C 121. Ten ranges move: the Dogana from 1682 to 1676, the campanile rebuilding from 1902 to 1903, the Teatro Verde from 1954 to 1952, the Junghans conversion to 2003, the second ex-Fregnan lot from 1998 to 1995, the Ponte della Costituzione from 2007 to 2003, the Zitelle to 1581–1588, the Accademia iron bridge from 1854 to 1852, the Cox pavilion from 1987 to 1988 and the Biennale palace from 1895 to 1894. Only the second ex-Fregnan lot now spans an edition year: its works run from November 1995 to January 1998, across 1997. Its effect still keeps 1997 before the works, as the new effectNote records, so no effect changes and no wall appears or disappears. The walls these events date take the new date grades.",
    "events": [
     "accademia-bridge-rebuilt",
     "accademia-iron-bridge",
@@ -853,7 +853,7 @@
    "entry": "bakeCorrections[0]",
    "cause": "giudecca-mask",
    "outcome": "applied",
-   "detail": "The Ughi trace drops built strips narrower than 8 m (a 4 m opening of builtGround, round joins, the re-check’s measure), rerun on the wall export of a bake without the mask; main’s script reproduces the committed mask byte for byte on that export, and every earlier retirement stands. 13 more outlines retire in c. 1729, and with them in 1500; each was checked on the registered Ughi tiles and lies on gardens, orchards, shore margins or water. Of the three the re-check names, osm-23827960-32ea7c4e179a6845 retires; osm-1388413220-7d7108d672826519 (16% beyond 20 m) and osm-20804210-adb0b681dc0b386f (none beyond) stay, within Ughi’s 20 m tolerance of built ground wider than 8 m.",
+   "detail": "The Ughi trace drops built strips narrower than 8 m (a 4 m opening of builtGround, round joins, the re-check’s measure), rerun on the wall export of a bake without the mask; main’s script reproduces the committed mask byte for byte on that export, and every earlier retirement stands. 13 more outlines retire in c. 1729, and with them in 1500; each was checked on the registered Ughi tiles and lies on gardens, orchards, shore margins or water. Of the three the re-check names, osm-23827960-32ea7c4e179a6845 retires on the strip rule. osm-1388413220-7d7108d672826519 (16% beyond 20 m) and osm-20804210-adb0b681dc0b386f (none beyond) stand within Ughi’s 20 m tolerance of built ground wider than 8 m but on ground Ughi draws open, so they keep position and footprint D in 1500 and c. 1729, with the plan reading and the tolerance on their cards (UGHI_READINGS, gradeRecords). osm-23828290-23a27da61126f8fd, in Ughi’s water off the south shore, retires on that reading in c. 1729 and so in 1500 (cause plan-reading).",
    "changes": [
     [
      "osm-1388412270-63a0eb1ea5517341",
@@ -886,6 +886,12 @@
      "absent"
     ],
     [
+     "osm-1388413220-7d7108d672826519",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "9.3 m period-city-typology DDCCDD gz5"
+    ],
+    [
      "osm-19269850-4d14962c3b073fa0",
      "1500",
      "9.3 m period-city-typology CCCCDD s2",
@@ -896,6 +902,12 @@
      "1500",
      "6.2 m period-city-typology CCCCDD s8",
      "absent"
+    ],
+    [
+     "osm-20804210-adb0b681dc0b386f",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "9.3 m period-city-typology DDCCDD gz7"
     ],
     [
      "osm-20804210-fe266e30517704e8",
@@ -925,6 +937,12 @@
      "osm-23828290-103473736392c1dd",
      "1500",
      "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-23828290-23a27da61126f8fd",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
      "absent"
     ],
     [
@@ -1099,7 +1117,7 @@
    "entry": "bakeCorrections[1]",
    "cause": "giudecca-mask",
    "outcome": "applied",
-   "detail": "The same strip rule retires 13 more outlines in c. 1729, among them osm-1388412270-f17c4cb851aa0d92 and osm-20804210-fe266e30517704e8 on the west-shore orchards. osm-23828290-23a27da61126f8fd stays: it lies in Ughi’s water off the south shore but inside the hand-traced land line, which runs past the engraved shore there, so a re-trace of LAND along the engraved shore is needed (docs/period-city.md, Giudecca period mask, Open).",
+   "detail": "The same strip rule retires 13 more outlines in c. 1729, among them osm-1388412270-f17c4cb851aa0d92 and osm-20804210-fe266e30517704e8 on the west-shore orchards. osm-23828290-23a27da61126f8fd, in Ughi’s water off the south shore inside the hand-traced land line, which runs past the engraved shore there, retires on that plan reading (cause plan-reading); re-tracing LAND along the engraved shore stays open. The two 1500 outlines the tolerance keeps on open ground keep position and footprint D here too.",
    "changes": [
     [
      "osm-1388412270-63a0eb1ea5517341",
@@ -1132,6 +1150,12 @@
      "absent"
     ],
     [
+     "osm-1388413220-7d7108d672826519",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "12.4 m period-city-typology DDCCDD gz6"
+    ],
+    [
      "osm-19269850-4d14962c3b073fa0",
      "c1729",
      "12.4 m period-city-typology CCCCDD s4",
@@ -1142,6 +1166,12 @@
      "c1729",
      "9.3 m period-city-typology CCCCDD s9",
      "absent"
+    ],
+    [
+     "osm-20804210-adb0b681dc0b386f",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "12.4 m period-city-typology DDCCDD gz8"
     ],
     [
      "osm-20804210-fe266e30517704e8",
@@ -1171,6 +1201,12 @@
      "osm-23828290-103473736392c1dd",
      "c1729",
      "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23828290-23a27da61126f8fd",
+     "c1729",
+     "9.3 m period-city-typology CCCCDD s9",
      "absent"
     ],
     [
@@ -1219,31 +1255,31 @@
      "osm-20804210-07db60df9c12c60f",
      "1913",
      "12.4 m period-city-typology CCCCDD s4",
-     "12.4 m period-city-typology DDCCDD gz5"
+     "12.4 m period-city-typology DDCCDD gz9"
     ],
     [
      "osm-20804210-40386016652afce8",
      "1913",
      "12.4 m period-city-typology CCCCDD s4",
-     "12.4 m period-city-typology DDCCDD gz5"
+     "12.4 m period-city-typology DDCCDD gz9"
     ],
     [
      "osm-20804210-7cdfa40832c32b5c",
      "1913",
      "12.4 m period-city-typology CCCCDD s4",
-     "12.4 m period-city-typology DDCCDD gz5"
+     "12.4 m period-city-typology DDCCDD gz9"
     ],
     [
      "osm-20804210-ddfaea6127537a65",
      "1913",
      "12.4 m period-city-typology CCCCDD s4",
-     "12.4 m period-city-typology DDCCDD gz5"
+     "12.4 m period-city-typology DDCCDD gz9"
     ],
     [
      "osm-23828290-f59a5d9f2c0374c6",
      "1913",
      "9.3 m period-city-typology CCCCDD s9",
-     "9.3 m period-city-typology DDCCDD gz6"
+     "9.3 m period-city-typology DDCCDD gz10"
     ]
    ]
   },
@@ -1252,7 +1288,7 @@
    "entry": "swimming pools OSM 138995740 and 138988145",
    "cause": "giudecca-pools",
    "outcome": "applied",
-   "detail": "The two swimming pools leave the water and shore tiles of 1500–1913 (modernPoolIds in src/giudecca-water.js). They stay in 1997, departing from the request to add them to modernPondIds: both show in the AIMA orthophoto of August 1996 and the MASE orthophoto of 9 July 1998, which bracket 17 September 1997, so the 1997 water tiles are unchanged. No wall changes.",
+   "detail": "The two swimming pools leave the water and shore tiles of 1500–1913 (modernPoolIds in src/giudecca-water.js). Both stand in 1997, departing from the request to add them to modernPondIds: the AIMA orthophoto of August 1996 and the MASE orthophoto of 9 July 1998, which bracket 17 September 1997, show both. The Zitelle pool keeps the modern water of the dated 1997 tile. The San Biagio pool lies on the reviewed 1997 land (giudecca-land-main-island-03), which left it dry on main, so the 1997 packet draws it as dated water (giudecca-pool-san-biagio in data/giudecca-1997.json, OSM way 138988145 v1, date C). No wall changes.",
    "changes": []
   }
  ],
@@ -1450,183 +1486,152 @@
   "tagged-roofs": [
    [
     "osm-20658890-61fad9da1df9260a",
+    "1500–1913",
+    "22 m period-city-typology CCCCDD k8",
+    "tower whose inferred eaves stand above CTRN 2845931"
+   ],
+   [
+    "osm-20658890-61fad9da1df9260a",
     "1997",
-    {
-     "building:part": "yes",
-     "height": "22",
-     "roof:height": "1",
-     "roof:shape": "gabled"
-    },
+    "22 m period-city-1997 CCCCCC y0",
     "tower whose inferred eaves stand above CTRN 2845931"
    ],
    [
     "osm-20658890-61fad9da1df9260a",
     "today",
-    {
-     "building:part": "yes",
-     "height": "22",
-     "roof:height": "1",
-     "roof:shape": "gabled"
-    },
+    "22 m period-city-today CBCCCC t0",
     "tower whose inferred eaves stand above CTRN 2845931"
    ],
    [
     "osm-20658890-a59be3445516556b",
+    "1846–1913",
+    "22 m period-city-persisted CCCCCC c4",
+    "no tagged roof shape"
+   ],
+   [
+    "osm-20658890-a59be3445516556b",
     "1997",
-    {
-     "building:part": "yes",
-     "height": "22",
-     "roof:height": "1"
-    },
+    "22 m period-city-1997 CCCCCC y0",
     "no tagged roof shape"
    ],
    [
     "osm-20658890-a59be3445516556b",
     "today",
-    {
-     "building:part": "yes",
-     "height": "22",
-     "roof:height": "1"
-    },
+    "22 m period-city-today CBCCCC t0",
+    "no tagged roof shape"
+   ],
+   [
+    "osm-20658890-d7383d50c54aab25",
+    "1846–1913",
+    "22 m period-city-persisted CCCCCC c4",
     "no tagged roof shape"
    ],
    [
     "osm-20658890-d7383d50c54aab25",
     "1997",
-    {
-     "building:part": "yes",
-     "height": "22"
-    },
+    "22 m period-city-1997 CCCCCC y0",
     "no tagged roof shape"
    ],
    [
     "osm-20658890-d7383d50c54aab25",
     "today",
-    {
-     "building:part": "yes",
-     "height": "22"
-    },
+    "22 m period-city-today CBCCCC t0",
+    "no tagged roof shape"
+   ],
+   [
+    "osm-20658890-f4eb64c810a6f325",
+    "1846–1913",
+    "22 m period-city-persisted CCCCCC c4",
     "no tagged roof shape"
    ],
    [
     "osm-20658890-f4eb64c810a6f325",
     "1997",
-    {
-     "building:part": "yes",
-     "height": "22",
-     "roof:height": "1"
-    },
+    "22 m period-city-1997 CCCCCC y0",
     "no tagged roof shape"
    ],
    [
     "osm-20658890-f4eb64c810a6f325",
     "today",
-    {
-     "building:part": "yes",
-     "height": "22",
-     "roof:height": "1"
-    },
+    "22 m period-city-today CBCCCC t0",
+    "no tagged roof shape"
+   ],
+   [
+    "osm-21069800-7be572f646791c36",
+    "1500–1913",
+    "20 m period-city-persisted CCCCCC c4",
     "no tagged roof shape"
    ],
    [
     "osm-21069800-7be572f646791c36",
     "1997",
-    {
-     "building:part": "yes",
-     "height": "20"
-    },
+    "20 m period-city-1997 CCCCCC y0",
     "no tagged roof shape"
    ],
    [
     "osm-21069800-7be572f646791c36",
     "today",
-    {
-     "building:part": "yes",
-     "height": "20"
-    },
+    "20 m period-city-today CBCCCC t0",
     "no tagged roof shape"
    ],
    [
     "osm-4492680980-e0eb5e0ec3939791",
     "1997",
-    {
-     "building:part": "yes",
-     "height": "17",
-     "roof:height": "3",
-     "roof:shape": "pyramidal"
-    },
+    "17 m period-city-1997 CCCCCC y36",
     "unresolved or changed in the 1997 aerial check"
    ],
    [
     "osm-8134186892-3a828ee0f0113413",
+    "1500–1913",
+    "21 m period-city-persisted CCCCCC c1",
+    "raised top (min_height)"
+   ],
+   [
+    "osm-8134186892-3a828ee0f0113413",
     "1997",
-    {
-     "building:part": "yes",
-     "height": "21",
-     "min_height": "15.5",
-     "roof:height": "2",
-     "roof:shape": "pyramidal"
-    },
+    "21 m period-city-1997 CCCCCC y0",
     "raised top (min_height)"
    ],
    [
     "osm-8134186892-3a828ee0f0113413",
     "today",
-    {
-     "building:part": "yes",
-     "height": "21",
-     "min_height": "15.5",
-     "roof:height": "2",
-     "roof:shape": "pyramidal"
-    },
+    "21 m period-city-today CBCCCC t0",
+    "raised top (min_height)"
+   ],
+   [
+    "osm-8158546582-c18749b537517295",
+    "1846–1913",
+    "48 m period-city-persisted CCCCCC c4",
     "raised top (min_height)"
    ],
    [
     "osm-8158546582-c18749b537517295",
     "1997",
-    {
-     "building:part": "yes",
-     "height": "48",
-     "min_height": "43",
-     "roof:height": "2",
-     "roof:shape": "pyramidal"
-    },
+    "48 m period-city-1997 CCCCCC y0",
     "raised top (min_height)"
    ],
    [
     "osm-8158546582-c18749b537517295",
     "today",
-    {
-     "building:part": "yes",
-     "height": "48",
-     "min_height": "43",
-     "roof:height": "2",
-     "roof:shape": "pyramidal"
-    },
+    "48 m period-city-today CBCCCC t0",
+    "raised top (min_height)"
+   ],
+   [
+    "osm-8183839752-b69c2c595f5e1506",
+    "1846–1913",
+    "36 m period-city-persisted CCCCCC c4",
     "raised top (min_height)"
    ],
    [
     "osm-8183839752-b69c2c595f5e1506",
     "1997",
-    {
-     "building:part": "yes",
-     "height": "36",
-     "min_height": "31",
-     "roof:height": "2",
-     "roof:shape": "pyramidal"
-    },
+    "36 m period-city-1997 CCCCCC y0",
     "raised top (min_height)"
    ],
    [
     "osm-8183839752-b69c2c595f5e1506",
     "today",
-    {
-     "building:part": "yes",
-     "height": "36",
-     "min_height": "31",
-     "roof:height": "2",
-     "roof:shape": "pyramidal"
-    },
+    "36 m period-city-today CBCCCC t0",
     "raised top (min_height)"
    ]
   ]
