@@ -1,0 +1,190 @@
+{
+  "area": "santa-croce",
+  "edition": "1500",
+  "key": "santa-croce/1500",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final re-check · santa-croce (Claude)",
+  "date": "2026-11-29",
+  "record": "/reviews/district-audits/santa-croce-1500-independent-final-recheck.json",
+  "note": {
+    "en": "The three registered constructions hold: the 16 walls of San Simeon Piccolo, the Tolentini and Ca’ Pesaro no longer draw in 1500, the 1808 roof units cover 90%, 95% and 77% of their sites, and the Santa Chiara roof unit stands whole. The Isola and Sant’Andrea fill cards now give 1966–68 and 1913–1996 at grade C, citing Caniato’s account and the 1913 plan and 1996 orthophoto beside the 1808 cadastre. But two of the four tall walls that I2 kept with date D and a note that no record dates them have published dates: Palazzo Soranzo Cappello, built in the late sixteenth century, still stands 22 m high in 1500, and Palazzo Mocenigo carries back its early-seventeenth-century form, so the row stays open until the next bake.",
+    "it": "Le tre costruzioni registrate reggono: i 16 muri di San Simeon Piccolo, dei Tolentini e di Ca’ Pesaro non sono più disegnati nel 1500, le unità di tetto del 1808 coprono il 90%, il 95% e il 77% dei loro siti, e l’unità di tetto di Santa Chiara è intera. Le schede degli interramenti dell’Isola e di Sant’Andrea danno ora 1966–68 e 1913–1996 con grado C, citando la testimonianza di Caniato, la pianta del 1913 e l’ortofoto del 1996 accanto al catasto del 1808. Due dei quattro muri alti che la rielaborazione I2 ha mantenuto con data D e la nota che nessuna fonte li data hanno però date pubblicate: Palazzo Soranzo Cappello, costruito nel tardo Cinquecento, è ancora alto 22 m nel 1500, e Palazzo Mocenigo riporta indietro la forma dei primi del Seicento, perciò la riga resta aperta fino alla prossima elaborazione."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November, by a Claude agent that built neither the row nor its fixes and did not write its final review, on origin/main at cd803964 (PR #281, the I2 bake, after EV2’s PR #282). Only the final review’s failed items and the features that bake-i2-corrections.json changed for the same cause were re-checked, with no fresh sample. Walls were decoded from the shipped tiles per edition, their reader cards rendered in English and Italian from the tile properties, the cited sources opened, and the row viewed from its fixed cameras and closer views on a local release build in Chrome.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, svolta da un agente Claude che non ha costruito né la sezione né le sue correzioni e non ne ha scritto la revisione finale, su origin/main a cd803964 (PR #281, la rielaborazione I2, dopo la PR #282 di EV2). Sono stati riverificati solo i punti non superati della revisione finale e gli elementi che bake-i2-corrections.json ha modificato per la stessa causa, senza un nuovo campione. I muri sono stati decodificati dalle tessere pubblicate per ogni edizione, le loro schede del lettore generate in inglese e in italiano dalle proprietà delle tessere, le fonti citate consultate, e la sezione osservata in Chrome dalle inquadrature fisse e da viste ravvicinate su una build locale."
+  },
+  "reviewedHead": "cd803964f05b8d91d800f46d1bb85701844d4a86",
+  "rechecks": "/reviews/district-audits/santa-croce-1500-independent-final.json",
+  "bakeOutcome": "/reviews/district-audits/bake-i2-corrections.json",
+  "scope": "The final review’s findings: santa-croce-later-landmarks-carried-back (16 walls) with its alsoCheck of four 21–22 m walls, santa-chiara-1808-parcel, and the date failures of the Isola and Sant’Andrea fills (otherCorrections fill-dates-isola-sant-andrea). bake-i2-corrections.json applied santa-croce-constructions, with 20 changes in 1500 (16 walls retired and the four alsoCheck walls given date D), and register-coverage; EV2 re-dated both fills.",
+  "checked": [
+    {
+      "id": "santa-croce-later-landmarks-carried-back",
+      "rechecks": "findings[0], bakeCorrections[0]",
+      "buildingIds": [
+        "osm-8154422150-df3a776b84ba4d50",
+        "osm-1388427630-ad93f98f5abd95ec",
+        "osm-560545670-ae58b7dfd61f483f",
+        "osm-8175457232-e2c174e57015bd83",
+        "osm-8175457290-c6652130901318a1",
+        "osm-8175457290-20447d9b26618362",
+        "osm-8175457290-db02e72a7049fa85",
+        "osm-8175457290-6868483d7476dda9",
+        "osm-23758130-cb12e695e93ebe8f",
+        "osm-20901590-c2cdea6135af82df",
+        "osm-20901590-27ad43ecc13200f5",
+        "osm-20901590-3bc86551b1cd21f5",
+        "osm-23758130-4e817393f5011036",
+        "osm-23758130-748d375a1ba7d36c",
+        "osm-23758130-6578b66d05e976c4",
+        "osm-19269990-9a1db32037494d5c"
+      ],
+      "finding": "The bake carried San Simeon Piccolo (1718–1738), San Nicola da Tolentino (1591–1602) and Ca’ Pesaro (1628–1710) back to 1500 with their Today heights.",
+      "fix": "PR #281 (cause santa-croce-constructions): construction events san-simeon-piccolo-rebuilt, san-nicola-da-tolentino-built and ca-pesaro-built with pinned OSM sites; before their dates the stock retires and the 1808 roof units take the ground.",
+      "evidence": "None of the 16 walls draws in 1500. data/period-city/events.json dates the events 1718–1738, 1591–1602 and 1628–1710 at C, each with a primaryRecordMissing note, and the it.wikipedia pages they cite (opened) give the same years. Measured with Shapely 2.2 against the OSM ways pinned in data/period-city/event-ways.json, the 1808 roof units (period-city-blocks, CCCCCC) cover 505 of 561 m² of the San Simeon Piccolo site (90%), mainly the 12.4 m unit of church parcel 15932; 1,440 of 1,512 m² of the Tolentini site (95%), mainly the 12.4 m unit of church parcel 15955; and 1,296 of 1,687 m² of the Ca’ Pesaro site (77%), mainly the 9.3 m unit of parcel 983, the rest being its courtyard. The boundary camera shows no rotunda opposite the station, and close views show low roof units with no dome, drum or tall front.",
+      "observation": "At San Simeon Piccolo the roof unit keeps the round plan of the 1808 rotunda parcel at 12.4 m, as the event’s effectNote states (“the roof unit of the 1808 church parcel stands for the building site, as for the medieval church in 1500”), and the block note says the period subdivision is unknown. It is low, has no dome and is not counted.",
+      "outcome": "holds"
+    },
+    {
+      "id": "santa-croce-later-landmarks-carried-back · alsoCheck",
+      "rechecks": "bakeCorrections[0].alsoCheck",
+      "finding": "The same rule (evidence key c3) carried four 21–22 m walls back to 1500; their dates were not researched.",
+      "fix": "PR #281: the four walls keep their Today height with date D and the c3 note “No record dates it before the 1808 register, so its date in this edition is unknown.”",
+      "walls": [
+        {
+          "id": "osm-18047380-7470dca60f65a448",
+          "name": "Palazzo Soranzo Cappello",
+          "osm": "way 138841367 (Santa Croce 770, on Rio Marin); the wall anchor lies inside it",
+          "tile": "21.98 m, period-city-persisted, evidence c3, grades CCCCCD, house type façade, 1808 parcel epfl1808-1685; before I2 the same wall drew CCCCCC in slots 0–5.",
+          "record": "it.wikipedia: “Il palazzo fu eretto nel tardo XVI secolo”, citing Brusegan (2007), p. 339, and Favaro (2005).",
+          "outcome": "fails",
+          "decision": "A later building carried back to 1500, the same cause as the 16 walls. The c3 note says no record dates it, which the published history contradicts, and the Rio Marin close view shows it standing above its 9–12 m neighbours."
+        },
+        {
+          "id": "osm-19269730-0f1fa96540a557b8",
+          "name": "Palazzo Mocenigo",
+          "osm": "relation 2382816, named Palazzo Mocenigo (Santa Croce 1992, Salizada San Stae)",
+          "tile": "22.16 m, period-city-persisted, evidence c3, grades CCCCCD, institutional façade type, 1808 parcel epfl1808-1008; before I2 the same wall drew CCCCCC in slots 0–5.",
+          "record": "it.wikipedia: “già esistente nel Cinquecento, è, nelle attuali caratteristiche, di impronta seicentesca, frutto dei lavori di ristrutturazione che la famiglia Mocenigo effettuò sul palazzo agli inizi del XVII secolo”.",
+          "outcome": "fails",
+          "decision": "The c3 note says no record dates it, which the published history contradicts, and the form and Today height carried back to 1500 are those of the early-seventeenth-century works. A palace stood on the site in the sixteenth century, so the ground is not empty; the 1808 roof unit can stand for it."
+        },
+        {
+          "ids": [
+            "osm-20223010-58c8daf1ed8859a6",
+            "osm-20901590-b82949c4d8889252"
+          ],
+          "osm": "way 343543782 v1 (building=yes, 4 levels, unnamed; Santa Croce 2067, behind Ca’ Pesaro) and way 332126121 v2 (building=yes, 5 levels, unnamed; Calle San Zuane by Rio Marin)",
+          "tile": "21.08 m and 21.2 m, period-city-persisted, evidence c3, grades CCCCCD.",
+          "outcome": "holds",
+          "decision": "Neither outline has a name in OpenStreetMap or in a map extract of the surrounding blocks, and no dated record was found, so date D, meaning nothing beyond the 1808 built parcel is known, matches the evidence."
+        }
+      ],
+      "outcome": "fails",
+      "decision": "Two of the four hold. Palazzo Soranzo Cappello and Palazzo Mocenigo fail; see bakeCorrections."
+    },
+    {
+      "id": "santa-chiara-1808-parcel",
+      "buildingIds": [
+        "osm-18047380-c5d68a8680935ea5",
+        "epfl1808-2706",
+        "roof-epfl1808-2706-block-1193cb420592379f"
+      ],
+      "finding": "The modern Santa Chiara outline stood in place of 1808 parcel 2706, whose roof unit was cut around it into seven parts.",
+      "fix": "PR #281 (cause register-coverage): an outline outside the six sestieri that lies mostly on register land is classed against the register.",
+      "evidence": "osm-18047380-c5d68a8680935ea5 draws nothing in 1500, c. 1729 or 1846. The roof unit draws as one piece at 9.3 m, period-city-blocks, grades CCCCCC (evidence b12): 4,731 m² against the 4,955 m² of its outline in data/period-city/blocks-1500.geojson.gz, intersection over union 0.952.",
+      "outcome": "holds"
+    },
+    {
+      "id": "period-city-rio-de-l-isola-san-giacomo-fill",
+      "attribute": "date",
+      "finding": "Date C (1968) rested only on two lists from Zucchetta, and the card cited only the 1808 cadastre.",
+      "fix": "EV2 (PR #282): 1966–1968, grade C, with Caniato’s account added to data/period-city/events.json and to the card (src/evidence-revisions.js).",
+      "evidence": "Caniato, “Passato e presente dei rii veneziani”, Insula Quaderni 2 (2000), pp. 41–44, opened: the author, of the Archivio di Stato di Venezia, went to see the “rio terà de l’isola” at San Giacomo da l’Orio a few months after the flood of 4 November 1966, “interrato fra il 1966 e il 1967”, and notes that the 1963 town plan did not provide for it. That account is independent of Zucchetta’s 1968. The card of rio-de-l-isola-san-giacomo-fill-before in 1500 and c. 1729 cites the 1808 cadastre, the event list and Caniato, gives 1966–1968 with date grade C in English and Italian, and keeps the canal open.",
+      "outcome": "holds",
+      "decision": "Two independent accounts that differ by a year, and no primary record, support the range at C. The exact year needs archive work."
+    },
+    {
+      "id": "period-city-rio-de-sant-andrea-piazzale-roma-fill",
+      "attribute": "date",
+      "finding": "Date C (1933–1949) rested only on two lists from Zucchetta that disagree, and the card cited only the 1808 cadastre.",
+      "fix": "EV2 (PR #282): widened to 1913–1996, grade C, bracketed by the 1913 Baedeker plan and the August 1996 AIMA orthophoto, both cited on the card.",
+      "evidence": "The Baedeker plan on Wikimedia Commons (opened) draws the reach west of Campo Sant’Andrea as water; the 1997 research and editor records place the paved bus apron over it in the August 1996 flight. The card of rio-de-sant-andrea-piazzale-roma-fill-before in 1500 and c. 1729 cites the 1808 cadastre, the event list, the 1913 plan and the 1994–98 orthophoto, gives 1913–1996 with date grade C and the status “primary record or independent corroboration needed”, and keeps the canal open.",
+      "outcome": "holds",
+      "decision": "The grade now describes the bracket that dated depictions support, which is a valid fix. The year inside it needs archive work."
+    }
+  ],
+  "sameCause": {
+    "en": "santa-croce-constructions changed 20 walls in 1500 and register-coverage four features in this row, and all were checked. The other carried-back walls of the row, 17 church components (c0), one tower (c1) and two slender towers (c5), were not changed by I2 and are outside this re-check.",
+    "it": "santa-croce-constructions ha modificato 20 muri nel 1500 e register-coverage quattro elementi di questa riga, e sono stati tutti verificati. Gli altri muri riportati della riga, 17 elementi di chiese (c0), una torre (c1) e due torri snelle (c5), non sono stati modificati dalla rielaborazione I2 e restano fuori da questa riverifica."
+  },
+  "visibleErrors": 1,
+  "verdict": "corrections-required",
+  "checksRun": [
+    "`npm test` on origin/main cd803964 before the re-check: 755 pass, 0 fail.",
+    "Tiles decoded with @mapbox/vector-tile from public/city/tiles/16: the wall, roof and ridge tiers of each named ID per edition slot, and the pre-I2 tiles from `git show cd803964^1:public/city/tiles/…` where the outcome record gives no edition.",
+    "Reader cards: `featureCard` from src/review-reader.js in English and Italian, called with each wall’s shipped tile properties; event surfaces through `featureEvidence`.",
+    "Cameras: `generateReviewGallery` from scripts/review-cameras.mjs with the plan filtered to the five rows of this re-check and their detailed sites (Accademia, Salute, San Stae, Guglie), plus close views of each fix, on a local release build of cd803964 in Chrome at 1280×800. Images not committed.",
+    "Row membership: `node scripts/city-audit-tiles.mjs | python scripts/city-audit-inventory.py --area santa-croce --era 1500 --run rcwest`, 1,560 walls, tallied by evidence key and grades.",
+    "Site coverage: Shapely 2.2 over the 1500 walls in the tiles around each pinned site; the Santa Chiara unit against data/period-city/blocks-1500.geojson.gz.",
+    "Gate on the branch with these records: `npm run lint` and `npm run typecheck` pass, `npm test` gives 755 pass and 0 fail, `npm run build` succeeds, and `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/formenti-south-today.spec.js e2e/santa-croce-sample-history.spec.js` passes 3 of 3."
+  ],
+  "sourcesOpened": [
+    "https://it.wikipedia.org/wiki/Chiesa_di_San_Simeon_Piccolo",
+    "https://it.wikipedia.org/wiki/Chiesa_di_San_Nicola_da_Tolentino_(Venezia)",
+    "https://it.wikipedia.org/wiki/Ca%27_Pesaro",
+    "https://it.wikipedia.org/wiki/Palazzo_Soranzo_Cappello",
+    "https://it.wikipedia.org/wiki/Palazzo_Mocenigo_(Santa_Croce)",
+    "https://www.insula.it/images/pdf/resource/_imgpdf/345.pdf",
+    "https://commons.wikimedia.org/wiki/File:Venice_center_1913_map.jpg",
+    "https://www.openstreetmap.org/relation/2382816",
+    "https://www.openstreetmap.org/way/138841367",
+    "https://www.openstreetmap.org/way/343543782",
+    "https://www.openstreetmap.org/way/332126121"
+  ],
+  "sourcesNote": "The Wikipedia pages were read through the MediaWiki API, the Caniato PDF downloaded and its text extracted, and the OSM objects read through the OSM API with a map extract around each wall to find the building that contains it. The MASE WMS for the 1996 orthophoto answered with a redirect and was not reopened; the 1997 research and editor records describe that frame.",
+  "bakeCorrections": [
+    {
+      "id": "santa-croce-dated-palaces",
+      "editions": [
+        "1500",
+        "c1729"
+      ],
+      "buildingIds": [
+        "osm-18047380-7470dca60f65a448",
+        "osm-19269730-0f1fa96540a557b8"
+      ],
+      "attribute": "all six in 1500 (presence before construction); date and its note in c. 1729",
+      "problem": {
+        "en": "I2 kept the four 21–22 m walls of the final review’s alsoCheck in 1500 and c. 1729 with date D and the c3 note “No record dates it before the 1808 register, so its date in this edition is unknown.” Two of them are dated in published histories. Palazzo Soranzo Cappello (OSM way 138841367) was built in the late sixteenth century, yet stands 21.98 m high in 1500. Palazzo Mocenigo (OSM relation 2382816) existed in the sixteenth century, but its present form comes from works of the early seventeenth century, and the 1500 wall carries that form back at the Today height of 22.16 m. In c. 1729 both stand, as they should, but with date D and a note that the record contradicts.",
+        "it": "La rielaborazione I2 ha mantenuto nel 1500 e nel 1729 circa i quattro muri di 21–22 m dell’alsoCheck della revisione finale con data D e la nota c3 «Nessuna fonte lo data prima del catasto del 1808, perciò la sua data in questa edizione è ignota». Due di essi sono datati da storie pubblicate. Palazzo Soranzo Cappello (via OSM 138841367) fu costruito nel tardo Cinquecento, eppure nel 1500 è alto 21,98 m. Palazzo Mocenigo (relazione OSM 2382816) esisteva nel Cinquecento, ma la sua forma attuale deriva dai lavori dei primi del Seicento, e il muro del 1500 riporta indietro quella forma all’altezza odierna di 22,16 m. Nel 1729 circa entrambi sono in piedi, come devono, ma con data D e una nota smentita dalla fonte."
+      },
+      "fix": {
+        "en": "Register both as dated events with pinned OSM sites, as for the three Santa Croce constructions: Palazzo Soranzo Cappello built in the late sixteenth century, and Palazzo Mocenigo rebuilt in the early seventeenth century on a sixteenth-century palace, each citing the sources below. In 1500 retire both walls so that the 1808 roof units take their sites. In c. 1729 draw both with date C and the event note in place of the c3 note. Then re-bake 1500 and c. 1729. The other two alsoCheck walls keep date D.",
+        "it": "Registrare entrambi come eventi datati con i siti OSM fissati, come per le tre costruzioni di Santa Croce: Palazzo Soranzo Cappello costruito nel tardo Cinquecento e Palazzo Mocenigo ricostruito ai primi del Seicento su un palazzo cinquecentesco, ciascuno con le fonti qui sotto. Nel 1500 ritirare entrambi i muri, così che le unità di tetto del 1808 ne occupino i siti. Nel 1729 circa disegnarli entrambi con data C e la nota dell’evento al posto della nota c3. Poi rielaborare il 1500 e il 1729 circa. Gli altri due muri dell’alsoCheck mantengono la data D."
+      },
+      "sources": [
+        {
+          "title": "Palazzo Soranzo Cappello (Wikipedia, it), citing Brusegan, I palazzi di Venezia (2007), p. 339, and Favaro (ed.), Palazzo Soranzo-Cappello (2005)",
+          "url": "https://it.wikipedia.org/wiki/Palazzo_Soranzo_Cappello"
+        },
+        {
+          "title": "Palazzo Mocenigo (Santa Croce) (Wikipedia, it)",
+          "url": "https://it.wikipedia.org/wiki/Palazzo_Mocenigo_(Santa_Croce)"
+        }
+      ]
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final re-check · santa-croce (Claude)",
+    "date": "2026-11-29",
+    "note": {
+      "en": "The three registered constructions hold: the 16 walls of San Simeon Piccolo, the Tolentini and Ca’ Pesaro no longer draw in 1500, the 1808 roof units cover 90%, 95% and 77% of their sites, and the Santa Chiara roof unit stands whole. The Isola and Sant’Andrea fill cards now give 1966–68 and 1913–1996 at grade C, citing Caniato’s account and the 1913 plan and 1996 orthophoto beside the 1808 cadastre. But two of the four tall walls that I2 kept with date D and a note that no record dates them have published dates: Palazzo Soranzo Cappello, built in the late sixteenth century, still stands 22 m high in 1500, and Palazzo Mocenigo carries back its early-seventeenth-century form, so the row stays open until the next bake.",
+      "it": "Le tre costruzioni registrate reggono: i 16 muri di San Simeon Piccolo, dei Tolentini e di Ca’ Pesaro non sono più disegnati nel 1500, le unità di tetto del 1808 coprono il 90%, il 95% e il 77% dei loro siti, e l’unità di tetto di Santa Chiara è intera. Le schede degli interramenti dell’Isola e di Sant’Andrea danno ora 1966–68 e 1913–1996 con grado C, citando la testimonianza di Caniato, la pianta del 1913 e l’ortofoto del 1996 accanto al catasto del 1808. Due dei quattro muri alti che la rielaborazione I2 ha mantenuto con data D e la nota che nessuna fonte li data hanno però date pubblicate: Palazzo Soranzo Cappello, costruito nel tardo Cinquecento, è ancora alto 22 m nel 1500, e Palazzo Mocenigo riporta indietro la forma dei primi del Seicento, perciò la riga resta aperta fino alla prossima elaborazione."
+    },
+    "record": "/reviews/district-audits/santa-croce-1500-independent-final-recheck.json"
+  }
+}
