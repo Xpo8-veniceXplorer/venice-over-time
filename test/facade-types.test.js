@@ -401,7 +401,7 @@ test('the Arsenale precinct takes in the other 1808 Arsenale parcels and leaves 
   assert.deepEqual(facadeTypeFor(water), { type: 'casa', basis: 'tiles' })
 })
 
-test('Arsenale walls decided by footprint or on the 1808 basin take the industrial type and the submarine waits for the bake', () => {
+test('Arsenale walls decided by footprint or on the 1808 basin take the industrial type and the submarine draws no house', () => {
   const tiles = [35016, 35017].flatMap(x => [23461, 23462].flatMap(y => buildingTile({ x, y, z: 16 })))
   const wallOf = (id, edition) => tiles.find(({ properties: p }) => p.building_id === id && p.tier === 'wall' && p.base === 0 &&
     p.first <= edition && edition <= p.last)?.properties
@@ -422,11 +422,13 @@ test('Arsenale walls decided by footprint or on the 1808 basin take the industri
       assert.ok(facade.sourceIds.includes('domestic-1808-sommarioni'), id)
       assert.ok(facade.sourceIds.every(source => periodAppearanceSources[source].url.startsWith('https://')), id)
     }
-    // The submarine S 513 is not a building; its wall waits for the bake (recheck-2 bakeCorrections[0]). The building
-    // beside it on the same 1808 water has no shipyard land under it and no source for its use, so it stays open.
-    for (const id of ['osm-20716090-5741f082a3b88fbe', 'osm-20716090-c262accf95cabd37']) {
-      assert.deepEqual(facadeTypeFor(wallOf(id, edition)), { type: 'casa', basis: 'tiles' }, id)
-    }
+    // The submarine S 513 is not a building. The I3 bake removes it before 1997 and draws a plain hull without a façade
+    // Today (recheck-2 bakeCorrections[0], bake-i3-corrections.json). The building beside it on the same 1808 water has
+    // no shipyard land under it and no source for its use, so it stays open.
+    const submarine = wallOf('osm-20716090-5741f082a3b88fbe', edition)
+    if (edition === 6) assert.equal(submarine, undefined)
+    else assert.deepEqual([submarine.facade_type, typeFacadeFor(eraId, submarine)], ['none', undefined])
+    assert.deepEqual(facadeTypeFor(wallOf('osm-20716090-c262accf95cabd37', edition)), { type: 'casa', basis: 'tiles' })
   }
   for (const locale of ['en', 'it']) {
     const tana = featureCard('today', 'ordinary-building', locale, wallOf('osm-20716090-87554dd1f3c183a7', 7))
