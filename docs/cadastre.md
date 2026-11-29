@@ -6,7 +6,7 @@ The atlas publishes the parcel geometries prepared by Isabella di Lenardo, Cédr
 
 The source contains 24,430 polygons, including 15,246 classified as buildings and 7,887 as courtyards. The remaining records include covered passages, streets, water and two unclassified polygons. The tile export bounds are 12.3065061°–12.3698376° E and 45.4241568°–45.4522034° N. The download declares CRS84 and uses longitude followed by latitude. The bounds describe the vector file's extent. Gaps within that extent may reflect gaps in the source. The six sestieri in the register's standardized district field do not establish complete coverage of the seventh production area, Giudecca. [Repository data dictionary](https://github.com/epfl-timemachine/venice-1808-landregister/tree/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717)
 
-The authors aligned the historical maps using present-day OpenStreetMap and historical landmarks. They identify bridges, canals and banks as less accurate. Sheet-by-sheet held-out residuals and the delivery plan's proposed 3 m target remain unverified. The overlay shows the source geography for 1808 above the atlas's geographic background. The footprint of an individual building in c. 1729 or 1846 requires evidence for that date. The source provides no eaves, roof or façade dimensions. [Dataset paper](https://doi.org/10.5334/johd.371)
+The authors aligned the historical maps using present-day OpenStreetMap and historical landmarks. They identify bridges, canals and banks as less accurate. Measured against today's survey, the vectors meet the delivery plan's proposed 3 m target only in San Polo. [Held-out residuals by sheet](#held-out-residuals-by-sheet) The overlay shows the source geography for 1808 above the atlas's geographic background. The footprint of an individual building in c. 1729 or 1846 requires evidence for that date. The source provides no eaves, roof or façade dimensions. [Dataset paper](https://doi.org/10.5334/johd.371)
 
 Warm terracotta shows source-classified buildings, pale ochre courtyards, light cream streets, deeper ochre covered passages and muted green water. The atlas serves the parcel tiles at zooms 14–16 and overzooms those tiles for closer inspection. To refresh the release from the pinned upstream GeoJSON, install the project's Node dependencies and run:
 
@@ -58,3 +58,43 @@ At Campo San Stae, six local control points registered Santa Croce III to the EP
 The 1808 building also overlaps separately numbered Austrian lot **1083** by 39.43 m². Even with a 3 m buffer around 1086, 28.36 m² of 10912 lies outside that lot. The rear opening aligns with a courtyard of EPFL **10919** (`way/21569`, centroid offset 0.23 m). The 10919 building overlaps 1086 by just 0.10 m². The atlas retains a site-level record because the complete licensed 1808 outline crosses the depicted later parcel division. A boundary clipped to the Austrian sheet would require separate reproduction clearance. The comparison leaves individual wall lines and dates of any physical changes unresolved. [Sheet detail](https://asvenezia.jarvis.memooria.org/images/iiif/db/ec0b11ae-91ee-4c71-91d6-f9bee1ec5ba8/6350,6050,1650,1250/1200,/0/default.jpg)
 
 San Polo’s 1846 draw `accademia-platforms-2` selected wall `osm-19269730-46761328914815a2`. Its 656.68 m² footprint overlaps 526.80 m² of two 1808 parcels, **10410** (building `relation/374`, geometry ID 459) and **10409** (`way/14836`, geometry ID 457). San Polo sheet II depicts lot **1300** with a quadrangular court and the adjoining waterfront lot **1299**. Their broad correspondence supports examining the two buildings separately. The affine fit used eight points, with independent offsets of 5.21, 5.14, 2.32 and 8.73 m. Its nearest-rank P90 is **8.73 m**. The comparison leaves exact 1846 perimeters and the proxy’s 5 m height unresolved. [San Polo II](https://asve.arianna4.cloud/patrimonio/b9adecb3-a772-4ebc-b059-797bf6d21864) · [San Polo registration and sources](district-work/san-polo.md) · [EPFL release](https://doi.org/10.5281/zenodo.16761169)
+
+## Held-out residuals by sheet
+
+The delivery plan asks for held-out check points within 3 m at the 90th percentile, or a stated error for each sheet. [`data/survey-residuals.json`](../data/survey-residuals.json) records one entry for each production area of the 1808 vectors and one for each of the 81 records in the [sheet register](austrian-cadastre-sheets.csv). Each entry gives the P90 and its status, or the reason no P90 exists. Residuals are the source position minus the reference position, in metres in WGS 84 / UTM zone 33N, and the P90 uses nearest rank. `scripts/evidence-audit.mjs` `sheetResiduals` recomputes every recorded P90 from the stored check points, and `test/survey-residuals.test.js` checks them. The reference today is the ARPAV regional building survey (CTRN *Edifici*), read through its WMS at about 0.25 m per pixel. [ARPAV *Edifici*, CC BY 3.0](https://gaia.arpa.veneto.it/layers/geonode:v_edifici)
+
+### The 1808 vectors
+
+| Production area | Held-out houses | P90 | Status | Churches and campanili (P90) |
+| --- | ---: | ---: | --- | --- |
+| Cannaregio | 20 | 3.87 m | Outside target | 15 (6.04 m) |
+| Castello | 20 | 3.22 m | Outside target | 22 (3.24 m) |
+| Dorsoduro | 20 | 3.66 m | Outside target | 10 (3.28 m) |
+| San Marco | 20 | 4.43 m | Outside target | 10 (3.85 m) |
+| San Polo | 20 | 2.75 m | Within target | 7 (3.38 m) |
+| Santa Croce | 20 | 5.26 m | Outside target | 6 (4.72 m) |
+| Giudecca | — | — | Not covered | — |
+
+The release carries no plate number for its 27 plates, so the checks are grouped by production area. It has no building polygon in Giudecca. The authors aligned the plates using unchanged landmarks and have not published their control points. Churches and campanili may therefore be among them, so the table reports them separately and the held-out checks are ordinary houses. The houses are drawn in a fixed hash order from buildings the register lists as houses and not as a church, school, palace, convent or other institution. A house counts as unchanged when its 1808 outline still overlays the ARPAV units with an intersection-over-union of at least 0.8. The match must also cover a quarter of the 1808 outline in place, fit it better than any neighbouring 1808 building, and agree within 1.5 m with a registration of all 1808 buildings within 25 m. The draws took 63 to 119 houses for each area to reach 20 matches. The method cannot detect an offset larger than about three-quarters of a building's width. No church or campanile, which are larger, was offset by more than 6.1 m. The checks measure ordinary building positions, not bridges, banks or canal edges, which the authors identify as less accurate. To reproduce the draws from the pinned release and the live ARPAV service:
+
+```sh
+uv run --with 'shapely==2.2.0' --with 'pyproj==3.8.0' --with numpy python scripts/measure-1808-residuals.py --cache /tmp/arpav
+```
+
+### The Austrian sheets
+
+| Sheet | Reference | Fit / held-out points | P90 | Status |
+| --- | --- | ---: | ---: | --- |
+| San Marco II, `ASVE_MA_003229` | ARPAV today | 4 / 4 | 3.45 m | Outside target |
+| San Marco II, `ASVE_MA_003229` | 1808 linework | 4 / 3 | 3.94 m | Outside target, relative only |
+| San Marco IV, `ASVE_MA_003231` | OpenStreetMap today | 4 / 4 | 12.44 m | Outside target |
+| Santa Croce III, `ASVE_MA_003263` | 1808 linework | 6 / 4 | 1.89 m | Unverified |
+| San Polo I, `ASVE_MA_003270` | OpenStreetMap today | 4 / 2 | 11.31 m | Unverified |
+| San Polo II, `ASVE_MA_003271` | OpenStreetMap today | 8 / 4 | 8.73 m | Unverified |
+| Castello VI, `ASVE_MA_003240` | 1808 linework | — / 5 | 2.34 m | Unverified |
+| Dorsoduro X | Not stated | — / 1 | 10.2 m | Unverified |
+| Dorsoduro VI and IX | — | — | — | Unverified, no check recorded |
+
+For San Marco II, three courtyards and a block tip fit an affine transform. The Fondaco dei Tedeschi, Palazzo Dolfin Manin and the San Salvador cloister supply the courtyards, and the block of lots 825–827 on Campo San Bartolomeo the tip. Four corners held out: the Fondaco's north-west corner, the block at the foot of the Rialto, the north corner of San Salvador's façade and the north-east corner of the San Bartolomeo block. Corners were picked on full-resolution IIIF crops and are given in the 1,273-pixel frame. The data names the ARPAV vertex used for each. The 1808 linework comparison and the San Marco IV pilot are recomputed from their published points. Four held-out points per sheet is a small sample.
+
+The repository does not store the points behind the other published values, so they cannot be recomputed and stay unverified. Three of them measure agreement with the 1808 linework, not ground position. An attempt to re-register Santa Croce III against ARPAV found too few corresponding points: most of its courtyards are not open in the ARPAV survey, and several block corners have no matching vertex. The remaining 72 register records are not registered. The atlas cites 16 of them for lots, dates, the presence of buildings or relative position, and fits no coordinates to any of them.
