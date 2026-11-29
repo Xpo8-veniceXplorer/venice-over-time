@@ -20,10 +20,11 @@ export { northernLagoonSiteBounds } from './early-sites.js'
 // Each water scenario shifts the lagoon's tone: paler and siltier at low water,
 // deeper and cooler at high water. Ground classes keep one hue across all three.
 // Settled and reclaimed ground stands above the tidal range, so low water leaves it as at working water.
+// Mudflat lies below the scenario's water level, so it reads as shallow water over the flats.
 const palettes = {
-  low: { water: '#6c968e', sea: '#4c7c80', shallows: '#a9c0a4', land: '#b9b38b', marsh: '#8b9762', mudflat: '#ada189', settled: '#b5a98c', dune: '#cbbf9c' },
-  working: { water: '#5d8c88', sea: '#44767d', shallows: '#93b5a6', land: '#b4af89', marsh: '#82905d', mudflat: '#a2967f', settled: '#b5a98c', dune: '#c7bb98' },
-  high: { water: '#518280', sea: '#3c6e78', shallows: '#83aba2', land: '#afab87', marsh: '#7a8a5b', mudflat: '#988d7a', settled: '#b0a488', dune: '#c2b694' },
+  low: { water: '#6c968e', sea: '#4c7c80', shallows: '#a9c0a4', land: '#b9b38b', marsh: '#8b9762', mudflat: '#91af9b', settled: '#b5a98c', dune: '#cbbf9c' },
+  working: { water: '#5d8c88', sea: '#44767d', shallows: '#93b5a6', land: '#b4af89', marsh: '#82905d', mudflat: '#7da59a', settled: '#b5a98c', dune: '#c7bb98' },
+  high: { water: '#518280', sea: '#3c6e78', shallows: '#83aba2', land: '#afab87', marsh: '#7a8a5b', mudflat: '#6f9b94', settled: '#b0a488', dune: '#c2b694' },
 }
 const bankColor = '#56786f'
 
@@ -125,7 +126,9 @@ export function earlyStyle(eraId, {
   // Altinum was still a Roman town until the sixth century.
   const settledZones = [...settlementZones, ...(medieval ? cityZones : []), ...(eraId === '421' || eraId === 'c540' ? ['altinum'] : [])]
   /** @type {import('maplibre-gl').ExpressionSpecification} */
-  const settled = ['all', ['==', ['get', 'classification'], 'land'], ['in', ['get', 'zone'], ['literal', settledZones]]]
+  const settled = ['all', ['==', ['get', 'classification'], 'land'], ['any', ['in', ['get', 'zone'], ['literal', settledZones]],
+    // The built ground of the dated edges carries the medieval houses.
+    ['==', ['index-of', 'built-ground-', ['get', 'zone']], 0]]]
   /** @type {import('maplibre-gl').ExpressionSpecification} */
   const dune = ['all', ['==', ['get', 'classification'], 'land'], ['in', ['get', 'zone'], ['literal', dunes]]]
   /** @type {import('maplibre-gl').ExpressionSpecification} */
@@ -134,8 +137,8 @@ export function earlyStyle(eraId, {
   const landscapeEdge = {
     'line-color': ['match', ['get', 'kind'], 'land', '#7f7c58', 'marsh', '#56694a',
       'mudflat', '#86765f', 'channel', bankColor, '#6b8880'],
-    // Water cells meet without a seam; the soft shore layers carry the waterline.
-    'line-opacity': painterly ? ['match', ['get', 'kind'], 'channel', 0, 0.22] : 0.5,
+    // Water and the shallow water over the flats meet without a seam; the soft shore layers carry the waterline.
+    'line-opacity': painterly ? ['match', ['get', 'kind'], ['channel', 'mudflat'], 0, 0.22] : 0.5,
     'line-width': ['interpolate', ['linear'], ['zoom'], 9, 0.5, 17, 1],
   }
   /** @param {string} name @param {import('maplibre-gl').ExpressionSpecification} filter @param {number} opacity
@@ -188,7 +191,8 @@ export function earlyStyle(eraId, {
       id: 'early-ground', type: 'fill', source: 'early-landscape', filter: ground,
       paint: { 'fill-color': groundColor },
     },
-    ...textureLayer('mudflat', ['==', ['get', 'classification'], 'mudflat'], 0.9),
+    // Faint, as mud seen through shallow water.
+    ...textureLayer('mudflat', ['==', ['get', 'classification'], 'mudflat'], 0.4),
     ...textureLayer('marsh', ['==', ['get', 'classification'], 'marsh'], 1),
     ...textureLayer('land', ['all', ['==', ['get', 'classification'], 'land'], ['!', settled], ['!', dune]], 0.85),
     ...textureLayer('dune', dune, 0.9),
