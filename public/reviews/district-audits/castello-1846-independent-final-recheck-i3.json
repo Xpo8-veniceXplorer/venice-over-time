@@ -8,12 +8,12 @@
   "date": "2026-11-29",
   "record": "/reviews/district-audits/castello-1846-independent-final-recheck-i3.json",
   "note": {
-    "en": "After I3, San Giuseppe di Castello stands whole and epfl1808-15793, the sliver of its parcel along the church, no longer draws. The nave and its parts cover the church outline as they do in Today, and the convent stands around its three courts, where the plans of 1846 and c. 1863 draw it built. A seeded sample of 12 of the 21 strips that the tightened church-remainder test removed citywide found each a narrow remainder beside its church, with nothing left overlapping.",
-    "it": "Dopo I3, San Giuseppe di Castello è integra ed epfl1808-15793, la scheggia della sua particella lungo la chiesa, non è più disegnata. La navata e le sue parti coprono la sagoma della chiesa come oggi, e il convento sorge attorno ai suoi tre cortili, dove le piante del 1846 e del 1863 circa lo disegnano edificato. Un campione a seme fisso di 12 delle 21 strisce che la regola più severa sui resti delle chiese ha eliminato in tutta la città ha trovato in ciascuna un resto stretto accanto alla sua chiesa, senza sovrapposizioni residue."
+    "en": "After I3, San Giuseppe di Castello stands whole, epfl1808-15793, the sliver of its parcel along the church, no longer draws, and the convent stands around its three courts, where the plans of 1846 and c. 1863 draw it built. A seeded sample of 12 of the 21 strips that the tightened church-remainder test removed citywide found each a narrow remainder beside its church. The 45 walls on the 1808 Arsenale parcels, among them the shed I3 completed beside the submarine’s slipway, drew house façades at C, and this re-check gives them the industrial type that the register’s Arsenale precinct supports.",
+    "it": "Dopo I3, San Giuseppe di Castello è integra, epfl1808-15793, la scheggia della sua particella lungo la chiesa, non è più disegnata, e il convento sorge attorno ai suoi tre cortili, dove le piante del 1846 e del 1863 circa lo disegnano edificato. Un campione a seme fisso di 12 delle 21 strisce che la regola più severa sui resti delle chiese ha eliminato in tutta la città ha trovato in ciascuna un resto stretto accanto alla sua chiesa. I 45 muri sulle particelle dell’Arsenale del 1808, fra cui la tesa che I3 ha completato accanto allo scalo del sommergibile, mostravano facciate abitative di grado C, e questa riverifica assegna loro il tipo industriale sostenuto dal recinto dell’Arsenale del catasto."
   },
   "method": {
-    "en": "A re-check under owner rule 4 after the I3 bake (PR #295, merge c7c26099), by a Claude agent that built neither the row, its fixes nor I3, and wrote none of its earlier reviews. Only the item the first re-check left failing, the San Giuseppe di Castello remainder and the garden surface over the church, and the features that bake-i3-corrections.json changes in the row were re-checked, with a seeded sample of the strips the same test removed elsewhere and no fresh sample of the row. Walls were decoded from the shipped tiles at c7c26099 and at the I3 base 3b3e5a3a, compared in UTM 33N with the 1808 parcels, the pinned church outline and the register, overlaid on the edition’s plan, and viewed from the fixed cameras and closer views on a local release build.",
-    "it": "Una riverifica secondo la regola 4 del proprietario dopo la rigenerazione I3 (PR #295, merge c7c26099), svolta da un agente Claude che non ha costruito né la sezione né le sue correzioni né I3, e non ha scritto nessuna delle sue revisioni precedenti. Sono stati riverificati solo il punto che la prima riverifica aveva lasciato non confermato, il resto della particella di San Giuseppe di Castello e la superficie a giardino sopra la chiesa, e gli elementi che bake-i3-corrections.json modifica nella sezione, con un campione a seme fisso delle strisce che la stessa regola ha eliminato altrove e senza un nuovo campione della sezione. I muri sono stati decodificati dai tasselli pubblicati a c7c26099 e alla base di I3 3b3e5a3a, confrontati in UTM 33N con le particelle del 1808, la sagoma fissata della chiesa e il catasto, sovrapposti alla pianta dell’edizione e osservati dalle inquadrature fisse e da viste ravvicinate su una build locale."
+    "en": "A re-check under owner rule 4 after the I3 bake (PR #295, merge c7c26099), by a Claude agent that built neither the row, its fixes nor I3, and wrote none of its earlier reviews. Only the item the first re-check left failing, the San Giuseppe di Castello remainder and the garden surface over the church, and the features that bake-i3-corrections.json changes in the row were re-checked, with a seeded sample of the strips the same test removed elsewhere and no fresh sample of the row. Walls were decoded from the shipped tiles at c7c26099 and at the I3 base 3b3e5a3a, compared in UTM 33N with the 1808 parcels, the pinned church outline and the register, overlaid on the edition’s plan, and viewed from the fixed cameras and closer views on a local release build. After the first round of the independent review, the house types of the 1808 Arsenale parcels, the same cause as the shed I3 changed beside the slipway, were fixed in the reader and re-checked.",
+    "it": "Una riverifica secondo la regola 4 del proprietario dopo la rigenerazione I3 (PR #295, merge c7c26099), svolta da un agente Claude che non ha costruito né la sezione né le sue correzioni né I3, e non ha scritto nessuna delle sue revisioni precedenti. Sono stati riverificati solo il punto che la prima riverifica aveva lasciato non confermato, il resto della particella di San Giuseppe di Castello e la superficie a giardino sopra la chiesa, e gli elementi che bake-i3-corrections.json modifica nella sezione, con un campione a seme fisso delle strisce che la stessa regola ha eliminato altrove e senza un nuovo campione della sezione. I muri sono stati decodificati dai tasselli pubblicati a c7c26099 e alla base di I3 3b3e5a3a, confrontati in UTM 33N con le particelle del 1808, la sagoma fissata della chiesa e il catasto, sovrapposti alla pianta dell’edizione e osservati dalle inquadrature fisse e da viste ravvicinate su una build locale. Dopo il primo turno della revisione indipendente, i tipi abitativi delle particelle dell’Arsenale del 1808, stessa causa della tesa che I3 ha modificato accanto allo scalo, sono stati corretti nel lettore e riverificati."
   },
   "reviewedHead": "c7c26099d9e23b6963da3a492c3e1a7ade0d037e",
   "rechecks": "/reviews/district-audits/castello-1846-independent-final-recheck.json",
@@ -78,8 +78,66 @@
       "finding": "Another I3 change in this edition: the 1808 “Cantieri” part under the submarine’s slipway, which the storey-rule submarine wall had notched.",
       "source": "/reviews/district-audits/bake-i3-corrections.json, entry for castello-1997-independent-final-recheck-2.json bakeCorrections[0] (cause submarine)",
       "fix": "PR #295 (I3), cause submarine: the wall is removed before Today.",
-      "evidence": "The part draws 4,067.8 m² at 12.4 m (it drew 3,993.5 m²), filling the 74.3 m² where the storey-rule wall stood. It lies inside its 1808 outline of 4,216.1 m², overlaps no other wall, and no tier of the submarine draws in 1846.",
+      "evidence": "The part draws 4,067.8 m² at 12.4 m (it drew 3,993.5 m²), filling the 74.3 m² where the storey-rule wall stood. It lies inside its 1808 outline of 4,216.1 m², overlaps no other wall, and no tier of the submarine draws in 1846. Its façade type is the next item.",
       "outcome": "holds"
+    },
+    {
+      "ids": [
+        "epfl1808-15800-way-10830",
+        "epfl1808-15800-way-10835",
+        "epfl1808-15800-way-10836",
+        "epfl1808-15800-way-10856",
+        "epfl1808-15800-way-10858",
+        "epfl1808-15800-way-10860",
+        "epfl1808-15800-way-10871",
+        "epfl1808-15800-way-2286",
+        "epfl1808-15800-way-2287",
+        "epfl1808-15757",
+        "epfl1808-15757-relation-1043",
+        "epfl1808-15757-way-2256",
+        "epfl1808-15757-way-2261",
+        "epfl1808-15757-way-2266",
+        "epfl1808-15757-way-2276",
+        "epfl1808-15757-way-2277",
+        "epfl1808-15757-way-2315",
+        "epfl1808-15757-way-2326",
+        "epfl1808-15757-way-2342",
+        "epfl1808-15757-way-2348",
+        "epfl1808-15757-way-3036",
+        "epfl1808-15800-way-2265",
+        "epfl1808-15800-way-2665",
+        "epfl1808-15800-way-2666",
+        "epfl1808-15800-way-2713",
+        "epfl1808-15800-way-3034",
+        "epfl1808-15800-way-3102",
+        "epfl1808-15801",
+        "epfl1808-15801-relation-101",
+        "epfl1808-15817",
+        "epfl1808-15817-way-3058",
+        "epfl1808-15821",
+        "epfl1808-15821-way-2227",
+        "epfl1808-15821-way-2976",
+        "epfl1808-15800",
+        "epfl1808-15800-way-10843",
+        "epfl1808-15800-way-2252",
+        "epfl1808-15800-way-2262",
+        "epfl1808-15800-way-2663",
+        "epfl1808-15800-way-2712",
+        "epfl1808-15800-way-2714",
+        "epfl1808-15800-way-2722",
+        "epfl1808-15800-way-2998",
+        "epfl1808-15800-way-2999",
+        "epfl1808-15800-way-30795"
+      ],
+      "attributes": [
+        "appearance"
+      ],
+      "finding": "Same cause as the shed above, raised by the independent review: the 1808 parcels that the register’s map labels as the Arsenale drew house façades (casa, casa-a-schiera, palazzetto or palazzo) at appearance C, inferred from their area and shape.",
+      "source": "data/district-work/castello-arsenale-precinct.json open[earlier-editions], now closed; independent review of PR #298, round 1",
+      "fix": "Made with this re-check, reader only (src/facade-types.js, with parcelHeightSources in data/district-work/castello-arsenale-precinct.json): a parcel wall whose anchor lies inside the 1808 Arsenale precinct takes the industrial type at C, basis arsenale-parcel.",
+      "evidence": "At c7c26099 the 45 parcel walls of 1846 anchored inside the precinct carried a house type at appearance C, citing the domestic typology studies. Their parts belong to the 1808 geometries 15757 (“Arsenale”), 15800 (“Cantieri”), 15801 (“Cantieri dell’Arsenale”), 15817 (“DR”, whose register entry 23695, reg. 6bis, p. 213, reads “Arsenale della reale marina italiana”) and 15821 (“Fabrica de’ Cordami”). facadeTypeFor() now resolves exactly these 45 walls to industrial with basis arsenale-parcel, at C. No parcel outside those geometries changes, the four walls the parcel pipeline types institutional keep that type, and the suppressed San Daniele monastery (epfl1808-8894) stays a house. The card names the precinct and the register, and its appearance row cites the type’s sources. In a closer view of the Cantieri sheds (12.35262, 45.4366, zoom 17.4, pitch 55) the façades change from rows of small house windows to fewer, taller openings. A test covers the “Cantieri” parts epfl1808-15800-way-2286 and -2287 in all four editions.",
+      "outcome": "holds",
+      "decision": "Industrial at appearance C is the inference that the 1808 register supports for these parts, as it is for the same ground in 1997 and Today."
     }
   ],
   "sameCause": {
@@ -93,7 +151,7 @@
       "Arsenale detailed-site approaches first, second and third (12.350201, 45.434836, zoom 17.5, pitch 55, bearings 10, 130 and 250)"
     ],
     "closerViews": "Zoom 17.8–18: San Giuseppe di Castello from the south and the south-east at pitch 55 and from above, and the submarine’s slipway from the south and the east, in c. 1729 through Today.",
-    "observations": "Fixed views: the Castello overview and boundary show no change at their scale; the Arsenale approaches show the gate, the water-gate towers and the basin with no floating geometry, double roofs or missing landmarks. Closer views in 1846: the church stands whole with its bell tower, and the convent’s four-storey ranges stand around three courts in the garden, in the layout that c. 1729 and Today also draw; the 1808 “Cantieri” shed covers the slipway where the storey-rule submarine wall stood."
+    "observations": "Fixed views: the Castello overview and boundary show no change at their scale; the Arsenale approaches show the gate, the water-gate towers and the basin with no floating geometry, double roofs or missing landmarks. Closer views in 1846: the church stands whole with its bell tower, and the convent’s four-storey ranges stand around three courts in the garden, in the layout that c. 1729 and Today also draw; the 1808 “Cantieri” shed covers the slipway where the storey-rule submarine wall stood. After the reader change the 1808 Arsenale parcels draw the industrial openings."
   },
   "visibleErrors": 0,
   "checksRun": [
@@ -103,7 +161,9 @@
     "The pinned EPFL textual entries fetched again (sha256 846f009f…, as recorded) and read for geometries 15793, 15794 and the 12 sampled church parcels.",
     "The church and convent outlines overlaid on the zoom-16 plan tiles of public/maps/v1 for 1846, c. 1863, c. 1886 and 1913.",
     "Seeded draw of 12 of the 21 sameCause.church-remainders entries (Python random.Random('rc3-cas-church-remainders').sample), with their tiles decoded at both commits.",
-    "scripts/review-cameras.mjs generateReviewGallery on a local release build of c7c26099 in Chrome 158 at 1280 × 800: the Castello overview and boundary and the three Arsenale approaches for 1846–Today, plus closer views of San Giuseppe di Castello and of the submarine’s slipway; 73 images, no capture errors."
+    "scripts/review-cameras.mjs generateReviewGallery on a local release build of c7c26099 in Chrome 158 at 1280 × 800: the Castello overview and boundary and the three Arsenale approaches for 1846–Today, plus closer views of San Giuseppe di Castello and of the submarine’s slipway; 73 images, no capture errors.",
+    "facadeTypeFor() run over every 1846–1913 wall of the Arsenale tiles after the reader change, and the closer view of the Cantieri sheds captured on release builds before and after it.",
+    "On the branch after the review fixes: lint and typecheck pass, `npm test` 766 pass, 0 fail, and `npm run build` passes."
   ],
   "sourcesOpened": [
     "https://raw.githubusercontent.com/epfl-timemachine/venice-1808-landregister/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717/venice_1808_landregister_textual_entries.csv",
@@ -125,12 +185,9 @@
       "note": "A 92 m² wall draws at 9.3 m, grades CCCCDD, on the 1808 “Cantieri” water at the quay edge west of the submarine’s slipway, under the typology carry-back. Unchanged by I3."
     },
     {
-      "ids": [
-        "epfl1808-15800-way-2286",
-        "epfl1808-15800-way-2287"
-      ],
+      "ids": [],
       "severity": "outside this re-check",
-      "note": "The 1808 “Cantieri” parts draw palazzo façades at appearance C. The precinct record leaves the house types of the 1808 Arsenale parcels in 1846–1913 open (earlier-editions)."
+      "note": "In 1500 and c. 1729 the roof units on the same 1808 Arsenale parcels keep the house types of the block export. Those rows are not part of this re-check."
     }
   ],
   "verdict": "passed",
@@ -139,8 +196,8 @@
     "reviewer": "Independent final re-check after I3 · Castello (Claude)",
     "date": "2026-11-29",
     "note": {
-      "en": "After I3, San Giuseppe di Castello stands whole and epfl1808-15793, the sliver of its parcel along the church, no longer draws. The nave and its parts cover the church outline as they do in Today, and the convent stands around its three courts, where the plans of 1846 and c. 1863 draw it built. A seeded sample of 12 of the 21 strips that the tightened church-remainder test removed citywide found each a narrow remainder beside its church, with nothing left overlapping.",
-      "it": "Dopo I3, San Giuseppe di Castello è integra ed epfl1808-15793, la scheggia della sua particella lungo la chiesa, non è più disegnata. La navata e le sue parti coprono la sagoma della chiesa come oggi, e il convento sorge attorno ai suoi tre cortili, dove le piante del 1846 e del 1863 circa lo disegnano edificato. Un campione a seme fisso di 12 delle 21 strisce che la regola più severa sui resti delle chiese ha eliminato in tutta la città ha trovato in ciascuna un resto stretto accanto alla sua chiesa, senza sovrapposizioni residue."
+      "en": "After I3, San Giuseppe di Castello stands whole, epfl1808-15793, the sliver of its parcel along the church, no longer draws, and the convent stands around its three courts, where the plans of 1846 and c. 1863 draw it built. A seeded sample of 12 of the 21 strips that the tightened church-remainder test removed citywide found each a narrow remainder beside its church. The 45 walls on the 1808 Arsenale parcels, among them the shed I3 completed beside the submarine’s slipway, drew house façades at C, and this re-check gives them the industrial type that the register’s Arsenale precinct supports.",
+      "it": "Dopo I3, San Giuseppe di Castello è integra, epfl1808-15793, la scheggia della sua particella lungo la chiesa, non è più disegnata, e il convento sorge attorno ai suoi tre cortili, dove le piante del 1846 e del 1863 circa lo disegnano edificato. Un campione a seme fisso di 12 delle 21 strisce che la regola più severa sui resti delle chiese ha eliminato in tutta la città ha trovato in ciascuna un resto stretto accanto alla sua chiesa. I 45 muri sulle particelle dell’Arsenale del 1808, fra cui la tesa che I3 ha completato accanto allo scalo del sommergibile, mostravano facciate abitative di grado C, e questa riverifica assegna loro il tipo industriale sostenuto dal recinto dell’Arsenale del catasto."
     },
     "record": "/reviews/district-audits/castello-1846-independent-final-recheck-i3.json"
   }

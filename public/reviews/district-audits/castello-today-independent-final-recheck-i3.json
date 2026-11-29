@@ -8,8 +8,8 @@
   "date": "2026-11-29",
   "record": "/reviews/district-audits/castello-today-independent-final-recheck-i3.json",
   "note": {
-    "en": "The submarine S 513 now draws as a plain 4.75 m hull on its slipway, with no roof or façade, under a vessel record whose roof is not applicable and whose appearance is a placeholder. The 30 Arsenale walls typed as workshops, 19 of them by PR #294, still take that type and I3 left them unchanged. The 32 walls that the precinct record leaves open drew a house façade graded C with no source for their use, and this re-check grades that façade and their appearance D, a placeholder.",
-    "it": "Il sommergibile S 513 è ora disegnato come uno scafo semplice di 4,75 m sul suo scalo, senza copertura né facciata, con una scheda di imbarcazione in cui la copertura non è applicabile e l’aspetto è provvisorio. I 30 muri dell’Arsenale classificati come officine, 19 dei quali dalla PR #294, mantengono quel tipo e I3 non li ha modificati. I 32 muri che il record del recinto lascia aperti mostravano una facciata abitativa di grado C senza alcuna fonte sul loro uso, e questa riverifica assegna a quella facciata e al loro aspetto il grado D, provvisorio."
+    "en": "The submarine S 513 now draws as a plain 4.75 m hull on its slipway, with no roof or façade, under a vessel record whose roof is not applicable and whose appearance is a placeholder. The 30 Arsenale walls typed as workshops, 19 of them by PR #294, still take that type and I3 left them unchanged. The 32 walls that the precinct record leaves open drew house façades graded C with no source for their use, and the Galeazze sheds, which OpenStreetMap tags as ruins, a closed roof graded C; this re-check grades both D, a placeholder.",
+    "it": "Il sommergibile S 513 è ora disegnato come uno scafo semplice di 4,75 m sul suo scalo, senza copertura né facciata, con una scheda di imbarcazione in cui la copertura non è applicabile e l’aspetto è provvisorio. I 30 muri dell’Arsenale classificati come officine, 19 dei quali dalla PR #294, mantengono quel tipo e I3 non li ha modificati. I 32 muri che il record del recinto lascia aperti mostravano facciate abitative di grado C senza alcuna fonte sul loro uso, e le tese delle Galeazze, che OpenStreetMap indica come rovine, una copertura chiusa di grado C; questa riverifica assegna a entrambe il grado D, provvisorio."
   },
   "method": {
     "en": "A re-check under owner rule 4 after the I3 bake (PR #295, merge c7c26099), by a Claude agent that built neither the row, PR #286, PR #294 nor I3, and wrote none of its earlier reviews. It covers the item the second re-check left failing, the submarine S 513, the walls PR #294 retyped for that record’s otherCorrections[0], and the grades of the walls the precinct record leaves open, with no fresh sample. Walls were decoded from the shipped tiles at c7c26099 and at the I3 base 3b3e5a3a, resolved with the reader’s own facadeTypeFor(), typeFacadeEligible(), typeFacadeFor() and featureCard(), and viewed from the fixed cameras and closer views on a local release build.",
@@ -111,6 +111,20 @@
       "evidence": "At c7c26099 the tiles type all 32 casa with appearance C, and the card read “House (casa) · C · Inferred”, citing Trincanato’s and Maretto’s studies of the Venetian house, with an appearance row at C citing the OpenStreetMap outline. The precinct record itself says that all are building=yes in OpenStreetMap with no use tag, that no reachable dated source gives their use, and that by eye fig. 16 of Menichelli’s 1880–81 works plans leaves the strip north of the Novissima outside the dry-dock enclosure, so not all stood on Arsenale ground. The house type is therefore only the pipeline’s fallback, and neither the buildings’ type nor their neighbours, which are shipyard sheds, support it, so C overstated the evidence. With the reader change the card reads “House (casa) · D · Placeholder” and “Casa · D · Segnaposto”, the appearance row reads D with the reason in both languages, and the appearance review view shows the 32 walls in the D colour while the retyped workshops stay C. The façade still draws as a house and the tiles keep C. test/facade-types.test.js covers all 32 walls in 1997 and Today, and a retyped workshop and a house just outside the precinct keep C.",
       "outcome": "holds",
       "decision": "With the grade lowered to match the evidence, these walls hold as recorded evidence limits. Deciding their use needs the full-resolution 1880–81 works plans (archive-reproduction, a request for a person)."
+    },
+    {
+      "ids": [
+        "osm-20716090-99b92ecc6e633c1b"
+      ],
+      "attributes": [
+        "roof"
+      ],
+      "finding": "The Galeazze sheds, which OpenStreetMap way 438281062 (v3) tags building=ruins, draw a closed roof graded C, although the first re-check’s correction asked for a dated photograph before giving them a roof. Raised by the independent review.",
+      "source": "/reviews/district-audits/castello-today-independent-final-recheck.json bakeCorrections[0] (fix); data/district-work/castello-arsenale-precinct.json open[galeazze-ruins-roof]; independent review of PR #298, round 1",
+      "fix": "Made with this re-check, reader only (src/pipeline-evidence.js, src/review-style.js, with roofIds and roofNote in data/district-work/castello-arsenale-precinct.json): the inspector grades the roof D with the reason, and the roof review view colours it D.",
+      "evidence": "At c7c26099 the wall and roof tiers carry roof grade C, the generic roof of the modern pipeline at the CTRN block median, and no dated photograph of the sheds in Today is cited for it; the only specific evidence, the ruins tag, argues against a closed roof. With the reader change the wall and roof cards read “Roof · D · Placeholder” and “Tetto · D · Segnaposto” with the reason in both languages, and the roof review view shows the sheds in the D colour while the retyped workshop beside them keeps C. The tiles keep C. test/facade-types.test.js covers both tiers in 1997 and Today.",
+      "outcome": "holds",
+      "decision": "With the roof graded as a placeholder, it holds as a recorded evidence limit until a dated photograph decides it."
     }
   ],
   "sameCause": {
@@ -123,12 +137,12 @@
       "Castello boundary approach (12.3414, 45.43433, zoom 16.6, pitch 52, bearing 5)",
       "Arsenale detailed-site approaches first, second and third (12.350201, 45.434836, zoom 17.5, pitch 55, bearings 10, 130 and 250)"
     ],
-    "closerViews": "Zoom 18: the submarine’s slipway from above and from the north-west at pitch 50; zoom 17.8: the slipway from the south and the east. The appearance review view over the ground north-east of the Novissima (12.357, 45.4378, zoom 16.8, pitch 45) on release builds before and after the reader change.",
-    "observations": "Fixed views: the gate, the water-gate towers, the bridges and the basin; the courtyard building at the water gate draws the industrial openings; no floating geometry, double roofs or missing landmarks. Closer views: the hull lies on the slipway as a low, tapered form with a flat top and no windows. In the appearance review view the 32 open walls change from C to D, and the retyped workshops stay C."
+    "closerViews": "Zoom 18: the submarine’s slipway from above and from the north-west at pitch 50; zoom 17.8: the slipway from the south and the east. The appearance review view over the ground north-east of the Novissima (12.357, 45.4378, zoom 16.8, pitch 45) and the roof review view over the Galeazze (12.35246, 45.4378, zoom 17.6, pitch 50) on release builds before and after the reader change.",
+    "observations": "Fixed views: the gate, the water-gate towers, the bridges and the basin; the courtyard building at the water gate draws the industrial openings; no floating geometry, double roofs or missing landmarks. Closer views: the hull lies on the slipway as a low, tapered form with a flat top and no windows. In the appearance review view the 32 open walls change from C to D, and the retyped workshops stay C; in the roof review view the Galeazze roof changes from C to D."
   },
   "visibleErrors": 0,
   "checksRun": [
-    "`npm test` on origin/main at c7c26099 before the re-check: 764 pass, 0 fail. On the branch with the reader change: lint and typecheck pass, `npm test` 765 pass, 0 fail, and `npm run build` passes.",
+    "`npm test` on origin/main at c7c26099 before the re-check: 764 pass, 0 fail. On the branch after the review fixes: lint and typecheck pass, `npm test` 766 pass, 0 fail, and `npm run build` passes.",
     "All Today walls of the zoom-16 city tiles between 12.344 and 12.364 E and 45.430 and 45.442 N decoded with @mapbox/vector-tile at c7c26099 and at 3b3e5a3a, and resolved with facadeTypeFor(), typeFacadeEligible() and typeFacadeFor() from src/facade-types.js.",
     "featureCard() rendered in English and Italian for the submarine in Today, osm-20716090-13c24a0e13a39ccd and osm-20716090-c262accf95cabd37, before and after the reader change.",
     "Footprint overlaps in UTM 33N with Shapely 2.2.0 and pyproj 3.8.0.",
@@ -183,8 +197,8 @@
       "ids": [
         "osm-20716090-99b92ecc6e633c1b"
       ],
-      "severity": "outside this re-check",
-      "note": "The Galeazze sheds keep a closed roof graded C, the generic roof of the modern pipeline, although OpenStreetMap tags way 438281062 building=ruins (precinct record, galeazze-ruins-roof). No earlier re-check failed it and it was not re-checked here. A dated photograph should decide the roof, or the roof should be graded D."
+      "severity": "next bake",
+      "note": "The tiles still carry roof_grade C and a closed roof on the Galeazze sheds, which the reader and the roof review view grade D. Write D into the tiles at the next bake, or change the roof once a dated photograph shows it."
     },
     {
       "ids": [],
@@ -198,8 +212,8 @@
     "reviewer": "Independent final re-check after I3 · Castello (Claude)",
     "date": "2026-11-29",
     "note": {
-      "en": "The submarine S 513 now draws as a plain 4.75 m hull on its slipway, with no roof or façade, under a vessel record whose roof is not applicable and whose appearance is a placeholder. The 30 Arsenale walls typed as workshops, 19 of them by PR #294, still take that type and I3 left them unchanged. The 32 walls that the precinct record leaves open drew a house façade graded C with no source for their use, and this re-check grades that façade and their appearance D, a placeholder.",
-      "it": "Il sommergibile S 513 è ora disegnato come uno scafo semplice di 4,75 m sul suo scalo, senza copertura né facciata, con una scheda di imbarcazione in cui la copertura non è applicabile e l’aspetto è provvisorio. I 30 muri dell’Arsenale classificati come officine, 19 dei quali dalla PR #294, mantengono quel tipo e I3 non li ha modificati. I 32 muri che il record del recinto lascia aperti mostravano una facciata abitativa di grado C senza alcuna fonte sul loro uso, e questa riverifica assegna a quella facciata e al loro aspetto il grado D, provvisorio."
+      "en": "The submarine S 513 now draws as a plain 4.75 m hull on its slipway, with no roof or façade, under a vessel record whose roof is not applicable and whose appearance is a placeholder. The 30 Arsenale walls typed as workshops, 19 of them by PR #294, still take that type and I3 left them unchanged. The 32 walls that the precinct record leaves open drew house façades graded C with no source for their use, and the Galeazze sheds, which OpenStreetMap tags as ruins, a closed roof graded C; this re-check grades both D, a placeholder.",
+      "it": "Il sommergibile S 513 è ora disegnato come uno scafo semplice di 4,75 m sul suo scalo, senza copertura né facciata, con una scheda di imbarcazione in cui la copertura non è applicabile e l’aspetto è provvisorio. I 30 muri dell’Arsenale classificati come officine, 19 dei quali dalla PR #294, mantengono quel tipo e I3 non li ha modificati. I 32 muri che il record del recinto lascia aperti mostravano facciate abitative di grado C senza alcuna fonte sul loro uso, e le tese delle Galeazze, che OpenStreetMap indica come rovine, una copertura chiusa di grado C; questa riverifica assegna a entrambe il grado D, provvisorio."
     },
     "record": "/reviews/district-audits/castello-today-independent-final-recheck-i3.json"
   }
