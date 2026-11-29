@@ -8,8 +8,8 @@
   "date": "2026-11-29",
   "record": "/reviews/district-audits/castello-1997-independent-final-recheck.json",
   "note": {
-    "en": "The Fondamente Nove and Sant’Elena ferry piers are now 4.56 m small structures without a house façade, and the other 22 Castello walls whose height moved with that change keep their grades. The Arsenale typing was not applied in I2, so the Lamierini workshop and two other Arsenale components still draw house façades; fix agent F-CS owns that correction, which needs the next bake.",
-    "it": "I pontili delle Fondamente Nove e di Sant’Elena sono ora piccoli manufatti di 4,56 m senza facciata domestica, e gli altri 22 muri di Castello la cui altezza è cambiata con questa modifica mantengono i loro gradi. La classificazione dell’Arsenale non è stata applicata in I2, quindi l’officina dei Lamierini e altre due componenti dell’Arsenale hanno ancora facciate domestiche; la correzione spetta all’agente F-CS e richiede la prossima rigenerazione."
+    "en": "The Fondamente Nove and Sant’Elena ferry piers are now 4.56 m small structures without a house façade, and the other 22 Castello walls that the change touched keep their grades. The Arsenale typing was not applied in I2, so the Lamierini workshop and two other Arsenale components still draw house façades; fix agent F-CS owns that correction, which needs the next bake.",
+    "it": "I pontili delle Fondamente Nove e di Sant’Elena sono ora piccoli manufatti di 4,56 m senza facciata domestica, e gli altri 22 muri di Castello toccati dalla modifica mantengono i loro gradi. La classificazione dell’Arsenale non è stata applicata in I2, quindi l’officina dei Lamierini e altre due componenti dell’Arsenale hanno ancora facciate domestiche; la correzione spetta all’agente F-CS e richiede la prossima rigenerazione."
   },
   "method": {
     "en": "A re-check under owner rule 4 of 28 November, by a Claude agent that built neither the row nor its fixes and was not its final reviewer, on origin/main at cd803964 (the I2 bake, PR #281). Only the failed items of the final review, its bake corrections and the features that bake-i2-corrections.json lists for the same cause were re-checked, with no fresh sample. Walls were decoded from the shipped tiles and compared in UTM 33N with the 1808 parcels and the pre-I2 tiles at d8076e22, and the row was viewed from its fixed cameras and closer views on a local release build.",
@@ -114,8 +114,8 @@
     "reviewer": "Independent final re-check · Castello (Claude)",
     "date": "2026-11-29",
     "note": {
-      "en": "The Fondamente Nove and Sant’Elena ferry piers are now 4.56 m small structures without a house façade, and the other 22 Castello walls whose height moved with that change keep their grades. The Arsenale typing was not applied in I2, so the Lamierini workshop and two other Arsenale components still draw house façades; fix agent F-CS owns that correction, which needs the next bake.",
-      "it": "I pontili delle Fondamente Nove e di Sant’Elena sono ora piccoli manufatti di 4,56 m senza facciata domestica, e gli altri 22 muri di Castello la cui altezza è cambiata con questa modifica mantengono i loro gradi. La classificazione dell’Arsenale non è stata applicata in I2, quindi l’officina dei Lamierini e altre due componenti dell’Arsenale hanno ancora facciate domestiche; la correzione spetta all’agente F-CS e richiede la prossima rigenerazione."
+      "en": "The Fondamente Nove and Sant’Elena ferry piers are now 4.56 m small structures without a house façade, and the other 22 Castello walls that the change touched keep their grades. The Arsenale typing was not applied in I2, so the Lamierini workshop and two other Arsenale components still draw house façades; fix agent F-CS owns that correction, which needs the next bake.",
+      "it": "I pontili delle Fondamente Nove e di Sant’Elena sono ora piccoli manufatti di 4,56 m senza facciata domestica, e gli altri 22 muri di Castello toccati dalla modifica mantengono i loro gradi. La classificazione dell’Arsenale non è stata applicata in I2, quindi l’officina dei Lamierini e altre due componenti dell’Arsenale hanno ancora facciate domestiche; la correzione spetta all’agente F-CS e richiede la prossima rigenerazione."
     },
     "record": "/reviews/district-audits/castello-1997-independent-final-recheck.json"
   }
