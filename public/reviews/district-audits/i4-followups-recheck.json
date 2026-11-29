@@ -1,0 +1,545 @@
+{
+  "id": "i4-followups-recheck",
+  "kind": "follow-up re-check",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent follow-up re-check after I4 (Claude)",
+  "date": "2026-11-29",
+  "record": "/reviews/district-audits/i4-followups-recheck.json",
+  "note": {
+    "en": "Every change that I4’s bake (PR #314, merge 3318b8e7) made in an accepted area–edition holds, so none of the 37 accepted rows it touched reopens. The Santa Croce 1913 audit walls carry DDDDDD on the tiles as on their cards, the Castello tiles and the 1500 and c. 1729 Arsenale types match the reader and the 1808 precinct, and the kept and roofed walls stand at their evidence heights with refitted treatments. The re-exported c. 1200 and c. 1346 blocks keep clear of water, canals and the ground beyond their dated edges, and the two Giudecca garden ponds no longer draw before Today.",
+    "it": "Tutte le modifiche che la rielaborazione I4 (PR #314, merge 3318b8e7) ha apportato alle aree–edizioni accettate reggono, perciò nessuna delle 37 righe accettate interessate viene riaperta. I muri del campione di Santa Croce del 1913 hanno sulle tessere i gradi DDDDDD delle loro schede, le tessere di Castello e i tipi dell’Arsenale del 1500 e del 1729 circa concordano con il lettore e con il recinto del 1808, e i muri conservati e quelli la cui altezza comprendeva il tetto sorgono alle altezze documentate, con i trattamenti adattati. Gli isolati del 1200 circa e del 1346 circa riesportati non invadono l’acqua, i canali né il terreno oltre i loro limiti datati, e i due laghetti da giardino della Giudecca non compaiono più prima di Oggi."
+  },
+  "method": {
+    "en": "This is a follow-up re-check, under owner rule 4, of the six I4 items the coordinator named, with no fresh sample of the rows. The reviewer, a Claude agent, built neither I4, PR #312 nor any of these rows. The tiles at every zoom, the block exports, the shore tiles and the roofscape were decoded at 3318b8e7 and at its first parent 8f4fd95e, the cards and grade colours were rendered from the reader’s own modules, and the geometry was measured in UTM 33N with shapely 2.2.0. The changed places were then viewed in the built app in Chrome.",
+    "it": "È una verifica di seguito, secondo la regola 4 del proprietario, delle sei voci di I4 indicate dal coordinatore, senza un nuovo campione delle righe. Il revisore, un agente Claude, non ha realizzato né I4, né la PR #312, né alcuna di queste righe. Le tessere a ogni livello di zoom, le esportazioni degli isolati, le tessere delle rive e le coperture sono state decodificate a 3318b8e7 e al suo primo genitore 8f4fd95e, le schede e i colori dei gradi sono stati generati dai moduli del lettore e la geometria è stata misurata in UTM 33N con shapely 2.2.0. I luoghi modificati sono stati poi osservati nell’applicazione compilata, in Chrome."
+  },
+  "reviewedHead": "3318b8e729adbcc408ad6f7b5f87e7862e4271a1",
+  "baseline": "8f4fd95e",
+  "rechecks": "/reviews/district-audits/bake-i4-corrections.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i4-corrections.json",
+  "checked": [
+    {
+      "item": 1,
+      "id": "santa-croce-1913-sample-draws",
+      "outcome": "holds",
+      "rows": [
+        "santa-croce/1913"
+      ],
+      "ids": [
+        "osm-20901570-41c26caf054b131b",
+        "osm-20804300-5652869f1f7e461d",
+        "osm-8176808360-747f362c1293cebd",
+        "osm-18047380-410130edb3059d4f"
+      ],
+      "source": "/reviews/district-audits/bake-i4-corrections.json entries[4–7] (cause sample-draws)",
+      "evidence": "In 1913 every wall, roof and ridge tier of the four draws carries position, footprint, height, roof, appearance and date D, with no evidence_id, at zooms 12–16. Wall heights 11, 15, 16 and 5 m and roof and ridge tops match the releasedModel of ordinary[3], [5], [11] and [21] of santa-croce-1913.json. The grade map colours them from the tile grades (no evidence_id, not in inspectedBuildingIds), and evidenceGrade() returns DDDDDD for each. A click is routed by santaCroce1913SamplePath() to the audit card, which shows DDDDDD. 1997 and Today keep their pipeline grades."
+    },
+    {
+      "item": 2,
+      "id": "castello-arsenale-grades",
+      "outcome": "holds",
+      "rows": [
+        "castello/1997",
+        "castello/today"
+      ],
+      "source": "bake-i4-corrections.json entries[11], [12], [14], [15] (cause arsenale-grades)",
+      "evidence": "All 32 IDs of the open rows of data/district-work/castello-arsenale-precinct.json carry appearance D on 32 wall, 32 roof and 26 ridge tiers in each edition: CCCCDC in 1997 and CBCCDC in Today. osm-20716090-99b92ecc6e633c1b carries roof D on its wall, roof and ridge tiers: CCCDCC and CBCDCC. featureCard() with the tile properties gives the same six grades for all 66 wall–editions, in English and Italian."
+    },
+    {
+      "item": 2,
+      "id": "castello-arsenale-blocks",
+      "outcome": "holds",
+      "rows": [
+        "castello/1500",
+        "castello/c1729"
+      ],
+      "source": "bake-i4-corrections.json entries[17], [19], [21], [23] (cause arsenale-blocks)",
+      "evidence": "The 87 listed units are all the house-typed period-city-blocks walls whose anchor lies inside precinct.geometry: 43 in 1500 and 44 in c. 1729. Each resolves to industrial with basis arsenale-block, and their IDs fall on exactly the five precinct parcels the derivation names: 15757 Arsenale, 15800 Cantieri, 15801 Cantieri dell’Arsenale, 15817 DR and 15821 Fabrica de’ Cordami. The four institutional units inside keep their type. No block unit outside the precinct changes. The card grades appearance C on the industrial rule, cites the Sommarioni (reg. 6bis, p. 213) and says that the precinct is that of 1808 and that the building’s use at the date is not established. That is the support the 1808 register gives, and it is graded as inference. Two walls inside the precinct that are not block units keep their earlier types: osm-20716090-23ab131014ef448f, a typology carry-back with appearance D, and osm-20716090-63ffbbdc4d1da1d7, persisted. Both are outside this cause."
+    },
+    {
+      "item": 3,
+      "id": "kept-walls",
+      "outcome": "holds",
+      "rows": [
+        "cannaregio/1500",
+        "cannaregio/1913",
+        "cannaregio/c1863",
+        "castello/1500",
+        "castello/1846",
+        "castello/c1863",
+        "castello/c1886",
+        "dorsoduro/1500",
+        "dorsoduro/1846",
+        "dorsoduro/1913",
+        "dorsoduro/c1729",
+        "dorsoduro/c1863",
+        "dorsoduro/c1886",
+        "san-polo/1500",
+        "san-polo/1846",
+        "san-polo/1913",
+        "san-polo/c1729",
+        "san-polo/c1863",
+        "san-polo/c1886",
+        "santa-croce/1846",
+        "santa-croce/1913",
+        "santa-croce/c1729",
+        "santa-croce/c1863"
+      ],
+      "source": "bake-i4-corrections.json sameCause.kept-walls and refits",
+      "sampleRule": "Python random.Random('RC4-FOLLOW i4-followups-recheck 3318b8e7').sample(sorted IDs, 12) over the 30 kept walls outside San Marco (40 wall–editions)",
+      "sample": {
+        "osm-1388414470-b4e983193cce910a": "Dorsoduro 1846, model: 12.4 m, f15, CCCCCC, parcel epfl1808-4141 (cover 0.92). The Carmini campanile (src/carmini-1846.js) is built from z = 0 beside the wall and does not depend on its height.",
+        "osm-19269730-1a6ea5d458145f32": "Cannaregio 1500, card and frontage: 9.3 m, f4, CCCCCC, roof unit roof-epfl1808-10191 (cover 0.74). The Santa Sofia hold card names only areas.",
+        "osm-19269730-256e661b6ea044ac": "Cannaregio 1500, card and frontage: 9.3 m, f4, CCCCCC, roof unit roof-epfl1808-10256 (cover 0.74). The card names only areas.",
+        "osm-19269730-6bc29ff16551f6c3": "Cannaregio 1500, card and frontage: 9.3 m, f4, CCCCCC, roof unit roof-epfl1808-10236 (cover 0.76). The card names only areas.",
+        "osm-19269730-b2739173ca103e06": "San Polo 1913, card and frontage: 12.4 m, f21, CCCCCC, parcel epfl1808-606 (cover 0.92). The Barbarigo relief keeps the lowest 5 m (clip 0.15–0.97 along the wall), and the San Polo card names the 12.4 m pipeline estimate.",
+        "osm-19269730-c4878cc25064f2d5": "Dorsoduro hold, 1500 9.3 m (f5), c. 1729 and c. 1863–1913 12.4 m (f6, f20), CCCCCC, 1808 cover 0.80. isHeldWall() is true in 1500–1913, so no façade is drawn.",
+        "osm-19269730-c711f427fe6cb9bd": "Cannaregio 1913, card and frontage: 12.4 m, f21, CCCCCC, parcel epfl1808-7870 (cover 0.87). mosto1913.wallHeight is 12.4 and the strip is scaled by wallHeight / 5. The section card states the 12.4 m estimate.",
+        "osm-19269730-ce80a21211d73f72": "Santa Croce c. 1863, relief: 12.4 m, f22, CCCCCC, parcel epfl1808-1177 (cover 0.71). The relief covers the lowest 5 m, and its record’s height note gives the 12.4 m estimate. The relief’s own height D refers to its bay dimensions.",
+        "osm-19269990-8886bd4e0fbc6eb1": "Castello 1500, frontage: 9.3 m, f12, CCCCCC, roof unit roof-epfl1808-8960 (cover 0.76). pickBoteraSurface() reads the wall’s extrusion height.",
+        "osm-20223010-6caf6755ebc17357": "Cannaregio 1913, card and frontage: 15.5 m, f24, CCCCCC, parcel epfl1808-7844 (cover 0.93). The Benvenuti strip tops at 14.05 m, inside the wall.",
+        "osm-20223010-e6d950de06605680": "Santa Croce 1846, card and frontage: 12.4 m, f21, CCCCCC, parcel epfl1808-923 (cover 0.79). The Casa degli Zane section names no wall height.",
+        "osm-20804300-2f35176fd10fb478": "Santa Croce c. 1729, card: 12.4 m, f14, CCCCCC, roof unit roof-epfl1808-2566 (cover 0.96). The chimney section names no wall height."
+      },
+      "evidence": "For the 16 sampled wall–editions, the tile height, height_source period-city-kept and grades match the outcome record’s after value at zooms 12–16. Each height equals that of the 1808 record covering the largest part of the wall, with 1808 cover of 0.71–0.96, as kept_pipeline() computes it. Every roof and ridge tier sits on its wall top, the 3D roofscape eaves sit at the wall height plus 0.13 m, and featureCard() grades CCCCCC in English and Italian. The same height check on all 40 wall–editions outside San Marco agrees, except three walls that the rule sends to their Today height. The Camerlenghi 1913 wall is SURVEY_FITTED, at 16.43 m, the CTRN eaves (c7). The San Simeon Piccolo portico and rotunda in 1913 lie mostly on parcel epfl1808-15932, which the event san-simeon-piccolo-rebuilt retires in 1846–1913, so they take 18.8 m and 30 m. The Camerlenghi frontage is fitted to camerlenghiEaves 16.43. camerlenghiRise, liftCamerlenghiRoof and the 1913 style lift are removed, and the baked 1913 roof spans 16.56–20.94 m, the same as in 1997."
+    },
+    {
+      "item": 4,
+      "id": "roofed-heights",
+      "outcome": "holds",
+      "rows": [
+        "cannaregio/1500",
+        "cannaregio/c1729",
+        "cannaregio/1846",
+        "cannaregio/c1863",
+        "cannaregio/c1886",
+        "cannaregio/1913",
+        "cannaregio/1997",
+        "cannaregio/today"
+      ],
+      "source": "bake-i4-corrections.json entries[52] (cause roofed-heights)",
+      "ids": [
+        "osm-1388025550-65e7a55f8fe73e59",
+        "osm-1388025550-a5990fdd7724038e",
+        "osm-1388040650-35c7af70dd15ecc1",
+        "osm-176512880-7fdafdade04dfb8c",
+        "osm-176512910-07658f2688430445",
+        "osm-19270180-577c48ac8c278a58",
+        "osm-20658830-5d3d78397fd95275",
+        "osm-20717560-3da07eb436e1d220",
+        "osm-4308969490-58f59cd31c6c6efb",
+        "osm-4310036220-7d6cd0d7228a44fc",
+        "osm-4501127340-01e4168cbb179e9d"
+      ],
+      "evidence": "These are the 11 rows of today-heights.json.gz that carry a match. For each, the cited CTRN feature in data/ctrn-venice.json.gz has the gronda the wall now takes, and it covers 0.61–0.87 of the zoom-16 outline, the same share the record states. The OpenStreetMap height tag in osm-tags.json.gz exceeds that gronda by 1.80–3.79 m, inside the 1–5 m rule. In 1997 and Today every wall stands at the gronda, with height_source_id the CTRN record. Its card says that the tag includes the roof, names the record and its share, and cites CTRN and OpenStreetMap, in English and Italian. The two palace pieces carry the palace records, as the outcome record says. Where a wall is carried back as persisted stock (c and g records), it stands at the same eaves. osm-20717560-3da07eb436e1d220 is not carried back: typology walls stand there in 1500–1913. osm-4501127340-01e4168cbb179e9d stands at its roof-unit estimates in 1500 and c. 1729. It is absent in 1846–1913, where parcel epfl1808-6906 stands at 15.5 m (p221) in its place. Only osm-176512880-7fdafdade04dfb8c lies in an accepted area; it is in Cannaregio. The other ten are in San Marco, whose 1500–Today rows are not accepted, and they hold too."
+    },
+    {
+      "item": 5,
+      "id": "medieval-blocks",
+      "outcome": "holds",
+      "rows": [
+        "castello/c1200",
+        "castello/c1346",
+        "san-marco/c1200",
+        "san-marco/c1346",
+        "cannaregio/c1200",
+        "cannaregio/c1346"
+      ],
+      "source": "data/period-city/blocks-c1200.geojson.gz and blocks-c1346.geojson.gz at 3318b8e7 against 8f4fd95e",
+      "evidence": "Each export keeps all its features and the same properties: 12,073 in c. 1200 and 14,348 in c. 1346, with none added or removed. Geometry changed for 15 features in c. 1200 (8 roof units, 3 open plots, 4 groups) and 44 in c. 1346 (21 roof units, 12 open plots, 11 groups), all in Castello, San Marco and Cannaregio. The canal exports differ only in their inputs hash. The changed features were measured in UTM 33N against three things. First, the working-water channels and flats of earlyLandscape() at 3318b8e7, the post-#312 landscape: the largest overlap is 0.14 m², a sliver under 10 cm wide. Second, the canal network: 0.00 m². Third, the dated edges of medieval-edges.json and their zones: at most 0.04 m² beyond the 3 m edge band, 0.00 m² outside the Castello edge for the grown Castello units, and 0.00 m² on ground a zone makes water, marsh or open. Across the whole exports, I4 leaves unchanged the number of houses that touch the shipped flats or channels by more than 0.05 m²: 62 in c. 1200 and 60 in c. 1346. Each such overlap is a band no wider than 10 cm along the flats. The one exception is c1346-epfl1808-6264-block-a84ee9e2feda41ff, at 0.28 m²; its geometry is the same before and after I4. No house overlaps a canal by more than 0.0007 m²."
+    },
+    {
+      "item": 6,
+      "id": "garden-ponds",
+      "outcome": "holds",
+      "rows": [],
+      "ids": [
+        1232459025,
+        1232459031
+      ],
+      "source": "bake-i4-corrections.json entries[45]",
+      "evidence": "The ponds are lake features with a numeric id in the zoom-14 water of public/modern (14/8753/5866). city-water and city-quays filter them out of every edition except Today. Before I4, the 1997 Giudecca water tiles drew both ponds and every shore edition had a shore line within 1.6 m of them. Now the 1997 water has nothing at either pond at zooms 11–14. The shore tiles of 1500–1997 have no line within 20 m: the nearest, 21 m away, is the same one Today shows at zooms 12–13. Today keeps both pond shores. The early renderer draws no OpenStreetMap water. The ponds lie in Giudecca, whose 1500–Today rows are not accepted, so no accepted row depends on this item."
+    }
+  ],
+  "rows": {
+    "cannaregio/1500": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/cannaregio-1500-independent-final.json",
+      "items": [
+        "kept-walls",
+        "roofed-heights"
+      ],
+      "evidence": "Kept walls osm-19269730-1a6ea5d458145f32, -256e661b6ea044ac and -6bc29ff16551f6c3 (sampled) and -fc8d0a08642a3cab stand at 9.3 m under record f4, CCCCCC, the height of the 1500 roof unit that covers most of each (1808 cover 0.69–0.76); the Santa Sofia hold cards name no height. osm-176512880-7fdafdade04dfb8c stands at the 25.75 m CTRN eaves (record c3, CCCCCD)."
+    },
+    "cannaregio/1846": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/cannaregio-1846-independent-final.json",
+      "items": [
+        "roofed-heights"
+      ],
+      "evidence": "osm-176512880-7fdafdade04dfb8c stands at 25.75 m under c15, CCCCCC."
+    },
+    "cannaregio/1913": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/cannaregio-1913-independent-final.json",
+      "items": [
+        "kept-walls",
+        "roofed-heights"
+      ],
+      "evidence": "Ca’ da Mosto (osm-19269730-c711f427fe6cb9bd, sampled) stands at 12.4 m (f21) with its strip scaled by 12.4/5 (wallHeight 12.4) and its card naming the 12.4 m estimate; Casa Sernagiotto (osm-20223010-6caf6755ebc17357, sampled) at 15.5 m (f24) with its strip topping at 14.05 m. The Mendicanti house (15.5 m, f16) and Palazzo Dolfin (12.4 m, f21) match their parcel estimates. osm-176512880-7fdafdade04dfb8c stands at 25.75 m (c15)."
+    },
+    "cannaregio/1997": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/cannaregio-1997-independent-final.json",
+      "items": [
+        "roofed-heights"
+      ],
+      "evidence": "osm-176512880-7fdafdade04dfb8c stands at 25.75 m (y6, CCCCCC); its card says OpenStreetMap tags it 28 m including the roof, names CTRN record 2827576 covering 65% of the outline and cites both, in English and Italian."
+    },
+    "cannaregio/c1200": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/cannaregio-c1200-independent-final.json",
+      "items": [
+        "medieval-blocks"
+      ],
+      "evidence": "One roof unit (c1200-epfl1808-15872-block-8d428797e2af8cce, +0.2 m²) and its group changed. It touches the shipped working-water flats by 0.14 m², a sliver under 10 cm wide, and no canal. Its 0.02 m² beyond the 3 m edge band is unchanged by I4."
+    },
+    "cannaregio/c1346": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/cannaregio-c1346-independent-final.json",
+      "items": [
+        "medieval-blocks"
+      ],
+      "evidence": "One open plot (c1346-epfl1808-15872-block-8d428797e2af8cce, +0.2 m²) and its group changed, with the same sliver figures as in c. 1200."
+    },
+    "cannaregio/c1729": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/cannaregio-c1729-independent-final.json",
+      "items": [
+        "roofed-heights"
+      ],
+      "evidence": "osm-176512880-7fdafdade04dfb8c stands at the 25.75 m CTRN eaves of record 2827576 under c3, CCCCCD, its 3D roof seated at 25.88 m."
+    },
+    "cannaregio/c1863": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/cannaregio-c1863-independent-final.json",
+      "items": [
+        "kept-walls",
+        "roofed-heights"
+      ],
+      "evidence": "osm-19269990-4054f9651a9c2df3 stands at the 9.3 m of 1808 parcel epfl1808-12524 (f23, CCCCCC; 1808 cover 0.68), and the canal-house openings sit at fractions of the wall. osm-176512880-7fdafdade04dfb8c stands at 25.75 m (c15)."
+    },
+    "cannaregio/c1886": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/cannaregio-c1886-independent-final.json",
+      "items": [
+        "roofed-heights"
+      ],
+      "evidence": "osm-176512880-7fdafdade04dfb8c stands at 25.75 m (c15)."
+    },
+    "cannaregio/today": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/cannaregio-today-independent-final-recheck.json",
+      "items": [
+        "roofed-heights"
+      ],
+      "evidence": "osm-176512880-7fdafdade04dfb8c stands at 25.75 m (t3, CBCCCC) with the same card text as 1997."
+    },
+    "castello/1500": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/castello-1500-independent-final-recheck.json",
+      "items": [
+        "arsenale-blocks",
+        "kept-walls"
+      ],
+      "evidence": "All 43 house-typed 1500 roof units with anchors inside the 1808 precinct (17 casa, 21 palazzo, 3 palazzetto, 2 casa a schiera) take the industrial type (basis arsenale-block, appearance C, Sommarioni source, note saying the precinct is that of 1808); the four institutional units keep their type and no unit outside the precinct changes. Corte Botera (osm-19269990-8886bd4e0fbc6eb1, sampled) stands at 9.3 m (f12, 1808 cover 0.76) and its evidence-only bay pick follows the wall extrusion."
+    },
+    "castello/1846": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/castello-1846-independent-final-recheck-i3.json",
+      "items": [
+        "kept-walls"
+      ],
+      "evidence": "osm-19269730-13c6cad667f24749 (15.5 m, f19) and osm-20223010-0028a9aabbad89c6 (12.4 m, f19) stand at the estimates of the 1808 parcels covering most of them (cover 0.87 and 0.83)."
+    },
+    "castello/1997": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/castello-1997-independent-final-recheck-i3.json",
+      "items": [
+        "arsenale-grades"
+      ],
+      "evidence": "All 32 walls the precinct record leaves open carry appearance D on the wall, roof and ridge tiers (CCCCDC) and their cards grade appearance D; the Galeazze sheds carry roof D on every tier (CCCDCC) and on the card."
+    },
+    "castello/c1200": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/castello-c1200-independent-final.json",
+      "items": [
+        "medieval-blocks"
+      ],
+      "evidence": "Four roof units and two groups changed by at most 0.5 m² each. None touches a canal, a channel or the flats of the shipped landscape (0.00 m²), and none lies outside the Castello dated edge."
+    },
+    "castello/c1346": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/castello-c1346-independent-final.json",
+      "items": [
+        "medieval-blocks"
+      ],
+      "evidence": "20 roof units, 6 open plots and 9 groups changed. Fourteen houses regained 1.7–69.7 m² (open plots up to 363 m²) that the earlier export had lost; the regained ground is land at working water in both the pre-#312 and the shipped landscape and lies inside the Castello dated edge (0.00 m² outside), touches no canal and no dated zone of water, marsh or open ground."
+    },
+    "castello/c1729": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/castello-c1729-independent-final-recheck.json",
+      "items": [
+        "arsenale-blocks"
+      ],
+      "evidence": "All 44 house-typed c. 1729 roof units inside the precinct (17 casa, 22 palazzo, 3 palazzetto, 2 casa a schiera, the Tana unit among them) take the industrial type as in 1500; the four institutional units keep theirs."
+    },
+    "castello/c1863": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/castello-c1863-independent-final-recheck-i3.json",
+      "items": [
+        "kept-walls"
+      ],
+      "evidence": "The Calle degli Orbi wall osm-19269730-cd36371d1833614f stands at the 15.5 m of parcel epfl1808-8602 (f16, cover 0.92)."
+    },
+    "castello/c1886": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/castello-c1886-independent-final-recheck-i3.json",
+      "items": [
+        "kept-walls"
+      ],
+      "evidence": "osm-19269990-5ddc7c024f31b27e (18.6 m) and osm-20223010-ad2bb690f152cc28 (15.5 m) stand at their parcel estimates under f19 (cover 0.92 and 0.81)."
+    },
+    "castello/today": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/castello-today-independent-final-recheck-i3.json",
+      "items": [
+        "arsenale-grades"
+      ],
+      "evidence": "The same 32 walls carry CBCCDC and the Galeazze sheds CBCDCC on every tier, matching their cards."
+    },
+    "dorsoduro/1500": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/dorsoduro-1500-independent-final.json",
+      "items": [
+        "kept-walls"
+      ],
+      "evidence": "The Calle Gambara hold (osm-19269730-c4878cc25064f2d5, sampled) stands at the 9.3 m of its roof unit (f5, 1808 cover 0.80) and isHeldWall keeps it free of any façade."
+    },
+    "dorsoduro/1846": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/dorsoduro-1846-independent-final.json",
+      "items": [
+        "kept-walls"
+      ],
+      "evidence": "The Carmini wall osm-1388414470-b4e983193cce910a (sampled) stands at the 12.4 m of parcel epfl1808-4141 (f15, cover 0.92); the campanile model rises from the ground beside it and does not depend on the wall."
+    },
+    "dorsoduro/1913": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/dorsoduro-1913-independent-final.json",
+      "items": [
+        "kept-walls"
+      ],
+      "evidence": "The Calle Gambara hold (sampled) stands at 12.4 m (f20) with no façade; osm-18047380-4ec99163f30016a9 stands at 12.4 m (f18, cover 0.68)."
+    },
+    "dorsoduro/c1729": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/dorsoduro-c1729-independent-final.json",
+      "items": [
+        "kept-walls"
+      ],
+      "evidence": "The Calle Gambara hold (sampled) stands at 12.4 m (f6) with no façade. The Dogana warehouse wall osm-19269730-6bfe1bc016e5b557 stands at 12.4 m (f7), and the belvedere’s height note states the possible 3.4 m excess over the present 9 m CTRN eaves."
+    },
+    "dorsoduro/c1863": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/dorsoduro-c1863-independent-final.json",
+      "items": [
+        "kept-walls"
+      ],
+      "evidence": "The Calle Gambara hold (sampled) stands at 12.4 m (f20) with no façade; osm-20901570-76246bef9cc7a54f stands at 12.4 m (f21, cover 0.76)."
+    },
+    "dorsoduro/c1886": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/dorsoduro-c1886-independent-final.json",
+      "items": [
+        "kept-walls"
+      ],
+      "evidence": "The Calle Gambara hold (sampled) stands at 12.4 m (f20) with no façade."
+    },
+    "san-marco/c1200": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/san-marco-c1200-independent-final.json",
+      "items": [
+        "medieval-blocks"
+      ],
+      "evidence": "Three roof units, three open plots and one group changed by at most 0.3 m²; the largest beyond the unwidened edge stays inside the 3 m band (0.04 m² beyond it), and none touches a canal."
+    },
+    "san-marco/c1346": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/san-marco-c1346-independent-final.json",
+      "items": [
+        "medieval-blocks"
+      ],
+      "evidence": "One roof unit, five open plots and one group changed by at most 0.3 m², with the same edge and canal figures as in c. 1200."
+    },
+    "san-polo/1500": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/san-polo-1500-independent-final-recheck.json",
+      "items": [
+        "kept-walls"
+      ],
+      "evidence": "osm-19269730-46761328914815a2 (hold) and osm-20223010-54bfc881731a438c stand at 9.3 m (f5, f13) on their roof units (cover 0.80 and 0.90)."
+    },
+    "san-polo/1846": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/san-polo-1846-independent-final-recheck.json",
+      "items": [
+        "kept-walls"
+      ],
+      "evidence": "The hold osm-19269730-46761328914815a2 stands at 12.4 m (f20, cover 0.80)."
+    },
+    "san-polo/1913": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/san-polo-1913-independent-final-recheck.json",
+      "items": [
+        "kept-walls"
+      ],
+      "evidence": "Palazzo Barbarigo (osm-19269730-b2739173ca103e06, sampled) stands at 12.4 m (f21, cover 0.92); its relief keeps the lowest 5 m and its card names the 12.4 m estimate. The Camerlenghi wall stands at its 16.43 m CTRN eaves (c7, CCCCCC) with its baked roof at 16.56–20.94 m as in 1997, and the runtime lifts are gone. The hold osm-19269730-46761328914815a2 stands at 12.4 m."
+    },
+    "san-polo/c1729": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/san-polo-c1729-independent-final-recheck.json",
+      "items": [
+        "kept-walls"
+      ],
+      "evidence": "The same two walls stand at 12.4 m (f6, f14)."
+    },
+    "san-polo/c1863": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/san-polo-c1863-independent-final-recheck.json",
+      "items": [
+        "kept-walls"
+      ],
+      "evidence": "The hold osm-19269730-46761328914815a2 stands at 12.4 m (f20)."
+    },
+    "san-polo/c1886": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/san-polo-c1886-independent-final-recheck.json",
+      "items": [
+        "kept-walls"
+      ],
+      "evidence": "The hold osm-19269730-46761328914815a2 stands at 12.4 m (f20)."
+    },
+    "santa-croce/1846": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/santa-croce-1846-independent-final.json",
+      "items": [
+        "kept-walls"
+      ],
+      "evidence": "Casa degli Zane (osm-20223010-e6d950de06605680, sampled) stands at the 12.4 m of parcel epfl1808-923 (f21, cover 0.79); its card names no wall height."
+    },
+    "santa-croce/1913": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/santa-croce-1913-independent-final.json",
+      "items": [
+        "sample-draws",
+        "kept-walls"
+      ],
+      "evidence": "The four titled audit draws carry DDDDDD with no evidence key on every tier and zoom, at the audit’s 11/15/16/5 m walls, and a click opens their audit card with DDDDDD. The San Simeon Piccolo portico (18.8 m) and rotunda (30 m) stand at their present heights as the 1718–38 church carried back, graded C; see followUps[0] for their pipeline note."
+    },
+    "santa-croce/c1729": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/santa-croce-c1729-independent-final-recheck-i3.json",
+      "items": [
+        "kept-walls"
+      ],
+      "evidence": "The Ponte della Croce wall osm-20804300-2f35176fd10fb478 (sampled) stands at 12.4 m (f14, cover 0.96) and its chimney card names no wall height; osm-20804300-e914268fea54670d stands at 12.4 m (f11)."
+    },
+    "santa-croce/c1863": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/santa-croce-c1863-independent-final.json",
+      "items": [
+        "kept-walls"
+      ],
+      "evidence": "The Fondaco dei Turchi wall osm-19269730-ce80a21211d73f72 (sampled) stands at 12.4 m (f22, cover 0.71); the relief keeps the lowest 5 m and its note gives the 12.4 m estimate."
+    }
+  },
+  "wholeBakeDiff": "Across all zoom-16 tile features, 791 (building, edition) pairs changed height, base, source, grades, façade type, roof form, colour or tone between 8f4fd95e and 3318b8e7. Evidence keys were ignored, since renumbered counts them. 781 of the pairs are listed in bake-i4-corrections.json. The other 10 are six Doge’s Palace pieces in San Marco 1997 and Today, whose façade type became none and, for osm-4310037190-6f0b0bf09fdbd928, whose roof became gable with a higher ridge. The doge-3 and doge-4 entries describe these without listing them, and that row is not accepted.",
+  "outsideAcceptedRows": {
+    "en": "The San Marco rows of 1500–Today and the Giudecca rows of 1500–Today are corrections-required, and their own re-checks judge them. The San Marco kept walls, the ten San Marco roofed walls and the garden ponds were checked here as well, and they hold.",
+    "it": "Le righe di San Marco e della Giudecca dal 1500 a Oggi richiedono correzioni e sono giudicate dalle loro verifiche. Qui sono stati controllati anche i muri conservati e i dieci muri con il tetto incluso nell’altezza di San Marco e i laghetti, e reggono."
+  },
+  "visual": {
+    "cameras": [
+      "Castello c. 1346 at working water: 3D (12.3479, 45.4372, zoom 17.2, pitch 50, bearing 20), flat (zoom 17.4) and San Pietro (12.35265, 45.43193, zoom 17.4, pitch 50)",
+      "Camerlenghi fixed camera of src/camerlenghi-1913.js (12.33611, 45.43868, zoom 18, pitch 60, bearing 343.5) in 1913 and 1997",
+      "Santa Croce 1913 height review view at the Rio Terà Sant’Andrea draw (12.3191, 45.43709, zoom 17, pitch 45)",
+      "Castello 1997 appearance review view over the Novissima (12.354, 45.4376, zoom 16.2, pitch 45), and c. 1729 appearance and 1500 ordinary views over the Arsenale",
+      "Giudecca garden ponds (12.334, 45.4239, zoom 17.6, pitch 30) in c. 1886, 1997 and Today"
+    ],
+    "findings": "At c. 1346 the Castello houses and plots stand on land, clear of the canals and the basin. In 1913 the Camerlenghi frontage and roof sit on the 16.43 m wall with no gap and no doubled roof, as in 1997. The four Santa Croce draws show D in the height view. In 1997 the open Arsenale walls north of the Novissima show appearance D, and in c. 1729 the precinct units show appearance C on plain workshop massing. The ponds appear only in Today. No floating or water-borne geometry, doubled roof or missing landmark was seen, and the page logged no errors.",
+    "screenshotsCommitted": false
+  },
+  "visibleErrors": 0,
+  "followUps": [
+    {
+      "ids": [
+        "osm-20804300-0bbe2e9068a1bad4",
+        "osm-8154422150-df3a776b84ba4d50"
+      ],
+      "row": "santa-croce/1913",
+      "blocking": false,
+      "needs": "bake",
+      "en": "Tile records f25 and f26 tell these San Simeon Piccolo walls that less than half of them lies on 1808 parcels or roof units. In fact 80% and 98% of their outlines lie on the 1808 register: 47% and 85% on parcel epfl1808-15932, which the event san-simeon-piccolo-rebuilt (1718–1738) retires in 1846–1913. They take their present heights because they stand for that dated rebuilding. Their heights and C grades are right, and the San Simeon card’s own height finding gives the correct reason, so the row holds. The pipeline note should name the dated rebuilding, and the date should cite the event rather than only the 1808 cadastre. The note is written by Carryback.facade_today(), so this needs a bake (scripts/period_city/bake.py) and is left for the next re-bake.",
+      "it": "I record f25 e f26 delle tessere dicono che meno della metà di questi muri di San Simeon Piccolo ricade su particelle o unità di tetto del 1808. In realtà l’80% e il 98% delle sagome ricade sul catasto del 1808, il 47% e l’85% sulla particella epfl1808-15932, che l’evento san-simeon-piccolo-rebuilt (1718–1738) ritira nel 1846–1913. I muri hanno l’altezza attuale perché rappresentano quella ricostruzione datata. Altezze e gradi C sono corretti e il riscontro sull’altezza della scheda di San Simeon dà il motivo giusto, perciò la riga regge. La nota della pipeline dovrebbe indicare la ricostruzione datata e la data dovrebbe citare l’evento, non solo il catasto del 1808. La nota è scritta da Carryback.facade_today(), quindi serve una rielaborazione (scripts/period_city/bake.py), rinviata alla prossima."
+    }
+  ],
+  "checksRun": [
+    "At 3318b8e7, before any edit: npm run lint and npm run typecheck pass, npm test gives 792 pass and 0 fail, and npm run build passes.",
+    "Zoom 12–16 city tiles, the shore and Giudecca 1997 water tiles, public/modern water and the roofscape were decoded with @mapbox/vector-tile and pbf at 3318b8e7 and 8f4fd95e (git archive).",
+    "featureCard(), santaCroce1913SampleCard(), santaCroce1913SamplePath(), evidenceGrade(), inspectedBuildingIds(), facadeTypeFor(), typeFacadeFor(), isHeldWall() and earlyLandscape() were imported from src/ and run in Node 22.",
+    "Python with shapely 2.2.0 and pyproj 3.8.0 measured the overlaps and cover shares against medieval-edges.json, canals-c1200/c1346, parcels-1846, blocks-1500/c1729, ctrn-venice.json.gz, today-heights.json.gz and osm-tags.json.gz.",
+    "npm run preview on 127.0.0.1 and Playwright with the installed Chrome took 13 screenshots, which are not committed."
+  ],
+  "verdict": "passed",
+  "registryFragments": {},
+  "registryNote": "No accepted row fails, so no registry fragment is given and the rows keep their current records."
+}
