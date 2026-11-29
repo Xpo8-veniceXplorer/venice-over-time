@@ -59,7 +59,7 @@ const previousCards = {
   'review-reader.js chiovereteFrontageSection': ['santa-croce-chioverete-1997-southeast-front'],
   'review-reader.js sanZanDegolaWoodcut': ['santa-croce-san-zan-degola-1500-woodcut'],
   'review-reader.js sanGiorgioTowerNote': ['san-giorgio-1997-campanile'],
-  'review-reader.js sanGiorgio1913TowerNote': ['san-giorgio-1913-campanile'],
+  'review-reader.js sanGiorgio1913TowerNote': ['san-giorgio-1846-1913-campanile'],
 }
 const generatedCards = [
   ...Object.keys(groupEvidence).map(trace => 'giudecca-1500-group-' + trace),

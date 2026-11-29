@@ -1,4 +1,5 @@
 import data from '../data/facade-types.json' with { type: 'json' }
+import arsenale from '../data/district-work/castello-arsenale-precinct.json' with { type: 'json' }
 import sanPolo1913Audit from '../public/reviews/district-audits/san-polo-1913.json' with { type: 'json' }
 import santaCroce1913Audit from '../public/reviews/district-audits/santa-croce-1913.json' with { type: 'json' }
 import { bovolo } from './bovolo.js'
@@ -24,7 +25,7 @@ import { noFacade, ordinarySources } from './stock-sources.js'
  *   door: Opening & {every: number}, stringCourses: boolean,
  *   trim: {material: keyof typeof data.trimMaterials, firstYear: number, width: number},
  *   grade: 'C', sourceIds: (keyof typeof data.sources)[]}} FacadeRule */
-/** @typedef {'tiles' | 'height'} TypeBasis */
+/** @typedef {'tiles' | 'height' | 'arsenale-1808' | 'arsenale-shed'} TypeBasis */
 
 /** @type {FacadeType[]} */
 export const facadeTypeIds = ['casa', 'casa-a-schiera', 'palazzetto', 'palazzo', 'institutional', 'industrial']
@@ -80,13 +81,42 @@ export function inferFacadeType(properties) {
   return height >= 16 ? 'palazzo' : height >= 11 ? 'palazzetto' : 'casa'
 }
 
+// The 1997 and Today pipeline gives untagged Arsenale workshops and sheds a house type
+// (castello-1997-independent-final.json, bakeCorrections[1]). A wall inside the 1808 register's Arsenale
+// precinct, or a named Arsenale shed, takes the industrial type (data/district-work/castello-arsenale-precinct.json).
+const houseTypes = new Set(['casa', 'casa-a-schiera', 'palazzetto', 'palazzo'])
+const arsenaleRings = arsenale.precinct.geometry.coordinates.map(([outer]) => outer)
+const arsenaleSheds = new Set(arsenale.sheds.map(({ id }) => id))
+
+/** @param {number[][]} ring @param {number} x @param {number} y */
+function inRing(ring, x, y) {
+  let inside = false
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i]
+    const [xj, yj] = ring[j]
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside
+  }
+  return inside
+}
+
+/** Why a 1997 or Today pipeline wall is an Arsenale workshop, if it is one. @param {Record<string, unknown>} properties
+ * @returns {'arsenale-1808' | 'arsenale-shed' | undefined} */
+export function arsenaleBasis(properties) {
+  const { building_id: id, building_lon: x, building_lat: y, height_source: source } = properties
+  if (!arsenale.heightSources.includes(String(source))) return undefined
+  if (arsenaleSheds.has(String(id))) return 'arsenale-shed'
+  return typeof x === 'number' && typeof y === 'number' && arsenaleRings.some(ring => inRing(ring, x, y))
+    ? 'arsenale-1808' : undefined
+}
+
 /** @param {Record<string, unknown>} properties @returns {{type: FacadeType, basis: TypeBasis}} */
 export function facadeTypeFor(properties) {
   const assigned = properties.facade_type
-  if (typeof assigned === 'string' && facadeTypeIds.includes(/** @type {FacadeType} */ (assigned))) {
-    return { type: /** @type {FacadeType} */ (assigned), basis: 'tiles' }
-  }
-  return { type: inferFacadeType(properties), basis: 'height' }
+  /** @type {{type: FacadeType, basis: TypeBasis}} */
+  const resolved = typeof assigned === 'string' && facadeTypeIds.includes(/** @type {FacadeType} */ (assigned))
+    ? { type: /** @type {FacadeType} */ (assigned), basis: 'tiles' } : { type: inferFacadeType(properties), basis: 'height' }
+  const arsenaleWorkshop = resolved.basis === 'tiles' && houseTypes.has(resolved.type) ? arsenaleBasis(properties) : undefined
+  return arsenaleWorkshop ? { type: 'industrial', basis: arsenaleWorkshop } : resolved
 }
 
 /**
@@ -112,6 +142,19 @@ export function typeFacadeEligible(eraId, properties) {
 const basisNotes = {
   tiles: { en: 'The city tiles assign this type.', it: 'Le tessere della città assegnano questo tipo.' },
   height: { en: 'The type is inferred from the wall height.', it: 'Il tipo è dedotto dall’altezza del muro.' },
+  'arsenale-1808': {
+    en: 'The city tiles give this wall a house type because the pipeline finds no OpenStreetMap class for it. Its anchor lies inside the Arsenale precinct that the 1808 register maps as the state shipyards (the “Cantieri” parcels and the Arsenale entry, Sommarioni reg. 6bis, p. 213), so it takes the industrial type.',
+    it: 'Le tessere della città assegnano a questo muro un tipo abitativo perché la pipeline non trova per esso alcuna classe di OpenStreetMap. Il suo punto di riferimento ricade nel recinto dell’Arsenale che il catasto del 1808 registra come cantieri dello Stato (le particelle «Cantieri» e la voce Arsenale, Sommarioni reg. 6bis, p. 213), perciò ha il tipo industriale.',
+  },
+  'arsenale-shed': {
+    en: 'The city tiles give this wall a house type because the pipeline finds no OpenStreetMap class for it. It is the Arsenale’s Lamierini shed (OpenStreetMap way 138801197), which a published account of its 1996–1997 conversion describes as brick workshop sheds, so it takes the industrial type.',
+    it: 'Le tessere della città assegnano a questo muro un tipo abitativo perché la pipeline non trova per esso alcuna classe di OpenStreetMap. È il capannone Lamierini dell’Arsenale (OpenStreetMap, way 138801197), che un resoconto pubblicato del recupero del 1996–1997 descrive come capannoni in laterizio per officine, perciò ha il tipo industriale.',
+  },
+}
+/** @type {Partial<Record<TypeBasis, import('./period-materials.js').SourceId[]>>} */
+const basisSources = {
+  'arsenale-1808': [/** @type {import('./period-materials.js').SourceId} */ (arsenale.precinct.sourceId)],
+  'arsenale-shed': arsenale.sheds.map(({ sourceId }) => /** @type {import('./period-materials.js').SourceId} */ (sourceId)),
 }
 
 /**
@@ -126,7 +169,7 @@ export function typeFacadeFor(eraId, properties) {
   const trim = trimWidth(eraId, rule) ? data.trimMaterials[rule.trim.material].sourceIds : []
   return {
     value: type, grade: rule.grade,
-    sourceIds: /** @type {import('./period-materials.js').SourceId[]} */ ([...rule.sourceIds, ...trim]),
+    sourceIds: /** @type {import('./period-materials.js').SourceId[]} */ ([...rule.sourceIds, ...trim, ...basisSources[basis] ?? []]),
     note: {
       en: `${note.en} ${basisNotes[basis].en} Storey heights, window rhythm, doors and stone trim follow the type rule for this date. The dimensions are illustrative, and the elevation of this building remains unverified.`,
       it: `${note.it} ${basisNotes[basis].it} Altezze dei piani, ritmo delle finestre, porte e cornici in pietra seguono la regola del tipo per questa data. Le misure sono indicative e il prospetto di questo edificio resta da verificare.`,

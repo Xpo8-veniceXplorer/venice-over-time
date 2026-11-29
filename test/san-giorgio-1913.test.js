@@ -110,18 +110,26 @@ test('both card entry points explain the measurements, uncertainty and 1913 appl
   ])
 })
 
-test('both 1913 tower cards attribute Levi’s report without resolving height or changing other editions', () => {
+test('the 1846–1913 tower card carries the 1970 survey back with Levi’s date and report', () => {
+  // The tower completed in 1791 stands from 1846 (san-marco-1846-independent-final.json, san-giorgio-tower).
   for (const id of [tower, 'osm-7772233822-b93d68e722cba9d2']) {
     for (const [locale, expected] of [
-      ['en', ['about 63 m', 'in 1890', 'measurement endpoints are unspecified', 'grade D', 'above the separate crossing lantern', 'do not establish a common height datum']],
-      ['it', ['circa 63 m', 'Nel 1890', 'punti di riferimento della misura non sono specificati', 'grado D', 'sopra la distinta lanterna della crociera', 'non stabiliscono un riferimento altimetrico comune']],
+      ['en', ['24 December 1791', 'about 63 m', 'without naming the measurement endpoints', '56–57 m', '69–70.5 m', 'ZMPS',
+        'grade C', 'appearance stays D']],
+      ['it', ['24 dicembre 1791', 'circa 63 m', 'senza specificare i punti di riferimento', '56–57 m', '69–70,5 m', 'ZMPS',
+        'grado C', 'l’aspetto resta D']],
     ]) {
-      const properties = { building_id: id, height_grade: 'D' }
-      const card = featureCard('1913', 'ordinary-building', locale, properties)
-      for (const text of [...expected, 'Cesare Augusto Levi', 'page/n43', id]) assert.ok(card.includes(text), text)
-      for (const era of ['1500', 'c1729', '1846', 'c1863', 'c1886', '1997', 'today']) {
-        assert.ok(!featureCard(era, 'ordinary-building', locale, properties).includes('icampanilidivene00levi/page/n43'), era)
+      const model = { building_id: id, height_source: 'san-giorgio-1970-local-model', height_grade: 'C' }
+      for (const era of ['1846', 'c1863', 'c1886', '1913']) {
+        const card = featureCard(era, 'ordinary-building', locale, model)
+        for (const text of [...expected, 'Cesare Augusto Levi', 'icampanilidivene00levi/page/n43', 'R0000084',
+          'immagine.php?id=8550', 'R0000083', 'immagine.php?id=8547', id]) assert.ok(card.includes(text), `${era} ${text}`)
       }
+      // 1997 and Today keep their own card. Before 1791, and on the stock walls, no tower card applies.
+      for (const era of ['1997', 'today']) assert.ok(!featureCard(era, 'ordinary-building', locale, model).includes(expected[0]), era)
+      for (const era of ['1500', 'c1729']) assert.ok(!featureCard(era, 'ordinary-building', locale, model).includes('ZMPS'), era)
+      const stock = { building_id: id, height_source: 'atlas-modern-massing', height_grade: 'D' }
+      assert.ok(!featureCard('1913', 'ordinary-building', locale, stock).includes('icampanilidivene00levi/page/n43'))
       assert.ok(!featureCard('1913', 'ordinary-building', locale, { building_id: sanGiorgioCrossingId }).includes('icampanilidivene00levi/page/n43'))
     }
   }
