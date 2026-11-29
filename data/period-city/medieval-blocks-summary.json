@@ -141,7 +141,7 @@
       "outsideOrCut": 3447,
       "sliver": 983
     },
-    "gzipBytes": 741799,
+    "gzipBytes": 741732,
     "landmarks": {
       "campanili": [
         "san-samuele"
@@ -234,8 +234,8 @@
       "arsenale-vecchio-ground": 18881,
       "c1200-giudecca-channel-1": 2044,
       "c1200-lagoon-1": 1084,
-      "c1200-medieval-grand-canal-1": 6871,
-      "c1200-olivolo-channel-1": 2421,
+      "c1200-medieval-grand-canal-1": 6870,
+      "c1200-olivolo-channel-1": 2419,
       "c1200-olivolo-channel-2": 1,
       "c1200-san-marco-basin-1": 4644,
       "c1200-san-marco-basin-2": 0,
@@ -450,7 +450,7 @@
       "outsideOrCut": 1251,
       "sliver": 1062
     },
-    "gzipBytes": 891818,
+    "gzipBytes": 891473,
     "landmarks": {
       "campanili": [
         "san-nicolo-dei-mendicoli",
@@ -551,10 +551,9 @@
       "bake-santa-chiara": 3538,
       "c1346-giudecca-channel-1": 37283,
       "c1346-lagoon-1": 3931,
-      "c1346-lagoon-2": 1,
-      "c1346-lagoon-3": 327,
-      "c1346-medieval-grand-canal-1": 6871,
-      "c1346-olivolo-channel-1": 681,
+      "c1346-lagoon-2": 327,
+      "c1346-medieval-grand-canal-1": 6870,
+      "c1346-olivolo-channel-1": 675,
       "c1346-olivolo-channel-2": 5826,
       "c1346-olivolo-channel-3": 1,
       "c1346-olivolo-channel-4": 234,
@@ -630,7 +629,7 @@
     "blocks-1500.geojson.gz": "32ed69ab8d5b8205aaa42e25d9fbb0e4fd67a9c8cd3d6deca2fbc64722d6d4b8",
     "canals-c1200.geojson.gz": "d383f4ec7dc4f30a61a99dda6777138f40a6369c387439d04f26e537717c793e",
     "canals-c1346.geojson.gz": "d498eb286641d4ddf499221f4b71343d877450fd890d129b6f3698d46a7ea42b",
-    "earlySites": "21d3b109398051ec87af5c8593220b7332fe16f033f4c64836d8b2522cc7a397",
+    "earlySites": "2d530fb6271554be8ad0cc94550cc65d0771abfb3d59c8eb3658df417e974cb4",
     "events.json": "bd7589e65599c740fc5853502bfba280778606cad0e4e116770125765a984b0f",
     "medieval-edges.json": "43ba1ce8e60788d7a6419656938fa12765eebe8b66843556417a799cf3b336f6",
     "medieval-landmarks.json": "8c97eca8ef36f2f43bd032c429b473f820a561c62bb20c7542557a2e4b46afc3"
