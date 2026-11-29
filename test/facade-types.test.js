@@ -502,6 +502,13 @@ test('the 1808 Arsenale parcels take the industrial type in 1846–1913', () => 
       assert.deepEqual([facade.value, facade.grade], ['industrial', 'C'], `${eraId} ${id}`)
       assert.match(facade.note.en, /The parcel pipeline gives this 1808 parcel a house type/)
       assert.match(facade.note.it, /La pipeline delle particelle assegna a questa particella del 1808/)
+      // The appearance row gives the same reason as the façade row.
+      for (const [locale, row, reason] of [['en', '<dt>Appearance</dt>', 'so it takes the industrial type'],
+        ['it', '<dt>Aspetto</dt>', 'perciò ha il tipo industriale']]) {
+        const card = featureCard(eraId, 'ordinary-building', locale, wall)
+        const appearance = card.slice(card.indexOf(row), card.indexOf('</dd>', card.indexOf(row)))
+        assert.ok(appearance.includes(reason), `${eraId} ${id} ${locale}`)
+      }
     }
     // The suppressed San Daniele monastery, east of the Darsena Grande, lies outside the 1808 Arsenale parcels.
     assert.deepEqual(facadeTypeFor(wallOf('epfl1808-8894', edition)), { type: 'casa', basis: 'tiles' }, eraId)

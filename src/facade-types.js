@@ -240,13 +240,17 @@ export function typeAppearanceAttribute(eraId, properties, attribute) {
   const facade = typeFacadeFor(eraId, properties)
   // A wall the Arsenale record leaves open grades its appearance as a placeholder, as its façade row does.
   if (facade?.grade === 'D') return { ...attribute, grade: 'D', note: bilingual(attribute.note.en + openNote.en, attribute.note.it + openNote.it) }
-  if (!facade || !facadeTypeFor(properties).basis.startsWith('arsenale-')) return attribute
+  const { basis } = facadeTypeFor(properties)
+  if (!facade || !basis.startsWith('arsenale-')) return attribute
   // The grade rows cite from the evidence registry, as the pipeline's own references do (pipeline-evidence.js).
   const sourceIds = facade.sourceIds.map(id => {
     const { title, url } = periodAppearanceSources[id]
     return addReference(id, title.en, '', url, { title: bilingual(title.en, title.it) })
   })
-  return { ...attribute, sourceIds }
+  // A parcel wall's note gives the parcel pipeline's house typing, so it also gives the precinct's reason for the workshop.
+  const note = basis === 'arsenale-parcel'
+    ? bilingual(`${attribute.note.en} ${basisNotes[basis].en}`, `${attribute.note.it} ${basisNotes[basis].it}`) : attribute.note
+  return { ...attribute, sourceIds, note }
 }
 
 /** Some types alternate window-group arches between walls. The choice is stable for a footprint ID.
