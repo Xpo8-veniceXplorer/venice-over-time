@@ -2,6 +2,36 @@
 
 This page checks each acceptance item in the [delivery plan](citywide-3d-delivery-plan.md) against `origin/main` at `451a0c1d` on 29 November 2026. **Status** is *done*, *gap* (an agent can close it) or *human-only* (it needs a person, listed in [human-only actions](human-actions.md)). Where an item has both an agent part and a person's part, the row names both. Recheck the gaps after the last bake.
 
+## Progress since this audit (coordinator, 29 November 2026)
+
+The tables below show the state at `451a0c1d`. These items have changed since:
+
+- **Rows: 69 of 86 accepted.**
+  - Castello, Cannaregio, San Polo, Dorsoduro and every early row (421–c. 1346) are complete.
+  - Santa Croce has every row except 1913. That row was reopened in #320: San Simeon Piccolo's portico and rotunda lack their dated rebuilding record in 1913, a gap that predates I4.
+  - The four San Marco rows of c. 1863, c. 1886, 1997 and Today were reopened in #307 for the Doge's Palace review (#304).
+  - All eight San Marco rows and all eight Giudecca rows wait on the last small bake (I5). For San Marco, the I5 fix is four parts whose OpenStreetMap tags give their own roof (#318). For Giudecca, it is the Zitelle date grade, the Ughi trace, the outlines under the 1500 clouds, the outlines off the plan sheets and two modern pools (#322).
+  - Registry PR #302 stays held until the San Marco rows pass.
+- **Gap 3 (dated changes): researched.** [Event sources audit](event-sources-audit.md) (#310) found 9 of the 33 single-source events a second source. It regraded 25 events under the coordinator's rule: a B needs two independent sources, or one primary record, at each end of its range. The 126 changes to `data/period-city/events.json` go into I5.
+- **Gap 4 (footprint target): measured.** `data/survey-residuals.json` and the [cadastre](cadastre.md) residual section hold the results (#313, #324).
+  - The 1808 vectors fall within 3 m only in San Polo (2.75 m). The other areas measure 3.66–4.58 m.
+  - All ten registered Austrian sheets now state a measured error. Seven fall within 3 m for their checked corners (0.81–2.43 m), and the San Marco sheets measure 3.45 m and 12.44 m.
+  - The edition notes do not state these errors yet.
+- **Gap 5 (detailed-site dimensions): Rialto measured and rebuilt.**
+  - The stone Rialto was compared with Rondelet's measured drawing (#311) and rebuilt (#315, #321): 20 of 21 dimensions pass, and the ground length is unresolved (#317, #323).
+  - Height and footprint stay C, because the scene draws its quays at the waterline, so the end flights descend 3.87 m where the plate shows about 2.0 m. Whether to raise the quays citywide is the owner's decision.
+- **Gap 6 (early coverage rows): done** (#305).
+- **Gaps 8 and 9 (link check, six-grade test): done.**
+  - `npm run check:links` (#308, #316) opens 2,088 of 2,236 URLs. One is broken: Sant'Anna, which has no archived copy. The 49 that refuse automated requests or fail opened in a browser or are recorded with other evidence; see [link check](link-check.md).
+  - `test/feature-grades.test.js` checks all 301,597 building and roof feature–editions, plus every layer, landmark and site.
+- **Gaps 10 and 13 (release docs, rights list): done** (#306, #309).
+  - Rows 27–29 were added to [human-only actions](human-actions.md).
+  - [Rights](rights.md) covers every distributed file.
+  - The build now ships third-party notices, and the credit line for each edition names every dataset it draws from.
+- **Austrian-derived geometry: correction.** The rights row below says the atlas publishes no geometry derived from the Austrian sheets. That is wrong. [Rights](rights.md) point 5 found two features read on Dorsoduro sheets IV and IX that ship in the 1846 Dorsoduro layer, and the Santa Maria dei Servi demolition, which cuts at parcel edges measured on Cannaregio VIII. Publishing them depends on row 1.
+- **Doge's Palace:** reviewed in all eight editions (#304) and rebuilt by I4 (#314). Its height, footprint, roof and dates follow the survey and the views. The arcade, loggia and lozenge-patterned wall are not drawn, and its cards say so.
+- **Still to do:** gap 2 (heights), gap 7 (Italian against English), gaps 11–12 (after the last bake) and gap 14 (optional).
+
 ## Checks run at `451a0c1d`
 
 | Check | Result |
