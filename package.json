@@ -10,6 +10,7 @@
     "test": "node --test test/*.test.js",
     "lint": "eslint src scripts test e2e *.js",
     "test:e2e": "playwright test",
+    "check:links": "node scripts/check-links.mjs",
     "typecheck": "tsc -p jsconfig.json"
   },
   "dependencies": {
