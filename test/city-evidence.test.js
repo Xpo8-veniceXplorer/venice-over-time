@@ -65,6 +65,13 @@ test('the c. 1729 Fabbriche Nuove card distinguishes its placement from the pict
   }
 })
 
+test('the San Marco 1500 reader says the woodcut shows buildings on the ground the traced footprints leave open', () => {
+  const { gaps } = coverageFor('1500', 'san-marco')
+  for (const [locale, granaries, inns] of [['en', /Terranova granaries/, /inns/], ['it', /granai di Terranova/, /osterie/]]) {
+    assert.ok(gaps.some(gap => granaries.test(gap[locale]) && inns.test(gap[locale])), locale)
+  }
+})
+
 test('eight detailed sites trace all six attributes and their dated events', () => {
   assert.equal(detailedSiteIds.length, 8)
   for (const era of evidenceEditionIds) {

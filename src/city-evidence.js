@@ -567,6 +567,11 @@ const datedCoverageGaps = {
       'La xilografia mostra tetti a falde alla Santissima Trinità, sul futuro sito della Salute. Il tracciato dei muri dei singoli edifici resta da verificare.'),
     sources: ['1500'],
   },
+  'san-marco/1500': {
+    note: bi('The woodcut shows roofs between the old south side of the Piazza and the Terranova granaries, and behind the inns on the Piazzetta. No plan in the atlas maps these buildings, so the scene leaves that ground open, and their wall lines remain unresolved.',
+      'La xilografia mostra tetti tra il vecchio lato sud della Piazza e i granai di Terranova, e dietro le osterie della Piazzetta. Nessuna pianta dell’atlante riporta questi edifici, perciò la scena lascia scoperto quel terreno e il tracciato dei loro muri resta da verificare.'),
+    sources: ['1500'],
+  },
   'dorsoduro/c1729': {
     note: bi('Ughi shows about 148 m of the north bank at Santa Marta. The ends of this reach leave the later Campo di Marte reclamation perimeter open.',
       'Ughi raffigura circa 148 m della riva settentrionale di Santa Marta. Gli estremi del tratto lasciano incerto il perimetro della successiva bonifica del Campo di Marte.'),

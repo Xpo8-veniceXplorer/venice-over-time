@@ -1,0 +1,154 @@
+{
+  "area": "san-marco",
+  "edition": "1913",
+  "key": "san-marco/1913",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final re-check · San Marco (Claude)",
+  "date": "2026-11-29",
+  "record": "/reviews/district-audits/san-marco-1913-independent-final-recheck.json",
+  "note": {
+    "en": "The Libreria component over the old Mint parcel now stands at the 16.32 m survey height with the Libreria’s 1537–1588 date at B, and 75 of the 79 kept walls follow the pipeline; the two San Giorgio tower walls keep their card’s massing with height D. The held wall at Campo San Gallo and the Ala Napoleonica wall kept for the 1913 relief still show the district record’s D height, appearance and date, which needs the next bake. The rebuilt Campanile and the Fondaco’s survey height still hold.",
+    "it": "La parte della Libreria sulla particella della vecchia Zecca ha ora l’altezza rilevata di 16,32 m e la data della Libreria, 1537–1588, con grado B, e 75 dei 79 muri conservati seguono la procedura; i due muri del campanile di San Giorgio mantengono la volumetria della loro scheda con altezza D. Il muro vincolato di Campo San Gallo e il muro dell’Ala Napoleonica conservato per il rilievo del 1913 mostrano ancora altezza, aspetto e data D della scheda di quartiere, il che richiede la prossima rielaborazione. Il Campanile ricostruito e l’altezza rilevata del Fondaco restano validi."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November, by a Claude agent that built neither the row nor its fixes and was not its final reviewer, on origin/main at cd803964 (the I2 bake, PR #281). Main has since moved to 87ed445c; the commits since change review records, the registry, docs and reader code for the Arsenale and the San Giorgio campanile (PR #286), not the tiles, and the San Giorgio cards were rendered again on that head. Only the failed items of the final review, its bake corrections and the San Marco features that bake-i2-corrections.json lists for the same cause were re-checked, with no fresh sample of the row. Walls were decoded from the shipped tiles, their reader cards rendered with featureCard, and the row was viewed from its fixed cameras and closer views on a local release build.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, svolta da un agente Claude che non ha costruito né la sezione né le sue correzioni e non ne è stato il revisore finale, su origin/main a cd803964 (la rielaborazione I2, PR #281). Da allora main è passato a 87ed445c; i commit successivi modificano record di revisione, il registro, la documentazione e il codice di lettura per l’Arsenale e il campanile di San Giorgio (PR #286), non le tessere, e le schede di San Giorgio sono state generate di nuovo su quella versione. Sono stati riverificati solo i punti non superati della revisione finale, le sue correzioni di rielaborazione e gli elementi di San Marco che bake-i2-corrections.json elenca per la stessa causa, senza un nuovo campione della sezione. I muri sono stati decodificati dalle tessere pubblicate, le loro schede di lettura generate con featureCard, e la sezione è stata osservata dalle inquadrature fisse e da viste ravvicinate su una build locale."
+  },
+  "reviewedHead": "cd803964f05b8d91d800f46d1bb85701844d4a86",
+  "rechecks": "/reviews/district-audits/san-marco-1913-independent-final.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i2-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "osm-2063332422-12c3c1843ab03ac1"
+      ],
+      "attributes": [
+        "height",
+        "date"
+      ],
+      "finding": "A Libreria component kept as modern massing at 13 m with height and date D, although the Today survey measures 16.32 m and the atlas dates the Libreria to 1537–1588.",
+      "source": "findings[0]",
+      "fix": "I2 entry bakeCorrections[0], cause kept-walls, applied.",
+      "evidence": "The wall stands in slots 1–5 at 16.32 m, period-city-persisted, CCCCCB, evidence key c10, event libreria-sansoviniana-built (1537–1588, B). The card says the height is the Today estimate assuming the building persisted and cites the CTRN survey for it and the Biblioteca Nazionale Marciana for the date.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-18041640-e2969aa41c8d605a",
+        "osm-1388006700-77e889127e35a22c"
+      ],
+      "attributes": [
+        "height",
+        "appearance",
+        "date"
+      ],
+      "finding": "Kept modern massing with no evidence key fell back to the district record with D.",
+      "source": "bakeCorrections[0] (79 IDs)",
+      "fix": "I2 entry bakeCorrections[0], cause kept-walls, applied to 75 of the 79.",
+      "evidence": "49 walls follow their 1808 parcel as period-city-kept and 26 take their Today height as period-city-persisted; the seeded draw of 12 found each at its parcel’s height and grades or its Today height. The two San Giorgio tower walls keep the massing of the 1913 campanile card and frontage with evidence key k11 (height D, date B), the F-CS item below. Two keep the placeholder massing with no evidence key, so their cards show height, appearance and date D: the held wall at Campo San Gallo (19 m) and the Ala Napoleonica wall osm-1388006700-77e889127e35a22c (18 m), whose relief has its own record but whose wall card does not, although 1846 and c. 1863 carry the same outline at 19.01 m, C. bake-i2-corrections.json cause kept-walls: “Walls with a whole-wall audit, a card, frontage, hold or relief keep their massing.” The outcome record marks the entry applied and does not list the walls it left out.",
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "fondaco-dei-tedeschi",
+        "san-giorgio-maggiore"
+      ],
+      "attributes": [
+        "height",
+        "note"
+      ],
+      "finding": "The Fondaco height was D with no source; the San Giorgio note described only the 1500 proxy.",
+      "source": "findings[1], findings[2]",
+      "fix": "PR #268.",
+      "evidence": "featureEvidence('1913', 'fondaco-dei-tedeschi') grades height C from CTRN records 2848228 and 2848960 and Filippi’s 1908 photograph; the San Giorgio record describes the scene from c. 1729 to 1913 and the crossing dome has its own 1913 record.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-3978244592-6130e9187370a4aa",
+        "osm-7772233822-b93d68e722cba9d2"
+      ],
+      "attributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "finding": "Carry the 1970 survey model of the San Giorgio bell tower back to 1913.",
+      "source": "bakeCorrections[1], not blocking",
+      "fix": "Not applied by I2 (cause san-giorgio-tower). F-CS’s PR #286 (merged) replaces the 1913 stock-tower card with san-giorgio-1846-1913-campanile, which applies once I3 bakes the 1970 model into slots 2–5.",
+      "evidence": "Rendered again on 87ed445c, after PR #286: the walls keep the card and frontage massing at 71 and 51 m with evidence key k11, height D and a note calling the height a placeholder, appearance D and date B, so the grades disclose the placeholder, as the final review accepted.",
+      "outcome": "open"
+    }
+  ],
+  "sameCause": {
+    "en": "A seeded draw of 12 of the 75 San Marco walls under sameCause.kept-walls for 1913 (run san-marco-1913-recheck-cd803964) found each at its 1808 parcel’s height and grades or at its Today height, the Libreria component dated B. The 46 San Marco walls under sameCause.parcel-remainders have no wall in 1913, and the 11 San Marco walls under sameCause.register-uses beyond the 1846 list stand with height D, no façade type and the register-use note.",
+    "it": "Un’estrazione con seme di 12 dei 75 muri di San Marco in sameCause.kept-walls per il 1913 (run san-marco-1913-recheck-cd803964) li ha trovati tutti con l’altezza e i gradi della loro particella del 1808 o alla loro altezza attuale, con la parte della Libreria datata B. I 46 muri di San Marco in sameCause.parcel-remainders non hanno alcun muro nel 1913, e gli 11 muri di San Marco in sameCause.register-uses oltre l’elenco del 1846 hanno altezza D, nessun tipo di facciata e la nota sull’uso registrato."
+  },
+  "visual": {
+    "cameras": [
+      "san-marco-1913-overview",
+      "san-marco-1913-boundary",
+      "campanile-di-san-marco-1913-first",
+      "campanile-di-san-marco-1913-second",
+      "campanile-di-san-marco-1913-third"
+    ],
+    "closerViews": "The Piazza from above, the Zecca and Libreria from the Molo, the San Giorgio tower, San Giorgio route and first approach, Rialto first approach.",
+    "result": "The rebuilt Campanile, the Ala Napoleonica arcade, the Zecca and the Libreria, the Fondaco’s glazed court and the San Giorgio crossing dome are present. The only visible issue is the San Giorgio tower drawn as a plain block, which its D height discloses. No floating or water-borne geometry, double roof or anachronism was seen."
+  },
+  "visibleErrors": 0,
+  "verdict": "corrections-required",
+  "checksRun": [
+    "`npm test` on origin/main at cd803964 before the re-check: 755 pass, 0 fail.",
+    "Every wall of public/city/tiles at zoom 16 decoded with @mapbox/vector-tile, with all tile properties, roof and ridge tiers and evidence keys; reader cards rendered with `featureCard` and `featureEvidence` in Node.",
+    "Row membership from `node scripts/city-audit-tiles.mjs | uv run --with shapely==2.2.0 python scripts/city-audit-inventory.py --packets`: San Marco walls 1500 2,429; c. 1729 2,464; 1846 2,531; 1913 2,506; Today 815.",
+    "Every ID listed in the row’s bakeCorrections checked in the tiles of its edition; the I2 changes compared with bake-i2-corrections.json.",
+    "Seeded draws of 12 same-cause walls ordered by SHA-256 of [\"san-marco\", edition, run, id], as in auditPlan of scripts/evidence-audit.mjs, with run `san-marco-<edition>-recheck-cd803964`.",
+    "`scripts/review-cameras.mjs` generateReviewGallery with the plan filtered to the row, on a local release build of cd803964 in Chrome at 1280×800, plus closer views listed under visual."
+  ],
+  "sourcesOpened": [],
+  "bakeCorrections": [
+    {
+      "cause": "kept-walls (exempt walls)",
+      "ids": [
+        "osm-18041640-e2969aa41c8d605a",
+        "osm-1388006700-77e889127e35a22c"
+      ],
+      "editions": [
+        "1913"
+      ],
+      "attributes": [
+        "height",
+        "appearance",
+        "date"
+      ],
+      "finding": "osm-18041640-e2969aa41c8d605a is held at Campo San Gallo (heldWalls in src/domestic-facades.js), the 1846 fixed draw of docs/district-work/ordinary-audit-findings.md, at 19 m, atlas-modern-massing, no evidence key; osm-1388006700-77e889127e35a22c carries the 1913 Ala Napoleonica relief (src/ala-napoleonica-1913.js), at 18 m, atlas-modern-massing, no evidence key, although 1846 and c. 1863 carry the same outline at 19.01 m.",
+      "change": "Give the walls that keep their massing for a roof fitting, hold, finish record, frontage or relief an evidence key in the tiles, with six grades that follow the pipeline where their own record does not decide an attribute, as #265 and I2 did for the other kept walls. Where the kept massing contradicts the wall’s own evidence, bring the height in line or grade it D with the reason.",
+      "blocking": true
+    },
+    {
+      "cause": "san-giorgio-tower",
+      "ids": [
+        "osm-3978244592-6130e9187370a4aa",
+        "osm-7772233822-b93d68e722cba9d2"
+      ],
+      "editions": [
+        "1913"
+      ],
+      "finding": "Not applied by I2; the tower keeps the card and frontage massing with height D.",
+      "change": "I3: bake Mazzoleni’s 1970 model into slot 5 as docs/period-city.md (“Arsenale workshops and the San Giorgio campanile after I2”) sets out, so that the card from PR #286 (F-CS) applies.",
+      "blocking": false
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final re-check · San Marco (Claude)",
+    "date": "2026-11-29",
+    "note": {
+      "en": "The Libreria component over the old Mint parcel now stands at the 16.32 m survey height with the Libreria’s 1537–1588 date at B, and 75 of the 79 kept walls follow the pipeline; the two San Giorgio tower walls keep their card’s massing with height D. The held wall at Campo San Gallo and the Ala Napoleonica wall kept for the 1913 relief still show the district record’s D height, appearance and date, which needs the next bake. The rebuilt Campanile and the Fondaco’s survey height still hold.",
+      "it": "La parte della Libreria sulla particella della vecchia Zecca ha ora l’altezza rilevata di 16,32 m e la data della Libreria, 1537–1588, con grado B, e 75 dei 79 muri conservati seguono la procedura; i due muri del campanile di San Giorgio mantengono la volumetria della loro scheda con altezza D. Il muro vincolato di Campo San Gallo e il muro dell’Ala Napoleonica conservato per il rilievo del 1913 mostrano ancora altezza, aspetto e data D della scheda di quartiere, il che richiede la prossima rielaborazione. Il Campanile ricostruito e l’altezza rilevata del Fondaco restano validi."
+    },
+    "record": "/reviews/district-audits/san-marco-1913-independent-final-recheck.json"
+  }
+}
