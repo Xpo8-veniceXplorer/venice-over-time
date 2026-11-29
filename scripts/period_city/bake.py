@@ -60,10 +60,10 @@ SAN_GIORGIO_CHURCH = ('san-giorgio-maggiore-church', 138804537)
 # The present campanile, completed in 1791 after the earlier tower fell in 1774 (Levi 1890, §67, p. 42).
 SAN_GIORGIO_TOWER = ('san-giorgio-campanile-rebuilt', {'osm-3978244592-6130e9187370a4aa', 'osm-7772233822-b93d68e722cba9d2'})
 SAN_GIORGIO_TOWER_NOTES = {
-    'before': (' The present campanile was completed in 1791, after the earlier tower fell in 1774 (Levi 1890). This outline stands in for that earlier tower, whose form is not recorded, so its footprint, height, roof and appearance are proxies.',
-               ' Il campanile attuale fu ultimato nel 1791, dopo il crollo della torre precedente nel 1774 (Levi 1890). Questa sagoma rappresenta la torre precedente, di cui non è nota la forma: sagoma, altezza, copertura e aspetto sono approssimazioni.'),
-    'after': (' It is the campanile completed on 24 December 1791, after the earlier tower fell in 1774 (Levi 1890).',
-              ' È il campanile ultimato il 24 dicembre 1791, dopo il crollo della torre precedente nel 1774 (Levi 1890).'),
+    'before': (' The present campanile was completed on 24 December 1791, after the earlier tower fell on 27 February 1774. Levi (1890) describes that tower, rebuilt on the same model after a storm brought down its predecessor in 1442, as a tall pointed tower with four bays (“eccelsa torre a punta con quattro campate”), and identifies it in Jacopo de’ Barbari’s view of 1500. Neither gives its height or footprint, so this outline is the present tower’s and stands in for the earlier one: its footprint, height, roof and appearance are proxies.',
+               ' Il campanile attuale fu ultimato il 24 dicembre 1791, dopo il crollo della torre precedente il 27 febbraio 1774. Levi (1890) descrive quella torre, rifatta sullo stesso modello dopo che un turbine aveva abbattuto la precedente nel 1442, come un’«eccelsa torre a punta con quattro campate» e la riconosce nella veduta di Jacopo de’ Barbari del 1500. Nessuno dei due ne dà l’altezza o la sagoma: questa è la sagoma della torre attuale e rappresenta quella precedente, quindi sagoma, altezza, copertura e aspetto sono approssimazioni.'),
+    'after': (' It is the campanile completed on 24 December 1791 to Benedetto Buratti’s design, after the earlier tower fell in 1774 (Levi 1890). Levi adds that it was altered during the nineteenth century without saying how, so its present appearance is not assumed here (D).',
+              ' È il campanile ultimato il 24 dicembre 1791 su disegno di Benedetto Buratti, dopo il crollo della torre precedente nel 1774 (Levi 1890). Levi aggiunge che nel corso dell’Ottocento subì qualche modifica, senza precisarla: l’aspetto attuale non è quindi attribuito a questa edizione (D).'),
     'kept': (' This wall keeps the massing that its own record and frontage are fitted to, so its height is a placeholder.',
              ' Questo muro conserva la volumetria a cui sono adattate la sua scheda e la sua facciata: l’altezza è quindi provvisoria.'),
 }
@@ -1074,7 +1074,7 @@ class Carryback:
                 for index, (language, text) in enumerate(record['note'].items())}
         sources = dict(record['sources'], date=[EVENT_REFERENCE + site])
         values = ({attribute: 'D' for attribute in ATTRIBUTES} | {'position': 'C', 'date': 'C'}) if before else \
-            ({attribute: 'C' for attribute in ATTRIBUTES} | {'date': event['dateGrade'], **({'height': 'D', 'appearance': 'D'} if kept else {})})
+            ({attribute: 'C' for attribute in ATTRIBUTES} | {'date': event['dateGrade'], 'appearance': 'D', **({'height': 'D'} if kept else {})})
         return dict(evidence_id=evidence.registered(key.rstrip('0123456789'), record['kind'], note, sources),
                     event_ids=site, **grades(values))
 
