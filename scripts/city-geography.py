@@ -1318,6 +1318,13 @@ def doges_palace(evidence):
         part = parts[piece['part']]
         wing = piece['part'] in ('basin', 'piazzetta', 'canal')
         way = piece.get('way')
+        # Each piece cites the OpenStreetMap version that its outline and roof height come from.
+        part_source = []
+        if way:
+            number, version = way.split(' v')
+            part_source = [f'osm-way-{number}-v{version}']
+            evidence.cite(part_source[0], f'OpenStreetMap · way {number} v{version}',
+                          f'https://www.openstreetmap.org/way/{number}/history/{version}')
         for edition in piece.get('editions', range(8)):
             carried = edition < 6
             building_site = edition == 0 and piece.get('site1500')
@@ -1360,13 +1367,13 @@ def doges_palace(evidence):
                 height, date = join(height, site), join(date, site)
             notes = dict(position=outline, footprint=outline, height=height, roof=roof, appearance=appearance, date=date)
             sources = dict(
-                position=['osm-138803915', 'osm-palace-parts', *(['muve-history', 'epfl-1808'] if carried else [])],
-                height=['arpav-ctrn-edifici', 'osm-palace-parts', *(['muve-guide'] if carried else [])],
-                roof=['osm-palace-parts', *(['muve-guide'] if piece.get('roof') == 'lead' else []),
+                position=['osm-138803915', *part_source, *(['muve-history', 'epfl-1808'] if carried else [])],
+                height=['arpav-ctrn-edifici', *part_source, *(['muve-guide'] if carried else [])],
+                roof=[*(part_source or ['osm-138803915']), *(['muve-guide'] if piece.get('roof') == 'lead' else []),
                       *(['canaletto-molo-1743'] if edition == 1 and piece['part'] in ('basin', 'canal') else [])],
                 appearance={'basin': ['de-barbari-1500', 'canaletto-molo-1743', 'muve-guide'],
                             'piazzetta': ['san-marco-bellini-1496', 'muve-guide'],
-                            'canal': ['muve-guide', 'canaletto-molo-1743']}.get(piece['part'], ['osm-palace-parts']),
+                            'canal': ['muve-guide', 'canaletto-molo-1743']}.get(piece['part'], part_source or ['osm-138803915']),
                 date={'basin': ['muve-history', 'muve-guide', *({0: ['de-barbari-1500'], 1: ['canaletto-molo-1743']}.get(edition, []))],
                       'piazzetta': ['muve-guide', 'san-marco-bellini-1496'],
                       'canal': ['muve-guide', 'canaletto-molo-1743']}.get(piece['part'], ['muve-history']))
@@ -1727,6 +1734,13 @@ if __name__ == '__main__':
     bake.restyle(buildings, plan)
     attach_san_giorgio_campanile(campanile)
     bake.restyle(buildings, palace)
+    # The palace's overview ridge tiers reach the tagged roof height, as its roof meshes do.
+    rises = {identifier: piece['rise'] for identifier, piece in json.loads(DOGES_PALACE.read_text())['pieces'].items()
+             if 'rise' in piece}
+    for item in buildings:
+        props = item['properties']
+        if props['tier'] == 'ridge' and props['building_id'] in rises:
+            props['height'] = round(props['base'] - 0.95 + rises[props['building_id']], 2)
     # The Giudecca grade records come last, so nothing overwrites them, and their keys are written with the rest.
     bake.restyle(buildings, giudecca_grades(evidence, giudecca_mask))
     evidence.write(catalogue)
