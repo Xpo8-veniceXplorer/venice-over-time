@@ -4362,7 +4362,7 @@
       "label": "10: Città di Venezia – 6. Dorsoduro",
       "archiveId": "ASVE_MA_003284",
       "status": "within-target",
-      "p90Meters": 1.36,
+      "p90Meters": 0.81,
       "registrations": [
         {
           "sheetId": "ASVE_MA_003284/arpav-ctrn",
@@ -4372,7 +4372,7 @@
             "height": 7824,
             "image": "https://asvenezia.jarvis.memooria.org/images/iiif/db/919315c8-3292-4140-b4f0-7da43a2b075f"
           },
-          "extent": "The sheet draws buildings only at the Salute–Dogana tip and along the Rio della Salute. The nine points span about 117 × 196 m on the ground, so the result describes that area. The rest of the sheet shows water.",
+          "extent": "The sheet draws buildings only at the Salute–Dogana tip and along the Rio della Salute. The nine points span about 117 × 196 m on the ground. The fit hull covers the Rio della Salute and the Seminario. The Dogana block east of its west corner lies outside it and is unchecked, and the rest of the sheet shows water.",
           "method": "Corners picked on native-resolution IIIF crops, in the full-resolution pixel frame. Candidate corners were proposed from ARPAV block outlines and kept only where the sheet draws the same corner. Fit points are the picks on the convex hull of all picks; every other pick is held out. Courtyard points are centroids of the picked corners and of the named ARPAV vertices. Ground vertices are ARPAV unit:part.ring.vertex keys from the WMS KML output.",
           "pointFile": "data/survey-registrations/ASVE_MA_003284.json",
           "fitIds": [
@@ -4384,8 +4384,8 @@
           "checkPoints": [
             {
               "id": "corner-2844902-0.0.3",
-              "eastMeters": -1.15,
-              "northMeters": 0.73
+              "eastMeters": -0.07,
+              "northMeters": 0.81
             },
             {
               "id": "corner-2843607-0.0.3",
@@ -4408,7 +4408,7 @@
               "northMeters": -0.35
             }
           ],
-          "p90Meters": 1.36,
+          "p90Meters": 0.81,
           "status": "within-target"
         }
       ],
