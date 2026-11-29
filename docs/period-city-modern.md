@@ -74,7 +74,7 @@ The flights support roof presence at their dates. Oblique or street-level photog
 
 ## Integration
 
-The city bake now draws these heights. [Building parcels in the city bake](period-city.md#in-the-city-bake) gives the grade mapping, the walls that keep their earlier massing and the reconciliation with the signed Dorsoduro and Santa Croce 1997 packets: the pipeline height supersedes their placeholder height grade, and they keep their other grades. The summary records the affected counts and packet paths. [Dorsoduro signed packet](../data/district-work/dorsoduro-1997-ordinary-review.json) · [Santa Croce signed packet](../data/district-work/santa-croce-1997-ordinary-review.json) · [Review hook](../scripts/ordinary_review.py)
+The city bake now draws these heights. [Building parcels in the city bake](period-city.md#in-the-city-bake) gives the grade mapping, the walls that keep their earlier massing and the reconciliation with the signed Dorsoduro and Santa Croce 1997 packets: the pipeline height supersedes their placeholder height grade. The Santa Croce packet keeps its other grades, and in the Dorsoduro packet the pipeline grade also replaces every other attribute that the review grades D. The summary records the affected counts and packet paths. [Dorsoduro signed packet](../data/district-work/dorsoduro-1997-ordinary-review.json) · [Santa Croce signed packet](../data/district-work/santa-croce-1997-ordinary-review.json) · [Review hook](../scripts/ordinary_review.py)
 
 ## Coverage
 
