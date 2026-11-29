@@ -1,0 +1,91 @@
+{
+  "area": "castello",
+  "edition": "c1729",
+  "key": "castello/c1729",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final re-check · Castello (Claude)",
+  "date": "2026-11-29",
+  "record": "/reviews/district-audits/castello-c1729-independent-final-recheck.json",
+  "note": {
+    "en": "The seven modern pontoons and pier roofs that stood in the water off the Riva and the Fondamente Nove as 6–12 m buildings are gone, because I2 no longer carries piers and small structures back under the storey rule. No other carried-back outline of the row carries a pier or small-structure tag, and the boundary camera and closer views of both shores show open water.",
+    "it": "I sette pontili moderni e coperture di imbarcaderi che sorgevano in acqua davanti alla Riva e alle Fondamente Nove come edifici di 6–12 m sono scomparsi, perché I2 non riporta più indietro pontili e piccoli manufatti con la regola dei piani. Nessun’altra sagoma riportata indietro della sezione ha un attributo di pontile o di piccolo manufatto, e l’inquadratura del confine e le viste ravvicinate di entrambe le rive mostrano acqua libera."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November, by a Claude agent that built neither the row nor its fixes and was not its final reviewer, on origin/main at cd803964 (the I2 bake, PR #281). Only the failed items of the final review, its bake corrections and the features that bake-i2-corrections.json lists for the same cause were re-checked, with no fresh sample. Walls were decoded from the shipped tiles and compared in UTM 33N with the 1808 parcels and the pre-I2 tiles at d8076e22, and the row was viewed from its fixed cameras and closer views on a local release build.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, svolta da un agente Claude che non ha costruito né la sezione né le sue correzioni e non ne è stato il revisore finale, su origin/main a cd803964 (la rigenerazione I2, PR #281). Sono stati riverificati solo i punti non confermati della revisione finale, le sue correzioni dei tasselli e gli elementi che bake-i2-corrections.json elenca per la stessa causa, senza un nuovo campione. I muri sono stati decodificati dai tasselli pubblicati e confrontati in UTM 33N con le particelle del 1808 e con i tasselli precedenti a I2 a d8076e22, e la sezione è stata osservata dalle inquadrature fisse e da viste ravvicinate su una build locale."
+  },
+  "reviewedHead": "cd803964f05b8d91d800f46d1bb85701844d4a86",
+  "rechecks": "/reviews/district-audits/castello-c1729-independent-final.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i2-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "osm-1388002230-b3768a21c19ed056",
+        "osm-1388002230-b8b16b8eef092bf8",
+        "osm-19269730-aa0ff18a724f16e9",
+        "osm-19269730-e57bb8435e1368e2",
+        "osm-19269730-f1a33fcdf3641c3a",
+        "osm-19269730-3579bc0a971fe158",
+        "osm-19269730-4f4e3379c344e451"
+      ],
+      "attributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "finding": "Modern pontoons and pier roofs (and in c. 1886–1913 an Arsenale boathouse) drawn as 6.2–12.4 m buildings in the water under the housing storey rule.",
+      "source": "findings[0], bakeCorrections[0]",
+      "fix": "PR #281 (I2), bake-i2-corrections.json, cause small-structures: stock that OpenStreetMap tags as a pier or a small structure is no longer carried back under the storey rule or the kept-tall rule in 1500–1913, and no pontoon is drawn in c. 1886 or 1913 because no dated plan or photograph of one was verified.",
+      "evidence": "None of the 7 IDs has a wall in c. 1729 in the decoded tiles; at d8076e22 each stood at 6.2–12.4 m with height_source period-city-typology.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "eastern-castello-before-gardens"
+      ],
+      "attributes": [],
+      "finding": "Open item, not counted as a failure: the eastern tip follows the 1808 register, and the convents Ughi shows there are not traced.",
+      "source": "findings[1]",
+      "fix": "None in I2.",
+      "evidence": "Unchanged at cd803964 and still listed as open in docs/period-city.md.",
+      "outcome": "still open, not counted"
+    }
+  ],
+  "sameCause": {
+    "en": "bake-i2-corrections.json lists 7 Castello features under sameCause.small-structures for c. 1729, the same 7 IDs as above, and none has a wall in c. 1729. Of the 114 carried-back OpenStreetMap walls of the row that data/period-city/osm-tags.json.gz tags, none has a pier, modern-work or small-structure tag in its own outline or its container, so the cause leaves nothing standing in the row.",
+    "it": "bake-i2-corrections.json elenca 7 elementi di Castello in sameCause.small-structures per c. 1729, gli stessi 7 ID indicati sopra, e nessuno ha un muro in c. 1729. Delle 114 sagome OpenStreetMap riportate indietro nella sezione che data/period-city/osm-tags.json.gz classifica, nessuna ha un attributo di pontile, di opera moderna o di piccolo manufatto nella propria sagoma o in quella che la contiene, quindi la causa non lascia nulla in piedi nella sezione."
+  },
+  "visual": {
+    "cameras": [
+      "Castello district overview (12.3528, 45.4355, zoom 14.3, pitch 35, bearing 88)",
+      "Castello boundary approach (12.3414, 45.43433, zoom 16.6, pitch 52, bearing 5)",
+      "Arsenale detailed-site approaches (first, second, third)"
+    ],
+    "closerViews": "Riva and Fondamente Nove from the water at zoom 17.9–18; San Giuseppe di Castello from the south-east.",
+    "observations": "Boundary: open water off the Riva. The closer views show both quays with nothing in the water, and San Giuseppe di Castello and its convent whole. No floating geometry, double roofs or missing landmarks."
+  },
+  "visibleErrors": 0,
+  "verdict": "passed",
+  "checksRun": [
+    "`npm test` on origin/main at cd803964 before the re-check: 755 pass, 0 fail.",
+    "All features of public/city/tiles at zoom 16 decoded with @mapbox/vector-tile, and the tiles of d8076e22 (the I2 base) decoded the same way for the before state.",
+    "Row membership by footprint overlap with data/production-areas.geojson, using identify_buildings() from scripts/city-audit-inventory.py on the output of scripts/city-audit-tiles.mjs, at cd803964 and at d8076e22. Castello walls at cd803964: 1500 3,028; c. 1729 3,090; 1846 3,066; c. 1863 3,085; c. 1886 3,109; 1913 3,096; 1997 1,250; Today 1,254.",
+    "Areas, widths and overlaps in UTM 33N with Shapely 2.2 and pyproj 3.8 against data/period-city/parcels-1846.geojson.gz, data/period-city/osm-tags.json.gz and public/city/revisions.geojson.",
+    "scripts/review-cameras.mjs generateReviewGallery with the plan filtered to the eight Castello rows and the Arsenale detailed site, on a local release build of cd803964 in Chrome at 1280 × 800, plus closer views at zoom 17.6–18 of each re-checked site; 90 images, no capture errors."
+  ],
+  "sourcesOpened": [],
+  "bakeCorrections": [],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final re-check · Castello (Claude)",
+    "date": "2026-11-29",
+    "note": {
+      "en": "The seven modern pontoons and pier roofs that stood in the water off the Riva and the Fondamente Nove as 6–12 m buildings are gone, because I2 no longer carries piers and small structures back under the storey rule. No other carried-back outline of the row carries a pier or small-structure tag, and the boundary camera and closer views of both shores show open water.",
+      "it": "I sette pontili moderni e coperture di imbarcaderi che sorgevano in acqua davanti alla Riva e alle Fondamente Nove come edifici di 6–12 m sono scomparsi, perché I2 non riporta più indietro pontili e piccoli manufatti con la regola dei piani. Nessun’altra sagoma riportata indietro della sezione ha un attributo di pontile o di piccolo manufatto, e l’inquadratura del confine e le viste ravvicinate di entrambe le rive mostrano acqua libera."
+    },
+    "record": "/reviews/district-audits/castello-c1729-independent-final-recheck.json"
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "area": "castello",
+  "edition": "c1886",
+  "key": "castello/c1886",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final re-check · Castello (Claude)",
+  "date": "2026-11-29",
+  "record": "/reviews/district-audits/castello-c1886-independent-final-recheck.json",
+  "note": {
+    "en": "The pontoons, pier roofs and the Arsenale boathouse no longer stand in the water, and 25 of the 26 church-parcel remainders are gone, including the two on parcel 15779 beside the school massing. As in 1846, epfl1808-15793, a sliver of the San Giuseppe di Castello parcel about 2.3 m wide on average, still stands 12.4 m tall along the church, because the Giardini garden surface covers most of the nave. Removing it, and taking the standing church out of the garden surface, needs the next bake.",
+    "it": "I pontili, le coperture degli imbarcaderi e la rimessa per barche dell’Arsenale non sorgono più in acqua, e 25 dei 26 resti di particelle di chiese sono scomparsi, compresi i due sulla particella 15779 accanto al volume della scuola. Come nel 1846, epfl1808-15793, una scheggia della particella di San Giuseppe di Castello larga in media circa 2,3 m, è ancora alta 12,4 m lungo la chiesa, perché la superficie a giardino dei Giardini copre gran parte della navata. Eliminarla, e togliere la chiesa ancora in piedi dalla superficie a giardino, richiede la prossima rigenerazione."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November, by a Claude agent that built neither the row nor its fixes and was not its final reviewer, on origin/main at cd803964 (the I2 bake, PR #281). Only the failed items of the final review, its bake corrections and the features that bake-i2-corrections.json lists for the same cause were re-checked, with no fresh sample. Walls were decoded from the shipped tiles and compared in UTM 33N with the 1808 parcels and the pre-I2 tiles at d8076e22, and the row was viewed from its fixed cameras and closer views on a local release build.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, svolta da un agente Claude che non ha costruito né la sezione né le sue correzioni e non ne è stato il revisore finale, su origin/main a cd803964 (la rigenerazione I2, PR #281). Sono stati riverificati solo i punti non confermati della revisione finale, le sue correzioni dei tasselli e gli elementi che bake-i2-corrections.json elenca per la stessa causa, senza un nuovo campione. I muri sono stati decodificati dai tasselli pubblicati e confrontati in UTM 33N con le particelle del 1808 e con i tasselli precedenti a I2 a d8076e22, e la sezione è stata osservata dalle inquadrature fisse e da viste ravvicinate su una build locale."
+  },
+  "reviewedHead": "cd803964f05b8d91d800f46d1bb85701844d4a86",
+  "rechecks": "/reviews/district-audits/castello-c1886-independent-final.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i2-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "osm-1388002230-b3768a21c19ed056",
+        "osm-1388002230-b8b16b8eef092bf8",
+        "osm-19269730-aa0ff18a724f16e9",
+        "osm-19269730-e57bb8435e1368e2",
+        "osm-19269730-f1a33fcdf3641c3a",
+        "osm-19269730-3579bc0a971fe158",
+        "osm-19269730-4f4e3379c344e451",
+        "osm-1388010550-aa8db0cb9af801a4"
+      ],
+      "attributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "finding": "Modern pontoons and pier roofs (and in c. 1886–1913 an Arsenale boathouse) drawn as 6.2–12.4 m buildings in the water under the housing storey rule.",
+      "source": "findings[0], bakeCorrections[0]",
+      "fix": "PR #281 (I2), bake-i2-corrections.json, cause small-structures: stock that OpenStreetMap tags as a pier or a small structure is no longer carried back under the storey rule or the kept-tall rule in 1500–1913, and no pontoon is drawn in c. 1886 or 1913 because no dated plan or photograph of one was verified.",
+      "evidence": "None of the 8 IDs has a wall in c. 1886 in the decoded tiles; at d8076e22 each stood at 6.2–12.4 m with height_source period-city-typology.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "epfl1808-15742",
+        "epfl1808-15744",
+        "epfl1808-15744-relation-285",
+        "epfl1808-15747",
+        "epfl1808-15747-way-10980",
+        "epfl1808-15747-way-11519",
+        "epfl1808-15752",
+        "epfl1808-15754",
+        "epfl1808-15754-way-3138",
+        "epfl1808-15761",
+        "epfl1808-15762",
+        "epfl1808-15774",
+        "epfl1808-15780-way-2183",
+        "epfl1808-15781",
+        "epfl1808-15783",
+        "epfl1808-15788",
+        "epfl1808-15789",
+        "epfl1808-15805",
+        "epfl1808-15814",
+        "epfl1808-15905",
+        "epfl1808-15957",
+        "epfl1808-16870",
+        "epfl1808-9588",
+        "epfl1808-15779",
+        "epfl1808-15779-way-11028"
+      ],
+      "attributes": [
+        "footprint",
+        "height",
+        "roof"
+      ],
+      "finding": "Remainders of 1808 church, bell-tower and chapel parcels standing as their own walls beside the carried-back church or tower, under the housing storey rule or the parcel’s carried-back eaves.",
+      "source": "findings[1], bakeCorrections[1]",
+      "fix": "PR #281 (I2), cause church-remainders: a parcel that a carried-back church or tower covers by at least half draws no remainder, and cut remainders narrower than 3 m are dropped.",
+      "evidence": "None of these 25 IDs has a wall in c. 1886 in the decoded tiles. In c. 1886 the school massing osm-19269990-5ddc7c024f31b27e covers 407.7 m² of the 449.1 m² parcel 15779 and 146.6 m² of the 172.7 m² parcel 15779-way-11028, so their 41.2 m² and 26.3 m² remainders, neither wider than 3 m anywhere, are dropped as narrow remainders; in 1846, c. 1863 and 1913 nothing covers either parcel and both stand whole (100% and 99% of the outline) with height D and no house façade.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "epfl1808-15793"
+      ],
+      "attributes": [
+        "footprint",
+        "height",
+        "roof"
+      ],
+      "finding": "Listed with the church-parcel remainders: a remainder of the San Giuseppe di Castello church parcel standing as its own wall.",
+      "source": "findings[1], bakeCorrections[1]",
+      "fix": "PR #281 (I2), cause church-remainders; I2 records the wall as kept with height D (12.4 m, CCDCCC).",
+      "evidence": "In the decoded tiles the wall is one piece of 151.8 m² (plus tile-seam slivers) of the 820.9 m² parcel, with a perimeter of 130.6 m, so its mean width (twice the area over the perimeter) is about 2.3 m; an inward offset of 1.5 m leaves only 3.86 m², opening it by 1.5 m keeps 15% of its area, and all of it lies within 3 m of the church outline (OSM way 138803936). It stands at 12.4 m, height D (placeholder), roof C, no house façade, evidence key p153, whose note says it draws a remainder. The geometry is unchanged from d8076e22; I2 changed only the height grade from C to D. The `giardini` surface of public/city/revisions.geojson (garden, 1846–1913) covers 393.8 m² of the parcel and 411.0 m² of the 616.5 m² nave outline (OSM way 820173244), so the carried-back nave osm-8147499120-a7a9c09287ac1c6b covers only 204.2 m² (25%) of the parcel here, against 509.4 m² in 1500 and Today, and the church-remainder rule does not fire. The narrow-remainder test in scripts/period_city/bake.py keeps a part when any of it is wider than 3 m (CUT_HALF_WIDTH = 1.5), which the 3.86 m² core satisfies.",
+      "outcome": "fails",
+      "decision": "Height D now claims nothing and holds. Footprint C and roof C still fail, for the reason the final review gave: a strip about 2.3 m wide on average along the church is a registration offset between the 1808 outline and the modern church, not the 1808 outline, and a pitched roof on it is an artefact. Removing it needs a re-bake (bakeCorrections)."
+    },
+    {
+      "ids": [
+        "castello-arsenale-corderie-c1886"
+      ],
+      "attributes": [],
+      "finding": "Observation, not a failure: footprint B, height C, roof and appearance D with the reason stated.",
+      "source": "findings[2]",
+      "fix": "None needed.",
+      "evidence": "Unchanged at cd803964.",
+      "outcome": "not re-checked"
+    }
+  ],
+  "sameCause": {
+    "en": "bake-i2-corrections.json lists 41 Castello walls under sameCause.parcel-remainders for c. 1886; all 41 were checked and none has a wall in c. 1886. A seeded draw of 12 of the 61 Castello walls under sameCause.register-uses for 1846 (seed rc-cas-register-uses-1846) found each one with height D, no house façade and a note that calls its height a placeholder. Of the 35 church, bell-tower and chapel parcel walls of the row, only epfl1808-15793 is a cut remainder with less than half of its area wider than 3 m; the other four narrow ones are whole small register parcels.",
+    "it": "bake-i2-corrections.json elenca 41 muri di Castello in sameCause.parcel-remainders per c. 1886; tutti i 41 sono stati verificati e nessuno ha un muro in c. 1886. Un’estrazione con seme fisso di 12 dei 61 muri di Castello in sameCause.register-uses per il 1846 (seme rc-cas-register-uses-1846) ha trovato ciascuno con altezza D, senza facciata domestica e con una nota che definisce provvisoria l’altezza. Dei 35 muri su particelle di chiese, campanili e cappelle della sezione, solo epfl1808-15793 è un resto tagliato con meno di metà della superficie più larga di 3 m; gli altri quattro stretti sono piccole particelle intere del catasto.",
+    "smallStructures": {
+      "en": "bake-i2-corrections.json lists 8 Castello features under sameCause.small-structures for c. 1886, the same 8 IDs as above, and none has a wall in c. 1886. Of the 134 carried-back OpenStreetMap walls of the row that data/period-city/osm-tags.json.gz tags, none has a pier, modern-work or small-structure tag in its own outline or its container, so the cause leaves nothing standing in the row.",
+      "it": "bake-i2-corrections.json elenca 8 elementi di Castello in sameCause.small-structures per c. 1886, gli stessi 8 ID indicati sopra, e nessuno ha un muro in c. 1886. Delle 134 sagome OpenStreetMap riportate indietro nella sezione che data/period-city/osm-tags.json.gz classifica, nessuna ha un attributo di pontile, di opera moderna o di piccolo manufatto nella propria sagoma o in quella che la contiene, quindi la causa non lascia nulla in piedi nella sezione."
+    }
+  },
+  "visual": {
+    "cameras": [
+      "Castello district overview (12.3528, 45.4355, zoom 14.3, pitch 35, bearing 88)",
+      "Castello boundary approach (12.3414, 45.43433, zoom 16.6, pitch 52, bearing 5)",
+      "Arsenale detailed-site approaches (first, second, third)"
+    ],
+    "closerViews": "Riva, Fondamente Nove and the Arsenale boathouse from the water; parcel 15779 from the south.",
+    "observations": "Boundary: open water off the Riva; no pontoon is drawn, as the small-structures cause states. Closer views: no boathouse in the Arsenale water. San Giuseppe di Castello is cut by the garden surface as in 1846 (see epfl1808-15793); not visible at the scale of the fixed cameras."
+  },
+  "visibleErrors": 1,
+  "verdict": "corrections-required",
+  "checksRun": [
+    "`npm test` on origin/main at cd803964 before the re-check: 755 pass, 0 fail.",
+    "All features of public/city/tiles at zoom 16 decoded with @mapbox/vector-tile, and the tiles of d8076e22 (the I2 base) decoded the same way for the before state.",
+    "Row membership by footprint overlap with data/production-areas.geojson, using identify_buildings() from scripts/city-audit-inventory.py on the output of scripts/city-audit-tiles.mjs, at cd803964 and at d8076e22. Castello walls at cd803964: 1500 3,028; c. 1729 3,090; 1846 3,066; c. 1863 3,085; c. 1886 3,109; 1913 3,096; 1997 1,250; Today 1,254.",
+    "Areas, widths and overlaps in UTM 33N with Shapely 2.2 and pyproj 3.8 against data/period-city/parcels-1846.geojson.gz, data/period-city/osm-tags.json.gz and public/city/revisions.geojson.",
+    "scripts/review-cameras.mjs generateReviewGallery with the plan filtered to the eight Castello rows and the Arsenale detailed site, on a local release build of cd803964 in Chrome at 1280 × 800, plus closer views at zoom 17.6–18 of each re-checked site; 90 images, no capture errors."
+  ],
+  "sourcesOpened": [
+    "https://api.openstreetmap.org/api/0.6/map",
+    "https://it.wikipedia.org/wiki/Chiesa_di_San_Giuseppe_di_Castello"
+  ],
+  "bakeCorrections": [
+    {
+      "ids": [
+        "epfl1808-15793"
+      ],
+      "related": [
+        "osm-8147499120-a7a9c09287ac1c6b",
+        "epfl1808-15794"
+      ],
+      "editions": [
+        "1846",
+        "c1863",
+        "c1886",
+        "1913"
+      ],
+      "attribute": [
+        "footprint",
+        "roof"
+      ],
+      "cause": "The remainder of the San Giuseppe di Castello church parcel survives the I2 church-remainder rule. The `giardini` garden surface (public/city/revisions.geojson, 1846–1913) covers 411 m² of the 617 m² nave (OSM way 820173244) and 539 m² of the 830 m² church outline (OSM way 138803936), so the carried-back nave covers only 25% of the 1808 parcel, and the narrow-remainder test keeps the sliver along the church, about 2.3 m wide on average, because a 1.5 m inward offset of it leaves 3.86 m². The church never stopped standing: it.wikipedia records that after the Napoleonic suppression the complex passed to the Salesian Visitation nuns, who left in 1912 and gave the convent to the city as a school, and the closer 1846 and 1913 views show the nave cut flat along the garden edge. The garden surface also covers 3,327 m² of the 3,624 m² convent parcel epfl1808-15794.",
+      "fix": "Take the San Giuseppe di Castello church outline (OSM way 138803936) out of the `giardini` surface for 1846–1913, so the carried-back nave stands whole and covers the parcel, and check the convent parcel epfl1808-15794 against the plan revised through 1846 before restoring or keeping it as garden. In scripts/period_city/bake.py, also drop a cut remainder of a church, bell-tower or chapel parcel when opening it by CUT_HALF_WIDTH (a 1.5 m inward offset grown back by 1.5 m) keeps less than half of its area; for epfl1808-15793 the offset leaves 3.86 m² and the opening keeps 15%. Re-bake public/city/tiles and public/roofscape.",
+      "evidence": "Decoded tiles at cd803964 and d8076e22; data/period-city/parcels-1846.geojson.gz; OpenStreetMap API map call of 29 November 2026 over the church (https://api.openstreetmap.org/api/0.6/map, bbox 12.3565,45.4300,12.3583,45.4313); https://it.wikipedia.org/wiki/Chiesa_di_San_Giuseppe_di_Castello."
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final re-check · Castello (Claude)",
+    "date": "2026-11-29",
+    "note": {
+      "en": "The pontoons, pier roofs and the Arsenale boathouse no longer stand in the water, and 25 of the 26 church-parcel remainders are gone, including the two on parcel 15779 beside the school massing. As in 1846, epfl1808-15793, a sliver of the San Giuseppe di Castello parcel about 2.3 m wide on average, still stands 12.4 m tall along the church, because the Giardini garden surface covers most of the nave. Removing it, and taking the standing church out of the garden surface, needs the next bake.",
+      "it": "I pontili, le coperture degli imbarcaderi e la rimessa per barche dell’Arsenale non sorgono più in acqua, e 25 dei 26 resti di particelle di chiese sono scomparsi, compresi i due sulla particella 15779 accanto al volume della scuola. Come nel 1846, epfl1808-15793, una scheggia della particella di San Giuseppe di Castello larga in media circa 2,3 m, è ancora alta 12,4 m lungo la chiesa, perché la superficie a giardino dei Giardini copre gran parte della navata. Eliminarla, e togliere la chiesa ancora in piedi dalla superficie a giardino, richiede la prossima rigenerazione."
+    },
+    "record": "/reviews/district-audits/castello-c1886-independent-final-recheck.json"
+  }
+}
