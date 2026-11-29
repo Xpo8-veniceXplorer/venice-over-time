@@ -1,6 +1,6 @@
 import { Buffer } from 'node:buffer'
 import { readFileSync } from 'node:fs'
-import { URL } from 'node:url'
+import { URL, fileURLToPath } from 'node:url'
 import { gunzipSync } from 'node:zlib'
 import { earlyCoverageRows, earlyEditionIds } from '../src/early-editions.js'
 import { evidenceAttributes } from '../src/evidence-editions.js'
@@ -144,7 +144,7 @@ const periodCity = new URL('../data/period-city/', import.meta.url)
 const readExport = file => JSON.parse(gunzipSync(readFileSync(new URL(file, periodCity))).toString('utf8'))
 const blockEditions = ['c1200', 'c1346']
 const medievalInputs = ['events.json', ...blockEditions.flatMap(eraId => [`blocks-${eraId}.geojson.gz`, `canals-${eraId}.geojson.gz`])]
-  .map(file => new URL(file, periodCity).pathname)
+  .map(file => fileURLToPath(new URL(file, periodCity)))
 
 // The houses, open plots and canals that src/early-block-groups.js draws in c. 1200 and c. 1346. Houses and plots
 // name their area. A canal filled after the edition takes the areas of its event in the register of dated changes.
