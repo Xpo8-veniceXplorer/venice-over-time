@@ -76,3 +76,27 @@ test('the 1913 Camerlenghi wall stands at the surveyed eaves its frontage is fit
       [camerlenghiEaves, 'period-city-persisted', 'arpav-ctrn-edifici', 'C'])
   }
 })
+
+test('the two modern garden ponds draw no water before Today', async () => {
+  const { modernPondIds } = await import('../src/giudecca-water.js')
+  const modern = new VectorTile(new Pbf(Uint8Array.from(readFileSync(new URL('../public/modern/14/8753/5866.pbf', import.meta.url))))).layers.water
+  const ponds = Array.from({ length: modern.length }, (_, i) => modern.feature(i))
+    .filter(feature => modernPondIds.includes(Number(feature.properties.id)))
+  assert.equal(ponds.length, 2)
+  // A point inside each pond, from its first ring's vertex average.
+  const points = ponds.map(feature => {
+    const [ring] = feature.loadGeometry()
+    return { x: ring.reduce((sum, p) => sum + p.x, 0) / ring.length, y: ring.reduce((sum, p) => sum + p.y, 0) / ring.length }
+  })
+  const inside = (point, ring) => ring.reduce((odd, a, i) => {
+    const b = ring[(i + 1) % ring.length]
+    return (a.y > point.y) !== (b.y > point.y) && point.x < (b.x - a.x) * (point.y - a.y) / (b.y - a.y) + a.x ? !odd : odd
+  }, false)
+  // The 1997 dated water keeps no OSM IDs, so it must leave the ponds out itself.
+  const dated = new VectorTile(new Pbf(Uint8Array.from(readFileSync(new URL('../public/city/giudecca-1997-water/14/8753/5866.pbf', import.meta.url))))).layers.water
+  for (const point of points) {
+    const hits = Array.from({ length: dated.length }, (_, i) => dated.feature(i).loadGeometry())
+      .filter(rings => rings.filter(ring => inside(point, ring)).length % 2 === 1)
+    assert.equal(hits.length, 0)
+  }
+})
