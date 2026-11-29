@@ -68,8 +68,8 @@ export const carminiEvidence = {
     },
     height: {
       grade: 'D', sourceIds: [leviText, shaft, cap],
-      note: bi('Levi’s 66 m figure and the modern OSM heights belong to later records. All modeled heights are schematic, including the shaft cornice, belfry deck, roof and statue. The model’s crown stands at about 46 m, the OSM figure, 20 m below Levi’s, so carrying either record back to 1846 cannot raise the grade until a measured height settles the difference.',
-        'I 66 m indicati da Levi e le quote moderne di OSM provengono da fonti successive. Tutte le altezze del modello sono schematiche, comprese quelle di cornice del fusto, piano della cella, copertura e statua. La copertura del modello è a circa 46 m, la quota di OSM, 20 m sotto quella di Levi: riportare al 1846 l’una o l’altra fonte non basta ad alzare il grado finché una misura non chiarisce la differenza.'),
+      note: bi('Levi’s 66 m figure and the modern OSM heights belong to later records. All modeled heights are schematic, including the shaft cornice, belfry deck, roof and statue. The model’s crown stands at about 46 m, the OSM figure, 20 m below Levi’s, and the available sources leave the 1846 height unresolved.',
+        'I 66 m indicati da Levi e le quote moderne di OSM provengono da fonti successive. Tutte le altezze del modello sono schematiche, comprese quelle di cornice del fusto, piano della cella, copertura e statua. La copertura del modello è a circa 46 m, la quota di OSM, 20 m sotto quella di Levi, e le fonti disponibili lasciano incerta l’altezza del 1846.'),
     },
     roof: {
       grade: 'C', sourceIds: [plate, cap],
