@@ -35,6 +35,10 @@ export const giudeccaSources = {
     url: 'https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/72525?f=pjson',
     rights: privateRights,
   },
+  'giudecca-ctrn': {
+    title: bi('Edifici (CTRN), ARPA Veneto (ARPAV) · eaves elevations', 'Edifici (CTRN), ARPA Veneto (ARPAV) · quote di gronda'),
+    url: 'https://gaia.arpa.veneto.it/layers/geonode:v_edifici', rights: bi('CC BY 3.0', 'CC BY 3.0'),
+  },
   'giudecca-fregnan-history': {
     title: bi('Ex Fregnan housing · local history', 'Edilizia ex Fregnan · storia locale'),
     url: 'https://www.conoscerevenezia.it/?p=42609', rights: textRights,
@@ -52,7 +56,7 @@ export const giudeccaSources = {
     },
   ]))),
   ...Object.fromEntries(approved.features.flatMap(({ properties: p }) => [
-    ...(p.ctrnId ? [p.ctrnId] : []), ...(p.heightSurveyIds ?? [])].map(id => [
+    ...(p.ctrnId ? [p.ctrnId] : []), ...(p.heightRecords ?? []).map(([id]) => id)].map(id => [
     ctrnId(id), {
       title: bi(`Edifici (CTRN), ARPA Veneto (ARPAV) · ${id}`, `Edifici (CTRN), ARPA Veneto (ARPAV) · ${id}`),
       url: 'https://gaia.arpa.veneto.it/layers/geonode:v_edifici',
@@ -66,26 +70,26 @@ const metres = (/** @type {number} */ value, /** @type {'en' | 'it'} */ locale) 
   `${locale === 'it' ? String(value).replace('.', ',') : value} m`
 const persistence = bi(' The CTRN survey dates from 2007 or earlier; the August 1996 aerial shows the roof, so persistence to 17 September 1997 is assumed.',
   ' Il rilievo CTRN risale al 2007 o prima; l’ortofoto dell’agosto 1996 mostra la copertura, per cui si presume la permanenza al 17 settembre 1997.')
-/** How each height source reads, with the height and survey IDs filled in. */
+/**
+ * How each height source of scripts/giudecca_1997.py reads. `r` lists the CTRN records as "id (eaves)", the record
+ * that gives the height first, and `n` counts the comparables of an estimate.
+ * @type {Record<string, (h: number, r: Record<'en' | 'it', string>, n: number) => ReturnType<typeof bi>>}
+ */
 const heightNotes = {
-  'ctrn-own': (/** @type {string} */ ids, /** @type {number} */ h) => bi(
-    `The eaves are those of the range’s own CTRN record (${ids}), ${metres(h, 'en')} above the city’s zero plane.${persistence.en}`,
-    `La gronda è quella del record CTRN del corpo stesso (${ids}), a ${metres(h, 'it')} sul piano zero della città.${persistence.it}`),
-  'ctrn-today-wall': (ids, h) => bi(
-    `The eaves are those of the CTRN record ${ids} of the present wall that shares this outline: ${metres(h, 'en')}.${persistence.en}`,
-    `La gronda è quella del record CTRN ${ids} del muro attuale che condivide questa sagoma: ${metres(h, 'it')}.${persistence.it}`),
-  'ctrn-centred': (ids, h) => bi(
-    `The eaves are the lower median of the CTRN records centred in this outline (${ids}): ${metres(h, 'en')}.${persistence.en}`,
-    `La gronda è la mediana inferiore dei record CTRN centrati in questa sagoma (${ids}): ${metres(h, 'it')}.${persistence.it}`),
-  'today-osm-levels': (_, h) => bi(
-    `No CTRN record attaches to this outline. The height, ${metres(h, 'en')}, is the atlas’s estimate for the present wall from its OpenStreetMap storey count, as in the city-1997 pipeline.`,
+  own: (h, r) => bi(`The eaves are those of the range’s own CTRN record, ${r.en}, above the city’s zero plane.${persistence.en}`,
+    `La gronda è quella del record CTRN del corpo stesso, ${r.it}, sul piano zero della città.${persistence.it}`),
+  wall: (h, r) => bi(`The eaves, ${metres(h, 'en')}, are those of the first CTRN record attached to the present wall that shares this outline, the lower median of its records: ${r.en}.${persistence.en}`,
+    `La gronda, ${metres(h, 'it')}, è quella del primo record CTRN associato al muro attuale che condivide questa sagoma, la mediana inferiore dei suoi record: ${r.it}.${persistence.it}`),
+  centred: (h, r) => bi(`The eaves, ${metres(h, 'en')}, are those of the first CTRN record listed, the lower median of the records centred in this outline: ${r.en}.${persistence.en}`,
+    `La gronda, ${metres(h, 'it')}, è quella del primo record CTRN elencato, la mediana inferiore dei record centrati in questa sagoma: ${r.it}.${persistence.it}`),
+  levels: h => bi(`No CTRN record attaches to this outline. The height, ${metres(h, 'en')}, is the atlas’s estimate for the present wall from its OpenStreetMap storey count, as in the city-1997 pipeline.`,
     `Nessun record CTRN corrisponde a questa sagoma. L’altezza, ${metres(h, 'it')}, è la stima dell’atlante per il muro attuale dal numero di piani di OpenStreetMap, come nella procedura della città del 1997.`),
-  'today-ctrn-block-median': (_, h) => bi(
-    `No CTRN record attaches to this outline. The height, ${metres(h, 'en')}, is the median surveyed eaves of nearby buildings in the same block, the atlas’s estimate for the present wall.`,
-    `Nessun record CTRN corrisponde a questa sagoma. L’altezza, ${metres(h, 'it')}, è la mediana delle gronde rilevate degli edifici vicini dello stesso isolato, la stima dell’atlante per il muro attuale.`),
-  'group-median': (_, h) => bi(
-    `No CTRN record or present wall attaches to this outline. The height, ${metres(h, 'en')}, is the median measured eaves of the other Sacca Fisola housing blocks in this layer.`,
-    `Nessun record CTRN o muro attuale corrisponde a questa sagoma. L’altezza, ${metres(h, 'it')}, è la mediana delle gronde misurate degli altri edifici residenziali di Sacca Fisola in questo strato.`),
+  block: (h, r) => bi(`No CTRN record is centred in this outline. The height, ${metres(h, 'en')}, is the atlas’s estimate for the present wall: the median surveyed eaves of nearby buildings in its block, ${r.en}.`,
+    `Nessun record CTRN è centrato in questa sagoma. L’altezza, ${metres(h, 'it')}, è la stima dell’atlante per il muro attuale: la mediana delle gronde rilevate degli edifici vicini del suo isolato, ${r.it}.`),
+  church: (h, r, n) => bi(`Inferred from type. No present wall shares this outline, and the one CTRN record centred in it (2812722, 6.99 m) cannot be assigned to a part of the church. The height, ${metres(h, 'en')}, is the lower median CTRN eaves of the ${n} church walls in the city with a CTRN record, the pipeline’s rule for a church without its own record.`,
+    `Dedotta dal tipo. Nessun muro attuale condivide questa sagoma, e l’unico record CTRN centrato in essa (2812722, 6,99 m) non si può attribuire a una parte della chiesa. L’altezza, ${metres(h, 'it')}, è la mediana inferiore delle gronde CTRN dei ${n} muri di chiese della città che hanno un record CTRN, la regola della procedura per una chiesa senza record proprio.`),
+  group: (h, r, n) => bi(`No CTRN record or present wall attaches to this outline. The height, ${metres(h, 'en')}, is the median measured eaves of the other ${n} Sacca Fisola housing blocks in this layer.`,
+    `Nessun record CTRN o muro attuale corrisponde a questa sagoma. L’altezza, ${metres(h, 'it')}, è la mediana delle gronde misurate degli altri ${n} edifici residenziali di Sacca Fisola in questo strato.`),
 }
 const flatCap = bi('The roof is drawn as a flat cap at the eaves over the roof outline that the August 1996 aerial shows. Its pitch, ridge and covering are not drawn.',
   'La copertura è disegnata come un piano alla quota di gronda sulla sagoma del tetto visibile nell’ortofoto dell’agosto 1996. Pendenza, colmo e manto non sono disegnati.')
@@ -95,7 +99,8 @@ function sourcesFor(p, keys) {
     switch (key) {
       case 'osm': return [...(p.osm ?? []).map(osmId), ...(p.ownershipSource ? ['giudecca-osm'] : [])]
       case 'ctrn': return [ctrnId(p.ctrnId)]
-      case 'ctrn-height': return (p.heightSurveyIds ?? []).map(ctrnId)
+      case 'ctrn-height': return (p.heightRecords ?? []).map(([id]) => ctrnId(id))
+      case 'ctrn-layer': return ['giudecca-ctrn']
       case 'cgr-1999': return ['veneto-1999-strip45']
       case 'landsat': return ['1997']
       case 'junghans-existing': return ['junghans-existing-plan']
@@ -114,11 +119,12 @@ export function giudeccaEvidence(id) {
     let sourceIds = unset ? [] : sourcesFor(p, p.sources[attr])
     let detail = note
     if (unset) detail = grade === 'N' ? bi('Not applicable to this surface.', 'Non applicabile a questa superficie.')
-      : p.heightNote ?? bi('Unresolved for 17 September 1997. The map shows a flat plan.',
+      : bi('Unresolved for 17 September 1997. The map shows a flat plan.',
         'Da verificare per il 17 settembre 1997. La mappa mostra la sagoma in pianta.')
     if (extruded && attr === 'height') {
-      detail = heightNotes[/** @type {keyof typeof heightNotes} */ (p.heightSource)]((p.heightSurveyIds ?? []).join(', '), p.heightM)
-      sourceIds = sourcesFor(p, [...(p.heightSurveyIds?.length ? ['ctrn-height'] : ['osm']), 'aima'])
+      const listed = (/** @type {'en' | 'it'} */ locale) => (p.heightRecords ?? []).map(([id, eaves]) => `${id} (${metres(Number(eaves), locale)})`).join(', ')
+      detail = heightNotes[p.heightSource](p.heightM, bi(listed('en'), listed('it')), p.heightCount)
+      sourceIds = sourcesFor(p, [p.heightRecords ? 'ctrn-height' : p.heightSource === 'levels' ? 'osm' : 'ctrn-layer', 'aima'])
     }
     if (extruded && attr === 'roof') {
       detail = flatCap

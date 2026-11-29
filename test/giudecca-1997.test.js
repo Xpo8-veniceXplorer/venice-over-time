@@ -24,7 +24,7 @@ test('all approved Giudecca forms keep exact geometry, one edition, and bilingua
       ...Object.fromEntries(Object.entries(p.grades).map(([attr, grade]) => ['grade_' + attr, grade])),
       ...(p.heightM != null ? { height: p.heightM, base: 0 } : {}),
     })
-    if (p.kind !== 'building' || id === 'giudecca-building-osm-410344929') {
+    if (p.kind !== 'building') {
       assert.equal(p.heightM, null, id)
       assert.equal(p.roof, null, id)
     } else {
@@ -41,8 +41,15 @@ test('all approved Giudecca forms keep exact geometry, one edition, and bilingua
     assert.deepEqual(Object.fromEntries(Object.entries(record.attributes).map(([attr, { grade }]) => [attr, grade])), p.grades, id)
     if (p.heightM != null) {
       // The height card names its CTRN records, or the estimate it falls back to, in both languages.
-      for (const id of p.heightSurveyIds ?? []) assert.ok(record.attributes.height.note.en.includes(id), id)
-      assert.ok(record.attributes.height.note.it.includes(String(p.heightM).replace('.', ',')), id)
+      // The first record listed gives the height; the card lists every record with its eaves.
+      if (p.heightRecords) assert.equal(p.heightRecords[0][1], p.heightSource === 'block' ? p.heightRecords[0][1] : p.heightM, id)
+      for (const [record, eaves] of p.heightRecords ?? []) {
+        assert.ok(record && record.length > 0, id)
+        assert.ok(featureEvidence('1997', id).attributes.height.note.en.includes(`${record} (${eaves} m)`), id)
+        assert.ok(featureEvidence('1997', id).attributes.height.sourceIds.includes('giudecca-ctrn-' + record), id)
+      }
+      assert.ok(['own', 'wall', 'centred', 'levels', 'block', 'church', 'group'].includes(p.heightSource), id)
+      assert.ok(record.attributes.height.note.it.includes(String(p.heightM).replace('.', ',') + ' m'), id)
       assert.ok(record.attributes.height.sourceIds.length > 0, id)
       assert.match(record.attributes.roof.note.en, /flat cap at the eaves/)
     }
