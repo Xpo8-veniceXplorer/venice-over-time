@@ -1,0 +1,108 @@
+{
+  "area": "santa-croce",
+  "edition": "1913",
+  "key": "santa-croce/1913",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final re-check after I5 · santa-croce (Claude)",
+  "date": "2026-11-29",
+  "record": "/reviews/district-audits/santa-croce-1913-independent-final-recheck-i5.json",
+  "note": {
+    "en": "After I5 the San Simeon Piccolo portico and rotunda carry the dated 1718–38 rebuilding again in 1913, at their earlier 18.8 m and 30 m, and their cards no longer say that less than half of each outline lies on 1808 records, where 80% and 98% does. Their date is graded B on Corner (1758) and the encyclopaedia, but the cards cited only the encyclopaedia and asked for corroboration, so this re-check’s reader fix cites Corner beside it and says that the date rests on two independent sources. No other wall in the row changed for that cause, and the San Nicola da Tolentino walls, raised to B for the same reason, now cite Corner too.",
+    "it": "Dopo I5 il portico e la rotonda di San Simeon Piccolo riportano di nuovo nel 1913 la ricostruzione datata del 1718–38, ai precedenti 18,8 m e 30 m, e le loro schede non dicono più che meno della metà di ciascuna sagoma ricade su record del 1808, mentre ne ricade l’80% e il 98%. La data ha grado B sulla base di Corner (1758) e dell’enciclopedia, ma le schede citavano solo l’enciclopedia e chiedevano una conferma, perciò la correzione del lettore di questa riverifica cita Corner accanto ad essa e indica che la data poggia su due fonti indipendenti. Nessun altro muro della riga è cambiato per quella causa, e anche i muri di San Nicola da Tolentino, portati a B per lo stesso motivo, citano ora Corner."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 and the coordinator’s I5 note of the one item still failing in i4-followups-recheck.json (bakeCorrections[0]), after I5’s bake (PR #325, merge 7a16e7ac), with no fresh sample of the row. The reviewer, a Claude agent, built neither I5 nor this row and wrote none of its earlier records. The city tiles at zooms 12–16 and the roofscape were decoded at 7a16e7ac and at its first parent 753639d2, the cards were rendered in English and Italian from the reader’s own modules in Node, the cover shares were measured in UTM 33N with shapely 2.2.0 and pyproj 3.8.0, and the walls were viewed in the built app in Chrome.",
+    "it": "È una riverifica, secondo la regola 4 del proprietario e la nota I5 del coordinatore, dell’unica voce ancora non superata in i4-followups-recheck.json (bakeCorrections[0]), dopo la rielaborazione I5 (PR #325, merge 7a16e7ac), senza un nuovo campione della riga. Il revisore, un agente Claude, non ha realizzato né I5 né questa riga e non ha scritto nessuno dei suoi record precedenti. Le tessere della città ai livelli di zoom 12–16 e le coperture sono state decodificate a 7a16e7ac e al suo primo genitore 753639d2, le schede sono state generate in inglese e in italiano dai moduli del lettore in Node, le quote di copertura sono state misurate in UTM 33N con shapely 2.2.0 e pyproj 3.8.0 e i muri sono stati osservati nell’applicazione compilata, in Chrome."
+  },
+  "reviewedHead": "7a16e7ac602235d2569ffd74bab1479187b0af0f",
+  "baseline": "753639d2",
+  "bake": "I5, PR #325, merge 7a16e7ac602235d2569ffd74bab1479187b0af0f",
+  "rechecks": "/reviews/district-audits/i4-followups-recheck.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i5-corrections.json",
+  "checked": [
+    {
+      "item": 1,
+      "id": "san-simeon-1913-event-and-heights",
+      "outcome": "holds",
+      "ids": [
+        "osm-20804300-0bbe2e9068a1bad4",
+        "osm-8154422150-df3a776b84ba4d50"
+      ],
+      "source": "i4-followups-recheck.json bakeCorrections[0]; bake-i5-corrections.json entries[9] (cause kept-dated-site)",
+      "evidence": "In 1913 both walls now carry event_ids san-simeon-piccolo-rebuilt and height_source period-city-persisted under records f25 and f26, as entries[9] lists; on 753639d2 they carried period-city-kept and no event. The portico stands at 18.8 m (height_method arpav-ctrn-edifici) under a cap at 19.75 m, and the rotunda at 30 m (osm-height) under tiers at 30.95 and 31.8 m, as before. Both grade CCCCCB: position, footprint, height, roof and appearance C, and date B from the event. Zooms 12, 13, 14, 15 and 16 carry the same values. In 1846–c. 1886 the same walls keep records e6 and e7 with the event, now CCCCCB as well."
+    },
+    {
+      "item": 2,
+      "id": "san-simeon-1913-cards",
+      "outcome": "holds",
+      "ids": [
+        "osm-20804300-0bbe2e9068a1bad4",
+        "osm-8154422150-df3a776b84ba4d50"
+      ],
+      "source": "i4-followups-recheck.json bakeCorrections[0]",
+      "evidence": "featureCard() in English and Italian: the f25 and f26 notes say that the modern outline stands for a building first drawn in an earlier edition, at its Today height on the assumption that it persisted, and that San Simeon Piccolo rebuilt as a domed rotunda (1718–1738) dates it. Neither card, in either language, says that less than half of the outline lies on 1808 records. Measured again on the 1913 tiles: 80% of the portico and 98% of the rotunda lie on 1808 parcels, 47% and 85% of them on epfl1808-15932, which the event retires. The San Simeon 1913 evidence section still gives 18.8 m as the present CTRN eaves and 30 m as the present OpenStreetMap height, carried back on the assumption that the church of 1718–38 persisted, with the October 1912 autochromes A 4 011 and A 4 029."
+    },
+    {
+      "item": 3,
+      "id": "san-simeon-date-citation",
+      "outcome": "fixed in this re-check",
+      "ids": [
+        "osm-20804300-0bbe2e9068a1bad4",
+        "osm-8154422150-df3a776b84ba4d50"
+      ],
+      "source": "bake-i5-corrections.json entries[9] and [11]; data/period-city/events.json, san-simeon-piccolo-rebuilt",
+      "evidence": "The date rows graded B, which the source audit gave the event on Flaminio Corner, Notizie storiche (Padova, 1758), p. 386, beside the encyclopaedia, but cited only Wikipedia (it), and the dated changes labelled the event “Primary record or independent corroboration needed”. The bake cites one source per event, its primary record or else its first linked secondary source (scripts/period_city/bake.py, cited), so Corner never reached the card. The reader now cites Corner (src/event-corroboration.js, read by src/pipeline-evidence.js) beside the encyclopaedia on the date row and in the dated changes, and labels the event “Two independent sources” (“Due fonti indipendenti”). test/event-corroboration.test.js renders both 1913 cards and the 1846 rotunda card in both languages. The Corner item resolves on archive.org and its metadata give the 1758 Notizie storiche; the page reading is the source audit’s, recorded in events.json, and was not reopened here."
+    },
+    {
+      "item": 4,
+      "id": "kept-dated-site-same-cause",
+      "outcome": "holds",
+      "source": "bake-i5-corrections.json entries[9]",
+      "evidence": "Across every zoom-16 feature between 753639d2 and 7a16e7ac, the kept-dated-site cause changed exactly these two wall–editions. Every changed wall–edition of the bake is listed in bake-i5-corrections.json, and every listed one changed."
+    },
+    {
+      "item": 5,
+      "id": "event-dates-in-1913",
+      "outcome": "holds with the fix of item 3",
+      "ids": [
+        "osm-1388417330-5e41a04c513e187e",
+        "osm-1388427630-ad93f98f5abd95ec",
+        "osm-560545670-ae58b7dfd61f483f",
+        "osm-8175457232-e2c174e57015bd83"
+      ],
+      "source": "bake-i5-corrections.json entries[11] (cause event-sources)",
+      "evidence": "The source audit raised san-simeon-piccolo-rebuilt (two more walls in 1913) and san-nicola-da-tolentino-built (15 walls) from C to B. Tiles and cards show B. With the fix each cites Corner, p. 386 and p. 409, beside the encyclopaedia; the first two IDs are San Simeon walls and the last two San Nicola da Tolentino walls of the 15."
+    }
+  ],
+  "visual": {
+    "cameras": [
+      "San Simeon Piccolo in 1913 and 1846 (12.3225, 45.4406, zoom 18, pitch 55, bearing 215)"
+    ],
+    "findings": "The portico and rotunda stand on the fondamenta opposite the station with one roof each, as in 1846, and the iron Scalzi bridge stands in 1913. No floating or water-borne geometry, doubled roof or missing landmark was seen, and the page logged no errors.",
+    "screenshotsCommitted": false
+  },
+  "visibleErrors": 0,
+  "verdict": "passed",
+  "checksRun": [
+    "At 7a16e7ac, before any edit: npm run lint and npm run typecheck pass, npm test gives 802 pass and 0 fail, and npm run build passes.",
+    "Zoom 12–16 city tiles and the roofscape decoded with @mapbox/vector-tile and pbf at 7a16e7ac and at 753639d2 (git archive).",
+    "featureCard() imported from src/review-reader.js and run in Node 22 for both walls in 1846, c. 1886 and 1913, in English and Italian.",
+    "Python with shapely 2.2.0 and pyproj 3.8.0 measured the 1808 cover against data/period-city/parcels-1846.geojson.gz.",
+    "npm run build, then vite preview on 127.0.0.1 and Playwright with the installed Chrome took the San Simeon views, which are not committed."
+  ],
+  "sourcesOpened": [
+    "https://archive.org/details/notiziestoriched00corn/page/n455/mode/1up"
+  ],
+  "bakeCorrections": [],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final re-check after I5 · santa-croce (Claude)",
+    "date": "2026-11-29",
+    "note": {
+      "en": "After I5 the San Simeon Piccolo portico and rotunda carry the dated 1718–38 rebuilding again in 1913, at their earlier 18.8 m and 30 m, and their cards no longer say that less than half of each outline lies on 1808 records, where 80% and 98% does. Their date is graded B on Corner (1758) and the encyclopaedia, but the cards cited only the encyclopaedia and asked for corroboration, so this re-check’s reader fix cites Corner beside it and says that the date rests on two independent sources. No other wall in the row changed for that cause, and the San Nicola da Tolentino walls, raised to B for the same reason, now cite Corner too.",
+      "it": "Dopo I5 il portico e la rotonda di San Simeon Piccolo riportano di nuovo nel 1913 la ricostruzione datata del 1718–38, ai precedenti 18,8 m e 30 m, e le loro schede non dicono più che meno della metà di ciascuna sagoma ricade su record del 1808, mentre ne ricade l’80% e il 98%. La data ha grado B sulla base di Corner (1758) e dell’enciclopedia, ma le schede citavano solo l’enciclopedia e chiedevano una conferma, perciò la correzione del lettore di questa riverifica cita Corner accanto ad essa e indica che la data poggia su due fonti indipendenti. Nessun altro muro della riga è cambiato per quella causa, e anche i muri di San Nicola da Tolentino, portati a B per lo stesso motivo, citano ora Corner."
+    },
+    "record": "/reviews/district-audits/santa-croce-1913-independent-final-recheck-i5.json"
+  }
+}

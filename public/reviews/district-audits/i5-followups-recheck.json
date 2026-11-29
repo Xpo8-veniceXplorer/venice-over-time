@@ -1,0 +1,738 @@
+{
+  "id": "i5-followups-recheck",
+  "kind": "follow-up re-check",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent follow-up re-check after I5 (Claude)",
+  "date": "2026-11-29",
+  "record": "/reviews/district-audits/i5-followups-recheck.json",
+  "note": {
+    "en": "Of the 31 accepted area–editions that I5’s bake (PR #325, merge 7a16e7ac) touched, 29 hold and Castello 1500 and c. 1729 need corrections, and Santa Croce 1913 now passes. In those two rows the bake still carries back the present San Giorgio dei Greci (built 1539–73), Sant’Antonin (rebuilt and consecrated in 1680) and the Pietà (built 1745–60) at grade C on the assumption that they persisted, the case I5 corrected for San Moisè and San Fantin. The other same-cause parts, the Rialto cutout and its two parcels, and the 126 dated-event changes match I5’s record and their evidence, and this re-check’s reader fix makes the cards of the four events that the source audit raised to B cite the account that raised them.",
+    "it": "Delle 31 aree–edizioni accettate interessate dalla rielaborazione I5 (PR #325, merge 7a16e7ac), 29 reggono, Castello 1500 e 1729 circa richiedono correzioni e Santa Croce 1913 ora supera la verifica. In quelle due righe la rielaborazione riporta ancora indietro San Giorgio dei Greci (costruita nel 1539–73), Sant’Antonin (ricostruita e consacrata nel 1680) e la Pietà (costruita nel 1745–60) nella forma attuale, con grado C, supponendo che fossero già in piedi: è il caso che I5 ha corretto per San Moisè e San Fantin. Le altre parti con la stessa causa, il ritaglio di Rialto con le sue due particelle e le 126 modifiche degli eventi datati concordano con il record di I5 e con le loro evidenze, e la correzione del lettore di questa riverifica fa citare alle schede dei quattro eventi che la verifica delle fonti ha portato a B la fonte che li ha portati a B."
+  },
+  "method": {
+    "en": "A follow-up re-check, under owner rule 4, of the four I5 items the coordinator named, with no fresh sample of the rows. The reviewer, a Claude agent, built neither I5, the source audit, F-RIALTO2 nor any of these rows. The city tiles at every zoom and the roofscape were decoded at 7a16e7ac and at its first parent 753639d2, the cards were rendered from the reader’s own modules in Node, and the geometry was measured in UTM 33N with shapely 2.2.0 and pyproj 3.8.0 against the CTRN survey, the 1808 parcels and the cutout polygon. Construction dates were read in the Italian Wikipedia revisions cited, OpenStreetMap container names in the API, and the changed places were viewed in the built app in Chrome.",
+    "it": "È una verifica di seguito, secondo la regola 4 del proprietario, delle quattro voci di I5 indicate dal coordinatore, senza un nuovo campione delle righe. Il revisore, un agente Claude, non ha realizzato né I5, né la verifica delle fonti, né F-RIALTO2, né alcuna di queste righe. Le tessere della città a ogni livello di zoom e le coperture sono state decodificate a 7a16e7ac e al suo primo genitore 753639d2, le schede sono state generate dai moduli del lettore in Node e la geometria è stata misurata in UTM 33N con shapely 2.2.0 e pyproj 3.8.0 rispetto al rilievo CTRN, alle particelle del 1808 e al poligono del ritaglio. Le date di costruzione sono state lette nelle revisioni di Wikipedia in italiano citate, i nomi dei contenitori nell’API di OpenStreetMap, e i luoghi modificati sono stati osservati nell’applicazione compilata, in Chrome."
+  },
+  "reviewedHead": "7a16e7ac602235d2569ffd74bab1479187b0af0f",
+  "baseline": "753639d2",
+  "rechecks": "/reviews/district-audits/bake-i5-corrections.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i5-corrections.json",
+  "checked": [
+    {
+      "item": 1,
+      "id": "santa-croce-1913",
+      "outcome": "holds after this re-check’s citation fix",
+      "rows": [
+        "santa-croce/1913"
+      ],
+      "ids": [
+        "osm-20804300-0bbe2e9068a1bad4",
+        "osm-8154422150-df3a776b84ba4d50"
+      ],
+      "source": "i4-followups-recheck.json bakeCorrections[0]; bake-i5-corrections.json entries[9]",
+      "evidence": "See santa-croce-1913-independent-final-recheck-i5.json. In 1913 both walls carry san-simeon-piccolo-rebuilt and period-city-persisted at 18.8 and 30 m, CCCCCB, their cards give the right reason, and 80% and 98% of their outlines lie on 1808 parcels. Their date B now cites Corner (1758) beside the encyclopaedia."
+    },
+    {
+      "item": 2,
+      "id": "tagged-roofs-same-cause",
+      "outcome": "holds, except the persistence of three Castello churches in 1500 and c. 1729",
+      "rows": [
+        "castello/1500–today",
+        "san-polo/1500–today",
+        "cannaregio/1997",
+        "cannaregio/today"
+      ],
+      "source": "bake-i5-corrections.json sameCause[\"tagged-roofs\"]; data/period-city/tagged-roofs.json; data/period-city/modern-summary.json taggedRoofs",
+      "evidence": "All ten parts match sameCause in every edition: the wall stands at the listed eaves with height_method osm-roof-height (San Girolamo: arpav-ctrn-edifici), the tagged form and rise, and the listed grades and key; zooms 12–16 agree. The overview cap stands at the eaves plus 0.95 m, or at the top where the rise is lower (Sant’Antonin, 0.5 m hip, no ridge), and the ridge tier reaches the top where the part has one; San Giacomo’s 19.7 m² part has no ridge tier because the bake draws none on outlines that narrow, as before I5. Each roofscape mesh runs from the eaves plus 0.13 m to the eaves plus the tagged rise plus 0.13 m, one roof per part. For each part the rule’s own-record test was redone: only San Girolamo has its own CTRN record, and every other part fails it for the reason given in parts. Each card, in English and Italian, cites the way version, gives the total, the roof and the eaves, says inferred and graded C, and from 1500 to 1913 calls the height the Today estimate on the assumption that the structure persisted.",
+      "parts": [
+        {
+          "id": "osm-1388008450-59c22f88965268a4",
+          "church": "San Giorgio dei Greci",
+          "container": "way/138801661",
+          "rows": "castello/1500–today",
+          "way": "814621832 v2",
+          "tag": "21 m with a 3 m gabled roof",
+          "eaves": 18,
+          "decision": "tagged height less roof:height",
+          "ctrn": "CTRN 2852014 (18.73 m) covers 76% of the part, but its centroid lies outside it, so it is not the part’s own record; the eaves stand 0.73 m below it",
+          "built": "Built 1539–1573 (Sante Lombardo, then Giannantonio Chiona); the Greek community asked for land in 1511 and held its first mass in a provisional church in 1527",
+          "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Giorgio_dei_Greci&oldid=152557800",
+          "persistence": "fails in 1500, holds from c. 1729"
+        },
+        {
+          "id": "osm-176512910-bf6d2e6eb798252d",
+          "church": "Santa Maria della Pietà",
+          "container": "way/138803298",
+          "rows": "castello/1500–today",
+          "way": "814725372 v2",
+          "tag": "25 m with a 5 m gabled roof",
+          "eaves": 20,
+          "decision": "tagged height less roof:height",
+          "ctrn": "CTRN 2853405 (21.07 m) is centred in the part and covers 57% of it, but only 35% of the record lies inside it; the eaves stand 1.07 m below it",
+          "built": "Built 1745–1760 to Giorgio Massari’s design, façade completed 1906; the earlier church stood beside the present one",
+          "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_della_Piet%C3%A0_(Venezia)&oldid=143877905",
+          "persistence": "fails in 1500 and c. 1729, holds from 1846"
+        },
+        {
+          "id": "osm-20223010-1368ab04c2601d96",
+          "church": "Santa Maria Formosa",
+          "container": "way/138804512",
+          "rows": "castello/1500–today",
+          "way": "814248529 v2",
+          "tag": "14.5 m with a 2 m gabled roof",
+          "eaves": 12.5,
+          "decision": "tagged height less roof:height",
+          "ctrn": "CTRN 2853678 (12.66 m) covers 96% of the part, but its centroid lies outside it and it sets osm-20223010-9487c7fe7c4ebbef; the eaves stand 0.16 m below it",
+          "built": "Rebuilt by Mauro Codussi from 1492, partly keeping the earlier Greek-cross plan; façades of 1542 and 1604",
+          "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_Formosa&oldid=151447677",
+          "persistence": "holds in every edition at C; the source gives no completion date for Codussi’s works"
+        },
+        {
+          "id": "osm-20223010-fa7fb78ec971787e",
+          "church": "Santa Maria Formosa",
+          "container": "way/138804512",
+          "rows": "castello/1500–today",
+          "way": "1287828384 v1",
+          "tag": "14.5 m with a 2 m gabled roof",
+          "eaves": 12.5,
+          "decision": "tagged height less roof:height",
+          "ctrn": "CTRN 2853678 (12.66 m) covers 55% of the part, with its centroid outside it; the eaves stand 0.16 m below it",
+          "built": "As for the part above",
+          "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_Formosa&oldid=151447677",
+          "persistence": "holds in every edition at C"
+        },
+        {
+          "id": "osm-8134516540-248d4f5d023eafd2",
+          "church": "Santi Giovanni e Paolo",
+          "container": "way/153483298",
+          "rows": "castello/1500–today",
+          "way": "814328616 v1",
+          "tag": "36 m with a 3 m gabled roof",
+          "eaves": 33,
+          "decision": "tagged height less roof:height",
+          "ctrn": "CTRN 2851665 (33.75 m) is centred in the part and covers 67% of it, but only 25% of the record lies inside it; the eaves stand 0.75 m below it",
+          "built": "Works closed in 1343; consecrated on 14 November 1430",
+          "source": "https://it.wikipedia.org/w/index.php?title=Basilica_dei_Santi_Giovanni_e_Paolo_(Venezia)&oldid=152541407",
+          "persistence": "holds in every edition"
+        },
+        {
+          "id": "osm-8146268370-efcb2c4c6a788de1",
+          "church": "Sant’Antonin",
+          "container": "way/370395380",
+          "rows": "castello/1500–today",
+          "way": "814626837 v2",
+          "tag": "16 m with a 0.5 m hipped roof",
+          "eaves": 15.5,
+          "decision": "tagged height less roof:height",
+          "ctrn": "CTRN 2850584 (14.53 m) covers 86% of the part, but its centroid lies outside it; the eaves stand 0.97 m above it",
+          "built": "Completely rebuilt in the second half of the seventeenth century to a design attributed to Longhena and consecrated in 1680; de’ Barbari’s 1500 view shows the earlier three-aisled church",
+          "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Sant%27Antonin&oldid=149764512",
+          "persistence": "fails in 1500, holds from c. 1729"
+        },
+        {
+          "id": "osm-20223010-115186f48580ea23",
+          "church": "San Zaccaria",
+          "container": "way/162035005",
+          "rows": "castello/1997–today",
+          "way": "814293525 v1",
+          "tag": "15 m with a 2 m gabled roof",
+          "eaves": 13,
+          "decision": "tagged height less roof:height",
+          "ctrn": "CTRN 2853379 (10.15 m) covers 87% of the part, but only 28% of the record lies inside it and it sets osm-4492680980-1e67d12be4ea52a7; the eaves stand 2.85 m above that larger unit, and the card says that no survey record measures the part on its own",
+          "built": "Drawn in 1997 and Today only",
+          "persistence": "not carried back"
+        },
+        {
+          "id": "osm-20223010-e052f24780c30191",
+          "church": "San Giacomo di Rialto",
+          "container": "way/138800508",
+          "rows": "san-polo/1500–today",
+          "way": "815520514 v1",
+          "tag": "15 m with a 1.5 m gabled roof across the part",
+          "eaves": 13.5,
+          "decision": "tagged height less roof:height",
+          "ctrn": "A 19.7 m² part: CTRN 2850018 (10.03 m) covers 73% of it and CTRN 2850022 (14.52 m) 24%, neither centred in it; the part rises above the church eaves that 2850018 records",
+          "built": "First certain mention 1152, consecrated 1177; restored in 1531 and 1601",
+          "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Giacomo_di_Rialto&oldid=153496219",
+          "persistence": "holds in every edition at C; the 1531 and 1601 restorations may have altered the part, which the card’s persistence assumption covers"
+        },
+        {
+          "id": "osm-8154422150-0217af1ded36a8b9",
+          "church": "Frari, nave",
+          "container": "way/138841819",
+          "rows": "san-polo/1500–today",
+          "way": "815442226 v1",
+          "tag": "30 m with a 5 m gabled roof",
+          "eaves": 25,
+          "decision": "tagged height less roof:height",
+          "ctrn": "CTRN 2840523 is centred in the nave and covers 70% of it, but only 46% of the record lies inside it, so it is not the part’s own record; it gives eaves of 27.3 m on the bake’s scale and 25.52 m above its 1.78 m foot, against the drawn 25 m",
+          "built": "Works from about 1330, façade finished 1440, consecrated 27 May 1492",
+          "source": "https://it.wikipedia.org/w/index.php?title=Basilica_di_Santa_Maria_Gloriosa_dei_Frari&oldid=152583430",
+          "persistence": "holds in every edition"
+        },
+        {
+          "id": "osm-1741865510-3e7b1bafeec1c5dd",
+          "church": "San Girolamo",
+          "container": "way/138841903",
+          "rows": "cannaregio/1997–today",
+          "way": "816252859 v1",
+          "tag": "22 m with a 3 m gabled roof",
+          "eaves": 19.59,
+          "decision": "eaves of CTRN 2827781",
+          "ctrn": "Its own record: CTRN 2827781 is centred in the part, 87% of it lies inside, it covers 63% of the part and sets no other wall; the wall stands at its 19.59 m eaves, graded C as the atlas publishes CTRN carried forward",
+          "built": "Drawn in 1997 and Today only",
+          "persistence": "not carried back"
+        }
+      ]
+    },
+    {
+      "item": 3,
+      "id": "rialto-cutout",
+      "outcome": "holds",
+      "rows": [
+        "san-polo/1846",
+        "san-polo/c1863",
+        "san-polo/c1886",
+        "san-polo/1913"
+      ],
+      "ids": [
+        "epfl1808-6700",
+        "epfl1808-6701"
+      ],
+      "source": "bake-i5-corrections.json entries[10]; data/period-city/rialto-cutout.json",
+      "evidence": "At zooms 14, 15 and 16 no wall, roof or ridge tier of any edition overlaps the 1,417.9 m² cutout polygon by more than 0.01 m², before or after I5. At zoom 16 the nearest walls stand 0.19 m off in 1500, c. 1729 and 1997 (osm-20223010-54bfc881731a438c), 0.19 m in 1846–1913 (epfl1808-6700) and 0.05 m in Today (ctrn-2847779-7af0516f14ca3c0f). The coarser overview tiles, generalized from the same walls, overlap it slightly, identically before and after I5: at zoom 12 epfl1808-6698, -6699, -6700 and -6702 in 1846–1913 and osm-20658890-e99fc06af358a4aa in 1500, c. 1729, 1997 and Today by 0.22–0.73 m², and at zoom 13 ctrn-2847779-7af0516f14ca3c0f in Today by 0.84 m² and epfl1808-6702 in 1846–1913 by 0.03 m². At zoom 16, in 1846–1913, epfl1808-6700 grows from 24.00 to 24.75 m² and epfl1808-6701 from 19.56 to 20.36 m², against 1808 outlines of 24.59 and 20.20 m²: 0.26 and 0.27 m² of the tile outlines lie outside the 1808 outlines and 0.11 m² of each 1808 outline outside the tile, the rounding of the tiles, a net difference of 0.15 and 0.17 m². They stand 0.19 and 0.54 m from the cutout and keep 15.5 m, CCCCCC, record p20 and casa-a-schiera. These two outlines are the only geometry the cutout changed at zoom 16; at zoom 15 they grow likewise, and at zooms 12–14 the generalized outlines are unchanged. The parcels are San Marco ground, judged with San Marco’s rows; the San Polo walls by the bridge are unchanged."
+    },
+    {
+      "item": 4,
+      "id": "event-dates",
+      "outcome": "holds; the raised grades hold after this re-check’s citation fix",
+      "rows": [
+        "cannaregio/1500",
+        "cannaregio/c1729",
+        "cannaregio/1846",
+        "cannaregio/c1863",
+        "cannaregio/c1886",
+        "cannaregio/1913",
+        "dorsoduro/c1886",
+        "dorsoduro/1913",
+        "santa-croce/1500",
+        "santa-croce/c1729",
+        "santa-croce/1846",
+        "santa-croce/c1863",
+        "santa-croce/c1886",
+        "santa-croce/1913"
+      ],
+      "source": "bake-i5-corrections.json entries[11]; the coordinator’s list of the source audit’s 126 changes",
+      "evidence": "All 126 changes landed in data/period-city/events.json: each field equals its to value, each from value equals main before I5 at 753639d2, and no other field of the file changed. Grades are now A 12, B 38 and C 121, as docs/period-city-events.md states, and every date or grade the document names matches the file, with no earlier value left (the San Marco campanile among the A events, Sant’Agostin C, the Santa Maria Nova bell tower B, San Cassiano B, the Palazzo dell’Esposizione 1894–95, the Cox pavilion 1988, the second ex-Fregnan lot from November 1995). All 75 events in data/period-city/tile-evidence.json carry their file’s grade, range and cited source; 24 changed, all among the 49. The 59 wall runs match entries[11], 40 lowered and 19 raised, and no wall appears or disappears for this cause. The seeded sample showed every card with its new grade; the raised ones cited only their first source until this re-check’s fix.",
+      "sample": {
+        "run": "Python random.Random('i5-followups-recheck').sample(range(59), 12) over entries[11].changes in listed order",
+        "indices": [
+          1,
+          4,
+          5,
+          17,
+          27,
+          29,
+          32,
+          42,
+          43,
+          52,
+          53,
+          54
+        ],
+        "result": "Every card shows its run’s new date grade, in both languages. The seven lowered runs (Procuratie Nuove 4 and 5, Macello di San Giobbe 17, 27, 29 and 32, Libreria 52) show C with their one cited source, which supports C. The five raised runs (San Simeon Piccolo 1 and 53, San Nicola da Tolentino 42, 43 and 54) showed B with the encyclopaedia alone under “Primary record or independent corroboration needed”; with this re-check’s fix they cite Corner (1758), p. 386 or p. 409, on the date row and in the dated changes, labelled “Two independent sources”."
+      }
+    }
+  ],
+  "rows": {
+    "cannaregio/1500": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/cannaregio-1500-independent-final.json",
+      "items": [
+        "event-dates"
+      ],
+      "evidence": "The roof unit roof-epfl1808-7989-block-5f1088822ccaeedd keeps its own date C; its dated-changes list gives the Santa Maria Nova bell tower’s demolition as B and, with this re-check’s fix, cites Levi (1890) beside the encyclopaedia."
+    },
+    "cannaregio/1846": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/cannaregio-1846-independent-final.json",
+      "items": [
+        "event-dates"
+      ],
+      "evidence": "The 26 Macello di San Giobbe walls take the event’s lowered date C, which its one secondary source supports; the cards show C and cite Conoscere Venezia."
+    },
+    "cannaregio/1913": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/cannaregio-1913-independent-final.json",
+      "items": [
+        "event-dates"
+      ],
+      "evidence": "The 26 Macello di San Giobbe walls take the event’s lowered date C, which its one secondary source supports; the cards show C and cite Conoscere Venezia."
+    },
+    "cannaregio/1997": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/cannaregio-1997-independent-final.json",
+      "items": [
+        "tagged-roofs"
+      ],
+      "evidence": "San Girolamo’s osm-1741865510-3e7b1bafeec1c5dd stands at 19.59 m, the eaves of its own CTRN record 2827781, under its tagged 3 m gable, graded C; its card names the record and the way version."
+    },
+    "cannaregio/c1729": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/cannaregio-c1729-independent-final.json",
+      "items": [
+        "event-dates"
+      ],
+      "evidence": "The roof unit roof-epfl1808-7989-block-5f1088822ccaeedd keeps its own date C; its dated-changes list gives the Santa Maria Nova bell tower’s demolition as B and, with this re-check’s fix, cites Levi (1890) beside the encyclopaedia."
+    },
+    "cannaregio/c1863": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/cannaregio-c1863-independent-final.json",
+      "items": [
+        "event-dates"
+      ],
+      "evidence": "The 26 Macello di San Giobbe walls take the event’s lowered date C, which its one secondary source supports; the cards show C and cite Conoscere Venezia."
+    },
+    "cannaregio/c1886": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/cannaregio-c1886-independent-final.json",
+      "items": [
+        "event-dates"
+      ],
+      "evidence": "The 26 Macello di San Giobbe walls take the event’s lowered date C, which its one secondary source supports; the cards show C and cite Conoscere Venezia."
+    },
+    "cannaregio/today": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/cannaregio-today-independent-final-recheck.json",
+      "items": [
+        "tagged-roofs"
+      ],
+      "evidence": "San Girolamo’s osm-1741865510-3e7b1bafeec1c5dd stands at 19.59 m, the eaves of its own CTRN record 2827781, under its tagged 3 m gable, graded C; its card names the record and the way version."
+    },
+    "castello/1500": {
+      "outcome": "fails",
+      "status": "corrections-required",
+      "currentRecord": "/reviews/district-audits/castello-1500-independent-final-recheck.json",
+      "items": [
+        "tagged-roofs"
+      ],
+      "evidence": "The six parts stand at their eaves with their tagged roofs, CCCCCC, and their cards cite the way versions and give the eaves as the Today estimate carried back. San Giorgio dei Greci (osm-1388008450-59c22f88965268a4, 18 m), the Pietà (osm-176512910-bf6d2e6eb798252d, 20 m) and Sant’Antonin (osm-8146268370-efcb2c4c6a788de1, 15.5 m) stand in their present form, which did not exist in 1500, with four more Pietà components, one more San Giorgio component and three more Sant’Antonin components; see bakeCorrections[0]."
+    },
+    "castello/1846": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/castello-1846-independent-final-recheck-i3.json",
+      "items": [
+        "tagged-roofs"
+      ],
+      "evidence": "The six parts stand at 18, 20, 12.5, 12.5, 33 and 15.5 m, CCCCCC, with their tagged gables or hip; every present church stood by 1846, so the cards’ persistence assumption holds."
+    },
+    "castello/1913": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/castello-1913-independent-final-recheck-i3.json",
+      "items": [
+        "tagged-roofs"
+      ],
+      "evidence": "The six parts stand at 18, 20, 12.5, 12.5, 33 and 15.5 m, CCCCCC, with their tagged gables or hip; every present church stood by 1846, so the cards’ persistence assumption holds."
+    },
+    "castello/1997": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/castello-1997-independent-final-recheck-i3.json",
+      "items": [
+        "tagged-roofs"
+      ],
+      "evidence": "The six parts and San Zaccaria’s osm-20223010-115186f48580ea23 (13 m) stand at their eaves, CCCCCC, with the tagged roof above and cards citing the way version."
+    },
+    "castello/c1729": {
+      "outcome": "fails",
+      "status": "corrections-required",
+      "currentRecord": "/reviews/district-audits/castello-c1729-independent-final-recheck.json",
+      "items": [
+        "tagged-roofs"
+      ],
+      "evidence": "The six parts hold as in 1846, except the Pietà: osm-176512910-bf6d2e6eb798252d stands at 20 m with its tagged gable and four more Pietà components stand at 17.9–24 m, all graded C as persisted, though Massari’s church was built in 1745–60 beside the earlier one; see bakeCorrections[0]. San Giorgio dei Greci (1573) and Sant’Antonin (1680) stood by then."
+    },
+    "castello/c1863": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/castello-c1863-independent-final-recheck-i3.json",
+      "items": [
+        "tagged-roofs"
+      ],
+      "evidence": "The six parts stand at 18, 20, 12.5, 12.5, 33 and 15.5 m, CCCCCC, with their tagged gables or hip; every present church stood by 1846, so the cards’ persistence assumption holds."
+    },
+    "castello/c1886": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/castello-c1886-independent-final-recheck-i3.json",
+      "items": [
+        "tagged-roofs"
+      ],
+      "evidence": "The six parts stand at 18, 20, 12.5, 12.5, 33 and 15.5 m, CCCCCC, with their tagged gables or hip; every present church stood by 1846, so the cards’ persistence assumption holds."
+    },
+    "castello/today": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/castello-today-independent-final-recheck-i3.json",
+      "items": [
+        "tagged-roofs"
+      ],
+      "evidence": "The six parts and San Zaccaria’s osm-20223010-115186f48580ea23 (13 m) stand at their eaves, CBCCCC, with the tagged roof above and cards citing the way version."
+    },
+    "dorsoduro/1913": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/dorsoduro-1913-independent-final.json",
+      "items": [
+        "event-dates"
+      ],
+      "evidence": "The Cotonificio Veneziano wall takes the event’s lowered date C, which its one cited study supports; the card shows C."
+    },
+    "dorsoduro/c1886": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/dorsoduro-c1886-independent-final.json",
+      "items": [
+        "event-dates"
+      ],
+      "evidence": "The Cotonificio Veneziano wall takes the event’s lowered date C, which its one cited study supports; the card shows C."
+    },
+    "san-polo/1500": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/san-polo-1500-independent-final-recheck.json",
+      "items": [
+        "tagged-roofs"
+      ],
+      "evidence": "The Frari nave stands at 25 m under its 5 m gable and San Giacomo di Rialto’s part at 13.5 m under its 1.5 m gable, graded C, with cards citing ways 815442226 v1 and 815520514 v1. Both churches stood in 1500."
+    },
+    "san-polo/1846": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/san-polo-1846-independent-final-recheck.json",
+      "items": [
+        "tagged-roofs",
+        "rialto-cutout"
+      ],
+      "evidence": "The Frari nave stands at 25 m under its 5 m gable and San Giacomo di Rialto’s part at 13.5 m under its 1.5 m gable, graded C, with cards citing ways 815442226 v1 and 815520514 v1. Both churches stood in 1500. No wall at zooms 14–16 overlaps the Rialto cutout."
+    },
+    "san-polo/1913": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/san-polo-1913-independent-final-recheck.json",
+      "items": [
+        "tagged-roofs",
+        "rialto-cutout"
+      ],
+      "evidence": "The Frari nave stands at 25 m under its 5 m gable and San Giacomo di Rialto’s part at 13.5 m under its 1.5 m gable, graded C, with cards citing ways 815442226 v1 and 815520514 v1. Both churches stood in 1500. No wall at zooms 14–16 overlaps the Rialto cutout."
+    },
+    "san-polo/1997": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/san-polo-1997-independent-final-recheck.json",
+      "items": [
+        "tagged-roofs"
+      ],
+      "evidence": "The Frari nave stands at 25 m under its 5 m gable and San Giacomo di Rialto’s part at 13.5 m under its 1.5 m gable, graded C, with cards citing ways 815442226 v1 and 815520514 v1. Both churches stood in 1500."
+    },
+    "san-polo/c1729": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/san-polo-c1729-independent-final-recheck.json",
+      "items": [
+        "tagged-roofs"
+      ],
+      "evidence": "The Frari nave stands at 25 m under its 5 m gable and San Giacomo di Rialto’s part at 13.5 m under its 1.5 m gable, graded C, with cards citing ways 815442226 v1 and 815520514 v1. Both churches stood in 1500."
+    },
+    "san-polo/c1863": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/san-polo-c1863-independent-final-recheck.json",
+      "items": [
+        "tagged-roofs",
+        "rialto-cutout"
+      ],
+      "evidence": "The Frari nave stands at 25 m under its 5 m gable and San Giacomo di Rialto’s part at 13.5 m under its 1.5 m gable, graded C, with cards citing ways 815442226 v1 and 815520514 v1. Both churches stood in 1500. No wall at zooms 14–16 overlaps the Rialto cutout."
+    },
+    "san-polo/c1886": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/san-polo-c1886-independent-final-recheck.json",
+      "items": [
+        "tagged-roofs",
+        "rialto-cutout"
+      ],
+      "evidence": "The Frari nave stands at 25 m under its 5 m gable and San Giacomo di Rialto’s part at 13.5 m under its 1.5 m gable, graded C, with cards citing ways 815442226 v1 and 815520514 v1. Both churches stood in 1500. No wall at zooms 14–16 overlaps the Rialto cutout."
+    },
+    "san-polo/today": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/san-polo-today-independent-final-recheck.json",
+      "items": [
+        "tagged-roofs"
+      ],
+      "evidence": "The Frari nave stands at 25 m under its 5 m gable and San Giacomo di Rialto’s part at 13.5 m under its 1.5 m gable, graded C, with cards citing ways 815442226 v1 and 815520514 v1. Both churches stood in 1500."
+    },
+    "santa-croce/1500": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/santa-croce-1500-independent-final-recheck-i3.json",
+      "items": [
+        "event-dates"
+      ],
+      "evidence": "The San Cassiano site marker takes the event’s raised date B and, with this re-check’s fix, cites the 1847 Venezia e le sue lagune beside the encyclopaedia; nothing is drawn there."
+    },
+    "santa-croce/1846": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/santa-croce-1846-independent-final.json",
+      "items": [
+        "event-dates"
+      ],
+      "evidence": "The 15 San Nicola da Tolentino walls and the four San Simeon Piccolo walls take date B; with this re-check’s fix their cards cite Corner (1758), pp. 409 and 386, beside the encyclopaedia and label the events as resting on two independent sources."
+    },
+    "santa-croce/1913": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/santa-croce-1913-independent-final-recheck-i5.json",
+      "items": [
+        "san-simeon-1913",
+        "event-dates"
+      ],
+      "evidence": "Judged by its own record after this re-check: the portico and rotunda carry the 1718–38 event again at the same heights, their cards give the right reason, and their date now cites Corner."
+    },
+    "santa-croce/c1729": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/santa-croce-c1729-independent-final-recheck-i3.json",
+      "items": [
+        "event-dates"
+      ],
+      "evidence": "The 15 San Nicola da Tolentino walls take date B and the San Cassiano marker B; with this re-check’s fix their cards cite Corner (1758), p. 409, and the 1847 account beside the encyclopaedia."
+    },
+    "santa-croce/c1863": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/santa-croce-c1863-independent-final.json",
+      "items": [
+        "event-dates"
+      ],
+      "evidence": "The 15 San Nicola da Tolentino walls and the four San Simeon Piccolo walls take date B; with this re-check’s fix their cards cite Corner (1758), pp. 409 and 386, beside the encyclopaedia and label the events as resting on two independent sources."
+    },
+    "santa-croce/c1886": {
+      "outcome": "holds",
+      "status": "passed",
+      "currentRecord": "/reviews/district-audits/santa-croce-c1886-independent-final.json",
+      "items": [
+        "event-dates"
+      ],
+      "evidence": "The 15 San Nicola da Tolentino walls and the four San Simeon Piccolo walls take date B; with this re-check’s fix their cards cite Corner (1758), pp. 409 and 386, beside the encyclopaedia and label the events as resting on two independent sources."
+    }
+  },
+  "wholeBakeDiff": "Across all zoom-16 tile features, 439 (wall, edition) pairs changed height, base, source, method, grades, façade type, roof form or rise, tone, events, parcel or outline between 753639d2 and 7a16e7ac, evidence keys aside; all 439 are listed in bake-i5-corrections.json (entries and sameCause), and every listed pair changed. 56 of them disappear, all retired by the Giudecca mask, and none appears. 5,887 wall–editions changed only their evidence key, matching renumbered (c 650, t 1218, y 4019), and each new key resolves to a record identical to the old one. Outside the walls, the overview ridge tiers of 15 traced San Marco lost buildings (19 tier–editions in 1500 and c. 1729) now reach the top of their traced roofs, through ridges_to_rise; the record does not list them, they match each wall’s eaves plus its traced rise, and they lie in San Marco rows that their own re-check judges.",
+  "outsideAcceptedRows": {
+    "en": "The San Marco rows (entries[0]–[8], the San Marco tagged part osm-1388006700-1e515ed130c061b1, the two campanile events now A, the Procuratie Nuove, Libreria and San Giorgio campanile walls lowered to C, and the two Rialto parcels) and the Giudecca rows (entries[12]–[24]) are judged by their own re-checks. The Rialto parcels were checked here as item 3 and hold.",
+    "it": "Le righe di San Marco (entries[0]–[8], la parte di San Marco osm-1388006700-1e515ed130c061b1, i due eventi del campanile ora A, i muri delle Procuratie Nuove, della Libreria e del campanile di San Giorgio portati a C e le due particelle di Rialto) e quelle della Giudecca (entries[12]–[24]) sono giudicate dalle loro riverifiche. Le particelle di Rialto sono state controllate qui come voce 3 e reggono."
+  },
+  "visual": {
+    "cameras": [
+      "Castello by San Zaccaria in 1500, c. 1729, 1846 and Today (12.345, 45.435, zoom 17.7, pitch 50, bearing 350)",
+      "Santi Giovanni e Paolo and Santa Maria Formosa in 1500 (12.3415, 45.438, zoom 17.3, pitch 55, bearing 10)",
+      "Frari in 1500 and Today (12.3265, 45.4368, zoom 17.7, pitch 55, bearing 20)",
+      "Rialto in 1846 (12.33594, 45.43805, zoom 18, pitch 55, bearing 42) and 1913 (bearing 222)",
+      "San Girolamo in 1997 (12.3254, 45.446, zoom 17.8, pitch 55, bearing 10)",
+      "San Simeon Piccolo in 1913 and 1846 (12.3225, 45.4406, zoom 18, pitch 55, bearing 215)"
+    ],
+    "findings": "The tagged parts carry one gabled or hipped roof over their walls, with no second roof and no gap. The Frari nave’s gable reads under the campanile in 1500 and Today. In 1846 the Rialto’s end flights descend to both banks clear of every wall. Church-scale volumes stand at the San Giorgio dei Greci, Sant’Antonin and Pietà sites in 1500 and c. 1729, as the tiles record. No floating or water-borne geometry or missing landmark was seen, and the page logged no errors.",
+    "screenshotsCommitted": false
+  },
+  "visibleErrors": 0,
+  "fixedHere": [
+    {
+      "id": "raised-event-citations",
+      "files": [
+        "src/event-corroboration.js",
+        "src/pipeline-evidence.js",
+        "src/evidence-revisions.js",
+        "test/event-corroboration.test.js"
+      ],
+      "en": "The source audit raised san-simeon-piccolo-rebuilt, san-nicola-da-tolentino-built and santa-maria-nova-campanile-demolished, which date walls, and teatro-san-cassiano-rebuilt, which dates two site markers, from C to B on a second, independent account. The bake cites one source per event, so their cards showed B with the encyclopaedia alone under “Primary record or independent corroboration needed”. The reader now cites the account that raised each one, as events.json records it (src/event-corroboration.js), on the date row and in the dated changes, labelled “Two independent sources”, as the San Polo fills already do (src/evidence-revisions.js, fillSources). No tile, bake input or grade changes.",
+      "it": "La verifica delle fonti ha portato da C a B san-simeon-piccolo-rebuilt, san-nicola-da-tolentino-built e santa-maria-nova-campanile-demolished, che datano dei muri, e teatro-san-cassiano-rebuilt, che data due segnaposto, sulla base di una seconda fonte indipendente. La rielaborazione cita una sola fonte per evento, perciò le loro schede mostravano B con la sola enciclopedia sotto «Serve una fonte primaria o una conferma indipendente». Il lettore ora cita la fonte che ha portato ciascuno a B, come la registra events.json (src/event-corroboration.js), nella riga della data e nei cambiamenti datati, con la dicitura «Due fonti indipendenti», come già per gli interramenti di San Polo (src/evidence-revisions.js, fillSources). Non cambiano tessere, dati della rielaborazione né gradi."
+    }
+  ],
+  "followUps": [
+    {
+      "blocking": false,
+      "en": "Four B events that the source audit did not change also cite only their first secondary source on the cards: salute-built, san-geminiano-rebuilt, via-eugenia-fill and fondamente-nove-sacche-filled. A bake whose event record carries every source the grade rests on (scripts/period_city/bake.py, cited and Context.event) would cover them and replace the reader’s list.",
+      "it": "Anche quattro eventi B che la verifica delle fonti non ha modificato citano sulle schede solo la prima fonte secondaria: salute-built, san-geminiano-rebuilt, via-eugenia-fill e fondamente-nove-sacche-filled. Una rielaborazione il cui record degli eventi riporti ogni fonte su cui poggia il grado (scripts/period_city/bake.py, cited e Context.event) li coprirebbe e sostituirebbe l’elenco del lettore."
+    },
+    {
+      "blocking": false,
+      "en": "The Italian card of a part at its own CTRN eaves reads “per il 87%” where Italian needs “per l’87%” (scripts/period_city/bake.py, roof_note); it shows on San Girolamo in 1997 and Today and needs a bake.",
+      "it": "La scheda italiana di una parte alla gronda del proprio record CTRN riporta «per il 87%» dove l’italiano richiede «per l’87%» (scripts/period_city/bake.py, roof_note); compare su San Girolamo nel 1997 e Oggi e richiede una rielaborazione."
+    },
+    {
+      "blocking": false,
+      "en": "This re-check did not look for other carried-back church components whose present church postdates an edition, because owner rule 4 limits it to the parts I5 changed. The dated construction events proposed in bakeCorrections[0] would treat any such site the same way.",
+      "it": "Questa riverifica non ha cercato altri elementi di chiese riportati indietro la cui chiesa attuale sia posteriore a un’edizione, perché la regola 4 del proprietario la limita alle parti modificate da I5. Gli eventi di costruzione datati proposti in bakeCorrections[0] tratterebbero allo stesso modo ogni sito del genere."
+    }
+  ],
+  "checksRun": [
+    "At 7a16e7ac, before any edit: npm run lint and npm run typecheck pass, npm test gives 802 pass and 0 fail, and npm run build passes.",
+    "Zoom 12–16 city tiles and the roofscape decoded with @mapbox/vector-tile and pbf at 7a16e7ac and at 753639d2 (git archive); all zoom-16 features compared pair by pair.",
+    "featureCard(), revisions and evidenceSources imported from src/ and run in Node 22, in English and Italian, before and after the fix.",
+    "Python with shapely 2.2.0 and pyproj 3.8.0 measured the CTRN cover against data/ctrn-venice.json.gz, the 1808 cover against data/period-city/parcels-1846.geojson.gz and the cutout clearances at zooms 12–16 against data/period-city/rialto-cutout.json.",
+    "The OpenStreetMap API gave the names of the ten parts’ container ways, and the Italian Wikipedia API the cited revisions; the four archive.org items of the corroborating accounts resolve, with matching titles and dates.",
+    "npm run build, then vite preview on 127.0.0.1 and Playwright with the installed Chrome took 12 views, which are not committed."
+  ],
+  "sourcesOpened": [
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Giorgio_dei_Greci&oldid=152557800",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_della_Piet%C3%A0_(Venezia)&oldid=143877905",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Sant%27Antonin&oldid=149764512",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_Formosa&oldid=151447677",
+    "https://it.wikipedia.org/w/index.php?title=Basilica_dei_Santi_Giovanni_e_Paolo_(Venezia)&oldid=152541407",
+    "https://it.wikipedia.org/w/index.php?title=Basilica_di_Santa_Maria_Gloriosa_dei_Frari&oldid=152583430",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Giacomo_di_Rialto&oldid=153496219",
+    "https://api.openstreetmap.org/api/0.6/way/138801661",
+    "https://api.openstreetmap.org/api/0.6/way/138803298",
+    "https://api.openstreetmap.org/api/0.6/way/370395380",
+    "https://api.openstreetmap.org/api/0.6/way/138800508",
+    "https://archive.org/details/notiziestoriched00corn/page/n455/mode/1up",
+    "https://archive.org/details/notiziestoriched00corn/page/n480/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n82/mode/1up",
+    "https://archive.org/details/veneziaelesuelag22corr/page/n418/mode/1up"
+  ],
+  "verdict": "corrections-required",
+  "bakeCorrections": [
+    {
+      "cause": "present church carried back before it was built (the San Moisè and San Fantin case of bake-i5-corrections.json entries[0])",
+      "rows": [
+        "castello/1500",
+        "castello/c1729"
+      ],
+      "ids": {
+        "San Giorgio dei Greci, 1500": [
+          "osm-1388008450-59c22f88965268a4",
+          "osm-8146217882-06325432c85e1012"
+        ],
+        "Sant’Antonin, 1500": [
+          "osm-8146268370-efcb2c4c6a788de1",
+          "osm-19269730-2195750615238f49",
+          "osm-4308969490-7e4b023a247566f0",
+          "osm-8146268370-0d807a15524e6f1a"
+        ],
+        "Santa Maria della Pietà, 1500 and c. 1729": [
+          "osm-176512910-bf6d2e6eb798252d",
+          "osm-1388025550-1bf96009963acad7",
+          "osm-19270180-0c0595aa70623ce8",
+          "osm-8147253520-8a90301a449e7f14",
+          "osm-8147253520-a9faac01ad3dbda2"
+        ]
+      },
+      "attributes": [
+        "position",
+        "footprint",
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "finding": "The 1500 and c. 1729 bake carries back every component inside an 1808 church parcel at its Today height, graded C on the assumption that it persisted (docs/period-city.md, Block groups in 1500 and c. 1729). Three Castello churches whose parts I5 moved to their eaves were built after those editions: San Giorgio dei Greci was built in 1539–1573, after the Greek community asked for land in 1511, Sant’Antonin was completely rebuilt in the second half of the seventeenth century and consecrated in 1680, and the Pietà was built in 1745–1760 beside the earlier church, which no longer stands. In 1500 all three, and in c. 1729 the Pietà, stand in their present form with C grades whose assumption these dates contradict, the case the San Marco re-checks found for San Moisè and San Fantin. The tagged parts’ eaves, roofs and cards are otherwise right. The IDs beyond the first in each list are the church’s other components that the tiles draw in the same editions; the 30 m Sant’Antonin component may be the bell tower, whose own date this re-check did not establish.",
+      "change": "Do not draw the present churches before they were built. Dated construction events in data/period-city/events.json (San Giorgio dei Greci 1539–1573, Sant’Antonin before 1680, the Pietà 1745–1760, citing the revisions in sources) would retire their components in the earlier editions as the bake’s dated-construction class does, and give the later cards their dates. Where an earlier church stood on the site, as at Sant’Antonin, an evidenced reconstruction or the atlas church type at C with its reasoning, as I5 gave San Moisè and San Fantin, may stand instead. Re-check only these components after that bake.",
+      "sources": [
+        "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Giorgio_dei_Greci&oldid=152557800",
+        "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Sant%27Antonin&oldid=149764512",
+        "https://it.wikipedia.org/w/index.php?title=Chiesa_della_Piet%C3%A0_(Venezia)&oldid=143877905"
+      ],
+      "blocking": true
+    }
+  ],
+  "registryFragments": {
+    "castello/1500": {
+      "independent": {
+        "status": "corrections-required",
+        "reviewer": "Independent follow-up re-check after I5 (Claude)",
+        "date": "2026-11-29",
+        "note": {
+          "en": "After I5 the six Castello parts that tag their own roof stand at their eaves, and their heights, grades, roofs and cards match their tags and the CTRN records that cover them. But in 1500 the bake still draws San Giorgio dei Greci (built 1539–73), Sant’Antonin (rebuilt and consecrated in 1680) and the Pietà (built 1745–60) in their present form, graded C on the assumption that they persisted. Their components must give way to what stood in 1500, through dated construction events or an evidenced earlier church, at the next bake.",
+          "it": "Dopo I5 le sei parti di Castello che indicano il proprio tetto sorgono alla loro gronda, e altezze, gradi, coperture e schede concordano con gli attributi e con i record CTRN che le coprono. Nel 1500 però la rielaborazione disegna ancora San Giorgio dei Greci (costruita nel 1539–73), Sant’Antonin (ricostruita e consacrata nel 1680) e la Pietà (costruita nel 1745–60) nella forma attuale, con grado C, supponendo che fossero già in piedi. Alla prossima rielaborazione i loro elementi devono lasciare il posto a ciò che c’era nel 1500, con eventi di costruzione datati o con una chiesa precedente documentata."
+        },
+        "record": "/reviews/district-audits/i5-followups-recheck.json"
+      }
+    },
+    "castello/c1729": {
+      "independent": {
+        "status": "corrections-required",
+        "reviewer": "Independent follow-up re-check after I5 (Claude)",
+        "date": "2026-11-29",
+        "note": {
+          "en": "After I5 the six Castello parts that tag their own roof stand at their eaves, and their heights, grades, roofs and cards match their tags and the CTRN records that cover them. But in c. 1729 the bake still draws the Pietà, which Massari built in 1745–60 beside the earlier church, in its present form, graded C on the assumption that it persisted. Its components must give way to what stood then, through a dated construction event or an evidenced earlier church, at the next bake.",
+          "it": "Dopo I5 le sei parti di Castello che indicano il proprio tetto sorgono alla loro gronda, e altezze, gradi, coperture e schede concordano con gli attributi e con i record CTRN che le coprono. Nel 1729 circa però la rielaborazione disegna ancora nella forma attuale la Pietà, che Massari costruì nel 1745–60 accanto alla chiesa precedente, con grado C, supponendo che fosse già in piedi. Alla prossima rielaborazione i suoi elementi devono lasciare il posto a ciò che c’era allora, con un evento di costruzione datato o con una chiesa precedente documentata."
+        },
+        "record": "/reviews/district-audits/i5-followups-recheck.json"
+      }
+    },
+    "santa-croce/1913": {
+      "independent": {
+        "status": "passed",
+        "reviewer": "Independent final re-check after I5 · santa-croce (Claude)",
+        "date": "2026-11-29",
+        "note": {
+          "en": "After I5 the San Simeon Piccolo portico and rotunda carry the dated 1718–38 rebuilding again in 1913, at their earlier 18.8 m and 30 m, and their cards no longer say that less than half of each outline lies on 1808 records, where 80% and 98% does. Their date is graded B on Corner (1758) and the encyclopaedia, but the cards cited only the encyclopaedia and asked for corroboration, so this re-check’s reader fix cites Corner beside it and says that the date rests on two independent sources. No other wall in the row changed for that cause, and the San Nicola da Tolentino walls, raised to B for the same reason, now cite Corner too.",
+          "it": "Dopo I5 il portico e la rotonda di San Simeon Piccolo riportano di nuovo nel 1913 la ricostruzione datata del 1718–38, ai precedenti 18,8 m e 30 m, e le loro schede non dicono più che meno della metà di ciascuna sagoma ricade su record del 1808, mentre ne ricade l’80% e il 98%. La data ha grado B sulla base di Corner (1758) e dell’enciclopedia, ma le schede citavano solo l’enciclopedia e chiedevano una conferma, perciò la correzione del lettore di questa riverifica cita Corner accanto ad essa e indica che la data poggia su due fonti indipendenti. Nessun altro muro della riga è cambiato per quella causa, e anche i muri di San Nicola da Tolentino, portati a B per lo stesso motivo, citano ora Corner."
+        },
+        "record": "/reviews/district-audits/santa-croce-1913-independent-final-recheck-i5.json"
+      }
+    }
+  },
+  "registryNote": "castello/1500 and castello/c1729 change to corrections-required, and santa-croce/1913 to passed with its own record. The other 29 rows hold and keep their current records.",
+  "verdictByRow": {
+    "passed": [
+      "cannaregio/1500",
+      "cannaregio/1846",
+      "cannaregio/1913",
+      "cannaregio/1997",
+      "cannaregio/c1729",
+      "cannaregio/c1863",
+      "cannaregio/c1886",
+      "cannaregio/today",
+      "castello/1846",
+      "castello/1913",
+      "castello/1997",
+      "castello/c1863",
+      "castello/c1886",
+      "castello/today",
+      "dorsoduro/1913",
+      "dorsoduro/c1886",
+      "san-polo/1500",
+      "san-polo/1846",
+      "san-polo/1913",
+      "san-polo/1997",
+      "san-polo/c1729",
+      "san-polo/c1863",
+      "san-polo/c1886",
+      "san-polo/today",
+      "santa-croce/1500",
+      "santa-croce/1846",
+      "santa-croce/1913",
+      "santa-croce/c1729",
+      "santa-croce/c1863",
+      "santa-croce/c1886"
+    ],
+    "corrections-required": [
+      "castello/1500",
+      "castello/c1729"
+    ]
+  }
+}

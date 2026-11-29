@@ -3,6 +3,7 @@
 import table from '../data/period-city/tile-evidence.json' with { type: 'json' }
 import arsenale from '../data/district-work/castello-arsenale-precinct.json' with { type: 'json' }
 import { evidenceAttributes } from './evidence-editions.js'
+import { corroborationIds, eventCorroboration } from './event-corroboration.js'
 import { addReference, bilingual as bi } from './evidence-sources.js'
 
 /** @typedef {{ en: string, it: string }} Localized */
@@ -15,12 +16,17 @@ export const arsenaleRoofIds = [...arsenaleRoofs.keys()]
 for (const [id, { title, url }] of Object.entries(table.references)) {
   addReference(id, title.en, '', url, { title: bi(title.en, title.it) })
 }
+// A date row that cites an event's source cites its corroboration beside it (src/event-corroboration.js).
+const corroborated = new Map(Object.keys(eventCorroboration).map(id => ['period-city-event-' + id, corroborationIds(id)]))
+/** @param {string[]} ids */
+const withCorroboration = ids => ids.flatMap(id => [id, ...(corroborated.get(id) ?? [])])
 const events = Object.fromEntries(Object.entries(table.events).map(([id, event]) => {
   const sourceId = addReference('period-city-event-' + id, event.source.title, '', event.source.url)
   const range = event.earliest === event.latest ? String(event.earliest) : `${event.earliest}–${event.latest}`
+  const corroboration = corroborated.get(sourceId) ?? []
   return [id, {
-    id: 'period-city-' + id, earliest: event.earliest, latest: event.latest, title: event.title, sourceIds: [sourceId],
-    status: event.dateGrade === 'A' ? 'contemporary-record' : 'lead',
+    id: 'period-city-' + id, earliest: event.earliest, latest: event.latest, title: event.title, sourceIds: [sourceId, ...corroboration],
+    status: event.dateGrade === 'A' ? 'contemporary-record' : corroboration.length ? 'corroborated' : 'lead',
     note: bi(`The dated event list places this change in ${range}, with date grade ${event.dateGrade}. The atlas applies it to the editions after that date.`,
       `L’elenco degli eventi datati colloca questa trasformazione nel ${range}, con grado della data ${event.dateGrade}. L’atlante la applica alle edizioni successive.`),
   }]
@@ -72,7 +78,7 @@ export function pipelineEvidence(properties, base) {
   const today = properties.height_source === 'period-city-today'
   const attributes = Object.fromEntries(evidenceAttributes.map(attribute => [attribute, {
     grade: String(properties[attribute + '_grade'] ?? base.attributes[attribute].grade),
-    sourceIds: record.sources[attribute] ?? [],
+    sourceIds: withCorroboration(record.sources[attribute] ?? []),
     note: record.notes?.[attribute] ?? (today && attribute !== 'height' ? todayOutline : note),
   }]))
   const openRoof = ['city-1997', 'city-today'].includes(record.kind) ? arsenaleRoofs.get(String(properties.building_id)) : undefined
@@ -95,6 +101,6 @@ export function pipelineEvidence(properties, base) {
   const dated = String(properties.event_ids ?? '').split(',').filter(id => Object.hasOwn(events, id)).map(id => events[id])
   return {
     ...base, ordinaryReview: false, form: forms[/** @type {keyof typeof forms} */ (record.kind)] ?? base.form, note, attributes,
-    sourceIds: [...new Set(Object.values(record.sources).flat())], events: [...base.events, ...dated],
+    sourceIds: [...new Set(withCorroboration(Object.values(record.sources).flat()))], events: [...base.events, ...dated],
   }
 }
