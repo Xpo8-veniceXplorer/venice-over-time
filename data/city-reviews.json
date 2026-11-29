@@ -779,14 +779,14 @@
   },
   "san-marco/1997": {
     "independent": {
-      "status": "passed",
-      "reviewer": "Independent final review · san-marco (Claude)",
-      "date": "2026-11-28",
+      "status": "corrections-required",
+      "reviewer": "Independent landmark review · Palazzo Ducale (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "All 12 sampled walls take their CTRN or OpenStreetMap heights as their records state. The earlier audit’s corrections hold: the 52 kept walls and 38 tall components carry 1997 pipeline grades and keys, Teatro Verde is no longer a roofed block, and San Giorgio’s tower follows the 1970 survey. The Fondaco height, which still cited only an orthophoto, now cites the CTRN survey of the standing building (1 of 106 attributes, fixed), and the fixed views show no visible errors.",
-        "it": "Tutti i 12 muri del campione hanno le altezze CTRN od OpenStreetMap indicate nelle schede. Le correzioni della verifica precedente risultano applicate: i 52 muri mantenuti e i 38 corpi alti hanno gradi e chiavi della pipeline del 1997, il Teatro Verde non è più un volume coperto e il campanile di San Giorgio segue il rilievo del 1970. L’altezza del Fondaco, che citava ancora solo un’ortofoto, cita ora il rilievo CTRN dell’edificio esistente (1 attributo su 106, corretto), e le viste fisse non mostrano errori visibili."
+        "en": "The Doge’s Palace fails in all eight editions from 1500 to Today. From 1500 to 1913 the Piazzetta and canal wings are drawn at 9.3–12.4 m and leave 29% of the outline open, although the CTRN survey measures the eaves at 26.29 m and the views of 1496–1743 show the arcaded Piazzetta wing at full height. In every edition the wings show a plastered window grid under clay tiles, whereas the basin and Piazzetta fronts have the arcade, loggia and pink and white lozenge-patterned wall and the wings are roofed in lead. Correcting the drawn palace needs the next bake.",
+        "it": "Palazzo Ducale non supera la verifica in nessuna delle otto edizioni, dal 1500 a oggi. Dal 1500 al 1913 le ali sulla Piazzetta e sul rio sono disegnate a 9,3–12,4 m e lasciano scoperto il 29% della sagoma, benché il rilievo CTRN misuri la gronda a 26,29 m e le vedute del 1496–1743 mostrino l’ala porticata sulla Piazzetta a piena altezza. In ogni edizione le ali mostrano una griglia di finestre su intonaco sotto tegole in laterizio, mentre i prospetti sul bacino e sulla Piazzetta hanno il portico, la loggia e il paramento a losanghe bianche e rosa e le ali sono coperte di piombo. Correggere il palazzo disegnato richiede la prossima rigenerazione."
       },
-      "record": "/reviews/district-audits/san-marco-1997-independent-final.json"
+      "record": "/reviews/district-audits/san-marco-doges-palace-review.json"
     }
   },
   "santa-croce/1997": {
@@ -1305,38 +1305,38 @@
   },
   "san-marco/c1863": {
     "independent": {
-      "status": "passed",
-      "reviewer": "Independent final review · san-marco (Claude)",
-      "date": "2026-11-28",
+      "status": "corrections-required",
+      "reviewer": "Independent landmark review · Palazzo Ducale (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "All 12 sampled walls match their 1808 parcels and the storey rule, and the campanile and San Giorgio hold their grades and dated events; the Fondaco height, which cited no measurement, now cites the CTRN survey (1 of 100 attributes, fixed). The San Giorgio card, which described only the 1500 proxy, now describes the scene from c. 1729 to 1913. The fixed views show the iron Accademia bridge of 1854 and no visible errors; the San Giorgio bell tower stays a placeholder block, as its D height states.",
-        "it": "Tutti i 12 muri del campione corrispondono alle particelle del 1808 e alla regola dei piani, e il campanile e San Giorgio confermano gradi ed eventi datati; l’altezza del Fondaco, che non citava alcuna misura, cita ora il rilievo CTRN (1 attributo su 100, corretto). La scheda di San Giorgio, che descriveva solo il sostituto del 1500, descrive ora la scena dal 1729 circa al 1913. Le viste fisse mostrano il ponte in ferro dell’Accademia del 1854 e nessun errore visibile; il campanile di San Giorgio resta un volume segnaposto, come indica il grado D dell’altezza."
+        "en": "The Doge’s Palace fails in all eight editions from 1500 to Today. From 1500 to 1913 the Piazzetta and canal wings are drawn at 9.3–12.4 m and leave 29% of the outline open, although the CTRN survey measures the eaves at 26.29 m and the views of 1496–1743 show the arcaded Piazzetta wing at full height. In every edition the wings show a plastered window grid under clay tiles, whereas the basin and Piazzetta fronts have the arcade, loggia and pink and white lozenge-patterned wall and the wings are roofed in lead. Correcting the drawn palace needs the next bake.",
+        "it": "Palazzo Ducale non supera la verifica in nessuna delle otto edizioni, dal 1500 a oggi. Dal 1500 al 1913 le ali sulla Piazzetta e sul rio sono disegnate a 9,3–12,4 m e lasciano scoperto il 29% della sagoma, benché il rilievo CTRN misuri la gronda a 26,29 m e le vedute del 1496–1743 mostrino l’ala porticata sulla Piazzetta a piena altezza. In ogni edizione le ali mostrano una griglia di finestre su intonaco sotto tegole in laterizio, mentre i prospetti sul bacino e sulla Piazzetta hanno il portico, la loggia e il paramento a losanghe bianche e rosa e le ali sono coperte di piombo. Correggere il palazzo disegnato richiede la prossima rigenerazione."
       },
-      "record": "/reviews/district-audits/san-marco-c1863-independent-final.json"
+      "record": "/reviews/district-audits/san-marco-doges-palace-review.json"
     }
   },
   "san-marco/c1886": {
     "independent": {
-      "status": "passed",
-      "reviewer": "Independent final review · san-marco (Claude)",
-      "date": "2026-11-28",
+      "status": "corrections-required",
+      "reviewer": "Independent landmark review · Palazzo Ducale (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "Eleven of the 12 sampled walls hold; a part of San Giorgio’s church shows date D although the site record dates the church from 1565, which is listed for the next bake. With the Fondaco height, which cited no measurement and now cites the CTRN survey, 2 of 100 attributes fail, within the 2% threshold. The campanile follows the 1852 guide and the 1883 album, and the fixed views show no visible errors beyond the San Giorgio bell tower’s disclosed placeholder.",
-        "it": "Undici dei 12 muri del campione risultano confermati; una parte della chiesa di San Giorgio riporta la data D, mentre la scheda del sito data la chiesa dal 1565, ed è segnalata per la prossima elaborazione. Con l’altezza del Fondaco, che non citava alcuna misura e ora cita il rilievo CTRN, 2 attributi su 100 non sono conformi, entro la soglia del 2%. Il campanile segue la guida del 1852 e l’album del 1883, e le viste fisse non mostrano errori visibili oltre al volume segnaposto dichiarato del campanile di San Giorgio."
+        "en": "The Doge’s Palace fails in all eight editions from 1500 to Today. From 1500 to 1913 the Piazzetta and canal wings are drawn at 9.3–12.4 m and leave 29% of the outline open, although the CTRN survey measures the eaves at 26.29 m and the views of 1496–1743 show the arcaded Piazzetta wing at full height. In every edition the wings show a plastered window grid under clay tiles, whereas the basin and Piazzetta fronts have the arcade, loggia and pink and white lozenge-patterned wall and the wings are roofed in lead. Correcting the drawn palace needs the next bake.",
+        "it": "Palazzo Ducale non supera la verifica in nessuna delle otto edizioni, dal 1500 a oggi. Dal 1500 al 1913 le ali sulla Piazzetta e sul rio sono disegnate a 9,3–12,4 m e lasciano scoperto il 29% della sagoma, benché il rilievo CTRN misuri la gronda a 26,29 m e le vedute del 1496–1743 mostrino l’ala porticata sulla Piazzetta a piena altezza. In ogni edizione le ali mostrano una griglia di finestre su intonaco sotto tegole in laterizio, mentre i prospetti sul bacino e sulla Piazzetta hanno il portico, la loggia e il paramento a losanghe bianche e rosa e le ali sono coperte di piombo. Correggere il palazzo disegnato richiede la prossima rigenerazione."
       },
-      "record": "/reviews/district-audits/san-marco-c1886-independent-final.json"
+      "record": "/reviews/district-audits/san-marco-doges-palace-review.json"
     }
   },
   "san-marco/today": {
     "independent": {
-      "status": "passed",
-      "reviewer": "Independent final re-check · San Marco (Claude)",
+      "status": "corrections-required",
+      "reviewer": "Independent landmark review · Palazzo Ducale (Claude)",
       "date": "2026-11-29",
       "note": {
-        "en": "The La Fenice stage house now grades its height C in the tiles, as its record states from OpenStreetMap way 813451654, and all 11 San Marco outlines that OpenStreetMap tags as roofs are drawn as roofs on open supports, with a note that the supports are not drawn. The San Giorgio card describes the 1970 survey model at height C, the Fondaco height cites the CTRN survey, and the fixed cameras show nothing new.",
-        "it": "La torre scenica della Fenice ha ora grado C per l’altezza nelle tessere, come indica la sua scheda in base alla via OpenStreetMap 813451654, e tutte le 11 sagome di San Marco che OpenStreetMap indica come tettoie sono disegnate come coperture su sostegni aperti, con una nota che i sostegni non sono disegnati. La scheda di San Giorgio descrive il modello del rilievo del 1970 con altezza C, l’altezza del Fondaco cita il rilievo CTRN, e le inquadrature fisse non mostrano nulla di nuovo."
+        "en": "The Doge’s Palace fails in all eight editions from 1500 to Today. From 1500 to 1913 the Piazzetta and canal wings are drawn at 9.3–12.4 m and leave 29% of the outline open, although the CTRN survey measures the eaves at 26.29 m and the views of 1496–1743 show the arcaded Piazzetta wing at full height. In every edition the wings show a plastered window grid under clay tiles, whereas the basin and Piazzetta fronts have the arcade, loggia and pink and white lozenge-patterned wall and the wings are roofed in lead. Correcting the drawn palace needs the next bake.",
+        "it": "Palazzo Ducale non supera la verifica in nessuna delle otto edizioni, dal 1500 a oggi. Dal 1500 al 1913 le ali sulla Piazzetta e sul rio sono disegnate a 9,3–12,4 m e lasciano scoperto il 29% della sagoma, benché il rilievo CTRN misuri la gronda a 26,29 m e le vedute del 1496–1743 mostrino l’ala porticata sulla Piazzetta a piena altezza. In ogni edizione le ali mostrano una griglia di finestre su intonaco sotto tegole in laterizio, mentre i prospetti sul bacino e sulla Piazzetta hanno il portico, la loggia e il paramento a losanghe bianche e rosa e le ali sono coperte di piombo. Correggere il palazzo disegnato richiede la prossima rigenerazione."
       },
-      "record": "/reviews/district-audits/san-marco-today-independent-final-recheck.json"
+      "record": "/reviews/district-audits/san-marco-doges-palace-review.json"
     }
   },
   "dorsoduro/c1200": {
