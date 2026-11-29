@@ -203,6 +203,43 @@ The final independent reviews of every city area–edition listed what only a re
 
 Not applied, with the reason recorded in the outcome file: typing the Arsenale workshops (OSM maps no military land use over the Arsenale at the pinned date and no precinct is traced), carrying the 1970 San Giorgio campanile model into 1846–1913 (the 1913 card and frontage are fitted to the stock tower), splitting the Zitelle into church and wings (no source gives the body’s footprint), checking the other Giudecca outlines against each registered plan (no built-ground trace exists) and extruding the 1997 Giudecca flat forms (a reader and renderer change).
 
+### Arsenale workshops and the San Giorgio campanile after I2
+
+The two causes I2 left not applied ([outcome record](../public/reviews/district-audits/bake-i2-corrections.json), `arsenale` and `san-giorgio-tower`) are handled as follows.
+
+**Arsenale workshops, 1997 and Today (reader, no re-bake).** The modern pipeline gives an untagged component a house type, and OpenStreetMap maps no land use over the Arsenale at the pinned date. The 1808 register does map the Arsenale. Its map labels the shipyard parcels “Cantieri” (geometry 15800), and its Sommarioni list geometry 15817 as “Arsenale della reale marina italiana” (entry 23695, reg. 6bis, p. 213). [`castello-arsenale-precinct.json`](../data/district-work/castello-arsenale-precinct.json) holds the union of those 76 EPFL parts from the pinned geometry file. It is three polygons covering about 17.6 ha of buildings and yards, without the basins. [`src/facade-types.js`](../src/facade-types.js) gives the industrial type to a 1997 or Today pipeline wall that the tiles type as a house when its anchor lies inside that precinct. It does the same for the Lamierini shed, which stands on ground the 1808 register maps as lagoon. A published account of its 1996–1997 conversion describes the Lamierini as brick workshop sheds. That is 15 walls in each edition, including the three the reviews named. The type is a typology inference (appearance C). The inspector names the precinct or the shed and cites the register or the account. Heights, roofs and tile grades are unchanged. The record lists what stays open:
+
+- the house-typed walls on ground made after 1808, north and east of the Novissima, for which no dated trace of the later precinct was reachable;
+- the roof of the Galeazze sheds, which OpenStreetMap tags as ruins, pending a dated photograph;
+- the Lamierini drawn in 1500–1913 on 1808 water;
+- the house types of the 1808 “Cantieri” parcels in 1846–1913.
+
+**San Giorgio campanile, 1846–1913: the input and steps for I3.** The tower was completed on 24 December 1791 (Levi 1890), so the bake should draw Mazzoleni’s 1970 model in 1846–1913 as well as in 1997 and Today. The reader records are ready. The card `san-giorgio-1846-1913-campanile` in [`san-marco.js`](../src/evidence-cards/san-marco.js) matches `height_source: san-giorgio-1970-local-model` in 1846–1913. It explains the carried-back readings at height C, Levi’s unreconciled 63 m and why the appearance stays D. It replaces the 1913 card that held the stock tower at height D. That card was the reason I2 kept the 1913 tower walls’ massing, so nothing keeps them now. Steps for I3:
+
+1. In `san_giorgio_1997()` of `scripts/city-geography.py`, start the model at slot 2, the first slot after `san-giorgio-campanile-rebuilt`:
+   - select the stock tower walls that stand in slot 2, not slot 6;
+   - give the stock parts `ordinary_variants` that end at slot 1, so the stock tower still stands in for the earlier tower in 1500 and c. 1729.
+2. In `add_part`, draw every part over slots 2–7. Keep the 1997 stone and cladding colours. For slots 2–5, give each part:
+   - `position_grade`, `footprint_grade`, `height_grade` and `roof_grade` C;
+   - `appearance_grade` D;
+   - `date_grade` B, `event_ids: san-giorgio-campanile-rebuilt`;
+   - the evidence record that `Carryback.campanile()` registers for an edition after the event.
+
+   Slots 6 and 7 keep their properties.
+3. In `src/city-style.js`, widen `towers` from 1997 and Today to 1846–Today, so the spire and belfry tiers draw in 1846–1913.
+4. Re-run the I2 chain from `scripts/city-geography.py --keep-buildings` onward (`bake.chain` in the outcome record). This includes `scripts/roofscape-build.py`, which builds the tapered roof from the parts’ `taper_rise`.
+5. Check the result:
+   - no stock tower wall, roof or roofscape crown stands in slots 2–5, which is the binding check `san-giorgio-skyline` in [`san-marco-1913.json`](../public/reviews/district-audits/san-marco-1913.json);
+   - the model reaches 68.8 m in 1846–1913;
+   - the card opens on the spire and belfry.
+
+   Then update the expectations that pin the stock tower in 1913:
+   - `test/san-giorgio-1997-tower.test.js` (the 1913 sections and the 1913 roof);
+   - `test/san-giorgio-1913.test.js` (the roofscape counts);
+   - `test/rebake-corrections.test.js`.
+
+   Also update the San Giorgio bullet of [The final review re-bake](#the-final-review-re-bake).
+
 ### Known conflicts and decisions
 
 - **Arsenale Piemonte dock, 1913.** Kept as baked. The event defaults to *before*, but the reviewed Castello 1913 inspector record grades the modern slot D and leaves the 1903–17 works open. Changing the land and water needs a dated record of the works.
