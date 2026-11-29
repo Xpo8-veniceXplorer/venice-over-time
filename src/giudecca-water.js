@@ -1,6 +1,7 @@
-// Two garden ponds on the Giudecca (OSM 1232459025 and 1232459031) are modern. The period editions leave them out of
-// the water and its shores (data/period-city/giudecca-period-mask.json, docs/period-city.md#giudecca-period-mask).
-export const modernPondIds = [1232459025, 1232459031]
+// Two garden ponds (OSM 1232459025 and 1232459031) and two swimming pools (OSM 138995740 east of the Zitelle and
+// 138988145 by San Biagio) on the Giudecca are modern. The period editions leave them out of the water and its shores
+// (data/period-city/giudecca-period-mask.json, docs/period-city.md#giudecca-period-mask).
+export const modernPondIds = [1232459025, 1232459031, 138995740, 138988145]
 
 // Include the native vector buffer on both sides of the local revision.
 const bounds = [12.306, 45.421, 12.344, 45.431]
