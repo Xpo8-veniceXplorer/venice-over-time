@@ -916,6 +916,9 @@ def san_polo_market_stock():
     buildings[:] = revised
 
 
+RIALTO_CUTOUT = ROOT / 'data/period-city/rialto-cutout.json'
+
+
 def extract_buildings(extract):
     bounds = project(box(*BOUNDS))
     cutouts = [
@@ -929,14 +932,14 @@ def extract_buildings(extract):
         # The entrance and stairs extend north of the main church volume.
         (1, affinity.translate(affinity.rotate(box(-15, 20, 15, 40), -9, origin=(0, 0)),
                                *metric(12.33238, 45.42495))),
-        # Actual outer edge of the OSM Rialto parts, including projecting corners.
-        (0, project(Polygon([(12.335603, 45.438111), (12.335790, 45.438269),
-                             (12.336257, 45.437994), (12.336075, 45.437836)])).buffer(0.6)),
+        # The stone Rialto's footprint after the ramp, end-landing, end-flight and axis correction (stoneRialto in
+        # src/landmark-bridges.js, bearing 40): F-RIALTO2's polygon, unbuffered. It contains the OSM outline, and a
+        # buffer above 0.05 m would trim ctrn-2847779-7af0516f14ca3c0f at the San Marco landing in Today.
+        (0, project(Polygon(json.loads(RIALTO_CUTOUT.read_text())['polygon']['coordinates'][0]))),
     ]
     # These bridge footprints occupy water and are modeled independently. The narrow
     # masks extend only to the immediate approaches and are active during absences.
     for x, y, bearing, length, width in [
-        (12.335939, 45.438053, 42, 50, 23),
         (12.328944, 45.431685, -62, 75, 6),
         (12.325543, 45.443652, -22, 30, 7),
         (12.319437, 45.438842, -52, 96, 8),
