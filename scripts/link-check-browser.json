@@ -1,0 +1,243 @@
+{
+  "how": "Each URL the script could not open was opened on 29 Nov 2026 in Google Chrome through Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome), headless and then in a window. Not confirmed means Chrome met a bot check, a timeout or a site outage too, and the note gives what else confirms the record.",
+  "results": {
+    "http://www.archiviodistatovenezia.it/siasve/cgi-bin/pagina.pl?Tipo=ente&Chiave=718": {
+      "result": "broken",
+      "note": "Chrome shows Pagina non trovata. The Wayback Machine holds no capture, so the c. 1346 register marks the source unreachable"
+    },
+    "https://api.openstreetmap.org/api/0.6/map": {
+      "result": "opens",
+      "note": "This is the API endpoint the review queried. It answers 400 without the bbox parameter"
+    },
+    "https://arqarqt.revistas.csic.es/index.php/arqarqt/article/download/137/131#page=30": {
+      "result": "opens",
+      "note": "The PDF downloads"
+    },
+    "https://artuk.org/discover/artworks/the-church-of-the-redentore-venice-204641": {
+      "result": "unconfirmed",
+      "note": "A Cloudflare check did not clear. The Wayback Machine captured the page with status 200 until December 2024"
+    },
+    "https://catalogo.beniculturali.it/detail/ArchitecturalOrLandscapeHeritage/0500267157": {
+      "result": "opens",
+      "note": "The server answers 401, but the page shows the record Chiesa di Santa Maria Assunta"
+    },
+    "https://catalogo.beniculturali.it/detail/ArchitecturalOrLandscapeHeritage/0500267161": {
+      "result": "opens"
+    },
+    "https://catalogo.beniculturali.it/detail/Veneto/ArchitecturalOrLandscapeHeritage/CRV-A_0001706": {
+      "result": "opens"
+    },
+    "https://chorusvenezia.org/visita/chiesa-di-san-giacomo-dallorio/": {
+      "result": "opens"
+    },
+    "https://chorusvenezia.org/visita/chiesa-di-san-stae/": {
+      "result": "opens"
+    },
+    "https://chorusvenezia.org/wp-content/uploads/2022/03/mappa_9481_1_zoom.jpeg": {
+      "result": "opens"
+    },
+    "https://collections.albert-kahn.hauts-de-seine.fr/document/eglise-san-simeon-piccolo/617a7a43cf8b8968b337e659": {
+      "result": "unconfirmed",
+      "note": "The whole Albert-Kahn collections site answered 502 Bad Gateway or timed out, in Chrome too. The page opened in the earlier run of this check the same day"
+    },
+    "https://collections.albert-kahn.hauts-de-seine.fr/document/eglise-san-simeon-piccolo/617a7a43cf8b8968b337e733": {
+      "result": "unconfirmed",
+      "note": "The whole Albert-Kahn collections site answered 502 Bad Gateway or timed out, in Chrome too. The page opened in the earlier run of this check the same day"
+    },
+    "https://collections.albert-kahn.hauts-de-seine.fr/document/facade-occidentale-de-la-basilique-saint-marc/617a7a43cf8b8968b337e72e": {
+      "result": "unconfirmed",
+      "note": "The whole Albert-Kahn collections site answered 502 Bad Gateway or timed out, in Chrome too. The page opened in the earlier run of this check the same day"
+    },
+    "https://collections.albert-kahn.hauts-de-seine.fr/document/grand-canal-et-palais-des-camerlenghi/617a7a43cf8b8968b337e65a": {
+      "result": "unconfirmed",
+      "note": "The whole Albert-Kahn collections site answered 502 Bad Gateway or timed out, in Chrome too. The page opened in the earlier run of this check the same day"
+    },
+    "https://collections.albert-kahn.hauts-de-seine.fr/document/panorama-de-la-ville-et-vue-sur-la-cour-du-palais-ducal/617a7a43cf8b8968b337e655": {
+      "result": "unconfirmed",
+      "note": "The whole Albert-Kahn collections site answered 502 Bad Gateway or timed out, in Chrome too. The page opened in the earlier run of this check the same day"
+    },
+    "https://collections.albert-kahn.hauts-de-seine.fr/document/panorama-de-la-ville/617a7a43cf8b8968b337e654": {
+      "result": "unconfirmed",
+      "note": "The whole Albert-Kahn collections site answered 502 Bad Gateway or timed out, in Chrome too. The page opened in the earlier run of this check the same day"
+    },
+    "https://collections.albert-kahn.hauts-de-seine.fr/document/place-bandiera-et-moro/617a7a43cf8b8968b337e658": {
+      "result": "unconfirmed",
+      "note": "The whole Albert-Kahn collections site answered 502 Bad Gateway or timed out, in Chrome too. The page opened in the earlier run of this check the same day"
+    },
+    "https://collections.albert-kahn.hauts-de-seine.fr/document/rio-della-pieta-et-campanile-sant-antonin/617a7a43cf8b8968b337e725": {
+      "result": "unconfirmed",
+      "note": "The whole Albert-Kahn collections site answered 502 Bad Gateway or timed out, in Chrome too. The page opened in the earlier run of this check the same day"
+    },
+    "https://collections.albert-kahn.hauts-de-seine.fr/document/trattoria-alla-r-marina-place-de-la-fraterna/617a7a43cf8b8968b337e737": {
+      "result": "unconfirmed",
+      "note": "The whole Albert-Kahn collections site answered 502 Bad Gateway or timed out, in Chrome too. The page opened in the earlier run of this check the same day"
+    },
+    "https://collections.albert-kahn.hauts-de-seine.fr/document/un-canal/617a7a43cf8b8968b337f6e4": {
+      "result": "unconfirmed",
+      "note": "The whole Albert-Kahn collections site answered 502 Bad Gateway or timed out, in Chrome too. The page opened in the earlier run of this check the same day"
+    },
+    "https://collections.albert-kahn.hauts-de-seine.fr/document/un-palais/617a7a43cf8b8968b337e72a": {
+      "result": "unconfirmed",
+      "note": "The whole Albert-Kahn collections site answered 502 Bad Gateway or timed out, in Chrome too. The page opened in the earlier run of this check the same day"
+    },
+    "https://collections.albert-kahn.hauts-de-seine.fr/document/un-palais/617a7a43cf8b8968b337f6e3": {
+      "result": "unconfirmed",
+      "note": "The whole Albert-Kahn collections site answered 502 Bad Gateway or timed out, in Chrome too. The page opened in the earlier run of this check the same day"
+    },
+    "https://doi.org/10.1002/arp.70004": {
+      "result": "unconfirmed",
+      "note": "The DOI resolves to the Wiley page, where a Cloudflare check did not clear. Crossref lists the article at that page"
+    },
+    "https://doi.org/10.1080/00043079.1978.10787588": {
+      "result": "unconfirmed",
+      "note": "The DOI resolves to the Taylor & Francis page, where a Cloudflare check did not clear. Crossref lists the article at that page"
+    },
+    "https://doi.org/10.1126/science.1174206": {
+      "result": "unconfirmed",
+      "note": "The DOI resolves to the Science page, where a Cloudflare check did not clear. Crossref lists the article at that page"
+    },
+    "https://doi.org/10.3202/caa.reviews.2006.37": {
+      "result": "unconfirmed",
+      "note": "The DOI resolves to caa.reviews, where a Cloudflare check did not clear. Crossref lists the review at that page"
+    },
+    "https://doi.org/10.4995/loggia.2010.3039": {
+      "result": "opens"
+    },
+    "https://doi.org/10.6092/1593-2214/53": {
+      "result": "unconfirmed",
+      "note": "The DOI resolves to serena.sharepress.it, which timed out from this connection. DataCite lists the article. The Wayback Machine captured its PDF with status 200 in September 2026"
+    },
+    "https://doi.org/10.7767/wjk-1985-0102": {
+      "result": "unconfirmed",
+      "note": "The DOI resolves to the Vandenhoeck & Ruprecht page, where a Cloudflare check did not clear. Crossref lists the article at that page"
+    },
+    "https://fondazionegiannipellicani.it/wp-content/uploads/2025/10/venezia-citta-portuale.pdf": {
+      "result": "opens"
+    },
+    "https://gallica.bnf.fr/ark:/12148/btv1b53075148q": {
+      "result": "unconfirmed",
+      "note": "A Cloudflare check did not clear. The same document opened at /f1"
+    },
+    "https://gallica.bnf.fr/ark:/12148/btv1b53075148q/f1": {
+      "result": "opens",
+      "note": "After a Cloudflare check, it shows the plan Nuova planimetria della R. Città di Venezia"
+    },
+    "https://gallica.bnf.fr/ark:/12148/btv1b53075148q/f2": {
+      "result": "unconfirmed",
+      "note": "A Cloudflare check did not clear. The same document opened at /f1"
+    },
+    "https://idt2-geoserver.regione.veneto.it/geoserver/ows?service=WMS&request=GetCapabilities": {
+      "result": "unconfirmed",
+      "note": "It timed out from this connection. The Wayback Machine captured it with status 200 in February 2026"
+    },
+    "https://idt2.regione.veneto.it/portfolio/aereofototeca/": {
+      "result": "unconfirmed",
+      "note": "It timed out from this connection. The Wayback Machine captured it with status 200 in February 2026"
+    },
+    "https://ilprato.com/libro/conoscenza-e-restauro-intonaci-di-venezia/": {
+      "result": "opens"
+    },
+    "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Bdate%3A%222026-11-15T08%3A00%3A22Z%22%5D%3B%28way%5B%22building%22%5D%2845.4255%2C12.3050%2C45.4385%2C12.3380%29%3Brelation%5B%22building%22%5D%2845.4255%2C12.3050%2C45.4385%2C12.3380%29%3B%29%3Bout%20tags%20geom%3B": {
+      "result": "unconfirmed",
+      "note": "overpass-api.de answers 406 to this connection even for a one-node query, so the query could not be run"
+    },
+    "https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf": {
+      "result": "opens"
+    },
+    "https://serena.sharepress.it/rm/article/download/urn%3Anbn%3Ait%3Aunina-3084/5311": {
+      "result": "unconfirmed",
+      "note": "It timed out from this connection. The Wayback Machine captured the PDF with status 200 in September 2026"
+    },
+    "https://serena.sharepress.it/rm/article/download/urn%3Anbn%3Ait%3Aunina-3084/5311#page=13": {
+      "result": "unconfirmed",
+      "note": "It timed out from this connection. The Wayback Machine captured the PDF with status 200 in September 2026"
+    },
+    "https://serena.sharepress.it/rm/article/download/urn%3Anbn%3Ait%3Aunina-3084/5311#page=9": {
+      "result": "unconfirmed",
+      "note": "It timed out from this connection. The Wayback Machine captured the PDF with status 200 in September 2026"
+    },
+    "https://venipedia.it/en/encyclopedia/ex-fabbrica-junghans": {
+      "result": "unconfirmed",
+      "note": "A Cloudflare check did not clear. The Wayback Machine captured the page with status 200 in June 2026"
+    },
+    "https://www.albumdivenezia.it/Archivi/AlbumVE/Files/ADV_TesiLaurea_ArchivioGiacomelli_FrancescoBarbieri.pdf": {
+      "result": "unconfirmed",
+      "note": "The server answers 403 to this connection. The Wayback Machine captured the PDF with status 200 in October 2026"
+    },
+    "https://www.europeana.eu/item/447/GEO0002889": {
+      "result": "unconfirmed",
+      "note": "A Cloudflare check did not clear. The Europeana record API returns the item, Palazzo Trevisan Campo S.M. Formosa"
+    },
+    "https://www.europeana.eu/item/447/GEO0002960": {
+      "result": "unconfirmed",
+      "note": "A Cloudflare check did not clear. The Europeana record API returns the item, S. Maria Formosa"
+    },
+    "https://www.gutenberg.org/files/18590/18590-h/18590-h.htm": {
+      "result": "unconfirmed",
+      "note": "All of gutenberg.org answers 503, Temporarily Down for Maintenance. Its Wayback captures show 503 since 18 Nov 2026. Check again when the site returns"
+    },
+    "https://www.insegnadelgiglio.it/wp-content/uploads/2012/12/archeologia-medievale-XXXIX-anteprima.pdf": {
+      "result": "opens"
+    },
+    "https://www.insegnadelgiglio.it/wp-content/uploads/2026/05/anteprima-MONOARC-162-LIBRO.pdf": {
+      "result": "opens"
+    },
+    "https://www.loc.gov/item/2001620482/": {
+      "result": "unconfirmed",
+      "note": "A Cloudflare check did not clear. The JSON view of the same URL (?fo=json) returns the record, Venezia"
+    },
+    "https://www.loc.gov/item/2001701016/": {
+      "result": "unconfirmed",
+      "note": "A Cloudflare check did not clear. The JSON view of the same URL (?fo=json) returns the record, The Rialto Bridge, Venice, Italy"
+    },
+    "https://www.loc.gov/item/2001701017/": {
+      "result": "unconfirmed",
+      "note": "A Cloudflare check did not clear. The JSON view of the same URL (?fo=json) returns the record, The Rialto Bridge, Venice, Italy"
+    },
+    "https://www.loc.gov/item/2002716890/": {
+      "result": "unconfirmed",
+      "note": "A Cloudflare check did not clear. The JSON view of the same URL (?fo=json) returns the record, Venice: The Piazza di San Marco, with the cathedral and rebuilt campanile"
+    },
+    "https://www.loc.gov/item/2006629148/": {
+      "result": "unconfirmed",
+      "note": "A Cloudflare check did not clear. The JSON view of the same URL (?fo=json) returns the record, Iconografica rappresentatione della inclita città di Venezia"
+    },
+    "https://www.loc.gov/pictures/item/2001701013/": {
+      "result": "unconfirmed",
+      "note": "A Cloudflare check did not clear. The JSON view of the same URL (?fo=json) returns the record, Riva degli Schiavoni, Venice, Italy"
+    },
+    "https://www.loc.gov/pictures/item/2001701052/": {
+      "result": "unconfirmed",
+      "note": "A Cloudflare check did not clear. The JSON view of the same URL (?fo=json) returns the record, Arsenal, Venice, Italy"
+    },
+    "https://www.loc.gov/pictures/item/2001701069/": {
+      "result": "unconfirmed",
+      "note": "A Cloudflare check did not clear. The JSON view of the same URL (?fo=json) returns the record, San Geremia Church, Venice, Italy"
+    },
+    "https://www.loc.gov/pictures/item/2001701075/": {
+      "result": "unconfirmed",
+      "note": "A Cloudflare check did not clear. The JSON view of the same URL (?fo=json) returns the record, Equestrian monument, Victor Emmanuel II, Venice, Italy"
+    },
+    "https://www.loc.gov/pictures/item/2006686185/": {
+      "result": "unconfirmed",
+      "note": "A Cloudflare check did not clear. The JSON view of the same URL (?fo=json) returns the record, The Fish market, view from the Grand Canal"
+    },
+    "https://www.loc.gov/pictures/item/2020684170/": {
+      "result": "unconfirmed",
+      "note": "A Cloudflare check did not clear. The JSON view of the same URL (?fo=json) returns the record, View of railway station, Venice, Italy"
+    },
+    "https://www.metmuseum.org/art/collection/search/397540": {
+      "result": "opens",
+      "note": "In a window, after a Vercel bot check, it shows Luca Carlevaris, Plate 63: View of the gate of the shipyard and armory complex (Arsenale)"
+    },
+    "https://www.rct.uk/collection/400517/venice-the-molo-with-the-prisons-and-the-doges-palace": {
+      "result": "opens"
+    },
+    "https://www.rioteradeipensieri.org/en/what-we-do/organic-produce-garden/": {
+      "result": "opens"
+    },
+    "https://www.rmoa.unina.it/3167/1/472-1645-2-PB.pdf": {
+      "result": "opens"
+    }
+  }
+}
