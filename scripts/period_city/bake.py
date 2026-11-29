@@ -785,6 +785,16 @@ def modern_heights(buildings, bespoke, reviewed, special, evidence):
             plans[edition][identifier] = (dict(height_source=MODERN_SOURCES[edition], height_method=method,
                                                facade_type='none' if silhouette else modern_facade(kind, method),
                                                evidence_id=key, **survey, **values), height)
+    # The Arsenale precinct record leaves the use of 32 walls beside the Arsenale open and no dated photograph shows
+    # whether the Galeazze sheds were roofed, so the reader grades their appearance and that roof D
+    # (data/district-work/castello-arsenale-precinct.json). The tiles carry the same grades.
+    arsenale = json.loads((ROOT / 'data/district-work/castello-arsenale-precinct.json').read_text())
+    for edition in (6, 7):
+        for row in arsenale['open']:
+            for identifier, attribute in [*((i, 'appearance') for i in row.get('ids', [])),
+                                          *((i, 'roof') for i in row.get('roofIds', []))]:
+                if identifier in plans[edition]:
+                    plans[edition][identifier][0][attribute + '_grade'] = 'D'
     for edition in (6, 7):
         restyle(buildings, {identifier: ({edition}, changes, height)
                             for identifier, (changes, height) in plans[edition].items()})

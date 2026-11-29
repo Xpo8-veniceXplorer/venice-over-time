@@ -452,7 +452,8 @@ test('the walls the Arsenale record leaves open keep the house type at a placeho
   for (const [eraId, edition] of [['1997', 6], ['today', 7]]) {
     for (const id of open) {
       const wall = wallOf(id, edition)
-      assert.equal(wall?.appearance_grade, 'C', id)
+      // The tiles carry the placeholder grade too (bake-i4-corrections.json).
+      assert.equal(wall?.appearance_grade, 'D', id)
       const facade = typeFacadeFor(eraId, wall)
       assert.deepEqual([facade.value, facade.grade], ['casa', 'D'], id)
       assert.match(facade.note.en, /No checkable source gives this building’s use/, id)
@@ -479,7 +480,7 @@ test('the walls the Arsenale record leaves open keep the house type at a placeho
     for (const [eraId, edition] of [['1997', 6], ['today', 7]]) {
       for (const tier of ['wall', 'roof']) {
         const galeazze = tierOf('osm-20716090-99b92ecc6e633c1b', tier, edition)
-        assert.equal(galeazze.roof_grade, 'C', `${eraId} ${tier}`)
+        assert.equal(galeazze.roof_grade, 'D', `${eraId} ${tier}`)
         assert.ok(featureCard(eraId, 'ordinary-building', locale, galeazze).includes(roof), `${eraId} ${tier} ${locale}`)
         const workshop = featureCard(eraId, 'ordinary-building', locale, tierOf('osm-20716090-c91e6599171e6f42', tier, edition))
         assert.ok(!workshop.includes(roof), `${eraId} ${tier} ${locale}`)
@@ -513,6 +514,28 @@ test('the 1808 Arsenale parcels take the industrial type in 1846–1913', () => 
     // The suppressed San Daniele monastery, east of the Darsena Grande, lies outside the 1808 Arsenale parcels.
     assert.deepEqual(facadeTypeFor(wallOf('epfl1808-8894', edition)), { type: 'casa', basis: 'tiles' }, eraId)
   }
+})
+
+test('the 1500 and c. 1729 roof units on the 1808 Arsenale parcels take the industrial type', () => {
+  const tiles = [35015, 35016].flatMap(x => buildingTile({ x, y: 23461, z: 16 }))
+  const wallOf = (id, edition) => tiles.find(({ properties: p }) => p.building_id === id && p.tier === 'wall' && p.base === 0 &&
+    p.first <= edition && edition <= p.last)?.properties
+  for (const [eraId, edition] of [['1500', 0], ['c1729', 1]]) {
+    // The roof units carry back the 1808 “Cantieri” parts that the 1846–1913 test above retypes (bake-i4-corrections.json).
+    for (const id of ['roof-epfl1808-15800-way-2286-block-78919b54f795e260', 'roof-epfl1808-15800-way-2287-block-78919b54f795e260']) {
+      const wall = wallOf(id, edition)
+      assert.equal(wall?.facade_type, 'palazzo', `${eraId} ${id}`)
+      assert.deepEqual(facadeTypeFor(wall), { type: 'industrial', basis: 'arsenale-block' }, `${eraId} ${id}`)
+      const facade = typeFacadeFor(eraId, wall)
+      assert.deepEqual([facade.value, facade.grade], ['industrial', 'C'], `${eraId} ${id}`)
+      assert.match(facade.note.en, /carried back from the 1808 cadastre, the house type of its 1808 parcel.*not established/)
+      assert.match(facade.note.it, /riportata indietro dal catasto del 1808.*non è accertato/)
+    }
+  }
+  // A 1500 roof unit outside the precinct keeps its house type.
+  const outside = tiles.find(({ properties: p }) => p.tier === 'wall' && p.height_source === 'period-city-blocks' &&
+    p.first === 0 && p.facade_type === 'casa' && !arsenaleBasis(p))?.properties
+  assert.deepEqual(facadeTypeFor(outside), { type: 'casa', basis: 'tiles' })
 })
 
 test('an evidence card about a chimney leaves the wall its generated façade', () => {

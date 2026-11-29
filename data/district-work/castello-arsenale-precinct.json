@@ -12,6 +12,9 @@
   "parcelHeightSources": [
     "epfl-1808-parcels"
   ],
+  "blockHeightSources": [
+    "period-city-blocks"
+  ],
   "review": [
     "public/reviews/district-audits/castello-1997-independent-final.json#bakeCorrections[1]",
     "public/reviews/district-audits/castello-today-independent-final.json#bakeCorrections[1]",
@@ -308,8 +311,8 @@
         "en": "No dated photograph shows whether the Galeazze sheds, which OpenStreetMap tags as ruins, were roofed in this edition, so the closed roof is a placeholder (D).",
         "it": "Nessuna fotografia datata mostra se le tese delle Galeazze, che OpenStreetMap indica come rovine, fossero coperte in questa edizione, perciò la copertura chiusa è provvisoria (D)."
       },
-      "en": "osm-20716090-99b92ecc6e633c1b covers the Galeazze sheds, which OpenStreetMap way 438281062 (v3) tags building=ruins. The reader draws it with the industrial type, but the tiles still give it a closed roof at the CTRN block median. No dated photograph shows whether the sheds were roofed in 1997 and Today, so the inspector and the roof review view grade that roof D, a placeholder, until one is found and the bake changes the roof.",
-      "it": "osm-20716090-99b92ecc6e633c1b comprende le tese delle Galeazze, che la way 438281062 di OpenStreetMap (v3) indica come building=ruins. Il lettore le disegna con il tipo industriale, ma le tessere danno ancora una copertura chiusa alla mediana CTRN dell’isolato. Nessuna fotografia datata mostra se le tese erano coperte nel 1997 e oggi, perciò l’ispettore e la vista di revisione della copertura assegnano a quella copertura il grado D, provvisorio, finché non se ne trova una e la rielaborazione modifica la copertura."
+      "en": "osm-20716090-99b92ecc6e633c1b covers the Galeazze sheds, which OpenStreetMap way 438281062 (v3) tags building=ruins. The reader draws it with the industrial type, but the tiles still give it a closed roof at the CTRN block median. No dated photograph shows whether the sheds were roofed in 1997 and Today, so the tiles, the inspector and the roof review view grade that roof D, a placeholder, until one is found and the bake changes the roof.",
+      "it": "osm-20716090-99b92ecc6e633c1b comprende le tese delle Galeazze, che la way 438281062 di OpenStreetMap (v3) indica come building=ruins. Il lettore le disegna con il tipo industriale, ma le tessere danno ancora una copertura chiusa alla mediana CTRN dell’isolato. Nessuna fotografia datata mostra se le tese erano coperte nel 1997 e oggi, perciò le tessere, l’ispettore e la vista di revisione della copertura assegnano a quella copertura il grado D, provvisorio, finché non se ne trova una e la rielaborazione modifica la copertura."
     },
     {
       "id": "lamierini-before-1997",
