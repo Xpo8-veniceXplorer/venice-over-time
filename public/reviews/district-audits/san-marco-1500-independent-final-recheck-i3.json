@@ -1,0 +1,238 @@
+{
+  "area": "san-marco",
+  "edition": "1500",
+  "key": "san-marco/1500",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final re-check after I3 · San Marco (Claude)",
+  "date": "2026-11-29",
+  "record": "/reviews/district-audits/san-marco-1500-independent-final-recheck-i3.json",
+  "note": {
+    "en": "After I3 the four walls kept for a roof fitting, a hold, a finish record and a frontage carry evidence keys with grades that follow the pipeline. The Carpaccio chimney and Bovolo walls stand at their 1500 roof units’ 6.2 and 15.5 m, so their editions agree, and the San Gallo and San Luca walls keep their massing at height D with the pipeline estimate given beside it. The chimney, finish record, hold and frontage still render and open their own records, and the strip behind the old south side stays open as the reader states.",
+    "it": "Dopo I3 i quattro muri conservati per un comignolo, una sospensione, una scheda sulla finitura e un fronte hanno chiavi delle evidenze con gradi che seguono la pipeline. I muri del comignolo di Carpaccio e del Bovolo sono ai 6,2 e 15,5 m delle loro unità di tetto del 1500, perciò le edizioni concordano, e i muri di San Gallo e di San Luca conservano la volumetria con altezza D e accanto la stima della pipeline. Il comignolo, la scheda sulla finitura, la sospensione e il fronte sono ancora resi e aprono le proprie schede, e la fascia dietro il vecchio lato sud resta scoperta come la scheda dichiara."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November, after the last city re-bake (I3, PR #295, merge c7c26099), by a Claude agent that built neither the row nor I3 and wrote none of the row’s earlier review records. Only the items still failing in the row’s re-check record and the same-cause features that bake-i3-corrections.json lists were re-checked, with no fresh sample of the row. Walls were decoded from the shipped tiles at every zoom, their reader cards rendered with featureCard in English and Italian, each pipeline estimate compared with its host record in the block and parcel exports, and the row viewed from its fixed cameras and closer views on a local release build of c7c26099.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, dopo l’ultima rielaborazione della città (I3, PR #295, merge c7c26099), svolta da un agente Claude che non ha costruito né la sezione né I3 e non ha scritto nessuno dei record di revisione precedenti della sezione. Sono stati riverificati solo i punti ancora non superati nel record di riverifica della sezione e gli elementi con la stessa causa che bake-i3-corrections.json elenca, senza un nuovo campione della sezione. I muri sono stati decodificati dalle tessere pubblicate a ogni livello di zoom, le loro schede di lettura generate con featureCard in inglese e in italiano, ogni stima della pipeline confrontata con il suo record di riferimento negli export di isolati e particelle, e la sezione è stata osservata dalle inquadrature fisse e da viste ravvicinate su una build locale di c7c26099."
+  },
+  "reviewedHead": "c7c26099d9e23b6963da3a492c3e1a7ade0d037e",
+  "rechecks": "/reviews/district-audits/san-marco-1500-independent-final-recheck.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i3-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "osm-1388022190-95b07b2addc3ff60"
+      ],
+      "attributes": [
+        "height",
+        "appearance",
+        "date"
+      ],
+      "finding": "Kept for the Carpaccio Rialto chimney at 19 m modern massing with no evidence key, so its card showed the district record’s D grades, and its c. 1729 run (9.3 m) and Today (17.22 m) contradicted the 19 m.",
+      "source": "san-marco-1500-independent-final-recheck.json bakeCorrections[0]",
+      "fix": "I3 (PR #295), bake-i3-corrections.json entries[9], cause kept-walls, applied: a wall kept only for a roof fitting follows the pipeline.",
+      "evidence": "The wall stands in slot 0 at 6.2 m, period-city-kept, CCCCCC, record f0, parcel epfl1808-6663. The 1500 block export gives that parcel’s roof unit, roof-epfl1808-6663-block-4a5911c2de7bb981, 6.2 m and two storeys, CCCCCC; the c. 1729 run stands at 9.3 m from the same unit’s three storeys, the 1500 rule being one storey lower, so the editions no longer contradict each other. The card shows CCCCCC in both languages and says the outline is kept for its pilot façade and the chimney (bespokeWalls: domestic-facade:rialto and roof-fitting). The chimney carpaccio-rialto-east-approach still renders: centred on its coordinate at z18, a click opens its own record, 1500 / carpaccio-rialto-east-approach, and two oblique views show it seated on the roof.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-18041640-e2969aa41c8d605a"
+      ],
+      "attributes": [
+        "height",
+        "appearance",
+        "date"
+      ],
+      "finding": "Held at Campo San Gallo at 19 m modern massing with no evidence key, so its card showed the district record’s D height, appearance and date.",
+      "source": "san-marco-1500-independent-final-recheck.json bakeCorrections[0]",
+      "fix": "I3, entries[9], cause kept-walls, applied: a wall kept for a hold keeps its massing with an m record.",
+      "evidence": "19 m, atlas-modern-massing, CCDCCC, record m0, parcel epfl1808-6437. The card calls the 19 m a placeholder fitted to the hold, graded D, and gives the pipeline estimate beside it, 12.4 m, which is the 1500 roof unit roof-epfl1808-6437-block-9ea901717e2c6910 (four storeys, CCCCCC); position, footprint, roof, appearance and date take that unit’s C. The hold still applies: heldWalls in src/domestic-facades.js keeps the wall free of any façade in every edition, and a click on the wall in a top-down view at z18 opens this card with the hold note and the estimate in 1500, c. 1729, 1846, c. 1863, c. 1886 and 1913. The 1846 audit (docs/district-work/ordinary-audit-findings.md) matched this wall to parcel 1649, geometry 6437, the parcel the record names, and left its 19 m at D.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-19269730-81d2e2beac69b1ba"
+      ],
+      "attributes": [
+        "height",
+        "appearance",
+        "date"
+      ],
+      "finding": "Kept for the Bovolo finish record at 5 m modern massing with no evidence key, although the outline stands at 19.73 m Today.",
+      "source": "san-marco-1500-independent-final-recheck.json bakeCorrections[0]",
+      "fix": "I3, entries[9], cause kept-walls, applied: the wall kept for the Bovolo finish record follows the pipeline.",
+      "evidence": "15.5 m, period-city-kept, CCCCCC, record f2 (“kept for its finish record”), parcel epfl1808-2581, whose 1500 roof unit roof-epfl1808-2581-block-20a4d6e027d2ed47 is 15.5 m (five storeys, palazzo) and 18.6 m in c. 1729; Today the outline stands at 19.73 m, so the 1500 height no longer contradicts the later editions. The finish record still renders: e2e/bovolo-reader.spec.js, in English and Italian, finds the 1500 finding, locates the courtyard and picks this wall.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-19269990-0a66cfcfbd881ba0"
+      ],
+      "attributes": [
+        "height",
+        "appearance",
+        "date"
+      ],
+      "finding": "Kept for the San Luca frontage at 11 m modern massing with no evidence key, so its card showed the district record’s D height and date.",
+      "source": "san-marco-1500-independent-final-recheck.json bakeCorrections[0]",
+      "fix": "I3, entries[9], cause kept-walls, applied: a wall kept for a frontage keeps its massing with an m record.",
+      "evidence": "11 m, atlas-modern-massing, CCDCCC, record m6, parcel epfl1808-4118. The card calls the 11 m a placeholder fitted to the pilot façade and frontage, graded D, with the estimate, 6.2 m, which is the 1500 roof unit roof-epfl1808-4118-block-033179454f54b2ca (two storeys, CCCCCC). The frontage still renders: e2e/san-luca-frontage.spec.js finds the lane wall, its roof and its neighbour with their own dated cards in 1500 and c. 1729, in English and Italian. The Italian note repeats “facciata” (followUps).",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "procuratie-nuove-built",
+        "libreria-sansoviniana-built"
+      ],
+      "attributes": [
+        "presence and footprint"
+      ],
+      "finding": "About 3,410 m² of the Procuratie Nuove outline and about 895 m² of the Libreria outline stay open in 1500, where the woodcut shows roofs.",
+      "source": "san-marco-1500-independent-final-recheck.json bakeCorrections[1], not blocking",
+      "fix": "I3, entries[10], cause lost-buildings-untraced, not applied: no footprint registered on the woodcut exists.",
+      "evidence": "The San Marco 1500 coverage note still states the open ground (datedCoverageGaps in src/city-evidence.js). The coordinator’s brief and the earlier re-check judge it not blocking.",
+      "outcome": "open, not blocking"
+    }
+  ],
+  "sameCause": {
+    "en": "bake-i3-corrections.json lists 37 same-cause rows under sameCause.kept-walls citywide (8 in 1500, 3 in c. 1729, 4 in 1846, 4 in c. 1863, 2 in c. 1886, 13 in 1913 and three that span editions) and names under exempted.kept-walls, with a reason each, the 48 wall–editions the rule leaves as they were. A seeded draw of 12 rows (run san-marco-recheck-i3-kept-walls-c7c26099) found each as recorded. The two walls kept only for a Carpaccio chimney stand at 12.4 m, period-city-kept, CCCCCC, at the height of the 1500 roof unit that covers most of them. The other ten keep their massing at height D with an m record whose estimate equals the host roof unit, parcel or Today height, and every card shows the tile grades in both languages. One sampled 1913 Santa Croce wall, osm-18047380-410130edb3059d4f, takes C from the assumption that the building persisted, as the pipeline does off the 1808 records, while the Santa Croce 1997 review grades the same outline’s 1997 position and footprint D; that is for the Santa Croce rows.",
+    "it": "bake-i3-corrections.json elenca 37 righe con la stessa causa in sameCause.kept-walls in tutta la città (8 nel 1500, 3 nel c. 1729, 4 nel 1846, 4 nel c. 1863, 2 nel c. 1886, 13 nel 1913 e tre che coprono più edizioni) e indica in exempted.kept-walls, ciascuno con il motivo, i 48 muri per edizione che la regola lascia invariati. Un’estrazione con seme di 12 righe (run san-marco-recheck-i3-kept-walls-c7c26099) le ha trovate tutte come registrato. I due muri conservati solo per un comignolo di Carpaccio sono a 12,4 m, period-city-kept, CCCCCC, all’altezza dell’unità di tetto del 1500 che ne copre la parte maggiore. Gli altri dieci conservano la volumetria con altezza D e un record m la cui stima coincide con l’unità di tetto, la particella o l’altezza odierna di riferimento, e ogni scheda mostra i gradi delle tessere in entrambe le lingue. Un muro di Santa Croce del 1913 compreso nel campione, osm-18047380-410130edb3059d4f, ha C in base all’ipotesi che l’edificio sia rimasto, come fa la pipeline fuori dai record del 1808, mentre la revisione di Santa Croce del 1997 assegna D a posizione e sagoma della stessa sagoma nel 1997; la questione spetta alle sezioni di Santa Croce."
+  },
+  "sample": {
+    "run": "san-marco-recheck-i3-kept-walls-c7c26099",
+    "method": "SHA-256 order of [\"citywide\", editions, run, id] over the 37 rows of sameCause.kept-walls, as in auditPlan of scripts/evidence-audit.mjs; first 12 drawn.",
+    "population": 37,
+    "drawn": [
+      [
+        "osm-20901570-76246bef9cc7a54f",
+        "c1863",
+        "11 m, m33, CCDCCC; estimate 12.4 m = parcel epfl1808-4270",
+        "holds"
+      ],
+      [
+        "osm-20804300-e914268fea54670d",
+        "c1729",
+        "15 m, m11, CCDCCC; estimate 12.4 m = roof unit of parcel epfl1808-1462",
+        "holds"
+      ],
+      [
+        "osm-18041640-d1c1aa13857ec020",
+        "1500",
+        "12.4 m, period-city-kept, f1, CCCCCC = roof unit of parcel epfl1808-15014; Carpaccio chimney",
+        "holds"
+      ],
+      [
+        "osm-19269730-b2739173ca103e06",
+        "1913",
+        "5 m, m20, CCDCCC; estimate 12.4 m = parcel epfl1808-606",
+        "holds"
+      ],
+      [
+        "osm-20223010-e6d950de06605680",
+        "1846",
+        "15 m, m29, CCDCCC; estimate 12.4 m = parcel epfl1808-923",
+        "holds"
+      ],
+      [
+        "osm-21069800-ff80a2dd0b27c3d2",
+        "1500",
+        "12.4 m, period-city-kept, f3, CCCCCC = roof unit of parcel epfl1808-15901 covering 149.4 of 261.1 m²; Carpaccio chimney",
+        "holds"
+      ],
+      [
+        "osm-20901570-41c26caf054b131b",
+        "1913",
+        "11 m, m32, CCDCCC; estimate 12.4 m = parcel epfl1808-2760",
+        "holds"
+      ],
+      [
+        "osm-19269730-fc8d0a08642a3cab",
+        "1500",
+        "5 m, m2, CCDCCC; estimate 9.3 m = roof unit of parcel epfl1808-10187",
+        "holds"
+      ],
+      [
+        "osm-19269990-5ddc7c024f31b27e",
+        "c1886",
+        "11 m, m25, CCDCCC; estimate 18.6 m = parcel epfl1808-15779",
+        "holds"
+      ],
+      [
+        "osm-19269730-cd36371d1833614f",
+        "c1863",
+        "5 m, m21, CCDCCC; estimate 15.5 m = parcel epfl1808-8602",
+        "holds"
+      ],
+      [
+        "osm-19269730-6bfe1bc016e5b557",
+        "c1729",
+        "5 m, m5, CCDCCC, kept for the model it carries; estimate 12.4 m = roof unit of parcel epfl1808-5769",
+        "holds"
+      ],
+      [
+        "osm-18047380-410130edb3059d4f",
+        "1913",
+        "5 m, m16, CCDCCC; mostly off the 1808 records, estimate 14.96 m = its Today height",
+        "holds"
+      ]
+    ]
+  },
+  "visual": {
+    "cameras": [
+      "san-marco-1500-overview",
+      "san-marco-1500-boundary",
+      "san-marco-1500-piazza-north",
+      "campanile-di-san-marco-1500-first",
+      "campanile-di-san-marco-1500-second",
+      "campanile-di-san-marco-1500-third"
+    ],
+    "closerViews": "The Carpaccio Rialto east-approach chimney from above and from two oblique bearings, with a click scan; the Bovolo wall from above and obliquely; the San Gallo wall with a click; Calle dei Fabbri.",
+    "result": "The lowered chimney wall sits in the roofscape by the Rialto approach with its funnel on the roof, the Bovolo and San Gallo walls stand among their neighbours, and the Piazza keeps its traced south side and medieval north arcade. I3 changed no other San Marco feature: its 21 church-remainder changes lie in other sestieri. No floating or water-borne geometry, double roof, anachronism or missing landmark was seen."
+  },
+  "visibleErrors": 0,
+  "verdict": "passed",
+  "checksRun": [
+    "`npm test` on origin/main at c7c26099 before the re-check: 764 pass, 0 fail.",
+    "Walls of public/city/tiles decoded at z12–z16 with @mapbox/vector-tile, with all properties and evidence keys; reader cards rendered with `featureCard` in Node in English and Italian, and the six grades parsed from the card compared with the tile grades.",
+    "Each pipeline estimate compared with its host record in data/period-city/blocks-1500.geojson.gz, blocks-c1729.geojson.gz and parcels-1846.geojson.gz.",
+    "Seeded draw of 12 of the 37 rows of sameCause.kept-walls in bake-i3-corrections.json, SHA-256 order of [\"citywide\", editions, run, id] as in auditPlan of scripts/evidence-audit.mjs, run `san-marco-recheck-i3-kept-walls-c7c26099`; the host share of the split roof unit measured in UTM 33N with Shapely 2.2.",
+    "`scripts/review-cameras.mjs` generateReviewGallery with the plan filtered to San Marco and the Campanile di San Marco in 1500, c. 1729, 1846 and 1913 (22 images), on a local release build of c7c26099 in Chrome at 1280×800, plus the closer views listed under visual.",
+    "`PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/bovolo-reader.spec.js e2e/san-luca-frontage.spec.js e2e/roof-fittings.spec.js e2e/reconstruction.spec.js`: 32 passed.",
+    "Click scan around the carpaccio-rialto-east-approach coordinate at z18 in 1500: the chimney record opens.",
+    "Click on the San Gallo wall at z18 in 1500–1913."
+  ],
+  "bakeCorrections": [
+    {
+      "cause": "lost-buildings (untraced remainder)",
+      "ids": [
+        "procuratie-nuove-built",
+        "libreria-sansoviniana-built"
+      ],
+      "editions": [
+        "1500"
+      ],
+      "attribute": "presence and footprint",
+      "finding": "About 3,410 m² of the Procuratie Nuove outline (OSM way 138803888) behind the traced range and about 895 m² of the Libreria outline (OSM way 206333242) behind the inns stay open in 1500, where the woodcut shows roofs. The reader says so.",
+      "change": "Draw these buildings from a footprint registered on the woodcut, graded honestly, when one is traced.",
+      "blocking": false
+    }
+  ],
+  "followUps": [
+    {
+      "id": "kept-wall-frontage-italian",
+      "blocking": false,
+      "en": "The m records render “its frontage” as “la sua facciata”, so the San Luca wall reads “per la sua facciata schedata o pilota e la sua facciata” (m6, m7). 24 records name a frontage and 6 repeat “facciata”. The wording comes from KEPT_FOR in scripts/period_city/bake.py, which this re-check may not edit; “il suo fronte” would match the English and src/san-luca-frontage.js. The meaning is kept, so the item does not block.",
+      "it": "I record m traducono «its frontage» con «la sua facciata», perciò il muro di San Luca recita «per la sua facciata schedata o pilota e la sua facciata» (m6, m7). 24 record nominano un fronte e 6 ripetono «facciata». La formula viene da KEPT_FOR in scripts/period_city/bake.py, che questa riverifica non può modificare; «il suo fronte» corrisponderebbe all’inglese e a src/san-luca-frontage.js. Il senso resta, perciò il punto non blocca."
+    }
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final re-check after I3 · San Marco (Claude)",
+    "date": "2026-11-29",
+    "note": {
+      "en": "After I3 the four walls kept for a roof fitting, a hold, a finish record and a frontage carry evidence keys with grades that follow the pipeline. The Carpaccio chimney and Bovolo walls stand at their 1500 roof units’ 6.2 and 15.5 m, so their editions agree, and the San Gallo and San Luca walls keep their massing at height D with the pipeline estimate given beside it. The chimney, finish record, hold and frontage still render and open their own records, and the strip behind the old south side stays open as the reader states.",
+      "it": "Dopo I3 i quattro muri conservati per un comignolo, una sospensione, una scheda sulla finitura e un fronte hanno chiavi delle evidenze con gradi che seguono la pipeline. I muri del comignolo di Carpaccio e del Bovolo sono ai 6,2 e 15,5 m delle loro unità di tetto del 1500, perciò le edizioni concordano, e i muri di San Gallo e di San Luca conservano la volumetria con altezza D e accanto la stima della pipeline. Il comignolo, la scheda sulla finitura, la sospensione e il fronte sono ancora resi e aprono le proprie schede, e la fascia dietro il vecchio lato sud resta scoperta come la scheda dichiara."
+    },
+    "record": "/reviews/district-audits/san-marco-1500-independent-final-recheck-i3.json"
+  }
+}
