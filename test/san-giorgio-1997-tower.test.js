@@ -62,9 +62,15 @@ test('1997 tower switches from one continuous vector taper to the mesh at z15', 
     assert.ok(features.every(feature => area(feature) > 0))
   }
 
-  // Today carries the 1970 model forward. 1913 keeps the stock parts at their full tagged heights.
-  assert.deepEqual(topBottom(shown(cityStyle('today'), 14.6, towerFeatures(14.6))), [...section, ...steps])
-  assert.deepEqual(topBottom(shown(cityStyle('1913'), 14.6, towerFeatures(14.6))), [[0, 71], [0, 51], [51, 51.95], [71, 71.95]])
+  // Today carries the 1970 model forward, and it stands from 1846, the first edition after the tower was completed in
+  // 1791. In 1500 and c. 1729 the stock outline stands in for the earlier tower.
+  for (const era of ['1846', 'c1863', 'c1886', '1913', 'today']) {
+    assert.deepEqual(topBottom(shown(cityStyle(era), 14.6, towerFeatures(14.6))), [...section, ...steps], era)
+  }
+  for (const era of ['1500', 'c1729']) {
+    const stock = shown(cityStyle(era), 14.6, towerFeatures(14.6)).filter(({ properties }) => properties.tier === 'wall')
+    assert.ok(stock.length && stock.every(({ properties }) => properties.height_source === 'period-city-typology'), era)
+  }
   assert.equal(shown(addDistrictTraces(cityStyle('1997', { tracings: true }), 6), 14.6, towerFeatures(14.6)).length, 0)
   assert.equal(shown(cityStyle('1997', { cadastre: true }), 17.5, towerFeatures(17.5)).length, 0)
   assert.deepEqual(topBottom(shown(cityStyle('1997', { grade: 'height' }), 17.5, towerFeatures(17.5))
@@ -72,13 +78,15 @@ test('1997 tower switches from one continuous vector taper to the mesh at z15', 
 })
 
 test('the quantized z12 and z13 spire reaches the apex with shrinking positive-area footprints', () => {
-  for (const [zoom, expectedAreas] of [[12, [6.5, 3]], [13, [31, 16, 12.5, 3]]]) {
-    const tiers = shown(cityStyle('1997'), zoom, towerFeatures(zoom))
-      .filter(({ properties }) => properties.tier === 'spire-overview')
-      .sort((a, b) => a.properties.base - b.properties.base)
-    const spans = steps.slice(0, tiers.length).map(([base, height], i) => [base, i === tiers.length - 1 ? 68.8 : height])
-    assert.deepEqual(topBottom(tiers), spans)
-    assert.deepEqual(tiers.map(area), expectedAreas)
+  for (const era of ['1846', '1913', '1997']) {
+    for (const [zoom, expectedAreas] of [[12, [6.5, 3]], [13, [31, 16, 12.5, 3]]]) {
+      const tiers = shown(cityStyle(era), zoom, towerFeatures(zoom))
+        .filter(({ properties }) => properties.tier === 'spire-overview')
+        .sort((a, b) => a.properties.base - b.properties.base)
+      const spans = steps.slice(0, tiers.length).map(([base, height], i) => [base, i === tiers.length - 1 ? 68.8 : height])
+      assert.deepEqual(topBottom(tiers), spans, `${era} z${zoom}`)
+      assert.deepEqual(tiers.map(area), expectedAreas, `${era} z${zoom}`)
+    }
   }
 })
 
@@ -107,7 +115,7 @@ test('the detailed 1997 roof is one fan from the wall seat to one apex', () => {
   const x = (focus.x - origin.x) / scale - chunkX
   const y = (origin.y - focus.y) / scale - chunkY
   const batches = JSON.parse(gunzipSync(readFileSync(new URL('roofscape/' + id + '.json.gz', assets))))
-  for (const edition of [5, 6, 7]) {
+  for (const edition of [0, 2, 5, 6, 7]) {
     const { positions, colors, ordinaryReviews } = roofscapeBuffers(batches, edition, index.quantization)
     const vertices = []
     for (let i = 0; i < positions.length; i += 9) {
@@ -116,7 +124,7 @@ test('the detailed 1997 roof is one fan from the wall seat to one apex', () => {
     }
     assert.ok(vertices.length)
     const taper = ordinaryReviews?.find(range => range.id === spireId && range.surface)
-    if (edition >= 6) {
+    if (edition >= 2) {
       const apex = vertices.filter(point => point[2] > 55.5)
       assert.equal(apex.length * 3, vertices.length)
       assert.equal(new Set(apex.map(point => point.join(','))).size, 1)
@@ -130,8 +138,13 @@ test('the detailed 1997 roof is one fan from the wall seat to one apex', () => {
       const [overview] = shown(cityStyle('1997'), 14.6, towerFeatures(14.6))
         .filter(({ properties }) => properties.tier === 'spire-overview')
       assert.equal(taper.surface.surface_colour, overview.properties.surface_colour)
+      // In 1846–1913 the taper opens the 1791 tower's evidence, dated by its event (scripts/city-geography.py).
+      if (edition <= 5) {
+        assert.equal(taper.tags?.event_ids, 'san-giorgio-campanile-rebuilt')
+        assert.equal(taper.tags?.date_grade, 'B')
+      }
     } else {
-      // The 1913 stock crown keeps its tagged 71 m with an ordinary roof, without the 1997 fan.
+      // In 1500 the stock crown stands in for the earlier tower with an ordinary roof, without the 1997 fan.
       assert.ok(Math.max(...vertices.map(point => point[2])) < 71 + 4.6)
       assert.equal(taper, undefined)
     }

@@ -4,7 +4,7 @@ from collections import defaultdict
 from hashlib import sha256
 import gzip
 import json
-from math import cos, radians, sin
+from math import atan2, cos, hypot, radians, sin
 from pathlib import Path
 from subprocess import check_call, check_output
 from sys import argv
@@ -166,10 +166,19 @@ surface('eastern-castello-before-gardens', 'water', 0, 1, polygon([
     (58.55, 30.66), (59.04, 31.11), (59.45, 30.17), (58.85, 26.54),
     (54.17, 26.42), (52.46, 28.13),
 ]), True)
+# San Giuseppe di Castello and its convent stood throughout 1846–1913. The plan revised through 1846 and the c. 1863
+# plan draw the convent's ranges around their courts, and the Salesian Visitation nuns gave the convent to the city
+# as a school only in 1912 (castello-1846-independent-final-recheck.json). The garden leaves the church outline,
+# OSM way 138803936 (pinned in data/period-city/event-ways.json), and the 1808 convent parcel open.
+san_giuseppe_church = project(shape(json.loads((ROOT / 'data/period-city/event-ways.json').read_text())
+                                    ['ways']['138803936']['geometry']))
+with gzip.open(ROOT / 'data/period-city/parcels-1846.geojson.gz', 'rt') as parcel_source:
+    san_giuseppe_convent, = (project(shape(item['geometry'])) for item in json.load(parcel_source)['features']
+                             if item['properties']['id'] == 'epfl1808-15794')
 surface('giardini', 'garden', 2, 5, polygon([
     (54.71, 30.59), (55.82, 30.85), (56.43, 30.41), (58.98, 30.95), (59.17, 30.15),
     (58.98, 28.8), (58.3, 27.75), (57.52, 27.69), (56.34, 28.91), (55.71, 29.55),
-]), True)
+]).difference(san_giuseppe_church.union(san_giuseppe_convent)), True)
 surface('giardini-first-pavilions', 'land', 5, 5, polygon([
     (56.45, 29.82), (56.65, 29.88), (56.94, 29.59), (56.79, 29.52),
 ]))
@@ -437,19 +446,20 @@ def building(first, last, footprint, height, tone, building_id, anchor, *, wall_
 
 
 def san_giorgio_1997():
-    """Mazzoleni's 1970 survey readings for the campanile in 1997, carried forward to Today."""
+    """Mazzoleni's 1970 survey readings for the campanile, drawn from 1846, the first edition after the tower was
+    completed in 1791 (san-giorgio-campanile-rebuilt), and carried forward to Today."""
     spire_id = 'osm-3978244592-6130e9187370a4aa'
     belfry_id = 'osm-7772233822-b93d68e722cba9d2'
     stock = {}
     for item in buildings:
         props = item['properties']
         identifier = props['building_id']
-        if identifier not in (spire_id, belfry_id) or props['last'] < 6:
+        if identifier not in (spire_id, belfry_id) or props['last'] < 2:
             continue
-        if props['tier'] == 'wall' and props['first'] <= 6:
+        if props['tier'] == 'wall' and props['first'] <= 2:
             stock[identifier] = item
-        # Leave the stock outlines in the spatial index for the other editions.
-        props['ordinary_variants'] = [dict(first=props['first'], last=5)] if props['first'] <= 5 else []
+        # The stock outline stands in for the earlier tower in 1500 and c. 1729 and stays in the spatial index.
+        props['ordinary_variants'] = [dict(first=props['first'], last=1)] if props['first'] <= 1 else []
 
     drum = project(shape(stock[spire_id]['geometry']))
     belfry = Polygon(project(shape(stock[belfry_id]['geometry'])).exterior)
@@ -461,13 +471,14 @@ def san_giorgio_1997():
     def add_part(footprint, identifier, base, height, tier='wall', **profile):
         props = stock[identifier]['properties']
         lon, lat = geographic(footprint.centroid.x, footprint.centroid.y)
-        # The survey readings support the seat and apex heights at C (src/evidence-cards/san-marco.js).
+        # The survey readings support the seat and apex heights at C (src/evidence-cards/san-marco.js). One geometry per
+        # part and tier: scripts/tile-city.mjs stacks the z12 and z13 spire tiers by base before it expands variants.
         buildings.append(feature(
-            footprint, coordinate_decimals=8, tier=tier, first=6, last=7,
+            footprint, coordinate_decimals=8, tier=tier, first=2, last=7,
             base=base, height=height, tone=props['tone'], building_id=identifier,
             building_lon=round(lon, 6), building_lat=round(lat, 6),
             height_grade='C', roof_grade=props['roof_grade'],
-            height_source='san-giorgio-1970-local-model', **profile))
+            height_source=SAN_GIORGIO_MODEL, **profile))
 
     add_part(shaft, belfry_id, 0, shaft_top, roofless=True)
     stone, cladding = '#e6ddc9', '#638577'
@@ -508,6 +519,40 @@ def san_giorgio_1997():
         add_part(footprint, spire_id, round(seat + rise * i / len(scales), 3),
                  round(seat + rise * (i + 1) / len(scales), 3), tier='spire-overview',
                  surface_colour=cladding, spire_apex=round(seat + rise, 3))
+
+
+SAN_GIORGIO_MODEL = 'san-giorgio-1970-local-model'
+# Mazzoleni's sheets, as the reader cites them (src/san-giorgio-1913-evidence.js, src/evidence-cards/san-marco.js).
+MAZZOLENI_SHEETS = {
+    'san-giorgio-mazzoleni-r0000084': ('Silvio Mazzoleni · 1970, R0000084',
+                                       'https://mediateca.palladiomuseum.org/palladio/immagine.php?id=8550'),
+    'san-giorgio-mazzoleni-transverse': ('Silvio Mazzoleni · 1970, R0000083',
+                                         'https://mediateca.palladiomuseum.org/palladio/immagine.php?id=8547'),
+}
+
+
+def san_giorgio_campanile(evidence, carryback):
+    """The evidence of the 1970 campanile model in 1846–1913: Levi's note on the tower completed in 1791, its event and
+    grades (position, footprint, height and roof C, appearance D, date from the event)."""
+    for identifier, (title, url) in MAZZOLENI_SHEETS.items():
+        evidence.cite(identifier, title, url)
+    note = {
+        'en': 'The campanile follows Silvio Mazzoleni’s 1970 survey of the tower, sheets R0000084 and R0000083, as drawn in 1997 and Today: the roof seat at 55.5 m and the apex at 68.8 m above an approximate local zero. The outline is the mapped tower.',
+        'it': 'Il campanile segue il rilievo di Silvio Mazzoleni del 1970, tavole R0000084 e R0000083, come nel 1997 e oggi: l’imposta della copertura a 55,5 m e la punta a 68,8 m sopra uno zero locale approssimato. La sagoma è quella del campanile cartografato.',
+    }
+    key = evidence.key('k', 'kept-tall', note, {
+        **{attribute: ['openstreetmap'] for attribute in bake.ATTRIBUTES}, 'height': sorted(MAZZOLENI_SHEETS),
+        'roof': sorted(MAZZOLENI_SHEETS)})
+    return carryback.campanile(key, 2)
+
+
+def attach_san_giorgio_campanile(changes):
+    """Give the model its 1846–1913 evidence after the last restyle, which would split a feature that already has
+    ordinary_variants. 1997 and Today keep their properties."""
+    for item in buildings:
+        props = item['properties']
+        if props.get('height_source') == SAN_GIORGIO_MODEL:
+            props['ordinary_variants'] = [dict(first=2, last=5, **changes), dict(first=6, last=7)]
 
 
 def junghans_volumes():
@@ -1085,6 +1130,50 @@ def omit_stock(ids, edition, *, wall_variant=None):
         raise ValueError(f'Expected stock walls missing in edition {edition}: {set(ids) - seen}')
 
 
+# The submarine S 513 Enrico Dandolo on its slipway at the Arsenale, OSM way 1549403561 (historic=ship since v2). The
+# extract still yields a building wall. A boat is not a building, so Today draws a plain hull massing to the published
+# beam, with no roof or façade (castello-today-independent-final-recheck-2.json). Before 1997 it stood elsewhere
+# (data/period-city/post-1997.json).
+SUBMARINE = 'osm-20716090-5741f082a3b88fbe'
+SUBMARINE_SOURCES = {
+    'osm-way-1549403561-v2': ('OpenStreetMap · way 1549403561 v2', 'https://www.openstreetmap.org/way/1549403561/history/2'),
+    'toti-class-wikipedia': ('Wikipedia (en), Toti-class submarine', 'https://en.wikipedia.org/wiki/Toti-class_submarine'),
+    'dandolo-wikipedia': ('Wikipedia (it), Enrico Dandolo (S 513)', 'https://it.wikipedia.org/wiki/Enrico_Dandolo_(S_513)'),
+    'dandolo-qdpnews-2024': ('QDPnews, A bordo del Dandolo (4 June 2024)',
+                             'https://www.qdpnews.it/comuni/venezia/a-bordo-del-dandolo-il-sommergibile-utilizzato-durante-la-guerra-fredda-contro-le-minacce-nucleari/'),
+}
+SUBMARINE_BEAM = 4.75
+
+
+def submarine_today(evidence):
+    for identifier, (title, url) in SUBMARINE_SOURCES.items():
+        evidence.cite(identifier, title, url)
+    note = {'en': 'The submarine S 513 Enrico Dandolo, a museum ship on a slipway of the Arsenale.',
+            'it': 'Il sommergibile S 513 Enrico Dandolo, nave museo su uno scalo dell’Arsenale.'}
+    notes = {
+        'position': {'en': 'OpenStreetMap maps the boat on its slipway.', 'it': 'OpenStreetMap cartografa l’imbarcazione sul suo scalo.'},
+        'footprint': {'en': 'The outline is the mapped hull.', 'it': 'La sagoma è lo scafo cartografato.'},
+        'height': {
+            'en': 'A boat is not a building, so the massing rises only to the published beam of the class, 4.75 m, as a plain hull. The cradle, the slipway and the sail are not drawn, so the drawn top is lower than the boat.',
+            'it': 'Un’imbarcazione non è un edificio: il volume sale soltanto alla larghezza pubblicata della classe, 4,75 m, come uno scafo semplice. Invaso, scalo e torretta non sono disegnati, perciò la sommità disegnata è più bassa dell’imbarcazione.'},
+        'roof': {'en': 'A hull has no roof, so the roof is not applicable. The top of the massing is flat.',
+                 'it': 'Uno scafo non ha copertura, perciò la copertura non è applicabile. La sommità del volume è piana.'},
+        'appearance': {
+            'en': 'The plain massing does not show the hull’s form, material or colour, and no façade or building finish is drawn.',
+            'it': 'Il volume semplice non mostra la forma, il materiale né il colore dello scafo, e non sono disegnate facciate né finiture edilizie.'},
+        'date': {
+            'en': 'Decommissioned on 30 September 1996, the boat has stood at the Arsenale as a museum ship since 2001 (QDPnews) or 2002 (Wikipedia, without a source).',
+            'it': 'Radiato il 30 settembre 1996, il sommergibile si trova all’Arsenale come nave museo dal 2001 (QDPnews) o dal 2002 (Wikipedia, senza fonte).'},
+    }
+    key = evidence.key('t', 'vessel', note, {
+        'position': ['osm-way-1549403561-v2'], 'footprint': ['osm-way-1549403561-v2'], 'height': ['toti-class-wikipedia'],
+        'roof': ['osm-way-1549403561-v2'], 'appearance': ['osm-way-1549403561-v2'],
+        'date': ['dandolo-qdpnews-2024', 'dandolo-wikipedia']}, notes)
+    omit_stock({SUBMARINE}, 7, wall_variant=dict(
+        height=SUBMARINE_BEAM, height_method='published-beam', facade_type='none', roofless=True, evidence_id=key,
+        **bake.grades({attribute: 'C' for attribute in bake.ATTRIBUTES}, footprint='B', roof='N', appearance='D')))
+
+
 def castello_c1886():
     packet = json.loads((ROOT / 'data/district-work/castello-c1886-arsenale.json').read_text())
     ropewalk, = (item for item in packet['features'] if item['properties']['disposition'] == 'normal')
@@ -1138,6 +1227,77 @@ UNDRAWN_DOME = {
     'en': ' The dome is not drawn: its diameter is unknown and the roof bake has no dome form, so the nave gable is the highest drawn roof.',
     'it': ' La cupola non è disegnata: il diametro è ignoto e il calcolo dei tetti non ha una forma a cupola, perciò il frontone della navata è la copertura più alta disegnata.',
 }
+
+
+# Palazzo Mocenigo at San Stae: its event, stock wall and 1808 parcel (santa-croce-1500-independent-final-recheck.json).
+MOCENIGO = ('palazzo-mocenigo-san-stae-enlarged', 'osm-19269730-0f1fa96540a557b8', 'epfl1808-1008')
+MOCENIGO_SOURCES = {
+    'mocenigo-muve': ('Fondazione Musei Civici di Venezia, Palazzo Mocenigo: la sede e la storia',
+                      'https://mocenigo.visitmuve.it/la-sede-e-la-storia/'),
+    'mocenigo-wikipedia': ('Wikipedia (it), Palazzo Mocenigo (Santa Croce)',
+                           'https://it.wikipedia.org/wiki/Palazzo_Mocenigo_(Santa_Croce)'),
+}
+
+
+def mocenigo_1500_plan():
+    """The palace in 1500: the museum reads de’ Barbari’s view as a nearly square plan around a central court. Take the
+    square of the present depth centred on the surviving court, clipped to the present outline."""
+    identifier = MOCENIGO[1]
+    outline = unary_union([project(make_valid(shape(item['geometry']))) for item in buildings
+                           if (props := item['properties'])['building_id'] == identifier and props['tier'] == 'wall'
+                           and bake.active(props, 0)])
+    court, = (Polygon(ring) for ring in outline.interiors)
+    corners = list(outline.minimum_rotated_rectangle.exterior.coords)
+    sides = [(corners[i + 1][0] - corners[i][0], corners[i + 1][1] - corners[i][1]) for i in range(2)]
+    (length_x, length_y), width = max(sides, key=lambda side: hypot(*side)), min(hypot(*side) for side in sides)
+    band = affinity.rotate(box(-width / 2, -100, width / 2, 100), atan2(length_y, length_x), origin=(0, 0), use_radians=True)
+    return outline.intersection(affinity.translate(band, court.centroid.x, court.centroid.y))
+
+
+def mocenigo_1500(footprint, evidence, pipelines):
+    """Draw the 1500 palace under the stock wall's ID, with the height of the 1808 roof unit beneath it."""
+    event_id, identifier, parcel = MOCENIGO
+    evidence.event(pipelines.events[event_id])
+    for key, (title, url) in MOCENIGO_SOURCES.items():
+        evidence.cite(key, title, url)
+    with gzip.open(ROOT / 'data/period-city/blocks-1500.geojson.gz', 'rt') as source:
+        unit, = (item['properties'] for item in json.load(source)['features']
+                 if item['properties']['id'].startswith(f'roof-{parcel}-'))
+    stock, = {item['properties']['tone'] for item in buildings if item['properties']['building_id'] == identifier
+              and item['properties']['tier'] == 'wall'}
+    note = {'en': 'Palazzo Mocenigo at San Stae in 1500, before it was enlarged to its present form.',
+            'it': 'Palazzo Mocenigo a San Stae nel 1500, prima dell’ampliamento nella forma attuale.'}
+    height = unit['height']
+    height_it, number = f'{height:g}'.replace('.', ','), parcel.split('-')[1]
+    notes = {
+        'position': {
+            'en': 'The palace stands on its present site, which the Musei Civici identify in Jacopo de’ Barbari’s view of 1500.',
+            'it': 'Il palazzo sorge nel sito attuale, che i Musei Civici riconoscono nella veduta di Jacopo de’ Barbari del 1500.'},
+        'footprint': {
+            'en': 'The Musei Civici describe the palace in de’ Barbari’s view as nearly square around a central court, later enlarged as the heirs bought the neighbouring houses. The atlas draws the square of the present depth, about 26 m, centred on the surviving court and clipped to the present outline. The view gives no measurement, so the outline is inferred. The 1808 roof unit covers most of the rest of the present outline; where the 1808 parcel and the present outline differ, part of it stays open.',
+            'it': 'I Musei Civici descrivono il palazzo nella veduta di de’ Barbari come pressoché quadrato attorno a un cortile centrale, ampliato poi quando gli eredi acquistarono le case vicine. L’atlante disegna il quadrato della profondità attuale, circa 26 m, centrato sul cortile superstite e limitato alla sagoma attuale. La veduta non dà misure, quindi la sagoma è dedotta. L’unità di tetto del 1808 copre la maggior parte del resto della sagoma attuale; dove la particella del 1808 e la sagoma attuale non coincidono, una parte resta libera.'},
+        'height': {
+            'en': f'No source gives the height of the 1500 palace. It takes the {height:g} m estimate of the 1808 roof unit of parcel {number} in 1500, inferred from its type.',
+            'it': f'Nessuna fonte dà l’altezza del palazzo del 1500. Riceve la stima di {height_it} m dell’unità di tetto del 1808 della particella {number} nel 1500, dedotta dal tipo.'},
+        'roof': {
+            'en': 'The roof is generated from the outline and the building type.',
+            'it': 'La copertura è generata dalla sagoma e dal tipo edilizio.'},
+        'appearance': {
+            'en': 'The façade is the generic palace type. The present appearance probably dates from works at the beginning of the seventeenth century, whose timing is not known (Musei Civici), so it is not drawn here.',
+            'it': 'La facciata è quella generica del palazzo. L’aspetto attuale risale probabilmente a lavori dell’inizio del Seicento, di cui non si conoscono i tempi (Musei Civici), perciò qui non è disegnato.'},
+        'date': {
+            'en': 'The Musei Civici identify the palace in de’ Barbari’s view of 1500. The atlas has not matched it in the woodcut itself, so the date is inferred from that reading.',
+            'it': 'I Musei Civici riconoscono il palazzo nella veduta di de’ Barbari del 1500. L’atlante non lo ha individuato direttamente nella xilografia, quindi la data è dedotta da quella lettura.'},
+    }
+    key = evidence.key('c', 'persisted', note, {
+        'position': ['de-barbari-1500', 'mocenigo-muve'], 'footprint': ['mocenigo-muve', 'openstreetmap'],
+        'height': ['epfl-1808', *unit['sources']['height']], 'roof': bake.TYPOLOGY,
+        'appearance': ['mocenigo-muve', 'mocenigo-wikipedia', *bake.TYPOLOGY], 'date': ['de-barbari-1500', 'mocenigo-muve']},
+        notes)
+    for part in features(footprint, 'Polygon'):
+        building(0, 0, part, height, stock, identifier, part.representative_point(), wall_decimals=7,
+                 height_source=bake.PERSISTED_SOURCE, height_method=bake.BLOCK_SOURCE, facade_type='palazzo',
+                 evidence_id=key, event_ids=event_id, parcel_id=parcel, **bake.grades({attribute: 'C' for attribute in bake.ATTRIBUTES}))
 
 
 def lost_buildings(evidence, pipelines):
@@ -1300,7 +1460,7 @@ if __name__ == '__main__':
     ])
     trim_stock(buildings, project, geographic, features)
     san_giorgio_1997()
-    bespoke = bake.bespoke_walls(buildings)
+    bespoke, district_records = bake.bespoke_walls(buildings)
     # Stock walls that carry a dated first edition or support a landmark keep their massing.
     special_stock = defaultdict(dict)
     for edition in range(8):
@@ -1333,6 +1493,7 @@ if __name__ == '__main__':
     # After the review variants, so that a reviewed wall loses its 1997 run too. Stock that the inventory dates
     # after 1997 stood in no earlier edition either.
     bake.retire(buildings, {identifier: set(range(7)) for identifier in modern['omitted']})
+    submarine_today(evidence)
     modern['openAir'] = open_air_theatre()
     if cubo_event := santa_marta_cubo_1997():
         evidence.event(pipelines.events[cubo_event])
@@ -1384,6 +1545,8 @@ if __name__ == '__main__':
     omit_stock({'osm-8108088212-fff9be87f88c691c'}, 4)
     held_variants.update((edition, identifier) for edition, identifier in named_reviews(ROOT) if edition in range(2, 6))
     carryback = bake.Carryback(pipelines, evidence)
+    carryback.district = district_records
+    campanile = san_giorgio_campanile(evidence, carryback)
     lost_buildings(evidence, pipelines)
     # The dated stock with a construction in the event list takes its date from that event.
     carryback.stock_events = {**{identifier: 'libreria-sansoviniana-built' for identifier in marciana_footprints},
@@ -1401,10 +1564,15 @@ if __name__ == '__main__':
                       json.loads((ROOT / 'data/district-work/castello-c1886-arsenale.json').read_text())['features']
                       if item['properties']['id'] == 'castello-arsenale-corderie-c1886')
     omitted_footprints[0].append(corderie_1808.buffer(0.5, join_style='mitre'))
+    # Palazzo Mocenigo's 1500 plan leaves the roof units open. The wall is drawn after the integration, which retires
+    # the stock outline in 1500 under the same ID.
+    mocenigo = mocenigo_1500_plan()
+    omitted_footprints[0].append(mocenigo)
     blocks = bake.integrate_blocks(buildings, periods, pipelines, carryback, parcel_masks, omitted_footprints, bespoke,
                                    held_variants, special_stock, building, evidence)
     parcels = bake.integrate_parcels(buildings, periods, pipelines, carryback, parcel_masks, omitted_footprints, bespoke,
                                      held_variants, special_stock, building, evidence)
+    mocenigo_1500(mocenigo, evidence, pipelines)
     with gzip.open(ROOT / 'data/period-city/parcels-1846.geojson.gz', 'rt') as source:
         parcel_sources = json.load(source)['sources']
     evidence.write({**modern_sources, **blocks.pop('sources'), **parcel_sources})
@@ -1416,6 +1584,7 @@ if __name__ == '__main__':
         for identifier, editions in rows.items():
             plan[identifier].update(editions)
     bake.restyle(buildings, plan)
+    attach_san_giorgio_campanile(campanile)
     mark_superseded(ROOT, bake.restyled_runs(plan), modern['omitted'])
     bake.write_overrides(classes, blocks, parcels, bespoke, modern, carried_back, event_water,
                          {edition: len(footprints) for edition, footprints in omitted_footprints.items()},

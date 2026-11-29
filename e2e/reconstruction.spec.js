@@ -367,6 +367,34 @@ test('foreground 1997 San Giorgio crown owns clicks through the vector and mesh 
   }
 })
 
+test('the 1846–1913 San Giorgio crown owns clicks through the vector and mesh handoff', async ({ page }) => {
+  // The 1970 model stands from 1846, the first edition after the tower was completed in 1791 (docs/period-city.md).
+  const spire = 'osm-3978244592-6130e9187370a4aa'
+  const belfry = 'osm-7772233822-b93d68e722cba9d2'
+  const info = page.locator('#info')
+  const cases = [
+    { zoom: 14.6, crown: [[622, 348], [622, 346]], controls: [[622, 353, belfry]] },
+    { zoom: 15, crown: [[616, 341], [616, 338]], controls: [[616, 348, belfry]] },
+    { zoom: 17.5, crown: [[483, 179], [480, 156]], controls: [[489, 237, belfry]] },
+  ]
+  for (const era of ['1846', 'c1863', 'c1886', '1913']) {
+    for (const { zoom, crown, controls } of cases) {
+      await page.goto(`/?era=${era}&view=3d&place=ponte-di-rialto&cam=12.34332,45.42939,${zoom},55,170`)
+      await expect(page.locator('#geography')).toHaveAttribute('aria-busy', 'false')
+      for (const [x, y, id] of [...crown.map(([x, y]) => [x, y, spire]), ...controls]) {
+        await test.step(`${era} z${zoom} at (${x}, ${y})`, async () => {
+          await page.mouse.click(x, y)
+          await expect(info.locator('.record-id')).toHaveText(era + ' / ' + id)
+          // The 1846–1913 card names the 1791 tower and the 1970 survey readings.
+          await expect(info).toContainText('24 December 1791')
+          await expect(info).toContainText('69–70.5 m')
+          await info.locator('.dismiss').click()
+        })
+      }
+    }
+  }
+})
+
 for (const locale of ['en', 'it']) {
   test(`Fregnan evidence follows the visible courtyard face in ${locale}`, async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 })

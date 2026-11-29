@@ -542,7 +542,8 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
       const review = hit.object.userData.ordinaryReviews.find(range =>
         hit.faceIndex >= range.start && hit.faceIndex < range.end)
       const under = wallUnderRoof(hit, map)?.properties
-      if (eraId === 'c1863' || !review) {
+      // A roof range with its own surface, such as the San Giorgio taper, keeps its evidence in every edition.
+      if ((eraId === 'c1863' && !review?.surface) || !review) {
         // A neighbor can be first along the click ray behind the visible ridge.
         const owner = review?.id ?? under?.building_id
         // Pipeline roofs keep the evidence key and grades of the wall they cover.
@@ -563,7 +564,7 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
           return { ...evidence, building_id: owner, tier: 'roof', schematicRoof: true }
         }
       }
-      if (eraId === 'c1886' && review?.id !== parcel2091WallId) return
+      if (eraId === 'c1886' && review?.id !== parcel2091WallId && !review?.surface) return
       if (review) {
         // The roof bake records the wall's evidence, since a quantized eave can lie outside the vector wall.
         const evidence = review.tags ?? (under && under.building_id === review.id ? pipelineTags(under) : {})

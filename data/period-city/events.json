@@ -11319,6 +11319,113 @@
       "effectNote": "c. 1729 follows the completion in 1710."
     },
     {
+      "id": "palazzo-soranzo-cappello-built",
+      "title": {
+        "en": "Palazzo Soranzo Cappello built",
+        "it": "Costruzione di Palazzo Soranzo Cappello"
+      },
+      "kind": "construction",
+      "area": [
+        "santa-croce"
+      ],
+      "earliest": 1550,
+      "latest": 1600,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The Soranzo building records were not located online; the restoration monograph edited by Favaro (2005) was not consulted.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Palazzo Soranzo Cappello",
+          "url": "https://it.wikipedia.org/wiki/Palazzo_Soranzo_Cappello",
+          "note": "The palace was built for the Soranzo in the late sixteenth century, in the manner of Michele Sanmicheli. The page cites Brusegan, I palazzi di Venezia (2007), p. 339, and Favaro (ed.), Palazzo Soranzo-Cappello: storia, restauro e recupero funzionale (2005)."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138841367
+          ],
+          "note": "The present palace outline (OSM, fetched 29 November 2026)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "A general encyclopaedia, citing Brusegan (2007, p. 339), dates the palace to the late sixteenth century without a year; the range is the second half of that century. The primary records were not checked.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "effectNote": "1500 precedes the palace, so the 1808 roof units take its site; c. 1729 follows it (public/reviews/district-audits/santa-croce-1500-independent-final-recheck.json)."
+    },
+    {
+      "id": "palazzo-mocenigo-san-stae-enlarged",
+      "title": {
+        "en": "Palazzo Mocenigo at San Stae enlarged to its present form",
+        "it": "Ampliamento di Palazzo Mocenigo a San Stae nella forma attuale"
+      },
+      "kind": "construction",
+      "area": [
+        "santa-croce"
+      ],
+      "earliest": 1600,
+      "latest": 1630,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The museum states that when the works were done, and by whom, is not known; the Mocenigo purchase and building records were not located online.",
+      "secondarySources": [
+        {
+          "title": "Fondazione Musei Civici di Venezia, Palazzo Mocenigo: la sede e la storia",
+          "url": "https://mocenigo.visitmuve.it/la-sede-e-la-storia/",
+          "note": "Jacopo de’ Barbari’s view of 1500 shows the palace with a nearly square plan around a central court. It was enlarged later as the heirs bought the neighbouring houses, and its present appearance probably dates from the beginning of the seventeenth century; when the works were done, and by whom, is not known."
+        },
+        {
+          "title": "Wikipedia (it), Palazzo Mocenigo (Santa Croce)",
+          "url": "https://it.wikipedia.org/wiki/Palazzo_Mocenigo_(Santa_Croce)",
+          "note": "Standing in the sixteenth century; its seventeenth-century appearance comes from works by the Mocenigo at the beginning of that century. The sentence cites a coopculture.it page on the museum (note 1, archived 2015), which was not consulted, so the page is not counted as a source independent of the museum."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138841555
+          ],
+          "note": "The outer way of the Palazzo Mocenigo multipolygon, relation 2382816 (OSM, fetched 29 November 2026)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "The museum dates the present appearance only probably to the beginning of the seventeenth century and states that when the works were done, and by whom, is not known. The range is that probable reading, not a dated record. The encyclopaedia’s sentence rests on a museum page, so it does not independently confirm the date. The primary records were not checked.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "effectNote": "In 1500 the bake draws the nearly square palace around its court that de’ Barbari’s view shows, and the 1808 roof unit covers most of the rest of the present outline, part of which stays open where the 1808 parcel and the present outline differ; c. 1729 follows the enlargement (public/reviews/district-audits/santa-croce-1500-independent-final-recheck.json).",
+      "cardNote": {
+        "en": "The Musei Civici date the palace’s present appearance only probably to the beginning of the seventeenth century, and when the works were done is not known, so the range is a probable reading, not a record.",
+        "it": "I Musei Civici datano l’aspetto attuale del palazzo solo probabilmente all’inizio del Seicento, e non si sa quando furono eseguiti i lavori: l’intervallo è quindi una lettura probabile, non un documento."
+      }
+    },
+    {
       "id": "zitelle-church-built",
       "title": {
         "en": "Le Zitelle church built to Palladio’s design",

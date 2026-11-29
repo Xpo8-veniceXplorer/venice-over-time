@@ -16,7 +16,7 @@
 
 Three canals were checked differently. The Rio de Sant’Andrea was checked at its western end. The Rio de la Crea, whose surviving street is a 9 m stub, was checked against the 1808 water polygon on its filled reach. The San Leonardo and Rio de la Crea records carry the changed reach as a polygon, and the full route is only the `site`. The vector edition is weakest at canal banks (its authors aligned it to OSM), so the 1808 sheets themselves still need a check (see open items).
 
-**Fields.** `earliest` and `latest` are the supported bounds of the change, from its first visible works to the first record of the completed state. `effect` assigns each edition slot (0 = 1500 … 7 = Today) to `before` or `after`. A slot whose nominal year falls inside the range carries an `effectNote` with the chosen default and how to settle it. Nominal years are 1500, 1729, 1846, 1863, 1886, 1913, 1997 and 2026. `geometryRef` is a list. Each entry has a role (`before`, `after`, `both` or `site`) and one of four types: an OSM way, relation or node; a repository feature ID; EPFL 1808 feature IDs with their `geometry_id` (null for water and street features, which have none); or a lon/lat polygon with its derivation. `primaryRecord.inspected` says whether the record itself was read for this list. A record cited only through a study stays `false`.
+**Fields.** `earliest` and `latest` are the supported bounds of the change, from its first visible works to the first record of the completed state. `effect` assigns each edition slot (0 = 1500 … 7 = Today) to `before` or `after`. A slot whose nominal year falls inside the range carries an `effectNote` with the chosen default and how to settle it. Nominal years are 1500, 1729, 1846, 1863, 1886, 1913, 1997 and 2026. `geometryRef` is a list. Each entry has a role (`before`, `after`, `both` or `site`) and one of four types: an OSM way, relation or node; a repository feature ID; EPFL 1808 feature IDs with their `geometry_id` (null for water and street features, which have none); or a lon/lat polygon with its derivation. `primaryRecord.inspected` says whether the record itself was read for this list. A record cited only through a study stays `false`. An optional bilingual `cardNote` qualifies the date on the card of a wall the event dates, where the source gives the date only as probable.
 
 **Kinds.** The seven kinds in the brief are used, plus `canal-cut` for four changes that turn land into water: the Rio Novo, the removal of the Arsenale Isolotto, the reopened Rio de la Crea and the three-way break of the Sacca San Biagio. None of the seven fits these, and a pipeline has to treat them as the reverse of a fill.
 
@@ -45,11 +45,11 @@ Area rows count an event once in each area it names, so they sum to more than th
 | Cannaregio | 9 | 19 | 3 | 2 | 2 | 35 |
 | Castello | 4 | 12 | 4 | 1 | 6 | 27 |
 | Dorsoduro | 5 | 15 | 4 | 1 | 3 | 28 |
-| Giudecca | 2 | 7 | 4 | 2 | 1 | 16 |
-| San Marco | 20 | 12 | 4 | 0 | 2 | 38 |
+| Giudecca | 3 | 7 | 4 | 2 | 1 | 17 |
+| San Marco | 21 | 12 | 4 | 0 | 2 | 39 |
 | San Polo | 4 | 10 | 0 | 0 | 0 | 14 |
-| Santa Croce | 1 | 6 | 8 | 1 | 1 | 17 |
-| All events | 42 | 78 | 23 | 6 | 15 | 164 |
+| Santa Croce | 6 | 6 | 8 | 1 | 1 | 22 |
+| All events | 49 | 78 | 23 | 6 | 15 | 171 |
 
 The 15 events that cross a boundary are:
 
@@ -58,7 +58,7 @@ The 15 events that cross a boundary are:
 - the Rio Morto, the Rio dei Sechi, the Marittima western mole, the Junghans factory, the Piemonte dock and the later Sant’Elena fill, each of which crosses 1913
 - the Fenice reconstruction, which runs from 1996 to 2004
 
-By kind, there are 44 canal fills, 54 constructions, 31 demolitions, 13 reclamations, 10 bridges, 6 quays, 4 canal cuts and 2 street cuts.
+By kind, there are 44 canal fills, 61 constructions, 31 demolitions, 13 reclamations, 10 bridges, 6 quays, 4 canal cuts and 2 street cuts.
 
 Seven events end after 17 September 1997: the Fenice reconstruction (1996–2004), the reopening of the Rio de la Crea, the Junghans conversion, the second ex-Fregnan lot, the Ponte della Costituzione, the new Australian pavilion and the court in the Santa Marta Cubo. They are kept because 1997 comes from modern surveys, and these changes must be removed from them.
 

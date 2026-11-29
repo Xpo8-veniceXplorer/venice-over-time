@@ -41,7 +41,7 @@ test('the 1913 map retains the crossing footprint below the drum and removes the
   }
 })
 
-test('the detailed roof layer omits the dome proxy and retains the stock campanile crown in 1913', () => {
+test('the detailed roof layer omits the dome proxy and draws the campanile taper in 1913', () => {
   const groups = JSON.parse(gunzipSync(readAsset('roofscape/540_-1080.json.gz')))
   function nearbyTriangles(slot, x, y, radius) {
     let count = 0
@@ -54,7 +54,8 @@ test('the detailed roof layer omits the dome proxy and retains the stock campani
     return count
   }
   assert.deepEqual([4, 5, 6, 7].map(slot => nearbyTriangles(slot, 1605, 7335, 144)), [81, 0, 81, 81])
-  assert.ok(nearbyTriangles(5, 2363, 7467, 90) > 0)
+  // The 1970 model's taper stands from 1846, as in 1997 and Today.
+  assert.deepEqual([2, 5, 6].map(slot => nearbyTriangles(slot, 2363, 7467, 90) > 0), [true, true, true])
 })
 
 test('both detail levels share a drum, curved shell and separate lantern over the mapped crossing', () => {

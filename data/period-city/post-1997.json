@@ -273,6 +273,25 @@
       }
     },
     {
+      "id": "submarine-enrico-dandolo",
+      "action": "omit",
+      "date": {
+        "arrived": "2001–2002"
+      },
+      "sourceUrl": "https://www.qdpnews.it/comuni/venezia/a-bordo-del-dandolo-il-sommergibile-utilizzato-durante-la-guerra-fredda-contro-le-minacce-nucleari/",
+      "buildingIds": [
+        "osm-20716090-5741f082a3b88fbe"
+      ],
+      "note": {
+        "en": "The submarine S 513 Enrico Dandolo, decommissioned on 30 September 1996, has stood on its slipway at the Arsenale as a museum ship since 2001 (QDPnews, 4 June 2024) or 2002 (Wikipedia, without a source). Either date follows 17 September 1997, and a boat is not a building, so nothing is drawn there in 1997 or any earlier edition.",
+        "it": "Il sommergibile S 513 Enrico Dandolo, radiato il 30 settembre 1996, si trova sul suo scalo all’Arsenale come nave museo dal 2001 (QDPnews, 4 giugno 2024) o dal 2002 (Wikipedia, senza fonte). Entrambe le date seguono il 17 settembre 1997 e un’imbarcazione non è un edificio: nel 1997 e nelle edizioni precedenti lì non si disegna nulla."
+      },
+      "supportUrls": [
+        "https://it.wikipedia.org/wiki/Enrico_Dandolo_(S_513)",
+        "https://www.openstreetmap.org/way/1549403561/history/2"
+      ]
+    },
+    {
       "id": "terminal-103",
       "action": "omit",
       "date": {

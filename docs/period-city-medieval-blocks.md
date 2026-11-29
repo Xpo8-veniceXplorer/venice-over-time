@@ -61,16 +61,16 @@ The last column counts the houses no longer drawn compared with the build withou
 
 | Area | c. 1200 groups | Houses | Open plots | c. 1346 groups | Houses | Open plots |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Cannaregio | 185 | 1,852 | 559 | 233 | 2,478 | 469 |
-| Castello | 163 | 1,553 | 397 | 218 | 2,172 | 507 |
-| Dorsoduro | 156 | 1,433 | 443 | 197 | 1,974 | 413 |
-| San Marco | 236 | 1,677 | 580 | 236 | 1,954 | 303 |
-| San Polo | 120 | 1,249 | 187 | 125 | 1,470 | 118 |
-| Santa Croce | 92 | 1,014 | 164 | 100 | 1,213 | 115 |
+| Cannaregio | 186 | 1,850 | 561 | 234 | 2,488 | 469 |
+| Castello | 163 | 1,554 | 397 | 218 | 2,175 | 507 |
+| Dorsoduro | 156 | 1,435 | 443 | 197 | 1,983 | 413 |
+| San Marco | 241 | 1,667 | 583 | 241 | 1,952 | 298 |
+| San Polo | 121 | 1,255 | 188 | 125 | 1,488 | 118 |
+| Santa Croce | 93 | 1,017 | 163 | 101 | 1,226 | 115 |
 | Giudecca | 0 | 0 | 0 | 0 | 0 | 0 |
-| **Total** | **952** | **8,778** | **2,330** | **1,109** | **11,261** | **1,925** |
+| **Total** | **960** | **8,778** | **2,335** | **1,116** | **11,312** | **1,920** |
 
-The gzips are 743 kB and 889 kB, about 6 MB and 7 MB unpacked. The parcels of 31 parish churches in c. 1200 and 33 in c. 1346 are kept for their churches. The summary lists them under `churchSites`. The 1808 register has no Giudecca parcels, so Giudecca keeps its representative groups and dated grounds.
+The gzips are 742 kB and 892 kB, about 6 MB and 7 MB unpacked. The parcels of 31 parish churches in c. 1200 and 33 in c. 1346 are kept for their churches. The summary lists them under `churchSites`. The 1808 register has no Giudecca parcels, so Giudecca keeps its representative groups and dated grounds.
 
 **Replaced groups.** The block groups replace the seven representative groups of each edition at the Rialto market, San Polo, San Bartolomeo and the Merceria, Santa Croce, Cannaregio, Castello and Dorsoduro. Their records stay readable by ID and say that the block groups now draw the houses. Groups that overlap them link to them. Within 15 m, the block groups cover 75–100% of each replaced footprint. The uncovered quarter of the c. 1200 Castello example lies outside the dated edge, in the early landscape's Olivolo channel.
 

@@ -79,6 +79,11 @@ def apply_ordinary_reviews(root, buildings):
             if props['tier'] == 'wall':
                 model = {name: props[name] for name in ('height', 'base', 'height_source', 'building_lon', 'building_lat',
                                                          *(PIPELINE_MODEL if pipeline else ())) if name in props}
+                # A signed wall of a retired bulk packet lists the pipeline grade of each attribute its profile grades D,
+                # as the tiles and the reader give it (dorsoduro-1997-independent-final-recheck.json).
+                if pipeline and key in RETIRED_BULK and (profile not in BULK_PROFILES or identifier in signed[key]):
+                    model.update({f'{attribute}_grade': props[f'{attribute}_grade'] for attribute, row in attributes.items()
+                                  if row['grade'] == 'D' and f'{attribute}_grade' in props})
                 if model not in record['wallModels']:
                     record['wallModels'].append(model)
             if pipeline and key in RETIRED_BULK and profile in BULK_PROFILES and identifier not in signed[key]:
@@ -118,7 +123,7 @@ def apply_ordinary_reviews(root, buildings):
 
 def mark_superseded(root, restyled, omitted_1997):
     """Record in each review download the walls whose reviewed placeholder the pipelines replaced or removed.
-    The 1997 removals name their entry in data/period-city/post-1997.json."""
+    The removals of the post-1997 inventory, which retire 1500–1997, name their entry in data/period-city/post-1997.json."""
     directory = root / 'public' / 'reviews' / 'ordinary'
     for edition, key in PACKETS:
         path = directory / f'{key}.json'
@@ -127,7 +132,7 @@ def mark_superseded(root, restyled, omitted_1997):
                       for identifier, runs in sorted(restyled.items()) for editions, source, height in runs
                       if edition in editions and identifier in export['records']}
         omitted = {identifier: dict(post1997=entry) for identifier, entry in sorted(omitted_1997.items())
-                   if edition == 6 and identifier in export['records']}
+                   if edition <= 6 and identifier in export['records']}
         for name, rows in (('supersededInBake', superseded), ('omittedInBake', omitted)):
             export.pop(name, None)
             if rows:
