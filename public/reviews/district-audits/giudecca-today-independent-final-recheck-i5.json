@@ -34,7 +34,7 @@
       "finding": "The I4 grade record raised the Zitelle’s date from C, which the I2 re-check accepted, to B, although the construction chronology rests on secondary sources whose event the atlas grades C.",
       "source": "giudecca-today-independent-final-recheck-i4.json bakeCorrections[0]",
       "fix": "I5 (PR #325), bake-i5-corrections.json entries[18], cause giudecca-mask, applied: the date grade of gradeRecords in data/period-city/giudecca-period-mask.json.",
-      "evidence": "Date C in the tile (16.01 m, period-city-today, grades CBCDCC, record gz4), as entries[18] lists. The card’s date note says, in English and Italian, that the Palladio Museum dates the first stone to 1581 and the consecration to 1588 and FAI records the inauguration in 1586 (event zitelle-church-built), that these are secondary accounts and that the event grades the date C, so the date is C; its list of dated changes gives 1581–1588 with date grade C. The other grades and the height and roof notes are those the I4 re-check accepted as a recorded limit: the church body and dome are not drawn, and the cards say so.",
+      "evidence": "Date C in the tile (16.01 m, period-city-today, grades CBCDCC, record gz4), as entries[18] lists. The card’s date note says, in English and Italian, that the Palladio Museum dates the first stone to 1581 and the consecration to 1588 and FAI records the inauguration in 1586 (event zitelle-church-built), that these are secondary accounts and that the event grades the date C, so the date is C. The other grades and the height and roof notes are those the I4 re-check accepted as a recorded limit: the church body and dome are not drawn, and the cards say so.",
       "outcome": "holds"
     },
     {
@@ -50,7 +50,7 @@
       "finding": "Found in the close view of the pool east of the Zitelle: a building stands where the pool is.",
       "source": "this re-check’s close views",
       "fix": "None.",
-      "evidence": "Same wall and cause as the 1997 failure (giudecca-1997-independent-final-recheck-i5.json). A wall, osm-23828290-dee668d13746eabe, stands over the pool at 8.8 m under a generated roof, as an ordinary building (position C, footprint B and height C (CTRN type median for a commercial building), with a card saying that the outline follows the building as mapped in the 15 November 2026 OpenStreetMap extract, record t23). Its outline is identical to the pool’s: intersection over union 1.00 with the pool polygon of the 1997 water tile. OpenStreetMap tags way 138995740 leisure=swimming_pool in version 1 and adds location=outdoor in version 2, and neither version tags it as a building. In 1500–1913 the mask retires the wall.",
+      "evidence": "Same wall and cause as the 1997 failure (giudecca-1997-independent-final-recheck-i5.json). A wall, osm-23828290-dee668d13746eabe, stands on the pool water that the Today basemap (omittedWaterIds('today') is empty) draws, at 8.8 m under a generated roof, as an ordinary building (position C, footprint B and height C (CTRN type median for a commercial building), with a card saying that the outline follows the building as mapped in the 15 November 2026 OpenStreetMap extract, record t23). Its outline is identical to the pool’s: intersection over union 1.00 with the pool polygon of the 1997 water tile. OpenStreetMap tags way 138995740 leisure=swimming_pool in version 1 and adds location=outdoor in version 2, and neither version tags it as a building. In 1500–1913 the mask retires the wall.",
       "outcome": "fails"
     }
   ],

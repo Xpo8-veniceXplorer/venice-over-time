@@ -3,13 +3,13 @@
   "edition": "c1863",
   "key": "giudecca/c1863",
   "stage": "independent",
-  "status": "passed",
+  "status": "corrections-required",
   "reviewer": "Independent final re-check after I5 · Giudecca (Claude)",
   "date": "2026-11-29",
   "record": "/reviews/district-audits/giudecca-c1863-independent-final-recheck-i5.json",
   "note": {
-    "en": "The Zitelle’s date is now C in the tile and on the card, which says that the construction dates rest on secondary accounts. The two outlines off Ettling’s sheet that the 1846 and c. 1886 plans both show on open ground are retired, by a rule that retires exactly those two of the 29, and both modern swimming pools have left the water and shores. The fixed cameras and close views show nothing new from the I5 bake.",
-    "it": "La data delle Zitelle ha ora grado C nella tessera e nella scheda, che dice che le date di costruzione si basano su resoconti secondari. Le due sagome fuori dal foglio di Ettling che le piante del 1846 e del 1886 circa mostrano entrambe su terreno aperto sono ritirate, con una regola che ritira esattamente quelle due delle 29, ed entrambe le piscine moderne sono uscite dall’acqua e dalle rive. Le inquadrature fisse e le viste ravvicinate non mostrano nulla di nuovo dovuto all’elaborazione I5."
+    "en": "The Zitelle’s date is now C, with a card that says the construction dates rest on secondary accounts, both modern swimming pools have left the water, and the two outlines off Ettling’s sheet that the 1846 and c. 1886 plans both show on open ground are retired. A third outline off the sheet, osm-23828290-23a27da61126f8fd, still stands at C with the generic card: the 1846 plan shows open ground under all of it, and the c. 1886 plan, which the bracketing rule counted as keeping it, covers only 41% of it, all open. It needs a change to the mask and a re-bake.",
+    "it": "La data delle Zitelle ha ora grado C, con una scheda che dice che le date di costruzione si basano su resoconti secondari, entrambe le piscine moderne sono uscite dall’acqua, e le due sagome fuori dal foglio di Ettling che le piante del 1846 e del 1886 circa mostrano entrambe su terreno aperto sono ritirate. Una terza sagoma fuori dal foglio, osm-23828290-23a27da61126f8fd, resta di grado C con la scheda generica: la pianta del 1846 mostra terreno aperto sotto tutta la sagoma, e la pianta del 1886 circa, che la regola delle piante a cavallo contava come se la mantenesse, ne copre solo il 41%, tutto aperto. Richiede una modifica della maschera e una nuova elaborazione."
   },
   "method": {
     "en": "A re-check under owner rule 4 of 28 November and the coordinator’s I5 note, after the I5 city bake (PR #325, merge 7a16e7ac), by a Claude agent that built neither the row nor its fixes and wrote none of its earlier review records. Only the items still failing in giudecca-c1863-independent-final-recheck-i4.json, the two swimming pools that the I5 bake took out of the earlier editions, and the same-cause changes that bake-i5-corrections.json lists for the Giudecca were re-checked, with no fresh sample of the row. Walls were decoded with all their properties from the z16 city tiles and assigned to the Giudecca as scripts/giudecca-period-mask.py assigns them; every Giudecca change in the outcome record and every retirement of the period mask was compared with the tiles; reader cards were rendered with featureCard (src/review-reader.js) from the shipped tile properties; and the row was viewed from its fixed cameras and close views on a local release build.",
@@ -50,8 +50,8 @@
       "finding": "Two of the 29 drawn outlines off Ettling’s sheet stood at 12.4 m with C grades although the 1846 and c. 1886 plans both show open ground under them.",
       "source": "giudecca-c1863-independent-final-recheck-i4.json bakeCorrections[1]",
       "fix": "I5 (PR #325), bake-i5-corrections.json entries[22], applied: retire-bracketed, cause plans-bracketing.",
-      "evidence": "Both are absent from the c. 1863 tiles. The rule retires an outline off Ettling’s sheet only where both bracketing plans retire it, counting the final reviews’ plan retirements; of the 29 off-sheet outlines it retires exactly these two, and the other 27 stand in at least one of the two plans, as the I4 re-check accepted. The slider no longer shows them in c. 1863 alone between two editions without them.",
-      "outcome": "holds"
+      "evidence": "Both are absent from the c. 1863 tiles. The rule retires an outline off Ettling’s sheet only where both bracketing plans retire it, counting the final reviews’ plan retirements, and of the 29 off-sheet outlines it retires exactly these two. Of the other 27, 26 stand on built ground of the 1846 or the c. 1886 plan, with at least half of the outline on that sheet and within its tolerance. One does not: osm-23828290-23a27da61126f8fd. The 1846 plan shows open ground under all of it, 99 m from built ground against a 30 m tolerance; only 41% of it lies on the c. 1886 sheet, all of that beyond the 15 m tolerance and 97 m from built ground, so the c. 1886 mask keeps it unread; and Ughi shows it in the water off the south shore, where I5 retired it in c. 1729 and 1500 on that reading. It stands in c. 1863 at 9.3 m with position and footprint C and the generic storey-rule card. The I4 re-check counted it among the 27 that stand in a bracketing plan, but its c. 1886 keep is the default for an outline mostly off that sheet, not a reading.",
+      "outcome": "fails for 1 of the 27 drawn"
     },
     {
       "ids": [],
@@ -83,24 +83,41 @@
     "result": "The row reads as before I5 except that the two off-sheet outlines south of the eastern gardens are gone; the Redentore and the Zitelle stand and neither pool is drawn. I5 introduced no floating or water-borne geometry, double roof, anachronism or missing landmark that these views show."
   },
   "visibleErrors": 0,
-  "verdict": "passed",
+  "verdict": "corrections-required",
   "checksRun": [
     "`npm run lint`, `npm run typecheck` and `npm test` on origin/main at 7a16e7ac before the re-check: lint and typecheck clean, 802 tests, 802 pass, 0 fail.",
     "Walls of public/city/tiles decoded at z16 with all their properties (@mapbox/vector-tile) and assigned to the Giudecca as scripts/giudecca-period-mask.py assigns them: 204, 202, 255, 242, 225, 271, 377 and 465 walls from 1500 to Today.",
     "Every Giudecca change of bake-i5-corrections.json (entries[12]–[23], 72 wall–editions) compared with the tiles: no mismatch. All 606 retirements of data/period-city/giudecca-period-mask.json absent from their editions.",
-    "Reader cards rendered with featureCard (src/review-reader.js) in Node from the shipped tile properties, in English and Italian, for the Zitelle.",
+    "Every outline kept with less than half of it on the sheet in c. 1863, c. 1886 and 1913 measured against the coverage, builtGround and tolerance of the 1846 and c. 1886 plans in data/period-city/giudecca-period-mask.json, with the decisions of every edition and the final reviews’ plan retirements (after review round 1).",
+    "Reader cards rendered with featureCard (src/review-reader.js) in Node from the shipped tile properties, in English and Italian, for the Zitelle and osm-23828290-23a27da61126f8fd.",
     "Shore tiles of public/city/shore decoded at z14 and searched for vertices within about 20 m of either pool.",
     "scripts/review-cameras.mjs generateReviewGallery with the plan filtered to the Giudecca and Il Redentore in the eight city editions, plus eight close views per edition (104 images) and views straight down on both pools in 1500, 1913, 1997 and Today (8 images), on a local release build of 7a16e7ac in Chrome at 1280×800.",
     "Rebased on origin/main at 5ee53e41 before opening the PR: the commits since 7a16e7ac add other districts’ re-checks after I5, their registry rows and event corroboration on reader cards, and change no Giudecca tile, mask or style file; the cards this record quotes render the same.",
     "On the re-check branch at 5ee53e41, which adds only these records: lint and typecheck clean, `npm test` 806 pass, 0 fail, `npm run build` passes, and `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/giudecca-1913-audit.spec.js` 8 passed."
   ],
+  "bakeCorrections": [
+    {
+      "cause": "giudecca-mask-off-sheet",
+      "ids": [
+        "osm-23828290-23a27da61126f8fd"
+      ],
+      "editions": [
+        "c1863"
+      ],
+      "attribute": "position, footprint, date",
+      "finding": "Kept off Ettling’s sheet at C with the generic card, although every plan that covers it shows water or open ground; the bracketing rule counted the c. 1886 default keep for an outline mostly off that sheet as a reading.",
+      "change": "In scripts/giudecca-period-mask.py, count a bracketing or earlier plan as keeping an off-sheet outline only where at least half of the outline lies on its sheet, and use the plans that do cover the outline otherwise. Retire osm-23828290-23a27da61126f8fd in c. 1863 (and in c. 1886 and 1913, where it stands for the same reason), or keep it with position and footprint D and a card that gives these readings, and re-bake.",
+      "blocking": true,
+      "owner": "F-GIU"
+    }
+  ],
   "registryEntry": {
-    "status": "passed",
+    "status": "corrections-required",
     "reviewer": "Independent final re-check after I5 · Giudecca (Claude)",
     "date": "2026-11-29",
     "note": {
-      "en": "The Zitelle’s date is now C in the tile and on the card, which says that the construction dates rest on secondary accounts. The two outlines off Ettling’s sheet that the 1846 and c. 1886 plans both show on open ground are retired, by a rule that retires exactly those two of the 29, and both modern swimming pools have left the water and shores. The fixed cameras and close views show nothing new from the I5 bake.",
-      "it": "La data delle Zitelle ha ora grado C nella tessera e nella scheda, che dice che le date di costruzione si basano su resoconti secondari. Le due sagome fuori dal foglio di Ettling che le piante del 1846 e del 1886 circa mostrano entrambe su terreno aperto sono ritirate, con una regola che ritira esattamente quelle due delle 29, ed entrambe le piscine moderne sono uscite dall’acqua e dalle rive. Le inquadrature fisse e le viste ravvicinate non mostrano nulla di nuovo dovuto all’elaborazione I5."
+      "en": "The Zitelle’s date is now C, with a card that says the construction dates rest on secondary accounts, both modern swimming pools have left the water, and the two outlines off Ettling’s sheet that the 1846 and c. 1886 plans both show on open ground are retired. A third outline off the sheet, osm-23828290-23a27da61126f8fd, still stands at C with the generic card: the 1846 plan shows open ground under all of it, and the c. 1886 plan, which the bracketing rule counted as keeping it, covers only 41% of it, all open. It needs a change to the mask and a re-bake.",
+      "it": "La data delle Zitelle ha ora grado C, con una scheda che dice che le date di costruzione si basano su resoconti secondari, entrambe le piscine moderne sono uscite dall’acqua, e le due sagome fuori dal foglio di Ettling che le piante del 1846 e del 1886 circa mostrano entrambe su terreno aperto sono ritirate. Una terza sagoma fuori dal foglio, osm-23828290-23a27da61126f8fd, resta di grado C con la scheda generica: la pianta del 1846 mostra terreno aperto sotto tutta la sagoma, e la pianta del 1886 circa, che la regola delle piante a cavallo contava come se la mantenesse, ne copre solo il 41%, tutto aperto. Richiede una modifica della maschera e una nuova elaborazione."
     },
     "record": "/reviews/district-audits/giudecca-c1863-independent-final-recheck-i5.json"
   }
