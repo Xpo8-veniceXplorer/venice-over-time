@@ -2,13 +2,13 @@
   "id": "i4-followups-recheck",
   "kind": "follow-up re-check",
   "stage": "independent",
-  "status": "passed",
+  "status": "corrections-required",
   "reviewer": "Independent follow-up re-check after I4 (Claude)",
   "date": "2026-11-29",
   "record": "/reviews/district-audits/i4-followups-recheck.json",
   "note": {
-    "en": "Every change that I4’s bake (PR #314, merge 3318b8e7) made in an accepted area–edition holds, so none of the 37 accepted rows it touched reopens. The Santa Croce 1913 audit walls carry DDDDDD on the tiles as on their cards, the Castello tiles and the 1500 and c. 1729 Arsenale types match the reader and the 1808 precinct, and the kept and roofed walls stand at their evidence heights with refitted treatments. The re-exported c. 1200 and c. 1346 blocks keep clear of water, canals and the ground beyond their dated edges, and the two Giudecca garden ponds no longer draw before Today.",
-    "it": "Tutte le modifiche che la rielaborazione I4 (PR #314, merge 3318b8e7) ha apportato alle aree–edizioni accettate reggono, perciò nessuna delle 37 righe accettate interessate viene riaperta. I muri del campione di Santa Croce del 1913 hanno sulle tessere i gradi DDDDDD delle loro schede, le tessere di Castello e i tipi dell’Arsenale del 1500 e del 1729 circa concordano con il lettore e con il recinto del 1808, e i muri conservati e quelli la cui altezza comprendeva il tetto sorgono alle altezze documentate, con i trattamenti adattati. Gli isolati del 1200 circa e del 1346 circa riesportati non invadono l’acqua, i canali né il terreno oltre i loro limiti datati, e i due laghetti da giardino della Giudecca non compaiono più prima di Oggi."
+    "en": "Of the 37 accepted area–editions that I4’s bake (PR #314, merge 3318b8e7) touched, 36 hold. Santa Croce 1913 needs corrections: in 1913 its two San Simeon Piccolo walls lost the record of their dated rebuilding, and their cards give a wrong reason for their height. In the other rows, the Santa Croce audit draws, the Castello Arsenale grades and types, the kept and roofed walls, the re-exported c. 1200 and c. 1346 houses and the Giudecca ponds all match I4’s outcome record and their evidence.",
+    "it": "Delle 37 aree–edizioni accettate interessate dalla rielaborazione I4 (PR #314, merge 3318b8e7), 36 reggono. Santa Croce 1913 richiede correzioni: nel 1913 i suoi due muri di San Simeon Piccolo hanno perso il record della ricostruzione datata, e le loro schede danno un motivo sbagliato per la loro altezza. Nelle altre righe le estrazioni del campione di Santa Croce, i gradi e i tipi dell’Arsenale di Castello, i muri conservati e quelli con il tetto incluso nell’altezza, le case del 1200 circa e del 1346 circa riesportate e i laghetti della Giudecca concordano con il record di esito di I4 e con le loro evidenze."
   },
   "method": {
     "en": "This is a follow-up re-check, under owner rule 4, of the six I4 items the coordinator named, with no fresh sample of the rows. The reviewer, a Claude agent, built neither I4, PR #312 nor any of these rows. The tiles at every zoom, the block exports, the shore tiles and the roofscape were decoded at 3318b8e7 and at its first parent 8f4fd95e, the cards and grade colours were rendered from the reader’s own modules, and the geometry was measured in UTM 33N with shapely 2.2.0. The changed places were then viewed in the built app in Chrome.",
@@ -60,7 +60,7 @@
     {
       "item": 3,
       "id": "kept-walls",
-      "outcome": "holds",
+      "outcome": "holds except two Santa Croce 1913 walls",
       "rows": [
         "cannaregio/1500",
         "cannaregio/1913",
@@ -102,7 +102,15 @@
         "osm-20223010-e6d950de06605680": "Santa Croce 1846, card and frontage: 12.4 m, f21, CCCCCC, parcel epfl1808-923 (cover 0.79). The Casa degli Zane section names no wall height.",
         "osm-20804300-2f35176fd10fb478": "Santa Croce c. 1729, card: 12.4 m, f14, CCCCCC, roof unit roof-epfl1808-2566 (cover 0.96). The chimney section names no wall height."
       },
-      "evidence": "For the 16 sampled wall–editions, the tile height, height_source period-city-kept and grades match the outcome record’s after value at zooms 12–16. Each height equals that of the 1808 record covering the largest part of the wall, with 1808 cover of 0.71–0.96, as kept_pipeline() computes it. Every roof and ridge tier sits on its wall top, the 3D roofscape eaves sit at the wall height plus 0.13 m, and featureCard() grades CCCCCC in English and Italian. The same height check on all 40 wall–editions outside San Marco agrees, except three walls that the rule sends to their Today height. The Camerlenghi 1913 wall is SURVEY_FITTED, at 16.43 m, the CTRN eaves (c7). The San Simeon Piccolo portico and rotunda in 1913 lie mostly on parcel epfl1808-15932, which the event san-simeon-piccolo-rebuilt retires in 1846–1913, so they take 18.8 m and 30 m. The Camerlenghi frontage is fitted to camerlenghiEaves 16.43. camerlenghiRise, liftCamerlenghiRoof and the 1913 style lift are removed, and the baked 1913 roof spans 16.56–20.94 m, the same as in 1997."
+      "evidence": "For the 16 sampled wall–editions, the tile height, height_source period-city-kept and grades match the outcome record’s after value at zooms 12–16. Each height equals that of the 1808 record covering the largest part of the wall, with 1808 cover of 0.71–0.96, as kept_pipeline() computes it. Every roof and ridge tier sits on its wall top, the 3D roofscape eaves sit at the wall height plus 0.13 m, and featureCard() grades CCCCCC in English and Italian. The same height check on all 40 wall–editions outside San Marco agrees, except three walls that the rule sends to their Today height. The Camerlenghi 1913 wall is SURVEY_FITTED, at 16.43 m, the CTRN eaves (c7). The San Simeon Piccolo portico and rotunda in 1913 lie mostly on parcel epfl1808-15932, which the event san-simeon-piccolo-rebuilt retires in 1846–1913, so they take 18.8 m and 30 m. Their heights and C grades are supported, but their 1913 records fail (bakeCorrections[0]). The Camerlenghi frontage is fitted to camerlenghiEaves 16.43. camerlenghiRise, liftCamerlenghiRoof and the 1913 style lift are removed, and the baked 1913 roof spans 16.56–20.94 m, the same as in 1997.",
+      "fails": {
+        "row": "santa-croce/1913",
+        "ids": [
+          "osm-20804300-0bbe2e9068a1bad4",
+          "osm-8154422150-df3a776b84ba4d50"
+        ],
+        "see": "bakeCorrections[0]"
+      }
     },
     {
       "item": 4,
@@ -147,7 +155,7 @@
         "cannaregio/c1346"
       ],
       "source": "data/period-city/blocks-c1200.geojson.gz and blocks-c1346.geojson.gz at 3318b8e7 against 8f4fd95e",
-      "evidence": "Each export keeps all its features and the same properties: 12,073 in c. 1200 and 14,348 in c. 1346, with none added or removed. Geometry changed for 15 features in c. 1200 (8 roof units, 3 open plots, 4 groups) and 44 in c. 1346 (21 roof units, 12 open plots, 11 groups), all in Castello, San Marco and Cannaregio. The canal exports differ only in their inputs hash. The changed features were measured in UTM 33N against three things. First, the working-water channels and flats of earlyLandscape() at 3318b8e7, the post-#312 landscape: the largest overlap is 0.14 m², a sliver under 10 cm wide. Second, the canal network: 0.00 m². Third, the dated edges of medieval-edges.json and their zones: at most 0.04 m² beyond the 3 m edge band, 0.00 m² outside the Castello edge for the grown Castello units, and 0.00 m² on ground a zone makes water, marsh or open. Across the whole exports, I4 leaves unchanged the number of houses that touch the shipped flats or channels by more than 0.05 m²: 62 in c. 1200 and 60 in c. 1346. Each such overlap is a band no wider than 10 cm along the flats. The one exception is c1346-epfl1808-6264-block-a84ee9e2feda41ff, at 0.28 m²; its geometry is the same before and after I4. No house overlaps a canal by more than 0.0007 m²."
+      "evidence": "Each export keeps all its features and the same properties: 12,073 in c. 1200 and 14,348 in c. 1346, with none added or removed. Geometry changed for 15 features in c. 1200 (8 roof units, 3 open plots, 4 groups) and 44 in c. 1346 (21 roof units, 12 open plots, 11 groups), all in Castello, San Marco and Cannaregio. The canal exports differ only in their inputs hash. Measured in UTM 33N against the working-water channels and flats of earlyLandscape() at 3318b8e7, the post-#312 landscape, against the canal network, and against the dated edges and zones of medieval-edges.json. The changed houses (roof units) and open plots, which are the parts the renderer draws, overlap working water by at most 0.143 m² (c1200 and c1346 epfl1808-15872, a band under 10 cm wide), overlap a canal by 0.000 m², and extend beyond the 3 m edge band by at most 0.036 m². None of the grown Castello c. 1346 units lies outside the Castello edge. They touch ground a dated zone makes water, marsh or open by at most 0.015 m² (c1200-epfl1808-6331-block-bdbc10cae1fb1766, 0.008 m² before I4); every other changed part touches 0.004 m² or less. Block groups are reader records that the renderer does not draw (src/early-block-groups.js). The largest changed-group figures are c1200-block-8d428797e2af8cce, whose working-water overlap went from 0.751 to 0.841 m², and c1200-block-78919b54f795e260, which lies 0.321 m² beyond the edge band and 0.225 m² on working water, both unchanged by I4. Across the whole exports, I4 leaves unchanged the number of houses that touch the shipped flats or channels by more than 0.05 m²: 62 in c. 1200 and 60 in c. 1346. Each such overlap is a band no wider than 10 cm along the flats. The one exception is c1346-epfl1808-6264-block-a84ee9e2feda41ff, at 0.28 m²; its geometry is the same before and after I4. No house overlaps a canal by more than 0.0007 m²."
     },
     {
       "item": 6,
@@ -159,7 +167,7 @@
         1232459031
       ],
       "source": "bake-i4-corrections.json entries[45]",
-      "evidence": "The ponds are lake features with a numeric id in the zoom-14 water of public/modern (14/8753/5866). city-water and city-quays filter them out of every edition except Today. Before I4, the 1997 Giudecca water tiles drew both ponds and every shore edition had a shore line within 1.6 m of them. Now the 1997 water has nothing at either pond at zooms 11–14. The shore tiles of 1500–1997 have no line within 20 m: the nearest, 21 m away, is the same one Today shows at zooms 12–13. Today keeps both pond shores. The early renderer draws no OpenStreetMap water. The ponds lie in Giudecca, whose 1500–Today rows are not accepted, so no accepted row depends on this item."
+      "evidence": "The ponds are lake features with a numeric id in the zoom-14 water of public/modern (14/8753/5866). city-water and city-quays filter them out of every edition except Today. Before I4, the 1997 Giudecca water tiles drew both ponds and every shore edition had a shore line within 1.6 m of them. Now the 1997 water has nothing at either pond at zooms 11–14. In the zoom-14 shore tiles of 1500–1997, the nearest line lies 18.8–19.3 m from the outline of pond 1232459025 and 52 m from that of 1232459031. Measured from the pond centroids, the nearest line is about 21 m away at zooms 12–14, and Today shows the same line at zooms 12–13. Today keeps both pond shores. The early renderer draws no OpenStreetMap water. The ponds lie in Giudecca, whose 1500–Today rows are not accepted, so no accepted row depends on this item."
     }
   ],
   "rows": {
@@ -261,7 +269,7 @@
       "status": "passed",
       "currentRecord": "/reviews/district-audits/castello-1500-independent-final-recheck.json",
       "items": [
-        "arsenale-blocks",
+        "castello-arsenale-blocks",
         "kept-walls"
       ],
       "evidence": "All 43 house-typed 1500 roof units with anchors inside the 1808 precinct (17 casa, 21 palazzo, 3 palazzetto, 2 casa a schiera) take the industrial type (basis arsenale-block, appearance C, Sommarioni source, note saying the precinct is that of 1808); the four institutional units keep their type and no unit outside the precinct changes. Corte Botera (osm-19269990-8886bd4e0fbc6eb1, sampled) stands at 9.3 m (f12, 1808 cover 0.76) and its evidence-only bay pick follows the wall extrusion."
@@ -280,7 +288,7 @@
       "status": "passed",
       "currentRecord": "/reviews/district-audits/castello-1997-independent-final-recheck-i3.json",
       "items": [
-        "arsenale-grades"
+        "castello-arsenale-grades"
       ],
       "evidence": "All 32 walls the precinct record leaves open carry appearance D on the wall, roof and ridge tiers (CCCCDC) and their cards grade appearance D; the Galeazze sheds carry roof D on every tier (CCCDCC) and on the card."
     },
@@ -307,7 +315,7 @@
       "status": "passed",
       "currentRecord": "/reviews/district-audits/castello-c1729-independent-final-recheck.json",
       "items": [
-        "arsenale-blocks"
+        "castello-arsenale-blocks"
       ],
       "evidence": "All 44 house-typed c. 1729 roof units inside the precinct (17 casa, 22 palazzo, 3 palazzetto, 2 casa a schiera, the Tana unit among them) take the industrial type as in 1500; the four institutional units keep theirs."
     },
@@ -334,7 +342,7 @@
       "status": "passed",
       "currentRecord": "/reviews/district-audits/castello-today-independent-final-recheck-i3.json",
       "items": [
-        "arsenale-grades"
+        "castello-arsenale-grades"
       ],
       "evidence": "The same 32 walls carry CBCCDC and the Galeazze sheds CBCDCC on every tier, matching their cards."
     },
@@ -474,14 +482,18 @@
       "evidence": "Casa degli Zane (osm-20223010-e6d950de06605680, sampled) stands at the 12.4 m of parcel epfl1808-923 (f21, cover 0.79); its card names no wall height."
     },
     "santa-croce/1913": {
-      "outcome": "holds",
-      "status": "passed",
+      "outcome": "fails",
+      "status": "corrections-required",
       "currentRecord": "/reviews/district-audits/santa-croce-1913-independent-final.json",
       "items": [
-        "sample-draws",
+        "santa-croce-1913-sample-draws",
         "kept-walls"
       ],
-      "evidence": "The four titled audit draws carry DDDDDD with no evidence key on every tier and zoom, at the audit’s 11/15/16/5 m walls, and a click opens their audit card with DDDDDD. The San Simeon Piccolo portico (18.8 m) and rotunda (30 m) stand at their present heights as the 1718–38 church carried back, graded C; see followUps[0] for their pipeline note."
+      "evidence": "The four titled audit draws carry DDDDDD with no evidence key on every tier and zoom, at the audit’s 11/15/16/5 m walls, and a click opens their audit card with DDDDDD; that item holds. The San Simeon Piccolo portico (osm-20804300-0bbe2e9068a1bad4, 18.8 m) and rotunda (osm-8154422150-df3a776b84ba4d50, 30 m) fail: see bakeCorrections[0].",
+      "failing": [
+        "osm-20804300-0bbe2e9068a1bad4",
+        "osm-8154422150-df3a776b84ba4d50"
+      ]
     },
     "santa-croce/c1729": {
       "outcome": "holds",
@@ -519,19 +531,7 @@
     "screenshotsCommitted": false
   },
   "visibleErrors": 0,
-  "followUps": [
-    {
-      "ids": [
-        "osm-20804300-0bbe2e9068a1bad4",
-        "osm-8154422150-df3a776b84ba4d50"
-      ],
-      "row": "santa-croce/1913",
-      "blocking": false,
-      "needs": "bake",
-      "en": "Tile records f25 and f26 tell these San Simeon Piccolo walls that less than half of them lies on 1808 parcels or roof units. In fact 80% and 98% of their outlines lie on the 1808 register: 47% and 85% on parcel epfl1808-15932, which the event san-simeon-piccolo-rebuilt (1718–1738) retires in 1846–1913. They take their present heights because they stand for that dated rebuilding. Their heights and C grades are right, and the San Simeon card’s own height finding gives the correct reason, so the row holds. The pipeline note should name the dated rebuilding, and the date should cite the event rather than only the 1808 cadastre. The note is written by Carryback.facade_today(), so this needs a bake (scripts/period_city/bake.py) and is left for the next re-bake.",
-      "it": "I record f25 e f26 delle tessere dicono che meno della metà di questi muri di San Simeon Piccolo ricade su particelle o unità di tetto del 1808. In realtà l’80% e il 98% delle sagome ricade sul catasto del 1808, il 47% e l’85% sulla particella epfl1808-15932, che l’evento san-simeon-piccolo-rebuilt (1718–1738) ritira nel 1846–1913. I muri hanno l’altezza attuale perché rappresentano quella ricostruzione datata. Altezze e gradi C sono corretti e il riscontro sull’altezza della scheda di San Simeon dà il motivo giusto, perciò la riga regge. La nota della pipeline dovrebbe indicare la ricostruzione datata e la data dovrebbe citare l’evento, non solo il catasto del 1808. La nota è scritta da Carryback.facade_today(), quindi serve una rielaborazione (scripts/period_city/bake.py), rinviata alla prossima."
-    }
-  ],
+  "followUps": [],
   "checksRun": [
     "At 3318b8e7, before any edit: npm run lint and npm run typecheck pass, npm test gives 792 pass and 0 fail, and npm run build passes.",
     "Zoom 12–16 city tiles, the shore and Giudecca 1997 water tiles, public/modern water and the roofscape were decoded with @mapbox/vector-tile and pbf at 3318b8e7 and 8f4fd95e (git archive).",
@@ -539,7 +539,79 @@
     "Python with shapely 2.2.0 and pyproj 3.8.0 measured the overlaps and cover shares against medieval-edges.json, canals-c1200/c1346, parcels-1846, blocks-1500/c1729, ctrn-venice.json.gz, today-heights.json.gz and osm-tags.json.gz.",
     "npm run preview on 127.0.0.1 and Playwright with the installed Chrome took 13 screenshots, which are not committed."
   ],
-  "verdict": "passed",
-  "registryFragments": {},
-  "registryNote": "No accepted row fails, so no registry fragment is given and the rows keep their current records."
+  "verdict": "corrections-required",
+  "registryFragments": {
+    "santa-croce/1913": {
+      "independent": {
+        "status": "corrections-required",
+        "reviewer": "Independent follow-up re-check after I4 (Claude)",
+        "date": "2026-11-29",
+        "note": {
+          "en": "After I4, the four fixed-sample audit draws carry DDDDDD on the tiles as on their audit cards, and the kept walls outside San Simeon stand at their pipeline estimates. In 1913 the San Simeon Piccolo portico and rotunda lose the dated-rebuilding record they carry in 1846–c. 1886, and their cards say that less than half of each outline lies on 1808 records, where 80% and 98% does. Their heights and C grades stand, and the bake must restore the event record and the reasoning for these two walls.",
+          "it": "Dopo I4 le quattro estrazioni del campione fisso hanno sulle tessere i gradi DDDDDD delle loro schede di verifica, e i muri conservati diversi da San Simeon sorgono alle stime della pipeline. Nel 1913 il portico e la rotonda di San Simeon Piccolo perdono il record della ricostruzione datata che hanno nel 1846–1886 circa, e le loro schede dicono che meno della metà di ciascuna sagoma ricade su record del 1808, mentre ne ricade l’80% e il 98%. Altezze e gradi C restano, e la rielaborazione deve ripristinare per questi due muri il record dell’evento e la motivazione."
+        },
+        "record": "/reviews/district-audits/i4-followups-recheck.json"
+      }
+    }
+  },
+  "registryNote": "Only santa-croce/1913 changes status. The other 36 rows hold and keep their current records.",
+  "bakeCorrections": [
+    {
+      "ids": [
+        "osm-20804300-0bbe2e9068a1bad4",
+        "osm-8154422150-df3a776b84ba4d50"
+      ],
+      "row": "santa-croce/1913",
+      "attributes": [
+        "height",
+        "date"
+      ],
+      "needs": "bake (scripts/period_city/bake.py, kept_pipeline and Carryback.facade_today)",
+      "en": "In 1913, I4 gives the San Simeon Piccolo portico and rotunda kept records f25 and f26 from Carryback.facade_today(). Those records say that less than half of each outline lies on 1808 parcels or roof units. In fact 80% and 98% of the outlines lie on the 1808 register, 47% and 85% of it on parcel epfl1808-15932, which the event san-simeon-piccolo-rebuilt (1718–1738) retires in 1846–1913. The 1913 walls also lose that event, which the same walls carry in 1846–c. 1886 under period-city-event records e6 and e7. Their heights (18.8 m, the present CTRN eaves, and 30 m, the present OpenStreetMap height) and their C grades are supported, and the San Simeon card’s own height finding gives the right reason. Each public card still shows the wrong explanation on all six attribute rows, and its date cites only the 1808 cadastre. In 1913 the bake should give both walls the dated-construction record and event of 1846–c. 1886, or a kept record that names the rebuilding and cites the event. The heights stay. Re-check only these two walls after that bake.",
+      "it": "Nel 1913 I4 assegna al portico e alla rotonda di San Simeon Piccolo i record conservati f25 e f26 di Carryback.facade_today(). Quei record dicono che meno della metà di ciascuna sagoma ricade su particelle o unità di tetto del 1808. In realtà l’80% e il 98% delle sagome ricade sul catasto del 1808, il 47% e l’85% sulla particella epfl1808-15932, che l’evento san-simeon-piccolo-rebuilt (1718–1738) ritira nel 1846–1913. Nel 1913 i muri perdono anche quell’evento, che gli stessi muri hanno nel 1846–1886 circa con i record period-city-event e6 ed e7. Le altezze (18,8 m, la gronda CTRN attuale, e 30 m, l’altezza attuale di OpenStreetMap) e i gradi C sono sostenuti, e il riscontro sull’altezza della scheda di San Simeon dà il motivo giusto. Ogni scheda pubblica mostra però ancora la spiegazione sbagliata su tutte e sei le righe degli attributi, e la sua data cita solo il catasto del 1808. Nel 1913 la rielaborazione dovrebbe dare a entrambi i muri il record di costruzione datata e l’evento del 1846–1886 circa, oppure un record conservato che nomini la ricostruzione e citi l’evento. Le altezze restano. Dopo quella rielaborazione vanno riverificati solo questi due muri."
+    }
+  ],
+  "verdictByRow": {
+    "passed": [
+      "cannaregio/1500",
+      "cannaregio/1846",
+      "cannaregio/1913",
+      "cannaregio/1997",
+      "cannaregio/c1200",
+      "cannaregio/c1346",
+      "cannaregio/c1729",
+      "cannaregio/c1863",
+      "cannaregio/c1886",
+      "cannaregio/today",
+      "castello/1500",
+      "castello/1846",
+      "castello/1997",
+      "castello/c1200",
+      "castello/c1346",
+      "castello/c1729",
+      "castello/c1863",
+      "castello/c1886",
+      "castello/today",
+      "dorsoduro/1500",
+      "dorsoduro/1846",
+      "dorsoduro/1913",
+      "dorsoduro/c1729",
+      "dorsoduro/c1863",
+      "dorsoduro/c1886",
+      "san-marco/c1200",
+      "san-marco/c1346",
+      "san-polo/1500",
+      "san-polo/1846",
+      "san-polo/1913",
+      "san-polo/c1729",
+      "san-polo/c1863",
+      "san-polo/c1886",
+      "santa-croce/1846",
+      "santa-croce/c1729",
+      "santa-croce/c1863"
+    ],
+    "corrections-required": [
+      "santa-croce/1913"
+    ]
+  }
 }
