@@ -12,25 +12,39 @@ The tables below show the state at `451a0c1d`. These items have changed since:
   - The four San Marco rows of c. 1863, c. 1886, 1997 and Today were reopened in #307 for the Doge's Palace review (#304).
   - All eight San Marco rows and all eight Giudecca rows wait on the last small bake (I5). For San Marco, the I5 fix is four parts whose OpenStreetMap tags give their own roof (#318). For Giudecca, it is the Zitelle date grade, the Ughi trace, the outlines under the 1500 clouds, the outlines off the plan sheets and two modern pools (#322).
   - Registry PR #302 stays held until the San Marco rows pass.
-- **Gap 3 (dated changes): researched.** [Event sources audit](event-sources-audit.md) (#310) found 9 of the 33 single-source events a second source. It regraded 25 events under the coordinator's rule: a B needs two independent sources, or one primary record, at each end of its range. The 126 changes to `data/period-city/events.json` go into I5.
+- **Gap 3 (dated changes): researched, still open.** [Event sources audit](event-sources-audit.md) (#310) found a second source for 9 of the 33 single-source events. Under the coordinator's rule, a B needs two independent sources or one primary record at each end of its range. On that rule it regraded 25 events. The 126 changes to `data/period-city/events.json` go into I5.
+  - 24 events still rest on one source, now graded to match.
+  - The test of the dated-change rule that the gap asks for is not written yet.
 - **Gap 4 (footprint target): measured.** `data/survey-residuals.json` and the [cadastre](cadastre.md) residual section hold the results (#313, #324).
-  - The 1808 vectors fall within 3 m only in San Polo (2.75 m). The other areas measure 3.66–4.58 m.
-  - All ten registered Austrian sheets now state a measured error. Seven fall within 3 m for their checked corners (0.81–2.43 m), and the San Marco sheets measure 3.45 m and 12.44 m.
+  - **1808 vectors:** each figure is a P90 over 20 held-out houses per area that still match today's outlines. It is not a measure of whole-area compliance. San Polo is 2.75 m and the other areas are 3.66–4.58 m. Giudecca has no sample because the 1808 release has no buildings there.
+  - **Austrian sheets:** nine registered sheets now state a measured error, across ten registrations, because San Marco II was measured twice. Seven fall within 3 m for their checked corners only (0.81–2.43 m), and the sheet margins are unchecked. San Marco II is 3.45 m and the San Marco IV pilot is 12.44 m.
   - The edition notes do not state these errors yet.
 - **Gap 5 (detailed-site dimensions): Rialto measured and rebuilt.**
   - The stone Rialto was compared with Rondelet's measured drawing (#311) and rebuilt (#315, #321): 20 of 21 dimensions pass, and the ground length is unresolved (#317, #323).
-  - Height and footprint stay C, because the scene draws its quays at the waterline, so the end flights descend 3.87 m where the plate shows about 2.0 m. Whether to raise the quays citywide is the owner's decision.
+  - Height stays C because the scene draws its quays at the waterline. The end flights descend 3.87 m, where the plate shows about 2.0 m. Whether to raise the quays citywide is the owner's decision.
+  - Footprint also stays C, because the approaches miss Tav. III. The San Marco side flights are 1.58 m wide, where the plate shows about 3.7 m, and the flight runs are longer. Raising the quays would not fix this.
 - **Gap 6 (early coverage rows): done** (#305).
 - **Gaps 8 and 9 (link check, six-grade test): done.**
-  - `npm run check:links` (#308, #316) opens 2,088 of 2,236 URLs. One is broken: Sant'Anna, which has no archived copy. The 49 that refuse automated requests or fail opened in a browser or are recorded with other evidence; see [link check](link-check.md).
-  - `test/feature-grades.test.js` checks all 301,597 building and roof feature–editions, plus every layer, landmark and site.
+  - `npm run check:links` (#308, #316) opens 2,088 of 2,236 URLs. One is broken: Sant'Anna, which has no archived copy. The 49 that refuse automated requests or fail have a browser result recorded in [link check](link-check.md). Some opened. Others are only "not confirmed", with other evidence that the record exists. A few still do not open for a reader; Project Gutenberg, for example, returned 503.
+  - `test/feature-grades.test.js` checks every building and roof feature–edition, plus every layer, landmark and site. On the current bake that is 299,593: 298,820 building entries and 773 roof entries.
 - **Gaps 10 and 13 (release docs, rights list): done** (#306, #309).
   - Rows 27–29 were added to [human-only actions](human-actions.md).
   - [Rights](rights.md) covers every distributed file.
-  - The build now ships third-party notices, and the credit line for each edition names every dataset it draws from.
-- **Austrian-derived geometry: correction.** The rights row below says the atlas publishes no geometry derived from the Austrian sheets. That is wrong. [Rights](rights.md) point 5 found two features read on Dorsoduro sheets IV and IX that ship in the 1846 Dorsoduro layer, and the Santa Maria dei Servi demolition, which cuts at parcel edges measured on Cannaregio VIII. Publishing them depends on row 1.
+  - The build now ships third-party notices.
+  - Each edition's credit line now names the EPFL 1808 register and the CTRN wherever its drawn features cite them. Other sources, such as the Ughi and Ettling tracings, keep their own credits, recorded in [rights](rights.md).
+- **Austrian-derived geometry: correction.** The rights row below says the atlas publishes no geometry derived from the Austrian sheets. That is wrong. [Rights](rights.md) point 5 found two cases:
+  - two features read on Dorsoduro sheets IV and IX, which ship in the 1846 Dorsoduro layer;
+  - the Santa Maria dei Servi demolition, which cuts at parcel edges measured on Cannaregio VIII.
+
+  The two Dorsoduro features depend on row 1. Whether row 1 also covers the Servi cut positions is an open owner decision (rights point 5).
 - **Doge's Palace:** reviewed in all eight editions (#304) and rebuilt by I4 (#314). Its height, footprint, roof and dates follow the survey and the views. The arcade, loggia and lozenge-patterned wall are not drawn, and its cards say so.
-- **Still to do:** gap 2 (heights), gap 7 (Italian against English), gaps 11–12 (after the last bake) and gap 14 (optional).
+- **Still to do:**
+  - gap 2 (heights);
+  - the rest of gap 3: 24 single-source events and the dated-change test;
+  - edition notes that state the gap 4 errors;
+  - gap 7 (Italian against English);
+  - gaps 11–12, after the last bake;
+  - gap 14, which is optional.
 
 ## Checks run at `451a0c1d`
 
