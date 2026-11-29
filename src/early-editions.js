@@ -339,9 +339,73 @@ const giudeccaNotes = {
     'La barena residua e le velme, compreso l’accesso occidentale al canale, e il fronte settentrionale edificato coprono circa 1,049 km² che cambiano classe tra il livello basso e quello alto. L’estensione e la quota della possibile bonifica a orto sono schematiche.'),
 }
 
+// The ground each row covers. The shared lagoon cells belong to both outer rows (scripts/early-coverage.mjs).
+const shared = bi('It shares the lagoon basin, landward wetland margin, mainland rise and eastern barrier with the',
+  'Condivide il bacino lagunare, il margine umido di gronda, il rialzo di terraferma e il cordone litoraneo orientale con')
+const areaExtents = {
+  rivoalto: bi('The Rivoalto islands and tidal flats of the later city, from the northern islands and the Dorsoduro shore to Olivolo, on both sides of the Rivoalto channel. Before c. 1200 this row holds the ground of all seven city areas, Giudecca included.',
+    'Le isole e le piane di marea di Rivoalto, nucleo della città successiva, dalle isole settentrionali e dalla riva di Dorsoduro fino a Olivolo, sulle due sponde del canale di Rivoalto. Prima del 1200 circa questa sezione comprende il territorio di tutte e sette le aree della città, Giudecca compresa.'),
+  [north]: bi(`The northern lagoon from Altinum and the Sile on the mainland edge to Torcello, Ammiana, Costanziaco, Lio Piccolo, Sant’Erasmo, San Francesco del Deserto and Murano. ${shared.en} Lido and mainland edge.`,
+    `La laguna settentrionale, da Altino e dal Sile sul margine di terraferma fino a Torcello, Ammiana, Costanziaco, Lio Piccolo, Sant’Erasmo, San Francesco del Deserto e Murano. ${shared.it} il Lido e il margine di terraferma.`),
+  [edge]: bi(`The Lido barrier with the San Nicolò and Malamocco inlets, the Adriatic, and the western tidal flats and mainland margin toward the Brenta. ${shared.en} northern lagoon.`,
+    `Il cordone litoraneo del Lido con le bocche di San Nicolò e di Malamocco, l’Adriatico, le piane di marea occidentali e il margine di terraferma verso il Brenta. ${shared.it} la laguna settentrionale.`),
+  cannaregio: bi('The northern islands from the Cannaregio Canal by San Geremia to Santi Apostoli, with the Misericordia, the northern marsh fringe and their stretch of the Grand Canal.',
+    'Le isole settentrionali dal canale di Cannaregio presso San Geremia fino a Santi Apostoli, con la Misericordia, il margine palustre settentrionale e il relativo tratto di Canal Grande.'),
+  castello: bi('Eastern Venice from the Santi Giovanni e Paolo ground to Olivolo, with the settled ground of Bragora and Santa Ternita, the Arsenale and the Olivolo channel.',
+    'Venezia orientale dall’area dei Santi Giovanni e Paolo a Olivolo, con il suolo abitato di Bragora e Santa Ternita, l’Arsenale e il canale di Olivolo.'),
+  dorsoduro: bi('The southern islands along the Dorsoduro shore to the Punta della Trinità, with their stretch of the Grand Canal.',
+    'Le isole meridionali lungo la riva di Dorsoduro fino alla Punta della Trinità, con il relativo tratto di Canal Grande.'),
+  'san-marco': bi('From the Rialto bank by San Bartolomeo to the Piazza and the basin, with the San Giorgio Maggiore abbey ground.',
+    'Dalla riva di Rialto presso San Bartolomeo alla piazza e al bacino, con il terreno dell’abbazia di San Giorgio Maggiore.'),
+  'san-polo': bi('The inner bend of the Grand Canal, from the Rialto market bank to San Silvestro and the Badoer ground by the Frari.',
+    'L’ansa interna del Canal Grande, dalla riva del mercato di Rialto a San Silvestro e alla bassura Badoer presso i Frari.'),
+  'santa-croce': bi('The western parishes from San Stae to San Giacomo dall’Orio, with the ground at Luprio and the western marsh margin.',
+    'Le contrade occidentali da San Stae a San Giacomo dall’Orio, con il terreno di Luprio e il margine palustre occidentale.'),
+  giudecca: bi('The Spinale island with the Sant’Eufemia ground, the western church and convent ground, the marsh behind Spinale, the tidal flats and the Giudecca channel.',
+    'L’isola di Spinale con il terreno di Sant’Eufemia, il terreno della chiesa e del convento occidentali, la barena alle spalle di Spinale, le velme e il canale della Giudecca.'),
+}
+
+// How each row's geometry is made. The inventory derives the grades named in the last sentence.
+const terrainGeometry = bi('Land, marsh and water are schematic terrain cells of the early lagoon model at the low, working and high water levels.',
+  'Terre emerse, barene e acque sono unità di terreno schematiche del modello della laguna antica, nei livelli d’acqua basso, di riferimento e alto.')
+const gradeRule = bi('For each attribute the row takes the weakest grade among its features. N means none of them has that attribute.',
+  'Per ciascun attributo la sezione assume il grado più debole tra i suoi elementi. N indica che nessuno di essi possiede quell’attributo.')
+const noSite = bi('No dated site is drawn in this row.', 'In questa sezione non è rappresentato alcun sito datato.')
+const blockGeometry = bi('Houses and open plots are block groups carried back from the 1500 blocks and clipped to the dated edge of built ground, with wall and roof materials from the research shares for each setting. Canals follow the water of the 1808 cadastre and the courses of canals filled after this edition. Parish churches, campanili, palaces and dated sites have their own records.',
+  'Case e lotti liberi sono gruppi di isolati desunti da quelli del 1500 e ritagliati sul limite datato del suolo edificato, con i materiali di muri e coperture assegnati secondo le quote della ricerca per ciascun ambito. I rii seguono le acque del catasto del 1808 e i tracciati dei rii interrati dopo questa edizione. Chiese parrocchiali, campanili, palazzi e siti datati hanno schede proprie.')
+const northSites = bi('Altinum’s walls, forum, theatre, possible odeon, amphitheatre and canal are outlines traced from the registered 2007 aerial survey plan and archaeological map. Its harbour gate and episcopal church take their excavated or reported dimensions. The excavated features at Torcello, Sparesera, Ammiana and San Francesco del Deserto are outlines or markers at approximate positions. In c. 540 the Altinum episcopal hall and the Torcello warehouse are inferred volumes.',
+  'Mura, foro, teatro, possibile odeon, anfiteatro e canale di Altino sono contorni ricalcati dalla pianta del rilievo aereo del 2007 e dalla carta archeologica, entrambe georeferenziate. La porta-approdo e la chiesa episcopale riprendono le misure di scavo o quelle riportate. Le strutture rinvenute negli scavi di Torcello, Sparesera, Ammiana e San Francesco del Deserto sono contorni o indicatori in posizione approssimativa. Nel 540 circa l’aula episcopale di Altino e il magazzino di Torcello sono volumi ipotetici.')
+const northEvidence = bi('Outlines or markers at approximate positions show the excavated evidence at Torcello and, in c. 700, the former episcopal church site at Altinum and the burials at Ammiana.',
+  'Contorni o indicatori in posizione approssimativa mostrano le testimonianze di scavo di Torcello e, nel 700 circa, il sito dell’antica chiesa episcopale di Altino e le sepolture di Ammiana.')
+const northMedieval = bi('The Torcello cathedral, bell tower and Santa Fosca and the apse of Santi Maria e Donato at Murano are volumes based on the surviving buildings, approximate for the period. Locators, ground patches and settlement groups mark the Torcello baptistery, the Ammiana nunnery and the San Donato bank, and in c. 1346 the San Francesco del Deserto chapel and Murano’s glassmaking.',
+  'La cattedrale di Torcello, il campanile e Santa Fosca e l’abside dei Santi Maria e Donato a Murano sono volumi basati sugli edifici superstiti, approssimativi per il periodo. Indicatori, lembi di terreno e gruppi abitativi segnano il battistero di Torcello, il monastero di Ammiana e la riva di San Donato e, nel 1346 circa, la cappella di San Francesco del Deserto e la lavorazione del vetro a Murano.')
+const edgeMedieval = bi('The San Nicolò al Lido monastery ground and Romanesque basilica, the ground and village groups of New Malamocco and the Brenta course are drawn from their site records. In c. 1346 the Brenta turns south and the early Fusina embankment is added.',
+  'Il terreno del monastero di San Nicolò al Lido e la basilica romanica, il terreno e i gruppi abitativi di Malamocco nuova e il corso del Brenta sono disegnati in base alle rispettive schede. Nel 1346 circa il Brenta è deviato verso sud e si aggiunge il primo argine di Fusina.')
+const giudeccaMedieval = bi('The medieval block groups do not cover Giudecca. The Sant’Eufemia ground and settlement blocks, the Giudecca channel and, in c. 1200, the marsh behind Spinale are drawn from their site records. In c. 1346 garden and reclaimed plots replace that marsh, and the western monastic ground and the Santi Biagio e Cataldo convent ranges are added.',
+  'I gruppi di isolati medievali non comprendono la Giudecca. Il terreno e i blocchi abitativi di Sant’Eufemia, il canale della Giudecca e, nel 1200 circa, la barena alle spalle di Spinale sono disegnati in base alle rispettive schede. Nel 1346 circa orti e lotti bonificati sostituiscono quella barena e si aggiungono il terreno monastico occidentale e i corpi del convento dei Santi Biagio e Cataldo.')
+// The six sestieri of c. 1200 and c. 1346 take the block groups.
+const siteGeometry = {
+  rivoalto: {
+    '421': noSite, c540: noSite,
+    c700: bi('Ground and water patches locate the reclamation dated by excavation at Ca’ Foscari, Teatro Malibran, the former Cinema San Marco and San Lorenzo di Castello, and the canal being filled beneath San Marco.',
+      'Lembi di terreno e d’acqua localizzano le colmate datate dagli scavi a Ca’ Foscari, al Teatro Malibran, all’ex Cinema San Marco e a San Lorenzo di Castello, e il canale in corso di interramento sotto San Marco.'),
+    c840: bi('The excavated sites show their reclaimed ground, and a marker locates the timber house at Ca’ Vendramin Calergi. The churches of San Lorenzo, San Zaccaria and Olivolo, the ducal castrum and the alternative plans of the first San Marco are inferred volumes. Locators mark the Olivolo island and the San Lorenzo vineyards.',
+      'I siti scavati mostrano il terreno bonificato e un indicatore localizza la casa lignea di Ca’ Vendramin Calergi. Le chiese di San Lorenzo, San Zaccaria e Olivolo, il castrum ducale e le piante alternative del primo San Marco sono volumi ipotetici. Due indicatori segnano l’isola di Olivolo e le vigne di San Lorenzo.'),
+  },
+  [north]: { '421': northSites, c540: northSites, c700: northEvidence, c840: northEvidence, c1200: northMedieval, c1346: northMedieval },
+  [edge]: { '421': noSite, c540: noSite, c700: noSite, c840: noSite, c1200: edgeMedieval, c1346: edgeMedieval },
+  giudecca: { c1200: giudeccaMedieval, c1346: giudeccaMedieval },
+}
+function geometryNote(areaId, eraId) {
+  const parts = [terrainGeometry, siteGeometry[areaId]?.[eraId] ?? blockGeometry, gradeRule]
+  return bi(parts.map(part => part.en).join(' '), parts.map(part => part.it).join(' '))
+}
+
 export const earlyCoverageRows = editionData.flatMap(({ id: eraId, year, citations, accuracy }) =>
   (year < 1200 ? earlyAreaIds : medievalAreaIds).map(areaId => ({
     areaId, eraId, name: areas[areaId],
+    // The owner is the area that holds the row, as for the city rows.
+    extent: areaExtents[areaId], owner: areas[areaId].en, geometry: geometryNote(areaId, eraId),
     gaps: eraId === '421' && areaId === 'rivoalto' ? [...rivoalto421Gaps, accuracy]
       : areaId === edge && edgeLimits[eraId] ? [edgeLimits[eraId], accuracy]
       : eraId === 'c1346' && areaId === 'santa-croce' ? [...santaCroce1346Gaps, accuracy]
