@@ -66,8 +66,13 @@ test('the stone Rialto cites its span readings and dated roof depictions', () =>
     assert.doesNotMatch(note.en, /timber/, era)
     assert.match(note.en, /Rondelet.*28\.83 m.*38\.44 m/, era)
     assert.ok(attributes.footprint.sourceIds.includes('rialto-rondelet-1841'), era)
-    assert.ok(attributes.footprint.sourceIds.includes('rialto-span-itwiki'), era)
+    // The re-checked footprint is A only at the date of Rondelet's measured drawing. Near the ends
+    // the ramp stays lower than on Tav. IV, so the height is C in every edition.
+    assert.equal(attributes.footprint.grade, era === '1846' ? 'A' : 'C', era)
+    assert.equal(attributes.height.grade, 'C', era)
+    if (era !== '1846') assert.ok(attributes.footprint.sourceIds.includes('rialto-span-itwiki'), era)
   }
+  assert.deepEqual(featureEvidence('1846', 'ponte-di-rialto').attributes.footprint.sourceIds, ['rialto-rondelet-1841'])
   assert.deepEqual(featureEvidence('1997', 'ponte-di-rialto').attributes.roof.sourceIds,
     ['rialto-orthophoto-1996', 'rialto-orthophoto-1998', 'rialto-roof-photo-2024'])
   assert.deepEqual(featureEvidence('today', 'ponte-di-rialto').attributes.roof.sourceIds, ['rialto-roof-photo-2024'])
