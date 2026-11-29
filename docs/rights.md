@@ -49,9 +49,9 @@ The counts add up to the 2,084 manifest entries of the build at `0dcb2c65`. Buil
 
 ### Libraries in the bundle
 
-The 24 entries of `third-party-notices.txt`. Five are installed packages whose code, styles or font reach the bundle, or whose helpers it inlines. The rest are compiled into MapLibre's prebuilt file, at the versions of MapLibre's own lockfile, and the style specification's prebuilt file compiles in three more. These versions differ from the copies installed beside MapLibre, which the bundle does not use. The installed `kdbush`, for example, is 4.1.0, but MapLibre 5.24.1 compiles 4.0.2, whose notice dates from 2018.
+The 24 entries of `third-party-notices.txt`. Five are installed packages whose code, styles or font reach the bundle, or whose helpers it inlines. The rest are compiled into MapLibre's prebuilt file, at the versions of MapLibre's own lockfile, and the style specification's prebuilt file compiles in three more. These versions differ from the copies installed beside MapLibre, which the bundle does not use. The installed `kdbush`, for example, is 4.1.0, but MapLibre 5.24.1 compiles 4.0.2, whose notice dates from 2018. The table gives each package's declared licence from npm. The notices reproduce the terms each package ships, which for `@maplibre/geojson-vt` are MIT and ISC and for the style specification BSD-3-Clause.
 
-| Package | Version | Licence | In the bundle as |
+| Package | Version | Declared licence | In the bundle as |
 | --- | --- | --- | --- |
 | `maplibre-gl`, `openseadragon` | 5.24.1, 6.1.1 | BSD-3-Clause | Installed |
 | `three`, `vite` | 0.187.0, 7.3.8 | MIT | Installed. Vite supplies the preload and CommonJS helpers. |
