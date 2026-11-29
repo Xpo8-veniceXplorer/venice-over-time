@@ -9,6 +9,7 @@ import Pbf from 'pbf'
 import { editions } from '../src/catalog.js'
 import { cityStyle } from '../src/city-style.js'
 import approach from '../data/railway-1846-approach.json' with { type: 'json' }
+import palace from '../data/period-city/doges-palace.json' with { type: 'json' }
 
 globalThis.location ??= new URL('https://example.com')
 
@@ -168,9 +169,11 @@ test('Today stock walls carry the CTRN eaves record that supplied their height',
     if (properties.first === 7) {
       assert.equal(properties.height_source, 'period-city-today')
       assert.equal(properties.footprint_grade, 'B')
-      assert.equal(properties.height_source_id, today[properties.building_id].sourceId, properties.building_id)
+      // The Doge's Palace pieces name the CTRN record of their own reviewed eaves (data/period-city/doges-palace.json).
+      const piece = palace.pieces[properties.building_id]
+      assert.equal(properties.height_source_id, piece?.ctrn ?? today[properties.building_id].sourceId, properties.building_id)
       // The survey field reports the record's own eaves, also where a kept wall's model height differs.
-      assert.equal(properties.survey_eaves_m, today[properties.building_id].height, properties.building_id)
+      assert.equal(properties.survey_eaves_m, piece?.eaves ?? today[properties.building_id].height, properties.building_id)
       surveyIds.add(properties.height_source_id)
     }
   }
@@ -230,11 +233,12 @@ test('Today retains the five San Marco dome masses and adjacent surveyed eaves',
     assert.ok(wall.height > 38, String(point))
     assert.ok(tiers.some(({ tier, building_id }) => tier === 'roof' && building_id === wall.building_id), String(point))
   }
-  // CTRN 2848191 and 2848375 attach to no stock component, so the lower west front and the adjoining
-  // Doge’s Palace take their tagged OSM heights.
-  for (const [id, height] of [['osm-4310036192-c08fc67cd3272692', 26], ['osm-4310037262-9a9c323a96cad073', 28]]) {
+  // CTRN 2848191 attaches to no stock component, so the lower west front takes its tagged OSM height. The adjoining
+  // Piazzetta wing of the Doge’s Palace takes the 26.29 m eaves of CTRN 2848386 (data/period-city/doges-palace.json).
+  for (const [id, height, method] of [['osm-4310036192-c08fc67cd3272692', 26, 'osm-height'],
+    ['osm-4310037262-9a9c323a96cad073', 26.29, 'arpav-ctrn-edifici']]) {
     const wall = today.map(({ properties }) => properties).find(({ tier, building_id }) => tier === 'wall' && building_id === id)
-    assert.equal(wall?.height_method, 'osm-height', id)
+    assert.equal(wall?.height_method, method, id)
     assert.equal(wall.height, height, id)
   }
 })

@@ -127,6 +127,7 @@ REGISTRY = {
     'epfl-1808-santa-croce-block-controls': 'cadastre-1808', 'sp1729-epfl': 'cadastre-1808', 'cadoro-epfl': 'cadastre-1808',
     'osm': 'today', 'cadoro-osm': 'today', 'osm-giudecca-controls': 'today',
     'ctrn': 'arpav-ctrn-edifici', 'ct-rn': 'arpav-ctrn-edifici',
+    'san-marco-bellini-1496': 'san-marco-bellini-1496',
 }
 EVENT_REFERENCE = 'period-city-event-'
 REFERENCES = {
@@ -607,6 +608,8 @@ FINISH_RECORDS = {'osm-19269730-81d2e2beac69b1ba'}
 # Kept walls whose frontage is fitted to the surveyed eaves of the present building take their Today height, like
 # dated stock: the 1913 Camerlenghi frontage (src/camerlenghi-frontage.js).
 SURVEY_FITTED = ('camerlenghi-1913-frontage',)
+# The Doge's Palace pieces that stand in 1500–1913. scripts/city-geography.py gives them their own values in every edition.
+PALACE = 'doges-palace'
 # The flag that scripts/period-city-bespoke.mjs gives a kept wall whose card falls back to the district record.
 DISTRICT_RECORD = 'district-record'
 FACADE = ('its listed or pilot façade', 'la sua facciata schedata o pilota')
@@ -1266,6 +1269,8 @@ def kept_pipeline(carryback, classes, pieces, stock_heights, bespoke, special, h
     for (identifier, edition), geometries in sorted(pieces.items()):
         # A wall with a whole-wall audit in the edition keeps the massing that the audit describes.
         if classes[edition].get(identifier, '').split(':')[0] not in ('bespoke', 'special') or (identifier, edition) in reviewed:
+            continue
+        if special.get(edition, {}).get(identifier) == PALACE:
             continue
         footprint = union_all(geometries)
         follows = follows_pipeline(identifier, edition, bespoke, special)

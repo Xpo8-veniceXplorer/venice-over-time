@@ -202,6 +202,9 @@ def main():
     colour = json.loads((ROOT / 'data/giudecca-roof-colour.json').read_text())
     painted_ids = set(colour['paintedIds'])
     colour_edition = colour['editionIndex']
+    # The Doge's Palace wings take lead roofs in every edition (src/doges-palace.js).
+    palace_wings = {identifier for identifier, piece in json.loads((ROOT / 'data/period-city/doges-palace.json').read_text())
+                    ['pieces'].items() if piece.get('roof') == 'lead'}
     chunks = defaultdict(lambda: defaultdict(list))
     bounds = {}
     footprints = merge_unchanged_blocks(json.loads(SOURCE.read_text())['features'])
@@ -242,7 +245,8 @@ def main():
                 if variant.get('landmark_anchor') or variant.get('roofless'):
                     continue
                 first, last = variant['first'], variant['last']
-                keyed_id = building_id if first <= colour_edition <= last and building_id in painted_ids else None
+                keyed_id = building_id if first <= colour_edition <= last and building_id in painted_ids or \
+                    building_id in palace_wings else None
                 runs = chunks[chunk][first, last, props['tone'] % 6]
                 if not runs or runs[-1][2] != keyed_id:
                     runs.append(([], [], keyed_id, []))

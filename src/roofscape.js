@@ -1,3 +1,4 @@
+import { dogesPalaceRoofColour } from './doges-palace.js'
 import maplibregl from 'maplibre-gl'
 import {
   BufferAttribute, BufferGeometry, Color, Float32BufferAttribute, Group, LineBasicMaterial, LineSegments, Mesh, MeshStandardMaterial, DoubleSide,
@@ -106,7 +107,7 @@ export function roofscapeBuffers(batches, edition, quantization) {
     const references = Array.isArray(key) ? key : extraReferences
     let referenceIndex = 0
     let surfaceColor
-    const colour = typeof key === 'string' ? giudeccaRoofColour(eraId, key) : undefined
+    const colour = typeof key === 'string' ? giudeccaRoofColour(eraId, key) ?? dogesPalaceRoofColour(eraId, key) : undefined
     const color = colour ? new Color(colour) : fallback
     for (let i = 0; i < vertices.length; i += 9) {
       const ax = vertices[i + 3] - vertices[i]

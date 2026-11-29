@@ -30,6 +30,7 @@ const forms = {
   parcel: bi('Building from the 1808 cadastre', 'Edificio dal catasto del 1808'),
   persisted: bi('Church, tower or large building carried back', 'Chiesa, torre o grande edificio riportato'),
   'period-plan': bi('Palace drawn in its period plan', 'Palazzo disegnato nella sua pianta d’epoca'),
+  'palazzo-ducale': bi('Palazzo Ducale', 'Palazzo Ducale'),
   event: bi('Building dated by an event', 'Edificio datato da un evento'),
   'city-1997': bi('Ordinary building, September 1997', 'Edificio ordinario, settembre 1997'),
   'city-today': bi('Ordinary building', 'Edificio ordinario'),

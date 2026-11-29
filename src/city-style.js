@@ -1,3 +1,4 @@
+import { dogesPalacePaint } from './doges-palace.js'
 import { addCityPaving } from './city-paving.js'
 import { appearanceFor, ordinaryWallColour, periodMaterials } from './period-materials.js'
 import { domesticWallPaint } from './domestic-facades.js'
@@ -363,7 +364,8 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         'source-layer': 'buildings',
         filter: walls,
         paint: {
-          'fill-extrusion-color': domesticWallPaint(id, ordinaryWallColour(id, wallColour)),
+          'fill-extrusion-color': plain ? dogesPalacePaint(id, 'wall', domesticWallPaint(id, ordinaryWallColour(id, wallColour)))
+            : domesticWallPaint(id, ordinaryWallColour(id, wallColour)),
           'fill-extrusion-height': ['get', 'height'],
           'fill-extrusion-base': ['coalesce', ['get', 'base'], 0],
           'fill-extrusion-vertical-gradient': false,
@@ -376,7 +378,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         'source-layer': 'buildings',
         filter: ['all', dated, ['==', ['get', 'tier'], 'roof']],
         paint: {
-          'fill-extrusion-color': roofColour,
+          'fill-extrusion-color': plain ? dogesPalacePaint(id, 'roof', roofColour) : roofColour,
           'fill-extrusion-height': ['step', ['zoom'], ['get', 'height'], 15, ['+', ['get', 'base'], 0.04]],
           'fill-extrusion-base': ['get', 'base'],
           'fill-extrusion-vertical-gradient': false,
@@ -418,7 +420,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         minzoom: 14.5,
         maxzoom: 15,
         paint: {
-          'fill-extrusion-color': roofColour,
+          'fill-extrusion-color': plain ? dogesPalacePaint(id, 'roof', roofColour) : roofColour,
           'fill-extrusion-height': ['get', 'height'],
           'fill-extrusion-base': ['get', 'base'],
         },
