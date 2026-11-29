@@ -14,6 +14,7 @@ import { featureEvidence } from '../src/city-evidence.js'
 import { evidenceCards } from '../src/evidence-cards/index.js'
 import { dieciSaviChimney } from '../src/dieci-savi-chimney.js'
 import { carpaccioChimneys } from '../src/roof-fitting-evidence.js'
+import { featureCard } from '../src/review-reader.js'
 
 const eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 // Bulk review profiles cover whole districts of placeholder massing. Named profiles are individual.
@@ -23,6 +24,9 @@ const cards = new Set(evidenceCards.flatMap(({ edition, match }) => [edition].fl
 // Depicted and documented chimneys stand on the roof of the wall they name.
 const fittings = new Set([...carpaccioChimneys, dieciSaviChimney].flatMap(({ featureId, editions }) =>
   editions.map(era => era + '/' + featureId)))
+
+/** The opening of the district record's note, which a card shows when the wall has no record of its own. @param {string} era */
+const districtNote = era => featureEvidence(era, 'ordinary-building')?.note.en.slice(0, 60) ?? '\u0000'
 
 /** @type {Record<string, Record<string, string[]>>} */
 const keep = {}
@@ -50,6 +54,11 @@ for (const properties of JSON.parse(readFileSync(argv[2], 'utf8'))) {
         domestic && 'domestic-facade:' + domestic.variant,
       ].filter(reason => typeof reason === 'string')
       if (!reasons.length) continue
+      // A kept wall whose card falls back to the district record has no reader record of its own, so the bake gives it
+      // the pipeline's evidence (san-marco-1500-independent-final-recheck.json). Landmark anchors open their landmark.
+      if (!wall.landmark_anchor && featureCard(era, 'ordinary-building', 'en', wall).includes(districtNote(era))) {
+        reasons.push('district-record')
+      }
       keep[era] ??= {}
       keep[era][id] = [...new Set([...(keep[era][id] ?? []), ...reasons])].sort()
     }

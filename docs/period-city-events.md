@@ -45,11 +45,11 @@ Area rows count an event once in each area it names, so they sum to more than th
 | Cannaregio | 9 | 19 | 3 | 2 | 2 | 35 |
 | Castello | 4 | 12 | 4 | 1 | 6 | 27 |
 | Dorsoduro | 5 | 15 | 4 | 1 | 3 | 28 |
-| Giudecca | 2 | 7 | 4 | 2 | 1 | 16 |
-| San Marco | 20 | 12 | 4 | 0 | 2 | 38 |
+| Giudecca | 3 | 7 | 4 | 2 | 1 | 17 |
+| San Marco | 21 | 12 | 4 | 0 | 2 | 39 |
 | San Polo | 4 | 10 | 0 | 0 | 0 | 14 |
-| Santa Croce | 1 | 6 | 8 | 1 | 1 | 17 |
-| All events | 42 | 78 | 23 | 6 | 15 | 164 |
+| Santa Croce | 6 | 6 | 8 | 1 | 1 | 22 |
+| All events | 49 | 78 | 23 | 6 | 15 | 171 |
 
 The 15 events that cross a boundary are:
 
@@ -58,7 +58,7 @@ The 15 events that cross a boundary are:
 - the Rio Morto, the Rio dei Sechi, the Marittima western mole, the Junghans factory, the Piemonte dock and the later Sant’Elena fill, each of which crosses 1913
 - the Fenice reconstruction, which runs from 1996 to 2004
 
-By kind, there are 44 canal fills, 54 constructions, 31 demolitions, 13 reclamations, 10 bridges, 6 quays, 4 canal cuts and 2 street cuts.
+By kind, there are 44 canal fills, 61 constructions, 31 demolitions, 13 reclamations, 10 bridges, 6 quays, 4 canal cuts and 2 street cuts.
 
 Seven events end after 17 September 1997: the Fenice reconstruction (1996–2004), the reopening of the Rio de la Crea, the Junghans conversion, the second ex-Fregnan lot, the Ponte della Costituzione, the new Australian pavilion and the court in the Santa Marta Cubo. They are kept because 1997 comes from modern surveys, and these changes must be removed from them.
 

@@ -54,17 +54,24 @@ test('the Santa Marta Cubo has a continuous flat roof in 1997 and its court in T
   assert.ok(!features.some(({ feature: { properties: p } }) => p.building_id === id && p.tier !== 'wall' && p.first <= 6 && 6 <= p.last))
 })
 
-test('towers keep their full tagged heights and San Giorgio carries the 1970 model into Today', () => {
+test('towers keep their full tagged heights and San Giorgio carries the 1970 model from 1846 into Today', () => {
   for (const [id, height] of [['osm-8154422202-d4c62db875f9a624', 61], ['osm-1575710792-f6fa751025c864d2', 55]]) {
     for (const edition of [6, 7]) {
       const parts = walls(id, edition)
       assert.ok(parts.length && parts.every(({ feature }) => feature.properties.height === height), id)
     }
   }
-  const spire = features.filter(({ feature: { properties: p } }) => p.building_id === 'osm-3978244592-6130e9187370a4aa' &&
-    p.first <= 7 && 7 <= p.last)
-  assert.ok(spire.length && spire.every(({ feature: { properties: p } }) => p.height_source === 'san-giorgio-1970-local-model'))
-  assert.equal(Math.max(...spire.map(({ feature: { properties: p } }) => p.height)), 68.8)
+  // The tower was completed in 1791, so the model stands from 1846 with the event's date (bake-i3-corrections.json).
+  for (const edition of [2, 3, 4, 5, 7]) {
+    const spire = features.filter(({ feature: { properties: p } }) => p.building_id === 'osm-3978244592-6130e9187370a4aa' &&
+      p.first <= edition && edition <= p.last)
+    assert.ok(spire.length && spire.every(({ feature: { properties: p } }) => p.height_source === 'san-giorgio-1970-local-model'), String(edition))
+    assert.equal(Math.max(...spire.map(({ feature: { properties: p } }) => p.height)), 68.8)
+    if (edition <= 5) {
+      assert.ok(spire.every(({ feature: { properties: p } }) => p.event_ids === 'san-giorgio-campanile-rebuilt' &&
+        p.date_grade === 'B' && p.appearance_grade === 'D' && p.height_grade === 'C'), String(edition))
+    }
+  }
 })
 
 test('the Pescheria stands at its 1913 height in 1997', () => {

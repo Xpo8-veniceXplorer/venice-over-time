@@ -13,8 +13,9 @@ from shapely.geometry import Polygon
 
 SCRIPTS = Path(__file__).resolve().parents[1] / 'scripts'
 sys.path.insert(0, str(SCRIPTS))
-from period_city.bake import (Carryback, Evidence, agreeing_estimate, follows_pipeline, kept_reason_1997_today,  # noqa: E402
-                              retire, restyle, ridge_bearing, roof_only, small_structure)
+from period_city.bake import (FACADE, Carryback, Evidence, agreeing_estimate, church_remainders,  # noqa: E402
+                              follows_pipeline, height_free, kept_reason_1997_today, kept_treatment, retire, restyle,
+                              ridge_bearing, roof_only, small_structure)
 
 spec = spec_from_file_location('roofscape_build', SCRIPTS / 'roofscape-build.py')
 roofscape = module_from_spec(spec)
@@ -109,6 +110,18 @@ class KeptClasses(unittest.TestCase):
         special = {0: {'d': 'dated-stock', 'e': 'dogana-c1729-base'}}
         self.assertEqual([follows_pipeline(i, 0, bespoke, special) for i in 'abcde'], [True, False, False, True, False])
 
+    def test_roof_fittings_and_the_bovolo_record_leave_the_height_free_while_cards_holds_and_frontages_do_not(self):
+        bovolo = 'osm-19269730-81d2e2beac69b1ba'
+        bespoke = {0: {'a': ['domestic-facade:rialto', 'roof-fitting'], 'b': ['roof-fitting'], 'c': ['held'],
+                       'd': ['card', 'frontage'], bovolo: ['frontage'], 'e': ['frontage']}}
+        self.assertEqual([height_free(i, 0, bespoke) for i in ['a', 'b', 'c', 'd', bovolo, 'e', 'f']],
+                         [True, True, False, False, True, False, False])
+        # The phrase each record gives for the treatment, and the façade wording for dated stock.
+        self.assertEqual(kept_treatment('a', 0, bespoke, {})[0], 'its listed or pilot façade and the chimney depicted on its roof')
+        self.assertEqual(kept_treatment(bovolo, 0, bespoke, {})[0], 'its finish record')
+        self.assertEqual(kept_treatment('g', 4, bespoke, {4: {'g': 'ala-napoleonica-relief'}}), ('its relief', 'il suo rilievo'))
+        self.assertEqual(kept_treatment('h', 1, bespoke, {1: {'h': 'dated-stock'}}), FACADE)
+
     def test_an_outline_tagged_as_a_roof_stands_on_open_supports(self):
         self.assertTrue(roof_only({'tags': {'building': 'roof', 'man_made': 'pier'}}))
         self.assertTrue(roof_only({'container': {'tags': {'building': 'roof'}}}))
@@ -118,6 +131,42 @@ class KeptClasses(unittest.TestCase):
 
 def square(side):
     return Polygon([(0, 0), (side, 0), (side, side), (0, side)])
+
+
+class ChurchRemainders(unittest.TestCase):
+    def test_a_strip_along_the_church_falls_but_a_compact_remainder_stands(self):
+        # An L-shaped strip 2.5 m wide around a 20 m church corner, with one 3.2 m wide arm.
+        strip = Polygon([(0, 0), (25, 0), (25, 25), (22.5, 25), (22.5, 2.5), (0, 2.5)]).union(
+            Polygon([(0, 0), (3.2, 0), (3.2, 20), (0, 20)]))
+        compact = square(8)
+        self.assertEqual(church_remainders([strip, compact]), [compact])
+
+
+class KeptMassing(unittest.TestCase):
+    def test_a_kept_massing_takes_the_estimate_grades_with_a_placeholder_height(self):
+        carryback = Carryback.__new__(Carryback)
+        carryback.evidence = Evidence()
+        changes = dict(height_source='period-city-kept', height_method='period-city-blocks', parcel_id='epfl1808-1',
+                       position_grade='C', footprint_grade='C', height_grade='C', roof_grade='C', appearance_grade='C',
+                       date_grade='C')
+        sources = {attribute: ['openstreetmap'] for attribute in ('position', 'footprint', 'height', 'roof', 'appearance', 'date')}
+        for kept, agrees in ((9.5, 'which agrees with it within 0.5 m'), (19, 'more than 0.5 m away')):
+            values, height = carryback.kept_record('b', 'block', {'en': '', 'it': ''}, sources, changes, 9.3,
+                                                   ('its evidence card', 'la sua scheda'), kept, ('Basis.', 'Base.'))
+            self.assertEqual(height, kept)
+            self.assertEqual((values['height_source'], values['height_grade'], values['date_grade'], values['parcel_id']),
+                             ('atlas-modern-massing', 'D', 'C', 'epfl1808-1'))
+            self.assertNotIn('height_method', values)
+            record = carryback.evidence.records[values['evidence_id']]
+            self.assertTrue(values['evidence_id'].startswith('m'))
+            self.assertIn(agrees, record['note']['en'])
+            self.assertIn('its evidence card', record['note']['en'])
+        # Without a kept height the estimate stands, under the façade record's prefix or f for another treatment.
+        values, height = carryback.kept_record('b', 'block', {'en': 'n', 'it': 'n'}, sources, changes, 9.3, FACADE, None, ('', ''))
+        self.assertEqual((height, values['evidence_id'][0], values['height_source']), (9.3, 'b', 'period-city-kept'))
+        values, _ = carryback.kept_record('b', 'block', {'en': 'm', 'it': 'm'}, sources, changes, 9.3,
+                                          ('the chimney depicted on its roof', ''), None, ('', ''))
+        self.assertEqual(values['evidence_id'][0], 'f')
 
 
 class StoreyRule(unittest.TestCase):

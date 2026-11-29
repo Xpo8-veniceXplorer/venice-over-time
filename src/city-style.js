@@ -41,8 +41,8 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
   const { sources } = modernStyle()
   const modern = /** @type {import('maplibre-gl').VectorSourceSpecification} */ (sources.venice)
   const giudecca = id === '1997' && !cadastre && !tracings
-  // The San Giorgio campanile model of the 1970 survey stands in 1997 and Today (scripts/city-geography.py).
-  const towers = ['1997', 'today'].includes(id) && !cadastre && !tracings
+  // The San Giorgio campanile model of the 1970 survey stands from 1846 to Today (scripts/city-geography.py).
+  const towers = ['1846', 'c1863', 'c1886', '1913', '1997', 'today'].includes(id) && !cadastre && !tracings
   const detailed1846 = id === '1846' && !cadastre && !tracings
   const plain = !cadastre && !grade && !tracings
   const { water, land, paving } = palettes[plain ? 'plain' : 'inspection']

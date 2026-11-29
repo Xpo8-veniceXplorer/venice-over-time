@@ -79,6 +79,11 @@ def apply_ordinary_reviews(root, buildings):
             if props['tier'] == 'wall':
                 model = {name: props[name] for name in ('height', 'base', 'height_source', 'building_lon', 'building_lat',
                                                          *(PIPELINE_MODEL if pipeline else ())) if name in props}
+                # A signed wall of a retired bulk packet lists the pipeline grade of each attribute its profile grades D,
+                # as the tiles and the reader give it (dorsoduro-1997-independent-final-recheck.json).
+                if pipeline and key in RETIRED_BULK and (profile not in BULK_PROFILES or identifier in signed[key]):
+                    model.update({f'{attribute}_grade': props[f'{attribute}_grade'] for attribute, row in attributes.items()
+                                  if row['grade'] == 'D' and f'{attribute}_grade' in props})
                 if model not in record['wallModels']:
                     record['wallModels'].append(model)
             if pipeline and key in RETIRED_BULK and profile in BULK_PROFILES and identifier not in signed[key]:
