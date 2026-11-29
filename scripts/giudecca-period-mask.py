@@ -643,8 +643,12 @@ def main(walls_path):
     for identifier, footprint in sorted(stock[0].items()):
         hidden = WOODCUT_HIDDEN[0] <= lonlat(*footprint.centroid.coords[0])[0] <= WOODCUT_HIDDEN[1]
         decision = 'keep' if identifier not in retired['c1729'] else 'retire-hidden' if hidden else 'retire'
-        if decision == 'keep' and UGHI_READINGS.get(identifier, ('',))[0] == 'graded-d':
+        # The Ughi readings decide in 1500 as in c. 1729.
+        reading = UGHI_READINGS.get(identifier, ('',))[0]
+        if decision == 'keep' and reading == 'graded-d':
             decision = 'keep-graded-d'
+        elif decision == 'retire' and reading == 'retire':
+            decision = 'retire-reading'
         checks.append([identifier, decision])
     record['checks']['1500'] = checks
     retired['1500'] = [identifier for identifier, decision in checks if decision.startswith('retire')]
@@ -662,7 +666,7 @@ REASONS = {
              'Queste sagome cadono su giardini, corti, sulla spianada o sull’acqua della pianta registrata del 1846.'),
     'c1863': ('These outlines stand on ground that the registered Ettling plan leaves unhatched, or on water.',
               'Queste sagome cadono su terreno che la pianta registrata di Ettling lascia senza tratteggio, o sull’acqua.'),
-    'c1729-reading': ('This outline stands in Ughi’s water off the south shore. The hand-traced land line runs past the engraved shore there, so the tolerance rule counts the water as built ground; the plan check of the re-check after I4 reads it as water.',
+    'ughi-reading': ('This outline stands in Ughi’s water off the south shore. The hand-traced land line runs past the engraved shore there, so the tolerance rule counts the water as built ground; the plan check of the re-check after I4 reads it as water.',
                       'Questa sagoma cade nell’acqua di Ughi al largo della riva meridionale. Lì la linea di terra tracciata a mano oltrepassa la riva incisa, per cui la regola della tolleranza conta l’acqua come costruito; la verifica sulla pianta della riverifica dopo I4 la legge come acqua.'),
     'c1863-bracketed': ('These outlines lie off Ettling’s sheet. The registered 1846 and c. 1886 plans, which bracket it, both show open ground under them.',
                         'Queste sagome cadono fuori dal foglio di Ettling. Le piante registrate del 1846 e del 1886 circa, che lo comprendono fra le loro date, vi mostrano entrambe terreno aperto.'),
@@ -681,7 +685,7 @@ def write(record, retired):
     rows = []
     # Each kind of retirement has its own reason and cause (the checks decision in brackets).
     kinds = {'retire': (None, 'plan'), 'retire-hidden': ('1500-hidden', 'plan-woodcut-hidden'),
-             'retire-reading': ('c1729-reading', 'plan-reading'),
+             'retire-reading': ('ughi-reading', 'plan-reading'),
              'retire-bracketed': ('c1863-bracketed', 'plans-bracketing'), 'retire-photoplan': ('1913-off-sheet', 'off-sheet-photoplan')}
     for edition in EDITIONS:
         decided = {row[0]: row[-1] for row in record['checks'][edition]}

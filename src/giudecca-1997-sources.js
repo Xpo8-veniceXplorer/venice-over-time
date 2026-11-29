@@ -20,6 +20,11 @@ export const giudeccaSources = {
     url: 'https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities',
     rights: privateRights,
   },
+  'giudecca-mase-1998': {
+    title: bi('MASE colour orthophoto · 9 July 1998', 'Ortofoto a colori MASE · 9 luglio 1998'),
+    url: 'https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities',
+    rights: privateRights,
+  },
   'giudecca-cgr-1994': {
     title: bi('CGR / Zollet · 29 April 1994', 'CGR / Zollet · 29 aprile 1994'),
     url: 'https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/72525?f=pjson',
