@@ -88,7 +88,7 @@ test('the startup source registry lists every OSM way and CTRN record the 1997 f
   assert.deepEqual(new Set(listed.osm.map(osmId)), new Set(ways.keys()))
   assert.deepEqual(new Set(listed.ctrn), surveys)
   for (const [id, way] of ways) assert.equal(giudeccaSources[id].url, way.url, id)
-  for (const id of surveys) assert.match(giudeccaSources[ctrnId(id)].url, /^https:\/\/gaia\.arpa\.veneto\.it\//, id)
+  for (const id of surveys) assert.equal(giudeccaSources[ctrnId(id)].url, 'https://gaia.arpa.veneto.it/layers/geonode:v_edifici', id)
 })
 
 test('the normal scene and grade modes use dated Giudecca base tiles, flat surfaces and extruded buildings', () => {
