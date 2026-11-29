@@ -34,7 +34,7 @@
     "Served the build locally and took screenshots in Chrome from the fixed Rialto review cameras in 1846 and Today. Those are first, second and third: centre 12.335939, 45.438053, zoom 17.5, pitch 55, bearings 22°, 142° and 262°. Also used the Today comparison camera (12.33584, 45.43790, zoom 18, pitch 60, bearing 194°) and closer views at zoom 18 and pitch 58–60 of both faces and both ends. The screenshots are not committed.",
     "Read the Rialto notes in src/evidence-landmarks.js, src/reconstruction-notes.js, src/landmark-references.js and data/early-medieval.json against Rondelet’s p. 26, Tav. IV and the measured model."
   ],
-  "criteria": "The audit’s criteria. A horizontal dimension passes within max(0.5 m, 5%) of the measurement, and a height within 1 m, each plus the measurement’s uncertainty: ±0.05 m for Rondelet’s figures and ±3% + 0.2 m for plate readings. Heights above the atlas zero remain provisional. They are reported without deciding a result.",
+  "criteria": "The audit’s criteria. A horizontal dimension passes when the model is within max(0.5 m, 5%) of the measurement, and a height when it is within 1 m. A dimension fails when the difference exceeds the tolerance plus the measurement’s uncertainty: ±0.05 m for Rondelet’s figures and ±3% + 0.2 m for plate readings. It is marginal when the difference falls between the two. Every dimension re-checked here falls within the tolerance itself. Heights above the atlas zero remain provisional. They are reported without deciding a result.",
   "checked": [
     {
       "id": "arch-chord",
