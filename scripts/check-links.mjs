@@ -198,8 +198,16 @@ const where = url => {
   return list.slice(0, 2).map(path => '`' + path + '`').join(', ') + (list.length > 2 ? ` and ${list.length - 2} more` : '')
 }
 const outcome = ({ status, error, final }) => (error ?? String(status)) + (final ? ` after a redirect to ${final}` : '')
+// What each URL did when opened in Google Chrome. The file sits beside the script so the check does not count it as citing them.
+const browserCheck = JSON.parse(readFileSync(join(root, 'scripts/link-check-browser.json'), 'utf8'))
+const inBrowser = url => {
+  const entry = browserCheck.results[url]
+  if (!entry) return 'Not checked'
+  return { opens: 'Opens', moved: `Moved to ${entry.to}`, broken: 'Broken', unconfirmed: 'Not confirmed' }[entry.result] + (entry.note ? `. ${entry.note}` : '')
+}
 const table = rows => rows?.length
-  ? ['| URL | Result | Cited in |', '| --- | --- | --- |', ...rows.map(row => `| ${cell(row.url)} | ${cell(outcome(row))} | ${where(row.url)} |`)].join('\n')
+  ? ['| URL | Result | In a browser | Cited in |', '| --- | --- | --- | --- |',
+      ...rows.map(row => `| ${cell(row.url)} | ${cell(outcome(row))} | ${cell(inBrowser(row.url))} | ${where(row.url)} |`)].join('\n')
   : 'None.'
 const count = name => groups[name]?.length ?? 0
 const ownStatuses = Object.entries(Object.groupBy(groups.own ?? [], ({ status, error }) => error ?? String(status)))
@@ -214,6 +222,8 @@ writeFileSync(output, `# Source link check
 This page is written by \`scripts/check-links.mjs\` (\`npm run check:links\`). Run the script again rather than editing the page. It needs the network, so it is not part of \`npm test\`.
 
 The script collects every external URL in \`src/\`, \`index.html\`, \`data/\` and the published records in \`public/\`, including the URLs that modules build when they load. It opens each one with a GET request, reads only the status and follows up to ten redirects. Every request, each redirect included, waits ${perHostDelay / 1000} s after the previous request to the same host, and the script checks at most ${hostsAtOnce} hosts at once. A 429, a server error or a dropped connection gets one more try after 5 s, or after the server's Retry-After if that is longer, up to two minutes. A page that answers 200 for a missing record counts as opened.
+
+The In a browser column comes from \`scripts/link-check-browser.json\`. ${browserCheck.how}
 
 Last run: ${new Date().toISOString().slice(0, 10)}, on a checkout based on \`${base.slice(0, 8)}\`. ${cited.size} URLs on ${byHost.size} hosts.
 
