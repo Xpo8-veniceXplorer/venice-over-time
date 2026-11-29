@@ -22,15 +22,30 @@ test('all approved Giudecca forms keep exact geometry, one edition, and bilingua
     assert.deepEqual(baked.properties, {
       id, first: 6, last: 6, kind: 'giudecca-' + p.kind,
       ...Object.fromEntries(Object.entries(p.grades).map(([attr, grade]) => ['grade_' + attr, grade])),
+      ...(p.heightM != null ? { height: p.heightM, base: 0 } : {}),
     })
-    assert.equal(p.heightM, null, id)
-    assert.equal(p.roof, null, id)
+    if (p.kind !== 'building' || id === 'giudecca-building-osm-410344929') {
+      assert.equal(p.heightM, null, id)
+      assert.equal(p.roof, null, id)
+    } else {
+      assert.ok(p.heightM > 4 && p.heightM < 25, id)
+      assert.equal(p.roof, 'flat-cap', id)
+      assert.equal(p.grades.height, 'C', id)
+      assert.equal(p.grades.roof, 'C', id)
+    }
     const record = featureEvidence('1997', id)
     assert.equal(record.note.en, p.observation, id)
     assert.ok(record.note.it, id)
     assert.equal(featureEvidence('1913', id), undefined, id)
     assert.equal(featureEvidence('today', id), undefined, id)
     assert.deepEqual(Object.fromEntries(Object.entries(record.attributes).map(([attr, { grade }]) => [attr, grade])), p.grades, id)
+    if (p.heightM != null) {
+      // The height card names its CTRN records, or the estimate it falls back to, in both languages.
+      for (const id of p.heightSurveyIds ?? []) assert.ok(record.attributes.height.note.en.includes(id), id)
+      assert.ok(record.attributes.height.note.it.includes(String(p.heightM).replace('.', ',')), id)
+      assert.ok(record.attributes.height.sourceIds.length > 0, id)
+      assert.match(record.attributes.roof.note.en, /flat cap at the eaves/)
+    }
     for (const sourceId of record.sourceIds) {
       assert.match(evidenceSources[sourceId].url, /^https:\/\//, id)
     }
@@ -56,13 +71,18 @@ test('all approved Giudecca forms keep exact geometry, one edition, and bilingua
   }
 })
 
-test('the normal scene and grade modes use dated Giudecca base tiles and flat forms', () => {
+test('the normal scene and grade modes use dated Giudecca base tiles, flat surfaces and extruded buildings', () => {
   for (const grade of ['', 'position', 'footprint', 'height', 'roof', 'appearance', 'date']) {
     const style = cityStyle('1997', { grade })
     assert.deepEqual(validateStyleMin(style), [], grade)
     const layers = style.layers.filter(layer => layer.source === 'giudecca-surfaces')
-    assert.equal(layers.length, 4)
-    assert.ok(layers.every(layer => layer.type === 'fill'))
+    assert.deepEqual(layers.map(layer => [layer.id, layer.type]), [
+      ['city-giudecca-land', 'fill'], ['city-giudecca-water', 'fill'], ['city-giudecca-square', 'fill'],
+      ['city-giudecca-building', 'fill'], ['city-giudecca-building-walls', 'fill-extrusion'],
+      ['city-giudecca-building-roofs', 'fill-extrusion'],
+    ], grade)
+    const ids = style.layers.map(layer => layer.id)
+    assert.equal(ids.indexOf('city-giudecca-building-walls'), ids.indexOf('city-buildings') + 1)
     assert.equal(style.layers.find(layer => layer.id === 'city-water').source, 'giudecca-water')
   }
   for (const [era, options] of [['1913', {}], ['today', {}], ['1997', { tracings: true }], ['1997', { cadastre: true }]]) {

@@ -502,6 +502,13 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
       })
     }
     const insertAt = style.layers.findIndex(layer => layer.id === 'city-buildings')
+    /** @param {string} colour */
+    const graded = colour => /** @type {import('maplibre-gl').ExpressionSpecification | string} */ (grade
+      ? ['match', ['get', 'grade_' + grade], 'A', gradeColors.A, 'B', gradeColors.B,
+        'C', gradeColors.C, 'D', gradeColors.D, colour]
+      : colour)
+    /** @type {import('maplibre-gl').FilterSpecification} */
+    const extruded = ['all', dated, ['==', ['get', 'kind'], 'giudecca-building'], ['has', 'height']]
     for (const [offset, [kind, colour]] of [
       ['land', land], ['water', water], ['square', '#d1c7b7'], ['building', '#9f8e7f'],
     ].entries()) {
@@ -509,16 +516,40 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         id: 'city-giudecca-' + kind,
         type: 'fill',
         source: 'giudecca-surfaces',
-        filter: ['all', dated, ['==', ['get', 'kind'], 'giudecca-' + kind]],
+        // Buildings with a recorded eaves height are extruded below; the rest stay flat plans.
+        filter: /** @type {import('maplibre-gl').FilterSpecification} */ (/** @type {unknown} */ (['all', dated,
+          ['==', ['get', 'kind'], 'giudecca-' + kind], ...(kind === 'building' ? [['!', ['has', 'height']]] : [])])),
         paint: {
-          'fill-color': grade
-            ? ['match', ['get', 'grade_' + grade], 'A', gradeColors.A, 'B', gradeColors.B,
-              'C', gradeColors.C, 'D', gradeColors.D, colour]
-            : colour,
+          'fill-color': graded(colour),
           'fill-antialias': kind === 'square' || kind === 'building',
         },
       })
     }
+    // The 1997 buildings stand to their eaves with a flat roof cap, as the CTRN volumes of the Today edition do.
+    const buildingsAt = style.layers.findIndex(layer => layer.id === 'city-buildings') + 1
+    style.layers.splice(buildingsAt, 0, {
+      id: 'city-giudecca-building-walls',
+      type: 'fill-extrusion',
+      source: 'giudecca-surfaces',
+      filter: extruded,
+      paint: {
+        'fill-extrusion-color': graded(appearance.colour.value),
+        'fill-extrusion-height': ['get', 'height'],
+        'fill-extrusion-base': ['coalesce', ['get', 'base'], 0],
+        'fill-extrusion-vertical-gradient': false,
+      },
+    }, {
+      id: 'city-giudecca-building-roofs',
+      type: 'fill-extrusion',
+      source: 'giudecca-surfaces',
+      filter: extruded,
+      paint: {
+        'fill-extrusion-color': graded(baseRoof),
+        'fill-extrusion-height': ['+', ['get', 'height'], 0.3],
+        'fill-extrusion-base': ['get', 'height'],
+        'fill-extrusion-vertical-gradient': false,
+      },
+    })
   }
   if (plain) {
     // The shore follows the dated ground, so it draws above every ground fill.

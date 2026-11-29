@@ -51,21 +51,51 @@ export const giudeccaSources = {
       rights: bi('ODbL 1.0 · coordinate source', 'ODbL 1.0 · fonte delle coordinate'),
     },
   ]))),
-  ...Object.fromEntries(approved.features.flatMap(({ properties: p }) => p.ctrnId ? [[
-    ctrnId(p.ctrnId), {
-      title: bi(`Edifici (CTRN), ARPA Veneto (ARPAV) · ${p.ctrnId}`, `Edifici (CTRN), ARPA Veneto (ARPAV) · ${p.ctrnId}`),
+  ...Object.fromEntries(approved.features.flatMap(({ properties: p }) => [
+    ...(p.ctrnId ? [p.ctrnId] : []), ...(p.heightSurveyIds ?? [])].map(id => [
+    ctrnId(id), {
+      title: bi(`Edifici (CTRN), ARPA Veneto (ARPAV) · ${id}`, `Edifici (CTRN), ARPA Veneto (ARPAV) · ${id}`),
       url: 'https://gaia.arpa.veneto.it/layers/geonode:v_edifici',
       rights: bi('CC BY 3.0 · normalized vertices and inferred 1997 assignment',
         'CC BY 3.0 · vertici normalizzati e attribuzione dedotta al 1997'),
     },
-  ]] : [])),
+  ]))),
 }
+
+const metres = (/** @type {number} */ value, /** @type {'en' | 'it'} */ locale) =>
+  `${locale === 'it' ? String(value).replace('.', ',') : value} m`
+const persistence = bi(' The CTRN survey dates from 2007 or earlier; the August 1996 aerial shows the roof, so persistence to 17 September 1997 is assumed.',
+  ' Il rilievo CTRN risale al 2007 o prima; l’ortofoto dell’agosto 1996 mostra la copertura, per cui si presume la permanenza al 17 settembre 1997.')
+/** How each height source reads, with the height and survey IDs filled in. */
+const heightNotes = {
+  'ctrn-own': (/** @type {string} */ ids, /** @type {number} */ h) => bi(
+    `The eaves are those of the range’s own CTRN record (${ids}), ${metres(h, 'en')} above the city’s zero plane.${persistence.en}`,
+    `La gronda è quella del record CTRN del corpo stesso (${ids}), a ${metres(h, 'it')} sul piano zero della città.${persistence.it}`),
+  'ctrn-today-wall': (ids, h) => bi(
+    `The eaves are those of the CTRN record ${ids} of the present wall that shares this outline: ${metres(h, 'en')}.${persistence.en}`,
+    `La gronda è quella del record CTRN ${ids} del muro attuale che condivide questa sagoma: ${metres(h, 'it')}.${persistence.it}`),
+  'ctrn-centred': (ids, h) => bi(
+    `The eaves are the lower median of the CTRN records centred in this outline (${ids}): ${metres(h, 'en')}.${persistence.en}`,
+    `La gronda è la mediana inferiore dei record CTRN centrati in questa sagoma (${ids}): ${metres(h, 'it')}.${persistence.it}`),
+  'today-osm-levels': (_, h) => bi(
+    `No CTRN record attaches to this outline. The height, ${metres(h, 'en')}, is the atlas’s estimate for the present wall from its OpenStreetMap storey count, as in the city-1997 pipeline.`,
+    `Nessun record CTRN corrisponde a questa sagoma. L’altezza, ${metres(h, 'it')}, è la stima dell’atlante per il muro attuale dal numero di piani di OpenStreetMap, come nella procedura della città del 1997.`),
+  'today-ctrn-block-median': (_, h) => bi(
+    `No CTRN record attaches to this outline. The height, ${metres(h, 'en')}, is the median surveyed eaves of nearby buildings in the same block, the atlas’s estimate for the present wall.`,
+    `Nessun record CTRN corrisponde a questa sagoma. L’altezza, ${metres(h, 'it')}, è la mediana delle gronde rilevate degli edifici vicini dello stesso isolato, la stima dell’atlante per il muro attuale.`),
+  'group-median': (_, h) => bi(
+    `No CTRN record or present wall attaches to this outline. The height, ${metres(h, 'en')}, is the median measured eaves of the other Sacca Fisola housing blocks in this layer.`,
+    `Nessun record CTRN o muro attuale corrisponde a questa sagoma. L’altezza, ${metres(h, 'it')}, è la mediana delle gronde misurate degli altri edifici residenziali di Sacca Fisola in questo strato.`),
+}
+const flatCap = bi('The roof is drawn as a flat cap at the eaves over the roof outline that the August 1996 aerial shows. Its pitch, ridge and covering are not drawn.',
+  'La copertura è disegnata come un piano alla quota di gronda sulla sagoma del tetto visibile nell’ortofoto dell’agosto 1996. Pendenza, colmo e manto non sono disegnati.')
 
 function sourcesFor(p, keys) {
   return keys.flatMap(key => {
     switch (key) {
       case 'osm': return [...(p.osm ?? []).map(osmId), ...(p.ownershipSource ? ['giudecca-osm'] : [])]
       case 'ctrn': return [ctrnId(p.ctrnId)]
+      case 'ctrn-height': return (p.heightSurveyIds ?? []).map(ctrnId)
       case 'cgr-1999': return ['veneto-1999-strip45']
       case 'landsat': return ['1997']
       case 'junghans-existing': return ['junghans-existing-plan']
@@ -79,12 +109,21 @@ export function giudeccaEvidence(id) {
   if (!p) return undefined
   const note = bi(p.observation, notesIt[p.observation])
   const attributes = Object.fromEntries(Object.entries(p.grades).map(([attr, grade]) => {
-    const unset = attr === 'height' || attr === 'roof'
-    const sourceIds = unset ? [] : sourcesFor(p, p.sources[attr])
+    const extruded = p.heightM != null
+    const unset = (attr === 'height' || attr === 'roof') && !extruded
+    let sourceIds = unset ? [] : sourcesFor(p, p.sources[attr])
     let detail = note
     if (unset) detail = grade === 'N' ? bi('Not applicable to this surface.', 'Non applicabile a questa superficie.')
-      : bi('Unresolved for 17 September 1997. The map shows a flat plan.',
+      : p.heightNote ?? bi('Unresolved for 17 September 1997. The map shows a flat plan.',
         'Da verificare per il 17 settembre 1997. La mappa mostra la sagoma in pianta.')
+    if (extruded && attr === 'height') {
+      detail = heightNotes[/** @type {keyof typeof heightNotes} */ (p.heightSource)]((p.heightSurveyIds ?? []).join(', '), p.heightM)
+      sourceIds = sourcesFor(p, [...(p.heightSurveyIds?.length ? ['ctrn-height'] : ['osm']), 'aima'])
+    }
+    if (extruded && attr === 'roof') {
+      detail = flatCap
+      sourceIds = sourcesFor(p, ['aima', 'cgr-1999'])
+    }
     if (attr === 'appearance' && p.kind === 'building') {
       detail = bi('Grade applies to visible overhead form at the scale of the source. Façades, materials and colour remain unresolved.',
         'Il grado riguarda la forma visibile dall’alto alla scala della fonte. Restano da verificare facciate, materiali e colori.')
