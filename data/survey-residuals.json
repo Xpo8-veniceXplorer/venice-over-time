@@ -3322,14 +3322,101 @@
       "group": "2: Città di Venezia – Castello",
       "label": "6: Città di Venezia – 2. Castello",
       "archiveId": "ASVE_MA_003240",
-      "status": "unverified",
-      "published": {
-        "reference": "epfl-1808",
-        "checkPoints": 5,
-        "p90Meters": 2.34,
-        "source": "data/district-work/castello-1846-flat.json"
-      },
-      "reason": "A local comparison at EPFL way/3245 against the 1808 linework only. The fit and check points were not stored in the repository, so these residuals cannot be recomputed. Re-register the sheet against ARPAV with stored points."
+      "status": "within-target",
+      "p90Meters": 1.87,
+      "registrations": [
+        {
+          "sheetId": "ASVE_MA_003240/arpav-ctrn",
+          "reference": "arpav-ctrn",
+          "pixelFrame": {
+            "width": 10184,
+            "height": 7848,
+            "image": "https://asvenezia.jarvis.memooria.org/images/iiif/db/ce6881b5-205a-4f07-9723-53ae8f0084f1"
+          },
+          "extent": "Points spread across the sheet’s mapped area, about 589 × 336 m on the ground.",
+          "method": "Corners picked on native-resolution IIIF crops, in the full-resolution pixel frame. Candidate corners were proposed from ARPAV block outlines and kept only where the sheet draws the same corner. Fit points are the picks on the convex hull of all picks; every other pick is held out. Courtyard points are centroids of the picked corners and of the named ARPAV vertices. Ground vertices are ARPAV unit:part.ring.vertex keys from the WMS KML output.",
+          "pointFile": "data/survey-registrations/ASVE_MA_003240.json",
+          "fitIds": [
+            "corner-2853975-0.1.3",
+            "corner-2850510-0.0.4",
+            "corner-2855080-0.0.3",
+            "corner-2854901-0.0.7",
+            "corner-2853045-0.0.5",
+            "corner-2842552-0.0.1"
+          ],
+          "checkPoints": [
+            {
+              "id": "corner-2854756-0.0.8",
+              "eastMeters": -1.86,
+              "northMeters": 0.17
+            },
+            {
+              "id": "corner-2850526-0.0.5",
+              "eastMeters": -0.99,
+              "northMeters": -0.6
+            },
+            {
+              "id": "corner-2850528-0.0.5",
+              "eastMeters": 0.55,
+              "northMeters": -0.54
+            },
+            {
+              "id": "corner-2854699-0.0.2",
+              "eastMeters": -0.78,
+              "northMeters": -1.1
+            },
+            {
+              "id": "corner-2855056-0.0.0",
+              "eastMeters": -0.72,
+              "northMeters": -0.14
+            },
+            {
+              "id": "corner-2853064-0.0.3",
+              "eastMeters": -0.6,
+              "northMeters": 0.58
+            },
+            {
+              "id": "corner-2852754-0.0.4",
+              "eastMeters": 0.05,
+              "northMeters": -1.23
+            },
+            {
+              "id": "corner-2854531-0.0.5",
+              "eastMeters": 0.13,
+              "northMeters": -1.01
+            },
+            {
+              "id": "corner-2854487-0.0.30",
+              "eastMeters": 0.23,
+              "northMeters": -1.73
+            },
+            {
+              "id": "corner-2845253-0.0.8",
+              "eastMeters": -1.94,
+              "northMeters": 0.24
+            },
+            {
+              "id": "corner-2845735-0.0.18",
+              "eastMeters": -0.79,
+              "northMeters": -0.62
+            }
+          ],
+          "p90Meters": 1.87,
+          "status": "within-target"
+        }
+      ],
+      "history": [
+        {
+          "status": "unverified",
+          "published": {
+            "reference": "epfl-1808",
+            "checkPoints": 5,
+            "p90Meters": 2.34,
+            "source": "data/district-work/castello-1846-flat.json"
+          },
+          "reason": "A local comparison at EPFL way/3245 against the 1808 linework only. The fit and check points were not stored in the repository, so these residuals cannot be recomputed. Re-register the sheet against ARPAV with stored points."
+        }
+      ]
     },
     {
       "record": "https://asve.arianna4.cloud/patrimonio/23f6500b-c562-4ab4-9c79-a50595e83751",
@@ -3492,16 +3579,127 @@
       "group": "4: Città di Venezia – Santa Croce",
       "label": "3: Città di Venezia – 4. Santa Croce",
       "archiveId": "ASVE_MA_003263",
-      "status": "unverified",
-      "published": {
-        "reference": "epfl-1808",
-        "fitPoints": 6,
-        "checkPoints": 4,
-        "medianMeters": 1.66,
-        "p90Meters": 1.89,
-        "source": "docs/cadastre.md#santa-croce-iii-and-san-polo-ii-comparisons"
-      },
-      "reason": "Six local points at Campo San Stae registered the sheet to the 1808 linework, so the residuals measure agreement with the 1808 vectors, not ground position. The fit and check points were not stored in the repository, so these residuals cannot be recomputed. Re-register the sheet against ARPAV with stored points."
+      "status": "within-target",
+      "p90Meters": 1.64,
+      "registrations": [
+        {
+          "sheetId": "ASVE_MA_003263/arpav-ctrn",
+          "reference": "arpav-ctrn",
+          "pixelFrame": {
+            "width": 10184,
+            "height": 7848,
+            "image": "https://asvenezia.jarvis.memooria.org/images/iiif/db/ec0b11ae-91ee-4c71-91d6-f9bee1ec5ba8"
+          },
+          "extent": "Points spread across the sheet’s mapped area, about 490 × 136 m on the ground.",
+          "method": "Corners picked on native-resolution IIIF crops, in the full-resolution pixel frame. Candidate corners were proposed from ARPAV block outlines and kept only where the sheet draws the same corner. Fit points are the picks on the convex hull of all picks; every other pick is held out. Courtyard points are centroids of the picked corners and of the named ARPAV vertices. Ground vertices are ARPAV unit:part.ring.vertex keys from the WMS KML output.",
+          "pointFile": "data/survey-registrations/ASVE_MA_003263.json",
+          "fitIds": [
+            "corner-2843380-0.0.1",
+            "corner-2844481-0.0.6",
+            "corner-2839397-0.0.3",
+            "corner-2842998-0.0.3",
+            "corner-2843344-0.0.3",
+            "corner-2844555-0.0.14",
+            "corner-2843039-0.0.0",
+            "corner-2839980-0.0.7",
+            "corner-2844554-0.0.3",
+            "corner-2836866-0.0.3"
+          ],
+          "checkPoints": [
+            {
+              "id": "corner-2844477-0.0.12",
+              "eastMeters": 0.29,
+              "northMeters": -1.12
+            },
+            {
+              "id": "corner-2843068-0.0.6",
+              "eastMeters": 0.85,
+              "northMeters": 1.31
+            },
+            {
+              "id": "corner-2843371-0.0.6",
+              "eastMeters": -0.64,
+              "northMeters": -0.56
+            },
+            {
+              "id": "corner-2842684-0.0.18",
+              "eastMeters": 1.13,
+              "northMeters": 0.52
+            },
+            {
+              "id": "corner-2842684-0.0.17",
+              "eastMeters": 0.85,
+              "northMeters": 0.97
+            },
+            {
+              "id": "corner-2842441-0.0.8",
+              "eastMeters": 1.56,
+              "northMeters": 0.49
+            },
+            {
+              "id": "corner-2842441-0.0.5",
+              "eastMeters": -0.86,
+              "northMeters": 0.51
+            },
+            {
+              "id": "corner-2843080-0.0.10",
+              "eastMeters": 1.01,
+              "northMeters": 0.25
+            },
+            {
+              "id": "corner-2836357-0.0.18",
+              "eastMeters": 1.28,
+              "northMeters": -0.25
+            },
+            {
+              "id": "corner-2836356-0.0.5",
+              "eastMeters": 1.73,
+              "northMeters": 0.58
+            },
+            {
+              "id": "corner-2842424-0.0.10",
+              "eastMeters": 1.38,
+              "northMeters": 0.22
+            },
+            {
+              "id": "corner-2844334-0.0.8",
+              "eastMeters": 0.94,
+              "northMeters": -0.01
+            },
+            {
+              "id": "corner-2844438-0.0.5",
+              "eastMeters": -0.37,
+              "northMeters": -0.25
+            },
+            {
+              "id": "corner-2844528-0.0.17",
+              "eastMeters": 0.2,
+              "northMeters": -0.34
+            },
+            {
+              "id": "corner-2844536-0.0.0",
+              "eastMeters": -0.18,
+              "northMeters": 0.39
+            }
+          ],
+          "p90Meters": 1.64,
+          "status": "within-target"
+        }
+      ],
+      "history": [
+        {
+          "status": "unverified",
+          "published": {
+            "reference": "epfl-1808",
+            "fitPoints": 6,
+            "checkPoints": 4,
+            "medianMeters": 1.66,
+            "p90Meters": 1.89,
+            "source": "docs/cadastre.md#santa-croce-iii-and-san-polo-ii-comparisons"
+          },
+          "reason": "Six local points at Campo San Stae registered the sheet to the 1808 linework, so the residuals measure agreement with the 1808 vectors, not ground position. The fit and check points were not stored in the repository, so these residuals cannot be recomputed. Re-register the sheet against ARPAV with stored points."
+        }
+      ]
     },
     {
       "record": "https://asve.arianna4.cloud/patrimonio/e60bba02-9ebe-4644-8048-7c967a2e45a1",
@@ -3551,59 +3749,334 @@
       "group": "5: Città di Venezia – San Polo",
       "label": "1: Città di Venezia – 5. San Polo",
       "archiveId": "ASVE_MA_003270",
-      "status": "unverified",
-      "published": {
-        "reference": "osm",
-        "fitPoints": 4,
-        "checkMeters": [
-          11.31,
-          3.86
-        ],
-        "p90Meters": 11.31,
-        "source": "docs/district-work/san-polo.md#placement-source-pixel-coordinates-and-checks"
-      },
-      "reason": "Frame a1 in the San Polo study. The fit and check points were not stored in the repository, so these residuals cannot be recomputed. Re-register the sheet against ARPAV with stored points."
+      "status": "within-target",
+      "p90Meters": 2.43,
+      "registrations": [
+        {
+          "sheetId": "ASVE_MA_003270/arpav-ctrn",
+          "reference": "arpav-ctrn",
+          "pixelFrame": {
+            "width": 10184,
+            "height": 7848,
+            "image": "https://asvenezia.jarvis.memooria.org/images/iiif/db/e4ce0cc3-1963-456a-998d-b74002e8b937"
+          },
+          "extent": "The sheet draws buildings only along its east edge, around San Rocco. The points span about 183 × 226 m on the ground.",
+          "method": "Corners picked on native-resolution IIIF crops, in the full-resolution pixel frame. Candidate corners were proposed from ARPAV block outlines and kept only where the sheet draws the same corner. Fit points are the picks on the convex hull of all picks; every other pick is held out. Courtyard points are centroids of the picked corners and of the named ARPAV vertices. Ground vertices are ARPAV unit:part.ring.vertex keys from the WMS KML output.",
+          "pointFile": "data/survey-registrations/ASVE_MA_003270.json",
+          "fitIds": [
+            "corner-2833670-0.0.4",
+            "corner-2833670-0.0.5",
+            "corner-2838919-0.0.16",
+            "corner-2840278-0.0.1",
+            "corner-2838473-0.0.4",
+            "corner-2840217-0.0.39"
+          ],
+          "checkPoints": [
+            {
+              "id": "corner-2833947-0.0.3",
+              "eastMeters": 0.97,
+              "northMeters": -2.23
+            },
+            {
+              "id": "corner-2840280-0.0.0",
+              "eastMeters": -0.69,
+              "northMeters": -1.16
+            },
+            {
+              "id": "corner-2840023-0.0.1",
+              "eastMeters": 0.46,
+              "northMeters": -0.77
+            },
+            {
+              "id": "corner-2840026-0.0.17",
+              "eastMeters": 0.65,
+              "northMeters": -0.51
+            },
+            {
+              "id": "corner-2840026-0.0.1",
+              "eastMeters": -0.2,
+              "northMeters": -0.77
+            },
+            {
+              "id": "corner-2838462-0.0.17",
+              "eastMeters": -0.81,
+              "northMeters": -0.39
+            },
+            {
+              "id": "corner-2840246-0.0.1",
+              "eastMeters": 0.15,
+              "northMeters": 0.81
+            },
+            {
+              "id": "corner-2840153-0.0.5",
+              "eastMeters": -0.07,
+              "northMeters": 1.03
+            },
+            {
+              "id": "corner-2840200-0.0.0",
+              "eastMeters": -0.94,
+              "northMeters": -0.12
+            }
+          ],
+          "p90Meters": 2.43,
+          "status": "within-target"
+        }
+      ],
+      "history": [
+        {
+          "status": "unverified",
+          "published": {
+            "reference": "osm",
+            "fitPoints": 4,
+            "checkMeters": [
+              11.31,
+              3.86
+            ],
+            "p90Meters": 11.31,
+            "source": "docs/district-work/san-polo.md#placement-source-pixel-coordinates-and-checks"
+          },
+          "reason": "Frame a1 in the San Polo study. The fit and check points were not stored in the repository, so these residuals cannot be recomputed. Re-register the sheet against ARPAV with stored points."
+        }
+      ]
     },
     {
       "record": "https://asve.arianna4.cloud/patrimonio/b9adecb3-a772-4ebc-b059-797bf6d21864",
       "group": "5: Città di Venezia – San Polo",
       "label": "2: Città di Venezia – 5. San Polo",
       "archiveId": "ASVE_MA_003271",
-      "status": "unverified",
-      "published": {
-        "reference": "osm",
-        "fitPoints": 8,
-        "checkMeters": [
-          5.21,
-          5.14,
-          2.32,
-          8.73
-        ],
-        "p90Meters": 8.73,
-        "source": "docs/district-work/san-polo.md#placement-source-pixel-coordinates-and-checks",
-        "localComparisons": [
-          {
-            "section": "frari",
-            "reference": "epfl-1808",
-            "checkPoints": 5,
-            "p90Meters": 2.5
+      "status": "within-target",
+      "p90Meters": 2.03,
+      "registrations": [
+        {
+          "sheetId": "ASVE_MA_003271/arpav-ctrn",
+          "reference": "arpav-ctrn",
+          "pixelFrame": {
+            "width": 10184,
+            "height": 7848,
+            "image": "https://asvenezia.jarvis.memooria.org/images/iiif/db/a2f945d1-933e-4a2c-a1da-a37477f9f95f"
           },
-          {
-            "section": "campo-san-polo",
-            "reference": "epfl-1808",
-            "checkPoints": 5,
-            "p90Meters": 1.15
+          "extent": "Points spread across the sheet’s mapped area, about 619 × 415 m on the ground.",
+          "method": "Corners picked on native-resolution IIIF crops, in the full-resolution pixel frame. Candidate corners were proposed from ARPAV block outlines and kept only where the sheet draws the same corner. Fit points are the picks on the convex hull of all picks; every other pick is held out. Courtyard points are centroids of the picked corners and of the named ARPAV vertices. Ground vertices are ARPAV unit:part.ring.vertex keys from the WMS KML output.",
+          "pointFile": "data/survey-registrations/ASVE_MA_003271.json",
+          "fitIds": [
+            "corner-2845684-0.0.2",
+            "corner-2845683-0.0.6",
+            "corner-2839996-0.0.11",
+            "corner-2843778-0.0.13",
+            "corner-2842087-0.0.8",
+            "corner-2845290-0.0.2",
+            "corner-2846775-0.0.3",
+            "corner-2840283-0.0.2",
+            "corner-2840210-0.0.16",
+            "corner-2841224-0.0.0",
+            "corner-2841227-0.0.4",
+            "corner-2841454-0.0.8"
+          ],
+          "checkPoints": [
+            {
+              "id": "frari-convent-cloister",
+              "eastMeters": -2.02,
+              "northMeters": -1.41
+            },
+            {
+              "id": "san-polo-apse-east",
+              "eastMeters": 0.76,
+              "northMeters": 1.03
+            },
+            {
+              "id": "corner-2844193-0.0.15",
+              "eastMeters": -0.6,
+              "northMeters": -0.01
+            },
+            {
+              "id": "corner-2849930-0.0.12",
+              "eastMeters": -0.18,
+              "northMeters": -0.69
+            },
+            {
+              "id": "corner-2843425-0.0.5",
+              "eastMeters": 0.33,
+              "northMeters": -0.78
+            },
+            {
+              "id": "corner-2842270-0.0.11",
+              "eastMeters": 0.38,
+              "northMeters": 0.19
+            },
+            {
+              "id": "corner-2843533-0.0.9",
+              "eastMeters": 1.1,
+              "northMeters": -1.67
+            },
+            {
+              "id": "corner-2843966-0.0.3",
+              "eastMeters": 1.52,
+              "northMeters": 0.94
+            },
+            {
+              "id": "corner-2844086-0.0.0",
+              "eastMeters": -0.02,
+              "northMeters": 0.56
+            },
+            {
+              "id": "corner-2849703-0.0.15",
+              "eastMeters": -1.29,
+              "northMeters": 0.27
+            },
+            {
+              "id": "corner-2848885-0.0.15",
+              "eastMeters": -0.17,
+              "northMeters": 0.05
+            },
+            {
+              "id": "corner-2842153-0.0.0",
+              "eastMeters": -0.06,
+              "northMeters": -0.63
+            },
+            {
+              "id": "corner-2842152-0.0.11",
+              "eastMeters": -0.74,
+              "northMeters": -0.28
+            },
+            {
+              "id": "corner-2844058-0.0.21",
+              "eastMeters": -1.59,
+              "northMeters": 0.22
+            },
+            {
+              "id": "corner-2846128-0.0.5",
+              "eastMeters": -0.94,
+              "northMeters": -0.83
+            },
+            {
+              "id": "corner-2842035-0.0.5",
+              "eastMeters": -0.58,
+              "northMeters": -1.02
+            },
+            {
+              "id": "corner-2837334-0.0.3",
+              "eastMeters": -0.54,
+              "northMeters": -0.29
+            },
+            {
+              "id": "corner-2841411-0.0.4",
+              "eastMeters": 1.98,
+              "northMeters": 0.43
+            },
+            {
+              "id": "corner-2841423-0.0.2",
+              "eastMeters": 0.47,
+              "northMeters": 0.69
+            },
+            {
+              "id": "corner-2842157-0.0.4",
+              "eastMeters": 2.39,
+              "northMeters": 1.22
+            },
+            {
+              "id": "corner-2837684-0.0.13",
+              "eastMeters": -1.06,
+              "northMeters": -0.83
+            },
+            {
+              "id": "corner-2840253-0.0.2",
+              "eastMeters": 0.1,
+              "northMeters": 0.84
+            },
+            {
+              "id": "corner-2837343-0.0.6",
+              "eastMeters": -1.56,
+              "northMeters": -0.93
+            },
+            {
+              "id": "corner-2841337-0.0.1",
+              "eastMeters": 0.07,
+              "northMeters": 0.55
+            },
+            {
+              "id": "corner-2847182-0.0.15",
+              "eastMeters": 0.76,
+              "northMeters": 0.22
+            },
+            {
+              "id": "corner-2847199-0.0.6",
+              "eastMeters": -0.4,
+              "northMeters": -0.7
+            },
+            {
+              "id": "corner-2837671-0.0.8",
+              "eastMeters": -1.17,
+              "northMeters": -0.03
+            },
+            {
+              "id": "corner-2837715-0.0.4",
+              "eastMeters": 1.32,
+              "northMeters": 0.17
+            },
+            {
+              "id": "corner-2841500-0.0.10",
+              "eastMeters": 0.74,
+              "northMeters": 0.06
+            },
+            {
+              "id": "corner-2837004-0.0.7",
+              "eastMeters": -1.56,
+              "northMeters": -0.99
+            },
+            {
+              "id": "corner-2841181-0.0.9",
+              "eastMeters": 2.29,
+              "northMeters": 0.43
+            },
+            {
+              "id": "corner-2840364-0.0.8",
+              "eastMeters": -1.57,
+              "northMeters": -0.87
+            }
+          ],
+          "p90Meters": 2.03,
+          "status": "within-target"
+        }
+      ],
+      "history": [
+        {
+          "status": "unverified",
+          "published": {
+            "reference": "osm",
+            "fitPoints": 8,
+            "checkMeters": [
+              5.21,
+              5.14,
+              2.32,
+              8.73
+            ],
+            "p90Meters": 8.73,
+            "source": "docs/district-work/san-polo.md#placement-source-pixel-coordinates-and-checks",
+            "localComparisons": [
+              {
+                "section": "frari",
+                "reference": "epfl-1808",
+                "checkPoints": 5,
+                "p90Meters": 2.5
+              },
+              {
+                "section": "campo-san-polo",
+                "reference": "epfl-1808",
+                "checkPoints": 5,
+                "p90Meters": 1.15
+              },
+              {
+                "section": "san-stin",
+                "reference": "epfl-1808",
+                "checkPoints": 4,
+                "p90Meters": 1.06
+              }
+            ],
+            "localSource": "data/district-work/san-polo-1846-sheet-ii.json"
           },
-          {
-            "section": "san-stin",
-            "reference": "epfl-1808",
-            "checkPoints": 4,
-            "p90Meters": 1.06
-          }
-        ],
-        "localSource": "data/district-work/san-polo-1846-sheet-ii.json"
-      },
-      "reason": "Frame a2 in the San Polo study, with three later local comparisons against the 1808 linework. The fit and check points were not stored in the repository, so these residuals cannot be recomputed. Re-register the sheet against ARPAV with stored points."
+          "reason": "Frame a2 in the San Polo study, with three later local comparisons against the 1808 linework. The fit and check points were not stored in the repository, so these residuals cannot be recomputed. Re-register the sheet against ARPAV with stored points."
+        }
+      ]
     },
     {
       "record": "https://asve.arianna4.cloud/patrimonio/9be73178-3b01-4a25-bb50-7bb1fa4fa158",
@@ -3670,9 +4143,80 @@
       "group": "6: Città di Venezia – Dorsoduro",
       "label": "6: Città di Venezia – 6. Dorsoduro",
       "archiveId": "ASVE_MA_003280",
-      "status": "unverified",
-      "published": null,
-      "reason": "Traced in the Dorsoduro study, which records no held-out check for this sheet. The fit and check points were not stored in the repository, so these residuals cannot be recomputed. Re-register the sheet against ARPAV with stored points."
+      "status": "within-target",
+      "p90Meters": 2.19,
+      "registrations": [
+        {
+          "sheetId": "ASVE_MA_003280/arpav-ctrn",
+          "reference": "arpav-ctrn",
+          "pixelFrame": {
+            "width": 10184,
+            "height": 7848,
+            "image": "https://asvenezia.jarvis.memooria.org/images/iiif/db/4fe87bab-28bf-410b-beae-f074f814a780"
+          },
+          "extent": "The sheet draws buildings only in a strip along its west edge, from the Rio della Frescada to the Campo della Carità. The points span about 126 × 458 m on the ground.",
+          "method": "Corners picked on native-resolution IIIF crops, in the full-resolution pixel frame. Candidate corners were proposed from ARPAV block outlines and kept only where the sheet draws the same corner. Fit points are the picks on the convex hull of all picks; every other pick is held out. Courtyard points are centroids of the picked corners and of the named ARPAV vertices. Ground vertices are ARPAV unit:part.ring.vertex keys from the WMS KML output.",
+          "pointFile": "data/survey-registrations/ASVE_MA_003280.json",
+          "fitIds": [
+            "corner-2839781-0.0.0",
+            "corner-2839645-0.0.13",
+            "corner-2839806-0.0.3",
+            "corner-2833993-0.0.4",
+            "corner-2835062-0.0.6"
+          ],
+          "checkPoints": [
+            {
+              "id": "corner-2835427-0.0.4",
+              "eastMeters": 1.23,
+              "northMeters": 0.26
+            },
+            {
+              "id": "corner-2837643-0.0.5",
+              "eastMeters": 2.15,
+              "northMeters": 0.43
+            },
+            {
+              "id": "corner-2839770-0.0.1",
+              "eastMeters": -0.57,
+              "northMeters": -0.28
+            },
+            {
+              "id": "corner-2839794-0.1.2",
+              "eastMeters": 0.3,
+              "northMeters": -0.87
+            },
+            {
+              "id": "corner-2839794-0.1.3",
+              "eastMeters": 0.28,
+              "northMeters": -1.05
+            },
+            {
+              "id": "corner-2835137-0.0.7",
+              "eastMeters": 1.05,
+              "northMeters": -0.68
+            },
+            {
+              "id": "corner-2835144-0.0.1",
+              "eastMeters": 0.62,
+              "northMeters": -0.18
+            },
+            {
+              "id": "corner-2835071-0.0.5",
+              "eastMeters": 0.22,
+              "northMeters": -0.51
+            }
+          ],
+          "p90Meters": 2.19,
+          "status": "within-target"
+        }
+      ],
+      "history": [
+        {
+          "status": "unverified",
+          "published": null,
+          "reason": "Traced in the Dorsoduro study, which records no held-out check for this sheet. The fit and check points were not stored in the repository, so these residuals cannot be recomputed. Re-register the sheet against ARPAV with stored points."
+        }
+      ]
     },
     {
       "record": "https://asve.arianna4.cloud/patrimonio/1e062cee-6c55-422f-9be6-194724fa5a22",
@@ -3693,23 +4237,194 @@
       "group": "6: Città di Venezia – Dorsoduro",
       "label": "9: Città di Venezia – 6. Dorsoduro",
       "archiveId": "ASVE_MA_003283",
-      "status": "unverified",
-      "published": null,
-      "reason": "Traced in the Dorsoduro study, which records no held-out check for this sheet. The fit and check points were not stored in the repository, so these residuals cannot be recomputed. Re-register the sheet against ARPAV with stored points."
+      "status": "within-target",
+      "p90Meters": 1.6,
+      "registrations": [
+        {
+          "sheetId": "ASVE_MA_003283/arpav-ctrn",
+          "reference": "arpav-ctrn",
+          "pixelFrame": {
+            "width": 9800,
+            "height": 7824,
+            "image": "https://asvenezia.jarvis.memooria.org/images/iiif/db/b128e01e-1bbb-4b53-9b9a-4a04c2f1ee0a"
+          },
+          "extent": "Points spread across the sheet’s mapped area, about 617 × 299 m on the ground.",
+          "method": "Corners picked on native-resolution IIIF crops, in the full-resolution pixel frame. Candidate corners were proposed from ARPAV block outlines and kept only where the sheet draws the same corner. Fit points are the picks on the convex hull of all picks; every other pick is held out. Courtyard points are centroids of the picked corners and of the named ARPAV vertices. Ground vertices are ARPAV unit:part.ring.vertex keys from the WMS KML output.",
+          "pointFile": "data/survey-registrations/ASVE_MA_003283.json",
+          "fitIds": [
+            "corner-2834980-0.0.3",
+            "corner-2835049-0.0.6",
+            "corner-2829641-0.0.2",
+            "corner-2835622-0.0.26",
+            "corner-2844873-0.0.5",
+            "corner-2832178-0.0.2",
+            "corner-2842820-0.0.5",
+            "corner-2832894-0.0.6",
+            "corner-2832913-0.0.3"
+          ],
+          "checkPoints": [
+            {
+              "id": "corner-2834759-0.0.1",
+              "eastMeters": -0.52,
+              "northMeters": 0.79
+            },
+            {
+              "id": "corner-2835615-0.0.13",
+              "eastMeters": 0.62,
+              "northMeters": -0.51
+            },
+            {
+              "id": "corner-2835602-0.0.12",
+              "eastMeters": 0.35,
+              "northMeters": -0.79
+            },
+            {
+              "id": "corner-2835829-0.0.2",
+              "eastMeters": 0.96,
+              "northMeters": -0.54
+            },
+            {
+              "id": "corner-2833065-0.0.1",
+              "eastMeters": 0.46,
+              "northMeters": -0.91
+            },
+            {
+              "id": "corner-2833785-0.0.20",
+              "eastMeters": 1.6,
+              "northMeters": -0.05
+            },
+            {
+              "id": "corner-2833785-0.3.2",
+              "eastMeters": 0.08,
+              "northMeters": -0.99
+            },
+            {
+              "id": "corner-2834022-0.0.0",
+              "eastMeters": -0.07,
+              "northMeters": -0.96
+            },
+            {
+              "id": "corner-2835748-0.0.8",
+              "eastMeters": -0.34,
+              "northMeters": 0.01
+            },
+            {
+              "id": "corner-2833349-0.0.11",
+              "eastMeters": 0.13,
+              "northMeters": -0.55
+            },
+            {
+              "id": "corner-2833147-0.0.5",
+              "eastMeters": -1.11,
+              "northMeters": -0.23
+            },
+            {
+              "id": "corner-2833167-0.0.7",
+              "eastMeters": -1.03,
+              "northMeters": 1.51
+            },
+            {
+              "id": "corner-2835274-0.0.3",
+              "eastMeters": 0.61,
+              "northMeters": -0.37
+            },
+            {
+              "id": "corner-2835272-0.0.36",
+              "eastMeters": 0.42,
+              "northMeters": -0.51
+            },
+            {
+              "id": "corner-2835272-0.0.35",
+              "eastMeters": 0.08,
+              "northMeters": -0.64
+            },
+            {
+              "id": "corner-2835720-0.0.8",
+              "eastMeters": -0.82,
+              "northMeters": 0.04
+            }
+          ],
+          "p90Meters": 1.6,
+          "status": "within-target"
+        }
+      ],
+      "history": [
+        {
+          "status": "unverified",
+          "published": null,
+          "reason": "Traced in the Dorsoduro study, which records no held-out check for this sheet. The fit and check points were not stored in the repository, so these residuals cannot be recomputed. Re-register the sheet against ARPAV with stored points."
+        }
+      ]
     },
     {
       "record": "https://asve.arianna4.cloud/patrimonio/06370206-e4c6-42a5-b12c-958d145c43da",
       "group": "6: Città di Venezia – Dorsoduro",
       "label": "10: Città di Venezia – 6. Dorsoduro",
-      "status": "unverified",
-      "published": {
-        "checkMeters": [
-          10.2
-        ],
-        "p90Meters": 10.2,
-        "source": "docs/district-work/dorsoduro.md"
-      },
-      "reason": "A local fit in the Dorsoduro study with one check point and no stated reference. The fit and check points were not stored in the repository, so these residuals cannot be recomputed. Re-register the sheet against ARPAV with stored points."
+      "archiveId": "ASVE_MA_003284",
+      "status": "within-target",
+      "p90Meters": 0.81,
+      "registrations": [
+        {
+          "sheetId": "ASVE_MA_003284/arpav-ctrn",
+          "reference": "arpav-ctrn",
+          "pixelFrame": {
+            "width": 9800,
+            "height": 7824,
+            "image": "https://asvenezia.jarvis.memooria.org/images/iiif/db/919315c8-3292-4140-b4f0-7da43a2b075f"
+          },
+          "extent": "The sheet draws buildings only at the Salute–Dogana tip and along the Rio della Salute. The nine points span about 117 × 196 m on the ground. The fit hull extends along the Rio della Salute to the Seminario cloister centroid. The Dogana block east of its west corner lies outside it and is unchecked, and the rest of the sheet shows water.",
+          "method": "Corners picked on native-resolution IIIF crops, in the full-resolution pixel frame. Candidate corners were proposed from ARPAV block outlines and kept only where the sheet draws the same corner. Fit points are the picks on the convex hull of all picks; every other pick is held out. Courtyard points are centroids of the picked corners and of the named ARPAV vertices. Ground vertices are ARPAV unit:part.ring.vertex keys from the WMS KML output.",
+          "pointFile": "data/survey-registrations/ASVE_MA_003284.json",
+          "fitIds": [
+            "dogana-block-west-corner",
+            "seminario-cloister",
+            "corner-2843607-0.0.5",
+            "corner-2844751-0.0.24"
+          ],
+          "checkPoints": [
+            {
+              "id": "corner-2844902-0.0.3",
+              "eastMeters": -0.07,
+              "northMeters": 0.81
+            },
+            {
+              "id": "corner-2843607-0.0.3",
+              "eastMeters": 0.4,
+              "northMeters": 0.27
+            },
+            {
+              "id": "corner-2844903-0.0.0",
+              "eastMeters": 0.18,
+              "northMeters": 0.41
+            },
+            {
+              "id": "corner-2843605-0.0.2",
+              "eastMeters": -0.44,
+              "northMeters": -0.35
+            },
+            {
+              "id": "corner-2843603-0.0.0",
+              "eastMeters": 0.52,
+              "northMeters": -0.35
+            }
+          ],
+          "p90Meters": 0.81,
+          "status": "within-target"
+        }
+      ],
+      "history": [
+        {
+          "status": "unverified",
+          "published": {
+            "checkMeters": [
+              10.2
+            ],
+            "p90Meters": 10.2,
+            "source": "docs/district-work/dorsoduro.md"
+          },
+          "reason": "A local fit in the Dorsoduro study with one check point and no stated reference. The fit and check points were not stored in the repository, so these residuals cannot be recomputed. Re-register the sheet against ARPAV with stored points."
+        }
+      ]
     },
     {
       "record": "https://asve.arianna4.cloud/patrimonio/443f4562-925b-4ed2-b1a1-d92f89397e5d",

@@ -1,0 +1,290 @@
+{
+  "sheetId": "ASVE_MA_003270/arpav-ctrn",
+  "points": [
+    {
+      "id": "corner-2833670-0.0.4",
+      "role": "fit",
+      "feature": "Block corner",
+      "pixel": [
+        9652,
+        3654
+      ],
+      "ground": [
+        290797.04,
+        5035146.08
+      ],
+      "groundVertices": {
+        "2833670:0.0.4": [
+          290797.04,
+          5035146.08
+        ]
+      }
+    },
+    {
+      "id": "corner-2833670-0.0.5",
+      "role": "fit",
+      "feature": "Block corner",
+      "pixel": [
+        9841,
+        3695.5
+      ],
+      "ground": [
+        290811.52,
+        5035142.76
+      ],
+      "groundVertices": {
+        "2833670:0.0.5": [
+          290811.52,
+          5035142.76
+        ]
+      }
+    },
+    {
+      "id": "corner-2838919-0.0.16",
+      "role": "fit",
+      "feature": "Block corner",
+      "pixel": [
+        7374,
+        4225
+      ],
+      "ground": [
+        290629.03,
+        5035104.33
+      ],
+      "groundVertices": {
+        "2838919:0.0.16": [
+          290629.03,
+          5035104.33
+        ]
+      }
+    },
+    {
+      "id": "corner-2840278-0.0.1",
+      "role": "fit",
+      "feature": "Block corner",
+      "pixel": [
+        9812,
+        5157
+      ],
+      "ground": [
+        290811.67,
+        5035038.84
+      ],
+      "groundVertices": {
+        "2840278:0.0.1": [
+          290811.67,
+          5035038.84
+        ]
+      }
+    },
+    {
+      "id": "corner-2838473-0.0.4",
+      "role": "fit",
+      "feature": "Block corner",
+      "pixel": [
+        8906,
+        6073.5
+      ],
+      "ground": [
+        290744.0,
+        5034971.24
+      ],
+      "groundVertices": {
+        "2838473:0.0.4": [
+          290744.0,
+          5034971.24
+        ]
+      }
+    },
+    {
+      "id": "corner-2840217-0.0.39",
+      "role": "fit",
+      "feature": "Block corner",
+      "pixel": [
+        9498,
+        6763
+      ],
+      "ground": [
+        290787.85,
+        5034919.77
+      ],
+      "groundVertices": {
+        "2840217:0.0.39": [
+          290787.85,
+          5034919.77
+        ]
+      }
+    },
+    {
+      "id": "corner-2833947-0.0.3",
+      "role": "check",
+      "feature": "Block corner",
+      "pixel": [
+        9744.5,
+        4120
+      ],
+      "ground": [
+        290803.82,
+        5035114.79
+      ],
+      "groundVertices": {
+        "2833947:0.0.3": [
+          290803.82,
+          5035114.79
+        ]
+      }
+    },
+    {
+      "id": "corner-2840280-0.0.0",
+      "role": "check",
+      "feature": "Block corner",
+      "pixel": [
+        9808,
+        4550.5
+      ],
+      "ground": [
+        290810.51,
+        5035082.52
+      ],
+      "groundVertices": {
+        "2840280:0.0.0": [
+          290810.51,
+          5035082.52
+        ]
+      }
+    },
+    {
+      "id": "corner-2840023-0.0.1",
+      "role": "check",
+      "feature": "Block corner",
+      "pixel": [
+        9446.5,
+        5158
+      ],
+      "ground": [
+        290782.97,
+        5035037.99
+      ],
+      "groundVertices": {
+        "2840023:0.0.1": [
+          290782.97,
+          5035037.99
+        ]
+      }
+    },
+    {
+      "id": "corner-2840026-0.0.17",
+      "role": "check",
+      "feature": "Block corner",
+      "pixel": [
+        9620.5,
+        4953.5
+      ],
+      "ground": [
+        290795.54,
+        5035052.6
+      ],
+      "groundVertices": {
+        "2840026:0.0.17": [
+          290795.54,
+          5035052.6
+        ]
+      }
+    },
+    {
+      "id": "corner-2840026-0.0.1",
+      "role": "check",
+      "feature": "Block corner",
+      "pixel": [
+        9738.5,
+        4902
+      ],
+      "ground": [
+        290805.11,
+        5035056.63
+      ],
+      "groundVertices": {
+        "2840026:0.0.1": [
+          290805.11,
+          5035056.63
+        ]
+      }
+    },
+    {
+      "id": "corner-2838462-0.0.17",
+      "role": "check",
+      "feature": "Block corner",
+      "pixel": [
+        8622,
+        5543
+      ],
+      "ground": [
+        290723.33,
+        5035009.5
+      ],
+      "groundVertices": {
+        "2838462:0.0.17": [
+          290723.33,
+          5035009.5
+        ]
+      }
+    },
+    {
+      "id": "corner-2840246-0.0.1",
+      "role": "check",
+      "feature": "Block corner",
+      "pixel": [
+        8947,
+        5971.5
+      ],
+      "ground": [
+        290746.8,
+        5034977.31
+      ],
+      "groundVertices": {
+        "2840246:0.0.1": [
+          290746.8,
+          5034977.31
+        ]
+      }
+    },
+    {
+      "id": "corner-2840153-0.0.5",
+      "role": "check",
+      "feature": "Block corner",
+      "pixel": [
+        9005,
+        6184
+      ],
+      "ground": [
+        290751.48,
+        5034961.7
+      ],
+      "groundVertices": {
+        "2840153:0.0.5": [
+          290751.48,
+          5034961.7
+        ]
+      }
+    },
+    {
+      "id": "corner-2840200-0.0.0",
+      "role": "check",
+      "feature": "Block corner",
+      "pixel": [
+        9419,
+        6502
+      ],
+      "ground": [
+        290783.31,
+        5034939.89
+      ],
+      "groundVertices": {
+        "2840200:0.0.0": [
+          290783.31,
+          5034939.89
+        ]
+      }
+    }
+  ]
+}

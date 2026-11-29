@@ -61,19 +61,28 @@ test('every registered Austrian sheet has one residual entry with a P90 or a rea
   }
 })
 
+const pointsOf = (registration) => {
+  if (!registration.pointFile) return registration.points
+  const stored = JSON.parse(read(registration.pointFile))
+  assert.equal(stored.sheetId, registration.sheetId)
+  return stored.points
+}
+
 test('measured Austrian sheets reproduce their held-out residuals from the stored points', () => {
   const registrations = data.austrianSheets.flatMap((sheet) => sheet.registrations ?? [])
-  assert.equal(registrations.length, 3)
+  assert.equal(registrations.length, 10)
   for (const registration of registrations) {
     assert.ok(data.references[registration.reference], registration.sheetId)
-    const byId = new Map(registration.points.map((point) => [point.id, point]))
-    for (const point of registration.points) {
+    const points = pointsOf(registration)
+    const byId = new Map(points.map((point) => [point.id, point]))
+    for (const point of points) {
       if (point.pixelCorners) centroid(point.pixelCorners).forEach((v, i) => assert.ok(Math.abs(v - point.pixel[i]) < 0.01, point.id))
       if (point.pixelCorners) centroid(Object.values(point.groundVertices)).forEach((v, i) => assert.ok(Math.abs(v - point.ground[i]) < 0.01, point.id))
+      else if (point.groundVertices) assert.deepEqual(Object.values(point.groundVertices), [point.ground], point.id)
     }
-    assert.deepEqual(registration.fitIds, registration.points.filter((p) => p.role === 'fit').map((p) => p.id))
+    assert.deepEqual(registration.fitIds, points.filter((p) => p.role === 'fit').map((p) => p.id))
     const project = affine(registration.fitIds.map((id) => byId.get(id)))
-    assert.deepEqual(registration.checkPoints.map(({ id }) => id), registration.points.filter((p) => p.role === 'check').map((p) => p.id))
+    assert.deepEqual(registration.checkPoints.map(({ id }) => id), points.filter((p) => p.role === 'check').map((p) => p.id))
     for (const check of registration.checkPoints) {
       const point = byId.get(check.id)
       const [east, north] = project(point.pixel).map((value, i) => value - point.ground[i])
@@ -82,6 +91,38 @@ test('measured Austrian sheets reproduce their held-out residuals from the store
     const result = sheetResiduals(registration)
     assert.equal(round2(result.p90Meters), registration.p90Meters, registration.sheetId)
     assert.equal(result.status, registration.status, registration.sheetId)
+  }
+})
+
+// Vertices of the convex hull, without collinear points (Andrew's monotone chain).
+function hull(points) {
+  const sorted = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1])
+  const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+  const half = (list) => list.reduce((chain, point) => {
+    while (chain.length > 1 && cross(chain.at(-2), chain.at(-1), point) <= 0) chain.pop()
+    return [...chain, point]
+  }, []).slice(0, -1)
+  return [...half(sorted), ...half(sorted.reverse())]
+}
+
+test('re-registered Austrian sheets keep their earlier values and hold out every pick inside the fit hull', () => {
+  const sheets = data.austrianSheets.filter((sheet) => sheet.history)
+  assert.deepEqual(sheets.map(({ archiveId }) => archiveId).sort(),
+    ['ASVE_MA_003240', 'ASVE_MA_003263', 'ASVE_MA_003270', 'ASVE_MA_003271', 'ASVE_MA_003280', 'ASVE_MA_003283', 'ASVE_MA_003284'])
+  for (const sheet of sheets) {
+    assert.deepEqual(sheet.history.map(({ status }) => status), ['unverified'], sheet.archiveId)
+    assert.ok(sheet.history[0].reason?.trim(), sheet.archiveId)
+    const [registration] = sheet.registrations
+    assert.equal(registration.reference, 'arpav-ctrn')
+    assert.equal(registration.pointFile, `data/survey-registrations/${sheet.archiveId}.json`)
+    const points = pointsOf(registration)
+    for (const point of points) {
+      // Control-point coordinates only: no imagery or traced geometry from the sheets under archive clearance.
+      assert.deepEqual(Object.keys(point).filter((key) => !['id', 'role', 'feature', 'pixel', 'pixelCorners', 'ground', 'groundVertices'].includes(key)), [], point.id)
+    }
+    const fit = new Set(hull(points.map(({ pixel }) => pixel)).map((pixel) => points.find((p) => p.pixel === pixel).id))
+    assert.deepEqual(new Set(points.filter(({ role }) => role === 'fit').map(({ id }) => id)), fit, sheet.archiveId)
+    assert.deepEqual(new Set(registration.fitIds), fit, sheet.archiveId)
   }
 })
 

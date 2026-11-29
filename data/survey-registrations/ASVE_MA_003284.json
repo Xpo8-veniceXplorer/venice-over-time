@@ -1,0 +1,206 @@
+{
+  "sheetId": "ASVE_MA_003284/arpav-ctrn",
+  "points": [
+    {
+      "id": "dogana-block-west-corner",
+      "role": "fit",
+      "feature": "Dogana da Mar block (lot 2512), west corner on the Fondamenta della Dogana",
+      "pixel": [
+        2578,
+        1047.5
+      ],
+      "ground": [
+        291585.85,
+        5034291.49
+      ],
+      "groundVertices": {
+        "2839425:0.0.2": [
+          291585.85,
+          5034291.49
+        ]
+      }
+    },
+    {
+      "id": "seminario-cloister",
+      "role": "fit",
+      "feature": "Seminario patriarcale cloister (lot 2511), centroid",
+      "pixel": [
+        2412.78,
+        1751.04
+      ],
+      "pixelCorners": [
+        [
+          2289.5,
+          1630
+        ],
+        [
+          2296.5,
+          1875.5
+        ],
+        [
+          2534,
+          1871
+        ],
+        [
+          2532.5,
+          1629.5
+        ]
+      ],
+      "ground": [
+        291573.81,
+        5034239.23
+      ],
+      "groundVertices": {
+        "2844943:0.0.0": [
+          291563.77,
+          5034248.48
+        ],
+        "2844943:0.0.1": [
+          291563.96,
+          5034229.95
+        ],
+        "2844943:0.0.2": [
+          291583.87,
+          5034230.19
+        ],
+        "2844943:0.0.3": [
+          291583.79,
+          5034248.28
+        ]
+      }
+    },
+    {
+      "id": "corner-2843607-0.0.5",
+      "role": "fit",
+      "feature": "Block corner",
+      "pixel": [
+        1054,
+        2480.5
+      ],
+      "ground": [
+        291472.72,
+        5034184.64
+      ],
+      "groundVertices": {
+        "2843607:0.0.5": [
+          291472.72,
+          5034184.64
+        ]
+      }
+    },
+    {
+      "id": "corner-2844751-0.0.24",
+      "role": "fit",
+      "feature": "Block corner",
+      "pixel": [
+        1006.5,
+        3669
+      ],
+      "ground": [
+        291469.06,
+        5034095.69
+      ],
+      "groundVertices": {
+        "2844751:0.0.24": [
+          291469.06,
+          5034095.69
+        ]
+      }
+    },
+    {
+      "id": "corner-2844902-0.0.3",
+      "role": "check",
+      "feature": "Block corner",
+      "pixel": [
+        1427.5,
+        2145.5
+      ],
+      "ground": [
+        291500.51,
+        5034208.8
+      ],
+      "groundVertices": {
+        "2844902:0.0.3": [
+          291500.51,
+          5034208.8
+        ]
+      }
+    },
+    {
+      "id": "corner-2843607-0.0.3",
+      "role": "check",
+      "feature": "Block corner",
+      "pixel": [
+        1090.5,
+        2619
+      ],
+      "ground": [
+        291474.98,
+        5034173.96
+      ],
+      "groundVertices": {
+        "2843607:0.0.3": [
+          291474.98,
+          5034173.96
+        ]
+      }
+    },
+    {
+      "id": "corner-2844903-0.0.0",
+      "role": "check",
+      "feature": "Block corner",
+      "pixel": [
+        1575.5,
+        2146
+      ],
+      "ground": [
+        291511.26,
+        5034209.16
+      ],
+      "groundVertices": {
+        "2844903:0.0.0": [
+          291511.26,
+          5034209.16
+        ]
+      }
+    },
+    {
+      "id": "corner-2843605-0.0.2",
+      "role": "check",
+      "feature": "Block corner",
+      "pixel": [
+        1071.5,
+        2748
+      ],
+      "ground": [
+        291474.41,
+        5034164.94
+      ],
+      "groundVertices": {
+        "2843605:0.0.2": [
+          291474.41,
+          5034164.94
+        ]
+      }
+    },
+    {
+      "id": "corner-2843603-0.0.0",
+      "role": "check",
+      "feature": "Block corner",
+      "pixel": [
+        1186,
+        2889
+      ],
+      "ground": [
+        291481.96,
+        5034154.4
+      ],
+      "groundVertices": {
+        "2843603:0.0.0": [
+          291481.96,
+          5034154.4
+        ]
+      }
+    }
+  ]
+}
