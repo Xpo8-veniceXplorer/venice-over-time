@@ -85,7 +85,9 @@ export function timberRialto(overview = false) {
 
 export function stoneRialto(overview = false, today = false) {
   const g = new LandmarkGeometry(overview)
-  const half = 24
+  // Tav. III, fig. 1, and Tav. IV: the stepped lanes stop at the end piers,
+  // where the shop rows end, 22.915 m from the centre.
+  const half = 6.83 / 2 + 6 * 3.25
   // Rondelet 1841, p. 26: 22.93 m between the balustrades, whose inner faces
   // rail() sets 0.415 m inside the deck's edges. The central street is 6.45 m
   // and each shop row 5.01 m, which leaves the side lanes 3.22 m.
@@ -107,15 +109,53 @@ export function stoneRialto(overview = false, today = false) {
   const spring = [Math.PI - Math.acos((water + 0.1) / radius), Math.acos(28.83 / 2 / radius)]
   const intrados = Array.from({ length: 33 }, (_, i) => arc(spring[0] + (spring[1] - spring[0]) * i / 32))
   const top = crown + 1.7
-  const deck = x => 1.15 + (top - 1.15) * (1 - Math.abs(x / half) ** 1.4)
+  // Tav. IV: the balustrade falls 0.26 m per metre from the end piers and
+  // rounds over the crown within 4.8 m of the centre, so 21.24 m out the lane
+  // is 4.9 m below its level at the crown and 3.87 m up at the end piers.
+  const fall = 0.26
+  const rounding = 4.8
+  const deck = x => top - fall * (Math.abs(x) < rounding ? x * x / (2 * rounding) : Math.abs(x) - rounding / 2)
   const upper = Array.from({ length: 49 }, (_, i) => {
     const x = half * (1 - i / 24)
-    // The ramp rises up to 0.21 m across half a tread. Bed the entire
+    // The ramp rises up to 0.11 m across half a tread. Bed the entire
     // photographed pavement in the stone support, including its downhill lip.
     return [x, deck(x) - (today ? 0.22 : 0)]
   })
   g.profile([[-half, -0.35], [-water, -0.35], [-water, 0], ...intrados, [water, 0], [water, -0.35], [half, -0.35], ...upper], 0, width)
   treads(g, half, width - 0.5, 28, deck, 'trim', today ? 'tread' : 'trim', today ? 0.44 : 0.19)
+
+  // Tav. III, fig. 1: beyond the end piers a landing crosses the bridge, 26.2 m
+  // out at San Polo and 26.5 m at San Marco. The nearest building of any stone
+  // edition stands 24.55 m out at San Marco, so that landing stops at 24.5 m.
+  const landing = deck(half)
+  const reach = { sanPolo: 26.2, sanMarco: 24.5 }
+  g.box(-(half + reach.sanPolo) / 2, 0, -0.35, reach.sanPolo - half, width, landing + 0.35)
+  g.box((half + reach.sanMarco) / 2, 0, -0.35, reach.sanMarco - half, width, landing + 0.35)
+  // Flights descend from the landings to the quay with Tav. IV's risers of
+  // about 0.13 m and Tav. III's treads of about 0.32 m. The scene's quay is
+  // the atlas zero, 1.57 m below the plate's fondamenta (I), so each flight
+  // has 30 risers where the plate draws about 15.
+  const risers = Math.round(landing / 0.13)
+  const rise = landing / risers
+  const flight = (start, sign, middle, breadth, across = false) => {
+    const points = [[start, 0]]
+    for (let i = 1; i < risers; i++) {
+      points.push([start + sign * (i - 1) * 0.32, landing - i * rise], [start + sign * i * 0.32, landing - i * rise])
+    }
+    points.push([start + sign * (risers - 1) * 0.32, 0])
+    // Rotated a quarter turn, the profile runs across the bridge.
+    if (across) g.profile(points, -middle, breadth, 'trim', 'trim', Math.PI / 2)
+    else g.profile(points, middle, breadth, 'trim')
+  }
+  // Tav. III draws the San Polo street and the north lane's flight leaving the
+  // landing side by side, and a south flight down to the Riva del Vin. At San
+  // Marco the street continues and both lanes turn down to the rive.
+  // OpenStreetMap's steps follow the same plan. The street flights keep at
+  // least 0.18 m clear of the buildings of every stone edition.
+  flight(-reach.sanPolo, -1, 2.55, 10.1)
+  flight(reach.sanMarco, 1, 0.275, 4.85)
+  flight(-width / 2, -1, -(half + reach.sanPolo) / 2, reach.sanPolo - half, true)
+  for (const side of [-1, 1]) flight(side * width / 2, side, (half + reach.sanMarco) / 2, reach.sanMarco - half, true)
   for (const y of [-1, 1]) {
     const ring = Array.from({ length: 33 }, (_, i) => spring[0] + (spring[1] - spring[0]) * i / 32)
     g.profile([
