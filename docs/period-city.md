@@ -283,7 +283,7 @@ The Giudecca lies outside the 1808 cadastre, so the bake carries its modern outl
 - *Retired without a plan check:* the bunker (`osm-23827960-070a460089f3ab14`, 1500–1913), the boat store (`osm-23827960-c52645f0e9d6d07d`, c. 1729–1913) and the 2 m greenhouse held at 11.6 m (`osm-7917867142-19c04422da87f907`, 1913).
 - *Held walls (`heldOutlines`):* the restored mill envelope (`osm-20804210-f6726d0537930a01`) retires in 1500–1846 and stands from c. 1886. Of the four 1913 stock walls held under review, two retire and two stand.
 
-**Bake steps (next re-bake).**
+**Bake steps.** The I4 bake applied them ([outcome record](../public/reviews/district-audits/bake-i4-corrections.json)); every listed ID is absent from its edition.
 
 1. *Retirements.* In `scripts/city-geography.py`, after the loop over `giudecca-plan-retirements.json`, read `retirements` from `giudecca-period-mask.json` the same way: each row’s `ids` retire in its `edition` (`bake.retire`, slot = index in `['1500', 'c1729', '1846', 'c1863', 'c1886', '1913']`). Rows of every cause apply.
 2. *Sources.* Register each `gradeSources` entry with `evidence.cite(id, title.en, url)`. `arpav-ctrn-edifici` is already in the bake’s `REGISTRY`, and `period-city-event-zitelle-church-built` resolves once `evidence.event` has registered the event.
@@ -317,7 +317,7 @@ The bake’s `dated_surfaces` writes their `height` into `public/city/giudecca-1
 - *Off the sheets.* 31 outlines lie off Ettling’s sheet in c. 1863 and 16 off Baedeker’s in 1913; Ughi’s south-west shore runs into its sheet’s edge. These stay unchecked.
 - *1500 under the clouds.* 25 outlines that Ughi shows on open ground stand in 1500 because the woodcut hides their stretch.
 - *Tolerances.* The 1846 tolerance (30 m) keeps modern outlines that stand inside garden blocks narrower than about 60 m. More controls on that plan would narrow it.
-- *Ponds.* The modern water layer draws two garden ponds (OSM 1232459025 and 1232459031, `class: lake`) in every edition. A filter on those two IDs in the citywide `city-water` layer would remove them; that layer is outside this change.
+- *Ponds (resolved).* The city water layers and the shore tiles leave out the two modern garden ponds (OSM 1232459025 and 1232459031, `class: lake`) in every edition before Today.
 
 ### The kept walls after I3
 
