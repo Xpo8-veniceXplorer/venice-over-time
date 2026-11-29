@@ -1,0 +1,109 @@
+{
+  "area": "giudecca",
+  "edition": "today",
+  "key": "giudecca/today",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final re-check after I4 · Giudecca (Claude)",
+  "date": "2026-11-29",
+  "record": "/reviews/district-audits/giudecca-today-independent-final-recheck-i4.json",
+  "note": {
+    "en": "The Zitelle now stand at the 16.01 m CTRN eaves of their hospice wings instead of 7.63 m, with a height card that says the 24.58 m church body is not drawn and a roof graded D whose card says the dome is not drawn and why. Their date B cites only secondary construction dates whose event the atlas grades C, while the other Today walls carry date C. It needs C, or the dated survey cited, in data/period-city.",
+    "it": "Le Zitelle sono ora alte 16,01 m, la gronda CTRN delle ali dell’ospizio, invece di 7,63 m, con una scheda dell’altezza che dice che il corpo della chiesa di 24,58 m non è disegnato e una copertura di grado D la cui scheda dice che la cupola non è disegnata e perché. Il grado B della loro data cita solo date di costruzione di fonti secondarie, il cui evento l’atlante classifica C, mentre gli altri muri di Oggi hanno la data di grado C. Serve il grado C, o la citazione del rilievo datato, in data/period-city."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November and the coordinator’s I4 note, after the I4 city bake (PR #314, merge 3318b8e7), by a Claude agent that built neither the row nor its fixes and wrote none of its earlier review records. Only the items still failing in giudecca-today-independent-final-recheck.json and the same-cause changes that bake-i4-corrections.json lists for the Giudecca were re-checked, with no fresh sample of the row. Walls were decoded with all their properties from the z16 city tiles and assigned to the Giudecca as scripts/giudecca-period-mask.py assigns them; every Giudecca change in the outcome record was compared with the tiles; reader cards were rendered with featureCard (src/review-reader.js) from the shipped tile properties; and the row was viewed from its fixed cameras and five close views on a local release build.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre e la nota I4 del coordinatore, dopo l’elaborazione cittadina I4 (PR #314, merge 3318b8e7), svolta da un agente Claude che non ha costruito né la sezione né le sue correzioni e non ha scritto nessuno dei suoi documenti di revisione precedenti. Sono stati riverificati solo i punti ancora non superati in giudecca-today-independent-final-recheck.json e le modifiche con la stessa causa che bake-i4-corrections.json elenca per la Giudecca, senza un nuovo campione della sezione. I muri sono stati decodificati con tutte le loro proprietà dalle tessere cittadine allo zoom 16 e assegnati alla Giudecca come li assegna scripts/giudecca-period-mask.py; ogni modifica della Giudecca nel documento degli esiti è stata confrontata con le tessere; le schede del lettore sono state generate con featureCard (src/review-reader.js) dalle proprietà pubblicate delle tessere; e la sezione è stata osservata dalle inquadrature fisse e da cinque viste ravvicinate su una build locale."
+  },
+  "reviewedHead": "3318b8e729adbcc408ad6f7b5f87e7862e4271a1",
+  "bake": "I4, PR #314, merge 3318b8e729adbcc408ad6f7b5f87e7862e4271a1",
+  "rechecks": "/reviews/district-audits/giudecca-today-independent-final-recheck.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i4-corrections.json",
+  "population": {
+    "walls": 465,
+    "note": "Walls assigned to the Giudecca in this edition as scripts/giudecca-period-mask.py assigns them."
+  },
+  "checked": [
+    {
+      "ids": [
+        "osm-19269850-175f98d4d669b13d"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "finding": "One 7.63 m outline under a generated roof for the church and its hospice wings: height and roof C overstated the evidence, and the review asked for the church body (CTRN 2813366, 24.58 m eaves) and the dome.",
+      "source": "giudecca-today-independent-final-recheck.json, the Zitelle item of checked and bakeCorrections[0]",
+      "fix": "I4 (PR #314), bake-i4-corrections.json entries[44], applied in part: F-GIU’s grade record raises the outline to 16.01 m; the split and the dome are recorded open in docs/period-city.md#giudecca-period-mask (Open: Zitelle).",
+      "evidence": "16.01 m, height_source period-city-today, height_method arpav-ctrn-edifici, height_source_id 2813309,2812329,2813310, grades C, B, C, D, C, B, record gz4, façade type none. In data/ctrn-venice.json.gz the three wing records give 16.67, 16.01 and 15.95 m eaves (median 16.01 m) and 2813366 gives 24.58 m. The height card says the outline stands at the wings’ eaves and that the church body under 2813366 rises to 24.58 m and is not drawn; the roof card, graded D, says the generated roof does not show the dome, which FAI describes and the 1911 photoplan shows, and why no footprint or dome size could be had (CTRN service refused, request recorded in the mask); the appearance card names the period masonry palette as its basis. With façade type none no house front is drawn on the church, and the close Zitelle view shows the complex above its neighbours without a dome.",
+      "outcome": "holds (recorded limit: each grade matches what is drawn and the cards say what is not drawn)"
+    },
+    {
+      "ids": [
+        "osm-19269850-175f98d4d669b13d"
+      ],
+      "attributes": [
+        "date"
+      ],
+      "finding": "The I4 grade record raises the date from C, which the I2 re-check accepted, to B.",
+      "source": "bake-i4-corrections.json entries[28] (grade records) on the Zitelle item above",
+      "fix": "I4 grade record, record gz4 (data/period-city/giudecca-period-mask.json gradeRecords).",
+      "evidence": "Date B. The card cites the Palladio Museum catalogue (first stone 1581, consecration 1588), FAI (inauguration 1586) and the dated event zitelle-church-built, which data/period-city/tile-evidence.json grades C (“A heritage foundation’s page gives the inauguration in 1586. The building records were not checked.”). The accuracy standard gives B to a dated view, photograph or plan that shows the attribute, with the source cited, and grades a date that a secondary source reports C; the card cites no dated depiction for the date. Citywide, walls dated by an event graded C carry date C, except San Marco pieces with their own records.",
+      "outcome": "fails"
+    }
+  ],
+  "sameCause": {
+    "en": "bake-i4-corrections.json lists F-GIU’s period mask as entries[28] (305 changes) and this row’s own entries[44]. Every change was compared with the tiles rather than sampled, and all match: 555 wall–edition checks for entries[28] and all of entries[29]–[44], each wall absent or at its listed height, source, grades and key. For Today: 1 grade record.",
+    "it": "bake-i4-corrections.json elenca la maschera d’epoca di F-GIU come entries[28] (305 modifiche) e le voci proprie di questa sezione entries[44]. Ogni modifica è stata confrontata con le tessere invece di estrarne un campione, e tutte corrispondono: 555 verifiche muro–edizione per entries[28] e tutte le voci entries[29]–[44], ciascun muro assente o con altezza, fonte, gradi e chiave indicati. Per l’edizione di oggi: 1 scheda dei gradi."
+  },
+  "visual": {
+    "cameras": [
+      "giudecca-today-overview",
+      "giudecca-today-boundary",
+      "il-redentore-today-first",
+      "il-redentore-today-second",
+      "il-redentore-today-third"
+    ],
+    "closerViews": "Zitelle (12.3394, 45.4262, z17.6, pitch 55), San Biagio (12.3203, 45.4262, z17.2, pitch 55), southern shore (12.3235, 45.4243, z16.8, pitch 50), eastern end (12.3375, 45.425, z16.6, pitch 50) and western shore (12.317, 45.427, z16.8, pitch 50, bearing 90)",
+    "result": "The Zitelle complex stands above its neighbours at the wings’ eaves without a dome, as its cards say; The I4 bake introduced no floating or water-borne geometry, double roof, anachronism or missing landmark that these views show."
+  },
+  "visibleErrors": 0,
+  "verdict": "corrections-required",
+  "checksRun": [
+    "`npm run lint`, `npm run typecheck` and `npm test` on origin/main at 3318b8e7 before the re-check: lint and typecheck clean, 792 tests, 792 pass, 0 fail.",
+    "Walls of public/city/tiles decoded at z16 with all their properties (@mapbox/vector-tile) and assigned to the Giudecca as scripts/giudecca-period-mask.py assigns them: 243, 216, 255, 244, 225, 272, 377 and 465 walls from 1500 to Today.",
+    "Every Giudecca change of bake-i4-corrections.json compared with the tiles: entries[28] (305 changes, 555 wall–editions) and entries[29]–[44], no mismatch; every retirement of data/period-city/giudecca-period-mask.json absent from its edition and every kept outline drawn.",
+    "Reader cards rendered with featureCard (src/review-reader.js) in Node from the shipped tile properties for the Zitelle, the Junghans held wall, an outline under the Auster clouds and an off-sheet c. 1863 outline; CTRN eaves read from data/ctrn-venice.json.gz; public/city/giudecca-1997.geojson and src/giudecca-evidence.js read for the 1997 layer.",
+    "scripts/review-cameras.mjs generateReviewGallery with the plan filtered to the Giudecca and Il Redentore in the eight city editions, plus five close views (80 images), on a local release build of 3318b8e7 in Chrome at 1280×800; the water patch east of the Zitelle identified with queryRenderedFeatures.",
+    "Rebased on origin/main at 6bc63fd1 before writing: the commits since 3318b8e7 change no Giudecca tile, mask, reader or style file.",
+    "On the re-check branch, which adds only these records: lint and typecheck clean, `npm test` 792 pass, 0 fail, `npm run build` passes, and `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/giudecca-1913-audit.spec.js` 8 passed."
+  ],
+  "sourcesOpened": [],
+  "bakeCorrections": [
+    {
+      "cause": "zitelle-date",
+      "ids": [
+        "osm-19269850-175f98d4d669b13d"
+      ],
+      "editions": [
+        "today"
+      ],
+      "attribute": "date",
+      "finding": "Date B rests on secondary construction dates (event graded C) and no dated depiction.",
+      "change": "Grade the date C, as the I2 re-check accepted, or cite for this edition a dated depiction that shows the church (for example the 15 November 2026 OpenStreetMap extract) in the date sources and note of the grade record (gradeRecords in data/period-city/giudecca-period-mask.json and GRADES in scripts/giudecca-period-mask.py) and of record gz4 in data/period-city/tile-evidence.json. Lowering the grade needs a re-bake; citing the depiction does not.",
+      "blocking": true,
+      "owner": "F-GIU"
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final re-check after I4 · Giudecca (Claude)",
+    "date": "2026-11-29",
+    "note": {
+      "en": "The Zitelle now stand at the 16.01 m CTRN eaves of their hospice wings instead of 7.63 m, with a height card that says the 24.58 m church body is not drawn and a roof graded D whose card says the dome is not drawn and why. Their date B cites only secondary construction dates whose event the atlas grades C, while the other Today walls carry date C. It needs C, or the dated survey cited, in data/period-city.",
+      "it": "Le Zitelle sono ora alte 16,01 m, la gronda CTRN delle ali dell’ospizio, invece di 7,63 m, con una scheda dell’altezza che dice che il corpo della chiesa di 24,58 m non è disegnato e una copertura di grado D la cui scheda dice che la cupola non è disegnata e perché. Il grado B della loro data cita solo date di costruzione di fonti secondarie, il cui evento l’atlante classifica C, mentre gli altri muri di Oggi hanno la data di grado C. Serve il grado C, o la citazione del rilievo datato, in data/period-city."
+    },
+    "record": "/reviews/district-audits/giudecca-today-independent-final-recheck-i4.json"
+  }
+}
