@@ -1,5 +1,5 @@
 {
-  "how": "On 29 Nov 2026 each URL the script could not open, in its run on 52012187 and in later runs that day, was opened in Google Chrome through Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome), headless and then in a window. A row marked Not checked failed only in the latest run. Not confirmed means Chrome met a bot check, an error, a timeout or a site outage too. Where other evidence shows the record exists, the note gives it.",
+  "how": "On 29 Nov 2026 each URL the script could not open, in its run on 52012187 and in later runs that day, was attempted in Google Chrome through Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome), headless and then in a window. Not checked means the URL has no recorded Chrome result. Not confirmed means Chrome met a bot check, an error, a timeout or a site outage too. Where other evidence shows the record exists, the note gives it.",
   "results": {
     "http://www.archiviodistatovenezia.it/siasve/cgi-bin/pagina.pl?Tipo=ente&Chiave=718": {
       "result": "broken",
