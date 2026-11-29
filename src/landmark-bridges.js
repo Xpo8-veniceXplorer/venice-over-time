@@ -100,8 +100,9 @@ export function stoneRialto(overview = false, today = false) {
   const centre = crown - radius
   const arc = angle => [radius * Math.cos(angle), centre + radius * Math.sin(angle)]
   // The abutment faces stand 27.6 m apart at the water. The right face splays
-  // to meet the arc at Rondelet's 28.83 m chord. The left face rises almost
-  // vertically to meet it higher.
+  // to meet the arc where the circle is 28.83 m wide, Rondelet's chord. The
+  // left face rises almost vertically to meet it higher, so the opening 6.39 m
+  // below the crown is about 28.2 m.
   const water = 13.8
   const spring = [Math.PI - Math.acos((water + 0.1) / radius), Math.acos(28.83 / 2 / radius)]
   const intrados = Array.from({ length: 33 }, (_, i) => arc(spring[0] + (spring[1] - spring[0]) * i / 32))
