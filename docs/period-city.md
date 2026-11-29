@@ -287,11 +287,12 @@ The Giudecca lies outside the 1808 cadastre, so the bake carries its modern outl
 
 1. *Retirements.* In `scripts/city-geography.py`, after the loop over `giudecca-plan-retirements.json`, read `retirements` from `giudecca-period-mask.json` the same way: each row’s `ids` retire in its `edition` (`bake.retire`, slot = index in `['1500', 'c1729', '1846', 'c1863', 'c1886', '1913']`). Rows of every cause apply.
 2. *Sources.* Register each `gradeSources` entry with `evidence.cite(id, title.en, url)`. `arpav-ctrn-edifici` is already in the bake’s `REGISTRY`, and `period-city-event-zitelle-church-built` resolves once `evidence.event` has registered the event.
-3. *Grade records.* Apply `gradeRecords` with `bake.restyle(buildings, plan)` after the pipeline heights (`modern_heights`) and after the last other `restyle`, so nothing overwrites them. `restyle` splits each wall’s runs at the planned editions (slot = index in the list above, `1997` = 6, `today` = 7), so a run that also covers other editions keeps its old properties there. It also shifts the `roof` and `ridge` tiers by the wall’s change in height.
+3. *Grade records.* Apply `gradeRecords` with `bake.restyle(buildings, plan)` after the last other `restyle` (the one after `evidence.write(...)`), so nothing overwrites them. Then move `evidence.write(...)` below this pass, so the new keys are serialized. `restyle` splits each wall’s runs at the planned editions (slot = index in the list above, `1997` = 6, `today` = 7), so a run that also covers other editions keeps its old properties there. It also shifts the `roof` and `ridge` tiers by the wall’s change in height.
    - *Plan entry:* for each record, `plan[id] = {slot: (changes, height) for each listed edition}`.
-   - *`changes`:* `bake.grades(current, **{attribute: grade})` over the wall’s current grades. Add `evidence_id`, the key that `evidence.key('gz', kind, note, sources, notes)` returns: the wall’s current record kind, the record’s attribute notes as `notes`, and its attribute `sources`.
+   - *`changes`:* `bake.grades(current, **{attribute: grade})` over the wall’s current grades in that edition. Add `evidence_id`: a new key for each edition, merged from the wall’s current record for that edition (`evidence.records[props['evidence_id']]`).
+   - *Building the key:* keep that record’s kind, note and every attribute’s sources and notes. Replace only the record’s attributes, with their `sources` and `note`, and register the result with `evidence.key('gz', kind, note, sources, notes)`. Untouched attributes keep their citations.
    - *`height`:* the record’s `height` for the Zitelle (16.01 m, raised from 7.63 m, so its roof and ridge rise by 8.38 m). Otherwise the wall’s current height.
-   - *Zitelle survey metadata:* add `height_source: arpav-ctrn-edifici`, `height_source_id: '2813309,2812329,2813310'` and `survey_eaves_m: 16.01`, replacing the lower-median metadata.
+   - *Zitelle survey metadata:* keep each edition’s pipeline `height_source`, so the reader shows the record’s height note. Set `height_method: arpav-ctrn-edifici`, `height_source_id: '2813309,2812329,2813310'` and `survey_eaves_m: 16.01`, in place of the lower-median survey ID and eaves.
 4. *Re-bake and check.* Re-bake, then run `node scripts/city-audit-tiles.mjs` and check that every listed ID is absent from its edition in the tiles. A listed ID that is still present has changed ID. In that case, re-run the script on a bake without the mask and review the diff; a bake that already applies the mask drops the retired IDs from `checks`.
 5. *Re-check.* Re-check only the rows the mask changed, from the fixed Giudecca cameras:
    - the retired outlines of each edition, including the 1913 `plan-baedeker` row;
@@ -305,9 +306,9 @@ The Giudecca lies outside the 1808 cadastre, so the bake carries its modern outl
 - the Ex-Fregnan ranges’ own records (4);
 - the pipeline’s Today estimate (14);
 - the median of the Sacca Fisola estate (3);
-- for Sant’Eufemia, whose one centred record cannot be assigned to a part of the church, the lower median CTRN eaves of the city’s 24 church walls (12.12 m).
+- for Sant’Eufemia, whose one centred record cannot be assigned to a part of the church, the lower median CTRN eaves of the city’s 24 church walls (12.12 m, record 2845238).
 
-Each card lists the CTRN records with their eaves, the one that gives the height first.
+Each card lists the CTRN records with their eaves, the one that gives the height first. The two estimates name the record that gives the median.
 
 The bake’s `dated_surfaces` writes their `height` into `public/city/giudecca-1997.geojson`. The geometry is unchanged, so the stock mask in `scripts/period_city/modern.py` is too.
 

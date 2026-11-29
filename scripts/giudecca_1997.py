@@ -80,9 +80,10 @@ def building_heights():
     centred the lower median of the CTRN records centred in the 1997 outline;
     levels  the pipeline's Today estimate for the shared wall from its OpenStreetMap storey count;
     block   the pipeline's Today estimate from the median surveyed eaves of its block;
-    church  the lower median CTRN eaves of the city's church walls (Sant'Eufemia, whose one centred record cannot be
-            assigned to a part of the church);
-    group   the median of the measured heights of the same group in this layer (the Sacca Fisola estate).
+    church  the lower median CTRN eaves of the city's church walls, with the record that gives it (Sant'Eufemia, whose
+            one centred record cannot be assigned to a part of the church);
+    group   the median of the measured heights of the same group in this layer (the Sacca Fisola estate), with the
+            record or two records in the middle.
     """
     import gzip
     from statistics import median
@@ -93,8 +94,8 @@ def building_heights():
     tags = json.loads(gzip.decompress((ROOT / 'data/period-city/osm-tags.json.gz').read_bytes()))
     survey = {item['id']: (shape(item['geometry']), item['properties'])
               for item in json.loads(gzip.decompress((ROOT / 'data/ctrn-venice.json.gz').read_bytes()))['features']}
-    churches = [entry['height'] for key, entry in today.items() if entry['source'] == 'arpav-ctrn-edifici'
-                and (tags.get(key) or {}).get('tags', {}).get('building') == 'church']
+    churches = sorted((entry['height'], entry['sourceId']) for key, entry in today.items() if entry['source'] == 'arpav-ctrn-edifici'
+                      and (tags.get(key) or {}).get('tags', {}).get('building') == 'church')
 
     def records(ids, first=None):
         ordered = ([first] if first else []) + sorted(i for i in ids if i != first)
@@ -110,7 +111,9 @@ def building_heights():
             heights[item['id']] = dict(heightM=survey[own][1]['gronda'], heightSource='own', heightRecords=records([own]))
             continue
         if item['id'] == 'giudecca-building-osm-410344929':
-            heights[item['id']] = dict(heightM=lower_median(churches), heightSource='church', heightCount=len(churches))
+            value, chosen = lower_median(churches)
+            heights[item['id']] = dict(heightM=value, heightSource='church', heightCount=len(churches),
+                                       heightRecords=records([chosen]))
             continue
         walls = [today[wall] for wall in tile_walls.get(item['id'], []) if wall in today]
         if len(walls) == 1 and walls[0]['source'] == 'arpav-ctrn-edifici':
@@ -132,9 +135,12 @@ def building_heights():
     for item in APPROVED:
         p = item['properties']
         if p['kind'] == 'building' and item['id'] not in heights:
-            group = [heights[other['id']]['heightM'] for other in APPROVED if other['id'] in heights
-                     and other['properties']['name'] == p['name'] and 'heightRecords' in heights[other['id']]]
-            heights[item['id']] = dict(heightM=median(group), heightSource='group', heightCount=len(group))
+            group = sorted((heights[other['id']]['heightM'], heights[other['id']]['heightRecords'][0][0]) for other in APPROVED
+                           if other['id'] in heights and other['properties']['name'] == p['name']
+                           and heights[other['id']]['heightSource'] in ('own', 'wall', 'centred'))
+            middle = group[(len(group) - 1) // 2:len(group) // 2 + 1]
+            heights[item['id']] = dict(heightM=median(value for value, _ in group), heightSource='group', heightCount=len(group),
+                                       heightRecords=records([i for _, i in middle], middle[0][1]))
     return {key: dict(value, heightM=round(value['heightM'], 2)) for key, value in heights.items()}
 
 

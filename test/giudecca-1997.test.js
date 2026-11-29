@@ -42,7 +42,8 @@ test('all approved Giudecca forms keep exact geometry, one edition, and bilingua
     if (p.heightM != null) {
       // The height card names its CTRN records, or the estimate it falls back to, in both languages.
       // The first record listed gives the height; the card lists every record with its eaves.
-      if (p.heightRecords) assert.equal(p.heightRecords[0][1], p.heightSource === 'block' ? p.heightRecords[0][1] : p.heightM, id)
+      if (p.heightSource !== 'block') assert.equal(p.heightRecords?.[0][1] ?? p.heightM, p.heightM, id)
+      if (p.heightSource !== 'levels') assert.ok(p.heightRecords?.length, id)
       for (const [record, eaves] of p.heightRecords ?? []) {
         assert.ok(record && record.length > 0, id)
         assert.ok(featureEvidence('1997', id).attributes.height.note.en.includes(`${record} (${eaves} m)`), id)
