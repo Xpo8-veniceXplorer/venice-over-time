@@ -64,6 +64,9 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
   // Shore lines come from each edition's water and dated ground, with the seams
   // between adjacent water polygons removed (scripts/shore-tiles.mjs). Water lies
   // to their right.
+  // Two garden ponds on the Giudecca (OSM 1232459025 and 1232459031) are modern and stay out of the period editions.
+  /** @type {import('maplibre-gl').FilterSpecification} */
+  const modernPonds = ['!', ['in', ['get', 'id'], ['literal', [1232459025, 1232459031]]]]
   /** @type {import('maplibre-gl').LayerSpecification[]} */
   const waterEdges = [
     {
@@ -193,6 +196,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         type: 'fill',
         source: baseWater,
         'source-layer': 'water',
+        ...(id !== 'today' ? { filter: modernPonds } : {}),
         paint: giudecca ? { 'fill-color': water, 'fill-antialias': false } : { 'fill-color': water, 'fill-outline-color': plain ? water : shore },
       },
       {
@@ -200,7 +204,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         type: 'line',
         source: baseWater,
         'source-layer': 'water',
-        ...(giudecca ? { filter: ['!=', ['get', 'dated'], true] } : {}),
+        ...(giudecca ? { filter: ['all', ['!=', ['get', 'dated'], true], modernPonds] } : id !== 'today' ? { filter: modernPonds } : {}),
         minzoom: 13,
         // The kerbs replace the polygon outline, which also traces open-water seams.
         ...(plain ? { layout: { visibility: 'none' } } : {}),

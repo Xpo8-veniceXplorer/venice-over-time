@@ -7,6 +7,7 @@ import events from '../data/period-city/events.json' with { type: 'json' }
 import eventWays from '../data/period-city/event-ways.json' with { type: 'json' }
 import eventSurfaces from '../data/period-city/event-surfaces.json' with { type: 'json' }
 import post1997 from '../data/period-city/post-1997.json' with { type: 'json' }
+import giudeccaMask from '../data/period-city/giudecca-period-mask.json' with { type: 'json' }
 import { evidenceCards } from '../src/evidence-cards/index.js'
 import { facadeTypeFor, typeFacadeEligible } from '../src/facade-types.js'
 import { featureCard } from '../src/review-reader.js'
@@ -49,8 +50,11 @@ test('a parcel wall appears in 1846–1913 with the grades, height, type and not
     const placeholder = /does not describe this building, so its height is a placeholder/.test(note)
     // A tall building carried back to 1500 or c. 1729 has no record before the 1808 register, so its date is unknown.
     const undated = /No record dates it before the 1808 register/.test(note) && wall.last <= 1
+    // A Giudecca grade record of the period mask can grade an attribute D on its own evidence, as for the Zitelle roof.
+    const masked = giudeccaMask.gradeRecords.find(row => row.id === wall.building_id)?.attributes ?? {}
     for (const attribute of attributes) {
-      const unknown = (attribute === 'height' && placeholder) || (attribute === 'date' && undated)
+      const unknown = (attribute === 'height' && placeholder) || (attribute === 'date' && undated) ||
+        masked[attribute]?.grade === 'D'
       assert.match(wall[attribute + '_grade'], unknown ? /^D$/ : /^[ABC]$/, wall.building_id)
     }
     assert.ok(Object.hasOwn(tileEvidence.records, wall.evidence_id), wall.building_id)
@@ -252,10 +256,10 @@ test('no ordinary wall keeps a placeholder height in 1500–Today outside the do
     }
   }
   assert.deepEqual([...new Set(unexplained)], [])
-  // The held Giudecca walls keep their massing in every edition, and the bake records why.
-  for (const era of ['1500', 'c1729', '1846', 'c1886', '1913']) {
-    for (const id of ['osm-20804210-9012c7bd7c0d2a73', 'osm-20804210-f6726d0537930a01']) {
-      assert.equal(overrides.storeyRuleExceptions[era][id], 'held', `${era} ${id}`)
+  // The held Giudecca walls keep their massing wherever the period mask keeps them, and the bake records why.
+  for (const id of ['osm-20804210-9012c7bd7c0d2a73', 'osm-20804210-f6726d0537930a01']) {
+    for (const [era, decision] of Object.entries(giudeccaMask.heldOutlines[id])) {
+      assert.equal(overrides.storeyRuleExceptions[era]?.[id], decision === 'keep' ? 'held' : undefined, `${era} ${id}`)
     }
   }
   // The pipeline heights replace every other placeholder in 1997 and Today.
@@ -268,7 +272,9 @@ test('no ordinary wall keeps a placeholder height in 1500–Today outside the do
     // fell in 1774, so the site record grades their height D.
     const proxy = /stand in for the earlier Benedictine complex|stands in for the earlier one/
       .test(tileEvidence.records[wall.evidence_id]?.note.en)
-    assert.equal(wall.height_grade, proxy && wall.last <= 1 ? 'D' : 'C', wall.building_id)
+    // A Giudecca grade record of the period mask can grade the height D on its own evidence.
+    const masked = giudeccaMask.gradeRecords.find(row => row.id === wall.building_id)?.attributes.height?.grade === 'D'
+    assert.equal(wall.height_grade, (proxy && wall.last <= 1) || masked ? 'D' : 'C', wall.building_id)
     assert.ok(wall.last <= 5, wall.building_id)
     if (wall.height_method === 'footprint-area') assert.ok([2, 3, 4].map(n => n * 3.1).some(h => Math.abs(h - wall.height) < 0.01) ||
       (wall.first === 0 && Math.abs(wall.height - 6.2) < 0.01), wall.building_id)

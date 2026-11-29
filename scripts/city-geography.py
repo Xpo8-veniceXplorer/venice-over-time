@@ -1390,6 +1390,45 @@ def bi(en, it):
     return {'en': en, 'it': it}
 
 
+def giudecca_grades(evidence, mask):
+    """The Giudecca grade records of the period mask: each listed edition of a wall keeps its record and takes the
+    record's grade, sources and note for the attributes it lists (docs/period-city.md#giudecca-period-mask)."""
+    for identifier, source in mask['gradeSources'].items():
+        evidence.cite(identifier, source['title']['en'], source['url'])
+    eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
+    records = {row['id']: row for row in mask['gradeRecords']}
+    current = {}
+    for item in buildings:
+        props = item['properties']
+        if props['tier'] != 'wall' or props['building_id'] not in records:
+            continue
+        for variant in bake.variants(props):
+            for edition in range(variant['first'], variant['last'] + 1):
+                current.setdefault((props['building_id'], edition), {**props, **variant})
+    plan = defaultdict(dict)
+    for identifier, row in records.items():
+        for era in row['editions']:
+            edition = eras.index(era)
+            wall = current.get((identifier, edition))
+            if wall is None:
+                raise ValueError(f'Giudecca grade record without a wall: {identifier} in {era}')
+            record = evidence.records[wall['evidence_id']]
+            sources, notes = dict(record['sources']), dict(record.get('notes') or {})
+            for attribute, change in row['attributes'].items():
+                sources[attribute] = sorted({evidence.source(item) for item in change['sources']})
+                notes[attribute] = change['note']
+            key = evidence.registered('gz', record['kind'], record['note'], sources, notes)
+            values = {attribute: wall[attribute + '_grade'] for attribute in bake.ATTRIBUTES}
+            changes = dict(evidence_id=key, **bake.grades(values, **{attribute: change['grade']
+                                                                   for attribute, change in row['attributes'].items()}))
+            if 'height' in row:
+                # The Zitelle keep each edition's pipeline height_source, so the reader shows the record's height note.
+                changes.update(height_method='arpav-ctrn-edifici', survey_eaves_m=row['height'],
+                               height_source_id=','.join(row['attributes']['height']['surveyIds']))
+            plan[identifier][edition] = (changes, row.get('height', wall['height']))
+    return plan
+
+
 def lost_buildings(evidence, pipelines):
     """The lost buildings of Piazza San Marco traced for 1500 and c. 1729. Each stands as a wall with its traced height,
     roof form and grades, and cuts the roof units it meets (docs/period-city.md#lost-buildings-of-piazza-san-marco)."""
@@ -1610,6 +1649,12 @@ if __name__ == '__main__':
     for row in json.loads((ROOT / 'data/period-city/giudecca-plan-retirements.json').read_text())['retirements']:
         for identifier in row['ids']:
             plan_retired[identifier].add(eras.index(row['edition']))
+    # The Giudecca period mask: outlines on open ground in each edition's registered plan, and the bunker, boat store,
+    # greenhouse and held-wall decisions (docs/period-city.md#giudecca-period-mask).
+    giudecca_mask = json.loads((ROOT / 'data/period-city/giudecca-period-mask.json').read_text())
+    for row in giudecca_mask['retirements']:
+        for identifier in row['ids']:
+            plan_retired[identifier].add(eras.index(row['edition']))
     bake.retire(buildings, plan_retired)
     dorsoduro = json.loads((ROOT / 'data/district-work/dorsoduro-1846-dispositions.json').read_text())
     omit_stock(dorsoduro['sites'], 2)
@@ -1671,7 +1716,7 @@ if __name__ == '__main__':
     with gzip.open(ROOT / 'data/period-city/parcels-1846.geojson.gz', 'rt') as source:
         parcel_sources = json.load(source)['sources']
     palace = doges_palace(evidence)
-    evidence.write({**modern_sources, **blocks.pop('sources'), **parcel_sources})
+    catalogue = {**modern_sources, **blocks.pop('sources'), **parcel_sources}
     classes = {**blocks.pop('byEdition'), **parcels.pop('byEdition')}
     frozen = bake.freeze_draws(buildings, classes, project)
     # One pass gives the carried-back and storey-rule walls their values in 1500–1913, so equal runs stay joined.
@@ -1682,6 +1727,9 @@ if __name__ == '__main__':
     bake.restyle(buildings, plan)
     attach_san_giorgio_campanile(campanile)
     bake.restyle(buildings, palace)
+    # The Giudecca grade records come last, so nothing overwrites them, and their keys are written with the rest.
+    bake.restyle(buildings, giudecca_grades(evidence, giudecca_mask))
+    evidence.write(catalogue)
     mark_superseded(ROOT, bake.restyled_runs(plan), modern['omitted'])
     bake.write_overrides(classes, blocks, parcels, bespoke, modern, carried_back, event_water,
                          {edition: len(footprints) for edition, footprints in omitted_footprints.items()},

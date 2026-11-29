@@ -196,12 +196,18 @@ export function shoreLines(water, surfaces) {
   return lines
 }
 
-/** @param {string} file @returns {Point[][][]} */
-function waterTile(file) {
+// Two garden ponds on the Giudecca (OSM 1232459025 and 1232459031) are modern and stay out of the period editions,
+// as in the city style's water layer.
+const modernPonds = new Set([1232459025, 1232459031])
+
+/** @param {string} file @param {boolean} [period] @returns {Point[][][]} */
+function waterTile(file, period = false) {
   if (!existsSync(file)) return []
   const layer = new VectorTile(new Pbf(readFileSync(file))).layers.water
   if (!layer) return []
-  return Array.from({ length: layer.length }, (_, i) => layer.feature(i).loadGeometry())
+  return Array.from({ length: layer.length }, (_, i) => layer.feature(i))
+    .filter(feature => !period || !modernPonds.has(Number(feature.properties.id)))
+    .map(feature => feature.loadGeometry())
 }
 
 /** @type {Map<string, any>} */
@@ -294,7 +300,7 @@ if (argv[1] && import.meta.url === pathToFileURL(argv[1]).href) {
           const tile = `${z}/${x}/${y}.pbf`
           const base = id === '1997' && giudeccaWaterTile(z, x, y)
             ? join(root, 'city', 'giudecca-1997-water', tile) : join(root, 'modern', tile)
-          const lines = shoreLines(waterTile(base), tileSurfaces(ground, z, x, y))
+          const lines = shoreLines(waterTile(base, id !== 'today'), tileSurfaces(ground, z, x, y))
           const features = lines.length ? [{ type: 2, geometry: lines, tags: {} }] : []
           const path = join(output, id, tile)
           mkdirSync(dirname(path), { recursive: true })

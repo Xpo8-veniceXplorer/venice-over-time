@@ -113,8 +113,9 @@ test('the 1846 omission removes entire walls and vector roof tiers while retaini
   const active = (properties, edition) => properties.first <= edition && edition <= properties.last
   for (const id of packet.omitStock) {
     const found = tiles.filter(properties => properties.building_id === id)
-    // The two Palada garden proxies are withheld through c. 1863.
-    const nextEdition = id === 'osm-19269850-a206ae60ff3cfe4c' ? 3 : 4
+    // The two Palada garden proxies are withheld through c. 1863. The period mask retires one of them in c. 1863 and
+    // c. 1886 as well, so it stands again only from 1913 (data/period-city/giudecca-period-mask.json).
+    const nextEdition = id === 'osm-19269850-a206ae60ff3cfe4c' ? 5 : 4
     assert.ok(found.some(properties => properties.tier === 'wall' && active(properties, nextEdition)), id)
     assert.ok(found.some(properties => properties.tier === 'roof' && active(properties, nextEdition)), id)
     assert.ok(!found.some(properties => active(properties, 2)), id)
