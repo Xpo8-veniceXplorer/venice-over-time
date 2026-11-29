@@ -26,7 +26,8 @@ import { noFacade, ordinarySources } from './stock-sources.js'
  *   door: Opening & {every: number}, stringCourses: boolean,
  *   trim: {material: keyof typeof data.trimMaterials, firstYear: number, width: number},
  *   grade: 'C', sourceIds: (keyof typeof data.sources)[]}} FacadeRule */
-/** @typedef {'tiles' | 'height' | 'arsenale-1808' | 'arsenale-shed'} TypeBasis */
+/** @typedef {'arsenale-1808' | 'arsenale-footprint' | 'arsenale-basin' | 'arsenale-shed'} ArsenaleBasis */
+/** @typedef {'tiles' | 'height' | ArsenaleBasis} TypeBasis */
 
 /** @type {FacadeType[]} */
 export const facadeTypeIds = ['casa', 'casa-a-schiera', 'palazzetto', 'palazzo', 'institutional', 'industrial']
@@ -88,6 +89,12 @@ export function inferFacadeType(properties) {
 const houseTypes = new Set(['casa', 'casa-a-schiera', 'palazzetto', 'palazzo'])
 const arsenalePolygons = arsenale.precinct.geometry.coordinates
 const arsenaleSheds = new Set(arsenale.sheds.map(({ id }) => id))
+// Walls whose anchor lies outside the precinct, decided one by one from their footprint or the 1808 basin they stand on.
+/** @type {Map<string, ArsenaleBasis>} */
+const arsenaleListed = new Map([
+  ...arsenale.footprintWalls.map(({ id }) => /** @type {[string, ArsenaleBasis]} */ ([id, 'arsenale-footprint'])),
+  ...arsenale.basinWalls.map(({ id }) => /** @type {[string, ArsenaleBasis]} */ ([id, 'arsenale-basin'])),
+])
 
 /** @param {number[][]} ring @param {number} x @param {number} y */
 function inRing(ring, x, y) {
@@ -106,11 +113,13 @@ function inPolygon([outer, ...holes], x, y) {
 }
 
 /** Why a 1997 or Today pipeline wall is an Arsenale workshop, if it is one. @param {Record<string, unknown>} properties
- * @returns {'arsenale-1808' | 'arsenale-shed' | undefined} */
+ * @returns {ArsenaleBasis | undefined} */
 export function arsenaleBasis(properties) {
   const { building_id: id, building_lon: x, building_lat: y, height_source: source } = properties
   if (!arsenale.heightSources.includes(String(source))) return undefined
   if (arsenaleSheds.has(String(id))) return 'arsenale-shed'
+  const listed = arsenaleListed.get(String(id))
+  if (listed) return listed
   return typeof x === 'number' && typeof y === 'number' && arsenalePolygons.some(polygon => inPolygon(polygon, x, y))
     ? 'arsenale-1808' : undefined
 }
@@ -152,6 +161,14 @@ const basisNotes = {
     en: 'The city tiles give this wall a house type, the pipeline’s fallback when no OpenStreetMap building with a stated class matches the whole outline. Its anchor lies inside the Arsenale precinct of the 1808 register (the parcels its map labels “Cantieri”, “Cantieri dell’Arsenale”, “Arsenale” and “Fabrica de’ Cordami”, and the Arsenale entry, Sommarioni reg. 6bis, p. 213), so it takes the industrial type.',
     it: 'Le tessere della città assegnano a questo muro un tipo abitativo, il ripiego della pipeline quando nessun edificio di OpenStreetMap con una classe dichiarata corrisponde all’intera sagoma. Il suo punto di riferimento ricade nel recinto dell’Arsenale del catasto del 1808 (le particelle che la mappa indica come «Cantieri», «Cantieri dell’Arsenale», «Arsenale» e «Fabrica de’ Cordami» e la voce Arsenale, Sommarioni reg. 6bis, p. 213), perciò ha il tipo industriale.',
   },
+  'arsenale-footprint': {
+    en: 'The city tiles give this wall a house type, the pipeline’s fallback when no OpenStreetMap building with a stated class matches the whole outline. Its anchor lies just outside the Arsenale precinct of the 1808 register, but most of its footprint lies inside it (the parcels its map labels “Cantieri”, “Cantieri dell’Arsenale”, “Arsenale” and “Fabrica de’ Cordami”, and the Arsenale entry, Sommarioni reg. 6bis, p. 213), so it takes the industrial type.',
+    it: 'Le tessere della città assegnano a questo muro un tipo abitativo, il ripiego della pipeline quando nessun edificio di OpenStreetMap con una classe dichiarata corrisponde all’intera sagoma. Il suo punto di riferimento cade appena fuori dal recinto dell’Arsenale del catasto del 1808, ma la maggior parte della sua impronta vi ricade (le particelle che la mappa indica come «Cantieri», «Cantieri dell’Arsenale», «Arsenale» e «Fabrica de’ Cordami» e la voce Arsenale, Sommarioni reg. 6bis, p. 213), perciò ha il tipo industriale.',
+  },
+  'arsenale-basin': {
+    en: 'The city tiles give this wall a house type, the pipeline’s fallback when no OpenStreetMap building with a stated class matches the whole outline. Its anchor lies on a basin inside the Arsenale that the 1808 register maps as water of the state shipyards (the “Cantieri” water, geometry 15800), and OpenStreetMap maps it as a building, not a vessel, so it takes the industrial type.',
+    it: 'Le tessere della città assegnano a questo muro un tipo abitativo, il ripiego della pipeline quando nessun edificio di OpenStreetMap con una classe dichiarata corrisponde all’intera sagoma. Il suo punto di riferimento ricade su una darsena interna all’Arsenale che il catasto del 1808 registra come acqua dei cantieri dello Stato (l’acqua «Cantieri», geometria 15800), e OpenStreetMap lo registra come edificio, non come imbarcazione, perciò ha il tipo industriale.',
+  },
   'arsenale-shed': {
     en: 'The city tiles give this wall a house type, the pipeline’s fallback when no OpenStreetMap building with a stated class matches the whole outline. It is the Arsenale’s Lamierini shed (OpenStreetMap way 138801197), which a published account of its 1996–1997 conversion describes as brick workshop sheds, so it takes the industrial type.',
     it: 'Le tessere della città assegnano a questo muro un tipo abitativo, il ripiego della pipeline quando nessun edificio di OpenStreetMap con una classe dichiarata corrisponde all’intera sagoma. È il capannone Lamierini dell’Arsenale (OpenStreetMap, way 138801197), che un resoconto pubblicato del recupero del 1996–1997 descrive come capannoni in laterizio per officine, perciò ha il tipo industriale.',
@@ -160,6 +177,8 @@ const basisNotes = {
 /** @type {Partial<Record<TypeBasis, import('./period-materials.js').SourceId[]>>} */
 const basisSources = {
   'arsenale-1808': [/** @type {import('./period-materials.js').SourceId} */ (arsenale.precinct.sourceId)],
+  'arsenale-footprint': arsenale.footprintWalls.map(({ sourceId }) => /** @type {import('./period-materials.js').SourceId} */ (sourceId)),
+  'arsenale-basin': [...new Set(arsenale.basinWalls.map(({ sourceId }) => /** @type {import('./period-materials.js').SourceId} */ (sourceId)))],
   'arsenale-shed': arsenale.sheds.map(({ sourceId }) => /** @type {import('./period-materials.js').SourceId} */ (sourceId)),
 }
 

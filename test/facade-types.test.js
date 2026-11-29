@@ -315,11 +315,11 @@ test('Arsenale workshops in 1997 and Today take the industrial type from the 180
       assert.ok(facade.sourceIds.includes(source), id)
       assert.match(periodAppearanceSources[source].url, /^https:\/\//)
     }
-    // Every wall the rule retypes is drawn. Walls just outside the precinct, and on its 1808 water, keep the type the tiles assign.
+    // Every wall the rule retypes is drawn. Unlisted walls just outside the precinct keep the type the tiles assign.
     const retyped = walls(edition).filter(p => facadeTypeFor(p).basis !== 'tiles' && facadeTypeFor(p).basis !== 'height')
-    assert.equal(new Set(retyped.map(p => p.building_id)).size, 27, eraId)
+    assert.equal(new Set(retyped.map(p => p.building_id)).size, 31, eraId)
     assert.ok(retyped.every(p => typeFacadeEligible(eraId, p) && ['casa', 'casa-a-schiera', 'palazzetto', 'palazzo'].includes(p.facade_type)))
-    for (const id of ['osm-20716090-0feffb13a178ad24', 'osm-20716090-37d80b74521ccf3c', 'osm-20716090-c262accf95cabd37']) {
+    for (const id of ['osm-20716090-0feffb13a178ad24', 'osm-20716090-37d80b74521ccf3c', 'osm-20716090-58e9a2a9e5507597']) {
       assert.deepEqual(facadeTypeFor(wallOf(id, edition)), { type: 'casa', basis: 'tiles' }, id)
     }
     // A wall the tiles already type inside the precinct, such as the Artiglieria, keeps that type.
@@ -379,8 +379,8 @@ test('the Arsenale precinct takes in the other 1808 Arsenale parcels and leaves 
       assert.deepEqual(facadeTypeFor(wall), { type: 'industrial', basis: 'arsenale-1808' }, label)
       assert.equal(typeFacadeFor(eraId, wall).value, 'industrial', label)
     }
-    // Just outside: the anchor lies 0.24 m off the precinct, on the 1808 basin way/4246.
-    assert.deepEqual(facadeTypeFor(wallOf('osm-20716090-a1da50a6870f6be8', edition)), { type: 'casa', basis: 'tiles' })
+    // Just outside: the anchor lies 5.18 m off the "Cantieri dell'Arsenale" parts, on the 1808 canal way/3985.
+    assert.deepEqual(facadeTypeFor(wallOf('osm-20716090-7f2a12080156946e', edition)), { type: 'casa', basis: 'tiles' })
   }
   // A wall anchored on the basin way/3035, which the precinct encloses as a hole, is outside it.
   const [[outer, basin]] = arsenale.precinct.geometry.coordinates
@@ -392,6 +392,37 @@ test('the Arsenale precinct takes in the other 1808 Arsenale parcels and leaves 
   assert.ok(inside(outer, water.building_lon, water.building_lat) && inside(basin, water.building_lon, water.building_lat))
   assert.equal(arsenaleBasis(water), undefined)
   assert.deepEqual(facadeTypeFor(water), { type: 'casa', basis: 'tiles' })
+})
+
+test('Arsenale walls decided by footprint or on the 1808 basin take the industrial type and the submarine waits for the bake', () => {
+  const tiles = [35016, 35017].flatMap(x => [23461, 23462].flatMap(y => buildingTile({ x, y, z: 16 })))
+  const wallOf = (id, edition) => tiles.find(({ properties: p }) => p.building_id === id && p.tier === 'wall' && p.base === 0 &&
+    p.first <= edition && edition <= p.last)?.properties
+  const decided = [
+    ...arsenale.footprintWalls.map(({ id }) => [id, 'arsenale-footprint']),
+    ...arsenale.basinWalls.map(({ id }) => [id, 'arsenale-basin']),
+  ]
+  assert.deepEqual(decided.map(([id]) => id), ['osm-20716090-87554dd1f3c183a7', 'osm-20716090-a1da50a6870f6be8',
+    'osm-20716090-efebd6483157eb08', 'osm-20716090-c262accf95cabd37'])
+  for (const [eraId, edition] of [['1997', 6], ['today', 7]]) {
+    for (const [id, basis] of decided) {
+      const wall = wallOf(id, edition)
+      // The anchor lies outside the precinct, so only the listed decision retypes the wall.
+      assert.equal(wall?.facade_type, 'casa', id)
+      assert.deepEqual(facadeTypeFor(wall), { type: 'industrial', basis }, id)
+      const facade = typeFacadeFor(eraId, wall)
+      assert.equal(facade.value, 'industrial', id)
+      assert.ok(facade.sourceIds.includes('domestic-1808-sommarioni'), id)
+    }
+    // The submarine S 513 on the same basin is not a building; its wall waits for the bake (recheck-2 bakeCorrections[0]).
+    assert.deepEqual(facadeTypeFor(wallOf('osm-20716090-5741f082a3b88fbe', edition)), { type: 'casa', basis: 'tiles' })
+  }
+  for (const locale of ['en', 'it']) {
+    const tana = featureCard('today', 'ordinary-building', locale, wallOf('osm-20716090-87554dd1f3c183a7', 7))
+    assert.ok(tana.includes(locale === 'en' ? 'most of its footprint' : 'la maggior parte della sua impronta'), locale)
+    const basin = featureCard('1997', 'ordinary-building', locale, wallOf('osm-20716090-c262accf95cabd37', 6))
+    assert.ok(basin.includes(locale === 'en' ? 'not a vessel' : 'non come imbarcazione'), locale)
+  }
 })
 
 test('an evidence card about a chimney leaves the wall its generated façade', () => {
