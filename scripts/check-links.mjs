@@ -106,13 +106,19 @@ stdout.write(`${cited.size} URLs from ${new Set([...cited.values()].flatMap(wher
 const headers = { 'user-agent': userAgent, accept: '*/*' }
 /** @type {Map<string, number>} The time each host may next be asked. */
 const nextTurn = new Map()
+/** @type {Map<string, number>} The time a host asked, with Retry-After, to be left alone until. */
+const heldUntil = new Map()
 
 /** Wait for a host's turn. Every request waits, each redirect included, and a host's turns are perHostDelay apart. */
 async function turn(host) {
-  const now = Date.now()
-  const at = Math.max(now, nextTurn.get(host) ?? 0)
-  nextTurn.set(host, at + perHostDelay)
-  if (at > now) await sleep(at - now)
+  for (;;) {
+    const now = Date.now()
+    const at = Math.max(now, nextTurn.get(host) ?? 0, heldUntil.get(host) ?? 0)
+    nextTurn.set(host, at + perHostDelay)
+    if (at > now) await sleep(at - now)
+    // A hold that began while this request waited sends it to the back, behind the hold.
+    if ((heldUntil.get(host) ?? 0) <= Date.now()) return
+  }
 }
 
 /** Open a URL and read only its status, following up to ten redirects. @returns {Promise<Result>} */
@@ -176,7 +182,7 @@ await Promise.all(Array.from({ length: hostsAtOnce }, async () => {
       // The host that answered is held for the wait. A server that asks for more than two minutes is not asked again.
       if (wait <= 120000) {
         const host = new URL(result.final ?? url).host
-        nextTurn.set(host, Math.max(nextTurn.get(host) ?? 0, Date.now() + wait))
+        heldUntil.set(host, Math.max(heldUntil.get(host) ?? 0, Date.now() + wait))
         result = await open(url)
       }
       results.push(result)

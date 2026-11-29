@@ -76,6 +76,9 @@ function layerFeatures(eraId) {
   })
 }
 
+// The 1913 Castello inspector records. The reader opens the record of a water feature it names (featureCard).
+const castello1913Inspector = readJson('data/district-work/castello-1913-inspector.json')
+
 // The published district tracings by area, as the reader loads them (src/district-tracings.js).
 const tracings = new Map([...traceAssets(readPublishedTracings(readJson('data/tracing-publication.json'),
   file => read('data/district-work/' + file).toString()))]
@@ -140,6 +143,11 @@ test('every city landmark, detailed site, map-layer feature, tracing, roof fitti
     }
     for (const { trace, sources } of tracesIn(edition)) {
       for (const gap of gaps(trace.grades, trace.sourceIds, key => Object.hasOwn(sources, key))) failures.push(`${eraId} ${trace.id}: ${gap}`)
+    }
+  }
+  for (const record of castello1913Inspector.records) {
+    for (const gap of gaps(record.grades, record.sourceIds, key => Object.hasOwn(castello1913Inspector.sources, key))) {
+      failures.push(`1913 ${record.id}: ${gap}`)
     }
   }
   // Chimneys and altane: each form in each edition, the chimneys Carpaccio depicts and the Dieci Savi chimney.
@@ -285,6 +293,11 @@ test('reader cards show six grades and a source link, apart from the frozen card
     for (const { layer, properties } of layerFeatures(eraId)) pick(eraId, layer, properties)
     for (const id of cityRecordIds(eraId)) pick(eraId, 'city-landmark', { id })
     pick(eraId, 'city-water', { id: 'modern-water' })
+    if (eraId === '1913') {
+      for (const { modernWaterId } of castello1913Inspector.records.filter(record => record.modernWaterId)) {
+        pick(eraId, 'city-water', { id: modernWaterId })
+      }
+    }
     for (const { trace, sources } of tracesIn(edition)) check(`${eraId} ${trace.id}`, traceCard(eraId, trace, sources, 'en'))
   }
   check(`${bovolo.edition} bovolo-courtyard`, bovoloCard('en'))
