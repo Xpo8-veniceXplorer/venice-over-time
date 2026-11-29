@@ -56,6 +56,10 @@ test('the Santa Croce palaces follow their dated sources in 1500 and c. 1729', (
       assert.ok(evidence.records[p.evidence_id].notes[attribute].en.length > 40, attribute)
     }
     assert.match(evidence.records[p.evidence_id].notes.footprint.en, /nearly square around a central court/)
+    // The card names the palace's own form rather than the generic carried-back heading (bake-i4-corrections.json).
+    assert.equal(evidence.records[p.evidence_id].kind, 'period-plan')
+    assert.match(featureCard('1500', 'ordinary-building', 'en', p), /Palace drawn in its period plan/)
+    assert.match(featureCard('1500', 'ordinary-building', 'it', p), /Palazzo disegnato nella sua pianta d’epoca/)
   }
   for (const edition of [1, 5]) {
     const present = walls(mocenigo, edition)

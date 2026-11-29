@@ -1289,7 +1289,8 @@ def mocenigo_1500(footprint, evidence, pipelines):
             'en': 'The Musei Civici identify the palace in de’ Barbari’s view of 1500. The atlas has not matched it in the woodcut itself, so the date is inferred from that reading.',
             'it': 'I Musei Civici riconoscono il palazzo nella veduta di de’ Barbari del 1500. L’atlante non lo ha individuato direttamente nella xilografia, quindi la data è dedotta da quella lettura.'},
     }
-    key = evidence.key('c', 'persisted', note, {
+    # The card is headed as a palace drawn in its period plan, not as a building carried back (santa-croce-1500 re-check after I3).
+    key = evidence.key('c', 'period-plan', note, {
         'position': ['de-barbari-1500', 'mocenigo-muve'], 'footprint': ['mocenigo-muve', 'openstreetmap'],
         'height': ['epfl-1808', *unit['sources']['height']], 'roof': bake.TYPOLOGY,
         'appearance': ['mocenigo-muve', 'mocenigo-wikipedia', *bake.TYPOLOGY], 'date': ['de-barbari-1500', 'mocenigo-muve']},
