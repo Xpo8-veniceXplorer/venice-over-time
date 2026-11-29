@@ -4372,7 +4372,7 @@
             "height": 7824,
             "image": "https://asvenezia.jarvis.memooria.org/images/iiif/db/919315c8-3292-4140-b4f0-7da43a2b075f"
           },
-          "extent": "The sheet draws buildings only at the Salute–Dogana tip and along the Rio della Salute. The nine points span about 117 × 196 m on the ground. The fit hull covers the Rio della Salute and the Seminario. The Dogana block east of its west corner lies outside it and is unchecked, and the rest of the sheet shows water.",
+          "extent": "The sheet draws buildings only at the Salute–Dogana tip and along the Rio della Salute. The nine points span about 117 × 196 m on the ground. The fit hull extends along the Rio della Salute to the Seminario cloister centroid. The Dogana block east of its west corner lies outside it and is unchecked, and the rest of the sheet shows water.",
           "method": "Corners picked on native-resolution IIIF crops, in the full-resolution pixel frame. Candidate corners were proposed from ARPAV block outlines and kept only where the sheet draws the same corner. Fit points are the picks on the convex hull of all picks; every other pick is held out. Courtyard points are centroids of the picked corners and of the named ARPAV vertices. Ground vertices are ARPAV unit:part.ring.vertex keys from the WMS KML output.",
           "pointFile": "data/survey-registrations/ASVE_MA_003284.json",
           "fitIds": [
