@@ -219,18 +219,18 @@ The two causes I2 left not applied ([outcome record](../public/reviews/district-
 1. In `san_giorgio_1997()` of `scripts/city-geography.py`, start the model at slot 2, the first slot after `san-giorgio-campanile-rebuilt`:
    - select the stock tower walls that stand in slot 2, not slot 6;
    - give the stock parts `ordinary_variants` that end at slot 1, so the stock tower still stands in for the earlier tower in 1500 and c. 1729.
-2. In `add_part`, keep one geometry per part and tier, with `first=2, last=7`. Split the editions with `ordinary_variants=[{first: 2, last: 5}, {first: 6, last: 7}]`. Do not add a second copy of each part: at z12 and z13, `spireHeights()` in `scripts/tile-city.mjs` stacks the spire tiers by base before it expands the variants, so a duplicate base would leave a tier with no height. Keep the 1997 stone and cladding colours. The 6–7 variant adds nothing, so 1997 and Today keep their properties.
-3. The model is built before `evidence = bake.Evidence()` and `carryback = bake.Carryback(pipelines, evidence)` exist. After the `Carryback` is created:
+2. In `add_part`, keep one geometry per part and tier, with `first=2, last=7` and no `ordinary_variants` yet. Do not add a second copy of each part. At z12 and z13, `spireHeights()` in `scripts/tile-city.mjs` stacks the spire tiers by base before it expands variants, so a duplicate base would leave a tier with no height. Keep the 1997 stone and cladding colours.
+3. The model is built before `evidence = bake.Evidence()` and `carryback = bake.Carryback(pipelines, evidence)` exist. Before `evidence.write()`, after the `Carryback` is created:
    - register Mazzoleni’s sheets R0000084 and R0000083 with `evidence.cite()`, because the bake’s `REGISTRY` and `REFERENCES` do not list them (the reader knows R0000083 as `san-giorgio-mazzoleni-transverse`);
    - register the model’s record with `evidence.key('k', …)`, citing those sheets for height and roof;
-   - merge `carryback.campanile(key, 2)` into the 2–5 variant of every model part.
+   - keep the result of `carryback.campanile(key, 2)`.
 
    For an edition after the event, `campanile()` returns:
    - the evidence record with Levi’s note on the 1791 tower;
    - `event_ids: san-giorgio-campanile-rebuilt`;
    - position, footprint, height and roof C, appearance D, and the event’s date grade B.
 
-   [`roofscape-build.py`](../scripts/roofscape-build.py) carries a variant’s evidence onto the tapered roof.
+   Attach the variants only after the final `bake.restyle(buildings, plan)` and before `persist()` writes the intermediate buildings. Give every part with `height_source: san-giorgio-1970-local-model` the `ordinary_variants` `[{first: 2, last: 5, …campanile changes}, {first: 6, last: 7}]`. The variants must wait for that last pass: the carry-back plans the stock tower’s 1500 and c. 1729 runs under the same building IDs, and `restyle()` splits into separate geometries any feature with those IDs that already has `ordinary_variants`. The 6–7 variant adds nothing, so 1997 and Today keep their properties. [`roofscape-build.py`](../scripts/roofscape-build.py) carries a variant’s evidence onto the tapered roof.
 4. Make three reader changes:
    - In `src/city-style.js`, widen `towers` from 1997 and Today to 1846–Today, so the spire and belfry tiers draw in 1846–1913.
    - In the roof picker of `src/engraving.js`, let a roof range that carries its own `surface` take the `review` branch in c. 1863 and c. 1886 too. Today the c. 1863 branch returns the wall’s tags without the taper’s `height_source`, and c. 1886 returns nothing for any range but parcel 2091.
