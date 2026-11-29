@@ -59,7 +59,9 @@ LAND_FORMS = [
         (12.3862,45.5469),(12.3918,45.5457),(12.3978,45.5453),(12.4013,45.5457),
         (12.4024,45.5484),(12.3994,45.5511),(12.3926,45.5523),(12.3865,45.5509),
     ]),
-    ("torcello-delta", "Torcello and Sile delta", "Delta del Sile e di Torcello", "north2017 north1983 rivers", (-.19,-.13,.02,.19,.32,.38), [
+    # The Sile turned the medieval delta into fresh marsh (docs/early-lagoon.md, Rivers), so c. 1200
+    # and c. 1346 sit in the marsh band at working water. 1500 keeps its earlier dry value.
+    ("torcello-delta", "Torcello and Sile delta", "Delta del Sile e di Torcello", "north2017 north1983 rivers", (-.19,-.13,.02,.19,.15,.20,.38), [
         (12.381,45.52),(12.397,45.512),(12.409,45.499),(12.431,45.491),(12.445,45.493),
         (12.445,45.507),(12.438,45.516),(12.416,45.528),(12.403,45.527),
     ]),
@@ -121,8 +123,10 @@ LAND_FORMS = [
         (12.342,45.452),(12.349,45.447),(12.358,45.449),(12.363,45.456),(12.359,45.462),
         (12.348,45.464),(12.343,45.46),
     ]),
-    # Keep the shoals between the c. 840 islands below the low water plane.
-    ("rivoalto-flats", "Rivoalto tidal flats", "Piane di marea di Rivoalto", "central1999 central2017 cassiodorus", (-.21,-.12,.04,-.26,.38,.45), [
+    # Keep the shoals between the c. 840 islands below the low water plane. In c. 1200 and c. 1346
+    # the flats stay below working water too: the dated built ground below carries the town.
+    # 1500 keeps its earlier dry value.
+    ("rivoalto-flats", "Rivoalto tidal flats", "Piane di marea di Rivoalto", "central1999 central2017 cassiodorus", (-.21,-.12,.04,-.26,-.20,-.15,.45), [
         (12.305,45.444),(12.309,45.432),(12.322,45.427),(12.341,45.427),(12.353,45.432),
         (12.366,45.432),(12.37,45.442),(12.357,45.449),(12.338,45.451),(12.321,45.451),
     ]),
@@ -249,8 +253,8 @@ LAND_FORMS = [
 # Ground inside the dated edges of built ground (data/period-city/medieval-edges.json)
 # that the proxies above leave wet at working water. The edges take precedence, so
 # build.py lays this cell over that ground, leaving the dated waterways and marshes
-# of the site packet. Its height is that of the Rivoalto tidal flats in the same
-# edition: land at low and working water, marsh at high water.
+# of the site packet. Its schematic height is land at low and working water and
+# marsh at high water.
 BUILT_GROUND = ("built-ground", "Built ground of the dated edge", "Suolo edificato del limite datato",
                 "medieval-edges central2017 central1999", (None,None,None,None,.38,.45,None))
 EDGES = json.loads(

@@ -328,6 +328,22 @@ test('inside the dated edges the terrain is dry at low and working water, except
   }
 })
 
+test('no house or open plot of the block groups reaches into wet terrain at low or working water', () => {
+  for (const era of eras) {
+    const units = blocks[era].features.filter(({ properties }) => ['roof-unit', 'open-plot'].includes(properties.kind))
+    for (const water of /** @type {const} */ (['low', 'working'])) {
+      const wet = cellIndex(earlyLandscape(era, water).features.filter(({ properties }) => properties.classification !== 'land')
+        .flatMap(({ geometry }) => shapes(geometry)))
+      for (const { properties, geometry } of units) {
+        for (const corner of shapes(geometry).flatMap(({ rings }) => rings[0])) {
+          // Allow 1 m for the rounding where a footprint meets the shore.
+          assert.ok(depth(corner, wet(corner)) <= 1, `${era} / ${water}: ${properties.id} at ${lonlat(corner)}`)
+        }
+      }
+    }
+  }
+})
+
 test('the houses in the old Olivolo channel are restored on built ground', () => {
   // The regional Olivolo tidal channel of data/early-lagoon/landforms.py, 215 m wide.
   const channel = [[12.347, 45.450], [12.346, 45.443], [12.350, 45.436], [12.359, 45.43], [12.376, 45.44]].map(metric)

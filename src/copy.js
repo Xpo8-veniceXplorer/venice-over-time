@@ -103,7 +103,7 @@ export const copy = {
       rivoalto421: {
         area: 'Around the future sites of Rialto, San Marco and Olivolo, the map shows a schematic tidal landscape. The channel routes are illustrative and the shoreline error is unknown. Local dating evidence for the 14 modeled cells is unavailable. The model shows no buildings or settlement structures here.',
         sensitivity: 'Local model sensitivity in Rivoalto · 4.59 km²',
-        outlines: 'Dashed outlines mark whole cells whose terrain class changes between the low and high scenarios.',
+        outlines: 'Under Inspect the reconstruction, dashed outlines mark whole cells whose terrain class changes between the low and high scenarios.',
         water: 'Provisional mean sea level scenarios',
         waterRange: 'Lagoon-wide model sensitivity',
         terrainDate: 'Local dating evidence for this modeled cell is unavailable.',
@@ -234,7 +234,7 @@ export const copy = {
       rivoalto421: {
         area: 'Intorno ai futuri siti di Rialto, San Marco e Olivolo, la mappa presenta una ricostruzione schematica del paesaggio di marea. I tracciati dei canali sono indicativi e lo scarto della linea di riva è ignoto. Mancano riscontri locali per datare le 14 aree modellate. In quest’area il modello non rappresenta edifici o strutture insediative.',
         sensitivity: 'Sensibilità locale del modello a Rivoalto · 4,59 km²',
-        outlines: 'I contorni tratteggiati delimitano per intero le aree in cui la classe del terreno cambia tra lo scenario basso e quello alto.',
+        outlines: 'In «Esamina la ricostruzione» i contorni tratteggiati delimitano per intero le aree in cui la classe del terreno cambia tra lo scenario basso e quello alto.',
         water: 'Scenari provvisori del livello medio del mare',
         waterRange: 'Sensibilità del modello per l’intera laguna',
         terrainDate: 'Mancano riscontri locali per datare quest’area modellata.',

@@ -316,8 +316,8 @@ const northScenarioNote = {
 
 const castello1346Terrain = {
   'c1346-olivolo-east-flats-1': {
-    en: 'The 1500 view shows open water beyond the far yard. The northern dry docks and the Piemonte expansion belong to much later phases. The dashed sector shows how uncertain low ground could read as marsh, mudflat or open water in the three scenarios. Its limits and elevation are schematic. The medieval shore remains unlocated.',
-    it: 'La veduta del 1500 mostra acque aperte oltre il cantiere. I bacini di carenaggio settentrionali e l’ampliamento del Piemonte appartengono a fasi molto successive. L’area tratteggiata mostra come un terreno basso incerto possa apparire come barena, velma o acqua aperta nei tre scenari. Limiti e quota sono schematici. La riva medievale resta da localizzare.',
+    en: 'The 1500 view shows open water beyond the far yard. The northern dry docks and the Piemonte expansion belong to much later phases. This sector shows how uncertain low ground could read as marsh, mudflat or open water in the three scenarios. Its limits and elevation are schematic. The medieval shore remains unlocated.',
+    it: 'La veduta del 1500 mostra acque aperte oltre il cantiere. I bacini di carenaggio settentrionali e l’ampliamento del Piemonte appartengono a fasi molto successive. Quest’area mostra come un terreno basso incerto possa apparire come barena, velma o acqua aperta nei tre scenari. Limiti e quota sono schematici. La riva medievale resta da localizzare.',
   },
   'c1346-olivolo-1': {
     en: 'The core of the episcopal island gives this cell its broad location. The limits, elevation and extent of firm ground are schematic.',
@@ -331,8 +331,8 @@ const castello1346Terrain = {
 
 // The dated edges of built ground take precedence over the regional proxies (data/early-lagoon/build.py).
 const builtGroundNote = {
-  en: 'The dated research edge of built ground places houses here, where the regional proxy had channel water or tidal flat. The edge takes precedence, so this ground is dry at low and working water. Its height is that of the Rivoalto tidal flats in this edition, so at high water it reads as marsh and the houses stand in the water. The outline follows the edge and the proxy cells it replaces. Outline and height are schematic (D).',
-  it: 'Il limite datato del suolo edificato della ricerca pone qui delle case, dove il modello regionale aveva un canale o una piana di marea. Il limite prevale, perciò questo terreno è asciutto con acqua bassa e di riferimento. La quota è quella delle piane di marea di Rivoalto in questa edizione: con acqua alta il terreno appare come barena e le case stanno nell’acqua. Il perimetro segue il limite e le unità del modello che sostituisce. Perimetro e quota sono schematici (D).',
+  en: 'The dated research edge of built ground places houses here, where the regional proxy had channel water or tidal flat. The edge takes precedence, so this ground is dry at low and working water. Its schematic height keeps it dry at low and working water, so at high water it reads as marsh and the houses stand in the water. The outline follows the edge and the proxy cells it replaces. Outline and height are schematic (D).',
+  it: 'Il limite datato del suolo edificato della ricerca pone qui delle case, dove il modello regionale aveva un canale o una piana di marea. Il limite prevale, perciò questo terreno è asciutto con acqua bassa e di riferimento. La quota schematica lo mantiene asciutto con acqua bassa e di riferimento: con acqua alta il terreno appare come barena e le case stanno nell’acqua. Il perimetro segue il limite e le unità del modello che sostituisce. Perimetro e quota sono schematici (D).',
 }
 
 const rivoaltoEarlyZones = new Set([
@@ -349,8 +349,8 @@ const cannaregio1200Terrain = {
     it: 'Il modello regionale assegna a questa unità una quota schematica di +0,43 m ZMPS e la classifica come emersa nei tre scenari. Il grado C per la data riguarda l’attribuzione della cella all’edizione del 1200 circa. La data locale di emersione o consolidamento è di grado D. Restano incerti i limiti, le quote e le zone umide locali.',
   },
   'rivoalto-flats': {
-    en: 'The regional model sets this shared Rivoalto cell at −0.24 m ZMPS. It changes from land at low and working water to marsh at high water. The change shows model sensitivity. Date grade C refers to the assignment of this cell to the c. 1200 edition. The local date of emergence or reclamation is grade D. The cell boundary and local ground level remain uncertain.',
-    it: 'Il modello regionale assegna a questa unità condivisa di Rivoalto una quota di −0,24 m ZMPS. Passa da terreno emerso negli scenari basso e di riferimento a barena nello scenario alto. Il passaggio indica la sensibilità del modello. Il grado C per la data riguarda l’attribuzione della cella all’edizione del 1200 circa. La data locale di emersione o bonifica è di grado D. Restano incerti il limite dell’unità e la quota locale.',
+    en: 'The regional model sets this shared Rivoalto cell at −0.82 m ZMPS, below working water. The dated built ground carries the houses, and the flats around it change from marsh at low water to tidal flat at working and high water. The change shows model sensitivity. Date grade C refers to the assignment of this cell to the c. 1200 edition. The local date of emergence or reclamation is grade D. The cell boundary and local ground level remain uncertain.',
+    it: 'Il modello regionale assegna a questa unità condivisa di Rivoalto una quota di −0,82 m ZMPS, sotto il livello di riferimento. Il suolo edificato datato porta le case, e le piane intorno passano da barena nello scenario basso a velma negli scenari di riferimento e alto. Il passaggio indica la sensibilità del modello. Il grado C per la data riguarda l’attribuzione della cella all’edizione del 1200 circa. La data locale di emersione o bonifica è di grado D. Restano incerti il limite dell’unità e la quota locale.',
   },
 }
 
@@ -397,8 +397,8 @@ const giudeccaTerrain = {
     it: 'Quest’area emersa illustra una possibile bonifica a orto entro il 1346 circa. La veduta del 1500 mostra coltivazioni più tarde. Restano incerte datazione, estensione e quota della bonifica.',
   },
   'giudecca-shoals': {
-    en: 'This low-lying cell surrounds the island and the west end of the canal. Its extent, elevation and date are unresolved. The outline marks sensitivity to the modelled water levels.',
-    it: 'Questa unità a bassa quota circonda l’isola e l’imboccatura occidentale del canale. Restano incerte estensione, quota e datazione. Il contorno indica la sensibilità ai livelli idrici del modello.',
+    en: 'This low-lying cell surrounds the island and the west end of the canal. Its extent, elevation and date are unresolved. Its class changes with the modelled water level.',
+    it: 'Questa unità a bassa quota circonda l’isola e l’imboccatura occidentale del canale. Restano incerte estensione, quota e datazione. La sua classe cambia con il livello idrico del modello.',
   },
 }
 

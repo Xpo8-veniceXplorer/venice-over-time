@@ -4,7 +4,7 @@ import json
 import math
 from pathlib import Path
 
-from shapely import affinity, line_merge, set_precision
+from shapely import affinity, line_merge, remove_repeated_points, set_precision
 from shapely.geometry import LineString, Polygon, box, mapping, shape
 from shapely.ops import polygonize, unary_union
 from shapely.geometry.polygon import orient
@@ -21,6 +21,8 @@ PRECISION = 0.000001
 # About 4 m east–west and 5.5 m north–south: wider than the 3 m simplification of the edges.
 EDGE_REACH = 0.00005
 EXTENT = set_precision(box(*BOUNDS), PRECISION)
+# Terrain zones drawn from the dated waterways of the site packet in both medieval editions (landforms.py).
+DATED_WATERWAYS = {"medieval-grand-canal", "giudecca-channel"}
 OUTPUT = Path(__file__).with_name("geometry.json")
 
 
@@ -83,7 +85,12 @@ def built_ground(era, clipped, assigned, working):
                          if feature["properties"]["kind"] in {"water", "marsh"} and era in feature["properties"]["eras"]])
     wet = unary_union([cell for zone in clipped if classify(working + zone[-2], working) != "land"
                        for cell in assigned[zone[0]]])
-    remaining = set_precision(unary_union(list(edges.values())).difference(dated), PRECISION).intersection(wet)
+    town = unary_union(list(edges.values()))
+    # Where the edges border the Rivoalto tidal flats, the ground reaches past the 3 m simplification
+    # of the edges, so no house of the block groups crosses onto the flats. Quays on open water keep the edge.
+    flats = unary_union(assigned["rivoalto-flats"])
+    town = town.union(town.buffer(EDGE_REACH).intersection(flats))
+    remaining = set_precision(town.difference(dated), PRECISION).intersection(wet)
     # Keep the areas only: the intersection also returns the lines where the outlines touch.
     remaining = unary_union(list(polygons(remaining)))
     pieces = {}
@@ -132,14 +139,25 @@ def edition(era, index, levels):
     zone, en, it, refs, elevations = BUILT_GROUND
     if elevations[index] is not None:
         # The dated edges of built ground win over the regional proxies, one cell per area.
-        clipped[:0] = [(f"{zone}-{area}", en, it, refs, elevations[index], piece)
-                       for area, piece in built_ground(era, clipped, assigned, working).items()]
+        built = [(f"{zone}-{area}", en, it, refs, elevations[index], piece)
+                 for area, piece in built_ground(era, clipped, assigned, working).items()]
+        terrain = clipped
+        clipped = built + terrain
         assigned = partition(era, clipped)
+        # A dated waterway keeps the slivers along the edge it shares with the built ground.
+        for name, *_ in built:
+            kept = []
+            for cell in assigned[name]:
+                point = cell.representative_point()
+                below = next(zone[0] for zone in terrain if zone[-1].covers(point))
+                (assigned[below] if below in DATED_WATERWAYS else kept).append(cell)
+            assigned[name] = kept
 
     features = []
     uncertainty_area = 0
     for zone, en, it, refs, elevation, _ in clipped:
-        pieces = sorted(polygons(unary_union(assigned[zone])), key=lambda piece: piece.bounds)
+        # Noding can leave one vertex twice, a rounding error apart; drop the repeat.
+        pieces = sorted(polygons(remove_repeated_points(unary_union(assigned[zone]), 1e-9)), key=lambda piece: piece.bounds)
         surface = round(working + elevation, 4)
         classifications = [classify(surface, water) for water in levels]
         uncertain = classifications[0] != classifications[-1]

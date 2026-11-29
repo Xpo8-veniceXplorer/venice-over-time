@@ -112,12 +112,10 @@ test('the Altinum hall uses its footprint in plan and its member mesh in 3D', ()
   assert.ok(filter('early-site-volume')({ zoom: 19 }, polygon(warehouse)))
 })
 
-test('working water shows the class of sensitive terrain inside its dashed outline', () => {
+test('working water shows the class of sensitive terrain, and the inspection views outline it with dashes', () => {
   const style = earlyStyle('421', { water: 'working' })
   const landscape = style.layers.find(layer => layer.id === 'early-landscape')
-  const outline = style.layers.find(layer => layer.id === 'early-landscape-uncertainty')
   const paint = createExpression(landscape.paint['fill-color']).value
-  const dashed = featureFilter(outline.filter)
   const { features } = style.sources['early-landscape'].data
   const sensitive = features.filter(feature => feature.properties.uncertain)
   const evaluate = properties => paint.evaluate({ zoom: 15 }, { type: 3, properties })
@@ -125,7 +123,16 @@ test('working water shows the class of sensitive terrain inside its dashed outli
   assert.ok(new Set(sensitive.map(({ properties }) => evaluate(properties))).size > 1)
   for (const { properties } of sensitive) {
     assert.equal(evaluate(properties), evaluate({ classification: properties.classification }))
-    assert.ok(dashed.filter({ zoom: 15 }, { type: 3, properties }))
+  }
+  // The ordinary scene draws no dashes. The inspection views and the terrain reference do.
+  const outline = style => style.layers.find(layer => layer.id === 'early-landscape-uncertainty')
+  for (const id of earlyEditionIds) assert.equal(outline(earlyStyle(id)), undefined, id)
+  for (const dashedStyle of [earlyStyle('421', { grade: 'position' }), earlyStyle('c1200', { terrainReference: true })]) {
+    const dashed = featureFilter(outline(dashedStyle).filter)
+    const cells = dashedStyle.sources['early-landscape'].data.features
+    for (const { properties } of cells) {
+      assert.equal(dashed.filter({ zoom: 15 }, { type: 3, properties }), properties.uncertain === true, properties.id)
+    }
   }
 })
 
@@ -348,9 +355,12 @@ test('Santa Croce shows high-water marsh through the parish envelope, and block 
     assert.equal(parish.properties.terrainOverlay, true)
     assert.ok(opacity.evaluate({ zoom: 18 }, { type: 3, properties: parish.properties }) < 1)
     assert.deepEqual([parish.properties.footprint_grade, parish.properties.date_grade], ['D', 'D'])
-    const flat = ground(style, 'c1346-rivoalto-flats-1').properties
-    assert.equal(flat.classification, water === 'high' ? 'marsh' : 'land')
-    assert.deepEqual([flat.grades.position, flat.grades.footprint, flat.grades.date], ['C', 'D', 'D'])
+    // The built ground of the dated edge under the parish envelope floods to marsh at high water.
+    const built = ground(style, 'c1346-built-ground-santa-croce-1').properties
+    assert.equal(built.classification, water === 'high' ? 'marsh' : 'land')
+    assert.deepEqual([built.grades.position, built.grades.footprint, built.grades.date], ['C', 'D', 'C'])
+    // The tidal flats around the town lie below working water.
+    assert.equal(ground(style, 'c1346-rivoalto-flats-1').properties.classification, water === 'low' ? 'marsh' : 'mudflat')
     const canal = 'medieval-grand-canal'
     const bed = ground(style, 'c1346-medieval-grand-canal-1').properties
     assert.equal(site(style, canal).properties.footprint_grade, bed.grades.footprint)
