@@ -1,0 +1,112 @@
+{
+  "area": "san-polo",
+  "edition": "1997",
+  "key": "san-polo/1997",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final re-check · San Polo (Claude)",
+  "date": "2026-11-29",
+  "record": "/reviews/district-audits/san-polo-1997-independent-final-recheck.json",
+  "note": {
+    "en": "From zoom 15, where the detailed roofs draw, the San Rocco drum stops at 21.5 m under a tapered metal cap that rises to the 26 m OpenStreetMap tags for its dome, and the two market volumes grade appearance C as plain walls. The Rialto events rest on independent records: the closing of the arch in 1590 at B and the completed bridge and shops in 1591 at A.",
+    "it": "Dallo zoom 15, dove si disegnano le coperture di dettaglio, il tamburo di San Rocco si ferma a 21,5 m sotto una copertura metallica rastremata che sale fino ai 26 m che OpenStreetMap indica per la sua cupola, e i due volumi del mercato hanno aspetto C come muri semplici. Gli eventi di Rialto poggiano su documenti indipendenti: la chiusura dell’arco nel 1590 con grado B e il ponte compiuto con le botteghe nel 1591 con grado A."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November, by a Claude agent that built neither the row nor its fixes and was not its final reviewer, on origin/main at cd803964, after the I2 bake (PR #281) and EV2 (PR #282). Only the checks the final review failed, and the features that public/reviews/district-audits/bake-i2-corrections.json records as changed in this row for the same cause, were re-checked, with no fresh sample. Heights were read from the decoded z16 city tiles and the block exports, grades and notes from featureEvidence and the tile evidence records, named floors from the pinned 1808 register entries, and the row was viewed from its fixed cameras on a local release build.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, svolta da un agente Claude che non ha costruito né la sezione né le sue correzioni e non ne è stato il revisore finale, su origin/main a cd803964, dopo la rigenerazione I2 (PR #281) ed EV2 (PR #282). Sono stati riverificati solo i controlli non superati nella revisione finale e gli elementi che public/reviews/district-audits/bake-i2-corrections.json registra come modificati in questa sezione per la stessa causa, senza un nuovo campione. Le altezze sono state lette dai tasselli urbani z16 decodificati e dalle esportazioni a isolati, gradi e note da featureEvidence e dalle schede di evidenza dei tasselli, i piani nominati dalle voci del catasto del 1808 fissate, e la sezione è stata osservata dalle inquadrature fisse su una build locale."
+  },
+  "reviewedHead": "cd803964f05b8d91d800f46d1bb85701844d4a86",
+  "rechecks": "/reviews/district-audits/san-polo-1997-independent-final.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i2-corrections.json",
+  "scope": "The two failed findings of the final review (the 1590 and 1592 Rialto dates) and its two open bakeCorrections: san-rocco-dome and market-volume-appearance for san-polo-pescaria-stalon-1997 and san-polo-pescaria-wholesale-loggia-1997.",
+  "checked": [
+    {
+      "id": "ponte-di-rialto-1590",
+      "attribute": "date",
+      "failed": "C, one account (Malgarotto) for the 1590 crossing.",
+      "fix": "PR #282 (EV2)",
+      "now": "The event is retitled to the closing of the stone arch in 1590, status corroborated (two independent sources), citing Mauro Petrecca’s Dizionario Biografico entry beside Malgarotto’s quotation of a chronicle.",
+      "evidence": "Petrecca (Dizionario Biografico degli Italiani, vol. 32, 1986) reads “Nel corso del 1590 venne completata la volta del ponte, e si iniziarono su suo progetto le botteghe”. Malgarotto (Il Gazzettino, 1925 and 1931) quotes a chronicle in which people began to walk on the bridge in August 1590, which needs a closed arch. Two independent secondary accounts that agree on the year are grade B under docs/period-city-events.md, and the card says that the month and the first crossing rest on Malgarotto alone.",
+      "decision": "holds"
+    },
+    {
+      "id": "ponte-di-rialto-1592",
+      "attribute": "date",
+      "failed": "C, one account (Malgarotto) for the 1592 shops.",
+      "fix": "PR #282 (EV2)",
+      "now": "The event keeps its ID, which the review records and building draws list, and is now dated 1591, status contemporary-record, citing Morosini’s Historia Veneta, Stringa’s 1604 description and the 1591 inscription. Malgarotto’s 1592 is kept as the one dissenting account.",
+      "evidence": "Morosini’s history (Degl’istorici delle cose veneziane, vol. VII, Venice 1720, p. 144, margin 1591) records the stone bridge, decided by the Senate in 1587, brought to completion with one arch and rows of shops; the passage was read in the Internet Archive text. Stringa (1604, book VIII, f. 254), who watched the works, gives the first stone as 9 June 1588 and the work finished a little under three years later, counts 24 shops and transcribes the inscription “Anno Christi MDXCI”. data/period-city/events.json grades the stone bridge 1588–1591 A on Morosini. The grade matches the evidence.",
+      "decision": "holds"
+    },
+    {
+      "id": "osm-1388430950-e98c7e7b8d7dc461",
+      "attribute": "roof",
+      "failed": "C on a flat 0.95 m schematic cap over the 26 m dome drum.",
+      "fix": "PR #281 (I2, cause san-rocco)",
+      "now": "The wall stops at 21.5 m and a tapered metal cap of 4.5 m rises to 26 m (grades CCCCCC).",
+      "evidence": "OpenStreetMap way 815455016 version 2, the current version, tags building:part, height 26, roof:height 4.5, roof:shape dome and roof:material metal, which the card cites. The tile carries taper_rise 4.5 in the grey metal colour, and the close view shows a grey four-sided cap on the drum with no flat cap or lip beneath it. Below zoom 15 (roofscapeMinZoom in src/roofscape.js) the detailed roofs are not mounted and the tile’s 0.95 m roof tier at 21.5 m stands in, as for every building at overview zooms. The note says the curvature is not modelled, so roof C matches. e2e/san-rocco-dome.spec.js opens the cap’s own evidence and passes.",
+      "decision": "holds"
+    },
+    {
+      "id": "san-polo-pescaria-stalon-1997",
+      "attribute": "appearance",
+      "failed": "B on a plain 12 m wall.",
+      "fix": "PR #281 (I2, cause market-appearance; src/san-polo-market-1997.js)",
+      "now": "Appearance C in the tile and on the card.",
+      "evidence": "The tile wall carries appearance_grade C, footprint, height and roof C and date A; src/san-polo-market-1997.js gives appearance C with the reason that the volumes draw no façade materials, finishes, openings or trim, as in 1913.",
+      "decision": "holds"
+    },
+    {
+      "id": "san-polo-pescaria-wholesale-loggia-1997",
+      "attribute": "appearance",
+      "failed": "B on a plain 12 m wall.",
+      "fix": "PR #281 (I2, cause market-appearance; src/san-polo-market-1997.js)",
+      "now": "Appearance C in the tile and on the card.",
+      "evidence": "The tile wall carries appearance_grade C, footprint, height and roof C and date A; src/san-polo-market-1997.js gives appearance C with the reason that the volumes draw no façade materials, finishes, openings or trim, as in 1913.",
+      "decision": "holds"
+    }
+  ],
+  "visual": {
+    "method": "scripts/review-cameras.mjs and src/review-cameras.js cameras (San Polo overview and boundary, Ponte di Rialto first, second and third approaches) on a local release build of cd803964 in Chrome at 1280 × 800, with closer views of the fixes. The screenshots are not committed.",
+    "files": [
+      "san-polo-1997-overview",
+      "san-polo-1997-boundary",
+      "ponte-di-rialto-1997-first",
+      "ponte-di-rialto-1997-second",
+      "ponte-di-rialto-1997-third",
+      "san-polo-1997-market",
+      "san-polo-1997-san-rocco",
+      "san-polo-1997-san-rocco-close",
+      "san-polo-1913-san-rocco-close"
+    ],
+    "observation": "The San Rocco dome reads as a grey tapered cap on its drum, where 1913 keeps the older massing. The market volumes stand as plain walls on the Pescaria bank. Outlines and heights read correctly; no floating or doubled forms."
+  },
+  "visibleErrors": 0,
+  "verdict": "passed",
+  "checksRun": [
+    "`npm test` on origin/main at cd803964 before the re-check: 755 pass, 0 fail.",
+    "All z16 city tiles decoded with @mapbox/vector-tile (167,025 features) and the walls of each failed and sampled ID read for the edition’s slot.",
+    "The 1808 register entries fetched from the pinned EPFL commit 15dafe2 and checked against SHA-256 846f009f…1f31.",
+    "The Rialto cards read with featureEvidence; the San Rocco and market walls read from the decoded tiles.",
+    "`npm run lint`, `npm run typecheck`, `npm test` and `npm run build` on the PR head, and `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npm run test:e2e -- e2e/san-rocco-dome.spec.js e2e/san-polo-market-1997.spec.js e2e/rialto-comparison-views.spec.js e2e/early-editions.spec.js e2e/viewer.spec.js`; results in the PR body."
+  ],
+  "sourcesOpened": [
+    "https://www.treccani.it/enciclopedia/antonio-da-ponte_(Dizionario-Biografico)/",
+    "https://www.conoscerevenezia.it/?p=22584",
+    "https://archive.org/details/bub_gb_ZjPtKFLZmKcC/page/n147/mode/1up",
+    "https://archive.org/details/bub_gb_quW_I_UcAEQC/page/n610/mode/1up",
+    "https://www.openstreetmap.org/way/815455016/history"
+  ],
+  "sourcesNote": "Petrecca’s entry and Malgarotto’s article were read on the web. Morosini and Stringa were read in the Internet Archive full texts, whose OCR is rough; the quoted dates and phrases were matched on the page. The OpenStreetMap ways were read through the OSM API.",
+  "bakeCorrections": [],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final re-check · San Polo (Claude)",
+    "date": "2026-11-29",
+    "note": {
+      "en": "From zoom 15, where the detailed roofs draw, the San Rocco drum stops at 21.5 m under a tapered metal cap that rises to the 26 m OpenStreetMap tags for its dome, and the two market volumes grade appearance C as plain walls. The Rialto events rest on independent records: the closing of the arch in 1590 at B and the completed bridge and shops in 1591 at A.",
+      "it": "Dallo zoom 15, dove si disegnano le coperture di dettaglio, il tamburo di San Rocco si ferma a 21,5 m sotto una copertura metallica rastremata che sale fino ai 26 m che OpenStreetMap indica per la sua cupola, e i due volumi del mercato hanno aspetto C come muri semplici. Gli eventi di Rialto poggiano su documenti indipendenti: la chiusura dell’arco nel 1590 con grado B e il ponte compiuto con le botteghe nel 1591 con grado A."
+    },
+    "record": "/reviews/district-audits/san-polo-1997-independent-final-recheck.json"
+  }
+}

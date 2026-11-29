@@ -1,0 +1,177 @@
+{
+  "area": "san-polo",
+  "edition": "c1200",
+  "key": "san-polo/c1200",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final re-check · San Polo (Claude)",
+  "date": "2026-11-29",
+  "record": "/reviews/district-audits/san-polo-c1200-independent-final-recheck.json",
+  "note": {
+    "en": "Ca’ Barzizza, Ca’ Businello and Ca’ Donà-Dolcetti, which Dorigo dates to the early thirteenth century, no longer stand in c. 1200: the edition’s landmark records hold no palace, c. 1346 keeps all three, and the two houses and the open plot they had displaced return on their 1808 parcels, clear of water and of other houses. The four open ground, marsh and boat-crossing features grade the roof N, and the fixed views show no floating, doubled or later forms.",
+    "it": "Ca’ Barzizza, Ca’ Businello e Ca’ Donà-Dolcetti, che Dorigo data all’inizio del Duecento, non compaiono più nel 1200 circa: le schede dei monumenti dell’edizione non contengono palazzi, il 1346 circa li mantiene tutti e tre, e le due case e il lotto libero che avevano sostituito tornano sulle loro particelle del 1808, fuori dall’acqua e senza sovrapporsi ad altre case. I quattro elementi di terreno aperto, palude e passaggio su barche hanno grado di copertura N, e le inquadrature fisse non mostrano forme sospese, doppie o posteriori."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November, by a Claude agent that built neither the row nor its fixes and was not its final reviewer, on origin/main at cd803964, after the I2 bake (PR #281) and EV2 (PR #282). Only the checks the final review failed, and the features that public/reviews/district-audits/bake-i2-corrections.json records as changed in this row for the same cause, were re-checked, with no fresh sample. Heights were read from the decoded z16 city tiles and the block exports, grades and notes from featureEvidence and the tile evidence records, named floors from the pinned 1808 register entries, and the row was viewed from its fixed cameras on a local release build.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, svolta da un agente Claude che non ha costruito né la sezione né le sue correzioni e non ne è stato il revisore finale, su origin/main a cd803964, dopo la rigenerazione I2 (PR #281) ed EV2 (PR #282). Sono stati riverificati solo i controlli non superati nella revisione finale e gli elementi che public/reviews/district-audits/bake-i2-corrections.json registra come modificati in questa sezione per la stessa causa, senza un nuovo campione. Le altezze sono state lette dai tasselli urbani z16 decodificati e dalle esportazioni a isolati, gradi e note da featureEvidence e dalle schede di evidenza dei tasselli, i piani nominati dalle voci del catasto del 1808 fissate, e la sezione è stata osservata dalle inquadrature fisse su una build locale."
+  },
+  "reviewedHead": "cd803964f05b8d91d800f46d1bb85701844d4a86",
+  "rechecks": "/reviews/district-audits/san-polo-c1200-independent-final.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i2-corrections.json",
+  "scope": "The seven failed findings of the final review: the roof grades of medieval-rialto-west-bank, medieval-rialto-market-open, medieval-badoer-low-ground and medieval-rialto-boats, and the dates of the three palaces (bakeCorrections early-thirteenth-century-palaces, cause c1200-palaces in the I2 outcome). The c. 1200 export features that the rebuild added or removed in San Polo.",
+  "checked": [
+    {
+      "id": "medieval-rialto-west-bank",
+      "attribute": "roof",
+      "failed": "D on open ground.",
+      "fix": "the final review’s own PR (data/early-medieval.json)",
+      "now": "Roof N.",
+      "evidence": "earlySiteRecord gives kind land and roof N; test/san-polo-final-review.test.js asserts it and passes.",
+      "decision": "holds"
+    },
+    {
+      "id": "medieval-rialto-market-open",
+      "attribute": "roof",
+      "failed": "D on open ground.",
+      "fix": "the final review’s own PR (data/early-medieval.json)",
+      "now": "Roof N.",
+      "evidence": "earlySiteRecord gives kind land and roof N; test/san-polo-final-review.test.js asserts it and passes.",
+      "decision": "holds"
+    },
+    {
+      "id": "medieval-badoer-low-ground",
+      "attribute": "roof",
+      "failed": "D on marsh.",
+      "fix": "the final review’s own PR (data/early-medieval.json)",
+      "now": "Roof N.",
+      "evidence": "earlySiteRecord gives kind marsh and roof N; test/san-polo-final-review.test.js asserts it and passes.",
+      "decision": "holds"
+    },
+    {
+      "id": "medieval-rialto-boats",
+      "attribute": "roof",
+      "failed": "C on an open crossing.",
+      "fix": "PR #271",
+      "now": "Roof N.",
+      "evidence": "earlySiteRecord gives roof N for the boat deck; the boundary camera shows the low deck on boats with no roof.",
+      "decision": "holds"
+    },
+    {
+      "id": "c1200-palace-ca-barzizza",
+      "attribute": "date",
+      "failed": "C, dated by Dorigo to the early thirteenth century, after the edition.",
+      "fix": "PR #281 (I2, cause c1200-palaces)",
+      "now": "Not drawn in c. 1200; drawn in c. 1346 as c1346-palace-ca-barzizza.",
+      "evidence": "data/period-city/medieval-edges.json gives the palace the edition c1346 only. The c. 1200 export holds 19 landmark records, all churches, and no palace feature; the c. 1346 export holds the four palace records and bodies, and data/period-city/medieval-blocks-summary.json marks the palace modeled in c. 1346 only. The date reasoning in c. 1346 cites Dorigo’s early thirteenth century, which the edition follows.",
+      "decision": "holds"
+    },
+    {
+      "id": "c1200-palace-ca-businello",
+      "attribute": "date",
+      "failed": "C, dated by Dorigo to the early thirteenth century, after the edition.",
+      "fix": "PR #281 (I2, cause c1200-palaces)",
+      "now": "Not drawn in c. 1200; drawn in c. 1346 as c1346-palace-ca-businello.",
+      "evidence": "data/period-city/medieval-edges.json gives the palace the edition c1346 only. The c. 1200 export holds 19 landmark records, all churches, and no palace feature; the c. 1346 export holds the four palace records and bodies, and data/period-city/medieval-blocks-summary.json marks the palace modeled in c. 1346 only. The date reasoning in c. 1346 cites Dorigo’s early thirteenth century, which the edition follows.",
+      "decision": "holds"
+    },
+    {
+      "id": "c1200-palace-ca-dona-dolcetti",
+      "attribute": "date",
+      "failed": "C, dated by Dorigo to the early thirteenth century, after the edition.",
+      "fix": "PR #281 (I2, cause c1200-palaces)",
+      "now": "Not drawn in c. 1200; drawn in c. 1346 as c1346-palace-ca-dona-dolcetti.",
+      "evidence": "data/period-city/medieval-edges.json gives the palace the edition c1346 only. The c. 1200 export holds 19 landmark records, all churches, and no palace feature; the c. 1346 export holds the four palace records and bodies, and data/period-city/medieval-blocks-summary.json marks the palace modeled in c. 1346 only. The date reasoning in c. 1346 cites Dorigo’s early thirteenth century, which the edition follows.",
+      "decision": "holds"
+    }
+  ],
+  "sameCause": {
+    "cause": "c1200-palaces",
+    "population": "The I2 entry lists 117 c. 1200 export changes citywide; 8 are in San Polo, all added and none removed, so all 8 were checked with no draw.",
+    "checked": [
+      {
+        "id": "c1200-epfl1808-15222-way-14853-block-f15d632176f8af9f",
+        "change": "added",
+        "reason": "was under Ca’ Barzizza",
+        "form": "house, timber, 1 storey, 3.1 m, shingle"
+      },
+      {
+        "id": "c1200-epfl1808-15225-block-f15d632176f8af9f",
+        "change": "added",
+        "reason": "was under Ca’ Businello",
+        "form": "house, timber, 1 storey, 3.1 m, straw thatch"
+      },
+      {
+        "id": "c1200-epfl1808-15342-block-cc68e24de560e04b",
+        "change": "added",
+        "reason": "was under Ca’ Donà-Dolcetti",
+        "form": "open plot"
+      },
+      {
+        "id": "c1200-block-cc68e24de560e04b",
+        "change": "added",
+        "reason": "the block group of that plot",
+        "form": "group of one open plot"
+      },
+      {
+        "id": "c1200-epfl1808-15369-block-526e88d8275580fc",
+        "change": "added",
+        "reason": "its raised 1500 estimate (1 to 3 storeys) now allows a masonry house",
+        "form": "house, altinella brick, 2 storeys, 8.88 m, shingle"
+      },
+      {
+        "id": "c1200-epfl1808-166-block-926fb179f0917d46",
+        "change": "added",
+        "reason": "its raised 1500 estimate (1 to 2 storeys)",
+        "form": "house, altinella brick, 2 storeys, 8.88 m, clay tile"
+      },
+      {
+        "id": "c1200-epfl1808-559-block-6f26dd7aa84e3a59",
+        "change": "added",
+        "reason": "its raised 1500 estimate (1 to 3 storeys)",
+        "form": "house, altinella brick, 2 storeys, 8.88 m, clay tile"
+      },
+      {
+        "id": "c1200-epfl1808-614-block-20592a840753c7ee",
+        "change": "added",
+        "reason": "its raised 1500 estimate (1 to 2 storeys)",
+        "form": "house, altinella brick, 2 storeys, 8.88 m, clay tile"
+      }
+    ],
+    "result": "All 8 hold. None lies on the c. 1200 canals. Three touch neighbouring units by slivers under 0.2 m² that do not show: 559 meets 560 and 561 by 0.17 and 0.09 m², 166 meets 15592 and 167 by 0.03 and 0.006 m², and 15225 meets 15227 by 0.005 m². The masonry houses take the domus a statio height of the core setting at two storeys, under the 1500 cap, and the timber houses one 3.1 m storey, as docs/period-city-medieval-blocks.md prescribes. The houses removed under palaces fall from 2 to 0 in c. 1200, recomputed from the c. 1346 export (4 units, as documented) and the pre-I2 c. 1200 export (2 houses and 1 plot)."
+  },
+  "docsCorrected": "docs/period-city-medieval-blocks.md still counted 3 palaces and 2 houses removed in c. 1200 and did not say the palaces stand in c. 1346 only. This PR corrects the landmark table row to 0 and 0 and adds the sentence; it changes no data.",
+  "followUps": [
+    "docs/period-city-medieval-blocks.md: the Coverage table and the gzip sizes still give the pre-I2 counts for both editions (for example 952 c. 1200 groups and 2,330 open plots, now 960 and 2,335; San Polo 120, 1,249 and 187, now 121, 1,255 and 188). They span every area and several I2 causes, so they are left to the coordinator; no reader text or grade depends on them."
+  ],
+  "visual": {
+    "method": "scripts/review-cameras.mjs and src/review-cameras.js cameras (San Polo overview and boundary) on a local release build of cd803964 in Chrome at 1280 × 800, and a close view of the three palace sites from the Grand Canal (12.3322, 45.4362, zoom 17.9, pitch 55, bearing 330) in c. 1200 and c. 1346. The screenshots are not committed.",
+    "files": [
+      "san-polo-c1200-overview",
+      "san-polo-c1200-boundary",
+      "san-polo-c1200-palace-sites",
+      "san-polo-c1346-palace-sites"
+    ],
+    "observation": "In c. 1200 the San Silvestro bank shows low pitched houses on land where c. 1346 shows the palace bodies; no house stands in water, no roof is doubled and no later form appears. The Rialto crossing on boats and the open market ground read as before."
+  },
+  "visibleErrors": 0,
+  "verdict": "passed",
+  "checksRun": [
+    "`npm test` on origin/main at cd803964 before the re-check: 755 pass, 0 fail.",
+    "data/period-city/blocks-c1200.geojson.gz and blocks-c1346.geojson.gz read at cd803964 and at cd803964^1, with Shapely 2.2 for overlap and canal checks, and the landmark records and summary read for both editions.",
+    "earlySiteRecord read for the four open ground, marsh and crossing features.",
+    "`npm run lint`, `npm run typecheck`, `npm test` and `npm run build` on the PR head, and `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npm run test:e2e -- e2e/san-rocco-dome.spec.js e2e/san-polo-market-1997.spec.js e2e/rialto-comparison-views.spec.js e2e/early-editions.spec.js e2e/viewer.spec.js`; results in the PR body."
+  ],
+  "sourcesOpened": [],
+  "sourcesNote": "No outside source was needed: the palace dates follow Dorigo as data/period-city/medieval-edges.json records them, which the final review read, and the checks are of the shipped exports.",
+  "bakeCorrections": [],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final re-check · San Polo (Claude)",
+    "date": "2026-11-29",
+    "note": {
+      "en": "Ca’ Barzizza, Ca’ Businello and Ca’ Donà-Dolcetti, which Dorigo dates to the early thirteenth century, no longer stand in c. 1200: the edition’s landmark records hold no palace, c. 1346 keeps all three, and the two houses and the open plot they had displaced return on their 1808 parcels, clear of water and of other houses. The four open ground, marsh and boat-crossing features grade the roof N, and the fixed views show no floating, doubled or later forms.",
+      "it": "Ca’ Barzizza, Ca’ Businello e Ca’ Donà-Dolcetti, che Dorigo data all’inizio del Duecento, non compaiono più nel 1200 circa: le schede dei monumenti dell’edizione non contengono palazzi, il 1346 circa li mantiene tutti e tre, e le due case e il lotto libero che avevano sostituito tornano sulle loro particelle del 1808, fuori dall’acqua e senza sovrapporsi ad altre case. I quattro elementi di terreno aperto, palude e passaggio su barche hanno grado di copertura N, e le inquadrature fisse non mostrano forme sospese, doppie o posteriori."
+    },
+    "record": "/reviews/district-audits/san-polo-c1200-independent-final-recheck.json"
+  }
+}
