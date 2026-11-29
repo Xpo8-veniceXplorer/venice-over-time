@@ -121,6 +121,37 @@ class ModernPeriodCityTest(unittest.TestCase):
                          ('ctrn-block-median', 9.5, ['3']))
         self.assertEqual(rows['small']['type'], 'casa')
 
+    def test_parts_that_tag_their_own_roof_stand_at_their_eaves(self):
+        # data/period-city/tagged-roofs.json: a part takes its own CTRN record, else its tag less roof:height. A raised
+        # top, a part without a roof shape and a tower above the record covering it keep the tag.
+        buildings = {'nave': box(0, 0, 20, 10), 'body': box(30, 0, 50, 10), 'top': box(60, 0, 70, 10),
+                     'tower': box(80, 0, 86, 6), 'flat': box(100, 0, 110, 10), 'small': box(120, 0, 140, 10)}
+        entries = {key: dict(height=23.0, source='osm-height', grade='B', type='church', area='san-marco')
+                   for key in buildings}
+        entries['tower']['type'] = 'tower'
+        records = [(box(1, 1, 19, 9), eaves('own', 19.73)),          # centred in the nave, covers most of it
+                   (box(25, -2, 55, 12), eaves('wide', 21)),         # covers the body but lies mostly outside it
+                   (box(78, -2, 90, 8), eaves('below', 17.5)),       # the lower building under the tower
+                   (box(121, 1, 125, 9), eaves('annexe', 10))]       # a small record inside a large part
+        def part(**tags):
+            return dict(way=1, version=1, tags={'height': '23', **tags})
+        parts = {'nave': part(**{'roof:height': '6', 'roof:shape': 'gabled'}),
+                 'body': part(**{'roof:height': '4.5', 'roof:shape': 'gabled'}),
+                 'top': part(**{'min_height': '15.5', 'roof:height': '2', 'roof:shape': 'pyramidal'}),
+                 'tower': part(**{'roof:height': '1', 'roof:shape': 'gabled'}),
+                 'flat': part(**{'roof:height': '1'}),
+                 'small': part(**{'roof:height': '3', 'roof:shape': 'skillion', 'roof:direction': '245'})}
+        applied, decisions = modern.tagged_roofs(buildings, entries, records, parts)
+        self.assertEqual(decisions, {'body': 'tagged height less roof:height', 'flat': 'kept: no tagged roof shape',
+                                     'nave': 'eaves of CTRN own', 'small': 'tagged height less roof:height',
+                                     'top': 'kept: raised top (min_height)',
+                                     'tower': 'kept: tower whose inferred eaves stand above CTRN below'})
+        self.assertEqual((applied['nave']['height'], applied['nave']['source']), (19.73, modern.CTRN))
+        self.assertEqual((applied['body']['height'], applied['body']['source']), (18.5, modern.ROOF_HEIGHT))
+        self.assertEqual(applied['small']['roof']['direction'], '245')
+        modern.roofed_tags(entries, applied)
+        self.assertEqual((entries['nave']['grade'], entries['body']['grade']), ('B', 'C'))
+
     def test_storey_calibration_targets_eaves_elevation(self):
         survey = {str(n): dict(eaves(str(n), 8), grade='A', surveyIds=[str(n)]) for n in range(1, 7)}
         survey['7'] = dict(eaves('7', 30), grade='B', surveyIds=['7'])

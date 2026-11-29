@@ -15,7 +15,7 @@ SCRIPTS = Path(__file__).resolve().parents[1] / 'scripts'
 sys.path.insert(0, str(SCRIPTS))
 from period_city.bake import (FACADE, Carryback, Evidence, agreeing_estimate, church_remainders,  # noqa: E402
                               follows_pipeline, height_free, kept_reason_1997_today, kept_treatment, retire, restyle,
-                              ridge_bearing, roof_only, sample_draws, small_structure)
+                              ridge_bearing, ridges_to_rise, roof_only, roof_props, sample_draws, small_structure)
 
 spec = spec_from_file_location('roofscape_build', SCRIPTS / 'roofscape-build.py')
 roofscape = module_from_spec(spec)
@@ -131,6 +131,27 @@ class KeptClasses(unittest.TestCase):
 
 def square(side):
     return Polygon([(0, 0), (side, 0), (side, side), (0, side)])
+
+
+class TaggedRoofs(unittest.TestCase):
+    def test_a_tagged_roof_becomes_the_roof_bake_form(self):
+        self.assertEqual(roof_props(dict(shape='gabled', rise=6)), dict(roof_rise=6, roof_form='gable'))
+        self.assertEqual(roof_props(dict(shape='hipped', rise=0.5)), dict(roof_rise=0.5, roof_form='hip'))
+        self.assertEqual(roof_props(dict(shape='pyramidal', rise=3)), dict(taper_rise=3))
+        # A skillion facing 245° rises towards 65°, nearest east.
+        self.assertEqual(roof_props(dict(shape='skillion', rise=3.4, direction='245')),
+                         dict(roof_rise=3.4, roof_form='lean-to', roof_high_side='east'))
+        self.assertEqual(roof_props(dict(shape='gabled', rise=1.5, orientation='across')),
+                         dict(roof_rise=1.5, roof_form='gable', gable_across_rise=1.5))
+
+    def test_the_overview_ridge_reaches_the_top_of_a_tagged_roof(self):
+        wall, ridge = item('wall'), item('ridge')
+        wall['properties']['roof_rise'] = 6
+        ridges_to_rise([wall, ridge])
+        self.assertEqual(ridge['properties']['height'], 16)
+        wall['properties']['roof_rise'] = 0.5
+        ridges_to_rise([wall, ridge])
+        self.assertEqual(ridge['properties']['height'], 11.05)
 
 
 class ChurchRemainders(unittest.TestCase):

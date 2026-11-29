@@ -213,7 +213,8 @@ test('a building raised by a dated construction cites the event for its date', (
     const card = featureCard('1846', 'ordinary-building', locale, wall)
     const start = card.indexOf(`<dt>${label}</dt>`)
     const row = card.slice(start, card.indexOf('</dd>', start))
-    assert.match(row, /<summary>B · /, locale)
+    // The slaughterhouse is dated C since the source audit of PR #310 (data/period-city/events.json).
+    assert.match(row, /<summary>C · /, locale)
     assert.ok(row.includes(tileEvidence.events['macello-san-giobbe'].source.url), locale)
     assert.ok(!row.includes('zenodo'), locale)
   }
