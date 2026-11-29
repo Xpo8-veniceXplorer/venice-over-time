@@ -397,7 +397,7 @@ addReference('rialto-inscription-1591', 'Inscription Ponte Rialto', 'Abxbay · W
     'La fotografia mostra una lapide dedicatoria sul ponte con la scritta «Paschale Ciconia Venetiar. Duce anno Christi MDXCI urbis conditae MCLXX», seguita dai nomi dei tre procuratori incaricati. Data il ponte al 1591, ma non l’apertura ai pedoni né il completamento delle botteghe.'),
 })
 // Petrecca and, separately, Malgarotto's chronicle date the closed arch to 1590; the August crossing rests on Malgarotto alone.
-// Morosini's history, Stringa's eyewitness description and the inscription date the completed bridge and shops to 1591.
+// Morosini's history and Stringa's eyewitness description date the completed bridge and shops to 1591; the inscription dates the bridge.
 const rialtoArch = placeEvents['ponte-di-rialto'].find(({ earliest }) => earliest === 1590)
 rialtoArch.sourceIds.push('rialto-dbi-da-ponte')
 rialtoArch.status = 'corroborated'
