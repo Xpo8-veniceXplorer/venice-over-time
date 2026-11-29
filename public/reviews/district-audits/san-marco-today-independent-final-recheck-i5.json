@@ -45,7 +45,7 @@
       "finding": "San Fantin’s gabled body (OpenStreetMap way 813418691 v3: height 20 with a 4.5 m gabled roof) stood at the 20 m total, 4.5 m above the eaves its own tags imply, with another roof on top.",
       "source": "san-marco-today-independent-final-recheck-i4.json bakeCorrections[0]",
       "fix": "I5 (PR #325), bake-i5-corrections.json entries[7], cause tagged-roofs, applied.",
-      "evidence": "15.5 m (20 − 4.5), height_method osm-roof-height, CBCCCC, record t36, at z12–z16, with the tagged 4.5 m gable above (cap 15.5–16.45 m, ridge tier to 20 m, mesh 15.62–20.12 m). No CTRN record is its own: 2845991 (16.95 m) covers 81% of the body but lies only 31% inside it with its centroid outside, and sets osm-20658830-86ea6a13a786cba9, so the inferred eaves graded C are the honest value. The card says this in both languages and its grades match the tile.",
+      "evidence": "15.5 m (20 − 4.5), height_method osm-roof-height, CBCCCC, record t36, at z12–z16, with the tagged 4.5 m gable above (cap 15.5–16.45 m, ridge tier to 20 m, mesh 15.62–20.12 m). No CTRN record is its own: 2845991 (16.95 m) covers 81% of the body but lies only 31% inside it with its centroid outside, and sets osm-20658830-86ea6a13a786cba9, so the inferred eaves graded C are the honest value (shares measured on the tile geometry). The card says, in both languages, that no survey record measures the part on its own and gives the 15.5 m as the tagged height less the roof; its grades match the tile.",
       "outcome": "holds"
     },
     {
@@ -87,7 +87,7 @@
       "finding": "Same cause, named by the coordinator: I5 now gives this San Fantin part (OpenStreetMap way 813418692 v3: height 18 with a 1 m gabled roof) its eaves from 1500 to Today.",
       "source": "bake-i5-corrections.json sameCause.tagged-roofs",
       "fix": "I5 (PR #325), sameCause.tagged-roofs: 18 → 17 m with the tagged 1 m gable, in 1500–1913, 1997 and Today.",
-      "evidence": "17 m (18 − 1), height_method osm-roof-height, CBCCCC, record t25, at z12–z16, with the tagged 1 m gable (mesh 17.12–18.12 m). No CTRN record is its own: 2845991 covers 79% of it but lies only 13% inside it with its centroid outside, as the card says. The card says this in both languages and its grades match the tile.",
+      "evidence": "17 m (18 − 1), height_method osm-roof-height, CBCCCC, record t25, at z12–z16, with the tagged 1 m gable (mesh 17.12–18.12 m). No CTRN record is its own: measured on the tile geometry, 2845991 covers 79% of it but lies only 13% inside it with its centroid outside. The card says that no survey record measures the part on its own and gives the 17 m as the tagged height less the roof. It does so in both languages, and its grades match the tile.",
       "outcome": "holds"
     },
     {
