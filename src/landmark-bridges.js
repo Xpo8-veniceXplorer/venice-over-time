@@ -125,12 +125,23 @@ export function stoneRialto(overview = false, today = false) {
   treads(g, half, width - 0.5, 28, deck, 'trim', today ? 'tread' : 'trim', today ? 0.44 : 0.19)
 
   // Tav. III, fig. 1: beyond the end piers a landing crosses the bridge, 26.2 m
-  // out at San Polo and 26.5 m at San Marco. The nearest building of any stone
-  // edition stands 24.55 m out at San Marco, so that landing stops at 24.5 m.
+  // out at San Polo and 26.5 m at San Marco. At San Marco, Today's buildings
+  // stand from 24.55 m and those of 1846–1913 from 24.73 m, so it stops at 24.5 m.
   const landing = deck(half)
   const reach = { sanPolo: 26.2, sanMarco: 24.5 }
   g.box(-(half + reach.sanPolo) / 2, 0, -0.35, reach.sanPolo - half, width, landing + 0.35)
   g.box((half + reach.sanMarco) / 2, 0, -0.35, reach.sanMarco - half, width, landing + 0.35)
+  // Tav. III carries the north balustrade round the San Polo landing to the
+  // north lane's flight. Elsewhere the plan's landings meet buildings that
+  // the bake sets further off, so the same 1.15 m parapet closes those edges
+  // and leaves the flights open.
+  const parapet = (x0, x1, y0, y1) => g.box((x0 + x1) / 2, (y0 + y1) / 2, landing, x1 - x0, y1 - y0, 1.15, 'trim')
+  const edge = width / 2 - 0.25
+  parapet(-reach.sanPolo, -half, edge, width / 2)
+  parapet(-reach.sanPolo, 0.25 - reach.sanPolo, 7.6, edge)
+  parapet(-reach.sanPolo, 0.25 - reach.sanPolo, -width / 2, -2.5)
+  parapet(reach.sanMarco - 0.25, reach.sanMarco, 2.7, width / 2)
+  parapet(reach.sanMarco - 0.25, reach.sanMarco, -width / 2, -2.15)
   // Flights descend from the landings to the quay with Tav. IV's risers of
   // about 0.13 m and Tav. III's treads of about 0.32 m. The scene's quay is
   // the atlas zero, 1.57 m below the plate's fondamenta (I), so each flight
@@ -147,11 +158,13 @@ export function stoneRialto(overview = false, today = false) {
     if (across) g.profile(points, -middle, breadth, 'trim', 'trim', Math.PI / 2)
     else g.profile(points, middle, breadth, 'trim')
   }
-  // Tav. III draws the San Polo street and the north lane's flight leaving the
-  // landing side by side, and a south flight down to the Riva del Vin. At San
-  // Marco the street continues and both lanes turn down to the rive.
-  // OpenStreetMap's steps follow the same plan. The street flights keep at
-  // least 0.18 m clear of the buildings of every stone edition.
+  // Tav. III draws the San Polo street (G) and the north lane's flight (E)
+  // leaving the landing side by side, and a south flight down to the Riva del
+  // Vin. At San Marco the street (H) continues and both lanes turn down to the
+  // rive. OpenStreetMap's steps follow the same plan. The model joins G and E
+  // in one flight and gives G and H the same steps as the side flights, where
+  // the plan draws the streets with a few broad breaks. The street flights
+  // keep at least 0.18 m clear of the buildings of every stone edition.
   flight(-reach.sanPolo, -1, 2.55, 10.1)
   flight(reach.sanMarco, 1, 0.275, 4.85)
   flight(-width / 2, -1, -(half + reach.sanPolo) / 2, reach.sanPolo - half, true)
