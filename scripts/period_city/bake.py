@@ -950,7 +950,10 @@ class Carryback:
             site = kind.split(':', 1)[1]
             event = context.events[site]
             evidence.event(event)
-            note = {language: f'{event["title"][language]} ({event["earliest"]}–{event["latest"]}). ' + text
+            # An event whose source qualifies its date says so on the card (santa-croce-1500-independent-final-recheck.json).
+            qualified = event.get('cardNote', {})
+            note = {language: f'{event["title"][language]} ({event["earliest"]}–{event["latest"]}). ' +
+                    (qualified[language] + ' ' if language in qualified else '') + text
                     for language, text in (
                         ('en', 'The dated site contains this modern outline, which supplies the footprint from that date. Its height is the Today estimate, assuming the building persisted.'),
                         ('it', 'Il sito datato contiene questa sagoma moderna, che fornisce la pianta da quella data. L’altezza è la stima odierna, nell’ipotesi che l’edificio sia rimasto.'))}

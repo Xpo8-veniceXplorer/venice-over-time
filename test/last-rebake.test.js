@@ -6,11 +6,15 @@ import test from 'node:test'
 import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
 import evidence from '../data/period-city/tile-evidence.json' with { type: 'json' }
+import { featureCard } from '../src/review-reader.js'
+
+globalThis.location ??= new URL('https://example.com')
 
 const root = new URL('../public/city/tiles/16/', import.meta.url)
 const features = readdirSync(root).flatMap(x => readdirSync(new URL(x + '/', root)).flatMap(file => {
   const y = Number(file.replace('.pbf', ''))
-  const layer = new VectorTile(new Pbf(readFileSync(new URL(`${x}/${file}`, root)))).layers.buildings
+  // A pooled Node buffer can start at a byte offset that Pbf ignores, so copy the bytes first.
+  const layer = new VectorTile(new Pbf(Uint8Array.from(readFileSync(new URL(`${x}/${file}`, root))))).layers.buildings
   return Array.from({ length: layer?.length ?? 0 }, (_, i) => ({ feature: layer.feature(i), tile: [Number(x), y] }))
 }))
 const walls = (id, edition) => features.filter(({ feature: { properties: p } }) =>
@@ -38,7 +42,8 @@ test('the Santa Croce palaces follow their dated sources in 1500 and c. 1729', (
   // Palazzo Soranzo Cappello was built in the late sixteenth century, so the 1808 roof units take its site in 1500.
   assert.equal(walls(soranzo, 0).length, 0)
   for (const edition of [1, 2, 5]) {
-    assert.ok(walls(soranzo, edition).every(p => p.event_ids === 'palazzo-soranzo-cappello-built' && p.date_grade === 'C'), String(edition))
+    const standing = walls(soranzo, edition)
+    assert.ok(standing.length && standing.every(p => p.event_ids === 'palazzo-soranzo-cappello-built' && p.date_grade === 'C'), String(edition))
   }
   // Palazzo Mocenigo stands in 1500 as the nearly square palace around its court, at the height of the roof unit.
   const early = walls(mocenigo, 0)
@@ -53,8 +58,12 @@ test('the Santa Croce palaces follow their dated sources in 1500 and c. 1729', (
     assert.match(evidence.records[p.evidence_id].notes.footprint.en, /nearly square around a central court/)
   }
   for (const edition of [1, 5]) {
-    assert.ok(walls(mocenigo, edition).every(p => p.height === 22.16 && p.event_ids === 'palazzo-mocenigo-san-stae-enlarged' &&
+    const present = walls(mocenigo, edition)
+    assert.ok(present.length && present.every(p => p.height === 22.16 && p.event_ids === 'palazzo-mocenigo-san-stae-enlarged' &&
       p.date_grade === 'C'), String(edition))
+    // The card carries the museum's qualified dating in both languages.
+    assert.match(note(present[0]), /only probably to the beginning of the seventeenth century/)
+    assert.match(evidence.records[present[0].evidence_id].note.it, /solo probabilmente all’inizio del Seicento/)
   }
 })
 
@@ -68,7 +77,14 @@ test('the submarine at the Arsenale draws only in Today, as a plain hull without
   assert.equal(hull.roofless, true)
   assert.deepEqual(tiers(submarine, 7), ['wall'])
   assert.equal(evidence.records[hull.evidence_id].kind, 'vessel')
-  assert.equal(grades(hull), 'CBCCDC')
+  assert.equal(grades(hull), 'CBCNDC')
+  // The card gives no building materials or roof covering, and the roof is not applicable.
+  for (const [locale, heading, notApplicable] of [['en', 'Materials, colour and façade', 'Not applicable'],
+    ['it', 'Materiali, colore e facciata', 'Non applicabile']]) {
+    const card = featureCard('today', 'ordinary-building', locale, hull)
+    assert.ok(card.includes(notApplicable), locale)
+    assert.ok(!card.includes(heading), locale)
+  }
 })
 
 test('kept 1500–1913 walls without a record of their own carry the pipeline evidence', () => {
@@ -83,6 +99,7 @@ test('kept 1500–1913 walls without a record of their own carry the pipeline ev
   for (const [id, editions] of [['osm-18041640-e2969aa41c8d605a', [0, 1, 2, 3, 4, 5]],
     ['osm-19269990-0a66cfcfbd881ba0', [0, 1]], ['osm-1388006700-77e889127e35a22c', [4, 5]]]) {
     for (const edition of editions) {
+      assert.ok(walls(id, edition).length, `${id} ${edition}`)
       for (const wall of walls(id, edition)) {
         assert.equal(wall.height_source, 'atlas-modern-massing', `${id} ${edition}`)
         assert.equal(wall.height_grade, 'D', `${id} ${edition}`)

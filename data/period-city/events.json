@@ -11390,7 +11390,7 @@
         {
           "title": "Wikipedia (it), Palazzo Mocenigo (Santa Croce)",
           "url": "https://it.wikipedia.org/wiki/Palazzo_Mocenigo_(Santa_Croce)",
-          "note": "Standing in the sixteenth century; its seventeenth-century appearance comes from works by the Mocenigo at the beginning of that century."
+          "note": "Standing in the sixteenth century; its seventeenth-century appearance comes from works by the Mocenigo at the beginning of that century. The sentence cites a coopculture.it page on the museum (note 1, archived 2015), which was not consulted, so the page is not counted as a source independent of the museum."
         }
       ],
       "geometryRef": [
@@ -11404,7 +11404,7 @@
         }
       ],
       "dateGrade": "C",
-      "dateNote": "The museum and a general encyclopaedia both place the present form at the beginning of the seventeenth century, the museum as probable; the range is that reading, not a dated record. The primary records were not checked.",
+      "dateNote": "The museum dates the present appearance only probably to the beginning of the seventeenth century and states that when the works were done, and by whom, is not known. The range is that probable reading, not a dated record. The encyclopaedia’s sentence rests on a museum page, so it does not independently confirm the date. The primary records were not checked.",
       "effect": {
         "before": [
           0
@@ -11419,7 +11419,11 @@
           7
         ]
       },
-      "effectNote": "In 1500 the bake draws the nearly square palace around its court that de’ Barbari’s view shows, and the 1808 roof units take the rest of the present outline; c. 1729 follows the enlargement (public/reviews/district-audits/santa-croce-1500-independent-final-recheck.json)."
+      "effectNote": "In 1500 the bake draws the nearly square palace around its court that de’ Barbari’s view shows, and the 1808 roof units take the rest of the present outline; c. 1729 follows the enlargement (public/reviews/district-audits/santa-croce-1500-independent-final-recheck.json).",
+      "cardNote": {
+        "en": "The Musei Civici date the palace’s present appearance only probably to the beginning of the seventeenth century, and when the works were done is not known, so the range is a probable reading, not a record.",
+        "it": "I Musei Civici datano l’aspetto attuale del palazzo solo probabilmente all’inizio del Seicento, e non si sa quando furono eseguiti i lavori: l’intervallo è quindi una lettura probabile, non un documento."
+      }
     },
     {
       "id": "zitelle-church-built",

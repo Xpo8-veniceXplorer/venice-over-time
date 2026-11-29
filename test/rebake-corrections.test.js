@@ -11,7 +11,8 @@ const root = new URL('../public/city/tiles/16/', import.meta.url)
 /** Every z16 tile feature, with its tile, so a wall can be followed across tile seams. */
 const features = readdirSync(root).flatMap(x => readdirSync(new URL(x + '/', root)).flatMap(file => {
   const y = Number(file.replace('.pbf', ''))
-  const layer = new VectorTile(new Pbf(readFileSync(new URL(`${x}/${file}`, root)))).layers.buildings
+  // A pooled Node buffer can start at a byte offset that Pbf ignores, so copy the bytes first.
+  const layer = new VectorTile(new Pbf(Uint8Array.from(readFileSync(new URL(`${x}/${file}`, root))))).layers.buildings
   return Array.from({ length: layer?.length ?? 0 }, (_, i) => ({ feature: layer.feature(i), tile: [Number(x), y] }))
 }))
 const editionsOf = id => new Set(features.filter(({ feature: { properties: p } }) => p.building_id === id && p.tier === 'wall')

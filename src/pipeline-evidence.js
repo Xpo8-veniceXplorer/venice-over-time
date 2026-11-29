@@ -41,6 +41,13 @@ const todayOutline = bi(
   'The position, outline and date follow the building as mapped in the 15 November 2026 OpenStreetMap extract. The roof is generated from the outline and the façade from the building type.',
   'Posizione, sagoma e data seguono l’edificio cartografato nell’estrazione OpenStreetMap del 15 novembre 2026. Il tetto è generato dalla sagoma e la facciata dal tipo edilizio.')
 
+/** The kind of a pipeline wall's evidence record, such as `vessel` for a boat drawn as a plain hull.
+ * @param {Record<string, unknown>} properties @returns {string | undefined} */
+export function pipelineKind(properties) {
+  const key = properties?.evidence_id
+  return typeof key === 'string' && Object.hasOwn(records, key) ? records[key].kind : undefined
+}
+
 /**
  * The reader record for a pipeline wall, built on the record the atlas would otherwise show.
  * A review still drawn on the wall keeps its own grades except for the pipeline height and, where the bake gave

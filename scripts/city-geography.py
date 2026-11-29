@@ -1156,10 +1156,11 @@ def submarine_today(evidence):
         'height': {
             'en': 'A boat is not a building, so the massing rises only to the published beam of the class, 4.75 m, as a plain hull. The cradle, the slipway and the sail are not drawn, so the drawn top is lower than the boat.',
             'it': 'Un’imbarcazione non è un edificio: il volume sale soltanto alla larghezza pubblicata della classe, 4,75 m, come uno scafo semplice. Invaso, scalo e torretta non sono disegnati, perciò la sommità disegnata è più bassa dell’imbarcazione.'},
-        'roof': {'en': 'A hull has no roof. The top of the massing is flat.', 'it': 'Uno scafo non ha copertura. La sommità del volume è piana.'},
+        'roof': {'en': 'A hull has no roof, so the roof is not applicable. The top of the massing is flat.',
+                 'it': 'Uno scafo non ha copertura, perciò la copertura non è applicabile. La sommità del volume è piana.'},
         'appearance': {
-            'en': 'The plain massing does not show the hull’s form or colour, and no façade is drawn.',
-            'it': 'Il volume semplice non mostra la forma né il colore dello scafo e non è disegnata alcuna facciata.'},
+            'en': 'The plain massing does not show the hull’s form, material or colour, and no façade or building finish is drawn.',
+            'it': 'Il volume semplice non mostra la forma, il materiale né il colore dello scafo, e non sono disegnate facciate né finiture edilizie.'},
         'date': {
             'en': 'Decommissioned on 30 September 1996, the boat has stood at the Arsenale as a museum ship since 2001 (QDPnews) or 2002 (Wikipedia, without a source).',
             'it': 'Radiato il 30 settembre 1996, il sommergibile si trova all’Arsenale come nave museo dal 2001 (QDPnews) o dal 2002 (Wikipedia, senza fonte).'},
@@ -1170,7 +1171,7 @@ def submarine_today(evidence):
         'date': ['dandolo-qdpnews-2024', 'dandolo-wikipedia']}, notes)
     omit_stock({SUBMARINE}, 7, wall_variant=dict(
         height=SUBMARINE_BEAM, height_method='published-beam', facade_type='none', roofless=True, evidence_id=key,
-        **bake.grades({attribute: 'C' for attribute in bake.ATTRIBUTES}, footprint='B', appearance='D')))
+        **bake.grades({attribute: 'C' for attribute in bake.ATTRIBUTES}, footprint='B', roof='N', appearance='D')))
 
 
 def castello_c1886():
@@ -1273,8 +1274,8 @@ def mocenigo_1500(footprint, evidence, pipelines):
             'en': 'The palace stands on its present site, which the Musei Civici identify in Jacopo de’ Barbari’s view of 1500.',
             'it': 'Il palazzo sorge nel sito attuale, che i Musei Civici riconoscono nella veduta di Jacopo de’ Barbari del 1500.'},
         'footprint': {
-            'en': 'The Musei Civici describe the palace in de’ Barbari’s view as nearly square around a central court, later enlarged as the heirs bought the neighbouring houses. The atlas draws the square of the present depth, about 26 m, centred on the surviving court and clipped to the present outline. The view gives no measurement, so the outline is inferred. The 1808 roof unit takes the rest of the present outline.',
-            'it': 'I Musei Civici descrivono il palazzo nella veduta di de’ Barbari come pressoché quadrato attorno a un cortile centrale, ampliato poi quando gli eredi acquistarono le case vicine. L’atlante disegna il quadrato della profondità attuale, circa 26 m, centrato sul cortile superstite e limitato alla sagoma attuale. La veduta non dà misure, quindi la sagoma è dedotta. L’unità di tetto del 1808 occupa il resto della sagoma attuale.'},
+            'en': 'The Musei Civici describe the palace in de’ Barbari’s view as nearly square around a central court, later enlarged as the heirs bought the neighbouring houses. The atlas draws the square of the present depth, about 26 m, centred on the surviving court and clipped to the present outline. The view gives no measurement, so the outline is inferred. The 1808 roof unit covers most of the rest of the present outline; where the 1808 parcel and the present outline differ, part of it stays open.',
+            'it': 'I Musei Civici descrivono il palazzo nella veduta di de’ Barbari come pressoché quadrato attorno a un cortile centrale, ampliato poi quando gli eredi acquistarono le case vicine. L’atlante disegna il quadrato della profondità attuale, circa 26 m, centrato sul cortile superstite e limitato alla sagoma attuale. La veduta non dà misure, quindi la sagoma è dedotta. L’unità di tetto del 1808 copre la maggior parte del resto della sagoma attuale; dove la particella del 1808 e la sagoma attuale non coincidono, una parte resta libera.'},
         'height': {
             'en': f'No source gives the height of the 1500 palace. It takes the {height:g} m estimate of the 1808 roof unit of parcel {number} in 1500, inferred from its type.',
             'it': f'Nessuna fonte dà l’altezza del palazzo del 1500. Riceve la stima di {height_it} m dell’unità di tetto del 1808 della particella {number} nel 1500, dedotta dal tipo.'},
@@ -1282,8 +1283,8 @@ def mocenigo_1500(footprint, evidence, pipelines):
             'en': 'The roof is generated from the outline and the building type.',
             'it': 'La copertura è generata dalla sagoma e dal tipo edilizio.'},
         'appearance': {
-            'en': 'The façade is the generic palace type. The present appearance dates from works at the beginning of the seventeenth century (Musei Civici; Wikipedia), so it is not drawn here.',
-            'it': 'La facciata è quella generica del palazzo. L’aspetto attuale risale a lavori dell’inizio del Seicento (Musei Civici; Wikipedia), perciò qui non è disegnato.'},
+            'en': 'The façade is the generic palace type. The present appearance probably dates from works at the beginning of the seventeenth century, whose timing is not known (Musei Civici), so it is not drawn here.',
+            'it': 'La facciata è quella generica del palazzo. L’aspetto attuale risale probabilmente a lavori dell’inizio del Seicento, di cui non si conoscono i tempi (Musei Civici), perciò qui non è disegnato.'},
         'date': {
             'en': 'The Musei Civici identify the palace in de’ Barbari’s view of 1500. The atlas has not matched it in the woodcut itself, so the date is inferred from that reading.',
             'it': 'I Musei Civici riconoscono il palazzo nella veduta di de’ Barbari del 1500. L’atlante non lo ha individuato direttamente nella xilografia, quindi la data è dedotta da quella lettura.'},
