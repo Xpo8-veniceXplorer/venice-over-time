@@ -8,12 +8,12 @@
   "date": "2026-11-29",
   "record": "/reviews/district-audits/san-marco-1846-independent-final-recheck.json",
   "note": {
-    "en": "The Mint and the other 25 parcel slivers cut by kept walls are gone, the 31 remnants that stand say they draw part of their parcel, and the 20 parcels the register names as theatres or other public buildings draw no house façade and grade their placeholder height D. 76 of the 77 kept walls now carry their 1808 or Today heights with C grades, but the held wall at Campo San Gallo still shows the district record’s D height, appearance and date, which needs the next bake. The San Giorgio bell tower is still the modern placeholder, left by I2 to F-CS, and does not block the row.",
-    "it": "La Zecca e le altre 25 schegge di particelle tagliate dai muri conservati sono state rimosse, i 31 resti ancora presenti dichiarano di disegnare parte della loro particella, e le 20 particelle che il registro indica come teatri o altri edifici pubblici non hanno facciata d’abitazione e danno grado D alla loro altezza provvisoria. 76 dei 77 muri conservati hanno ora le altezze del 1808 o attuali con gradi C, ma il muro vincolato di Campo San Gallo mostra ancora altezza, aspetto e data D della scheda di quartiere, il che richiede la prossima rielaborazione. Il campanile di San Giorgio è ancora il segnaposto moderno, lasciato da I2 a F-CS, e non blocca la sezione."
+    "en": "The Mint and the other 25 parcel slivers cut by kept walls are gone, the 31 remnants that stand say they draw part of their parcel, and the 20 parcels the register names as theatres or other public buildings draw no house façade and grade their placeholder height D. 76 of the 77 kept walls now carry their 1808 or Today heights with C grades, but the held wall at Campo San Gallo still shows the district record’s D height, appearance and date, which needs the next bake. The San Giorgio bell tower is still the 71 m modern block, and its card grades that height C although the 1970 survey puts the roof seat at about 56 m; F-CS’s records from PR #286 replace it when I3 bakes the 1970 model.",
+    "it": "La Zecca e le altre 25 schegge di particelle tagliate dai muri conservati sono state rimosse, i 31 resti ancora presenti dichiarano di disegnare parte della loro particella, e le 20 particelle che il registro indica come teatri o altri edifici pubblici non hanno facciata d’abitazione e danno grado D alla loro altezza provvisoria. 76 dei 77 muri conservati hanno ora le altezze del 1808 o attuali con gradi C, ma il muro vincolato di Campo San Gallo mostra ancora altezza, aspetto e data D della scheda di quartiere, il che richiede la prossima rielaborazione. Il campanile di San Giorgio è ancora il blocco moderno di 71 m, e la sua scheda dà a quell’altezza grado C sebbene il rilievo del 1970 collochi l’imposta della copertura a circa 56 m; i dati di F-CS della PR #286 lo sostituiscono quando I3 incorporerà il modello del 1970."
   },
   "method": {
-    "en": "A re-check under owner rule 4 of 28 November, by a Claude agent that built neither the row nor its fixes and was not its final reviewer, on origin/main at cd803964 (the I2 bake, PR #281). Main has since moved to 2d79174a with review records and the registry only, so the tiles are unchanged. Only the failed items of the final review, its bake corrections and the San Marco features that bake-i2-corrections.json lists for the same cause were re-checked, with no fresh sample of the row. Walls were decoded from the shipped tiles, their reader cards rendered with featureCard, and the row was viewed from its fixed cameras and closer views on a local release build.",
-    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, svolta da un agente Claude che non ha costruito né la sezione né le sue correzioni e non ne è stato il revisore finale, su origin/main a cd803964 (la rielaborazione I2, PR #281). Da allora main è passato a 2d79174a con soli record di revisione e il registro, quindi le tessere sono invariate. Sono stati riverificati solo i punti non superati della revisione finale, le sue correzioni di rielaborazione e gli elementi di San Marco che bake-i2-corrections.json elenca per la stessa causa, senza un nuovo campione della sezione. I muri sono stati decodificati dalle tessere pubblicate, le loro schede di lettura generate con featureCard, e la sezione è stata osservata dalle inquadrature fisse e da viste ravvicinate su una build locale."
+    "en": "A re-check under owner rule 4 of 28 November, by a Claude agent that built neither the row nor its fixes and was not its final reviewer, on origin/main at cd803964 (the I2 bake, PR #281). Main has since moved to 87ed445c; the commits since change review records, the registry, docs and reader code for the Arsenale and the San Giorgio campanile (PR #286), not the tiles, and the San Giorgio cards were rendered again on that head. Only the failed items of the final review, its bake corrections and the San Marco features that bake-i2-corrections.json lists for the same cause were re-checked, with no fresh sample of the row. Walls were decoded from the shipped tiles, their reader cards rendered with featureCard, and the row was viewed from its fixed cameras and closer views on a local release build.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, svolta da un agente Claude che non ha costruito né la sezione né le sue correzioni e non ne è stato il revisore finale, su origin/main a cd803964 (la rielaborazione I2, PR #281). Da allora main è passato a 87ed445c; i commit successivi modificano record di revisione, il registro, la documentazione e il codice di lettura per l’Arsenale e il campanile di San Giorgio (PR #286), non le tessere, e le schede di San Giorgio sono state generate di nuovo su quella versione. Sono stati riverificati solo i punti non superati della revisione finale, le sue correzioni di rielaborazione e gli elementi di San Marco che bake-i2-corrections.json elenca per la stessa causa, senza un nuovo campione della sezione. I muri sono stati decodificati dalle tessere pubblicate, le loro schede di lettura generate con featureCard, e la sezione è stata osservata dalle inquadrature fisse e da viste ravvicinate su una build locale."
   },
   "reviewedHead": "cd803964f05b8d91d800f46d1bb85701844d4a86",
   "rechecks": "/reviews/district-audits/san-marco-1846-independent-final.json",
@@ -70,16 +70,13 @@
         "osm-7772233822-b93d68e722cba9d2"
       ],
       "attributes": [
-        "footprint",
-        "height",
-        "roof",
-        "appearance"
+        "height"
       ],
       "finding": "The San Giorgio bell tower is the modern placeholder block; carry back the 1970 survey model.",
-      "source": "bakeCorrections[3], not blocking",
-      "fix": "Not applied by I2 (cause san-giorgio-tower); assigned to the fix agent F-CS.",
-      "evidence": "The two walls stand at 71 and 51 m, period-city-typology, evidence key k9, graded position, footprint, height and roof C, appearance D and date B from san-giorgio-campanile-rebuilt (1774–1791). I2 changed only the date grade here; the height was already C. The card calls the 71 m the Today height, from OpenStreetMap’s overall height for way 397824459, while the 1997 and Today scene draws Mazzoleni’s 1970 model with the roof seat at about 56–57 m and the apex at about 69–70.5 m, and the site record calls the tower a placeholder. The drawn top agrees with the surveyed apex within 2 m and appearance D covers the missing belfry and spire, so the item stays open and not blocking, as the final review had it. F-CS should set the wall’s height grade and note with the 1970 model.",
-      "outcome": "open"
+      "source": "bakeCorrections[3], listed as not blocking",
+      "fix": "Not applied by I2 (cause san-giorgio-tower). F-CS’s PR #286 (merged) adds the card san-giorgio-1846-1913-campanile, which grades Mazzoleni’s readings at height C once I3 bakes the 1970 model into slots 2–5 (docs/period-city.md, “Arsenale workshops and the San Giorgio campanile after I2”).",
+      "evidence": "The two walls stand at 71 and 51 m, period-city-typology, evidence key k9, graded position, footprint, height and roof C, appearance D and date B from san-giorgio-campanile-rebuilt (1774–1791); I2 changed only the date grade, and the height was already C. The card calls the 71 m the Today height, assuming the tower persisted, from OpenStreetMap’s overall height for way 397824459, while Mazzoleni’s 1970 survey, which the 1997 and Today scene draws, puts the roof seat at about 56–57 m and the apex at about 69–70.5 m. The 71 m wall carries a roof tier to 71.95 m, so the drawn eaves stand about 14 m above the surveyed roof seat and the drawn top above the surveyed apex: height C overstates the evidence. The final review left the item not blocking because it read the height as D. That holds in 1913, where the card grades the height D, but not in 1846. Rendered again on 87ed445c, after PR #286: unchanged until I3.",
+      "outcome": "fails"
     },
     {
       "ids": [
@@ -110,9 +107,9 @@
       "campanile-di-san-marco-1846-third"
     ],
     "closerViews": "The Piazza from above, the Zecca and Libreria from the Molo, the San Giorgio tower, San Giorgio route and first approach, Rialto first approach, the San Benedetto parcel.",
-    "result": "The Zecca and Libreria stand on the Mint site with no sliver, the Ala Napoleonica closes the Piazza and San Geminiano is absent. The only visible issue is the San Giorgio tower drawn as a plain block, the open F-CS item. No floating or water-borne geometry, double roof or anachronism was seen."
+    "result": "The Zecca and Libreria stand on the Mint site with no sliver, the Ala Napoleonica closes the Piazza and San Geminiano is absent. The one visible error is the San Giorgio tower drawn as a plain 71 m block with no belfry or spire, which its height grade does not disclose (see checked). No floating or water-borne geometry, double roof or anachronism was seen."
   },
-  "visibleErrors": 0,
+  "visibleErrors": 1,
   "verdict": "corrections-required",
   "checksRun": [
     "`npm test` on origin/main at cd803964 before the re-check: 755 pass, 0 fail.",
@@ -151,9 +148,9 @@
       "editions": [
         "1846"
       ],
-      "finding": "Not applied by I2; the tower is still the modern block, and its card grades the 71 m height C from OpenStreetMap’s overall height while the 1997 and Today model draws the shaft to about 56 m.",
-      "change": "Carry the 1970 survey model back to 1846, with the height grade and note it supports. Assigned to F-CS.",
-      "blocking": false
+      "finding": "Not applied by I2; the tower is still the 71 m modern block, and its card grades that height C from OpenStreetMap’s overall height, while the 1970 survey that the 1997 and Today scene draws puts the roof seat at about 56–57 m.",
+      "change": "I3: bake Mazzoleni’s 1970 model into slots 2–5 as docs/period-city.md (“Arsenale workshops and the San Giorgio campanile after I2”) sets out, so that the card san-giorgio-1846-1913-campanile from PR #286 (F-CS) applies. Until then the wall’s height reads C where D is supported.",
+      "blocking": true
     }
   ],
   "registryEntry": {
@@ -161,8 +158,8 @@
     "reviewer": "Independent final re-check · San Marco (Claude)",
     "date": "2026-11-29",
     "note": {
-      "en": "The Mint and the other 25 parcel slivers cut by kept walls are gone, the 31 remnants that stand say they draw part of their parcel, and the 20 parcels the register names as theatres or other public buildings draw no house façade and grade their placeholder height D. 76 of the 77 kept walls now carry their 1808 or Today heights with C grades, but the held wall at Campo San Gallo still shows the district record’s D height, appearance and date, which needs the next bake. The San Giorgio bell tower is still the modern placeholder, left by I2 to F-CS, and does not block the row.",
-      "it": "La Zecca e le altre 25 schegge di particelle tagliate dai muri conservati sono state rimosse, i 31 resti ancora presenti dichiarano di disegnare parte della loro particella, e le 20 particelle che il registro indica come teatri o altri edifici pubblici non hanno facciata d’abitazione e danno grado D alla loro altezza provvisoria. 76 dei 77 muri conservati hanno ora le altezze del 1808 o attuali con gradi C, ma il muro vincolato di Campo San Gallo mostra ancora altezza, aspetto e data D della scheda di quartiere, il che richiede la prossima rielaborazione. Il campanile di San Giorgio è ancora il segnaposto moderno, lasciato da I2 a F-CS, e non blocca la sezione."
+      "en": "The Mint and the other 25 parcel slivers cut by kept walls are gone, the 31 remnants that stand say they draw part of their parcel, and the 20 parcels the register names as theatres or other public buildings draw no house façade and grade their placeholder height D. 76 of the 77 kept walls now carry their 1808 or Today heights with C grades, but the held wall at Campo San Gallo still shows the district record’s D height, appearance and date, which needs the next bake. The San Giorgio bell tower is still the 71 m modern block, and its card grades that height C although the 1970 survey puts the roof seat at about 56 m; F-CS’s records from PR #286 replace it when I3 bakes the 1970 model.",
+      "it": "La Zecca e le altre 25 schegge di particelle tagliate dai muri conservati sono state rimosse, i 31 resti ancora presenti dichiarano di disegnare parte della loro particella, e le 20 particelle che il registro indica come teatri o altri edifici pubblici non hanno facciata d’abitazione e danno grado D alla loro altezza provvisoria. 76 dei 77 muri conservati hanno ora le altezze del 1808 o attuali con gradi C, ma il muro vincolato di Campo San Gallo mostra ancora altezza, aspetto e data D della scheda di quartiere, il che richiede la prossima rielaborazione. Il campanile di San Giorgio è ancora il blocco moderno di 71 m, e la sua scheda dà a quell’altezza grado C sebbene il rilievo del 1970 collochi l’imposta della copertura a circa 56 m; i dati di F-CS della PR #286 lo sostituiscono quando I3 incorporerà il modello del 1970."
     },
     "record": "/reviews/district-audits/san-marco-1846-independent-final-recheck.json"
   }
