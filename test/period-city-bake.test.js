@@ -285,12 +285,14 @@ test('every 1500–1913 evidence card keeps its stock wall and still opens its c
     // Outside the six sestieri the stock stays as it was.
     assert.ok(['bespoke', 'outside-1808-coverage'].includes(keptClass(eras.indexOf(era), building)), `${era}/${building}`)
   }
-  // The 1500 Santa Sofia frontage card and the c. 1729 Ponte della Croce chimney resolve on their kept walls.
+  // The 1500 Santa Sofia frontage card and the c. 1729 Ponte della Croce chimney resolve on their kept walls, which
+  // stand at the height of the roof unit beneath them (bake-i4-corrections.json).
   for (const [era, building, marker] of [['1500', 'osm-19269730-6bc29ff16551f6c3', /Santa Sofia/],
     ['c1729', 'osm-20804300-2f35176fd10fb478', /data-ponte-croce-chimney-evidence/]]) {
     const edition = eras.indexOf(era)
     const kept = overview.find(p => p.building_id === building && p.tier === 'wall' && p.first <= edition && p.last >= edition)
-    assert.equal(kept.height_source, 'atlas-modern-massing', era)
+    assert.equal(kept.height_source, 'period-city-kept', era)
+    assert.equal(kept.height_grade, 'C', era)
     for (const locale of ['en', 'it']) assert.match(featureCard(era, 'ordinary-building', locale, kept), marker, `${era} ${locale}`)
   }
   // The 1913 Bragora frontage card still resolves on its baked wall.

@@ -45,8 +45,8 @@ export const fondacoTurchiEvidence = {
     footprint: edge,
     height: {
       grade: 'D', sourceIds: [existingView],
-      note: bi('The relief fits the atlas’s schematic 5 m base wall. Bay widths, heights and recess depths are approximate and have no surveyed scale in this model.',
-        'Il rilievo si adatta al muro schematico di 5 m dell’atlante. Larghezze, altezze e profondità delle campate sono indicative e prive di scala di rilievo nel modello.'),
+      note: bi('The relief covers the lowest 5 m of the atlas wall, which stands at the 12.4 m that the parcel pipeline estimates for the 1808 parcel beneath it. Bay widths, heights and recess depths are approximate and have no surveyed scale in this model.',
+        'Il rilievo occupa i 5 m inferiori del muro dell’atlante, alto 12,4 m secondo la stima della pipeline particellare per la particella del 1808 sottostante. Larghezze, altezze e profondità delle campate sono indicative e prive di scala di rilievo nel modello.'),
     },
     roof: {
       grade: 'D', sourceIds: [existingView, restored],

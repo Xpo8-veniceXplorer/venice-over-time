@@ -10,7 +10,7 @@ export const barbarigoFrontage = {
   ]),
   mainStart: .50,
   // Local fractions of the main span. Leave the clipped mouthward door and
-  // far party line out. The visible lower ensemble fits the 5 m proxy wall.
+  // far party line out. The visible lower ensemble covers the wall's lowest 5 m.
   clip: [.15, .97],
   top: 4.88,
 }

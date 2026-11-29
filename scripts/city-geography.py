@@ -1471,7 +1471,7 @@ if __name__ == '__main__':
     special_stock[2]['osm-1388414470-b4e983193cce910a'] = 'carmini-1846-church'
     special_stock[3]['osm-19269730-ce80a21211d73f72'] = 'fondaco-dei-turchi-c1863-relief'
     special_stock[5]['osm-19269990-0f41ec2fda59daaa'] = 'camerlenghi-1913-frontage'
-    # The c. 1886 and 1913 Ala Napoleonica reliefs are fitted to the 18 m front wall (src/ala-napoleonica-1913.js).
+    # The c. 1886 and 1913 Ala Napoleonica reliefs are scaled to the front wall’s height (src/ala-napoleonica-1913.js).
     for edition in (4, 5):
         special_stock[edition]['osm-1388006700-77e889127e35a22c'] = 'ala-napoleonica-relief'
     market_1997 = json.loads((ROOT / 'data/district-work/san-polo-market-1997.json').read_text())

@@ -61,8 +61,8 @@ function hit(feature) {
 test('Castello 5136 grades the dated observation and the 1846 inference in both languages', () => {
   const selection = { ...wall.properties, facade_id: id }
   for (const [locale, grade, phrases] of [
-    ['en', 'C · Inferred', ['two pointed arch profiles', '1849–50', 'brick blocking', 'foliate band', 'schematic', 'solid 15 m'] ],
-    ['it', 'C · Inferito', ['archi a sesto acuto', '1849–50', 'tamponatura in mattoni', 'fascia a foglie', 'schematiche', 'volume pieno di 15 m'] ],
+    ['en', 'C · Inferred', ['two pointed arch profiles', '1849–50', 'brick blocking', 'foliate band', 'schematic', 'solid mass at the 12.4 m'] ],
+    ['it', 'C · Inferito', ['archi a sesto acuto', '1849–50', 'tamponatura in mattoni', 'fascia a foglie', 'schematiche', 'volume pieno, alto 12,4 m'] ],
   ]) {
     const card = featureCard('1846', 'ordinary-building', locale, selection)
     for (const phrase of [grade, ...phrases, 'h2p36t.html', 'h2houseno75.html', '3840', '1621']) assert.ok(card.includes(phrase), phrase)
@@ -105,7 +105,7 @@ test('the normal atlas attaches Castello relief and its card only to the 1846 so
     assert.ok(fraction > 0 && fraction < .253)
     assert.ok(position.z > 4.6 && position.z < 8.9)
   }
-  assert.deepEqual([wall.properties.base, wall.properties.height], [0, 15])
+  assert.deepEqual([wall.properties.base, wall.properties.height], [0, castello5136Frontage.proxyHeight])
 
   function click(focus, cameraOffset, foreground) {
     map.foreground = foreground.map(hit)
@@ -131,8 +131,8 @@ test('the normal atlas attaches Castello relief and its card only to the 1846 so
     ['below band', at(.12, 4.58), fromCalle, [wall]],
     ['above band', at(.12, 8.92), fromCalle, [wall]],
     ['canal face beyond the west end', west.clone().lerp(centre(wall, 0), .1).setZ(6), new Vector3(-12, 0, 0), [wall]],
-    ['roof', centre(roof, 15.95), overhead, [roof, wall]],
-    ['ridge', centre(ridge, 16.8), overhead, [ridge, roof, wall]],
+    ['roof', centre(roof, castello5136Frontage.proxyHeight + .95), overhead, [roof, wall]],
+    ['ridge', centre(ridge, castello5136Frontage.proxyHeight + 1.8), overhead, [ridge, roof, wall]],
     ['neighbour', centre(neighbour, 8), fromCalle, [neighbour]],
     ['5002', centre(house5002, 3), new Vector3(-12, 0, 0), [house5002]],
     ['occluded from the south', at(.23, 6), fromCalle.clone().multiplyScalar(3).add(new Vector3(9, 0, 0)), [neighbour, wall]],

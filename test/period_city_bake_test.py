@@ -15,7 +15,7 @@ SCRIPTS = Path(__file__).resolve().parents[1] / 'scripts'
 sys.path.insert(0, str(SCRIPTS))
 from period_city.bake import (FACADE, Carryback, Evidence, agreeing_estimate, church_remainders,  # noqa: E402
                               follows_pipeline, height_free, kept_reason_1997_today, kept_treatment, retire, restyle,
-                              ridge_bearing, roof_only, small_structure)
+                              ridge_bearing, roof_only, sample_draws, small_structure)
 
 spec = spec_from_file_location('roofscape_build', SCRIPTS / 'roofscape-build.py')
 roofscape = module_from_spec(spec)
@@ -143,30 +143,34 @@ class ChurchRemainders(unittest.TestCase):
 
 
 class KeptMassing(unittest.TestCase):
-    def test_a_kept_massing_takes_the_estimate_grades_with_a_placeholder_height(self):
+    def test_a_kept_wall_takes_the_estimate_height_and_grades_whatever_it_is_kept_for(self):
         carryback = Carryback.__new__(Carryback)
         carryback.evidence = Evidence()
         changes = dict(height_source='period-city-kept', height_method='period-city-blocks', parcel_id='epfl1808-1',
                        position_grade='C', footprint_grade='C', height_grade='C', roof_grade='C', appearance_grade='C',
                        date_grade='C')
         sources = {attribute: ['openstreetmap'] for attribute in ('position', 'footprint', 'height', 'roof', 'appearance', 'date')}
-        for kept, agrees in ((9.5, 'which agrees with it within 0.5 m'), (19, 'more than 0.5 m away')):
-            values, height = carryback.kept_record('b', 'block', {'en': '', 'it': ''}, sources, changes, 9.3,
-                                                   ('its evidence card', 'la sua scheda'), kept, ('Basis.', 'Base.'))
-            self.assertEqual(height, kept)
-            self.assertEqual((values['height_source'], values['height_grade'], values['date_grade'], values['parcel_id']),
-                             ('atlas-modern-massing', 'D', 'C', 'epfl1808-1'))
-            self.assertNotIn('height_method', values)
-            record = carryback.evidence.records[values['evidence_id']]
-            self.assertTrue(values['evidence_id'].startswith('m'))
-            self.assertIn(agrees, record['note']['en'])
-            self.assertIn('its evidence card', record['note']['en'])
-        # Without a kept height the estimate stands, under the façade record's prefix or f for another treatment.
-        values, height = carryback.kept_record('b', 'block', {'en': 'n', 'it': 'n'}, sources, changes, 9.3, FACADE, None, ('', ''))
+        # A listed façade keeps the record's own prefix; a card, hold, frontage, model, relief or roof fitting takes f.
+        values, height = carryback.kept_record('b', 'block', {'en': 'n', 'it': 'n'}, sources, changes, 9.3, FACADE)
         self.assertEqual((height, values['evidence_id'][0], values['height_source']), (9.3, 'b', 'period-city-kept'))
-        values, _ = carryback.kept_record('b', 'block', {'en': 'm', 'it': 'm'}, sources, changes, 9.3,
-                                          ('the chimney depicted on its roof', ''), None, ('', ''))
-        self.assertEqual(values['evidence_id'][0], 'f')
+        for kept_for in (('the hold of its district audit', ''), ('its evidence card', ''), ('the chimney depicted on its roof', '')):
+            values, height = carryback.kept_record('b', 'block', {'en': kept_for[0], 'it': ''}, sources, changes, 9.3, kept_for)
+            self.assertEqual((height, values['evidence_id'][0], values['height_grade'], values['parcel_id']),
+                             (9.3, 'f', 'C', 'epfl1808-1'))
+
+    def test_the_santa_croce_1913_audit_draws_keep_their_audit_grades(self):
+        draws = sample_draws()
+        self.assertEqual(sorted(identifier for _, identifier in draws), [
+            'osm-18047380-410130edb3059d4f', 'osm-20804300-5652869f1f7e461d', 'osm-20901570-41c26caf054b131b',
+            'osm-8176808360-747f362c1293cebd'])
+        self.assertEqual({edition for edition, _ in draws}, {5})
+        for values in draws.values():
+            self.assertEqual(set(values.values()), {'D'})
+            self.assertEqual(len(values), 6)
+
+    def test_the_italian_frontage_phrase_does_not_repeat_facciata(self):
+        bespoke = {0: {'a': ['domestic-facade:block', 'frontage']}}
+        self.assertEqual(kept_treatment('a', 0, bespoke, {})[1], 'la sua facciata schedata o pilota e il suo fronte')
 
 
 class StoreyRule(unittest.TestCase):

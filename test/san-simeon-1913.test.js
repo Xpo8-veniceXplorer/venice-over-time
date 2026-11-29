@@ -7,7 +7,7 @@ import Pbf from 'pbf'
 import { Color, Raycaster, Scene, Vector3 } from 'three'
 import { evidenceEditionIds } from '../src/city-evidence.js'
 import { featureCard } from '../src/review-reader.js'
-import { attachSanSimeonFrontage } from '../src/san-simeon-frontage.js'
+import { attachSanSimeonFrontage, sanSimeonPorticoHeight } from '../src/san-simeon-frontage.js'
 
 const portico = 'osm-20804300-0bbe2e9068a1bad4'
 const rotunda = 'osm-8154422150-df3a776b84ba4d50'
@@ -37,7 +37,7 @@ const firstVertices = { [portico]: [772, 496], [rotunda]: [1016, 620] }
 
 test('the two church wall controls resolve to distinct bilingual 1913 inspector records', () => {
   for (const [id, modelHeight, firstEdge] of [
-    [portico, 15, [[772, 496], [868, 416]]],
+    [portico, sanSimeonPorticoHeight, [[772, 496], [868, 416]]],
     [rotunda, 30, [[1016, 620], [1000, 648]]],
   ]) {
     const matches = active.filter(({ properties }) => properties.tier === 'wall' && properties.building_id === id)
@@ -45,8 +45,8 @@ test('the two church wall controls resolve to distinct bilingual 1913 inspector 
     const [wall] = matches
     const outline = startAt(wall.loadGeometry()[0], ({ x, y }) => x === firstEdge[0][0] && y === firstEdge[0][1])
     assert.deepEqual(outline.slice(0, 2).map(({ x, y }) => [x, y]), firstEdge)
-    assert.equal(wall.properties.height_source, 'atlas-modern-massing')
-    assert.equal(wall.properties.height_grade, 'D')
+    assert.equal(wall.properties.height_source, 'period-city-kept')
+    assert.equal(wall.properties.height_grade, 'C')
     assert.equal(wall.properties.height, modelHeight)
     for (const locale of ['en', 'it']) {
       const html = featureCard('1913', 'ordinary-building', locale, wall.properties)
@@ -57,7 +57,7 @@ test('the two church wall controls resolve to distinct bilingual 1913 inspector 
       assert.match(card, /musée Albert-Kahn · CC0/)
       assert.match(card, /617a7a43cf8b8968b337e659/)
       assert.match(card, /617a7a43cf8b8968b337e733/)
-      assert.match(card, new RegExp(modelHeight + ' m'))
+      assert.ok(card.includes(String(modelHeight).replace('.', locale === 'it' ? ',' : '.') + ' m'))
       for (const grade of locale === 'en' ? ['B · Depicted', 'C · Inferred', 'D · Unresolved'] :
         ['B · Raffigurato', 'C · Inferito', 'D · Da verificare']) assert.ok(card.includes(grade), grade)
       assert.equal(/Dome and lantern in the photographs|Cupola e lanterna nelle fotografie/.test(card), id === rotunda)
@@ -132,9 +132,11 @@ test('the close 1913 face mesh follows the photographed wall segments of the pro
       const vertex = hit.face.a
       return new Color(colour.getX(vertex), colour.getY(vertex), colour.getZ(vertex)).getHexString()
     }
-    const allowed = [[porticoRing, 0, 0, 1, .08, 14.75], [porticoRing, 1, 0, .5, .08, 11.45],
-      [porticoRing, 3, .5, 1, .08, 11.45],
-      ...[7, 8, 9, 10, 11, 12].map(i => [rotundaRing, i, 0, 1, 17.5, 29.9])]
+    // The portico face is drawn for a 15 m wall and scaled to the wall; the drum band starts above the portico roof.
+    const rise = sanSimeonPorticoHeight / 15
+    const allowed = [[porticoRing, 0, 0, 1, .08 * rise, 14.75 * rise], [porticoRing, 1, 0, .5, .08 * rise, 11.45 * rise],
+      [porticoRing, 3, .5, 1, .08 * rise, 11.45 * rise],
+      ...[7, 8, 9, 10, 11, 12].map(i => [rotundaRing, i, 0, 1, 17.5 + sanSimeonPorticoHeight - 15, 29.9])]
     const used = new Set()
     for (let i = 0; i < position.count; i += 3) {
       const vertices = [0, 1, 2].map(offset => new Vector3().fromBufferAttribute(position, i + offset))
@@ -151,20 +153,21 @@ test('the close 1913 face mesh follows the photographed wall segments of the pro
       used.add(index)
     }
     assert.equal(used.size, allowed.length)
-    assert.equal(look(porticoRing, 0, .5, .2), 'bbb5a7')
-    assert.equal(look(porticoRing, 0, .5, .3), 'a29c90')
-    assert.equal(look(porticoRing, 0, .25, 13.1), 'cec7b7')
-    assert.equal(look(porticoRing, 0, .5, .2, false), undefined)
-    assert.equal(look(porticoRing, 0, .5, 6), undefined) // Recesses
-    assert.equal(look(porticoRing, 1, .25, 11.25), 'cec7b7')
-    assert.equal(look(porticoRing, 1, .75, 11.25), undefined)
-    assert.equal(look(porticoRing, 2, .5, 11.25), undefined) // Back
-    assert.equal(look(porticoRing, 3, .25, 11.25), undefined)
-    assert.equal(look(porticoRing, 3, .75, 11.25), 'cec7b7')
+    assert.equal(look(porticoRing, 0, .5, .2 * rise), 'bbb5a7')
+    assert.equal(look(porticoRing, 0, .5, .3 * rise), 'a29c90')
+    assert.equal(look(porticoRing, 0, .25, 13.1 * rise), 'cec7b7')
+    assert.equal(look(porticoRing, 0, .5, .2 * rise, false), undefined)
+    assert.equal(look(porticoRing, 0, .5, 6 * rise), undefined) // Recesses
+    assert.equal(look(porticoRing, 1, .25, 11.25 * rise), 'cec7b7')
+    assert.equal(look(porticoRing, 1, .75, 11.25 * rise), undefined)
+    assert.equal(look(porticoRing, 2, .5, 11.25 * rise), undefined) // Back
+    assert.equal(look(porticoRing, 3, .25, 11.25 * rise), undefined)
+    assert.equal(look(porticoRing, 3, .75, 11.25 * rise), 'cec7b7')
     assert.equal(look(rotundaRing, 9, .5, 29.6), 'cec7b7')
     assert.ok(look(rotundaRing, 9, .5, 23))
     assert.notEqual(look(rotundaRing, 9, .5, 23), look(rotundaRing, 10, .5, 23))
     assert.equal(look(rotundaRing, 9, .5, 13), undefined) // Lower wall behind the portico
+    assert.equal(look(rotundaRing, 9, .5, sanSimeonPorticoHeight + 1.5), undefined) // Behind the portico roof
     assert.equal(look(rotundaRing, 4, .5, 23), undefined) // Back
     for (const feature of active.filter(({ properties }) => excluded.includes(properties.building_id) ||
       ([portico, rotunda].includes(properties.building_id) && properties.tier !== 'wall'))) {

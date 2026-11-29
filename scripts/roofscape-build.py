@@ -243,9 +243,6 @@ def main():
                     continue
                 first, last = variant['first'], variant['last']
                 keyed_id = building_id if first <= colour_edition <= last and building_id in painted_ids else None
-                # Keep the 1913 palace mesh identifiable when other buildings change batch offsets.
-                if building_id == 'osm-19269990-0f41ec2fda59daaa' and first <= 5 <= last:
-                    keyed_id = building_id
                 runs = chunks[chunk][first, last, props['tone'] % 6]
                 if not runs or runs[-1][2] != keyed_id:
                     runs.append(([], [], keyed_id, []))

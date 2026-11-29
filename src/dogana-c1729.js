@@ -2,9 +2,14 @@ import { LatheGeometry, SphereGeometry, Vector2 } from 'three'
 import { LandmarkGeometry } from './landmark-geometry.js'
 import { doganaEvidence } from './dogana-c1729-evidence.js'
 
+// The warehouse wall stands at the 12.4 m that the parcel pipeline estimates for the 1808 roof unit of parcel 5769
+// (public/reviews/district-audits/bake-i4-corrections.json). The tower is drawn on a 5 m base and lifted onto it.
+export const doganaWarehouseHeight = 12.4
+const drawnBase = 5
+
 function belvedere() {
   const g = new LandmarkGeometry()
-  // The 5 m proxy supplies the base below the terrace. Its warehouse roof
+  // The warehouse wall supplies the base below the terrace. Its roof
   // remains visible around the modeled tower.
   g.box(0, 0, 5, 6.8, 7, 3.1)
   g.box(0, 0, 7.8, 7, 7.2, 0.55, 'trim')
@@ -39,7 +44,9 @@ function belvedere() {
   g.beam([.02, 0, 22.69], [-.58, 0, 23.1], .15, .15, 'bronze')
   sphere(.08, 0, 23.03, .17, 'bronze')
   g.profile([[-.55, 23.08], [-.7, 23.54], [-1.18, 23.17], [-1.26, 22.78], [-.96, 22.63]], 0, .13, 'bronze')
-  return g.finish('Dogana da Mar belvedere')
+  const model = g.finish('Dogana da Mar belvedere')
+  for (const mesh of /** @type {import('three').Mesh[]} */ (model.children)) mesh.geometry.translate(0, 0, doganaWarehouseHeight - drawnBase)
+  return model
 }
 
 export const doganaC1729 = {

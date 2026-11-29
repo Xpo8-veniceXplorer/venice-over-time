@@ -39,8 +39,8 @@ const roof = surface('1846', 'roof')
 const ridge = surface('1846', 'ridge')
 
 test('Castello 6218 adds bilingual evidence to the ordinary 1846 ground-wall record', () => {
-  assert.equal(wall.properties.height, 5)
-  assert.equal(wall.properties.height_grade, 'D')
+  assert.equal(wall.properties.height, 15.5)
+  assert.equal(wall.properties.height_grade, 'C')
   assert.equal(domesticFacadeFor('1846', wall.properties), undefined)
   for (const [locale, ...phrases] of [
     ['en', 'B · Depicted', 'C · Inferred', 'D · Unresolved', 'two present-day doorways, 6218 and 6219',
@@ -55,8 +55,8 @@ test('Castello 6218 adds bilingual evidence to the ordinary 1846 ground-wall rec
       '10.5281/zenodo.16761169', 'ASVE_MA_003236']) {
       assert.ok(evidence.includes(phrase), `${locale} / ${phrase}`)
     }
-    // The kept wall takes the pipeline's grades of its 1808 parcel. Its height stays a placeholder (bake-i3-corrections.json).
-    assert.deepEqual(Array.from(card.matchAll(/<summary>([A-D]) · /g), match => match[1]), ['C', 'C', 'D', 'C', 'C', 'C'])
+    // The kept wall takes the height and grades of its 1808 parcel (bake-i4-corrections.json).
+    assert.deepEqual(Array.from(card.matchAll(/<summary>([A-D]) · /g), match => match[1]), ['C', 'C', 'C', 'C', 'C', 'C'])
     assert.doesNotMatch(evidence, /<img/)
     for (const part of [opposite, roof, ridge]) {
       assert.doesNotMatch(featureCard('1846', 'ordinary-building', locale, part.properties), section)

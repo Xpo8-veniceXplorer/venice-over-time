@@ -23,8 +23,8 @@ export default [
     blocks: [
       {
         text: bi(
-          'Auguste Léon’s October 1912 autochrome shows the lower main façade looking inland along the rio. The plate provides a comparison for the 1913 edition. The atlas uses a larger block with a schematic 5 m wall.',
-          'L’autocromia di Auguste Léon dell’ottobre 1912 mostra la parte bassa del prospetto principale, guardando lungo il rio verso l’interno. La lastra offre un confronto per l’edizione del 1913. L’atlante rappresenta un isolato più esteso, con un muro di altezza convenzionale pari a 5 m.',
+          'Auguste Léon’s October 1912 autochrome shows the lower main façade looking inland along the rio. The plate provides a comparison for the 1913 edition. The atlas uses a larger block at the 12.4 m that the pipeline estimates for the 1808 parcel beneath it, and draws the photographed ensemble on its lowest 5 m.',
+          'L’autocromia di Auguste Léon dell’ottobre 1912 mostra la parte bassa del prospetto principale, guardando lungo il rio verso l’interno. La lastra offre un confronto per l’edizione del 1913. L’atlante rappresenta un isolato più esteso, alto 12,4 m secondo la stima della pipeline per la particella del 1808 sottostante, e disegna l’insieme fotografato nei suoi 5 m inferiori.',
         ),
       },
       {

@@ -1,4 +1,3 @@
-import { camerlenghiId, camerlenghiRise } from './camerlenghi-1913.js'
 import { addCityPaving } from './city-paving.js'
 import { appearanceFor, ordinaryWallColour, periodMaterials } from './period-materials.js'
 import { domesticWallPaint } from './domestic-facades.js'
@@ -457,22 +456,6 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         'line-dasharray': [2, 1.5],
       },
     })
-  }
-  if (id === '1913' && !cadastre && !grade && !tracings) {
-    // The late survey provides the scale for the plate-matched wall. Move
-    // the existing roof tiers up with that wall, preserving their shape.
-    /** @param {'base' | 'height'} key @returns {import('maplibre-gl').ExpressionSpecification} */
-    const raised = key => ['case', ['==', ['get', 'building_id'], camerlenghiId], ['+', ['get', key], camerlenghiRise], ['get', key]]
-    for (const layer of style.layers) {
-      if (layer.type !== 'fill-extrusion') continue
-      if (layer.id === 'city-buildings') layer.paint['fill-extrusion-height'] = raised('height')
-      if (layer.id === 'city-roofs' || layer.id === 'city-ridges') {
-        layer.paint['fill-extrusion-base'] = raised('base')
-        layer.paint['fill-extrusion-height'] = layer.id === 'city-roofs'
-          ? ['step', ['zoom'], raised('height'), 15, ['+', raised('base'), 0.04]]
-          : raised('height')
-      }
-    }
   }
   if (cadastre) {
     style.sources.cadastre = cadastreSource()

@@ -1,5 +1,5 @@
 import maplibregl from 'maplibre-gl'
-import { alaNapoleonicaEdge, alaNapoleonicaId } from './ala-napoleonica-1913.js'
+import { alaNapoleonicaEdge, alaNapoleonicaId, alaNapoleonicaWallHeight } from './ala-napoleonica-1913.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
 import { alaNapoleonica1886Id } from './ala-napoleonica-c1886.js'
 
@@ -10,6 +10,8 @@ const width = Math.hypot(north.x - south.x, south.y - north.y) / middle.meterInM
 const bearing = -Math.atan2(south.y - north.y, north.x - south.x) * 180 / Math.PI
 const bays = 15
 const pitch = width / bays
+// The levels are drawn in the proportions of an 18 m front and scaled to the wall's height.
+const drawnHeight = 18
 
 function arcade(g, foot, spring, top, pier, face, steps) {
   const radius = (pitch - pier) / 2
@@ -57,7 +59,9 @@ function piazzaFrontage(overview) {
     g.box(bay * pitch, -.99, 15.65, pitch * .76, .16, 1.30, 'wall')
   }
   g.box(0, -.99, 15.65, pitch * 2.80, .16, 1.30, 'wall')
-  return g.finish('Ala Napoleonica · Piazza façade')
+  const model = g.finish('Ala Napoleonica · Piazza façade')
+  for (const mesh of /** @type {import('three').Mesh[]} */ (model.children)) mesh.geometry.scale(1, 1, alaNapoleonicaWallHeight / drawnHeight)
+  return model
 }
 
 /** @type {ReturnType<typeof import('./city-landmarks.js').landmarkDefinitions>[number]} */

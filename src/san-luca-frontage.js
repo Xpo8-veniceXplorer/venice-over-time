@@ -9,8 +9,8 @@ export const sanLucaFrontage = {
     '1500': {
       pointed: true,
       note: {
-        en: 'The atlas places a pair of narrow pointed windows, a small upper light and a plain lane entrance on the short face along Calle dei Fabbri. Mansueti’s San Lio houses supply the comparison for the window forms.',
-        it: 'Sul breve fronte lungo Calle dei Fabbri l’atlante colloca due strette finestre a sesto acuto, una piccola apertura superiore e un semplice ingresso dalla calle. Le case di San Lio dipinte da Mansueti offrono il confronto per la forma delle finestre.',
+        en: 'The atlas places a pair of narrow pointed windows and a plain lane entrance on the short face along Calle dei Fabbri. The wall takes the two storeys of the 1500 roof unit, which leave no room for an upper light. Mansueti’s San Lio houses supply the comparison for the window forms.',
+        it: 'Sul breve fronte lungo Calle dei Fabbri l’atlante colloca due strette finestre a sesto acuto e un semplice ingresso dalla calle. Il muro ha i due piani dell’unità di tetto del 1500, che non lasciano spazio a un’apertura superiore. Le case di San Lio dipinte da Mansueti offrono il confronto per la forma delle finestre.',
       },
     },
     c1729: {

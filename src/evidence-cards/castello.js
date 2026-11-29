@@ -85,8 +85,8 @@ export default [
         grade: 'C',
         label: 'inferred',
         text: bi(
-          'The relief infers that two pointed arch profiles, the visible fragment of a third and two shafts already survived in 1846. They occupy the western 7.6 m of the south wall on Calle Larga San Lorenzo. Their elevations, dimensions and tone are schematic. The atlas represents the wall as a solid 15 m mass.',
-          'Il rilievo ipotizza che nel 1846 si conservassero già due profili di archi a sesto acuto, il frammento visibile di un terzo e due fusti di colonna. Occupano i 7,6 m occidentali del muro sud su Calle Larga San Lorenzo. Quote, dimensioni e tonalità sono schematiche. L’atlante rappresenta il muro come un volume pieno di 15 m.',
+          'The relief infers that two pointed arch profiles, the visible fragment of a third and two shafts already survived in 1846. They occupy the western 7.6 m of the south wall on Calle Larga San Lorenzo. Their elevations, dimensions and tone are schematic. The atlas represents the wall as a solid mass at the 12.4 m that the pipeline estimates for the 1808 parcel beneath it.',
+          'Il rilievo ipotizza che nel 1846 si conservassero già due profili di archi a sesto acuto, il frammento visibile di un terzo e due fusti di colonna. Occupano i 7,6 m occidentali del muro sud su Calle Larga San Lorenzo. Quote, dimensioni e tonalità sono schematiche. L’atlante rappresenta il muro come un volume pieno, alto 12,4 m secondo la stima della pipeline per la particella del 1808 sottostante.',
         ),
       },
       {

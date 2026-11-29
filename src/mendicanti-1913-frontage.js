@@ -9,7 +9,8 @@ export const mendicantiFrontage = {
   // The baked canal edge runs south to north, opposite the ring winding.
   edge: [[12.340736389160156, 45.43899573784353], [12.340806126594543, 45.439142535290046]],
   span: [.60, .97],
-  proxyHeight: 19,
+  // The wall stands at the 15.5 m that the parcel pipeline estimates for 1808 parcel 8462 (bake-i4-corrections.json).
+  proxyHeight: 15.5,
 }
 
 /** @param {maplibregl.MercatorCoordinate} origin @param {number} scale */
