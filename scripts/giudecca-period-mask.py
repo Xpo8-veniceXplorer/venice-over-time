@@ -214,6 +214,18 @@ LAND = {
 # twice this width are dropped, an opening of builtGround (giudecca-c1729-independent-final-recheck-i4.json,
 # bakeCorrections[1]).
 STRIP_HALF_WIDTH = {'c1729': 4}
+# Outlines that the hand trace keeps on Ughi but that the plan check of the re-check after I4 reads elsewhere
+# (giudecca-1500- and giudecca-c1729-independent-final-recheck-i4.json, checked). One stands in Ughi's water off the south
+# shore, where LAND runs past the engraved shore, and retires; two stand within the 20 m tolerance of built ground but on
+# ground Ughi draws open, and keep position and footprint D (GRADES).
+UGHI_READINGS = {
+    'osm-23828290-23a27da61126f8fd': ('retire', 'in Ughi’s water off the south shore, inside the hand-traced land line, which runs past the engraved shore there',
+                                      'nell’acqua di Ughi al largo della riva meridionale, dentro la linea di terra tracciata a mano, che lì oltrepassa la riva incisa'),
+    'osm-1388413220-7d7108d672826519': ('graded-d', 'across the west shore into the engraved water, with 16% of it more than 20 m from built ground',
+                                        'a cavallo della riva occidentale, fino nell’acqua incisa, con il 16% a oltre 20 m dal costruito'),
+    'osm-20804210-adb0b681dc0b386f': ('graded-d', 'on the pale quay band of the north shore, where Ughi draws no building, within 20 m of built ground',
+                                      'sulla fascia chiara della fondamenta settentrionale, dove Ughi non disegna edifici, entro 20 m dal costruito'),
+}
 # 1913 outlines off Baedeker's sheet that the registered c. 1886 plan shows on open ground, with the 1911 photoplan
 # reading through the fit the mask uses (giudecca-1913-independent-final-recheck-i4.json, checked[7]). An outline the
 # photoplan shows on open ground retires, one it shows under a roof stays, and the others stay with position and
@@ -273,6 +285,9 @@ GRADE_SOURCES = {
                          url=CISA),
     'osm-way-618099280': dict(title=dict(en='© OpenStreetMap contributors · way 618099280', it='© OpenStreetMap contributors · elemento 618099280'),
                               url='https://www.openstreetmap.org/way/618099280'),
+    'ughi-c1729': dict(title=dict(en='Lodovico Ughi, Iconografica rappresentatione della inclita città di Venezia, c. 1729',
+                                  it='Lodovico Ughi, Iconografica rappresentatione della inclita città di Venezia, c. 1729'),
+                       url=PLANS['c1729'][1]),
     'wagner-debes-c1886': dict(title=dict(en='Wagner & Debes, Venezia, c. 1886', it='Wagner & Debes, Venezia, 1886 circa'),
                                url=PLANS['c1886'][1]),
     'baedeker-1913': dict(title=dict(en='Baedeker, Venezia, 1913', it='Baedeker, Venezia, 1913'), url=PLANS['1913'][1]),
@@ -306,6 +321,12 @@ GRADES = [
         date=dict(grade='C', sources=['period-city-event-zitelle-church-built', 'fai-zitelle', 'cisa-zitelle'], note=dict(
             en='The church stands from its construction: the Palladio Museum dates the first stone to 1581 and the consecration to 1588, and FAI records the inauguration in 1586 (event zitelle-church-built). These are secondary accounts, and the event grades the date C, so the date is C.',
             it='La chiesa esiste dalla sua costruzione: il Palladio Museum data la prima pietra al 1581 e la consacrazione al 1588, e il FAI ne registra l’inaugurazione nel 1586 (evento zitelle-church-built). Sono resoconti secondari e l’evento ha grado C, perciò la data ha grado C.')))),
+    # Outlines the tolerance keeps on ground Ughi draws open (UGHI_READINGS), in c. 1729 and in 1500, which follows Ughi.
+    *(dict(id=identifier, editions=['1500', 'c1729'], attributes={attribute: dict(grade='D', sources=['ughi-c1729'], note=dict(
+        en=f'On the registered Ughi plan this outline stands {reading}. The plan’s registration misses by a held-out median of 17 m, so the 20 m tolerance keeps the outline, but Ughi draws no building here; in 1500 the atlas follows Ughi, as de’ Barbari’s view gives no fit. Its position and footprint are graded D.',
+        it=f'Nella pianta registrata di Ughi questa sagoma cade {reading_it}. La registrazione della pianta sbaglia con una mediana di 17 m sui punti di controllo esclusi, per cui la tolleranza di 20 m mantiene la sagoma, ma Ughi qui non disegna edifici; nel 1500 l’atlante segue Ughi, perché la veduta di de’ Barbari non ha registrazione. Posizione e sagoma hanno grado D.'))
+        for attribute in ('position', 'footprint')})
+      for identifier, (verdict, reading, reading_it) in UGHI_READINGS.items() if verdict == 'graded-d'),
     # 1913 outlines off Baedeker's sheet that the c. 1886 plan shows open and the 1911 photoplan cannot settle.
     *(dict(id=identifier, editions=['1913'], attributes={attribute: dict(grade='D', sources=['wagner-debes-c1886', 'tardivo-1911'], note=dict(
         en=f'This outline lies off Baedeker’s 1913 sheet. The registered c. 1886 plan shows open ground under it, and the 1911 photoplan, through fit {fit}, shows {reading}. No 1913-era source shows a building here, so the modern outline is kept but its position and footprint are graded D.',
@@ -572,6 +593,10 @@ def main(walls_path):
             decision = 'retire' if retire else 'keep'
             if retire and edition == '1913' and (identifier in SAN_BIAGIO or identifier in PHOTOPLAN_KEEP):
                 retire, decision = False, 'keep-photoplan'
+            if edition == 'c1729' and not retire and UGHI_READINGS.get(identifier, ('',))[0] == 'retire':
+                retire, decision = True, 'retire-reading'
+            elif edition == 'c1729' and not retire and identifier in UGHI_READINGS:
+                decision = 'keep-graded-d'
             checks.append([identifier, round(covered, 2), round(beyond, 2), decision])
             if retire:
                 ids.append(identifier)
@@ -618,6 +643,8 @@ def main(walls_path):
     for identifier, footprint in sorted(stock[0].items()):
         hidden = WOODCUT_HIDDEN[0] <= lonlat(*footprint.centroid.coords[0])[0] <= WOODCUT_HIDDEN[1]
         decision = 'keep' if identifier not in retired['c1729'] else 'retire-hidden' if hidden else 'retire'
+        if decision == 'keep' and UGHI_READINGS.get(identifier, ('',))[0] == 'graded-d':
+            decision = 'keep-graded-d'
         checks.append([identifier, decision])
     record['checks']['1500'] = checks
     retired['1500'] = [identifier for identifier, decision in checks if decision.startswith('retire')]
@@ -635,6 +662,8 @@ REASONS = {
              'Queste sagome cadono su giardini, corti, sulla spianada o sull’acqua della pianta registrata del 1846.'),
     'c1863': ('These outlines stand on ground that the registered Ettling plan leaves unhatched, or on water.',
               'Queste sagome cadono su terreno che la pianta registrata di Ettling lascia senza tratteggio, o sull’acqua.'),
+    'c1729-reading': ('This outline stands in Ughi’s water off the south shore. The hand-traced land line runs past the engraved shore there, so the tolerance rule counts the water as built ground; the plan check of the re-check after I4 reads it as water.',
+                      'Questa sagoma cade nell’acqua di Ughi al largo della riva meridionale. Lì la linea di terra tracciata a mano oltrepassa la riva incisa, per cui la regola della tolleranza conta l’acqua come costruito; la verifica sulla pianta della riverifica dopo I4 la legge come acqua.'),
     'c1863-bracketed': ('These outlines lie off Ettling’s sheet. The registered 1846 and c. 1886 plans, which bracket it, both show open ground under them.',
                         'Queste sagome cadono fuori dal foglio di Ettling. Le piante registrate del 1846 e del 1886 circa, che lo comprendono fra le loro date, vi mostrano entrambe terreno aperto.'),
     'c1886': ('These outlines stand off the built ground that the registered Wagner & Debes plan prints in red, on gardens, courts or water.',
@@ -652,6 +681,7 @@ def write(record, retired):
     rows = []
     # Each kind of retirement has its own reason and cause (the checks decision in brackets).
     kinds = {'retire': (None, 'plan'), 'retire-hidden': ('1500-hidden', 'plan-woodcut-hidden'),
+             'retire-reading': ('c1729-reading', 'plan-reading'),
              'retire-bracketed': ('c1863-bracketed', 'plans-bracketing'), 'retire-photoplan': ('1913-off-sheet', 'off-sheet-photoplan')}
     for edition in EDITIONS:
         decided = {row[0]: row[-1] for row in record['checks'][edition]}

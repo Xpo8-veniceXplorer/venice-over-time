@@ -15,8 +15,8 @@ globalThis.location ??= new URL('https://example.com')
 
 test('all approved Giudecca forms keep exact geometry, one edition, and bilingual evidence', () => {
   const { features } = JSON.parse(readFileSync(new URL('../public/city/giudecca-1997.geojson', import.meta.url)))
-  assert.equal(features.length, 118)
-  assert.equal(new Set(features.map(item => item.properties.id)).size, 118)
+  assert.equal(features.length, 119)
+  assert.equal(new Set(features.map(item => item.properties.id)).size, 119)
   assert.deepEqual(features.map(item => item.properties.id), approved.features.map(item => item.id))
   for (const [index, { id, geometry, properties: p }] of approved.features.entries()) {
     const baked = features[index]

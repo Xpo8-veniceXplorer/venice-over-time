@@ -144,14 +144,18 @@ class TaggedRoofs(unittest.TestCase):
         self.assertEqual(roof_props(dict(shape='gabled', rise=1.5, orientation='across')),
                          dict(roof_rise=1.5, roof_form='gable', gable_across_rise=1.5))
 
-    def test_the_overview_ridge_reaches_the_top_of_a_tagged_roof(self):
-        wall, ridge = item('wall'), item('ridge')
+    def test_the_overview_caps_reach_the_top_of_a_tagged_roof_and_no_higher(self):
+        wall, cap, ridge = item('wall'), item('roof'), item('ridge')
         wall['properties']['roof_rise'] = 6
-        ridges_to_rise([wall, ridge])
-        self.assertEqual(ridge['properties']['height'], 16)
+        tiers = [wall, cap, ridge]
+        ridges_to_rise(tiers)
+        self.assertEqual([p['properties']['height'] for p in tiers], [10, 10.95, 16])
+        # A half-metre roof lowers the cap to its top and leaves no ridge above it.
+        wall, cap, ridge = item('wall'), item('roof'), item('ridge')
         wall['properties']['roof_rise'] = 0.5
-        ridges_to_rise([wall, ridge])
-        self.assertEqual(ridge['properties']['height'], 11.05)
+        tiers = [wall, cap, ridge]
+        ridges_to_rise(tiers)
+        self.assertEqual([(p['properties']['tier'], p['properties']['height']) for p in tiers], [('wall', 10), ('roof', 10.5)])
 
 
 class ChurchRemainders(unittest.TestCase):

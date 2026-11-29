@@ -24,7 +24,11 @@ test('each plan retirement follows the recorded rule and tolerance', () => {
     assert.equal(retired.size, retiredIds(edition).length, edition)
     for (const [id, covered, beyond, decision] of mask.checks[edition]) {
       const byRule = covered >= 0.5 && beyond >= 0.5
-      if (offSheet.has(decision) || (decision === 'keep-photoplan' && covered < 0.5)) {
+      if (edition === 'c1729' && ['retire-reading', 'keep-graded-d'].includes(decision)) {
+        // A plan reading overrides the tolerance rule on Ughi (UGHI_READINGS): the rule alone would keep the outline.
+        assert.ok(covered >= 0.5 && !byRule, id)
+        if (decision === 'keep-graded-d') assert.ok(mask.gradeRecords.some(row => row.id === id && row.editions.includes('c1729')), id)
+      } else if (offSheet.has(decision) || (decision === 'keep-photoplan' && covered < 0.5)) {
         assert.ok(covered < 0.5, id)
         assert.equal(edition, decision === 'retire-bracketed' ? 'c1863' : '1913', id)
       } else if (decision === 'keep-photoplan') {
@@ -47,7 +51,7 @@ test('1500 retires what Ughi shows open, under the clouds too, and San Biagio st
   for (const [id, decision] of mask.checks['1500']) {
     assert.equal(retired.has(id), decision.startsWith('retire'), id)
     assert.equal(hidden.has(id), decision === 'retire-hidden', id)
-    if (decision !== 'keep') assert.ok(ughi.has(id), id)
+    if (decision.startsWith('retire')) assert.ok(ughi.has(id), id)
   }
   // The 25 outlines under the Auster clouds (giudecca-1500-independent-final-recheck-i4.json, bakeCorrections[1]).
   assert.equal(hidden.size, 25)
@@ -115,6 +119,14 @@ test('the Ughi trace drops built strips narrower than 8 m and the Zitelle date i
   // giudecca-c1729-independent-final-recheck-i4.json, bakeCorrections[0] and [1].
   for (const id of ['osm-1388412270-f17c4cb851aa0d92', 'osm-20804210-fe266e30517704e8']) assert.ok(planIds('c1729').includes(id), id)
   assert.ok(planIds('1500').includes('osm-23827960-32ea7c4e179a6845'))
+  // The outline in Ughi's water off the south shore retires on the plan reading; the two the tolerance keeps on open
+  // ground keep position and footprint D in 1500 and c. 1729.
+  for (const edition of ['1500', 'c1729']) assert.ok(planIds(edition).includes('osm-23828290-23a27da61126f8fd'), edition)
+  for (const id of ['osm-1388413220-7d7108d672826519', 'osm-20804210-adb0b681dc0b386f']) {
+    const record = mask.gradeRecords.find(row => row.id === id)
+    assert.deepEqual(record?.editions, ['1500', 'c1729'], id)
+    assert.deepEqual([record.attributes.position.grade, record.attributes.footprint.grade], ['D', 'D'], id)
+  }
   const zitelle = mask.gradeRecords.find(row => row.id === 'osm-19269850-175f98d4d669b13d')
   assert.equal(zitelle.attributes.date.grade, 'C')
 })

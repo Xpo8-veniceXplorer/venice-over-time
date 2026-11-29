@@ -872,6 +872,19 @@ FENICE_THEATRE = {
 }
 
 
+def open_shells():
+    """A part drawn without a roof after a fire stands as an open perimeter of schematic walls, so the extrusion has no
+    solid top: La Fenice's west stage range in 1997 (data/period-city/tagged-roofs.json, roofless)."""
+    shells = {identifier: part['roofless']['wallThicknessM'] for identifier, part in bake.TAGGED_ROOFS['sanMarco'].items()
+              if 'roofless' in part}
+    for item in buildings:
+        props = item['properties']
+        if props['tier'] == 'wall' and props['building_id'] in shells and props.get('roofless'):
+            footprint = make_valid(project(shape(item['geometry'])))
+            ring = footprint.difference(footprint.buffer(-shells[props['building_id']], join_style='mitre'))
+            item['geometry'] = feature(ring, coordinate_decimals=7)['geometry']
+
+
 def fenice_pre_theatre():
     for item in buildings:
         props = item['properties']
@@ -1634,6 +1647,7 @@ if __name__ == '__main__':
     modern, carried_back, modern_sources = bake.modern_heights(buildings, bespoke, named_reviews(ROOT), special_stock,
                                                                evidence)
     apply_ordinary_reviews(ROOT, buildings)
+    open_shells()
     # After the review variants, so that a reviewed wall loses its 1997 run too. Stock that the inventory dates
     # after 1997 stood in no earlier edition either.
     bake.retire(buildings, {identifier: set(range(7)) for identifier in modern['omitted']})

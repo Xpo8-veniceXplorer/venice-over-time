@@ -346,9 +346,10 @@ test('Today preserves mapped landmark silhouettes with adjacent survey eaves', (
   assert.equal(feniceRange.height_method, 'osm-roof-height')
   assert.equal(feniceRange.height, 28)
   assert.ok(feniceControl.roofs[1] > 28 && feniceControl.roofs[1] <= 28 + 3.4 + 0.2)
-  const feniceRange1997 = feniceControl.walls.find(({ first, last }) => first <= 6 && 6 <= last)
-  assert.equal(feniceRange1997?.building_id, 'osm-4500894290-2f718d4352430e7a')
-  assert.equal(feniceRange1997.height, 28)
+  // In 1997 the range is an open perimeter, so the point inside it meets neither its wall nor any roof
+  // (test/i5-rebake.test.js checks the wall's height and inner ring).
+  assert.ok(!feniceControl.walls.some(({ building_id, first, last }) =>
+    building_id === 'osm-4500894290-2f718d4352430e7a' && first <= 6 && 6 <= last))
   assert.equal(feniceControl.roofs[0], 0)
 })
 

@@ -282,14 +282,25 @@ def drop_caps(buildings, plan):
 
 
 def ridges_to_rise(buildings):
-    """Raise the overview ridge tier of a wall with a tagged roof rise to the top of that roof, as its roof mesh does."""
+    """Fit the overview cap and ridge tiers of a wall with a tagged roof rise to the top of that roof, as its roof mesh
+    does: the ridge reaches the top, and a roof lower than the cap's 0.95 m lowers the cap and leaves no ridge."""
     rises = {(props['building_id'], props['first'], props['last']): (props['height'], props['roof_rise'])
              for item in buildings if (props := item['properties'])['tier'] == 'wall' and props.get('roof_rise') is not None}
+    revised = []
     for item in buildings:
         props = item['properties']
-        if props['tier'] == 'ridge' and (key := (props['building_id'], props['first'], props['last'])) in rises:
+        key = (props['building_id'], props['first'], props['last'])
+        if props['tier'] in ('roof', 'ridge') and key in rises:
             height, rise = rises[key]
-            props['height'] = round(max(props['base'] + 0.1, height + rise), 2)
+            top = round(height + rise, 2)
+            if props['tier'] == 'roof':
+                props['height'] = min(props['height'], top)
+            elif top > props['base']:
+                props['height'] = top
+            else:
+                continue
+        revised.append(item)
+    buildings[:] = revised
 
 
 def roof_only(row):
@@ -910,10 +921,16 @@ def modern_heights(buildings, bespoke, reviewed, special, evidence):
             if roof:
                 roofless = TAGGED_ROOFS['sanMarco'].get(identifier, {}).get('roofless')
                 if roofless and ERAS[edition] in roofless['editions']:
-                    # La Fenice's west stage range after the fire of January 1996: walls without a roof.
+                    # La Fenice's west stage range after the fire of January 1996: an open perimeter without a roof
+                    # (city-geography.py, open_shells). Its record gives the modern eaves estimate and the fire evidence
+                    # in place of the tagged-roof reasoning.
                     record = evidence.records[key]
+                    tagged_note = roof_note(dict(roof=roof, height=height, source=method, sourceId=source_id))
+                    if not all(tagged_note[language] in record['note'][language] for language in ('en', 'it')):
+                        raise ValueError(f'No tagged-roof note to replace for {identifier}')
                     key = evidence.registered('y', record['kind'], {
-                        language: f'{text} {roofless[language]}' for language, text in record['note'].items()},
+                        language: text.replace(tagged_note[language], roofless[language])
+                        for language, text in record['note'].items()},
                         dict(record['sources'], **{attribute: sorted({*record['sources'][attribute],
                                                                       *(evidence.source(item) for item in roofless['sources'])})
                                                    for attribute in ('height', 'roof')}))
