@@ -82,29 +82,17 @@ export default [
     tileRoofGrade: true,
   },
   {
-    id: 'san-giorgio-1913-campanile',
-    edition: '1913',
-    slot: 'record',
-    match: { sample: ['osm-3978244592-6130e9187370a4aa', 'osm-7772233822-b93d68e722cba9d2'] },
-    marker: 'historical-note',
-    title: bi(
-      'Campanile · reported height and visible crown',
-      'Campanile · altezza riportata e coronamento visibile',
+    // The tower completed in 1791 stands from 1846. The bake draws the 1970 model there (docs/period-city.md).
+    id: 'san-giorgio-1846-1913-campanile',
+    edition: ['1846', 'c1863', 'c1886', '1913'],
+    slot: 'intro',
+    match: { heightSource: 'san-giorgio-1970-local-model' },
+    text: bi(
+      'The present campanile was completed on 24 December 1791 to Benedetto Buratti’s design, after the earlier tower fell in 1774 (Levi 1890), so it stands in this edition. The model carries back Silvio Mazzoleni’s 1970 survey of the same tower, as drawn in 1997 and Today. Two sheets put the roof seat around 56–57 m and the cladding apex around 69–70.5 m above the respective drawn church grades. The reading envelopes are 54–59 m for the seat and 66–73 m for the apex. The model uses a 13.3 m rise and an approximate local zero transferred from the drawn church grade. The tower threshold, vertical offset and tie to ZMPS remain unknown. In 1890 Levi gave the tower’s height as about 63 m without naming the measurement endpoints, and wrote that it was somewhat altered during the nineteenth century without saying how. No source consulted records a change to its height after 1791, so the height takes the survey’s grade C. The colours and belfry details are those of the 1997 model; nothing dates them to this edition, so the appearance stays D.',
+      'Il campanile attuale fu ultimato il 24 dicembre 1791 su disegno di Benedetto Buratti, dopo il crollo della torre precedente nel 1774 (Levi 1890), ed è quindi presente in questa edizione. Il modello riporta indietro il rilievo di Silvio Mazzoleni del 1970 dello stesso campanile, come nel 1997 e oggi. Due tavole collocano l’imposta della copertura a circa 56–57 m e la punta del rivestimento a circa 69–70,5 m sopra i rispettivi piani di campagna disegnati per la chiesa. Gli intervalli di lettura sono 54–59 m per l’imposta e 66–73 m per la punta. Il modello usa un rialzo di 13,3 m e uno zero locale ricavato in modo approssimativo dal piano di campagna disegnato per la chiesa. Restano ignoti la quota della soglia del campanile, lo scarto altimetrico e il raccordo allo ZMPS. Nel 1890 Levi indicò per il campanile un’altezza di circa 63 m senza specificare i punti di riferimento della misura, e scrisse che nel corso dell’Ottocento subì qualche modifica, senza precisarla. Nessuna delle fonti consultate registra una variazione della sua altezza dopo il 1791, perciò l’altezza ha il grado C del rilievo. Tinte e dettagli della cella campanaria sono quelli del modello del 1997; nulla li data a questa edizione, perciò l’aspetto resta D.',
     ),
-    blocks: [
-      {
-        paragraphs: bi(
-          'Cesare Augusto Levi reported the rebuilt campanile as about 63 m high in 1890. The measurement endpoints are unspecified. Its absolute height in 1913 remains unverified (grade D). The period photographs show the visible tower crown above the separate crossing lantern; they do not establish a common height datum.',
-          'Nel 1890 Cesare Augusto Levi indicò per il campanile ricostruito un’altezza di circa 63 m. I punti di riferimento della misura non sono specificati. L’altezza assoluta nel 1913 resta da verificare (grado D). Le fotografie d’epoca mostrano il coronamento visibile del campanile sopra la distinta lanterna della crociera; non stabiliscono un riferimento altimetrico comune.',
-        ),
-      },
-    ],
-    sources: [
-      {
-        title: bi('Cesare Augusto Levi · I campanili di Venezia (1890), §67, p. 42', 'Cesare Augusto Levi · I campanili di Venezia (1890), §67, p. 42'),
-        url: 'https://archive.org/download/icampanilidivene00levi/page/n43',
-      },
-    ],
+    sources: ['san-giorgio-levi-1890'],
+    tileRoofGrade: true,
   },
   {
     id: 'san-marco-ala-napoleonica-c1886-place',
