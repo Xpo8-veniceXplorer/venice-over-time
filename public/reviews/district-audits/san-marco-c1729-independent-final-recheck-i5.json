@@ -1,0 +1,155 @@
+{
+  "area": "san-marco",
+  "edition": "c1729",
+  "key": "san-marco/c1729",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final re-check after I5 · San Marco (Claude)",
+  "date": "2026-11-29",
+  "record": "/reviews/district-audits/san-marco-c1729-independent-final-recheck-i5.json",
+  "note": {
+    "en": "San Moisè’s nave stands at its CTRN eaves of 19.73 m, San Fantin’s body at 15.5 m and the Calle Larga tower part at its CTRN eaves of 20.53 m, each under its tagged roof. Each card calls the present eaves an estimate for this edition, graded C, with the rebuilding dates or the lack of any dated source. The same-cause San Fantin part stands at 17 m under its 1 m roof, graded C, and the kept walls and the Doge’s Palace are unchanged in height and form by I5.",
+    "it": "La navata di San Moisè è alla gronda CTRN di 19,73 m, il corpo di San Fantin a 15,5 m e la parte a torre di Calle Larga alla gronda CTRN di 20,53 m, ciascuna sotto il proprio tetto indicato. Ogni scheda chiama la gronda attuale una stima per questa edizione, di grado C, con le date di ricostruzione o l’assenza di fonti datate. La parte di San Fantin con la stessa causa è a 17 m sotto il suo tetto di 1 m, di grado C, e I5 non ha cambiato altezza e forma dei muri mantenuti né di Palazzo Ducale."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November, after the I5 city bake (PR #325, merge 7a16e7ac), by a Claude agent that built neither the row nor I5 and wrote none of the row’s earlier review records. Only the item still failing in the row’s I4 re-check (bakeCorrections[0]) and the same-cause part that bake-i5-corrections.json lists in San Marco, osm-1388006700-1e515ed130c061b1, were re-checked, with no fresh sample, and the kept walls and the Doge’s Palace were confirmed unchanged by I5. Walls were decoded from the shipped tiles at z12–z16 and compared with the same tiles at I5’s base 50361759, cards rendered with featureCard in English and Italian and opened by clicks in the app, eaves compared with the CTRN snapshot and the tags in data/period-city/tagged-roofs.json, roof meshes read from public/roofscape, footprints measured with Shapely 2.2 in UTM 33N, the cited histories re-read online, and the row viewed from its fixed cameras and closer views on a local release build of 7a16e7ac.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, dopo la rielaborazione della città I5 (PR #325, merge 7a16e7ac), svolta da un agente Claude che non ha costruito né la sezione né I5 e non ha scritto nessuno dei record di revisione precedenti della sezione. Sono stati riverificati solo il punto ancora non superato nella riverifica I4 della sezione (bakeCorrections[0]) e la parte con la stessa causa che bake-i5-corrections.json elenca a San Marco, osm-1388006700-1e515ed130c061b1, senza un nuovo campione, e si è confermato che I5 non ha cambiato i muri mantenuti né Palazzo Ducale. I muri sono stati decodificati dalle tessere pubblicate a z12–z16 e confrontati con le stesse tessere della base di I5, 50361759, le schede generate con featureCard in inglese e in italiano e aperte con clic nell’app, le gronde confrontate con l’estratto CTRN e con gli attributi di data/period-city/tagged-roofs.json, le mesh dei tetti lette da public/roofscape, le sagome misurate con Shapely 2.2 in UTM 33N, le storie citate rilette in linea, e la sezione osservata dalle inquadrature fisse e da viste più ravvicinate su una build locale di 7a16e7ac."
+  },
+  "reviewedHead": "7a16e7ac602235d2569ffd74bab1479187b0af0f",
+  "bake": "I5, PR #325, merge 7a16e7ac602235d2569ffd74bab1479187b0af0f",
+  "rechecks": "/reviews/district-audits/san-marco-c1729-independent-final-recheck-i4.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i5-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "osm-1388025550-c18bd917c55a731f"
+      ],
+      "attributes": [
+        "height",
+        "roof"
+      ],
+      "finding": "San Moisè’s nave (OpenStreetMap way 813403257 v5: height 23 with a 6 m gabled roof) stood at the 23 m total, 3.27 m above CTRN 2844601, with another roof on top.",
+      "source": "san-marco-c1729-independent-final-recheck-i4.json bakeCorrections[0]",
+      "fix": "I5 (PR #325), bake-i5-corrections.json entries[1], cause tagged-roofs, applied.",
+      "evidence": "19.73 m, height_method arpav-ctrn-edifici, CCCCCC, record c7, at z12–z16, with the tagged 6 m gable above (cap 19.73–20.68 m, ridge tier to 25.73 m, mesh 19.88–25.88 m). CTRN 2844601 (eaves 19.73 m) lies 95% inside the nave with its centroid there and covers 80% of it, measured on the tile geometry. The card adds that San Moisè was rebuilt in its present form from 1632, with the façade of 1668, and that no dated view, plan or measurement of the nave’s eaves since then was found, so the present eaves are an estimate for this edition, graded C; Italian Wikipedia, re-read on 29 November 2026, gives the same dates. The card names way 813403257 v5 and the CTRN record in both languages, and its grades match the tile.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-21069800-8400ab0c3f7a4b62"
+      ],
+      "attributes": [
+        "height",
+        "roof"
+      ],
+      "finding": "San Fantin’s gabled body (OpenStreetMap way 813418691 v3: height 20 with a 4.5 m gabled roof) stood at the 20 m total, 4.5 m above the eaves its own tags imply, with another roof on top.",
+      "source": "san-marco-c1729-independent-final-recheck-i4.json bakeCorrections[0]",
+      "fix": "I5 (PR #325), bake-i5-corrections.json entries[1], cause tagged-roofs, applied.",
+      "evidence": "15.5 m (20 − 4.5), height_method osm-roof-height, CCCCCC, record c16, at z12–z16, with the tagged 4.5 m gable above (cap 15.5–16.45 m, ridge tier to 20 m, mesh 15.62–20.12 m). No CTRN record is its own: 2845991 (16.95 m) covers 81% of the body but lies only 31% inside it with its centroid outside, and sets osm-20658830-86ea6a13a786cba9, so the inferred eaves graded C are the honest value. The card adds that San Fantin was rebuilt from 25 March 1507 and completed by Sansovino in 1564, and that no dated view, plan or measurement of this body’s eaves since then was found, so the present eaves are an estimate for this edition, graded C. The card says this in both languages and its grades match the tile.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-20658890-97f298feafa50591"
+      ],
+      "attributes": [
+        "height",
+        "roof"
+      ],
+      "finding": "The tower part on Calle Larga de l’Ascension (OpenStreetMap way 810808846 v1: height 22 with a 1 m gabled roof) stood at the 22 m total, 1.47 m above CTRN 2845936, with another roof on top.",
+      "source": "san-marco-c1729-independent-final-recheck-i4.json bakeCorrections[0]",
+      "fix": "I5 (PR #325), bake-i5-corrections.json entries[1], cause tagged-roofs, applied.",
+      "evidence": "20.53 m, height_method arpav-ctrn-edifici, CCCCCC, record c14, at z12–z16, with the tagged 1 m gable above (cap 20.53–21.48 m, ridge tier to 21.53 m, mesh 20.69–21.69 m). CTRN 2845936 (eaves 20.53 m) is centred in the part, lies 71% inside it as the card says (72% on the tile geometry) and covers 76% of it. The card adds that no dated view, plan or record of the part was found, that it is carried back as a tower on ground the 1808 register maps as built, and that its present eaves are an estimate for this edition, graded C. Its grades match the tile in both languages; a click at z18 in the Italian 1913 opens 1913 / osm-20658890-97f298feafa50591 with CCCCCC.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-1388006700-1e515ed130c061b1"
+      ],
+      "attributes": [
+        "height",
+        "roof"
+      ],
+      "finding": "Same cause, named by the coordinator: I5 now gives this San Fantin part (OpenStreetMap way 813418692 v3: height 18 with a 1 m gabled roof) its eaves from 1500 to Today.",
+      "source": "bake-i5-corrections.json sameCause.tagged-roofs",
+      "fix": "I5 (PR #325), sameCause.tagged-roofs: 18 → 17 m with the tagged 1 m gable, in 1500–1913, 1997 and Today.",
+      "evidence": "17 m (18 − 1), height_method osm-roof-height, CCCCCC, record c2, at z12–z16, with the tagged 1 m gable (mesh 17.12–18.12 m). No CTRN record is its own: 2845991 covers 79% of it but lies only 13% inside it with its centroid outside, as the card says. The card calls the height the Today estimate, assuming the structure persisted, graded C. The church it belongs to was completed in 1564 (Italian Wikipedia), so the assumption is not contradicted in this edition and the grade does not overstate it. The card does not repeat the rebuilding dates that the body’s card gives; that is not a failure. The grades match the tile in both languages.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-4308969490-58f59cd31c6c6efb",
+        "osm-4310037262-9a9c323a96cad073",
+        "osm-4310037190-6f0b0bf09fdbd928",
+        "osm-176512880-8ef01e446dbacbb0",
+        "osm-1388040650-35c7af70dd15ecc1",
+        "osm-176512880-62958d7e851d725a",
+        "osm-18041640-e2969aa41c8d605a",
+        "osm-19269990-0a66cfcfbd881ba0",
+        "osm-4501127340-01e4168cbb179e9d",
+        "osm-1388025550-65e7a55f8fe73e59",
+        "osm-176512910-07658f2688430445",
+        "osm-20658830-5d3d78397fd95275",
+        "osm-4310036220-7d6cd0d7228a44fc",
+        "osm-1388006700-77e889127e35a22c",
+        "osm-1388025550-a5990fdd7724038e",
+        "osm-1388039152-01b768420bdff8c7",
+        "osm-1388039152-67fa79dc855d598f",
+        "osm-1388039152-84892528758f3987",
+        "osm-19270180-577c48ac8c278a58",
+        "osm-20717560-3da07eb436e1d220",
+        "epfl1808-6906"
+      ],
+      "attributes": [
+        "height",
+        "footprint",
+        "roof",
+        "appearance"
+      ],
+      "finding": "The kept walls and the Doge’s Palace that the I4 re-check found holding; I5 should not have changed them.",
+      "source": "san-marco-c1729-independent-final-recheck-i4.json checked, items that hold",
+      "fix": "None expected.",
+      "evidence": "Every tile I5 changed (114 at z12–z16) was decoded and compared feature by feature with the same tile at I5’s base 50361759. The palace pieces osm-4308969490-58f59cd31c6c6efb, osm-4310037262-9a9c323a96cad073, osm-4310037190-6f0b0bf09fdbd928, osm-176512880-8ef01e446dbacbb0, osm-1388040650-35c7af70dd15ecc1 and osm-176512880-62958d7e851d725a do not differ. The San Gallo and San Luca walls, the Ala Napoleonica wall and the CTRN-eaves walls of I4’s entries[52] differ only in their evidence key numbers, which I5 renumbered when it added records. Heights, geometry and roofs are unchanged: for example, the basin wing still stands at 26.29 m and the San Gallo wall at 12.4 m in 1500 and 15.5 m in c. 1729–1913. The palace cards still say, in English and Italian, that the arcade, loggia and lozenge wall are not drawn, and the cards’ grades match the tiles. A Procuratie Nuove wall, osm-176512910-07658f2688430445, and a Libreria wall, osm-4310036220-7d6cd0d7228a44fc, keep their 22.97 and 20.59 m CTRN eaves; their date grade falls from B to C in c. 1729–1913 under entries[11], the event-source audit of PR #310. A lowered grade does not overstate.",
+      "outcome": "holds (recorded limit unchanged: palace arcade, loggia and lozenge wall not drawn)"
+    }
+  ],
+  "sameCause": {
+    "en": "bake-i5-corrections.json lists 31 same-cause rows under sameCause.tagged-roofs, for 11 parts citywide. One lies in San Marco, osm-1388006700-1e515ed130c061b1, a part of San Fantin, and it was checked in every edition, so no sample was drawn. The seven San Marco parts that I5 exempted were checked against their tags and the CTRN: osm-20658890-61fad9da1df9260a is a tower whose inferred 21 m eaves stand above the 20.21 m of CTRN 2845931; osm-8134186892-3a828ee0f0113413 tags min_height 15.5; osm-20658890-a59be3445516556b, osm-20658890-d7383d50c54aab25, osm-20658890-f4eb64c810a6f325 and osm-21069800-7be572f646791c36 tag no roof shape; and osm-4492680980-e0eb5e0ec3939791 was inconclusive in the 1997 aerial check. Each exemption follows the rule the I4 records set.",
+    "it": "bake-i5-corrections.json elenca 31 righe con la stessa causa in sameCause.tagged-roofs, per 11 parti in tutta la città. Una sola è a San Marco, osm-1388006700-1e515ed130c061b1, una parte di San Fantin, ed è stata verificata in ogni edizione, perciò non si è estratto alcun campione. Le sette parti di San Marco esentate da I5 sono state confrontate con i loro attributi e con la CTRN: osm-20658890-61fad9da1df9260a è una torre la cui gronda dedotta di 21 m sta sopra i 20,21 m del record CTRN 2845931; osm-8134186892-3a828ee0f0113413 indica min_height 15,5; osm-20658890-a59be3445516556b, osm-20658890-d7383d50c54aab25, osm-20658890-f4eb64c810a6f325 e osm-21069800-7be572f646791c36 non indicano una forma del tetto; osm-4492680980-e0eb5e0ec3939791 è risultata non conclusiva nel controllo aereo del 1997. Ogni esenzione segue la regola fissata dai record I4."
+  },
+  "visual": {
+    "cameras": [
+      "san-marco-c1729-overview",
+      "san-marco-c1729-boundary",
+      "san-marco-c1729-piazza-north",
+      "campanile-di-san-marco-c1729-first",
+      "campanile-di-san-marco-c1729-second",
+      "campanile-di-san-marco-c1729-third"
+    ],
+    "closerViews": "San Moisè from the west-south-west (12.33585, 45.43300, z18, pitch 58, bearing 60) and from the east (12.33640, 45.43325, z18, pitch 58, bearing 240); San Fantin (12.33405, 45.43375, z18, pitch 58, bearing 60); La Fenice’s west stage range (12.33300, 45.43345, z18, pitch 55, bearing 70); the Calle Larga de l’Ascension part (12.33746, 45.43320, z18, pitch 55, bearing 0).",
+    "result": "San Moisè and San Fantin read as gabled churches at their present eaves, and the Calle Larga part as a tower under a low roof. At the fixed district cameras the four parts are too small to read; the closer views show them. The palace reads as a closed ring of pale stone under grey lead roofs beside the basilica and the campanile, as before I5. I5 introduced no floating or water-borne geometry, double roof, anachronism or missing landmark that these views show."
+  },
+  "visibleErrors": 0,
+  "verdict": "passed",
+  "checksRun": [
+    "`npm test` on origin/main at 7a16e7ac before the re-check: 802 pass, 0 fail.",
+    "Walls, roof and ridge tiers of public/city/tiles decoded at z12–z16 with @mapbox/vector-tile. The 114 tiles I5 changed compared feature by feature with the same tiles at 50361759 for the 21 IDs that the I4 records hold and for the seven other church parts.",
+    "Footprints, CTRN cover shares and shared walls measured in UTM 33N with Shapely 2.2 and pyproj 3.8 against data/ctrn-venice.json.gz.",
+    "Roof meshes read from public/roofscape (quantization 16) by matching each triangle to the part’s footprint, edition by edition.",
+    "Reader cards rendered with `featureCard` in English and Italian for the five parts and the seven other church parts in every edition where they stand (186 cards); the six grades on each card match the tile.",
+    "Clicks at z18 in the app on San Moisè (1500, c. 1729, Today), San Fantin (1500 in Italian, 1846), the Calle Larga part (1913 in Italian) and osm-1388006700-1e515ed130c061b1 (1500, c. 1863) open their own records with the tile grades.",
+    "Sources re-read online on 29 November 2026: Italian Wikipedia, Chiesa di San Moisè and Chiesa di San Fantin; Teatro La Fenice, La Fenice and Malibran history.",
+    "`scripts/review-cameras.mjs` generateReviewGallery with the plan filtered to San Marco and the Campanile di San Marco in all eight editions, plus closer views of San Moisè, San Fantin, La Fenice and the Calle Larga part (82 images), on a local release build of 7a16e7ac in Chrome at 1280×800.",
+    "`PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/san-luca-frontage.spec.js e2e/bovolo-reader.spec.js e2e/roof-fittings.spec.js e2e/reconstruction.spec.js e2e/viewer.spec.js`: 49 passed."
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final re-check after I5 · San Marco (Claude)",
+    "date": "2026-11-29",
+    "note": {
+      "en": "San Moisè’s nave stands at its CTRN eaves of 19.73 m, San Fantin’s body at 15.5 m and the Calle Larga tower part at its CTRN eaves of 20.53 m, each under its tagged roof. Each card calls the present eaves an estimate for this edition, graded C, with the rebuilding dates or the lack of any dated source. The same-cause San Fantin part stands at 17 m under its 1 m roof, graded C, and the kept walls and the Doge’s Palace are unchanged in height and form by I5.",
+      "it": "La navata di San Moisè è alla gronda CTRN di 19,73 m, il corpo di San Fantin a 15,5 m e la parte a torre di Calle Larga alla gronda CTRN di 20,53 m, ciascuna sotto il proprio tetto indicato. Ogni scheda chiama la gronda attuale una stima per questa edizione, di grado C, con le date di ricostruzione o l’assenza di fonti datate. La parte di San Fantin con la stessa causa è a 17 m sotto il suo tetto di 1 m, di grado C, e I5 non ha cambiato altezza e forma dei muri mantenuti né di Palazzo Ducale."
+    },
+    "record": "/reviews/district-audits/san-marco-c1729-independent-final-recheck-i5.json"
+  }
+}

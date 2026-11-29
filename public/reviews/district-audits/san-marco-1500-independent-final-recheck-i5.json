@@ -1,0 +1,213 @@
+{
+  "area": "san-marco",
+  "edition": "1500",
+  "key": "san-marco/1500",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final re-check after I5 · San Marco (Claude)",
+  "date": "2026-11-29",
+  "record": "/reviews/district-audits/san-marco-1500-independent-final-recheck-i5.json",
+  "note": {
+    "en": "San Moisè’s nave and San Fantin’s body now stand at 9 m, the atlas type for parish churches of the eleventh to thirteenth centuries, graded C, and their cards say the medieval churches stood in 1500; the kept walls and the Doge’s Palace are unchanged by I5. The same cause still fails and needs a re-bake. The other parts of both present churches stand in 1500 at their present heights, among them San Fantin’s part osm-1388006700-1e515ed130c061b1 at 17 m and San Moisè’s 26 m front, with cards that assume they persisted although the churches date from 1507–1564 and 1632, so each 9 m nave sits inside a taller later shell.",
+    "it": "La navata di San Moisè e il corpo di San Fantin sono ora a 9 m, il tipo dell’atlante per le chiese parrocchiali dei secoli XI–XIII, con grado C, e le loro schede dicono che nel 1500 sorgevano le chiese medievali; I5 non ha cambiato i muri mantenuti né Palazzo Ducale. Non regge ancora la stessa causa, che richiede una nuova rielaborazione. Le altre parti di entrambe le chiese attuali sono nel 1500 alle altezze odierne, fra cui la parte di San Fantin osm-1388006700-1e515ed130c061b1 a 17 m e la fronte di 26 m di San Moisè, con schede che le suppongono rimaste benché le chiese risalgano al 1507–1564 e al 1632, perciò ogni navata di 9 m sta dentro un involucro più alto e più tardo."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November, after the I5 city bake (PR #325, merge 7a16e7ac), by a Claude agent that built neither the row nor I5 and wrote none of the row’s earlier review records. Only the item still failing in the row’s I4 re-check (bakeCorrections[0]) and the same-cause part that bake-i5-corrections.json lists in San Marco, osm-1388006700-1e515ed130c061b1, were re-checked, with no fresh sample, and the kept walls and the Doge’s Palace were confirmed unchanged by I5. Walls were decoded from the shipped tiles at z12–z16 and compared with the same tiles at I5’s base 50361759, cards rendered with featureCard in English and Italian and opened by clicks in the app, eaves compared with the CTRN snapshot and the tags in data/period-city/tagged-roofs.json, roof meshes read from public/roofscape, footprints measured with Shapely 2.2 in UTM 33N, the cited histories re-read online, and the row viewed from its fixed cameras and closer views on a local release build of 7a16e7ac.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, dopo la rielaborazione della città I5 (PR #325, merge 7a16e7ac), svolta da un agente Claude che non ha costruito né la sezione né I5 e non ha scritto nessuno dei record di revisione precedenti della sezione. Sono stati riverificati solo il punto ancora non superato nella riverifica I4 della sezione (bakeCorrections[0]) e la parte con la stessa causa che bake-i5-corrections.json elenca a San Marco, osm-1388006700-1e515ed130c061b1, senza un nuovo campione, e si è confermato che I5 non ha cambiato i muri mantenuti né Palazzo Ducale. I muri sono stati decodificati dalle tessere pubblicate a z12–z16 e confrontati con le stesse tessere della base di I5, 50361759, le schede generate con featureCard in inglese e in italiano e aperte con clic nell’app, le gronde confrontate con l’estratto CTRN e con gli attributi di data/period-city/tagged-roofs.json, le mesh dei tetti lette da public/roofscape, le sagome misurate con Shapely 2.2 in UTM 33N, le storie citate rilette in linea, e la sezione osservata dalle inquadrature fisse e da viste più ravvicinate su una build locale di 7a16e7ac."
+  },
+  "reviewedHead": "7a16e7ac602235d2569ffd74bab1479187b0af0f",
+  "bake": "I5, PR #325, merge 7a16e7ac602235d2569ffd74bab1479187b0af0f",
+  "rechecks": "/reviews/district-audits/san-marco-1500-independent-final-recheck-i4.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i5-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "osm-1388025550-c18bd917c55a731f"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "date"
+      ],
+      "finding": "San Moisè’s nave (OpenStreetMap way 813403257 v5: height 23 with a 6 m gabled roof) stood at the 23 m total with another roof on top, and the present church dates from 1632.",
+      "source": "san-marco-1500-independent-final-recheck-i4.json bakeCorrections[0]",
+      "fix": "I5 (PR #325), bake-i5-corrections.json entries[0], cause tagged-roofs, applied.",
+      "evidence": "9 m, height_method atlas-church-type, CCCCCC, record c6, at z12–z16, under the generic roof (cap 9–9.95 m, ridge tier to 10.8 m, mesh 9.12–13.50 m). The value is the atlas type for Venetian parish churches of the eleventh to thirteenth centuries (data/period-city/medieval-landmarks.json, churchType: nave 9 m, aisles 6.75 m, after Dorigo 1995 and the atlas model of San Nicolò al Lido), the type that already draws the parish churches of c. 1200 and c. 1346. Italian Wikipedia, re-read on 29 November 2026, says the church was replaced after the fire of 1105 by a three-aisled building that de’ Barbari’s view depicts, and rebuilt for the last time in 1632, so the nave of 1500 was that twelfth-century church and the type fits it. The card says, in English and Italian, that no source gives the medieval height, that the outline is the present nave’s as an approximation and that the roof is generic; height C matches a type estimate. A click on the nave at z18 opens 1500 / osm-1388025550-c18bd917c55a731f with CCCCCC.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-21069800-8400ab0c3f7a4b62"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "date"
+      ],
+      "finding": "San Fantin’s gabled body (OpenStreetMap way 813418691 v3: height 20 with a 4.5 m gabled roof) stood at the 20 m total with another roof on top, and the present church was begun in 1507.",
+      "source": "san-marco-1500-independent-final-recheck-i4.json bakeCorrections[0]",
+      "fix": "I5 (PR #325), bake-i5-corrections.json entries[0], cause tagged-roofs, applied.",
+      "evidence": "9 m, height_method atlas-church-type, CCCCCC, record c15, at z12–z16, under the generic roof (cap 9–9.95 m, ridge tier to 10.8 m, mesh 9.12–11.38 m), from the same church type. Italian Wikipedia, re-read on 29 November 2026, says the church was rebuilt in the twelfth century by the Pisani and again from 25 March 1507 to Scarpagnino’s design, completed by Sansovino in 1564, so the type fits the church of 1500. The card says so in English and Italian, with the outline as an approximation and the generic roof; height C matches a type estimate. A click on the body at z18 in the Italian edition opens 1500 / osm-21069800-8400ab0c3f7a4b62 with CCCCCC.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-1388006700-1e515ed130c061b1"
+      ],
+      "attributes": [
+        "height",
+        "date"
+      ],
+      "finding": "Same cause, named by the coordinator: I5 now gives this San Fantin part (OpenStreetMap way 813418692 v3: height 18 with a 1 m gabled roof) its eaves from 1500 to Today.",
+      "source": "bake-i5-corrections.json sameCause.tagged-roofs",
+      "fix": "I5 (PR #325), sameCause.tagged-roofs: 18 → 17 m with the tagged 1 m gable, in 1500–1913, 1997 and Today.",
+      "evidence": "17 m (18 − 1), height_method osm-roof-height, CCCCCC, record c2, at z12–z16, with the tagged 1 m gable (mesh 17.12–18.12 m). No CTRN record is its own: 2845991 covers 79% of it but lies only 13% inside it with its centroid outside, as the card says. The part lies 99.6% inside San Fantin’s church outline (way 138803200), and its 1500 card says its height is the Today estimate, assuming the structure persisted. San Fantin’s own 1500 card and Italian Wikipedia say the present church was begun on 25 March 1507 and completed in 1564, so this part of it did not stand in 1500: today’s eaves are carried back with no evidence that the part persisted, and the card’s reasoning is contradicted by the record next to it. Before I5 it stood at the 18 m total; I5 lowered it to its present eaves rather than giving it the 1500 estimate. A click at z18 opens 1500 / osm-1388006700-1e515ed130c061b1 with CCCCCC.",
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "osm-8134032532-09f6cd997ab59d05",
+        "osm-20658830-e4c9f9549f2dee86",
+        "osm-23733090-908df9b0b49c7bc1",
+        "osm-20658830-86ea6a13a786cba9",
+        "osm-20658830-6233f76d6269df18",
+        "osm-1388006700-9261f844c53d17e2",
+        "osm-8134186892-3a828ee0f0113413"
+      ],
+      "attributes": [
+        "height",
+        "date"
+      ],
+      "finding": "Same cause as bakeCorrections[0] in 1500, that both present churches postdate 1500: the other parts of the two present church outlines, which bear on whether 9 m in 1500 is supported.",
+      "source": "san-marco-1500-independent-final-recheck-i4.json bakeCorrections[0]; the coordinator’s question whether 9 m in 1500 is supported for churches rebuilt by 1564 and 1632",
+      "fix": "None. I5 changed only the nave and the body; these seven walls are identical in the tiles of 50361759 and 7a16e7ac.",
+      "evidence": "San Moisè (way 138804072): osm-8134032532-09f6cd997ab59d05, the 22 m² strip at the west front (way 813403253), at 26 m; osm-20658830-e4c9f9549f2dee86 (way 813403256, 75 m², east end) at 20 m; osm-23733090-908df9b0b49c7bc1 (44 m²) at the 12.59 m of CTRN 2845426. San Fantin (way 138803200): osm-20658830-86ea6a13a786cba9 (166 m², 18.8 m of wall shared with the body) at the 16.95 m of CTRN 2845991; osm-20658830-6233f76d6269df18 (93 m², 18.5 m shared) at the 11.7 m of CTRN 2846000; osm-1388006700-9261f844c53d17e2 (48 m²) at the 14.92 m of CTRN 2845999; osm-8134186892-3a828ee0f0113413 (way 813418689, a raised top tagged min_height 15.5) drawn from the ground to 21 m. Each 1500 card gives the Today estimate, assuming the structure persisted, next to nave and body cards that say the medieval churches stood. Before I5 the nave (23 m) and the body (20 m) matched these parts. Now the 577 m² nave stands at 9 m between a 26 m front and a 20 m east end, and the 159 m² body at 9 m between parts of 11.7–21 m. Seen from the east (closer view at 12.3364, 45.43325, z18, pitch 58, bearing 240), 1500 San Moisè reads as a 20 m block with a 26 m slab behind it, where c. 1729 shows one gabled church.",
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "osm-4308969490-58f59cd31c6c6efb",
+        "osm-4310037262-9a9c323a96cad073",
+        "osm-4310037190-6f0b0bf09fdbd928",
+        "osm-176512880-8ef01e446dbacbb0",
+        "osm-1388040650-35c7af70dd15ecc1",
+        "osm-176512880-62958d7e851d725a",
+        "osm-18041640-e2969aa41c8d605a",
+        "osm-19269990-0a66cfcfbd881ba0",
+        "osm-4501127340-01e4168cbb179e9d",
+        "osm-1388025550-65e7a55f8fe73e59",
+        "osm-176512910-07658f2688430445",
+        "osm-20658830-5d3d78397fd95275",
+        "osm-4310036220-7d6cd0d7228a44fc",
+        "osm-1388006700-77e889127e35a22c",
+        "osm-1388025550-a5990fdd7724038e",
+        "osm-1388039152-01b768420bdff8c7",
+        "osm-1388039152-67fa79dc855d598f",
+        "osm-1388039152-84892528758f3987",
+        "osm-19270180-577c48ac8c278a58",
+        "osm-20717560-3da07eb436e1d220",
+        "epfl1808-6906"
+      ],
+      "attributes": [
+        "height",
+        "footprint",
+        "roof",
+        "appearance"
+      ],
+      "finding": "The kept walls and the Doge’s Palace that the I4 re-check found holding; I5 should not have changed them.",
+      "source": "san-marco-1500-independent-final-recheck-i4.json checked, items that hold",
+      "fix": "None expected.",
+      "evidence": "Every tile I5 changed (114 at z12–z16) was decoded and compared feature by feature with the same tile at I5’s base 50361759. The palace pieces osm-4308969490-58f59cd31c6c6efb, osm-4310037262-9a9c323a96cad073, osm-4310037190-6f0b0bf09fdbd928, osm-176512880-8ef01e446dbacbb0, osm-1388040650-35c7af70dd15ecc1 and osm-176512880-62958d7e851d725a do not differ. The San Gallo and San Luca walls, the Ala Napoleonica wall and the CTRN-eaves walls of I4’s entries[52] differ only in their evidence key numbers, which I5 renumbered when it added records. Heights, geometry and roofs are unchanged: for example, the basin wing still stands at 26.29 m and the San Gallo wall at 12.4 m in 1500 and 15.5 m in c. 1729–1913. The palace cards still say, in English and Italian, that the arcade, loggia and lozenge wall are not drawn, and the cards’ grades match the tiles.",
+      "outcome": "holds (recorded limit unchanged: palace arcade, loggia and lozenge wall not drawn)"
+    },
+    {
+      "ids": [
+        "procuratie-nuove-built",
+        "libreria-sansoviniana-built"
+      ],
+      "attributes": [
+        "presence and footprint"
+      ],
+      "finding": "About 3,410 m² of the Procuratie Nuove outline and about 895 m² of the Libreria outline stay open in 1500, where the woodcut shows roofs.",
+      "source": "san-marco-1500-independent-final-recheck-i4.json bakeCorrections[1], not blocking",
+      "fix": "Not applied: bake-i5-corrections.json entries[8] records that no footprint registered on the woodcut has been traced.",
+      "evidence": "Unchanged by I5: src/city-evidence.js and data/period-city/san-marco-lost-buildings.json are not in its diff. The 1500 coverage note (datedCoverageGaps, san-marco/1500) still says the woodcut shows roofs there and the scene leaves that ground open, so the reader states what is missing and nothing is drawn with a grade it lacks.",
+      "outcome": "open, not blocking"
+    }
+  ],
+  "sameCause": {
+    "en": "bake-i5-corrections.json lists 31 same-cause rows under sameCause.tagged-roofs, for 11 parts citywide. One lies in San Marco, osm-1388006700-1e515ed130c061b1, a part of San Fantin, and it was checked in every edition, so no sample was drawn. The seven San Marco parts that I5 exempted were checked against their tags and the CTRN: osm-20658890-61fad9da1df9260a is a tower whose inferred 21 m eaves stand above the 20.21 m of CTRN 2845931; osm-8134186892-3a828ee0f0113413 tags min_height 15.5; osm-20658890-a59be3445516556b, osm-20658890-d7383d50c54aab25, osm-20658890-f4eb64c810a6f325 and osm-21069800-7be572f646791c36 tag no roof shape; and osm-4492680980-e0eb5e0ec3939791 was inconclusive in the 1997 aerial check. Each exemption follows the rule the I4 records set.",
+    "it": "bake-i5-corrections.json elenca 31 righe con la stessa causa in sameCause.tagged-roofs, per 11 parti in tutta la città. Una sola è a San Marco, osm-1388006700-1e515ed130c061b1, una parte di San Fantin, ed è stata verificata in ogni edizione, perciò non si è estratto alcun campione. Le sette parti di San Marco esentate da I5 sono state confrontate con i loro attributi e con la CTRN: osm-20658890-61fad9da1df9260a è una torre la cui gronda dedotta di 21 m sta sopra i 20,21 m del record CTRN 2845931; osm-8134186892-3a828ee0f0113413 indica min_height 15,5; osm-20658890-a59be3445516556b, osm-20658890-d7383d50c54aab25, osm-20658890-f4eb64c810a6f325 e osm-21069800-7be572f646791c36 non indicano una forma del tetto; osm-4492680980-e0eb5e0ec3939791 è risultata non conclusiva nel controllo aereo del 1997. Ogni esenzione segue la regola fissata dai record I4."
+  },
+  "visual": {
+    "cameras": [
+      "san-marco-1500-overview",
+      "san-marco-1500-boundary",
+      "san-marco-1500-piazza-north",
+      "campanile-di-san-marco-1500-first",
+      "campanile-di-san-marco-1500-second",
+      "campanile-di-san-marco-1500-third"
+    ],
+    "closerViews": "San Moisè from the west-south-west (12.33585, 45.43300, z18, pitch 58, bearing 60) and from the east (12.33640, 45.43325, z18, pitch 58, bearing 240); San Fantin (12.33405, 45.43375, z18, pitch 58, bearing 60); La Fenice’s west stage range (12.33300, 45.43345, z18, pitch 55, bearing 70); the Calle Larga de l’Ascension part (12.33746, 45.43320, z18, pitch 55, bearing 0).",
+    "result": "The closer views show the failing item. From the east, San Moisè reads as a 20 m block with a 26 m slab behind it and the 9 m nave hidden between them, where c. 1729 shows one gabled church; at San Fantin the 9 m body sits below the 17 m west part and the 21 m raised top. At the fixed district cameras the four parts are too small to read; the closer views show them. The palace reads as a closed ring of pale stone under grey lead roofs beside the basilica and the campanile, as before I5. I5 introduced no floating or water-borne geometry, double roof, anachronism or missing landmark that these views show, apart from these two churches."
+  },
+  "visibleErrors": 1,
+  "verdict": "corrections-required",
+  "checksRun": [
+    "`npm test` on origin/main at 7a16e7ac before the re-check: 802 pass, 0 fail.",
+    "Walls, roof and ridge tiers of public/city/tiles decoded at z12–z16 with @mapbox/vector-tile. The 114 tiles I5 changed compared feature by feature with the same tiles at 50361759 for the 21 IDs that the I4 records hold and for the seven other church parts.",
+    "Footprints, CTRN cover shares and shared walls measured in UTM 33N with Shapely 2.2 and pyproj 3.8 against data/ctrn-venice.json.gz.",
+    "Roof meshes read from public/roofscape (quantization 16) by matching each triangle to the part’s footprint, edition by edition.",
+    "Reader cards rendered with `featureCard` in English and Italian for the five parts and the seven other church parts in every edition where they stand (186 cards); the six grades on each card match the tile.",
+    "Clicks at z18 in the app on San Moisè (1500, c. 1729, Today), San Fantin (1500 in Italian, 1846), the Calle Larga part (1913 in Italian) and osm-1388006700-1e515ed130c061b1 (1500, c. 1863) open their own records with the tile grades.",
+    "Sources re-read online on 29 November 2026: Italian Wikipedia, Chiesa di San Moisè and Chiesa di San Fantin; Teatro La Fenice, La Fenice and Malibran history.",
+    "`scripts/review-cameras.mjs` generateReviewGallery with the plan filtered to San Marco and the Campanile di San Marco in all eight editions, plus closer views of San Moisè, San Fantin, La Fenice and the Calle Larga part (82 images), on a local release build of 7a16e7ac in Chrome at 1280×800.",
+    "`PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/san-luca-frontage.spec.js e2e/bovolo-reader.spec.js e2e/roof-fittings.spec.js e2e/reconstruction.spec.js e2e/viewer.spec.js`: 49 passed."
+  ],
+  "bakeCorrections": [
+    {
+      "cause": "present-church parts in 1500 (the same cause as the nave and body I5 fixed: both present churches postdate 1500)",
+      "ids": [
+        "osm-1388006700-1e515ed130c061b1",
+        "osm-8134032532-09f6cd997ab59d05",
+        "osm-20658830-e4c9f9549f2dee86",
+        "osm-23733090-908df9b0b49c7bc1",
+        "osm-20658830-86ea6a13a786cba9",
+        "osm-20658830-6233f76d6269df18",
+        "osm-1388006700-9261f844c53d17e2",
+        "osm-8134186892-3a828ee0f0113413"
+      ],
+      "editions": [
+        "1500"
+      ],
+      "attribute": "height",
+      "finding": "I5 gave San Moisè’s nave and San Fantin’s body the 9 m of the atlas church type, with cards saying the medieval churches stood in 1500, but left the other parts of both present church outlines at their present heights. These are osm-1388006700-1e515ed130c061b1 at 17 m under its tagged 1 m roof, the part the coordinator named; at San Moisè (way 138804072) the 26 m west-front strip, the 20 m east end and a 12.59 m part; and at San Fantin (way 138803200) parts at 16.95, 11.7 and 14.92 m and a raised top drawn from the ground to 21 m. Their 1500 cards give the Today estimate, assuming the structure persisted, which the nave and body cards contradict: the present churches date from 1632 and from 1507–1564 (Italian Wikipedia). Each 9 m nave now sits inside a taller later shell, as the closer view of San Moisè from the east shows.",
+      "change": "Give every part of the two present church outlines the 1500 treatment I5 gave the nave and the body, or leave the post-1500 parts out of 1500 and say so on the nave and body cards, so that each church stands as one medieval mass and its cards agree. The atlas church type gives 9 m for the nave and 6.75 m for the aisles (data/period-city/medieval-landmarks.json, churchType), graded C with the same reasoning. Keep the present eaves from c. 1729 on, where they hold.",
+      "blocking": true
+    },
+    {
+      "cause": "lost-buildings (untraced remainder)",
+      "ids": [
+        "procuratie-nuove-built",
+        "libreria-sansoviniana-built"
+      ],
+      "editions": [
+        "1500"
+      ],
+      "attribute": "presence and footprint",
+      "finding": "About 3,410 m² of the Procuratie Nuove outline (OSM way 138803888) behind the traced range and about 895 m² of the Libreria outline (OSM way 206333242) behind the inns stay open in 1500, where the woodcut shows roofs. The reader says so.",
+      "change": "Draw these buildings from a footprint registered on the woodcut, graded honestly, when one is traced.",
+      "blocking": false
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final re-check after I5 · San Marco (Claude)",
+    "date": "2026-11-29",
+    "note": {
+      "en": "San Moisè’s nave and San Fantin’s body now stand at 9 m, the atlas type for parish churches of the eleventh to thirteenth centuries, graded C, and their cards say the medieval churches stood in 1500; the kept walls and the Doge’s Palace are unchanged by I5. The same cause still fails and needs a re-bake. The other parts of both present churches stand in 1500 at their present heights, among them San Fantin’s part osm-1388006700-1e515ed130c061b1 at 17 m and San Moisè’s 26 m front, with cards that assume they persisted although the churches date from 1507–1564 and 1632, so each 9 m nave sits inside a taller later shell.",
+      "it": "La navata di San Moisè e il corpo di San Fantin sono ora a 9 m, il tipo dell’atlante per le chiese parrocchiali dei secoli XI–XIII, con grado C, e le loro schede dicono che nel 1500 sorgevano le chiese medievali; I5 non ha cambiato i muri mantenuti né Palazzo Ducale. Non regge ancora la stessa causa, che richiede una nuova rielaborazione. Le altre parti di entrambe le chiese attuali sono nel 1500 alle altezze odierne, fra cui la parte di San Fantin osm-1388006700-1e515ed130c061b1 a 17 m e la fronte di 26 m di San Moisè, con schede che le suppongono rimaste benché le chiese risalgano al 1507–1564 e al 1632, perciò ogni navata di 9 m sta dentro un involucro più alto e più tardo."
+    },
+    "record": "/reviews/district-audits/san-marco-1500-independent-final-recheck-i5.json"
+  }
+}
