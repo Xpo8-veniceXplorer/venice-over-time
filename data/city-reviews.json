@@ -13,14 +13,14 @@
   },
   "san-polo/1846": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final review · San Polo (Claude)",
-      "date": "2026-11-28",
+      "status": "passed",
+      "reviewer": "Independent final re-check · San Polo (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "The sample fails 10 of 88 applicable checks (11.4%): three houses are two or three storeys lower than the floors the 1808 register records, the Rialto roof cited only dimension sources, and the 1590 and 1592 Rialto dates and the years of the four canal fills this edition shows rest on one account each. This PR fixes the Rialto roof; the 231 San Polo parcels with the same height cause need a re-bake and the dates a primary record or an independent dated plan. The fixed views show no visible errors.",
-        "it": "Il campione non supera 10 verifiche applicabili su 88 (11,4%): tre case sono due o tre piani più basse dei piani registrati dal catasto del 1808, la copertura del ponte di Rialto citava solo fonti dimensionali, e le date del ponte del 1590 e del 1592 e gli anni dei quattro interramenti mostrati in questa edizione si basano ciascuno su un solo resoconto. Questa PR corregge la copertura di Rialto; le 231 particelle di San Polo con la stessa causa per le altezze richiedono un nuovo bake e le date una fonte primaria o una pianta datata indipendente. Le inquadrature fisse non mostrano errori visibili."
+        "en": "The three houses that the register showed too low now stand at 15.5, 12.4 and 15.5 m, and 12 drawn of the 231 raised San Polo parcels match the register rule. The Rialto roof cites dated views, the Rialto events rest on independent records (1590 B, 1591 A), and Combatti’s plan, surveyed in 1846, draws the four filled canals as streets, so the edition shows them filled at B.",
+        "it": "Le tre case che il catasto indicava troppo basse ora sono alte 15,5, 12,4 e 15,5 m, e 12 estratte delle 231 particelle di San Polo rialzate rispettano la regola del catasto. La copertura di Rialto cita vedute datate, gli eventi di Rialto poggiano su documenti indipendenti (1590 B, 1591 A) e la pianta di Combatti, rilevata nel 1846, disegna come strade i quattro rii interrati, perciò l’edizione li mostra interrati con grado B."
       },
-      "record": "/reviews/district-audits/san-polo-1846-independent-final.json"
+      "record": "/reviews/district-audits/san-polo-1846-independent-final-recheck.json"
     }
   },
   "santa-croce/1846": {
@@ -575,14 +575,14 @@
   },
   "san-polo/c1200": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final review · San Polo (Claude)",
-      "date": "2026-11-28",
+      "status": "passed",
+      "reviewer": "Independent final re-check · San Polo (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "The sample fails 7 of 169 applicable checks (4.1%). Three open ground and marsh features and the boat crossing carried a roof grade where none applies, now N in this PR and PR #271, and Ca’ Barzizza, Ca’ Businello and Ca’ Donà-Dolcetti, which Dorigo dates to the early thirteenth century, stand in c. 1200 although the same research keeps comparable dates out of the edition. Removing them, or recording why they stand, needs the medieval landmark records and block export rebuilt.",
-        "it": "Il campione non supera 7 verifiche applicabili su 169 (4,1%). Tre elementi di terreno aperto e palude e il passaggio su barche avevano un grado di copertura dove la copertura non esiste, ora N con questa PR e con la PR #271, e Ca’ Barzizza, Ca’ Businello e Ca’ Donà-Dolcetti, che Dorigo data all’inizio del Duecento, compaiono nel 1200 circa benché la stessa ricerca escluda dall’edizione date analoghe. Toglierli, o motivarne la presenza, richiede di rigenerare le schede dei monumenti medievali e l’esportazione a isolati."
+        "en": "Ca’ Barzizza, Ca’ Businello and Ca’ Donà-Dolcetti, which Dorigo dates to the early thirteenth century, no longer stand in c. 1200: the edition’s landmark records hold no palace, c. 1346 keeps all three, and the two houses and the open plot they had displaced return on their 1808 parcels, clear of water and of other houses. The four open ground, marsh and boat-crossing features grade the roof N, and the fixed views show no floating, doubled or later forms.",
+        "it": "Ca’ Barzizza, Ca’ Businello e Ca’ Donà-Dolcetti, che Dorigo data all’inizio del Duecento, non compaiono più nel 1200 circa: le schede dei monumenti dell’edizione non contengono palazzi, il 1346 circa li mantiene tutti e tre, e le due case e il lotto libero che avevano sostituito tornano sulle loro particelle del 1808, fuori dall’acqua e senza sovrapporsi ad altre case. I quattro elementi di terreno aperto, palude e passaggio su barche hanno grado di copertura N, e le inquadrature fisse non mostrano forme sospese, doppie o posteriori."
       },
-      "record": "/reviews/district-audits/san-polo-c1200-independent-final.json"
+      "record": "/reviews/district-audits/san-polo-c1200-independent-final-recheck.json"
     }
   },
   "san-polo/c1346": {
@@ -997,14 +997,14 @@
   },
   "san-polo/c1729": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final review · San Polo (Claude)",
-      "date": "2026-11-28",
+      "status": "passed",
+      "reviewer": "Independent final re-check · San Polo (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "The sample fails 11 of 110 applicable checks (10.0%). A house over the public passage of the Sottoportico del Forner is two storeys lower than the floors the 1808 register records, the Fabbriche Nuove frontage kept placeholder height, roof and appearance although the range survives and Canaletto shows it, the Rialto roof lacked a depiction, and the 1590 and 1592 Rialto dates and four canal-fill years rest on one account each. This PR raises and regrades the Fabbriche frontage and cites dated views for the Rialto roof; the heights need a re-bake and the dates a primary record or an independent dated plan.",
-        "it": "Il campione non supera 11 verifiche applicabili su 110 (10,0%). Una casa sopra il passaggio pubblico del Sottoportico del Forner è due piani più bassa dei piani registrati dal catasto del 1808, il fronte delle Fabbriche Nuove aveva altezza, copertura e aspetto segnaposto benché il corpo esista ancora e Canaletto lo raffiguri, la copertura del ponte di Rialto non aveva una raffigurazione, e le date del ponte del 1590 e del 1592 e gli anni di quattro interramenti si basano ciascuno su un solo resoconto. Questa PR alza e riclassifica il fronte delle Fabbriche e cita vedute datate per la copertura di Rialto; le altezze richiedono un nuovo bake e le date una fonte primaria o una pianta datata indipendente."
+        "en": "The house over the Sottoportico del Forner now rises to 12.4 m, four levels with the passage as the ground level, and 12 drawn of the 211 raised c. 1729 roof units match the register rule. The Fabbriche Nuove frontage and the Rialto roof keep the final review’s fixes, the Rialto events now rest on independent records (1590 B, 1591 A), and the four canal fills are bracketed by the 1808 and 1846 surveys (B).",
+        "it": "La casa sopra il Sottoportico del Forner ora sale a 12,4 m, quattro livelli con il passaggio come piano terra, e 12 estratte delle 211 unità di tetto del 1729 circa rialzate rispettano la regola del catasto. Il fronte delle Fabbriche Nuove e la copertura di Rialto mantengono le correzioni della revisione finale, gli eventi di Rialto poggiano ora su documenti indipendenti (1590 B, 1591 A) e i quattro interramenti sono compresi fra i rilievi del 1808 e del 1846 (B)."
       },
-      "record": "/reviews/district-audits/san-polo-c1729-independent-final.json"
+      "record": "/reviews/district-audits/san-polo-c1729-independent-final-recheck.json"
     }
   },
   "giudecca/c1863": {
@@ -1137,14 +1137,14 @@
       "record": "/reviews/district-audits/san-polo-1997-editor.json"
     },
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final review · San Polo (Claude)",
-      "date": "2026-11-28",
+      "status": "passed",
+      "reviewer": "Independent final re-check · San Polo (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "The sample fails 2 of 84 applicable checks (2.4%), above the threshold: the 1590 crossing and the 1592 shops each rest on one account and need a primary record. The re-check of the earlier editor findings finds two still open, both needing a re-bake: the San Rocco dome drum keeps a flat schematic cap instead of its mapped dome, and the two market volumes keep appearance B while drawn as plain walls, the cause found in 1913.",
-        "it": "Il campione non supera 2 verifiche applicabili su 84 (2,4%), oltre la soglia: il passaggio del 1590 e le botteghe del 1592 si basano ciascuno su un solo resoconto e richiedono una fonte primaria. La nuova verifica dei rilievi precedenti dei redattori ne trova due ancora aperti, entrambi da risolvere con un nuovo bake: il tamburo della cupola di San Rocco ha ancora una copertura piana schematica invece della cupola cartografata, e i due volumi del mercato mantengono l’aspetto B pur essendo disegnati come muri semplici, la causa riscontrata nel 1913."
+        "en": "From zoom 15, where the detailed roofs draw, the San Rocco drum stops at 21.5 m under a tapered metal cap that rises to the 26 m OpenStreetMap tags for its dome, and the two market volumes grade appearance C as plain walls. The Rialto events rest on independent records: the closing of the arch in 1590 at B and the completed bridge and shops in 1591 at A.",
+        "it": "Dallo zoom 15, dove si disegnano le coperture di dettaglio, il tamburo di San Rocco si ferma a 21,5 m sotto una copertura metallica rastremata che sale fino ai 26 m che OpenStreetMap indica per la sua cupola, e i due volumi del mercato hanno aspetto C come muri semplici. Gli eventi di Rialto poggiano su documenti indipendenti: la chiusura dell’arco nel 1590 con grado B e il ponte compiuto con le botteghe nel 1591 con grado A."
       },
-      "record": "/reviews/district-audits/san-polo-1997-independent-final.json"
+      "record": "/reviews/district-audits/san-polo-1997-independent-final-recheck.json"
     }
   },
   "santa-croce/today": {
@@ -1221,14 +1221,14 @@
       "record": "/reviews/district-audits/san-polo-today-editor.json"
     },
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final review · San Polo (Claude)",
-      "date": "2026-11-28",
+      "status": "passed",
+      "reviewer": "Independent final re-check · San Polo (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "The sample fails 2 of 96 applicable checks (2.1%), just above the threshold: the 1590 crossing and the 1592 shops each rest on one account and need a primary record. The earlier editor findings are resolved in the re-baked tiles except one: the San Rocco dome drum still carries a flat schematic cap instead of its mapped metal dome, so the row waits for the bake that draws it.",
-        "it": "Il campione non supera 2 verifiche applicabili su 96 (2,1%), appena oltre la soglia: il passaggio del 1590 e le botteghe del 1592 si basano ciascuno su un solo resoconto e richiedono una fonte primaria. I rilievi precedenti dei redattori sono risolti nelle tessere rigenerate tranne uno: il tamburo della cupola di San Rocco ha ancora una copertura piana schematica invece della cupola metallica cartografata, perciò la riga attende il bake che la disegni."
+        "en": "From zoom 15, where the detailed roofs draw, the San Rocco drum stops at 21.5 m under a tapered metal cap that rises to the 26 m OpenStreetMap tags for its dome, with no flat cap; below that zoom every building keeps its simplified tile roof. The Rialto events rest on independent records: the closing of the arch in 1590 at B and the completed bridge and shops in 1591 at A.",
+        "it": "Dallo zoom 15, dove si disegnano le coperture di dettaglio, il tamburo di San Rocco si ferma a 21,5 m sotto una copertura metallica rastremata che sale fino ai 26 m che OpenStreetMap indica per la sua cupola, senza sommità piana; sotto quello zoom ogni edificio mantiene la copertura semplificata dei tasselli. Gli eventi di Rialto poggiano su documenti indipendenti: la chiusura dell’arco nel 1590 con grado B e il ponte compiuto con le botteghe nel 1591 con grado A."
       },
-      "record": "/reviews/district-audits/san-polo-today-independent-final.json"
+      "record": "/reviews/district-audits/san-polo-today-independent-final-recheck.json"
     }
   },
   "castello/c1200": {
@@ -1593,50 +1593,50 @@
   },
   "san-polo/1500": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final review · San Polo (Claude)",
-      "date": "2026-11-28",
+      "status": "passed",
+      "reviewer": "Independent final re-check · San Polo (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "The 12 sampled roof units and 15 mandatory records fail 8 of 104 applicable checks (7.7%). Two houses are drawn two storeys lower than the floors the 1808 register records, a citywide cause that needs a re-bake, and the 1590 and 1592 Rialto dates and the years of four later canal fills each rest on one account, so they need a primary record or an independent dated plan. The fixed views show no floating, doubled or anachronistic forms.",
-        "it": "Le 12 unità di tetto estratte e i 15 elementi obbligatori non superano 8 verifiche applicabili su 104 (7,7%). Due case sono disegnate due piani più basse dei piani registrati dal catasto del 1808, una causa che riguarda tutta la città e richiede un nuovo bake, e le date del ponte di Rialto del 1590 e del 1592 e gli anni di quattro interramenti successivi si basano ciascuno su un solo resoconto, perciò richiedono una fonte primaria o una pianta datata indipendente. Le inquadrature fisse non mostrano forme sospese, doppie o anacronistiche."
+        "en": "The two sampled houses that the 1808 register showed two storeys too low now stand at 12.4 m, and 12 drawn of the 75 San Polo roof units raised for the same cause match the register rule. The 1590 event is now the closing of the arch on two independent accounts (B), the completion is 1591 on Morosini’s history and Stringa’s eyewitness description (A), and the four canal fills are bracketed by the 1808 survey and Combatti’s 1846 survey (B), each read in its source.",
+        "it": "Le due case del campione che il catasto del 1808 indicava più basse di due piani ora sono alte 12,4 m, e 12 estratte delle 75 unità di tetto di San Polo rialzate per la stessa causa rispettano la regola del catasto. L’evento del 1590 è ora la chiusura dell’arco su due resoconti indipendenti (B), il compimento è il 1591 sulla storia di Morosini e sulla descrizione di Stringa, testimone dei lavori (A), e i quattro interramenti sono compresi fra il rilievo del 1808 e quello di Combatti del 1846 (B), ciascuno letto nella sua fonte."
       },
-      "record": "/reviews/district-audits/san-polo-1500-independent-final.json"
+      "record": "/reviews/district-audits/san-polo-1500-independent-final-recheck.json"
     }
   },
   "san-polo/c1863": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final review · San Polo (Claude)",
-      "date": "2026-11-28",
+      "status": "passed",
+      "reviewer": "Independent final re-check · San Polo (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "The sample fails 7 of 84 applicable checks (8.3%): four houses are two storeys lower than the floors the 1808 register records, the Rialto roof cited only dimension sources, and the 1590 and 1592 dates each rest on one account. This PR fixes the Rialto roof; the heights need the same re-bake as 1846 and the two dates a primary record. The fixed views show no visible errors.",
-        "it": "Il campione non supera 7 verifiche applicabili su 84 (8,3%): quattro case sono due piani più basse dei piani registrati dal catasto del 1808, la copertura del ponte di Rialto citava solo fonti dimensionali e le date del 1590 e del 1592 si basano ciascuna su un solo resoconto. Questa PR corregge la copertura di Rialto; le altezze richiedono lo stesso nuovo bake del 1846 e le due date una fonte primaria. Le inquadrature fisse non mostrano errori visibili."
+        "en": "The four houses that the register showed two storeys too low now stand at 12.4 m, and 12 drawn of the 231 raised San Polo parcels match the register rule. The Rialto roof cites dated views, and the Rialto events now rest on independent records: the closing of the arch in 1590 at B and the completed bridge and shops in 1591 at A.",
+        "it": "Le quattro case che il catasto indicava più basse di due piani ora sono alte 12,4 m, e 12 estratte delle 231 particelle di San Polo rialzate rispettano la regola del catasto. La copertura di Rialto cita vedute datate, e gli eventi di Rialto poggiano ora su documenti indipendenti: la chiusura dell’arco nel 1590 con grado B e il ponte compiuto con le botteghe nel 1591 con grado A."
       },
-      "record": "/reviews/district-audits/san-polo-c1863-independent-final.json"
+      "record": "/reviews/district-audits/san-polo-c1863-independent-final-recheck.json"
     }
   },
   "san-polo/c1886": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final review · San Polo (Claude)",
-      "date": "2026-11-28",
+      "status": "passed",
+      "reviewer": "Independent final re-check · San Polo (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "The sample fails 6 of 90 applicable checks (6.7%): one house is two storeys lower than the floors the 1808 register records, the 1884 iron canopy of the fish market is graded for an inferred 6 m height and roof but drawn as a flat projection, the Rialto roof cited only dimension sources, and the 1590 and 1592 dates each rest on one account. This PR fixes the Rialto roof; the canopy and the heights need a re-bake and the two dates a primary record.",
-        "it": "Il campione non supera 6 verifiche applicabili su 90 (6,7%): una casa è due piani più bassa dei piani registrati dal catasto del 1808, la tettoia in ferro della Pescheria del 1884 ha gradi per un’altezza ipotizzata di 6 m e per la copertura ma è disegnata come proiezione piana, la copertura del ponte di Rialto citava solo fonti dimensionali e le date del 1590 e del 1592 si basano ciascuna su un solo resoconto. Questa PR corregge la copertura di Rialto; la tettoia e le altezze richiedono un nuovo bake e le due date una fonte primaria."
+        "en": "The 1884 fish-market canopy now stands as a roof at about 6 m over open sides, as its height and roof grades state, and the house that the register showed too low stands at 12.4 m, with 12 drawn of the 231 raised parcels matching the rule. The Rialto roof cites dated views, and the Rialto events rest on independent records (1590 B, 1591 A).",
+        "it": "La tettoia in ferro del 1884 della pescheria ora è una copertura a circa 6 m sopra lati aperti, come indicano i gradi di altezza e copertura, e la casa che il catasto indicava troppo bassa è alta 12,4 m, con 12 estratte delle 231 particelle rialzate che rispettano la regola. La copertura di Rialto cita vedute datate, e gli eventi di Rialto poggiano su documenti indipendenti (1590 B, 1591 A)."
       },
-      "record": "/reviews/district-audits/san-polo-c1886-independent-final.json"
+      "record": "/reviews/district-audits/san-polo-c1886-independent-final-recheck.json"
     }
   },
   "san-polo/1913": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final review · San Polo (Claude)",
-      "date": "2026-11-28",
+      "status": "passed",
+      "reviewer": "Independent final re-check · San Polo (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "The sample fails 8 of 101 applicable checks (7.9%): two houses are two storeys lower than the floors the 1808 register records, the rebuilt Stalon and wholesale loggia are graded B for appearance although drawn as plain volumes, the cleared campo graded its inapplicable height D, the Rialto roof cited only dimension sources, and the 1590 and 1592 dates each rest on one account. This PR fixes the campo and the Rialto roof; the rest needs a re-bake or a primary record.",
-        "it": "Il campione non supera 8 verifiche applicabili su 101 (7,9%): due case sono due piani più basse dei piani registrati dal catasto del 1808, lo Stalon ricostruito e la loggia all’ingrosso hanno aspetto B benché disegnati come volumi semplici, il campo liberato dava grado D a un’altezza non applicabile, la copertura del ponte di Rialto citava solo fonti dimensionali e le date del 1590 e del 1592 si basano ciascuna su un solo resoconto. Questa PR corregge il campo e la copertura di Rialto; il resto richiede un nuovo bake o una fonte primaria."
+        "en": "The two houses that the register showed too low now stand at 12.4 and 15.5 m, with 12 drawn of the 231 raised parcels matching the rule, and the Stalon and the wholesale loggia grade appearance C as plain volumes. The cleared campo grades height N, the Rialto roof cites dated views and the Rialto events rest on independent records (1590 B, 1591 A).",
+        "it": "Le due case che il catasto indicava troppo basse ora sono alte 12,4 e 15,5 m, con 12 estratte delle 231 particelle rialzate che rispettano la regola, e lo Stalon e la loggia all’ingrosso hanno aspetto C come volumi semplici. Il campo liberato ha altezza N, la copertura di Rialto cita vedute datate e gli eventi di Rialto poggiano su documenti indipendenti (1590 B, 1591 A)."
       },
-      "record": "/reviews/district-audits/san-polo-1913-independent-final.json"
+      "record": "/reviews/district-audits/san-polo-1913-independent-final-recheck.json"
     }
   },
   "giudecca/c1200": {
