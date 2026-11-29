@@ -39,10 +39,15 @@ function trim(url) {
 }
 
 function cite(text, where) {
-  for (const [match] of text.matchAll(/https?:\/\/[^\s"'`<>\\]+/g)) {
+  for (const { 0: match, index } of text.matchAll(/https?:\/\/[^\s"'`<>\\]+/g)) {
     const url = trim(match.replaceAll('&amp;', '&'))
     if (/[{}]/.test(url)) {
       templates.add(url)
+      continue
+    }
+    // A string the code completes, as in 'https://www.openstreetmap.org/way/' + way.
+    if (/^['"`]\s*\+/.test(text.slice(index + match.length))) {
+      templates.add(url + '…')
       continue
     }
     const { hostname } = new URL(url)
@@ -147,7 +152,8 @@ const table = rows => rows?.length
   ? ['| URL | Result | Cited in |', '| --- | --- | --- |', ...rows.map(row => `| ${cell(row.url)} | ${cell(outcome(row))} | ${where(row.url)} |`)].join('\n')
   : 'None.'
 const count = name => groups[name]?.length ?? 0
-const ownStatuses = Object.entries(Object.groupBy(groups.own ?? [], outcome)).map(([result, rows]) => `${rows.length} returned ${result}`)
+const ownStatuses = Object.entries(Object.groupBy(groups.own ?? [], ({ status, error }) => error ?? String(status)))
+  .map(([result, rows]) => `${rows.length} returned ${result}`)
 const commit = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: root }).toString().trim()
 
 writeFileSync(output, `# Source link check
@@ -175,6 +181,8 @@ ${table(groups.broken)}
 ${table(groups.refused)}
 
 ## Other failures
+
+Node does not fetch a missing intermediate certificate, as browsers do, so a page that fails with UNABLE_TO_VERIFY_LEAF_SIGNATURE may still open in a browser.
 
 ${table(groups.failed)}
 
