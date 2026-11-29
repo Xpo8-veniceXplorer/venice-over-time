@@ -366,7 +366,7 @@ test('the Italian index preserves historic places, dates, and sources without Ja
     const rialto = place('ponte-di-rialto')
     const torcello = place('early-torcello')
     await expect(rialto.locator('section h3')).toHaveText([
-      /^1500 · /, /^1588 · /, /^1590 · /, /^1592 · /, /^1729 · /, /^2016 · /,
+      /^1500 · /, /^1588 · /, /^1590 · /, /^1591 · /, /^1729 · /, /^2016 · /,
     ])
     await expect(rialto.locator('section a').first()).toHaveAttribute(
       'href',

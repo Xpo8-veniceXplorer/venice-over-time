@@ -70,14 +70,19 @@ test('the stone Rialto cites its span readings and dated roof depictions', () =>
   assert.deepEqual(featureEvidence('1997', 'ponte-di-rialto').attributes.roof.sourceIds,
     ['rialto-orthophoto-1996', 'rialto-orthophoto-1998', 'rialto-roof-photo-2024'])
   assert.deepEqual(featureEvidence('today', 'ponte-di-rialto').attributes.roof.sourceIds, ['rialto-roof-photo-2024'])
-  // Petrecca dates the completed arch, not the 1590 crossing, so both events still need a primary record.
-  for (const [year, status] of [[1590, 'record-needed'], [1592, 'record-needed']]) {
-    const event = featureEvidence('c1729', 'ponte-di-rialto').events.find(({ earliest }) => earliest === year)
-    assert.ok(event.sourceIds.includes('rialto-inscription-1591'), String(year))
-    assert.equal(event.status, status, String(year))
+  // San Polo final reviews: the 1590 event is the closed arch, which Petrecca and Malgarotto date separately, and the
+  // completion is 1591 on Morosini's history, Stringa's eyewitness account and the inscription. No event rests on one account.
+  // The completion keeps the ID the review records list.
+  const rialtoEvents = featureEvidence('c1729', 'ponte-di-rialto').events
+  assert.ok(!rialtoEvents.some(({ earliest }) => earliest === 1592))
+  for (const [year, id, status, sourceIds] of [
+    [1590, 'ponte-di-rialto-1590', 'corroborated', ['ponte-di-rialto-1590', 'rialto-dbi-da-ponte']],
+    [1591, 'ponte-di-rialto-1592', 'contemporary-record',
+      ['ponte-di-rialto-1591', 'rialto-stringa-1604', 'rialto-inscription-1591', 'rialto-malgarotto-1592']],
+  ]) {
+    const event = rialtoEvents.find(({ earliest }) => earliest === year)
+    assert.deepEqual([event.id, event.latest, event.status, event.sourceIds], [id, year, status, sourceIds], String(year))
   }
-  assert.ok(featureEvidence('c1729', 'ponte-di-rialto').events.find(({ earliest }) => earliest === 1590)
-    .sourceIds.includes('rialto-dbi-da-ponte'))
   // Every stone edition cites a dated depiction of the roofs, not only the published dimensions.
   for (const era of evidenceEditionIds.slice(1)) {
     const { roof } = featureEvidence(era, 'ponte-di-rialto').attributes
@@ -115,8 +120,8 @@ test('the place story cites the same added sources as the evidence records', () 
     ['campanile-di-san-marco', 1902, 'campanile-donghi-1913-statistics'], ['campanile-di-san-marco', 1912, 'campanile-donghi-1913-statistics'],
     ['san-giorgio-maggiore', 1791, 'san-giorgio-levi-1890'], ['san-giorgio-maggiore', 1951, 'giorgio-cini-census'],
     ['santa-lucia', 1861, 'santa-lucia-tassini'], ['santa-lucia', 1934, 'santa-lucia-vallot-jury-1935'],
-    ['ponte-di-rialto', 1590, 'rialto-inscription-1591'], ['ponte-di-rialto', 1592, 'rialto-inscription-1591'],
-    ['ponte-di-rialto', 1590, 'rialto-dbi-da-ponte'],
+    ['ponte-di-rialto', 1590, 'rialto-dbi-da-ponte'], ['ponte-di-rialto', 1591, 'rialto-stringa-1604'],
+    ['ponte-di-rialto', 1591, 'rialto-inscription-1591'], ['ponte-di-rialto', 1591, 'rialto-malgarotto-1592'],
   ]) {
     const observation = byId.get(place).observations.find(entry => entry.year === year)
     const urls = (observation.citations ?? []).map(({ url }) => url)

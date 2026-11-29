@@ -42,23 +42,16 @@
       {
         "year": 1590,
         "title": {
-          "en": "Pedestrians cross the new arch",
-          "it": "I pedoni attraversano il nuovo arco"
+          "en": "The stone arch is closed",
+          "it": "La volta in pietra è chiusa"
         },
         "text": {
-          "en": "A chronicle cited by Giovanni Malgarotto records pedestrians using the stone bridge in August. The shops were still being finished. Mauro Petrecca’s Dizionario Biografico entry records that the arch was completed in the course of 1590 and the shops then begun, but does not mention the crossing. No second source confirms the crossing or its month, and the bridge’s own inscription is dated 1591.",
-          "it": "Una cronaca citata da Giovanni Malgarotto registra il passaggio dei pedoni sul ponte in pietra in agosto. I lavori per le botteghe erano ancora in corso. La voce di Mauro Petrecca nel Dizionario Biografico registra che la volta fu completata nel corso del 1590 e che si iniziarono quindi le botteghe, ma non cita il passaggio dei pedoni. Nessuna seconda fonte conferma il passaggio né il mese, e l’iscrizione sul ponte è datata 1591."
+          "en": "Mauro Petrecca’s Dizionario Biografico entry records that the arch was completed in the course of 1590 and the shops then begun. In an earlier and separate account, Giovanni Malgarotto quotes a chronicle in which people began to walk on the bridge in August 1590, which needs a closed arch. The crossing and its month rest on his quotation alone.",
+          "it": "La voce di Mauro Petrecca nel Dizionario Biografico registra che la volta fu completata nel corso del 1590 e che si iniziarono quindi le botteghe. In un resoconto precedente e distinto, Giovanni Malgarotto cita una cronaca secondo cui nell’agosto 1590 si cominciò a camminare sul ponte, il che presuppone la volta chiusa. Il passaggio e il mese si basano soltanto sulla sua citazione."
         },
         "source": "Conoscere Venezia",
         "url": "https://www.conoscerevenezia.it/?p=22584",
         "citations": [
-          {
-            "title": {
-              "en": "Inscription dated 1591 · Wikimedia Commons",
-              "it": "Iscrizione datata 1591 · Wikimedia Commons"
-            },
-            "url": "https://commons.wikimedia.org/wiki/File:Inscription_Ponte_Rialto.jpg"
-          },
           {
             "title": {
               "en": "Mauro Petrecca, “Da Ponte, Antonio”, Dizionario Biografico degli Italiani, vol. 32 (1986)",
@@ -69,24 +62,38 @@
         ]
       },
       {
-        "year": 1592,
+        "year": 1591,
         "title": {
-          "en": "Shops on the stone bridge",
-          "it": "Le botteghe sul ponte in pietra"
+          "en": "The bridge and its shops are completed",
+          "it": "Il ponte e le sue botteghe sono completati"
         },
         "text": {
-          "en": "Malgarotto dates completion of the twenty-four shops to 1592. They stood in four blocks linked by arches at the centre of the crossing. Other accounts end the works in 1591 or 1592, and the bridge’s inscription is dated 1591, so the shop date rests on his account alone.",
-          "it": "Malgarotto data al 1592 il completamento delle ventiquattro botteghe. Erano riunite in quattro corpi collegati da archi sul piazzale centrale. Altri resoconti chiudono i lavori nel 1591 o nel 1592 e l’iscrizione sul ponte è datata 1591, perciò la data delle botteghe si basa solo sul suo resoconto."
+          "en": "Andrea Morosini’s history of the Republic, written by public decree, records the stone bridge completed in 1591, with one arch, three streets and two rows of shops. Giovanni Stringa, who watched the works, wrote in 1604 that it was finished a little under three years after the first stone of 9 June 1588, and counted twenty-four shops. The dedication slab is dated 1591. Only Giovanni Malgarotto dates the completion of the shops to 1592.",
+          "it": "La storia della Repubblica di Andrea Morosini, scritta per pubblico decreto, registra il ponte in pietra compiuto nel 1591, con un solo arco, tre vie e due file di botteghe. Giovanni Stringa, che seguì i lavori, scrisse nel 1604 che l’opera fu terminata poco meno di tre anni dopo la prima pietra del 9 giugno 1588 e contò ventiquattro botteghe. La lapide dedicatoria è datata 1591. Solo Giovanni Malgarotto data al 1592 il completamento delle botteghe."
         },
-        "source": "Conoscere Venezia",
-        "url": "https://www.conoscerevenezia.it/?p=22584",
+        "source": "Andrea Morosini · Historia Veneta, 1591",
+        "url": "https://archive.org/details/bub_gb_ZjPtKFLZmKcC/page/n147/mode/1up",
         "citations": [
+          {
+            "title": {
+              "en": "Giovanni Stringa (ed.), Francesco Sansovino, Venetia città nobilissima et singolare (1604), book VIII, f. 254",
+              "it": "Giovanni Stringa (a cura di), Francesco Sansovino, Venetia città nobilissima et singolare (1604), libro VIII, c. 254"
+            },
+            "url": "https://archive.org/details/bub_gb_quW_I_UcAEQC/page/n610/mode/1up"
+          },
           {
             "title": {
               "en": "Inscription dated 1591 · Wikimedia Commons",
               "it": "Iscrizione datata 1591 · Wikimedia Commons"
             },
             "url": "https://commons.wikimedia.org/wiki/File:Inscription_Ponte_Rialto.jpg"
+          },
+          {
+            "title": {
+              "en": "Giovanni Malgarotto, Il ponte di Rialto · Conoscere Venezia",
+              "it": "Giovanni Malgarotto, Il ponte di Rialto · Conoscere Venezia"
+            },
+            "url": "https://www.conoscerevenezia.it/?p=22584"
           }
         ]
       },
