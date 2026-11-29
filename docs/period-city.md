@@ -331,6 +331,16 @@ The re-checks after I3 found kept walls still drawn at their earlier massing at 
 
 Unchanged, with the reason in the outcome record: the walls whose own reader record describes the wall (I3's `exempted.kept-walls`), and the Giudecca holds off the register land, which F-GIU's held outlines decide.
 
+### The Doge’s Palace
+
+The [palace review](../public/reviews/district-audits/san-marco-doges-palace-review.json) failed the palace in every edition: the pipeline drew it as ordinary houses. [`doges-palace.json`](../data/period-city/doges-palace.json) holds its pieces and reasons, and the I4 bake applies them ([outcome record](../public/reviews/district-audits/bake-i4-corrections.json)).
+
+- **Footprint.** The Piazzetta wing (from 1424) stands from 1500, and the canal wing (rebuilt after the 1483 fire, structure completed by 1510) from c. 1729 and, in 1500, as the finished wing with a building-site note. The wings and the three north pieces are kept walls, so they replace the 1808 parcel 15798 and its roof units, which leave out the street arcades. They cover all of the six pieces’ Today footprint in 1500–1913. The courtyard pieces stand only in 1997 and Today, because the courtyard works date after 1600.
+- **Height.** Each piece takes its CTRN eaves, and the roof rises by the roof:height OpenStreetMap tags: basin 26.29/31.29 m, Piazzetta 26.29/29.29 m, canal 25.95/29.95 m. Height C, carried back before 1997.
+- **Roof and walls.** The three wings draw lead roofs (C, with the colour graded in the appearance record: grey in c. 1729 after Canaletto, B) over plain masses in a pale stone tone with no house window grid ([`doges-palace.js`](../src/doges-palace.js)). The arcade, loggia and lozenge wall of the basin and Piazzetta fronts are not drawn yet, and the records say so. The north pieces keep clay tiles.
+- **Dates and evidence.** The palace has its own records (prefix `g`). The basin wing is dated B in 1500 and c. 1729 from de’ Barbari and Canaletto. Every other date is C, from the MUVE history and guide.
+- **Same causes.** No other tall outline holding a street arcade outside its 1808 parcel is left undrawn before 1997. A wall whose height is an OpenStreetMap total height including the roof now takes the eaves of the CTRN record that covers more than half of it, where the tag is 1–5 m higher, in [`modern.py`](../scripts/period_city/modern.py). That changes 11 components, three of them palace pieces. Towers and churches keep their tags, because their tags describe a crown above the nave eaves.
+
 ### Known conflicts and decisions
 
 - **Arsenale Piemonte dock, 1913.** Kept as baked. The event defaults to *before*, but the reviewed Castello 1913 inspector record grades the modern slot D and leaves the 1903–17 works open. Changing the land and water needs a dated record of the works.
