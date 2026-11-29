@@ -38,6 +38,15 @@ class MeasureTest(unittest.TestCase):
         alone = measure.Buildings([('house', HOUSE)])
         self.assertIsNone(measure.measure('house', HOUSE, {1: translate(HOUSE, 2, -1)}, alone, fabric=True))
 
+    def test_arpav_buildings_outside_the_chosen_window_do_not_count_as_surroundings(self):
+        # Only a small shed corroborates the shift; the large ARPAV block lies in the search margin.
+        shed = box(12, 2, 13.5, 3.5)
+        buildings = measure.Buildings([('house', HOUSE), ('north', box(-1, 16, 15, 22)), ('shed', shed),
+                                       ('west', box(-10, -8, -1, 22)), ('east', box(15, -8, 20, 22))])
+        moved = {1: translate(HOUSE, 2, -1), 2: translate(shed, 2, -1), 3: box(-30, -28, -20, 42)}
+        self.assertIsNotNone(measure.measure('house', HOUSE, moved, buildings))
+        self.assertIsNone(measure.measure('house', HOUSE, moved, buildings, fabric=True))
+
 
 if __name__ == '__main__':
     unittest.main()

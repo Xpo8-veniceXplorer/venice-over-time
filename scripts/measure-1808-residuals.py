@@ -7,7 +7,8 @@ solution as good elsewhere, count as unchanged. The match must also fit the 1808
 outline better than any other 1808 building nearby. Each held-out house must agree
 within 1.5 m with a registration of the other 1808 buildings within 25 m of it against
 the other ARPAV buildings there, which rules out a similar neighbour standing in for a
-rebuilt house. The search reaches about 8 m, so larger offsets go unmeasured. Ordinary houses,
+rebuilt house. The search starts from offsets up to 8 m on each axis and can follow a
+larger one, but it can also miss a large offset. Ordinary houses,
 drawn in a fixed hash order, are the held-out checks. Churches and campanili are
 measured separately: the EPFL alignment used unchanged landmarks, so they may be
 among its controls.
@@ -163,7 +164,8 @@ def fabric_shift(point, buildings, units, feature_id, matched):
     """Translation that best overlays the other 1808 buildings within FABRIC m of a point on the other ARPAV units.
 
     The candidate and its matched units are left out so that they cannot corroborate themselves.
-    Returns None when either side keeps less than COVER square metres of buildings."""
+    Returns None when the other 1808 buildings in the window, or the other ARPAV units inside the
+    window at the chosen shift, cover less than COVER square metres."""
     size, margin = int(2 * FABRIC / CELL), int(SEARCH / CELL)
     wide = size + 2 * margin
     x0, y0 = point.x - FABRIC, point.y - FABRIC
@@ -173,13 +175,15 @@ def fabric_shift(point, buildings, units, feature_id, matched):
                   if buildings.items[i][0] != feature_id], x0, y0, size)
     new = raster([u.intersection(outer) for k, u in units.items() if k not in matched and u.intersects(outer)],
                  x0 - SEARCH, y0 - SEARCH, wide)
-    if min(old.sum(), new.sum()) * CELL * CELL < COVER:
+    if old.sum() * CELL * CELL < COVER:
         return None
     overlap = np.fft.irfft2(np.fft.rfft2(new) * np.fft.rfft2(old[::-1, ::-1], s=new.shape), s=new.shape)[size - 1:, size - 1:]
     sums = np.pad(new.cumsum(0).cumsum(1), ((1, 0), (1, 0)))
     covered = sums[size:, size:] - sums[:-size, size:] - sums[size:, :-size] + sums[:-size, :-size]
     score = overlap / (old.sum() + covered - overlap)
     row, column = np.unravel_index(np.argmax(score), score.shape)
+    if covered[row, column] * CELL * CELL < COVER:
+        return None
     return (column - margin) * CELL, (row - margin) * CELL
 
 
