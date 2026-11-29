@@ -6,7 +6,7 @@ The atlas publishes the parcel geometries prepared by Isabella di Lenardo, Cédr
 
 The source contains 24,430 polygons, including 15,246 classified as buildings and 7,887 as courtyards. The remaining records include covered passages, streets, water and two unclassified polygons. The tile export bounds are 12.3065061°–12.3698376° E and 45.4241568°–45.4522034° N. The download declares CRS84 and uses longitude followed by latitude. The bounds describe the vector file's extent. Gaps within that extent may reflect gaps in the source. The six sestieri in the register's standardized district field do not establish complete coverage of the seventh production area, Giudecca. [Repository data dictionary](https://github.com/epfl-timemachine/venice-1808-landregister/tree/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717)
 
-The authors aligned the historical maps using present-day OpenStreetMap and historical landmarks. They identify bridges, canals and banks as less accurate. Measured against today's survey, the vectors meet the delivery plan's proposed 3 m target only in San Polo. [Held-out residuals by sheet](#held-out-residuals-by-sheet) The overlay shows the source geography for 1808 above the atlas's geographic background. The footprint of an individual building in c. 1729 or 1846 requires evidence for that date. The source provides no eaves, roof or façade dimensions. [Dataset paper](https://doi.org/10.5334/johd.371)
+The authors aligned the historical maps using present-day OpenStreetMap and historical landmarks. They identify bridges, canals and banks as less accurate. At matched unchanged houses, the P90 offset from today's survey is within the delivery plan's proposed 3 m only in San Polo. Compliance across each area remains unverified. [Held-out residuals by sheet](#held-out-residuals-by-sheet) The overlay shows the source geography for 1808 above the atlas's geographic background. The footprint of an individual building in c. 1729 or 1846 requires evidence for that date. The source provides no eaves, roof or façade dimensions. [Dataset paper](https://doi.org/10.5334/johd.371)
 
 Warm terracotta shows source-classified buildings, pale ochre courtyards, light cream streets, deeper ochre covered passages and muted green water. The atlas serves the parcel tiles at zooms 14–16 and overzooms those tiles for closer inspection. To refresh the release from the pinned upstream GeoJSON, install the project's Node dependencies and run:
 
@@ -65,27 +65,28 @@ The delivery plan asks for held-out check points within 3 m at the 90th percenti
 
 ### The 1808 vectors
 
-| Production area | Held-out houses | P90 | Status | Churches and campanili (P90) |
+| Production area | Matched houses (drawn) | P90 of matched houses | Status of the sample | Matched churches and campanili (P90) |
 | --- | ---: | ---: | --- | --- |
-| Cannaregio | 20 | 3.87 m | Outside target | 15 (6.04 m) |
-| Castello | 20 | 3.22 m | Outside target | 22 (3.24 m) |
-| Dorsoduro | 20 | 3.66 m | Outside target | 10 (3.28 m) |
-| San Marco | 20 | 4.43 m | Outside target | 10 (3.85 m) |
-| San Polo | 20 | 2.75 m | Within target | 7 (3.38 m) |
-| Santa Croce | 20 | 5.26 m | Outside target | 6 (4.72 m) |
+| Cannaregio | 20 (85) | 3.87 m | Outside target | 16 (6.09 m) |
+| Castello | 20 (90) | 4.41 m | Outside target | 22 (3.24 m) |
+| Dorsoduro | 20 (120) | 3.66 m | Outside target | 10 (3.28 m) |
+| San Marco | 20 (119) | 4.58 m | Outside target | 10 (3.85 m) |
+| San Polo | 20 (77) | 2.75 m | Within target | 7 (3.38 m) |
+| Santa Croce | 20 (83) | 4.39 m | Outside target | 6 (4.72 m) |
 | Giudecca | — | — | Not covered | — |
 
-The release carries no plate number for its 27 plates, so the checks are grouped by production area. It has no building polygon in Giudecca. The authors aligned the plates using unchanged landmarks and have not published their control points. Churches and campanili may therefore be among them, so the table reports them separately and the held-out checks are ordinary houses. The houses are drawn in a fixed hash order from buildings the register lists as houses and not as a church, school, palace, convent or other institution. A house counts as unchanged when its 1808 outline still overlays the ARPAV units with an intersection-over-union of at least 0.8. The match must also cover a quarter of the 1808 outline in place, fit it better than any neighbouring 1808 building, and agree within 1.5 m with a registration of all 1808 buildings within 25 m. The draws took 63 to 119 houses for each area to reach 20 matches. The method cannot detect an offset larger than about three-quarters of a building's width. No church or campanile, which are larger, was offset by more than 6.1 m. The checks measure ordinary building positions, not bridges, banks or canal edges, which the authors identify as less accurate. To reproduce the draws from the pinned release and the live ARPAV service:
+The release carries no plate number for its 27 plates, so the checks are grouped by production area. It has no building polygon in Giudecca. The authors aligned the plates using unchanged landmarks and have not published their control points. Churches and campanili may therefore be among them, so the table reports them separately and the held-out checks are ordinary houses. The houses are drawn in a fixed hash order from buildings the register lists as houses and not as a church, school, palace, convent or other institution. A house counts as unchanged when its 1808 outline still overlays the ARPAV units with an intersection-over-union of at least 0.8. The match must also fit the 1808 outline better than any neighbouring 1808 building. Its offset must agree within 1.5 m with a registration of the other 1808 buildings within 25 m against the other ARPAV units there. Neither side of that registration may keep less than 500 m² of buildings. The P90s therefore describe the matched houses only. The search reaches about 8 m, and a house whose outline or surroundings changed is skipped, so compliance across each area remains unverified. No matched church or campanile was offset by more than 6.1 m. The checks measure ordinary building positions, not bridges, banks or canal edges, which the authors identify as less accurate. To reproduce the draws from the pinned release and the live ARPAV service:
 
 ```sh
 uv run --with 'shapely==2.2.0' --with 'pyproj==3.8.0' --with numpy python scripts/measure-1808-residuals.py --cache /tmp/arpav
+uv run --with 'shapely==2.2.0' --with 'pyproj==3.8.0' --with numpy python -m unittest discover -s test -p 'measure_1808_residuals_test.py'
 ```
 
 ### The Austrian sheets
 
 | Sheet | Reference | Fit / held-out points | P90 | Status |
 | --- | --- | ---: | ---: | --- |
-| San Marco II, `ASVE_MA_003229` | ARPAV today | 4 / 4 | 3.45 m | Outside target |
+| San Marco II, `ASVE_MA_003229`, Rialto–San Salvador area only | ARPAV today | 4 / 4 | 3.45 m | Outside target |
 | San Marco II, `ASVE_MA_003229` | 1808 linework | 4 / 3 | 3.94 m | Outside target, relative only |
 | San Marco IV, `ASVE_MA_003231` | OpenStreetMap today | 4 / 4 | 12.44 m | Outside target |
 | Santa Croce III, `ASVE_MA_003263` | 1808 linework | 6 / 4 | 1.89 m | Unverified |
@@ -95,6 +96,6 @@ uv run --with 'shapely==2.2.0' --with 'pyproj==3.8.0' --with numpy python script
 | Dorsoduro X | Not stated | — / 1 | 10.2 m | Unverified |
 | Dorsoduro VI and IX | — | — | — | Unverified, no check recorded |
 
-For San Marco II, three courtyards and a block tip fit an affine transform. The Fondaco dei Tedeschi, Palazzo Dolfin Manin and the San Salvador cloister supply the courtyards, and the block of lots 825–827 on Campo San Bartolomeo the tip. Four corners held out: the Fondaco's north-west corner, the block at the foot of the Rialto, the north corner of San Salvador's façade and the north-east corner of the San Bartolomeo block. Corners were picked on full-resolution IIIF crops and are given in the 1,273-pixel frame. The data names the ARPAV vertex used for each. The 1808 linework comparison and the San Marco IV pilot are recomputed from their published points. Four held-out points per sheet is a small sample.
+For San Marco II, three courtyards and a block tip fit an affine transform. The Fondaco dei Tedeschi, Palazzo Dolfin Manin and the San Salvador cloister supply the courtyards, and the block of lots 825–827 on Campo San Bartolomeo the tip. Four corners held out: the Fondaco's north-west corner, the block at the foot of the Rialto, the north corner of San Salvador's façade and the north-east corner of the San Bartolomeo block. Corners were picked on full-resolution IIIF crops and are given in the 1,273-pixel frame. The data names the ARPAV vertex used for each. The 1808 linework comparison and the San Marco IV pilot are recomputed from their published points. All eight points lie within about 87 × 221 m on the ground, and the Fondaco corner check is on the same building as a fit courtyard. The result therefore states the error of a local registration around the Rialto and San Salvador. The rest of the sheet is unchecked. Four held-out points per sheet is a small sample.
 
-The repository does not store the points behind the other published values, so they cannot be recomputed and stay unverified. Three of them measure agreement with the 1808 linework, not ground position. An attempt to re-register Santa Croce III against ARPAV found too few corresponding points: most of its courtyards are not open in the ARPAV survey, and several block corners have no matching vertex. The remaining 72 register records are not registered. The atlas cites 16 of them for lots, dates, the presence of buildings or relative position, and fits no coordinates to any of them.
+The repository does not store the points behind the other published values, so they cannot be recomputed and stay unverified. Three of them measure agreement with the 1808 linework, not ground position. An attempt to re-register Santa Croce III against ARPAV found too few corresponding points: most of its courtyards are not open in the ARPAV survey, and several block corners have no matching vertex. The remaining 72 register records are not registered. The atlas cites 18 of them for lots, dates, the presence of buildings or relative position, and fits no coordinates to any of them.

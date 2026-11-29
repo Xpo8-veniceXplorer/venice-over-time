@@ -31,6 +31,7 @@
       "area": "cannaregio",
       "status": "outside-target",
       "p90Meters": 3.87,
+      "scope": "The P90 and status describe the matched unchanged houses only. Area-wide compliance is unverified: the search reaches about 8 m, and houses whose outline or surroundings changed are skipped.",
       "reference": "arpav-ctrn",
       "fitIds": [
         "relation/1093",
@@ -297,8 +298,17 @@
       ],
       "drawn": 85,
       "population": 1447,
-      "landmarkP90Meters": 6.04,
+      "landmarkP90Meters": 6.09,
       "landmarkPoints": [
+        {
+          "id": "way/21011",
+          "ctrnUnits": [
+            2831756
+          ],
+          "iou": 0.937,
+          "eastMeters": -2.18,
+          "northMeters": 5.71
+        },
         {
           "id": "way/20630",
           "ctrnUnits": [
@@ -501,7 +511,8 @@
       "sheetId": "epfl-1808/castello",
       "area": "castello",
       "status": "outside-target",
-      "p90Meters": 3.22,
+      "p90Meters": 4.41,
+      "scope": "The P90 and status describe the matched unchanged houses only. Area-wide compliance is unverified: the search reaches about 8 m, and houses whose outline or surroundings changed are skipped.",
       "reference": "arpav-ctrn",
       "fitIds": [
         "relation/111",
@@ -744,6 +755,15 @@
           "northMeters": 1.4
         },
         {
+          "id": "way/4075",
+          "ctrnUnits": [
+            2855053
+          ],
+          "iou": 0.949,
+          "eastMeters": -2.64,
+          "northMeters": 6.24
+        },
+        {
           "id": "way/11023",
           "ctrnUnits": [
             2851585,
@@ -797,18 +817,9 @@
           "iou": 0.859,
           "eastMeters": 2.58,
           "northMeters": -1.92
-        },
-        {
-          "id": "way/13113",
-          "ctrnUnits": [
-            2855538
-          ],
-          "iou": 0.843,
-          "eastMeters": 0.29,
-          "northMeters": 0.02
         }
       ],
-      "drawn": 91,
+      "drawn": 90,
       "population": 1288,
       "landmarkP90Meters": 3.24,
       "landmarkPoints": [
@@ -1071,6 +1082,7 @@
       "area": "dorsoduro",
       "status": "outside-target",
       "p90Meters": 3.66,
+      "scope": "The P90 and status describe the matched unchanged houses only. Area-wide compliance is unverified: the search reaches about 8 m, and houses whose outline or surroundings changed are skipped.",
       "reference": "arpav-ctrn",
       "fitIds": [
         "way/10238",
@@ -1208,24 +1220,6 @@
           "northMeters": 3.63
         },
         {
-          "id": "relation/17",
-          "ctrnUnits": [
-            2835269,
-            2835270,
-            2835272,
-            2835273,
-            2835274,
-            2835277,
-            2835278,
-            2835279,
-            2835623,
-            2835625
-          ],
-          "iou": 0.877,
-          "eastMeters": 0.07,
-          "northMeters": 0.11
-        },
-        {
           "id": "way/1006",
           "ctrnUnits": [
             2835284,
@@ -1325,9 +1319,21 @@
           "iou": 0.864,
           "eastMeters": -1.49,
           "northMeters": -0.74
+        },
+        {
+          "id": "way/9579",
+          "ctrnUnits": [
+            2834709,
+            2834710,
+            2834712,
+            2834714
+          ],
+          "iou": 0.877,
+          "eastMeters": 0.57,
+          "northMeters": 0.85
         }
       ],
-      "drawn": 110,
+      "drawn": 120,
       "population": 979,
       "landmarkP90Meters": 3.28,
       "landmarkPoints": [
@@ -1493,7 +1499,8 @@
       "sheetId": "epfl-1808/san-marco",
       "area": "san-marco",
       "status": "outside-target",
-      "p90Meters": 4.43,
+      "p90Meters": 4.58,
+      "scope": "The P90 and status describe the matched unchanged houses only. Area-wide compliance is unverified: the search reaches about 8 m, and houses whose outline or surroundings changed are skipped.",
       "reference": "arpav-ctrn",
       "fitIds": [
         "way/12379",
@@ -1535,13 +1542,13 @@
           "northMeters": -3.04
         },
         {
-          "id": "way/7592",
+          "id": "way/5586",
           "ctrnUnits": [
-            2834245
+            2845325
           ],
-          "iou": 0.832,
-          "eastMeters": -3.6,
-          "northMeters": 1.15
+          "iou": 0.823,
+          "eastMeters": -1.94,
+          "northMeters": -4.15
         },
         {
           "id": "way/7134",
@@ -1870,6 +1877,7 @@
       "area": "san-polo",
       "status": "within-target",
       "p90Meters": 2.75,
+      "scope": "The P90 and status describe the matched unchanged houses only. Area-wide compliance is unverified: the search reaches about 8 m, and houses whose outline or surroundings changed are skipped.",
       "reference": "arpav-ctrn",
       "fitIds": [
         "way/13095",
@@ -2045,18 +2053,6 @@
           "northMeters": -0.16
         },
         {
-          "id": "relation/628",
-          "ctrnUnits": [
-            2841105,
-            2841220,
-            2841221,
-            2841222
-          ],
-          "iou": 0.836,
-          "eastMeters": 0.18,
-          "northMeters": -0.77
-        },
-        {
           "id": "relation/627",
           "ctrnUnits": [
             2841217,
@@ -2142,9 +2138,23 @@
           "iou": 0.859,
           "eastMeters": 0.47,
           "northMeters": -0.54
+        },
+        {
+          "id": "way/15760",
+          "ctrnUnits": [
+            2842153,
+            2843501,
+            2843502,
+            2843503,
+            2843511,
+            2843512
+          ],
+          "iou": 0.908,
+          "eastMeters": 0.23,
+          "northMeters": -0.62
         }
       ],
-      "drawn": 69,
+      "drawn": 77,
       "population": 499,
       "landmarkP90Meters": 3.38,
       "landmarkPoints": [
@@ -2238,7 +2248,8 @@
       "sheetId": "epfl-1808/santa-croce",
       "area": "santa-croce",
       "status": "outside-target",
-      "p90Meters": 5.26,
+      "p90Meters": 4.39,
+      "scope": "The P90 and status describe the matched unchanged houses only. Area-wide compliance is unverified: the search reaches about 8 m, and houses whose outline or surroundings changed are skipped.",
       "reference": "arpav-ctrn",
       "fitIds": [
         "way/10274",
@@ -2359,15 +2370,6 @@
           "northMeters": 1.28
         },
         {
-          "id": "way/17676",
-          "ctrnUnits": [
-            2836922
-          ],
-          "iou": 0.885,
-          "eastMeters": 4.51,
-          "northMeters": -2.71
-        },
-        {
           "id": "way/10193",
           "ctrnUnits": [
             2840043,
@@ -2423,17 +2425,6 @@
           "northMeters": -1.04
         },
         {
-          "id": "way/18598",
-          "ctrnUnits": [
-            2838845,
-            2838846,
-            2838855
-          ],
-          "iou": 0.923,
-          "eastMeters": 0.14,
-          "northMeters": -1.01
-        },
-        {
           "id": "way/15881",
           "ctrnUnits": [
             2838269,
@@ -2475,17 +2466,40 @@
           "northMeters": 0.74
         },
         {
-          "id": "relation/460",
+          "id": "way/16096",
           "ctrnUnits": [
-            2841790,
-            2841801
+            2839348,
+            2842122,
+            2842123,
+            2842379,
+            2842420
           ],
-          "iou": 0.849,
-          "eastMeters": 0.16,
-          "northMeters": 5.31
+          "iou": 0.943,
+          "eastMeters": 0.31,
+          "northMeters": 1.1
+        },
+        {
+          "id": "way/16167",
+          "ctrnUnits": [
+            2843881,
+            2843882
+          ],
+          "iou": 0.839,
+          "eastMeters": -1.55,
+          "northMeters": -0.17
+        },
+        {
+          "id": "way/22469",
+          "ctrnUnits": [
+            2842682,
+            2842684
+          ],
+          "iou": 0.963,
+          "eastMeters": 4.02,
+          "northMeters": -1.76
         }
       ],
-      "drawn": 63,
+      "drawn": 83,
       "population": 605,
       "landmarkP90Meters": 4.72,
       "landmarkPoints": [
@@ -2626,6 +2640,7 @@
             "width": 1273,
             "sha256": "07c5d82ae289f0f94724082bfbc6e027770e558e095bf087456d4879838e55a1"
           },
+          "extent": "A local registration of the Rialto–San Salvador area only. The eight points span about 87 × 221 m on the ground, and the Fondaco north-west corner check lies on the same building as the Fondaco courtyard fit point. The rest of the sheet is unchecked.",
           "method": "Corners picked on full-resolution IIIF crops and given in the 1,273-pixel frame. Courtyard points are centroids of the picked corners and of the ARPAV ring. Ground vertices are ARPAV unit:part.ring.vertex keys from the WMS KML output.",
           "points": [
             {
@@ -3493,7 +3508,7 @@
       "group": "4: Città di Venezia – Santa Croce",
       "label": "4: Città di Venezia – 4. Santa Croce",
       "status": "not-registered",
-      "reason": "Not registered, and the atlas does not cite it."
+      "reason": "Not registered. The atlas cites this sheet for lots, dates, the presence of buildings or relative position, and fits no coordinates to it."
     },
     {
       "record": "https://asve.arianna4.cloud/patrimonio/65e15054-38bc-44ec-87c0-15e5b9ffdd47",
@@ -3521,7 +3536,7 @@
       "group": "4: Città di Venezia – Santa Croce",
       "label": "8: Città di Venezia – 4. Santa Croce",
       "status": "not-registered",
-      "reason": "Not registered, and the atlas does not cite it."
+      "reason": "Not registered. The atlas cites this sheet for lots, dates, the presence of buildings or relative position, and fits no coordinates to it."
     },
     {
       "record": "https://asve.arianna4.cloud/patrimonio/591122e1-84c2-4de2-be4a-da16c629dd30",
