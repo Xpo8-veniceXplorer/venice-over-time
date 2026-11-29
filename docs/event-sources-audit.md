@@ -11,88 +11,103 @@ The audit does not edit the event list. The bake agent for this wave owns that f
 
 | | Count |
 | --- | ---: |
-| Single-source events resolved by a primary record or an independent second source | 19 of 33 |
-| Single-source events still resting on one source (5 of them partly corroborated) | 14 of 33 |
-| Date grades changed, all 97 events | 24 (21 raised, 3 lowered) |
-| Events with field changes proposed | 35 (100 field changes) |
-| Of the 64, independent sources that support grade B or better, counting sources added here | 20 |
-| Of the 64, independent sources that still do not settle the date (grade C) | 9 |
-| Of the 64, sources not independent, or independence not shown | 35 |
+| Single-source events resolved by a primary record or an independent second source | 12 of 33 |
+| Single-source events still resting on one source (11 of them partly corroborated) | 21 of 33 |
+| Date grades changed, all 97 events | 21 (12 raised, 9 lowered) |
+| Events with field changes proposed | 42 (113 field changes) |
+| Of the 64, independent sources support both bounds (grade B) | 12 |
+| Of the 64, independent sources support one bound only, a bracket, or a conflicting date (grade C) | 19 |
+| Of the 64, sources not independent, or independence not shown | 33 |
 
-If the changes are applied, the date grades across all 171 events go from A 10, B 49, C 112 to A 12, B 63, C 96. The existing `test/period-city-events.test.js` still passes with them (4 tests, `# fail 0`).
+If the changes are applied, the date grades across all 171 events go from A 10, B 49, C 112 to A 12, B 48, C 111. The existing `test/period-city-events.test.js` still passes with them (4 tests, `# fail 0`).
 
 ## Method
 
-**What counts as independent.** Two sources are independent when neither cites or copies the other and each had its own access to the facts. A source written centuries earlier cannot derive from a modern one, but a modern one may derive from it, so the modern source's references were read. Two articles from the same encyclopaedia, or two language editions of one article, count as one source. An unsourced guide page counts only where nothing suggests it copies the other source. Where independence could not be shown, the pair is treated as one source. That is how the event list already treats Tassini and the Italian Wikipedia.
+**What counts as independent.** Two sources are independent when neither cites or copies the other and each had its own access to the facts.
 
-**What counts as a primary record.** A record made at the time by someone with direct knowledge: a decree, works record, dated survey, plan or photograph, or a contemporary report. Two dated wire reports, read in the Library of Congress OCR text, are used as primary records for the San Marco campanile, as the event list already uses the *Gazzetta di Venezia*. Later histories, even when built from archives (Corner 1758, *Venezia e le sue lagune* 1847, Levi 1890), are treated as secondary. Corner is near-contemporary for San Simeon Piccolo (1738), but is still graded as secondary.
+- A source written centuries earlier cannot derive from a modern one, but a modern one may derive from it, so the modern source's references were read.
+- Two articles from the same encyclopaedia, or two language editions of one article, count as one source. So does a source that cites the other, or repeats its wording.
+- An owning institution's own history counts unless it is shown to copy the other source: the basilica, the abbey, the theatre, the museum, the owner. So does a named compilation, such as Rosada and Travaini's catalogue of the Grand Canal or Conoscere Venezia.
+- The unsourced Venice Tourism guide pages are never counted.
 
-**Grades.** A means a primary record read online fixes the dates, and B means two independent sources agree. Where a second source confirms only one bound of the range, the grade follows the weaker bound. The partly corroborated events keep or fall to C on that basis.
+Where independence could not be shown, the pair is treated as one source. That is how the event list already treats Tassini and the Italian Wikipedia.
 
-**What was read.** Every source added in this audit was opened. Where a quoted year came from an OCR text layer, the page image was checked as well, unless the row says “OCR text”. Corner's and the 1847 volume's OCR misreads several years, such as “1850” for 1836 and “i6^j” for 1687. The years quoted here are from the page images. For the 64, every cited Wikipedia article's references were read in its wikitext. The other existing sources were judged from each record's own notes and were not reopened.
+**What counts as a primary record.** A record made at the time by someone with direct knowledge: a decree, works record, dated survey, plan or photograph, or a contemporary report. Three dated wire reports in the Library of Congress are used as primary records for the San Marco campanile, as the event list already uses the *Gazzetta di Venezia*. Later histories, even when built from archives (Corner 1758, *Venezia e le sue lagune* 1847, Levi 1890), are treated as secondary. Corner is near-contemporary for San Simeon Piccolo (1738), but is still graded as secondary.
+
+**Grades.** A means a primary record read online fixes both `earliest` and `latest`. B means two independent sources, or a primary record and an independent source, support both. Where only one bound is supported, the grade follows the weaker bound, which is C. Following the method's definition, `earliest` is the first visible works, not a design or a vow. A range was moved only where the sources date the works differently.
+
+**What was read.** Every source added in this audit was opened. Where a quoted year came from an OCR text layer, the page image was checked as well, unless the row says “OCR text”. Corner's and the 1847 volume's OCR misreads several years, such as “1850” for 1836 and “i6^j” for 1687. The years quoted here are from the page images. The Library of Congress newspaper pages may return 403 to scripts, but the same OCR text comes back from the [collection search API](https://www.loc.gov/collections/chronicling-america/?q=campanile&dates=1903-04-26/1903-04-26&fo=json), queried by date. For the 64, every cited Wikipedia article's references were read in its wikitext. The other existing sources were judged from each record's own notes and were not reopened.
 
 **New sources used.**
 
 - Flaminio Corner, [*Notizie storiche delle chiese e monasteri di Venezia, e di Torcello*](https://archive.org/details/notiziestoriched00corn) (Padova, 1758): pp. 386, 409, 455–456 and 553
-- [*Venezia e le sue lagune*, vol. 2, part 2](https://archive.org/details/veneziaelesuelag22corr) (Venezia, 1847): pp. 596–600, on the theatres and the Dogana
+- [*Venezia e le sue lagune*, vol. 2, part 2](https://archive.org/details/veneziaelesuelag22corr) (Venezia, 1847): pp. 595–600, on the theatres and the Dogana
 - Francesco Sansovino, [*Venetia città nobilissima et singolare*](https://archive.org/details/bub_gb_sq5Jp3rZIJYC) (Venezia, 1581): cc. 81v–82r
 - Cesare Augusto Levi, [*I campanili di Venezia*](https://archive.org/details/icampanilidivene00levi) (1890): §124, p. 81
 - Giannantonio Moschini, *Guida per la città di Venezia* (1815), volumes [1](https://archive.org/details/guidaperlacittdi01mosc) and [2](https://archive.org/details/guidaperlacittdi02mosc), read in the OCR text only
-- [Library of Congress, Chronicling America](https://www.loc.gov/collections/chronicling-america/): wire reports of 15 July 1902 and 25 April 1912
+- [Library of Congress, Chronicling America](https://www.loc.gov/collections/chronicling-america/): wire reports of 15 July 1902, 26 April 1903 and 25 April 1912
 - The *Dizionario Biografico degli Italiani* entries for Benoni, Massari, Scamozzi and Palladio
 - Ruben Baiocco, [*Venezia-entroterra nel ventennio*](https://air.iuav.it/retrieve/de164c2a-82eb-60ee-e053-3a05fe0a7787/Venezia-entroterra(7).pdf) (Iuav, 2017)
-- Institutional and project pages: Insula's works archive, Teatro La Fenice, Ca' Pesaro, Generali, Art Bonus and Cino Zucchi Architetti
+- Institutional and project pages: Insula's works archive, Teatro La Fenice, the Salute basilica, the San Giorgio abbey, Ca' Pesaro, Generali, Art Bonus, the architecture census and Cino Zucchi Architetti
+- Press: Il Post (2018) and Il Giornale dell'Architettura (2022)
 
-**Sources that could not be opened.** The British Council's history of its pavilion, the Soprintendenza's page on Palazzo Soranzo Cappello (it now redirects to the office's home page), the Washington Post and AP archive pages for the 1996 Fenice fire, the IVESER booklet on the Stucky mill (the server returned a web page, not the PDF), and the archive record for Miozzi's garage (it redirects to a general search page). None of these is cited as evidence.
+**Sources that could not be opened.** These are not cited as evidence:
+
+- the British Council's history of its pavilion
+- the Soprintendenza's page on Palazzo Soranzo Cappello, which now redirects to the office's home page
+- the Washington Post and AP archive pages for the 1996 Fenice fire, and Italian newspaper archives
+- the IVESER booklet on the Stucky mill (the server returned a web page, not the PDF)
+- the archive record for Miozzi's garage, which redirects to a general search page
+- the DBI entry for Longhena, which loaded without its text
 
 ## Findings that need a decision
 
 - **Santa Maria Nova, church.** Levi (1890, p. 81) has the church demolished with its bell tower in January 1839. Tassini and the Wikipedia article give 1852–53, and the article cites Tassini. The event keeps 1852–53, but the conflict decides the 1846 state. The Austrian Cannaregio sheet would settle it. A note has been proposed; the dates are unchanged.
-- **Ex-Fregnan, second lot.** Insula's works sheet dates the works from November 1995 to January 1998, so 17 September 1997 falls inside them. The proposed change moves `earliest` to 1995 and adds the `effectNote` the test then requires. The default still leaves the building out of 1997. The August 1996 and 9 July 1998 frames would show how far it had risen.
+- **Ex-Fregnan, second lot.** Insula's works sheet dates the works from November 1995 to January 1998, so 17 September 1997 falls inside them. Conoscere Venezia cites the same sheet, so the grade stays C. The proposed change moves `earliest` to 1995 and adds the `effectNote` the test then requires. The default still leaves the building out of 1997. The August 1996 and 9 July 1998 frames would show how far it had risen.
 - **Arsenale Piemonte dock.** An unsourced local history dates the dock to 1910–1915, ready only in early 1915. That supports the event's `before` default for 1913. Whether the headland that the bake shows in 1913 was already made up is not stated.
 - **Marittima western mole.** A study citing the law of 14 July 1907 shows the enlargement still in progress in 1914. That supports the 1913 default.
-- **Zitelle.** With the proposed ranges, `zitelle-built` and `zitelle-church-built` carry the same dates and sources (1581–1588). One of them may be redundant.
+- **The Fenice in 1996.** The theatre's chronology and the Italian Wikipedia share their wording for the fire and the reconstruction, so both events drop to C. The 1997 state, a gutted shell, is not in doubt, but a dated press report is needed to restore B or A.
 - **British pavilion.** Search snippets say the British pavilion of 1909 remodelled an 1887 café-restaurant. If so, a building stood on its site from 1887. The page could not be opened, so nothing was changed.
 
-Still open after this audit: the 14 single-source events below, the 35 events whose sources are not independent, and a test for the dated-change rule (gap 3 asks for one). The rule cannot be enforced while those events remain.
+Still open after this audit: the 21 single-source events below, the 52 of the 64 whose dates are not yet supported by two independent sources at both bounds, and a test for the dated-change rule (gap 3 asks for one). The rule cannot be enforced while those events remain.
 
 ## The 33 single-source events
 
 | Event | Sources found in this audit | Independence | Grade | Status |
 | --- | --- | --- | --- | --- |
-| `procuratie-nuove-built` | Guidarelli, [DBI Scamozzi](https://www.treccani.it/enciclopedia/vincenzo-scamozzi_(Dizionario-Biografico)/) (2018): decision 1580, design approved 10 April 1582, works halted 1589, three-storey model 1597 | Independent of the encyclopaedia, but dates only the start. They differ on the approval day (5 or 10 April). | B → C | Still single-source for the completion (c. 1660) |
-| `zitelle-built` | Corner (1758), [p. 553](https://archive.org/details/notiziestoriched00corn/page/n634/mode/1up): consecrated 8 May 1588; [Palladio Museum](https://mediateca.palladiomuseum.org/palladio/opera.php?id=10): first stone 1581, consecrated 1588 | Independent | C → B | Resolved |
-| `san-giorgio-maggiore-church` | Sansovino (1581), [cc. 81v–82r](https://archive.org/details/bub_gb_sq5Jp3rZIJYC/page/n185/mode/1up): the church “fu ridotta in pochi anni al suo fine”, the old one demolished; Beltramini, [DBI Palladio](https://www.treccani.it/enciclopedia/andrea-palladio_(Dizionario-Biografico)/) (2014): model November 1565, works from March 1566, façade 1597–1610 | Sansovino is contemporary. The DBI and the museum catalogue both come from Palladio specialists and are not counted as two. | B | Resolved |
-| `salute-built` | Corner (1758), [pp. 455–456](https://archive.org/details/notiziestoriched00corn/page/n528/mode/1up): first stone 1 April 1631, consecration 9 November 1687 | Independent | B | Resolved |
-| `dogana-da-mar-built` | Semenzato, [DBI Benoni](https://www.treccani.it/enciclopedia/giuseppe-benoni_(Dizionario-Biografico)/) (1966): invited 29 August 1676, works began at once, finished 1682; *Venezia e le sue lagune*, [pp. 599–600](https://archive.org/details/veneziaelesuelag22corr/page/n422/mode/1up): Senate decision 1675, Longhena's design 2 October 1675 | Independent | C → B, `earliest` 1682 → 1676 | Resolved |
+| `procuratie-nuove-built` | Guidarelli, [DBI Scamozzi](https://www.treccani.it/enciclopedia/vincenzo-scamozzi_(Dizionario-Biografico)/) (2018): decision 1580, design approved 10 April 1582, works halted 1589, three-storey model 1597 | Independent, start only. The two sources differ on the approval day (5 or 10 April). | B → C | Still single-source for the completion (c. 1660) |
+| `zitelle-built` | Corner (1758), [p. 553](https://archive.org/details/notiziestoriched00corn/page/n634/mode/1up): conservatory occupied 1561, church consecrated 8 May 1588; [Palladio Museum](https://mediateca.palladiomuseum.org/palladio/opera.php?id=10): site acquired 1561, first stone 1581, consecrated 1588 | Independent at both bounds once the range starts with the institution's buildings | C → B, `earliest` 1581 → 1561 | Resolved |
+| `san-giorgio-maggiore-church` | Sansovino (1581), [cc. 81v–82r](https://archive.org/details/bub_gb_sq5Jp3rZIJYC/page/n185/mode/1up): the church “fu ridotta in pochi anni al suo fine”, the old one demolished; Beltramini, [DBI Palladio](https://www.treccani.it/enciclopedia/andrea-palladio_(Dizionario-Biografico)/) (2014): model November 1565, works from March 1566, façade 1597–1610 | Sansovino supports the works but neither bound. The DBI's author directs the Palladio Museum's research centre, so the DBI and the museum catalogue count as one source. | B → C | Still single-source for both bounds (partly corroborated) |
+| `salute-built` | Corner (1758), [pp. 455–456](https://archive.org/details/notiziestoriched00corn/page/n528/mode/1up), and the [basilica's history](https://basilicasalutevenezia.it/la-basilica/): first stone 1 April 1631, consecration 9 November 1687 | Independent; neither cites the other | B | Resolved |
+| `dogana-da-mar-built` | Semenzato, [DBI Benoni](https://www.treccani.it/enciclopedia/giuseppe-benoni_(Dizionario-Biografico)/) (1966): invited 29 August 1676, works began at once, finished 1682; *Venezia e le sue lagune*, [pp. 599–600](https://archive.org/details/veneziaelesuelag22corr/page/n422/mode/1up): Senate decision 1675, Longhena's design 2 October 1675 | The completion is independent of the Pinault Collection. For the start, both draw on Lazzari, so they count as one chain. | C, `earliest` 1682 → 1676 | Still single-source for the start |
 | `palazzo-grassi-built` | Mander, [DBI Massari](https://www.treccani.it/enciclopedia/giorgio-massari_(Dizionario-Biografico)/) (2008): begun 1748, works continued after 1766 | Independent, start only | C | Still single-source for the completion (1772) |
-| `riva-degli-schiavoni-widened` | [Canal Grande di Venezia](https://www.canalgrandevenezia.it/palazzi-canal-grande/lato-destro/208-riva-degli-schiavoni): decided 1780, finished 1782, no bibliography | Independent of Galeazzo and Bassi | C → B | Resolved |
+| `riva-degli-schiavoni-widened` | [Canal Grande di Venezia](https://www.canalgrandevenezia.it/palazzi-canal-grande/lato-destro/208-riva-degli-schiavoni): decided 1780, finished 1782 | Independent of Galeazzo and Bassi; both place the works in 1780–89 | C → B | Resolved |
 | `santa-marta-beach-enlarged` | None found | — | C | Still single-source |
-| `fenice-fire-1836` | *Venezia e le sue lagune*, [p. 597](https://archive.org/details/veneziaelesuelag22corr/page/n420/mode/1up): night of 12 December 1836; [Teatro La Fenice](https://www.teatrolafenice.it/en/la-fenice-foundation/la-fenice-malibran-history/): 13 December 1836 | Independent | C → B | Resolved |
-| `fenice-rebuilt-1837` | *Venezia e le sue lagune*, [p. 598](https://archive.org/details/veneziaelesuelag22corr/page/n421/mode/1up): finished “nel breve giro di poche lune”; Teatro La Fenice: reopened 26 December, under 1837 | Independent | C → B | Resolved |
+| `fenice-fire-1836` | *Venezia e le sue lagune*, [p. 597](https://archive.org/details/veneziaelesuelag22corr/page/n420/mode/1up): night of 12 December 1836; [Teatro La Fenice](https://www.teatrolafenice.it/en/la-fenice-foundation/la-fenice-malibran-history/): 13 December 1836 | The 1847 account is independent of the encyclopaedia and the theatre | C → B | Resolved |
+| `fenice-rebuilt-1837` | *Venezia e le sue lagune*, [p. 598](https://archive.org/details/veneziaelesuelag22corr/page/n421/mode/1up): finished “nel breve giro di poche lune”; Teatro La Fenice: reopened 26 December, under 1837 | The 1847 account is independent | C → B | Resolved |
 | `scalzi-iron-bridge` | None independent. Other pages repeat the existing catalogue. Tassini (1872) was searched and gives nothing. | — | C | Still single-source |
-| `stazione-marittima-west-mole` | Baiocco (2017): a law of 14 July 1907 funded the enlargement, still in progress in 1914 | Independent; dates only the start | C | Still single-source for the quays and the 1915 completion |
-| `molino-stucky-1890-1896` | The *Gazzetta di Venezia* for 1896–97 mentions a fire at the Stucky works (October 1896), but the OCR is too poor to date the fire, so it is not cited. | — | C | Still single-source |
+| `stazione-marittima-west-mole` | Baiocco (2017): a law of 14 July 1907 funded the enlargement, still in progress in 1914 | Independent, start only | C | Still single-source for the quays and the 1915 completion |
+| `molino-stucky-1890-1896` | The *Gazzetta di Venezia* for 1896–97 mentions a fire at the Stucky works (October 1896), but the OCR is too poor to date the fire, so it is not cited | — | C | Still single-source |
 | `molino-stucky-1907` | None found | — | C | Still single-source |
 | `molino-stucky-1920-1925` | None found | — | C | Still single-source |
 | `biennale-first-pavilions` | None opened (see above) | — | B → C | Still single-source |
-| `campanile-collapse` | Primary: [*The Washington Times*, 15 July 1902, p. 3](https://www.loc.gov/resource/sn87062245/1902-07-15/ed-1/?sp=3), datelined Venice, July 14 | Primary record | B → A | Resolved |
-| `campanile-rebuilt` | Primary: [*The Evening World*, 25 April 1912, p. 16](https://www.loc.gov/resource/sn83030193/1912-04-25/ed-1/?sp=16), datelined Venice, April 25 | Primary record | B → A | Resolved |
-| `arsenale-piemonte-dock` | [Venezia Museo](https://www.veneziamuseo.it/arsenal/schede_arsenal/bacini_carenaggio.htm): decided 1908, begun 1910, ready early 1915; no sources cited | Not shown; dates the dock only | C | Still single-source (partly corroborated) |
+| `campanile-collapse` | Primary: *The Washington Times*, [15 July 1902, p. 3](https://www.loc.gov/resource/sn87062245/1902-07-15/ed-1/?sp=3), datelined Venice, July 14 | Primary record | B → A | Resolved |
+| `campanile-rebuilt` | Primary: *The San Francisco Call*, [26 April 1903, p. 17](https://www.loc.gov/resource/sn85066387/1903-04-26/ed-1/?sp=17), foundation stone laid 25 April 1903; *The Richmond Palladium*, [25 April 1912, p. 8](https://www.loc.gov/resource/sn86058226/1912-04-25/ed-1/?sp=8), the finished tower blessed that day | Primary records for both bounds | B → A, `earliest` 1902 → 1903 | Resolved |
+| `arsenale-piemonte-dock` | [Venezia Museo](https://www.veneziamuseo.it/arsenal/schede_arsenal/bacini_carenaggio.htm): decided 1908, begun 1910, ready early 1915; no sources cited | Dates the dock only, inside the cycle | C | Still single-source (partly corroborated) |
 | `autorimessa-comunale` | The archive record titled “1931-1934” is the citation the Wikipedia article already uses, and its page could not be opened | One chain | C | Still single-source |
-| `teatro-verde` | [Art Bonus](https://artbonus.gov.it/176-teatro-verde.html): inaugurated 11 July 1954 | Independent | C → B | Resolved |
+| `teatro-verde` | [Art Bonus](https://artbonus.gov.it/176-teatro-verde.html) and the [architecture census](https://censimentoarchitetturecontemporanee.cultura.gov.it/scheda-opera?id=4627): inaugurated 11 July 1954; the census alone has works from September 1952 | Independent for the completion only | C, `earliest` 1954 → 1952 | Still single-source for the start |
 | `tronchetto-reclaimed` | [Intercostruzioni list of works](https://web.archive.org/web/20140509012700/http://www.intercostruzioni.eu/cms/realizzazioni/grandi-opere/53-1960-1962-isola-artificiale-del-tronchetto-un-grande-parcheggio-alle-porte-di-venezia.html) (archived 2014): building from 1960, 181,360 m² | It is the Wikipedia article's source, so one chain | C | Still single-source |
-| `junghans-conversion` | [Cino Zucchi Architetti](https://www.zucchiarchitetti.com/projects/residential/er006/), building D: 1997–2003 | Independent (the architect's record) | C → B | Resolved |
-| `ex-fregnan-lot-2` | [Insula works sheet](https://sezione-storica.insula.it/interventi/intervento-abitativo-nellarea-ex-fregnan-lotto-2/): November 1995 – January 1998 | Independent | C → B, `earliest` 1998 → 1995, `effectNote` added | Resolved |
-| `ponte-della-costituzione` | [Il Post](https://www.ilpost.it/2018/10/27/ponte-calatrava-venezia-difetti/) (2018): begun 2003, opened just before midnight on 11 September 2008 | Independent | C → B | Resolved |
+| `junghans-conversion` | [Cino Zucchi Architetti](https://www.zucchiarchitetti.com/projects/residential/er006/): building D, a new block, 1997–2003; the existing [ministry atlas](https://atlantearchitetturacontemporanea.cultura.gov.it/en/edilizia-residenziale-ex-junghans-venezia/) gives 1995–2003 for the whole project | Independent; both end in 2003, neither dates the start of works | C, `latest` 2002 → 2003 | Still single-source for the start |
+| `ex-fregnan-lot-2` | [Insula works sheet](https://sezione-storica.insula.it/interventi/intervento-abitativo-nellarea-ex-fregnan-lotto-2/): November 1995 – January 1998 | Conoscere Venezia cites this sheet, so one chain | C, `earliest` 1998 → 1995, `effectNote` added | Still single-source |
+| `ponte-della-costituzione` | [Il Post](https://www.ilpost.it/2018/10/27/ponte-calatrava-venezia-difetti/) (2018) and [Il Giornale dell'Architettura](https://ilgiornaledellarchitettura.com/2022/02/21/il-ponte-di-calatrava-a-venezia-una-storia-infinita/) (2022): construction from 2003, opened 11 September 2008 | Independent at both bounds | C → B, `earliest` 2007 → 2003 | Resolved |
 | `santa-maria-nova-campanile-demolished` | Levi (1890), [p. 81](https://archive.org/details/icampanilidivene00levi/page/n82/mode/1up): January 1839 | Independent: the article does not cite Levi | C → B | Resolved |
-| `procuratie-vecchie-rebuilt` | [Generali](https://www.generali.com/procuratie/Procuratie-History-Restoration): fire in the early sixteenth century, rebuilding completed 1538 | Independent | C → B | Resolved |
+| `procuratie-vecchie-rebuilt` | [Generali](https://www.generali.com/procuratie/Procuratie-History-Restoration): fire in the early sixteenth century, rebuilding completed 1538 | Independent, completion only | C | Still single-source for the 1514 start |
 | `san-simeon-piccolo-rebuilt` | Corner (1758), [p. 386](https://archive.org/details/notiziestoriched00corn/page/n455/mode/1up): demolished 1718, consecrated 27 April 1738 | Independent; the article does not cite Corner | C → B | Resolved |
 | `san-nicola-da-tolentino-built` | Corner (1758), [p. 409](https://archive.org/details/notiziestoriched00corn/page/n480/mode/1up): first stone 1591, consecrated 20 October 1602 | Independent; the article gives 12 November | C → B | Resolved |
-| `ca-pesaro-built` | [Ca' Pesaro](https://capesaro.visitmuve.it/it/il-museo/la-sede-e-la-storia/il-palazzo/): begun 1659, completed by Gaspari 1710 | Independent; differs on the start | C → B | Resolved |
+| `ca-pesaro-built` | [Ca' Pesaro](https://capesaro.visitmuve.it/it/il-museo/la-sede-e-la-storia/il-palazzo/): begun 1659, completed by Gaspari 1710 | Independent for the completion; the start is in conflict (1628, 1652 or 1659) | C | Still single-source for the start |
 | `palazzo-soranzo-cappello-built` | [Art Bonus](https://artbonus.gov.it/1215-palazzo-soranzo-cappello-venezia.html): architect unknown, in the manner of Sanmicheli, no date | — | C | Still single-source |
-| `zitelle-church-built` | Corner (1758), p. 553, and the Palladio Museum, as for `zitelle-built` | Independent | C → B, 1586 → 1581–1588 | Resolved |
-| `san-giorgio-campanile-rebuilt` | [Abbey of San Giorgio](https://www.abbaziasangiorgio.it/visite-guidate/): collapse 1774, rebuilt 1791 by Buratti, no sources cited; Moschini (1815), OCR text: Buratti's tower standing | Abbey not shown independent of Levi; Moschini confirms the state by 1815, not the years | B → C | Still single-source for the years |
+| `zitelle-church-built` | Corner (1758), p. 553, and the Palladio Museum, as for `zitelle-built` | Independent for the 1588 consecration; the museum alone dates the 1581 first stone | C, 1586 → 1581–1588 | Still single-source for the start |
+| `san-giorgio-campanile-rebuilt` | [Abbey of San Giorgio](https://www.abbaziasangiorgio.it/visite-guidate/): collapse 1774, rebuilt 1791 by Buratti; Moschini (1815), OCR text: Buratti's tower standing | The abbey's own history agrees with Levi on both years and does not cite him | B | Resolved |
 
 ## The other 64 events
 
@@ -104,39 +119,39 @@ Still open after this audit: the 14 single-source events below, the 35 events wh
 | `rio-dei-do-ponti-drio-la-chiesa-fill` | The two lists; Wikipedia, Strada Nova | Not independent: the lists share Zucchetta, and Strada Nova concerns another reach | C |
 | `rio-dei-ballini-fill` | The two lists | Not independent (Zucchetta) | C |
 | `rio-de-gesu-e-maria-fill` | The two lists; only one has an entry | Not independent; in effect one source | C |
-| `libreria-sansoviniana-built` † | Biblioteca Marciana; Venice Tourism; added: Sansovino (1581), OCR text | The guide is not shown independent; Sansovino's contemporary description is | B |
+| `libreria-sansoviniana-built` † | Biblioteca Marciana; Venice Tourism; added: Sansovino (1581), OCR text | Both bounds rest on the Marciana. Sansovino independently shows the library in use, but gives neither year. | B → C |
 | `ghetto-novissimo` | Wikipedia, Comunità ebraica; ghettovenezia.com | Not shown | C |
-| `fenice-first-theatre` † | Wikipedia; Venice Tourism; added: *Venezia e le sue lagune*, pp. 596–597, and Teatro La Fenice | Independent with the added sources; the guide is not counted | C → B |
-| `san-geminiano-demolished` † | Two Wikipedia articles; Correr page; added: Moschini (1815), OCR text | The two articles are one source. The Correr page gives no demolition date. Moschini independently has the church gone by 1815. | B |
+| `fenice-first-theatre` † | Wikipedia; Venice Tourism; added: *Venezia e le sue lagune*, pp. 595 and 597, and Teatro La Fenice | The theatre repeats Wikipedia. The 1847 account is independent but names neither year. | C |
+| `san-geminiano-demolished` † | Two Wikipedia articles; Correr page; added: Moschini (1815), OCR text | The two articles are one source, and the Correr page gives no date. Moschini has the church gone by 1815, but not the year. | B → C |
 | `ala-napoleonica-built` | Correr page: begun 1806–1814, finished under Austria; Wikipedia | Not shown. Only the range is bounded. | C |
 | `granai-di-terranova-demolished` | Conoscere Venezia; Venezia Museo | Not shown: neither cites a source | C |
 | `giardini-reali-laid-out` | Generali restoration press kit; Conoscere Venezia | Not shown; they differ on the pavilion | C |
 | `santa-croce-church-demolished` | Conoscere Venezia; Wikipedia (en), Giardini Papadopoli | Not shown. Bracketed by the 1810 closure and the 1834 garden. | C |
 | `san-basilio-demolished` | Wikipedia (cites Tassini); Conoscere Venezia | Not shown | C |
-| `macello-san-giobbe` | Conoscere Venezia; DBI Salvadori (citing Ferro 2006); Touring Club | Independent | B |
-| `accademia-iron-bridge` † | Revellini; Venice Tourism; added: Tassini (1872), opened 20 November 1854, OCR text | Revellini and Tassini are independent; the guide is not counted | B |
+| `macello-san-giobbe` | Conoscere Venezia; DBI Salvadori (citing Ferro 2006); Touring Club | Independent, as the record states; not reopened | B |
+| `accademia-iron-bridge` † | Revellini; Venice Tourism; added: Tassini (1872), opened 20 November 1854, OCR text | Revellini and Tassini are independent and both give 1854 | B |
 | `santa-lucia-rail-yard` | Plan revised through 1846; Ettling, c. 1863 | Independent depictions, but Ettling's survey date is unknown | C |
 | `stazione-marittima-first-basin` | Randolfi; Fondazione Pellicani (2025) | Not shown | C |
-| `cotonificio-veneziano` | Randolfi; Carraro; Conoscere Venezia; Wagner & Debes plan, c. 1886 | Independent; a dated plan | B |
+| `cotonificio-veneziano` | Randolfi; Carraro; Conoscere Venezia; Wagner & Debes plan, c. 1886 | Independent: two studies give 1882, and the plan and the 1883 account bound the end | B |
 | `sacca-fisola-first-patch` | Conoscere Venezia; Wagner & Debes plan | Independent kinds. The 1839–40 deposits rest on one account. | C |
 | `sacca-san-biagio-reclaimed` | Wagner & Debes; Ettling | Independent depictions; Ettling's survey date is unknown | C |
 | `sacca-san-biagio-divided` | Baedeker 1913 plan; Conoscere Venezia | Independent, but possibly a difference of depiction | C |
-| `biennale-palazzo-esposizione` | La Biennale; Baedeker 1913 plan; Wikipedia | Independent: a dated plan | B |
+| `biennale-palazzo-esposizione` | La Biennale; Baedeker 1913 plan; Wikipedia | Independent: the institution and the encyclopaedia give 1895 | B |
 | `junghans-factory` | Wikipedia (no references); Venipedia | Not shown | C |
 | `stadio-penzo` | La Nuova Venezia; Wikipedia (en) | Not shown | C |
 | `sant-elena-housing` | Artribune; Conoscere Venezia; Carraro; August 1996 aerial | Independent kinds, but no building-level dates | C |
-| `piazzale-roma` | Wikipedia; Iuav archive page on Miozzi's works | Independent | B |
-| `scalzi-stone-bridge` | Canal Grande di Venezia; Treccani | Independent | B |
+| `piazzale-roma` | Wikipedia; Iuav archive page on Miozzi's works | Independent, as the record states; not reopened | B |
+| `scalzi-stone-bridge` | Canal Grande di Venezia; Treccani | Independent; both give 1932–34 | B |
 | `riva-dell-impero` | Wikipedia; Canal Grande di Venezia; La Voce di Venezia | Independent but in conflict (1937 or 1941) | C |
 | `santa-lucia-new-station` | Grandi Stazioni; Wikipedia; DBI Mazzoni | Independent, but the 1952 completion rests on Wikipedia | C |
 | `sacca-fisola-completed` | Conoscere Venezia; Baedeker 1913 plan | Independent kinds; the range only | C |
 | `sacca-fisola-housing` | Conoscere Venezia; August 1996 aerial | The aerial bounds only the latest year | C |
 | `railway-bridge-four-tracks` | Two Wikipedia articles | Not independent, and they conflict | C |
-| `palasport-gianquinto` | Reyer club history; August 1996 aerial | Independent: a dated aerial brackets the change for 1997 | B |
-| `accademia-bridge-rebuilt` | The designer's project list; Art Bonus; La Nuova; Wikipedia | Independent | B |
-| `australian-pavilion-cox` | Creative Australia; Architectural Record; Wikipedia | Independent | B |
-| `fenice-fire-1996` † | Wikipedia; Venice Tourism; added: Teatro La Fenice, 29 January 1996 | The guide is not shown independent; the theatre's chronology is | B |
-| `fenice-reconstruction` | Teatro La Fenice; Wikipedia | The theatre's chronology gives day-level dates from its own records | B |
+| `palasport-gianquinto` † | Reyer club history; August 1996 aerial | The aerial bounds only the latest year; 1977 rests on the club | B → C |
+| `accademia-bridge-rebuilt` | The designer's project list; Art Bonus; La Nuova; Wikipedia | Independent at both bounds (1984 and 1986) | B |
+| `australian-pavilion-cox` † | Creative Australia; Architectural Record; Wikipedia | Independent for 1988. The 1987 start was a design year from one source. | B, `earliest` 1987 → 1988 |
+| `fenice-fire-1996` † | Wikipedia; Venice Tourism; added: Teatro La Fenice | Not independent: the theatre's chronology and Wikipedia share their wording | B → C |
+| `fenice-reconstruction` † | Teatro La Fenice; Wikipedia | Not independent, as above; the 2004 delivery is in the chronology alone | B → C |
 | `rio-de-la-crea-reopened` | The two lists; OSM history | The lists are not independent; OSM bounds the reopening by 2012 | C |
 | `australian-pavilion-replaced` | Four dated press reports, 2013–2015 | Independent | B |
 | `san-vio-demolished` | Tassini; Wikipedia (cites Tassini) | Not independent | C |
@@ -150,23 +165,23 @@ Still open after this audit: the 14 single-source events below, the 35 events wh
 | `sant-angelo-demolished` | Tassini; Wikipedia (cites Tassini) | Not independent | C |
 | `santa-ternita-demolished` | Tassini; Wikipedia (cites Tassini) | Not independent | C |
 | `san-stin-demolished` | Tassini; Wikipedia (cites Corner and Zorzi) | Not shown; neither gives a year | C |
-| `santa-maria-nova-demolished` † | Tassini; Wikipedia (cites Tassini); added: Levi (1890) | Not independent; Levi conflicts (January 1839) | C |
+| `santa-maria-nova-demolished` † | Tassini; Wikipedia (cites Tassini); added: Levi (1890) | Tassini and Wikipedia are not independent; Levi is independent but conflicts (January 1839) | C |
 | `anconetta-oratory-demolished` | Tassini; Wikipedia (cites Tassini) | Not independent | C |
-| `sant-agostin-demolished` | Tassini, 1872; Wikipedia (cites Zorzi) | Tassini reports the works under way in his dated edition | B |
-| `san-geminiano-rebuilt` | Wikipedia (it, en); Balletti and others (2020); 1500 woodcut | Independent: a study and a dated depiction | B |
+| `sant-agostin-demolished` † | Tassini, 1872; Wikipedia (cites Zorzi) | Tassini's dated edition fixes the start; the 1873 completion rests on Wikipedia | B → C |
+| `san-geminiano-rebuilt` | Wikipedia (it, en); Balletti and others (2020); 1500 woodcut | Independent: the study and the encyclopaedia give 1505 and 1557 | B |
 | `zecca-rebuilt` | Two Wikipedia articles | Not independent | C |
-| `teatro-san-benedetto-built` † | Wikipedia (it, en); added: *Venezia e le sue lagune*, p. 598 | The two entries are one source; the 1847 account is independent | C → B |
-| `teatro-sant-angelo-built` | Wikipedia (it, en) | Not independent | C |
-| `teatro-san-moise-built` | Wikipedia (it, en) | Not independent | C |
-| `teatro-san-samuele-built` † | Wikipedia (it, en); added: *Venezia e le sue lagune*, p. 599 | The 1847 account is independent | C → B |
+| `teatro-san-benedetto-built` † | Wikipedia (it, en); added: *Venezia e le sue lagune*, p. 598 | The 1847 account independently gives 1755; the 1756 opening rests on the Italian entry | C |
+| `teatro-sant-angelo-built` † | Wikipedia (it, en); added: *Venezia e le sue lagune*, p. 595 | The 1847 account independently has the theatre on record in 1676; 1677 rests on the entries | C |
+| `teatro-san-moise-built` † | Wikipedia (it, en); added: *Venezia e le sue lagune*, p. 595 | The 1847 account independently has the theatre on record in 1640; 1620 rests on one entry | C |
+| `teatro-san-samuele-built` † | Wikipedia (it, en); added: *Venezia e le sue lagune*, p. 599 | The 1847 account independently gives 1655; 1656 rests on the entries | C |
 | `teatro-san-luca-built` | Wikipedia (it, en) | Not independent. The 1847 account confirms the theatre only “since 1661”. | C |
-| `teatro-san-giovanni-grisostomo-built` † | Wikipedia (it, en); added: *Venezia e le sue lagune*, pp. 598–599 | The 1847 account is independent | C → B |
-| `teatro-san-cassiano-rebuilt` | Wikipedia (it, en) | Not independent: the English entry is translated from the Italian | C |
-| `teatro-san-cassiano-demolished` | Wikipedia (it, en) | Not independent: translated | C |
+| `teatro-san-giovanni-grisostomo-built` † | Wikipedia (it, en); added: *Venezia e le sue lagune*, pp. 598–599 | The 1847 account independently gives both 1677 and the first opera in 1678 | C → B |
+| `teatro-san-cassiano-rebuilt` † | Wikipedia (it, en); added: *Venezia e le sue lagune*, p. 595 | The 1847 account independently gives the rebuilding in 1763 by Bognolo | C → B |
+| `teatro-san-cassiano-demolished` | Wikipedia (it, en) | Not independent: the English entry is translated from the Italian | C |
 | `palazzo-mocenigo-san-stae-enlarged` | The Palazzo Mocenigo museum; Wikipedia (citing a page about the museum) | Not independent | C |
 
-**Independent, grade B or better (20):** `libreria-sansoviniana-built`, `fenice-first-theatre`, `san-geminiano-demolished`, `macello-san-giobbe`, `accademia-iron-bridge`, `cotonificio-veneziano`, `biennale-palazzo-esposizione`, `piazzale-roma`, `scalzi-stone-bridge`, `palasport-gianquinto`, `accademia-bridge-rebuilt`, both Australian pavilions, `fenice-fire-1996`, `fenice-reconstruction`, `sant-agostin-demolished`, `san-geminiano-rebuilt`, and the three theatres that the 1847 account dates.
+**Independent at both bounds, grade B (12):** `macello-san-giobbe`, `accademia-iron-bridge`, `cotonificio-veneziano`, `biennale-palazzo-esposizione`, `piazzale-roma`, `scalzi-stone-bridge`, `accademia-bridge-rebuilt`, both Australian pavilions, `san-geminiano-rebuilt`, `teatro-san-giovanni-grisostomo-built` and `teatro-san-cassiano-rebuilt`. The judgements for `macello-san-giobbe` and `piazzale-roma` rest on the records' own notes.
 
-**Independent, but the date stays C (9):** `santa-lucia-rail-yard`, `sacca-fisola-first-patch`, `sacca-san-biagio-reclaimed`, `sacca-san-biagio-divided`, `sacca-fisola-completed`, `sacca-fisola-housing`, `sant-elena-housing`, `riva-dell-impero` and `santa-lucia-new-station`. Their sources are dated plans or aerials of unknown survey date, accounts that conflict, or accounts that bound only one end.
+**Independent at one bound only, or for a bracket or a conflicting date, grade C (19):** `libreria-sansoviniana-built`, `fenice-first-theatre`, `san-geminiano-demolished`, `palasport-gianquinto`, `sant-agostin-demolished`, `santa-maria-nova-demolished`, `teatro-san-benedetto-built`, `teatro-sant-angelo-built`, `teatro-san-moise-built`, `teatro-san-samuele-built`, `santa-lucia-rail-yard`, `sacca-fisola-first-patch`, `sacca-san-biagio-reclaimed`, `sacca-san-biagio-divided`, `sacca-fisola-completed`, `sacca-fisola-housing`, `sant-elena-housing`, `riva-dell-impero` and `santa-lucia-new-station`.
 
-**Not independent, or not shown (35):** the rest.
+**Not independent, or not shown (33):** the rest.
