@@ -1,0 +1,363 @@
+{
+  "area": "san-polo",
+  "feature": "ponte-di-rialto",
+  "editions": [
+    "c1729",
+    "1846",
+    "c1863",
+    "c1886",
+    "1913",
+    "1997",
+    "today"
+  ],
+  "stage": "dimension-recheck",
+  "status": "passed",
+  "reviewer": "Independent re-check · Rialto (Claude)",
+  "date": "2026-11-29",
+  "record": "/reviews/district-audits/rialto-detailed-site-dimensions-recheck.json",
+  "rechecks": "/reviews/district-audits/rialto-detailed-site-dimensions.json",
+  "fix": "PR #315 (merge 40fc6389): stoneRialto in src/landmark-bridges.js rebuilt to Rondelet 1841, with its notes",
+  "reviewedHead": "40fc6389c20cd3ac7341196f1c4f0bfc8e1af79b",
+  "note": {
+    "en": "Under owner rule 4, the 11 dimensions that failed the Rialto dimension audit and the one marginal were re-checked on the stone bridge as PR #315 rebuilt it. Each was measured by raycast and geometry on the built model, in 1846 and Today, against Rondelet’s p. 26 and Tav. IV. All 12 now pass, and the 9 that passed still pass. The opening 6.39 m below the crown is 28.18 m, against Rondelet’s 28.83 m chord. The abutment faces stand 27.6 m apart at the mean water, and the intrados lies on a 38.44 m circle, within 0.14 m of the plate’s arc. Between the balustrades the bridge is 22.92 m, with 3.23 m side lanes. Six 3.25 m bays on each side run 19.5 m to the ends, with their cornices 5.3–5.4 m above the lanes. The loggia’s 4.46 m opening rises 7.42 m above the deck, its cornice 7.25 m and its apex 8.73 m. The reader notes now say what the plate and the sources support. The fixed cameras in 1846 and Today show no floating or intersecting geometry. Two items stay open. Near the ends the ramp is 1.7–2.0 m lower than on Tav. IV, and the stairs stop 1.15–1.35 m above the quay where the plate draws a further flight. About 20 m² of the deck edges and arch rings lie outside the bake’s Rialto cutout, without touching a baked building. The footprint is now A in 1846 and C in the other stone editions. The height stays C in all of them until the ramp is corrected.",
+    "it": "Secondo la regola 4 del committente, le 11 misure che non avevano superato la verifica dimensionale di Rialto e quella al limite sono state ricontrollate sul ponte in pietra ricostruito dalla PR #315. Ciascuna è stata misurata sul modello costruito, con raggi e geometria, nel 1846 e oggi, rispetto alla p. 26 e alla tav. IV di Rondelet. Tutte e 12 sono ora conformi, e le 9 già conformi lo restano. L’apertura a 6,39 m sotto la chiave è di 28,18 m, contro la corda di 28,83 m di Rondelet. Le facce delle spalle distano 27,6 m all’altezza dell’acqua media, e l’intradosso giace su un cerchio di 38,44 m, entro 0,14 m dall’arco della tavola. Tra le balaustre il ponte misura 22,92 m, con salite laterali di 3,23 m. Sei campate di 3,25 m per lato arrivano per 19,5 m fino alle estremità, con le cornici a 5,3–5,4 m sopra le salite. L’apertura di 4,46 m della loggia sale a 7,42 m sopra l’impalcato, la sua cornice a 7,25 m e il colmo a 8,73 m. Le note per il lettore dicono ora ciò che la tavola e le fonti sostengono. Le inquadrature fisse del 1846 e di oggi non mostrano geometrie sospese o compenetrate. Due punti restano aperti. Verso le estremità la rampa sta 1,7–2,0 m più in basso che nella tav. IV, e le scale si fermano a 1,15–1,35 m sopra la fondamenta, dove la tavola disegna un’ulteriore rampa di gradini. Circa 20 m² dei bordi dell’impalcato e delle ghiere dell’arco escono dal ritaglio di Rialto del bake, senza toccare edifici del bake. L’impronta ha ora grado A nel 1846 e C nelle altre edizioni in pietra. L’altezza resta C in tutte finché la rampa non sarà corretta."
+  },
+  "scope": "Owner rule 4: only the audit’s 11 failed dimensions and its marginal one were re-checked, plus a confirmation of the 9 that passed, with no fresh sample. The model is stoneRialto at 40fc6389. stoneRialto(false, false) is the form of c. 1729 to 1997, measured as 1846, and stoneRialto(false, true) is Today. The timber crossings of 1500, c. 1346 and c. 1200 are not re-measured; only their notes were checked. Position, roof, appearance and date stay outside the audit’s scope.",
+  "method": [
+    "Checked out origin/main at 40fc6389, with PR #315 merged, in a fresh worktree. Before the re-check, `npm test` gave 783 pass and 0 fail.",
+    "Built stoneRialto in Node with three.js 0.187 and cast rays against its merged meshes, with both faces made double-sided. Horizontal rays crossed the opening from z 0.05 to 2.0 m. Vertical rays went up to the intrados every 0.25 m from x −13.5 to 14.0 m, and down to the deck, the lanes, the cornices and the roofs. Horizontal rays crossed the lanes, the shop rows and the street at the rail posts (x 0, ±8, ±12 and ±20 m), ran along each row at z 3 m for the row ends, and passed through the loggia at z 12 and 15.5 m. Shop bays were counted from the gable apexes and eave steps found by downward rays every 0.01 m along each row. Both builds give the same dimensions. Today differs only in its paving: the tread tops reach 9.17 m at the crown.",
+    "Fitted a circle to the intrados hits by Gauss–Newton. The hit at x 14.0 m was excluded, because there the ray meets the splayed right abutment face from below.",
+    "Compared the model with Rondelet’s p. 26 figures and the audit’s plate readings, using the audit’s criteria and uncertainties.",
+    "Opened Tav. IV again for the open ramp item: Internet Archive leaf n75, 1,810 × 2,500 px, rotated 90° clockwise. Took darkness profiles along the columns at x 350, 1,045, 1,255 and 2,160, and made gridded enlargements of both ends. The scale and the identification of lines follow the audit: 42.6 px per metre, K at y 1,272, and the side lane taken 0.87 m below the balustrade cap.",
+    "Decoded the z16 building tiles (public/city/tiles/16, x 35012–35015 and y 23459–23463) with @mapbox/vector-tile. Placed the bridge footprint at its anchor and 42° bearing, as src/engraving.js does: the deck at ±24.0 × ±11.875 m, the rail posts to ±24.125 m and the arch rings to ±12.125 m within the arc. With Shapely 2.2.0, intersected that footprint with every wall, roof and ridge active in slots 1–7, and with the bake’s Rialto cutout as scripts/city-geography.py builds it: a 50 × 23 m rectangle at 42° united with the OSM outline buffered by 0.6 m.",
+    "After main moved to 3318b8e7 (PR #314, the I4 re-bake of the city tiles), the branch was rebased onto it. The tile check and the closer views in 1846 and Today were repeated on the new tiles, with the same results. The rebase changes neither src/landmark-bridges.js nor the Rialto cutout.",
+    "Served the build locally and took screenshots in Chrome from the fixed Rialto review cameras in 1846 and Today. Those are first, second and third: centre 12.335939, 45.438053, zoom 17.5, pitch 55, bearings 22°, 142° and 262°. Also used the Today comparison camera (12.33584, 45.43790, zoom 18, pitch 60, bearing 194°) and closer views at zoom 18 and pitch 58–60 of both faces and both ends. The screenshots are not committed.",
+    "Read the Rialto notes in src/evidence-landmarks.js, src/reconstruction-notes.js, src/landmark-references.js and data/early-medieval.json against Rondelet’s p. 26, Tav. IV and the measured model."
+  ],
+  "criteria": "The audit’s criteria. A horizontal dimension passes within max(0.5 m, 5%) of the measurement, and a height within 1 m, each plus the measurement’s uncertainty: ±0.05 m for Rondelet’s figures and ±3% + 0.2 m for plate readings. Heights above the atlas zero remain provisional. They are reported without deciding a result.",
+  "checked": [
+    {
+      "id": "arch-chord",
+      "attribute": "footprint",
+      "audit": "fail",
+      "measured": "28.83 m (Rondelet p. 26: 83 ft)",
+      "before": "31.79 m",
+      "model": "28.18 m at z 1.10, which is 6.39 m below the intrados crown (x −13.87 to 14.31). On the model’s 38.44 m circle, the 28.83 m chord falls at z 0.99, where the right face meets the arc. The almost vertical left face meets the arc at z 1.55.",
+      "difference": "−0.65 m (−2.3%)",
+      "result": "pass"
+    },
+    {
+      "id": "arch-opening-at-mean-water",
+      "attribute": "footprint",
+      "audit": "fail",
+      "measured": "27.6 m ± 1.0 between the abutment faces on line K (Tav. IV: x 664 and 1,842). The faces meet the arc 1.0–1.45 m above K, 28.2 m apart; the right face splays about 0.55 m and the left stays within 0.1 m.",
+      "before": "31.80 m",
+      "model": "27.60 m at z 0 (27.63 m at z 0.05). The faces meet the arc 28.32 m apart: the left at z 1.55 (x −13.90) and the right at z 0.99 (x 14.42). The right face splays 0.62 m and the left 0.10 m.",
+      "difference": "0.00 m at K; +0.12 m where the faces meet the arc",
+      "result": "pass"
+    },
+    {
+      "id": "arch-rise",
+      "attribute": "height",
+      "basis": "datum-free",
+      "audit": "pass",
+      "measured": "6.39 m (Rondelet p. 26: 18 ft 5 in)",
+      "before": "6.60 m",
+      "model": "6.51 m above the right springing (z 0.99), where the circle is 28.83 m wide; 5.94 m above the left springing (z 1.55)",
+      "difference": "+0.12 m (−0.45 m from the left springing)",
+      "result": "pass"
+    },
+    {
+      "id": "arch-crown",
+      "attribute": "height",
+      "basis": "provisional",
+      "audit": "pass",
+      "measured": "7.47 m ± 0.4 above K (Tav. IV)",
+      "before": "6.96 m",
+      "model": "7.49 m by raycast (7.50 m in src/landmark-bridges.js)",
+      "difference": "+0.02 m",
+      "result": "pass"
+    },
+    {
+      "id": "arch-form",
+      "attribute": "footprint",
+      "audit": "fail",
+      "measured": "A segment of a circle 38.44 m across (Rondelet p. 26). The plate’s fit gives a radius of 18.92 m with the crown 7.47 m above K.",
+      "before": "Half an ellipse, standing 0.9 m and 1.9 m above the drawn arc at 10 m and 13 m from the centre",
+      "model": "A segment of a circle. 110 ray hits from x −13.5 to 13.75 m lie on a radius of 19.22 m (38.44 m across) centred 11.72 m below the atlas zero, with an RMS of 5 mm. Against the plate’s arc the intrados stands higher by 0.02 m at the crown, 0.05 m at 8 m, 0.07 m at 10 m, 0.10 m at 12 m and 0.14 m at 13.5 m from the centre: 4.69 against 4.62 m at 10 m, and 2.43 against 2.30 m at 13 m.",
+      "difference": "+0.07 m at 10 m; +0.13 m at 13 m",
+      "result": "pass"
+    },
+    {
+      "id": "deck-crown",
+      "attribute": "height",
+      "basis": "provisional",
+      "audit": "pass",
+      "measured": "9.20 m ± 0.5 above K (Tav. IV: y 880)",
+      "before": "8.45 m",
+      "model": "9.20 m at the side lane at the crown (Today’s tread tops 9.17 m)",
+      "difference": "0.00 m",
+      "result": "pass"
+    },
+    {
+      "id": "crown-depth",
+      "attribute": "height",
+      "basis": "datum-free",
+      "audit": "pass",
+      "measured": "1.73 m ± 0.25",
+      "before": "1.49 m",
+      "model": "1.71 m (1.68 m in Today)",
+      "difference": "−0.02 m",
+      "result": "pass"
+    },
+    {
+      "id": "length",
+      "attribute": "footprint",
+      "audit": "pass",
+      "measured": "46.6 m ± 1.6 at the ground and 45.8 m over the shop rows (Tav. IV)",
+      "before": "48.0 m deck",
+      "model": "A 48.0 m deck, 48.25 m over the rail posts. The shop rows run 45.83 m end to end.",
+      "difference": "+1.4 m (+3%); the rows +0.03 m",
+      "result": "pass"
+    },
+    {
+      "id": "width-between-balustrades",
+      "attribute": "footprint",
+      "audit": "fail",
+      "measured": "22.93 m (Rondelet p. 26: 66 ft)",
+      "before": "20.67 m",
+      "model": "22.92 m between the inner faces of the rail posts (y ±11.46 m) at x 0, ±8, ±12 and ±20 m. The deck is 23.75 m wide, and 24.25 m over the arch rings.",
+      "difference": "−0.01 m",
+      "result": "pass"
+    },
+    {
+      "id": "central-street",
+      "attribute": "footprint",
+      "audit": "pass",
+      "measured": "6.45 m (18 ft 6 in 9)",
+      "before": "6.55 m",
+      "model": "6.45 m between the row walls (x ±20 m). Between the street-side shop panels, which stand 0.145 m proud of the walls, it is 6.16 m.",
+      "difference": "0.00 m (−0.29 m at the panels)",
+      "result": "pass"
+    },
+    {
+      "id": "side-lanes",
+      "attribute": "footprint",
+      "audit": "fail",
+      "measured": "3.22 m (9 ft 3 in 3)",
+      "before": "2.41 m",
+      "model": "3.225 m from each row wall to the rail posts, on both sides (3.08 m at the lane-side shop panels)",
+      "difference": "+0.005 m (−0.14 m at the panels)",
+      "result": "pass"
+    },
+    {
+      "id": "shop-row-depth",
+      "attribute": "footprint",
+      "audit": "pass",
+      "measured": "5.01 m (14 ft 5 in)",
+      "before": "4.65 m",
+      "model": "5.01 m",
+      "difference": "0.00 m",
+      "result": "pass"
+    },
+    {
+      "id": "shop-count",
+      "attribute": "footprint",
+      "audit": "pass",
+      "measured": "24: six per side in each row (Stringa 1604, f. 254; Rondelet Tav. III, fig. 1, and Tav. IV)",
+      "before": "24",
+      "model": "24: six gables per side in each row, with apexes at 5.04 + 3.25i m from the centre",
+      "difference": "0",
+      "result": "pass"
+    },
+    {
+      "id": "shop-row-length",
+      "attribute": "footprint",
+      "audit": "fail",
+      "measured": "19.5 m ± 0.8 per side, 45.8 m end to end, in bays of 3.25 m (Tav. IV: x 277–1,104 and 1,395–2,227)",
+      "before": "16.36 m per side, 37.26 m end to end, in bays of 2.72 m",
+      "model": "19.50 m per side (3.415–22.915 m from the centre), 45.83 m end to end. Gable apexes and eave steps recur every 3.25 m in both rows.",
+      "difference": "0.00 m per side; +0.03 m end to end",
+      "result": "pass"
+    },
+    {
+      "id": "loggia-width",
+      "attribute": "footprint",
+      "audit": "pass",
+      "measured": "6.83 m ± 0.4 (Tav. IV: x 1,104–1,395)",
+      "before": "6.60 m",
+      "model": "6.83 m (faces at ±3.415 m, measured at z 15.5 in both rows)",
+      "difference": "0.00 m",
+      "result": "pass"
+    },
+    {
+      "id": "loggia-opening",
+      "attribute": "footprint",
+      "audit": "marginal",
+      "measured": "4.46 m ± 0.33 (Tav. IV: x 1,157–1,347)",
+      "before": "5.00 m",
+      "model": "4.46 m (pier faces at ±2.23 m, measured at z 12)",
+      "difference": "0.00 m",
+      "result": "pass"
+    },
+    {
+      "id": "loggia-opening-height",
+      "attribute": "height",
+      "basis": "datum-free",
+      "audit": "fail",
+      "measured": "7.42 m ± 0.4 above the deck (Tav. IV: y 564 against 880)",
+      "before": "4.42 m",
+      "model": "7.42 m: the crown of the opening at 16.62 m on a deck crown of 9.20 m",
+      "difference": "0.00 m",
+      "result": "pass"
+    },
+    {
+      "id": "loggia-cornice",
+      "attribute": "height",
+      "basis": "datum-free",
+      "audit": "fail",
+      "measured": "7.23 m ± 0.4 above the deck (Tav. IV: y ≈ 572 against 880)",
+      "before": "5.02 m",
+      "model": "7.25 m: the band runs from 16.25 to 16.65 m, with its middle at 16.45 m",
+      "difference": "+0.02 m",
+      "result": "pass",
+      "provisional": "Above the atlas zero the band’s middle is at 16.45 m, against 16.43 m ± 0.7 above K on the plate. The CTRN central units’ eaves are 15.58–15.71 m (database date 2020-05-16)."
+    },
+    {
+      "id": "loggia-apex",
+      "attribute": "height",
+      "basis": "datum-free",
+      "audit": "fail",
+      "measured": "8.73 m ± 0.5 above the deck (Tav. IV: y 508 against 880)",
+      "before": "6.72 m",
+      "model": "8.73 m (apex at 17.93 m)",
+      "difference": "0.00 m",
+      "result": "pass",
+      "provisional": "17.93 m above the atlas zero, against 17.93 m ± 0.7 above K on the plate."
+    },
+    {
+      "id": "shop-front-ends",
+      "attribute": "height",
+      "basis": "datum-free",
+      "audit": "fail",
+      "measured": "5.40 m ± 0.36 above the side lane (Tav. IV at x 350)",
+      "before": "3.26 m",
+      "model": "At x ±21.24 m in both rows, the cornice band runs from 7.685 to 7.985 m, with its middle at 7.84 m. That is 5.42 m above the rail’s base line (2.42 m) and 5.31 m above the tread there (2.52 m).",
+      "difference": "+0.02 m (−0.09 m to the tread)",
+      "result": "pass",
+      "provisional": "The cornice stands 7.84 m above the atlas zero, against the plate’s 9.67 m ± 0.5 above K. The gap of −1.8 m is the ramp recorded under open. The end bays’ roofs start at 8.68 m, against the CTRN shop-row eaves of 8.89–9.01 m."
+    },
+    {
+      "id": "shop-front-loggia",
+      "attribute": "height",
+      "basis": "datum-free",
+      "audit": "fail",
+      "measured": "5.45 m ± 0.36 above the side lane (Tav. IV at x 1,045)",
+      "before": "3.26 m",
+      "model": "At x ±4.925 m, the band’s middle is at 13.74 m. That is 5.42 m above the deck line (8.32 m) and 5.37 m above the tread (8.38 m).",
+      "difference": "−0.03 m (−0.08 m to the tread)",
+      "result": "pass",
+      "provisional": "13.74 m above the atlas zero, against the plate’s 13.97 m ± 0.6 above K."
+    }
+  ],
+  "summary": "21 dimensions: all pass. The 11 that failed and the marginal loggia opening now pass, and the 9 that passed still pass. Every result holds in both 1846 and Today.",
+  "open": [
+    {
+      "id": "ramp-near-ends",
+      "attribute": "height",
+      "basis": "datum-free",
+      "editions": [
+        "c1729",
+        "1846",
+        "c1863",
+        "c1886",
+        "1913",
+        "1997",
+        "today"
+      ],
+      "status": "open",
+      "finding": "Near the ends the side lanes stand 1.7–2.0 m lower than on Tav. IV. The audit measured each shop front above its own lane, so its 21 dimensions did not test the ramp itself. PR #315 left the ramp unchanged and listed it as open.",
+      "plate": "At 21.24 m from the centre the lane stands 4.8–5.0 m below its level at the crown. On the left (x 350) the cap’s top is at y 1,050–1,053 and the base of the balusters at y 1,084; the audit read the lane at y ≈ 1,090. On the right (x 2,160) the cap’s top is at y 1,055–1,057 and the base of the balusters at y 1,088. The crown lane is at y 880. The shop cornice at x 350 (band middle y 860) stands 0.47 m above the crown lane. Beyond each end pier (x ≈ 271 and 2,227) the plate draws a short flight with its own parapet, descending to the fondamenta line I (1.57 m above K), read from gridded enlargements.",
+      "model": "deck(x) = 1.15 + 8.05 (1 − |x/24|^1.4). At 21.24 m the lane is 6.68 m below the crown lane on the tread top (2.52 m) and 6.78 m on the deck line (2.42 m). The shop cornice there is 1.37 m below the crown lane, against the plate’s 0.47 m above, so it is 1.8 m low relative to the crown. The deck ends at ±24 m with a vertical end face 1.15 m above the scene’s ground; the last tread is at 1.35 m, with no steps beyond. This end height predates PR #315.",
+      "effect": "Height stays C in every stone edition, including 1846, where the other height dimensions would support A. The reader note (rialtoStone) states the difference.",
+      "correction": "Builder work, not done here. Give the deck a profile that follows the plate’s balustrade line: the crown lane at 9.2 m and about 4.2–4.4 m at 21.24 m from the centre, both provisional above K. Let the shop rows follow it, and add the flights beyond the end piers down to the quay, inside the 48 m deck if possible. Then re-check only the lane at 21.24 m and at the ends, the shop cornices relative to the crown, and the end steps against the cutout and the neighbouring buildings. Risks: test/rialto-central-roof.test.js pins the Today tread and riser counts and the crest heights, and the shop roofs at the ends would rise by about 1.8 m."
+    },
+    {
+      "id": "cutout-corners",
+      "attribute": "footprint",
+      "editions": [
+        "c1729",
+        "1846",
+        "c1863",
+        "c1886",
+        "1913",
+        "1997",
+        "today"
+      ],
+      "status": "open",
+      "finding": "About 20.5 m² of the bridge’s footprint lies outside the bake’s Rialto cutout (scripts/city-geography.py: a 50 × 23 m rectangle at 42° united with the OSM outline buffered by 0.6 m). There are three pieces. On the north-east side, the deck edge and arch ring run from x −24.1 to +15.0 m, up to 0.62 m wide (16.8 m²). On the south-west side, the deck edge runs from x 7.1 to 24.1 m (3.4 m²). A sliver of 0.25 m² sits at the eastern corner (+x, +y).",
+      "cause": "The deck is 23.75 m wide and the arch rings 24.25 m, against the rectangle’s 23 m. The model’s axis (bearing 42°) also lies about 2° clockwise of the OSM outline’s long axis (about 130° against the model’s 132°), so the northern and southern corners swing out of the traced outline. Position is outside this audit’s scope.",
+      "check": "No baked wall, roof or ridge intersects the footprint in any slot from c. 1729 to Today. The nearest are at the corners of the ends. osm-19269990-0f41ec2fda59daaa is 0.19 m from the northern deck corner in 1913, 1997 and Today. epfl1808-6701 is 0.52 m from the eastern corner in 1846–1913. The c. 1729 block roof-epfl1808-14671-block-130e98d28fa7ec3b is 0.94 m from the northern corner. In the screenshots the deck corners clear these buildings.",
+      "effect": "No visible fault, and no grade change. The cutout is the bake’s, and scripts/city-geography.py is the coordinator’s. If a later bake re-cuts the Rialto, widen the rectangle to at least 24.3 m, or follow the bridge’s footprint, and keep the end flights of ramp-near-ends inside it."
+    }
+  ],
+  "views": {
+    "cameras": [
+      "1846 and Today: first (bearing 22°), second (142°) and third (262°) at zoom 17.5 and pitch 55",
+      "Today: the comparison camera, Rialto · View from the north",
+      "Closer views at zoom 18: south face, north face, the San Polo end and the San Marco end, in both editions"
+    ],
+    "observations": "No floating or intersecting geometry. In both editions the arch springs from the abutment faces at the water line, and the splay of the right (south-eastern) face reads on the south face. The deck’s ends and the arch rings meet the banks without gaps. The deck corners clear the corner buildings at both ends. The shop rows reach the ends under their cornice, and the loggia’s opening and pediment rise above them. At both ends the stairs stop on the deck’s end face 1.15–1.35 m above the quay (see ramp-near-ends). At zoom 17.5 the bridge is small and the place label covers its centre, so the closer views were used for detail."
+  },
+  "notesChecked": [
+    {
+      "file": "src/evidence-landmarks.js",
+      "id": "rialtoStone (form 1 note)",
+      "result": "Its measured figures agree with p. 26 and Tav. IV and with the model as measured here. The CTRN sentence gives the model’s levels correctly: the end bays’ stepped roofs start at 8.68 m, the cornice is 7.84 m at 21.24 m, and the pediment rises from 16.65 m. Its sentence ‘Footprint and height stay C until a reviewer … re-checks the bridge’ was out of date. This PR replaces it with the re-check’s outcome, the grades and the ramp difference, in English and Italian."
+    },
+    {
+      "file": "src/evidence-landmarks.js",
+      "id": "rialto-rondelet-1841 (reference)",
+      "result": "The figures match p. 26 (83 ft, 18 ft 5 in, 38.44 m, 66 ft, 6.45, 3.22 and 5.01 m) and Tav. IV’s description, and the reference states the drawing’s limits. No change."
+    },
+    {
+      "file": "src/evidence-landmarks.js",
+      "id": "ponte-di-rialto timber site note (1500)",
+      "result": "The 46 m length, the 7 m deck and the ramps rising to 4.7 m match timberRialto (46.06 m; deck 7 m; 4.68 m at the pivots). The note states that no measured dimension was found and that the views are unscaled. No change."
+    },
+    {
+      "file": "src/reconstruction-notes.js",
+      "id": "landmarks['ponte-di-rialto']",
+      "result": "The 1500 entry states the length’s origin and the estimates. The c. 1729 and 1846 entries make no dimensional claim. No change."
+    },
+    {
+      "file": "src/landmark-references.js",
+      "id": "rialto-iuav-survey",
+      "result": "States that the record has no file attached and that the atlas compares the bridge with Rondelet instead, as the IUAV catalogue page shows. No change."
+    },
+    {
+      "file": "data/early-medieval.json",
+      "id": "medieval-rialto-boats and medieval-rialto-timber-decks",
+      "result": "Both state that the 46 m length follows the later stone bridge (the model measures 46.1 m) and that no measured dimension was found. No change."
+    },
+    {
+      "file": "docs/landmark-source-comparisons.md",
+      "id": "Rialto bullet",
+      "result": "‘Awaits a re-check of the bridge’ was out of date. This PR links this record and states the ramp difference."
+    }
+  ],
+  "grades": {
+    "now": "Stone bridge, footprint: A in 1846, from Rondelet’s measured drawing (1837 and 1841), the survey nearest to that edition, which all 12 footprint dimensions match. C in c. 1729, c. 1863, c. 1886, 1913, 1997 and Today. Those editions carry the footprint from Rondelet because the stone bridge of 1591 still stands, and A is kept to the measurement’s date, as for the Campanile in 1913. Height: C in all seven stone editions. The audited height dimensions pass, but near the ends the ramp stands 1.7–2.0 m below Tav. IV, beyond the 1 m height target. Position and date stay C, the roof stays C under its siteEvidence cards, and the appearance stays C, with B in c. 1729 from Canaletto. The timber crossings of 1500, c. 1346 and c. 1200 keep footprint C and height C.",
+    "applied": "src/evidence-landmarks.js: siteEvidence['ponte-di-rialto'][1846].footprint = A, citing rialto-rondelet-1841 with its reasoning in English and Italian. The rialtoStone note now gives the grades and the ramp difference. test/open-structure-roofs.test.js pins footprint A in 1846 only and height C in every stone edition. No file the bake owns was edited.",
+    "afterRamp": "If the ramp is corrected and a reviewer who did not build that change re-checks it, the height can be A in 1846 on the same basis as the footprint. Heights above the atlas zero stay provisional until the datum ties are established.",
+    "gradeRule": "The bridge dates after 900, so no D is allowed. No attribute here is D."
+  },
+  "registryImpact": "None applied. data/city-reviews.json and docs/release-status.md belong to the coordinator. For release gap 5, Rialto now has a cited measurement and a re-checked model: all 21 dimensions pass, the footprint is A in 1846, and the ramp near the ends is the one stated uncertainty, recorded under open. The landmark is built at runtime and changes no bake input.",
+  "checksRun": [
+    "`npm test` on origin/main 40fc6389 before the re-check: 783 pass, 0 fail.",
+    "On 40fc6389 plus this change: `npm run lint` pass, `npm run typecheck` pass, `npm test` 783 pass and 0 fail, `npm run build` pass.",
+    "After rebasing onto 3318b8e7: `npm run lint` pass, `npm run typecheck` pass, `npm test` 792 pass and 0 fail, `npm run build` pass.",
+    "`PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/rialto-comparison-views.spec.js e2e/reconstruction.spec.js`: 22 passed before the rebase and again after it. These include the Rialto orbit across eight editions, the shared Rialto landmark route, and the saved comparison views in English and Italian.",
+    "Without the grade change, the new assertion in test/open-structure-roofs.test.js fails (expected A, actual C). With it, the test passes."
+  ]
+}
