@@ -352,9 +352,10 @@ def event_surfaces(context, surface):
             continue
         named = [context.epfl[item['id']][1] for ref in event['geometryRef'] if ref['type'] == 'epfl-1808'
                  for item in ref['features']]
-        # A named 1808 polygon is the reach itself. Without one, take the 1808 water under the present street.
+        # A named 1808 polygon is the reach itself, less the canals it runs on that are still open, which were
+        # never filled. Without one, take the 1808 water under the present street.
         if named:
-            reach = union_all(named)
+            reach = union_all(substantial(union_all(named).difference(context.modern_water)))
         else:
             after = [context.course(way) for ref in event['geometryRef'] if ref['type'] == 'osm' and ref['role'] == 'after'
                      for way in ref.get('ways', [])]
