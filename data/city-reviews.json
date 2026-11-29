@@ -289,14 +289,14 @@
   },
   "dorsoduro/1997": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check · dorsoduro (Claude)",
+      "status": "passed",
+      "reviewer": "Independent final re-check after I3 · dorsoduro (Claude)",
       "date": "2026-11-29",
       "note": {
-        "en": "The I2 bake applied both corrections. The 18 walls of the signed packet now carry the 1997 pipeline’s C on every attribute, on the tiles and in the reader, which leads with the pipeline’s reasoning and keeps each review’s note and sources, and the Calle Gambara wall draws the 19.33 m eaves of CTRN record 2833869 with six C grades. But the ordinary-building download that each of those cards links still lists the 18 walls under packet profiles that grade them D, with only the pipeline’s height grade beside them, and that file is a bake output, so the row stays open until the next bake writes the pipeline grades into it.",
-        "it": "La rielaborazione I2 ha applicato entrambe le correzioni. I 18 muri della scheda firmata hanno ora il grado C della pipeline del 1997 per ogni attributo, sulle tessere e nel lettore, che antepone il ragionamento della pipeline e conserva note e fonti di ogni revisione, e il muro di calle Gambara è disegnato alla gronda di 19,33 m del record CTRN 2833869 con sei gradi C. Il file scaricabile degli edifici ordinari collegato da ciascuna di quelle schede elenca però ancora i 18 muri sotto profili della scheda che li classificano D, con accanto solo il grado dell’altezza della pipeline, e quel file è un prodotto dell’elaborazione, perciò il settore resta aperto finché la prossima elaborazione non vi scrive i gradi della pipeline."
+        "en": "The I3 bake (PR #295) wrote the pipeline grades into the ordinary-building download that the cards of the 18 signed walls link: each wall model now gives C for every attribute its packet profile grades D, the 81 values that the first re-check found, beside the height grade it already gave, and these match the tiles and the cards. Only those 18 records changed and the tiles did not, so the row passes.",
+        "it": "La rielaborazione I3 (PR #295) ha scritto i gradi della pipeline nel file scaricabile degli edifici ordinari collegato dalle schede dei 18 muri firmati: ogni modello del muro dà ora C per ogni attributo che il profilo della scheda classifica D, gli 81 valori rilevati dalla prima riverifica, accanto al grado dell’altezza già presente, e questi coincidono con le tessere e con le schede. Sono cambiate solo quelle 18 voci e non le tessere, perciò la riga supera la verifica."
       },
-      "record": "/reviews/district-audits/dorsoduro-1997-independent-final-recheck.json"
+      "record": "/reviews/district-audits/dorsoduro-1997-independent-final-recheck-i3.json"
     },
     "research": {
       "status": "corrections-required",
@@ -1413,26 +1413,26 @@
   },
   "santa-croce/1500": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check · santa-croce (Claude)",
+      "status": "passed",
+      "reviewer": "Independent final re-check after I3 · santa-croce (Claude)",
       "date": "2026-11-29",
       "note": {
-        "en": "The three registered constructions hold: the 16 walls of San Simeon Piccolo, the Tolentini and Ca’ Pesaro no longer draw in 1500, the 1808 roof units cover 90%, 95% and 77% of their sites, and the Santa Chiara roof unit stands whole. The Isola and Sant’Andrea fill cards now give 1966–68 and 1913–1996 at grade C, citing Caniato’s account and the 1913 plan and 1996 orthophoto beside the 1808 cadastre. But two of the four tall walls that I2 kept with date D and a note that no record dates them have published dates: Palazzo Soranzo Cappello, built in the late sixteenth century, still stands 22 m high in 1500, and Palazzo Mocenigo carries back its present outline, whose appearance probably dates from the early seventeenth century, in place of the nearly square palace that de’ Barbari’s view shows, so the row stays open until the next bake.",
-        "it": "Le tre costruzioni registrate reggono: i 16 muri di San Simeon Piccolo, dei Tolentini e di Ca’ Pesaro non sono più disegnati nel 1500, le unità di tetto del 1808 coprono il 90%, il 95% e il 77% dei loro siti, e l’unità di tetto di Santa Chiara è intera. Le schede degli interramenti dell’Isola e di Sant’Andrea danno ora 1966–68 e 1913–1996 con grado C, citando la testimonianza di Caniato, la pianta del 1913 e l’ortofoto del 1996 accanto al catasto del 1808. Due dei quattro muri alti che la rielaborazione I2 ha mantenuto con data D e la nota che nessuna fonte li data hanno però date pubblicate: Palazzo Soranzo Cappello, costruito nel tardo Cinquecento, è ancora alto 22 m nel 1500, e Palazzo Mocenigo riporta indietro la sagoma attuale, il cui aspetto risale probabilmente all’inizio del Seicento, al posto del palazzo pressoché quadrato che mostra la veduta di de’ Barbari, perciò la riga resta aperta fino alla prossima elaborazione."
+        "en": "The I3 bake applied both corrections. Palazzo Soranzo Cappello, built in the late sixteenth century, is absent from 1500: the 1808 roof units take most of its later site, and the remaining 155 m² or so, which the 1808 building parcels leave almost entirely uncovered, stays open. Palazzo Mocenigo stands as the nearly square palace around a central court that the Musei Civici read in de’ Barbari’s view, drawn at an estimated 9.3 m and about 22 × 23.5 m with a reason for each of its six C grades, and the full-resolution woodcut shows a compact court block south of San Stae that is consistent with that reading, so the row passes.",
+        "it": "La rielaborazione I3 ha applicato entrambe le correzioni. Palazzo Soranzo Cappello, costruito nel tardo Cinquecento, è assente nell’edizione del 1500: le unità di tetto del 1808 occupano la maggior parte del suo sito successivo, e i circa 155 m² restanti, che le particelle edificate del 1808 lasciano quasi del tutto scoperti, restano liberi. Palazzo Mocenigo è il palazzo pressoché quadrato attorno a un cortile centrale che i Musei Civici riconoscono nella veduta di de’ Barbari, disegnato con un’altezza stimata di 9,3 m e circa 22 × 23,5 m e con un motivo per ciascuno dei suoi sei gradi C, e la xilografia a piena risoluzione mostra a sud di San Stae un corpo compatto attorno a una corte coerente con quella lettura, perciò la riga supera la verifica."
       },
-      "record": "/reviews/district-audits/santa-croce-1500-independent-final-recheck.json"
+      "record": "/reviews/district-audits/santa-croce-1500-independent-final-recheck-i3.json"
     }
   },
   "santa-croce/c1729": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check · santa-croce (Claude)",
+      "status": "passed",
+      "reviewer": "Independent final re-check after I3 · santa-croce (Claude)",
       "date": "2026-11-29",
       "note": {
-        "en": "San Simeon Piccolo no longer draws its finished rotunda around 1729: its two walls are absent and the 1808 roof units stand for the building site, while the Tolentini and Ca’ Pesaro stand with their construction dates at C. The Santa Chiara roof unit stands whole, and the Isola and Sant’Andrea fill cards cite their new date sources at grade C. But I2 also gave four tall carried-back walls date D with a note that no record dates them before 1808, and two of them, Palazzo Soranzo Cappello and Palazzo Mocenigo, are dated in published sources, so the row stays open until the next bake grades them from those records.",
-        "it": "San Simeon Piccolo non mostra più la rotonda compiuta verso il 1729: i suoi due muri sono assenti e le unità di tetto del 1808 rappresentano il cantiere, mentre i Tolentini e Ca’ Pesaro sono in piedi con le date di costruzione al grado C. L’unità di tetto di Santa Chiara è intera, e le schede degli interramenti dell’Isola e di Sant’Andrea citano le nuove fonti della data con grado C. La rielaborazione I2 ha però assegnato anche a quattro muri alti riportati la data D con la nota che nessuna fonte li data prima del 1808, e due di essi, Palazzo Soranzo Cappello e Palazzo Mocenigo, sono datati da fonti pubblicate, perciò la riga resta aperta finché la prossima elaborazione non li classifica secondo quelle fonti."
+        "en": "The I3 bake dates both palaces from their events at grade C: Palazzo Soranzo Cappello (1550–1600) from the encyclopaedia’s late-sixteenth-century date, and Palazzo Mocenigo (1600–1630) from the Musei Civici, whose card says that the museum dates its present form only probably to the early seventeenth century. Both draw their present outlines at their Today heights with six C grades, the note that no record dates them no longer applies, and the fixed views show nothing new, so the row passes.",
+        "it": "La rielaborazione I3 data entrambi i palazzi dai rispettivi eventi con grado C: Palazzo Soranzo Cappello (1550–1600) dalla datazione al tardo Cinquecento dell’enciclopedia, e Palazzo Mocenigo (1600–1630) dai Musei Civici, e la sua scheda dice che il museo data la forma attuale solo probabilmente all’inizio del Seicento. Entrambi hanno le sagome attuali alle altezze odierne con sei gradi C, la nota secondo cui nessun documento li data non si applica più e le inquadrature fisse non mostrano nulla di nuovo, perciò la riga supera la verifica."
       },
-      "record": "/reviews/district-audits/santa-croce-c1729-independent-final-recheck.json"
+      "record": "/reviews/district-audits/santa-croce-c1729-independent-final-recheck-i3.json"
     }
   },
   "santa-croce/c1863": {
