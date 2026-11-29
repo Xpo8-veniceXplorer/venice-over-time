@@ -1,7 +1,9 @@
 import { Buffer } from 'node:buffer'
 import { readFileSync } from 'node:fs'
-import { URL } from 'node:url'
+import { URL, fileURLToPath } from 'node:url'
+import { gunzipSync } from 'node:zlib'
 import { earlyCoverageRows, earlyEditionIds } from '../src/early-editions.js'
+import { evidenceAttributes } from '../src/evidence-editions.js'
 import { earlyLandscape, earlyLandscapeSources } from '../src/early-landscape.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { churchReadings, defaultChurchReading, waterLevels } from '../src/state.js'
@@ -126,6 +128,62 @@ function siteAreaIds(era, id, site) {
   return featureAreas(era, rialtoAreas[id] ?? siteAreas[site], id)
 }
 
+const gradeOrder = ['A', 'B', 'C', 'D']
+
+// Each attribute keeps the weakest grade among the row's features. N means none of them has it.
+function addGrades(row, grades, key) {
+  for (const attribute of evidenceAttributes) {
+    const grade = grades[attribute]
+    if (grade === 'N') continue
+    if (!gradeOrder.includes(grade)) throw new Error(`Invalid ${attribute} grade for ${key}: ${grade}`)
+    if (gradeOrder.indexOf(grade) > gradeOrder.indexOf(row.grades[attribute])) row.grades[attribute] = grade
+  }
+}
+
+const periodCity = new URL('../data/period-city/', import.meta.url)
+const readExport = file => JSON.parse(gunzipSync(readFileSync(new URL(file, periodCity))).toString('utf8'))
+const blockEditions = ['c1200', 'c1346']
+const medievalInputs = ['events.json', ...blockEditions.flatMap(eraId => [`blocks-${eraId}.geojson.gz`, `canals-${eraId}.geojson.gz`])]
+  .map(file => fileURLToPath(new URL(file, periodCity)))
+
+// The houses, open plots and canals that src/early-block-groups.js draws in c. 1200 and c. 1346. Houses and plots
+// name their area. A canal filled after the edition takes the areas of its event in the register of dated changes.
+// The 1808 canal reaches and the churches name no area. The tests hold them to C or better, as every house is.
+function addMedievalBlocks(byKey) {
+  const register = JSON.parse(readFileSync(new URL('events.json', periodCity), 'utf8'))
+  const eventAreas = new Map(register.events.map(event => [event.id, event.area]))
+  for (const eraId of blockEditions) {
+    const blocks = readExport(`blocks-${eraId}.geojson.gz`)
+    const canals = readExport(`canals-${eraId}.geojson.gz`)
+    function rowFor(area, id) {
+      const row = byKey.get(`${eraId}/${area}`)
+      if (!row) throw new Error(`Unknown historical area ${area} for ${eraId}/${id}`)
+      return row
+    }
+    for (const { properties } of blocks.features) {
+      // An open plot records its events on its block group, so every record with events contributes them.
+      if (properties.events) {
+        rowFor(properties.area, properties.id).eventIds.push(...properties.events.map(id => 'period-city-' + id))
+      }
+      if (properties.kind !== 'roof-unit' && properties.kind !== 'open-plot') continue
+      const profile = blocks.profiles[properties.setting]
+      if (!profile) throw new Error('Missing block profile: ' + properties.id)
+      addGrades(rowFor(properties.area, properties.id),
+        properties.kind === 'open-plot' ? profile.plotGrades : profile.grades, properties.id)
+    }
+    for (const { properties } of canals.features) {
+      if (!properties.event) continue
+      const areas = eventAreas.get(properties.event)
+      if (!areas?.length) throw new Error('Unregistered canal event: ' + properties.event)
+      for (const area of areas) {
+        const row = rowFor(area, properties.id)
+        addGrades(row, properties.grades, properties.id)
+        row.eventIds.push('period-city-' + properties.event)
+      }
+    }
+  }
+}
+
 function citedSources(properties, sources) {
   return Object.fromEntries(properties.sourceIds.map(id => {
     if (!sources[id]?.url) throw new Error(`Missing source ${id} for ${properties.id}`)
@@ -160,6 +218,8 @@ export function earlyInventory() {
     alternatives: {},
     featureSources: {},
     sourceIds: [],
+    eventIds: [],
+    grades: Object.fromEntries(evidenceAttributes.map(attribute => [attribute, 'N'])),
   }))
   const byKey = new Map(rows.map(row => [`${row.eraId}/${row.areaId}`, row]))
   function add(eraId, properties, areaIds, records, landscape = false) {
@@ -183,6 +243,7 @@ export function earlyInventory() {
       if (alternative) (row.alternatives[alternative] ??= []).push(properties.id)
       row.featureSources[properties.id] = refs
       row.sourceIds.push(...refs)
+      addGrades(row, properties.grades, properties.id)
     }
   }
   for (const era of earlyEditionIds) {
@@ -196,7 +257,10 @@ export function earlyInventory() {
       add(era, properties, featureAreas(era, landscapeAreas[properties.zone], properties.zone), earlyLandscapeSources, true)
     }
   }
-  return { sources, rows: rows.map(row => ({ ...row, sourceIds: [...new Set(row.sourceIds)].sort() })) }
+  addMedievalBlocks(byKey)
+  return { sources, rows: rows.map(row => ({
+    ...row, sourceIds: [...new Set(row.sourceIds)].sort(), eventIds: [...new Set(row.eventIds)].sort(),
+  })) }
 }
 
 export function publishedLateInventory() {
@@ -243,9 +307,11 @@ export function earlyCoveragePlugin() {
     },
     configureServer(server) {
       let combined, early
-      server.watcher.add([districtDirectory.pathname, publicationFile.pathname])
+      server.watcher.add([districtDirectory.pathname, publicationFile.pathname, ...medievalInputs])
       server.watcher.on('all', (_event, file) => {
-        if (file.startsWith(districtDirectory.pathname) || file === publicationFile.pathname) combined = undefined
+        // The medieval exports and the register feed the early rows, so both inventories are rebuilt.
+        if (medievalInputs.includes(file)) early = combined = undefined
+        else if (file.startsWith(districtDirectory.pathname) || file === publicationFile.pathname) combined = undefined
       })
       server.middlewares.use((req, res, next) => {
         const path = req.url?.slice(1).split('?')[0]
