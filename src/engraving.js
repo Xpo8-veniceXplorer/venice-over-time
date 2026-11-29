@@ -498,6 +498,14 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
           return { building_id: owner?.properties.building_id, tier: 'roof' }
         }
       }
+      if (eraId === 'today') {
+        // A tapered cap with its own evidence, as the San Rocco dome has, rises above its wall.
+        const cap = pick(point, canvas, part => part.userData.ordinaryReviews)
+        const review = cap?.object.userData.ordinaryReviews.find(range =>
+          range.surface && range.tags && cap.faceIndex >= range.start && cap.faceIndex < range.end)
+        if (!review || features.slice(0, 1).some(feature => extrusionBeforeMesh(feature, cap, localToMercator))) return
+        return { ...review.tags, building_id: review.id, tier: 'roof', ordinary_review: review.profile, wall_height: review.wallHeight, ...review.surface }
+      }
       const resolveOrdinaryRoof = ['1500', 'c1729', '1846', 'c1863'].includes(eraId)
       const laneEdition = ['c1886', '1913', '1997'].includes(eraId)
       if (!resolveOrdinaryRoof && !laneEdition) return
