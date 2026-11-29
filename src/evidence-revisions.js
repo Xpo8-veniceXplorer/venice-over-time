@@ -243,6 +243,36 @@ const eventRevisions = Object.fromEntries(eventSurfaces.map(row => {
   }]
 }))
 
+// San Polo and Santa Croce final reviews: these fill years rested on one author's lists. The cards cite the
+// independent dated sources that data/period-city/events.json uses for them beside the 1808 cadastre.
+const combattiSanPolo = addReference('combatti-1846-san-polo', 'Combatti · Nuova planimetria della R. Città di Venezia, foglio 2',
+  'Bibliothèque nationale de France', 'https://commons.wikimedia.org/wiki/Special:Redirect/page/121225963', {
+    record: 'btv1b53075148q, sheet 2 of 6', depiction: bi('Surveyed and drawn in 1846', 'Rilevata e disegnata nel 1846'),
+    publication: bi('1847', '1847'), acquisition: 'inspected', rights: bi('Public domain', 'Pubblico dominio'),
+    limits: bi('The plan draws canals as hatched water between dotted banks. Where the Carampane, Sant’Aponal, San Silvestro and Nomboli canals were filled, it draws streets, and the Nomboli street is labelled “Rio terà dei Nomboli”. It dates the filled reaches only, not the stretches of the 1808 water polygons on canals that stay open. The sheet is a photograph of the print, so the smaller street names are hard to read.',
+      'La pianta disegna i canali come acqua tratteggiata fra sponde punteggiate. Dove i rii delle Carampane, di Sant’Aponal, di San Silvestro e dei Nomboli furono interrati disegna strade, e quella dei Nomboli porta la scritta «Rio terà dei Nomboli». Data soltanto i tratti interrati, non le parti dei poligoni d’acqua del 1808 che cadono su canali rimasti aperti. Il foglio è una fotografia della stampa, quindi i nomi delle vie più piccoli si leggono a fatica.'),
+  })
+const caniatoIsola = addReference('caniato-2000-rio-de-l-isola', 'Giovanni Caniato · Passato e presente dei rii veneziani',
+  'Insula Quaderni 2 (2000), pp. 41–44', 'https://www.insula.it/images/pdf/resource/_imgpdf/345.pdf', {
+    publication: bi('2000', '2000'), acquisition: 'inspected',
+    limits: bi('Caniato, of the Archivio di Stato di Venezia, recalls seeing the horseshoe-shaped Rio de l’Isola at San Giacomo da l’Orio being filled a few months after the flood of November 1966, and dates the fill to 1966–67. He notes that the 1963 town plan did not provide for it.',
+      'Caniato, dell’Archivio di Stato di Venezia, ricorda di aver visto interrare il rio de l’Isola a ferro di cavallo, a San Giacomo da l’Orio, pochi mesi dopo l’acqua granda del novembre 1966, e data l’interramento al 1966–67. Osserva che il piano regolatore del 1963 non lo prevedeva.'),
+  })
+// The 1808 survey and Combatti's 1846 survey bracket each San Polo fill independently.
+const sanPoloFills = ['rio-de-le-carampane-fill', 'rio-de-san-silvestro-fill', 'rio-de-sant-aponal-fill', 'rio-dei-nomboli-fill']
+/** @type {[string, string[]][]} */
+const fillSources = [
+  ...sanPoloFills.map(event => /** @type {[string, string[]]} */ ([event, [combattiSanPolo]])),
+  ['rio-de-l-isola-san-giacomo-fill', [caniatoIsola]],
+  ['rio-de-sant-andrea-piazzale-roma-fill', ['1913', 'mase-orthophoto-1994-1998']],
+]
+for (const [event, sourceIds] of fillSources) {
+  const record = eventRevisions[event + '-before']
+  if (!record) throw new Error('Missing event surface ' + event)
+  record.events[0].sourceIds.push(...sourceIds)
+  if (sanPoloFills.includes(event)) record.events[0].status = 'corroborated'
+}
+
 export const revisions = {
   ...eventRevisions,
   ...waterfrontRevisions,
