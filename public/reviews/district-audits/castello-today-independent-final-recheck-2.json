@@ -8,8 +8,8 @@
   "date": "2026-11-29",
   "record": "/reviews/district-audits/castello-today-independent-final-recheck-2.json",
   "note": {
-    "en": "As in 1997, PR #286 now draws the Lamierini shed, the 8,971 m² Darsena component and the Galeazze sheds as industrial at appearance C, and its 11 retyped walls and its trace of the 1808 parcels check out. The trace takes only the parcels labelled “Cantieri” and “DR”, so 16 untagged walls on the parcels the same map labels “Arsenale” and “Cantieri dell’Arsenale” still draw house façades, among them the 18.05 m courtyard building at the water gate in all three fixed Arsenale views. Adding those parcels is a reader change that needs no bake; the walls on ground made after 1808 stay open as recorded.",
-    "it": "Come nel 1997, con la PR #286 il capannone Lamierini, il corpo di 8.971 m² sulla darsena e le tese delle Galeazze hanno ora il tipo industriale con aspetto C, e gli 11 muri riclassificati e il tracciato delle particelle del 1808 risultano corretti. Il tracciato comprende solo le particelle «Cantieri» e «DR», quindi 16 muri senza classe sulle particelle che la stessa mappa indica come «Arsenale» e «Cantieri dell’Arsenale» hanno ancora facciate domestiche, tra cui l’edificio a corte di 18,05 m presso la porta d’acqua, visibile in tutte e tre le inquadrature fisse dell’Arsenale. Aggiungere quelle particelle è una modifica del lettore che non richiede una nuova elaborazione; i muri sul terreno formato dopo il 1808 restano aperti come registrato."
+    "en": "As in 1997, PR #286 now draws the Lamierini shed, the 8,971 m² Darsena component and the Galeazze sheds as industrial at appearance C, and its 11 retyped walls and its trace of the 1808 parcels check out. The trace takes only the parcels labelled “Cantieri” and “DR”, so 16 untagged walls on the parcels the same map labels “Arsenale”, “Cantieri dell’Arsenale” and “Fabrica de’ Cordami” still draw house façades, among them the 18.05 m courtyard building at the water gate in all three fixed Arsenale views. Adding those parcels is a reader change that needs no bake; the walls on ground made after 1808 stay open, and the submarine S 513, drawn at the Arsenale as an 11.56 m house-typed wall, needs the next bake.",
+    "it": "Come nel 1997, con la PR #286 il capannone Lamierini, il corpo di 8.971 m² sulla darsena e le tese delle Galeazze hanno ora il tipo industriale con aspetto C, e gli 11 muri riclassificati e il tracciato delle particelle del 1808 risultano corretti. Il tracciato comprende solo le particelle «Cantieri» e «DR», quindi 16 muri senza classe sulle particelle che la stessa mappa indica come «Arsenale», «Cantieri dell’Arsenale» e «Fabrica de’ Cordami» hanno ancora facciate domestiche, tra cui l’edificio a corte di 18,05 m presso la porta d’acqua, visibile in tutte e tre le inquadrature fisse dell’Arsenale. Aggiungere quelle particelle è una modifica del lettore che non richiede una nuova elaborazione; i muri sul terreno formato dopo il 1808 restano aperti, e il sottomarino S 513, disegnato all’Arsenale come un muro abitativo di 11,56 m, richiede la prossima elaborazione."
   },
   "method": {
     "en": "A second re-check under owner rule 4 of 28 November, by a Claude agent that did not build the row, PR #286 or the first re-check, on origin/main at 56d7add1 (the merge of PR #286). It covers only the item the first re-check left failing, the Arsenale typing, and the walls with the same cause, with no fresh sample. Walls were decoded from the shipped tiles, resolved with the reader’s own facadeTypeFor(), compared in UTM 33N with the pinned 1808 files and OpenStreetMap, and viewed from the fixed cameras and closer views on a local release build, with a second build that switches the rule off for comparison.",
@@ -32,7 +32,7 @@
       "finding": "Façade type casa on the three Arsenale components that the first re-check left failing: the Lamierini shed (2,425 m²), the 8,971 m² component around the industrial way/438293972 and the Galeazze sheds (3,272 m²).",
       "source": "/reviews/district-audits/castello-today-independent-final-recheck.json checked[0] and bakeCorrections[0]",
       "fix": "PR #286 (merge 56d7add1), reader only, no bake: arsenaleBasis() in src/facade-types.js with data/district-work/castello-arsenale-precinct.json.",
-      "evidence": "The Today tiles at 56d7add1 still carry facade_type casa, and facadeTypeFor() resolves all three to industrial: the Lamierini by name (basis arsenale-shed; OpenStreetMap way 138801197 v5, building=yes, name=Lamierini, lies wholly inside the 2,425 m² wall), the component and the Galeazze by precinct (basis arsenale-1808; anchors on the 1808 “Cantieri” buildings way/2286 and way/10858). The inspector reads “Industrial building · C · Inferred” and “Edificio industriale · C · Inferito”, and cites Sommarioni reg. 6bis, p. 213 with the EPFL DOI, or the Infobuild account for the Lamierini. That account says the Thetis conversion ran from January 1996 to March 1997 and put workshops and test bays in the “Lamierini” sheds, with brick piers and arches and metal trusses. The tile grades are unchanged: position, height, roof, appearance and date C, footprint B. A local build with the rule switched off, viewed from the same close cameras, shows two rows of small house windows on all three walls; the shipped build shows one row of wide industrial bays.",
+      "evidence": "The Today tiles at 56d7add1 still carry facade_type casa, and facadeTypeFor() resolves all three to industrial: the Lamierini by name (basis arsenale-shed; OpenStreetMap way 138801197 v5, building=yes, name=Lamierini, lies wholly inside the 2,425 m² wall), the component and the Galeazze by precinct (basis arsenale-1808; anchors on the 1808 “Cantieri” buildings way/2286 and way/10858). The inspector reads “Industrial building · C · Inferred” and “Edificio industriale · C · Inferito”, and cites Sommarioni reg. 6bis, p. 213 with the EPFL DOI, or the Infobuild account for the Lamierini. That account says the Thetis conversion ran from January 1996 to March 1997 and put workshops and test bays in the “Lamierini” sheds, with brick piers and arches and metal trusses. The tile grades are unchanged: position, height, roof, appearance and date C, footprint B. A local build with the rule switched off, viewed from the same close cameras, shows the house pattern of small, closely spaced windows on all three walls; the shipped build shows the industrial pattern of fewer, larger and wider-spaced openings over a 5 m ground floor. The number of rows each wall shows depends on its height against the type rule and was not counted.",
       "outcome": "holds"
     },
     {
@@ -96,31 +96,47 @@
       "finding": "Same cause, not fixed: 16 untagged Today walls on 1808 Arsenale land outside the traced precinct still draw house façades.",
       "source": "Same cause as /reviews/district-audits/castello-today-independent-final-recheck.json bakeCorrections[0]",
       "fix": "None.",
-      "evidence": "The same pinned 1808 file labels three more groups of parts inside the Arsenale walls, next to the traced precinct: “Arsenale” (geometry 15757, 25 parts, 2.164 ha, between the Rio de l’Arsenal, the Darsena Vecchia and the Tana, east of the water gate), “Cantieri dell’Arsenale” (15801, 10 parts, 1.172 ha, the strip north of the Porta Magna, west of the Darsena Vecchia) and “Fabrica de’ Cordami” (15821, 15 parts, 1.490 ha, the Tana). Like “Cantieri”, none of them has a Sommarioni entry; the record’s derivation does not mention them. Five walls on “Arsenale”, ten on “Cantieri dell’Arsenale” and one in the Tana courtyard are typed casa by the tiles, 48–2,127 m² and 8,268 m² in all. Every one matches an OpenStreetMap building=yes way or relation with no other tag. The largest is osm-20716090-6dde5f213317fa24 (relation 2317941, 1,666 m², 18.05 m, CTRN 2856603) at the water gate. It draws five rows of house windows in the first, second and third fixed Arsenale views (centre 12.350201, 45.434836). osm-20716090-c5bb0b2aa33addd7 (relation 2369079, 2,127 m²) north of the Porta Magna and osm-20716090-c00f9a7b8f3179ec (way 138801891, 1,601 m²) also draw house windows in the closer views.",
+      "evidence": "The same pinned 1808 file labels three more groups of parts inside the Arsenale walls, next to the traced precinct: “Arsenale” (geometry 15757, 25 parts, 2.164 ha, between the Rio de l’Arsenal, the Darsena Vecchia and the Tana, east of the water gate), “Cantieri dell’Arsenale” (15801, 10 parts, 1.172 ha, the strip north of the Porta Magna, west of the Darsena Vecchia) and “Fabrica de’ Cordami” (15821, 15 parts, 1.490 ha, the Tana). Like “Cantieri”, none of them has a Sommarioni entry; the record’s derivation does not mention them. Five walls on “Arsenale”, ten on “Cantieri dell’Arsenale” and one in the Tana courtyard are typed casa by the tiles, 48–2,127 m² and 8,268 m² in all. Every one matches an OpenStreetMap building=yes way or relation with no other tag. The tallest is osm-20716090-6dde5f213317fa24 (relation 2317941, 1,666 m², 18.05 m, CTRN 2856603) at the water gate. It draws five rows of house windows in the first, second and third fixed Arsenale views (centre 12.350201, 45.434836). The largest, osm-20716090-c5bb0b2aa33addd7 (relation 2369079, 2,127 m²) north of the Porta Magna, and osm-20716090-c00f9a7b8f3179ec (way 138801891, 1,601 m²) also draw house windows in the closer views.",
       "outcome": "fails",
       "decision": "This is the cause the review named: untagged Arsenale components fall back to casa. The evidence that places these walls in the Arsenale is in the same pinned file the fix uses, and it carries the same map-label standing as the “Cantieri” parts the precinct includes. A house type at C therefore overstates what the evidence supports. The fix needs no bake (otherCorrections[0])."
     },
     {
       "ids": [
+        "osm-20716090-5741f082a3b88fbe"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "finding": "A wall with its anchor on the 1808 “Cantieri” water is the submarine S 513 Enrico Dandolo, drawn as an 11.56 m building with a house façade.",
+      "source": "Found during this re-check; not one of the items the first re-check listed.",
+      "fix": "None.",
+      "evidence": "The Today wall (157.53 m², 11.56 m, tile type casa, anchor 12.35197, 45.43735) overlaps OpenStreetMap way 1549403561 by 95.7% of its area, and covers 95.9% of the way. Version 1 of the way (13 August 2026) tagged it building=ship, name “Sottomarino S 513 Enrico Dandolo”. Version 2 (11 November 2026, before the pinned 15 November extract) replaced the building tag with historic=ship. Why the pinned extract still yields a building wall was not established. The Italian Wikipedia article gives the decommissioning as 30 September 1996 and says, without a cited source, that the boat has stood at the Arsenale as a museum ship since 2002.",
+      "outcome": "fails",
+      "decision": "A submarine is not a building, so the 11.56 m house-typed wall overstates every attribute it draws in Today. In 1997 the boat was probably not yet at the Arsenale, but the only dated statement is unsourced, so its 1997 placement stays open. Different cause from the Arsenale typing; it needs the bake (bakeCorrections[0])."
+    },
+    {
+      "ids": [
         "osm-20716090-c262accf95cabd37",
-        "osm-20716090-5741f082a3b88fbe",
         "osm-20716090-a1da50a6870f6be8",
         "osm-20716090-efebd6483157eb08"
       ],
       "attributes": [
         "appearance"
       ],
-      "finding": "Walls on ground made after 1808: four on the 1808 “Cantieri” water and about 31 north and east of the Novissima still draw house façades.",
+      "finding": "House façades on the ground the Arsenale gained after 1808: three walls with anchors on the 1808 “Cantieri” water besides the submarine, 28 with anchors on the 1808 lagoon north and east of the Novissima, and 3 on the 1808 San Daniele parcels.",
       "source": "data/district-work/castello-arsenale-precinct.json open[post-1808-ground]",
       "fix": "Recorded open by PR #286.",
-      "evidence": "The four walls on the “Cantieri” water (73–182 m², 11.56 m) have anchors 0.24, 0.82, 2.33 and 2.66 m outside the traced precinct. About 31 more house-typed walls stand on the 1808 lagoon (relation/1098) and on the former San Daniele and Vergini ground (parcels 8894–8896) between 12.3515 and 12.3625 E and 45.4360 and 45.4400 N. All are untagged building=yes in OpenStreetMap; one carries only an address (way 138802438, house number 7013). On 29 November 2026 the regional topographic server (idt2-geoserver.regione.veneto.it) and ARPAV (gaia.arpa.veneto.it) again reset the connection, and the Comune’s geoportal and dati.venezia.it returned HTTP 403, as the record states.",
-      "outcome": "holds",
-      "decision": "Holds as an evidence limit. No dated trace of the precinct after 1808 could be reached, and the tags do not say whether these are workshops, offices or stores, so C with an open row is honest for now. The four walls on the Arsenale’s own 1808 basins are a closer case: two anchors lie within 1 m of the edge, inside the trace’s positional error. The fix for otherCorrections[0] should settle them too."
+      "evidence": "The three walls with anchors on the “Cantieri” water (73–182 m², 11.56 m) lie 0.24–2.33 m outside the traced precinct. Two of their footprints are 58.7% and 38.8% inside it; the third is wholly outside. An anchor join in UTM 33N finds 28 eligible house-typed walls with anchors on the 1808 lagoon (relation/1098) between 12.3515 and 12.3625 E and 45.4360 and 45.4400 N. Three more lie on the 1808 parcels 8894 (the suppressed San Daniele monastery, then a barracks) and 8895, just south-east of the Novissima. All are building=yes in OpenStreetMap with no use tag; one carries only a house number (way 138802438, 7013). Menichelli reports that the dry-dock works on the former Palude degli Ebrei, the ground bordering the Arsenale to the north-east (p. 134 n. 14), were completed in May 1880 (p. 145). He also reports that the works at the Vergini island had begun by the end of 1871, with the filling of the rio della Guerra that separated it from the Arsenale shown as planned (p. 150), and that every work was complete in the plan of the state of works at 31 December 1881 (p. 151, fig. 16, ISCAG EM 14/A 952; fig. 15 is the plan at 31 December 1880, EM 14/A 951). On 29 November 2026 the regional topographic server (idt2-geoserver.regione.veneto.it) and ARPAV (gaia.arpa.veneto.it) reset the connection, and the Comune’s geoportal and dati.venezia.it returned HTTP 403.",
+      "outcome": "open",
+      "decision": "Open, not passed. The house type on these walls is the pipeline’s fallback for an outline with no OpenStreetMap class; no evidence of use supports it, and grade C does not make it an inference. Menichelli’s plans establish that the dry-dock ground and the Vergini island were inside the Arsenale by the end of 1881. The figure reproductions were not georeferenced here, so it is not established which of the 28 lagoon walls stand on that ground and which on ground reclaimed later. Nor is it established whether the San Daniele walls lie inside the precinct: the reduced 1867 project dropped the annexation of part of San Daniele (p. 138). The use of every one of these walls remains unverified. The fix for otherCorrections[0] should georeference figs. 15–16 and extend the precinct where they place a wall inside the Arsenale. Only a wall on ground that no reachable dated source covers can stay open as an evidence limit."
     }
   ],
   "sameCause": {
-    "en": "In Today 11 walls take the industrial type and 16 untagged walls on the 1808 “Arsenale”, “Cantieri dell’Arsenale” and “Fabrica de’ Cordami” parts keep casa. Four more on the 1808 “Cantieri” water and about 31 on ground made after 1808 keep casa under the record’s open row. Inside the traced precinct no eligible wall still resolves to a house type; the Torre di Porta Nova and two huts there draw no generated façade.",
-    "it": "Oggi 11 muri ricevono il tipo industriale e 16 muri senza classe sulle parti del 1808 «Arsenale», «Cantieri dell’Arsenale» e «Fabrica de’ Cordami» restano casa. Altri quattro sull’acqua «Cantieri» del 1808 e circa 31 sul terreno formato dopo il 1808 restano casa secondo la riga aperta del record. Nel recinto tracciato nessun muro idoneo ha ancora un tipo abitativo; la Torre di Porta Nova e due capanni non hanno una facciata generata."
+    "en": "In Today 11 walls take the industrial type and 16 untagged walls on the 1808 “Arsenale”, “Cantieri dell’Arsenale” and “Fabrica de’ Cordami” parts keep casa. On ground the Arsenale gained after 1808, three walls with anchors on the 1808 “Cantieri” water, 28 on the 1808 lagoon and 3 on the San Daniele parcels keep casa and stay open (checked[5]). A fourth wall on that water is the submarine S 513 (checked[4]). Inside the traced precinct no eligible wall still resolves to a house type; the Torre di Porta Nova and two huts there draw no generated façade.",
+    "it": "Oggi 11 muri ricevono il tipo industriale e 16 muri senza classe sulle parti del 1808 «Arsenale», «Cantieri dell’Arsenale» e «Fabrica de’ Cordami» restano casa. Sul terreno acquisito dall’Arsenale dopo il 1808, tre muri con il punto di riferimento sull’acqua «Cantieri» del 1808, 28 sulla laguna del 1808 e 3 sulle particelle di San Daniele restano casa e restano aperti (checked[5]). Un quarto muro su quell’acqua è il sottomarino S 513 (checked[4]). Nel recinto tracciato nessun muro idoneo ha ancora un tipo abitativo; la Torre di Porta Nova e due capanni non hanno una facciata generata."
   },
   "visual": {
     "cameras": [
@@ -129,9 +145,9 @@
       "Arsenale detailed-site approaches first, second and third (12.350201, 45.434836, zoom 17.5, pitch 55, bearings 10, 130 and 250)"
     ],
     "closerViews": "Zoom 17.4–18 at pitch 55: the Lamierini from the north and the south, the Darsena component from the south-west, the Galeazze from the south, the strip north of the Porta Magna from the east and the south, the 1808 “Arsenale” parcels from the north and the south, and the ground north-east of the Novissima. The same close views were taken on a build with the rule switched off.",
-    "observations": "Fixed Arsenale views: the courtyard building east of the water gate (osm-20716090-6dde5f213317fa24) shows five rows of house windows in all three. Closer views: the Lamierini, the Darsena component and the Galeazze change from two rows of small windows to one row of wide bays; the walls north of the Porta Magna, on the 1808 “Arsenale” parcels and north-east of the Novissima keep house windows. Overview and boundary: no floating geometry, double roofs or missing landmarks; there was no bake, so the geometry is as the first re-check saw it."
+    "observations": "Fixed Arsenale views: the courtyard building east of the water gate (osm-20716090-6dde5f213317fa24) shows five rows of house windows in all three. Closer views: the Lamierini, the Darsena component and the Galeazze change from small, closely spaced house windows to fewer, larger industrial openings; the walls north of the Porta Magna, on the 1808 “Arsenale” parcels and north-east of the Novissima keep house windows. Overview and boundary: no floating geometry, double roofs or missing landmarks; there was no bake, so the geometry is as the first re-check saw it."
   },
-  "visibleErrors": 1,
+  "visibleErrors": 2,
   "verdict": "corrections-required",
   "checksRun": [
     "`npm test` on origin/main at 56d7add1 before the re-check: 756 pass, 0 fail.",
@@ -145,10 +161,32 @@
     "https://raw.githubusercontent.com/epfl-timemachine/venice-1808-landregister/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717/venice_1808_landregister_geometries.geojson",
     "https://raw.githubusercontent.com/epfl-timemachine/venice-1808-landregister/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717/venice_1808_landregister_textual_entries.csv",
     "https://www.infobuild.it/approfondimenti/il-progetto-di-recupero-oltre-il-dettaglio-arsenale-di-venezia/",
-    "https://api.openstreetmap.org/api/0.6/map"
+    "https://api.openstreetmap.org/api/0.6/map",
+    "https://api.openstreetmap.org/api/0.6/way/1549403561/history",
+    "https://it.wikipedia.org/wiki/Enrico_Dandolo_(S_513)",
+    "https://ateneoveneto.org/wp-content/uploads/2023/06/2.CCVIII.20.1_Menichelli.pdf"
   ],
-  "sourcesNote": "idt2-geoserver.regione.veneto.it and gaia.arpa.veneto.it reset the connection, and geoportale.comune.venezia.it and dati.venezia.it returned HTTP 403, on 29 November 2026.",
-  "bakeCorrections": [],
+  "sourcesNote": "Menichelli is Claudio Menichelli, “Le trasformazioni dell’Arsenale di Venezia durante il Regno d’Italia (1867–1885)”, Ateneo Veneto CCVIII, terza serie 20/I (2021); the page numbers are the journal’s. idt2-geoserver.regione.veneto.it and gaia.arpa.veneto.it reset the connection, and geoportale.comune.venezia.it and dati.venezia.it returned HTTP 403, on 29 November 2026.",
+  "bakeCorrections": [
+    {
+      "ids": [
+        "osm-20716090-5741f082a3b88fbe"
+      ],
+      "editions": [
+        "1997",
+        "today"
+      ],
+      "attribute": [
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "cause": "The pipeline draws the submarine S 513 Enrico Dandolo (OpenStreetMap way 1549403561, building=ship in version 1, historic=ship without a building tag since version 2 of 11 November 2026) as an 11.56 m wall with the house type.",
+      "fix": "Drop the boat from the building walls, or draw it as a vessel rather than a building, and re-bake public/city/tiles. Settle its 1997 placement from a dated source before drawing it in 1997.",
+      "evidence": "checked[4]."
+    }
+  ],
   "otherCorrections": [
     {
       "ids": [
@@ -179,7 +217,7 @@
       "owner": "F-CS",
       "bake": false,
       "cause": "castello-arsenale-precinct.json builds the precinct from the 1808 parts labelled “Cantieri” and “DR” only. The parts that the same map labels “Arsenale” (geometry 15757), “Cantieri dell’Arsenale” (15801) and “Fabrica de’ Cordami” (15821) lie inside the Arsenale walls, but the derivation does not mention them, so their 16 untagged walls in each edition keep the casa type.",
-      "fix": "Add the building and courtyard parts of 15757 and 15801 (35 parts, 3.336 ha), and the 15 parts of 15821, to the precinct, or record for any wall that keeps a house type why it does. The union then encloses the Darsena Grande, the 1808 “Cantieri” water way/3035 (3.74 ha), as a hole, and the reader’s ring test reads only outer rings. Either honour the holes or keep the parts unmerged, then update the derivation, the inspector note and the counts in test/facade-types.test.js and docs/period-city.md. Decide the four walls on the 1808 “Cantieri” water at the same time.",
+      "fix": "Add the building and courtyard parts of 15757 and 15801 (35 parts, 3.336 ha), and the 15 parts of 15821, to the precinct, or record for any wall that keeps a house type why it does. The union then encloses the 1808 “Cantieri” water way/3035 (3.74 ha) as a hole, and the reader’s ring test reads only outer rings. Either honour the holes or keep the parts unmerged, then update the derivation, the inspector note and the counts in test/facade-types.test.js and docs/period-city.md. Decide at the same time the walls with anchors on the 1808 “Cantieri” water (checked[5]), using footprint overlap rather than the anchor alone. Then use the 1880–1881 works plans for the ground the Arsenale gained after 1808 (checked[5]).",
       "evidence": "Decoded tiles at 56d7add1 and the pinned EPFL files; see checked[3]."
     }
   ],
@@ -206,8 +244,8 @@
     "reviewer": "Independent final re-check 2 · Castello (Claude)",
     "date": "2026-11-29",
     "note": {
-      "en": "As in 1997, PR #286 now draws the Lamierini shed, the 8,971 m² Darsena component and the Galeazze sheds as industrial at appearance C, and its 11 retyped walls and its trace of the 1808 parcels check out. The trace takes only the parcels labelled “Cantieri” and “DR”, so 16 untagged walls on the parcels the same map labels “Arsenale” and “Cantieri dell’Arsenale” still draw house façades, among them the 18.05 m courtyard building at the water gate in all three fixed Arsenale views. Adding those parcels is a reader change that needs no bake; the walls on ground made after 1808 stay open as recorded.",
-      "it": "Come nel 1997, con la PR #286 il capannone Lamierini, il corpo di 8.971 m² sulla darsena e le tese delle Galeazze hanno ora il tipo industriale con aspetto C, e gli 11 muri riclassificati e il tracciato delle particelle del 1808 risultano corretti. Il tracciato comprende solo le particelle «Cantieri» e «DR», quindi 16 muri senza classe sulle particelle che la stessa mappa indica come «Arsenale» e «Cantieri dell’Arsenale» hanno ancora facciate domestiche, tra cui l’edificio a corte di 18,05 m presso la porta d’acqua, visibile in tutte e tre le inquadrature fisse dell’Arsenale. Aggiungere quelle particelle è una modifica del lettore che non richiede una nuova elaborazione; i muri sul terreno formato dopo il 1808 restano aperti come registrato."
+      "en": "As in 1997, PR #286 now draws the Lamierini shed, the 8,971 m² Darsena component and the Galeazze sheds as industrial at appearance C, and its 11 retyped walls and its trace of the 1808 parcels check out. The trace takes only the parcels labelled “Cantieri” and “DR”, so 16 untagged walls on the parcels the same map labels “Arsenale”, “Cantieri dell’Arsenale” and “Fabrica de’ Cordami” still draw house façades, among them the 18.05 m courtyard building at the water gate in all three fixed Arsenale views. Adding those parcels is a reader change that needs no bake; the walls on ground made after 1808 stay open, and the submarine S 513, drawn at the Arsenale as an 11.56 m house-typed wall, needs the next bake.",
+      "it": "Come nel 1997, con la PR #286 il capannone Lamierini, il corpo di 8.971 m² sulla darsena e le tese delle Galeazze hanno ora il tipo industriale con aspetto C, e gli 11 muri riclassificati e il tracciato delle particelle del 1808 risultano corretti. Il tracciato comprende solo le particelle «Cantieri» e «DR», quindi 16 muri senza classe sulle particelle che la stessa mappa indica come «Arsenale», «Cantieri dell’Arsenale» e «Fabrica de’ Cordami» hanno ancora facciate domestiche, tra cui l’edificio a corte di 18,05 m presso la porta d’acqua, visibile in tutte e tre le inquadrature fisse dell’Arsenale. Aggiungere quelle particelle è una modifica del lettore che non richiede una nuova elaborazione; i muri sul terreno formato dopo il 1808 restano aperti, e il sottomarino S 513, disegnato all’Arsenale come un muro abitativo di 11,56 m, richiede la prossima elaborazione."
     },
     "record": "/reviews/district-audits/castello-today-independent-final-recheck-2.json"
   }
