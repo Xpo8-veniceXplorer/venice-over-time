@@ -48,13 +48,13 @@
       "finding": "The tower was the 71 m stock block with height C from OpenStreetMap’s overall height, its eaves about 14 m above the surveyed roof seat, and drew no belfry or spire.",
       "source": "san-marco-1846-independent-final-recheck.json bakeCorrections[1]",
       "fix": "I3, entries[13], cause san-giorgio-tower, applied: the 1970 model stands from 1846 with the card san-giorgio-1846-1913-campanile (PR #286).",
-      "evidence": "In slots 2–5 the tiles draw Mazzoleni’s model at every zoom from z12 to z16: the shaft to 41.7 m, the belfry to 50.7 m, the drum to the 55.5 m seat and the taper to 68.8 m (two tiers at z12, four at z13, five from z14), height_source san-giorgio-1970-local-model, CCCCDB, record k1, event san-giorgio-campanile-rebuilt. The stock 71 m and 51 m walls and their roof tiers stand only in slots 0–1. Around the tower the roofscape of slots 2–5 matches 1997 and Today (seat 888 and apex 1101 in sixteenths of a metre, 55.5 and 68.8 m), and the 72.7 m stock crown stands only in slots 0–1. The card, in English and Italian, grades CCCCDB, dates the tower to 24 December 1791 after Levi (1890) and cites sheets R0000084 and R0000083: roof seat about 56–57 m and apex about 69–70.5 m above the drawn church grades, envelopes 54–59 and 66–73 m. The model’s 55.5 and 68.8 m lie inside both envelopes, 0.5–1.5 m below the central readings, which the card puts down to the approximate local zero, so height C holds. On sheet R0000084 (CISA preview, 529 × 480 px) the drawn shaft top, belfry top and roof seat stand at 0.59, 0.71 and 0.80 of the cladding apex above the drawn grade; the model’s 41.7, 50.7 and 55.5 m are 0.61, 0.74 and 0.81 of 68.8 m. The preview’s scale bar is not legible, so the absolute readings were not measured again. The e2e case “the 1846–1913 San Giorgio crown owns clicks through the vector and mesh handoff” passed at z14.6, z15 and z17.5 in 1846, c. 1863, c. 1886 and 1913. A click on the tower’s anchor at z13 and z13.5 opened the spire card in 1846 and 1913; neighbouring pixels opened the adjoining osm-8136074602-942f7fd35913417e. At z12 the app moves the camera centre at this edge of the model and the tower is less than a pixel wide, so z12 was checked in the tiles only. At z17.5 the 1846, c. 1863 and 1913 views show the belfry and green spire, and c. 1729 the stock proxy.",
+      "evidence": "In slots 2–5 the tiles draw Mazzoleni’s model at every zoom from z12 to z16: the shaft to 41.7 m, the belfry to 50.7 m, the drum to the 55.5 m seat and the taper to 68.8 m (two tiers at z12, four at z13, five from z14), height_source san-giorgio-1970-local-model, CCCCDB, record k1, event san-giorgio-campanile-rebuilt. The stock 71 m and 51 m walls and their roof tiers stand only in slots 0–1. Around the tower the roofscape of slots 2–5 matches 1997 and Today (seat 888 and apex 1101 in sixteenths of a metre, 55.5 and 68.8 m), and the 72.7 m stock crown stands only in slots 0–1. The card, in English and Italian, grades CCCCDB, dates the tower to 24 December 1791 after Levi (1890) and cites sheets R0000084 and R0000083: roof seat about 56–57 m and apex about 69–70.5 m above the drawn church grades, envelopes 54–59 and 66–73 m. The model’s 55.5 m seat lies 0.5–1.5 m below the seat readings and its 68.8 m apex 0.2–1.7 m below the apex readings, both inside their envelopes, which the card puts down to the approximate local zero, so height C holds. On sheet R0000084 (CISA preview, 529 × 480 px) the drawn shaft top, belfry top and roof seat stand at 0.59, 0.71 and 0.80 of the cladding apex above the drawn grade; the model’s 41.7, 50.7 and 55.5 m are 0.61, 0.74 and 0.81 of 68.8 m. The preview’s scale bar is not legible, so the absolute readings were not measured again. The e2e case “the 1846–1913 San Giorgio crown owns clicks through the vector and mesh handoff” passed at z14.6, z15 and z17.5 in 1846, c. 1863, c. 1886 and 1913. A click on the tower’s anchor at z13 and z13.5 opened the spire card in 1846 and 1913; neighbouring pixels opened the adjoining osm-8136074602-942f7fd35913417e. At z12 the app moves the camera centre at this edge of the model and the tower is less than a pixel wide, so z12 was checked in the tiles only. At z17.5 the 1846, c. 1863 and 1913 views show the belfry and green spire, and c. 1729 the stock proxy.",
       "outcome": "holds"
     }
   ],
   "sameCause": {
-    "en": "bake-i3-corrections.json lists 37 same-cause rows under sameCause.kept-walls citywide (8 in 1500, 3 in c. 1729, 4 in 1846, 4 in c. 1863, 2 in c. 1886, 13 in 1913 and three that span editions) and names under exempted.kept-walls, with a reason each, the 48 wall–editions the rule leaves as they were. A seeded draw of 12 rows (run san-marco-recheck-i3-kept-walls-c7c26099) found each as recorded. The two walls kept only for a Carpaccio chimney stand at 12.4 m, period-city-kept, CCCCCC, at the height of the 1500 roof unit that covers most of them. The other ten keep their massing at height D with an m record whose estimate equals the host roof unit, parcel or Today height, and every card shows the tile grades in both languages. One sampled 1913 Santa Croce wall, osm-18047380-410130edb3059d4f, takes C from the assumption that the building persisted, as the pipeline does off the 1808 records, while the Santa Croce 1997 review grades the same outline’s 1997 position and footprint D; that is for the Santa Croce rows.",
-    "it": "bake-i3-corrections.json elenca 37 righe con la stessa causa in sameCause.kept-walls in tutta la città (8 nel 1500, 3 nel c. 1729, 4 nel 1846, 4 nel c. 1863, 2 nel c. 1886, 13 nel 1913 e tre che coprono più edizioni) e indica in exempted.kept-walls, ciascuno con il motivo, i 48 muri per edizione che la regola lascia invariati. Un’estrazione con seme di 12 righe (run san-marco-recheck-i3-kept-walls-c7c26099) le ha trovate tutte come registrato. I due muri conservati solo per un comignolo di Carpaccio sono a 12,4 m, period-city-kept, CCCCCC, all’altezza dell’unità di tetto del 1500 che ne copre la parte maggiore. Gli altri dieci conservano la volumetria con altezza D e un record m la cui stima coincide con l’unità di tetto, la particella o l’altezza odierna di riferimento, e ogni scheda mostra i gradi delle tessere in entrambe le lingue. Un muro di Santa Croce del 1913 compreso nel campione, osm-18047380-410130edb3059d4f, ha C in base all’ipotesi che l’edificio sia rimasto, come fa la pipeline fuori dai record del 1808, mentre la revisione di Santa Croce del 1997 assegna D a posizione e sagoma della stessa sagoma nel 1997; la questione spetta alle sezioni di Santa Croce."
+    "en": "bake-i3-corrections.json lists 37 same-cause rows under sameCause.kept-walls citywide (8 in 1500, 3 in c. 1729, 4 in 1846, 4 in c. 1863, 2 in c. 1886, 13 in 1913 and three that span editions) and names under exempted.kept-walls, with a reason each, the 48 wall–editions the rule leaves as they were. A seeded draw of 12 rows (run san-marco-recheck-i3-kept-walls-c7c26099) found 10 that hold and 2 that fail. The two walls kept only for a Carpaccio chimney stand at 12.4 m, period-city-kept, CCCCCC, at the height of the 1500 roof unit that covers most of them. Eight others keep their massing at height D with an m record whose estimate equals the host roof unit, parcel or Today height, and their cards show the tile grades in both languages. The two failures are Santa Croce 1913 fixed-sample walls, osm-20901570-41c26caf054b131b and osm-18047380-410130edb3059d4f (draws 4 and 22 of santa-croce-1913.json). I3 gave them position, footprint, appearance and date C, but their own audit grades every attribute D on direct evidence: 1808 buildings, courts and separate frontage units inside the outline, and aerial alignments that disagree. On a click the app opens that audit card, DDDDDD, while the grade inspection colours them from the tile’s C. The other two fixed-sample walls of that audit, osm-20804300-5652869f1f7e461d and osm-8176808360-747f362c1293cebd (draws 6 and 12), have the same cause. All four are referred to santa-croce/1913 under referredCorrections; none lies in San Marco.",
+    "it": "bake-i3-corrections.json elenca 37 righe con la stessa causa in sameCause.kept-walls in tutta la città (8 nel 1500, 3 nel c. 1729, 4 nel 1846, 4 nel c. 1863, 2 nel c. 1886, 13 nel 1913 e tre che coprono più edizioni) e indica in exempted.kept-walls, ciascuno con il motivo, i 48 muri per edizione che la regola lascia invariati. Un’estrazione con seme di 12 righe (run san-marco-recheck-i3-kept-walls-c7c26099) ne ha trovate 10 che reggono e 2 che non reggono. I due muri conservati solo per un comignolo di Carpaccio sono a 12,4 m, period-city-kept, CCCCCC, all’altezza dell’unità di tetto del 1500 che ne copre la parte maggiore. Altri otto conservano la volumetria con altezza D e un record m la cui stima coincide con l’unità di tetto, la particella o l’altezza odierna di riferimento, e le loro schede mostrano i gradi delle tessere in entrambe le lingue. I due casi non superati sono muri del campione fisso di Santa Croce del 1913, osm-20901570-41c26caf054b131b e osm-18047380-410130edb3059d4f (estrazioni 4 e 22 di santa-croce-1913.json). I3 ha assegnato loro C per posizione, sagoma, aspetto e data, ma la loro verifica assegna D a ogni attributo sulla base di riscontri diretti: edifici, corti e unità di fronte separate del 1808 entro la sagoma, e allineamenti aerei discordanti. Al clic l’app apre quella scheda di verifica, DDDDDD, mentre la consultazione per grado li colora con il C delle tessere. Gli altri due muri del campione fisso di quella verifica, osm-20804300-5652869f1f7e461d e osm-8176808360-747f362c1293cebd (estrazioni 6 e 12), hanno la stessa causa. Tutti e quattro sono rinviati a santa-croce/1913 in referredCorrections; nessuno si trova a San Marco."
   },
   "sample": {
     "run": "san-marco-recheck-i3-kept-walls-c7c26099",
@@ -100,8 +100,8 @@
       [
         "osm-20901570-41c26caf054b131b",
         "1913",
-        "11 m, m32, CCDCCC; estimate 12.4 m = parcel epfl1808-2760",
-        "holds"
+        "11 m, m32, CCDCCC; estimate 12.4 m = parcel epfl1808-2760. Draw 4 of santa-croce-1913.json grades the wall DDDDDD and the app opens that audit card on a click; position, footprint, appearance and date C overstate it",
+        "fails, referred to santa-croce/1913"
       ],
       [
         "osm-19269730-fc8d0a08642a3cab",
@@ -130,8 +130,8 @@
       [
         "osm-18047380-410130edb3059d4f",
         "1913",
-        "5 m, m16, CCDCCC; mostly off the 1808 records, estimate 14.96 m = its Today height",
-        "holds"
+        "5 m, m16, CCDCCC; mostly off the 1808 records, estimate 14.96 m = its Today height. Draw 22 of santa-croce-1913.json grades the wall DDDDDD (separate frontage units and open plots on Austrian sheet VIII, a corridor inside the outline on the 1911 photoplan) and the app opens that audit card on a click; position, footprint, appearance and date C overstate it",
+        "fails, referred to santa-croce/1913"
       ]
     ]
   },
@@ -155,10 +155,35 @@
     "Seeded draw of 12 of the 37 rows of sameCause.kept-walls in bake-i3-corrections.json, SHA-256 order of [\"citywide\", editions, run, id] as in auditPlan of scripts/evidence-audit.mjs, run `san-marco-recheck-i3-kept-walls-c7c26099`; the host share of the split roof unit measured in UTM 33N with Shapely 2.2.",
     "`scripts/review-cameras.mjs` generateReviewGallery with the plan filtered to San Marco and the Campanile di San Marco in 1500, c. 1729, 1846 and 1913 (22 images), on a local release build of c7c26099 in Chrome at 1280×800, plus the closer views listed under visual.",
     "`PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/bovolo-reader.spec.js e2e/san-luca-frontage.spec.js e2e/roof-fittings.spec.js e2e/reconstruction.spec.js`: 32 passed.",
+    "App routing of a click checked in src/app.js (showFeatureRecord sends santaCroce1913DrawIds to santaCroce1913SampleCard) and the grade-inspection colours in src/review-style.js; the four Santa Croce 1913 fixed-sample walls compared with draws 4, 6, 12 and 22 of public/reviews/district-audits/santa-croce-1913.json.",
     "Roofscape public/roofscape/540_-1080.json.gz read per slot within 90 units of the tower (the point that test/san-giorgio-1913.test.js uses).",
     "Mazzoleni sheets R0000084 and R0000083 opened at the CISA Palladio mediateca (640-px previews); the tower proportions on R0000084 measured in pixels.",
     "Click test at the tower anchor at z12, z13 and z13.5 in 1846 and 1913 on the local build.",
     "Click on the San Gallo wall at z18 in 1500–1913."
+  ],
+  "referredCorrections": [
+    {
+      "row": "santa-croce/1913",
+      "cause": "kept-walls (walls with a whole-wall audit that the app routes to it)",
+      "ids": [
+        "osm-20901570-41c26caf054b131b",
+        "osm-20804300-5652869f1f7e461d",
+        "osm-8176808360-747f362c1293cebd",
+        "osm-18047380-410130edb3059d4f"
+      ],
+      "editions": [
+        "1913"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "appearance",
+        "date"
+      ],
+      "finding": "I3 gave the four Santa Croce 1913 fixed-sample walls m records (m32, m31, m35, m16) with position, footprint, appearance and date C. Their own audit, draws 4, 6, 12 and 22 of public/reviews/district-audits/santa-croce-1913.json, grades every attribute D on direct evidence: 1808 buildings and courts inside the outlines, separate frontage units and open plots on the Austrian sheets, and aerial alignments that disagree by up to 46 m. src/app.js opens that audit card (DDDDDD) for these IDs (santaCroce1913DrawIds in src/review-reader.js), while src/review-style.js colours walls with an evidence key by the tile grade, so the grade inspection shows C. scripts/period-city-bespoke.mjs flags the district-record fallback from featureCard, which does not route these IDs, so the kept-wall rule treated them as walls without a record of their own.",
+      "change": "Treat the Santa Croce 1913 fixed-sample walls as walls with a whole-wall audit in the kept-wall rule, so that the tiles carry the audit’s grades, or exempt them as walls with their own reader record. Needs a re-bake.",
+      "blocking": "for santa-croce/1913, not for the San Marco rows"
+    }
   ],
   "registryEntry": {
     "status": "passed",
