@@ -268,6 +268,7 @@ export function mountMap(
       if (!['cadastre', 'tracings'].includes(inspection) && !insideBounds(event.lngLat.toArray(), cityModelBounds)) return
       const towerLayers = ['city-spire-overview', 'city-belfry-overview', 'city-belfry-detail']
       const normalLayers = ['city-buildings', ...towerLayers, 'city-redentore-locator', 'city-site-locator', 'city-fire-damaged-footprint', 'city-filled-streets',
+        'city-giudecca-building-roofs', 'city-giudecca-building-walls',
         'city-giudecca-building', 'city-giudecca-square', 'city-giudecca-water', 'city-giudecca-land']
       const pickVectorRoof = !inspection && ['1500', 'c1729', '1846'].includes(current.id)
       const pickLaneRoof = !inspection && ['c1863', 'c1886', '1913', '1997'].includes(current.id)

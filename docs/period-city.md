@@ -266,6 +266,59 @@ The re-checks after the final review re-bake listed what still needed a re-bake,
 - **Dorsoduro 1997 download.** [`ordinary_review.py`](../scripts/ordinary_review.py) writes the pipeline grade of every attribute that the profile grades D into the wall model of each of the 18 signed walls.
 - **The Enrico Dandolo submarine.** The stock outline under OSM way 1549403561 is the submarine S 513, a museum ship on its slipway since 2001 or 2002, after the 1997 edition. The [post-1997 inventory](../data/period-city/post-1997.json) removes it from 1500–1997. Today draws it as a plain hull to the class’s published 4.75 m beam, with no roof (roof N), no façade, no building finish in the reader and appearance D (`vessel` record).
 
+### Giudecca period mask
+
+The Giudecca lies outside the 1808 cadastre, so the bake carries its modern outlines back to 1500. [`giudecca-period-mask.json`](../data/period-city/giudecca-period-mask.json) traces each edition’s built ground on its registered plan and lists the outlines that stand on gardens, courts, open shore or water there. It also carries the retirements and grade records that the Giudecca re-checks (`giudecca-*-independent-final-recheck.json`) ask for. [`scripts/giudecca-period-mask.py`](../scripts/giudecca-period-mask.py) writes it from the city tiles; the I3 re-bake (PR #295) did not apply it, and the next re-bake (I4) does.
+
+**Registration.** Ten control features (five rio mouths on the north fondamenta, four rio junctions and the Redentore) were picked on each plan’s tiles. With the documented placement, the held-out residuals have medians of 17 m (Ughi), 29 m (1846), 45 m (c. 1863), 11 m (c. 1886) and 7 m (1913). Ughi, c. 1886 and 1913 keep that placement. 1846 takes a similarity fit (held-out median 26 m, maximum 39 m, from six controls) and c. 1863 an affine fit (14 m, maximum 34 m). Each control and its residuals are in `registration`.
+
+**Trace.** The c. 1886 and 1913 plans print built ground in red, and Ettling (c. 1863) hatches it; the script classifies those and drops Ettling’s engraved shore band. On the Ughi and 1846 engravings gardens are hatched too, so the island’s land (`LAND`) and its open ground (`OPEN`) were traced by hand. Built ground is the land outside the open ground, so water counts as open. Ughi’s south shore west of the Rio de la Croce runs into the sheet’s edge; outlines there lie off the sheet and stay unchecked.
+
+**Rule.** An outline retires when at least half of it lies on the sheet and farther from built ground than the edition’s tolerance. The tolerance is the held-out median rounded up to 5 m: 20 m for Ughi, 30 m for 1846, 15 m for c. 1863 and c. 1886, and 10 m for 1913.
+- *1913.* The 1911 Tardivo photoplan (local fits W, M and E of the 1913 audit) shows roofs over most of the western candidates: Stucky and the industrial block east of it were built after the Baedeker survey. 54 outlines it shows under a roof, or on yard, shed or shore ground that does not read as open, are kept. `photoplanKept1913` gives each one’s fit and reading. Where the 1913 audit records its own photoplan reading for a wall, that reading decides, so two of its held walls retire (cultivated ground, a bright yard or shore). The two San Biagio structures stand (`exceptions`). Fit E places the eastern tip in the water, so the 12 outlines retired there rest on Baedeker alone (cause `plan-baedeker`).
+- *1500.* De’ Barbari’s view has no geographic fit for the Giudecca. It shows the west stretch and the east stretch, from the Redentore strip to the S. Zuane Battista campanile, with walled gardens and open marsh behind the north frontage. The Auster wind head hides the middle. An outline open on Ughi retires in 1500 only outside the hidden band, between the Rio di Sant’Eufemia and the Rio del Ponte Longo (`WOODCUT_HIDDEN`, 12.3233–12.3280° E). Inside it the outline stays (`unresolved-woodcut`).
+
+**Result.**
+- *Retired by the plans:* 90 in 1500 (25 more unresolved under the clouds), 116 in c. 1729, 76 in 1846, 85 in c. 1863, 111 in c. 1886, and 48 + 12 in 1913.
+- *Retired without a plan check:* the bunker (`osm-23827960-070a460089f3ab14`, 1500–1913), the boat store (`osm-23827960-c52645f0e9d6d07d`, c. 1729–1913) and the 2 m greenhouse held at 11.6 m (`osm-7917867142-19c04422da87f907`, 1913).
+- *Held walls (`heldOutlines`):* the restored mill envelope (`osm-20804210-f6726d0537930a01`) retires in 1500–1846 and stands from c. 1886. Of the four 1913 stock walls held under review, two retire and two stand.
+
+**Bake steps (next re-bake).**
+
+1. *Retirements.* In `scripts/city-geography.py`, after the loop over `giudecca-plan-retirements.json`, read `retirements` from `giudecca-period-mask.json` the same way: each row’s `ids` retire in its `edition` (`bake.retire`, slot = index in `['1500', 'c1729', '1846', 'c1863', 'c1886', '1913']`). Rows of every cause apply.
+2. *Sources.* Register each `gradeSources` entry with `evidence.cite(id, title.en, url)`. `arpav-ctrn-edifici` is already in the bake’s `REGISTRY`, and `period-city-event-zitelle-church-built` resolves once `evidence.event` has registered the event.
+3. *Grade records.* Apply `gradeRecords` with `bake.restyle(buildings, plan)` after the last other `restyle` (the one after `evidence.write(...)`), so nothing overwrites them. Then move `evidence.write(...)` below this pass, so the new keys are serialized. `restyle` splits each wall’s runs at the planned editions (slot = index in the list above, `1997` = 6, `today` = 7), so a run that also covers other editions keeps its old properties there. It also shifts the `roof` and `ridge` tiers by the wall’s change in height.
+   - *Plan entry:* for each record, `plan[id] = {slot: (changes, height) for each listed edition}`.
+   - *`changes`:* `bake.grades(current, **{attribute: grade})` over the wall’s current grades in that edition. Add `evidence_id`: a new key for each edition, merged from the wall’s current record for that edition (`evidence.records[props['evidence_id']]`).
+   - *Building the key:* keep that record’s kind, note and every attribute’s sources and notes. Replace only the record’s attributes, with their `sources` and `note`, and register the result with `evidence.key('gz', kind, note, sources, notes)`. Untouched attributes keep their citations.
+   - *`height`:* the record’s `height` for the Zitelle (16.01 m, raised from 7.63 m, so its roof and ridge rise by 8.38 m). Otherwise the wall’s current height.
+   - *Zitelle survey metadata:* keep each edition’s pipeline `height_source`, so the reader shows the record’s height note. Set `height_method: arpav-ctrn-edifici`, `height_source_id: '2813309,2812329,2813310'` and `survey_eaves_m: 16.01`, in place of the lower-median survey ID and eaves.
+4. *Re-bake and check.* Re-bake, then run `node scripts/city-audit-tiles.mjs` and check that every listed ID is absent from its edition in the tiles. A listed ID that is still present has changed ID. In that case, re-run the script on a bake without the mask and review the diff; a bake that already applies the mask drops the retired IDs from `checks`.
+5. *Re-check.* Re-check only the rows the mask changed, from the fixed Giudecca cameras:
+   - the retired outlines of each edition, including the 1913 `plan-baedeker` row;
+   - the 1913 `keep-photoplan` outlines;
+   - the Zitelle in c. 1729–Today;
+   - the two San Biagio walls in 1913.
+
+**Done without a bake.** The 1997 Giudecca buildings are drawn from [`giudecca-1997.json`](../data/giudecca-1997.json), not from the tiles. All 93 now stand to their eaves under a flat roof cap, with height and roof C (`scripts/giudecca_1997.py`, `building_heights`). The eaves come, in order of preference, from:
+- the CTRN record of the present wall sharing the outline (61 buildings);
+- the CTRN records centred in the outline (10);
+- the Ex-Fregnan ranges’ own records (4);
+- the pipeline’s Today estimate (14);
+- the median of the Sacca Fisola estate (3);
+- for Sant’Eufemia, whose one centred record cannot be assigned to a part of the church, the lower median CTRN eaves of the city’s 24 church walls (12.12 m, record 2845238).
+
+Each card lists the CTRN records with their eaves, the one that gives the height first. The two estimates name the record that gives the median.
+
+The bake’s `dated_surfaces` writes their `height` into `public/city/giudecca-1997.geojson`. The geometry is unchanged, so the stock mask in `scripts/period_city/modern.py` is too.
+
+**Open.**
+- *Zitelle.* The church body and dome are not drawn. OpenStreetMap and the provincial buildings layer map the complex as one polygon, and the Palladio Museum catalogue holds no survey. ARPAV’s CTRN service, which holds the body’s polygon (record 2813366), refused connections on 29 November 2026. The record keeps the exact request (`sources.arpav-ctrn-edifici.zitelleRequest`). Its roof stays D until the polygon and a measured dome size are found.
+- *Off the sheets.* 31 outlines lie off Ettling’s sheet in c. 1863 and 16 off Baedeker’s in 1913; Ughi’s south-west shore runs into its sheet’s edge. These stay unchecked.
+- *1500 under the clouds.* 25 outlines that Ughi shows on open ground stand in 1500 because the woodcut hides their stretch.
+- *Tolerances.* The 1846 tolerance (30 m) keeps modern outlines that stand inside garden blocks narrower than about 60 m. More controls on that plan would narrow it.
+- *Ponds.* The modern water layer draws two garden ponds (OSM 1232459025 and 1232459031, `class: lake`) in every edition. A filter on those two IDs in the citywide `city-water` layer would remove them; that layer is outside this change.
+
 ### Known conflicts and decisions
 
 - **Arsenale Piemonte dock, 1913.** Kept as baked. The event defaults to *before*, but the reviewed Castello 1913 inspector record grades the modern slot D and leaves the 1903–17 works open. Changing the land and water needs a dated record of the works.

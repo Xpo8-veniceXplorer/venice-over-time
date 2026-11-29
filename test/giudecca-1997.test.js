@@ -7,6 +7,8 @@ import { areaReview } from '../src/area-review.js'
 import { coverageFor, evidenceGrade, evidenceSources, featureEvidence } from '../src/city-evidence.js'
 import { cityStyle } from '../src/city-style.js'
 import { giudeccaWaterURL } from '../src/giudecca-water.js'
+import listed from '../data/giudecca-1997-sources.json' with { type: 'json' }
+import { ctrnId, giudeccaSources, osmId } from '../src/giudecca-1997-sources.js'
 import { featureCard } from '../src/review-reader.js'
 
 globalThis.location ??= new URL('https://example.com')
@@ -22,15 +24,38 @@ test('all approved Giudecca forms keep exact geometry, one edition, and bilingua
     assert.deepEqual(baked.properties, {
       id, first: 6, last: 6, kind: 'giudecca-' + p.kind,
       ...Object.fromEntries(Object.entries(p.grades).map(([attr, grade]) => ['grade_' + attr, grade])),
+      ...(p.heightM != null ? { height: p.heightM, base: 0 } : {}),
     })
-    assert.equal(p.heightM, null, id)
-    assert.equal(p.roof, null, id)
+    if (p.kind !== 'building') {
+      assert.equal(p.heightM, null, id)
+      assert.equal(p.roof, null, id)
+    } else {
+      assert.ok(p.heightM > 4 && p.heightM < 25, id)
+      assert.equal(p.roof, 'flat-cap', id)
+      assert.equal(p.grades.height, 'C', id)
+      assert.equal(p.grades.roof, 'C', id)
+    }
     const record = featureEvidence('1997', id)
     assert.equal(record.note.en, p.observation, id)
     assert.ok(record.note.it, id)
     assert.equal(featureEvidence('1913', id), undefined, id)
     assert.equal(featureEvidence('today', id), undefined, id)
     assert.deepEqual(Object.fromEntries(Object.entries(record.attributes).map(([attr, { grade }]) => [attr, grade])), p.grades, id)
+    if (p.heightM != null) {
+      // The height card names its CTRN records, or the estimate it falls back to, in both languages.
+      // The first record listed gives the height; the card lists every record with its eaves.
+      if (p.heightSource !== 'block') assert.equal(p.heightRecords?.[0][1] ?? p.heightM, p.heightM, id)
+      if (p.heightSource !== 'levels') assert.ok(p.heightRecords?.length, id)
+      for (const [record, eaves] of p.heightRecords ?? []) {
+        assert.ok(record && record.length > 0, id)
+        assert.ok(featureEvidence('1997', id).attributes.height.note.en.includes(`${record} (${eaves} m)`), id)
+        assert.ok(featureEvidence('1997', id).attributes.height.sourceIds.includes('giudecca-ctrn-' + record), id)
+      }
+      assert.ok(['own', 'wall', 'centred', 'levels', 'block', 'church', 'group'].includes(p.heightSource), id)
+      assert.ok(record.attributes.height.note.it.includes(String(p.heightM).replace('.', ',') + ' m'), id)
+      assert.ok(record.attributes.height.sourceIds.length > 0, id)
+      assert.match(record.attributes.roof.note.en, /flat cap at the eaves/)
+    }
     for (const sourceId of record.sourceIds) {
       assert.match(evidenceSources[sourceId].url, /^https:\/\//, id)
     }
@@ -56,13 +81,28 @@ test('all approved Giudecca forms keep exact geometry, one edition, and bilingua
   }
 })
 
-test('the normal scene and grade modes use dated Giudecca base tiles and flat forms', () => {
+test('the startup source registry lists every OSM way and CTRN record the 1997 forms cite', () => {
+  const ways = new Map(approved.features.flatMap(({ properties: p }) => (p.osm ?? []).map(way => [osmId(way), way])))
+  const surveys = new Set(approved.features.flatMap(({ properties: p }) =>
+    [...(p.ctrnId ? [String(p.ctrnId)] : []), ...(p.heightRecords ?? []).map(([id]) => id)]))
+  assert.deepEqual(new Set(listed.osm.map(osmId)), new Set(ways.keys()))
+  assert.deepEqual(new Set(listed.ctrn), surveys)
+  for (const [id, way] of ways) assert.equal(giudeccaSources[id].url, way.url, id)
+  for (const id of surveys) assert.equal(giudeccaSources[ctrnId(id)].url, 'https://gaia.arpa.veneto.it/layers/geonode:v_edifici', id)
+})
+
+test('the normal scene and grade modes use dated Giudecca base tiles, flat surfaces and extruded buildings', () => {
   for (const grade of ['', 'position', 'footprint', 'height', 'roof', 'appearance', 'date']) {
     const style = cityStyle('1997', { grade })
     assert.deepEqual(validateStyleMin(style), [], grade)
     const layers = style.layers.filter(layer => layer.source === 'giudecca-surfaces')
-    assert.equal(layers.length, 4)
-    assert.ok(layers.every(layer => layer.type === 'fill'))
+    assert.deepEqual(layers.map(layer => [layer.id, layer.type]), [
+      ['city-giudecca-land', 'fill'], ['city-giudecca-water', 'fill'], ['city-giudecca-square', 'fill'],
+      ['city-giudecca-building', 'fill'], ['city-giudecca-building-walls', 'fill-extrusion'],
+      ['city-giudecca-building-roofs', 'fill-extrusion'],
+    ], grade)
+    const ids = style.layers.map(layer => layer.id)
+    assert.equal(ids.indexOf('city-giudecca-building-walls'), ids.indexOf('city-buildings') + 1)
     assert.equal(style.layers.find(layer => layer.id === 'city-water').source, 'giudecca-water')
   }
   for (const [era, options] of [['1913', {}], ['today', {}], ['1997', { tracings: true }], ['1997', { cadastre: true }]]) {
