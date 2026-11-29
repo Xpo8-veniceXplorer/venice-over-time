@@ -9,6 +9,9 @@
     "period-city-1997",
     "period-city-today"
   ],
+  "parcelHeightSources": [
+    "epfl-1808-parcels"
+  ],
   "review": [
     "public/reviews/district-audits/castello-1997-independent-final.json#bakeCorrections[1]",
     "public/reviews/district-audits/castello-today-independent-final.json#bakeCorrections[1]",
@@ -16,8 +19,8 @@
     "public/reviews/district-audits/castello-today-independent-final-recheck-2.json#otherCorrections[0]"
   ],
   "note": {
-    "en": "The 1997 and Today pipeline gives an untagged component a house type unless OpenStreetMap places it in port or industrial land, and OpenStreetMap maps no port or industrial land use over the Arsenale at the pinned 2026-11-15 timestamp. The reader therefore gives the industrial type to a 1997 or Today pipeline wall that the tiles type as a house when its anchor lies inside the Arsenale precinct of the 1808 register, when most of its footprint does, when it stands on a basin the register maps as shipyard water, or when it is a named Arsenale shed. Each wall decided by footprint, basin or name is listed below. Inside the precinct the pipeline matches no OpenStreetMap housing tag. The industrial type is a typology inference (appearance C); the wall heights, roofs and grades in the tiles are unchanged.",
-    "it": "La pipeline del 1997 e di oggi assegna un tipo abitativo a un corpo senza classe, salvo che OpenStreetMap lo collochi in un’area portuale o industriale, e OpenStreetMap non mappa alcuna destinazione d’uso portuale o industriale sull’Arsenale alla data fissata del 15 novembre 2026. Il lettore assegna quindi il tipo industriale a un muro della pipeline del 1997 o di oggi a cui le tessere danno un tipo abitativo, quando il suo punto di riferimento ricade nel recinto dell’Arsenale del catasto del 1808, quando vi ricade la maggior parte della sua impronta, quando sorge su una darsena che il catasto registra come acqua dei cantieri oppure quando è un capannone dell’Arsenale indicato per nome. Ogni muro deciso per impronta, darsena o nome è elencato sotto. Nel recinto la pipeline non trova alcun tag abitativo di OpenStreetMap. Il tipo industriale è una deduzione tipologica (aspetto C); altezze, coperture e gradi dei muri nelle tessere restano invariati."
+    "en": "The 1997 and Today pipeline gives an untagged component a house type unless OpenStreetMap places it in port or industrial land, and OpenStreetMap maps no port or industrial land use over the Arsenale at the pinned 2026-11-15 timestamp. The reader therefore gives the industrial type to a 1997 or Today pipeline wall that the tiles type as a house when its anchor lies inside the Arsenale precinct of the 1808 register, when most of its footprint does, when it stands on a basin the register maps as shipyard water, or when it is a named Arsenale shed. Each wall decided by footprint, basin or name is listed below. Inside the precinct the pipeline matches no OpenStreetMap housing tag. The industrial type is a typology inference (appearance C); the wall heights, roofs and grades in the tiles are unchanged. In 1846–1913 the parcel pipeline gives the 1808 parcels of the same precinct house types inferred from their area, shape, eaves and frontage, so the reader gives the industrial type to a parcel wall whose anchor lies inside the precinct, also at appearance C.",
+    "it": "La pipeline del 1997 e di oggi assegna un tipo abitativo a un corpo senza classe, salvo che OpenStreetMap lo collochi in un’area portuale o industriale, e OpenStreetMap non mappa alcuna destinazione d’uso portuale o industriale sull’Arsenale alla data fissata del 15 novembre 2026. Il lettore assegna quindi il tipo industriale a un muro della pipeline del 1997 o di oggi a cui le tessere danno un tipo abitativo, quando il suo punto di riferimento ricade nel recinto dell’Arsenale del catasto del 1808, quando vi ricade la maggior parte della sua impronta, quando sorge su una darsena che il catasto registra come acqua dei cantieri oppure quando è un capannone dell’Arsenale indicato per nome. Ogni muro deciso per impronta, darsena o nome è elencato sotto. Nel recinto la pipeline non trova alcun tag abitativo di OpenStreetMap. Il tipo industriale è una deduzione tipologica (aspetto C); altezze, coperture e gradi dei muri nelle tessere restano invariati. Nel 1846–1913 la pipeline delle particelle assegna alle particelle del 1808 dello stesso recinto tipi abitativi desunti da superficie, forma, gronda e fronte, perciò il lettore assegna il tipo industriale a un muro di particella il cui punto di riferimento ricade nel recinto, anch’esso con aspetto C."
   },
   "precinct": {
     "sourceId": "domestic-1808-sommarioni",
@@ -298,18 +301,20 @@
     },
     {
       "id": "galeazze-ruins-roof",
-      "en": "osm-20716090-99b92ecc6e633c1b covers the Galeazze sheds, which OpenStreetMap way 438281062 (v3) tags building=ruins. The reader now draws it with the industrial type, but the tiles still give it a closed roof at the CTRN block median. Whether the sheds were roofed in 1997 and Today needs a dated photograph before the bake changes the roof.",
-      "it": "osm-20716090-99b92ecc6e633c1b comprende le tese delle Galeazze, che la way 438281062 di OpenStreetMap (v3) indica come building=ruins. Il lettore le disegna ora con il tipo industriale, ma le tessere danno ancora una copertura chiusa alla mediana CTRN dell’isolato. Prima che la rielaborazione modifichi la copertura occorre una fotografia datata che mostri se le tese erano coperte nel 1997 e oggi."
+      "roofIds": [
+        "osm-20716090-99b92ecc6e633c1b"
+      ],
+      "roofNote": {
+        "en": "No dated photograph shows whether the Galeazze sheds, which OpenStreetMap tags as ruins, were roofed in this edition, so the closed roof is a placeholder (D).",
+        "it": "Nessuna fotografia datata mostra se le tese delle Galeazze, che OpenStreetMap indica come rovine, fossero coperte in questa edizione, perciò la copertura chiusa è provvisoria (D)."
+      },
+      "en": "osm-20716090-99b92ecc6e633c1b covers the Galeazze sheds, which OpenStreetMap way 438281062 (v3) tags building=ruins. The reader draws it with the industrial type, but the tiles still give it a closed roof at the CTRN block median. No dated photograph shows whether the sheds were roofed in 1997 and Today, so the inspector and the roof review view grade that roof D, a placeholder, until one is found and the bake changes the roof.",
+      "it": "osm-20716090-99b92ecc6e633c1b comprende le tese delle Galeazze, che la way 438281062 di OpenStreetMap (v3) indica come building=ruins. Il lettore le disegna con il tipo industriale, ma le tessere danno ancora una copertura chiusa alla mediana CTRN dell’isolato. Nessuna fotografia datata mostra se le tese erano coperte nel 1997 e oggi, perciò l’ispettore e la vista di revisione della copertura assegnano a quella copertura il grado D, provvisorio, finché non se ne trova una e la rielaborazione modifica la copertura."
     },
     {
       "id": "lamierini-before-1997",
       "en": "The tiles also draw osm-20716090-71004bbe9c51b817 in 1500–1913 under the typology carry-back, on ground the 1808 register maps as lagoon water (relation/1098 of the EPFL geometries), so it did not stand in 1808. Its construction date is open: the cited account calls the Lamierini an industrial building “costruito nel secolo scorso” but also dates the four buildings of the Thetis project to the sixteenth to nineteenth centuries. Retiring it before a dated record is a bake change outside this record.",
       "it": "Le tessere disegnano osm-20716090-71004bbe9c51b817 anche nel 1500–1913 con il riporto tipologico, su un terreno che il catasto del 1808 registra come acqua della laguna (relation/1098 delle geometrie EPFL): nel 1808 quindi non c’era. La data di costruzione resta aperta: il resoconto citato definisce i Lamierini un manufatto di archeologia industriale «costruito nel secolo scorso», ma data al XVI–XIX secolo i quattro edifici del progetto Thetis. Ritirarlo prima di un riscontro datato è una modifica della rielaborazione che esula da questo record."
-    },
-    {
-      "id": "earlier-editions",
-      "en": "In 1846–1913 the 1808 “Cantieri” parcels inside the same precinct take house types from the parcel pipeline (for example epfl1808-15800-way-2286, palazzo). This record covers the 1997 and Today pipeline only.",
-      "it": "Nel 1846–1913 le particelle «Cantieri» del 1808 nello stesso recinto ricevono tipi abitativi dalla pipeline delle particelle (per esempio epfl1808-15800-way-2286, palazzo). Questo record riguarda solo la pipeline del 1997 e di oggi."
     }
   ]
 }

@@ -1,0 +1,220 @@
+{
+  "area": "castello",
+  "edition": "1997",
+  "key": "castello/1997",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final re-check after I3 · Castello (Claude)",
+  "date": "2026-11-29",
+  "record": "/reviews/district-audits/castello-1997-independent-final-recheck-i3.json",
+  "note": {
+    "en": "The submarine S 513 no longer draws in 1997: the earliest dated statement puts it at the Arsenale from 2001, so leaving it out matches the evidence. The 30 Arsenale walls typed as workshops, 19 of them by PR #294, still take that type and I3 left them unchanged. The 32 walls that the precinct record leaves open drew house façades graded C with no source for their use, and the Galeazze sheds, which OpenStreetMap tags as ruins, a closed roof graded C; this re-check grades both D, a placeholder.",
+    "it": "Il sommergibile S 513 non è più disegnato nel 1997: la prima attestazione datata lo colloca all’Arsenale dal 2001, quindi la sua assenza è coerente con le fonti. I 30 muri dell’Arsenale classificati come officine, 19 dei quali dalla PR #294, mantengono quel tipo e I3 non li ha modificati. I 32 muri che il record del recinto lascia aperti mostravano facciate abitative di grado C senza alcuna fonte sul loro uso, e le tese delle Galeazze, che OpenStreetMap indica come rovine, una copertura chiusa di grado C; questa riverifica assegna a entrambe il grado D, provvisorio."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 after the I3 bake (PR #295, merge c7c26099), by a Claude agent that built neither the row, PR #286, PR #294 nor I3, and wrote none of its earlier reviews. It covers the item the second re-check left failing, the submarine S 513, the walls PR #294 retyped for that record’s otherCorrections[0], and the grades of the walls the precinct record leaves open, and, after the first round of the independent review, the Galeazze roof, with no fresh sample. Walls were decoded from the shipped tiles at c7c26099 and at the I3 base 3b3e5a3a, resolved with the reader’s own facadeTypeFor(), typeFacadeEligible(), typeFacadeFor() and featureCard(), and viewed from the fixed cameras and closer views on a local release build.",
+    "it": "Una riverifica secondo la regola 4 del proprietario dopo la rigenerazione I3 (PR #295, merge c7c26099), svolta da un agente Claude che non ha costruito né la sezione né la PR #286 né la PR #294 né I3, e non ha scritto nessuna delle sue revisioni precedenti. Riguarda il punto che la seconda riverifica aveva lasciato non confermato, il sommergibile S 513, i muri che la PR #294 ha riclassificato per gli otherCorrections[0] di quel record e i gradi dei muri che il record del recinto lascia aperti, e, dopo il primo turno della revisione indipendente, la copertura delle Galeazze, senza un nuovo campione. I muri sono stati decodificati dai tasselli pubblicati a c7c26099 e alla base di I3 3b3e5a3a, risolti con le funzioni del lettore facadeTypeFor(), typeFacadeEligible(), typeFacadeFor() e featureCard(), e osservati dalle inquadrature fisse e da viste ravvicinate su una build locale."
+  },
+  "reviewedHead": "c7c26099d9e23b6963da3a492c3e1a7ade0d037e",
+  "rechecks": "/reviews/district-audits/castello-1997-independent-final-recheck-2.json",
+  "originalRecord": "/reviews/district-audits/castello-1997-independent-final.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i3-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "osm-20716090-5741f082a3b88fbe"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "finding": "The submarine S 513 Enrico Dandolo drew as an 11.56 m wall with a house façade.",
+      "source": "/reviews/district-audits/castello-1997-independent-final-recheck-2.json checked[4] and bakeCorrections[0]",
+      "fix": "PR #295 (I3), cause submarine: data/period-city/post-1997.json omits the boat from 1500–1997, and Today draws it as a plain hull under a vessel record.",
+      "evidence": "No tier of the wall draws in 1997 at c7c26099 (at 3b3e5a3a it drew 11.56 m, CCCCCC, with a house façade), and no other wall stands on its 157.5 m² footprint; the closer views show the slipway open. The sources agree that the boat was decommissioned on 30 September 1996 (it.wikipedia; the S 513 row of the en.wikipedia Toti-class table). The earliest dated statement of its display at the Arsenale is 2001 (QDPnews, 4 June 2024: “esposto dal 2001 all’Arsenale di Venezia”), against 2002 in it.wikipedia without a source. No source places it at the Arsenale on 17 September 1997, so leaving it out holds.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-20716090-5298918623ef803e",
+        "osm-20716090-e8695b285a08cebc",
+        "osm-20716090-c00f9a7b8f3179ec",
+        "osm-20716090-ba57bf9f070f2aef",
+        "osm-20716090-6dde5f213317fa24",
+        "osm-19269730-bb6f46fe62958b7f",
+        "osm-20716090-f8645205d3d107ca",
+        "osm-20716090-7a543804c8333e71",
+        "osm-20716090-c5bb0b2aa33addd7",
+        "osm-20716090-b98bb714826e44c4",
+        "osm-20716090-11157d2b4a10fc1b",
+        "osm-20716090-4a666b5432b327fd",
+        "osm-20716090-700dc670681af4fd",
+        "osm-20716090-a2c039cdb54e0fcc",
+        "osm-20716090-de063b633d7f49f3",
+        "osm-20716090-9e003feaf8844b1a",
+        "osm-20716090-87554dd1f3c183a7",
+        "osm-20716090-a1da50a6870f6be8",
+        "osm-20716090-efebd6483157eb08"
+      ],
+      "attributes": [
+        "appearance"
+      ],
+      "finding": "Do the walls PR #294 retyped for otherCorrections[0] of the second re-check hold after I3, 19 in each edition and 30 Arsenale walls in all?",
+      "source": "/reviews/district-audits/castello-1997-independent-final-recheck-2.json otherCorrections[0]; PR #294",
+      "fix": "PR #294 (merge 3b3e5a3a), reader only: the precinct adds the 1808 “Cantieri dell’Arsenale”, “Arsenale” and “Fabrica de’ Cordami” parts, and the record lists one wall decided by footprint and two on the basin.",
+      "evidence": "Every 1997 wall decoded from the zoom-16 tiles between 12.344 and 12.364 E and 45.430 and 45.442 N (886 walls) was run through facadeTypeFor(). Exactly 30 resolve to an Arsenale basis (26 arsenale-1808, 2 arsenale-basin, 1 arsenale-footprint, 1 arsenale-shed), all at base 0, eligible for a generated façade and drawn with the industrial type. They are the 11 walls of PR #286, the 16 walls of otherCorrections[0] and the three walls the record decides by footprint and basin, so 19 are new with PR #294. The same run on the tiles of 3b3e5a3a gives the same 30 IDs, so I3 left them unchanged. In the three fixed Arsenale views the courtyard building at the water gate draws the industrial openings.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-20716090-13c24a0e13a39ccd",
+        "osm-20716090-141a2097d1875db3",
+        "osm-20716090-2c0cd5e783dc7b94",
+        "osm-20716090-30020d0c9e01e20b",
+        "osm-20716090-37d80b74521ccf3c",
+        "osm-20716090-39f44a439bff5973",
+        "osm-20716090-4189d7377ea4b2c6",
+        "osm-20716090-42767af45ee91f42",
+        "osm-20716090-4369f283e2df1a34",
+        "osm-20716090-525534178f4efcc6",
+        "osm-20716090-58e9a2a9e5507597",
+        "osm-20716090-606f1558f90fd230",
+        "osm-20716090-63792b70eaf07057",
+        "osm-20716090-6602486a8f00629c",
+        "osm-20716090-7285edfe96bc35c9",
+        "osm-20716090-7b5314d0fd24c3f7",
+        "osm-20716090-822d8d7387371ca3",
+        "osm-20716090-8c673c58ce1af241",
+        "osm-20716090-9210602d97ccbe7f",
+        "osm-20716090-9376fe06800942ce",
+        "osm-20716090-9d9fea1bc32921d6",
+        "osm-20716090-a2a7dca8fcefb30c",
+        "osm-20716090-b414dfdbf861680b",
+        "osm-20716090-c9b4341abd432358",
+        "osm-20716090-cd87d0fde873d0ec",
+        "osm-20716090-e45f22c17e8d8252",
+        "osm-20716090-e8c9080782e40c98",
+        "osm-20716090-f004040b8edeef5e",
+        "osm-20716090-2407f596361d7b95",
+        "osm-20716090-b3199d0e77227ba8",
+        "osm-20716090-e6a9746b489478c7",
+        "osm-20716090-c262accf95cabd37"
+      ],
+      "attributes": [
+        "appearance"
+      ],
+      "finding": "Do the walls the precinct record leaves open carry a grade their evidence supports? These are 28 walls on the 1808 lagoon north and east of the Novissima (post-1808-ground), three on the San Daniele parcels (san-daniele-parcels) and one on the 1808 “Cantieri” water beside the submarine (cantieri-water-wall).",
+      "source": "data/district-work/castello-arsenale-precinct.json open; /reviews/district-audits/castello-1997-independent-final-recheck-2.json checked[5]",
+      "fix": "Made with this re-check, reader only (src/facade-types.js, src/review-style.js): the inspector grades the façade type and the appearance of these walls D with the reason, and the appearance review view colours them D.",
+      "evidence": "At c7c26099 the tiles type all 32 casa with appearance C, and the card read “House (casa) · C · Inferred”, citing Trincanato’s and Maretto’s studies of the Venetian house, with an appearance row at C citing the domestic typology study. The precinct record itself says that all are building=yes in OpenStreetMap with no use tag, that no reachable dated source gives their use, and that by eye fig. 16 of Menichelli’s 1880–81 works plans leaves the strip north of the Novissima outside the dry-dock enclosure, so not all stood on Arsenale ground. The house type is therefore only the pipeline’s fallback, and neither the buildings’ type nor their neighbours, which are shipyard sheds, support it, so C overstated the evidence. With the reader change the card reads “House (casa) · D · Placeholder” and “Casa · D · Segnaposto”, the appearance row reads D with the reason in both languages, and the appearance review view shows the 32 walls in the D colour while the retyped workshops stay C. The façade still draws as a house and the tiles keep C. test/facade-types.test.js covers all 32 walls in 1997 and Today, and a retyped workshop and a house just outside the precinct keep C.",
+      "outcome": "holds",
+      "decision": "With the grade lowered to match the evidence, these walls hold as recorded evidence limits. Deciding their use needs the full-resolution 1880–81 works plans (archive-reproduction, a request for a person)."
+    },
+    {
+      "ids": [
+        "osm-20716090-99b92ecc6e633c1b"
+      ],
+      "attributes": [
+        "roof"
+      ],
+      "finding": "The Galeazze sheds, which OpenStreetMap way 438281062 (v3) tags building=ruins, draw a closed roof graded C, although the first re-check’s correction asked for a dated photograph before giving them a roof. Raised by the independent review.",
+      "source": "/reviews/district-audits/castello-1997-independent-final-recheck.json bakeCorrections[0] (fix); data/district-work/castello-arsenale-precinct.json open[galeazze-ruins-roof]; independent review of PR #298, round 1",
+      "fix": "Made with this re-check, reader only (src/pipeline-evidence.js, src/review-style.js, with roofIds and roofNote in data/district-work/castello-arsenale-precinct.json): the inspector grades the roof D with the reason, and the roof review view colours it D.",
+      "evidence": "At c7c26099 the wall and roof tiers carry roof grade C, the generic roof of the modern pipeline at the CTRN block median, and no dated photograph of the sheds in 1997 is cited for it; the only specific evidence, the ruins tag, argues against a closed roof. With the reader change the wall and roof cards read “Roof · D · Placeholder” and “Tetto · D · Segnaposto” with the reason in both languages, and the roof review view shows the sheds in the D colour while the retyped workshop beside them keeps C. The tiles keep C. test/facade-types.test.js covers both tiers in 1997 and Today.",
+      "outcome": "holds",
+      "decision": "With the roof graded as a placeholder, it holds as a recorded evidence limit until a dated photograph decides it."
+    }
+  ],
+  "sameCause": {
+    "en": "bake-i3-corrections.json lists no sameCause entries for the submarine. Its entry changes the wall in every edition, the 1808 “Cantieri” part epfl1808-15800-way-2287 in 1846–1913 and its roof unit in 1500 and c. 1729, which no longer have a notch where the storey-rule wall stood; in 1846–1913 the part grows by 74.3 m², stays inside its 1808 outline and overlaps no other wall. No other wall in the Arsenale tiles carries a vessel record or a published-beam height. For the Arsenale typing, the 30 walls above are every wall the reader retypes, and the 32 open walls are every wall the precinct record names as open.",
+    "it": "bake-i3-corrections.json non elenca voci sameCause per il sommergibile. La sua voce modifica il muro in ogni edizione, la parte «Cantieri» del 1808 epfl1808-15800-way-2287 nel 1846–1913 e la sua unità di tetto nel 1500 e nel 1729 circa, che non hanno più un incavo dove sorgeva il muro della regola dei piani; nel 1846–1913 la parte cresce di 74,3 m², resta entro la sua sagoma del 1808 e non si sovrappone ad altri muri. Nessun altro muro nei tasselli dell’Arsenale ha una scheda di imbarcazione o un’altezza dalla larghezza pubblicata. Per la classificazione dell’Arsenale, i 30 muri sopra sono tutti i muri che il lettore riclassifica, e i 32 muri aperti sono tutti i muri che il record del recinto indica come aperti."
+  },
+  "visual": {
+    "cameras": [
+      "Castello district overview (12.3528, 45.4355, zoom 14.3, pitch 35, bearing 88)",
+      "Castello boundary approach (12.3414, 45.43433, zoom 16.6, pitch 52, bearing 5)",
+      "Arsenale detailed-site approaches first, second and third (12.350201, 45.434836, zoom 17.5, pitch 55, bearings 10, 130 and 250)"
+    ],
+    "closerViews": "Zoom 18: the submarine’s slipway from above and from the north-west at pitch 50; zoom 17.8: the slipway from the south and the east. The appearance review view over the ground north-east of the Novissima (12.357, 45.4378, zoom 16.8, pitch 45) and the roof review view over the Galeazze (12.35246, 45.4378, zoom 17.6, pitch 50) on release builds before and after the reader change.",
+    "observations": "Fixed views: the gate, the water-gate towers, the bridges and the basin; the courtyard building at the water gate draws the industrial openings; no floating geometry, double roofs or missing landmarks. Closer views: the slipway is open, with no wall where the submarine stood. In the appearance review view the 32 open walls change from C to D, and the retyped workshops stay C; in the roof review view the Galeazze roof changes from C to D."
+  },
+  "visibleErrors": 0,
+  "checksRun": [
+    "`npm test` on origin/main at c7c26099 before the re-check: 764 pass, 0 fail. On the branch after the review fixes: lint and typecheck pass, `npm test` 766 pass, 0 fail, and `npm run build` passes.",
+    "All 1997 walls of the zoom-16 city tiles between 12.344 and 12.364 E and 45.430 and 45.442 N decoded with @mapbox/vector-tile at c7c26099 and at 3b3e5a3a, and resolved with facadeTypeFor(), typeFacadeEligible() and typeFacadeFor() from src/facade-types.js.",
+    "featureCard() rendered in English and Italian for the submarine in Today, osm-20716090-13c24a0e13a39ccd and osm-20716090-c262accf95cabd37, before and after the reader change.",
+    "Footprint overlaps in UTM 33N with Shapely 2.2.0 and pyproj 3.8.0.",
+    "scripts/review-cameras.mjs generateReviewGallery on a local release build of c7c26099 in Chrome 158 at 1280 × 800: the Castello and Arsenale cameras for 1846–Today and closer views of the slipway, 73 images, no capture errors; the appearance review view captured on release builds before and after the reader change.",
+    "PLAYWRIGHT_CHROMIUM_CHANNEL=chrome: e2e/reconstruction.spec.js, e2e/viewer.spec.js and e2e/scene-interaction.spec.js on the branch, 60 passed."
+  ],
+  "sourcesOpened": [
+    "https://www.qdpnews.it/comuni/venezia/a-bordo-del-dandolo-il-sommergibile-utilizzato-durante-la-guerra-fredda-contro-le-minacce-nucleari/",
+    "https://it.wikipedia.org/wiki/Enrico_Dandolo_(S_513)",
+    "https://en.wikipedia.org/wiki/Toti-class_submarine"
+  ],
+  "followUps": [
+    {
+      "ids": [
+        "osm-20716090-13c24a0e13a39ccd",
+        "osm-20716090-141a2097d1875db3",
+        "osm-20716090-2c0cd5e783dc7b94",
+        "osm-20716090-30020d0c9e01e20b",
+        "osm-20716090-37d80b74521ccf3c",
+        "osm-20716090-39f44a439bff5973",
+        "osm-20716090-4189d7377ea4b2c6",
+        "osm-20716090-42767af45ee91f42",
+        "osm-20716090-4369f283e2df1a34",
+        "osm-20716090-525534178f4efcc6",
+        "osm-20716090-58e9a2a9e5507597",
+        "osm-20716090-606f1558f90fd230",
+        "osm-20716090-63792b70eaf07057",
+        "osm-20716090-6602486a8f00629c",
+        "osm-20716090-7285edfe96bc35c9",
+        "osm-20716090-7b5314d0fd24c3f7",
+        "osm-20716090-822d8d7387371ca3",
+        "osm-20716090-8c673c58ce1af241",
+        "osm-20716090-9210602d97ccbe7f",
+        "osm-20716090-9376fe06800942ce",
+        "osm-20716090-9d9fea1bc32921d6",
+        "osm-20716090-a2a7dca8fcefb30c",
+        "osm-20716090-b414dfdbf861680b",
+        "osm-20716090-c9b4341abd432358",
+        "osm-20716090-cd87d0fde873d0ec",
+        "osm-20716090-e45f22c17e8d8252",
+        "osm-20716090-e8c9080782e40c98",
+        "osm-20716090-f004040b8edeef5e",
+        "osm-20716090-2407f596361d7b95",
+        "osm-20716090-b3199d0e77227ba8",
+        "osm-20716090-e6a9746b489478c7",
+        "osm-20716090-c262accf95cabd37"
+      ],
+      "severity": "next bake",
+      "note": "The tiles still carry appearance_grade C on the 32 open walls, which the reader and the review view grade D. Write D into the tiles at the next bake, or retype a wall once a dated source gives its use."
+    },
+    {
+      "ids": [
+        "osm-20716090-99b92ecc6e633c1b"
+      ],
+      "severity": "next bake",
+      "note": "The tiles still carry roof_grade C and a closed roof on the Galeazze sheds, which the reader and the roof review view grade D. Write D into the tiles at the next bake, or change the roof once a dated photograph shows it."
+    },
+    {
+      "ids": [],
+      "severity": "person",
+      "note": "Full-resolution reproductions of the Arsenale works plans at 31 December 1880 and 1881 (ISCAG, EM 14/A 951 and 952; precinct record, archive-reproduction) are still needed to decide the 28 lagoon walls and the three San Daniele walls."
+    }
+  ],
+  "verdict": "passed",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final re-check after I3 · Castello (Claude)",
+    "date": "2026-11-29",
+    "note": {
+      "en": "The submarine S 513 no longer draws in 1997: the earliest dated statement puts it at the Arsenale from 2001, so leaving it out matches the evidence. The 30 Arsenale walls typed as workshops, 19 of them by PR #294, still take that type and I3 left them unchanged. The 32 walls that the precinct record leaves open drew house façades graded C with no source for their use, and the Galeazze sheds, which OpenStreetMap tags as ruins, a closed roof graded C; this re-check grades both D, a placeholder.",
+      "it": "Il sommergibile S 513 non è più disegnato nel 1997: la prima attestazione datata lo colloca all’Arsenale dal 2001, quindi la sua assenza è coerente con le fonti. I 30 muri dell’Arsenale classificati come officine, 19 dei quali dalla PR #294, mantengono quel tipo e I3 non li ha modificati. I 32 muri che il record del recinto lascia aperti mostravano facciate abitative di grado C senza alcuna fonte sul loro uso, e le tese delle Galeazze, che OpenStreetMap indica come rovine, una copertura chiusa di grado C; questa riverifica assegna a entrambe il grado D, provvisorio."
+    },
+    "record": "/reviews/district-audits/castello-1997-independent-final-recheck-i3.json"
+  }
+}

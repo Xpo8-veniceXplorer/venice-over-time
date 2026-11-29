@@ -214,8 +214,11 @@ The two causes I2 left not applied ([outcome record](../public/reviews/district-
 - one building on the 1808 “Cantieri” water beside the submarine, with no traced shipyard land under it and no source for its use;
 - the request for those plans from ISCAG, which needs a person;
 - the roof of the Galeazze sheds, which OpenStreetMap tags as ruins, pending a dated photograph;
-- the Lamierini drawn in 1500–1913 on 1808 water, with its construction date open;
-- the house types of the 1808 Arsenale parcels in 1846–1913.
+- the Lamierini drawn in 1500–1913 on 1808 water, with its construction date open.
+
+No checkable source gives the use of the 32 walls in the first three items, so the house type the tiles give them is only the pipeline’s fallback. The inspector and the appearance review view grade their façade type and appearance D, a placeholder. No dated photograph shows the Galeazze roof either, so the inspector and the roof review view grade it D. The tiles still carry C in both cases ([Castello 1997 re-check after I3](../public/reviews/district-audits/castello-1997-independent-final-recheck-i3.json)).
+
+In 1846–1913 the parcel pipeline gives the 1808 parcels of the same precinct house types inferred from their area and shape. The reader gives the industrial type, at appearance C, to a parcel wall whose anchor lies inside the precinct: 45 walls in 1846, c. 1863 and c. 1886 and 46 in 1913 ([Castello 1846 re-check after I3](../public/reviews/district-audits/castello-1846-independent-final-recheck-i3.json)).
 
 **San Giorgio campanile, 1846–1913: the input and steps for I3.** The tower was completed on 24 December 1791 (Levi 1890), so the bake should draw Mazzoleni’s 1970 model in 1846–1913 as well as in 1997 and Today. The reader records are ready. The card `san-giorgio-1846-1913-campanile` in [`san-marco.js`](../src/evidence-cards/san-marco.js) matches `height_source: san-giorgio-1970-local-model` in 1846–1913. It explains the carried-back readings at height C, Levi’s unreconciled 63 m and why the appearance stays D, and cites Levi and Mazzoleni’s sheets R0000084 and R0000083. It replaces the 1913 card that held the stock tower at height D. That card was the reason I2 kept the 1913 tower walls’ massing, so nothing keeps them now. I3 applied these steps (see [The last re-bake](#the-last-re-bake)). Steps for I3:
 
