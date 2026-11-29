@@ -290,13 +290,13 @@
   "dorsoduro/1997": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent final review · dorsoduro (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent final re-check · dorsoduro (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "The corrections of PR #265 hold: churches, huts and industrial buildings take their own types, the Cubo court is closed and the bulk profiles take the pipeline grades. But the signed packet still grades 18 walls D where the 1997 pipeline records a C inference, and the Calle Gambara wall keeps D grades and a 5 m placeholder where the pipeline estimates 19.33 m from the surveyed eaves. A sampled wall fails on five attributes, 5.2% of those checked, so the row stays open until the next bake applies these corrections.",
-        "it": "Le correzioni della PR #265 reggono: chiese, capanni ed edifici industriali hanno i propri tipi, la corte del Cubo è chiusa e i profili generici seguono i gradi della pipeline. La scheda firmata assegna però ancora il grado D a 18 murature per cui la pipeline del 1997 registra un’inferenza di grado C, e il muro di calle Gambara conserva gradi D e un’altezza provvisoria di 5 m dove la pipeline stima 19,33 m dalle gronde rilevate. Un muro del campione non regge su cinque attributi, il 5,2% di quelli verificati, perciò il settore resta aperto finché la prossima elaborazione non applica queste correzioni."
+        "en": "The I2 bake applied both corrections. The 18 walls of the signed packet now carry the 1997 pipeline’s C on every attribute, on the tiles and in the reader, which leads with the pipeline’s reasoning and keeps each review’s note and sources, and the Calle Gambara wall draws the 19.33 m eaves of CTRN record 2833869 with six C grades. But the ordinary-building download that each of those cards links still lists the 18 walls under packet profiles that grade them D, with only the pipeline’s height grade beside them, and that file is a bake output, so the row stays open until the next bake writes the pipeline grades into it.",
+        "it": "La rielaborazione I2 ha applicato entrambe le correzioni. I 18 muri della scheda firmata hanno ora il grado C della pipeline del 1997 per ogni attributo, sulle tessere e nel lettore, che antepone il ragionamento della pipeline e conserva note e fonti di ogni revisione, e il muro di calle Gambara è disegnato alla gronda di 19,33 m del record CTRN 2833869 con sei gradi C. Il file scaricabile degli edifici ordinari collegato da ciascuna di quelle schede elenca però ancora i 18 muri sotto profili della scheda che li classificano D, con accanto solo il grado dell’altezza della pipeline, e quel file è un prodotto dell’elaborazione, perciò il settore resta aperto finché la prossima elaborazione non vi scrive i gradi della pipeline."
       },
-      "record": "/reviews/district-audits/dorsoduro-1997-independent-final.json"
+      "record": "/reviews/district-audits/dorsoduro-1997-independent-final-recheck.json"
     },
     "research": {
       "status": "corrections-required",
@@ -985,14 +985,14 @@
   },
   "cannaregio/today": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final review · cannaregio (Claude)",
-      "date": "2026-11-28",
+      "status": "passed",
+      "reviewer": "Independent final re-check · cannaregio (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "Of 121 sampled attributes, six fail (5.0%): the three surveyed Capuzzine ranges end in flat caps with generic surfaces, graded D for roof and appearance, although the dated aerial shows their roof planes and the other Today houses take an inferred roof and a type façade at C. The fix needs the next bake. The 12 sampled walls, the Scalzi and Guglie bridges and the Ferrovia ferry platform hold their grades.",
-        "it": "Dei 121 attributi campionati, sei non superano la verifica (5,0%): i tre corpi rilevati alle Capuzzine terminano con coperture piane e superfici generiche, in D per copertura e aspetto, benché la ripresa aerea datata ne mostri le falde e le altre abitazioni di oggi abbiano tetto dedotto e facciata tipologica di grado C. La correzione richiede la prossima rigenerazione della città. I 12 muri campionati, i ponti degli Scalzi e delle Guglie e l’imbarcadero della Ferrovia confermano i gradi."
+        "en": "The three surveyed Capuzzine ranges now end in generated pitched roofs and take the house type façade, with roof and appearance graded C. The canal-front range’s ridge follows its 17.8 m canal front and the courtyard ranges’ ridges follow their long sides, as the aerial imagery that the record cites shows, and the reader cards and data/district-work/cannaregio-today-capuzzine.json give the same grades and reasoning. The fixed cameras and a view from above show no flat caps and nothing new.",
+        "it": "I tre corpi rilevati alle Capuzzine terminano ora con tetti a falde generati e hanno la facciata tipologica della casa, con copertura e aspetto di grado C. Il colmo del corpo sul canale segue il suo fronte di 17,8 m sul canale e quelli dei corpi della corte seguono i loro lati lunghi, come mostrano le immagini aeree citate nella scheda, e le schede del lettore e data/district-work/cannaregio-today-capuzzine.json riportano gli stessi gradi e lo stesso ragionamento. Le inquadrature fisse e una vista dall’alto non mostrano coperture piane né nulla di nuovo."
       },
-      "record": "/reviews/district-audits/cannaregio-today-independent-final.json"
+      "record": "/reviews/district-audits/cannaregio-today-independent-final-recheck.json"
     }
   },
   "san-polo/c1729": {
@@ -1073,14 +1073,14 @@
       "record": "/reviews/district-audits/dorsoduro-today-editor.json"
     },
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final review · dorsoduro (Claude)",
-      "date": "2026-11-28",
+      "status": "passed",
+      "reviewer": "Independent final re-check · dorsoduro (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "Twelve sampled walls keep their mapped outlines at B and pipeline heights at C, and the corrections of PR #265 hold: no survey triangles remain, church components draw no house façades, and huts and industrial buildings take their own types. The Accademia bridge, its landing footways, the Salute and its landing are graded and sourced. The held Calle Gambara wall still draws a 5 m placeholder where the pipeline estimates 19.33 m from the surveyed eaves, so the row stays open until the next bake gives it that height.",
-        "it": "Le dodici murature del campione mantengono le sagome cartografate al grado B e le altezze della pipeline al grado C, e le correzioni della PR #265 reggono: non restano triangoli del rilievo, gli elementi delle chiese non hanno facciate domestiche, e capanni ed edifici industriali hanno i propri tipi. Il ponte dell’Accademia, le passerelle dell’approdo, la Salute e il suo approdo hanno gradi e fonti. Il muro di calle Gambara, in sospeso, conserva un’altezza provvisoria di 5 m dove la pipeline stima 19,33 m dalle gronde rilevate, perciò il settore resta aperto finché la prossima elaborazione non gli assegna quell’altezza."
+        "en": "The I2 bake lifted the Calle Gambara hold in Today. The wall now draws the 19.33 m eaves of CTRN record 2833869, the lower median of the 39 survey records in its outline, with footprint B, the other attributes C, a house type façade and a generated roof, and its card gives the survey values and the Today reasoning with no mention of the hold, which now covers 1500–1913 only. The two Formenti walls that the final review accepted at 15 m are unchanged, and the fixed cameras show nothing new.",
+        "it": "La rielaborazione I2 ha tolto in Oggi la sospensione del muro di calle Gambara. Il muro è ora disegnato alla gronda di 19,33 m del record CTRN 2833869, la mediana inferiore dei 39 record del rilievo nella sua sagoma, con sagoma B, gli altri attributi C, una facciata tipologica di casa e un tetto generato, e la sua scheda riporta i valori del rilievo e il ragionamento di Oggi senza menzionare la sospensione, che ora vale solo per il 1500–1913. I due muri Formenti che la revisione finale aveva accettato a 15 m non cambiano, e le inquadrature fisse non mostrano nulla di nuovo."
       },
-      "record": "/reviews/district-audits/dorsoduro-today-independent-final.json"
+      "record": "/reviews/district-audits/dorsoduro-today-independent-final-recheck.json"
     }
   },
   "san-marco/1913": {
@@ -1414,25 +1414,25 @@
   "santa-croce/1500": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent final review · santa-croce (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent final re-check · santa-croce (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "The sample of 12 of 1,574 roof units and all 22 mandatory records gives 204 attribute checks, of which 2 fail (0.98%): the uncorroborated fill years of the Isola and Sant’Andrea canals. The fixed boundary view and close views show later buildings carried back with their Today heights: the San Simeon Piccolo rotunda (1718–1738), the Tolentini church (1591–1602) and Ca’ Pesaro (1628–1710). Sixteen walls must leave 1500 at the next bake, so the row stays corrections-required.",
-        "it": "Il campione di 12 unità di tetto su 1.574 e tutte le 22 voci obbligatorie danno 204 verifiche, di cui 2 non superate (0,98%): gli anni non confermati dell’interramento dei rii dell’Isola e di Sant’Andrea. La vista fissa di confine e le viste ravvicinate mostrano edifici successivi riportati con l’altezza odierna: la rotonda di San Simeon Piccolo (1718–1738), la chiesa dei Tolentini (1591–1602) e Ca’ Pesaro (1628–1710). Sedici muri vanno tolti dal 1500 nel prossimo calcolo, perciò la riga resta da correggere."
+        "en": "The three registered constructions hold: the 16 walls of San Simeon Piccolo, the Tolentini and Ca’ Pesaro no longer draw in 1500, the 1808 roof units cover 90%, 95% and 77% of their sites, and the Santa Chiara roof unit stands whole. The Isola and Sant’Andrea fill cards now give 1966–68 and 1913–1996 at grade C, citing Caniato’s account and the 1913 plan and 1996 orthophoto beside the 1808 cadastre. But two of the four tall walls that I2 kept with date D and a note that no record dates them have published dates: Palazzo Soranzo Cappello, built in the late sixteenth century, still stands 22 m high in 1500, and Palazzo Mocenigo carries back its present outline, whose appearance probably dates from the early seventeenth century, in place of the nearly square palace that de’ Barbari’s view shows, so the row stays open until the next bake.",
+        "it": "Le tre costruzioni registrate reggono: i 16 muri di San Simeon Piccolo, dei Tolentini e di Ca’ Pesaro non sono più disegnati nel 1500, le unità di tetto del 1808 coprono il 90%, il 95% e il 77% dei loro siti, e l’unità di tetto di Santa Chiara è intera. Le schede degli interramenti dell’Isola e di Sant’Andrea danno ora 1966–68 e 1913–1996 con grado C, citando la testimonianza di Caniato, la pianta del 1913 e l’ortofoto del 1996 accanto al catasto del 1808. Due dei quattro muri alti che la rielaborazione I2 ha mantenuto con data D e la nota che nessuna fonte li data hanno però date pubblicate: Palazzo Soranzo Cappello, costruito nel tardo Cinquecento, è ancora alto 22 m nel 1500, e Palazzo Mocenigo riporta indietro la sagoma attuale, il cui aspetto risale probabilmente all’inizio del Seicento, al posto del palazzo pressoché quadrato che mostra la veduta di de’ Barbari, perciò la riga resta aperta fino alla prossima elaborazione."
       },
-      "record": "/reviews/district-audits/santa-croce-1500-independent-final.json"
+      "record": "/reviews/district-audits/santa-croce-1500-independent-final-recheck.json"
     }
   },
   "santa-croce/c1729": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent final review · santa-croce (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent final re-check · santa-croce (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "The sample of 12 of 1,578 roof units and all 23 mandatory records gives 210 attribute checks, of which 2 fail (0.95%): the uncorroborated fill years of the Isola and Sant’Andrea canals. Every sampled unit falls on built ground on Ughi’s registered plan, but the fixed boundary view shows San Simeon Piccolo’s completed rotunda, begun in 1718 and consecrated in 1738. Its two walls must change at the next bake, so the row stays corrections-required.",
-        "it": "Il campione di 12 unità di tetto su 1.578 e tutte le 23 voci obbligatorie danno 210 verifiche, di cui 2 non superate (0,95%): gli anni non confermati dell’interramento dei rii dell’Isola e di Sant’Andrea. Ogni unità del campione ricade su area edificata nella pianta di Ughi georeferenziata, ma la vista fissa di confine mostra compiuta la rotonda di San Simeon Piccolo, iniziata nel 1718 e consacrata nel 1738. I suoi due muri vanno corretti nel prossimo calcolo, perciò la riga resta da correggere."
+        "en": "San Simeon Piccolo no longer draws its finished rotunda around 1729: its two walls are absent and the 1808 roof units stand for the building site, while the Tolentini and Ca’ Pesaro stand with their construction dates at C. The Santa Chiara roof unit stands whole, and the Isola and Sant’Andrea fill cards cite their new date sources at grade C. But I2 also gave four tall carried-back walls date D with a note that no record dates them before 1808, and two of them, Palazzo Soranzo Cappello and Palazzo Mocenigo, are dated in published sources, so the row stays open until the next bake grades them from those records.",
+        "it": "San Simeon Piccolo non mostra più la rotonda compiuta verso il 1729: i suoi due muri sono assenti e le unità di tetto del 1808 rappresentano il cantiere, mentre i Tolentini e Ca’ Pesaro sono in piedi con le date di costruzione al grado C. L’unità di tetto di Santa Chiara è intera, e le schede degli interramenti dell’Isola e di Sant’Andrea citano le nuove fonti della data con grado C. La rielaborazione I2 ha però assegnato anche a quattro muri alti riportati la data D con la nota che nessuna fonte li data prima del 1808, e due di essi, Palazzo Soranzo Cappello e Palazzo Mocenigo, sono datati da fonti pubblicate, perciò la riga resta aperta finché la prossima elaborazione non li classifica secondo quelle fonti."
       },
-      "record": "/reviews/district-audits/santa-croce-c1729-independent-final.json"
+      "record": "/reviews/district-audits/santa-croce-c1729-independent-final-recheck.json"
     }
   },
   "santa-croce/c1863": {
