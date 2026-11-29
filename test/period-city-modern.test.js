@@ -120,7 +120,11 @@ test('audited church components and small structures take non-house types and he
   const tags = artifact('osm-tags.json.gz')
   for (const [id, row] of Object.entries(today)) {
     const { height, 'building:part': part } = tags[id]?.tags ?? {}
-    if (row.type === 'tower' || part) assert.ok(!(Number(height) >= 20) || row.source === 'osm-height', id)
+    // A tall part other than a tower or church whose tag includes its roof takes the covering CTRN eaves, at most 5 m
+    // below the tag (san-marco-doges-palace-review.json, sameCause[1]).
+    const roofed = row.source === 'arpav-ctrn-edifici' && !['tower', 'church'].includes(row.type) &&
+      Number(height) - row.height > 1 && Number(height) - row.height <= 5
+    if (row.type === 'tower' || part) assert.ok(!(Number(height) >= 20) || row.source === 'osm-height' || roofed, id)
   }
   const inferred = Object.values(today).filter(row => row.type === 'pavilion' && row.source === 'ctrn-type-median')
   assert.ok(inferred.length > 50)

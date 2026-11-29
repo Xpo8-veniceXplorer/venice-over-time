@@ -228,6 +228,42 @@ def tall_part(row):
     return height is not None and height >= TALL_PART and ('building:part' in tags or osm_class(tags) == 'tower')
 
 
+# A tagged height that exceeds the eaves of a CTRN record covering most of the part by more than 1 m and at most
+# ROOF_RISE includes the roof. OpenStreetMap measures height to the top of the roof, and the snapshot keeps no
+# roof:height (san-marco-doges-palace-review.json, sameCause[1]).
+ROOF_RISE = 5
+
+
+def roofed_parts(buildings, entries, records):
+    """Stock whose height is an OpenStreetMap total height that includes the roof, other than towers and churches,
+    matched to the CTRN record that covers more than half of it. A tower or church tag describes a crown or tower top
+    above the surveyed eaves of the nave, so it keeps its tag. A record that already supplies a component's eaves, or
+    covers several such parts, supplies only the one it covers most."""
+    spatial = STRtree([survey for survey, _ in records])
+    used = {ref for row in entries.values() if row['source'] == CTRN for ref in row.get('surveyIds', [])}
+    best = {}
+    for key, entry in entries.items():
+        footprint = buildings[key]
+        if entry['source'] != 'osm-height' or entry['type'] in NON_HOUSE or footprint.area <= 0:
+            continue
+        cover = max(((records[i][0].intersection(footprint).area, str(records[i][1]['height_source_id']), i)
+                     for i in spatial.query(footprint, predicate='intersects')), default=None)
+        if not cover or cover[0] <= .5 * footprint.area or cover[1] in used:
+            continue
+        evidence = records[cover[2]][1]
+        if 1 < entry['height'] - evidence['survey_eaves_m'] <= ROOF_RISE and \
+                (cover[1] not in best or (cover[0], key) > best[cover[1]][:2]):
+            best[cover[1]] = (cover[0], key, evidence)
+    return {key: dict(evidence, grade='B', surveyIds=[ref]) for ref, (_, key, evidence) in best.items()}
+
+
+def surveyed_roofs(entries, roofed):
+    """Give the roofed parts their CTRN eaves. They do not join the block and type medians of the other stock."""
+    for key, row in roofed.items():
+        entries[key] = dict(entries[key], height=round(row['survey_eaves_m'], 4), source=CTRN, grade=row['grade'],
+                            sourceId=str(row['height_source_id']), surveyIds=row['surveyIds'])
+
+
 def lower_median(values):
     """The observed value at the lower median, as the eaves selection uses."""
     return sorted(values)[(len(values) - 1) // 2]
@@ -514,6 +550,7 @@ def build(extract, output=OUTPUT, overpass=None):
     survey = {key: row for key, row in match_survey(attached).items() if not tall_part(osm.get(key, {}))}
     calibration = calibrate(survey, osm)
     today = height_estimates(buildings, areas, survey, osm, calibration['storeyHeightM'])
+    surveyed_roofs(today, roofed_parts(buildings, today, records))
 
     packet = read_json(output / 'post-1997.json')
     inventory = packet['entries']
@@ -548,6 +585,10 @@ def build(extract, output=OUTPUT, overpass=None):
              if key not in unresolved and aerial.get(key, {}).get('result') not in ('changed', 'inconclusive')
              and not tall_part(osm.get(key, {}))}
     heights = height_estimates(historical, areas, carry, osm, calibration['storeyHeightM'])
+    roofed = {key: row for key, row in roofed_parts(historical, heights, records).items()
+              if key not in unresolved and aerial.get(key, {}).get('result') not in ('changed', 'inconclusive')}
+    surveyed_roofs(heights, roofed)
+    carry.update(roofed)
     for key, entry in heights.items():
         # A carried-back measurement is B only where its attachment is unambiguous.
         entry['grade'] = 'B' if carry.get(key, {}).get('grade') == 'A' else 'C'
