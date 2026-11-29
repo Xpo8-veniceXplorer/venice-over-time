@@ -1,0 +1,73 @@
+{
+  "area": "dorsoduro",
+  "edition": "today",
+  "key": "dorsoduro/today",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final re-check · dorsoduro (Claude)",
+  "date": "2026-11-29",
+  "record": "/reviews/district-audits/dorsoduro-today-independent-final-recheck.json",
+  "note": {
+    "en": "The I2 bake lifted the Calle Gambara hold in Today. The wall now draws the 19.33 m eaves of CTRN record 2833869, the lower median of the 39 survey records in its outline, with footprint B, the other attributes C, a house type façade and a generated roof, and its card gives the survey values and the Today reasoning with no mention of the hold, which now covers 1500–1913 only. The two Formenti walls that the final review accepted at 15 m are unchanged, and the fixed cameras show nothing new.",
+    "it": "La rielaborazione I2 ha tolto in Oggi la sospensione del muro di calle Gambara. Il muro è ora disegnato alla gronda di 19,33 m del record CTRN 2833869, la mediana inferiore dei 39 record del rilievo nella sua sagoma, con sagoma B, gli altri attributi C, una facciata tipologica di casa e un tetto generato, e la sua scheda riporta i valori del rilievo e il ragionamento di Oggi senza menzionare la sospensione, che ora vale solo per il 1500–1913. I due muri Formenti che la revisione finale aveva accettato a 15 m non cambiano, e le inquadrature fisse non mostrano nulla di nuovo."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November, by a Claude agent that built neither the row nor its fixes and did not write its final review, on origin/main at cd803964 (PR #281, the I2 bake, after EV2’s PR #282). Only the final review’s failed items and the features that bake-i2-corrections.json changed for the same cause were re-checked, with no fresh sample. Walls were decoded from the shipped tiles per edition, their reader cards rendered in English and Italian from the tile properties, the cited sources opened, and the row viewed from its fixed cameras and closer views on a local release build in Chrome.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, svolta da un agente Claude che non ha costruito né la sezione né le sue correzioni e non ne ha scritto la revisione finale, su origin/main a cd803964 (PR #281, la rielaborazione I2, dopo la PR #282 di EV2). Sono stati riverificati solo i punti non superati della revisione finale e gli elementi che bake-i2-corrections.json ha modificato per la stessa causa, senza un nuovo campione. I muri sono stati decodificati dalle tessere pubblicate per ogni edizione, le loro schede del lettore generate in inglese e in italiano dalle proprietà delle tessere, le fonti citate consultate, e la sezione osservata in Chrome dalle inquadrature fisse e da viste ravvicinate su una build locale."
+  },
+  "reviewedHead": "cd803964f05b8d91d800f46d1bb85701844d4a86",
+  "rechecks": "/reviews/district-audits/dorsoduro-today-independent-final.json",
+  "bakeOutcome": "/reviews/district-audits/bake-i2-corrections.json",
+  "scope": "The final review’s failed finding and its bakeCorrection, dorsoduro-calle-gambara-placeholder for Today (osm-19269730-c4878cc25064f2d5). Its second finding, the two Formenti walls at 15 m, held and asked for no change. bake-i2-corrections.json applied the gambara cause, which changed only this wall in Today.",
+  "checked": [
+    {
+      "id": "dorsoduro-calle-gambara-placeholder",
+      "rechecks": "findings[0], bakeCorrections[0]",
+      "featureIds": [
+        "osm-19269730-c4878cc25064f2d5"
+      ],
+      "finding": "The held wall drew a 5 m placeholder with height D in Today.",
+      "fix": "PR #281: heldWallEditions in src/domestic-facades.js limits the Calle Gambara hold to 1500–1913.",
+      "evidence": "In Today the wall draws 19.33 m, height_source period-city-today, height_method arpav-ctrn-edifici, height_source_id 2833869, evidence t1, grades CBCCCC and a house type façade, with a roof tier to 20.28 m and ridges to 21.13 m. The lower median of the eaves of the 39 CTRN records in the outline is 19.33 m, record 2833869, recomputed from data/ctrn-venice.json.gz. The card in English and Italian gives the survey value with record 2833869, grades height C with the note that the survey carried forward to Today is graded C, footprint B and position, roof, appearance and date C from the mapped outline, and a materials and façade section with the house type at C. It no longer mentions the hold.",
+      "outcome": "holds"
+    },
+    {
+      "id": "formenti-today-heights",
+      "rechecks": "findings[1]",
+      "featureIds": [
+        "osm-20804300-22dc23d32e279751",
+        "osm-20804300-53dc9ee65759e2ef"
+      ],
+      "finding": "Held at the final review: both walls keep 15 m from the OpenStreetMap storey count with height C.",
+      "evidence": "Both still draw 15 m with height C and a roof C in Today; I2 did not change them.",
+      "outcome": "holds"
+    }
+  ],
+  "sameCause": {
+    "en": "The gambara cause changed only this wall in Today, and no other Today wall in the row was changed for a cause of this record. Dorsoduro Today has no signed ordinary packet, so the download gap recorded for 1997 does not arise here.",
+    "it": "La causa gambara ha modificato in Oggi solo questo muro, e nessun altro muro di Oggi della sezione è stato modificato per una causa di questa scheda. Dorsoduro Oggi non ha una scheda firmata degli edifici ordinari, perciò la lacuna del file scaricabile registrata per il 1997 qui non si presenta."
+  },
+  "visibleErrors": 0,
+  "verdict": "passed",
+  "checksRun": [
+    "`npm test` on origin/main cd803964 before the re-check: 755 pass, 0 fail.",
+    "Tiles decoded with @mapbox/vector-tile from public/city/tiles/16: the wall, roof and ridge tiers of each named ID per edition slot, and the pre-I2 tiles from `git show cd803964^1:public/city/tiles/…` where the outcome record gives no edition.",
+    "Reader cards: `featureCard` from src/review-reader.js in English and Italian, called with each wall’s shipped tile properties; event surfaces through `featureEvidence`.",
+    "Cameras: `generateReviewGallery` from scripts/review-cameras.mjs with the plan filtered to the five rows of this re-check and their detailed sites (Accademia, Salute, San Stae, Guglie), plus close views of each fix, on a local release build of cd803964 in Chrome at 1280×800. Images not committed.",
+    "Close view of the Calle Gambara block from the south-west and the fixed overview, boundary, Accademia and Salute cameras: the block stands at 19.33 m with type façades; nothing floats or stands on water, and no roof is doubled.",
+    "Gate on the branch with these records: `npm run lint` and `npm run typecheck` pass, `npm test` gives 755 pass and 0 fail, `npm run build` succeeds, and `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/formenti-south-today.spec.js e2e/santa-croce-sample-history.spec.js` passes 3 of 3."
+  ],
+  "sourcesOpened": [],
+  "sourcesNote": "No external source was needed for this row beyond the shipped data: the CTRN values come from the pinned snapshot data/ctrn-venice.json.gz.",
+  "bakeCorrections": [],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final re-check · dorsoduro (Claude)",
+    "date": "2026-11-29",
+    "note": {
+      "en": "The I2 bake lifted the Calle Gambara hold in Today. The wall now draws the 19.33 m eaves of CTRN record 2833869, the lower median of the 39 survey records in its outline, with footprint B, the other attributes C, a house type façade and a generated roof, and its card gives the survey values and the Today reasoning with no mention of the hold, which now covers 1500–1913 only. The two Formenti walls that the final review accepted at 15 m are unchanged, and the fixed cameras show nothing new.",
+      "it": "La rielaborazione I2 ha tolto in Oggi la sospensione del muro di calle Gambara. Il muro è ora disegnato alla gronda di 19,33 m del record CTRN 2833869, la mediana inferiore dei 39 record del rilievo nella sua sagoma, con sagoma B, gli altri attributi C, una facciata tipologica di casa e un tetto generato, e la sua scheda riporta i valori del rilievo e il ragionamento di Oggi senza menzionare la sospensione, che ora vale solo per il 1500–1913. I due muri Formenti che la revisione finale aveva accettato a 15 m non cambiano, e le inquadrature fisse non mostrano nulla di nuovo."
+    },
+    "record": "/reviews/district-audits/dorsoduro-today-independent-final-recheck.json"
+  }
+}

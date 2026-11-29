@@ -1,0 +1,140 @@
+{
+  "area": "dorsoduro",
+  "edition": "1997",
+  "key": "dorsoduro/1997",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final re-check · dorsoduro (Claude)",
+  "date": "2026-11-29",
+  "record": "/reviews/district-audits/dorsoduro-1997-independent-final-recheck.json",
+  "note": {
+    "en": "The I2 bake applied both corrections. The 18 walls of the signed packet now carry the 1997 pipeline’s C on every attribute, on the tiles and in the reader, which leads with the pipeline’s reasoning and keeps each review’s note and sources, and the Calle Gambara wall draws the 19.33 m eaves of CTRN record 2833869 with six C grades. But the ordinary-building download that each of those cards links still lists the 18 walls under packet profiles that grade them D, with only the pipeline’s height grade beside them, and that file is a bake output, so the row stays open until the next bake writes the pipeline grades into it.",
+    "it": "La rielaborazione I2 ha applicato entrambe le correzioni. I 18 muri della scheda firmata hanno ora il grado C della pipeline del 1997 per ogni attributo, sulle tessere e nel lettore, che antepone il ragionamento della pipeline e conserva note e fonti di ogni revisione, e il muro di calle Gambara è disegnato alla gronda di 19,33 m del record CTRN 2833869 con sei gradi C. Il file scaricabile degli edifici ordinari collegato da ciascuna di quelle schede elenca però ancora i 18 muri sotto profili della scheda che li classificano D, con accanto solo il grado dell’altezza della pipeline, e quel file è un prodotto dell’elaborazione, perciò il settore resta aperto finché la prossima elaborazione non vi scrive i gradi della pipeline."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November, by a Claude agent that built neither the row nor its fixes and did not write its final review, on origin/main at cd803964 (PR #281, the I2 bake, after EV2’s PR #282). Only the final review’s failed items and the features that bake-i2-corrections.json changed for the same cause were re-checked, with no fresh sample. Walls were decoded from the shipped tiles per edition, their reader cards rendered in English and Italian from the tile properties, the cited sources opened, and the row viewed from its fixed cameras and closer views on a local release build in Chrome.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, svolta da un agente Claude che non ha costruito né la sezione né le sue correzioni e non ne ha scritto la revisione finale, su origin/main a cd803964 (PR #281, la rielaborazione I2, dopo la PR #282 di EV2). Sono stati riverificati solo i punti non superati della revisione finale e gli elementi che bake-i2-corrections.json ha modificato per la stessa causa, senza un nuovo campione. I muri sono stati decodificati dalle tessere pubblicate per ogni edizione, le loro schede del lettore generate in inglese e in italiano dalle proprietà delle tessere, le fonti citate consultate, e la sezione osservata in Chrome dalle inquadrature fisse e da viste ravvicinate su una build locale."
+  },
+  "reviewedHead": "cd803964f05b8d91d800f46d1bb85701844d4a86",
+  "rechecks": "/reviews/district-audits/dorsoduro-1997-independent-final.json",
+  "bakeOutcome": "/reviews/district-audits/bake-i2-corrections.json",
+  "scope": "The final review’s two findings and their bakeCorrections: dorsoduro-1997-signed-packet-d-grades (15 unlocated dispositions and three Formenti profiles) and dorsoduro-calle-gambara-placeholder (osm-19269730-c4878cc25064f2d5). bake-i2-corrections.json applied both, as the causes dorsoduro-packet and gambara, and lists 19 changed walls in 1997, all of which were checked.",
+  "checked": [
+    {
+      "id": "dorsoduro-1997-signed-packet-d-grades",
+      "rechecks": "findings[0], bakeCorrections[0]",
+      "featureIds": {
+        "unlocatedDispositions": [
+          "osm-1388413090-117cfbc18c9d254c",
+          "osm-20804300-4e946e77c3432c3c",
+          "osm-20804300-53dc9ee65759e2ef",
+          "osm-20804300-54775d1d87447d9a",
+          "osm-20804300-79e53a76693123da",
+          "osm-20804300-be21bde23e8919f2",
+          "osm-20804300-c6dcfc52e02f8f33",
+          "osm-20804300-ce009909eb899176",
+          "osm-20804300-e4a96155c4b70345",
+          "osm-20901570-65e0f459f8cb15a5",
+          "osm-20901570-6a567a2e66a3b279",
+          "osm-20901570-8ce1f2ce68772606",
+          "osm-20901570-dfbdf4a2fa08b76a",
+          "osm-23758130-00a9a3bb9d2b181e",
+          "osm-23758130-f2edd4de6510847c"
+        ],
+        "formentiProfiles": [
+          "osm-20804300-16cd6fba9e7834f1",
+          "osm-20804300-22dc23d32e279751",
+          "osm-20804300-d25f92ec62ccd8de"
+        ]
+      },
+      "finding": "The signed packet kept D on position, footprint, roof, appearance and date for 15 dispositions, and on roof and appearance for three Formenti profiles, where the 1997 pipeline records a C inference.",
+      "fix": "PR #281: in the retired Dorsoduro packet a signed disposition or named profile takes the pipeline grade for every attribute it grades D (scripts/ordinary_review.py), and the reader shows the pipeline’s reasoning with the review’s note and sources (src/pipeline-evidence.js).",
+      "tiles": "All 18 draw in 1997 with grades CCCCCC, height_source period-city-1997 and their pipeline heights of 6.92–17.75 m, each with roof and ridge tiers. No Dorsoduro 1997 wall now carries a D: of the row’s 666 walls, 662 draw CCCCCC and four CCCCCB.",
+      "reader": "The 1997 card of each of the 18 grades all six attributes C in English and Italian. Where the packet graded D, the note leads with the pipeline’s reasoning and keeps the review’s note and sources after it. The card of osm-23758130-f2edd4de6510847c, the wall that failed in the final sample, gives the CTRN carry-back from record 2827897 at 17.51 m and then the review’s note on modern mapping, Landsat and the 1994 and 1999 frames. The Formenti cards keep their later-photograph sections, which leave the openings and finishes of 17 September 1997 at D inside an appearance inferred from the type at C.",
+      "download": "public/reviews/ordinary/dorsoduro-1997.json, which every one of these cards links as “Download ordinary building evidence”, still lists the 18 walls under their packet profiles (unlocated DDDDDD; formenti-riosa, formenti-south and boldine-formenti CCDDDC) without retiredInBake, and each wall model gives only the pipeline height_grade C. A reader of the download therefore finds D for 81 attribute values that the tiles and cards grade C. The 1997 editor treated the same gap for height as a correction (download-height-grade in dorsoduro-1997-editor.json), and scripts/ordinary_review.py writes the file during the bake.",
+      "outcome": "fails",
+      "decision": "The tiles and the reader hold. The download fails for the same cause and needs the bake; see bakeCorrections."
+    },
+    {
+      "id": "dorsoduro-calle-gambara-placeholder",
+      "rechecks": "findings[1], bakeCorrections[1]",
+      "featureIds": [
+        "osm-19269730-c4878cc25064f2d5"
+      ],
+      "finding": "The held wall drew a 5 m placeholder with all six grades D.",
+      "fix": "PR #281: heldWallEditions in src/domestic-facades.js limits the Calle Gambara hold to 1500–1913.",
+      "evidence": "In 1997 the wall draws 19.33 m, height_source period-city-1997, height_method arpav-ctrn-edifici, height_source_id 2833869, grades CCCCCC and a house type façade, with a roof tier to 20.28 m and ridges to 21.13 m. The 39 CTRN records that data/period-city/today-heights.json.gz locates in the outline have eaves of 5.38–27.68 m in data/ctrn-venice.json.gz, and their lower median is 19.33 m, record 2833869, as the card says. Slots 0–5 still draw the 5 m hold, so the 1846 court record is unaffected. The card, titled “Ordinary building, September 1997”, grades all six attributes C with the pipeline note in both languages and no longer mentions a hold, and the download marks the wall retiredInBake with height grade C. In the close view the courtyard block, about 40 m west of the Accademia bridge foot, rises above its neighbours with its courts open.",
+      "outcome": "holds"
+    }
+  ],
+  "sameCause": {
+    "en": "The causes dorsoduro-packet and gambara changed only these 19 walls in 1997, and all 19 were checked on the tiles and in both reader languages, with no draw. The download is the one place where the same cause still shows; the Gambara wall’s own download record is marked retiredInBake and holds. docs/period-city.md and docs/period-city-modern.md still said the Dorsoduro packet keeps its other grades, and this PR corrects them.",
+    "it": "Le cause dorsoduro-packet e gambara hanno modificato nel 1997 solo questi 19 muri, e tutti e 19 sono stati verificati sulle tessere e nel lettore in entrambe le lingue, senza estrazione. Il file scaricabile è l’unico punto in cui la stessa causa resta visibile; la voce del muro di calle Gambara nel file è segnata retiredInBake e regge. docs/period-city.md e docs/period-city-modern.md dicevano ancora che la scheda di Dorsoduro mantiene gli altri gradi, e questa PR li corregge."
+  },
+  "visibleErrors": 0,
+  "verdict": "corrections-required",
+  "checksRun": [
+    "`npm test` on origin/main cd803964 before the re-check: 755 pass, 0 fail.",
+    "Tiles decoded with @mapbox/vector-tile from public/city/tiles/16: the wall, roof and ridge tiers of each named ID per edition slot, and the pre-I2 tiles from `git show cd803964^1:public/city/tiles/…` where the outcome record gives no edition.",
+    "Reader cards: `featureCard` from src/review-reader.js in English and Italian, called with each wall’s shipped tile properties; event surfaces through `featureEvidence`.",
+    "Cameras: `generateReviewGallery` from scripts/review-cameras.mjs with the plan filtered to the five rows of this re-check and their detailed sites (Accademia, Salute, San Stae, Guglie), plus close views of each fix, on a local release build of cd803964 in Chrome at 1280×800. Images not committed.",
+    "Row membership: `node scripts/city-audit-tiles.mjs | python scripts/city-audit-inventory.py --area dorsoduro --era 1997 --run rcwest`, 666 walls, tallied by grades and review profile.",
+    "CTRN lower median recomputed from the 39 surveyIds of today-heights in data/ctrn-venice.json.gz: 19.33 m, record 2833869.",
+    "Gate on the branch with these records: `npm run lint` and `npm run typecheck` pass, `npm test` gives 755 pass and 0 fail, `npm run build` succeeds, and `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/formenti-south-today.spec.js e2e/santa-croce-sample-history.spec.js` passes 3 of 3."
+  ],
+  "sourcesOpened": [],
+  "sourcesNote": "No external source was needed for this row beyond the shipped data: the CTRN values come from the pinned snapshot data/ctrn-venice.json.gz and the packet from data/district-work/dorsoduro-1997-ordinary-review.json.",
+  "bakeCorrections": [
+    {
+      "id": "dorsoduro-1997-download-pipeline-grades",
+      "editions": [
+        "1997"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "problem": {
+        "en": "public/reviews/ordinary/dorsoduro-1997.json lists the 15 unlocated dispositions under a profile graded D on every attribute and the three Formenti walls under profiles graded D on roof and appearance, and gives only the pipeline height grade in each wall model. Since I2 the tiles and the reader grade all six attributes of these walls C, so the download, which the reader links from each of their cards, contradicts them on 81 attribute values.",
+        "it": "public/reviews/ordinary/dorsoduro-1997.json elenca le 15 disposizioni del profilo unlocated sotto un profilo con grado D per ogni attributo e i tre muri Formenti sotto profili con grado D per copertura e aspetto, e in ogni modello del muro riporta solo il grado dell’altezza della pipeline. Dalla rielaborazione I2 le tessere e il lettore assegnano C a tutti e sei gli attributi di questi muri, perciò il file scaricabile, che il lettore collega dalle loro schede, li contraddice su 81 valori."
+      },
+      "fix": {
+        "en": "In scripts/ordinary_review.py, record in the wall model of each signed wall of a retired packet the pipeline grade of every attribute its profile grades D, as height_grade is recorded now, or list those walls under a key that says the pipeline grade replaced the packet’s D. Re-bake so the download carries it, and update the Dorsoduro 1997 paragraph of docs/period-city.md.",
+        "it": "In scripts/ordinary_review.py registrare nel modello di ogni muro firmato di una scheda ritirata il grado della pipeline per ogni attributo che il profilo classifica D, come oggi si registra height_grade, oppure elencare quei muri sotto una chiave che dica che il grado della pipeline ha sostituito la D della scheda. Rielaborare perché il file scaricabile lo riporti, e aggiornare il paragrafo su Dorsoduro 1997 di docs/period-city.md."
+      },
+      "featureIds": [
+        "osm-1388413090-117cfbc18c9d254c",
+        "osm-20804300-4e946e77c3432c3c",
+        "osm-20804300-53dc9ee65759e2ef",
+        "osm-20804300-54775d1d87447d9a",
+        "osm-20804300-79e53a76693123da",
+        "osm-20804300-be21bde23e8919f2",
+        "osm-20804300-c6dcfc52e02f8f33",
+        "osm-20804300-ce009909eb899176",
+        "osm-20804300-e4a96155c4b70345",
+        "osm-20901570-65e0f459f8cb15a5",
+        "osm-20901570-6a567a2e66a3b279",
+        "osm-20901570-8ce1f2ce68772606",
+        "osm-20901570-dfbdf4a2fa08b76a",
+        "osm-23758130-00a9a3bb9d2b181e",
+        "osm-23758130-f2edd4de6510847c",
+        "osm-20804300-16cd6fba9e7834f1",
+        "osm-20804300-22dc23d32e279751",
+        "osm-20804300-d25f92ec62ccd8de"
+      ]
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final re-check · dorsoduro (Claude)",
+    "date": "2026-11-29",
+    "note": {
+      "en": "The I2 bake applied both corrections. The 18 walls of the signed packet now carry the 1997 pipeline’s C on every attribute, on the tiles and in the reader, which leads with the pipeline’s reasoning and keeps each review’s note and sources, and the Calle Gambara wall draws the 19.33 m eaves of CTRN record 2833869 with six C grades. But the ordinary-building download that each of those cards links still lists the 18 walls under packet profiles that grade them D, with only the pipeline’s height grade beside them, and that file is a bake output, so the row stays open until the next bake writes the pipeline grades into it.",
+      "it": "La rielaborazione I2 ha applicato entrambe le correzioni. I 18 muri della scheda firmata hanno ora il grado C della pipeline del 1997 per ogni attributo, sulle tessere e nel lettore, che antepone il ragionamento della pipeline e conserva note e fonti di ogni revisione, e il muro di calle Gambara è disegnato alla gronda di 19,33 m del record CTRN 2833869 con sei gradi C. Il file scaricabile degli edifici ordinari collegato da ciascuna di quelle schede elenca però ancora i 18 muri sotto profili della scheda che li classificano D, con accanto solo il grado dell’altezza della pipeline, e quel file è un prodotto dell’elaborazione, perciò il settore resta aperto finché la prossima elaborazione non vi scrive i gradi della pipeline."
+    },
+    "record": "/reviews/district-audits/dorsoduro-1997-independent-final-recheck.json"
+  }
+}
