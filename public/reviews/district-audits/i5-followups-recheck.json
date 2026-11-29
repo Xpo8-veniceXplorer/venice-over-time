@@ -201,7 +201,7 @@
         "epfl1808-6701"
       ],
       "source": "bake-i5-corrections.json entries[10]; data/period-city/rialto-cutout.json",
-      "evidence": "No wall, roof or ridge tier of any edition overlaps the 1,417.9 m² cutout polygon by more than 0.01 m², before or after I5. The nearest walls stand 0.19 m off in 1500, c. 1729 and 1997 (osm-20223010-54bfc881731a438c), 0.19 m in 1846–1913 (epfl1808-6700) and 0.05 m in Today (ctrn-2847779-7af0516f14ca3c0f). In 1846–1913 epfl1808-6700 and epfl1808-6701 grow by 0.75 and 0.83 m² and now match their 1808 outlines to within 0.11 m², the rounding of the tiles, 0.19 and 0.54 m from the cutout; they keep 15.5 m, CCCCCC, record p20 and casa-a-schiera. These two outlines are the only geometry the cutout changed. The parcels are San Marco ground, judged with San Marco’s rows; the San Polo walls by the bridge are unchanged."
+      "evidence": "At zooms 14, 15 and 16 no wall, roof or ridge tier of any edition overlaps the 1,417.9 m² cutout polygon by more than 0.01 m², before or after I5. At zoom 16 the nearest walls stand 0.19 m off in 1500, c. 1729 and 1997 (osm-20223010-54bfc881731a438c), 0.19 m in 1846–1913 (epfl1808-6700) and 0.05 m in Today (ctrn-2847779-7af0516f14ca3c0f). The coarser overview tiles, generalized from the same walls, overlap it slightly, identically before and after I5: at zoom 12 epfl1808-6698, -6699, -6700 and -6702 in 1846–1913 and osm-20658890-e99fc06af358a4aa in 1500, c. 1729, 1997 and Today by 0.23–0.73 m², and at zoom 13 ctrn-2847779-7af0516f14ca3c0f in Today by 0.84 m² and epfl1808-6702 in 1846–1913 by 0.03 m². At zoom 16, in 1846–1913, epfl1808-6700 grows from 24.00 to 24.75 m² and epfl1808-6701 from 19.56 to 20.36 m², against 1808 outlines of 24.59 and 20.20 m²; about 0.16 m² of each tile area lies outside its 1808 outline and 0.11 m² of each outline outside the tile, the rounding of the tiles. They stand 0.19 and 0.54 m from the cutout and keep 15.5 m, CCCCCC, record p20 and casa-a-schiera. These two outlines are the only geometry the cutout changed at zoom 16; at zoom 15 they grow likewise, and at zooms 12–14 the generalized outlines are unchanged. The parcels are San Marco ground, judged with San Marco’s rows; the San Polo walls by the bridge are unchanged."
     },
     {
       "item": 4,
@@ -425,7 +425,7 @@
         "tagged-roofs",
         "rialto-cutout"
       ],
-      "evidence": "The Frari nave stands at 25 m under its 5 m gable and San Giacomo di Rialto’s part at 13.5 m under its 1.5 m gable, graded C, with cards citing ways 815442226 v1 and 815520514 v1. Both churches stood in 1500. No wall overlaps the Rialto cutout."
+      "evidence": "The Frari nave stands at 25 m under its 5 m gable and San Giacomo di Rialto’s part at 13.5 m under its 1.5 m gable, graded C, with cards citing ways 815442226 v1 and 815520514 v1. Both churches stood in 1500. No wall at zooms 14–16 overlaps the Rialto cutout."
     },
     "san-polo/1913": {
       "outcome": "holds",
@@ -435,7 +435,7 @@
         "tagged-roofs",
         "rialto-cutout"
       ],
-      "evidence": "The Frari nave stands at 25 m under its 5 m gable and San Giacomo di Rialto’s part at 13.5 m under its 1.5 m gable, graded C, with cards citing ways 815442226 v1 and 815520514 v1. Both churches stood in 1500. No wall overlaps the Rialto cutout."
+      "evidence": "The Frari nave stands at 25 m under its 5 m gable and San Giacomo di Rialto’s part at 13.5 m under its 1.5 m gable, graded C, with cards citing ways 815442226 v1 and 815520514 v1. Both churches stood in 1500. No wall at zooms 14–16 overlaps the Rialto cutout."
     },
     "san-polo/1997": {
       "outcome": "holds",
@@ -463,7 +463,7 @@
         "tagged-roofs",
         "rialto-cutout"
       ],
-      "evidence": "The Frari nave stands at 25 m under its 5 m gable and San Giacomo di Rialto’s part at 13.5 m under its 1.5 m gable, graded C, with cards citing ways 815442226 v1 and 815520514 v1. Both churches stood in 1500. No wall overlaps the Rialto cutout."
+      "evidence": "The Frari nave stands at 25 m under its 5 m gable and San Giacomo di Rialto’s part at 13.5 m under its 1.5 m gable, graded C, with cards citing ways 815442226 v1 and 815520514 v1. Both churches stood in 1500. No wall at zooms 14–16 overlaps the Rialto cutout."
     },
     "san-polo/c1886": {
       "outcome": "holds",
@@ -473,7 +473,7 @@
         "tagged-roofs",
         "rialto-cutout"
       ],
-      "evidence": "The Frari nave stands at 25 m under its 5 m gable and San Giacomo di Rialto’s part at 13.5 m under its 1.5 m gable, graded C, with cards citing ways 815442226 v1 and 815520514 v1. Both churches stood in 1500. No wall overlaps the Rialto cutout."
+      "evidence": "The Frari nave stands at 25 m under its 5 m gable and San Giacomo di Rialto’s part at 13.5 m under its 1.5 m gable, graded C, with cards citing ways 815442226 v1 and 815520514 v1. Both churches stood in 1500. No wall at zooms 14–16 overlaps the Rialto cutout."
     },
     "san-polo/today": {
       "outcome": "holds",
@@ -592,7 +592,7 @@
     "At 7a16e7ac, before any edit: npm run lint and npm run typecheck pass, npm test gives 802 pass and 0 fail, and npm run build passes.",
     "Zoom 12–16 city tiles and the roofscape decoded with @mapbox/vector-tile and pbf at 7a16e7ac and at 753639d2 (git archive); all zoom-16 features compared pair by pair.",
     "featureCard(), revisions and evidenceSources imported from src/ and run in Node 22, in English and Italian, before and after the fix.",
-    "Python with shapely 2.2.0 and pyproj 3.8.0 measured the CTRN cover against data/ctrn-venice.json.gz, the 1808 cover against data/period-city/parcels-1846.geojson.gz and the cutout clearances against data/period-city/rialto-cutout.json.",
+    "Python with shapely 2.2.0 and pyproj 3.8.0 measured the CTRN cover against data/ctrn-venice.json.gz, the 1808 cover against data/period-city/parcels-1846.geojson.gz and the cutout clearances at zooms 12–16 against data/period-city/rialto-cutout.json.",
     "The OpenStreetMap API gave the names of the ten parts’ container ways, and the Italian Wikipedia API the cited revisions; the four archive.org items of the corroborating accounts resolve, with matching titles and dates.",
     "npm run build, then vite preview on 127.0.0.1 and Playwright with the installed Chrome took 12 views, which are not committed."
   ],
