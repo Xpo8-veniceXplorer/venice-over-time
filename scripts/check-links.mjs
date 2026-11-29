@@ -38,22 +38,34 @@ function trim(url) {
   return value
 }
 
+/** Record a URL, or a template the atlas fills in, such as a string the code completes with `+`. */
+function record(url, where, completed = false) {
+  if (completed || /[{}]/.test(url)) {
+    templates.add(completed ? url + '…' : url)
+    return
+  }
+  let hostname
+  try { ({ hostname } = new URL(url)) } catch { return }
+  if (['localhost', '127.0.0.1', 'example.org', 'example.com', 'www.w3.org'].includes(hostname)) return
+  if (!cited.has(url)) cited.set(url, new Set())
+  cited.get(url).add(where)
+}
+
+/** The URLs in a text. A text that is one URL is cited whole, apostrophes included. Elsewhere a URL ends at a space,
+ * or at the quote that opened it, or at any quote if none did. */
 function cite(text, where) {
-  for (const { 0: match, index } of text.matchAll(/https?:\/\/[^\s"'`<>\\]+/g)) {
-    const url = trim(match.replaceAll('&amp;', '&'))
-    if (/[{}]/.test(url)) {
-      templates.add(url)
-      continue
-    }
-    // A string the code completes, as in 'https://www.openstreetmap.org/way/' + way.
-    if (/^['"`]\s*\+/.test(text.slice(index + match.length))) {
-      templates.add(url + '…')
-      continue
-    }
-    const { hostname } = new URL(url)
-    if (['localhost', '127.0.0.1', 'example.org', 'example.com', 'www.w3.org'].includes(hostname)) continue
-    if (!cited.has(url)) cited.set(url, new Set())
-    cited.get(url).add(where)
+  if (/^https?:\/\/\S+$/.test(text)) return record(text, where)
+  let previous = 0
+  for (const { index } of text.matchAll(/https?:\/\//g)) {
+    if (index < previous) continue
+    const opener = index ? text[index - 1] : ''
+    const quoted = opener !== '' && '\'"`'.includes(opener)
+    let end = index
+    while (end < text.length && !/[\s<>\\]/.test(text[end]) && (quoted ? text[end] !== opener : !'\'"`'.includes(text[end]))) end++
+    previous = end
+    // As in 'https://www.openstreetmap.org/way/' + way.
+    const completed = quoted && text[end] === opener && /^\s*\+/.test(text.slice(end + 1))
+    record(trim(text.slice(index, end).replaceAll('&amp;', '&')), where, completed)
   }
 }
 
@@ -89,20 +101,51 @@ for (const path of files('src', path => path.endsWith('.js'))) {
 stdout.write(`${cited.size} URLs from ${new Set([...cited.values()].flatMap(where => [...where])).size} files and modules. ` +
   `${unloaded.length} modules did not load in Node.\n`)
 
-/** @typedef {{ url: string, status?: number, error?: string, final?: string }} Result */
+/** @typedef {{ url: string, status?: number, error?: string, final?: string, retryAfter?: string }} Result */
 
-/** Open a URL and read only its status. @returns {Promise<Result>} */
+const headers = { 'user-agent': userAgent, accept: '*/*' }
+/** @type {Map<string, number>} The time each host may next be asked. */
+const nextTurn = new Map()
+
+/** Wait for a host's turn. Every request waits, each redirect included, and a host's turns are perHostDelay apart. */
+async function turn(host) {
+  const now = Date.now()
+  const at = Math.max(now, nextTurn.get(host) ?? 0)
+  nextTurn.set(host, at + perHostDelay)
+  if (at > now) await sleep(at - now)
+}
+
+/** Open a URL and read only its status, following up to ten redirects. @returns {Promise<Result>} */
 async function open(url) {
+  let current = url
   try {
-    const response = await fetch(url, {
-      redirect: 'follow', signal: AbortSignal.timeout(timeout), headers: { 'user-agent': userAgent, accept: '*/*' },
-    })
-    await response.body?.cancel()
-    return { url, status: response.status, ...(response.url !== url && { final: response.url }) }
+    for (let hop = 0; hop <= 10; hop++) {
+      await turn(new URL(current).host)
+      const response = await fetch(current, { redirect: 'manual', signal: AbortSignal.timeout(timeout), headers })
+      await response.body?.cancel()
+      const location = response.headers.get('location')
+      if (response.status >= 300 && response.status < 400 && location) {
+        current = new URL(location, current).href
+        continue
+      }
+      return { url, status: response.status, retryAfter: response.headers.get('retry-after') ?? undefined,
+        ...(current !== url && { final: current }) }
+    }
+    return { url, error: 'too many redirects', final: current }
   } catch (error) {
     const cause = error.cause?.code ?? error.cause?.message ?? error.name
-    return { url, error: String(cause) }
+    return { url, error: String(cause), ...(current !== url && { final: current }) }
   }
+}
+
+/** A 429, a server error or a dropped connection gets one more try. @param {Result} result */
+const retryable = ({ status, error }) => status === 429 || status >= 500 || (error !== undefined && error !== 'ENOTFOUND')
+
+/** The wait before the retry: 5 s, or the server's Retry-After in seconds or as a date if longer. */
+function retryDelay(header) {
+  const seconds = Number(header)
+  const ms = header === undefined ? 0 : Number.isFinite(seconds) ? seconds * 1000 : Date.parse(header) - Date.now()
+  return Math.max(5000, Number.isFinite(ms) ? ms : 0)
 }
 
 /** @param {Result} result */
@@ -127,12 +170,13 @@ const results = []
 let done = 0
 await Promise.all(Array.from({ length: hostsAtOnce }, async () => {
   for (let urls = queue.shift(); urls; urls = queue.shift()) {
-    for (const [index, url] of urls.entries()) {
-      if (index) await sleep(perHostDelay)
+    for (const url of urls) {
       let result = await open(url)
-      // A busy server or a dropped connection gets one more try.
-      if (classify(result) === 'failed' || result.status === 429) {
-        await sleep(5000)
+      const wait = retryable(result) ? retryDelay(result.retryAfter) : Infinity
+      // The host that answered is held for the wait. A server that asks for more than two minutes is not asked again.
+      if (wait <= 120000) {
+        const host = new URL(result.final ?? url).host
+        nextTurn.set(host, Math.max(nextTurn.get(host) ?? 0, Date.now() + wait))
         result = await open(url)
       }
       results.push(result)
@@ -163,7 +207,7 @@ writeFileSync(output, `# Source link check
 
 This page is written by \`scripts/check-links.mjs\` (\`npm run check:links\`). Run the script again rather than editing the page. It needs the network, so it is not part of \`npm test\`.
 
-The script collects every external URL in \`src/\`, \`index.html\`, \`data/\` and the published records in \`public/\`, including the URLs that modules build when they load. It opens each one with a GET request, reads only the status and follows redirects. It waits ${perHostDelay / 1000} s between requests to the same host and checks at most ${hostsAtOnce} hosts at once. A server error, a timeout or a 429 gets one more try after 5 s. A page that answers 200 for a missing record counts as opened.
+The script collects every external URL in \`src/\`, \`index.html\`, \`data/\` and the published records in \`public/\`, including the URLs that modules build when they load. It opens each one with a GET request, reads only the status and follows up to ten redirects. Every request, each redirect included, waits ${perHostDelay / 1000} s after the previous request to the same host, and the script checks at most ${hostsAtOnce} hosts at once. A 429, a server error or a dropped connection gets one more try after 5 s, or after the server's Retry-After if that is longer, up to two minutes. A page that answers 200 for a missing record counts as opened.
 
 Last run: ${new Date().toISOString().slice(0, 10)}, on a checkout based on \`${base.slice(0, 8)}\`. ${cited.size} URLs on ${byHost.size} hosts.
 
