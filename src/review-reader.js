@@ -5,7 +5,7 @@ import castello1913Inspector from '../data/district-work/castello-1913-inspector
 import sanPolo1913Audit from '../public/reviews/district-audits/san-polo-1913.json' with { type: 'json' }
 import tracingRightsIt from '../data/tracing-rights-it.json' with { type: 'json' }
 import { calleOrbiWallId, domesticFacadeFor, parcelFrontageRequiresHit } from './domestic-facades.js'
-import { typeFacadeFor } from './facade-types.js'
+import { typeAppearanceAttribute, typeFacadeFor } from './facade-types.js'
 import { pipelineEvidence } from './pipeline-evidence.js'
 import { ordinarySources } from './stock-sources.js'
 import { santaCroceFrontage } from './santa-croce-c1729-frontage.js'
@@ -563,7 +563,8 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
         ? (domestic?.canalHouse?.appearance.facade ?? inferredFacade) : undefined
       const observedGrade = attr === 'height' && f.id !== balbiId && !auditedDorsoduro1846 ? properties.height_grade :
         attr === 'roof' && intro?.tileRoofGrade ? properties.roof_grade : undefined
-      const attribute = attr === 'appearance' && botera ? botera : f.attributes[attr]
+      const attribute = attr === 'appearance' && botera ? botera
+        : attr === 'appearance' && generated ? typeAppearanceAttribute(eraId, properties, f.attributes[attr]) : f.attributes[attr]
       const grade = inferred?.grade ?? observedGrade ?? attribute.grade
       const gradeLabel = grade === 'N' ? t.notApplicable : t.grades[['A', 'B', 'C', 'D'].indexOf(grade)]
       const regional = genericMeasured && ['height','position','footprint'].includes(attr)
