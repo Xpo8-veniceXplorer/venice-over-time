@@ -1,6 +1,7 @@
 import { detailedSiteIds, evidenceEditionIds, featureEvidence } from './city-evidence.js'
 import { copy } from './copy.js'
 import { allPlaces, editions, placesForEra } from './catalog.js'
+import { mapDatasets, noticesFile, noticesLabel } from './map-credits.js'
 import { escape, icon, illustration } from './markup.js'
 import { releasePath } from './release-path.js'
 
@@ -55,9 +56,11 @@ export function reader(locale, prefix = '') {
     ${link ? `<p><a href="${link}">${escape(t.map)} · ${escape(era.label)}</a></p>` : ''}
     ${observations.map((o) => `<section><h3>${escape(o.dateLabel?.[locale] ?? o.year)} · ${escape(o.title[locale])}</h3><p>${escape(o.text[locale])}</p><a href="${escape(o.url)}">${escape(o.source)}</a>${(o.citations ?? []).map(source => ` <a href="${escape(source.url)}">${escape(source.title[locale])}</a>`).join('')}</section>`).join('')}${datedForms(place, locale, prefix)}</article>`
     }).join('')}</div>
-    <p>${t.osm} · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></p></section>`
+    <p>${t.osm} · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="${prefix}/${noticesFile}">${noticesLabel[locale]}</a></p></section>`
 }
-export function shell(locale, prefix = '') {
+/** @param {{model?: Record<string, string[]>, tracings?: Record<string, string[]>}} [datasets] the editions whose
+ * model, or whose tracing inspector, draws from each dataset of src/map-credits.js (scripts/edition-datasets.mjs) */
+export function shell(locale, prefix = '', datasets = {}) {
   const t = copy[locale]
   const eras = editions(locale)
   const modes = ['3d', 'flat', 'print', 'historic', 'split', 'today']
@@ -81,7 +84,8 @@ export function shell(locale, prefix = '') {
       <aside id="detail" class="card"><button id="peek" aria-expanded="false"></button><div id="story"></div></aside>
       <aside id="review-key" hidden></aside>
       <p id="map-status" role="status" hidden></p>
-      <button class="survey-credit" id="survey-credit" data-info></button><div class="map-credit" id="map-credit"><span id="regional-credit" hidden><a href="https://gaia.arpa.veneto.it/layers/geonode:v_edifici">CTRN · ARPA Veneto</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · </span><span class="map-credit-label">${t.authors}</span> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a><span id="modern-credit" hidden> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · <a href="https://openfreemap.org/">OpenFreeMap</a></span></div>
+      <button class="survey-credit" id="survey-credit" data-info></button><div class="map-credit" id="map-credit">${mapDatasets.map(({ id, url, credit, licence }) =>
+        `<span id="credit-${id}" data-credit-editions="${(datasets.model?.[id] ?? []).join(' ')}" data-tracing-editions="${(datasets.tracings?.[id] ?? []).join(' ')}" hidden><a href="${url}">${credit[locale]}</a> · <a href="${licence.url}">${licence.name}</a> · </span>`).join('')}<span class="map-credit-label">${t.authors}</span> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a><span id="modern-credit" hidden> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · <a href="https://openfreemap.org/">OpenFreeMap</a></span></div>
     </main>
     <footer class="dock"><div class="dock-heading"><div><span class="rule"></span><h2>${t.timeline}</h2></div><label>${t.date} <select id="date">${eras.map((era) => `<option value="${escape(era.id)}">${escape(era.label)} · ${escape(era.title)}</option>`).join('')}</select></label></div>
       <div class="rail"><button id="prev" class="step" aria-label="${t.prev}">${shellIcon('cl')}</button><div id="chips">${eras.map((era) => `<button class="chip" data-era="${escape(era.id)}"><span class="chip-image">${thumbnail(era, prefix)}</span><span class="chip-type"><b>${escape(era.label)}</b><small>${escape(era.title)}</small></span></button>`).join('')}</div>
