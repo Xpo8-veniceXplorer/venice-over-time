@@ -18,8 +18,8 @@
   "record": "/reviews/district-audits/san-marco-doges-palace-review.json",
   "reviewedHead": "451a0c1d7ea5e9c2bbbdffe4464423e0fbfe4659",
   "note": {
-    "en": "The Doge’s Palace fails in all eight editions from 1500 to Today. From 1500 to 1913 the Piazzetta and canal wings are drawn at 9.3–12.4 m and leave 29% of the outline open, although the CTRN survey measures the eaves at 26.29 m and the views of 1496–1743 show complete arcaded wings. In every edition the wings show a plastered window grid under clay tiles, not the arcade, loggia and pink and white lozenge-patterned wall under lead. Correcting the drawn palace needs the next bake.",
-    "it": "Palazzo Ducale non supera la verifica in nessuna delle otto edizioni, dal 1500 a oggi. Dal 1500 al 1913 le ali sulla Piazzetta e sul rio sono disegnate a 9,3–12,4 m e lasciano scoperto il 29% della sagoma, benché il rilievo CTRN misuri la gronda a 26,29 m e le vedute del 1496–1743 mostrino ali complete e porticate. In ogni edizione le ali mostrano una griglia di finestre su intonaco sotto tegole in laterizio, non il portico, la loggia e il paramento a losanghe bianche e rosa sotto il piombo. Correggere il palazzo disegnato richiede la prossima rigenerazione."
+    "en": "The Doge’s Palace fails in all eight editions from 1500 to Today. From 1500 to 1913 the Piazzetta and canal wings are drawn at 9.3–12.4 m and leave 29% of the outline open, although the CTRN survey measures the eaves at 26.29 m and the views of 1496–1743 show the arcaded Piazzetta wing at full height. In every edition the wings show a plastered window grid under clay tiles, whereas the basin and Piazzetta fronts have the arcade, loggia and pink and white lozenge-patterned wall and the wings are roofed in lead. Correcting the drawn palace needs the next bake.",
+    "it": "Palazzo Ducale non supera la verifica in nessuna delle otto edizioni, dal 1500 a oggi. Dal 1500 al 1913 le ali sulla Piazzetta e sul rio sono disegnate a 9,3–12,4 m e lasciano scoperto il 29% della sagoma, benché il rilievo CTRN misuri la gronda a 26,29 m e le vedute del 1496–1743 mostrino l’ala porticata sulla Piazzetta a piena altezza. In ogni edizione le ali mostrano una griglia di finestre su intonaco sotto tegole in laterizio, mentre i prospetti sul bacino e sulla Piazzetta hanno il portico, la loggia e il paramento a losanghe bianche e rosa e le ali sono coperte di piombo. Correggere il palazzo disegnato richiede la prossima rigenerazione."
   },
   "scope": "Requested by the coordinator after the owner asked whether the Doge’s Palace is accepted. It is not a named or mandatory feature in any San Marco final review from 1500 to Today. OSM way 138803915 appears there only as a registration control, and san-marco-1500.json (ducal-gothic-fronts) keeps its walls as exclusion or context. The palace has no landmark record (featureEvidence returns nothing for palazzo-ducale) and no detailed-site status: it is drawn by the citywide pipeline as the pieces listed per edition.",
   "method": [
@@ -74,7 +74,7 @@
     "canaletto-molo-1743": {
       "title": "Canaletto, Venice: The Molo with the Prisons and the Doges’ Palace, 1743, Royal Collection RCIN 400517",
       "url": "https://www.royalcollection.org.uk/collection/400517/venice-the-molo-with-the-prisons-and-the-doges-palace",
-      "use": "The basin front with its arcade, quatrefoil loggia, pink and white lozenge-patterned upper wall, crenellated parapet and grey roofs. Beyond the Ponte della Paglia, the south end of the canal wing in pale grey stone. The collection page returned HTTP 403 to the reviewer, so the public-domain Wikimedia Commons reproduction of RCIN 400517 was inspected instead."
+      "use": "The basin front with its arcade, quatrefoil loggia, pink and white lozenge-patterned upper wall, crenellated parapet and grey roofs. Beyond the Ponte della Paglia, the south end of the canal front stands in deep shadow behind the pale New Prisons, so it shows form and grey roofs but no wall colour. The collection page returned HTTP 403 to the reviewer, so the public-domain Wikimedia Commons reproduction of RCIN 400517 was inspected instead."
     }
   },
   "dates": {
@@ -193,7 +193,7 @@
             "san-marco-bellini-1496",
             "canaletto-molo-1743"
           ],
-          "gradeCheck": "C does not hold. The 1808 parcel leaves out the public arcades, and the pipeline carried back only the OSM parts that lie inside one 1808 parcel. MUVE says the 1424 wing continued the basin wing with an outer arcade. Bellini shows the north end of the Piazzetta front and de’ Barbari the basin front with roofs running north behind it. Canaletto shows the basin front and the south end of the canal wing."
+          "gradeCheck": "C does not hold. The 1808 parcel leaves out the public arcades, and the pipeline carried back only the OSM parts that lie inside one 1808 parcel. MUVE says the 1424 wing continued the basin wing with an outer arcade. Bellini shows the north end of the Piazzetta front and de’ Barbari the basin front with roofs running north behind it. Canaletto shows the basin front and, in shadow, the south end of the canal front."
         },
         "height": {
           "outcome": "fails",
@@ -222,7 +222,7 @@
           "evidence": [
             "canaletto-molo-1743"
           ],
-          "gradeCheck": "C does not hold. The ordinary type may stand only where no dated depiction shows the frontage. Canaletto (1743) shows the arcade, the loggia and the pink and white lozenge-patterned wall on the basin front, and pale grey stone on the south end of the canal wing."
+          "gradeCheck": "C does not hold. The ordinary type may stand only where no dated depiction shows the frontage. Canaletto (1743) shows the arcade, the loggia and the pink and white lozenge-patterned wall on the basin front, and the south end of the canal front in shadow."
         },
         "date": {
           "outcome": "fails",
@@ -814,7 +814,7 @@
           ],
           "how": "Remove these where the carried-back wings and the existing north pieces cover them. Clip any remainder that falls outside them and inside way 138803915, or record it."
         },
-        "check": "In each of 1500–1913, the basin, Piazzetta and canal wings and the three north pieces cover at least 99% of those six pieces’ Today footprint inside way 138803915. That is 5,162 m², 91% of the outline; it is 71% now. If the 1500 canal wing is held, the 1500 check covers the other five pieces (3,273 m²). The courtyard stays open.",
+        "check": "In each of 1500–1913, the basin, Piazzetta and canal wings and the three north pieces cover at least 99% of those six pieces’ Today footprint inside way 138803915. That is 5,162 m², 91% of the whole outline. The current early walls cover about 76% of it, against 71% of the whole outline. If the 1500 canal wing is held, the 1500 check covers the other five pieces (3,273 m²). The courtyard stays open.",
         "sources": [
           "osm-138803915",
           "muve-guide",
@@ -895,7 +895,7 @@
           "osm-1388039152-67fa79dc855d598f": "6.16 m (CTRN 2848398)"
         },
         "change": "Apply each target in every edition where the piece is drawn. Height C: measured CTRN eaves, carried back before 1997 on MUVE’s statement that the fires changed neither the structure nor the appearance. In 1500 the canal wing and the canal-side north pieces carry the building-site note.",
-        "check": "Every palace wall is within 1 m of its CTRN eaves in 1997 and Today, and each ridge equals the eaves plus the tagged roof height.",
+        "check": "Every palace wall is within 1 m of its CTRN eaves in 1997 and Today. The five pieces under targets have their ridges at the listed values. The kept pieces keep their current ridges.",
         "sources": [
           "arpav-ctrn-edifici",
           "osm-palace-parts",
@@ -948,7 +948,7 @@
         "fronts": {
           "osm-4308969490-58f59cd31c6c6efb (basin front)": "A ground-floor arcade, a first-floor loggia and an upper wall in a white and pink lozenge pattern. Form: B in 1500 (de’ Barbari) and c1729 (Canaletto), C elsewhere. Colour: B in c1729 (Canaletto); C in 1500, following Bellini’s Piazzetta front and MUVE’s statement that the 1424 wing continued the basin wing; C from 1846.",
           "osm-4310037262-9a9c323a96cad073 (Piazzetta front)": "The same arcade, loggia and lozenge wall. Form and colour: B in 1500 for the north end Bellini (1496) shows; C for the rest of the front (MUVE: a continuation of the basin wing with an outer arcade and first-floor balconies) and in the other editions.",
-          "osm-4310037190-6f0b0bf09fdbd928 (canal front)": "The Renaissance front raised after 1483 (Rizzo and Lombardo; works completed by 1559, MUVE guide p. 2). Pale grey stone: B in c1729 for the south end Canaletto shows; C elsewhere; in 1500 a building site. The cited sources do not name the stone, so the material stays C."
+          "osm-4310037190-6f0b0bf09fdbd928 (canal front)": "The Renaissance front raised after 1483 (Rizzo and Lombardo; works completed by 1559, MUVE guide p. 2), without the basin and Piazzetta arcade, loggia and lozenge wall. Form: B in c1729 for the south end Canaletto shows in deep shadow; C elsewhere; in 1500 a building site. Colour and material: C in every edition. No cited source shows its wall colour or names its stone."
         },
         "arcade": "CTRN records the arcaded strips 2845700 (basin front), 2848371 and 2848372 (Piazzetta front) with their foot at 6.25 m, so the arcade can be opened under them.",
         "fallback": "If the arcade cannot be drawn this wave, replace the palazzo window grid and Lime plaster on the three wings with stone walls in a pale tone and a C note, and record the arcade as open.",
@@ -1001,7 +1001,7 @@
   },
   "registryImpact": "Not applied here: data/city-reviews.json is the coordinator’s. Under the final-review rule (pass only when nothing visible is wrong, missing landmarks included), the visible Piazzetta and canal wings in 1500–1913 are a visible error for the San Marco rows. San Marco 1500, c. 1729, 1846 and 1913 are already held for I4. The accepted rows c. 1863 and c. 1886 show the same error, and 1997 and Today show the façade, covering and height failures. Under owner rule 4, re-check only the palace pieces after the bake.",
   "checksRun": [
-    "On f2c174c4 plus this record (round 1 fixes): `npm run lint` pass, `npm run typecheck` pass, `npm test` 766 pass and 0 fail, `npm run build` pass.",
+    "On f2c174c4 plus this record (round 2 fixes): `npm run lint` pass, `npm run typecheck` pass, `npm test` 766 pass and 0 fail, `npm run build` pass.",
     "`PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npm run test:e2e` on viewer, reconstruction, tracing-selection, bovolo-reader and san-luca-frontage: 52 passed (first head; the record is data only and no spec reads it)."
   ]
 }
