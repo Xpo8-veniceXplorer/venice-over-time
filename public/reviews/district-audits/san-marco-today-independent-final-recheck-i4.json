@@ -1,0 +1,185 @@
+{
+  "area": "san-marco",
+  "edition": "today",
+  "key": "san-marco/today",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final re-check after I4 · San Marco (Claude)",
+  "date": "2026-11-29",
+  "record": "/reviews/district-audits/san-marco-today-independent-final-recheck-i4.json",
+  "note": {
+    "en": "The Doge’s Palace stands within 1 m of its CTRN eaves, under lead roofs, as plain pale-stone wings with its own records, and the cards say the arcade is not drawn. One same-cause item fails and needs a re-bake: I4 kept OpenStreetMap total heights on churches and towers, but the San Moisè nave, San Fantin’s gabled body and the west stage range of La Fenice tag their own 3.4–6 m roofs, so their walls rise to the full total with another roof on top; the San Moisè wall stands 3.27 m above its own CTRN eaves.",
+    "it": "Palazzo Ducale è entro 1 m dalla gronda CTRN, sotto coperture di piombo, con ali in pietra chiara e schede proprie, e le schede dicono che il portico non è disegnato. Non regge un punto con la stessa causa, che richiede una nuova rielaborazione: I4 ha conservato le altezze totali di OpenStreetMap su chiese e torri, ma la navata di San Moisè, il corpo a capanna di San Fantin e il corpo ovest del palcoscenico della Fenice indicano il proprio tetto di 3,4–6 m, perciò i loro muri salgono all’intera altezza totale con un altro tetto sopra; il muro di San Moisè supera di 3,27 m la propria gronda CTRN."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November, after the I4 city bake (PR #314, merge 3318b8e7), by a Claude agent that built neither the row nor I4 and wrote none of the row’s earlier review records. Only the items still failing in the row’s latest records and the same-cause features that bake-i4-corrections.json lists were re-checked, with no fresh sample of the row; the coordinator also asked for a spot-check of the churches and towers that I4 left on their OpenStreetMap heights. Walls were decoded from the shipped tiles at every zoom, cards rendered with featureCard in English and Italian and opened by clicks in the app, heights compared with the CTRN snapshot, the 1808 block and parcel exports and the live OpenStreetMap ways, footprints measured with Shapely 2.2 in UTM 33N, and the row viewed from its fixed cameras and the palace review’s cameras on a local release build of a6ab4906, which changes no tile or roof mesh of 3318b8e7.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, dopo la rielaborazione della città I4 (PR #314, merge 3318b8e7), svolta da un agente Claude che non ha costruito né la sezione né I4 e non ha scritto nessuno dei record di revisione precedenti della sezione. Sono stati riverificati solo i punti ancora non superati negli ultimi record della sezione e gli elementi con la stessa causa che bake-i4-corrections.json elenca, senza un nuovo campione della sezione; il coordinatore ha chiesto anche un controllo a campione delle chiese e delle torri che I4 ha lasciato alle altezze di OpenStreetMap. I muri sono stati decodificati dalle tessere pubblicate a ogni livello di zoom, le schede generate con featureCard in inglese e in italiano e aperte con clic nell’app, le altezze confrontate con l’estratto CTRN, con gli export di isolati e particelle del 1808 e con le way di OpenStreetMap lette in linea, le sagome misurate con Shapely 2.2 in UTM 33N, e la sezione osservata dalle inquadrature fisse e da quelle della revisione del palazzo su una build locale di a6ab4906, che non cambia alcuna tessera né mesh dei tetti di 3318b8e7."
+  },
+  "reviewedHead": "a6ab4906cf466fc7c2b15060a5721825e3e14aca",
+  "bake": "I4, PR #314, merge 3318b8e729adbcc408ad6f7b5f87e7862e4271a1",
+  "rechecks": "/reviews/district-audits/san-marco-doges-palace-review.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i4-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "osm-4308969490-58f59cd31c6c6efb",
+        "osm-4310037262-9a9c323a96cad073",
+        "osm-4310037190-6f0b0bf09fdbd928",
+        "osm-176512880-8ef01e446dbacbb0",
+        "osm-1388040650-35c7af70dd15ecc1",
+        "osm-176512880-62958d7e851d725a",
+        "osm-1388039152-01b768420bdff8c7",
+        "osm-1388039152-84892528758f3987",
+        "osm-1388039152-67fa79dc855d598f"
+      ],
+      "attributes": [
+        "height"
+      ],
+      "finding": "Four of the nine pieces missed the 1 m target against CTRN because they took an OpenStreetMap total height that includes the roof (doge-2).",
+      "source": "san-marco-doges-palace-review.json editionsReviewed.today",
+      "fix": "I4, bake-i4-corrections.json entries[47], cause doges-palace, applied.",
+      "evidence": "Eaves and ridges in slot 7: basin 26.29/31.29 m, Piazzetta 26.29/29.29 m, canal 25.95/29.95 m, osm-176512880-8ef01e446dbacbb0 26.48/30.48 m, osm-1388040650-35c7af70dd15ecc1 25.10/28.10 m, height_method arpav-ctrn-edifici; osm-176512880-62958d7e851d725a keeps its 28 m tag, 0.41 m above CTRN 2848406. The courtyard pieces stand at 13.52, 13.48 and 6.16 m, equal to CTRN 2848385, 2848397 and 2848398, so every palace wall is within 1 m of its CTRN eaves. The eaves equal CTRN 2848386 (26.29), 2848251 (25.95), 2848254 (26.48) and 2848250 (25.10) in data/ctrn-venice.json.gz, and each rise equals roof:height on OpenStreetMap ways 430896949 v12 (5 m), 431003726 v7 (3 m), 431003719 v6 (4 m), 452881848 v3 (4 m) and 452881858 v2 (3 m), read on 29 November 2026. The wings’ roof meshes in public/roofscape/0_-540.json.gz run from 26.31 to 31.44 m, 26.31 to 29.44 m and 26.00 to 30.06 m, within 0.15 m of those ridges. Each card grades the height C and names the CTRN record and the tagged rise.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-4308969490-58f59cd31c6c6efb",
+        "osm-4310037262-9a9c323a96cad073",
+        "osm-4310037190-6f0b0bf09fdbd928"
+      ],
+      "attributes": [
+        "roof covering and colour"
+      ],
+      "finding": "The three wings were drawn and described with clay tiles, although OpenStreetMap tags their roofs metal and MUVE names the Piombi after the lead roof (doge-3).",
+      "source": "san-marco-doges-palace-review.json editionsReviewed.today",
+      "fix": "I4, bake-i4-corrections.json entries[48], cause doges-palace, applied.",
+      "evidence": "The wings’ roof tiers and their keyed roof meshes take the lead colour from src/doges-palace.js, #d8d5d8, the roof:colour that OpenStreetMap tags; from the palace camera the wings read grey and pale silver against the clay roofs around them. Roof C, lead, in English and Italian, citing roof:material metal and MUVE’s Piombi, and saying the sources do not date the lead. The north pieces keep clay tiles, as OpenStreetMap tags roof_tiles on ways 452881848, 452881858 and 810476267.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-4308969490-58f59cd31c6c6efb",
+        "osm-4310037262-9a9c323a96cad073",
+        "osm-4310037190-6f0b0bf09fdbd928"
+      ],
+      "attributes": [
+        "appearance"
+      ],
+      "finding": "The wings carried a plastered palazzo window grid in edition-palette tones, graded C, where dated views show the arcade, the loggia and the lozenge wall (doge-4).",
+      "source": "san-marco-doges-palace-review.json editionsReviewed.today",
+      "fix": "I4, bake-i4-corrections.json entries[49], cause doges-palace: the review’s fallback applied; the arcade, loggia and lozenge wall not applied (renderer work).",
+      "evidence": "The wings carry facade_type none and draw as plain masses in Istrian stone, #ded7c2; no window grid or plaster tone remains on them. Each wing’s card describes its front from the cited views (the basin and Piazzetta arcade, loggia and white and pink lozenge wall; the canal wing’s Renaissance front without them) and says the atlas draws a plain pale-stone mass without the arcade, loggia, openings or lozenge pattern, which the renderer cannot draw on this volume yet; the wall-colour note says the white and pink are not drawn. Appearance C is honest for what is drawn: it is an inference about the wall material and a display tone of the pale stone the fronts are faced with, and it does not claim the depicted form, which would be B. D would understate it, since the material and the form are known. The arcade stays open as a recorded limit and the card says so.",
+      "outcome": "holds (recorded limit: arcade, loggia and lozenge wall not drawn)"
+    },
+    {
+      "ids": [
+        "osm-4308969490-58f59cd31c6c6efb",
+        "osm-4310037262-9a9c323a96cad073",
+        "osm-4310037190-6f0b0bf09fdbd928",
+        "osm-176512880-8ef01e446dbacbb0",
+        "osm-1388040650-35c7af70dd15ecc1",
+        "osm-176512880-62958d7e851d725a"
+      ],
+      "attributes": [
+        "date",
+        "evidence key"
+      ],
+      "finding": "The pieces carried generic keys (c1, c2, c4, c13, parcel, block, y0/y1/y5, t0/t1) that misdescribed them (doge-5).",
+      "source": "san-marco-doges-palace-review.json editionsReviewed.today",
+      "fix": "I4, bake-i4-corrections.json entries[50], cause doges-palace, applied.",
+      "evidence": "Every piece carries a palace record (prefix g) and its card is headed “Palazzo Ducale” with today / <id>; clicks at z18 in the app open these records with the tile grades. Every date is C, citing MUVE. The card grades parsed from 156 English and Italian cards of the palace pieces in all eight editions equal the tile grades.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-1388025550-65e7a55f8fe73e59",
+        "osm-1388025550-a5990fdd7724038e",
+        "osm-176512910-07658f2688430445",
+        "osm-20658830-5d3d78397fd95275",
+        "osm-4310036220-7d6cd0d7228a44fc",
+        "osm-19270180-577c48ac8c278a58",
+        "osm-20717560-3da07eb436e1d220",
+        "osm-4501127340-01e4168cbb179e9d"
+      ],
+      "attributes": [
+        "height"
+      ],
+      "finding": "Same cause as the palace’s doge-2: a wall whose height is an OpenStreetMap total height including the roof, read as eaves (palace review sameCause[1]).",
+      "source": "san-marco-doges-palace-review.json sameCause[1]",
+      "fix": "I4, bake-i4-corrections.json entries[52], cause roofed-heights, applied to walls other than churches and towers.",
+      "evidence": "Every San Marco wall that entries[52] changed in this edition stands at the eaves of the CTRN record that covers most of it: osm-1388025550-65e7a55f8fe73e59 21.2 m (CTRN 3116076, 69%); osm-1388025550-a5990fdd7724038e 19.18 m (CTRN 2845959, 74%); osm-176512910-07658f2688430445 22.97 m (CTRN 2842526, 74%); osm-20658830-5d3d78397fd95275 18.2 m (CTRN 3116075, 78%); osm-4310036220-7d6cd0d7228a44fc 20.59 m (CTRN 2842533, 87%); osm-19270180-577c48ac8c278a58 20.21 m (CTRN 2845931, 85%); osm-20717560-3da07eb436e1d220 10.1 m (CTRN 2813555, 84%); osm-4501127340-01e4168cbb179e9d 17.37 m (CTRN 2847487, 77%). The cards say that the tagged height includes the roof and name the CTRN record and its share of the outline, in English and Italian. Across all editions the 106 English and Italian cards of these walls carry their tile grades.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-1388025550-c18bd917c55a731f",
+        "osm-21069800-8400ab0c3f7a4b62",
+        "osm-4500894290-2f718d4352430e7a",
+        "osm-20658890-97f298feafa50591"
+      ],
+      "attributes": [
+        "height"
+      ],
+      "finding": "I4 left 47 church and tower wall–editions on OpenStreetMap total heights that exceed a covering CTRN record by 1–5 m, “because their tag describes a crown, dome or tower top above the surveyed nave eaves and several carry landmark models”. The coordinator asked for a spot-check in San Marco.",
+      "source": "bake-i4-corrections.json entries[52] (not applied part); san-marco-doges-palace-review.json sameCause[1]",
+      "fix": "Not applied by I4.",
+      "evidence": "Rebuilding entries[52]’s test (an osm-height wall typed church, tower, pavilion or industrial, a CTRN record covering more than half of it, the tag 1–5 m above that record’s eaves) on the shipped tiles finds 23 walls in each of 1997 and Today, eleven of them in San Marco. Six of the eleven tag their own roof on the part itself, with no min_height, so the tag is a total that includes that roof; each wall stands at that total and the tiles draw another roof on top. The error is confirmed by the parts’ own tags; a survey measures the replacement eaves only where a CTRN record matches the part itself. In Today: osm-1388025550-c18bd917c55a731f (San Moisè, nave): OSM way 813403257 v5 tags height 23 with a 6 m gabled roof; the wall stands at 23 m, 6 m above the eaves its own tags imply and 3.27 m above CTRN 2844601 (19.73 m), which lies 95% inside the nave with its centroid there and sets no other wall; osm-21069800-8400ab0c3f7a4b62 (San Fantin, gabled body): OSM way 813418691 v3 tags height 20 with a 4.5 m gabled roof; the wall stands at 20 m, 4.5 m above the eaves its own tags imply, and no survey measures it on its own, since the covering CTRN 2845991 (16.95 m) already sets osm-20658830-86ea6a13a786cba9, another part of San Fantin; osm-4500894290-2f718d4352430e7a (La Fenice, west stage range): OSM way 813451653 v1 tags height 31.4 with a 3.4 m skillion roof; the wall stands at 31.4 m, 3.4 m above the eaves its own tags imply, and no survey measures it on its own, since the covering CTRN 2845128 (28.63 m) lies 61% inside the stage house, osm-813451654, with its centroid there; osm-20658890-97f298feafa50591 (tower part, Calle Larga de l’Ascension): OSM way 810808846 v1 tags height 22 with a 1 m gabled roof; the wall stands at 22 m, 1 m above the eaves its own tags imply and 1.47 m above CTRN 2845936 (20.53 m), which lies 72% inside the part with its centroid there and sets no other wall. osm-20658890-61fad9da1df9260a (OSM way 810808822 v1), whose covering CTRN 2845931 sets the adjacent osm-19270180-577c48ac8c278a58, and osm-1388006700-1e515ed130c061b1 (OSM way 813418692 v3), whose covering CTRN 2845991 sets osm-20658830-86ea6a13a786cba9, tag a 1 m roof and stand 1 m above the eaves their own tags imply. The covering CTRN records serve other walls, so the evidence establishes no measured breach of the target and they do not fail, though the same rule should fix them. The first three are a nave, a church body and a theatre’s stage range, not a crown, dome or tower top, and none of these walls carries a landmark model: their records are c1, c2, c12 or k8 before 1997 and y0 or t0 after. No card names the tagged roof: the Today card says only that “OpenStreetMap usually measures from the ground and can include the roof”, and the 1997 card that the height is “inferred from modern tags or surveyed comparables”. Five San Marco parts of the eleven keep their tags soundly: San Fantin’s lantern, osm-8134186892-3a828ee0f0113413 (way 813418689 v3, min_height 15.5, pyramidal), is a raised top above the 16.52 m CTRN 2845998; osm-20658890-a59be3445516556b (way 450089435, 42 m²) and osm-20658890-f4eb64c810a6f325 (way 450112693, 28 m²) tag a 1 m roof yet their implied eaves stand 3.2 and 2.9 m above the covering records, so they are turrets above the surveyed roof; osm-20658890-d7383d50c54aab25 (way 450112585) and osm-21069800-7be572f646791c36 (way 812634400) tag no roof, so their tag cannot be shown to include one.",
+      "outcome": "fails"
+    }
+  ],
+  "visual": {
+    "cameras": [
+      "san-marco-today-overview",
+      "san-marco-today-boundary",
+      "campanile-di-san-marco-today-first",
+      "campanile-di-san-marco-today-second",
+      "campanile-di-san-marco-today-third",
+      "palace review: basin-to-piazza",
+      "palace review: ducal",
+      "palace review: palazzo-ducale"
+    ],
+    "closerViews": "The palace from the east across the Rio di Palazzo (12.34085, 45.43395, z17.8, pitch 55, bearing 280); San Moisè (z17.8).",
+    "result": "The palace reads as a closed ring of pale stone around its courtyard with pale silver lead roofs over the three wings and the three low courtyard pieces inside; the generic window grid of the earlier bake is gone. No arcade or loggia is drawn, as the cards say. I4 introduced no floating or water-borne geometry, double roof, anachronism or missing landmark in San Marco that these views show. The overstated church walls of bakeCorrections[0] are not visible as a defect at these distances; they fail on the measured eaves, not on sight."
+  },
+  "visibleErrors": 0,
+  "verdict": "corrections-required",
+  "checksRun": [
+    "`npm test` on origin/main at 3318b8e7 before the re-check: 792 pass, 0 fail.",
+    "Walls, roof and ridge tiers of public/city/tiles decoded at z12–z16 with @mapbox/vector-tile; palace and wall footprints, overlaps and CTRN cover shares measured in UTM 33N with Shapely 2.2 and pyproj 3.8.",
+    "Reader cards rendered with `featureCard` in Node in English and Italian for every palace piece and kept wall in every edition where it stands, and the six grades parsed from each card compared with the tile grades: 156 palace cards, the 106 cards of the San Marco walls of entries[52] and the 30 cards of the sampled kept walls match.",
+    "Heights compared with data/ctrn-venice.json.gz, data/period-city/blocks-1500.geojson.gz, blocks-c1729.geojson.gz and parcels-1846.geojson.gz, and with OpenStreetMap ways 430896949, 431003726, 431003719, 452881848, 452881858, 810476267, 138803915, 813403257, 813418689, 813418691, 813418692, 813451653, 810808822, 810808846, 450089435, 450112585, 450112693 and 812634400 read from the OpenStreetMap API on 29 November 2026.",
+    "Palace roof meshes read from public/roofscape/0_-540.json.gz (quantization 16).",
+    "Seeded draw of 12 of the 35 rows of sameCause.kept-walls, run `san-marco-recheck-i4-kept-walls-3318b8e7`.",
+    "`scripts/review-cameras.mjs` generateReviewGallery with the plan filtered to San Marco and the Campanile di San Marco in all eight editions, plus the palace review’s three cameras, an east view of the palace and closer wall views (85 images), on a local release build of a6ab4906 in Chrome at 1280×800.",
+    "Clicks at z18 in the app on the San Gallo wall (1500, c. 1729, 1846, 1913 in Italian) and on the basin, Piazzetta and canal wings (1500, c. 1729 in Italian, c. 1863, c. 1886, 1913, 1997, Today) open their own records with the tile grades.",
+    "`PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/san-luca-frontage.spec.js e2e/bovolo-reader.spec.js e2e/roof-fittings.spec.js e2e/reconstruction.spec.js e2e/viewer.spec.js`: 49 passed."
+  ],
+  "bakeCorrections": [
+    {
+      "cause": "roofed-heights (church and tower parts that I4 exempted)",
+      "ids": [
+        "osm-1388025550-c18bd917c55a731f",
+        "osm-21069800-8400ab0c3f7a4b62",
+        "osm-4500894290-2f718d4352430e7a",
+        "osm-20658890-97f298feafa50591"
+      ],
+      "editions": [
+        "today"
+      ],
+      "attribute": "height",
+      "finding": "osm-1388025550-c18bd917c55a731f (San Moisè, nave): OSM way 813403257 v5 tags height 23 with a 6 m gabled roof; the wall stands at 23 m, 6 m above the eaves its own tags imply and 3.27 m above CTRN 2844601 (19.73 m), which lies 95% inside the nave with its centroid there and sets no other wall; osm-21069800-8400ab0c3f7a4b62 (San Fantin, gabled body): OSM way 813418691 v3 tags height 20 with a 4.5 m gabled roof; the wall stands at 20 m, 4.5 m above the eaves its own tags imply, and no survey measures it on its own, since the covering CTRN 2845991 (16.95 m) already sets osm-20658830-86ea6a13a786cba9, another part of San Fantin; osm-4500894290-2f718d4352430e7a (La Fenice, west stage range): OSM way 813451653 v1 tags height 31.4 with a 3.4 m skillion roof; the wall stands at 31.4 m, 3.4 m above the eaves its own tags imply, and no survey measures it on its own, since the covering CTRN 2845128 (28.63 m) lies 61% inside the stage house, osm-813451654, with its centroid there; osm-20658890-97f298feafa50591 (tower part, Calle Larga de l’Ascension): OSM way 810808846 v1 tags height 22 with a 1 m gabled roof; the wall stands at 22 m, 1 m above the eaves its own tags imply and 1.47 m above CTRN 2845936 (20.53 m), which lies 72% inside the part with its centroid there and sets no other wall. Each OpenStreetMap part tags its own pitched or skillion roof and no min_height, so the drawn wall stands at a total that includes that roof, with another roof drawn on top. This is the palace review’s sameCause[1]; I4’s reason for exempting churches and towers (a crown, dome or tower top above the nave eaves, or a landmark model) does not fit these parts.",
+      "change": "Use the part’s own CTRN record where one exists (2844601 for San Moisè, 2845936 for osm-20658890-97f298feafa50591); otherwise take the OpenStreetMap total less its tagged roof:height as inferred eaves, graded C, with the tagged rise on top. Keep the tag only for raised tops (min_height) and turrets whose implied eaves stand above the covering record.",
+      "blocking": true
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final re-check after I4 · San Marco (Claude)",
+    "date": "2026-11-29",
+    "note": {
+      "en": "The Doge’s Palace stands within 1 m of its CTRN eaves, under lead roofs, as plain pale-stone wings with its own records, and the cards say the arcade is not drawn. One same-cause item fails and needs a re-bake: I4 kept OpenStreetMap total heights on churches and towers, but the San Moisè nave, San Fantin’s gabled body and the west stage range of La Fenice tag their own 3.4–6 m roofs, so their walls rise to the full total with another roof on top; the San Moisè wall stands 3.27 m above its own CTRN eaves.",
+      "it": "Palazzo Ducale è entro 1 m dalla gronda CTRN, sotto coperture di piombo, con ali in pietra chiara e schede proprie, e le schede dicono che il portico non è disegnato. Non regge un punto con la stessa causa, che richiede una nuova rielaborazione: I4 ha conservato le altezze totali di OpenStreetMap su chiese e torri, ma la navata di San Moisè, il corpo a capanna di San Fantin e il corpo ovest del palcoscenico della Fenice indicano il proprio tetto di 3,4–6 m, perciò i loro muri salgono all’intera altezza totale con un altro tetto sopra; il muro di San Moisè supera di 3,27 m la propria gronda CTRN."
+    },
+    "record": "/reviews/district-audits/san-marco-today-independent-final-recheck-i4.json"
+  }
+}
