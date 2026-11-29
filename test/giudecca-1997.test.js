@@ -7,6 +7,8 @@ import { areaReview } from '../src/area-review.js'
 import { coverageFor, evidenceGrade, evidenceSources, featureEvidence } from '../src/city-evidence.js'
 import { cityStyle } from '../src/city-style.js'
 import { giudeccaWaterURL } from '../src/giudecca-water.js'
+import listed from '../data/giudecca-1997-sources.json' with { type: 'json' }
+import { ctrnId, giudeccaSources, osmId } from '../src/giudecca-1997-sources.js'
 import { featureCard } from '../src/review-reader.js'
 
 globalThis.location ??= new URL('https://example.com')
@@ -77,6 +79,16 @@ test('all approved Giudecca forms keep exact geometry, one edition, and bilingua
   for (const locale of ['en', 'it']) {
     assert.ok(coverage.gaps.some(note => note[locale].includes('66') && note[locale].includes('376')))
   }
+})
+
+test('the startup source registry lists every OSM way and CTRN record the 1997 forms cite', () => {
+  const ways = new Map(approved.features.flatMap(({ properties: p }) => (p.osm ?? []).map(way => [osmId(way), way])))
+  const surveys = new Set(approved.features.flatMap(({ properties: p }) =>
+    [...(p.ctrnId ? [String(p.ctrnId)] : []), ...(p.heightRecords ?? []).map(([id]) => id)]))
+  assert.deepEqual(new Set(listed.osm.map(osmId)), new Set(ways.keys()))
+  assert.deepEqual(new Set(listed.ctrn), surveys)
+  for (const [id, way] of ways) assert.equal(giudeccaSources[id].url, way.url, id)
+  for (const id of surveys) assert.match(giudeccaSources[ctrnId(id)].url, /^https:\/\/gaia\.arpa\.veneto\.it\//, id)
 })
 
 test('the normal scene and grade modes use dated Giudecca base tiles, flat surfaces and extruded buildings', () => {

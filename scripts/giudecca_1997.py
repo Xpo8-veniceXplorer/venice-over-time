@@ -158,6 +158,12 @@ if __name__ == '__main__':
             p.update(heights[item['id']], roof='flat-cap')
             p['grades'] = dict(p['grades'], height='C', roof='C')
     path.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n')
+    # The sources the startup registry needs (src/giudecca-1997-sources.js), so the features load only with the reader.
+    ways = {(way['way'], way['version']): way for item in data['features'] for way in item['properties'].get('osm', [])}
+    surveys = {str(identifier) for item in data['features'] for identifier in
+               [item['properties'].get('ctrnId')] + [record[0] for record in item['properties'].get('heightRecords', [])] if identifier}
+    (ROOT / 'data/giudecca-1997-sources.json').write_text(json.dumps(
+        dict(osm=[ways[key] for key in sorted(ways)], ctrn=sorted(surveys)), separators=(',', ':')) + '\n')
     APPROVED[:] = data['features']
     scene = ROOT / 'public/city/giudecca-1997.geojson'
     published = json.loads(scene.read_text())

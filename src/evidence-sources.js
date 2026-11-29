@@ -1,7 +1,7 @@
 import sanPoloRoof from '../data/district-work/san-polo-today-roof.json' with { type: 'json' }
 import { cannaregioTodaySources } from './cannaregio-today-evidence.js'
 import { giudeccaTodaySources } from './giudecca-today-evidence.js'
-import { giudeccaSources } from './giudecca-evidence.js'
+import { giudeccaSources } from './giudecca-1997-sources.js'
 import surveys from '../data/surveys.json' with { type: 'json' }
 
 export const bilingual = (en, it) => ({ en, it })
