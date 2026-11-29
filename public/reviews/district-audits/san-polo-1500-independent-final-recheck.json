@@ -1,0 +1,245 @@
+{
+  "area": "san-polo",
+  "edition": "1500",
+  "key": "san-polo/1500",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final re-check · San Polo (Claude)",
+  "date": "2026-11-29",
+  "record": "/reviews/district-audits/san-polo-1500-independent-final-recheck.json",
+  "note": {
+    "en": "The two sampled houses that the 1808 register showed two storeys too low now stand at 12.4 m, and 12 drawn of the 75 San Polo roof units raised for the same cause match the register rule. The 1590 event is now the closing of the arch on two independent accounts (B), the completion is 1591 on Morosini’s history and Stringa’s eyewitness description (A), and the four canal fills are bracketed by the 1808 survey and Combatti’s 1846 survey (B), each read in its source.",
+    "it": "Le due case del campione che il catasto del 1808 indicava più basse di due piani ora sono alte 12,4 m, e 12 estratte delle 75 unità di tetto di San Polo rialzate per la stessa causa rispettano la regola del catasto. L’evento del 1590 è ora la chiusura dell’arco su due resoconti indipendenti (B), il compimento è il 1591 sulla storia di Morosini e sulla descrizione di Stringa, testimone dei lavori (A), e i quattro interramenti sono compresi fra il rilievo del 1808 e quello di Combatti del 1846 (B), ciascuno letto nella sua fonte."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November, by a Claude agent that built neither the row nor its fixes and was not its final reviewer, on origin/main at cd803964, after the I2 bake (PR #281) and EV2 (PR #282). Only the checks the final review failed, and the features that public/reviews/district-audits/bake-i2-corrections.json records as changed in this row for the same cause, were re-checked, with no fresh sample. Heights were read from the decoded z16 city tiles and the block exports, grades and notes from featureEvidence and the tile evidence records, named floors from the pinned 1808 register entries, and the row was viewed from its fixed cameras on a local release build.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, svolta da un agente Claude che non ha costruito né la sezione né le sue correzioni e non ne è stato il revisore finale, su origin/main a cd803964, dopo la rigenerazione I2 (PR #281) ed EV2 (PR #282). Sono stati riverificati solo i controlli non superati nella revisione finale e gli elementi che public/reviews/district-audits/bake-i2-corrections.json registra come modificati in questa sezione per la stessa causa, senza un nuovo campione. Le altezze sono state lette dai tasselli urbani z16 decodificati e dalle esportazioni a isolati, gradi e note da featureEvidence e dalle schede di evidenza dei tasselli, i piani nominati dalle voci del catasto del 1808 fissate, e la sezione è stata osservata dalle inquadrature fisse su una build locale."
+  },
+  "reviewedHead": "cd803964f05b8d91d800f46d1bb85701844d4a86",
+  "rechecks": "/reviews/district-audits/san-polo-1500-independent-final.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i2-corrections.json",
+  "scope": "The eight failed findings of the final review: the heights of roof-epfl1808-626 and roof-epfl1808-15531 (bakeCorrections register-floor-heights), the 1590 and 1592 Rialto dates (otherCorrections rialto-1590-primary-record and rialto-1592-primary-record) and the four San Polo fill dates (otherCorrections canal-fill-dates). The 75 roof units that the I2 entry raised in 1500 for the same cause, sampled.",
+  "checked": [
+    {
+      "id": "roof-epfl1808-626-block-20592a840753c7ee",
+      "attribute": "height",
+      "failed": "C, drawn two or three storeys below the floors the 1808 register names.",
+      "fix": "PR #281 (I2, cause register-floors)",
+      "now": "The wall stands at 12.4 m (6.2 m before).",
+      "evidence": "The register names floor 4 (“Porzione di casa d’affitto al terzo, e quarto piano”). So the building had at least 5 levels in 1808, and the 1500 rule draws housing over two storeys one storey lower: 4 storeys, 12.4 m; the wall matches. The block evidence note says the height is carried back from the 1808 parcel baseline with the one-storey 1500 reduction, and that baseline now takes the register minimum; height C on the register and the housing typology holds.",
+      "decision": "holds"
+    },
+    {
+      "id": "roof-epfl1808-15531-block-46903590f6589556",
+      "attribute": "height",
+      "failed": "C, drawn two or three storeys below the floors the 1808 register names.",
+      "fix": "PR #281 (I2, cause register-floors)",
+      "now": "The wall stands at 12.4 m (6.2 m before).",
+      "evidence": "The register names floor 4 (“Porzione di casa d’affitto al secondo, terzo, e quarto piano”). So the building had at least 5 levels in 1808, and the 1500 rule draws housing over two storeys one storey lower: 4 storeys, 12.4 m; the wall matches. The block evidence note says the height is carried back from the 1808 parcel baseline with the one-storey 1500 reduction, and that baseline now takes the register minimum; height C on the register and the housing typology holds.",
+      "decision": "holds"
+    },
+    {
+      "id": "ponte-di-rialto-1590",
+      "attribute": "date",
+      "failed": "C, one account (Malgarotto) for the 1590 crossing.",
+      "fix": "PR #282 (EV2)",
+      "now": "The event is retitled to the closing of the stone arch in 1590, status corroborated (two independent sources), citing Mauro Petrecca’s Dizionario Biografico entry beside Malgarotto’s quotation of a chronicle.",
+      "evidence": "Petrecca (Dizionario Biografico degli Italiani, vol. 32, 1986) reads “Nel corso del 1590 venne completata la volta del ponte, e si iniziarono su suo progetto le botteghe”. Malgarotto (Il Gazzettino, 1925 and 1931) quotes a chronicle in which people began to walk on the bridge in August 1590, which needs a closed arch. Two independent secondary accounts that agree on the year are grade B under docs/period-city-events.md, and the card says that the month and the first crossing rest on Malgarotto alone.",
+      "decision": "holds"
+    },
+    {
+      "id": "ponte-di-rialto-1592",
+      "attribute": "date",
+      "failed": "C, one account (Malgarotto) for the 1592 shops.",
+      "fix": "PR #282 (EV2)",
+      "now": "The event keeps its ID, which the review records and building draws list, and is now dated 1591, status contemporary-record, citing Morosini’s Historia Veneta, Stringa’s 1604 description and the 1591 inscription. Malgarotto’s 1592 is kept as the one dissenting account.",
+      "evidence": "Morosini’s history (Degl’istorici delle cose veneziane, vol. VII, Venice 1720, p. 144, margin 1591) records the stone bridge, decided by the Senate in 1587, brought to completion with one arch and rows of shops; the passage was read in the Internet Archive text. Stringa (1604, book VIII, f. 254), who watched the works, gives the first stone as 9 June 1588 and the work finished a little under three years later, counts 24 shops and transcribes the inscription “Anno Christi MDXCI”. data/period-city/events.json grades the stone bridge 1588–1591 A on Morosini. The grade matches the evidence.",
+      "decision": "holds"
+    },
+    {
+      "id": "period-city-rio-de-le-carampane-fill",
+      "attribute": "date",
+      "failed": "C, the fill year rested on Zucchetta’s lists alone.",
+      "fix": "PR #282 (EV2) and its handoff, applied in PR #281",
+      "now": "data/period-city/events.json dates the fill 1808–1846 at B, between the 1808 survey (EPFL way/16682, 47% water along OSM way 175078418) and Combatti’s plan, surveyed and drawn in 1846; Zucchetta’s years stay as context. The fill card cites both.",
+      "evidence": "The Commons scan of Combatti’s sheet 2 (8025 × 5297 px) was opened and fitted to the atlas by the San Polo and San Silvestro churches (about 3.4 px/m, 1.4° rotation). Projected on it, Rio Terà de le Carampane (OSM way 175078418) falls on a street drawn without the dotted banks that mark the open canals beside it on the same sheet. A dated survey on each side brackets the change, which is grade B under docs/period-city-events.md. The edition shows the reach as water: the surface rio-de-le-carampane-fill-before stands in 1500 and c. 1729 only, 531 m² (688 m² before the trim of water still open today).",
+      "decision": "holds"
+    },
+    {
+      "id": "period-city-rio-de-san-silvestro-fill",
+      "attribute": "date",
+      "failed": "C, the fill year rested on Zucchetta’s lists alone.",
+      "fix": "PR #282 (EV2) and its handoff, applied in PR #281",
+      "now": "data/period-city/events.json dates the fill 1808–1846 at B, between the 1808 survey (EPFL way/15521, 63% water along OSM way 173196989) and Combatti’s plan, surveyed and drawn in 1846; Zucchetta’s years stay as context. The fill card cites both.",
+      "evidence": "The Commons scan of Combatti’s sheet 2 (8025 × 5297 px) was opened and fitted to the atlas by the San Polo and San Silvestro churches (about 3.4 px/m, 1.4° rotation). Projected on it, Rio Terà San Silvestro (OSM way 173196989) falls on the street from Campo San Silvestro to the Grand Canal, drawn without dotted banks. A dated survey on each side brackets the change, which is grade B under docs/period-city-events.md. The edition shows the reach as water: the surface rio-de-san-silvestro-fill-before stands in 1500 and c. 1729 only, 219 m², unchanged by the trim.",
+      "decision": "holds"
+    },
+    {
+      "id": "period-city-rio-de-sant-aponal-fill",
+      "attribute": "date",
+      "failed": "C, the fill year rested on Zucchetta’s lists alone.",
+      "fix": "PR #282 (EV2) and its handoff, applied in PR #281",
+      "now": "data/period-city/events.json dates the fill 1808–1846 at B, between the 1808 survey (EPFL ways/15642 and 15582, 96% water along OSM way 174928969) and Combatti’s plan, surveyed and drawn in 1846; Zucchetta’s years stay as context. The fill card cites both.",
+      "evidence": "The Commons scan of Combatti’s sheet 2 (8025 × 5297 px) was opened and fitted to the atlas by the San Polo and San Silvestro churches (about 3.4 px/m, 1.4° rotation). Projected on it, Rio Terà Sant’Aponal (OSM way 174928969) falls on the street from Campo Sant’Aponal to the surviving Rio di Sant’Aponal, which the plan still draws with dotted banks where the street ends. A dated survey on each side brackets the change, which is grade B under docs/period-city-events.md. The edition shows the reach as water: the surface rio-de-sant-aponal-fill-before stands in 1500 and c. 1729 only, 418 m², unchanged by the trim.",
+      "decision": "holds"
+    },
+    {
+      "id": "period-city-rio-dei-nomboli-fill",
+      "attribute": "date",
+      "failed": "C, the fill year rested on Zucchetta’s lists alone.",
+      "fix": "PR #282 (EV2) and its handoff, applied in PR #281",
+      "now": "data/period-city/events.json dates the fill 1808–1846 at B, between the 1808 survey (EPFL way/16440, 64% water along OSM way 174917765) and Combatti’s plan, surveyed and drawn in 1846; Zucchetta’s years stay as context. The fill card cites both.",
+      "evidence": "The Commons scan of Combatti’s sheet 2 (8025 × 5297 px) was opened and fitted to the atlas by the San Polo and San Silvestro churches (about 3.4 px/m, 1.4° rotation). Projected on it, the Nomboli reach is labelled “Rio terà dei Nomboli” on a street, near the Rio di San Polo, which the plan draws as water between dotted banks. A dated survey on each side brackets the change, which is grade B under docs/period-city-events.md. The edition shows the reach as water: the surface rio-dei-nomboli-fill-before stands in 1500 and c. 1729 only, 469 m² (815 m² before the trim).",
+      "decision": "holds"
+    }
+  ],
+  "sameCause": {
+    "cause": "register-floors",
+    "population": 75,
+    "populationNote": "The 75 1500 changes that bake-i2-corrections.json lists for this row’s register-floor-heights entry.",
+    "run": "san-polo-1500-final-recheck-cd803964",
+    "drawMethod": "SHA-256 of [\"san-polo\", edition, run, id], ascending; the first 12 IDs.",
+    "check": "For each draw, the highest floor named in the register entries of its 1808 geometry (the parser of scripts/period_city/parcels_1846.py, re-implemented) against the wall height in the decoded tiles for the edition, with the passage counted as the ground level under a sottoportico and the one-storey 1500 reduction for housing over two storeys.",
+    "sample": [
+      {
+        "id": "roof-epfl1808-15360-block-526e88d8275580fc",
+        "registerFloor": 4,
+        "before": "6.2 m period-city-blocks CCCCCC",
+        "after": "12.4 m period-city-blocks CCCCCC",
+        "holds": true
+      },
+      {
+        "id": "roof-epfl1808-15579-block-553bef1b771dffe5",
+        "registerFloor": 4,
+        "before": "6.2 m period-city-blocks CCCCCC",
+        "after": "12.4 m period-city-blocks CCCCCC",
+        "holds": true
+      },
+      {
+        "id": "roof-epfl1808-15611-block-8d43f0759eabe0c8",
+        "registerFloor": 4,
+        "before": "6.2 m period-city-blocks CCCCCC",
+        "after": "12.4 m period-city-blocks CCCCCC",
+        "holds": true
+      },
+      {
+        "id": "roof-epfl1808-15455-block-7c42ae3c063bf15d",
+        "registerFloor": 4,
+        "before": "6.2 m period-city-blocks CCCCCC",
+        "after": "12.4 m period-city-blocks CCCCCC",
+        "holds": true
+      },
+      {
+        "id": "roof-epfl1808-15054-block-125449642613b844",
+        "registerFloor": 4,
+        "before": "6.2 m period-city-blocks CCCCCC",
+        "after": "12.4 m period-city-blocks CCCCCC",
+        "holds": true
+      },
+      {
+        "id": "roof-epfl1808-15353-block-526e88d8275580fc",
+        "registerFloor": 5,
+        "before": "6.2 m period-city-blocks CCCCCC",
+        "after": "15.5 m period-city-blocks CCCCCC",
+        "holds": true
+      },
+      {
+        "id": "roof-epfl1808-15620-block-b82a58e2160c87d1",
+        "registerFloor": 4,
+        "before": "6.2 m period-city-blocks CCCCCC",
+        "after": "12.4 m period-city-blocks CCCCCC",
+        "holds": true
+      },
+      {
+        "id": "roof-epfl1808-251-block-1d986288daf57f9d",
+        "registerFloor": 4,
+        "before": "6.2 m period-city-blocks CCCCCC",
+        "after": "12.4 m period-city-blocks CCCCCC",
+        "holds": true
+      },
+      {
+        "id": "roof-epfl1808-15679-block-735a185b35a216ab",
+        "registerFloor": 4,
+        "before": "6.2 m period-city-blocks CCCCCC",
+        "after": "12.4 m period-city-blocks CCCCCC",
+        "holds": true
+      },
+      {
+        "id": "roof-epfl1808-15278-block-f3ce57914129e59e",
+        "registerFloor": 4,
+        "before": "6.2 m period-city-blocks CCCCCC",
+        "after": "12.4 m period-city-blocks CCCCCC",
+        "holds": true
+      },
+      {
+        "id": "roof-epfl1808-211-block-1d986288daf57f9d",
+        "registerFloor": 4,
+        "before": "6.2 m period-city-blocks CCCCCC",
+        "after": "12.4 m period-city-blocks CCCCCC",
+        "holds": true
+      },
+      {
+        "id": "roof-epfl1808-15470-block-7c42ae3c063bf15d",
+        "registerFloor": 5,
+        "before": "6.2 m period-city-blocks CCCCCC",
+        "after": "15.5 m period-city-blocks CCCCCC",
+        "holds": true
+      }
+    ],
+    "result": "12 of 12 hold. Every height equals the register minimum, and every grade stays C."
+  },
+  "flagsRechecked": [
+    {
+      "id": "roof-epfl1808-15373-block-5781d920e4a4a7cc",
+      "result": "The register names the third floor, so the 1500 rule gives three storeys; the wall now stands at 9.3 m. The flag is closed."
+    }
+  ],
+  "visual": {
+    "method": "scripts/review-cameras.mjs and src/review-cameras.js cameras (San Polo overview and boundary, Ponte di Rialto first, second and third approaches) on a local release build of cd803964 in Chrome at 1280 × 800, with closer views of the fixes. The screenshots are not committed.",
+    "files": [
+      "san-polo-1500-overview",
+      "san-polo-1500-boundary",
+      "ponte-di-rialto-1500-first",
+      "ponte-di-rialto-1500-second",
+      "ponte-di-rialto-1500-third",
+      "san-polo-1500-fills",
+      "san-polo-1500-fills-top",
+      "san-polo-1500-nomboli-top",
+      "san-polo-1500-raised-626"
+    ],
+    "observation": "The timber Rialto keeps its ramps and raised leaves, and the market ground stays open. The raised houses read as four-storey fronts among their neighbours on the Grand Canal bank, with no step out of the block. From above, the Carampane, Sant’Aponal, San Silvestro and Nomboli reaches are open water that ends at the bank of the surviving canals. No wall stands in water, no roof is doubled and no later form appears."
+  },
+  "visibleErrors": 0,
+  "verdict": "passed",
+  "checksRun": [
+    "`npm test` on origin/main at cd803964 before the re-check: 755 pass, 0 fail.",
+    "All z16 city tiles decoded with @mapbox/vector-tile (167,025 features) and the walls of each failed and sampled ID read for the edition’s slot.",
+    "The 1808 register entries fetched from the pinned EPFL commit 15dafe2 and checked against SHA-256 846f009f…1f31.",
+    "The Rialto and fill cards read with featureEvidence in every edition; the four -before surfaces read from public/city/revisions.geojson at cd803964 and cd803964^1.",
+    "The Combatti scan fitted with a two-point similarity transform and the three OSM ways drawn on it.",
+    "`npm run lint`, `npm run typecheck`, `npm test` and `npm run build` on the PR head, and `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npm run test:e2e -- e2e/san-rocco-dome.spec.js e2e/san-polo-market-1997.spec.js e2e/rialto-comparison-views.spec.js e2e/early-editions.spec.js e2e/viewer.spec.js`; results in the PR body."
+  ],
+  "sourcesOpened": [
+    "https://www.treccani.it/enciclopedia/antonio-da-ponte_(Dizionario-Biografico)/",
+    "https://www.conoscerevenezia.it/?p=22584",
+    "https://archive.org/details/bub_gb_ZjPtKFLZmKcC/page/n147/mode/1up",
+    "https://archive.org/details/bub_gb_quW_I_UcAEQC/page/n610/mode/1up",
+    "https://commons.wikimedia.org/wiki/Special:Redirect/page/121225963",
+    "https://www.openstreetmap.org/way/175078418",
+    "https://www.openstreetmap.org/way/173196989",
+    "https://www.openstreetmap.org/way/174928969",
+    "https://raw.githubusercontent.com/epfl-timemachine/venice-1808-landregister/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717/venice_1808_landregister_textual_entries.csv"
+  ],
+  "sourcesNote": "Petrecca’s entry and Malgarotto’s article were read on the web. Morosini and Stringa were read in the Internet Archive full texts, whose OCR is rough; the quoted dates and phrases were matched on the page. The Combatti scan was downloaded from Wikimedia Commons and viewed at full resolution; the two-point fit is good to about 20 m. The OpenStreetMap ways were read through the OSM API. The register entries were read from the pinned CSV after checking its SHA-256.",
+  "bakeCorrections": [],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final re-check · San Polo (Claude)",
+    "date": "2026-11-29",
+    "note": {
+      "en": "The two sampled houses that the 1808 register showed two storeys too low now stand at 12.4 m, and 12 drawn of the 75 San Polo roof units raised for the same cause match the register rule. The 1590 event is now the closing of the arch on two independent accounts (B), the completion is 1591 on Morosini’s history and Stringa’s eyewitness description (A), and the four canal fills are bracketed by the 1808 survey and Combatti’s 1846 survey (B), each read in its source.",
+      "it": "Le due case del campione che il catasto del 1808 indicava più basse di due piani ora sono alte 12,4 m, e 12 estratte delle 75 unità di tetto di San Polo rialzate per la stessa causa rispettano la regola del catasto. L’evento del 1590 è ora la chiusura dell’arco su due resoconti indipendenti (B), il compimento è il 1591 sulla storia di Morosini e sulla descrizione di Stringa, testimone dei lavori (A), e i quattro interramenti sono compresi fra il rilievo del 1808 e quello di Combatti del 1846 (B), ciascuno letto nella sua fonte."
+    },
+    "record": "/reviews/district-audits/san-polo-1500-independent-final-recheck.json"
+  }
+}
