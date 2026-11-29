@@ -1,0 +1,109 @@
+{
+  "area": "giudecca",
+  "edition": "today",
+  "key": "giudecca/today",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final re-check · Giudecca (Claude)",
+  "date": "2026-11-29",
+  "record": "/reviews/district-audits/giudecca-today-independent-final-recheck.json",
+  "note": {
+    "en": "The Ponte de le Scuole unit now grades its generated roof and type palette C, and the Junghans A2–A3 flat caps grade roof C as an inference from the observed roof range, in the tiles and in the reader. The Zitelle grade date and appearance C but are still one 7.63 m block without their dome, so the row still fails on that one item, which fix agent F-GIU holds.",
+    "it": "L’unità di Ponte de le Scuole ha ora grado C per la copertura generata e la tavolozza del tipo, e le coperture piane dei corpi A2–A3 della Junghans hanno grado C come deduzione dal tratto di coperture osservato, nelle tessere e nella scheda di lettura. Le Zitelle hanno grado C per data e aspetto ma sono ancora un unico corpo di 7,63 m senza cupola, quindi la sezione non supera ancora la verifica per questo solo punto, affidato all’agente di correzione F-GIU."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November, by a Claude agent that built neither the row nor its fixes and did not write its final review, on origin/main at cd803964 (the I2 bake, PR #281). Only the failed items of the final review and the features changed for the same cause were re-checked, with no fresh sample. The shipped walls were decoded from public/city/tiles, assigned to the Giudecca with scripts/city-audit-inventory.py and compared with bake-i2-corrections.json, data/period-city/giudecca-plan-retirements.json and the OpenStreetMap tags in data/period-city/osm-tags.json.gz, and the row was viewed from its fixed cameras and four closer views on a local release build.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, svolta da un agente Claude che non ha costruito né la sezione né le sue correzioni e non ha scritto la sua revisione finale, su origin/main a cd803964 (l’elaborazione I2, PR #281). Sono stati riverificati solo i punti non superati della revisione finale e gli elementi modificati per la stessa causa, senza un nuovo campione. I muri pubblicati sono stati decodificati da public/city/tiles, assegnati alla Giudecca con scripts/city-audit-inventory.py e confrontati con bake-i2-corrections.json, data/period-city/giudecca-plan-retirements.json e le etichette OpenStreetMap di data/period-city/osm-tags.json.gz, e la sezione è stata osservata dalle inquadrature fisse e da quattro viste ravvicinate su una build locale."
+  },
+  "reviewedHead": "cd803964f05b8d91d800f46d1bb85701844d4a86",
+  "rechecks": "/reviews/district-audits/giudecca-today-independent-final.json",
+  "bakeOutcome": "/reviews/district-audits/bake-i2-corrections.json",
+  "scope": "The final review’s bakeCorrections[0]–[2] for Today, the three features it failed and its visible finding.",
+  "population": {
+    "finalReview": 462,
+    "now": 462,
+    "note": "Walls assigned to the Giudecca in this edition by scripts/city-audit-inventory.py."
+  },
+  "checked": [
+    {
+      "source": "bakeCorrections[0], findings.visible[0]",
+      "ids": [
+        "osm-19269850-175f98d4d669b13d"
+      ],
+      "finding": "One 7.63 m block without the dome; the review read date and appearance as D although the 1586 inauguration is known.",
+      "bakeOutcome": "not applied (zitelle-modern): the pipeline already grades date and appearance C",
+      "shipped": "The Today wall is 7.63 m, height_source period-city-today, grades C, B, C, C, C, C, tile record t1. The tile at the pre-bake commit d8076e22 (16/35014/23464) already carried date and appearance C, so the review’s D premise did not match the tile, and the C grades hold; record t1 cites today’s building for them, which stays with the F-GIU item. The split and the dome are not applied: the height comes from CTRN record 2813176 (7.63 m), while CTRN 2813366 gives 24.58 m eaves in the canal-front part that the final review identifies as the church, so height and roof C still overstate the evidence.",
+      "decision": "fails",
+      "owner": "F-GIU"
+    },
+    {
+      "source": "bakeCorrections[1]",
+      "ids": [
+        "ctrn-2810851-4bb65067ed8aee12"
+      ],
+      "finding": "Roof D and appearance D on a generated roof and a type palette.",
+      "bakeOutcome": "applied (ponte-scuole)",
+      "shipped": "The tile wall carries roof_grade C. featureEvidence(today) gives position, footprint, height, roof, appearance and date C; the roof note says the pitched roof is generated from the corrected outline and inferred from the type, and the appearance note says the palette is inferred from the type.",
+      "decision": "holds"
+    },
+    {
+      "source": "bakeCorrections[2]",
+      "ids": [
+        "giudecca-junghans-a2-a3-ctrn-2826137-today",
+        "giudecca-junghans-a2-a3-ctrn-2826139-today"
+      ],
+      "finding": "Roof D on a flat cap inferred from a roof range observed on 30 March 2025.",
+      "bakeOutcome": "applied (junghans)",
+      "shipped": "Both tile walls carry roof_grade C. featureEvidence(today) gives roof C with the note that the roof range is observed in the 30 March 2025 image (B) and the flat cap at survey eaves is inferred from it (C), with no pitch, ridge, loggia or canopy measured.",
+      "decision": "holds"
+    }
+  ],
+  "camerasInspected": "Giudecca district overview and boundary, the Il Redentore first, second and third approaches, and close views of the Zitelle (12.3394, 45.4262, zoom 17.6, pitch 55), San Biagio (12.3203, 45.4262, zoom 17.2, pitch 55), the southern shore (12.3235, 45.4243, zoom 16.8, pitch 50) and the eastern end (12.3375, 45.425, zoom 16.6, pitch 50), on a local release build of cd803964 in Chrome at 1280×800, captured with scripts/review-cameras.mjs without errors.",
+  "newFromBake": {
+    "en": "The captures show no floating or water-borne geometry, double roofs or missing landmarks introduced by the I2 bake; Il Redentore is a locator dot in 1500 and stands with its dome from c. 1729.",
+    "it": "Le immagini non mostrano volumi sospesi o sull’acqua, coperture doppie o monumenti mancanti introdotti dall’elaborazione I2; il Redentore è un punto di riferimento nel 1500 e compare con la cupola dal 1729 circa."
+  },
+  "outsideScope": {
+    "en": "Outside this re-check’s scope and not counted in its verdict: the modern basemap’s water layer, which the I2 bake did not change, draws small modern garden ponds (OpenStreetMap 1232459025 and 1232459031, near 12.334, 45.424) in every edition, including 1500. Reported to the coordinator.",
+    "it": "Fuori dall’ambito di questa riverifica e non conteggiato nell’esito: lo strato dell’acqua della mappa di base moderna, che l’elaborazione I2 non ha modificato, disegna piccoli stagni moderni da giardino (OpenStreetMap 1232459025 e 1232459031, presso 12.334, 45.424) in ogni edizione, compreso il 1500. Segnalato al coordinatore."
+  },
+  "visibleErrors": 1,
+  "verdict": "corrections-required",
+  "checksRun": [
+    "`npm test` on origin/main at cd803964 before the re-check: 755 tests, 755 pass, 0 fail.",
+    "`node scripts/city-audit-tiles.mjs | uv run --with 'shapely==2.2.0' python scripts/city-audit-inventory.py --packets`: Giudecca populations of 334, 334, 333, 331, 336, 333, 377 and 462 walls from 1500 to Today.",
+    "Every wall fragment of the top-zoom city tiles around the Giudecca decoded with all its properties (height, height_source, the six grades, evidence_id) and compared with each Giudecca change listed in bake-i2-corrections.json.",
+    "The reader’s records: featureEvidence (src/city-evidence.js) for the features named below, and the pipeline records of data/period-city/tile-evidence.json that pipelineEvidence (src/pipeline-evidence.js) attaches to ordinary walls.",
+    "scripts/review-cameras.mjs generateReviewGallery with the plan filtered to the Giudecca rows and Il Redentore, plus four close views per edition: 76 images."
+  ],
+  "sourcesOpened": [],
+  "bakeCorrections": [
+    {
+      "ids": [
+        "osm-19269850-175f98d4d669b13d"
+      ],
+      "editions": [
+        "today"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "owner": "F-GIU",
+      "change": "Still open from the final review: split the church-and-hospice outline, or at least draw the church body from CTRN 2813366 (24.58 m eaves) and the wings from 2813309, 2812329 and 2813310 (15.95–16.67 m), and model the dome once a measured source gives its size. The shipped wall is still one 7.63 m outline under a generated roof. Record t1 cites today’s building for the date and appearance; cite the 1586 event and the basis of appearance C when the outline is re-baked.",
+      "status": "Not applied in the I2 bake (bake-i2-corrections.json, outcome not-applied or partly applied). Fix agent F-GIU holds this item; it needs a re-bake, so this re-check does not fix it."
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final re-check · Giudecca (Claude)",
+    "date": "2026-11-29",
+    "note": {
+      "en": "The Ponte de le Scuole unit now grades its generated roof and type palette C, and the Junghans A2–A3 flat caps grade roof C as an inference from the observed roof range, in the tiles and in the reader. The Zitelle grade date and appearance C but are still one 7.63 m block without their dome, so the row still fails on that one item, which fix agent F-GIU holds.",
+      "it": "L’unità di Ponte de le Scuole ha ora grado C per la copertura generata e la tavolozza del tipo, e le coperture piane dei corpi A2–A3 della Junghans hanno grado C come deduzione dal tratto di coperture osservato, nelle tessere e nella scheda di lettura. Le Zitelle hanno grado C per data e aspetto ma sono ancora un unico corpo di 7,63 m senza cupola, quindi la sezione non supera ancora la verifica per questo solo punto, affidato all’agente di correzione F-GIU."
+    },
+    "record": "/reviews/district-audits/giudecca-today-independent-final-recheck.json"
+  }
+}

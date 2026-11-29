@@ -1,0 +1,187 @@
+{
+  "area": "giudecca",
+  "edition": "1913",
+  "key": "giudecca/1913",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final re-check · Giudecca (Claude)",
+  "date": "2026-11-29",
+  "record": "/reviews/district-audits/giudecca-1913-independent-final-recheck.json",
+  "note": {
+    "en": "The I2 bake retires the four sampled walls on the Baedeker plan’s gardens, and the Zitelle now carry the 1586 construction date. The mapped locations of the two San Biagio structures fall on built ground of the Stucky group in the 1911 Tardivo photoplan, but their modern footprints and heights are still unassessed, the Zitelle are still one 7.63 m block without their dome, and the walls held as modern massing still stand, among them a 2 m greenhouse drawn at 11.6 m. These items and the 324 outlines still kept without a plan check need a re-bake, which fix agent F-GIU holds.",
+    "it": "L’elaborazione I2 ritira i quattro muri del campione sui giardini della pianta Baedeker, e le Zitelle hanno ora la data di costruzione del 1586. Le posizioni cartografate delle due strutture di San Biagio cadono su terreno edificato del complesso Stucky nel fotopiano di Tardivo del 1911, ma le loro sagome e altezze moderne non sono ancora valutate, le Zitelle sono ancora un unico corpo di 7,63 m senza cupola, e i muri trattenuti come volumi moderni sono ancora in piedi, tra cui una serra di 2 m disegnata a 11,6 m. Questi punti e le 324 sagome ancora mantenute senza confronto con la pianta richiedono una nuova elaborazione, affidata all’agente di correzione F-GIU."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November, by a Claude agent that built neither the row nor its fixes and did not write its final review, on origin/main at cd803964 (the I2 bake, PR #281). Only the failed items of the final review and the features changed for the same cause were re-checked, with no fresh sample. The shipped walls were decoded from public/city/tiles, assigned to the Giudecca with scripts/city-audit-inventory.py and compared with bake-i2-corrections.json, data/period-city/giudecca-plan-retirements.json and the OpenStreetMap tags in data/period-city/osm-tags.json.gz, and the row was viewed from its fixed cameras and four closer views on a local release build.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, svolta da un agente Claude che non ha costruito né la sezione né le sue correzioni e non ha scritto la sua revisione finale, su origin/main a cd803964 (l’elaborazione I2, PR #281). Sono stati riverificati solo i punti non superati della revisione finale e gli elementi modificati per la stessa causa, senza un nuovo campione. I muri pubblicati sono stati decodificati da public/city/tiles, assegnati alla Giudecca con scripts/city-audit-inventory.py e confrontati con bake-i2-corrections.json, data/period-city/giudecca-plan-retirements.json e le etichette OpenStreetMap di data/period-city/osm-tags.json.gz, e la sezione è stata osservata dalle inquadrature fisse e da quattro viste ravvicinate su una build locale."
+  },
+  "reviewedHead": "cd803964f05b8d91d800f46d1bb85701844d4a86",
+  "rechecks": "/reviews/district-audits/giudecca-1913-independent-final.json",
+  "bakeOutcome": "/reviews/district-audits/bake-i2-corrections.json",
+  "scope": "The final review’s bakeCorrections[0]–[3] for 1913, the Zitelle feature it failed, its two visible findings, and the giudecca-mask changes of the I2 bake in 1913.",
+  "population": {
+    "finalReview": 363,
+    "now": 333,
+    "note": "Walls assigned to the Giudecca in this edition by scripts/city-audit-inventory.py."
+  },
+  "checked": [
+    {
+      "source": "bakeCorrections[0]",
+      "ids": [
+        "osm-19269850-ccf3d4da3b930a36",
+        "osm-19269850-4a540762d5629f31",
+        "osm-19269850-ec1bfba0aa79db70",
+        "osm-1388412270-84f558935e9f0597"
+      ],
+      "finding": "The final review’s sample found these walls on gardens or open ground of the registered 1913 Baedeker plan.",
+      "bakeOutcome": "applied (giudecca-checked; data/period-city/giudecca-plan-retirements.json)",
+      "shipped": "None of the four draws in the 1913 tiles. The retirement list cites the final review record.",
+      "decision": "holds"
+    },
+    {
+      "source": "bakeCorrections[1], findings.features (Zitelle), findings.visible[0]",
+      "ids": [
+        "osm-19269850-175f98d4d669b13d"
+      ],
+      "finding": "The church-and-hospice outline stands as one 7.63 m block without its dome, and the review asked for a split; it failed height, roof, appearance and date.",
+      "bakeOutcome": "partly applied (zitelle): the construction event zitelle-church-built (FAI, inaugurated 1586) now dates it; the split and the dome are not applied",
+      "shipped": "One wall, 7.63 m, height_source period-city-event, grades C for all six attributes, tile record e1 (“Le Zitelle church built to Palladio’s design (1586–1586) … Its height is the Today estimate”). The date and appearance grades, D before the bake, are now C. Date C cites the construction event and holds. Appearance C cites only today’s building, so it rests on the type palette the atlas draws as an inference; that does not overstate what is drawn, and naming its basis is left with the F-GIU item. Height C still overstates the evidence: in data/ctrn-venice.json.gz, CTRN 2813366 gives 24.58 m eaves in the canal-front part that the final review identifies as the church, and 2813309, 2812329 and 2813310 give 15.95–16.67 m for the wings, while the whole outline is drawn at 7.63 m, the eaves of CTRN 2813176. Roof C still caps the outline with a generated roof where the final review cites FAI’s large central dome and the 1911 photoplan.",
+      "decision": "fails",
+      "owner": "F-GIU"
+    },
+    {
+      "source": "bakeCorrections[2]",
+      "ids": [
+        "osm-6180992802-b899c5e9d7b436e1",
+        "osm-7914047330-35bd0b5c95612dd8"
+      ],
+      "finding": "Do not retire the two San Biagio structures in 1913 on the Baedeker reading alone; assess each against the 1911 Tardivo photoplan, which places them inside the Stucky complex.",
+      "bakeOutcome": "applied (giudecca-san-biagio-1913): both stand in 1913 unchanged",
+      "shipped": "Both draw in 1913: 33 m and 23.06 m, height_source period-city-typology, grades C, C, C, C, D, D, kept-tall record. The photoplan (SHA-256 ce2bc2cd…, matching giudecca-1913.json) cropped at the review’s west-fit pixels 2321, 3853 and 2324, 3903 shows both points on built ground of the Stucky group, so keeping them on built ground holds at the scale of the group. It does not resolve either footprint or either height: the 33 m height and 19 m² footprint come from a modern OpenStreetMap tag and outline, the 23.06 m from modern CTRN, all graded C, and the correction asked for each footprint and height to be assessed against the photoplan before keeping them. That assessment is still open.",
+      "decision": "fails",
+      "owner": "F-GIU"
+    },
+    {
+      "source": "bakeCorrections[3]",
+      "ids": [],
+      "finding": "Every kept modern outline was to be checked against the registered 1913 Baedeker plan and retired where it stands on gardens, courts, open shore or water, and the storey and kept-tall rules were not to be applied to modern non-housing outlines.",
+      "bakeOutcome": "partly applied (giudecca-mask): 31 changes, of which 27 retire modern huts, roof canopies and greenhouses; the plan check of the other outlines is not applied because no built-ground trace of the Giudecca exists",
+      "shipped": "Each of the 31 changes matches the tiles (checked in full, not sampled). 324 outlines are still kept by the storey or kept-tall rule (height_source period-city-typology) without a plan check, and the same-cause filter misses modern non-housing outlines that still stand as houses (see sameCause). In 1913 wall-level holds keep two of these at modern massing (height D, roof C): the bunker at 5 m and the greenhouse osm-7917867142-19c04422da87f907 (tagged greenhouse, height 2, 172 m²) at 11.6 m. The boat store osm-23827960-c52645f0e9d6d07d stands at 9.3 m under the storey rule. Two further outlines from the final review’s list, osm-20804210-9012c7bd7c0d2a73 and osm-20804210-f6726d0537930a01, stand at 11 m as held modern massing without a plan check.",
+      "decision": "fails",
+      "owner": "F-GIU"
+    },
+    {
+      "source": "findings.visible[1]",
+      "ids": [
+        "osm-1388412270-223da441a639b4ab",
+        "osm-1388412270-f17c4cb851aa0d92",
+        "osm-1388413220-c15482248d960440",
+        "osm-1388413220-d1b4dc2e316ea2c8",
+        "osm-23827960-070a460089f3ab14",
+        "osm-7917867142-19c04422da87f907"
+      ],
+      "finding": "Six walls that the earlier 1913 fixed-sample audit held as stock geometry under review, several on garden sites, still stood as modern massing.",
+      "bakeOutcome": "not changed: the I2 bake keeps the massing of walls with a wall-level hold",
+      "shipped": "All six still draw in 1913 at 5–11.6 m with height_source atlas-modern-massing, height D and roof C; they include the bunker and the 2 m greenhouse, which stands at 11.6 m on the southern garden ground in the close San Biagio view.",
+      "decision": "fails",
+      "owner": "F-GIU"
+    }
+  ],
+  "sameCause": {
+    "en": "bake-i2-corrections.json lists 31 changes for the giudecca-mask cause in 1913. All 31 were checked against the tiles rather than sampled, and all match; 27 retire outlines that OpenStreetMap tags as huts, roof canopies or greenhouses, the same IDs as the citywide small-structures list for 1913. It misses three modern non-housing outlines: the boat store osm-23827960-c52645f0e9d6d07d (amenity=boat_storage, 118 m²) at 9.3 m under the storey rule, and, kept by wall-level holds, the bunker osm-23827960-070a460089f3ab14 (building=bunker, 171 m²) at 5 m and the greenhouse osm-7917867142-19c04422da87f907 (greenhouse, height 2, 172 m²) at 11.6 m, which every earlier edition retires.",
+    "it": "bake-i2-corrections.json elenca 31 modifiche per la causa giudecca-mask nel 1913. Tutte le 31 sono state confrontate con le tessere invece di estrarne un campione, e corrispondono; 27 ritirano sagome che OpenStreetMap etichetta come baracche, tettoie o serre, gli stessi ID dell’elenco small-structures della città per il 1913. Ne sfuggono tre sagome moderne non residenziali: la rimessa per barche osm-23827960-c52645f0e9d6d07d (amenity=boat_storage, 118 m²) a 9,3 m secondo la regola dei piani e, mantenuti da verifiche aperte sul singolo muro, il bunker osm-23827960-070a460089f3ab14 (building=bunker, 171 m²) a 5 m e la serra osm-7917867142-19c04422da87f907 (greenhouse, altezza 2, 172 m²) a 11,6 m, che tutte le edizioni precedenti ritirano."
+  },
+  "camerasInspected": "Giudecca district overview and boundary, the Il Redentore first, second and third approaches, and close views of the Zitelle (12.3394, 45.4262, zoom 17.6, pitch 55), San Biagio (12.3203, 45.4262, zoom 17.2, pitch 55), the southern shore (12.3235, 45.4243, zoom 16.8, pitch 50) and the eastern end (12.3375, 45.425, zoom 16.6, pitch 50), on a local release build of cd803964 in Chrome at 1280×800, captured with scripts/review-cameras.mjs without errors.",
+  "newFromBake": {
+    "en": "The captures show no floating or water-borne geometry, double roofs or missing landmarks introduced by the I2 bake; Il Redentore is a locator dot in 1500 and stands with its dome from c. 1729.",
+    "it": "Le immagini non mostrano volumi sospesi o sull’acqua, coperture doppie o monumenti mancanti introdotti dall’elaborazione I2; il Redentore è un punto di riferimento nel 1500 e compare con la cupola dal 1729 circa."
+  },
+  "outsideScope": {
+    "en": "Outside this re-check’s scope and not counted in its verdict: the modern basemap’s water layer, which the I2 bake did not change, draws small modern garden ponds (OpenStreetMap 1232459025 and 1232459031, near 12.334, 45.424) in every edition, including 1500. Reported to the coordinator.",
+    "it": "Fuori dall’ambito di questa riverifica e non conteggiato nell’esito: lo strato dell’acqua della mappa di base moderna, che l’elaborazione I2 non ha modificato, disegna piccoli stagni moderni da giardino (OpenStreetMap 1232459025 e 1232459031, presso 12.334, 45.424) in ogni edizione, compreso il 1500. Segnalato al coordinatore."
+  },
+  "visibleErrors": 3,
+  "verdict": "corrections-required",
+  "checksRun": [
+    "`npm test` on origin/main at cd803964 before the re-check: 755 tests, 755 pass, 0 fail.",
+    "`node scripts/city-audit-tiles.mjs | uv run --with 'shapely==2.2.0' python scripts/city-audit-inventory.py --packets`: Giudecca populations of 334, 334, 333, 331, 336, 333, 377 and 462 walls from 1500 to Today.",
+    "Every wall fragment of the top-zoom city tiles around the Giudecca decoded with all its properties (height, height_source, the six grades, evidence_id) and compared with each Giudecca change listed in bake-i2-corrections.json.",
+    "The reader’s records: featureEvidence (src/city-evidence.js) for the features named below, and the pipeline records of data/period-city/tile-evidence.json that pipelineEvidence (src/pipeline-evidence.js) attaches to ordinary walls.",
+    "scripts/review-cameras.mjs generateReviewGallery with the plan filtered to the Giudecca rows and Il Redentore, plus four close views per edition: 76 images.",
+    "The 1911 Tardivo photoplan (https://www.conoscerevenezia.it/wp-content/uploads/2026/01/Fotopiano-1911.jpg, SHA-256 ce2bc2cd9fceba7d8384bdc843ffb37e59f0f557a586a7b532785c8f483b77ff) cropped around the two San Biagio pixels of the final review’s west fit."
+  ],
+  "sourcesOpened": [
+    "https://www.conoscerevenezia.it/wp-content/uploads/2026/01/Fotopiano-1911.jpg"
+  ],
+  "bakeCorrections": [
+    {
+      "ids": [
+        "osm-19269850-175f98d4d669b13d"
+      ],
+      "editions": [
+        "1913"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "owner": "F-GIU",
+      "change": "Still open from the final review: split the church-and-hospice outline, or at least draw the church body from CTRN 2813366 (24.58 m eaves) and the wings from 2813309, 2812329 and 2813310 (15.95–16.67 m), and model the dome once a measured source gives its size. The shipped wall is still one 7.63 m outline under a generated roof. Record e1 cites the construction event for the date but only today’s building for the appearance; name the basis of appearance C when the outline is re-baked.",
+      "status": "Not applied in the I2 bake (bake-i2-corrections.json, outcome not-applied or partly applied). Fix agent F-GIU holds this item; it needs a re-bake, so this re-check does not fix it."
+    },
+    {
+      "ids": [
+        "osm-6180992802-b899c5e9d7b436e1",
+        "osm-7914047330-35bd0b5c95612dd8"
+      ],
+      "editions": [
+        "1913"
+      ],
+      "attributes": [
+        "footprint",
+        "height"
+      ],
+      "owner": "F-GIU",
+      "change": "Still open from the final review’s bakeCorrections[2]: assess each footprint and height against the 1911 Tardivo photoplan or another dated source, and grade them to what that source supports. The photoplan places both on built ground of the Stucky group; the 33 m height and 19 m² footprint come from a modern OpenStreetMap tag and outline, and the 23.06 m from modern CTRN.",
+      "status": "Kept unchanged in the I2 bake (giudecca-san-biagio-1913) without that assessment. Fix agent F-GIU holds this item; changing the grades needs a re-bake, so this re-check does not fix it."
+    },
+    {
+      "ids": [
+        "osm-23827960-070a460089f3ab14",
+        "osm-23827960-c52645f0e9d6d07d",
+        "osm-7917867142-19c04422da87f907",
+        "osm-1388412270-223da441a639b4ab",
+        "osm-1388412270-f17c4cb851aa0d92",
+        "osm-1388413220-c15482248d960440",
+        "osm-1388413220-d1b4dc2e316ea2c8",
+        "osm-20804210-9012c7bd7c0d2a73",
+        "osm-20804210-f6726d0537930a01"
+      ],
+      "editions": [
+        "1913"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "owner": "F-GIU",
+      "change": "Still open from the final review’s period-mask correction and its visible finding on the held walls: check the 324 outlines still kept by the storey or kept-tall rule against the registered 1913 Baedeker plan and retire those on gardens, courts, open shore or water. The first three IDs are modern non-housing outlines that the I2 filter or a wall-level hold missed and that still stand as houses; they need no plan check to retire. The last six are the other walls held in 1913 as modern massing: four that the 1913 fixed-sample audit held as stock geometry under review, and two drawn at 11 m that the final review’s list includes. They need the same plan check.",
+      "status": "Not applied in the I2 bake (bake-i2-corrections.json, outcome not-applied or partly applied). Fix agent F-GIU holds this item; it needs a re-bake, so this re-check does not fix it."
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final re-check · Giudecca (Claude)",
+    "date": "2026-11-29",
+    "note": {
+      "en": "The I2 bake retires the four sampled walls on the Baedeker plan’s gardens, and the Zitelle now carry the 1586 construction date. The mapped locations of the two San Biagio structures fall on built ground of the Stucky group in the 1911 Tardivo photoplan, but their modern footprints and heights are still unassessed, the Zitelle are still one 7.63 m block without their dome, and the walls held as modern massing still stand, among them a 2 m greenhouse drawn at 11.6 m. These items and the 324 outlines still kept without a plan check need a re-bake, which fix agent F-GIU holds.",
+      "it": "L’elaborazione I2 ritira i quattro muri del campione sui giardini della pianta Baedeker, e le Zitelle hanno ora la data di costruzione del 1586. Le posizioni cartografate delle due strutture di San Biagio cadono su terreno edificato del complesso Stucky nel fotopiano di Tardivo del 1911, ma le loro sagome e altezze moderne non sono ancora valutate, le Zitelle sono ancora un unico corpo di 7,63 m senza cupola, e i muri trattenuti come volumi moderni sono ancora in piedi, tra cui una serra di 2 m disegnata a 11,6 m. Questi punti e le 324 sagome ancora mantenute senza confronto con la pianta richiedono una nuova elaborazione, affidata all’agente di correzione F-GIU."
+    },
+    "record": "/reviews/district-audits/giudecca-1913-independent-final-recheck.json"
+  }
+}
