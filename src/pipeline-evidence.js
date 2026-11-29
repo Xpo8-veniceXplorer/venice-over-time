@@ -1,6 +1,7 @@
 // Evidence for walls baked from the citywide pipelines (scripts/period_city/bake.py).
 // Each wall carries its six attribute grades and an evidence key into data/period-city/tile-evidence.json.
 import table from '../data/period-city/tile-evidence.json' with { type: 'json' }
+import arsenale from '../data/district-work/castello-arsenale-precinct.json' with { type: 'json' }
 import { evidenceAttributes } from './evidence-editions.js'
 import { addReference, bilingual as bi } from './evidence-sources.js'
 
@@ -8,6 +9,9 @@ import { addReference, bilingual as bi } from './evidence-sources.js'
 /** @typedef {{ kind: string, note: Localized, sources: Record<string, string[]>, notes?: Record<string, Localized> }} PipelineRecord */
 
 const records = /** @type {Record<string, PipelineRecord>} */ (table.records)
+// Closed 1997 and Today roofs that the Arsenale record leaves open, with the reason each is a placeholder (galeazze-ruins-roof).
+const arsenaleRoofs = new Map(arsenale.open.flatMap(row => 'roofIds' in row ? row.roofIds.map(id => [id, row.roofNote]) : []))
+export const arsenaleRoofIds = [...arsenaleRoofs.keys()]
 for (const [id, { title, url }] of Object.entries(table.references)) {
   addReference(id, title.en, '', url, { title: bi(title.en, title.it) })
 }
@@ -69,6 +73,11 @@ export function pipelineEvidence(properties, base) {
     sourceIds: record.sources[attribute] ?? [],
     note: record.notes?.[attribute] ?? (today && attribute !== 'height' ? todayOutline : note),
   }]))
+  const openRoof = ['city-1997', 'city-today'].includes(record.kind) ? arsenaleRoofs.get(String(properties.building_id)) : undefined
+  if (openRoof) {
+    const { roof } = attributes
+    attributes.roof = { ...roof, grade: 'D', note: bi(`${roof.note.en} ${openRoof.en}`, `${roof.note.it} ${openRoof.it}`) }
+  }
   if (base.ordinaryReview && properties.ordinary_review) {
     // Where the bake gave a reviewed wall the pipeline's grade in place of the review's D, the pipeline's reasoning
     // leads and the review's note and sources stay alongside (scripts/ordinary_review.py).

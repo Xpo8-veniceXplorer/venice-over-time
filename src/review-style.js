@@ -3,7 +3,8 @@ import { evidenceGrade, inspectedBuildingIds, revisionIds } from './city-evidenc
 import { gradeColors } from './grade-colors.js'
 import { cannaregioHouse } from './cannaregio-c1863-facade.js'
 import { domesticIdsFor } from './domestic-facades.js'
-import { arsenaleEditions, arsenaleOpenIds } from './facade-types.js'
+import { arsenaleEditions, arsenaleModernSources, arsenaleOpenIds } from './facade-types.js'
+import { arsenaleRoofIds } from './pipeline-evidence.js'
 import { ordinaryReviewIds } from './ordinary-review.js'
 export { gradeColors }
 
@@ -51,10 +52,16 @@ export function applyReviewStyle(style, eraId, grade) {
             ['in', ['get', 'building_id'], ['literal', domestic]]],
           gradeColors.C, layer.paint['fill-extrusion-color']]
       }
-      // The walls the Arsenale record leaves open grade their appearance D in the inspector (src/facade-types.js).
+      // The walls the Arsenale record leaves open grade their appearance D in the inspector (src/facade-types.js),
+      // and the roofs it leaves open grade their roof D (src/pipeline-evidence.js).
       if (layer.id === 'city-buildings' && grade === 'appearance' && arsenaleEditions.includes(eraId)) {
         layer.paint['fill-extrusion-color'] = ['case',
-          ['all', ['==', ['get', 'base'], 0], ['in', ['get', 'building_id'], ['literal', arsenaleOpenIds]]],
+          ['all', ['==', ['get', 'base'], 0], ['in', ['get', 'height_source'], ['literal', arsenaleModernSources]],
+            ['in', ['get', 'building_id'], ['literal', arsenaleOpenIds]]],
+          gradeColors.D, layer.paint['fill-extrusion-color']]
+      }
+      if (grade === 'roof' && arsenaleEditions.includes(eraId)) {
+        layer.paint['fill-extrusion-color'] = ['case', ['in', ['get', 'building_id'], ['literal', arsenaleRoofIds]],
           gradeColors.D, layer.paint['fill-extrusion-color']]
       }
       if (layer.id === 'city-buildings' && eraId === 'c1863' && grade === 'appearance') {

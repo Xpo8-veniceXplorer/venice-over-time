@@ -26,7 +26,7 @@ import { noFacade, ordinarySources } from './stock-sources.js'
  *   door: Opening & {every: number}, stringCourses: boolean,
  *   trim: {material: keyof typeof data.trimMaterials, firstYear: number, width: number},
  *   grade: 'C', sourceIds: (keyof typeof data.sources)[]}} FacadeRule */
-/** @typedef {'arsenale-1808' | 'arsenale-footprint' | 'arsenale-basin' | 'arsenale-shed'} ArsenaleBasis */
+/** @typedef {'arsenale-1808' | 'arsenale-parcel' | 'arsenale-footprint' | 'arsenale-basin' | 'arsenale-shed'} ArsenaleBasis */
 /** @typedef {'tiles' | 'height' | ArsenaleBasis} TypeBasis */
 
 /** @type {FacadeType[]} */
@@ -84,8 +84,9 @@ export function inferFacadeType(properties) {
 }
 
 // The 1997 and Today pipeline gives untagged Arsenale workshops and sheds a house type
-// (castello-1997-independent-final.json, bakeCorrections[1]). A wall inside the 1808 register's Arsenale
-// precinct, or a named Arsenale shed, takes the industrial type (data/district-work/castello-arsenale-precinct.json).
+// (castello-1997-independent-final.json, bakeCorrections[1]), and in 1846–1913 the parcel pipeline types the 1808
+// Arsenale parcels from their area and shape (castello-1846-independent-final-recheck-i3.json). A wall inside the 1808
+// register's Arsenale precinct, or a named Arsenale shed, takes the industrial type (data/district-work/castello-arsenale-precinct.json).
 const houseTypes = new Set(['casa', 'casa-a-schiera', 'palazzetto', 'palazzo'])
 const arsenalePolygons = arsenale.precinct.geometry.coordinates
 const arsenaleSheds = new Set(arsenale.sheds.map(({ id }) => id))
@@ -103,6 +104,7 @@ const arsenaleListed = new Map([
 export const arsenaleOpenIds = arsenale.open.flatMap(({ ids }) => ids ?? [])
 const arsenaleOpen = new Set(arsenaleOpenIds)
 export const arsenaleEditions = arsenale.editions
+export const arsenaleModernSources = arsenale.heightSources
 const openNote = {
   en: ' No checkable source gives this building’s use. It stands beside the Arsenale on ground that the record of the Arsenale precinct leaves open, so the house type is only the pipeline’s fallback and the appearance is a placeholder (D).',
   it: ' Nessuna fonte verificabile indica l’uso di questo edificio. Sorge accanto all’Arsenale, su un terreno che il record del recinto dell’Arsenale lascia aperto, perciò il tipo abitativo è solo il ripiego della pipeline e l’aspetto è provvisorio (D).',
@@ -129,16 +131,18 @@ function inPolygon([outer, ...holes], x, y) {
   return inRing(outer, x, y) && !holes.some(hole => inRing(hole, x, y))
 }
 
-/** Why a 1997 or Today pipeline wall is an Arsenale workshop, if it is one. @param {Record<string, unknown>} properties
+/** Why a pipeline wall is an Arsenale workshop, if it is one. @param {Record<string, unknown>} properties
  * @returns {ArsenaleBasis | undefined} */
 export function arsenaleBasis(properties) {
   const { building_id: id, building_lon: x, building_lat: y, height_source: source } = properties
+  const inside = typeof x === 'number' && typeof y === 'number' && arsenalePolygons.some(polygon => inPolygon(polygon, x, y))
+  // 1846–1913: an 1808 parcel volume of the precinct, which the parcel pipeline types from its area and shape.
+  if (arsenale.parcelHeightSources.includes(String(source))) return inside ? 'arsenale-parcel' : undefined
   if (!arsenale.heightSources.includes(String(source))) return undefined
   if (arsenaleSheds.has(String(id))) return 'arsenale-shed'
   const listed = arsenaleListed.get(String(id))
   if (listed) return listed.basis
-  return typeof x === 'number' && typeof y === 'number' && arsenalePolygons.some(polygon => inPolygon(polygon, x, y))
-    ? 'arsenale-1808' : undefined
+  return inside ? 'arsenale-1808' : undefined
 }
 
 /** @param {Record<string, unknown>} properties @returns {{type: FacadeType, basis: TypeBasis}} */
@@ -186,6 +190,10 @@ const basisNotes = {
     en: 'The city tiles give this wall a house type, the pipeline’s fallback when it finds no usable OpenStreetMap class for the outline as a whole. Its anchor lies on the basin that the 1808 register maps as water of the state shipyards (the “Cantieri” water, geometry 15800) and OpenStreetMap maps as the Arsenale’s military harbour, the Darsena Arsenale Vecchio. OpenStreetMap maps the wall as a building over that water, not a vessel, so it takes the industrial type.',
     it: 'Le tessere della città assegnano a questo muro un tipo abitativo, il ripiego della pipeline quando non trova alcuna classe utilizzabile di OpenStreetMap per la sagoma nel suo insieme. Il suo punto di riferimento ricade sulla darsena che il catasto del 1808 registra come acqua dei cantieri dello Stato (l’acqua «Cantieri», geometria 15800) e OpenStreetMap come porto militare dell’Arsenale, la Darsena Arsenale Vecchio. OpenStreetMap registra il muro come edificio su quell’acqua, non come imbarcazione, perciò ha il tipo industriale.',
   },
+  'arsenale-parcel': {
+    en: 'The parcel pipeline gives this 1808 parcel a house type inferred from its area, shape, eaves and frontage. Its anchor lies inside the Arsenale precinct of the 1808 register (the parcels its map labels “Cantieri”, “Cantieri dell’Arsenale”, “Arsenale” and “Fabrica de’ Cordami”, and the Arsenale entry, Sommarioni reg. 6bis, p. 213), so it takes the industrial type.',
+    it: 'La pipeline delle particelle assegna a questa particella del 1808 un tipo abitativo desunto da superficie, forma, gronda e fronte. Il suo punto di riferimento ricade nel recinto dell’Arsenale del catasto del 1808 (le particelle che la mappa indica come «Cantieri», «Cantieri dell’Arsenale», «Arsenale» e «Fabrica de’ Cordami» e la voce Arsenale, Sommarioni reg. 6bis, p. 213), perciò ha il tipo industriale.',
+  },
   'arsenale-shed': {
     en: 'The city tiles give this wall a house type, the pipeline’s fallback when it finds no usable OpenStreetMap class for the outline as a whole. It is the Arsenale’s Lamierini shed (OpenStreetMap way 138801197), which a published account of its 1996–1997 conversion describes as brick workshop sheds, so it takes the industrial type.',
     it: 'Le tessere della città assegnano a questo muro un tipo abitativo, il ripiego della pipeline quando non trova alcuna classe utilizzabile di OpenStreetMap per la sagoma nel suo insieme. È il capannone Lamierini dell’Arsenale (OpenStreetMap, way 138801197), che un resoconto pubblicato del recupero del 1996–1997 descrive come capannoni in laterizio per officine, perciò ha il tipo industriale.',
@@ -194,6 +202,7 @@ const basisNotes = {
 /** @type {Partial<Record<TypeBasis, import('./period-materials.js').SourceId[]>>} */
 const basisSources = {
   'arsenale-1808': [/** @type {import('./period-materials.js').SourceId} */ (arsenale.precinct.sourceId)],
+  'arsenale-parcel': [/** @type {import('./period-materials.js').SourceId} */ (arsenale.precinct.sourceId)],
   'arsenale-shed': arsenale.sheds.map(({ sourceId }) => /** @type {import('./period-materials.js').SourceId} */ (sourceId)),
 }
 

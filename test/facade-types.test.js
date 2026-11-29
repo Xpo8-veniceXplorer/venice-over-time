@@ -471,6 +471,41 @@ test('the walls the Arsenale record leaves open keep the house type at a placeho
       assert.ok(card.includes(appearance) && card.includes(facade), `${eraId} ${locale}`)
     }
   }
+  // The Galeazze sheds, which OpenStreetMap tags as ruins, keep a closed roof that no dated photograph shows, so the
+  // roof is a placeholder on the wall and roof cards. The roof of a retyped workshop keeps its grade.
+  const tierOf = (id, tier, edition) => tiles.find(({ properties: p }) => p.building_id === id && p.tier === tier &&
+    p.first <= edition && edition <= p.last)?.properties
+  for (const [locale, roof] of [['en', '<dt>Roof</dt><dd><details><summary>D · Placeholder'], ['it', '<dt>Tetto</dt><dd><details><summary>D · Segnaposto']]) {
+    for (const [eraId, edition] of [['1997', 6], ['today', 7]]) {
+      for (const tier of ['wall', 'roof']) {
+        const galeazze = tierOf('osm-20716090-99b92ecc6e633c1b', tier, edition)
+        assert.equal(galeazze.roof_grade, 'C', `${eraId} ${tier}`)
+        assert.ok(featureCard(eraId, 'ordinary-building', locale, galeazze).includes(roof), `${eraId} ${tier} ${locale}`)
+        const workshop = featureCard(eraId, 'ordinary-building', locale, tierOf('osm-20716090-c91e6599171e6f42', tier, edition))
+        assert.ok(!workshop.includes(roof), `${eraId} ${tier} ${locale}`)
+      }
+    }
+  }
+})
+
+test('the 1808 Arsenale parcels take the industrial type in 1846–1913', () => {
+  const tiles = [35015, 35016].flatMap(x => buildingTile({ x, y: 23461, z: 16 }))
+  const wallOf = (id, edition) => tiles.find(({ properties: p }) => p.building_id === id && p.tier === 'wall' && p.base === 0 &&
+    p.first <= edition && edition <= p.last)?.properties
+  for (const [eraId, edition] of [['1846', 2], ['c1863', 3], ['c1886', 4], ['1913', 5]]) {
+    // The parcel pipeline types these 1808 “Cantieri” parts from their area and shape (castello-1846-independent-final-recheck-i3.json).
+    for (const id of ['epfl1808-15800-way-2286', 'epfl1808-15800-way-2287']) {
+      const wall = wallOf(id, edition)
+      assert.equal(wall?.facade_type, 'palazzo', `${eraId} ${id}`)
+      assert.deepEqual(facadeTypeFor(wall), { type: 'industrial', basis: 'arsenale-parcel' }, `${eraId} ${id}`)
+      const facade = typeFacadeFor(eraId, wall)
+      assert.deepEqual([facade.value, facade.grade], ['industrial', 'C'], `${eraId} ${id}`)
+      assert.match(facade.note.en, /The parcel pipeline gives this 1808 parcel a house type/)
+      assert.match(facade.note.it, /La pipeline delle particelle assegna a questa particella del 1808/)
+    }
+    // The suppressed San Daniele monastery, east of the Darsena Grande, lies outside the 1808 Arsenale parcels.
+    assert.deepEqual(facadeTypeFor(wallOf('epfl1808-8894', edition)), { type: 'casa', basis: 'tiles' }, eraId)
+  }
 })
 
 test('an evidence card about a chimney leaves the wall its generated façade', () => {
