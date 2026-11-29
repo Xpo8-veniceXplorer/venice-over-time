@@ -102,7 +102,7 @@
         "osm-20223010-e6d950de06605680": "Santa Croce 1846, card and frontage: 12.4 m, f21, CCCCCC, parcel epfl1808-923 (cover 0.79). The Casa degli Zane section names no wall height.",
         "osm-20804300-2f35176fd10fb478": "Santa Croce c. 1729, card: 12.4 m, f14, CCCCCC, roof unit roof-epfl1808-2566 (cover 0.96). The chimney section names no wall height."
       },
-      "evidence": "For the 16 sampled wall–editions, the tile height, height_source period-city-kept and grades match the outcome record’s after value at zooms 12–16. Each height equals that of the 1808 record covering the largest part of the wall, with 1808 cover of 0.71–0.96, as kept_pipeline() computes it. Every roof and ridge tier sits on its wall top, the 3D roofscape eaves sit at the wall height plus 0.13 m, and featureCard() grades CCCCCC in English and Italian. The same height check on all 40 wall–editions outside San Marco agrees, except three walls that the rule sends to their Today height. The Camerlenghi 1913 wall is SURVEY_FITTED, at 16.43 m, the CTRN eaves (c7). The San Simeon Piccolo portico and rotunda in 1913 lie mostly on parcel epfl1808-15932, which the event san-simeon-piccolo-rebuilt retires in 1846–1913, so they take 18.8 m and 30 m. Their heights and C grades are supported, but their 1913 records fail (bakeCorrections[0]). The Camerlenghi frontage is fitted to camerlenghiEaves 16.43. camerlenghiRise, liftCamerlenghiRoof and the 1913 style lift are removed, and the baked 1913 roof spans 16.56–20.94 m, the same as in 1997.",
+      "evidence": "For the 16 sampled wall–editions, the tile height, height_source period-city-kept and grades match the outcome record’s after value at zooms 12–16. Each height equals that of the 1808 record covering the largest part of the wall, with 1808 cover of 0.71–0.96, as kept_pipeline() computes it. Every roof and ridge tier sits on its wall top, the 3D roofscape eaves sit at the wall height plus 0.13 m, and featureCard() grades CCCCCC in English and Italian. The same height check on all 40 wall–editions outside San Marco agrees, except three walls that the rule sends to their Today height. The Camerlenghi 1913 wall is SURVEY_FITTED, at 16.43 m, the CTRN eaves (c7). The San Simeon Piccolo portico and rotunda in 1913 lie mostly on the 1808 register (80% and 98% of their outlines). Of that, 47% and 85% is on parcel epfl1808-15932, which the event san-simeon-piccolo-rebuilt retires in 1846–1913, so they take 18.8 m and 30 m. Their heights and C grades are supported, but their 1913 records fail (bakeCorrections[0]). The Camerlenghi frontage is fitted to camerlenghiEaves 16.43. camerlenghiRise, liftCamerlenghiRoof and the 1913 style lift are removed, and the baked 1913 roof spans 16.56–20.94 m, the same as in 1997.",
       "fails": {
         "row": "santa-croce/1913",
         "ids": [
@@ -155,7 +155,7 @@
         "cannaregio/c1346"
       ],
       "source": "data/period-city/blocks-c1200.geojson.gz and blocks-c1346.geojson.gz at 3318b8e7 against 8f4fd95e",
-      "evidence": "Each export keeps all its features and the same properties: 12,073 in c. 1200 and 14,348 in c. 1346, with none added or removed. Geometry changed for 15 features in c. 1200 (8 roof units, 3 open plots, 4 groups) and 44 in c. 1346 (21 roof units, 12 open plots, 11 groups), all in Castello, San Marco and Cannaregio. The canal exports differ only in their inputs hash. Measured in UTM 33N against the working-water channels and flats of earlyLandscape() at 3318b8e7, the post-#312 landscape, against the canal network, and against the dated edges and zones of medieval-edges.json. The changed houses (roof units) and open plots, which are the parts the renderer draws, overlap working water by at most 0.143 m² (c1200 and c1346 epfl1808-15872, a band under 10 cm wide), overlap a canal by 0.000 m², and extend beyond the 3 m edge band by at most 0.036 m². None of the grown Castello c. 1346 units lies outside the Castello edge. They touch ground a dated zone makes water, marsh or open by at most 0.015 m² (c1200-epfl1808-6331-block-bdbc10cae1fb1766, 0.008 m² before I4); every other changed part touches 0.004 m² or less. Block groups are reader records that the renderer does not draw (src/early-block-groups.js). The largest changed-group figures are c1200-block-8d428797e2af8cce, whose working-water overlap went from 0.751 to 0.841 m², and c1200-block-78919b54f795e260, which lies 0.321 m² beyond the edge band and 0.225 m² on working water, both unchanged by I4. Across the whole exports, I4 leaves unchanged the number of houses that touch the shipped flats or channels by more than 0.05 m²: 62 in c. 1200 and 60 in c. 1346. Each such overlap is a band no wider than 10 cm along the flats. The one exception is c1346-epfl1808-6264-block-a84ee9e2feda41ff, at 0.28 m²; its geometry is the same before and after I4. No house overlaps a canal by more than 0.0007 m²."
+      "evidence": "Each export keeps all its features and the same properties: 12,073 in c. 1200 and 14,348 in c. 1346, with none added or removed. Geometry changed for 15 features in c. 1200 (8 roof units, 3 open plots, 4 groups) and 44 in c. 1346 (21 roof units, 12 open plots, 11 groups), all in Castello, San Marco and Cannaregio. The canal exports differ only in their inputs hash. Measured in UTM 33N against the working-water channels and flats of earlyLandscape() at 3318b8e7, the post-#312 landscape, against the canal network, and against the dated edges and zones of medieval-edges.json. The changed houses (roof units) and open plots, which are the parts the renderer draws, overlap working water by at most 0.143 m² (c1200 and c1346 epfl1808-15872, a band under 10 cm wide), overlap a canal by 0.000 m², and extend beyond the 3 m edge band by at most 0.036 m². None of the grown Castello c. 1346 units lies outside the Castello edge. They touch ground a dated zone makes water, marsh or open by at most 0.015 m² (c1200-epfl1808-6331-block-bdbc10cae1fb1766, 0.008 m² before I4). c1200-epfl1808-6343-block-1af8d05af47819fc touches the bake-rio-de-castelo water zone by 0.014 m², as before I4, and every other changed part touches 0.004 m² or less. Block groups are reader records that the renderer does not draw (src/early-block-groups.js). The largest changed-group figures are c1200-block-8d428797e2af8cce, whose working-water overlap went from 0.751 to 0.841 m², and c1200-block-78919b54f795e260, which lies 0.321 m² beyond the edge band and 0.225 m² on working water, both unchanged by I4. Across the whole exports, I4 leaves unchanged the number of houses that touch the shipped flats or channels by more than 0.05 m²: 62 in c. 1200 and 60 in c. 1346. Each such overlap is a band no wider than 10 cm along the flats. The one exception is c1346-epfl1808-6264-block-a84ee9e2feda41ff, at 0.28 m²; its geometry is the same before and after I4. No house overlaps a canal by more than 0.0007 m²."
     },
     {
       "item": 6,
@@ -167,7 +167,7 @@
         1232459031
       ],
       "source": "bake-i4-corrections.json entries[45]",
-      "evidence": "The ponds are lake features with a numeric id in the zoom-14 water of public/modern (14/8753/5866). city-water and city-quays filter them out of every edition except Today. Before I4, the 1997 Giudecca water tiles drew both ponds and every shore edition had a shore line within 1.6 m of them. Now the 1997 water has nothing at either pond at zooms 11–14. In the zoom-14 shore tiles of 1500–1997, the nearest line lies 18.8–19.3 m from the outline of pond 1232459025 and 52 m from that of 1232459031. Measured from the pond centroids, the nearest line is about 21 m away at zooms 12–14, and Today shows the same line at zooms 12–13. Today keeps both pond shores. The early renderer draws no OpenStreetMap water. The ponds lie in Giudecca, whose 1500–Today rows are not accepted, so no accepted row depends on this item."
+      "evidence": "The ponds are lake features with a numeric id in the zoom-14 water of public/modern (14/8753/5866). city-water and city-quays filter them out of every edition except Today. Before I4, the 1997 Giudecca water tiles drew both ponds and every shore edition had a shore line within 1.6 m of them. Now the 1997 water has nothing at either pond at zooms 11–14. In the zoom-14 shore tiles of 1500–1997, the nearest line lies 18.8–19.3 m from the outline of pond 1232459025 and 52 m from that of 1232459031. Measured from the centroids at zooms 12–14, the nearest line is 20.7–21.8 m from pond 1232459025 and 56.6–57.0 m from pond 1232459031, and Today shows the same line at zooms 12–13. Today keeps both pond shores. The early renderer draws no OpenStreetMap water. The ponds lie in Giudecca, whose 1500–Today rows are not accepted, so no accepted row depends on this item."
     }
   ],
   "rows": {
@@ -216,7 +216,7 @@
       "items": [
         "medieval-blocks"
       ],
-      "evidence": "One roof unit (c1200-epfl1808-15872-block-8d428797e2af8cce, +0.2 m²) and its group changed. It touches the shipped working-water flats by 0.14 m², a sliver under 10 cm wide, and no canal. Its 0.02 m² beyond the 3 m edge band is unchanged by I4."
+      "evidence": "One roof unit (c1200-epfl1808-15872-block-8d428797e2af8cce, +0.2 m²) and its group changed. The roof unit touches the shipped working-water flats by 0.143 m², a sliver under 10 cm wide, and no canal. Its 0.016 m² beyond the 3 m edge band is unchanged by I4. Group c1200-block-8d428797e2af8cce, a reader record that is not drawn, overlaps working water by 0.841 m², up from 0.751 m²."
     },
     "cannaregio/c1346": {
       "outcome": "holds",
@@ -225,7 +225,7 @@
       "items": [
         "medieval-blocks"
       ],
-      "evidence": "One open plot (c1346-epfl1808-15872-block-8d428797e2af8cce, +0.2 m²) and its group changed, with the same sliver figures as in c. 1200."
+      "evidence": "One open plot (c1346-epfl1808-15872-block-8d428797e2af8cce, +0.2 m²) and its group changed, with the same figures for the plot as in c. 1200. Group c1346-block-8d428797e2af8cce, which is not drawn, overlaps working water by 0.140 m², up from 0.049 m²."
     },
     "cannaregio/c1729": {
       "outcome": "holds",
@@ -299,7 +299,7 @@
       "items": [
         "medieval-blocks"
       ],
-      "evidence": "Four roof units and two groups changed by at most 0.5 m² each. None touches a canal, a channel or the flats of the shipped landscape (0.00 m²), and none lies outside the Castello dated edge."
+      "evidence": "Four roof units and two groups changed by at most 0.5 m² each. The roof units touch no canal, channel or flats of the shipped landscape (0.000 m²) and lie inside the Castello dated edge. They touch dated zones by at most 0.015 m²: c1200-epfl1808-6331-block-bdbc10cae1fb1766 (0.008 m² before I4) and c1200-epfl1808-6343-block-1af8d05af47819fc (0.014 m², unchanged). Group c1200-block-78919b54f795e260, a reader record that is not drawn, overlaps working water by 0.225 m² and lies 0.321 m² beyond the 3 m edge band, both as before I4."
     },
     "castello/c1346": {
       "outcome": "holds",
@@ -407,7 +407,7 @@
       "items": [
         "medieval-blocks"
       ],
-      "evidence": "Three roof units, three open plots and one group changed by at most 0.3 m²; the largest beyond the unwidened edge stays inside the 3 m band (0.04 m² beyond it), and none touches a canal."
+      "evidence": "Three roof units, three open plots and one group changed by at most 0.3 m². The drawn parts extend at most 0.036 m² beyond the 3 m edge band and touch working water by at most 0.016 m² and no canal. Group c1200-block-11b0dc3d920f4c42, which is not drawn, now overlaps working water by 0.144 m²."
     },
     "san-marco/c1346": {
       "outcome": "holds",
@@ -416,7 +416,7 @@
       "items": [
         "medieval-blocks"
       ],
-      "evidence": "One roof unit, five open plots and one group changed by at most 0.3 m², with the same edge and canal figures as in c. 1200."
+      "evidence": "One roof unit, five open plots and one group changed by at most 0.3 m², with the same edge, water and canal figures as in c. 1200. Group c1346-block-11b0dc3d920f4c42, which is not drawn, now overlaps working water by 0.144 m²."
     },
     "san-polo/1500": {
       "outcome": "holds",
