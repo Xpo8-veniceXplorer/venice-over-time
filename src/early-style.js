@@ -246,11 +246,13 @@ export function earlyStyle(eraId, {
         id: 'early-landscape-waterway-banks', type: 'line', source: 'early-waterway-banks',
         filter: ['==', ['get', 'kind'], 'channel'], paint: { ...landscapeEdge, 'line-opacity': 0.5 },
       })] : []),
-      {
+      // The inspection views and the terrain reference outline the cells that change class with the
+      // water level. The ordinary scene leaves them to the reader cards.
+      ...(grade || terrainReference ? [/** @type {import('maplibre-gl').LineLayerSpecification} */ ({
         id: 'early-landscape-uncertainty', type: 'line', source: 'early-landscape',
         filter: ['==', ['get', 'uncertain'], true],
         paint: { 'line-color': '#8d7456', 'line-width': 1, 'line-dasharray': [3, 2] },
-      },
+      })] : []),
     ],
   }
   if (terrainReference) return style
