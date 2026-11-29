@@ -64,7 +64,8 @@ test('the stone Rialto cites its span readings and dated roof depictions', () =>
   for (const era of evidenceEditionIds.slice(1)) {
     const { note, attributes } = featureEvidence(era, 'ponte-di-rialto')
     assert.doesNotMatch(note.en, /timber/, era)
-    assert.match(note.en, /31\.80 m.*28 m/, era)
+    assert.match(note.en, /Rondelet.*28\.83 m.*38\.44 m/, era)
+    assert.ok(attributes.footprint.sourceIds.includes('rialto-rondelet-1841'), era)
     assert.ok(attributes.footprint.sourceIds.includes('rialto-span-itwiki'), era)
   }
   assert.deepEqual(featureEvidence('1997', 'ponte-di-rialto').attributes.roof.sourceIds,

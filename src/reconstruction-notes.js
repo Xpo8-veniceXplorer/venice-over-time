@@ -63,8 +63,8 @@ const accademiaStudy = {
 const landmarks = {
   'ponte-di-rialto': [
     { from: 1500, sourceYear: 1500,
-      en: 'The woodcut shows sloped timber ramps and the raised leaves of the drawbridge. Carpaccio’s 1496 painting shows boarded shop ranges on the fixed ramps. Their depth, the deck and the timber bracing are estimated.',
-      it: 'La xilografia mostra le rampe in legno e le due parti mobili sollevate al centro. Nel dipinto del 1496 di Carpaccio si vedono i tavolati che chiudono le file di botteghe sulle rampe fisse. La profondità delle botteghe, l’impalcato e le controventature sono stimati.',
+      en: 'The woodcut shows sloped timber ramps and the raised leaves of the drawbridge. Carpaccio’s 1496 painting shows boarded shop ranges on the fixed ramps. Neither is to scale, and no measured dimension of the bridge was found: its 46 m length follows the later stone bridge, and the width and heights of the deck, the depth of the shops and the timber bracing are estimated.',
+      it: 'La xilografia mostra le rampe in legno e le due parti mobili sollevate al centro. Nel dipinto del 1496 di Carpaccio si vedono i tavolati che chiudono le file di botteghe sulle rampe fisse. Nessuna delle due vedute è in scala e non è stata trovata alcuna misura del ponte: la lunghezza di 46 m segue quella del successivo ponte in pietra, mentre larghezza e quote dell’impalcato, profondità delle botteghe e controventature sono stimate.',
     },
     { from: 1729, sourceYear: 1729,
       en: 'Ughi’s plan records the stairs and passages between the shop blocks. The stone arch and shop fronts are simplified in the model.',
