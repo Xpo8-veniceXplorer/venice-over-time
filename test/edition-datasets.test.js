@@ -17,15 +17,17 @@ test('an edition is credited with each dataset whose URL one of its sources cite
 })
 
 test('the credit line names the 1808 register and the CTRN survey wherever the atlas draws from them', () => {
-  const datasets = editionDatasets()
+  const { model, tracings } = editionDatasets()
   const register = ['c1200', 'c1346', '1500', 'c1729', '1846', 'c1863', 'c1886', '1913']
   const survey = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
-  for (const edition of register) assert.ok(datasets['epfl-1808'].includes(edition), edition)
-  for (const edition of survey) assert.ok(datasets.ctrn.includes(edition), edition)
+  for (const edition of register) assert.ok(model['epfl-1808'].includes(edition), edition)
+  for (const edition of survey) assert.ok(model.ctrn.includes(edition), edition)
   // The 421 sites rest on excavation reports and present-day map positions only.
-  assert.ok(!datasets['epfl-1808'].includes('421') && !datasets.ctrn.includes('421'))
+  assert.ok(!model['epfl-1808'].includes('421') && !model.ctrn.includes('421'))
+  // The tracing inspector draws only the dated tracings, and no published Today tracing cites the register.
+  assert.ok(!tracings['epfl-1808'].includes('today') && tracings.ctrn.includes('today'))
 
-  const page = shell('it', '..', datasets)
-  assert.match(page, new RegExp(`<span id="credit-ctrn" data-credit-editions="${datasets.ctrn.join(' ')}" hidden>`))
-  assert.match(page, /<a href="https:\/\/doi\.org\/10\.5281\/zenodo\.16761169">Catasto napoleonico · EPFL<\/a> · <a href="https:\/\/creativecommons\.org\/licenses\/by\/4\.0\/">CC BY 4\.0<\/a>/)
+  const page = shell('it', '..', { model, tracings })
+  assert.match(page, new RegExp(`<span id="credit-ctrn" data-credit-editions="${model.ctrn.join(' ')}" data-tracing-editions="${tracings.ctrn.join(' ')}" hidden>`))
+  assert.match(page, /<a href="https:\/\/doi\.org\/10\.5281\/zenodo\.16761169">Catasto napoleonico · EPFL, rielaborato<\/a> · <a href="https:\/\/creativecommons\.org\/licenses\/by\/4\.0\/">CC BY 4\.0<\/a>/)
 })

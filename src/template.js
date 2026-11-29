@@ -58,7 +58,8 @@ export function reader(locale, prefix = '') {
     }).join('')}</div>
     <p>${t.osm} · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="${prefix}/${noticesFile}">${noticesLabel[locale]}</a></p></section>`
 }
-/** @param {Record<string, string[]>} [datasets] the editions that draw from each dataset of src/map-credits.js */
+/** @param {{model?: Record<string, string[]>, tracings?: Record<string, string[]>}} [datasets] the editions whose
+ * model, or whose tracing inspector, draws from each dataset of src/map-credits.js (scripts/edition-datasets.mjs) */
 export function shell(locale, prefix = '', datasets = {}) {
   const t = copy[locale]
   const eras = editions(locale)
@@ -84,7 +85,7 @@ export function shell(locale, prefix = '', datasets = {}) {
       <aside id="review-key" hidden></aside>
       <p id="map-status" role="status" hidden></p>
       <button class="survey-credit" id="survey-credit" data-info></button><div class="map-credit" id="map-credit">${mapDatasets.map(({ id, url, credit, licence }) =>
-        `<span id="credit-${id}" data-credit-editions="${(datasets[id] ?? []).join(' ')}" hidden><a href="${url}">${credit[locale]}</a> · <a href="${licence.url}">${licence.name}</a> · </span>`).join('')}<span class="map-credit-label">${t.authors}</span> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a><span id="modern-credit" hidden> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · <a href="https://openfreemap.org/">OpenFreeMap</a></span></div>
+        `<span id="credit-${id}" data-credit-editions="${(datasets.model?.[id] ?? []).join(' ')}" data-tracing-editions="${(datasets.tracings?.[id] ?? []).join(' ')}" hidden><a href="${url}">${credit[locale]}</a> · <a href="${licence.url}">${licence.name}</a> · </span>`).join('')}<span class="map-credit-label">${t.authors}</span> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a><span id="modern-credit" hidden> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · <a href="https://openfreemap.org/">OpenFreeMap</a></span></div>
     </main>
     <footer class="dock"><div class="dock-heading"><div><span class="rule"></span><h2>${t.timeline}</h2></div><label>${t.date} <select id="date">${eras.map((era) => `<option value="${escape(era.id)}">${escape(era.label)} · ${escape(era.title)}</option>`).join('')}</select></label></div>
       <div class="rail"><button id="prev" class="step" aria-label="${t.prev}">${shellIcon('cl')}</button><div id="chips">${eras.map((era) => `<button class="chip" data-era="${escape(era.id)}"><span class="chip-image">${thumbnail(era, prefix)}</span><span class="chip-type"><b>${escape(era.label)}</b><small>${escape(era.title)}</small></span></button>`).join('')}</div>

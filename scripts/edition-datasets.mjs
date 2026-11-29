@@ -1,7 +1,8 @@
 // The editions that draw from each dataset of the map credit line (src/map-credits.js). An edition
-// draws from a dataset when a record of something it draws cites a source at that dataset's URL:
-// the city walls and their pipeline records, the detailed sites, the city GeoJSON surfaces, the
-// dated tracings, and for the early editions their sites, block groups and canals.
+// draws from a dataset when a record of something it draws cites a source at that dataset's URL.
+// The city model draws the walls and their pipeline records, the detailed sites and the city GeoJSON
+// surfaces, and the early editions their sites, block groups and canals. The tracing inspector
+// replaces the city model with the dated tracings, so it has its own list.
 import { readFileSync, readdirSync } from 'node:fs'
 import { URL } from 'node:url'
 import { gunzipSync } from 'node:zlib'
@@ -90,7 +91,8 @@ function* earlyCitations() {
   }
 }
 
-/** @returns {Record<string, string[]>} for each dataset id, the editions that draw from it */
+/** @returns {{model: Record<string, string[]>, tracings: Record<string, string[]>}} for each dataset id,
+ * the editions whose model, or whose tracing inspector, draws from it */
 export function editionDatasets() {
-  return datasetEditions([...cityCitations(), ...tracingCitations(), ...earlyCitations()])
+  return { model: datasetEditions([...cityCitations(), ...earlyCitations()]), tracings: datasetEditions(tracingCitations()) }
 }
