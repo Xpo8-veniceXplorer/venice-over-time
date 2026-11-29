@@ -8,8 +8,8 @@
   "date": "2026-11-29",
   "record": "/reviews/district-audits/giudecca-1913-independent-final-recheck-i4.json",
   "note": {
-    "en": "The I4 bake applies the mask, retires the bunker, the boat store, the greenhouse and the two held walls that the 1911 photoplan shows on cultivated ground and a yard, and grades the two San Biagio walls to the photoplan; a seeded draw of 24 outlines and five more photoplan keeps agrees with the Baedeker plan and the photoplan. Of the 15 drawn outlines off Baedeker’s sheet, 7 stand on ground the c. 1886 plan shows open, and the 1911 photoplan, which covers all 15, shows water or orchards under several, yet they stand unchecked with C grades; the Zitelle’s date B also cites only secondary construction dates. Both need a change to data/period-city and, for the outlines, a re-bake.",
-    "it": "L’elaborazione I4 applica la maschera, ritira il bunker, la rimessa per barche, la serra e i due muri trattenuti che il fotopiano del 1911 mostra su terreno coltivato e su un cortile, e classifica le due strutture di San Biagio secondo il fotopiano; un’estrazione con seme di 24 sagome e di altre cinque mantenute dal fotopiano concorda con la pianta Baedeker e con il fotopiano. Delle 15 sagome disegnate fuori dal foglio di Baedeker, 7 cadono su terreno che la pianta del 1886 circa mostra aperto, e il fotopiano del 1911, che le copre tutte, mostra acqua o frutteti sotto diverse di esse, eppure restano senza verifica con gradi C; anche il grado B della data delle Zitelle cita solo date di costruzione di fonti secondarie. Entrambi i punti richiedono una modifica di data/period-city e, per le sagome, una nuova elaborazione."
+    "en": "The I4 bake applies the mask, retires the bunker, the boat store, the greenhouse and the two held walls that the 1911 photoplan shows on cultivated ground and a yard, and grades the two San Biagio walls to the photoplan; in a seeded draw 22 of 24 outlines and five more photoplan keeps agree with the Baedeker plan and the photoplan, one lying off the sheet. Of the 15 drawn outlines off Baedeker’s sheet, six stand unchecked with C grades on ground the c. 1886 plan shows open, with no 1913-era source showing a building, and the Zitelle’s date B grades a construction chronology that only secondary sources report. Both need a change to data/period-city and a re-bake.",
+    "it": "L’elaborazione I4 applica la maschera, ritira il bunker, la rimessa per barche, la serra e i due muri trattenuti che il fotopiano del 1911 mostra su terreno coltivato e su un cortile, e classifica le due strutture di San Biagio secondo il fotopiano; in un’estrazione con seme 22 delle 24 sagome e altre cinque mantenute dal fotopiano concordano con la pianta Baedeker e con il fotopiano, mentre una è fuori dal foglio. Delle 15 sagome disegnate fuori dal foglio di Baedeker, sei restano senza verifica con gradi C su terreno che la pianta del 1886 circa mostra aperto, senza che una fonte vicina al 1913 vi mostri un edificio, e il grado B della data delle Zitelle classifica una cronologia di costruzione riportata solo da fonti secondarie. Entrambi i punti richiedono una modifica di data/period-city e una nuova elaborazione."
   },
   "method": {
     "en": "A re-check under owner rule 4 of 28 November and the coordinator’s I4 note, after the I4 city bake (PR #314, merge 3318b8e7), by a Claude agent that built neither the row nor its fixes and wrote none of its earlier review records. Only the items still failing in giudecca-1913-independent-final-recheck.json and the same-cause changes that bake-i4-corrections.json lists for the Giudecca were re-checked, with no fresh sample of the row. Walls were decoded with all their properties from the z16 city tiles and assigned to the Giudecca as scripts/giudecca-period-mask.py assigns them; every Giudecca change in the outcome record was compared with the tiles; the period mask was tested with a seeded draw of 12 retired and 12 kept outlines, each drawn over the registered plan tiles of public/maps/v1 with the modern rios as a registration check, read before the mask’s decision was looked up, and redrawn with the mask’s traced built ground where the reading differed; reader cards were rendered with featureCard (src/review-reader.js) from the shipped tile properties; and the row was viewed from its fixed cameras and five close views on a local release build.",
@@ -62,7 +62,7 @@
       "finding": "Over 320 outlines were kept by the storey or kept-tall rule without a check against the edition’s plan.",
       "source": "giudecca-1913-independent-final-recheck.json, the period-mask item of checked and bakeCorrections",
       "fix": "I4, bake-i4-corrections.json entries[28] and entries[34], applied: the plan retirements of data/period-city/giudecca-period-mask.json, with the open items F-GIU records in docs/period-city.md.",
-      "evidence": "All 61 IDs that the mask retires in 1913 are absent from its tiles and all 272 kept outlines are drawn. The 24 outlines of the seeded draw agree with the Baedeker plan and, for the photoplan keeps, the 1911 photoplan; the kept draw’s bunker, retired by its own row, was replaced by a further seeded keep, which agrees. Five more photoplan keeps (photoplanDraw) agree with their recorded readings: two lie on roofs and three, recorded as unclear, on a yard of stacked material with low sheds or a path at a range’s edge, not on open ground. The two plan-baedeker retirements drawn lie in the Canale della Grazia on Baedeker.",
+      "evidence": "All 61 IDs that the mask retires in 1913 are absent from its tiles and all 272 kept outlines are drawn. Of the 24 outlines of the seeded draw, 22 agree with the Baedeker plan and, for the photoplan keeps, the 1911 photoplan; osm-23828290-108befcf8539f3ab lies off the sheet and is unchecked (see the off-sheet item); and the kept draw’s bunker, retired by its own row, was replaced by a further seeded keep, which agrees. Five more photoplan keeps (photoplanDraw) agree with their recorded readings: two lie on roofs and three, recorded as unclear, on a yard of stacked material with low sheds or a path at a range’s edge, not on open ground. The two plan-baedeker retirements drawn lie in the Canale della Grazia on Baedeker.",
       "outcome": "holds"
     },
     {
@@ -142,13 +142,12 @@
     },
     {
       "ids": [
-        "osm-20804210-07db60df9c12c60f",
-        "osm-20804210-7cdfa40832c32b5c",
-        "osm-23828290-f59a5d9f2c0374c6",
-        "osm-20804210-ddfaea6127537a65",
-        "osm-23827960-361bab1d445f5edb",
         "osm-19269850-bb13dc98dd7c6867",
-        "osm-20804210-40386016652afce8"
+        "osm-20804210-07db60df9c12c60f",
+        "osm-20804210-40386016652afce8",
+        "osm-20804210-7cdfa40832c32b5c",
+        "osm-20804210-ddfaea6127537a65",
+        "osm-23828290-f59a5d9f2c0374c6"
       ],
       "attributes": [
         "position",
@@ -158,8 +157,53 @@
       "finding": "Recorded open by F-GIU: 16 outlines lie off Baedeker’s sheet and stay unchecked.",
       "source": "docs/period-city.md#giudecca-period-mask (Open: Off the sheets); bake-i4-corrections.json entries[34]",
       "fix": "Not applied; recorded open.",
-      "evidence": "Fifteen of the 16 are drawn (the bunker is retired by its own row), with the storey-rule card and C, C, C, C, D, D. They line the south shore, which Baedeker’s sheet clips. Seven of them stand on ground that the registered c. 1886 plan shows open: six by the mask’s own rule (osm-20804210-07db60df9c12c60f, osm-20804210-7cdfa40832c32b5c and osm-23828290-f59a5d9f2c0374c6 all beyond 15 m; osm-20804210-ddfaea6127537a65, osm-23827960-361bab1d445f5edb and osm-19269850-bb13dc98dd7c6867 more than half beyond) and osm-20804210-40386016652afce8 by the final review’s Wagner & Debes reading. The 1911 photoplan, which the mask cites and whose frame covers all 15, is not used for them: through its local fits, extrapolated to this shore, it shows water under six of the 15 and orchards under three. Position and footprint C claim a persistence that the bracketing plan and the photoplan contradict for these seven, and the card says nothing of the missing check.",
-      "outcome": "fails for 7 of 15"
+      "evidence": "Fifteen of the 16 are drawn (the bunker is retired by its own row), with the storey-rule card and C, C, C, C, D, D. They line the south shore, which Baedeker’s sheet clips. Seven stand on ground that the registered c. 1886 plan shows open, and the 1911 photoplan, whose frame covers all 15, was read for each of the seven through the local fit the mask uses for its longitude (held-out misses: W 11.3 and 13.1 m, M 8.0–23.5 m, E 17.9 and 44.3 m).",
+      "readings": [
+        [
+          "osm-19269850-bb13dc98dd7c6867",
+          "c. 1886: 0.53 beyond 15 m",
+          "photoplan fit M: a long orchard strip beside a path, the south end on a yard",
+          "fails"
+        ],
+        [
+          "osm-20804210-07db60df9c12c60f",
+          "c. 1886: 1.00 beyond 15 m",
+          "photoplan fit E: water, which settles nothing, since fit E misses by up to 44 m here and the mask itself sets it aside at the eastern tip",
+          "fails (nothing shows a building by 1913)"
+        ],
+        [
+          "osm-20804210-40386016652afce8",
+          "c. 1886: retired by the final review’s Wagner & Debes reading (open ground)",
+          "photoplan fit E: water, indeterminate as above",
+          "fails (nothing shows a building by 1913)"
+        ],
+        [
+          "osm-20804210-7cdfa40832c32b5c",
+          "c. 1886: 1.00 beyond 15 m",
+          "photoplan fit E: water, indeterminate as above",
+          "fails (nothing shows a building by 1913)"
+        ],
+        [
+          "osm-20804210-ddfaea6127537a65",
+          "c. 1886: 0.64 beyond 15 m",
+          "photoplan fit E: water, indeterminate as above",
+          "fails (nothing shows a building by 1913)"
+        ],
+        [
+          "osm-23828290-f59a5d9f2c0374c6",
+          "c. 1886: 1.00 beyond 15 m",
+          "photoplan fit M: a path at a garden edge, a building about 15 m away, within the fit’s error",
+          "fails (nothing shows a building by 1913)"
+        ],
+        [
+          "osm-23827960-361bab1d445f5edb",
+          "c. 1886: 0.54 beyond 15 m",
+          "photoplan fit W: a pale roof under its north half, the south half over water",
+          "holds (a building stood by 1911)"
+        ]
+      ],
+      "judgement": "For six of the seven the registered c. 1886 plan shows open ground and no 1913-era source shows a building, so position and footprint C claim a persistence that nothing supports, and the card says nothing of the missing check. The seventh holds: the photoplan shows a roof under it by 1911. The other eight drawn outlines stand on or beside the c. 1886 red print.",
+      "outcome": "fails for 6 of the 15 drawn"
     }
   ],
   "sameCause": {
@@ -207,7 +251,7 @@
         "keep",
         "keep (on sheet 0.16, beyond 10 m 0.00)",
         "mostly off Baedeker’s sheet",
-        "agrees (off the sheet, unchecked)"
+        "unchecked (off the sheet)"
       ],
       [
         "osm-20804210-d543f69cd24079c2",
@@ -428,28 +472,27 @@
         "1913"
       ],
       "attribute": "date",
-      "finding": "Date B rests on secondary construction dates (event graded C) and no dated depiction.",
-      "change": "Grade the date C, as the I2 re-check accepted, or cite for this edition a dated depiction that shows the church (for example the 1911 photoplan, which the card already cites for the roof) in the date sources and note of the grade record (gradeRecords in data/period-city/giudecca-period-mask.json and GRADES in scripts/giudecca-period-mask.py) and of record gz2 in data/period-city/tile-evidence.json. Lowering the grade needs a re-bake; citing the depiction does not.",
+      "finding": "Date B grades the 1581–1588 construction chronology, which rests on secondary sources (event graded C).",
+      "change": "Grade the date C, as the I2 re-check accepted, in the grade record (gradeRecords in data/period-city/giudecca-period-mask.json and GRADES in scripts/giudecca-period-mask.py), and re-bake. The card claims the 1581–1588 construction chronology, which only secondary sources report; a dated depiction such as the 1911 photoplan, which the card already cites for the roof would support only the narrower claim that the church stood by that depiction’s date. Restating the date that way needs a depiction for each edition and, because c. 1729–1913 share one evidence key, distinct keys in place of gz2, so it needs a re-bake as well.",
       "blocking": true,
       "owner": "F-GIU"
     },
     {
       "cause": "giudecca-mask-off-sheet",
       "ids": [
-        "osm-20804210-07db60df9c12c60f",
-        "osm-20804210-7cdfa40832c32b5c",
-        "osm-23828290-f59a5d9f2c0374c6",
-        "osm-20804210-ddfaea6127537a65",
-        "osm-23827960-361bab1d445f5edb",
         "osm-19269850-bb13dc98dd7c6867",
-        "osm-20804210-40386016652afce8"
+        "osm-20804210-07db60df9c12c60f",
+        "osm-20804210-40386016652afce8",
+        "osm-20804210-7cdfa40832c32b5c",
+        "osm-20804210-ddfaea6127537a65",
+        "osm-23828290-f59a5d9f2c0374c6"
       ],
       "editions": [
         "1913"
       ],
       "attribute": "position, footprint, date",
       "finding": "Kept off the plan’s sheet with C grades and the generic card although the bracketing dated sources show open ground under them.",
-      "change": "Check the 15 drawn outlines off Baedeker’s sheet against the 1911 photoplan with a fit controlled on the south shore and retire those on open ground or water, as for the mask’s other 1913 outlines; where the photoplan cannot settle one, grade position and footprint D with a card that states the missing check and the c. 1886 reading.",
+      "change": "Retire the six in 1913, as the c. 1886 plan shows open ground under them and no 1913-era source shows a building, or check them against the 1911 photoplan with a fit controlled on the south shore and keep only those it shows under a roof; where it cannot settle one, grade position and footprint D with a card that states the c. 1886 reading. Check the other off-sheet outlines the same way.",
       "blocking": true,
       "owner": "F-GIU"
     }
@@ -459,8 +502,8 @@
     "reviewer": "Independent final re-check after I4 · Giudecca (Claude)",
     "date": "2026-11-29",
     "note": {
-      "en": "The I4 bake applies the mask, retires the bunker, the boat store, the greenhouse and the two held walls that the 1911 photoplan shows on cultivated ground and a yard, and grades the two San Biagio walls to the photoplan; a seeded draw of 24 outlines and five more photoplan keeps agrees with the Baedeker plan and the photoplan. Of the 15 drawn outlines off Baedeker’s sheet, 7 stand on ground the c. 1886 plan shows open, and the 1911 photoplan, which covers all 15, shows water or orchards under several, yet they stand unchecked with C grades; the Zitelle’s date B also cites only secondary construction dates. Both need a change to data/period-city and, for the outlines, a re-bake.",
-      "it": "L’elaborazione I4 applica la maschera, ritira il bunker, la rimessa per barche, la serra e i due muri trattenuti che il fotopiano del 1911 mostra su terreno coltivato e su un cortile, e classifica le due strutture di San Biagio secondo il fotopiano; un’estrazione con seme di 24 sagome e di altre cinque mantenute dal fotopiano concorda con la pianta Baedeker e con il fotopiano. Delle 15 sagome disegnate fuori dal foglio di Baedeker, 7 cadono su terreno che la pianta del 1886 circa mostra aperto, e il fotopiano del 1911, che le copre tutte, mostra acqua o frutteti sotto diverse di esse, eppure restano senza verifica con gradi C; anche il grado B della data delle Zitelle cita solo date di costruzione di fonti secondarie. Entrambi i punti richiedono una modifica di data/period-city e, per le sagome, una nuova elaborazione."
+      "en": "The I4 bake applies the mask, retires the bunker, the boat store, the greenhouse and the two held walls that the 1911 photoplan shows on cultivated ground and a yard, and grades the two San Biagio walls to the photoplan; in a seeded draw 22 of 24 outlines and five more photoplan keeps agree with the Baedeker plan and the photoplan, one lying off the sheet. Of the 15 drawn outlines off Baedeker’s sheet, six stand unchecked with C grades on ground the c. 1886 plan shows open, with no 1913-era source showing a building, and the Zitelle’s date B grades a construction chronology that only secondary sources report. Both need a change to data/period-city and a re-bake.",
+      "it": "L’elaborazione I4 applica la maschera, ritira il bunker, la rimessa per barche, la serra e i due muri trattenuti che il fotopiano del 1911 mostra su terreno coltivato e su un cortile, e classifica le due strutture di San Biagio secondo il fotopiano; in un’estrazione con seme 22 delle 24 sagome e altre cinque mantenute dal fotopiano concordano con la pianta Baedeker e con il fotopiano, mentre una è fuori dal foglio. Delle 15 sagome disegnate fuori dal foglio di Baedeker, sei restano senza verifica con gradi C su terreno che la pianta del 1886 circa mostra aperto, senza che una fonte vicina al 1913 vi mostri un edificio, e il grado B della data delle Zitelle classifica una cronologia di costruzione riportata solo da fonti secondarie. Entrambi i punti richiedono una modifica di data/period-city e una nuova elaborazione."
     },
     "record": "/reviews/district-audits/giudecca-1913-independent-final-recheck-i4.json"
   }

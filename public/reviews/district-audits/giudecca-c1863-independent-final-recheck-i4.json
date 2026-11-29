@@ -8,8 +8,8 @@
   "date": "2026-11-29",
   "record": "/reviews/district-audits/giudecca-c1863-independent-final-recheck-i4.json",
   "note": {
-    "en": "The I4 bake applies the mask and the Zitelle grade record, and all 24 outlines of a seeded draw agree with the registered Ettling plan under its 15 m tolerance. The Zitelle’s date B cites only secondary construction dates whose event is graded C, and two outlines off Ettling’s sheet stand at 12.4 m although the 1846 and c. 1886 plans both show open ground under them. Both need a change to data/period-city and, for the outlines, a re-bake.",
-    "it": "L’elaborazione I4 applica la maschera e la scheda dei gradi delle Zitelle, e tutte le 24 sagome di un’estrazione con seme concordano con la pianta registrata di Ettling entro la sua tolleranza di 15 m. Il grado B della data delle Zitelle cita solo date di costruzione di fonti secondarie, il cui evento è di grado C, e due sagome fuori dal foglio di Ettling restano a 12,4 m benché le piante del 1846 e del 1886 circa mostrino entrambe terreno aperto sotto di esse. Entrambi i punti richiedono una modifica di data/period-city e, per le sagome, una nuova elaborazione."
+    "en": "The I4 bake applies the mask and the Zitelle grade record, and 23 of the 24 outlines of a seeded draw agree with the registered Ettling plan under its 15 m tolerance, the 24th lying off the sheet. The Zitelle’s date B grades a construction chronology that only secondary sources report, and two of the 29 drawn outlines off Ettling’s sheet stand at 12.4 m although the 1846 and c. 1886 plans both show open ground under them. Both need a change to data/period-city and a re-bake.",
+    "it": "L’elaborazione I4 applica la maschera e la scheda dei gradi delle Zitelle, e 23 delle 24 sagome di un’estrazione con seme concordano con la pianta registrata di Ettling entro la sua tolleranza di 15 m, mentre la ventiquattresima è fuori dal foglio. Il grado B della data delle Zitelle classifica una cronologia di costruzione riportata solo da fonti secondarie, e due delle 29 sagome disegnate fuori dal foglio di Ettling restano a 12,4 m benché le piante del 1846 e del 1886 circa mostrino entrambe terreno aperto sotto di esse. Entrambi i punti richiedono una modifica di data/period-city e una nuova elaborazione."
   },
   "method": {
     "en": "A re-check under owner rule 4 of 28 November and the coordinator’s I4 note, after the I4 city bake (PR #314, merge 3318b8e7), by a Claude agent that built neither the row nor its fixes and wrote none of its earlier review records. Only the items still failing in giudecca-c1863-independent-final-recheck.json and the same-cause changes that bake-i4-corrections.json lists for the Giudecca were re-checked, with no fresh sample of the row. Walls were decoded with all their properties from the z16 city tiles and assigned to the Giudecca as scripts/giudecca-period-mask.py assigns them; every Giudecca change in the outcome record was compared with the tiles; the period mask was tested with a seeded draw of 12 retired and 12 kept outlines, each drawn over the registered plan tiles of public/maps/v1 with the modern rios as a registration check, read before the mask’s decision was looked up, and redrawn with the mask’s traced built ground where the reading differed; reader cards were rendered with featureCard (src/review-reader.js) from the shipped tile properties; and the row was viewed from its fixed cameras and five close views on a local release build.",
@@ -62,7 +62,7 @@
       "finding": "Over 320 outlines were kept by the storey or kept-tall rule without a check against the edition’s plan.",
       "source": "giudecca-c1863-independent-final-recheck.json, the period-mask item of checked and bakeCorrections",
       "fix": "I4, bake-i4-corrections.json entries[28] and entries[41], applied: the plan retirements of data/period-city/giudecca-period-mask.json, with the open items F-GIU records in docs/period-city.md.",
-      "evidence": "All 87 IDs that the mask retires in c. 1863 are absent from its tiles and all 244 kept outlines are drawn. All 24 outlines of the seeded draw agree with the registered Ettling plan under its 15 m tolerance. osm-23828290-ec649b67fe3b0da2 lies off the sheet. osm-19269850-86b0cafc196305d0 is kept partly because the trace counts the engraved hatching of the rio beside it as built (Ettling hatches narrow rios as it hatches buildings), but a hatched building 13–19 m away keeps it inside the tolerance in any case; removing the modern rio polygons from the built ground changes no kept decision, and removing them with a 5 m margin changes three.",
+      "evidence": "All 87 IDs that the mask retires in c. 1863 are absent from its tiles and all 244 kept outlines are drawn. Of the 24 outlines of the seeded draw, 23 agree with the registered Ettling plan under its 15 m tolerance and one, osm-23828290-ec649b67fe3b0da2, lies off the sheet and is unchecked (see the off-sheet item). osm-19269850-86b0cafc196305d0 is kept partly because the trace counts the engraved hatching of the rio beside it as built (Ettling hatches narrow rios as it hatches buildings), but a hatched building 13–19 m away keeps it inside the tolerance in any case; removing the modern rio polygons from the built ground changes no kept decision, and removing them with a 5 m margin changes three.",
       "outcome": "holds"
     },
     {
@@ -97,8 +97,8 @@
       "finding": "Recorded open by F-GIU: 31 outlines lie off Ettling’s sheet and stay unchecked.",
       "source": "docs/period-city.md#giudecca-period-mask (Open: Off the sheets); bake-i4-corrections.json entries[41]",
       "fix": "Not applied; recorded open.",
-      "evidence": "The 31 kept outlines with less than half of their area on Ettling’s sheet stand with the storey-rule card and C, C, C, C, D, D. The bracketing plans cover them: 27 stand in 1846 and 13 in c. 1886, and for 29 at least one bracketing plan keeps them or no dated source contradicts them on both sides, so their C position, which the pipeline infers from the modern outline, and their date D hold. Two do not: osm-20804210-40386016652afce8 and osm-20804210-ddfaea6127537a65 stand at 12.4 m although the 1846 plan shows open ground under both (1.00 beyond 30 m) and the c. 1886 plan does too (one retired by the final review’s Wagner & Debes reading, the other 0.64 beyond 15 m), so the slider shows them only in c. 1863 between two editions without them.",
-      "outcome": "fails for 2 of 31"
+      "evidence": "The mask lists 31 kept outlines with less than half of their area on Ettling’s sheet. Two of them, the bunker and the boat store, are retired by their own rows, so 29 are drawn, with the storey-rule card and C, C, C, C, D, D. The bracketing plans cover them: 25 of the 29 stand in 1846 and 13 in c. 1886, and 27 stand in at least one of the two, so their C position, inferred from the modern outline, and their date D hold. Two do not: osm-20804210-40386016652afce8 and osm-20804210-ddfaea6127537a65 stand at 12.4 m although the 1846 plan shows open ground under both (1.00 beyond 30 m) and the c. 1886 plan does too (one retired by the final review’s Wagner & Debes reading, the other 0.64 beyond 15 m), so the slider shows them only in c. 1863, between two editions without them.",
+      "outcome": "fails for 2 of the 29 drawn"
     }
   ],
   "sameCause": {
@@ -132,7 +132,7 @@
         "keep",
         "keep (on sheet 0.01, beyond 15 m 0.00)",
         "off Ettling’s sheet",
-        "agrees (off the sheet, unchecked)"
+        "unchecked (off the sheet)"
       ],
       [
         "osm-19269850-adab7ad991b2cd32",
@@ -328,8 +328,8 @@
         "c1863"
       ],
       "attribute": "date",
-      "finding": "Date B rests on secondary construction dates (event graded C) and no dated depiction.",
-      "change": "Grade the date C, as the I2 re-check accepted, or cite for this edition a dated depiction that shows the church (for example Ettling’s registered plan) in the date sources and note of the grade record (gradeRecords in data/period-city/giudecca-period-mask.json and GRADES in scripts/giudecca-period-mask.py) and of record gz2 in data/period-city/tile-evidence.json. Lowering the grade needs a re-bake; citing the depiction does not.",
+      "finding": "Date B grades the 1581–1588 construction chronology, which rests on secondary sources (event graded C).",
+      "change": "Grade the date C, as the I2 re-check accepted, in the grade record (gradeRecords in data/period-city/giudecca-period-mask.json and GRADES in scripts/giudecca-period-mask.py), and re-bake. The card claims the 1581–1588 construction chronology, which only secondary sources report; a dated depiction such as Ettling’s registered plan would support only the narrower claim that the church stood by that depiction’s date. Restating the date that way needs a depiction for each edition and, because c. 1729–1913 share one evidence key, distinct keys in place of gz2, so it needs a re-bake as well.",
       "blocking": true,
       "owner": "F-GIU"
     },
@@ -354,8 +354,8 @@
     "reviewer": "Independent final re-check after I4 · Giudecca (Claude)",
     "date": "2026-11-29",
     "note": {
-      "en": "The I4 bake applies the mask and the Zitelle grade record, and all 24 outlines of a seeded draw agree with the registered Ettling plan under its 15 m tolerance. The Zitelle’s date B cites only secondary construction dates whose event is graded C, and two outlines off Ettling’s sheet stand at 12.4 m although the 1846 and c. 1886 plans both show open ground under them. Both need a change to data/period-city and, for the outlines, a re-bake.",
-      "it": "L’elaborazione I4 applica la maschera e la scheda dei gradi delle Zitelle, e tutte le 24 sagome di un’estrazione con seme concordano con la pianta registrata di Ettling entro la sua tolleranza di 15 m. Il grado B della data delle Zitelle cita solo date di costruzione di fonti secondarie, il cui evento è di grado C, e due sagome fuori dal foglio di Ettling restano a 12,4 m benché le piante del 1846 e del 1886 circa mostrino entrambe terreno aperto sotto di esse. Entrambi i punti richiedono una modifica di data/period-city e, per le sagome, una nuova elaborazione."
+      "en": "The I4 bake applies the mask and the Zitelle grade record, and 23 of the 24 outlines of a seeded draw agree with the registered Ettling plan under its 15 m tolerance, the 24th lying off the sheet. The Zitelle’s date B grades a construction chronology that only secondary sources report, and two of the 29 drawn outlines off Ettling’s sheet stand at 12.4 m although the 1846 and c. 1886 plans both show open ground under them. Both need a change to data/period-city and a re-bake.",
+      "it": "L’elaborazione I4 applica la maschera e la scheda dei gradi delle Zitelle, e 23 delle 24 sagome di un’estrazione con seme concordano con la pianta registrata di Ettling entro la sua tolleranza di 15 m, mentre la ventiquattresima è fuori dal foglio. Il grado B della data delle Zitelle classifica una cronologia di costruzione riportata solo da fonti secondarie, e due delle 29 sagome disegnate fuori dal foglio di Ettling restano a 12,4 m benché le piante del 1846 e del 1886 circa mostrino entrambe terreno aperto sotto di esse. Entrambi i punti richiedono una modifica di data/period-city e una nuova elaborazione."
     },
     "record": "/reviews/district-audits/giudecca-c1863-independent-final-recheck-i4.json"
   }
