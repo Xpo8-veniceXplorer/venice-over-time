@@ -1,0 +1,1586 @@
+{
+ "schema": "bake-outcome/1",
+ "id": "bake-i3-corrections",
+ "kind": "bake-outcome",
+ "base": "0c768bb25fed7abe309b106d342061be3ab364a1",
+ "note": {
+  "en": "Outcome of every bakeCorrections entry of the re-checks after the final review re-bake (public/reviews/district-audits/*-independent-final-recheck*.json) and of the items in the I3 list, in the last city re-bake (I3). Each entry names its source record and index, its cause, its outcome (applied, already-applied with the PR, or not-applied with the reason) and, where applied, each changed feature as [id, editions, before, after]. A before or after value gives the wall height in metres, its height_source and its six grades in the order position, footprint, height, roof, appearance, date (· where the wall carries none), with the evidence key where only the key changed and the number of parts where more than one; absent means the wall draws nothing in that edition, and (outline changed) that the drawn outline changed. sameCause lists, by cause and edition, every other feature the same cause changed citywide (owner rule 4). exempted lists the walls a rule exempts or skips, with the reason. renumbered counts the walls whose evidence key changed only because records registered earlier in the bake were added or removed. The re-check reviewers work from this record.",
+  "it": "Esito di ogni voce bakeCorrections delle verifiche successive alla rielaborazione delle revisioni finali (public/reviews/district-audits/*-independent-final-recheck*.json) e delle voci dell’elenco I3, nell’ultima rielaborazione della città (I3). Ogni voce indica il record di origine e l’indice, la causa, l’esito (applied, already-applied con la PR, o not-applied con il motivo) e, se applicata, ogni elemento modificato come [id, edizioni, prima, dopo]. Un valore prima o dopo dà l’altezza del muro in metri, la sua height_source e i sei gradi nell’ordine posizione, sagoma, altezza, copertura, aspetto, data (· dove il muro non ne porta), con la chiave delle evidenze quando cambia solo quella e il numero di parti quando sono più d’una; absent indica che il muro non è disegnato in quell’edizione e (outline changed) che la sagoma disegnata è cambiata. sameCause elenca, per causa ed edizione, ogni altro elemento che la stessa causa ha modificato in tutta la città (regola 4 del committente). exempted elenca i muri che una regola esclude o salta, con il motivo. renumbered conta i muri la cui chiave delle evidenze è cambiata solo perché record registrati prima nella rielaborazione sono stati aggiunti o tolti. I revisori della verifica lavorano su questo record."
+ },
+ "bake": {
+  "chain": [
+   "scripts.period_city.parcels_1846",
+   "scripts.period_city.blocks",
+   "scripts.period_city.medieval_canals",
+   "scripts.period_city.medieval_blocks",
+   "scripts.period_city.modern",
+   "scripts/city-geography.py --keep-buildings",
+   "scripts/roofscape-build.py",
+   "scripts/shore-tiles.mjs",
+   "scripts/period-city-draws.mjs",
+   "scripts/listed-facade-exposure.mjs --write"
+  ],
+  "python": "3.13, shapely 2.2.0, pyproj 3.8.0, -B"
+ },
+ "causes": {
+  "san-giorgio-tower": "Mazzoleni’s 1970 campanile model stands from 1846, the first edition after the tower was completed in 1791 (san-giorgio-campanile-rebuilt), one geometry per part. In 1846–1913 its parts carry the 1791 tower’s evidence (position, footprint, height and roof C, appearance D, date B from the event) and cite sheets R0000084 and R0000083 for height and roof; the card san-giorgio-1846-1913-campanile applies. The stock outline stands in for the earlier tower in 1500 and c. 1729 only. The spire and belfry tiers draw from 1846 (src/city-style.js), and the roof picker keeps the taper’s evidence in c. 1863 and c. 1886 (src/engraving.js).",
+  "church-remainders": "A cut part of an 1808 church, bell-tower or chapel parcel or roof unit no longer stands where opening it by the 3 m width (a 1.5 m inward offset grown back by 1.5 m, CUT_HALF_WIDTH) keeps less than half of it: such a part is a strip along the carried-back church (scripts/period_city/bake.py church_remainders, in integrate_parcels and integrate_blocks).",
+  "san-giuseppe": "The 1846–1913 giardini garden surface leaves the San Giuseppe di Castello church outline (OSM way 138803936, v14, pinned in data/period-city/event-ways.json) and the 1808 convent parcel epfl1808-15794 open, so the carried-back nave and its parts stand whole and the convent parcel stands. The plan revised through 1846 and the c. 1863 Ettling plan (public/maps/v1) draw the convent’s ranges around their courts; the c. 1886 and 1913 plans are not legible there at their scale, and it.wikipedia records that the Salesian Visitation nuns gave the convent to the city as a school only in 1912.",
+  "santa-croce-palaces": "Palazzo Soranzo Cappello (palazzo-soranzo-cappello-built, 1550–1600, C, OSM way 138841367 v6) is a dated construction, so in 1500 the stock retires and the 1808 roof units take its site, and from c. 1729 it stands with the event date. Palazzo Mocenigo at San Stae (palazzo-mocenigo-san-stae-enlarged, 1600–1630, C, outer way 138841555 of relation 2382816) is dated the same way from c. 1729. In 1500 it stands, under the stock ID, as the nearly square palace around a central court that the Musei Civici read in de’ Barbari’s view: the square of the present depth (about 26 m) centred on the surviving court, clipped to the present outline, at the 9.3 m of the 1808 roof unit of parcel 1008, with a reason for each of its six C grades; the roof unit takes the rest of the present outline. After each event the 1808 parcel lying mostly inside the site gives way, as for the other dated constructions. The other two tall Santa Croce walls of the final review’s alsoCheck keep date D.",
+  "kept-walls": "In 1500–1913 a wall kept only for a roof fitting (which samples the roof height, src/roof-fitting-placement.js) or for the Bovolo finish record follows the pipeline like a wall kept for a listed façade (height_source period-city-kept, record prefix f). A wall kept for its card, frontage, hold, model or relief keeps its massing; where its card would otherwise fall back to the district record (flag district-record from scripts/period-city-bespoke.mjs, and the special walls with no reader treatment), it takes the evidence of the pipeline estimate for its outline (the 1808 roof unit or parcel, its Today height, or its dated event): record prefix m, the kept height D as a placeholder fitted to the treatment with the estimate given beside it, the other five grades from the estimate. The walls this rule exempts or skips are listed under exempted.kept-walls.",
+  "dorsoduro-download": "scripts/ordinary_review.py writes into the wall model of each signed wall of the retired Dorsoduro 1997 packet the pipeline grade of every attribute its profile grades D (public/reviews/ordinary/dorsoduro-1997.json).",
+  "submarine": "The stock outline osm-20716090-5741f082a3b88fbe is the submarine S 513 Enrico Dandolo (OSM way 1549403561, historic=ship since v2). It was decommissioned on 30 September 1996 and has stood on its slipway at the Arsenale as a museum ship since 2001 (QDPnews, 4 June 2024) or 2002 (it.wikipedia, unsourced). The post-1997 inventory (data/period-city/post-1997.json, submarine-enrico-dandolo, omit) removes it from 1500–1997. Today draws it as a plain hull to the class’s published 4.75 m beam (en.wikipedia, Toti-class submarine) with no roof tier, no roof mesh and facade_type none, under a vessel record: position C, footprint B, height C, roof C, appearance D, date C.",
+  "arsenale-typing": "Reader-side in PR #286 (src/facade-types.js, data/district-work/castello-arsenale-precinct.json); no bake change. F-ARS2 continues it in PR #294.",
+  "lost-buildings-untraced": "Not a bake correction until a footprint registered on the woodcut exists.",
+  "docs": "docs/period-city-medieval-blocks.md: the coverage table and gzip sizes are refreshed from data/period-city/medieval-blocks-summary.json after this bake."
+ },
+ "entries": [
+  {
+   "source": "public/reviews/district-audits/castello-1846-independent-final-recheck.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "san-giuseppe",
+   "outcome": "applied",
+   "detail": "The church outline and the convent parcel leave the garden surface; the church parcel remainder falls under the tightened church-remainder test (opening keeps 15%). The block export reads the same surface as the after footprint of giardini-napoleonici-demolitions, so in 1500 the convent roof unit is no longer clipped by it; the 1500 and c. 1729 church roof unit, a strip around the carried-back church, falls under the same test.",
+   "changes": [
+    [
+     "epfl1808-15793",
+     "1846–1913",
+     "12.4 m epfl-1808-parcels CCDCCC",
+     "absent"
+    ],
+    [
+     "epfl1808-15794",
+     "1846–1913",
+     "12.4 m epfl-1808-parcels CCCCCC p17",
+     "12.4 m epfl-1808-parcels CCCCCC p9 (outline changed)"
+    ],
+    [
+     "osm-8147499120-a7a9c09287ac1c6b",
+     "1846–1913",
+     "20 m period-city-persisted CCCCCC c1",
+     "20 m period-city-persisted CCCCCC c1 (outline changed)"
+    ],
+    [
+     "osm-8201732402-19e65abfd80be860",
+     "1846–1913",
+     "absent",
+     "34 m period-city-persisted CCCCCC"
+    ],
+    [
+     "osm-8201732422-076d2bbf557a21c6",
+     "1846–1913",
+     "absent",
+     "16.21 m period-city-persisted CCCCCC"
+    ],
+    [
+     "osm-8201732432-fd9e7b935c08c65e",
+     "1846–1913",
+     "17.36 m period-city-persisted CCCCCC c0",
+     "17.36 m period-city-persisted CCCCCC c0 (outline changed)"
+    ],
+    [
+     "roof-epfl1808-15793-block-bcf4f1e435781cc7",
+     "1500–c1729",
+     "12.4 m period-city-blocks CCCCCC",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-15794-block-bcf4f1e435781cc7",
+     "1500",
+     "9.3 m period-city-blocks CCCCCC b14",
+     "9.3 m period-city-blocks CCCCCC b14 (outline changed)"
+    ],
+    [
+     "roof-epfl1808-15794-block-bcf4f1e435781cc7",
+     "c1729",
+     "12.4 m period-city-blocks CCCCCC b66",
+     "12.4 m period-city-blocks CCCCCC b63 (outline changed)"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/castello-c1863-independent-final-recheck.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "san-giuseppe",
+   "outcome": "applied",
+   "detail": "The church outline and the convent parcel leave the garden surface; the church parcel remainder falls under the tightened church-remainder test (opening keeps 15%). The block export reads the same surface as the after footprint of giardini-napoleonici-demolitions, so in 1500 the convent roof unit is no longer clipped by it; the 1500 and c. 1729 church roof unit, a strip around the carried-back church, falls under the same test.",
+   "changes": [
+    [
+     "epfl1808-15793",
+     "1846–1913",
+     "12.4 m epfl-1808-parcels CCDCCC",
+     "absent"
+    ],
+    [
+     "epfl1808-15794",
+     "1846–1913",
+     "12.4 m epfl-1808-parcels CCCCCC p17",
+     "12.4 m epfl-1808-parcels CCCCCC p9 (outline changed)"
+    ],
+    [
+     "osm-8147499120-a7a9c09287ac1c6b",
+     "1846–1913",
+     "20 m period-city-persisted CCCCCC c1",
+     "20 m period-city-persisted CCCCCC c1 (outline changed)"
+    ],
+    [
+     "osm-8201732402-19e65abfd80be860",
+     "1846–1913",
+     "absent",
+     "34 m period-city-persisted CCCCCC"
+    ],
+    [
+     "osm-8201732422-076d2bbf557a21c6",
+     "1846–1913",
+     "absent",
+     "16.21 m period-city-persisted CCCCCC"
+    ],
+    [
+     "osm-8201732432-fd9e7b935c08c65e",
+     "1846–1913",
+     "17.36 m period-city-persisted CCCCCC c0",
+     "17.36 m period-city-persisted CCCCCC c0 (outline changed)"
+    ],
+    [
+     "roof-epfl1808-15793-block-bcf4f1e435781cc7",
+     "1500–c1729",
+     "12.4 m period-city-blocks CCCCCC",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-15794-block-bcf4f1e435781cc7",
+     "1500",
+     "9.3 m period-city-blocks CCCCCC b14",
+     "9.3 m period-city-blocks CCCCCC b14 (outline changed)"
+    ],
+    [
+     "roof-epfl1808-15794-block-bcf4f1e435781cc7",
+     "c1729",
+     "12.4 m period-city-blocks CCCCCC b66",
+     "12.4 m period-city-blocks CCCCCC b63 (outline changed)"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/castello-c1886-independent-final-recheck.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "san-giuseppe",
+   "outcome": "applied",
+   "detail": "The church outline and the convent parcel leave the garden surface; the church parcel remainder falls under the tightened church-remainder test (opening keeps 15%). The block export reads the same surface as the after footprint of giardini-napoleonici-demolitions, so in 1500 the convent roof unit is no longer clipped by it; the 1500 and c. 1729 church roof unit, a strip around the carried-back church, falls under the same test.",
+   "changes": [
+    [
+     "epfl1808-15793",
+     "1846–1913",
+     "12.4 m epfl-1808-parcels CCDCCC",
+     "absent"
+    ],
+    [
+     "epfl1808-15794",
+     "1846–1913",
+     "12.4 m epfl-1808-parcels CCCCCC p17",
+     "12.4 m epfl-1808-parcels CCCCCC p9 (outline changed)"
+    ],
+    [
+     "osm-8147499120-a7a9c09287ac1c6b",
+     "1846–1913",
+     "20 m period-city-persisted CCCCCC c1",
+     "20 m period-city-persisted CCCCCC c1 (outline changed)"
+    ],
+    [
+     "osm-8201732402-19e65abfd80be860",
+     "1846–1913",
+     "absent",
+     "34 m period-city-persisted CCCCCC"
+    ],
+    [
+     "osm-8201732422-076d2bbf557a21c6",
+     "1846–1913",
+     "absent",
+     "16.21 m period-city-persisted CCCCCC"
+    ],
+    [
+     "osm-8201732432-fd9e7b935c08c65e",
+     "1846–1913",
+     "17.36 m period-city-persisted CCCCCC c0",
+     "17.36 m period-city-persisted CCCCCC c0 (outline changed)"
+    ],
+    [
+     "roof-epfl1808-15793-block-bcf4f1e435781cc7",
+     "1500–c1729",
+     "12.4 m period-city-blocks CCCCCC",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-15794-block-bcf4f1e435781cc7",
+     "1500",
+     "9.3 m period-city-blocks CCCCCC b14",
+     "9.3 m period-city-blocks CCCCCC b14 (outline changed)"
+    ],
+    [
+     "roof-epfl1808-15794-block-bcf4f1e435781cc7",
+     "c1729",
+     "12.4 m period-city-blocks CCCCCC b66",
+     "12.4 m period-city-blocks CCCCCC b63 (outline changed)"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/castello-1913-independent-final-recheck.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "san-giuseppe",
+   "outcome": "applied",
+   "detail": "The church outline and the convent parcel leave the garden surface; the church parcel remainder falls under the tightened church-remainder test (opening keeps 15%). The block export reads the same surface as the after footprint of giardini-napoleonici-demolitions, so in 1500 the convent roof unit is no longer clipped by it; the 1500 and c. 1729 church roof unit, a strip around the carried-back church, falls under the same test.",
+   "changes": [
+    [
+     "epfl1808-15793",
+     "1846–1913",
+     "12.4 m epfl-1808-parcels CCDCCC",
+     "absent"
+    ],
+    [
+     "epfl1808-15794",
+     "1846–1913",
+     "12.4 m epfl-1808-parcels CCCCCC p17",
+     "12.4 m epfl-1808-parcels CCCCCC p9 (outline changed)"
+    ],
+    [
+     "osm-8147499120-a7a9c09287ac1c6b",
+     "1846–1913",
+     "20 m period-city-persisted CCCCCC c1",
+     "20 m period-city-persisted CCCCCC c1 (outline changed)"
+    ],
+    [
+     "osm-8201732402-19e65abfd80be860",
+     "1846–1913",
+     "absent",
+     "34 m period-city-persisted CCCCCC"
+    ],
+    [
+     "osm-8201732422-076d2bbf557a21c6",
+     "1846–1913",
+     "absent",
+     "16.21 m period-city-persisted CCCCCC"
+    ],
+    [
+     "osm-8201732432-fd9e7b935c08c65e",
+     "1846–1913",
+     "17.36 m period-city-persisted CCCCCC c0",
+     "17.36 m period-city-persisted CCCCCC c0 (outline changed)"
+    ],
+    [
+     "roof-epfl1808-15793-block-bcf4f1e435781cc7",
+     "1500–c1729",
+     "12.4 m period-city-blocks CCCCCC",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-15794-block-bcf4f1e435781cc7",
+     "1500",
+     "9.3 m period-city-blocks CCCCCC b14",
+     "9.3 m period-city-blocks CCCCCC b14 (outline changed)"
+    ],
+    [
+     "roof-epfl1808-15794-block-bcf4f1e435781cc7",
+     "c1729",
+     "12.4 m period-city-blocks CCCCCC b66",
+     "12.4 m period-city-blocks CCCCCC b63 (outline changed)"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/castello-1997-independent-final-recheck.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "arsenale-typing",
+   "outcome": "already-applied",
+   "detail": "Applied on the reader side by PR #286: the three components take the industrial type inside the 1808 Arsenale precinct (src/facade-types.js). The tiles keep facade_type casa, which the reader overrides; no re-bake is needed (RC-CAS2 re-checked it in PR #292)."
+  },
+  {
+   "source": "public/reviews/district-audits/castello-today-independent-final-recheck.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "arsenale-typing",
+   "outcome": "already-applied",
+   "detail": "Applied on the reader side by PR #286: the three components take the industrial type inside the 1808 Arsenale precinct (src/facade-types.js). The tiles keep facade_type casa, which the reader overrides; no re-bake is needed (RC-CAS2 re-checked it in PR #292)."
+  },
+  {
+   "source": "public/reviews/district-audits/castello-1997-independent-final-recheck-2.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "submarine",
+   "outcome": "applied",
+   "detail": "Removed from 1500–1997 by the post-1997 inventory; Today draws a plain 4.75 m hull without a roof or façade. The 1808 Cantieri parcel and roof unit under it are no longer cut by the earlier storey-rule wall.",
+   "changes": [
+    [
+     "osm-20716090-5741f082a3b88fbe",
+     "1500",
+     "6.2 m period-city-typology CCCCDD",
+     "absent"
+    ],
+    [
+     "osm-20716090-5741f082a3b88fbe",
+     "c1729–1913",
+     "9.3 m period-city-typology CCCCDD",
+     "absent"
+    ],
+    [
+     "osm-20716090-5741f082a3b88fbe",
+     "1997",
+     "11.56 m period-city-1997 CCCCCC",
+     "absent"
+    ],
+    [
+     "osm-20716090-5741f082a3b88fbe",
+     "today",
+     "11.56 m period-city-today CBCCCC",
+     "4.75 m period-city-today CBCCDC"
+    ],
+    [
+     "epfl1808-15800-way-2287",
+     "1846–1913",
+     "12.4 m epfl-1808-parcels CCCCCC p9",
+     "12.4 m epfl-1808-parcels CCCCCC p9 (outline changed)"
+    ],
+    [
+     "roof-epfl1808-15800-way-2287-block-78919b54f795e260",
+     "1500",
+     "9.3 m period-city-blocks CCCCCC b12",
+     "9.3 m period-city-blocks CCCCCC b12 (outline changed)"
+    ],
+    [
+     "roof-epfl1808-15800-way-2287-block-78919b54f795e260",
+     "c1729",
+     "12.4 m period-city-blocks CCCCCC b64",
+     "12.4 m period-city-blocks CCCCCC b61 (outline changed)"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/castello-today-independent-final-recheck-2.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "submarine",
+   "outcome": "applied",
+   "detail": "Removed from 1500–1997 by the post-1997 inventory; Today draws a plain 4.75 m hull without a roof or façade. The 1808 Cantieri parcel and roof unit under it are no longer cut by the earlier storey-rule wall.",
+   "changes": [
+    [
+     "osm-20716090-5741f082a3b88fbe",
+     "1500",
+     "6.2 m period-city-typology CCCCDD",
+     "absent"
+    ],
+    [
+     "osm-20716090-5741f082a3b88fbe",
+     "c1729–1913",
+     "9.3 m period-city-typology CCCCDD",
+     "absent"
+    ],
+    [
+     "osm-20716090-5741f082a3b88fbe",
+     "1997",
+     "11.56 m period-city-1997 CCCCCC",
+     "absent"
+    ],
+    [
+     "osm-20716090-5741f082a3b88fbe",
+     "today",
+     "11.56 m period-city-today CBCCCC",
+     "4.75 m period-city-today CBCCDC"
+    ],
+    [
+     "epfl1808-15800-way-2287",
+     "1846–1913",
+     "12.4 m epfl-1808-parcels CCCCCC p9",
+     "12.4 m epfl-1808-parcels CCCCCC p9 (outline changed)"
+    ],
+    [
+     "roof-epfl1808-15800-way-2287-block-78919b54f795e260",
+     "1500",
+     "9.3 m period-city-blocks CCCCCC b12",
+     "9.3 m period-city-blocks CCCCCC b12 (outline changed)"
+    ],
+    [
+     "roof-epfl1808-15800-way-2287-block-78919b54f795e260",
+     "c1729",
+     "12.4 m period-city-blocks CCCCCC b64",
+     "12.4 m period-city-blocks CCCCCC b61 (outline changed)"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/dorsoduro-1997-independent-final-recheck.json",
+   "entry": "bakeCorrections[0] (dorsoduro-1997-download-pipeline-grades)",
+   "cause": "dorsoduro-download",
+   "outcome": "applied",
+   "detail": "Each of the 18 signed walls’ wall models now lists the pipeline grade of every attribute its profile grades D: 81 attribute values (15 unlocated dispositions × position, footprint, roof, appearance, date; 3 Formenti walls × roof, appearance). The tiles are unchanged.",
+   "changes": [
+    [
+     "osm-1388413090-117cfbc18c9d254c",
+     "1997",
+     "wall model: height grade only",
+     "wall model: pipeline grade for every attribute the profile grades D"
+    ],
+    [
+     "osm-20804300-4e946e77c3432c3c",
+     "1997",
+     "wall model: height grade only",
+     "wall model: pipeline grade for every attribute the profile grades D"
+    ],
+    [
+     "osm-20804300-53dc9ee65759e2ef",
+     "1997",
+     "wall model: height grade only",
+     "wall model: pipeline grade for every attribute the profile grades D"
+    ],
+    [
+     "osm-20804300-54775d1d87447d9a",
+     "1997",
+     "wall model: height grade only",
+     "wall model: pipeline grade for every attribute the profile grades D"
+    ],
+    [
+     "osm-20804300-79e53a76693123da",
+     "1997",
+     "wall model: height grade only",
+     "wall model: pipeline grade for every attribute the profile grades D"
+    ],
+    [
+     "osm-20804300-be21bde23e8919f2",
+     "1997",
+     "wall model: height grade only",
+     "wall model: pipeline grade for every attribute the profile grades D"
+    ],
+    [
+     "osm-20804300-c6dcfc52e02f8f33",
+     "1997",
+     "wall model: height grade only",
+     "wall model: pipeline grade for every attribute the profile grades D"
+    ],
+    [
+     "osm-20804300-ce009909eb899176",
+     "1997",
+     "wall model: height grade only",
+     "wall model: pipeline grade for every attribute the profile grades D"
+    ],
+    [
+     "osm-20804300-e4a96155c4b70345",
+     "1997",
+     "wall model: height grade only",
+     "wall model: pipeline grade for every attribute the profile grades D"
+    ],
+    [
+     "osm-20901570-65e0f459f8cb15a5",
+     "1997",
+     "wall model: height grade only",
+     "wall model: pipeline grade for every attribute the profile grades D"
+    ],
+    [
+     "osm-20901570-6a567a2e66a3b279",
+     "1997",
+     "wall model: height grade only",
+     "wall model: pipeline grade for every attribute the profile grades D"
+    ],
+    [
+     "osm-20901570-8ce1f2ce68772606",
+     "1997",
+     "wall model: height grade only",
+     "wall model: pipeline grade for every attribute the profile grades D"
+    ],
+    [
+     "osm-20901570-dfbdf4a2fa08b76a",
+     "1997",
+     "wall model: height grade only",
+     "wall model: pipeline grade for every attribute the profile grades D"
+    ],
+    [
+     "osm-23758130-00a9a3bb9d2b181e",
+     "1997",
+     "wall model: height grade only",
+     "wall model: pipeline grade for every attribute the profile grades D"
+    ],
+    [
+     "osm-23758130-f2edd4de6510847c",
+     "1997",
+     "wall model: height grade only",
+     "wall model: pipeline grade for every attribute the profile grades D"
+    ],
+    [
+     "osm-20804300-16cd6fba9e7834f1",
+     "1997",
+     "wall model: height grade only",
+     "wall model: pipeline grade for every attribute the profile grades D"
+    ],
+    [
+     "osm-20804300-22dc23d32e279751",
+     "1997",
+     "wall model: height grade only",
+     "wall model: pipeline grade for every attribute the profile grades D"
+    ],
+    [
+     "osm-20804300-d25f92ec62ccd8de",
+     "1997",
+     "wall model: height grade only",
+     "wall model: pipeline grade for every attribute the profile grades D"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-1500-independent-final-recheck.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "kept-walls",
+   "outcome": "applied",
+   "detail": "The Carpaccio chimney wall and the Bovolo wall follow the 1500 roof units (no longer contradicting their other editions); the San Gallo hold and the San Luca frontage keep their massing with an m record (height D, estimate given).",
+   "changes": [
+    [
+     "osm-1388022190-95b07b2addc3ff60",
+     "1500",
+     "19 m atlas-modern-massing ··DC··",
+     "6.2 m period-city-kept CCCCCC"
+    ],
+    [
+     "osm-19269730-81d2e2beac69b1ba",
+     "1500",
+     "5 m atlas-modern-massing ··DC··",
+     "15.5 m period-city-kept CCCCCC"
+    ],
+    [
+     "osm-18041640-e2969aa41c8d605a",
+     "1500–1913",
+     "19 m atlas-modern-massing ··DC··",
+     "19 m atlas-modern-massing CCDCCC"
+    ],
+    [
+     "osm-19269990-0a66cfcfbd881ba0",
+     "1500–c1729",
+     "11 m atlas-modern-massing ··DC··",
+     "11 m atlas-modern-massing CCDCCC"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-1500-independent-final-recheck.json",
+   "entry": "bakeCorrections[1]",
+   "cause": "lost-buildings-untraced",
+   "outcome": "not-applied",
+   "detail": "Not applied: no footprint of the rest of the Procuratie Nuove or the Libreria registered on the woodcut exists, and the re-check marks the item non-blocking pending such a trace. The reader already says the ground stays open."
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-c1729-independent-final-recheck.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "kept-walls",
+   "outcome": "applied",
+   "detail": "San Gallo and San Luca keep their massing with an m record (height D, estimate given).",
+   "changes": [
+    [
+     "osm-19269990-0a66cfcfbd881ba0",
+     "1500–c1729",
+     "11 m atlas-modern-massing ··DC··",
+     "11 m atlas-modern-massing CCDCCC"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-1846-independent-final-recheck.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "kept-walls",
+   "outcome": "applied",
+   "detail": "San Gallo keeps its massing with an m record (height D, estimate given).",
+   "changes": []
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-1846-independent-final-recheck.json",
+   "entry": "bakeCorrections[1]",
+   "cause": "san-giorgio-tower",
+   "outcome": "applied",
+   "detail": "The 1970 model stands in 1846–1913; height C at 68.8 m apex, appearance D, date B.",
+   "changes": [
+    [
+     "osm-3978244592-6130e9187370a4aa",
+     "1846–1913",
+     "71 m period-city-typology CCCCDB",
+     "55.5 m san-giorgio-1970-local-model CCCCDB"
+    ],
+    [
+     "osm-7772233822-b93d68e722cba9d2",
+     "1846–1913",
+     "51 m period-city-typology CCCCDB",
+     "41.7 m san-giorgio-1970-local-model CCCCDB (outline changed)"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-1913-independent-final-recheck.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "kept-walls",
+   "outcome": "applied",
+   "detail": "San Gallo and the Ala Napoleonica relief wall keep their massing with an m record (height D, estimate given; the Ala estimate is its Today height, 19.01 m, dated by ala-napoleonica-built).",
+   "changes": [
+    [
+     "osm-18041640-e2969aa41c8d605a",
+     "1500–1913",
+     "19 m atlas-modern-massing ··DC··",
+     "19 m atlas-modern-massing CCDCCC"
+    ],
+    [
+     "osm-1388006700-77e889127e35a22c",
+     "c1886–1913",
+     "18 m atlas-modern-massing ··DC··",
+     "18 m atlas-modern-massing CCDCCC"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-1913-independent-final-recheck.json",
+   "entry": "bakeCorrections[1]",
+   "cause": "san-giorgio-tower",
+   "outcome": "applied",
+   "detail": "As for 1846.",
+   "changes": [
+    [
+     "osm-3978244592-6130e9187370a4aa",
+     "1846–1913",
+     "71 m period-city-typology CCCCDB",
+     "55.5 m san-giorgio-1970-local-model CCCCDB"
+    ],
+    [
+     "osm-7772233822-b93d68e722cba9d2",
+     "1846–1913",
+     "51 m period-city-typology CCCCDB",
+     "41.7 m san-giorgio-1970-local-model CCCCDB (outline changed)"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/santa-croce-1500-independent-final-recheck.json",
+   "entry": "bakeCorrections[0] (santa-croce-dated-palaces)",
+   "cause": "santa-croce-palaces",
+   "outcome": "applied",
+   "detail": "Soranzo Cappello is absent in 1500 (roof units take its site) and dated C from c. 1729; Mocenigo stands in 1500 as the 9.3 m square plan around its court and in its present outline, dated C, from c. 1729.",
+   "changes": [
+    [
+     "osm-18047380-7470dca60f65a448",
+     "1500",
+     "21.98 m period-city-persisted CCCCCD",
+     "absent"
+    ],
+    [
+     "osm-18047380-7470dca60f65a448",
+     "c1729",
+     "21.98 m period-city-persisted CCCCCD",
+     "21.98 m period-city-event CCCCCC"
+    ],
+    [
+     "osm-18047380-7470dca60f65a448",
+     "1846–1913",
+     "21.98 m period-city-persisted CCCCCC",
+     "21.98 m period-city-event CCCCCC"
+    ],
+    [
+     "osm-19269730-0f1fa96540a557b8",
+     "1500",
+     "22.16 m period-city-persisted CCCCCD",
+     "9.3 m period-city-persisted CCCCCC (outline changed)"
+    ],
+    [
+     "osm-19269730-0f1fa96540a557b8",
+     "c1729",
+     "22.16 m period-city-persisted CCCCCD",
+     "22.16 m period-city-event CCCCCC"
+    ],
+    [
+     "osm-19269730-0f1fa96540a557b8",
+     "1846–1913",
+     "22.16 m period-city-persisted CCCCCC",
+     "22.16 m period-city-event CCCCCC"
+    ],
+    [
+     "epfl1808-1008",
+     "1846–1913",
+     "12.4 m epfl-1808-parcels CCCCCC",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-1008-block-ac53ae93c3338e89",
+     "1500",
+     "9.3 m period-city-blocks CCCCCC b12",
+     "9.3 m period-city-blocks CCCCCC b12 (outline changed)"
+    ],
+    [
+     "roof-epfl1808-1685-block-9e641de7d9b814c2",
+     "1500",
+     "9.3 m period-city-blocks CCCCCC b12",
+     "9.3 m period-city-blocks CCCCCC b12 (outline changed)"
+    ],
+    [
+     "roof-epfl1808-1808-block-9e641de7d9b814c2",
+     "1500",
+     "6.2 m period-city-blocks CCCCCC b12",
+     "6.2 m period-city-blocks CCCCCC b12 (outline changed)"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/santa-croce-c1729-independent-final-recheck.json",
+   "entry": "bakeCorrections[0] (santa-croce-dated-palaces)",
+   "cause": "santa-croce-palaces",
+   "outcome": "applied",
+   "detail": "Soranzo Cappello is absent in 1500 (roof units take its site) and dated C from c. 1729; Mocenigo stands in 1500 as the 9.3 m square plan around its court and in its present outline, dated C, from c. 1729.",
+   "changes": [
+    [
+     "osm-18047380-7470dca60f65a448",
+     "1500",
+     "21.98 m period-city-persisted CCCCCD",
+     "absent"
+    ],
+    [
+     "osm-18047380-7470dca60f65a448",
+     "c1729",
+     "21.98 m period-city-persisted CCCCCD",
+     "21.98 m period-city-event CCCCCC"
+    ],
+    [
+     "osm-18047380-7470dca60f65a448",
+     "1846–1913",
+     "21.98 m period-city-persisted CCCCCC",
+     "21.98 m period-city-event CCCCCC"
+    ],
+    [
+     "osm-19269730-0f1fa96540a557b8",
+     "1500",
+     "22.16 m period-city-persisted CCCCCD",
+     "9.3 m period-city-persisted CCCCCC (outline changed)"
+    ],
+    [
+     "osm-19269730-0f1fa96540a557b8",
+     "c1729",
+     "22.16 m period-city-persisted CCCCCD",
+     "22.16 m period-city-event CCCCCC"
+    ],
+    [
+     "osm-19269730-0f1fa96540a557b8",
+     "1846–1913",
+     "22.16 m period-city-persisted CCCCCC",
+     "22.16 m period-city-event CCCCCC"
+    ],
+    [
+     "epfl1808-1008",
+     "1846–1913",
+     "12.4 m epfl-1808-parcels CCCCCC",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-1008-block-ac53ae93c3338e89",
+     "1500",
+     "9.3 m period-city-blocks CCCCCC b12",
+     "9.3 m period-city-blocks CCCCCC b12 (outline changed)"
+    ],
+    [
+     "roof-epfl1808-1685-block-9e641de7d9b814c2",
+     "1500",
+     "9.3 m period-city-blocks CCCCCC b12",
+     "9.3 m period-city-blocks CCCCCC b12 (outline changed)"
+    ],
+    [
+     "roof-epfl1808-1808-block-9e641de7d9b814c2",
+     "1500",
+     "6.2 m period-city-blocks CCCCCC b12",
+     "6.2 m period-city-blocks CCCCCC b12 (outline changed)"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/san-polo-c1200-independent-final-recheck.json",
+   "entry": "followUps[0]",
+   "cause": "docs",
+   "outcome": "applied",
+   "detail": "docs/period-city-medieval-blocks.md now gives 960 and 1,116 groups, 8,778 and 11,312 houses, 2,335 and 1,920 open plots, and gzips of 742 kB and 892 kB."
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-1500-independent-final-recheck.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "giudecca",
+   "outcome": "not-applied",
+   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; docs/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-1846-independent-final-recheck.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "giudecca",
+   "outcome": "not-applied",
+   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; docs/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-1846-independent-final-recheck.json",
+   "entry": "bakeCorrections[1]",
+   "cause": "giudecca",
+   "outcome": "not-applied",
+   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; docs/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-1913-independent-final-recheck.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "giudecca",
+   "outcome": "not-applied",
+   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; docs/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-1913-independent-final-recheck.json",
+   "entry": "bakeCorrections[1]",
+   "cause": "giudecca",
+   "outcome": "not-applied",
+   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; docs/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-1913-independent-final-recheck.json",
+   "entry": "bakeCorrections[2]",
+   "cause": "giudecca",
+   "outcome": "not-applied",
+   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; docs/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-1997-independent-final-recheck.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "giudecca",
+   "outcome": "not-applied",
+   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; docs/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-1997-independent-final-recheck.json",
+   "entry": "bakeCorrections[1]",
+   "cause": "giudecca",
+   "outcome": "not-applied",
+   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; docs/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-1997-independent-final-recheck.json",
+   "entry": "bakeCorrections[2]",
+   "cause": "giudecca",
+   "outcome": "not-applied",
+   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; docs/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-c1729-independent-final-recheck.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "giudecca",
+   "outcome": "not-applied",
+   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; docs/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-c1729-independent-final-recheck.json",
+   "entry": "bakeCorrections[1]",
+   "cause": "giudecca",
+   "outcome": "not-applied",
+   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; docs/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-c1863-independent-final-recheck.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "giudecca",
+   "outcome": "not-applied",
+   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; docs/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-c1863-independent-final-recheck.json",
+   "entry": "bakeCorrections[1]",
+   "cause": "giudecca",
+   "outcome": "not-applied",
+   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; docs/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-c1886-independent-final-recheck.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "giudecca",
+   "outcome": "not-applied",
+   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; docs/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-c1886-independent-final-recheck.json",
+   "entry": "bakeCorrections[1]",
+   "cause": "giudecca",
+   "outcome": "not-applied",
+   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; docs/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-today-independent-final-recheck.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "giudecca",
+   "outcome": "not-applied",
+   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; docs/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
+  }
+ ],
+ "sameCause": {
+  "church-remainders": {
+   "1500–c1729": [
+    [
+     "roof-epfl1808-15739-way-13504-block-3283283ab90f3d3e",
+     "1500–c1729",
+     "6.2 m period-city-blocks CCCCCC",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-15744-block-e62479f650889e81",
+     "1500–c1729",
+     "9.3 m period-city-blocks CCCCCC",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-15747-block-e62479f650889e81",
+     "1500–c1729",
+     "12.4 m period-city-blocks CCCCCC (2 parts)",
+     "12.4 m period-city-blocks CCCCCC (outline changed)"
+    ],
+    [
+     "roof-epfl1808-15752-block-609391e0f8b89a1b",
+     "1500–c1729",
+     "17.32 m period-city-blocks CCCCCC",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-15777-block-e7f1519fd2d17ebc",
+     "1500–c1729",
+     "12.4 m period-city-blocks CCCCCC (2 parts)",
+     "12.4 m period-city-blocks CCCCCC (outline changed)"
+    ],
+    [
+     "roof-epfl1808-15842-block-3a818a117fb5edb7",
+     "1500–c1729",
+     "12.4 m period-city-blocks CCCCCC",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-15842-way-21255-block-3a818a117fb5edb7",
+     "1500–c1729",
+     "9.3 m period-city-blocks CCCCCC",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-15844-way-21237-block-b0993cf24b8fd902",
+     "1500–c1729",
+     "6.2 m period-city-blocks CCCCCC",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-15873-block-54a8eb5e8959beff",
+     "1500–c1729",
+     "12.4 m period-city-blocks CCCCCC",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-15873-way-30896-block-54a8eb5e8959beff",
+     "1500–c1729",
+     "12.4 m period-city-blocks CCCCCC",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-15914-block-fd5d16ef0eb9533c",
+     "1500–c1729",
+     "12.4 m period-city-blocks CCCCCC",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-15926-block-07d9fda0a59e4d9f",
+     "1500–c1729",
+     "12.4 m period-city-blocks CCCCCC (2 parts)",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-15957-block-27b145819ac6f9f3",
+     "1500–c1729",
+     "12.4 m period-city-blocks CCCCCC",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-15991-block-ef8bbd3a75859e28",
+     "1500–c1729",
+     "12.4 m period-city-blocks CCCCCC",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-16000-block-9a86fca2459341c2",
+     "1500–c1729",
+     "12.4 m period-city-blocks CCCCCC (3 parts)",
+     "12.4 m period-city-blocks CCCCCC (2 parts) (outline changed)"
+    ],
+    [
+     "roof-epfl1808-16002-block-d0d0d859ec336d0a",
+     "1500–c1729",
+     "12.4 m period-city-blocks CCCCCC",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-16870-block-f47a7a7cc05ba74c",
+     "1500–c1729",
+     "18.6 m period-city-blocks CCCCCC (3 parts)",
+     "18.6 m period-city-blocks CCCCCC (2 parts) (outline changed)"
+    ],
+    [
+     "roof-epfl1808-9588-block-27406854f5eaa240",
+     "1500–c1729",
+     "12.4 m period-city-blocks CCCCCC (2 parts)",
+     "12.4 m period-city-blocks CCCCCC (outline changed)"
+    ]
+   ],
+   "1846–1913": [
+    [
+     "epfl1808-15739-way-13504",
+     "1846–1913",
+     "6.2 m epfl-1808-parcels CCDCCC",
+     "absent"
+    ],
+    [
+     "epfl1808-15844-way-21237",
+     "1846–1913",
+     "6.2 m epfl-1808-parcels CCDCCC",
+     "absent"
+    ]
+   ],
+   "c1729": [
+    [
+     "roof-epfl1808-15837-way-31288-block-e6c441ab5accc585",
+     "c1729",
+     "12.4 m period-city-blocks CCCCCC",
+     "absent"
+    ]
+   ]
+  },
+  "kept-walls": {
+   "1500": [
+    [
+     "osm-18041640-d1c1aa13857ec020",
+     "1500",
+     "19 m atlas-modern-massing ··DC··",
+     "12.4 m period-city-kept CCCCCC"
+    ],
+    [
+     "osm-19269730-1a6ea5d458145f32",
+     "1500",
+     "5 m atlas-modern-massing ··DC··",
+     "5 m atlas-modern-massing CCDCCC"
+    ],
+    [
+     "osm-19269730-256e661b6ea044ac",
+     "1500",
+     "5 m atlas-modern-massing ··DC··",
+     "5 m atlas-modern-massing CCDCCC"
+    ],
+    [
+     "osm-19269730-6bc29ff16551f6c3",
+     "1500",
+     "5 m atlas-modern-massing ··DC··",
+     "5 m atlas-modern-massing CCDCCC"
+    ],
+    [
+     "osm-19269730-c59d6d3d67a3dbec",
+     "1500",
+     "5 m atlas-modern-massing ··DC··",
+     "12.4 m period-city-kept CCCCCC"
+    ],
+    [
+     "osm-19269730-fc8d0a08642a3cab",
+     "1500",
+     "5 m atlas-modern-massing ··DC··",
+     "5 m atlas-modern-massing CCDCCC"
+    ],
+    [
+     "osm-19269990-8886bd4e0fbc6eb1",
+     "1500",
+     "11 m atlas-modern-massing ··DC··",
+     "11 m atlas-modern-massing CCDCCC"
+    ],
+    [
+     "osm-21069800-ff80a2dd0b27c3d2",
+     "1500",
+     "5 m atlas-modern-massing ··DC··",
+     "12.4 m period-city-kept CCCCCC"
+    ]
+   ],
+   "1500–1913": [
+    [
+     "osm-19269730-46761328914815a2",
+     "1500–1913",
+     "5 m atlas-modern-massing ··DC··",
+     "5 m atlas-modern-massing CCDCCC"
+    ]
+   ],
+   "1500–c1729": [
+    [
+     "osm-20223010-54bfc881731a438c",
+     "1500–c1729",
+     "15 m atlas-modern-massing ··DC··",
+     "15 m atlas-modern-massing CCDCCC"
+    ]
+   ],
+   "1500–c1729, c1863–1913": [
+    [
+     "osm-19269730-c4878cc25064f2d5",
+     "1500–c1729, c1863–1913",
+     "5 m atlas-modern-massing ··DC··",
+     "5 m atlas-modern-massing CCDCCC"
+    ]
+   ],
+   "1846": [
+    [
+     "osm-1388414470-b4e983193cce910a",
+     "1846",
+     "9 m atlas-modern-massing ··DC··",
+     "9 m atlas-modern-massing CCDCCC"
+    ],
+    [
+     "osm-19269730-13c6cad667f24749",
+     "1846",
+     "5 m atlas-modern-massing ··DC··",
+     "5 m atlas-modern-massing CCDCCC"
+    ],
+    [
+     "osm-20223010-0028a9aabbad89c6",
+     "1846",
+     "15 m atlas-modern-massing ··DC··",
+     "15 m atlas-modern-massing CCDCCC"
+    ],
+    [
+     "osm-20223010-e6d950de06605680",
+     "1846",
+     "15 m atlas-modern-massing ··DC··",
+     "15 m atlas-modern-massing CCDCCC"
+    ]
+   ],
+   "1913": [
+    [
+     "osm-18041640-8190a9f3167c9a8f",
+     "1913",
+     "19 m atlas-modern-massing ··DC··",
+     "19 m atlas-modern-massing CCDCCC"
+    ],
+    [
+     "osm-18047380-410130edb3059d4f",
+     "1913",
+     "5 m atlas-modern-massing ··DC··",
+     "5 m atlas-modern-massing CCDCCC"
+    ],
+    [
+     "osm-18047380-4ec99163f30016a9",
+     "1913",
+     "5 m atlas-modern-massing ··DC··",
+     "5 m atlas-modern-massing CCDCCC"
+    ],
+    [
+     "osm-19269730-821931ceb79590b1",
+     "1913",
+     "5 m atlas-modern-massing ··DC··",
+     "5 m atlas-modern-massing CCDCCC"
+    ],
+    [
+     "osm-19269730-b2739173ca103e06",
+     "1913",
+     "5 m atlas-modern-massing ··DC··",
+     "5 m atlas-modern-massing CCDCCC"
+    ],
+    [
+     "osm-19269730-c711f427fe6cb9bd",
+     "1913",
+     "5 m atlas-modern-massing ··DC··",
+     "5 m atlas-modern-massing CCDCCC"
+    ],
+    [
+     "osm-19269990-0f41ec2fda59daaa",
+     "1913",
+     "11 m atlas-modern-massing ··DC··",
+     "11 m atlas-modern-massing CCDCCC"
+    ],
+    [
+     "osm-20223010-6caf6755ebc17357",
+     "1913",
+     "15 m atlas-modern-massing ··DC··",
+     "15 m atlas-modern-massing CCDCCC"
+    ],
+    [
+     "osm-20804300-0bbe2e9068a1bad4",
+     "1913",
+     "15 m atlas-modern-massing ··DC··",
+     "15 m atlas-modern-massing CCDCCC"
+    ],
+    [
+     "osm-20804300-5652869f1f7e461d",
+     "1913",
+     "15 m atlas-modern-massing ··DC··",
+     "15 m atlas-modern-massing CCDCCC"
+    ],
+    [
+     "osm-20901570-41c26caf054b131b",
+     "1913",
+     "11 m atlas-modern-massing ··DC··",
+     "11 m atlas-modern-massing CCDCCC"
+    ],
+    [
+     "osm-8154422150-df3a776b84ba4d50",
+     "1913",
+     "30 m atlas-modern-massing ··DC··",
+     "30 m atlas-modern-massing CCDCCC"
+    ],
+    [
+     "osm-8176808360-747f362c1293cebd",
+     "1913",
+     "16 m atlas-modern-massing ··DC··",
+     "16 m atlas-modern-massing CCDCCC"
+    ]
+   ],
+   "c1729": [
+    [
+     "osm-19269730-6bfe1bc016e5b557",
+     "c1729",
+     "5 m atlas-modern-massing ··DC··",
+     "5 m atlas-modern-massing CCDCCC"
+    ],
+    [
+     "osm-20804300-2f35176fd10fb478",
+     "c1729",
+     "15 m atlas-modern-massing ··DC··",
+     "15 m atlas-modern-massing CCDCCC"
+    ],
+    [
+     "osm-20804300-e914268fea54670d",
+     "c1729",
+     "15 m atlas-modern-massing ··DC··",
+     "15 m atlas-modern-massing CCDCCC"
+    ]
+   ],
+   "c1863": [
+    [
+     "osm-19269730-cd36371d1833614f",
+     "c1863",
+     "5 m atlas-modern-massing ··DC··",
+     "5 m atlas-modern-massing CCDCCC"
+    ],
+    [
+     "osm-19269730-ce80a21211d73f72",
+     "c1863",
+     "5 m atlas-modern-massing ··DC··",
+     "5 m atlas-modern-massing CCDCCC"
+    ],
+    [
+     "osm-19269990-4054f9651a9c2df3",
+     "c1863",
+     "11 m atlas-modern-massing ··DC··",
+     "11 m atlas-modern-massing CCDCCC"
+    ],
+    [
+     "osm-20901570-76246bef9cc7a54f",
+     "c1863",
+     "11 m atlas-modern-massing ··DC··",
+     "11 m atlas-modern-massing CCDCCC"
+    ]
+   ],
+   "c1886": [
+    [
+     "osm-19269990-5ddc7c024f31b27e",
+     "c1886",
+     "11 m atlas-modern-massing ··DC··",
+     "11 m atlas-modern-massing CCDCCC"
+    ],
+    [
+     "osm-20223010-ad2bb690f152cc28",
+     "c1886",
+     "15 m atlas-modern-massing ··DC··",
+     "15 m atlas-modern-massing CCDCCC"
+    ]
+   ]
+  }
+ },
+ "exempted": {
+  "kept-walls": [
+   [
+    "osm-20804210-9012c7bd7c0d2a73",
+    "1500",
+    "11 m atlas-modern-massing, no evidence key",
+    "off the register land: a Giudecca hold that the storey-rule exceptions keep; F-GIU’s held outlines decide it"
+   ],
+   [
+    "osm-20804210-f6726d0537930a01",
+    "1500",
+    "11 m atlas-modern-massing, no evidence key",
+    "off the register land: a Giudecca hold that the storey-rule exceptions keep; F-GIU’s held outlines decide it"
+   ],
+   [
+    "osm-19269730-f84b955786ac1f67",
+    "c1729",
+    "5 m atlas-modern-massing, no evidence key",
+    "own reader record (evidence-record)"
+   ],
+   [
+    "osm-20804210-9012c7bd7c0d2a73",
+    "c1729",
+    "11 m atlas-modern-massing, no evidence key",
+    "off the register land: a Giudecca hold that the storey-rule exceptions keep; F-GIU’s held outlines decide it"
+   ],
+   [
+    "osm-20804210-f6726d0537930a01",
+    "c1729",
+    "11 m atlas-modern-massing, no evidence key",
+    "off the register land: a Giudecca hold that the storey-rule exceptions keep; F-GIU’s held outlines decide it"
+   ],
+   [
+    "osm-19269730-c4878cc25064f2d5",
+    "1846",
+    "5 m atlas-modern-massing, no evidence key",
+    "own reader record (evidence-record,held)"
+   ],
+   [
+    "osm-20223010-417ed9328ff73093",
+    "1846",
+    "15 m atlas-modern-massing, no evidence key",
+    "own reader record (card,frontage)"
+   ],
+   [
+    "osm-20804210-9012c7bd7c0d2a73",
+    "1846",
+    "11 m atlas-modern-massing, no evidence key",
+    "off the register land: a Giudecca hold that the storey-rule exceptions keep; F-GIU’s held outlines decide it"
+   ],
+   [
+    "osm-20804210-f6726d0537930a01",
+    "1846",
+    "11 m atlas-modern-massing, no evidence key",
+    "off the register land: a Giudecca hold that the storey-rule exceptions keep; F-GIU’s held outlines decide it"
+   ],
+   [
+    "osm-20804210-9012c7bd7c0d2a73",
+    "c1886",
+    "11 m atlas-modern-massing, no evidence key",
+    "off the register land: a Giudecca hold that the storey-rule exceptions keep; F-GIU’s held outlines decide it"
+   ],
+   [
+    "osm-20804210-f6726d0537930a01",
+    "c1886",
+    "11 m atlas-modern-massing, no evidence key",
+    "off the register land: a Giudecca hold that the storey-rule exceptions keep; F-GIU’s held outlines decide it"
+   ],
+   [
+    "osm-1388412270-223da441a639b4ab",
+    "1913",
+    "8 m atlas-modern-massing, no evidence key",
+    "own reader record (giudecca-1913-disposition)"
+   ],
+   [
+    "osm-1388412270-f17c4cb851aa0d92",
+    "1913",
+    "8 m atlas-modern-massing, no evidence key",
+    "own reader record (giudecca-1913-disposition)"
+   ],
+   [
+    "osm-1388413220-c15482248d960440",
+    "1913",
+    "10.5 m atlas-modern-massing, no evidence key",
+    "own reader record (giudecca-1913-disposition)"
+   ],
+   [
+    "osm-1388413220-d1b4dc2e316ea2c8",
+    "1913",
+    "10.5 m atlas-modern-massing, no evidence key",
+    "own reader record (giudecca-1913-disposition)"
+   ],
+   [
+    "osm-1575710792-f6fa751025c864d2",
+    "1913",
+    "55 m atlas-modern-massing, no evidence key",
+    "landmark anchor: a click opens the Frari landmark"
+   ],
+   [
+    "osm-18047380-39d9feeb2e0c289a",
+    "1913",
+    "5 m atlas-modern-massing, no evidence key",
+    "own reader record (frontage)"
+   ],
+   [
+    "osm-18047380-580d9f4a47a39ad0",
+    "1913",
+    "5 m atlas-modern-massing, no evidence key",
+    "own reader record (frontage)"
+   ],
+   [
+    "osm-18047380-6053d891e41d40d8",
+    "1913",
+    "5 m atlas-modern-massing, no evidence key",
+    "own reader record (frontage)"
+   ],
+   [
+    "osm-19222710-08ed896232f7d27d",
+    "1913",
+    "5 m atlas-modern-massing, no evidence key",
+    "own reader record (review:british-pavilion)"
+   ],
+   [
+    "osm-19222710-d3eeaee73b1fa277",
+    "1913",
+    "5 m atlas-modern-massing, no evidence key",
+    "own reader record (review:french-pavilion)"
+   ],
+   [
+    "osm-19269730-38f2478c00ec5973",
+    "1913",
+    "5 m atlas-modern-massing, no evidence key",
+    "own reader record (frontage)"
+   ],
+   [
+    "osm-19269730-59581c2d58ee7258",
+    "1913",
+    "5 m atlas-modern-massing, no evidence key",
+    "own reader record (domestic-facade:historic)"
+   ],
+   [
+    "osm-19269730-5c381bc65f115bdc",
+    "1913",
+    "5 m atlas-modern-massing, no evidence key",
+    "own reader record (domestic-facade:historic)"
+   ],
+   [
+    "osm-19269730-85198f5bbbd31cdc",
+    "1913",
+    "5 m atlas-modern-massing, no evidence key",
+    "own reader record (card,frontage)"
+   ],
+   [
+    "osm-19269730-87304d160c7b11de",
+    "1913",
+    "5 m atlas-modern-massing, no evidence key",
+    "own reader record (card,frontage)"
+   ],
+   [
+    "osm-19269730-8efa1f43558ed226",
+    "1913",
+    "5 m atlas-modern-massing, no evidence key",
+    "own reader record (domestic-facade:historic)"
+   ],
+   [
+    "osm-19269730-9e5f18eabeb82196",
+    "1913",
+    "5 m atlas-modern-massing, no evidence key",
+    "own reader record (domestic-facade:historic)"
+   ],
+   [
+    "osm-19269730-9eeceed61e81c698",
+    "1913",
+    "5 m atlas-modern-massing, no evidence key",
+    "own reader record (frontage)"
+   ],
+   [
+    "osm-19269730-9f1b92a1dc432530",
+    "1913",
+    "5 m atlas-modern-massing, no evidence key",
+    "own reader record (domestic-facade:historic)"
+   ],
+   [
+    "osm-19269730-cc6bcf8a683c3c9a",
+    "1913",
+    "5 m atlas-modern-massing, no evidence key",
+    "own reader record (domestic-facade:historic)"
+   ],
+   [
+    "osm-19269730-cd36371d1833614f",
+    "1913",
+    "5 m atlas-modern-massing, no evidence key",
+    "own reader record (domestic-facade:historic)"
+   ],
+   [
+    "osm-19269730-e441812e00ec301d",
+    "1913",
+    "5 m atlas-modern-massing, no evidence key",
+    "own reader record (card,domestic-facade:historic,frontage)"
+   ],
+   [
+    "osm-19269990-186390ab3cb28184",
+    "1913",
+    "11 m atlas-modern-massing, no evidence key",
+    "own reader record (domestic-facade:historic)"
+   ],
+   [
+    "osm-19269990-99fae0838165c1d4",
+    "1913",
+    "11 m atlas-modern-massing, no evidence key",
+    "own reader record (domestic-facade:historic)"
+   ],
+   [
+    "osm-20223010-4503df5cbb82c8ad",
+    "1913",
+    "15 m atlas-modern-massing, no evidence key",
+    "own reader record (domestic-facade:historic)"
+   ],
+   [
+    "osm-20223010-4d073c9cbcd833a1",
+    "1913",
+    "15 m atlas-modern-massing, no evidence key",
+    "own reader record (card,frontage)"
+   ],
+   [
+    "osm-20223010-68ceba423a5d4def",
+    "1913",
+    "15 m atlas-modern-massing, no evidence key",
+    "own reader record (domestic-facade:historic)"
+   ],
+   [
+    "osm-20223010-856415b0c1cf4b45",
+    "1913",
+    "15 m atlas-modern-massing, no evidence key",
+    "own reader record (domestic-facade:historic)"
+   ],
+   [
+    "osm-20223010-f752d997288bcf44",
+    "1913",
+    "15 m atlas-modern-massing, no evidence key",
+    "own reader record (domestic-facade:historic)"
+   ],
+   [
+    "osm-20716090-4ec556dc0b8f389c",
+    "1913",
+    "5 m atlas-modern-massing, no evidence key",
+    "own reader record (domestic-facade:historic)"
+   ],
+   [
+    "osm-20804210-9012c7bd7c0d2a73",
+    "1913",
+    "11 m atlas-modern-massing, no evidence key",
+    "off the register land: a Giudecca hold that the storey-rule exceptions keep; F-GIU’s held outlines decide it"
+   ],
+   [
+    "osm-20804210-f6726d0537930a01",
+    "1913",
+    "11 m atlas-modern-massing, no evidence key",
+    "off the register land: a Giudecca hold that the storey-rule exceptions keep; F-GIU’s held outlines decide it"
+   ],
+   [
+    "osm-23179970-6b7eaa357fb45c95",
+    "1913",
+    "15 m atlas-modern-massing, no evidence key",
+    "own reader record (domestic-facade:historic)"
+   ],
+   [
+    "osm-23733150-8744b8ce59b82bc5",
+    "1913",
+    "11 m atlas-modern-massing, no evidence key",
+    "own reader record (domestic-facade:historic)"
+   ],
+   [
+    "osm-23827960-070a460089f3ab14",
+    "1913",
+    "5 m atlas-modern-massing, no evidence key",
+    "own reader record (giudecca-1913-disposition)"
+   ],
+   [
+    "osm-7917867142-19c04422da87f907",
+    "1913",
+    "11.6 m atlas-modern-massing, no evidence key",
+    "own reader record (giudecca-1913-disposition)"
+   ],
+   [
+    "osm-8154422202-d4c62db875f9a624",
+    "1913",
+    "61 m atlas-modern-massing, no evidence key",
+    "own reader record (evidence-record)"
+   ]
+  ]
+ },
+ "renumbered": {
+  "b": 14855,
+  "e": 48,
+  "k": 73,
+  "p": 1174
+ },
+ "errata": {
+  "bake-i2-corrections.json santa-croce-constructions": "I2 recorded the date-D change of the four tall Santa Croce walls under 1500 only; the I2 tiles applied it in c. 1729 as well. This bake gives Soranzo Cappello and Mocenigo their event dates (C) in c. 1729 and 1846–1913; the other two walls keep date D in 1500 and c. 1729."
+ }
+}

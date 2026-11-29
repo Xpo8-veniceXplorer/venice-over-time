@@ -124,16 +124,16 @@
       "castello": {
         "byGrade": {
           "B": 636,
-          "C": 615
+          "C": 614
         },
         "bySource": {
           "arpav-ctrn-edifici": 1000,
           "ctrn-block-median": 31,
-          "ctrn-type-median": 155,
+          "ctrn-type-median": 154,
           "osm-height": 44,
           "osm-levels": 21
         },
-        "total": 1251
+        "total": 1250
       },
       "dorsoduro": {
         "byGrade": {
@@ -222,19 +222,19 @@
     },
     "byGrade": {
       "B": 2818,
-      "C": 3384
+      "C": 3383
     },
     "bySource": {
       "arpav-ctrn-edifici": 4534,
       "ctrn-block-median": 250,
-      "ctrn-type-median": 697,
+      "ctrn-type-median": 696,
       "osm-height": 436,
       "osm-levels": 285
     },
-    "total": 6202
+    "total": 6201
   },
   "coverage": {
-    "city1997SurveyPercent": 73.11,
+    "city1997SurveyPercent": 73.12,
     "city1997WithSourcePercent": 100,
     "population": "candidate OSM stock footprint IDs",
     "todaySurveyPercent": 73.28,
@@ -257,11 +257,11 @@
     "alsoInGiudeccaCutout": 10,
     "inventoryEntries": {
       "handled-by-bake": 7,
-      "omit": 7,
+      "omit": 8,
       "reference": 2,
       "unresolved": 3
     },
-    "stockOmitted": 21,
+    "stockOmitted": 22,
     "unresolvedRetained": 7
   },
   "today": {
