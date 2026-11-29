@@ -1,17 +1,17 @@
 {
-  "how": "Each URL the script could not open was opened on 29 Nov 2026 in Google Chrome through Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome), headless and then in a window. Not confirmed means Chrome met a bot check, a timeout or a site outage too, and the note gives what else confirms the record.",
+  "how": "On 29 Nov 2026 each URL the script could not open, in its run on 52012187 and in later runs that day, was opened in Google Chrome through Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome), headless and then in a window. A row marked Not checked failed only in the latest run. Not confirmed means Chrome met a bot check, an error, a timeout or a site outage too. Where other evidence shows the record exists, the note gives it.",
   "results": {
     "http://www.archiviodistatovenezia.it/siasve/cgi-bin/pagina.pl?Tipo=ente&Chiave=718": {
       "result": "broken",
-      "note": "Chrome shows Pagina non trovata. The Wayback Machine holds no capture, so the c. 1346 register marks the source unreachable"
+      "note": "Chrome shows Pagina non trovata. A Wayback Machine search on 29 Nov 2026 found no capture, so the c. 1346 register marks the source unreachable"
     },
     "https://api.openstreetmap.org/api/0.6/map": {
-      "result": "opens",
-      "note": "This is the API endpoint the review queried. It answers 400 without the bbox parameter"
+      "result": "unconfirmed",
+      "note": "This is the API endpoint the review queried, cited without its bbox parameter. Chrome gets a 400 error asking for one, so the URL alone returns no data"
     },
     "https://arqarqt.revistas.csic.es/index.php/arqarqt/article/download/137/131#page=30": {
       "result": "opens",
-      "note": "The PDF downloads"
+      "note": "Chrome downloads the PDF instead of showing it. The same file, fetched with curl, is Angela Squassina's Murature di mattoni medioevali a vista e resti di finiture a Venezia, 33 pages, with text on page 30"
     },
     "https://artuk.org/discover/artworks/the-church-of-the-redentore-venice-204641": {
       "result": "unconfirmed",
@@ -35,6 +35,10 @@
     },
     "https://chorusvenezia.org/wp-content/uploads/2022/03/mappa_9481_1_zoom.jpeg": {
       "result": "opens"
+    },
+    "https://collections.albert-kahn.hauts-de-seine.fr/document/campielo-querimi-a-cote-de-l-eglise-santa-maria-formosa/617a7a43cf8b8968b337e732": {
+      "result": "unconfirmed",
+      "note": "The whole Albert-Kahn collections site answered 502 Bad Gateway or timed out, in Chrome too. The page opened in the earlier runs of this check the same day"
     },
     "https://collections.albert-kahn.hauts-de-seine.fr/document/eglise-san-simeon-piccolo/617a7a43cf8b8968b337e659": {
       "result": "unconfirmed",
@@ -136,6 +140,14 @@
     },
     "https://ilprato.com/libro/conoscenza-e-restauro-intonaci-di-venezia/": {
       "result": "opens"
+    },
+    "https://iris.unive.it/handle/10278/43962": {
+      "result": "unconfirmed",
+      "note": "Chrome got a 200 response, but the page did not finish loading within 60 s. It opened in the earlier runs of this check the same day"
+    },
+    "https://openlibrary.org/books/OL43748883M": {
+      "result": "unconfirmed",
+      "note": "Open Library showed a human verification page. The record opened in the earlier runs of this check the same day"
     },
     "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Bdate%3A%222026-11-15T08%3A00%3A22Z%22%5D%3B%28way%5B%22building%22%5D%2845.4255%2C12.3050%2C45.4385%2C12.3380%29%3Brelation%5B%22building%22%5D%2845.4255%2C12.3050%2C45.4385%2C12.3380%29%3B%29%3Bout%20tags%20geom%3B": {
       "result": "unconfirmed",
