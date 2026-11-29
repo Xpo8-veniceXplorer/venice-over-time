@@ -3,13 +3,13 @@
   "edition": "c1886",
   "key": "giudecca/c1886",
   "stage": "independent",
-  "status": "passed",
+  "status": "corrections-required",
   "reviewer": "Independent final re-check after I5 · Giudecca (Claude)",
   "date": "2026-11-29",
   "record": "/reviews/district-audits/giudecca-c1886-independent-final-recheck-i5.json",
   "note": {
-    "en": "The Zitelle’s date is now C in the tile and on the card, which says that the 1581–1588 construction dates rest on secondary accounts, and both modern swimming pools have left the c. 1886 water and shores. The fixed cameras and close views show nothing new from the I5 bake.",
-    "it": "La data delle Zitelle ha ora grado C nella tessera e nella scheda, che dice che le date di costruzione 1581–1588 si basano su resoconti secondari, ed entrambe le piscine moderne sono uscite dall’acqua e dalle rive del 1886 circa. Le inquadrature fisse e le viste ravvicinate non mostrano nulla di nuovo dovuto all’elaborazione I5."
+    "en": "The Zitelle’s date is now C in the tile and on the card, which says that the 1581–1588 construction dates rest on secondary accounts, and both modern swimming pools have left the c. 1886 water and shores. Three outlines still stand at C with the generic card although less than half of each lies on the Wagner & Debes sheet and the part it covers shows open ground: osm-19269850-4d14962c3b073fa0, osm-23828290-23a27da61126f8fd and osm-23828290-4add6fd73e1cf4b4, the cause that also fails c. 1863 and 1913. They need a reading on the nearest dated source and a re-bake.",
+    "it": "La data delle Zitelle ha ora grado C nella tessera e nella scheda, che dice che le date di costruzione 1581–1588 si basano su resoconti secondari, ed entrambe le piscine moderne sono uscite dall’acqua e dalle rive del 1886 circa. Tre sagome restano però di grado C con la scheda generica benché meno della metà di ciascuna cada sul foglio di Wagner & Debes e la parte che esso copre mostri terreno aperto: osm-19269850-4d14962c3b073fa0, osm-23828290-23a27da61126f8fd e osm-23828290-4add6fd73e1cf4b4, la causa che fa fallire anche il 1863 circa e il 1913. Richiedono una lettura sulla fonte datata più vicina e una nuova elaborazione."
   },
   "method": {
     "en": "A re-check under owner rule 4 of 28 November and the coordinator’s I5 note, after the I5 city bake (PR #325, merge 7a16e7ac), by a Claude agent that built neither the row nor its fixes and wrote none of its earlier review records. Only the items still failing in giudecca-c1886-independent-final-recheck-i4.json, the two swimming pools that the I5 bake took out of the earlier editions, and the same-cause changes that bake-i5-corrections.json lists for the Giudecca were re-checked, with no fresh sample of the row. Walls were decoded with all their properties from the z16 city tiles and assigned to the Giudecca as scripts/giudecca-period-mask.py assigns them; every Giudecca change in the outcome record and every retirement of the period mask was compared with the tiles; reader cards were rendered with featureCard (src/review-reader.js) from the shipped tile properties; and the row was viewed from its fixed cameras and close views on a local release build.",
@@ -49,6 +49,23 @@
       "fix": "I5 (PR #325), bake-i5-corrections.json entries[24], cause giudecca-pools, applied: modernPoolIds in src/giudecca-water.js.",
       "evidence": "omittedWaterIds('c1886') leaves both ways out of the water layer, and the c. 1886 shore tiles carry no edge around either pool: within 20 m of the San Biagio pool lies only one vertex, on the straight bank of the rio south of it. The close views of both pools on the release build show plain ground where each pool lies.",
       "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-19269850-4d14962c3b073fa0",
+        "osm-23828290-23a27da61126f8fd",
+        "osm-23828290-4add6fd73e1cf4b4"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "date"
+      ],
+      "finding": "Three outlines stand in c. 1886 with less than half of each on the Wagner & Debes sheet, which the mask keeps without a reading. First reported under outsideScope; the coordinator ruled on 30 November 2026 that they share the cause of the c. 1863 and 1913 off-sheet failures and count under owner rule 4.",
+      "source": "this re-check (outsideScope of the first version of this record); coordinator’s ruling of 30 November 2026; giudecca-c1863- and giudecca-1913-independent-final-recheck-i5.json, bakeCorrections",
+      "fix": "None yet.",
+      "evidence": "Shares on the sheet are the mask’s checks values. osm-19269850-4d14962c3b073fa0 (12.4 m) has 45% of its outline on the sheet, all of it beyond the 15 m tolerance and 18 m from built ground, and Ughi, the 1846 plan (116 m from built ground) and Ettling retire it. osm-23828290-23a27da61126f8fd (9.3 m) has 43% on the sheet, all of it beyond the tolerance and 97 m from built ground; the 1846 plan shows open ground under all of it and Ughi shows it in the water off the south shore. osm-23828290-4add6fd73e1cf4b4 (9.3 m) has 4% on the sheet, also beyond the tolerance, so the plan cannot read it; the 1846 plan keeps it within its 30 m tolerance and Ughi shows it in the water at the mouth of the Rio della Croce. All three stand with position and footprint C (CCCCDD, records s4 and s9) and the generic storey-rule card, which claims support that the edition’s plan does not give: it covers less than half of each and shows open ground where it covers them. The grade overstates the evidence.",
+      "outcome": "fails for 3 outlines"
     }
   ],
   "sameCause": {
@@ -66,30 +83,45 @@
     "closerViews": "The Zitelle (12.3394, 45.4262, z17.6, pitch 55), the pool east of the Zitelle (12.3412, 45.4258, z17.8, pitch 50), the San Biagio pool (12.3203, 45.4258, z17.6, pitch 55), the south-west shore (12.3205, 45.4236, z16.9, pitch 50), the south-east shore (12.3362, 45.4225, z17.2, pitch 55), two garden stretches (12.3316, 45.4229, z17.2 and 12.3270, 45.4234, z17.4, pitch 50) and the west shore (12.317, 45.427, z16.8, pitch 50, bearing 90)",
     "result": "The row reads as before I5; the Redentore and the Zitelle stand at their recorded heights and neither pool is drawn. I5 introduced no floating or water-borne geometry, double roof, anachronism or missing landmark that these views show."
   },
-  "outsideScope": {
-    "en": "Outside this re-check’s scope and not counted in its verdict, because no failed item of the row and no I5 change covers it: three outlines stand in c. 1886 with less than half of each on the Wagner & Debes sheet, which the mask keeps without a reading. osm-19269850-4d14962c3b073fa0 (12.4 m; 45% on the sheet, all of it beyond the 15 m tolerance, 18 m from built ground) is retired by Ughi, the 1846 plan and Ettling, and osm-23828290-23a27da61126f8fd (9.3 m; 43% on the sheet, all beyond, 97 m from built ground) by Ughi and the 1846 plan; osm-23828290-4add6fd73e1cf4b4 (4% on the sheet) stands within the 1846 tolerance. The first two stand at C with the generic card and share the cause of the c. 1863 and 1913 off-sheet failures (giudecca-c1863- and giudecca-1913-independent-final-recheck-i5.json, bakeCorrections), so the same fix should cover c. 1886. Reported to the coordinator.",
-    "it": "Fuori dall’ambito di questa riverifica e non conteggiato nell’esito, perché nessun punto non superato della sezione né alcuna modifica I5 lo riguarda: tre sagome restano nel 1886 circa con meno della metà di ciascuna sul foglio di Wagner & Debes, che la maschera mantiene senza lettura. osm-19269850-4d14962c3b073fa0 (12,4 m; 45% sul foglio, tutto oltre la tolleranza di 15 m, a 18 m dal costruito) è ritirata da Ughi, dalla pianta del 1846 e da Ettling, e osm-23828290-23a27da61126f8fd (9,3 m; 43% sul foglio, tutto oltre, a 97 m dal costruito) da Ughi e dalla pianta del 1846; osm-23828290-4add6fd73e1cf4b4 (4% sul foglio) sta entro la tolleranza del 1846. Le prime due hanno grado C con la scheda generica e la stessa causa degli esiti non superati fuori dal foglio del 1863 circa e del 1913 (giudecca-c1863- e giudecca-1913-independent-final-recheck-i5.json, bakeCorrections), per cui la stessa correzione dovrebbe valere per il 1886 circa. Segnalato al coordinatore."
-  },
   "visibleErrors": 0,
-  "verdict": "passed",
+  "verdict": "corrections-required",
   "checksRun": [
     "`npm run lint`, `npm run typecheck` and `npm test` on origin/main at 7a16e7ac before the re-check: lint and typecheck clean, 802 tests, 802 pass, 0 fail.",
     "Walls of public/city/tiles decoded at z16 with all their properties (@mapbox/vector-tile) and assigned to the Giudecca as scripts/giudecca-period-mask.py assigns them: 204, 202, 255, 242, 225, 271, 377 and 465 walls from 1500 to Today.",
     "Every Giudecca change of bake-i5-corrections.json (entries[12]–[23], 72 wall–editions) compared with the tiles: no mismatch. All 606 retirements of data/period-city/giudecca-period-mask.json absent from their editions.",
     "Every outline kept with less than half of it on the sheet in c. 1863, c. 1886 and 1913 measured against the coverage, builtGround and tolerance of the 1846 and c. 1886 plans in data/period-city/giudecca-period-mask.json, with the decisions of every edition and the final reviews’ plan retirements (after review round 1).",
-    "Reader cards rendered with featureCard (src/review-reader.js) in Node from the shipped tile properties, in English and Italian, for the Zitelle.",
+    "Reader cards rendered with featureCard (src/review-reader.js) in Node from the shipped tile properties, in English and Italian, for the Zitelle and the three off-sheet outlines.",
     "Shore tiles of public/city/shore decoded at z14 and searched for vertices within about 20 m of either pool.",
     "scripts/review-cameras.mjs generateReviewGallery with the plan filtered to the Giudecca and Il Redentore in the eight city editions, plus eight close views per edition (104 images) and views straight down on both pools in 1500, 1913, 1997 and Today (8 images), on a local release build of 7a16e7ac in Chrome at 1280×800.",
     "Rebased on origin/main at 5ee53e41 before opening the PR: the commits since 7a16e7ac add other districts’ re-checks after I5, their registry rows and event corroboration on reader cards, and change no Giudecca tile, mask or style file; the cards this record quotes render the same.",
-    "On the re-check branch at 5ee53e41, which adds only these records: lint and typecheck clean, `npm test` 806 pass, 0 fail, `npm run build` passes, and `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/giudecca-1913-audit.spec.js` 8 passed."
+    "On the re-check branch at 5ee53e41, which adds only these records: lint and typecheck clean, `npm test` 806 pass, 0 fail, `npm run build` passes, and `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/giudecca-1913-audit.spec.js` 8 passed.",
+    "Coordinator’s ruling of 30 November 2026 applied on 3c42351f: the three off-sheet outlines moved from outsideScope to checked and bakeCorrections, and the status set to corrections-required; `npm run lint` clean and `npm test` 806 pass, 0 fail."
+  ],
+  "bakeCorrections": [
+    {
+      "cause": "giudecca-mask-off-sheet",
+      "ids": [
+        "osm-19269850-4d14962c3b073fa0",
+        "osm-23828290-23a27da61126f8fd",
+        "osm-23828290-4add6fd73e1cf4b4"
+      ],
+      "editions": [
+        "c1886"
+      ],
+      "attribute": "position, footprint, date",
+      "finding": "Kept at C with the generic card although less than half of each lies on the Wagner & Debes sheet, which the mask keeps without a reading, and the part the sheet covers shows open ground beyond its 15 m tolerance.",
+      "change": "Read the three on the nearest dated source, the Wagner & Debes sheet where it covers them and then the 1911 photoplan through the fits the mask uses, as for 1913: retire those shown on open ground or water, keep those under a roof, and keep the others with position and footprint D and a card that gives the c. 1886 coverage and the readings. In scripts/giudecca-period-mask.py, treat a c. 1886 keep with less than half of the outline on its sheet as no reading, and re-bake.",
+      "blocking": true,
+      "owner": "F-GIU"
+    }
   ],
   "registryEntry": {
-    "status": "passed",
+    "status": "corrections-required",
     "reviewer": "Independent final re-check after I5 · Giudecca (Claude)",
     "date": "2026-11-29",
     "note": {
-      "en": "The Zitelle’s date is now C in the tile and on the card, which says that the 1581–1588 construction dates rest on secondary accounts, and both modern swimming pools have left the c. 1886 water and shores. The fixed cameras and close views show nothing new from the I5 bake.",
-      "it": "La data delle Zitelle ha ora grado C nella tessera e nella scheda, che dice che le date di costruzione 1581–1588 si basano su resoconti secondari, ed entrambe le piscine moderne sono uscite dall’acqua e dalle rive del 1886 circa. Le inquadrature fisse e le viste ravvicinate non mostrano nulla di nuovo dovuto all’elaborazione I5."
+      "en": "The Zitelle’s date is now C in the tile and on the card, which says that the 1581–1588 construction dates rest on secondary accounts, and both modern swimming pools have left the c. 1886 water and shores. Three outlines still stand at C with the generic card although less than half of each lies on the Wagner & Debes sheet and the part it covers shows open ground: osm-19269850-4d14962c3b073fa0, osm-23828290-23a27da61126f8fd and osm-23828290-4add6fd73e1cf4b4, the cause that also fails c. 1863 and 1913. They need a reading on the nearest dated source and a re-bake.",
+      "it": "La data delle Zitelle ha ora grado C nella tessera e nella scheda, che dice che le date di costruzione 1581–1588 si basano su resoconti secondari, ed entrambe le piscine moderne sono uscite dall’acqua e dalle rive del 1886 circa. Tre sagome restano però di grado C con la scheda generica benché meno della metà di ciascuna cada sul foglio di Wagner & Debes e la parte che esso copre mostri terreno aperto: osm-19269850-4d14962c3b073fa0, osm-23828290-23a27da61126f8fd e osm-23828290-4add6fd73e1cf4b4, la causa che fa fallire anche il 1863 circa e il 1913. Richiedono una lettura sulla fonte datata più vicina e una nuova elaborazione."
     },
     "record": "/reviews/district-audits/giudecca-c1886-independent-final-recheck-i5.json"
   }
