@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 
 # The bake computes IDs from the unsimplified component in its metric frame.
 bake = import_module('city-geography')
+from period_city.bake import ROOF_SHAPES, roof_note, way_source  # noqa: E402
 
 OSM = 'osm-openfreemap-2026-11-15'
 OSM_TAGS = 'osm-2026-11-15-tags'
@@ -266,6 +267,66 @@ def surveyed_roofs(entries, roofed):
                             match=dict(taggedHeight=entries[key]['height'], coverShare=row['coverShare']))
 
 
+# A part whose pinned OpenStreetMap way tags its own roof (roof:height and a roof:shape, no min_height) is tagged at a
+# total height that includes that roof (san-marco-*-independent-final-recheck-i4.json, bakeCorrections[0]).
+ROOF_HEIGHT = 'osm-roof-height'
+
+
+def tagged_roofs(buildings, entries, records, parts):
+    """Decisions for the parts of tagged-roofs.json that stand at their OpenStreetMap height. A part takes the eaves of
+    its own CTRN record (centred in the part, more than half of it inside, covering more than half of the part and
+    supplying no other component's eaves),
+    else its height less its roof:height, graded C. A raised top (min_height), a part without a tagged roof shape, and a
+    tower whose inferred eaves stand above the record covering most of it, which then measures the building below,
+    keep the tag. Returns the applied rows and every part's decision."""
+    spatial = STRtree([survey for survey, _ in records])
+    used = {ref for row in entries.values() if row['source'] == CTRN for ref in row.get('surveyIds', [])}
+    applied, decisions = {}, {}
+    for key, part in sorted(parts.items()):
+        entry, tags = entries.get(key), part['tags']
+        total = float(tags['height'])
+        if not entry or entry['source'] != 'osm-height' or abs(entry['height'] - total) > .01:
+            continue
+        rise, shape = float(tags.get('roof:height', 0)), tags.get('roof:shape')
+        if 'min_height' in tags:
+            decisions[key] = 'kept: raised top (min_height)'
+            continue
+        if not rise or shape not in ROOF_SHAPES:
+            decisions[key] = 'kept: no tagged roof shape'
+            continue
+        footprint = buildings[key]
+        hits = [(records[i][0].intersection(footprint).area, str(records[i][1]['height_source_id']), i)
+                for i in spatial.query(footprint, predicate='intersects')]
+        roof = dict(way=part['way'], version=part['version'], total=total, rise=rise, shape=shape,
+                    **{name: tags['roof:' + name] for name in ('direction', 'orientation') if 'roof:' + name in tags})
+        own = [hit for hit in hits if records[hit[2]][0].area > 0 and hit[1] not in used and
+               footprint.contains(records[hit[2]][0].centroid) and hit[0] > .5 * records[hit[2]][0].area and
+               hit[0] > .5 * footprint.area]
+        if own:
+            area, ref, index = max(own)
+            applied[key] = dict(height=round(records[index][1]['survey_eaves_m'], 4), source=CTRN, sourceId=ref,
+                                surveyIds=[ref], roof=dict(roof, recordShare=round(area / records[index][0].area, 2)))
+            decisions[key] = f'eaves of CTRN {ref}'
+            continue
+        cover = max(hits, default=None)
+        eaves = round(total - rise, 4)
+        if entry['type'] == 'tower' and cover and cover[0] > .5 * footprint.area and \
+                eaves > records[cover[2]][1]['survey_eaves_m']:
+            decisions[key] = f'kept: tower whose inferred eaves stand above CTRN {cover[1]}'
+            continue
+        applied[key] = dict(height=eaves, source=ROOF_HEIGHT, roof=roof)
+        decisions[key] = 'tagged height less roof:height'
+    return applied, decisions
+
+
+def roofed_tags(entries, applied):
+    """Give the tagged-roof parts their eaves. They do not join the block and type medians of the other stock."""
+    for key, row in applied.items():
+        entries[key] = dict({name: value for name, value in entries[key].items() if name != 'sourceId'},
+                            height=row['height'], source=row['source'], grade='B' if row['source'] == CTRN else 'C',
+                            roof=row['roof'], **{name: row[name] for name in ('sourceId', 'surveyIds') if name in row})
+
+
 def lower_median(values):
     """The observed value at the lower median, as the eaves selection uses."""
     return sorted(values)[(len(values) - 1) // 2]
@@ -487,7 +548,12 @@ def historical_feature(key, footprint, entry, check, unresolved):
     height_sources = [CTRN] if entry['source'] not in ('osm-height', 'osm-levels') else [OSM_TAGS]
     if entry['source'] == 'osm-levels':
         height_sources.append(CTRN)
-    if 'match' in entry:
+    if 'roof' in entry:
+        height_sources = [way_source(entry['roof']), *([CTRN] if entry['source'] == CTRN else [])]
+        note = roof_note(entry)
+        height_note = {language: note[language] + (SURVEY_DATE[language] if entry['source'] == CTRN else '')
+                       for language in note}
+    elif 'match' in entry:
         tagged, share = entry['match']['taggedHeight'], round(100 * entry['match']['coverShare'])
         height_sources.append(OSM_TAGS)
         height_note = dict(
@@ -519,7 +585,8 @@ def historical_feature(key, footprint, entry, check, unresolved):
         date_sources.append(unresolved['id'])
         date_note = unresolved['note']
     sources = dict(position=[OSM], footprint=[OSM], height=height_sources,
-                   roof=[OSM, TYPOLOGY], appearance=[TYPOLOGY], date=date_sources)
+                   roof=[way_source(entry['roof'])] if 'roof' in entry else [OSM, TYPOLOGY], appearance=[TYPOLOGY],
+                   date=date_sources)
     grades = dict.fromkeys(ATTRIBUTES, 'C')
     grades.update(height=grade, date=date_grade)
     geometry = transform(footprint, bake.geographic, interleaved=False)
@@ -533,7 +600,13 @@ def historical_feature(key, footprint, entry, check, unresolved):
         properties['surveyIds'] = entry['surveyIds']
     if 'sourceId' in entry:
         properties['height_source_id'] = entry['sourceId']
+    if 'roof' in entry:
+        properties['roof'] = entry['roof']
     return feature
+
+
+SURVEY_DATE = dict(en=' The CTRN mapping dates from 2007 or earlier, with later updates. Persistence to 1997 is assumed.',
+                   it=' La CTRN risale al 2007 o prima, con aggiornamenti successivi. Si presume la permanenza fino al 1997.')
 
 
 def counts(entries):
@@ -560,6 +633,9 @@ def build(extract, output=OUTPUT, overpass=None):
     calibration = calibrate(survey, osm)
     today = height_estimates(buildings, areas, survey, osm, calibration['storeyHeightM'])
     surveyed_roofs(today, roofed_parts(buildings, today, records))
+    tagged_parts = read_json(output / 'tagged-roofs.json')['parts']
+    tagged_today, decisions_today = tagged_roofs(buildings, today, records, tagged_parts)
+    roofed_tags(today, tagged_today)
 
     packet = read_json(output / 'post-1997.json')
     inventory = packet['entries']
@@ -598,12 +674,21 @@ def build(extract, output=OUTPUT, overpass=None):
               if key not in unresolved and aerial.get(key, {}).get('result') not in ('changed', 'inconclusive')}
     surveyed_roofs(heights, roofed)
     carry.update(roofed)
+    tagged_1997, decisions_1997 = tagged_roofs(historical, heights, records, tagged_parts)
+    for key in list(tagged_1997):
+        # As for the roofed parts, a part the 1997 aerial check finds changed or inconclusive keeps its tag.
+        if key in unresolved or aerial.get(key, {}).get('result') in ('changed', 'inconclusive'):
+            del tagged_1997[key]
+            decisions_1997[key] = 'kept: unresolved or changed in the 1997 aerial check'
+    roofed_tags(heights, tagged_1997)
     for key, entry in heights.items():
         # A carried-back measurement is B only where its attachment is unambiguous.
         entry['grade'] = 'B' if carry.get(key, {}).get('grade') == 'A' else 'C'
     features = [historical_feature(key, footprint, heights[key], aerial.get(key), unresolved.get(key))
                 for key, footprint in historical.items()]
-    source_urls = {**SOURCE_URLS, **{row['id']: row['sourceUrl'] for row in unresolved.values()}}
+    source_urls = {**SOURCE_URLS, **{row['id']: row['sourceUrl'] for row in unresolved.values()},
+                   **{way_source(row['roof']): f'https://www.openstreetmap.org/way/{row["roof"]["way"]}/history/'
+                      f'{row["roof"]["version"]}' for row in tagged_1997.values()}}
     write_json(output / 'city-1997.geojson.gz',
                dict(type='FeatureCollection', edition='1997-09-17', sources=source_urls, features=features))
     write_json(output / 'today-heights.json.gz', today)
@@ -643,6 +728,7 @@ def build(extract, output=OUTPUT, overpass=None):
         post1997=dict(stockOmitted=len(removed), alsoInGiudeccaCutout=len(omitted) - len(removed),
                       unresolvedRetained=len(unresolved.keys() & historical.keys()),
                       inventoryEntries=dict(Counter(row['action'] for row in inventory))),
+        taggedRoofs=dict(today=decisions_today, city1997=decisions_1997),
         giudecca=giudecca, aerialChecks=dict(
             total=len(aerial), todaySurveyMatches=len(aerial.keys() & survey.keys()),
             byResult=dict(Counter(row['result'] for row in aerial.values()))),

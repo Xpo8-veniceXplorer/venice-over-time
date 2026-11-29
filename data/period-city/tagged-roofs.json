@@ -1,0 +1,389 @@
+{
+ "note": {
+  "en": "OpenStreetMap building parts whose tagged height includes a roof that the same way tags (roof:height and roof:shape): the 24 church, tower and pavilion parts that the I4 bake left on their total heights where a covering CTRN record lies 1–5 m lower (bake-i4-corrections.json; san-marco-*-independent-final-recheck-i4.json, bakeCorrections[0]). The tags were read from the OpenStreetMap API on 29 November 2026; each version predates the 15 November 2026 snapshot. scripts/period_city/modern.py gives a part its own CTRN record’s eaves, else its height less its roof:height, graded C, and the bake draws the tagged roof above. A raised top (min_height), a part without a tagged roof, and a tower whose inferred eaves stand above the record covering it keep their tag.",
+  "it": "Parti di edificio di OpenStreetMap la cui altezza comprende un tetto indicato dalla stessa way (roof:height e roof:shape): le 24 parti di chiese, torri e padiglioni che la rielaborazione I4 ha lasciato all’altezza totale dove un record CTRN che le copre sta 1–5 m più in basso. Gli attributi sono stati letti dall’API di OpenStreetMap il 29 novembre 2026; ogni versione è anteriore all’estratto del 15 novembre 2026. scripts/period_city/modern.py dà a una parte la gronda del suo record CTRN, altrimenti la sua altezza meno roof:height, di grado C, e l’elaborazione disegna sopra il tetto indicato. Una sommità rialzata (min_height), una parte senza tetto indicato e una torre la cui gronda dedotta sta sopra il record che la copre mantengono l’attributo."
+ },
+ "licence": "© OpenStreetMap contributors, ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1-0/)",
+ "parts": {
+  "osm-1388006700-1e515ed130c061b1": {
+   "way": 813418692,
+   "version": 3,
+   "timestamp": "2021-06-29T08:22:36Z",
+   "tags": {
+    "building:part": "yes",
+    "height": "18",
+    "roof:height": "1",
+    "roof:shape": "gabled"
+   }
+  },
+  "osm-1388008450-59c22f88965268a4": {
+   "way": 814621832,
+   "version": 2,
+   "timestamp": "2020-06-11T07:34:45Z",
+   "tags": {
+    "building:part": "yes",
+    "height": "21",
+    "roof:height": "3",
+    "roof:shape": "gabled"
+   }
+  },
+  "osm-1388025550-c18bd917c55a731f": {
+   "way": 813403257,
+   "version": 5,
+   "timestamp": "2023-10-30T13:06:59Z",
+   "tags": {
+    "building:part": "yes",
+    "height": "23",
+    "roof:height": "6",
+    "roof:shape": "gabled"
+   }
+  },
+  "osm-1741865510-3e7b1bafeec1c5dd": {
+   "way": 816252859,
+   "version": 1,
+   "timestamp": "2020-06-15T16:14:55Z",
+   "tags": {
+    "building:part": "yes",
+    "height": "22",
+    "roof:height": "3",
+    "roof:shape": "gabled"
+   }
+  },
+  "osm-176512910-bf6d2e6eb798252d": {
+   "way": 814725372,
+   "version": 2,
+   "timestamp": "2020-06-11T12:32:36Z",
+   "tags": {
+    "building:part": "yes",
+    "height": "25",
+    "roof:height": "5",
+    "roof:shape": "gabled"
+   }
+  },
+  "osm-20223010-115186f48580ea23": {
+   "way": 814293525,
+   "version": 1,
+   "timestamp": "2020-06-09T17:50:06Z",
+   "tags": {
+    "building:part": "yes",
+    "height": "15",
+    "roof:height": "2",
+    "roof:shape": "gabled"
+   }
+  },
+  "osm-20223010-1368ab04c2601d96": {
+   "way": 814248529,
+   "version": 2,
+   "timestamp": "2024-05-29T23:03:34Z",
+   "tags": {
+    "building:part": "yes",
+    "height": "14.5",
+    "roof:height": "2",
+    "roof:shape": "gabled"
+   }
+  },
+  "osm-20223010-e052f24780c30191": {
+   "way": 815520514,
+   "version": 1,
+   "timestamp": "2020-06-12T19:36:21Z",
+   "tags": {
+    "building:part": "yes",
+    "height": "15",
+    "roof:height": "1.5",
+    "roof:shape": "gabled",
+    "roof:orientation": "across"
+   }
+  },
+  "osm-20223010-fa7fb78ec971787e": {
+   "way": 1287828384,
+   "version": 1,
+   "timestamp": "2024-05-29T23:03:34Z",
+   "tags": {
+    "building:part": "yes",
+    "height": "14.5",
+    "roof:height": "2",
+    "roof:shape": "gabled"
+   }
+  },
+  "osm-20658890-61fad9da1df9260a": {
+   "way": 810808822,
+   "version": 1,
+   "timestamp": "2020-06-02T17:20:03Z",
+   "tags": {
+    "building:part": "yes",
+    "height": "22",
+    "roof:height": "1",
+    "roof:shape": "gabled"
+   }
+  },
+  "osm-20658890-97f298feafa50591": {
+   "way": 810808846,
+   "version": 1,
+   "timestamp": "2020-06-02T17:20:04Z",
+   "tags": {
+    "building:part": "yes",
+    "height": "22",
+    "roof:height": "1",
+    "roof:shape": "gabled"
+   }
+  },
+  "osm-20658890-a59be3445516556b": {
+   "way": 450089435,
+   "version": 1,
+   "timestamp": "2016-10-29T15:06:52Z",
+   "tags": {
+    "building:part": "yes",
+    "height": "22",
+    "roof:height": "1"
+   }
+  },
+  "osm-20658890-d7383d50c54aab25": {
+   "way": 450112585,
+   "version": 2,
+   "timestamp": "2016-11-03T19:08:24Z",
+   "tags": {
+    "building:part": "yes",
+    "height": "22"
+   }
+  },
+  "osm-20658890-f4eb64c810a6f325": {
+   "way": 450112693,
+   "version": 1,
+   "timestamp": "2016-10-29T17:59:07Z",
+   "tags": {
+    "building:part": "yes",
+    "height": "22",
+    "roof:height": "1"
+   }
+  },
+  "osm-21069800-7be572f646791c36": {
+   "way": 812634400,
+   "version": 1,
+   "timestamp": "2020-06-03T18:55:56Z",
+   "tags": {
+    "building:part": "yes",
+    "height": "20"
+   }
+  },
+  "osm-21069800-8400ab0c3f7a4b62": {
+   "way": 813418691,
+   "version": 3,
+   "timestamp": "2021-06-29T08:22:36Z",
+   "tags": {
+    "building:part": "yes",
+    "height": "20",
+    "roof:height": "4.5",
+    "roof:shape": "gabled"
+   }
+  },
+  "osm-4492680980-e0eb5e0ec3939791": {
+   "way": 814154283,
+   "version": 1,
+   "timestamp": "2020-06-09T11:31:49Z",
+   "tags": {
+    "building:part": "yes",
+    "height": "17",
+    "roof:height": "3",
+    "roof:shape": "pyramidal"
+   }
+  },
+  "osm-4500894290-2f718d4352430e7a": {
+   "way": 813451653,
+   "version": 1,
+   "timestamp": "2020-06-06T17:14:49Z",
+   "tags": {
+    "building:part": "yes",
+    "height": "31.4",
+    "roof:height": "3.4",
+    "roof:shape": "skillion",
+    "roof:direction": "245"
+   }
+  },
+  "osm-8134186892-3a828ee0f0113413": {
+   "way": 813418689,
+   "version": 3,
+   "timestamp": "2021-06-29T08:22:36Z",
+   "tags": {
+    "building:part": "yes",
+    "height": "21",
+    "min_height": "15.5",
+    "roof:height": "2",
+    "roof:shape": "pyramidal"
+   }
+  },
+  "osm-8134516540-248d4f5d023eafd2": {
+   "way": 814328616,
+   "version": 1,
+   "timestamp": "2020-06-09T20:42:17Z",
+   "tags": {
+    "building:part": "yes",
+    "height": "36",
+    "roof:height": "3",
+    "roof:shape": "gabled"
+   }
+  },
+  "osm-8146268370-efcb2c4c6a788de1": {
+   "way": 814626837,
+   "version": 2,
+   "timestamp": "2024-04-30T12:03:22Z",
+   "tags": {
+    "building:part": "yes",
+    "height": "16",
+    "roof:height": "0.5",
+    "roof:shape": "hipped"
+   }
+  },
+  "osm-8154422150-0217af1ded36a8b9": {
+   "way": 815442226,
+   "version": 1,
+   "timestamp": "2020-06-12T14:13:04Z",
+   "tags": {
+    "building:part": "yes",
+    "height": "30",
+    "roof:height": "5",
+    "roof:shape": "gabled"
+   }
+  },
+  "osm-8158546582-c18749b537517295": {
+   "way": 815854658,
+   "version": 1,
+   "timestamp": "2020-06-14T12:29:54Z",
+   "tags": {
+    "building:part": "yes",
+    "height": "48",
+    "min_height": "43",
+    "roof:height": "2",
+    "roof:shape": "pyramidal"
+   }
+  },
+  "osm-8183839752-b69c2c595f5e1506": {
+   "way": 818383975,
+   "version": 1,
+   "timestamp": "2020-06-22T09:09:28Z",
+   "tags": {
+    "building:part": "yes",
+    "height": "36",
+    "min_height": "31",
+    "roof:height": "2",
+    "roof:shape": "pyramidal"
+   }
+  }
+ },
+ "sources": {
+  "itwiki-san-moise": {
+   "title": "Wikipedia (it), Chiesa di San Moisè",
+   "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Mois%C3%A8"
+  },
+  "itwiki-san-fantin": {
+   "title": "Wikipedia (it), Chiesa di San Fantin",
+   "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Fantin"
+  },
+  "itwiki-la-fenice": {
+   "title": "Wikipedia (it), Teatro La Fenice",
+   "url": "https://it.wikipedia.org/wiki/Teatro_La_Fenice"
+  },
+  "fenice-history": {
+   "title": "Teatro La Fenice, La Fenice and Malibran history",
+   "url": "https://www.teatrolafenice.it/en/la-fenice-foundation/la-fenice-malibran-history/"
+  },
+  "dorigo-1995": {
+   "title": "Wladimiro Dorigo, ‘Le espressioni d’arte: gli edifici’, in Storia di Venezia II, L’età del Comune (Treccani, 1995)",
+   "url": "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/"
+  },
+  "atlas-san-nicolo-lido": {
+   "title": "Atlas model of the Romanesque basilica of San Nicolò al Lido, after Lazzaretto et al., San Nicolò del Lido (2025)",
+   "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/src/early-san-nicolo.js"
+  }
+ },
+ "sanMarco": {
+  "osm-1388025550-c18bd917c55a731f": {
+   "label": {
+    "en": "San Moisè, nave",
+    "it": "San Moisè, navata"
+   },
+   "carryBack": {
+    "sources": [
+     "itwiki-san-moise"
+    ],
+    "en": "San Moisè was rebuilt in its present form from 1632, with the façade of 1668 (Italian Wikipedia). No dated view, plan or measurement of the nave’s eaves since the rebuilding was found, so the present eaves are an estimate for this edition, graded C.",
+    "it": "San Moisè fu ricostruita nelle forme attuali dal 1632, con la facciata del 1668 (Wikipedia in italiano). Non si è trovata alcuna veduta, pianta o misura datata della gronda della navata dopo la ricostruzione: la gronda attuale è quindi una stima per questa edizione, di grado C."
+   },
+   "before": {
+    "editions": [
+     "1500"
+    ],
+    "height": 9,
+    "sources": [
+     "itwiki-san-moise",
+     "dorigo-1995",
+     "atlas-san-nicolo-lido"
+    ],
+    "en": "In 1500 the medieval church stood: the three-aisled church rebuilt after the fire of 1105, which de’ Barbari’s view shows. The present church dates from 1632 (Italian Wikipedia). No source gives the medieval church’s height, so the wall takes 9 m, the nave eaves of the atlas type for Venetian parish churches of the eleventh to thirteenth centuries (Dorigo; the atlas model of San Nicolò al Lido), graded C. The outline is the present nave’s, an approximation of the older church, and the roof is the generic roof.",
+    "it": "Nel 1500 sorgeva la chiesa medievale: quella a tre navate ricostruita dopo l’incendio del 1105, che la veduta di de’ Barbari mostra. La chiesa attuale risale al 1632 (Wikipedia in italiano). Nessuna fonte dà l’altezza della chiesa medievale, perciò il muro prende 9 m, la gronda della navata del tipo dell’atlante per le chiese parrocchiali veneziane dei secoli XI–XIII (Dorigo; il modello dell’atlante di San Nicolò al Lido), di grado C. La sagoma è quella della navata attuale, un’approssimazione della chiesa più antica, e il tetto è quello generico."
+   }
+  },
+  "osm-21069800-8400ab0c3f7a4b62": {
+   "label": {
+    "en": "San Fantin, gabled body",
+    "it": "San Fantin, corpo a due falde"
+   },
+   "carryBack": {
+    "sources": [
+     "itwiki-san-fantin"
+    ],
+    "en": "San Fantin was rebuilt from 25 March 1507 to Scarpagnino’s design and completed by Sansovino in 1564 (Italian Wikipedia). No dated view, plan or measurement of this body’s eaves since the rebuilding was found, so the present eaves are an estimate for this edition, graded C.",
+    "it": "San Fantin fu ricostruita dal 25 marzo 1507 su progetto dello Scarpagnino e completata dal Sansovino nel 1564 (Wikipedia in italiano). Non si è trovata alcuna veduta, pianta o misura datata della gronda di questo corpo dopo la ricostruzione: la gronda attuale è quindi una stima per questa edizione, di grado C."
+   },
+   "before": {
+    "editions": [
+     "1500"
+    ],
+    "height": 9,
+    "sources": [
+     "itwiki-san-fantin",
+     "dorigo-1995",
+     "atlas-san-nicolo-lido"
+    ],
+    "en": "In 1500 the older church stood, rebuilt by the Pisani in the twelfth century. The present church was begun on 25 March 1507 (Italian Wikipedia). No source gives the older church’s height, so the wall takes 9 m, the nave eaves of the atlas type for Venetian parish churches of the eleventh to thirteenth centuries (Dorigo; the atlas model of San Nicolò al Lido), graded C. The outline is the present body’s, an approximation of the older church, and the roof is the generic roof.",
+    "it": "Nel 1500 sorgeva la chiesa più antica, ricostruita dai Pisani nel XII secolo. La chiesa attuale fu iniziata il 25 marzo 1507 (Wikipedia in italiano). Nessuna fonte dà l’altezza della chiesa più antica, perciò il muro prende 9 m, la gronda della navata del tipo dell’atlante per le chiese parrocchiali veneziane dei secoli XI–XIII (Dorigo; il modello dell’atlante di San Nicolò al Lido), di grado C. La sagoma è quella del corpo attuale, un’approssimazione della chiesa più antica, e il tetto è quello generico."
+   }
+  },
+  "osm-4500894290-2f718d4352430e7a": {
+   "label": {
+    "en": "La Fenice, west stage range",
+    "it": "La Fenice, corpo occidentale della scena"
+   },
+   "carryBack": {
+    "sources": [
+     "itwiki-la-fenice",
+     "fenice-history"
+    ],
+    "en": "La Fenice opened in 1792 and was rebuilt after the fire of December 1836, reopening on 26 December 1837 (Italian Wikipedia). The theatre’s history says the size of the stage rebuilt after the 1996 fire was limited by its previous configuration, but no dated plan, view or measurement of this range before 1996 was found, so the present eaves are an estimate for this edition, graded C.",
+    "it": "La Fenice aprì nel 1792 e fu ricostruita dopo l’incendio del dicembre 1836, riaprendo il 26 dicembre 1837 (Wikipedia in italiano). La storia del teatro dice che le dimensioni della scena ricostruita dopo l’incendio del 1996 furono limitate dalla configurazione precedente, ma non si è trovata alcuna pianta, veduta o misura datata di questo corpo prima del 1996: la gronda attuale è quindi una stima per questa edizione, di grado C."
+   },
+   "roofless": {
+    "editions": [
+     "1997"
+    ],
+    "sources": [
+     "fenice-history",
+     "aima-1996-08",
+     "mase-1998-07-09"
+    ],
+    "en": "In September 1997 that roof is not drawn. The fire of 29 January 1996 devastated the stage and damaged the wings, and the perimeter walls were propped afterwards (the theatre’s history). In the AIMA orthophoto of August 1996 and the MASE orthophoto of 9 July 1998 this range lies along the open, dark shell of the burnt stage block, with no roof surface over it, so the wall stands at its inferred eaves without a roof. No source records how high its walls stood in September 1997, so the height and the roof are graded C.",
+    "it": "Nel settembre 1997 quel tetto non è disegnato. L’incendio del 29 gennaio 1996 devastò la scena e danneggiò le ali, e i muri perimetrali furono poi puntellati (storia del teatro). Nell’ortofoto AIMA dell’agosto 1996 e nell’ortofoto MASE del 9 luglio 1998 questo corpo corre lungo il guscio aperto e scuro del blocco scenico bruciato, senza una copertura, perciò il muro sta alla gronda dedotta, senza tetto. Nessuna fonte indica fin dove si alzassero i suoi muri nel settembre 1997, perciò altezza e copertura hanno grado C."
+   }
+  },
+  "osm-20658890-97f298feafa50591": {
+   "label": {
+    "en": "Tower part on Calle Larga de l’Ascension",
+    "it": "Parte a torre su Calle Larga de l’Ascension"
+   },
+   "carryBack": {
+    "sources": [],
+    "en": "No dated view, plan or record of this tower part was found. It is carried back as a tower on ground the 1808 register maps as built, and its present eaves are an estimate for this edition, graded C.",
+    "it": "Non si è trovata alcuna veduta, pianta o documento datato di questa parte a torre. È riportata indietro come torre su un terreno che il catasto del 1808 indica come edificato, e la sua gronda attuale è una stima per questa edizione, di grado C."
+   }
+  }
+ }
+}

@@ -1746,6 +1746,8 @@ if __name__ == '__main__':
             props['height'] = round(props['base'] - 0.95 + rises[props['building_id']], 2)
     # The Giudecca grade records come last, so nothing overwrites them, and their keys are written with the rest.
     bake.restyle(buildings, giudecca_grades(evidence, giudecca_mask))
+    # The parts that tag their own roof (data/period-city/tagged-roofs.json) reach its top in the overview ridges too.
+    bake.ridges_to_rise(buildings)
     evidence.write(catalogue)
     mark_superseded(ROOT, bake.restyled_runs(plan), modern['omitted'])
     bake.write_overrides(classes, blocks, parcels, bespoke, modern, carried_back, event_water,
