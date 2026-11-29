@@ -1,0 +1,123 @@
+{
+  "area": "san-marco",
+  "edition": "today",
+  "key": "san-marco/today",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final re-check · San Marco (Claude)",
+  "date": "2026-11-29",
+  "record": "/reviews/district-audits/san-marco-today-independent-final-recheck.json",
+  "note": {
+    "en": "The La Fenice stage house now grades its height C in the tiles, as its record states from OpenStreetMap way 813451654, and all 11 San Marco outlines that OpenStreetMap tags as roofs are drawn as roofs on open supports, with a note that the supports are not drawn. The San Giorgio card describes the 1970 survey model at height C, the Fondaco height cites the CTRN survey, and the fixed cameras show nothing new.",
+    "it": "La torre scenica della Fenice ha ora grado C per l’altezza nelle tessere, come indica la sua scheda in base alla via OpenStreetMap 813451654, e tutte le 11 sagome di San Marco che OpenStreetMap indica come tettoie sono disegnate come coperture su sostegni aperti, con una nota che i sostegni non sono disegnati. La scheda di San Giorgio descrive il modello del rilievo del 1970 con altezza C, l’altezza del Fondaco cita il rilievo CTRN, e le inquadrature fisse non mostrano nulla di nuovo."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November, by a Claude agent that built neither the row nor its fixes and was not its final reviewer, on origin/main at cd803964 (the I2 bake, PR #281). Main has since moved to 2d79174a with review records and the registry only, so the tiles are unchanged. Only the failed items of the final review, its bake corrections and the San Marco features that bake-i2-corrections.json lists for the same cause were re-checked, with no fresh sample of the row. Walls were decoded from the shipped tiles, their reader cards rendered with featureCard, and the row was viewed from its fixed cameras and closer views on a local release build.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, svolta da un agente Claude che non ha costruito né la sezione né le sue correzioni e non ne è stato il revisore finale, su origin/main a cd803964 (la rielaborazione I2, PR #281). Da allora main è passato a 2d79174a con soli record di revisione e il registro, quindi le tessere sono invariate. Sono stati riverificati solo i punti non superati della revisione finale, le sue correzioni di rielaborazione e gli elementi di San Marco che bake-i2-corrections.json elenca per la stessa causa, senza un nuovo campione della sezione. I muri sono stati decodificati dalle tessere pubblicate, le loro schede di lettura generate con featureCard, e la sezione è stata osservata dalle inquadrature fisse e da viste ravvicinate su una build locale."
+  },
+  "reviewedHead": "cd803964f05b8d91d800f46d1bb85701844d4a86",
+  "rechecks": "/reviews/district-audits/san-marco-today-independent-final.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i2-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "osm-813451654"
+      ],
+      "attributes": [
+        "height"
+      ],
+      "finding": "The stage house carried height D in the tiles although its record grades C.",
+      "source": "findings[0], bakeCorrections[0]",
+      "fix": "I2 entry bakeCorrections[0], cause fenice, applied.",
+      "evidence": "The Today wall stands at 28 m with height_grade C and roof C; featureEvidence('today', 'osm-813451654') grades height C from the height tags of OpenStreetMap way 813451654 v1 (28.0 m eaves, 7.6 m rise) and says the datum is unverified.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-1388002230-18500f85a49267fe",
+        "osm-1388002230-1ad4bd46c53b8ff5",
+        "osm-1388002230-d238095cd63288cf",
+        "osm-1388002230-e809a20713e6e9e8",
+        "osm-1388026500-84e91b3c4c279ddb",
+        "osm-19269730-85282d2dc06cfd9d",
+        "osm-19269730-b195092f8da1b1e1",
+        "osm-19269730-cb867f47dd06c397",
+        "osm-19269730-d5d3fcc20ce3df5a",
+        "osm-19269730-f99ad71f74d48bb7",
+        "osm-19269990-7cb61851d9704e0f"
+      ],
+      "attributes": [
+        "appearance"
+      ],
+      "finding": "Open shelters tagged building=roof were drawn as closed blocks.",
+      "source": "findings[1], bakeCorrections[1]",
+      "fix": "I2 entry bakeCorrections[1], cause open-roofs, applied.",
+      "evidence": "All 11 stand in Today as a 0.5 m slab with its base between 2.32 and 9.59 m, with grades CBCCCC and evidence keys t8, t11 and t12, whose notes say OpenStreetMap tags the outline as a roof, so it is drawn on open supports that are not drawn. Every San Marco Today wall that OpenStreetMap tags as a roof, by its matched or containing way in data/period-city/osm-tags.json.gz, is one of these 11, and the 10 that stand in 1997 are drawn the same way. Closer views of the Giglio and Molo landings show thin roofs over the piers and pontoons, not blocks; the Rialto canopy is hidden among the buildings around it.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "san-giorgio-maggiore"
+      ],
+      "attributes": [
+        "height"
+      ],
+      "finding": "The record still described the 38 m cap removed by #265.",
+      "source": "findings[2]",
+      "fix": "PR #268.",
+      "evidence": "Height C: the church body takes CTRN eaves and the tower follows Mazzoleni’s 1970 survey (roof seat about 56–57 m, apex about 69–70.5 m); test/open-structure-roofs.test.js passes on cd803964.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "fondaco-dei-tedeschi"
+      ],
+      "attributes": [
+        "height"
+      ],
+      "finding": "The height cited plans, views or the outline, which cannot measure height.",
+      "source": "findings[3]",
+      "fix": "PR #268.",
+      "evidence": "Height C cites CTRN records 2848228 and 2848960.",
+      "outcome": "holds"
+    }
+  ],
+  "sameCause": {
+    "en": "The row’s causes are fenice, a single wall, and open-roofs, which bake-i2-corrections.json applies to the listed outlines; every San Marco Today wall tagged as a roof was checked above. The 10 San Marco walls under sameCause.pier-class for Today keep their pipeline grades, and the five tagged as roofs among them are drawn open.",
+    "it": "Le cause della sezione sono fenice, un solo muro, e open-roofs, che bake-i2-corrections.json applica alle sagome elencate; tutti i muri di San Marco indicati come tettoie nell’edizione attuale sono stati verificati sopra. I 10 muri di San Marco in sameCause.pier-class per l’edizione attuale mantengono i gradi della procedura, e i cinque tra essi indicati come tettoie sono disegnati aperti."
+  },
+  "visual": {
+    "cameras": [
+      "san-marco-today-overview",
+      "san-marco-today-boundary",
+      "campanile-di-san-marco-today-first",
+      "campanile-di-san-marco-today-second",
+      "campanile-di-san-marco-today-third"
+    ],
+    "closerViews": "The Santa Maria del Giglio landing, the San Marco Vallaresso and Giardinetti landings from the basin, the Rialto canopy, La Fenice, the San Giorgio tower, San Giorgio route and first approach, Rialto first approach.",
+    "result": "The San Giorgio tower shows its belfry and spire, the landing shelters are thin roofs over the piers, and La Fenice stands in its block. No floating or water-borne geometry other than the disclosed open roofs, no double roof and no missing landmark was seen."
+  },
+  "visibleErrors": 0,
+  "verdict": "passed",
+  "checksRun": [
+    "`npm test` on origin/main at cd803964 before the re-check: 755 pass, 0 fail.",
+    "Every wall of public/city/tiles at zoom 16 decoded with @mapbox/vector-tile, with all tile properties, roof and ridge tiers and evidence keys; reader cards rendered with `featureCard` and `featureEvidence` in Node.",
+    "Row membership from `node scripts/city-audit-tiles.mjs | uv run --with shapely==2.2.0 python scripts/city-audit-inventory.py --packets`: San Marco walls 1500 2,429; c. 1729 2,464; 1846 2,531; 1913 2,506; Today 815.",
+    "Every ID listed in the row’s bakeCorrections checked in the tiles of its edition; the I2 changes compared with bake-i2-corrections.json.",
+    "Seeded draws of 12 same-cause walls ordered by SHA-256 of [\"san-marco\", edition, run, id], as in auditPlan of scripts/evidence-audit.mjs, with run `san-marco-<edition>-recheck-cd803964`.",
+    "`scripts/review-cameras.mjs` generateReviewGallery with the plan filtered to the row, on a local release build of cd803964 in Chrome at 1280×800, plus closer views listed under visual.",
+    "Every San Marco Today and 1997 wall checked against the matched and containing OpenStreetMap tags of data/period-city/osm-tags.json.gz for building=roof or building:part=roof."
+  ],
+  "sourcesOpened": [],
+  "bakeCorrections": [],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final re-check · San Marco (Claude)",
+    "date": "2026-11-29",
+    "note": {
+      "en": "The La Fenice stage house now grades its height C in the tiles, as its record states from OpenStreetMap way 813451654, and all 11 San Marco outlines that OpenStreetMap tags as roofs are drawn as roofs on open supports, with a note that the supports are not drawn. The San Giorgio card describes the 1970 survey model at height C, the Fondaco height cites the CTRN survey, and the fixed cameras show nothing new.",
+      "it": "La torre scenica della Fenice ha ora grado C per l’altezza nelle tessere, come indica la sua scheda in base alla via OpenStreetMap 813451654, e tutte le 11 sagome di San Marco che OpenStreetMap indica come tettoie sono disegnate come coperture su sostegni aperti, con una nota che i sostegni non sono disegnati. La scheda di San Giorgio descrive il modello del rilievo del 1970 con altezza C, l’altezza del Fondaco cita il rilievo CTRN, e le inquadrature fisse non mostrano nulla di nuovo."
+    },
+    "record": "/reviews/district-audits/san-marco-today-independent-final-recheck.json"
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "area": "san-marco",
+  "edition": "1500",
+  "key": "san-marco/1500",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final re-check · San Marco (Claude)",
+  "date": "2026-11-29",
+  "record": "/reviews/district-audits/san-marco-1500-independent-final-recheck.json",
+  "note": {
+    "en": "The 14 lost buildings traced for 1500 now close the old south side of the Piazza and the Piazzetta front: they follow di Lenardo et al. (2025, fig. 1) and the Libreria zone plan, the fig. 1 registration re-fits to a 0.49 m residual, and the theatre halls, San Giorgio proxies and kept parcel walls follow the pipeline. Four walls kept for a roof fitting, a hold, a finish record or a frontage still show the district record’s D height and date, and two stand at heights their own other editions contradict, which needs the next bake. The strip behind the old south side and a court behind the Piazzetta inns stay open where the woodcut shows roofs, and the reader now says so.",
+    "it": "I 14 edifici scomparsi ricostruiti per il 1500 chiudono ora il vecchio lato sud della Piazza e il fronte della Piazzetta: seguono di Lenardo et al. (2025, fig. 1) e la pianta delle zone della Libreria, la georeferenziazione della fig. 1 si ricalcola con un residuo di 0,49 m, e le sale teatrali, le approssimazioni di San Giorgio e i muri conservati delle particelle seguono la procedura. Quattro muri conservati per un comignolo, un vincolo, un riscontro sulla finitura o un fronte mostrano ancora altezza e data D della scheda di quartiere, e due hanno altezze smentite dalle loro altre edizioni, il che richiede la prossima rielaborazione. La fascia dietro il vecchio lato sud e una corte dietro le osterie della Piazzetta restano scoperte dove la xilografia mostra tetti, e ora la scheda lo dichiara."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November, by a Claude agent that built neither the row nor its fixes and was not its final reviewer, on origin/main at cd803964 (the I2 bake, PR #281). Main has since moved to 2d79174a with review records and the registry only, so the tiles are unchanged. Only the failed items of the final review, its bake corrections and the San Marco features that bake-i2-corrections.json lists for the same cause were re-checked, with no fresh sample of the row. Walls were decoded from the shipped tiles, their reader cards rendered with featureCard, and the row was viewed from its fixed cameras and closer views on a local release build.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, svolta da un agente Claude che non ha costruito né la sezione né le sue correzioni e non ne è stato il revisore finale, su origin/main a cd803964 (la rielaborazione I2, PR #281). Da allora main è passato a 2d79174a con soli record di revisione e il registro, quindi le tessere sono invariate. Sono stati riverificati solo i punti non superati della revisione finale, le sue correzioni di rielaborazione e gli elementi di San Marco che bake-i2-corrections.json elenca per la stessa causa, senza un nuovo campione della sezione. I muri sono stati decodificati dalle tessere pubblicate, le loro schede di lettura generate con featureCard, e la sezione è stata osservata dalle inquadrature fisse e da viste ravvicinate su una build locale."
+  },
+  "reviewedHead": "cd803964f05b8d91d800f46d1bb85701844d4a86",
+  "rechecks": "/reviews/district-audits/san-marco-1500-independent-final.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i2-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "san-marco-1500-procurators-range",
+        "san-marco-1500-ospizio-orseolo",
+        "san-marco-1500-west-wing-north",
+        "san-marco-1500-west-wing-south",
+        "san-marco-1500-san-geminiano",
+        "san-marco-1500-san-geminiano-tower",
+        "san-marco-1500-piazzetta-hostelries",
+        "san-marco-1500-piazzetta-bread-shops",
+        "san-marco-1500-beccheria",
+        "san-marco-1500-zecca",
+        "san-marco-granaio-terranova-1",
+        "san-marco-granaio-terranova-2",
+        "san-marco-granaio-terranova-3",
+        "san-marco-granaio-terranova-4"
+      ],
+      "attributes": [
+        "visible",
+        "presence and footprint"
+      ],
+      "finding": "Open ground over the whole south side of the Piazza and the west side of the Piazzetta, where the event list has buildings standing until 1537–1591.",
+      "source": "findings[2], bakeCorrections[0]; c. 1729 bakeCorrections[0] for the 1500 San Geminiano",
+      "fix": "PR #279 (data/period-city/san-marco-lost-buildings.json) and the I2 bake (PR #281), entry bakeCorrections[0], cause lost-buildings, applied. This PR adds the reader statement for the ground still open.",
+      "evidence": "All 14 walls stand in slot 0 only, height_source period-city-traced, with the file’s eaves (14, 16.3, 9.3, 9.3, 11, 24, 10, 3.5, 8, 10 and 14 m), roof forms and rises (ridge minus eaves), façade types and grades; a traced appearance of B is published as C, as docs/period-city.md says, and the cards give one bilingual reason per attribute and the removal event. The fig. 1 registration was re-fitted from its six recorded control pixels to the corners of OSM ways 252637693 (v32) and 138803915 (v60): scale 0.2862 m/px, rotation −0.09°, residuals 0.17–0.49 m, matching the recorded 0.2862, −0.08° and 0.48 m. Each stored footprint lies 99.7–99.9% inside its re-projected trace; the hospice and San Geminiano agree to 0.03 m, and the range and wings are smaller only where the recorded derivation cuts them. Overlaid on fig. 1 of the paper, the traces follow the yellow buildings 8, 5, 1–2 and 4. No traced wall overlaps another 1500 wall, except 1.3 m² where the lean-to bread shops meet the inns they lean on. The de’ Barbari woodcut shows the crenellated granaries, the old mint and the meat market on the Molo, and roofs behind them up to the Piazza. In 1500, 2,823 m² of the Procuratie Nuove footprint behind the traced range (about 109 by 36 m) and 820 m² plus 75 m² of the Libreria and Zecca footprint behind the inns stay open, because no plan in the atlas maps those buildings. The final review allowed a reader statement until a footprint is traced; this PR adds it to the San Marco 1500 coverage note (datedCoverageGaps in src/city-evidence.js, pinned by test/city-evidence.test.js).",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "roof-epfl1808-9185-block-c15ec0defb6bb381",
+        "roof-epfl1808-10055-block-f6026a77bfd4f6d6",
+        "roof-epfl1808-11623-block-1feeb00238e23d17",
+        "roof-epfl1808-14557-block-f07d4503ac5a4253",
+        "roof-epfl1808-4173-block-ec8143aac29a091f"
+      ],
+      "attributes": [
+        "footprint",
+        "height",
+        "appearance"
+      ],
+      "finding": "The 1808 theatre halls stood for 1500 buildings as single palazzo blocks.",
+      "source": "findings[0], bakeCorrections[1]",
+      "fix": "I2 entry bakeCorrections[1], cause theatres, applied.",
+      "evidence": "None of the five roof units has a wall in 1500. The site locators teatro-san-benedetto-built-site, teatro-sant-angelo-built-site, teatro-san-samuele-built-site, teatro-san-moise-built-site and teatro-san-luca-built-site stand in public/city/revisions.geojson for slot 0, each with position C, footprint, height, roof and appearance D and date C, the date grade of its construction event (1755–56, 1676–77, 1655–56, 1620–40, 1595–1622), and a note that no source shows the houses that stood there before. The closer views show the masked halls as open lots among the houses.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-1388026500-84e91b3c4c279ddb",
+        "the other 102 San Giorgio walls of bakeCorrections[2]"
+      ],
+      "attributes": [
+        "footprint",
+        "height",
+        "roof"
+      ],
+      "finding": "Modern outlines on San Giorgio carried into 1500 claimed C where the site record grades the proxy D.",
+      "source": "findings[1], bakeCorrections[2]",
+      "fix": "I2 entry bakeCorrections[2], cause san-giorgio-1500, applied; the shelter by cause small-structures.",
+      "evidence": "All 102 listed walls that stand in 1500 grade position C, footprint, height, roof and appearance D and date C, as the site record does, and every one of their six evidence keys (s1, s3, s5, s10, k1, k4) ends with the bilingual note that the outlines stand in for the earlier Benedictine complex. The modern shelter osm-1388026500-84e91b3c4c279ddb no longer stands in 1500. San Giorgio Maggiore is not one of the eight detailed sites, so D is allowed.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-1388022190-95b07b2addc3ff60",
+        "osm-18041640-e2969aa41c8d605a",
+        "osm-19269730-81d2e2beac69b1ba",
+        "osm-19269990-0a66cfcfbd881ba0"
+      ],
+      "attributes": [
+        "height",
+        "appearance",
+        "date"
+      ],
+      "finding": "Walls kept for a façade kept the placeholder massing with no evidence key, so the card fell back to the district record with D.",
+      "source": "bakeCorrections[3] (98 IDs)",
+      "fix": "I2 entry bakeCorrections[3], cause kept-walls, applied to 94 of the 98.",
+      "evidence": "94 walls now stand at period-city-kept, CCCCCC, with an evidence key and the 1808 parcel they follow; the seeded draw of 12 found each at the height and grades of its 1808 roof unit. Four keep the placeholder massing with no evidence key, so their cards still show the district record with height, appearance and date D (appearance C on the San Luca wall): osm-1388022190-95b07b2addc3ff60 (19 m, Carpaccio funnel; 9.3 m in c. 1729 and 17.22 m Today), osm-18041640-e2969aa41c8d605a (19 m, San Gallo hold), osm-19269730-81d2e2beac69b1ba (5 m, Bovolo finish; 19.73 m Today) and osm-19269990-0a66cfcfbd881ba0 (11 m, San Luca frontage). bake-i2-corrections.json cause kept-walls: “Walls with a whole-wall audit, a card, frontage, hold or relief keep their massing.” The outcome record marks the entry applied and does not list the walls it left out.",
+      "outcome": "fails"
+    }
+  ],
+  "sameCause": {
+    "en": "bake-i2-corrections.json lists 141 walls under sameCause.kept-walls for 1500, 94 of them in San Marco, which are the 94 that follow the pipeline above. A seeded draw of 12 of them (run san-marco-1500-recheck-cd803964) found each at the height and grades of the 1808 roof unit named by its parcel_id. None of the 61 walls under sameCause.small-structures for 1500 stands in San Marco.",
+    "it": "bake-i2-corrections.json elenca 141 muri in sameCause.kept-walls per il 1500, 94 dei quali a San Marco, cioè i 94 che seguono la procedura sopra. Un’estrazione con seme di 12 di essi (run san-marco-1500-recheck-cd803964) li ha trovati tutti con l’altezza e i gradi dell’unità di tetto del 1808 indicata dal loro parcel_id. Nessuno dei 61 muri in sameCause.small-structures per il 1500 sorge a San Marco."
+  },
+  "visual": {
+    "cameras": [
+      "san-marco-1500-overview",
+      "san-marco-1500-boundary",
+      "san-marco-1500-piazza-north",
+      "campanile-di-san-marco-1500-first",
+      "campanile-di-san-marco-1500-second",
+      "campanile-di-san-marco-1500-third"
+    ],
+    "closerViews": "The Piazzetta from the Molo, the south side from the north arcade, the west end from the Piazza (two views), the granaries from the basin (two views), the Piazza from above, the San Benedetto, Sant’Angelo and San Moisè theatre sites, the Zecca from the Molo, San Giorgio route and first approach, Rialto first approach.",
+    "result": "The south side of the Piazza is closed by the procurators’ range and the Orseolo hospice in line with the Campanile, the west end by the medieval wings and the Gothic San Geminiano with its gable to the Piazza and its tower under a tapered cap, and the Piazzetta by the inns, the lean-to bread shops, the meat market and the old mint; the four granaries stand on the basin with two hipped roofs each. The Procuratie Nuove and the Libreria are absent. The ground behind the old south side and a court behind the inns are open, now stated in the reader. No floating or water-borne geometry, double roof or anachronism was seen."
+  },
+  "visibleErrors": 0,
+  "verdict": "corrections-required",
+  "checksRun": [
+    "`npm test` on origin/main at cd803964 before the re-check: 755 pass, 0 fail.",
+    "Every wall of public/city/tiles at zoom 16 decoded with @mapbox/vector-tile, with all tile properties, roof and ridge tiers and evidence keys; reader cards rendered with `featureCard` and `featureEvidence` in Node.",
+    "Row membership from `node scripts/city-audit-tiles.mjs | uv run --with shapely==2.2.0 python scripts/city-audit-inventory.py --packets`: San Marco walls 1500 2,429; c. 1729 2,464; 1846 2,531; 1913 2,506; Today 815.",
+    "Every ID listed in the row’s bakeCorrections checked in the tiles of its edition; the I2 changes compared with bake-i2-corrections.json.",
+    "Seeded draws of 12 same-cause walls ordered by SHA-256 of [\"san-marco\", edition, run, id], as in auditPlan of scripts/evidence-audit.mjs, with run `san-marco-<edition>-recheck-cd803964`.",
+    "`scripts/review-cameras.mjs` generateReviewGallery with the plan filtered to the row, on a local release build of cd803964 in Chrome at 1280×800, plus closer views listed under visual.",
+    "Registration of fig. 1 re-fitted with numpy from the six controls of registrations.dilenardo-2025-fig1 against the OSM corners, and the traced pixel outlines re-projected and compared with the stored footprints in UTM 33N with Shapely 2.2.",
+    "The traced pixel outlines and control points drawn on fig. 1 extracted from page 4 of the paper.",
+    "Open ground inside the c. 1729 Procuratie Nuove and Libreria components measured against the union of the 1500 walls.",
+    "`node --test test/city-evidence.test.js`: the new San Marco 1500 reader test fails before the coverage note and passes after it."
+  ],
+  "sourcesOpened": [
+    "https://infoscience.epfl.ch/server/api/core/bitstreams/df7202bc-5f38-4201-9ed3-42894a83cf37/content",
+    "https://commons.wikimedia.org/wiki/File:DeBarbari_pducale.JPG",
+    "https://commons.wikimedia.org/wiki/File:DeBarbari_granaries.jpg",
+    "https://www.openstreetmap.org/way/252637693",
+    "https://www.openstreetmap.org/way/138803915",
+    "https://www.openstreetmap.org/way/206333242"
+  ],
+  "bakeCorrections": [
+    {
+      "cause": "kept-walls (exempt walls)",
+      "ids": [
+        "osm-1388022190-95b07b2addc3ff60",
+        "osm-18041640-e2969aa41c8d605a",
+        "osm-19269730-81d2e2beac69b1ba",
+        "osm-19269990-0a66cfcfbd881ba0"
+      ],
+      "editions": [
+        "1500"
+      ],
+      "attributes": [
+        "height",
+        "appearance",
+        "date"
+      ],
+      "finding": "osm-1388022190-95b07b2addc3ff60 carries the Carpaccio Rialto funnel of data/roof-fitting-rules.json (carpaccio-rialto-east-approach), at 19 m, atlas-modern-massing, no evidence key, although the same outline stands at 9.3 m from parcel 6663 in c. 1729 and at 17.22 m Today; osm-18041640-e2969aa41c8d605a is held at Campo San Gallo (heldWalls in src/domestic-facades.js), the 1846 fixed draw of docs/district-work/ordinary-audit-findings.md, at 19 m, atlas-modern-massing, no evidence key; osm-19269730-81d2e2beac69b1ba carries the Bovolo finish record (src/bovolo.js), at 5 m, atlas-modern-massing, no evidence key, although Today the outline stands at 19.73 m; osm-19269990-0a66cfcfbd881ba0 carries the San Luca frontage (src/san-luca-frontage.js), at 11 m, atlas-modern-massing, no evidence key.",
+      "change": "Give the walls that keep their massing for a roof fitting, hold, finish record, frontage or relief an evidence key in the tiles, with six grades that follow the pipeline where their own record does not decide an attribute, as #265 and I2 did for the other kept walls. Where the kept massing contradicts the wall’s own evidence, bring the height in line or grade it D with the reason.",
+      "blocking": true
+    },
+    {
+      "cause": "lost-buildings (untraced remainder)",
+      "ids": [
+        "procuratie-nuove-built",
+        "libreria-sansoviniana-built"
+      ],
+      "editions": [
+        "1500"
+      ],
+      "attribute": "presence and footprint",
+      "finding": "2,823 m² of the Procuratie Nuove footprint behind the traced range and 895 m² of the Libreria and Zecca footprint behind the inns stay open in 1500, where the woodcut shows roofs. The reader now says so.",
+      "change": "Draw these buildings from a footprint registered on the woodcut, graded honestly, when one is traced.",
+      "blocking": false
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final re-check · San Marco (Claude)",
+    "date": "2026-11-29",
+    "note": {
+      "en": "The 14 lost buildings traced for 1500 now close the old south side of the Piazza and the Piazzetta front: they follow di Lenardo et al. (2025, fig. 1) and the Libreria zone plan, the fig. 1 registration re-fits to a 0.49 m residual, and the theatre halls, San Giorgio proxies and kept parcel walls follow the pipeline. Four walls kept for a roof fitting, a hold, a finish record or a frontage still show the district record’s D height and date, and two stand at heights their own other editions contradict, which needs the next bake. The strip behind the old south side and a court behind the Piazzetta inns stay open where the woodcut shows roofs, and the reader now says so.",
+      "it": "I 14 edifici scomparsi ricostruiti per il 1500 chiudono ora il vecchio lato sud della Piazza e il fronte della Piazzetta: seguono di Lenardo et al. (2025, fig. 1) e la pianta delle zone della Libreria, la georeferenziazione della fig. 1 si ricalcola con un residuo di 0,49 m, e le sale teatrali, le approssimazioni di San Giorgio e i muri conservati delle particelle seguono la procedura. Quattro muri conservati per un comignolo, un vincolo, un riscontro sulla finitura o un fronte mostrano ancora altezza e data D della scheda di quartiere, e due hanno altezze smentite dalle loro altre edizioni, il che richiede la prossima rielaborazione. La fascia dietro il vecchio lato sud e una corte dietro le osterie della Piazzetta restano scoperte dove la xilografia mostra tetti, e ora la scheda lo dichiara."
+    },
+    "record": "/reviews/district-audits/san-marco-1500-independent-final-recheck.json"
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "area": "san-marco",
+  "edition": "c1729",
+  "key": "san-marco/c1729",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final re-check · San Marco (Claude)",
+  "date": "2026-11-29",
+  "record": "/reviews/district-audits/san-marco-c1729-independent-final-recheck.json",
+  "note": {
+    "en": "Sansovino’s San Geminiano now closes the west end of the Piazza between the Procuratie wings, at the heights scaled from Canaletto and with its dome recorded as undrawn, and the four Terranova granaries stand on the basin. The Teatro San Benedetto hall gives way to a site locator, and 115 of the 117 kept walls, including the Rialto wall of the sample, now carry their 1808 or Today heights with C grades. Two walls kept for a hold and a frontage, at Campo San Gallo and in the San Luca lanes, still show the district record’s D height and date, which needs the next bake.",
+    "it": "Il San Geminiano di Sansovino chiude ora il lato occidentale della Piazza tra le ali delle Procuratie, alle altezze desunte da Canaletto e con la cupola dichiarata non disegnata, e i quattro granai di Terranova sorgono sul bacino. La sala del Teatro San Benedetto lascia il posto a un indicatore del sito, e 115 dei 117 muri conservati, compreso il muro di Rialto del campione, hanno ora le altezze del 1808 o attuali con gradi C. Due muri conservati per un vincolo e per un fronte, a Campo San Gallo e nelle calli di San Luca, mostrano ancora altezza e data D della scheda di quartiere, il che richiede la prossima rielaborazione."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November, by a Claude agent that built neither the row nor its fixes and was not its final reviewer, on origin/main at cd803964 (the I2 bake, PR #281). Main has since moved to 2d79174a with review records and the registry only, so the tiles are unchanged. Only the failed items of the final review, its bake corrections and the San Marco features that bake-i2-corrections.json lists for the same cause were re-checked, with no fresh sample of the row. Walls were decoded from the shipped tiles, their reader cards rendered with featureCard, and the row was viewed from its fixed cameras and closer views on a local release build.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, svolta da un agente Claude che non ha costruito né la sezione né le sue correzioni e non ne è stato il revisore finale, su origin/main a cd803964 (la rielaborazione I2, PR #281). Da allora main è passato a 2d79174a con soli record di revisione e il registro, quindi le tessere sono invariate. Sono stati riverificati solo i punti non superati della revisione finale, le sue correzioni di rielaborazione e gli elementi di San Marco che bake-i2-corrections.json elenca per la stessa causa, senza un nuovo campione della sezione. I muri sono stati decodificati dalle tessere pubblicate, le loro schede di lettura generate con featureCard, e la sezione è stata osservata dalle inquadrature fisse e da viste ravvicinate su una build locale."
+  },
+  "reviewedHead": "cd803964f05b8d91d800f46d1bb85701844d4a86",
+  "rechecks": "/reviews/district-audits/san-marco-c1729-independent-final.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i2-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "san-marco-c1729-san-geminiano",
+        "san-marco-c1729-procuratie-vecchie-west-wing",
+        "san-marco-c1729-procuratie-nuove-west-wing",
+        "san-marco-granaio-terranova-1",
+        "san-marco-granaio-terranova-2",
+        "san-marco-granaio-terranova-3",
+        "san-marco-granaio-terranova-4"
+      ],
+      "attributes": [
+        "visible",
+        "presence and footprint"
+      ],
+      "finding": "The Piazza’s west end was open ground, although San Geminiano stood there until 1807.",
+      "source": "findings[1], bakeCorrections[0]",
+      "fix": "PR #279 and the I2 bake, entry bakeCorrections[0], cause lost-buildings, applied.",
+      "evidence": "The church and both wings stand in slot 1 only at 18.4, 20 and 20.5 m eaves with gable roofs rising 6.4, 3 and 3 m, and the granaries in slots 0–1 at 14 m with two hipped roofs each, all with the file’s grades (appearance B published as C) and their events. The San Geminiano card scales the cornice and pediment from Canaletto against the surviving Procuratie Vecchie, dates the church B from Ughi and Canaletto, and says the dome is not drawn because its diameter is unknown. The 1500 part of the correction, the Gothic church with its wings, holds as recorded in the 1500 re-check. The west-end and Piazza views show the church front between the wings and no gap.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "roof-epfl1808-9185-block-c15ec0defb6bb381",
+        "teatro-san-benedetto-built-site"
+      ],
+      "attributes": [
+        "footprint",
+        "height",
+        "appearance"
+      ],
+      "finding": "The 1808 parcel of the Teatro San Benedetto, built in 1755, stood as one 18.6 m block in c. 1729.",
+      "source": "bakeCorrections[1]",
+      "fix": "I2 entry bakeCorrections[1], cause theatres, applied.",
+      "evidence": "The roof unit has no wall in c. 1729. teatro-san-benedetto-built-site stands for slots 0–1 with position C, footprint, height, roof and appearance D and date C, the grade of teatro-san-benedetto-built (1755–56). The San Cassiano locator of the same entry lies in Santa Croce. The other four San Marco halls predate c. 1729 and stand as their roof units.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-1388006700-74c07fac4039184b",
+        "osm-18041640-e2969aa41c8d605a",
+        "osm-19269990-0a66cfcfbd881ba0"
+      ],
+      "attributes": [
+        "height",
+        "appearance",
+        "date"
+      ],
+      "finding": "Kept modern massing with no evidence key fell back to the district record with D, a cause 117 San Marco walls shared in c. 1729.",
+      "source": "findings[0], bakeCorrections[2] (117 IDs for c. 1729)",
+      "fix": "I2 entry bakeCorrections[2], cause kept-walls, applied to 115 of the 117.",
+      "evidence": "The sampled Rialto wall osm-1388006700-74c07fac4039184b now stands at 15.5 m, period-city-kept, CCCCCC, from 1808 parcel 6834, with its Canaletto-based Rialto finish. 99 walls follow their 1808 roof unit and 16 take their Today height as period-city-persisted, dated by procuratie-nuove-built or libreria-sansoviniana-built where those apply; the seeded draw of 12 found each at its host’s height and grades or at its Today height. Two keep the placeholder massing with no evidence key: osm-18041640-e2969aa41c8d605a (19 m, San Gallo hold), whose card shows height, appearance and date D, and osm-19269990-0a66cfcfbd881ba0 (11 m, San Luca frontage), height and date D. bake-i2-corrections.json cause kept-walls: “Walls with a whole-wall audit, a card, frontage, hold or relief keep their massing.” The outcome record marks the entry applied and does not list the walls it left out. The same entry’s lists for the other editions are re-checked in their own records.",
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "san-giorgio-maggiore"
+      ],
+      "attributes": [
+        "note"
+      ],
+      "finding": "The note described only the 1500 proxy.",
+      "source": "findings[2]",
+      "fix": "PR #268.",
+      "evidence": "featureEvidence('c1729', 'san-giorgio-maggiore') describes Palladio’s church and the monastery from c. 1729 to 1913, the placeholder bell tower and Levi’s dates for the earlier and present towers.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "fondaco-dei-tedeschi"
+      ],
+      "attributes": [
+        "height"
+      ],
+      "finding": "The height cited plans, views or the outline, which cannot measure height.",
+      "source": "findings[3]",
+      "fix": "PR #268.",
+      "evidence": "Height C cites CTRN records 2848228 and 2848960 (21.06 and 20.08 m foot to eaves) against the model’s 21.8 m.",
+      "outcome": "holds"
+    }
+  ],
+  "sameCause": {
+    "en": "bake-i2-corrections.json lists 183 walls under sameCause.kept-walls for c. 1729, 115 of them in San Marco, which are the 115 that follow the pipeline above. A seeded draw of 12 of them (run san-marco-c1729-recheck-cd803964) found the nine period-city-kept walls at the height and grades of the 1808 roof unit named by their parcel_id and the three period-city-persisted walls at their Today height, two of them dated B by the Procuratie Nuove and the Libreria. None of the 64 walls under sameCause.small-structures for c. 1729 stands in San Marco.",
+    "it": "bake-i2-corrections.json elenca 183 muri in sameCause.kept-walls per il c. 1729, 115 dei quali a San Marco, cioè i 115 che seguono la procedura sopra. Un’estrazione con seme di 12 di essi (run san-marco-c1729-recheck-cd803964) ha trovato i nove muri period-city-kept con l’altezza e i gradi dell’unità di tetto del 1808 indicata dal loro parcel_id e i tre muri period-city-persisted alla loro altezza attuale, due dei quali datati B dalle Procuratie Nuove e dalla Libreria. Nessuno dei 64 muri in sameCause.small-structures per il c. 1729 sorge a San Marco."
+  },
+  "visual": {
+    "cameras": [
+      "san-marco-c1729-overview",
+      "san-marco-c1729-boundary",
+      "san-marco-c1729-piazza-north",
+      "campanile-di-san-marco-c1729-first",
+      "campanile-di-san-marco-c1729-second",
+      "campanile-di-san-marco-c1729-third"
+    ],
+    "closerViews": "The Piazzetta from the Molo, the west end from the Piazza (two views), the granaries from the basin, the Piazza from above, the San Benedetto site, the Zecca from the Molo, San Giorgio route and first approach, Rialto first approach.",
+    "result": "San Geminiano’s front closes the west end between the Procuratie Vecchie and Nuove wings, the granaries stand on the basin beyond the canal, and the Procuratie Nuove, Libreria, Zecca and the spired Campanile are present. No floating or water-borne geometry, double roof or anachronism was seen."
+  },
+  "visibleErrors": 0,
+  "verdict": "corrections-required",
+  "checksRun": [
+    "`npm test` on origin/main at cd803964 before the re-check: 755 pass, 0 fail.",
+    "Every wall of public/city/tiles at zoom 16 decoded with @mapbox/vector-tile, with all tile properties, roof and ridge tiers and evidence keys; reader cards rendered with `featureCard` and `featureEvidence` in Node.",
+    "Row membership from `node scripts/city-audit-tiles.mjs | uv run --with shapely==2.2.0 python scripts/city-audit-inventory.py --packets`: San Marco walls 1500 2,429; c. 1729 2,464; 1846 2,531; 1913 2,506; Today 815.",
+    "Every ID listed in the row’s bakeCorrections checked in the tiles of its edition; the I2 changes compared with bake-i2-corrections.json.",
+    "Seeded draws of 12 same-cause walls ordered by SHA-256 of [\"san-marco\", edition, run, id], as in auditPlan of scripts/evidence-audit.mjs, with run `san-marco-<edition>-recheck-cd803964`.",
+    "`scripts/review-cameras.mjs` generateReviewGallery with the plan filtered to the row, on a local release build of cd803964 in Chrome at 1280×800, plus closer views listed under visual.",
+    "The c. 1729 San Geminiano, wing and granary cards rendered and compared with data/period-city/san-marco-lost-buildings.json."
+  ],
+  "sourcesOpened": [
+    "https://infoscience.epfl.ch/server/api/core/bitstreams/df7202bc-5f38-4201-9ed3-42894a83cf37/content",
+    "https://commons.wikimedia.org/wiki/File:DeBarbari_pducale.JPG",
+    "https://commons.wikimedia.org/wiki/File:DeBarbari_granaries.jpg"
+  ],
+  "bakeCorrections": [
+    {
+      "cause": "kept-walls (exempt walls)",
+      "ids": [
+        "osm-18041640-e2969aa41c8d605a",
+        "osm-19269990-0a66cfcfbd881ba0"
+      ],
+      "editions": [
+        "c1729"
+      ],
+      "attributes": [
+        "height",
+        "appearance",
+        "date"
+      ],
+      "finding": "osm-18041640-e2969aa41c8d605a is held at Campo San Gallo (heldWalls in src/domestic-facades.js), the 1846 fixed draw of docs/district-work/ordinary-audit-findings.md, at 19 m, atlas-modern-massing, no evidence key; osm-19269990-0a66cfcfbd881ba0 carries the San Luca frontage (src/san-luca-frontage.js), at 11 m, atlas-modern-massing, no evidence key.",
+      "change": "Give the walls that keep their massing for a roof fitting, hold, finish record, frontage or relief an evidence key in the tiles, with six grades that follow the pipeline where their own record does not decide an attribute, as #265 and I2 did for the other kept walls. Where the kept massing contradicts the wall’s own evidence, bring the height in line or grade it D with the reason.",
+      "blocking": true
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final re-check · San Marco (Claude)",
+    "date": "2026-11-29",
+    "note": {
+      "en": "Sansovino’s San Geminiano now closes the west end of the Piazza between the Procuratie wings, at the heights scaled from Canaletto and with its dome recorded as undrawn, and the four Terranova granaries stand on the basin. The Teatro San Benedetto hall gives way to a site locator, and 115 of the 117 kept walls, including the Rialto wall of the sample, now carry their 1808 or Today heights with C grades. Two walls kept for a hold and a frontage, at Campo San Gallo and in the San Luca lanes, still show the district record’s D height and date, which needs the next bake.",
+      "it": "Il San Geminiano di Sansovino chiude ora il lato occidentale della Piazza tra le ali delle Procuratie, alle altezze desunte da Canaletto e con la cupola dichiarata non disegnata, e i quattro granai di Terranova sorgono sul bacino. La sala del Teatro San Benedetto lascia il posto a un indicatore del sito, e 115 dei 117 muri conservati, compreso il muro di Rialto del campione, hanno ora le altezze del 1808 o attuali con gradi C. Due muri conservati per un vincolo e per un fronte, a Campo San Gallo e nelle calli di San Luca, mostrano ancora altezza e data D della scheda di quartiere, il che richiede la prossima rielaborazione."
+    },
+    "record": "/reviews/district-audits/san-marco-c1729-independent-final-recheck.json"
+  }
+}
