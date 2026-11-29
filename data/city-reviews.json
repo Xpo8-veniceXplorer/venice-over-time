@@ -1,14 +1,14 @@
 {
   "castello/1500": {
     "independent": {
-      "status": "passed",
-      "reviewer": "Independent final re-check · Castello (Claude)",
+      "status": "corrections-required",
+      "reviewer": "Independent follow-up re-check after I5 (Claude)",
       "date": "2026-11-29",
       "note": {
-        "en": "The five modern pontoons and pier roofs that stood in the water off the Riva as 6–12 m buildings are gone: I2 no longer carries outlines that OpenStreetMap tags as piers or small structures back under the storey rule, and no other carried-back outline of the row carries such a tag. The San Lorenzo bridge keeps roof N, and the boundary camera shows open water off the Riva.",
-        "it": "I cinque pontili moderni e coperture di imbarcaderi che sorgevano in acqua davanti alla Riva come edifici di 6–12 m sono scomparsi: I2 non riporta più indietro con la regola dei piani le sagome che OpenStreetMap indica come pontili o piccoli manufatti, e nessun’altra sagoma riportata indietro della sezione ha tale attributo. Il ponte di San Lorenzo mantiene la copertura N, e l’inquadratura del confine mostra acqua libera davanti alla Riva."
+        "en": "Of the 31 accepted area–editions that I5’s bake (PR #325, merge 7a16e7ac) touched, 29 hold and Castello 1500 and c. 1729 need corrections, and Santa Croce 1913 now passes. In those two rows the bake still carries back the present San Giorgio dei Greci (built 1539–73), Sant’Antonin (rebuilt and consecrated in 1680) and the Pietà (built 1745–60) at grade C on the assumption that they persisted, the case I5 corrected for San Moisè and San Fantin. The other same-cause parts, the Rialto cutout and its two parcels, and the 126 dated-event changes match I5’s record and their evidence, and this re-check’s reader fix makes the cards of the four events that the source audit raised to B cite the account that raised them.",
+        "it": "Delle 31 aree–edizioni accettate interessate dalla rielaborazione I5 (PR #325, merge 7a16e7ac), 29 reggono, Castello 1500 e 1729 circa richiedono correzioni e Santa Croce 1913 ora supera la verifica. In quelle due righe la rielaborazione riporta ancora indietro San Giorgio dei Greci (costruita nel 1539–73), Sant’Antonin (ricostruita e consacrata nel 1680) e la Pietà (costruita nel 1745–60) nella forma attuale, con grado C, supponendo che fossero già in piedi: è il caso che I5 ha corretto per San Moisè e San Fantin. Le altre parti con la stessa causa, il ritaglio di Rialto con le sue due particelle e le 126 modifiche degli eventi datati concordano con il record di I5 e con le loro evidenze, e la correzione del lettore di questa riverifica fa citare alle schede dei quattro eventi che la verifica delle fonti ha portato a B la fonte che li ha portati a B."
       },
-      "record": "/reviews/district-audits/castello-1500-independent-final-recheck.json"
+      "record": "/reviews/district-audits/i5-followups-recheck.json"
     }
   },
   "san-polo/1846": {
@@ -1257,14 +1257,14 @@
   },
   "castello/c1729": {
     "independent": {
-      "status": "passed",
-      "reviewer": "Independent final re-check · Castello (Claude)",
+      "status": "corrections-required",
+      "reviewer": "Independent follow-up re-check after I5 (Claude)",
       "date": "2026-11-29",
       "note": {
-        "en": "The seven modern pontoons and pier roofs that stood in the water off the Riva and the Fondamente Nove as 6–12 m buildings are gone, because I2 no longer carries piers and small structures back under the storey rule. No other carried-back outline of the row carries a pier or small-structure tag, and the boundary camera and closer views of both shores show open water.",
-        "it": "I sette pontili moderni e coperture di imbarcaderi che sorgevano in acqua davanti alla Riva e alle Fondamente Nove come edifici di 6–12 m sono scomparsi, perché I2 non riporta più indietro pontili e piccoli manufatti con la regola dei piani. Nessun’altra sagoma riportata indietro della sezione ha un attributo di pontile o di piccolo manufatto, e l’inquadratura del confine e le viste ravvicinate di entrambe le rive mostrano acqua libera."
+        "en": "Of the 31 accepted area–editions that I5’s bake (PR #325, merge 7a16e7ac) touched, 29 hold and Castello 1500 and c. 1729 need corrections, and Santa Croce 1913 now passes. In those two rows the bake still carries back the present San Giorgio dei Greci (built 1539–73), Sant’Antonin (rebuilt and consecrated in 1680) and the Pietà (built 1745–60) at grade C on the assumption that they persisted, the case I5 corrected for San Moisè and San Fantin. The other same-cause parts, the Rialto cutout and its two parcels, and the 126 dated-event changes match I5’s record and their evidence, and this re-check’s reader fix makes the cards of the four events that the source audit raised to B cite the account that raised them.",
+        "it": "Delle 31 aree–edizioni accettate interessate dalla rielaborazione I5 (PR #325, merge 7a16e7ac), 29 reggono, Castello 1500 e 1729 circa richiedono correzioni e Santa Croce 1913 ora supera la verifica. In quelle due righe la rielaborazione riporta ancora indietro San Giorgio dei Greci (costruita nel 1539–73), Sant’Antonin (ricostruita e consacrata nel 1680) e la Pietà (costruita nel 1745–60) nella forma attuale, con grado C, supponendo che fossero già in piedi: è il caso che I5 ha corretto per San Moisè e San Fantin. Le altre parti con la stessa causa, il ritaglio di Rialto con le sue due particelle e le 126 modifiche degli eventi datati concordano con il record di I5 e con le loro evidenze, e la correzione del lettore di questa riverifica fa citare alle schede dei quattro eventi che la verifica delle fonti ha portato a B la fonte che li ha portati a B."
       },
-      "record": "/reviews/district-audits/castello-c1729-independent-final-recheck.json"
+      "record": "/reviews/district-audits/i5-followups-recheck.json"
     }
   },
   "castello/c1863": {
@@ -1461,14 +1461,14 @@
   },
   "santa-croce/1913": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent follow-up re-check after I4 (Claude)",
+      "status": "passed",
+      "reviewer": "Independent final re-check after I5 · santa-croce (Claude)",
       "date": "2026-11-29",
       "note": {
-        "en": "Of the 37 accepted area–editions that I4’s bake (PR #314, merge 3318b8e7) touched, 36 hold. Santa Croce 1913 needs corrections: in 1913 its two San Simeon Piccolo walls lost the record of their dated rebuilding, and their cards give a wrong reason for their height. In the other rows, the Santa Croce audit draws, the Castello Arsenale grades and types, the kept and roofed walls, the re-exported c. 1200 and c. 1346 houses and the Giudecca ponds all match I4’s outcome record and their evidence.",
-        "it": "Delle 37 aree–edizioni accettate interessate dalla rielaborazione I4 (PR #314, merge 3318b8e7), 36 reggono. Santa Croce 1913 richiede correzioni: nel 1913 i suoi due muri di San Simeon Piccolo hanno perso il record della ricostruzione datata, e le loro schede danno un motivo sbagliato per la loro altezza. Nelle altre righe le estrazioni del campione di Santa Croce, i gradi e i tipi dell’Arsenale di Castello, i muri conservati e quelli con il tetto incluso nell’altezza, le case del 1200 circa e del 1346 circa riesportate e i laghetti della Giudecca concordano con il record di esito di I4 e con le loro evidenze."
+        "en": "After I5 the San Simeon Piccolo portico and rotunda carry the dated 1718–38 rebuilding again in 1913, at their earlier 18.8 m and 30 m, and their cards no longer say that less than half of each outline lies on 1808 records, where 80% and 98% does. Their date is graded B on Corner (1758) and the encyclopaedia, but the cards cited only the encyclopaedia and asked for corroboration, so this re-check’s reader fix cites Corner beside it and says that the date rests on two independent sources. No other wall in the row changed for that cause, and the San Nicola da Tolentino walls, raised to B for the same reason, now cite Corner too.",
+        "it": "Dopo I5 il portico e la rotonda di San Simeon Piccolo riportano di nuovo nel 1913 la ricostruzione datata del 1718–38, ai precedenti 18,8 m e 30 m, e le loro schede non dicono più che meno della metà di ciascuna sagoma ricade su record del 1808, mentre ne ricade l’80% e il 98%. La data ha grado B sulla base di Corner (1758) e dell’enciclopedia, ma le schede citavano solo l’enciclopedia e chiedevano una conferma, perciò la correzione del lettore di questa riverifica cita Corner accanto ad essa e indica che la data poggia su due fonti indipendenti. Nessun altro muro della riga è cambiato per quella causa, e anche i muri di San Nicola da Tolentino, portati a B per lo stesso motivo, citano ora Corner."
       },
-      "record": "/reviews/district-audits/i4-followups-recheck.json"
+      "record": "/reviews/district-audits/santa-croce-1913-independent-final-recheck-i5.json"
     }
   },
   "cannaregio/c1200": {
