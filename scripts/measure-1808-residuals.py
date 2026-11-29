@@ -3,11 +3,11 @@
 Each check compares one EPFL 1808 building polygon with the ARPAV (CTRN) building
 units it still matches. The offset is the translation that best overlays the two
 outlines. Only matches with intersection-over-union of at least 0.8, and no second
-solution as good elsewhere, count as unchanged. The match must also overlap the 1808
-outline in place by a quarter of its area and fit it better than any other 1808
-building nearby, which rules out a similar neighbour standing in for a rebuilt house.
-Each held-out house must also agree within 1.5 m with a registration of all 1808
-buildings within 25 m of it against the ARPAV buildings there. Ordinary houses,
+solution as good elsewhere, count as unchanged. The match must also fit the 1808
+outline better than any other 1808 building nearby. Each held-out house must agree
+within 1.5 m with a registration of the other 1808 buildings within 25 m of it against
+the other ARPAV buildings there, which rules out a similar neighbour standing in for a
+rebuilt house. The search reaches about 8 m, so larger offsets go unmeasured. Ordinary houses,
 drawn in a fixed hash order, are the held-out checks. Churches and campanili are
 measured separately: the EPFL alignment used unchanged landmarks, so they may be
 among its controls.
@@ -50,8 +50,8 @@ KML = "{http://www.opengis.net/kml/2.2}"
 LANDMARK = {"CHIESA", "CAMPANILE"}
 NOT_ORDINARY = LANDMARK | {"SCUOLA", "PALAZZO", "MONASTERO", "CONVENTO", "ORATORIO", "SACRESTIA",
                            "TEATRO", "SINAGOGA", "OSPIZIO", "CASERMA", "FABBRICA"}
-MIN_IOU, IN_PLACE, CHECKS, ATTEMPTS = 0.8, 0.25, 20, 200
-FABRIC, SEARCH, CELL, AGREE = 25.0, 10.0, 0.25, 1.5
+MIN_IOU, CHECKS, ATTEMPTS = 0.8, 20, 200
+FABRIC, SEARCH, CELL, AGREE, COVER = 25.0, 10.0, 0.25, 1.5, 500.0
 STARTS = [(dx, dy) for dx in (-8, -4, 0, 4, 8) for dy in (-8, -4, 0, 4, 8)]
 TO_UTM = Transformer.from_crs(4326, 32633, always_xy=True)
 TO_LONLAT = Transformer.from_crs(32633, 4326, always_xy=True)
@@ -159,15 +159,22 @@ def raster(geometries, x0, y0, size):
     return contains_xy(unary_union(geometries), x, y).astype(float) if geometries else np.zeros((size, size))
 
 
-def fabric_shift(point, buildings, units):
-    """Translation that best overlays the 1808 building mask within FABRIC m of a point on the ARPAV mask."""
+def fabric_shift(point, buildings, units, feature_id, matched):
+    """Translation that best overlays the other 1808 buildings within FABRIC m of a point on the other ARPAV units.
+
+    The candidate and its matched units are left out so that they cannot corroborate themselves.
+    Returns None when either side keeps less than COVER square metres of buildings."""
     size, margin = int(2 * FABRIC / CELL), int(SEARCH / CELL)
     wide = size + 2 * margin
     x0, y0 = point.x - FABRIC, point.y - FABRIC
     window = box(x0, y0, x0 + 2 * FABRIC, y0 + 2 * FABRIC)
     outer = window.buffer(SEARCH, join_style="mitre")
-    old = raster([buildings.items[i][1].intersection(window) for i in buildings.query(window)], x0, y0, size)
-    new = raster([u.intersection(outer) for u in units.values() if u.intersects(outer)], x0 - SEARCH, y0 - SEARCH, wide)
+    old = raster([buildings.items[i][1].intersection(window) for i in buildings.query(window)
+                  if buildings.items[i][0] != feature_id], x0, y0, size)
+    new = raster([u.intersection(outer) for k, u in units.items() if k not in matched and u.intersects(outer)],
+                 x0 - SEARCH, y0 - SEARCH, wide)
+    if min(old.sum(), new.sum()) * CELL * CELL < COVER:
+        return None
     overlap = np.fft.irfft2(np.fft.rfft2(new) * np.fft.rfft2(old[::-1, ::-1], s=new.shape), s=new.shape)[size - 1:, size - 1:]
     sums = np.pad(new.cumsum(0).cumsum(1), ((1, 0), (1, 0)))
     covered = sums[size:, size:] - sums[:-size, size:] - sums[size:, :-size] + sums[:-size, :-size]
@@ -176,8 +183,7 @@ def fabric_shift(point, buildings, units):
     return (column - margin) * CELL, (row - margin) * CELL
 
 
-def measure(feature_id, polygon, cache, buildings, fabric=False):
-    units = ctrn_units(polygon.centroid, radius(polygon), cache)
+def measure(feature_id, polygon, units, buildings, fabric=False):
     solutions = [s for s in (solve(polygon, units, start) for start in STARTS) if s]
     if not solutions:
         return None
@@ -186,17 +192,16 @@ def measure(feature_id, polygon, cache, buildings, fabric=False):
     if best[0] < MIN_IOU or rival:
         return None
     target = unary_union([units[k] for k in best[3]])
-    # The match must overlap the 1808 outline in place, so a look-alike neighbour cannot stand in for it.
-    if target.intersection(polygon).area < IN_PLACE * polygon.area:
-        return None
     # Mutual check: no other 1808 building nearby may fit the matched ARPAV outline as well.
     for index in buildings.query(target.centroid.buffer(25)):
         other_id, other = buildings.items[index]
         if other_id != feature_id and other.area > 0.5 * target.area and overlay(other, target) >= best[0]:
             return None
     # A held-out house must agree with the registration of the surrounding fabric.
-    if fabric and np.hypot(*np.subtract(fabric_shift(polygon.centroid, buildings, units), best[1:3])) > AGREE:
-        return None
+    if fabric:
+        shift = fabric_shift(polygon.centroid, buildings, units, feature_id, best[3])
+        if shift is None or np.hypot(*np.subtract(shift, best[1:3])) > AGREE:
+            return None
     # The residual is the 1808 position minus the ARPAV position.
     return {"id": feature_id, "ctrnUnits": list(best[3]), "iou": round(best[0], 3),
             "eastMeters": round(-best[1], 2), "northMeters": round(-best[2], 2)}
@@ -216,8 +221,8 @@ class Buildings:
 def measure_batch(items, cache, buildings, fabric=False):
     """Fetch the ARPAV responses four at a time, then measure in order."""
     with ThreadPoolExecutor(max_workers=4) as pool:
-        list(pool.map(lambda item: ctrn_units(item[1].centroid, radius(item[1]), cache), items))
-    return [measure(identifier, polygon, cache, buildings, fabric) for identifier, polygon in items]
+        fetched = list(pool.map(lambda item: ctrn_units(item[1].centroid, radius(item[1]), cache), items))
+    return [measure(identifier, polygon, units, buildings, fabric) for (identifier, polygon), units in zip(items, fetched)]
 
 
 def main():
