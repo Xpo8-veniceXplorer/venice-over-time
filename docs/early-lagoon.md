@@ -259,7 +259,7 @@ Castagnetti describes the elongated, serial layout of courtyard plots in late re
 | Edition | Working water (ZMPS) | Giudecca terrain cells | Cells changing class from low to high | Scenario-sensitive area |
 | --- | ---: | ---: | ---: | ---: |
 | c. 1200 | −0.62 m | 6 | 3 | 1,072,489 m² |
-| c. 1346 | −0.56 m | 15 | 11 | 1,049,264 m² |
+| c. 1346 | −0.56 m | 15 | 11 | 1,049,265 m² |
 
 The areas include the modeled tidal flats south and west of Spinale, including the western canal approach, the remaining back marsh, and the built ground of the dated edges, which is marsh at high water (see [Built ground of the dated edges](#built-ground-of-the-dated-edges)). In c. 1346 the research edge makes the whole northern front of the island built ground, so seven such cells replace the flats there. Each area is the sum of the cells whose class changes between the low and high scenarios, rounded to the nearest square metre. [Landform inputs](../data/early-lagoon/landforms.py)
 

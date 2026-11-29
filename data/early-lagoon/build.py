@@ -138,13 +138,20 @@ def edition(era, index, levels):
     assigned = partition(era, clipped)
     zone, en, it, refs, elevations = BUILT_GROUND
     if elevations[index] is not None:
-        # The dated edges of built ground win over the regional proxies, one cell per area. The dated
-        # waterways they stop at keep the slivers along their shared edges.
+        # The dated edges of built ground win over the regional proxies, one cell per area.
         built = [(f"{zone}-{area}", en, it, refs, elevations[index], piece)
                  for area, piece in built_ground(era, clipped, assigned, working).items()]
-        clipped = ([zone for zone in clipped if zone[0] in DATED_WATERWAYS] + built +
-                   [zone for zone in clipped if zone[0] not in DATED_WATERWAYS])
+        terrain = clipped
+        clipped = built + terrain
         assigned = partition(era, clipped)
+        # A dated waterway keeps the slivers along the edge it shares with the built ground.
+        for name, *_ in built:
+            kept = []
+            for cell in assigned[name]:
+                point = cell.representative_point()
+                below = next(zone[0] for zone in terrain if zone[-1].covers(point))
+                (assigned[below] if below in DATED_WATERWAYS else kept).append(cell)
+            assigned[name] = kept
 
     features = []
     uncertainty_area = 0
