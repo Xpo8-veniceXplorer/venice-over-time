@@ -2,10 +2,10 @@
  "schema": "bake-outcome/1",
  "id": "bake-i2-corrections",
  "kind": "bake-outcome",
- "base": "e215e45155149cf45d44b72e80eb99162110d3ce",
+ "base": "d8076e220f9777da08877525c14839e6064f05ae",
  "note": {
-  "en": "Outcome of every bakeCorrections and modelCorrections entry of the final independent reviews (public/reviews/district-audits/*-independent-final.json and *-recheck*.json) in the I2 re-bake. Each entry names its source record and index, its cause, its outcome (applied, already-applied with the PR, or not-applied with the reason) and, where applied, each changed feature as [id, editions, before, after]. A before or after value gives the wall height in metres, its height_source and its six grades in the order position, footprint, height, roof, appearance, date (· where the wall carries none); absent means the wall draws nothing in that edition. sameCause lists, by cause and edition, every other feature the same cause changed citywide (owner rule 4). The re-check reviewers work from this record.",
-  "it": "Esito di ogni voce bakeCorrections e modelCorrections delle revisioni indipendenti finali (public/reviews/district-audits/*-independent-final.json e *-recheck*.json) nella rielaborazione I2. Ogni voce indica il record di origine e l’indice, la causa, l’esito (applied, already-applied con la PR, o not-applied con il motivo) e, se applicata, ogni elemento modificato come [id, edizioni, prima, dopo]. Un valore prima o dopo dà l’altezza del muro in metri, la sua height_source e i sei gradi nell’ordine posizione, sagoma, altezza, copertura, aspetto, data (· dove il muro non ne porta); absent indica che il muro non è disegnato in quell’edizione. sameCause elenca, per causa ed edizione, ogni altro elemento che la stessa causa ha modificato in tutta la città (regola 4 del committente). I revisori della verifica lavorano su questo record."
+  "en": "Outcome of every bakeCorrections and modelCorrections entry of the final independent reviews (public/reviews/district-audits/*-independent-final.json and *-recheck*.json) in the I2 re-bake. Each entry names its source record and index, its cause, its outcome (applied, already-applied with the PR, or not-applied with the reason) and, where applied, each changed feature as [id, editions, before, after]. A before or after value gives the wall height in metres, its height_source and its six grades in the order position, footprint, height, roof, appearance, date (· where the wall carries none); absent means the wall draws nothing in that edition. sameCause lists, by cause and edition, every other feature the same cause changed citywide (owner rule 4). handoffs.ev2 gives the outcome of each row of EV2’s event handoff (PR #282). The re-check reviewers work from this record.",
+  "it": "Esito di ogni voce bakeCorrections e modelCorrections delle revisioni indipendenti finali (public/reviews/district-audits/*-independent-final.json e *-recheck*.json) nella rielaborazione I2. Ogni voce indica il record di origine e l’indice, la causa, l’esito (applied, already-applied con la PR, o not-applied con il motivo) e, se applicata, ogni elemento modificato come [id, edizioni, prima, dopo]. Un valore prima o dopo dà l’altezza del muro in metri, la sua height_source e i sei gradi nell’ordine posizione, sagoma, altezza, copertura, aspetto, data (· dove il muro non ne porta); absent indica che il muro non è disegnato in quell’edizione. sameCause elenca, per causa ed edizione, ogni altro elemento che la stessa causa ha modificato in tutta la città (regola 4 del committente). handoffs.ev2 dà l’esito di ogni riga della consegna degli eventi di EV2 (PR #282). I revisori della verifica lavorano su questo record."
  },
  "bake": {
   "chain": [
@@ -31,7 +31,7 @@
   "remnants": "A cut parcel that draws less than half of its 1808 outline says so in its note: the height is the estimate for the whole parcel. Remnants narrower than 3 m are dropped.",
   "register-uses": "A parcel the register lists as a theatre, mint, barracks, school, loggia, hospital, prison, office, archive or a church, bell tower or chapel draws no house façade. Where its height is the housing storey rule, it takes the Today height of a modern outline that matches it both ways (80%), or keeps the placeholder at D.",
   "san-giorgio-1500": "In 1500 the outlines on San Giorgio Maggiore take the site record grades (position C, footprint, height, roof and appearance D, date C) and a note naming them as proxies for the earlier complex.",
-  "san-giorgio-church": "From c. 1729 the walls inside Palladio’s church outline (OSM way 138804537) take date C and cite san-giorgio-maggiore-church. The campanile takes its own event, san-giorgio-campanile-rebuilt (Levi 1890: the earlier tower fell in 1774, the present one was completed on 24 December 1791): in c. 1729 its outline stands in for the earlier tower (footprint, height, roof and appearance D); from 1846 it is dated B, and the 1913 walls kept for the card and frontage keep their massing with that date.",
+  "san-giorgio-church": "From c. 1729 the walls inside Palladio’s church outline (OSM way 138804537) take date C and cite san-giorgio-maggiore-church. The campanile takes its own event, san-giorgio-campanile-rebuilt (Levi 1890: the earlier tower fell in 1774, the present one was completed on 24 December 1791): Levi describes the earlier tower as a tall pointed tower with four bays and identifies it in the 1500 view, but gives no height or footprint, so in c. 1729 the present outline stands in for it (footprint, height, roof and appearance D). From 1846 it is dated B; its appearance stays D through 1913, because Levi notes nineteenth-century alterations without describing them, and the 1913 walls kept for the card and frontage keep their massing with that date. sameCause.san-giorgio-church lists every wall that gains one of the two events.",
   "san-giorgio-tower": "Not applied: the 1913 campanile card and frontage (src/evidence-cards/san-marco.js) are fitted to the stock tower wall and grade its height D. Carrying the 1970 model into 1846–1913 needs those records changed with the geometry.",
   "santa-croce-constructions": "San Simeon Piccolo (1718–1738), San Nicola da Tolentino (1591–1602) and Ca’ Pesaro (1628–1710) are construction events with pinned OSM sites. Before their dates the stock retires and the 1808 roof units take the ground (c. 1729 for San Simeon Piccolo, under construction); afterwards the stock stands with the event date, and the 1808 church parcels inside each site give way. The four other 21–22 m walls (alsoCheck) have no dated record before 1808, so a tall building carried back to 1500 or c. 1729 by the monument rule now has date D.",
   "register-coverage": "Outside the six sestieri, an outline that lies mostly on 1808 register land is classed against the register, so the Santa Chiara outline gives way to parcel 2706 in 1846–c. 1863 and to its roof unit in 1500 and c. 1729.",
@@ -45,9 +45,9 @@
   "theatres": "The block export, rebuilt with the seven theatre events of PR #279, masks each 1808 hall before its date: all seven in 1500, San Benedetto and San Cassiano in c. 1729 as well. Each masked hall is a site locator (teatro-*-site) with position C, footprint, height, roof and appearance D and the event’s date grade. The San Cassiano site is open from 1846 to 1913 after its 1812 demolition.",
   "fenice": "The La Fenice stage house wall takes height C from OSM way 813451654 v1, as its record states.",
   "open-roofs": "In 1997 and Today an outline that OpenStreetMap tags as a roof (building=roof or building:part=roof, matched or containing) is drawn as a roof on open supports: the wall keeps only the top 0.5 m, and the note says the supports are not drawn.",
-  "register-floors": "scripts/period_city/parcels_1846.py takes the floors that the 1808 register names as a minimum: the highest named floor plus one levels, with the public passage as the ground level under a sottoportico. The parcel export, the 1500 and c. 1729 block exports and the c. 1200 and c. 1346 exports (capped by the 1500 estimate) were rebuilt.",
+  "register-floors": "scripts/period_city/parcels_1846.py takes the floors that the 1808 register names as a minimum: the highest named floor plus one levels, with the public passage as the ground level under a sottoportico. The parcel export, the 1500 and c. 1729 block exports and the c. 1200 and c. 1346 exports (capped by the 1500 estimate) were rebuilt. sameCause.register-floors lists the walls of 1500–1913 and the c. 1200 and c. 1346 export features whose height rose.",
   "market-appearance": "The 1913 Stalon and wholesale loggia, and their 1997 volumes, grade appearance C (data/district-work/final-review-regrades.json, src/san-polo-market-1997.js).",
-  "san-rocco": "The San Rocco drum stops at 21.5 m and a tapered metal cap of the tagged 4.5 m rises to 26 m (OSM way 815455016 v2, roof:shape dome). The curvature is not modelled.",
+  "san-rocco": "The San Rocco drum stops at 21.5 m and a tapered metal cap of the tagged 4.5 m rises to 26 m (OSM way 815455016 v2, roof:shape dome). The curvature is not modelled. A click on the cap opens its own evidence in 1997 and Today (src/engraving.js, e2e/san-rocco-dome.spec.js).",
   "c1200-palaces": "Ca’ Barzizza, Ca’ Businello and Ca’ Donà-Dolcetti stand in c. 1346 only (data/period-city/medieval-edges.json); the c. 1200 landmarks and block export were rebuilt. The changes list every c. 1200 export feature that the rebuild added or removed, including those that follow the raised 1500 estimates, which cap the medieval storeys.",
   "canopy": "The 1884 iron canopy’s roof stands at the record’s 6 m over open sides in c. 1886 (base 5.5 m); the ground tint stays.",
   "giudecca-checked": "Retired in the edition named, from the outlines the final review checked against the registered plan (data/period-city/giudecca-plan-retirements.json).",
@@ -8216,7 +8216,7 @@
    "entry": "bakeCorrections[0]",
    "cause": "san-giorgio-church",
    "outcome": "applied",
-   "detail": "From c. 1729 the walls inside Palladio’s church outline (OSM way 138804537) take date C and cite san-giorgio-maggiore-church. The campanile takes its own event, san-giorgio-campanile-rebuilt (Levi 1890: the earlier tower fell in 1774, the present one was completed on 24 December 1791): in c. 1729 its outline stands in for the earlier tower (footprint, height, roof and appearance D); from 1846 it is dated B, and the 1913 walls kept for the card and frontage keep their massing with that date.",
+   "detail": "From c. 1729 the walls inside Palladio’s church outline (OSM way 138804537) take date C and cite san-giorgio-maggiore-church. The campanile takes its own event, san-giorgio-campanile-rebuilt (Levi 1890: the earlier tower fell in 1774, the present one was completed on 24 December 1791): Levi describes the earlier tower as a tall pointed tower with four bays and identifies it in the 1500 view, but gives no height or footprint, so in c. 1729 the present outline stands in for it (footprint, height, roof and appearance D). From 1846 it is dated B; its appearance stays D through 1913, because Levi notes nineteenth-century alterations without describing them, and the 1913 walls kept for the card and frontage keep their massing with that date. sameCause.san-giorgio-church lists every wall that gains one of the two events.",
    "changes": [
     [
      "osm-1388006700-8b09422820375b29",
@@ -8270,7 +8270,7 @@
      "osm-3978244592-6130e9187370a4aa",
      "1846–c1886",
      "71 m period-city-typology CCCCDD",
-     "71 m period-city-typology CCCCCB"
+     "71 m period-city-typology CCCCDB"
     ],
     [
      "osm-3978244592-6130e9187370a4aa",
@@ -8288,7 +8288,7 @@
      "osm-7772233822-b93d68e722cba9d2",
      "1846–c1886",
      "51 m period-city-typology CCCCDD",
-     "51 m period-city-typology CCCCCB"
+     "51 m period-city-typology CCCCDB"
     ],
     [
      "osm-7772233822-b93d68e722cba9d2",
@@ -8998,7 +8998,7 @@
    "entryId": "register-floor-heights",
    "cause": "register-floors",
    "outcome": "applied",
-   "detail": "scripts/period_city/parcels_1846.py takes the floors that the 1808 register names as a minimum: the highest named floor plus one levels, with the public passage as the ground level under a sottoportico. The parcel export, the 1500 and c. 1729 block exports and the c. 1200 and c. 1346 exports (capped by the 1500 estimate) were rebuilt.",
+   "detail": "scripts/period_city/parcels_1846.py takes the floors that the 1808 register names as a minimum: the highest named floor plus one levels, with the public passage as the ground level under a sottoportico. The parcel export, the 1500 and c. 1729 block exports and the c. 1200 and c. 1346 exports (capped by the 1500 estimate) were rebuilt. sameCause.register-floors lists the walls of 1500–1913 and the c. 1200 and c. 1346 export features whose height rose.",
    "changes": [
     [
      "roof-epfl1808-15054-block-125449642613b844",
@@ -9908,7 +9908,7 @@
    "entryId": "register-floor-heights",
    "cause": "register-floors",
    "outcome": "applied",
-   "detail": "scripts/period_city/parcels_1846.py takes the floors that the 1808 register names as a minimum: the highest named floor plus one levels, with the public passage as the ground level under a sottoportico. The parcel export, the 1500 and c. 1729 block exports and the c. 1200 and c. 1346 exports (capped by the 1500 estimate) were rebuilt.",
+   "detail": "scripts/period_city/parcels_1846.py takes the floors that the 1808 register names as a minimum: the highest named floor plus one levels, with the public passage as the ground level under a sottoportico. The parcel export, the 1500 and c. 1729 block exports and the c. 1200 and c. 1346 exports (capped by the 1500 estimate) were rebuilt. sameCause.register-floors lists the walls of 1500–1913 and the c. 1200 and c. 1346 export features whose height rose.",
    "changes": [
     [
      "epfl1808-14804",
@@ -11304,7 +11304,7 @@
    "entryId": "register-floor-heights",
    "cause": "register-floors",
    "outcome": "applied",
-   "detail": "scripts/period_city/parcels_1846.py takes the floors that the 1808 register names as a minimum: the highest named floor plus one levels, with the public passage as the ground level under a sottoportico. The parcel export, the 1500 and c. 1729 block exports and the c. 1200 and c. 1346 exports (capped by the 1500 estimate) were rebuilt.",
+   "detail": "scripts/period_city/parcels_1846.py takes the floors that the 1808 register names as a minimum: the highest named floor plus one levels, with the public passage as the ground level under a sottoportico. The parcel export, the 1500 and c. 1729 block exports and the c. 1200 and c. 1346 exports (capped by the 1500 estimate) were rebuilt. sameCause.register-floors lists the walls of 1500–1913 and the c. 1200 and c. 1346 export features whose height rose.",
    "changes": [
     [
      "epfl1808-14804",
@@ -12722,7 +12722,7 @@
    "entryId": "san-rocco-dome",
    "cause": "san-rocco",
    "outcome": "applied",
-   "detail": "The San Rocco drum stops at 21.5 m and a tapered metal cap of the tagged 4.5 m rises to 26 m (OSM way 815455016 v2, roof:shape dome). The curvature is not modelled.",
+   "detail": "The San Rocco drum stops at 21.5 m and a tapered metal cap of the tagged 4.5 m rises to 26 m (OSM way 815455016 v2, roof:shape dome). The curvature is not modelled. A click on the cap opens its own evidence in 1997 and Today (src/engraving.js, e2e/san-rocco-dome.spec.js).",
    "changes": [
     [
      "osm-1388430950-e98c7e7b8d7dc461",
@@ -13478,7 +13478,7 @@
    "entryId": "register-floor-heights",
    "cause": "register-floors",
    "outcome": "applied",
-   "detail": "scripts/period_city/parcels_1846.py takes the floors that the 1808 register names as a minimum: the highest named floor plus one levels, with the public passage as the ground level under a sottoportico. The parcel export, the 1500 and c. 1729 block exports and the c. 1200 and c. 1346 exports (capped by the 1500 estimate) were rebuilt.",
+   "detail": "scripts/period_city/parcels_1846.py takes the floors that the 1808 register names as a minimum: the highest named floor plus one levels, with the public passage as the ground level under a sottoportico. The parcel export, the 1500 and c. 1729 block exports and the c. 1200 and c. 1346 exports (capped by the 1500 estimate) were rebuilt. sameCause.register-floors lists the walls of 1500–1913 and the c. 1200 and c. 1346 export features whose height rose.",
    "changes": [
     [
      "roof-epfl1808-14997-block-fe7418cf553bcc70",
@@ -15996,7 +15996,7 @@
    "entryId": "register-floor-heights",
    "cause": "register-floors",
    "outcome": "applied",
-   "detail": "scripts/period_city/parcels_1846.py takes the floors that the 1808 register names as a minimum: the highest named floor plus one levels, with the public passage as the ground level under a sottoportico. The parcel export, the 1500 and c. 1729 block exports and the c. 1200 and c. 1346 exports (capped by the 1500 estimate) were rebuilt.",
+   "detail": "scripts/period_city/parcels_1846.py takes the floors that the 1808 register names as a minimum: the highest named floor plus one levels, with the public passage as the ground level under a sottoportico. The parcel export, the 1500 and c. 1729 block exports and the c. 1200 and c. 1346 exports (capped by the 1500 estimate) were rebuilt. sameCause.register-floors lists the walls of 1500–1913 and the c. 1200 and c. 1346 export features whose height rose.",
    "changes": [
     [
      "epfl1808-14804",
@@ -17392,7 +17392,7 @@
    "entryId": "register-floor-heights",
    "cause": "register-floors",
    "outcome": "applied",
-   "detail": "scripts/period_city/parcels_1846.py takes the floors that the 1808 register names as a minimum: the highest named floor plus one levels, with the public passage as the ground level under a sottoportico. The parcel export, the 1500 and c. 1729 block exports and the c. 1200 and c. 1346 exports (capped by the 1500 estimate) were rebuilt.",
+   "detail": "scripts/period_city/parcels_1846.py takes the floors that the 1808 register names as a minimum: the highest named floor plus one levels, with the public passage as the ground level under a sottoportico. The parcel export, the 1500 and c. 1729 block exports and the c. 1200 and c. 1346 exports (capped by the 1500 estimate) were rebuilt. sameCause.register-floors lists the walls of 1500–1913 and the c. 1200 and c. 1346 export features whose height rose.",
    "changes": [
     [
      "epfl1808-14804",
@@ -18804,7 +18804,7 @@
    "entryId": "san-rocco-dome",
    "cause": "san-rocco",
    "outcome": "applied",
-   "detail": "The San Rocco drum stops at 21.5 m and a tapered metal cap of the tagged 4.5 m rises to 26 m (OSM way 815455016 v2, roof:shape dome). The curvature is not modelled.",
+   "detail": "The San Rocco drum stops at 21.5 m and a tapered metal cap of the tagged 4.5 m rises to 26 m (OSM way 815455016 v2, roof:shape dome). The curvature is not modelled. A click on the cap opens its own evidence in 1997 and Today (src/engraving.js, e2e/san-rocco-dome.spec.js).",
    "changes": [
     [
      "osm-1388430950-e98c7e7b8d7dc461",
@@ -21237,6 +21237,263 @@
    ]
   },
   "register-floors": {
+   "c1346": [
+    "c1346-epfl1808-10157-block-53c409c429e2ba66",
+    "c1346-epfl1808-10211-block-48fa43e32311e228",
+    "c1346-epfl1808-10212-block-48fa43e32311e228",
+    "c1346-epfl1808-10213-block-48fa43e32311e228",
+    "c1346-epfl1808-10215-block-48fa43e32311e228",
+    "c1346-epfl1808-10216-block-48fa43e32311e228",
+    "c1346-epfl1808-10217-block-48fa43e32311e228",
+    "c1346-epfl1808-10226-block-48fa43e32311e228",
+    "c1346-epfl1808-10230-block-48fa43e32311e228",
+    "c1346-epfl1808-10238-block-b0745c6316a5b200",
+    "c1346-epfl1808-10239-block-b0745c6316a5b200",
+    "c1346-epfl1808-1024-block-c84b6ae1bad274c8",
+    "c1346-epfl1808-10241-block-b0745c6316a5b200",
+    "c1346-epfl1808-10259-block-98fc6acc20c7eb34",
+    "c1346-epfl1808-10260-block-98fc6acc20c7eb34",
+    "c1346-epfl1808-10283-block-98fc6acc20c7eb34",
+    "c1346-epfl1808-10309-block-d007e5cec2f7287e",
+    "c1346-epfl1808-10379-block-21530260538e325b",
+    "c1346-epfl1808-10382-block-d7adcd09c5778797",
+    "c1346-epfl1808-10384-block-d7adcd09c5778797",
+    "c1346-epfl1808-10386-block-d7adcd09c5778797",
+    "c1346-epfl1808-10388-block-d7adcd09c5778797",
+    "c1346-epfl1808-10388-way-20873-block-d7adcd09c5778797",
+    "c1346-epfl1808-10389-block-d7adcd09c5778797",
+    "c1346-epfl1808-1046-block-c84b6ae1bad274c8",
+    "c1346-epfl1808-1047-block-865545f7c7981975",
+    "c1346-epfl1808-1057-block-c84b6ae1bad274c8",
+    "c1346-epfl1808-1062-block-865545f7c7981975",
+    "c1346-epfl1808-1064-block-865545f7c7981975",
+    "c1346-epfl1808-1068-block-c84b6ae1bad274c8",
+    "c1346-epfl1808-10740-block-98fc6acc20c7eb34",
+    "c1346-epfl1808-10741-block-c649657539742614",
+    "c1346-epfl1808-10742-block-c649657539742614",
+    "c1346-epfl1808-10746-block-c649657539742614",
+    "c1346-epfl1808-10748-block-c649657539742614",
+    "c1346-epfl1808-10763-block-c649657539742614",
+    "c1346-epfl1808-10769-block-7b48cde070dea732",
+    "c1346-epfl1808-10770-block-7b48cde070dea732",
+    "c1346-epfl1808-10772-block-7b48cde070dea732",
+    "c1346-epfl1808-10784-block-2674fde3df435d09",
+    "c1346-epfl1808-10786-block-2674fde3df435d09",
+    "c1346-epfl1808-10787-block-2674fde3df435d09",
+    "c1346-epfl1808-10788-block-2674fde3df435d09",
+    "c1346-epfl1808-10790-way-14517-block-2674fde3df435d09",
+    "c1346-epfl1808-10794-block-e2c81738cf1f66c4",
+    "c1346-epfl1808-10797-block-e2c81738cf1f66c4",
+    "c1346-epfl1808-10798-block-e2c81738cf1f66c4",
+    "c1346-epfl1808-10799-block-e2c81738cf1f66c4",
+    "c1346-epfl1808-10802-block-e2c81738cf1f66c4",
+    "c1346-epfl1808-10807-block-e2c81738cf1f66c4",
+    "c1346-epfl1808-10808-block-e2c81738cf1f66c4",
+    "c1346-epfl1808-10812-block-e2c81738cf1f66c4",
+    "c1346-epfl1808-10831-block-2674fde3df435d09",
+    "c1346-epfl1808-10847-block-2674fde3df435d09",
+    "c1346-epfl1808-10861-block-133cb7bbcefb8251",
+    "c1346-epfl1808-1109-block-21197c453c895ce6",
+    "c1346-epfl1808-1124-block-24a09047457a0416",
+    "c1346-epfl1808-11242-block-5531eed3bd8b2cc2",
+    "c1346-epfl1808-11244-block-5531eed3bd8b2cc2",
+    "c1346-epfl1808-11252-block-5531eed3bd8b2cc2",
+    "c1346-epfl1808-11253-block-5531eed3bd8b2cc2",
+    "c1346-epfl1808-11295-way-30906-block-5afc733a599b67c4",
+    "c1346-epfl1808-11297-way-22002-block-5afc733a599b67c4",
+    "c1346-epfl1808-11298-block-5afc733a599b67c4",
+    "c1346-epfl1808-11318-block-748f3b70bce0069d",
+    "c1346-epfl1808-11319-block-748f3b70bce0069d",
+    "c1346-epfl1808-11364-block-0daaa7f33d08d9c6",
+    "c1346-epfl1808-1150-block-24a09047457a0416",
+    "c1346-epfl1808-11581-block-820a3a4f60a0ceeb",
+    "c1346-epfl1808-11582-block-820a3a4f60a0ceeb",
+    "c1346-epfl1808-1159-block-102a3c489b843719",
+    "c1346-epfl1808-1238-block-24a09047457a0416",
+    "c1346-epfl1808-12466-block-b0993cf24b8fd902",
+    "c1346-epfl1808-1249-block-24a09047457a0416",
+    "c1346-epfl1808-1255-block-24a09047457a0416",
+    "c1346-epfl1808-1274-block-5b16a93701a99173",
+    "c1346-epfl1808-1276-block-5b16a93701a99173",
+    "c1346-epfl1808-1282-block-5b16a93701a99173",
+    "c1346-epfl1808-1292-block-5b16a93701a99173",
+    "c1346-epfl1808-1293-block-5b16a93701a99173",
+    "c1346-epfl1808-1297-way-16029-block-5b16a93701a99173",
+    "c1346-epfl1808-13711-block-fa059b645c35bc75",
+    "c1346-epfl1808-13713-block-fa059b645c35bc75",
+    "c1346-epfl1808-1391-block-c84b6ae1bad274c8",
+    "c1346-epfl1808-1402-block-c84b6ae1bad274c8",
+    "c1346-epfl1808-14091-block-cff588b983864e86",
+    "c1346-epfl1808-14092-block-cff588b983864e86",
+    "c1346-epfl1808-14102-block-cff588b983864e86",
+    "c1346-epfl1808-14103-block-cff588b983864e86",
+    "c1346-epfl1808-1411-block-cfdbfeab8f068600",
+    "c1346-epfl1808-1412-block-cfdbfeab8f068600",
+    "c1346-epfl1808-14124-block-cff588b983864e86",
+    "c1346-epfl1808-1413-block-c84b6ae1bad274c8",
+    "c1346-epfl1808-1426-block-abc3d3b02217a04b",
+    "c1346-epfl1808-1441-block-cf4ab549d1d510f0",
+    "c1346-epfl1808-14804-block-ee1d0959dec3ac30",
+    "c1346-epfl1808-14805-block-ee1d0959dec3ac30",
+    "c1346-epfl1808-14806-block-ee1d0959dec3ac30",
+    "c1346-epfl1808-14808-block-ee1d0959dec3ac30",
+    "c1346-epfl1808-14889-block-cbeb7e870fb4b0da",
+    "c1346-epfl1808-14894-block-cbeb7e870fb4b0da",
+    "c1346-epfl1808-14898-block-cbeb7e870fb4b0da",
+    "c1346-epfl1808-14997-block-fe7418cf553bcc70",
+    "c1346-epfl1808-15004-block-fe7418cf553bcc70",
+    "c1346-epfl1808-15005-block-fe7418cf553bcc70",
+    "c1346-epfl1808-15018-block-28a8f746b1677e92",
+    "c1346-epfl1808-15020-block-28a8f746b1677e92",
+    "c1346-epfl1808-15021-block-28a8f746b1677e92",
+    "c1346-epfl1808-15037-block-28a8f746b1677e92",
+    "c1346-epfl1808-15038-block-28a8f746b1677e92",
+    "c1346-epfl1808-15044-block-3cd3594ab6826f3c",
+    "c1346-epfl1808-15050-block-3cd3594ab6826f3c",
+    "c1346-epfl1808-15145-block-657c589758876ab0",
+    "c1346-epfl1808-15147-block-657c589758876ab0",
+    "c1346-epfl1808-15153-block-657c589758876ab0",
+    "c1346-epfl1808-15183-block-f15d632176f8af9f",
+    "c1346-epfl1808-15196-block-f15d632176f8af9f",
+    "c1346-epfl1808-15211-block-f15d632176f8af9f",
+    "c1346-epfl1808-15506-way-16793-block-46903590f6589556",
+    "c1346-epfl1808-15527-block-46903590f6589556",
+    "c1346-epfl1808-15565-block-46903590f6589556",
+    "c1346-epfl1808-15566-block-46903590f6589556",
+    "c1346-epfl1808-15578-block-553bef1b771dffe5",
+    "c1346-epfl1808-15587-block-510ae7f7b7747451",
+    "c1346-epfl1808-15589-block-926fb179f0917d46",
+    "c1346-epfl1808-15594-block-926fb179f0917d46",
+    "c1346-epfl1808-15595-block-926fb179f0917d46",
+    "c1346-epfl1808-15601-block-926fb179f0917d46",
+    "c1346-epfl1808-15601-way-16895-block-926fb179f0917d46",
+    "c1346-epfl1808-15923-way-16133-block-f38dc65e40c01115",
+    "c1346-epfl1808-15928-block-afa443797d10160c",
+    "c1346-epfl1808-163-block-926fb179f0917d46",
+    "c1346-epfl1808-1720-block-9e641de7d9b814c2",
+    "c1346-epfl1808-178-block-41af33dedabed275",
+    "c1346-epfl1808-198-block-41af33dedabed275",
+    "c1346-epfl1808-199-block-41af33dedabed275",
+    "c1346-epfl1808-2021-block-4acae3dfe51720a0",
+    "c1346-epfl1808-2022-block-4acae3dfe51720a0",
+    "c1346-epfl1808-2023-block-4acae3dfe51720a0",
+    "c1346-epfl1808-204-block-41af33dedabed275",
+    "c1346-epfl1808-2049-block-fb129d0a1e011c01",
+    "c1346-epfl1808-2051-block-fb129d0a1e011c01",
+    "c1346-epfl1808-2086-block-a69e196e303b1418",
+    "c1346-epfl1808-2088-block-a69e196e303b1418",
+    "c1346-epfl1808-211-block-1d986288daf57f9d",
+    "c1346-epfl1808-218-block-1d986288daf57f9d",
+    "c1346-epfl1808-223-block-1d986288daf57f9d",
+    "c1346-epfl1808-2301-block-518f5528d70a59a4",
+    "c1346-epfl1808-242-block-1d986288daf57f9d",
+    "c1346-epfl1808-251-block-1d986288daf57f9d",
+    "c1346-epfl1808-253-block-1d986288daf57f9d",
+    "c1346-epfl1808-254-block-1d986288daf57f9d",
+    "c1346-epfl1808-260-block-1d986288daf57f9d",
+    "c1346-epfl1808-280-block-0bae5f00d591016e",
+    "c1346-epfl1808-311-block-df4c5040a96edc4f",
+    "c1346-epfl1808-318-block-5085ca1a55a1e91f",
+    "c1346-epfl1808-321-block-5085ca1a55a1e91f",
+    "c1346-epfl1808-327-block-2943e3b41e8f9a1d",
+    "c1346-epfl1808-336-block-0bae5f00d591016e",
+    "c1346-epfl1808-352-block-32423bc9042c5dc2",
+    "c1346-epfl1808-353-block-32423bc9042c5dc2",
+    "c1346-epfl1808-368-block-cb9df46d83f8c5e0",
+    "c1346-epfl1808-371-block-efdf79ba3eb765a4",
+    "c1346-epfl1808-372-block-efdf79ba3eb765a4",
+    "c1346-epfl1808-3877-block-4fea46dbb9eafb89",
+    "c1346-epfl1808-3880-block-4fea46dbb9eafb89",
+    "c1346-epfl1808-3886-block-4fea46dbb9eafb89",
+    "c1346-epfl1808-3888-block-4fea46dbb9eafb89",
+    "c1346-epfl1808-390-block-efdf79ba3eb765a4",
+    "c1346-epfl1808-4129-block-033179454f54b2ca",
+    "c1346-epfl1808-422-block-03dd8dfac1380e3b",
+    "c1346-epfl1808-4289-block-8cd96d86396908a0",
+    "c1346-epfl1808-4343-block-8cd96d86396908a0",
+    "c1346-epfl1808-4487-block-db7a6b2f6c0139e9",
+    "c1346-epfl1808-4607-block-ccd7fa428a30f99a",
+    "c1346-epfl1808-510-block-f14bf780009951b5",
+    "c1346-epfl1808-521-block-fd5d16ef0eb9533c",
+    "c1346-epfl1808-523-block-fd5d16ef0eb9533c",
+    "c1346-epfl1808-523-way-15456-block-fd5d16ef0eb9533c",
+    "c1346-epfl1808-544-block-6f26dd7aa84e3a59",
+    "c1346-epfl1808-585-block-0cb92696d637f4ee",
+    "c1346-epfl1808-598-block-ad739228c7160b9e",
+    "c1346-epfl1808-599-block-ad739228c7160b9e",
+    "c1346-epfl1808-618-block-20592a840753c7ee",
+    "c1346-epfl1808-625-block-20592a840753c7ee",
+    "c1346-epfl1808-626-block-20592a840753c7ee",
+    "c1346-epfl1808-628-block-20592a840753c7ee",
+    "c1346-epfl1808-6413-block-60f3e544a48ee1d2",
+    "c1346-epfl1808-652-block-9f7eaf2f7652d648",
+    "c1346-epfl1808-662-block-9f7eaf2f7652d648",
+    "c1346-epfl1808-6702-block-5ddc519582767452",
+    "c1346-epfl1808-6703-block-5ddc519582767452",
+    "c1346-epfl1808-6705-block-5ddc519582767452",
+    "c1346-epfl1808-6708-block-5ddc519582767452",
+    "c1346-epfl1808-6709-block-5ddc519582767452",
+    "c1346-epfl1808-6710-block-5ddc519582767452",
+    "c1346-epfl1808-6711-block-5ddc519582767452",
+    "c1346-epfl1808-6713-block-5ddc519582767452",
+    "c1346-epfl1808-6714-block-5ddc519582767452",
+    "c1346-epfl1808-6719-block-993f3b19c9c87a55",
+    "c1346-epfl1808-6769-block-638ac58879668b99",
+    "c1346-epfl1808-6775-block-638ac58879668b99",
+    "c1346-epfl1808-6848-block-638ac58879668b99",
+    "c1346-epfl1808-6848-way-12615-block-638ac58879668b99",
+    "c1346-epfl1808-6849-block-638ac58879668b99",
+    "c1346-epfl1808-6855-block-76d39ce923514544",
+    "c1346-epfl1808-6856-block-76d39ce923514544",
+    "c1346-epfl1808-693-block-c896f184745a11c3",
+    "c1346-epfl1808-694-block-c896f184745a11c3",
+    "c1346-epfl1808-695-block-c896f184745a11c3",
+    "c1346-epfl1808-71-block-da4885b2ab791570",
+    "c1346-epfl1808-7161-block-309439bb4d0235bd",
+    "c1346-epfl1808-728-block-30584c2d122bfce7",
+    "c1346-epfl1808-729-block-30584c2d122bfce7",
+    "c1346-epfl1808-7293-block-828bba769e19bca5",
+    "c1346-epfl1808-73-block-da4885b2ab791570",
+    "c1346-epfl1808-732-block-30584c2d122bfce7",
+    "c1346-epfl1808-733-block-30584c2d122bfce7",
+    "c1346-epfl1808-736-block-30584c2d122bfce7",
+    "c1346-epfl1808-74-block-da4885b2ab791570",
+    "c1346-epfl1808-7435-block-eacd7be8f8c80e87",
+    "c1346-epfl1808-746-block-c84b6ae1bad274c8",
+    "c1346-epfl1808-755-block-57221803a2654cf2",
+    "c1346-epfl1808-757-block-c84b6ae1bad274c8",
+    "c1346-epfl1808-7872-block-e1b578ae07130f05",
+    "c1346-epfl1808-7880-block-e1b578ae07130f05",
+    "c1346-epfl1808-7885-block-e1b578ae07130f05",
+    "c1346-epfl1808-836-block-20738e272d50e61f",
+    "c1346-epfl1808-8470-block-91d0c2cfa27faccd",
+    "c1346-epfl1808-848-block-3b4742acd68f5d68",
+    "c1346-epfl1808-8518-block-b4cbace4a81e975b",
+    "c1346-epfl1808-854-block-b6b3fdadfe82b7ca",
+    "c1346-epfl1808-859-block-b6b3fdadfe82b7ca",
+    "c1346-epfl1808-859-way-16196-block-b6b3fdadfe82b7ca",
+    "c1346-epfl1808-861-block-b6b3fdadfe82b7ca",
+    "c1346-epfl1808-861-way-16179-block-b6b3fdadfe82b7ca",
+    "c1346-epfl1808-8614-block-39d5b2c55f746ee1",
+    "c1346-epfl1808-8618-block-39d5b2c55f746ee1",
+    "c1346-epfl1808-8621-block-39d5b2c55f746ee1",
+    "c1346-epfl1808-894-block-f38dc65e40c01115",
+    "c1346-epfl1808-903-block-f38dc65e40c01115",
+    "c1346-epfl1808-920-block-ac70a3fbc9d02149",
+    "c1346-epfl1808-921-block-ac70a3fbc9d02149",
+    "c1346-epfl1808-922-block-ac70a3fbc9d02149",
+    "c1346-epfl1808-9271-block-2ee44d521aa84fe8",
+    "c1346-epfl1808-9273-block-2ee44d521aa84fe8",
+    "c1346-epfl1808-9318-block-8f106310be4c2091",
+    "c1346-epfl1808-9380-block-1006622cfc3e69aa",
+    "c1346-epfl1808-9382-block-1006622cfc3e69aa",
+    "c1346-epfl1808-9384-block-1006622cfc3e69aa",
+    "c1346-epfl1808-9386-block-1006622cfc3e69aa",
+    "c1346-epfl1808-9389-way-3358-block-1006622cfc3e69aa",
+    "c1346-epfl1808-979-block-c84b6ae1bad274c8",
+    "c1346-epfl1808-9883-block-3d4260a18b24bd79",
+    "c1346-epfl1808-994-block-e789e1206c36bfc7"
+   ],
    "1500": [
     "roof-epfl1808-10009-block-80b3c927c3639701",
     "roof-epfl1808-10040-block-95b9d7bfac9175a5",
@@ -30568,6 +30825,142 @@
     "epfl1808-9816"
    ]
   },
+  "san-giorgio-church": {
+   "c1729": [
+    "osm-1388006700-8b09422820375b29",
+    "osm-19270230-e0488ca1826dfc21",
+    "osm-21069800-3e5420b3efe3afea",
+    "osm-21069800-de9bc59829ab9bbc",
+    "osm-21069800-f3b950f125753f8f",
+    "osm-3321261780-1d22f60ff9c73dca",
+    "osm-3978244572-8ab09659980134bc",
+    "osm-3978244582-ff984173b2dd1d17",
+    "osm-3978244592-6130e9187370a4aa",
+    "osm-4492680980-a08051cdb38097a2",
+    "osm-7772233822-b93d68e722cba9d2",
+    "osm-8136074602-942f7fd35913417e",
+    "osm-8136074620-274cb794dee9ebe2",
+    "osm-8136074620-37c1bc75d17e1206",
+    "osm-8136074620-5c1b3bcba04f4b69",
+    "osm-8136074620-beb6535859b1644b",
+    "osm-8136074620-e6ce0923b88abd33",
+    "osm-8136074632-33c2b8a4639a48fc",
+    "osm-8136074632-5e5380cbdfa68671",
+    "osm-8136074632-93395ba14997830e",
+    "osm-8136074632-c1565ce5798a3966",
+    "osm-8136074632-ca8bc0a673806c1d",
+    "osm-8136074632-d3ba657a37021230",
+    "osm-8136074632-de838c3123425417",
+    "osm-8139642472-8a8c02dcbd31dc34"
+   ],
+   "1846": [
+    "osm-1388006700-8b09422820375b29",
+    "osm-19270230-e0488ca1826dfc21",
+    "osm-21069800-3e5420b3efe3afea",
+    "osm-21069800-de9bc59829ab9bbc",
+    "osm-21069800-f3b950f125753f8f",
+    "osm-3321261780-1d22f60ff9c73dca",
+    "osm-3978244572-8ab09659980134bc",
+    "osm-3978244582-ff984173b2dd1d17",
+    "osm-3978244592-6130e9187370a4aa",
+    "osm-4492680980-a08051cdb38097a2",
+    "osm-7772233822-b93d68e722cba9d2",
+    "osm-8136074602-942f7fd35913417e",
+    "osm-8136074620-274cb794dee9ebe2",
+    "osm-8136074620-37c1bc75d17e1206",
+    "osm-8136074620-5c1b3bcba04f4b69",
+    "osm-8136074620-beb6535859b1644b",
+    "osm-8136074620-e6ce0923b88abd33",
+    "osm-8136074632-33c2b8a4639a48fc",
+    "osm-8136074632-5e5380cbdfa68671",
+    "osm-8136074632-93395ba14997830e",
+    "osm-8136074632-c1565ce5798a3966",
+    "osm-8136074632-ca8bc0a673806c1d",
+    "osm-8136074632-d3ba657a37021230",
+    "osm-8136074632-de838c3123425417",
+    "osm-8139642472-8a8c02dcbd31dc34"
+   ],
+   "c1863": [
+    "osm-1388006700-8b09422820375b29",
+    "osm-19270230-e0488ca1826dfc21",
+    "osm-21069800-3e5420b3efe3afea",
+    "osm-21069800-de9bc59829ab9bbc",
+    "osm-21069800-f3b950f125753f8f",
+    "osm-3321261780-1d22f60ff9c73dca",
+    "osm-3978244572-8ab09659980134bc",
+    "osm-3978244582-ff984173b2dd1d17",
+    "osm-3978244592-6130e9187370a4aa",
+    "osm-4492680980-a08051cdb38097a2",
+    "osm-7772233822-b93d68e722cba9d2",
+    "osm-8136074602-942f7fd35913417e",
+    "osm-8136074620-274cb794dee9ebe2",
+    "osm-8136074620-37c1bc75d17e1206",
+    "osm-8136074620-5c1b3bcba04f4b69",
+    "osm-8136074620-beb6535859b1644b",
+    "osm-8136074620-e6ce0923b88abd33",
+    "osm-8136074632-33c2b8a4639a48fc",
+    "osm-8136074632-5e5380cbdfa68671",
+    "osm-8136074632-93395ba14997830e",
+    "osm-8136074632-c1565ce5798a3966",
+    "osm-8136074632-ca8bc0a673806c1d",
+    "osm-8136074632-d3ba657a37021230",
+    "osm-8136074632-de838c3123425417",
+    "osm-8139642472-8a8c02dcbd31dc34"
+   ],
+   "c1886": [
+    "osm-1388006700-8b09422820375b29",
+    "osm-19270230-e0488ca1826dfc21",
+    "osm-21069800-3e5420b3efe3afea",
+    "osm-21069800-de9bc59829ab9bbc",
+    "osm-21069800-f3b950f125753f8f",
+    "osm-3321261780-1d22f60ff9c73dca",
+    "osm-3978244572-8ab09659980134bc",
+    "osm-3978244582-ff984173b2dd1d17",
+    "osm-3978244592-6130e9187370a4aa",
+    "osm-4492680980-a08051cdb38097a2",
+    "osm-7772233822-b93d68e722cba9d2",
+    "osm-8136074602-942f7fd35913417e",
+    "osm-8136074620-274cb794dee9ebe2",
+    "osm-8136074620-37c1bc75d17e1206",
+    "osm-8136074620-5c1b3bcba04f4b69",
+    "osm-8136074620-beb6535859b1644b",
+    "osm-8136074620-e6ce0923b88abd33",
+    "osm-8136074632-33c2b8a4639a48fc",
+    "osm-8136074632-5e5380cbdfa68671",
+    "osm-8136074632-93395ba14997830e",
+    "osm-8136074632-c1565ce5798a3966",
+    "osm-8136074632-ca8bc0a673806c1d",
+    "osm-8136074632-d3ba657a37021230",
+    "osm-8136074632-de838c3123425417",
+    "osm-8139642472-8a8c02dcbd31dc34"
+   ],
+   "1913": [
+    "osm-1388006700-8b09422820375b29",
+    "osm-19270230-e0488ca1826dfc21",
+    "osm-21069800-3e5420b3efe3afea",
+    "osm-21069800-de9bc59829ab9bbc",
+    "osm-21069800-f3b950f125753f8f",
+    "osm-3321261780-1d22f60ff9c73dca",
+    "osm-3978244572-8ab09659980134bc",
+    "osm-3978244592-6130e9187370a4aa",
+    "osm-4492680980-a08051cdb38097a2",
+    "osm-7772233822-b93d68e722cba9d2",
+    "osm-8136074602-942f7fd35913417e",
+    "osm-8136074620-274cb794dee9ebe2",
+    "osm-8136074620-37c1bc75d17e1206",
+    "osm-8136074620-5c1b3bcba04f4b69",
+    "osm-8136074620-beb6535859b1644b",
+    "osm-8136074620-e6ce0923b88abd33",
+    "osm-8136074632-33c2b8a4639a48fc",
+    "osm-8136074632-5e5380cbdfa68671",
+    "osm-8136074632-93395ba14997830e",
+    "osm-8136074632-c1565ce5798a3966",
+    "osm-8136074632-ca8bc0a673806c1d",
+    "osm-8136074632-d3ba657a37021230",
+    "osm-8136074632-de838c3123425417",
+    "osm-8139642472-8a8c02dcbd31dc34"
+   ]
+  },
   "small-structures": {
    "1500": [
     "osm-1388002230-b3768a21c19ed056",
@@ -30970,6 +31363,599 @@
     "osm-23827960-eed7f90a61eb9c9b",
     "osm-7917867120-57ee1f84c611cefc",
     "osm-7917867120-7ca9e46e02904374"
+   ]
+  }
+ },
+ "handoffs": {
+  "ev2": {
+   "source": "EV2 handoff ev2-for-i2.json and ev2-fill-cards.patch (PR #282)",
+   "rows": [
+    {
+     "index": 0,
+     "eventId": "rio-de-le-carampane-fill",
+     "field": "earliest",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": 1776,
+     "to": 1808,
+     "surface": [
+      "rio-de-le-carampane-fill-before",
+      "1808–1846 B"
+     ]
+    },
+    {
+     "index": 1,
+     "eventId": "rio-de-le-carampane-fill",
+     "field": "latest",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": 1847,
+     "to": 1846,
+     "surface": [
+      "rio-de-le-carampane-fill-before",
+      "1808–1846 B"
+     ]
+    },
+    {
+     "index": 2,
+     "eventId": "rio-de-le-carampane-fill",
+     "field": "dateGrade",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": "C",
+     "to": "B",
+     "surface": [
+      "rio-de-le-carampane-fill-before",
+      "1808–1846 B"
+     ]
+    },
+    {
+     "index": 3,
+     "eventId": "rio-de-le-carampane-fill",
+     "field": "dateNote",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": "see the handoff row",
+     "to": "see the handoff row",
+     "surface": [
+      "rio-de-le-carampane-fill-before",
+      "1808–1846 B"
+     ]
+    },
+    {
+     "index": 4,
+     "eventId": "rio-de-le-carampane-fill",
+     "field": "effectNote",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": "see the handoff row",
+     "to": "see the handoff row",
+     "surface": [
+      "rio-de-le-carampane-fill-before",
+      "1808–1846 B"
+     ]
+    },
+    {
+     "index": 5,
+     "eventId": "rio-de-le-carampane-fill",
+     "field": "secondarySources",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": "see the handoff row",
+     "to": "see the handoff row",
+     "surface": [
+      "rio-de-le-carampane-fill-before",
+      "1808–1846 B"
+     ]
+    },
+    {
+     "index": 6,
+     "eventId": "rio-de-san-silvestro-fill",
+     "field": "earliest",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": 1840,
+     "to": 1808,
+     "surface": [
+      "rio-de-san-silvestro-fill-before",
+      "1808–1846 B"
+     ]
+    },
+    {
+     "index": 7,
+     "eventId": "rio-de-san-silvestro-fill",
+     "field": "dateGrade",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": "C",
+     "to": "B",
+     "surface": [
+      "rio-de-san-silvestro-fill-before",
+      "1808–1846 B"
+     ]
+    },
+    {
+     "index": 8,
+     "eventId": "rio-de-san-silvestro-fill",
+     "field": "dateNote",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": "see the handoff row",
+     "to": "see the handoff row",
+     "surface": [
+      "rio-de-san-silvestro-fill-before",
+      "1808–1846 B"
+     ]
+    },
+    {
+     "index": 9,
+     "eventId": "rio-de-san-silvestro-fill",
+     "field": "effectNote",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": "see the handoff row",
+     "to": "see the handoff row",
+     "surface": [
+      "rio-de-san-silvestro-fill-before",
+      "1808–1846 B"
+     ]
+    },
+    {
+     "index": 10,
+     "eventId": "rio-de-san-silvestro-fill",
+     "field": "secondarySources",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": "see the handoff row",
+     "to": "see the handoff row",
+     "surface": [
+      "rio-de-san-silvestro-fill-before",
+      "1808–1846 B"
+     ]
+    },
+    {
+     "index": 11,
+     "eventId": "rio-de-sant-aponal-fill",
+     "field": "earliest",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": 1842,
+     "to": 1808,
+     "surface": [
+      "rio-de-sant-aponal-fill-before",
+      "1808–1846 B"
+     ]
+    },
+    {
+     "index": 12,
+     "eventId": "rio-de-sant-aponal-fill",
+     "field": "latest",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": 1842,
+     "to": 1846,
+     "surface": [
+      "rio-de-sant-aponal-fill-before",
+      "1808–1846 B"
+     ]
+    },
+    {
+     "index": 13,
+     "eventId": "rio-de-sant-aponal-fill",
+     "field": "dateGrade",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": "C",
+     "to": "B",
+     "surface": [
+      "rio-de-sant-aponal-fill-before",
+      "1808–1846 B"
+     ]
+    },
+    {
+     "index": 14,
+     "eventId": "rio-de-sant-aponal-fill",
+     "field": "dateNote",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": "see the handoff row",
+     "to": "see the handoff row",
+     "surface": [
+      "rio-de-sant-aponal-fill-before",
+      "1808–1846 B"
+     ]
+    },
+    {
+     "index": 15,
+     "eventId": "rio-de-sant-aponal-fill",
+     "field": "effectNote",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": null,
+     "to": "see the handoff row",
+     "surface": [
+      "rio-de-sant-aponal-fill-before",
+      "1808–1846 B"
+     ]
+    },
+    {
+     "index": 16,
+     "eventId": "rio-de-sant-aponal-fill",
+     "field": "secondarySources",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": "see the handoff row",
+     "to": "see the handoff row",
+     "surface": [
+      "rio-de-sant-aponal-fill-before",
+      "1808–1846 B"
+     ]
+    },
+    {
+     "index": 17,
+     "eventId": "rio-dei-nomboli-fill",
+     "field": "latest",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": 1818,
+     "to": 1846,
+     "surface": [
+      "rio-dei-nomboli-fill-before",
+      "1808–1846 B"
+     ]
+    },
+    {
+     "index": 18,
+     "eventId": "rio-dei-nomboli-fill",
+     "field": "dateGrade",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": "C",
+     "to": "B",
+     "surface": [
+      "rio-dei-nomboli-fill-before",
+      "1808–1846 B"
+     ]
+    },
+    {
+     "index": 19,
+     "eventId": "rio-dei-nomboli-fill",
+     "field": "dateNote",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": "see the handoff row",
+     "to": "see the handoff row",
+     "surface": [
+      "rio-dei-nomboli-fill-before",
+      "1808–1846 B"
+     ]
+    },
+    {
+     "index": 20,
+     "eventId": "rio-dei-nomboli-fill",
+     "field": "effectNote",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": null,
+     "to": "see the handoff row",
+     "surface": [
+      "rio-dei-nomboli-fill-before",
+      "1808–1846 B"
+     ]
+    },
+    {
+     "index": 21,
+     "eventId": "rio-dei-nomboli-fill",
+     "field": "secondarySources",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": "see the handoff row",
+     "to": "see the handoff row",
+     "surface": [
+      "rio-dei-nomboli-fill-before",
+      "1808–1846 B"
+     ]
+    },
+    {
+     "index": 22,
+     "eventId": "rio-de-l-isola-san-giacomo-fill",
+     "field": "earliest",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": 1968,
+     "to": 1966,
+     "surface": [
+      "rio-de-l-isola-san-giacomo-fill-before",
+      "1966–1968 C"
+     ]
+    },
+    {
+     "index": 23,
+     "eventId": "rio-de-l-isola-san-giacomo-fill",
+     "field": "dateNote",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": "see the handoff row",
+     "to": "see the handoff row",
+     "surface": [
+      "rio-de-l-isola-san-giacomo-fill-before",
+      "1966–1968 C"
+     ]
+    },
+    {
+     "index": 24,
+     "eventId": "rio-de-l-isola-san-giacomo-fill",
+     "field": "secondarySources",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": "see the handoff row",
+     "to": "see the handoff row",
+     "surface": [
+      "rio-de-l-isola-san-giacomo-fill-before",
+      "1966–1968 C"
+     ]
+    },
+    {
+     "index": 25,
+     "eventId": "rio-de-sant-andrea-piazzale-roma-fill",
+     "field": "earliest",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": 1933,
+     "to": 1913,
+     "surface": [
+      "rio-de-sant-andrea-piazzale-roma-fill-before",
+      "1913–1996 C"
+     ]
+    },
+    {
+     "index": 26,
+     "eventId": "rio-de-sant-andrea-piazzale-roma-fill",
+     "field": "latest",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": 1949,
+     "to": 1996,
+     "surface": [
+      "rio-de-sant-andrea-piazzale-roma-fill-before",
+      "1913–1996 C"
+     ]
+    },
+    {
+     "index": 27,
+     "eventId": "rio-de-sant-andrea-piazzale-roma-fill",
+     "field": "dateNote",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": "see the handoff row",
+     "to": "see the handoff row",
+     "surface": [
+      "rio-de-sant-andrea-piazzale-roma-fill-before",
+      "1913–1996 C"
+     ]
+    },
+    {
+     "index": 28,
+     "eventId": "rio-de-sant-andrea-piazzale-roma-fill",
+     "field": "effectNote",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": null,
+     "to": "see the handoff row",
+     "surface": [
+      "rio-de-sant-andrea-piazzale-roma-fill-before",
+      "1913–1996 C"
+     ]
+    },
+    {
+     "index": 29,
+     "eventId": "rio-de-sant-andrea-piazzale-roma-fill",
+     "field": "secondarySources",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": "see the handoff row",
+     "to": "see the handoff row",
+     "surface": [
+      "rio-de-sant-andrea-piazzale-roma-fill-before",
+      "1913–1996 C"
+     ]
+    },
+    {
+     "index": 30,
+     "eventId": "rialto-stone-bridge",
+     "field": "latest",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": 1592,
+     "to": 1591
+    },
+    {
+     "index": 31,
+     "eventId": "rialto-stone-bridge",
+     "field": "primaryRecord",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": null,
+     "to": "see the handoff row"
+    },
+    {
+     "index": 32,
+     "eventId": "rialto-stone-bridge",
+     "field": "primaryRecordMissing",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": "see the handoff row",
+     "to": "removed"
+    },
+    {
+     "index": 33,
+     "eventId": "rialto-stone-bridge",
+     "field": "secondarySources",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": "see the handoff row",
+     "to": "see the handoff row"
+    },
+    {
+     "index": 34,
+     "eventId": "rialto-stone-bridge",
+     "field": "dateGrade",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": "B",
+     "to": "A"
+    },
+    {
+     "index": 35,
+     "eventId": "rialto-stone-bridge",
+     "field": "dateNote",
+     "outcome": "applied",
+     "target": "data/period-city/events.json",
+     "from": "see the handoff row",
+     "to": "see the handoff row"
+    },
+    {
+     "index": 36,
+     "eventId": "fondamente-nove-sacche-filled",
+     "field": "scripts/period_city/bake.py · surface fondamente-nove-sacche-filled-before · footprint source (not an events.json field)",
+     "outcome": "applied",
+     "target": "scripts/period_city/bake.py",
+     "detail": "Already in this bake (entry fondamente-nove): the surface cites the 1500 woodcut (source 1500) for its footprint and names data/period-city/medieval-edges.json#fondamente-nove-band."
+    },
+    {
+     "index": 37,
+     "eventId": "rio-de-le-carampane-fill / rio-dei-nomboli-fill / rio-de-sant-aponal-fill",
+     "field": "geometryRef epfl-1808 polygons (flag only, no change requested here)",
+     "outcome": "applied",
+     "target": "scripts/period_city/bake.py (event_surfaces)",
+     "detail": "Applied citywide as a clip, not as the 12 m course buffer the flag measured: that buffer would drop all of the Sant’Andrea polygon (0% within 12 m of its course) and 89% of Barba Frutariol. A named 1808 polygon is now drawn less the water still open today, which was never filled. Sant’Aponal lies wholly off today’s water and is unchanged. Ten fills are trimmed; 31 m² of slivers on today’s land are dropped, and the kerbs their old edges drew inside open canals are gone. Each change gives the surface, its editions and its area in m² before and after.",
+     "changes": [
+      [
+       "rielo-del-forner-fill-before",
+       "1500–c1729",
+       732,
+       560
+      ],
+      [
+       "rio-barba-frutariol-fill-before",
+       "1500–c1729",
+       4133,
+       1398
+      ],
+      [
+       "rio-de-ca-canal-fill-before",
+       "1500–1846",
+       2413,
+       1763
+      ],
+      [
+       "rio-de-l-isola-san-giacomo-fill-before",
+       "1500–1913",
+       1339,
+       697
+      ],
+      [
+       "rio-de-la-crea-fill-before",
+       "1500–c1729",
+       323,
+       82
+      ],
+      [
+       "rio-de-le-carampane-fill-before",
+       "1500–c1729",
+       687,
+       530
+      ],
+      [
+       "rio-de-le-colonne-fill-before",
+       "1500–c1729",
+       1689,
+       456
+      ],
+      [
+       "rio-dei-nomboli-fill-before",
+       "1500–c1729",
+       813,
+       468
+      ],
+      [
+       "rio-dei-ognissanti-fill-before",
+       "1500–c1863",
+       1086,
+       662
+      ],
+      [
+       "rio-morto-farsetti-fill-before",
+       "1500–1913",
+       1995,
+       1203
+      ]
+     ]
+    },
+    {
+     "index": 38,
+     "eventId": "rio-de-le-carampane-fill / rio-de-san-silvestro-fill / rio-de-sant-aponal-fill / rio-dei-nomboli-fill / rio-de-l-isola-san-giacomo-fill / rio-de-sant-andrea-piazzale-roma-fill",
+     "field": "src/evidence-revisions.js and test/san-polo-final-review.test.js (reader, not events.json)",
+     "outcome": "applied",
+     "target": "src/evidence-revisions.js, test/san-polo-final-review.test.js",
+     "detail": "EV2’s fill-cards patch applied as its own commit; its test passes on this bake."
+    },
+    {
+     "index": 39,
+     "eventId": "docs/period-city-events.md",
+     "field": "text (docs, not events.json)",
+     "outcome": "applied",
+     "target": "docs/period-city-events.md"
+    },
+    {
+     "index": 40,
+     "eventId": "docs/period-city-events.md",
+     "field": "text (docs, not events.json)",
+     "outcome": "applied",
+     "target": "docs/period-city-events.md"
+    },
+    {
+     "index": 41,
+     "eventId": "docs/period-city-events.md",
+     "field": "text (docs, not events.json)",
+     "outcome": "applied",
+     "target": "docs/period-city-events.md"
+    },
+    {
+     "index": 42,
+     "eventId": "docs/period-city-events.md",
+     "field": "text (docs, not events.json)",
+     "outcome": "applied",
+     "target": "docs/period-city-events.md"
+    },
+    {
+     "index": 43,
+     "eventId": "docs/period-city-events.md",
+     "field": "text (docs, not events.json)",
+     "outcome": "applied",
+     "target": "docs/period-city-events.md"
+    },
+    {
+     "index": 44,
+     "eventId": "docs/period-city-events.md",
+     "field": "text (docs, not events.json)",
+     "outcome": "applied",
+     "target": "docs/period-city-events.md"
+    },
+    {
+     "index": 45,
+     "eventId": "docs/period-city-events.md",
+     "field": "text (docs, not events.json)",
+     "outcome": "applied",
+     "target": "docs/period-city-events.md"
+    },
+    {
+     "index": 46,
+     "eventId": "docs/period-city-events.md",
+     "field": "text (docs, not events.json)",
+     "outcome": "applied",
+     "target": "docs/period-city-events.md"
+    }
    ]
   }
  }

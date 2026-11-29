@@ -266,7 +266,7 @@ test('no ordinary wall keeps a placeholder height in 1500–Today outside the do
   for (const wall of typology) {
     // In 1500 the San Giorgio outlines stand in for the earlier complex, and in c. 1729 the campanile for the tower that
     // fell in 1774, so the site record grades their height D.
-    const proxy = /stand in for the earlier Benedictine complex|stands in for that earlier tower/
+    const proxy = /stand in for the earlier Benedictine complex|stands in for the earlier one/
       .test(tileEvidence.records[wall.evidence_id]?.note.en)
     assert.equal(wall.height_grade, proxy && wall.last <= 1 ? 'D' : 'C', wall.building_id)
     assert.ok(wall.last <= 5, wall.building_id)
