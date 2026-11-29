@@ -1,6 +1,6 @@
 # Rights of the distributed files
 
-This page lists the rights of every file the build distributes, for the owner's final check in [row 20 of the human-only actions](human-actions.md#actions). It groups the 2,083 files in `dist/collection-manifest.json` of the build at `f2c174c4`, made on 29 November 2026. The release candidate comes after the last bake (I4). Recount its manifest then, as [agent gap 13](release-status.md#gaps-an-agent-can-close-in-priority-order) asks. The groups only change if a new source is added.
+This page lists the rights of every file the build distributes, for the owner's final check in [row 20 of the human-only actions](human-actions.md#actions). It groups the 2,084 files in `dist/collection-manifest.json` of the build at `0dcb2c65`, made on 29 November 2026. The release candidate comes after the last bake (I4). Recount its manifest then, as [agent gap 13](release-status.md#gaps-an-agent-can-close-in-priority-order) asks. The groups only change if a new source is added.
 
 The terms come from the repository's own registries and credit files: [`cadastre/CREDITS.txt`](../public/cadastre/CREDITS.txt), [`modern/CREDITS.txt`](../public/modern/CREDITS.txt), [`data/surveys.json`](../data/surveys.json), [`data/tracing-publication.json`](../data/tracing-publication.json), the source records in [`src/evidence-sources.js`](../src/evidence-sources.js) and the evidence cards, the `rights` fields of the data packets, and `package-lock.json`. This page is not legal advice. **Reuse** is one of:
 
@@ -40,11 +40,11 @@ The terms come from the repository's own registries and credit files: [`cadastre
 | `modern/{9–14}/**`, `modern/CREDITS.txt` | 306 | Modern vector tiles for the city and lagoon | OpenFreeMap planet extract `20261115_080022_pt`, in the OpenMapTiles schema | ODbL 1.0 for OpenStreetMap data. The OpenMapTiles terms are not recorded in the repository. | © OpenStreetMap · OpenMapTiles · OpenFreeMap | Cleared for the data. Item 3. OpenMapTiles terms unverified, item 10. |
 | `modern/lagoon-context.geojson`, `.geojson.gz` | 2 | Muted lagoon context | Derived from the zoom 13 water tiles of the same extract | ODbL 1.0 | As above | Cleared. Item 3. |
 | `prints/1500-v1/{9–13}/**`, `prints/venice-1500-thumb.webp`, `prints/1500-v1/details/*.png` | 47 | Tiles, thumbnail and two Giudecca crops of the 1500 woodcut | Jacopo de' Barbari, *View of Venice*, 1500. The Cleveland Museum of Art, Purchase from the J. H. Wade Fund, 1949.565. [Record](https://www.clevelandart.org/art/1949.565) · [Master and derivative](woodcut-1500.md) | CC0 1.0, as the museum assigns to its digital image | As in the source | Cleared |
-| `reviews/*.json` except `paolino-c1346.json`, `reviews/district-audits/**`, `reviews/ordinary/**` except `dorsoduro-1846.json` | 333 | Review records, coverage, measured extents and the fixed draw | The atlas. The records cite their sources by link. | None set | — | The atlas's own. Item 1. |
+| `reviews/*.json` except `paolino-c1346.json`, `reviews/district-audits/**`, `reviews/ordinary/**` except `dorsoduro-1846.json` | 334 | Review records, coverage, measured extents and the fixed draw | The atlas. The records cite their sources by link. | None set | — | The atlas's own. Item 1. |
 | `reviews/ordinary/dorsoduro-1846.json` | 1 | The Dorsoduro 1846 ordinary review | The atlas, repeating the two features read on the Austrian sheets IV and IX | Row 1 clearance not yet filed | — | Unverified, item 5 |
 | `reviews/paolino-c1346.json` | 1 | Registration of Fra Paolino's plan for c. 1346 | 103 records with pixel positions and label readings taken from the ICCU web reproduction of Marciana Lat. Z. 399 (=1610), fol. 7r, and EPFL control parcels | The record names CC BY-NC-SA 3.0 IT for the web reproduction, with the [Internet Culturale terms](https://www.internetculturale.it/it/15/termini-d-uso), and CC BY 4.0 for EPFL | Biblioteca Nazionale Marciana and EPFL, in the record | Unverified, item 6 |
 
-The counts add up to the 2,083 manifest entries. Each map count includes the edition's thumbnail.
+The counts add up to the 2,084 manifest entries. Each map count includes the edition's thumbnail.
 
 ### Libraries in the bundle
 
