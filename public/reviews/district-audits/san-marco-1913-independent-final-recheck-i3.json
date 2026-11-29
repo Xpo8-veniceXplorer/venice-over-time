@@ -193,11 +193,12 @@
       "attributes": [
         "position",
         "footprint",
+        "roof",
         "appearance",
         "date"
       ],
       "finding": "I3 gave the four Santa Croce 1913 fixed-sample walls m records (m32, m31, m35, m16) with position, footprint, appearance and date C. Their own audit, draws 4, 6, 12 and 22 of public/reviews/district-audits/santa-croce-1913.json, grades every attribute D on direct evidence: 1808 buildings and courts inside the outlines, separate frontage units and open plots on the Austrian sheets, and aerial alignments that disagree by up to 46 m. src/app.js opens that audit card (DDDDDD) for these IDs (santaCroce1913DrawIds in src/review-reader.js), while src/review-style.js colours walls with an evidence key by the tile grade, so the grade inspection shows C. scripts/period-city-bespoke.mjs flags the district-record fallback from featureCard, which does not route these IDs, so the kept-wall rule treated them as walls without a record of their own.",
-      "change": "Treat the Santa Croce 1913 fixed-sample walls as walls with a whole-wall audit in the kept-wall rule, so that the tiles carry the audit’s grades, or exempt them as walls with their own reader record. Needs a re-bake.",
+      "change": "Re-bake so that the tiles of the four walls carry their audit’s grades, DDDDDD, and the grade inspection shows the same as the click card. Exempting them from the kept-wall rule is not enough on its own: before I3, with no evidence key and outside inspectedBuildingIds, the inspection coloured them CCDCDD, taking position and footprint C from the 1913 ordinary-building record and roof C from the tile, which I3 did not change.",
       "blocking": "for santa-croce/1913, not for the San Marco rows"
     }
   ],
