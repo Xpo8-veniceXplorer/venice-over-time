@@ -4,8 +4,8 @@
  "kind": "bake-outcome",
  "base": "3b3e5a3ae70e62ab969a8b1027c1088acc73b8a0",
  "note": {
-  "en": "Outcome of every bakeCorrections entry of the re-checks after the final review re-bake (public/reviews/district-audits/*-independent-final-recheck*.json) and of the items in the I3 list, in the last city re-bake (I3). Each entry names its source record and index, its cause, its outcome (applied, already-applied with the PR, or not-applied with the reason) and, where applied, each changed feature as [id, editions, before, after]. A before or after value gives the wall height in metres, its height_source and its six grades in the order position, footprint, height, roof, appearance, date (· where the wall carries none), with the evidence key where only the key changed and the number of parts where more than one; absent means the wall draws nothing in that edition, and (outline changed) that the drawn outline changed. sameCause lists, by cause and edition, every other feature the same cause changed citywide (owner rule 4). exempted lists the walls a rule exempts or skips, with the reason. renumbered counts the walls whose evidence key changed only because records registered earlier in the bake were added or removed. The re-check reviewers work from this record.",
-  "it": "Esito di ogni voce bakeCorrections delle verifiche successive alla rielaborazione delle revisioni finali (public/reviews/district-audits/*-independent-final-recheck*.json) e delle voci dell’elenco I3, nell’ultima rielaborazione della città (I3). Ogni voce indica il record di origine e l’indice, la causa, l’esito (applied, already-applied con la PR, o not-applied con il motivo) e, se applicata, ogni elemento modificato come [id, edizioni, prima, dopo]. Un valore prima o dopo dà l’altezza del muro in metri, la sua height_source e i sei gradi nell’ordine posizione, sagoma, altezza, copertura, aspetto, data (· dove il muro non ne porta), con la chiave delle evidenze quando cambia solo quella e il numero di parti quando sono più d’una; absent indica che il muro non è disegnato in quell’edizione e (outline changed) che la sagoma disegnata è cambiata. sameCause elenca, per causa ed edizione, ogni altro elemento che la stessa causa ha modificato in tutta la città (regola 4 del committente). exempted elenca i muri che una regola esclude o salta, con il motivo. renumbered conta i muri la cui chiave delle evidenze è cambiata solo perché record registrati prima nella rielaborazione sono stati aggiunti o tolti. I revisori della verifica lavorano su questo record."
+  "en": "Outcome of every bakeCorrections entry of the re-checks after the final review re-bake (public/reviews/district-audits/*-independent-final-recheck*.json) and of the items in the I3 list, in the last city re-bake (I3). Each entry names its source record and index, its cause, its outcome (applied, already-applied with the PR, or not-applied with the reason) and, where applied, each changed feature as [id, editions, before, after]. A before or after value gives the wall height in metres, its height_source and its six grades in the order position, footprint, height, roof, appearance, date (· where the wall carries none), with the evidence key where only the key changed and the number of parts where more than one; absent means the wall draws nothing in that edition, and (outline changed) that the drawn outline changed. sameCause lists, by cause and edition, every other feature the same cause changed citywide (owner rule 4). exempted lists the walls a rule exempts or skips, with the reason. renumbered counts the walls whose evidence key changed only because records registered earlier in the bake were added or removed. Before values come from a bake of main’s code; they match the tiles committed on main except for the 1913 run of the two San Giorgio tower walls, which the committed tiles carry from before #286 changed their card, and those rows give the committed values. The re-check reviewers work from this record.",
+  "it": "Esito di ogni voce bakeCorrections delle verifiche successive alla rielaborazione delle revisioni finali (public/reviews/district-audits/*-independent-final-recheck*.json) e delle voci dell’elenco I3, nell’ultima rielaborazione della città (I3). Ogni voce indica il record di origine e l’indice, la causa, l’esito (applied, already-applied con la PR, o not-applied con il motivo) e, se applicata, ogni elemento modificato come [id, edizioni, prima, dopo]. Un valore prima o dopo dà l’altezza del muro in metri, la sua height_source e i sei gradi nell’ordine posizione, sagoma, altezza, copertura, aspetto, data (· dove il muro non ne porta), con la chiave delle evidenze quando cambia solo quella e il numero di parti quando sono più d’una; absent indica che il muro non è disegnato in quell’edizione e (outline changed) che la sagoma disegnata è cambiata. sameCause elenca, per causa ed edizione, ogni altro elemento che la stessa causa ha modificato in tutta la città (regola 4 del committente). exempted elenca i muri che una regola esclude o salta, con il motivo. renumbered conta i muri la cui chiave delle evidenze è cambiata solo perché record registrati prima nella rielaborazione sono stati aggiunti o tolti. I valori prima vengono da una rielaborazione del codice di main; coincidono con le tessere registrate su main tranne che per il 1913 dei due muri del campanile di San Giorgio, che le tessere registrate riportano da prima che la PR #286 ne cambiasse la scheda: quelle righe danno i valori registrati. I revisori della verifica lavorano su questo record."
  },
  "bake": {
   "chain": [
@@ -29,7 +29,7 @@
   "santa-croce-palaces": "Palazzo Soranzo Cappello (palazzo-soranzo-cappello-built, 1550–1600, C, OSM way 138841367 v6) is a dated construction, so in 1500 the stock retires and the 1808 roof units take its site, and from c. 1729 it stands with the event date. Palazzo Mocenigo at San Stae (palazzo-mocenigo-san-stae-enlarged, 1600–1630, C, outer way 138841555 of relation 2382816) is dated the same way from c. 1729. In 1500 it stands, under the stock ID, as the nearly square palace around a central court that the Musei Civici read in de’ Barbari’s view: the square of the present depth (about 26 m) centred on the surviving court, clipped to the present outline, at the 9.3 m of the 1808 roof unit of parcel 1008, with a reason for each of its six C grades; the roof unit takes the rest of the present outline. After each event the 1808 parcel lying mostly inside the site gives way, as for the other dated constructions. The other two tall Santa Croce walls of the final review’s alsoCheck keep date D.",
   "kept-walls": "In 1500–1913 a wall kept only for a roof fitting (which samples the roof height, src/roof-fitting-placement.js) or for the Bovolo finish record follows the pipeline like a wall kept for a listed façade (height_source period-city-kept, record prefix f). A wall kept for its card, frontage, hold, model or relief keeps its massing; where its card would otherwise fall back to the district record (flag district-record from scripts/period-city-bespoke.mjs, and the special walls with no reader treatment), it takes the evidence of the pipeline estimate for its outline (the 1808 roof unit or parcel, its Today height, or its dated event): record prefix m, the kept height D as a placeholder fitted to the treatment with the estimate given beside it, the other five grades from the estimate. The walls this rule exempts or skips are listed under exempted.kept-walls.",
   "dorsoduro-download": "scripts/ordinary_review.py writes into the wall model of each signed wall of the retired Dorsoduro 1997 packet the pipeline grade of every attribute its profile grades D (public/reviews/ordinary/dorsoduro-1997.json).",
-  "submarine": "The stock outline osm-20716090-5741f082a3b88fbe is the submarine S 513 Enrico Dandolo (OSM way 1549403561, historic=ship since v2). It was decommissioned on 30 September 1996 and has stood on its slipway at the Arsenale as a museum ship since 2001 (QDPnews, 4 June 2024) or 2002 (it.wikipedia, unsourced). The post-1997 inventory (data/period-city/post-1997.json, submarine-enrico-dandolo, omit) removes it from 1500–1997. Today draws it as a plain hull to the class’s published 4.75 m beam (en.wikipedia, Toti-class submarine) with no roof tier, no roof mesh and facade_type none, under a vessel record: position C, footprint B, height C, roof C, appearance D, date C.",
+  "submarine": "The stock outline osm-20716090-5741f082a3b88fbe is the submarine S 513 Enrico Dandolo (OSM way 1549403561, historic=ship since v2). It was decommissioned on 30 September 1996 and has stood on its slipway at the Arsenale as a museum ship since 2001 (QDPnews, 4 June 2024) or 2002 (it.wikipedia, unsourced). The post-1997 inventory (data/period-city/post-1997.json, submarine-enrico-dandolo, omit) removes it from 1500–1997. Today draws it as a plain hull to the class’s published 4.75 m beam (en.wikipedia, Toti-class submarine) with no roof tier, no roof mesh and facade_type none, under a vessel record: position C, footprint B, height C, roof N (a hull has no roof), appearance D, date C. The reader shows no building materials or covering for a vessel record (src/review-reader.js, pipelineKind).",
   "arsenale-typing": "Reader-side in PR #286 (src/facade-types.js, data/district-work/castello-arsenale-precinct.json); no bake change. F-ARS2 continues it in PR #294.",
   "lost-buildings-untraced": "Not a bake correction until a footprint registered on the woodcut exists.",
   "docs": "docs/period-city-medieval-blocks.md: the coverage table and gzip sizes are refreshed from data/period-city/medieval-blocks-summary.json after this bake."
@@ -330,7 +330,7 @@
      "osm-20716090-5741f082a3b88fbe",
      "today",
      "11.56 m period-city-today CBCCCC",
-     "4.75 m period-city-today CBCCDC"
+     "4.75 m period-city-today CBCNDC"
     ],
     [
      "epfl1808-15800-way-2287",
@@ -381,7 +381,7 @@
      "osm-20716090-5741f082a3b88fbe",
      "today",
      "11.56 m period-city-today CBCCCC",
-     "4.75 m period-city-today CBCCDC"
+     "4.75 m period-city-today CBCNDC"
     ],
     [
      "epfl1808-15800-way-2287",
@@ -592,14 +592,26 @@
    "changes": [
     [
      "osm-3978244592-6130e9187370a4aa",
-     "1846–1913",
+     "1846–c1886",
      "71 m period-city-typology CCCCDB",
      "55.5 m san-giorgio-1970-local-model CCCCDB"
     ],
     [
+     "osm-3978244592-6130e9187370a4aa",
+     "1913",
+     "71 m atlas-modern-massing CCDCDB k11",
+     "55.5 m san-giorgio-1970-local-model CCCCDB"
+    ],
+    [
      "osm-7772233822-b93d68e722cba9d2",
-     "1846–1913",
+     "1846–c1886",
      "51 m period-city-typology CCCCDB",
+     "41.7 m san-giorgio-1970-local-model CCCCDB (outline changed)"
+    ],
+    [
+     "osm-7772233822-b93d68e722cba9d2",
+     "1913",
+     "51 m atlas-modern-massing CCDCDB k11",
      "41.7 m san-giorgio-1970-local-model CCCCDB (outline changed)"
     ]
    ]
@@ -634,14 +646,26 @@
    "changes": [
     [
      "osm-3978244592-6130e9187370a4aa",
-     "1846–1913",
+     "1846–c1886",
      "71 m period-city-typology CCCCDB",
      "55.5 m san-giorgio-1970-local-model CCCCDB"
     ],
     [
+     "osm-3978244592-6130e9187370a4aa",
+     "1913",
+     "71 m atlas-modern-massing CCDCDB k11",
+     "55.5 m san-giorgio-1970-local-model CCCCDB"
+    ],
+    [
      "osm-7772233822-b93d68e722cba9d2",
-     "1846–1913",
+     "1846–c1886",
      "51 m period-city-typology CCCCDB",
+     "41.7 m san-giorgio-1970-local-model CCCCDB (outline changed)"
+    ],
+    [
+     "osm-7772233822-b93d68e722cba9d2",
+     "1913",
+     "51 m atlas-modern-massing CCDCDB k11",
      "41.7 m san-giorgio-1970-local-model CCCCDB (outline changed)"
     ]
    ]
@@ -651,7 +675,7 @@
    "entry": "bakeCorrections[0] (santa-croce-dated-palaces)",
    "cause": "santa-croce-palaces",
    "outcome": "applied",
-   "detail": "Soranzo Cappello is absent in 1500 (roof units take its site) and dated C from c. 1729; Mocenigo stands in 1500 as the 9.3 m square plan around its court and in its present outline, dated C, from c. 1729.",
+   "detail": "Soranzo Cappello is absent in 1500 (roof units take its site) and dated C from c. 1729; Mocenigo stands in 1500 as the 9.3 m square plan around its court and in its present outline, dated C, from c. 1729, with the museum’s qualified dating on its card (the event’s cardNote). In 1500 the roof unit of parcel 1008 covers about 520 of the 676 m² of the present outline outside the square; about 155 m² stay open where the 1808 parcel and the present outline differ.",
    "changes": [
     [
      "osm-18047380-7470dca60f65a448",
@@ -720,7 +744,7 @@
    "entry": "bakeCorrections[0] (santa-croce-dated-palaces)",
    "cause": "santa-croce-palaces",
    "outcome": "applied",
-   "detail": "Soranzo Cappello is absent in 1500 (roof units take its site) and dated C from c. 1729; Mocenigo stands in 1500 as the 9.3 m square plan around its court and in its present outline, dated C, from c. 1729.",
+   "detail": "Soranzo Cappello is absent in 1500 (roof units take its site) and dated C from c. 1729; Mocenigo stands in 1500 as the 9.3 m square plan around its court and in its present outline, dated C, from c. 1729, with the museum’s qualified dating on its card (the event’s cardNote). In 1500 the roof unit of parcel 1008 covers about 520 of the 676 m² of the present outline outside the square; about 155 m² stay open where the 1808 parcel and the present outline differ.",
    "changes": [
     [
      "osm-18047380-7470dca60f65a448",
