@@ -1,0 +1,428 @@
+{
+  "area": "san-polo",
+  "feature": "ponte-di-rialto",
+  "editions": [
+    "c1200",
+    "c1346",
+    "1500",
+    "c1729",
+    "1846",
+    "c1863",
+    "c1886",
+    "1913",
+    "1997",
+    "today"
+  ],
+  "stage": "dimension-audit",
+  "status": "corrections-required",
+  "reviewer": "Detailed-site dimension audit · Ponte di Rialto (Claude)",
+  "date": "2026-11-29",
+  "record": "/reviews/district-audits/rialto-detailed-site-dimensions.json",
+  "reviewedHead": "089c013fc53272264e21a5765d564472a8c56f52",
+  "gap": "docs/release-status.md, agent gap 5: principal dimensions of the detailed sites, Rialto",
+  "note": {
+    "en": "The stone bridge drawn from c. 1729 to Today was compared with a published measured drawing, Antoine Rondelet’s Saggio storico sul ponte di Rialto (Mantua 1841): the figures on p. 26 and the scaled south elevation, Tav. IV. The 2020 CTRN eaves were used as a modern check. Guerra and Fanello’s IUAV survey could not be used, because its catalogue record has no file attached. The model passes on the arch’s rise, the heights of the deck and the arch’s crown, the length, the central street, the depth of the shop rows, the 24 shops and the overall width of the loggia. It fails on the span (31.80 m against 28.83 m), the arch’s form (half an ellipse, where the arch is a segment of a circle 38.44 m across) and the width between the balustrades (20.67 m against 22.93 m). It also fails on the side lanes (2.41 m against 3.22 m), the length of each shop row (16.4 m against 19.5 m), the shop eaves (7.1 m against 8.9–9.2 m at the ends and 11.2 m against 13.8 m beside the loggia) and the loggia. The loggia’s opening rises 4.4 m above the deck, against 7.4 m, its eaves stand at 13.47 m against 15.6–16.4 m, and its apex at 15.17 m against 17.9 m. Footprint and height stay C in all seven editions until the geometry is corrected, and the source note must cite the measurement and state these differences. No measurement survives for the timber crossings of c. 1200, c. 1346 and 1500. Their dimensions stay C, and their notes must say that the length follows the later stone bridge.",
+    "it": "Il ponte in pietra rappresentato dal 1729 circa a oggi è stato confrontato con un disegno di rilievo pubblicato, il Saggio storico sul ponte di Rialto di Antoine Rondelet (Mantova 1841): le misure a p. 26 e il prospetto meridionale in scala della tav. IV. Le quote di gronda della CTRN del 2020 sono servite da verifica moderna. Il rilievo IUAV di Guerra e Fanello non era utilizzabile, perché la sua scheda di catalogo non ha alcun file allegato. Il modello rispetta la freccia dell’arco, le quote dell’impalcato e della chiave dell’arco, la lunghezza, la strada di mezzo, la profondità delle file di botteghe, le 24 botteghe e la larghezza complessiva della loggia. Non rispetta la luce (31,80 m contro 28,83 m), la forma dell’arco (una mezza ellisse, mentre l’arco è un segmento di cerchio di 38,44 m di diametro) e la larghezza tra le balaustre (20,67 m contro 22,93 m). Non rispetta nemmeno le salite laterali (2,41 m contro 3,22 m), la lunghezza di ciascuna fila di botteghe (16,4 m contro 19,5 m), le gronde delle botteghe (7,1 m contro 8,9–9,2 m alle estremità e 11,2 m contro 13,8 m accanto alla loggia) e la loggia. L’apertura della loggia si alza 4,4 m sopra l’impalcato, contro 7,4 m, la sua gronda è a 13,47 m contro 15,6–16,4 m e il suo colmo a 15,17 m contro 17,9 m. Impronta e altezza restano C in tutte e sette le edizioni finché la geometria non sarà corretta, e la nota delle fonti deve citare la misura e indicare queste differenze. Per i ponti in legno del 1200 circa, del 1346 circa e del 1500 non sopravvive alcuna misura. Le loro dimensioni restano C, e le loro note devono dire che la lunghezza segue quella del successivo ponte in pietra."
+  },
+  "scope": "Requested by the coordinator to close the Rialto part of release gap 5. The stone bridge stands from 1591, so it is drawn in the seven city editions from c. 1729 to Today by stoneRialto in src/landmark-bridges.js, with the evidence of form 1 in src/evidence-landmarks.js (grades CCCCCC, sources rialto-size, rialto-span-enwiki and rialto-span-itwiki, note rialtoStone). The 1500 edition draws timberRialto (form 0, CCCBBB). The early renderer draws the c. 1200 boat crossing and the c. 1346 timber bridge from data/early-medieval.json. This record compares dimensions only. Position, roof covering, appearance and date are outside its scope, but a roof observation is noted under the shop eaves.",
+  "method": [
+    "Read the model’s dimensions from src/landmark-bridges.js at the reviewed head and confirmed the overall extents by building stoneRialto and timberRialto in Node and taking three.js bounding boxes: stone 48.25 × 22.00 m, top 15.17 m; timber 46.06 × 7.60 m, top 9.59 m.",
+    "Read Rondelet’s figures on p. 26 of the Internet Archive copy (leaf n39). He gives them in Venetian feet of 347.4 mm, with metric conversions for the arch. Feet, inches and twelfths of an inch were converted at that value.",
+    "Measured Rondelet’s Tav. IV, “Disegno geometrico del ponte di Rialto nel suo stato primitivo, preso sulla faccia meridionale” (leaf n75; the same scan is PDF page 76), on the page image rotated 90° clockwise (2,501 × 1,811 px). The ticks of scale O–O, 120 Venetian feet, fall at x 515 (10 ft), 1,551 (80 ft) and 2,147 (120 ft), giving 14.8 px per foot, or 42.6 px per metre. The arch was traced by column scans from the water line upwards and fitted by least squares with a circle: 211 points, centre (1,254.8, 1,759.6), radius 806.0 px, RMS 1.6 px. Other lines were read from dark-pixel runs along rows and columns, with gridded enlargements to identify them.",
+    "Checked the plate against Rondelet’s text. At the level of his 18 ft 5 in rise the drawn chord is 28.37 m, 1.6% under his 28.83 m. The fitted radius, 18.92 m, is 1.6% under the radius from his diameter and 2.7% under the radius implied by his chord and rise. Readings from the plate are therefore given with ±3% plus ±0.2 m for identifying the line.",
+    "Read the bridge’s CTRN units, edition 2020-05-16, from data/ctrn-venice.json.gz: two central units (2845741 and 2845743, eaves 15.71 and 15.58 m) and four shop-row units (2842516, 2845740, 2845742 and 2847783, eaves 8.99, 8.96, 8.89 and 9.01 m). The snapshot simplifies these outlines to triangles, so only their eaves were used.",
+    "Measured the outline of the OSM Rialto parts that scripts/city-geography.py cuts out of the bake: 47.6–47.9 × 22.6–22.8 m.",
+    "Opened the 1998 orthophoto (rialto-orthophoto-1998). Its pixels are about 1 m, too coarse to resolve the 1.4–2.3 m width difference, so no dimension was taken from it.",
+    "Looked for a measured record of the timber bridge in Rondelet (pp. 3–4), the Malgarotto article the atlas cites and a web search on 29 November 2026. None gives its length, width or heights."
+  ],
+  "sources": {
+    "rondelet-1841": {
+      "title": "Antonio (Antoine) Rondelet, Saggio storico sul ponte di Rialto in Venezia (Mantova: fratelli Negretti, 1841); French edition, Essai historique sur le pont de Rialto (Paris, 1837)",
+      "url": "https://archive.org/details/bub_gb_BxgZGCNA6pcC/page/n39/mode/1up",
+      "plate": "https://archive.org/details/bub_gb_BxgZGCNA6pcC/page/n75/mode/1up",
+      "rights": "Public domain (Internet Archive, Public Domain Mark 1.0; Google scan of the Biblioteca Nazionale di Napoli copy)",
+      "use": "Measured dimensions on p. 26: the arch’s chord, 83 ft (28.83 m); its rise, 18 ft 5 in (6.39 m); the diameter of its circle, 110 ft 8 in (38.44 m); the total width between the balustrades, 66 ft (22.93 m); the central street, 18 ft 6 in 9 (6.45 m); each side lane, 9 ft 3 in 3 (3.22 m); and each shop row, 14 ft 5 in (5.01 m). Tav. IV is the south elevation, drawn to two scales of 120 Vicentine and 120 Venetian feet, with the mean water level according to Temanza (K) and the ground of the fondamenta (I).",
+      "limits": "Rondelet notes that Selva’s plates in the Accademia’s Fabbriche cospicue give no figures and gives his own as the corrected dimensions, without describing how he measured. Tav. IV shows the bridge “in its primitive state”, with the old shop closures and curved lead roofs, so it is used for the stone fabric and not for the roofs. Tav. II, fig. 1, is Scamozzi’s unbuilt single-arch project and was not used. The scale on Tav. III is too faint in this scan to read."
+    },
+    "arpav-ctrn-edifici": {
+      "title": "CTRN · Edifici, Regione Veneto / ARPA Veneto, units 2842516, 2845740, 2845741, 2845742, 2845743 and 2847783, edition 2020-05-16 (atlas snapshot data/ctrn-venice.json.gz)",
+      "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "use": "Measured eaves for Today: 8.89–9.01 m for the four shop-row units and 15.58–15.71 m for the two central units, on the same datum the bake extrudes from 0.",
+      "limits": "One eaves value per unit. A sloping shop row has its lowest eaves at the ends, and the 8.9–9.0 m values match Rondelet’s outer shop cornice (9.2 m). The snapshot outlines are simplified."
+    },
+    "rialto-iuav-survey": {
+      "title": "Francesco Guerra and Giovanna Luisa Fanello, “Il rilievo dei monumenti come strumento di conoscenza. Il caso studio del Ponte di Rialto”, 2011",
+      "url": "https://air.iuav.it/handle/11578/48288",
+      "use": "Not usable. The catalogue page states “Non ci sono file associati a questo prodotto” (read 29 November 2026). The abstract reports the paving photoplan, a laser scan of the soffit and a slight deformation in the north-east section, without figures."
+    },
+    "unipd-2009": {
+      "title": "Achilli, Bragagnolo, Fabris, Facchin, Favaretto, Menin and Todaro, “Rilievo, restituzione 3D e texturizzazione del Ponte di Rialto mediante metodologie geomatiche integrate”, SIFET 2009",
+      "url": "https://www.research.unipd.it/handle/11577/2436156",
+      "use": "Not usable: the record has no file attached (read 29 November 2026). The 2014–2016 restoration survey by Te.Ma (laser scan and multibeam) publishes no figures either (https://tema.it/progetti_italia_rialto.php)."
+    },
+    "osm-rialto-cutout": {
+      "title": "Outer edge of the OSM Rialto parts, as hard-coded in scripts/city-geography.py (landmark cutouts)",
+      "use": "A modern traced plan, 47.6–47.9 × 22.6–22.8 m. Traced, not measured, so it is a cross-check only."
+    },
+    "rialto-size": {
+      "title": "Italia.it, Ponte di Rialto (already cited by form 1)",
+      "url": "https://www.italia.it/it/veneto/venezia/ponte-di-rialto",
+      "use": "The popular 48 × 22 m, without a stated profile or datum."
+    },
+    "rialto-span-enwiki-itwiki": {
+      "title": "Wikipedia revisions 1381445524 (en) and 152410314 (it), already cited by form 1",
+      "use": "31.80 m (en, with no reference) and 28 m at the base with a 7.5 m rise (it, with no reference). Rondelet’s 28.83 m chord supports the Italian reading, and his elevation puts the crown 7.47 m above the mean water. The English 31.80 m, which the model follows, has no measured support."
+    }
+  },
+  "datum": "The model’s z = 0 is the bake’s datum: scripts/city-geography.py extrudes each CTRN eaves height (gronda, metres above mean sea level) from base 0, and the landmark layer places the bridge at z = 0. Rondelet’s heights are taken above his line K, the mean water according to Temanza. The two datums differ by relative sea-level change since the eighteenth century, a few decimetres that this record does not quantify. Rondelet’s ground of the fondamenta (I) lies 1.57 m above K, whereas the scene draws ground and water at 0.",
+  "criteria": "A horizontal dimension passes when the model is within max(0.5 m, 5%) of the measurement. A height passes within 1 m, the plan’s height target. A dimension fails when the difference exceeds the tolerance plus the measurement’s uncertainty (±0.05 m for Rondelet’s figures, ±3% + 0.2 m for plate readings, and the spread of the CTRN units). It is marginal when the difference falls between the two.",
+  "stoneBridge": {
+    "editions": [
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "model": "stoneRialto(overview, today) at the reviewed head. Intrados: half an ellipse, 31.80 m wide at its springing (z 0.36) with a rise of 6.60 m. Deck: x ±24 (48.0 m), 21.5 m wide, rails centred at ±10.51 m whose inner faces lie 20.67 m apart, deck(x) = 1.15 + 7.3(1 − |x/24|^1.4), crown 8.45 m. Shop rows: y ±(3.275–7.925), so a 6.55 m central street, 4.65 m deep rows and 2.41 m to the rails. Six shops per side per row, centred at 3.65 + 2.72i m, each a box 3.52 m high set 0.26 m into the deck and topped by a 0.95 m gable. Loggia: posts 0.8 m wide at x ±2.9, an arch 5.0 m wide springing at 10.62 m with a 2.25 m rise, and a gable from 13.47 m to 15.17 m.",
+    "dimensions": [
+      {
+        "id": "arch-chord",
+        "attribute": "footprint",
+        "measure": "Chord of the arch at Rondelet’s rise of 6.39 m below the crown",
+        "measured": "28.83 m (Rondelet p. 26: 83 ft)",
+        "model": "31.79 m",
+        "difference": "+2.96 m (+10.3%)",
+        "result": "fail"
+      },
+      {
+        "id": "arch-opening-at-mean-water",
+        "attribute": "footprint",
+        "measure": "Opening at the mean water line K",
+        "measured": "30.1 m ± 1.1 (Tav. IV: half-chord 641.8 px of the fitted circle at y 1,272)",
+        "model": "31.80 m (below the springing the opening keeps its full width)",
+        "difference": "+1.7 m (+6%)",
+        "result": "marginal"
+      },
+      {
+        "id": "arch-rise",
+        "attribute": "height",
+        "measure": "Rise of the intrados above its chord",
+        "measured": "6.39 m (Rondelet p. 26: 18 ft 5 in)",
+        "model": "6.60 m",
+        "difference": "+0.21 m",
+        "result": "pass"
+      },
+      {
+        "id": "arch-crown",
+        "attribute": "height",
+        "measure": "Intrados at the crown above the mean water",
+        "measured": "7.47 m ± 0.4 (Tav. IV: crown y 953.6, water K y 1,272)",
+        "model": "6.96 m",
+        "difference": "−0.51 m",
+        "result": "pass",
+        "note": "Rondelet’s chord lies 1.08 m above K on the plate. The Italian Wikipedia’s 7.5 m rise is the crown above the mean water."
+      },
+      {
+        "id": "arch-form",
+        "attribute": "footprint",
+        "measure": "Shape of the intrados",
+        "measured": "A segment of a circle 38.44 m across (Rondelet p. 26); the plate’s fit gives a radius of 18.92 m",
+        "model": "Half an ellipse with semi-axes of 15.90 and 6.60 m, vertical at the springing",
+        "difference": "At 10 m and 13 m from the centre the model’s intrados stands 0.9 m and 1.9 m above the drawn arc (5.49 against 4.61 m and 4.16 against 2.30 m)",
+        "result": "fail"
+      },
+      {
+        "id": "deck-crown",
+        "attribute": "height",
+        "measure": "Side-lane deck at the crown (foot of the balustrade) above the mean water",
+        "measured": "9.20 m ± 0.5 (Tav. IV: y 880)",
+        "model": "8.45 m",
+        "difference": "−0.75 m",
+        "result": "pass"
+      },
+      {
+        "id": "crown-depth",
+        "attribute": "height",
+        "measure": "Deck at the crown above the intrados (independent of datum)",
+        "measured": "1.73 m ± 0.25",
+        "model": "1.49 m",
+        "difference": "−0.24 m",
+        "result": "pass"
+      },
+      {
+        "id": "length",
+        "attribute": "footprint",
+        "measure": "Overall length along the axis",
+        "measured": "46.6 m ± 1.6 at the ground and 45.8 m over the shop rows (Tav. IV: x 271–2,257 and 277–2,227); the OSM cutout gives 47.6–47.9 m and Italia.it 48 m",
+        "model": "48.0 m deck (48.25 m over the rail posts)",
+        "difference": "+1.4 m (+3%)",
+        "result": "pass"
+      },
+      {
+        "id": "width-between-balustrades",
+        "attribute": "footprint",
+        "measure": "Total width between the two balustrades",
+        "measured": "22.93 m (Rondelet p. 26: 66 ft); the OSM cutout’s outer edge is 22.6–22.8 m",
+        "model": "20.67 m between the rails’ inner faces (21.5 m deck, 22.0 m over the arch faces)",
+        "difference": "−2.26 m (−9.9%)",
+        "result": "fail"
+      },
+      {
+        "id": "central-street",
+        "attribute": "footprint",
+        "measure": "Width of the central street",
+        "measured": "6.45 m (18 ft 6 in 9)",
+        "model": "6.55 m",
+        "difference": "+0.10 m",
+        "result": "pass"
+      },
+      {
+        "id": "side-lanes",
+        "attribute": "footprint",
+        "measure": "Width of each side lane",
+        "measured": "3.22 m (9 ft 3 in 3)",
+        "model": "2.41 m",
+        "difference": "−0.81 m (−25%)",
+        "result": "fail"
+      },
+      {
+        "id": "shop-row-depth",
+        "attribute": "footprint",
+        "measure": "Depth of each shop row",
+        "measured": "5.01 m (14 ft 5 in)",
+        "model": "4.65 m",
+        "difference": "−0.36 m (−7%)",
+        "result": "pass"
+      },
+      {
+        "id": "shop-count",
+        "attribute": "footprint",
+        "measure": "Number of shops",
+        "measured": "24: six per side in each row (Stringa 1604, f. 254; Rondelet Tav. III, fig. 1, and Tav. IV)",
+        "model": "24",
+        "difference": "0",
+        "result": "pass"
+      },
+      {
+        "id": "shop-row-length",
+        "attribute": "footprint",
+        "measure": "Length of each shop row from the loggia to the end",
+        "measured": "19.5 m ± 0.8 per side, 45.8 m end to end, a bay of 3.25 m (Tav. IV: x 277–1,104 and 1,395–2,227)",
+        "model": "16.36 m per side (2.27–18.63 m from the centre), 37.26 m end to end, a bay of 2.72 m",
+        "difference": "−3.1 m per side (−16%); the model’s rows stop 4.3 m short of each end, where the plate shows shops to the abutments",
+        "result": "fail"
+      },
+      {
+        "id": "loggia-width",
+        "attribute": "footprint",
+        "measure": "Loggia: overall width along the axis",
+        "measured": "6.83 m ± 0.4 (Tav. IV: x 1,104–1,395)",
+        "model": "6.60 m",
+        "difference": "−0.23 m",
+        "result": "pass"
+      },
+      {
+        "id": "loggia-opening",
+        "attribute": "footprint",
+        "measure": "Loggia: clear width of the arched opening",
+        "measured": "4.46 m ± 0.33 (Tav. IV: x 1,157–1,347)",
+        "model": "5.00 m",
+        "difference": "+0.54 m (+12%)",
+        "result": "marginal"
+      },
+      {
+        "id": "loggia-opening-height",
+        "attribute": "height",
+        "measure": "Loggia: crown of the opening above the deck",
+        "measured": "7.42 m ± 0.4 (Tav. IV: y 564 against 880)",
+        "model": "4.42 m (12.87 m against 8.45 m)",
+        "difference": "−3.00 m",
+        "result": "fail"
+      },
+      {
+        "id": "loggia-eaves",
+        "attribute": "height",
+        "measure": "Loggia: eaves, the cornice under the pediment",
+        "measured": "15.58–15.71 m (CTRN 2020, units 2845741 and 2845743); 16.43 m ± 0.7 above K (Tav. IV: y 566–578)",
+        "model": "13.47 m",
+        "difference": "−2.1 to −3.0 m",
+        "result": "fail"
+      },
+      {
+        "id": "loggia-apex",
+        "attribute": "height",
+        "measure": "Loggia: apex of the pediment above the mean water",
+        "measured": "17.93 m ± 0.7 (Tav. IV: y 508), 8.73 m above the deck",
+        "model": "15.17 m, 6.72 m above the deck",
+        "difference": "−2.76 m",
+        "result": "fail"
+      },
+      {
+        "id": "shop-eaves-ends",
+        "attribute": "height",
+        "measure": "Shop rows: eaves at the outer ends",
+        "measured": "8.89–9.01 m (CTRN 2020, the four shop-row units); 9.20 m ± 0.5 above K at the outer cornice (Tav. IV: y ≈ 880 at x ≈ 300), 4.98 m above the side lane",
+        "model": "7.11 m for the outermost shop, 3.26 m above the deck",
+        "difference": "−1.8 to −2.1 m",
+        "result": "fail"
+      },
+      {
+        "id": "shop-eaves-loggia",
+        "attribute": "height",
+        "measure": "Shop rows: eaves beside the loggia",
+        "measured": "13.78 m ± 0.6 above K (Tav. IV: y ≈ 685 at x 1,045), 5.68 m above the side lane",
+        "model": "11.19 m, 3.26 m above the deck",
+        "difference": "−2.6 m",
+        "result": "fail",
+        "note": "Each shop row carries one cornice that falls continuously with the ramp. The model steps a flat-topped box per shop with its own gable. The roof above the cornice is graded separately (C) and is not compared here."
+      }
+    ],
+    "summary": "Pass: rise, crown, deck crown, crown depth, length, central street, shop-row depth, the 24 shops and the loggia’s width. Marginal: the opening at the mean water and the loggia’s opening width. Fail: chord, arch form, width between the balustrades, side lanes, shop-row length, shop eaves at the ends and beside the loggia, and the loggia’s opening height, eaves and apex."
+  },
+  "timberCrossings": [
+    {
+      "edition": "1500",
+      "model": "timberRialto in src/landmark-bridges.js, form 0 in src/evidence-landmarks.js (CCCBBB): 46.06 m long, a 7.0 m deck (7.60 m over the posts), fixed ramps rising to 4.68 m at the pivots, raised leaves reaching 9.59 m, and boarded shop ranges 2.65 m high on the ramps.",
+      "measurement": "None. No measured drawing or dimensioned record of the bridge rebuilt after 1444 survives. Rondelet (pp. 3–4) records that it was widened in 1458 and given two rows of shops, without figures. Carpaccio’s painting of 1496 and de’ Barbari’s woodcut of 1500 are unscaled views.",
+      "result": "Footprint C and height C hold. The site note (“The timber supports and span clearances are inferred”) and the reader note (“Their depth, the deck and the timber bracing are estimated”) do not say that the length, width and heights are estimates. The length follows the banks of the later stone bridge, which Rondelet’s elevation measures at 46.6 m. A note change is referred."
+    },
+    {
+      "edition": "c1346",
+      "model": "data/early-medieval.json: medieval-rialto-timber-decks (46.1 × 6.2 m, 1.9–2.7 m), medieval-rialto-timber-leaves (10.4 × 6.2 m, from 2.3 m to 4.8 m) and medieval-rialto-timber-piles (31.2 × 5.1 m, 1.9 m), all CCCNCC.",
+      "measurement": "None. The chronicle Malgarotto cites records the rebuilding on piles of 1255 and the damage of 1310, without dimensions.",
+      "result": "Footprint C and height C hold. The deck note states that its completion, width and height are uncertain, but not that the 46.1 m length follows the later stone bridge. A note change is referred."
+    },
+    {
+      "edition": "c1200",
+      "model": "data/early-medieval.json: medieval-rialto-boats, 46.1 × 7.3 m and 1.3 m high, CCCNCC.",
+      "measurement": "None. Malgarotto and Dorigo give the date and the boat-borne form only.",
+      "result": "Footprint C and height C hold. The note calls the height, the deck’s width and profile, the boats, the ramps and the clearance conjectural, but not the 46.1 m length. A note change is referred."
+    }
+  ],
+  "grades": {
+    "now": "Stone form, c. 1729 to Today: footprint C and height C hold, because the drawn geometry fails the measurement. The C cannot rise until the geometry is corrected. The current note (rialtoStone) claims no measurement and must be replaced by one that cites Rondelet and the CTRN and states the failed dimensions, which closes the stated-uncertainty branch of gap 5 for Rialto. Timber crossings: footprint C and height C hold in 1500, c. 1346 and c. 1200.",
+    "afterCorrection": "If stoneRialto is corrected to the dimensions in referredCorrections and a reviewer who did not build it re-checks the bridge: footprint A and height A in 1846, from Rondelet’s measured drawing of 1837–1841, the nearest to that edition; height A in Today, from the CTRN eaves of 2020 for the shop rows and the loggia, with the deck and arch from Rondelet because the stone fabric has not changed since 1591; footprint and height C in c. 1729, c. 1863, c. 1886, 1913 and 1997, carried from those measurements with that reasoning recorded, following the Campanile precedent (A only at the measurement’s date).",
+    "gradeRule": "The bridge dates after 900, so no D is allowed. No attribute here is D."
+  },
+  "readerFixes": "None made. The Rialto dimension evidence lives in src/evidence-landmarks.js (form 1 and its note rialtoStone, and the timber note), which is reserved for another agent. Its references live in src/landmark-references.js, the timber reader note in src/reconstruction-notes.js and the comparison text in docs/landmark-source-comparisons.md, all shared with other sites. The geometry is in src/landmark-bridges.js, shared with Accademia, Guglie and the Costituzione, and the author of this audit should not build what it grades. Every change is therefore referred below.",
+  "referredCorrections": [
+    {
+      "file": "src/evidence-landmarks.js",
+      "id": "ponte-di-rialto form 1 (stone)",
+      "field": "sourceIds",
+      "from": [
+        "rialto-size",
+        "rialto-span-enwiki",
+        "rialto-span-itwiki"
+      ],
+      "to": [
+        "rialto-rondelet-1841",
+        "arpav-ctrn-edifici",
+        "rialto-size",
+        "rialto-span-enwiki",
+        "rialto-span-itwiki"
+      ],
+      "source": "Rondelet 1841, p. 26 and Tav. IV: https://archive.org/details/bub_gb_BxgZGCNA6pcC/page/n39/mode/1up; CTRN Edifici 2020, units 2842516, 2845740, 2845741, 2845742, 2845743 and 2847783: https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "reason": "Cite the measured drawing and the measured eaves the dimensions are compared with. Add rialto-rondelet-1841 with addReference (see the next entry)."
+    },
+    {
+      "file": "src/evidence-landmarks.js",
+      "id": "rialto-rondelet-1841 (new reference)",
+      "field": "addReference",
+      "to": "addReference('rialto-rondelet-1841', 'Saggio storico sul ponte di Rialto in Venezia', 'Antonio Rondelet · Internet Archive', 'https://archive.org/details/bub_gb_BxgZGCNA6pcC/page/n39/mode/1up', { record: 'Mantova: fratelli Negretti, 1841 · p. 26 and Tav. IV', publication: bi('1841 (French edition 1837)', '1841 (edizione francese 1837)'), acquisition: 'inspected', rights: bi('Public domain', 'Pubblico dominio'), limits: bi('Page 26 gives the arch’s chord as 83 Venetian feet (28.83 m), its rise as 18 ft 5 in (6.39 m) and its circle as 38.44 m across, the width between the balustrades as 66 ft (22.93 m), the central street as 6.45 m, each side lane as 3.22 m and each shop row as 5.01 m. Tav. IV is the south elevation, drawn to a scale of 120 Venetian feet, showing the bridge in its original state with the mean water level according to Temanza. Rondelet does not describe how he measured.', 'La p. 26 indica una corda dell’arco di 83 piedi veneti (28,83 m), una saetta di 18 piedi e 5 once (6,39 m) e un cerchio di 38,44 m di diametro, una larghezza tra le balaustre di 66 piedi (22,93 m), una strada di mezzo di 6,45 m, salite laterali di 3,22 m e file di botteghe di 5,01 m ciascuna. La tav. IV è il prospetto meridionale, in scala di 120 piedi veneti, che mostra il ponte nel suo stato originario con l’altezza media delle acque secondo Temanza. Rondelet non descrive come abbia misurato.') })",
+      "source": "Rondelet 1841, p. 26 and Tav. IV: https://archive.org/details/bub_gb_BxgZGCNA6pcC/page/n39/mode/1up",
+      "reason": "A real, checkable published measured drawing for the stone bridge."
+    },
+    {
+      "file": "src/evidence-landmarks.js",
+      "id": "rialtoStone (note of form 1)",
+      "field": "note",
+      "from": "The stone arch uses published approximate dimensions. The model’s 31.8 m span follows the 31.80 m given by English Wikipedia and Wikidata … the dimensions stay C.",
+      "to": {
+        "en": "Rondelet’s measured drawing (1841, p. 26 and Tav. IV) gives the arch a chord of 28.83 m and a rise of 6.39 m as a segment of a circle 38.44 m across, with the crown 7.5 m above the mean water. It gives 22.93 m between the balustrades, a 6.45 m central street, 3.22 m side lanes and 5.01 m shop rows. The 2020 CTRN puts the shop eaves at 8.9–9.0 m at the ends and the loggia’s eaves at 15.6–15.7 m. The model’s rise, deck height and length agree within 1 m. Its 31.8 m half-elliptical span, its 20.7 m between the rails, its narrower side lanes, its shorter shop rows and its shop and loggia heights, about 2–3 m low, do not, so footprint and height stay C.",
+        "it": "Il disegno di rilievo di Rondelet (1841, p. 26 e tav. IV) indica per l’arco una corda di 28,83 m e una saetta di 6,39 m, come segmento di un cerchio di 38,44 m di diametro, con la chiave a 7,5 m sopra l’acqua media. Indica 22,93 m tra le balaustre, una strada di mezzo di 6,45 m, salite laterali di 3,22 m e file di botteghe di 5,01 m. La CTRN del 2020 pone le gronde delle botteghe a 8,9–9,0 m alle estremità e la gronda della loggia a 15,6–15,7 m. La freccia, la quota dell’impalcato e la lunghezza del modello concordano entro 1 m. Non concordano la luce semiellittica di 31,8 m, i 20,7 m tra i parapetti, le salite laterali più strette, le file di botteghe più corte e le altezze delle botteghe e della loggia, più basse di circa 2–3 m, perciò impronta e altezza restano C."
+      },
+      "source": "Rondelet 1841, p. 26 and Tav. IV: https://archive.org/details/bub_gb_BxgZGCNA6pcC/page/n39/mode/1up; CTRN Edifici 2020, units 2842516, 2845740, 2845741, 2845742, 2845743 and 2847783: https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "reason": "Gap 5 needs a cited measurement or a stated uncertainty. The current note cites only unreferenced Wikipedia figures and defers to a survey whose figures are not available."
+    },
+    {
+      "file": "src/evidence-landmarks.js",
+      "id": "comment above rialto-span-enwiki",
+      "field": "comment",
+      "from": "// The span readings disagree and none is a measured survey (lead rialto-iuav-survey).",
+      "to": "// The span readings disagree; Rondelet’s 1841 measured drawing (rialto-rondelet-1841) gives the chord as 28.83 m.",
+      "source": "Rondelet 1841, p. 26 and Tav. IV: https://archive.org/details/bub_gb_BxgZGCNA6pcC/page/n39/mode/1up",
+      "reason": "Keep the comment true."
+    },
+    {
+      "file": "src/evidence-landmarks.js",
+      "id": "ponte-di-rialto site note (form 0, timber)",
+      "field": "note",
+      "from": "The timber supports and span clearances are inferred.",
+      "to": {
+        "en": "No dimension of the timber bridge was recorded or measured. Its 46 m length follows the banks of the later stone bridge, and the 7 m deck, the ramps rising to 4.7 m and the raised leaves are estimated from Carpaccio’s and de’ Barbari’s unscaled views, as are the timber supports and the span’s clearances.",
+        "it": "Nessuna dimensione del ponte in legno fu registrata o misurata. La lunghezza di 46 m segue le rive del successivo ponte in pietra, e l’impalcato di 7 m, le rampe che salgono a 4,7 m e le parti mobili sollevate sono stimati dalle vedute senza scala di Carpaccio e de’ Barbari, come i sostegni in legno e le luci libere."
+      },
+      "source": "No measured record exists (Rondelet pp. 3–4; Malgarotto, https://www.conoscerevenezia.it/?p=22584); Carpaccio 1496 and de’ Barbari 1500 are unscaled views",
+      "reason": "State the uncertainty of the principal dimensions (gap 5) for 1500."
+    },
+    {
+      "file": "src/landmark-references.js",
+      "id": "rialto-iuav-survey",
+      "field": "limits",
+      "from": "… Obtain the numerical survey and align it to the model before grading dimensions.",
+      "to": {
+        "en": "The catalogue abstract documents topographically controlled pavement photogrammetry and laser scanning of the arch soffit. It reports slight deformation in the northeast section. The record has no file attached (checked 29 November 2026), so the atlas compares the bridge with Rondelet’s measured drawing of 1841 instead.",
+        "it": "L’abstract documenta la fotogrammetria della pavimentazione con controllo topografico e il rilievo laser dell’intradosso. Segnala una lieve deformazione nella sezione nord-est. La scheda non ha file allegati (verifica del 29 novembre 2026), perciò l’atlante confronta il ponte con il disegno di rilievo di Rondelet del 1841."
+      },
+      "source": "IUAV catalogue record 11578/48288, read 29 November 2026: https://air.iuav.it/handle/11578/48288",
+      "reason": "The survey is not available, and the comparison now rests on another measured drawing."
+    },
+    {
+      "file": "src/landmark-bridges.js",
+      "id": "stoneRialto",
+      "field": "geometry",
+      "from": "span 31.8 m half-ellipse with a 6.6 m rise from z 0.36; width 21.5 m with rails at ±10.51 m; shop rows y ±3.275–7.925; 6 shops per side at 3.65 + 2.72i m, 3.52 m boxes; loggia posts at ±2.9 m, arch 5.0 m from 10.62 m with a 2.25 m rise, gable 13.47–15.17 m",
+      "to": "An intrados drawn as a circular segment with a 19.2–19.5 m radius, its crown 7.5 m above z 0 and a 28.83 m chord 1.1 m above z 0 (about 30.1 m at z 0). 22.93 m between the balustrades’ inner faces: a 6.45 m central street, 5.01 m shop rows and 3.22 m side lanes. Shop rows from the loggia (±3.4 m) to the ends (about ±22.9 m) in six bays of 3.25 m per side, under a continuous cornice falling from about 13.8 m beside the loggia to about 9.0 m at the ends (the CTRN 8.9–9.0 m). A loggia 6.8 m wide overall with a 4.46 m opening rising 7.4 m above the deck, eaves at about 15.6–16.4 m and an apex at about 17.9 m. Keep the 48 m deck, or shorten it to 46.6 m at the abutments, and keep the 8.45–9.2 m deck crown.",
+      "source": "Rondelet 1841, p. 26 and Tav. IV: https://archive.org/details/bub_gb_BxgZGCNA6pcC/page/n39/mode/1up; CTRN Edifici 2020, units 2842516, 2845740, 2845741, 2845742, 2845743 and 2847783: https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "reason": "The fails in stoneBridge.dimensions. This is builder work: assign an agent that did not write this audit, then have a third agent re-check only the bridge. Risks: the bake’s Rialto cutout is 50 × 23 m (scripts/city-geography.py), slightly narrower than a 22.93 m deck with parapets and cornices; test/rialto-central-roof.test.js, the Rialto comparison cameras and the reconstruction.spec.js orbit may pin the current profile."
+    },
+    {
+      "file": "docs/landmark-source-comparisons.md",
+      "id": "Rialto bullet",
+      "field": "text",
+      "from": "The numeric survey and bridge model still need comparison. The popular 48 × 22 m overall dimensions do not provide a profile or establish a height datum.",
+      "to": "Guerra and Fanello’s numeric survey is not available. Rondelet’s measured drawing of 1841 gives the chord (28.83 m), the rise (6.39 m), the width between the balustrades (22.93 m) and the street, lane and shop-row widths, and the 2020 CTRN gives the eaves; the comparison is recorded in [the Rialto dimension audit](../public/reviews/district-audits/rialto-detailed-site-dimensions.json). [Rondelet, p. 26 and Tav. IV](https://archive.org/details/bub_gb_BxgZGCNA6pcC/page/n39/mode/1up)",
+      "source": "Rondelet 1841, p. 26 and Tav. IV: https://archive.org/details/bub_gb_BxgZGCNA6pcC/page/n39/mode/1up; CTRN Edifici 2020, units 2842516, 2845740, 2845741, 2845742, 2845743 and 2847783: https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "reason": "The doc still says the comparison is outstanding."
+    },
+    {
+      "file": "docs/release-status.md",
+      "id": "Accuracy row and gap 5",
+      "field": "text",
+      "from": "For Rialto, “the numeric survey and bridge model still need comparison”",
+      "to": "Rialto is compared with Rondelet’s measured drawing of 1841 and the 2020 CTRN eaves (rialto-detailed-site-dimensions.json). Ten of 21 dimensions fail, so the stone geometry needs a correction and a re-check of the bridge only.",
+      "source": "Rondelet 1841, p. 26 and Tav. IV: https://archive.org/details/bub_gb_BxgZGCNA6pcC/page/n39/mode/1up; CTRN Edifici 2020, units 2842516, 2845740, 2845741, 2845742, 2845743 and 2847783: https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "reason": "Coordinator’s document."
+    },
+    {
+      "file": "data/early-medieval.json",
+      "id": "medieval-rialto-timber-decks and medieval-rialto-boats",
+      "field": "note",
+      "to": {
+        "en": "Append: “The 46 m length follows the later stone bridge; no dimension of this crossing was recorded.”",
+        "it": "Aggiungere: «La lunghezza di 46 m segue quella del successivo ponte in pietra; nessuna dimensione di questo passaggio fu registrata.»"
+      },
+      "source": "No measured record exists (Rondelet pp. 3–4; Malgarotto, https://www.conoscerevenezia.it/?p=22584); Carpaccio 1496 and de’ Barbari 1500 are unscaled views",
+      "reason": "State the length’s uncertainty for c. 1346 and c. 1200. Nit."
+    }
+  ],
+  "registryImpact": "Not applied here: data/city-reviews.json is the coordinator’s. The independent stage of every San Polo row from c. 1729 to Today is recorded as passed. The failed dimensions are visible at the detailed-site cameras: the shops and loggia stand about 2–3 m low, the arch is too wide and too full, and the shop rows stop short of the ends. The landmark is built at runtime, so its geometry is not an input to the I4 re-bake and need not wait for it, apart from the cutout risk noted above. Under owner rule 4, re-check only the bridge in the seven editions after the correction.",
+  "checksRun": [
+    "On 089c013f plus this record: `npm run lint` pass, `npm run typecheck` pass, `npm test` 767 pass and 0 fail, `npm run build` pass.",
+    "`PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npm run test:e2e -- e2e/rialto-comparison-views.spec.js e2e/reconstruction.spec.js --grep Rialto`: 4 passed (the Rialto orbit across eight editions, the shared Rialto landmark route and the saved comparison views in English and Italian). The record is data only and no spec reads it."
+  ]
+}
