@@ -11,7 +11,7 @@ from sys import argv
 
 from shapely import STRtree, affinity, make_valid, transform
 from shapely.geometry import LineString, MultiPolygon, Point, Polygon, box, mapping, shape
-from shapely.ops import unary_union
+from shapely.ops import split, unary_union
 
 from ctrn_survey import survey_records
 from giudecca_1997 import bake_base_water, dated_surfaces, trim_stock
@@ -312,6 +312,8 @@ san_marco_first_editions = {
     'osm-20658830-b818462088a70d73': 2,
     'osm-1388006700-77e889127e35a22c': 2,
 }
+PROCURATIE_NUOVE = {'osm-176512910-07658f2688430445', 'osm-176512910-b8eaaf018f5ede51', 'osm-176512910-938545cb7f3fb40b'}
+ALA_NAPOLEONICA = {'osm-20658830-b818462088a70d73', 'osm-1388006700-77e889127e35a22c'}
 
 ferry_platform_first_editions = {
     'osm-19269730-ac5ce62d3d4976ef': 6,  # Arsenale "A", way 175653199
@@ -395,6 +397,15 @@ ferry_platform_first_editions = {
     **{key: record['first'] for key, record in
        json.loads((ROOT / 'data/ferry-pier-evidence.json').read_text()).items()},
 }
+
+
+# Grades and forms that the final reviews corrected for records in published tracing packets (src/final-review-regrades.js).
+REGRADES = json.loads((ROOT / 'data/district-work/final-review-regrades.json').read_text())
+
+
+def regraded(identifier, grades):
+    """A packet record's grades with the final reviews' corrections applied."""
+    return {**grades, **{row['attribute']: row['grade'] for row in REGRADES['regrades'] if row['id'] == identifier}}
 
 
 waterfront = json.loads((ROOT / 'data/waterfront-landings.json').read_text())
@@ -512,7 +523,7 @@ def junghans_volumes():
             # The city layer uses the eaves elevation above its zero plane.
             # Keep the component's relative height available in the evidence.
             building(7, 7, part, survey['grondaM'], 0, props['id'], part.representative_point(),
-                     wall_decimals=8, height_grade=props['grades']['height'], roof_grade='D',
+                     wall_decimals=8, height_grade=props['grades']['height'], roof_grade=regraded(props['id'], props['grades'])['roof'],
                      height_source='arpav-ctrn-edifici', height_source_id=props['idedi'],
                      survey_foot_m=survey['piedeM'], survey_eaves_m=survey['grondaM'],
                      survey_height_m=survey['altezzaM'], gable_across_rise=0, flat_cap=True)
@@ -544,17 +555,21 @@ def cannaregio_today_volumes():
                 buildings.append(feature(part, coordinate_decimals=8, **dict(p, first=7)))
     for p, footprint in accepted:
         survey = p['survey']
+        # The roof bake infers the roof: the ridge runs along the canal front, or along the long courtyard side where
+        # the packet names no bearing, as the dated aerial shows. The wall takes the modern pipeline's house type.
+        ridge = {'ridge_deg': p['ridgeDeg']} if 'ridgeDeg' in p else {}
         for part in features(footprint, 'Polygon'):
             building(7, 7, part, survey['grondaM'], 0, p['id'], part.representative_point(),
-                     wall_decimals=8, height_grade='C', roof_grade='D', gable_across_rise=0, flat_cap=True,
-                     height_source='arpav-ctrn-edifici', height_source_id=p['idedi'],
+                     wall_decimals=8, height_grade='C', roof_grade=p['attributes']['roof']['grade'],
+                     facade_type=p['facadeType'], height_source='arpav-ctrn-edifici', height_source_id=p['idedi'],
                      survey_foot_m=survey['piedeM'], survey_eaves_m=survey['grondaM'],
-                     survey_height_m=survey['altezzaM'])
+                     survey_height_m=survey['altezzaM'], **ridge)
 
 
 def pescheria_volumes():
     packet = ROOT / 'data' / 'district-work' / 'san-polo-market-1886-1913.json'
     volumes = []
+    canopies = []
     for item in json.loads(packet.read_text())['features']:
         props = item['properties']
         identifier = props['id']
@@ -563,13 +578,17 @@ def pescheria_volumes():
         if props['height'] == 0:
             kind = 'canopy-projection' if props['kind'] == 'building' else 'land'
             surface(identifier, kind, first, last, footprint, exclude_buildings=True)
+            # The 1884 iron canopy had open sides and slender supports: its roof stands at the record's height.
+            for row in REGRADES['openRoofs']:
+                if row['id'] == identifier:
+                    canopies.append((first, last, footprint, row['height'], identifier, props['grades']))
         else:
             # The new wholesale hall postdates the c. 1886 view. Its earlier
             # use is only drawn where the pre-removal canopy can be traced.
             mask_first = 4 if identifier == 'san-polo-pescaria-wholesale-loggia-1913' else first
             build_masks.append((mask_first, last, footprint))
             volumes.append((first, last, footprint, props['height'], identifier, props['grades']))
-    return volumes
+    return volumes, canopies
 
 
 def pescheria_1997():
@@ -606,7 +625,7 @@ def pescheria_1997():
                                     item['properties']['first'] <= edition <= item['properties']['last']])
             envelope = envelope.difference(neighbor)
         record = records[market['outlineId']]
-        grades = {f'{attribute}_grade': grade for attribute, grade in record['grades'].items()
+        grades = {f'{attribute}_grade': grade for attribute, grade in regraded(record['id'], record['grades']).items()
                   if attribute not in ('height', 'roof')}
         # The pescheria-rebuilt event (1901–08, grade A) dates the buildings.
         grades['date_grade'] = 'A'
@@ -753,8 +772,9 @@ def fenice_gable():
     buildings[:] = revised
     # The mapped total is 35.6 m, including a 7.6 m rise above the eaves.
     footprint = project(outline)
+    # The explicit OpenStreetMap heights are graded C, as the stage house record states (src/city-evidence.js).
     building(7, 7, footprint, 28, 0, 'osm-813451654', footprint.representative_point(), wall_decimals=7,
-             height_grade='D', height_source='atlas-modern-massing', gable_across_rise=7.6)
+             height_grade='C', height_source='atlas-modern-massing', gable_across_rise=7.6)
 
 
 def fenice_fire():
@@ -913,7 +933,11 @@ def extract_buildings(extract):
     modern = [part for geometry in geometries for part in features(geometry, 'Polygon')]
     volumes, fondaco = survey_volumes(modern, bounds)
     drawn = []
+    ponte_scuole = json.loads((ROOT / 'data/district-work/giudecca-today-ponte-scuole.json').read_text())
     for identifier, footprint, evidence, cover in volumes:
+        # The reviewed Ponte de le Scuole unit takes the generated roof at its record's grade.
+        if identifier == ponte_scuole['buildingId']:
+            evidence = dict(evidence, roof_grade=ponte_scuole['roofGrade'])
         for part in features(footprint.intersection(bounds).difference(masks[7]).difference(fondaco), 'Polygon'):
             if part.area >= 18:
                 drawn.append(part)
@@ -1106,6 +1130,61 @@ def castello_c1886():
 
 
 
+DRAWN_APPEARANCE = {
+    'en': ' The atlas draws plain walls with at most the generic façade of the building type, not these details, so the drawn appearance is graded C.',
+    'it': ' L’atlante disegna muri semplici, al più con la facciata generica del tipo edilizio, senza questi dettagli: l’aspetto disegnato ha quindi grado C.',
+}
+UNDRAWN_DOME = {
+    'en': ' The dome is not drawn: its diameter is unknown and the roof bake has no dome form, so the nave gable is the highest drawn roof.',
+    'it': ' La cupola non è disegnata: il diametro è ignoto e il calcolo dei tetti non ha una forma a cupola, perciò il frontone della navata è la copertura più alta disegnata.',
+}
+
+
+def lost_buildings(evidence, pipelines):
+    """The lost buildings of Piazza San Marco traced for 1500 and c. 1729. Each stands as a wall with its traced height,
+    roof form and grades, and cuts the roof units it meets (docs/period-city.md#lost-buildings-of-piazza-san-marco)."""
+    packet = json.loads((ROOT / 'data/period-city/san-marco-lost-buildings.json').read_text())
+    for identifier, source in sorted(packet['sources'].items()):
+        if identifier not in bake.REGISTRY:
+            evidence.cite(identifier, source['title'], source['url'])
+    for item in packet['features']:
+        p = item['properties']
+        footprint = project(make_valid(shape(item['geometry'])))
+        roof = p['roof']
+        rise = round(p['ridgeHeight'] - p['height'], 2)
+        lon, lat = geographic(*footprint.centroid.coords[0])
+        bearing = bake.ridge_bearing(lon, lat, roof['ridgeDeg']) if 'ridgeDeg' in roof else None
+        if roof['form'] == 'pyramid':
+            form = dict(taper_rise=rise)
+        else:
+            form = dict(roof_form=roof['form'], roof_rise=rise, ridge_deg=bearing,
+                        **({'roof_high_side': roof['highSide']} if roof['form'] == 'lean-to' else {}))
+        parts = [footprint]
+        if roof.get('ridges') == 2:
+            # Two parallel roofs of equal depth along the bearing, as on each granary.
+            centre = footprint.centroid
+            along = (sin(radians(bearing)) * 500, cos(radians(bearing)) * 500)
+            cut = LineString([(centre.x - along[0], centre.y - along[1]), (centre.x + along[0], centre.y + along[1])])
+            parts = sorted(features(split(footprint, cut), 'Polygon'), key=lambda part: part.wkb)
+        notes = {attribute: packet['reasons'][p['gradeReasons'][attribute]] for attribute in bake.ATTRIBUTES}
+        traced = dict(p['grades'])
+        # The renderer draws plain walls with at most the generic façade of the type, not the depicted details.
+        if traced['appearance'] in 'AB':
+            traced['appearance'] = 'C'
+            notes['appearance'] = {language: notes['appearance'][language] + DRAWN_APPEARANCE[language] for language in ('en', 'it')}
+        if 'dome' in roof:
+            notes['roof'] = {language: notes['roof'][language] + UNDRAWN_DOME[language] for language in ('en', 'it')}
+        key = evidence.key('l', 'traced', p['note'], {attribute: p['sourceIds'] for attribute in bake.ATTRIBUTES}, notes)
+        events = sorted(event for event in (p.get('removedBy'), p.get('builtBy')) if event)
+        for event_id in events:
+            evidence.event(pipelines.events[event_id])
+        grades = {f'{attribute}_grade': grade for attribute, grade in traced.items()}
+        for part in parts:
+            building(p['first'], p['last'], part, p['height'], bake.tone(p['id']), p['id'], part.representative_point(),
+                     wall_decimals=8, height_source=bake.TRACED_SOURCE, facade_type=p['type'], evidence_id=key,
+                     event_ids=','.join(events), **grades, **form)
+
+
 def railway_approach_1846(causeway):
     approach = json.loads((ROOT / 'data' / 'railway-1846-approach.json').read_text())
     angle = radians(approach['bearing'])
@@ -1172,7 +1251,7 @@ if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     extract = json.loads(check_output(['node', str(ROOT / 'scripts' / 'city-extract.mjs')]))
     transport()
-    market_volumes = pescheria_volumes()
+    market_volumes, market_canopies = pescheria_volumes()
     junghans_volumes()
     # The dated event water masks the stock as well as the parcels, so it is added before extraction.
     pipelines = bake.Context(project, geographic)
@@ -1199,6 +1278,10 @@ if __name__ == '__main__':
     for first, last, footprint, height, identifier, grades in market_volumes:
         building(first, last, footprint, height, 4, identifier, footprint.representative_point(),
                  height_grade=grades['height'], roof_grade=grades['roof'], height_source='atlas-historic-market')
+    for first, last, footprint, height, identifier, grades in market_canopies:
+        building(first, last, footprint, height, 4, identifier, footprint.representative_point(), flat_cap=True,
+                 gable_across_rise=0, base=round(height - bake.ROOF_FASCIA, 2), height_grade=grades['height'],
+                 roof_grade=grades['roof'], height_source='atlas-historic-market')
     bake_base_water(project, geographic, features)
     pensieri_street()
     castello_c1886()
@@ -1228,6 +1311,9 @@ if __name__ == '__main__':
     special_stock[2]['osm-1388414470-b4e983193cce910a'] = 'carmini-1846-church'
     special_stock[3]['osm-19269730-ce80a21211d73f72'] = 'fondaco-dei-turchi-c1863-relief'
     special_stock[5]['osm-19269990-0f41ec2fda59daaa'] = 'camerlenghi-1913-frontage'
+    # The c. 1886 and 1913 Ala Napoleonica reliefs are fitted to the 18 m front wall (src/ala-napoleonica-1913.js).
+    for edition in (4, 5):
+        special_stock[edition]['osm-1388006700-77e889127e35a22c'] = 'ala-napoleonica-relief'
     market_1997 = json.loads((ROOT / 'data/district-work/san-polo-market-1997.json').read_text())
     # The market walls carry the stock display height beside the separate 1997 roofs and the Today survey.
     for edition in (6, 7):
@@ -1262,6 +1348,13 @@ if __name__ == '__main__':
     omit_stock({'osm-19269730-b85da4625c20c8c0'}, 5)
     for edition, scene in giudecca_scenes.items():
         omit_stock(scene['omitStock'], edition)
+    # Giudecca stock that the final reviews found on open ground in an edition's registered plan.
+    eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913']
+    plan_retired = defaultdict(set)
+    for row in json.loads((ROOT / 'data/period-city/giudecca-plan-retirements.json').read_text())['retirements']:
+        for identifier in row['ids']:
+            plan_retired[identifier].add(eras.index(row['edition']))
+    bake.retire(buildings, plan_retired)
     dorsoduro = json.loads((ROOT / 'data/district-work/dorsoduro-1846-dispositions.json').read_text())
     omit_stock(dorsoduro['sites'], 2)
     giudecca_audit = json.loads((ROOT / 'public/reviews/district-audits/giudecca-1913.json').read_text())
@@ -1291,6 +1384,11 @@ if __name__ == '__main__':
     omit_stock({'osm-8108088212-fff9be87f88c691c'}, 4)
     held_variants.update((edition, identifier) for edition, identifier in named_reviews(ROOT) if edition in range(2, 6))
     carryback = bake.Carryback(pipelines, evidence)
+    lost_buildings(evidence, pipelines)
+    # The dated stock with a construction in the event list takes its date from that event.
+    carryback.stock_events = {**{identifier: 'libreria-sansoviniana-built' for identifier in marciana_footprints},
+                              **{identifier: 'procuratie-nuove-built' for identifier in PROCURATIE_NUOVE},
+                              **{identifier: 'ala-napoleonica-built' for identifier in ALA_NAPOLEONICA}}
     # Stock that first appears in a later edition leaves its footprint open for a landmark model or an
     # unresolved earlier frontage, such as the 1500 Procuratie and Clock Tower or the c. 1729 San Geminiano front.
     for item in buildings:
@@ -1321,7 +1419,7 @@ if __name__ == '__main__':
     mark_superseded(ROOT, bake.restyled_runs(plan), modern['omitted'])
     bake.write_overrides(classes, blocks, parcels, bespoke, modern, carried_back, event_water,
                          {edition: len(footprints) for edition, footprints in omitted_footprints.items()},
-                         sorted(held_variants), frozen, trimmed_traces)
+                         sorted(held_variants), frozen, trimmed_traces, carryback.small_omitted)
     intermediate = ROOT / '.city-buildings.geojson'
     persist(intermediate, buildings, bbox=BOUNDS)
     try:

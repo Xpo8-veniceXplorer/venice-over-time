@@ -1,0 +1,61 @@
+{
+ "note": "Grades and forms that the final reviews corrected for records in published tracing packets, whose bytes stay as published (data/tracing-publication.json). The bake and the readers apply each row to the named packet record. See public/reviews/district-audits/bake-i2-corrections.json.",
+ "regrades": [
+  {
+   "packet": "giudecca-today-junghans.json",
+   "id": "giudecca-junghans-a2-a3-ctrn-2826137-today",
+   "attribute": "roof",
+   "grade": "C",
+   "reason": {
+    "en": "The light roof range is observed in the 30 March 2025 image (B). The flat cap at survey eaves is inferred from that range (C): no pitch, ridge, loggia or canopy is measured. Horizontal ground separation does not establish overhead clearance or accessibility.",
+    "it": "Il corpo di coperture chiare è visibile nella ripresa del 30 marzo 2025 (B). La chiusura piana alla quota di gronda rilevata è dedotta da quel corpo (C): non sono misurati falde, colmi, logge o pensilina. La separazione orizzontale a terra non determina l’altezza libera del passaggio né l’accessibilità."
+   },
+   "record": "public/reviews/district-audits/giudecca-today-independent-final.json"
+  },
+  {
+   "packet": "giudecca-today-junghans.json",
+   "id": "giudecca-junghans-a2-a3-ctrn-2826139-today",
+   "attribute": "roof",
+   "grade": "C",
+   "reason": {
+    "en": "The light roof range is observed in the 30 March 2025 image (B). The flat cap at survey eaves is inferred from that range (C): no pitch, ridge, loggia or canopy is measured. Horizontal ground separation does not establish overhead clearance or accessibility.",
+    "it": "Il corpo di coperture chiare è visibile nella ripresa del 30 marzo 2025 (B). La chiusura piana alla quota di gronda rilevata è dedotta da quel corpo (C): non sono misurati falde, colmi, logge o pensilina. La separazione orizzontale a terra non determina l’altezza libera del passaggio né l’accessibilità."
+   },
+   "record": "public/reviews/district-audits/giudecca-today-independent-final.json"
+  },
+  {
+   "packet": "san-polo-market-1886-1913.json",
+   "id": "san-polo-pescaria-stalon-1913",
+   "attribute": "appearance",
+   "grade": "C",
+   "reason": {
+    "en": "The drawn volume is a plain envelope without the photographed arches, loggia or openings, and the black-and-white photographs cannot grade colour, so appearance is C; the photographs support the form.",
+    "it": "Il volume disegnato è un involucro semplice senza le arcate, la loggia e le aperture fotografate, e le fotografie in bianco e nero non permettono di valutare il colore: l’aspetto ha quindi grado C; le fotografie confermano la forma."
+   },
+   "record": "public/reviews/district-audits/san-polo-1913-independent-final.json"
+  },
+  {
+   "packet": "san-polo-market-1886-1913.json",
+   "id": "san-polo-pescaria-wholesale-loggia-1913",
+   "attribute": "appearance",
+   "grade": "C",
+   "reason": {
+    "en": "The drawn volume is a plain envelope without the photographed arches, loggia or openings, and the black-and-white photographs cannot grade colour, so appearance is C; the photographs support the form.",
+    "it": "Il volume disegnato è un involucro semplice senza le arcate, la loggia e le aperture fotografate, e le fotografie in bianco e nero non permettono di valutare il colore: l’aspetto ha quindi grado C; le fotografie confermano la forma."
+   },
+   "record": "public/reviews/district-audits/san-polo-1913-independent-final.json"
+  }
+ ],
+ "openRoofs": [
+  {
+   "packet": "san-polo-market-1886-1913.json",
+   "id": "san-polo-pescaria-iron-canopy-1886",
+   "height": 6,
+   "reason": {
+    "en": "The atlas draws the roof at its estimated height of about 6 m over open sides. The supports are not drawn.",
+    "it": "L’atlante disegna la copertura alla sua altezza stimata di circa 6 m sopra i lati aperti. I sostegni non sono disegnati."
+   },
+   "record": "public/reviews/district-audits/san-polo-c1886-independent-final.json"
+  }
+ ]
+}

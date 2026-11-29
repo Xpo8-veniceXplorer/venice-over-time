@@ -22,9 +22,9 @@ Three canals were checked differently. The Rio de Sant’Andrea was checked at i
 
 **Date grades.** These follow the plan's [accuracy standard](citywide-3d-delivery-plan.md#accuracy-standard):
 
-- **A:** a primary record read online fixes the dates. The test enforces this. There are 9: the railway bridge, the Strada Nova from Santi Apostoli to Santa Sofia, Campo Manin, the Arsenale dry docks and their 1887–90 extension, Via XXII Marzo, the first Molino Stucky, the 1901–08 Pescheria and the collapse of the Santa Ternita bell tower.
-- **B:** a dated depiction brackets the change, a study cites a specific dated record that was not read, or two independent secondary sources agree. There are 45.
-- **C:** a single secondary account, compiled lists from one author, or brackets between plans of unknown survey date. There are 110.
+- **A:** a primary record read online fixes the dates. The test enforces this. There are 10: the railway bridge, the Strada Nova from Santi Apostoli to Santa Sofia, Campo Manin, the Arsenale dry docks and their 1887–90 extension, Via XXII Marzo, the first Molino Stucky, the 1901–08 Pescheria, the collapse of the Santa Ternita bell tower and the stone Rialto bridge (1588–1591).
+- **B:** a dated depiction brackets the change, a study cites a specific dated record that was not read, or two independent secondary sources agree. There are 48.
+- **C:** a single secondary account, compiled lists from one author, or brackets between plans of unknown survey date. There are 106.
 
 Every canal fill taken from the two lists is C, because the Conoscere Venezia list and the Wikipedia list both come from Zucchetta and are not independent. Via Eugenia is B: a decree is cited and the 1808 survey agrees. Where the 1808 survey contradicts a listed year, the record says so and the range is narrowed.
 
@@ -47,13 +47,13 @@ Area rows count an event once in each area it names, so they sum to more than th
 | Dorsoduro | 5 | 15 | 4 | 1 | 3 | 28 |
 | Giudecca | 2 | 7 | 4 | 2 | 1 | 16 |
 | San Marco | 20 | 12 | 4 | 0 | 2 | 38 |
-| San Polo | 4 | 9 | 0 | 0 | 1 | 14 |
+| San Polo | 4 | 10 | 0 | 0 | 0 | 14 |
 | Santa Croce | 1 | 6 | 8 | 1 | 1 | 17 |
-| All events | 42 | 77 | 23 | 6 | 16 | 164 |
+| All events | 42 | 78 | 23 | 6 | 15 | 164 |
 
-The 16 events that cross a boundary are:
+The 15 events that cross a boundary are:
 
-- seven that straddle 1808, mostly canal fills and the Napoleonic gardens
+- six that straddle 1808, mostly canal fills and the Napoleonic gardens
 - the San Giorgio harbour wall and the Santa Marta beach, which also straddle 1808 and are each bracketed between two depictions
 - the Rio Morto, the Rio dei Sechi, the Marittima western mole, the Junghans factory, the Piemonte dock and the later Sant’Elena fill, each of which crosses 1913
 - the Fenice reconstruction, which runs from 1996 to 2004
@@ -122,7 +122,7 @@ Six existing events now name the traced buildings of [`san-marco-lost-buildings.
 These are the slots where the evidence does not settle the state. Each record carries the default and the source that would settle it.
 
 - **Rio Morto (Rio Terà Farsetti):** 1915 against 1851, affecting 1846 to 1913. The default keeps the water until 1913.
-- **Fills straddling 1846:** Lista di Spagna, San Silvestro, Carampane and Pensieri default to the majority date. Rio Terà del Cristo and Drio la Chiesa are unresolved between 1818 and 1850. Romanelli’s 1818 covers only the Guglie–Anconetta reach of the Do Ponti. Check the plan revised through 1846 and the Austrian sheets.
+- **Fills straddling 1846:** Lista di Spagna and Pensieri default to the majority date. Combatti’s plan, surveyed in 1846, draws the filled reaches of the San Silvestro and Carampane canals as streets, which settles both. Rio Terà del Cristo and Drio la Chiesa are unresolved between 1818 and 1850. Romanelli’s 1818 covers only the Guglie–Anconetta reach of the Do Ponti. Check the plan revised through 1846 and the Austrian sheets.
 - **Maddalena in 1500 and San Paternian in c. 1729.** Check the woodcut and Ughi.
 - **Rio dei Sechi:** a partial fill before 1898 at an unknown place.
 - **Ala Napoleonica in 1846 and c. 1863.** Correr dates completion only to the Austrian period.

@@ -1075,7 +1075,7 @@
       "area": [
         "san-polo"
       ],
-      "earliest": 1840,
+      "earliest": 1808,
       "latest": 1846,
       "primaryRecord": {
         "title": "Napoleonic cadastre of 1808, vector edition by EPFL (di Lenardo et al.), pinned commit 15dafe2",
@@ -1093,6 +1093,11 @@
           "title": "Wikipedia (it), Rio terà, chronological list of fills",
           "url": "https://it.wikipedia.org/wiki/Rio_ter%C3%A0",
           "note": "List citing Zucchetta (1985, 1995). It derives from the same author as the Conoscere Venezia list, so the two are not independent."
+        },
+        {
+          "title": "Bernardo and Gaetano Combatti, Nuova planimetria della R. Città di Venezia, surveyed and drawn in 1846 (published 1847), sheet 2 of 6 · BnF btv1b53075148q via Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/Special:Redirect/page/121225963",
+          "note": "Dated survey plan. It draws canals as hatched water between dotted banks and the filled reaches as streets. It dates the filled reach only, not parts of the 1808 polygon that lie on canals still open. Inspected on the Commons scan on 28 November 2026, independently of Zucchetta."
         }
       ],
       "geometryRef": [
@@ -1117,8 +1122,8 @@
           "note": "1808 water polygon on the course of the canal."
         }
       ],
-      "dateGrade": "C",
-      "dateNote": "Conoscere Venezia gives 1846; the Wikipedia list gives 1840–44 for a partial fill and 1846 for completion.",
+      "dateGrade": "B",
+      "dateNote": "The 1808 survey maps the reach as water. Combatti’s plan, surveyed and drawn in 1846, draws the filled reach from the Grand Canal at San Silvestro to Campo Sant’Aponal as a street, so the fill falls in 1808–1846. The lists from Zucchetta give 1840–44 for a partial fill and 1846 for completion. Those years rest on one author.",
       "effect": {
         "before": [
           0,
@@ -1133,7 +1138,7 @@
           7
         ]
       },
-      "effectNote": "1846 falls inside the range. Both lists end the fill in 1846, so the default shows the street. Check the plan revised through 1846."
+      "effectNote": "1846 falls inside the range. Combatti’s 1846 survey draws a street on the filled reach, so 1846 shows the fill."
     },
     {
       "id": "rio-de-sant-aponal-fill",
@@ -1145,8 +1150,8 @@
       "area": [
         "san-polo"
       ],
-      "earliest": 1842,
-      "latest": 1842,
+      "earliest": 1808,
+      "latest": 1846,
       "primaryRecord": {
         "title": "Napoleonic cadastre of 1808, vector edition by EPFL (di Lenardo et al.), pinned commit 15dafe2",
         "url": "https://doi.org/10.5281/zenodo.16761169",
@@ -1163,6 +1168,11 @@
           "title": "Wikipedia (it), Rio terà, chronological list of fills",
           "url": "https://it.wikipedia.org/wiki/Rio_ter%C3%A0",
           "note": "List citing Zucchetta (1985, 1995). It derives from the same author as the Conoscere Venezia list, so the two are not independent."
+        },
+        {
+          "title": "Bernardo and Gaetano Combatti, Nuova planimetria della R. Città di Venezia, surveyed and drawn in 1846 (published 1847), sheet 2 of 6 · BnF btv1b53075148q via Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/Special:Redirect/page/121225963",
+          "note": "Dated survey plan. It draws canals as hatched water between dotted banks and the filled reaches as streets. It dates the filled reach only, not parts of the 1808 polygon that lie on canals still open. Inspected on the Commons scan on 28 November 2026, independently of Zucchetta."
         }
       ],
       "geometryRef": [
@@ -1190,8 +1200,8 @@
           "note": "1808 water polygon on the course of the canal."
         }
       ],
-      "dateGrade": "C",
-      "dateNote": "Conoscere Venezia gives 1842; the Wikipedia list gives no separate entry (it lists the Fontego in 1846).",
+      "dateGrade": "B",
+      "dateNote": "The 1808 survey maps the reach as water. Combatti’s plan, surveyed and drawn in 1846, draws the filled reach between Campo Sant’Aponal and the surviving Rio de Sant’Aponal as a street, so the fill falls in 1808–1846. Conoscere Venezia gives 1842, from Zucchetta, and the Wikipedia list has no separate entry. The year rests on one author.",
       "effect": {
         "before": [
           0,
@@ -1205,7 +1215,8 @@
           6,
           7
         ]
-      }
+      },
+      "effectNote": "1846 falls inside the range. Combatti’s 1846 survey draws a street on the filled reach, so 1846 shows the fill."
     },
     {
       "id": "rielo-de-san-toma-fill",
@@ -1626,7 +1637,7 @@
         "san-polo"
       ],
       "earliest": 1808,
-      "latest": 1818,
+      "latest": 1846,
       "primaryRecord": {
         "title": "Napoleonic cadastre of 1808, vector edition by EPFL (di Lenardo et al.), pinned commit 15dafe2",
         "url": "https://doi.org/10.5281/zenodo.16761169",
@@ -1643,6 +1654,11 @@
           "title": "Wikipedia (it), Rio terà, chronological list of fills",
           "url": "https://it.wikipedia.org/wiki/Rio_ter%C3%A0",
           "note": "List citing Zucchetta (1985, 1995). It derives from the same author as the Conoscere Venezia list, so the two are not independent."
+        },
+        {
+          "title": "Bernardo and Gaetano Combatti, Nuova planimetria della R. Città di Venezia, surveyed and drawn in 1846 (published 1847), sheet 2 of 6 · BnF btv1b53075148q via Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/Special:Redirect/page/121225963",
+          "note": "Dated survey plan. It draws canals as hatched water between dotted banks and the filled reaches as streets. It dates the filled reach only, not parts of the 1808 polygon that lie on canals still open. Inspected on the Commons scan on 28 November 2026, independently of Zucchetta."
         }
       ],
       "geometryRef": [
@@ -1667,8 +1683,8 @@
           "note": "1808 water polygon on the course of the canal."
         }
       ],
-      "dateGrade": "C",
-      "dateNote": "Conoscere Venezia gives 1818; the Wikipedia list gives 1802–05. The 1808 survey still shows water, which contradicts 1802–05. The range runs from the survey to the Conoscere Venezia year.",
+      "dateGrade": "B",
+      "dateNote": "The 1808 survey maps the reach as water. Combatti’s plan, surveyed and drawn in 1846, labels the street on the filled reach “Rio terà dei Nomboli”, so the fill falls in 1808–1846. Conoscere Venezia gives 1818, from Zucchetta, and the Wikipedia list’s 1802–05 is contradicted by the 1808 water. The 1818 year rests on one author.",
       "effect": {
         "before": [
           0,
@@ -1682,7 +1698,8 @@
           6,
           7
         ]
-      }
+      },
+      "effectNote": "1846 falls inside the range. Combatti’s 1846 survey labels the street “Rio terà dei Nomboli”, so 1846 shows the fill."
     },
     {
       "id": "rio-de-la-pergola-fill",
@@ -1812,8 +1829,8 @@
       "area": [
         "san-polo"
       ],
-      "earliest": 1776,
-      "latest": 1847,
+      "earliest": 1808,
+      "latest": 1846,
       "primaryRecord": {
         "title": "Napoleonic cadastre of 1808, vector edition by EPFL (di Lenardo et al.), pinned commit 15dafe2",
         "url": "https://doi.org/10.5281/zenodo.16761169",
@@ -1830,6 +1847,11 @@
           "title": "Wikipedia (it), Rio terà, chronological list of fills",
           "url": "https://it.wikipedia.org/wiki/Rio_ter%C3%A0",
           "note": "List citing Zucchetta (1985, 1995). It derives from the same author as the Conoscere Venezia list, so the two are not independent."
+        },
+        {
+          "title": "Bernardo and Gaetano Combatti, Nuova planimetria della R. Città di Venezia, surveyed and drawn in 1846 (published 1847), sheet 2 of 6 · BnF btv1b53075148q via Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/Special:Redirect/page/121225963",
+          "note": "Dated survey plan. It draws canals as hatched water between dotted banks and the filled reaches as streets. It dates the filled reach only, not parts of the 1808 polygon that lie on canals still open. Inspected on the Commons scan on 28 November 2026, independently of Zucchetta."
         }
       ],
       "geometryRef": [
@@ -1853,8 +1875,8 @@
           "note": "1808 water polygon on the course of the canal."
         }
       ],
-      "dateGrade": "C",
-      "dateNote": "Conoscere Venezia gives 1776 and 1847; the Wikipedia list gives 1776 for a partial fill and 1840–44 for completion.",
+      "dateGrade": "B",
+      "dateNote": "The 1808 survey still maps the reach as water. Combatti’s plan, surveyed and drawn in 1846, draws the filled reach as a street, so the fill falls in 1808–1846. The two lists from Zucchetta give a partial fill in 1776 and completion in 1840–44 (Wikipedia) or 1847 (Conoscere Venezia). The plan rules out 1847, and the other years rest on one author.",
       "effect": {
         "before": [
           0,
@@ -1869,7 +1891,7 @@
           7
         ]
       },
-      "effectNote": "1846 falls inside the range. The default follows the 1840–44 completion. Check the plan revised through 1846."
+      "effectNote": "1846 falls inside the range. Combatti’s 1846 survey draws a street on the filled reach, so 1846 shows the fill."
     },
     {
       "id": "rio-de-l-isola-san-giacomo-fill",
@@ -1881,7 +1903,7 @@
       "area": [
         "santa-croce"
       ],
-      "earliest": 1968,
+      "earliest": 1966,
       "latest": 1968,
       "primaryRecord": {
         "title": "Napoleonic cadastre of 1808, vector edition by EPFL (di Lenardo et al.), pinned commit 15dafe2",
@@ -1899,6 +1921,11 @@
           "title": "Wikipedia (it), Rio terà, chronological list of fills",
           "url": "https://it.wikipedia.org/wiki/Rio_ter%C3%A0",
           "note": "List citing Zucchetta (1985, 1995). It derives from the same author as the Conoscere Venezia list, so the two are not independent."
+        },
+        {
+          "title": "Giovanni Caniato, Passato e presente dei rii veneziani, Insula Quaderni 2 (2000), pp. 41–44",
+          "url": "https://www.insula.it/images/pdf/resource/_imgpdf/345.pdf",
+          "note": "Eyewitness account by an ASVe archivist: “interrato fra il 1966 e il 1967”, seen a few months after the flood of November 1966. Independent of Zucchetta, whose 1968 it contradicts by a year. Notes that the 1963 town plan did not provide for the fill."
         }
       ],
       "geometryRef": [
@@ -1923,7 +1950,7 @@
         }
       ],
       "dateGrade": "C",
-      "dateNote": "Conoscere Venezia gives 1968; the Wikipedia list gives 1968, for public hygiene. This is the latest fill in both lists and falls between 1913 and 1997.",
+      "dateNote": "Giovanni Caniato, of the Archivio di Stato di Venezia, saw the canal being filled a few months after the flood of 4 November 1966 and dates the fill to 1966–67. The lists from Zucchetta give 1968, for public hygiene. The two accounts are independent but disagree on the year, so the range covers both and the grade stays C. It falls between 1913 and 1997.",
       "effect": {
         "before": [
           0,
@@ -2364,7 +2391,7 @@
           7
         ]
       },
-      "effectNote": "Unresolved. 1846 to 1913 fall inside the range. The default keeps the water until 1913, following the 1915 date, because the name Rio Morto suggests a dead-end reach left after the 1818 works. Check the 1846, Ettling, Wagner & Debes and Baedeker plans."
+      "effectNote": "1846 to 1913 fall inside the range. The default keeps the water until 1913, following the 1915 date. The registered Wagner & Debes (c. 1886) and Baedeker (1913) plans both colour the reach along today’s Rio Terà Farsetti as water, so it was still open in 1913 (public/reviews/district-audits/cannaregio-1913-independent-final.json). The review records cite no check of the 1846 or Ettling plans."
     },
     {
       "id": "rio-de-la-carita-fill",
@@ -2940,8 +2967,8 @@
       "area": [
         "santa-croce"
       ],
-      "earliest": 1933,
-      "latest": 1949,
+      "earliest": 1913,
+      "latest": 1996,
       "primaryRecord": {
         "title": "Napoleonic cadastre of 1808, vector edition by EPFL (di Lenardo et al.), pinned commit 15dafe2",
         "url": "https://doi.org/10.5281/zenodo.16761169",
@@ -2958,6 +2985,16 @@
           "title": "Wikipedia (it), Rio terà, chronological list of fills",
           "url": "https://it.wikipedia.org/wiki/Rio_ter%C3%A0",
           "note": "List citing Zucchetta (1985, 1995). It derives from the same author as the Conoscere Venezia list, so the two are not independent."
+        },
+        {
+          "title": "Baedeker plan of Venice, 1913 (survey date unknown) · Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Venice_center_1913_map.jpg",
+          "note": "Draws the Rio de Sant’Andrea west of Campo Sant’Andrea as water. Guidebook plan; survey date unknown."
+        },
+        {
+          "title": "AIMA black-and-white orthophoto, August 1996 · MASE Geoportale Nazionale WMS",
+          "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities",
+          "note": "The August 1996 flight shows the paved bus apron over the reach (Santa Croce 1997 research and editor records)."
         }
       ],
       "geometryRef": [
@@ -2990,7 +3027,7 @@
         }
       ],
       "dateGrade": "C",
-      "dateNote": "Conoscere Venezia gives 1949 for Piazzale Roma (Rio de Sant’Andrea, Rielo de Sant’Andrea and Rielo dei Scievoli); the Wikipedia list gives 1933, filled to build Piazzale Roma. The two years conflict, but both fall between 1913 and 1997.",
+      "dateNote": "Baedeker’s plan of 1913, whose survey date is unknown, draws the reach as water, and the AIMA orthophoto of August 1996 shows the bus apron over it, so the fill falls in 1913–1996. The lists from Zucchetta give 1933, when Piazzale Roma was built, and 1949. The two years conflict and rest on one author, and no independent record of the year was found.",
       "effect": {
         "before": [
           0,
@@ -3005,6 +3042,7 @@
           7
         ]
       },
+      "effectNote": "1913 is the plan’s own year, and the plan draws the reach as water, so 1913 keeps the canal.",
       "repoEvidence": [
         "docs/district-work/santa-croce.md"
       ]
@@ -3431,9 +3469,13 @@
         "san-marco"
       ],
       "earliest": 1588,
-      "latest": 1592,
-      "primaryRecord": null,
-      "primaryRecordMissing": "Primary record not found. The chronicle cited by Malgarotto is not identified closely enough to locate.",
+      "latest": 1591,
+      "primaryRecord": {
+        "title": "Andrea Morosini, Historia Veneta, year 1591, in Degl’istorici delle cose veneziane, vol. VII (Venice: Lovisa, 1720), pp. 144–145 · Internet Archive",
+        "url": "https://archive.org/details/bub_gb_ZjPtKFLZmKcC/page/n147/mode/1up",
+        "note": "Under 1591 the Republic’s historian records the stone bridge, decided by the Senate in 1587 (Venetian style), brought to completion with one arch, three streets and two rows of shops. Read in the scan; p. 144 carries the year in the margin.",
+        "inspected": true
+      },
       "secondarySources": [
         {
           "title": "Italia.it, Ponte di Rialto",
@@ -3442,7 +3484,17 @@
         {
           "title": "Conoscere Venezia, Ponte di Rialto (Malgarotto)",
           "url": "https://www.conoscerevenezia.it/?p=22584",
-          "note": "Pedestrians in August 1590; the 24 shops completed in 1592."
+          "note": "Pedestrians in August 1590; the 24 shops completed in 1592, a year no other account gives."
+        },
+        {
+          "title": "Giovanni Stringa (ed.), Francesco Sansovino, Venetia città nobilissima et singolare (Venice: Salicato, 1604), book VIII, f. 254r–v · Internet Archive",
+          "url": "https://archive.org/details/bub_gb_quW_I_UcAEQC/page/n610/mode/1up",
+          "note": "Eyewitness: first stone 9 June 1588, work finished a little under three years later, 24 shops, transcribes the 1591 inscription."
+        },
+        {
+          "title": "Inscription dated 1591 on the Rialto bridge · Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Inscription_Ponte_Rialto.jpg",
+          "note": "Dedication slab: “Paschale Ciconia Venetiar. Duce anno Christi MDXCI”."
         }
       ],
       "geometryRef": [
@@ -3455,8 +3507,8 @@
           ]
         }
       ],
-      "dateGrade": "B",
-      "dateNote": "Two secondary accounts agree on the works from 1588 to the shops in 1592.",
+      "dateGrade": "A",
+      "dateNote": "Stringa, who watched the works, dates the first stone to 9 June 1588 and the completion to a little under three years later. Morosini’s history and the bridge’s inscription give 1591. Only Malgarotto dates the shops to 1592.",
       "effect": {
         "before": [
           0
@@ -11115,6 +11167,255 @@
           7
         ]
       }
+    },
+    {
+      "id": "san-simeon-piccolo-rebuilt",
+      "title": {
+        "en": "San Simeon Piccolo rebuilt as a domed rotunda",
+        "it": "Ricostruzione di San Simeon Piccolo a rotonda con cupola"
+      },
+      "kind": "construction",
+      "area": [
+        "santa-croce"
+      ],
+      "earliest": 1718,
+      "latest": 1738,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The inscription on the pronaos names Giovanni Scalfarotto; the building accounts and the consecration record were not located online.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Simeon Piccolo",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Simeon_Piccolo",
+          "note": "In 1718 the parish priest gave the rebuilding to Giovanni Scalfarotto; the works ended with the consecration of 27 April 1738."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138841179,
+            816952444,
+            816952443
+          ],
+          "note": "The present church outline with its drum and dome parts (OSM, fetched 28 November 2026)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "A general encyclopaedia names the start in 1718 and the consecration in 1738. The primary records were not checked.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "effectNote": "c. 1729 falls inside the range. The medieval church had been taken down and the rotunda was unfinished, so the bake draws neither the medieval church nor the completed rotunda then. The roof unit of the 1808 church parcel stands for the building site, as for the medieval church in 1500."
+    },
+    {
+      "id": "san-nicola-da-tolentino-built",
+      "title": {
+        "en": "San Nicola da Tolentino built by Scamozzi",
+        "it": "Costruzione di San Nicola da Tolentino di Scamozzi"
+      },
+      "kind": "construction",
+      "area": [
+        "santa-croce"
+      ],
+      "earliest": 1591,
+      "latest": 1602,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The Theatines’ building records were not located online.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Nicola da Tolentino (Venezia)",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Nicola_da_Tolentino_(Venezia)",
+          "note": "Vincenzo Scamozzi designed and built the church for the Theatines between 1591 and 1602: the first stone was laid in November 1591 and the church was consecrated on 12 November 1602."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138841815,
+            817545723,
+            817545727
+          ],
+          "note": "The present church outline and its two tagged parts (OSM, fetched 28 November 2026)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "A general encyclopaedia gives the first stone in November 1591 and the consecration on 12 November 1602. The primary records were not checked.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "ca-pesaro-built",
+      "title": {
+        "en": "Ca’ Pesaro built by Longhena and Gaspari",
+        "it": "Costruzione di Ca’ Pesaro di Longhena e Gaspari"
+      },
+      "kind": "construction",
+      "area": [
+        "santa-croce"
+      ],
+      "earliest": 1628,
+      "latest": 1710,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The Pesaro purchase deeds and Giovanni Pesaro’s 1652 will were not located online.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Ca’ Pesaro",
+          "url": "https://it.wikipedia.org/wiki/Ca%27_Pesaro",
+          "note": "The Pesaro bought the Contarini, Morosini and Trevisan houses between 1558 and 1628. Work began from the rear in 1628 and the palace was completed by Antonio Gaspari in 1710; the page also gives 1652 for the start of Longhena’s building."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            343543714
+          ],
+          "note": "The outer way of the Ca’ Pesaro multipolygon, relation 2382783 (OSM, fetched 28 November 2026)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "A general encyclopaedia gives 1628 or 1652 for the start and 1710 for the completion. The primary records were not checked.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "effectNote": "c. 1729 follows the completion in 1710."
+    },
+    {
+      "id": "zitelle-church-built",
+      "title": {
+        "en": "Le Zitelle church built to Palladio’s design",
+        "it": "Costruzione della chiesa delle Zitelle su progetto di Palladio"
+      },
+      "kind": "construction",
+      "area": [
+        "giudecca"
+      ],
+      "earliest": 1586,
+      "latest": 1586,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The consecration and building records were not located online.",
+      "secondarySources": [
+        {
+          "title": "FAI, Chiesa di Santa Maria della Presentazione, detta delle Zitelle",
+          "url": "https://fondoambiente.it/luoghi/chiesa-di-santa-maria-della-presentazione-detta-delle-zitelle",
+          "note": "Built to Palladio’s design and inaugurated in 1586; a large central dome rises over the octagonal interior."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138803385
+          ],
+          "note": "The outer way of the church-and-hospice multipolygon, relation 2382773 (OSM, fetched 28 November 2026)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "A heritage foundation’s page gives the inauguration in 1586. The building records were not checked.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "effectNote": "1500 precedes the church; c. 1729 follows it (public/reviews/district-audits/giudecca-1500-independent-final.json)."
+    },
+    {
+      "id": "san-giorgio-campanile-rebuilt",
+      "title": {
+        "en": "San Giorgio Maggiore campanile rebuilt",
+        "it": "Ricostruzione del campanile di San Giorgio Maggiore"
+      },
+      "kind": "construction",
+      "area": [
+        "san-marco"
+      ],
+      "earliest": 1774,
+      "latest": 1791,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The building accounts of the 1774–1791 rebuilding were not located online.",
+      "secondarySources": [
+        {
+          "title": "Cesare Augusto Levi, I campanili di Venezia (1890), §67, p. 42",
+          "url": "https://archive.org/download/icampanilidivene00levi/page/n43",
+          "note": "The earlier tower fell on 27 February 1774 and the present tower was completed on 24 December 1791."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            397824459,
+            777223382
+          ],
+          "note": "The two OSM parts of the present campanile, the stock components osm-3978244592-6130e9187370a4aa and osm-7772233822-b93d68e722cba9d2."
+        }
+      ],
+      "dateGrade": "B",
+      "dateNote": "One detailed nineteenth-century history gives the fall of the earlier tower and the completion of the present one to the day. The building accounts were not checked.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "effectNote": "1500 and c. 1729 show the earlier tower, whose form is not recorded; the present outline stands in for it as a proxy (public/reviews/district-audits/san-marco-c1886-independent-final.json)."
     }
   ]
 }

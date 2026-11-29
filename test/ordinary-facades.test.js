@@ -434,9 +434,9 @@ test('Ramo Quinto’s later photograph appears only on the exact 1997 ground-lev
       assert.ok(evidence.includes(detail), detail)
     }
     assert.match(evidence, /\((?:grade|grado) D\)/)
-    // The signed review keeps its grades except height, which the 1997 pipeline supplies at C.
-    assert.equal(card.split(evidence)[0].match(/<summary>D · /g)?.length, 5)
-    assert.equal(card.split(evidence)[0].match(/<summary>C · /g)?.length, 1)
+    // The 1997 pipeline supplies the height and, where the signed review graded D, the other grades at C.
+    assert.equal(card.split(evidence)[0].match(/<summary>D · /g), null)
+    assert.equal(card.split(evidence)[0].match(/<summary>C · /g)?.length, 6)
     assert.doesNotMatch(card, /data-appearance-evidence|<img/)
     assert.doesNotMatch(featureCard('1997', 'ordinary-building', locale, { ...target, base: 1 }), section)
     for (const { properties } of otherTiers) {
@@ -458,11 +458,11 @@ test('Today draws and picks the four photographed levels on the exact Ramo Quint
   const wall = featureFor(features, house.wallId, 7)
   const coordinates = ([x, y]) => new MercatorCoordinate(x / extent, y / extent).toLngLat().toArray()
   assert.ok(hasEdge(wall.geometry.coordinates[0], [coordinates(house.start), coordinates(house.end)]))
-  // The signed 1997 wall shares the Today outline and keeps its review grades.
+  // The signed 1997 wall shares the Today outline and keeps its review, with the pipeline grade where it graded D.
   const wall1997 = featureFor(features, house.wallId, 6)
   assert.notEqual(wall1997, wall)
   assert.deepEqual(wall1997.geometry, wall.geometry)
-  assert.equal(wall1997.properties.appearance_grade, 'D')
+  assert.equal(wall1997.properties.appearance_grade, 'C')
 
   const scene = new Scene()
   const map = mapWith(features, 16)
@@ -621,8 +621,8 @@ test('Formenti South’s later photographs appear only on its signed 1997 wall c
     assert.doesNotMatch(card, /data-appearance-evidence|<img/)
     assert.match(card, /\/reviews\/ordinary\/dorsoduro-1997\.json" download/)
     const grades = Array.from(card.split(evidence)[0].matchAll(/<summary>([CD]) · /g), match => match[1])
-    // Height comes from the 1997 pipeline at C; the signed profile keeps the other grades.
-    assert.deepEqual(grades, ['C', 'C', 'C', 'D', 'D', 'C'])
+    // Height comes from the 1997 pipeline at C, and so do the roof and appearance the signed profile graded D.
+    assert.deepEqual(grades, ['C', 'C', 'C', 'C', 'C', 'C'])
     for (const p of [...parts.filter(p => p !== wall), ...nearbyWalls, { ...wall, base: 1 }]) {
       assert.doesNotMatch(featureCard('1997', 'ordinary-building', locale, p), section)
     }
@@ -643,7 +643,7 @@ test('Formenti South’s Today wall card describes only the photographed strips'
 
   assert.equal(wall1997.properties.first, evidenceEditionIds.indexOf('1997'))
   assert.equal(wall1997.properties.last, wall1997.properties.first)
-  assert.equal(wall1997.properties.appearance_grade, 'D')
+  assert.equal(wall1997.properties.appearance_grade, 'C')
   assert.equal(wallToday.properties.first, today)
   assert.equal(wallToday.properties.last, today)
   assert.deepEqual(wallToday.geometry, wall1997.geometry)
@@ -769,7 +769,8 @@ test('all 22 September 1997 wall dispositions match their shipped wall and distr
       tileWalls += walls.length
       for (const wall of walls) {
         assert.equal(wall.ordinary_review, profile, id)
-        assert.equal(wall.appearance_grade, 'D', id)
+        // The packet grades appearance D. The 1997 pipeline's C replaces it on the wall (scripts/ordinary_review.py).
+        assert.equal(wall.appearance_grade, area === 'dorsoduro' ? 'C' : 'D', id)
         assert.equal(domesticFacadeFor('1997', wall), undefined, id)
         for (const locale of ['en', 'it']) {
           const selected = laterPhoto?.edge ? { ...wall, facade_id: laterPhoto.edge.id } : wall

@@ -59,11 +59,15 @@ test('fixed cameras and both readers resolve across the complete route and all e
 test('schematic transport volumes use the evidence grades in their individual feature records', () => {
   const walls = cityStyle('1846', {grade:'date'}).layers.find(layer => layer.id === 'city-buildings')
   const colors = walls.paint['fill-extrusion-color']
-  assert.equal(colors[1][2][1]['atlas-transport-1'], gradeColors.C)
+  // A pipeline wall with its evidence key takes its own grade first. Other walls look up their feature record.
+  assert.deepEqual(colors.slice(0, 2), ['case', ['has', 'evidence_id']])
+  const records = colors.at(-1)
+  assert.equal(records[1][2][1]['atlas-transport-1'], gradeColors.C)
   // Pipeline walls take their own date grade. Every other wall falls back to the ordinary record.
-  const [operator, input, ...cases] = colors.at(-1)
-  assert.deepEqual([operator, input], ['match', ['get', 'date_grade']])
-  assert.deepEqual(cases, ['A', gradeColors.A, 'B', gradeColors.B, 'C', gradeColors.C, 'D', gradeColors.D, gradeColors.D])
+  for (const [operator, input, ...cases] of [colors[2], records.at(-1)]) {
+    assert.deepEqual([operator, input], ['match', ['get', 'date_grade']])
+    assert.deepEqual(cases, ['A', gradeColors.A, 'B', gradeColors.B, 'C', gradeColors.C, 'D', gradeColors.D, gradeColors.D])
+  }
 })
 
 test('individually researched tile walls use the grades in their dated cards', () => {

@@ -24,3 +24,21 @@ test('the cleared 1913 Pescaria campo grades its height and roof not applicable'
   assert.equal(attributes.roof.grade, 'N')
   assert.match(note.en, /height and roof are inapplicable/)
 })
+
+// The San Polo and Santa Croce final reviews failed six fill years that rested on Zucchetta's lists alone.
+test('the six fill cards cite an independent dated source beside the 1808 cadastre', () => {
+  // The ranges and grades come from the re-baked event surfaces: each range runs between independent dated sources.
+  for (const [event, added, range, grade, status] of [
+    ['rio-de-le-carampane-fill', ['combatti-1846-san-polo'], [1808, 1846], 'B', 'corroborated'],
+    ['rio-de-san-silvestro-fill', ['combatti-1846-san-polo'], [1808, 1846], 'B', 'corroborated'],
+    ['rio-de-sant-aponal-fill', ['combatti-1846-san-polo'], [1808, 1846], 'B', 'corroborated'],
+    ['rio-dei-nomboli-fill', ['combatti-1846-san-polo'], [1808, 1846], 'B', 'corroborated'],
+    ['rio-de-l-isola-san-giacomo-fill', ['caniato-2000-rio-de-l-isola'], [1966, 1968], 'C', 'lead'],
+    ['rio-de-sant-andrea-piazzale-roma-fill', ['1913', 'mase-orthophoto-1994-1998'], [1913, 1996], 'C', 'lead'],
+  ]) {
+    const { events, attributes } = featureEvidence('1500', event + '-before')
+    assert.deepEqual(events.map(({ id }) => id), ['period-city-' + event], event)
+    assert.deepEqual(events[0].sourceIds.slice(1), added, event)
+    assert.deepEqual([events[0].earliest, events[0].latest, attributes.date.grade, events[0].status], [...range, grade, status], event)
+  }
+})

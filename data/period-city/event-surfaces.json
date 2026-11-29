@@ -102,9 +102,9 @@
    "en": "Rio del Fontego at San Silvestro filled",
    "it": "Interramento del rio del Fontego a San Silvestro"
   },
-  "earliest": 1840,
+  "earliest": 1808,
   "latest": 1846,
-  "dateGrade": "C",
+  "dateGrade": "B",
   "source": {
    "title": "Napoleonic cadastre of 1808, vector edition by EPFL (di Lenardo et al.), pinned commit 15dafe2",
    "url": "https://doi.org/10.5281/zenodo.16761169"
@@ -125,9 +125,9 @@
    "en": "Rio del Fontego at Sant’Aponal filled",
    "it": "Interramento del rio del Fontego a Sant’Aponal"
   },
-  "earliest": 1842,
-  "latest": 1842,
-  "dateGrade": "C",
+  "earliest": 1808,
+  "latest": 1846,
+  "dateGrade": "B",
   "source": {
    "title": "Napoleonic cadastre of 1808, vector edition by EPFL (di Lenardo et al.), pinned commit 15dafe2",
    "url": "https://doi.org/10.5281/zenodo.16761169"
@@ -241,8 +241,8 @@
    "it": "Interramento del rio dei Nomboli"
   },
   "earliest": 1808,
-  "latest": 1818,
-  "dateGrade": "C",
+  "latest": 1846,
+  "dateGrade": "B",
   "source": {
    "title": "Napoleonic cadastre of 1808, vector edition by EPFL (di Lenardo et al.), pinned commit 15dafe2",
    "url": "https://doi.org/10.5281/zenodo.16761169"
@@ -263,9 +263,9 @@
    "en": "Rio de le Carampane filled",
    "it": "Interramento del rio de le Carampane"
   },
-  "earliest": 1776,
-  "latest": 1847,
-  "dateGrade": "C",
+  "earliest": 1808,
+  "latest": 1846,
+  "dateGrade": "B",
   "source": {
    "title": "Napoleonic cadastre of 1808, vector edition by EPFL (di Lenardo et al.), pinned commit 15dafe2",
    "url": "https://doi.org/10.5281/zenodo.16761169"
@@ -286,7 +286,7 @@
    "en": "Rio de l’Isola at San Giacomo dell’Orio filled",
    "it": "Interramento del rio de l’Isola a San Giacomo dell’Orio"
   },
-  "earliest": 1968,
+  "earliest": 1966,
   "latest": 1968,
   "dateGrade": "C",
   "source": {
@@ -516,8 +516,8 @@
    "en": "Rio de Sant’Andrea filled for Piazzale Roma",
    "it": "Interramento del rio de Sant’Andrea per piazzale Roma"
   },
-  "earliest": 1933,
-  "latest": 1949,
+  "earliest": 1913,
+  "latest": 1996,
   "dateGrade": "C",
   "source": {
    "title": "Napoleonic cadastre of 1808, vector edition by EPFL (di Lenardo et al.), pinned commit 15dafe2",
@@ -572,6 +572,258 @@
   "note": {
    "en": "The quay and the sacche behind it were built and filled from 1588. The 1500 woodcut shows the shore about 100 m behind today’s quay, so this band is lagoon. It is the 100 m band of the atlas’s medieval edges.",
    "it": "La fondamenta e le sacche retrostanti furono costruite e interrate dal 1588. La xilografia del 1500 mostra la riva circa 100 m dietro la fondamenta attuale: questa fascia è quindi laguna. È la fascia di 100 m dei margini medievali dell’atlante."
+  },
+  "footprintSourceIds": [
+   "1500"
+  ],
+  "band": "data/period-city/medieval-edges.json#fondamente-nove-band"
+ },
+ {
+  "id": "teatro-san-benedetto-built-site",
+  "event": "teatro-san-benedetto-built",
+  "kind": "site-locator",
+  "first": 0,
+  "last": 1,
+  "area": "san-marco",
+  "title": {
+   "en": "Teatro San Benedetto built",
+   "it": "Costruzione del Teatro San Benedetto"
+  },
+  "earliest": 1755,
+  "latest": 1756,
+  "dateGrade": "C",
+  "source": {
+   "title": "Wikipedia (it), Teatro San Benedetto",
+   "url": "https://it.wikipedia.org/wiki/Teatro_San_Benedetto"
+  },
+  "note": {
+   "en": "The 1808 register names this hall as a theatre, built after this edition. No source shows the houses that stood here before it, so the site is marked and no building is drawn.",
+   "it": "Il catasto del 1808 indica questa sala come teatro, costruito dopo questa edizione. Nessuna fonte mostra le case che vi sorgevano prima: si segna il sito e non si disegna alcun edificio."
+  },
+  "grades": {
+   "position": "C",
+   "footprint": "D",
+   "height": "D",
+   "roof": "D",
+   "appearance": "D",
+   "date": "C"
+  }
+ },
+ {
+  "id": "teatro-san-cassiano-rebuilt-site",
+  "event": "teatro-san-cassiano-rebuilt",
+  "kind": "site-locator",
+  "first": 0,
+  "last": 0,
+  "area": "santa-croce",
+  "title": {
+   "en": "Teatro San Cassiano rebuilt and lengthened",
+   "it": "Ricostruzione e allungamento del Teatro San Cassiano"
+  },
+  "earliest": 1763,
+  "latest": 1763,
+  "dateGrade": "C",
+  "source": {
+   "title": "Wikipedia (it), Teatro San Cassiano",
+   "url": "https://it.wikipedia.org/wiki/Teatro_San_Cassiano"
+  },
+  "note": {
+   "en": "The 1808 register names this hall as a theatre, built after this edition. No source shows the houses that stood here before it, so the site is marked and no building is drawn.",
+   "it": "Il catasto del 1808 indica questa sala come teatro, costruito dopo questa edizione. Nessuna fonte mostra le case che vi sorgevano prima: si segna il sito e non si disegna alcun edificio."
+  },
+  "grades": {
+   "position": "C",
+   "footprint": "D",
+   "height": "D",
+   "roof": "D",
+   "appearance": "D",
+   "date": "C"
+  }
+ },
+ {
+  "id": "teatro-san-cassiano-rebuilt-site-c1729",
+  "event": "teatro-san-cassiano-rebuilt",
+  "kind": "site-locator",
+  "first": 1,
+  "last": 1,
+  "area": "santa-croce",
+  "title": {
+   "en": "Teatro San Cassiano rebuilt and lengthened",
+   "it": "Ricostruzione e allungamento del Teatro San Cassiano"
+  },
+  "earliest": 1763,
+  "latest": 1763,
+  "dateGrade": "C",
+  "source": {
+   "title": "Wikipedia (it), Teatro San Cassiano",
+   "url": "https://it.wikipedia.org/wiki/Teatro_San_Cassiano"
+  },
+  "note": {
+   "en": "In this edition a shorter theatre stood on part of this outline: the Tron theatre, first recorded in 1581 and opened for opera in 1637, was lengthened over two houses for a deeper stage in 1763, to the hall the 1808 register names. No source maps the shorter theatre, so the site is marked and no building is drawn.",
+   "it": "In questa edizione su parte di questa sagoma sorgeva un teatro più corto: il teatro Tron, documentato dal 1581 e aperto all’opera nel 1637, fu allungato su due case nel 1763 per un palcoscenico più profondo, fino alla sala registrata nel catasto del 1808. Nessuna fonte mostra la pianta del teatro più corto: si segna il sito e non si disegna alcun edificio."
+  },
+  "grades": {
+   "position": "C",
+   "footprint": "D",
+   "height": "D",
+   "roof": "D",
+   "appearance": "D",
+   "date": "C"
+  }
+ },
+ {
+  "id": "teatro-san-giovanni-grisostomo-built-site",
+  "event": "teatro-san-giovanni-grisostomo-built",
+  "kind": "site-locator",
+  "first": 0,
+  "last": 0,
+  "area": "cannaregio",
+  "title": {
+   "en": "Teatro San Giovanni Grisostomo built",
+   "it": "Costruzione del Teatro San Giovanni Grisostomo"
+  },
+  "earliest": 1677,
+  "latest": 1678,
+  "dateGrade": "C",
+  "source": {
+   "title": "Wikipedia (it), Teatro Malibran",
+   "url": "https://it.wikipedia.org/wiki/Teatro_Malibran"
+  },
+  "note": {
+   "en": "The 1808 register names this hall as a theatre, built after this edition. No source shows the houses that stood here before it, so the site is marked and no building is drawn.",
+   "it": "Il catasto del 1808 indica questa sala come teatro, costruito dopo questa edizione. Nessuna fonte mostra le case che vi sorgevano prima: si segna il sito e non si disegna alcun edificio."
+  },
+  "grades": {
+   "position": "C",
+   "footprint": "D",
+   "height": "D",
+   "roof": "D",
+   "appearance": "D",
+   "date": "C"
+  }
+ },
+ {
+  "id": "teatro-san-luca-built-site",
+  "event": "teatro-san-luca-built",
+  "kind": "site-locator",
+  "first": 0,
+  "last": 0,
+  "area": "san-marco",
+  "title": {
+   "en": "Teatro San Luca (Vendramin) built",
+   "it": "Costruzione del Teatro San Luca (Vendramin)"
+  },
+  "earliest": 1595,
+  "latest": 1622,
+  "dateGrade": "C",
+  "source": {
+   "title": "Wikipedia (it), Teatro Goldoni (Venezia)",
+   "url": "https://it.wikipedia.org/wiki/Teatro_San_Luca"
+  },
+  "note": {
+   "en": "The 1808 register names this hall as a theatre, built after this edition. No source shows the houses that stood here before it, so the site is marked and no building is drawn.",
+   "it": "Il catasto del 1808 indica questa sala come teatro, costruito dopo questa edizione. Nessuna fonte mostra le case che vi sorgevano prima: si segna il sito e non si disegna alcun edificio."
+  },
+  "grades": {
+   "position": "C",
+   "footprint": "D",
+   "height": "D",
+   "roof": "D",
+   "appearance": "D",
+   "date": "C"
+  }
+ },
+ {
+  "id": "teatro-san-moise-built-site",
+  "event": "teatro-san-moise-built",
+  "kind": "site-locator",
+  "first": 0,
+  "last": 0,
+  "area": "san-marco",
+  "title": {
+   "en": "Teatro San Moisè built",
+   "it": "Costruzione del Teatro San Moisè"
+  },
+  "earliest": 1620,
+  "latest": 1640,
+  "dateGrade": "C",
+  "source": {
+   "title": "Wikipedia (it), Teatro San Moisè",
+   "url": "https://it.wikipedia.org/wiki/Teatro_San_Mois%C3%A8"
+  },
+  "note": {
+   "en": "The 1808 register names this hall as a theatre, built after this edition. No source shows the houses that stood here before it, so the site is marked and no building is drawn.",
+   "it": "Il catasto del 1808 indica questa sala come teatro, costruito dopo questa edizione. Nessuna fonte mostra le case che vi sorgevano prima: si segna il sito e non si disegna alcun edificio."
+  },
+  "grades": {
+   "position": "C",
+   "footprint": "D",
+   "height": "D",
+   "roof": "D",
+   "appearance": "D",
+   "date": "C"
+  }
+ },
+ {
+  "id": "teatro-san-samuele-built-site",
+  "event": "teatro-san-samuele-built",
+  "kind": "site-locator",
+  "first": 0,
+  "last": 0,
+  "area": "san-marco",
+  "title": {
+   "en": "Teatro San Samuele built",
+   "it": "Costruzione del Teatro San Samuele"
+  },
+  "earliest": 1655,
+  "latest": 1656,
+  "dateGrade": "C",
+  "source": {
+   "title": "Wikipedia (it), Teatro San Samuele",
+   "url": "https://it.wikipedia.org/wiki/Teatro_San_Samuele"
+  },
+  "note": {
+   "en": "The 1808 register names this hall as a theatre, built after this edition. No source shows the houses that stood here before it, so the site is marked and no building is drawn.",
+   "it": "Il catasto del 1808 indica questa sala come teatro, costruito dopo questa edizione. Nessuna fonte mostra le case che vi sorgevano prima: si segna il sito e non si disegna alcun edificio."
+  },
+  "grades": {
+   "position": "C",
+   "footprint": "D",
+   "height": "D",
+   "roof": "D",
+   "appearance": "D",
+   "date": "C"
+  }
+ },
+ {
+  "id": "teatro-sant-angelo-built-site",
+  "event": "teatro-sant-angelo-built",
+  "kind": "site-locator",
+  "first": 0,
+  "last": 0,
+  "area": "san-marco",
+  "title": {
+   "en": "Teatro Sant’Angelo built",
+   "it": "Costruzione del Teatro Sant’Angelo"
+  },
+  "earliest": 1676,
+  "latest": 1677,
+  "dateGrade": "C",
+  "source": {
+   "title": "Wikipedia (it), Teatro Sant’Angelo",
+   "url": "https://it.wikipedia.org/wiki/Teatro_Sant%27Angelo"
+  },
+  "note": {
+   "en": "The 1808 register names this hall as a theatre, built after this edition. No source shows the houses that stood here before it, so the site is marked and no building is drawn.",
+   "it": "Il catasto del 1808 indica questa sala come teatro, costruito dopo questa edizione. Nessuna fonte mostra le case che vi sorgevano prima: si segna il sito e non si disegna alcun edificio."
+  },
+  "grades": {
+   "position": "C",
+   "footprint": "D",
+   "height": "D",
+   "roof": "D",
+   "appearance": "D",
+   "date": "C"
   }
  },
  {

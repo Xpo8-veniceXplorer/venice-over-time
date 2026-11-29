@@ -7,6 +7,7 @@ import { giudecca1846Revisions } from './giudecca-1846-evidence.js'
 import { giudecca1863Revisions } from './giudecca-1863-evidence.js'
 import { cadastre1808 } from './cadastre-1808.js'
 import { addReference, bilingual as bi } from './evidence-sources.js'
+import { finalRegrade, openRoof } from './final-review-regrades.js'
 import { datedEvent, placeEvents } from './evidence-landmarks.js'
 import { waterfrontRevisions, waterfrontVolumes } from './waterfront-evidence.js'
 
@@ -232,10 +233,45 @@ const eventRevisions = Object.fromEntries(eventSurfaces.map(row => {
     note: bi(`The dated event list places this change in ${range}, with date grade ${row.dateGrade}.`,
       `L’elenco degli eventi datati colloca questa trasformazione nel ${range}, con grado della data ${row.dateGrade}.`) }
   return [row.id, {
-    ...revision(row.area, row.first, row.last, row.title.en, row.title.it, ['cadastre-1808', sourceId], [event], bi(row.note.en, row.note.it)),
-    grades: { position: 'C', footprint: 'C', height: 'N', roof: 'N', appearance: 'C', date: row.dateGrade },
+    // A surface whose footprint rests on a further source, such as the 1500 woodcut for the Fondamente Nove band, cites it.
+    ...revision(row.area, row.first, row.last, row.title.en, row.title.it, ['cadastre-1808', sourceId,
+      .../** @type {string[]} */ ('footprintSourceIds' in row ? row.footprintSourceIds : [])],
+      [event], bi(row.note.en, row.note.it)),
+    // A theatre site states its own grades: no source shows what stood there before the hall.
+    grades: 'grades' in row ? /** @type {Record<string, string>} */ (row.grades)
+      : { position: 'C', footprint: 'C', height: 'N', roof: 'N', appearance: 'C', date: row.dateGrade },
   }]
 }))
+
+// San Polo and Santa Croce final reviews: these fill years rested on one author's lists. The cards cite the
+// independent dated sources that data/period-city/events.json uses for them beside the 1808 cadastre.
+const combattiSanPolo = addReference('combatti-1846-san-polo', 'Combatti · Nuova planimetria della R. Città di Venezia, foglio 2',
+  'Bibliothèque nationale de France', 'https://commons.wikimedia.org/wiki/Special:Redirect/page/121225963', {
+    record: 'btv1b53075148q, sheet 2 of 6', depiction: bi('Surveyed and drawn in 1846', 'Rilevata e disegnata nel 1846'),
+    publication: bi('1847', '1847'), acquisition: 'inspected', rights: bi('Public domain', 'Pubblico dominio'),
+    limits: bi('The plan draws canals as hatched water between dotted banks. Where the Carampane, Sant’Aponal, San Silvestro and Nomboli canals were filled, it draws streets, and the Nomboli street is labelled “Rio terà dei Nomboli”. It dates the filled reaches only, not the stretches of the 1808 water polygons on canals that stay open. The sheet is a photograph of the print, so the smaller street names are hard to read.',
+      'La pianta disegna i canali come acqua tratteggiata fra sponde punteggiate. Dove i rii delle Carampane, di Sant’Aponal, di San Silvestro e dei Nomboli furono interrati disegna strade, e quella dei Nomboli porta la scritta «Rio terà dei Nomboli». Data soltanto i tratti interrati, non le parti dei poligoni d’acqua del 1808 che cadono su canali rimasti aperti. Il foglio è una fotografia della stampa, quindi i nomi delle vie più piccoli si leggono a fatica.'),
+  })
+const caniatoIsola = addReference('caniato-2000-rio-de-l-isola', 'Giovanni Caniato · Passato e presente dei rii veneziani',
+  'Insula Quaderni 2 (2000), pp. 41–44', 'https://www.insula.it/images/pdf/resource/_imgpdf/345.pdf', {
+    publication: bi('2000', '2000'), acquisition: 'inspected',
+    limits: bi('Caniato, of the Archivio di Stato di Venezia, recalls seeing the horseshoe-shaped Rio de l’Isola at San Giacomo da l’Orio being filled a few months after the flood of November 1966, and dates the fill to 1966–67. He notes that the 1963 town plan did not provide for it.',
+      'Caniato, dell’Archivio di Stato di Venezia, ricorda di aver visto interrare il rio de l’Isola a ferro di cavallo, a San Giacomo da l’Orio, pochi mesi dopo l’acqua granda del novembre 1966, e data l’interramento al 1966–67. Osserva che il piano regolatore del 1963 non lo prevedeva.'),
+  })
+// The 1808 survey and Combatti's 1846 survey bracket each San Polo fill independently.
+const sanPoloFills = ['rio-de-le-carampane-fill', 'rio-de-san-silvestro-fill', 'rio-de-sant-aponal-fill', 'rio-dei-nomboli-fill']
+/** @type {[string, string[]][]} */
+const fillSources = [
+  ...sanPoloFills.map(event => /** @type {[string, string[]]} */ ([event, [combattiSanPolo]])),
+  ['rio-de-l-isola-san-giacomo-fill', [caniatoIsola]],
+  ['rio-de-sant-andrea-piazzale-roma-fill', ['1913', 'mase-orthophoto-1994-1998']],
+]
+for (const [event, sourceIds] of fillSources) {
+  const record = eventRevisions[event + '-before']
+  if (!record) throw new Error('Missing event surface ' + event)
+  record.events[0].sourceIds.push(...sourceIds)
+  if (sanPoloFills.includes(event)) record.events[0].status = 'corroborated'
+}
 
 export const revisions = {
   ...eventRevisions,
@@ -473,9 +509,16 @@ for (const packet of [fishMarket, arsenale]) {
     })
   }
   for (const { properties } of packet.features) {
-    const { id, first, last, label, sourceIds, note, grades, height, kind } = properties
+    const { id, first, last, label, sourceIds, grades: packetGrades, height, kind } = properties
     if (packet === arsenale && height === 0) continue
     const registry = height > 0 ? modeledVolumes : revisions
+    // The final reviews' corrections to the published packet records carry their reasoning in the note.
+    const corrections = [...Object.keys(packetGrades).map(attribute => finalRegrade(id, attribute)), openRoof(id)]
+      .filter(row => row !== undefined)
+    const grades = Object.fromEntries(Object.entries(packetGrades).map(([attribute, grade]) =>
+      [attribute, finalRegrade(id, attribute)?.grade ?? grade]))
+    const note = bi([properties.note.en, ...corrections.map(row => row.reason.en)].join(' '),
+      [properties.note.it, ...corrections.map(row => row.reason.it)].join(' '))
     // Open market ground is drawn flat and its note says it has no building height or roof (grade N).
     registry[id] = { area: packet.area, first, last, label, sourceIds, note, grades: kind === 'land' ? { ...grades, height: 'N', roof: 'N' } : grades, events: [] }
   }

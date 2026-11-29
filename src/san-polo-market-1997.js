@@ -41,9 +41,9 @@ export function marketGrades1997(market) {
       en: `${market.form.en} Exact edges, ridge levels, pitch, eaves, covering and colours remain unresolved.`,
       it: `${market.form.it} Restano da verificare bordi esatti, quote del colmo, pendenze, gronde, manto e colori.`,
     } },
-    appearance: { grade: 'B', note: {
-      en: 'The 1908 photographs and the 1915 view show the buildings, as for their 1913 records (B). The 1997 volumes draw no façade materials, finishes, openings or trim.',
-      it: 'Le fotografie del 1908 e la veduta del 1915 mostrano gli edifici, come per le schede del 1913 (B). I volumi del 1997 non disegnano materiali, finiture, aperture né decorazioni dei prospetti.',
+    appearance: { grade: 'C', note: {
+      en: 'The 1908 photographs and the 1915 view show the buildings, as for their 1913 records. The 1997 volumes draw no façade materials, finishes, openings or trim, so appearance is C, as in 1913.',
+      it: 'Le fotografie del 1908 e la veduta del 1915 mostrano gli edifici, come per le schede del 1913. I volumi del 1997 non disegnano materiali, finiture, aperture né decorazioni dei prospetti: l’aspetto ha quindi grado C, come nel 1913.',
     } },
     date: { grade: 'A', note: {
       en: 'The 1901 plan still shows the iron canopy, and Breda’s report of February 1908, a primary record, describes the new buildings, so the rebuilding falls between 1901 and 1908. Separately, the August 1996 and 9 July 1998 aerials show both roofs either side of 17 September 1997.',

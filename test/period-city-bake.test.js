@@ -43,9 +43,20 @@ test('a parcel wall appears in 1846–1913 with the grades, height, type and not
   // Every parcel wall carries all six grades and a resolvable evidence key. Churches, towers and monuments
   // are carried back to the 1500 and c. 1729 block roof units as well.
   for (const wall of overview.filter(p => p.tier === 'wall' && parcelSources.includes(p.height_source))) {
-    for (const attribute of attributes) assert.match(wall[attribute + '_grade'], /^[ABC]$/, wall.building_id)
+    // The storey rule describes housing, so a parcel the 1808 register lists as a church, tower or public building
+    // keeps a placeholder height (D) unless a measured or matched Today height exists.
+    const note = tileEvidence.records[wall.evidence_id]?.note.en ?? ''
+    const placeholder = /does not describe this building, so its height is a placeholder/.test(note)
+    // A tall building carried back to 1500 or c. 1729 has no record before the 1808 register, so its date is unknown.
+    const undated = /No record dates it before the 1808 register/.test(note) && wall.last <= 1
+    for (const attribute of attributes) {
+      const unknown = (attribute === 'height' && placeholder) || (attribute === 'date' && undated)
+      assert.match(wall[attribute + '_grade'], unknown ? /^D$/ : /^[ABC]$/, wall.building_id)
+    }
     assert.ok(Object.hasOwn(tileEvidence.records, wall.evidence_id), wall.building_id)
-    assert.ok(wall.first >= (wall.height_source === 'period-city-persisted' ? 0 : 2) && wall.last <= 5, wall.building_id)
+    // Carried-back components and constructions dated before c. 1729 also stand in 1500 or c. 1729.
+    assert.ok(wall.first >= (['period-city-persisted', 'period-city-event'].includes(wall.height_source) ? 0 : 2) &&
+      wall.last <= 5, wall.building_id)
   }
 })
 
@@ -81,7 +92,15 @@ test('the Strada Nova parcels stand in 1846 and the 1871 cut opens the street fr
     }
   }
   const cited = overview.filter(p => p.tier === 'wall' && String(p.event_ids).split(',').includes('strada-nova-cut'))
-  assert.ok(cited.length > 20)
+  assert.deepEqual([...new Set(cited.map(p => p.building_id))].sort(), [
+    'epfl1808-10193', 'epfl1808-10221', 'epfl1808-10223', 'epfl1808-10230', 'epfl1808-10244', 'epfl1808-10250',
+    'epfl1808-10255', 'epfl1808-10258', 'epfl1808-10322', 'epfl1808-10352', 'epfl1808-10356', 'epfl1808-10362',
+    'epfl1808-10366', 'epfl1808-10370', 'epfl1808-10372', 'epfl1808-10472', 'epfl1808-10823', 'epfl1808-15829',
+  ])
+  // The cut leaves only strips narrower than about 3 m of these parcels, which do not stand once it applies.
+  for (const id of ['epfl1808-10220', 'epfl1808-10257', 'epfl1808-10351', 'epfl1808-10359']) {
+    assert.ok(!overview.some(p => p.building_id === id && p.tier === 'wall' && p.last >= 4), id)
+  }
   assert.ok(cited.every(p => p.height_source === 'epfl-1808-parcels'))
   // The cut is cited only once it applies.
   assert.ok(cited.every(p => effect.after.includes(p.first) && effect.after.includes(p.last)))
@@ -245,7 +264,11 @@ test('no ordinary wall keeps a placeholder height in 1500–Today outside the do
   const typology = overview.filter(p => p.tier === 'wall' && p.height_source === 'period-city-typology')
   assert.ok(typology.some(p => p.first === 0) && typology.some(p => p.last === 5))
   for (const wall of typology) {
-    assert.equal(wall.height_grade, 'C', wall.building_id)
+    // In 1500 the San Giorgio outlines stand in for the earlier complex, and in c. 1729 the campanile for the tower that
+    // fell in 1774, so the site record grades their height D.
+    const proxy = /stand in for the earlier Benedictine complex|stands in for the earlier one/
+      .test(tileEvidence.records[wall.evidence_id]?.note.en)
+    assert.equal(wall.height_grade, proxy && wall.last <= 1 ? 'D' : 'C', wall.building_id)
     assert.ok(wall.last <= 5, wall.building_id)
     if (wall.height_method === 'footprint-area') assert.ok([2, 3, 4].map(n => n * 3.1).some(h => Math.abs(h - wall.height) < 0.01) ||
       (wall.first === 0 && Math.abs(wall.height - 6.2) < 0.01), wall.building_id)

@@ -1,0 +1,110 @@
+{
+ "note": "Giudecca stock that the final reviews checked against each edition’s registered plan and found on open ground. The bake retires these outlines in the edition named. The 1911 Tardivo photoplan places the two San Biagio structures inside the built Stucky complex, so they stand in 1913. Written from public/reviews/district-audits/giudecca-*-independent-final.json.",
+ "retirements": [
+  {
+   "edition": "1500",
+   "ids": [
+    "osm-20804210-eba9c29a41c37923",
+    "osm-23827960-c52645f0e9d6d07d"
+   ],
+   "record": "public/reviews/district-audits/giudecca-1500-independent-final.json",
+   "reason": "de’ Barbari’s 1500 view (Cleveland 1949.565, read qualitatively) and the registered Ughi plan of c. 1729 show open ground."
+  },
+  {
+   "edition": "1500",
+   "ids": [
+    "osm-6180992802-b899c5e9d7b436e1",
+    "osm-7914047330-35bd0b5c95612dd8"
+   ],
+   "record": "public/reviews/district-audits/giudecca-1500-independent-final.json",
+   "reason": "Every registered plan to c. 1886 shows gardens or open ground at the San Biagio site; the 33 m and 23 m industrial heights are modern."
+  },
+  {
+   "edition": "c1729",
+   "ids": [
+    "osm-19269850-b6282d322e52e8af",
+    "osm-19269850-f9fda372eee5d639",
+    "osm-490573610-fea7bc36539bd441"
+   ],
+   "record": "public/reviews/district-audits/giudecca-c1729-independent-final.json",
+   "reason": "The registered Ughi plan shows open ground."
+  },
+  {
+   "edition": "c1729",
+   "ids": [
+    "osm-6180992802-b899c5e9d7b436e1",
+    "osm-7914047330-35bd0b5c95612dd8"
+   ],
+   "record": "public/reviews/district-audits/giudecca-c1729-independent-final.json",
+   "reason": "Every registered plan to c. 1886 shows gardens or open ground at the San Biagio site; the 33 m and 23 m industrial heights are modern."
+  },
+  {
+   "edition": "1846",
+   "ids": [
+    "osm-19269850-ec1bfba0aa79db70",
+    "osm-23827960-e075cbdc591a7db6",
+    "osm-23828290-c7629c456f7e4290",
+    "osm-7917867120-57ee1f84c611cefc"
+   ],
+   "record": "public/reviews/district-audits/giudecca-1846-independent-final.json",
+   "reason": "The registered 1846 plan shows open ground."
+  },
+  {
+   "edition": "1846",
+   "ids": [
+    "osm-6180992802-b899c5e9d7b436e1",
+    "osm-7914047330-35bd0b5c95612dd8"
+   ],
+   "record": "public/reviews/district-audits/giudecca-1846-independent-final.json",
+   "reason": "Every registered plan to c. 1886 shows gardens or open ground at the San Biagio site; the 33 m and 23 m industrial heights are modern."
+  },
+  {
+   "edition": "c1863",
+   "ids": [
+    "osm-20804210-58711bd54c8b28e1",
+    "osm-23827960-e075cbdc591a7db6"
+   ],
+   "record": "public/reviews/district-audits/giudecca-c1863-independent-final.json",
+   "reason": "The registered Ettling plan shows open ground."
+  },
+  {
+   "edition": "c1863",
+   "ids": [
+    "osm-6180992802-b899c5e9d7b436e1",
+    "osm-7914047330-35bd0b5c95612dd8"
+   ],
+   "record": "public/reviews/district-audits/giudecca-c1863-independent-final.json",
+   "reason": "Every registered plan to c. 1886 shows gardens or open ground at the San Biagio site; the 33 m and 23 m industrial heights are modern."
+  },
+  {
+   "edition": "c1886",
+   "ids": [
+    "osm-20804210-40386016652afce8",
+    "osm-20804210-f3d24d446fdac4e0",
+    "osm-23758100-a36cd2dd37a476b9"
+   ],
+   "record": "public/reviews/district-audits/giudecca-c1886-independent-final.json",
+   "reason": "The registered Wagner & Debes plan shows open ground."
+  },
+  {
+   "edition": "c1886",
+   "ids": [
+    "osm-6180992802-b899c5e9d7b436e1",
+    "osm-7914047330-35bd0b5c95612dd8"
+   ],
+   "record": "public/reviews/district-audits/giudecca-c1886-independent-final.json",
+   "reason": "Every registered plan to c. 1886 shows gardens or open ground at the San Biagio site; the 33 m and 23 m industrial heights are modern."
+  },
+  {
+   "edition": "1913",
+   "ids": [
+    "osm-1388412270-84f558935e9f0597",
+    "osm-19269850-4a540762d5629f31",
+    "osm-19269850-ccf3d4da3b930a36",
+    "osm-19269850-ec1bfba0aa79db70"
+   ],
+   "record": "public/reviews/district-audits/giudecca-1913-independent-final.json",
+   "reason": "The registered Baedeker plan shows open ground."
+  }
+ ]
+}

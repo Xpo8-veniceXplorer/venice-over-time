@@ -221,8 +221,9 @@ for (const [path, wallY, slopeY, ridgeY] of [['/', 342, 294, 301], ['/it/', 342,
     await page.goto(`${path}?era=c1729&view=3d&place=campo-san-polo&cam=12.32845,45.43920,18,55,0`)
     await expect(map(page)).toHaveAttribute('aria-busy', 'false')
     const dialog = page.getByRole('dialog')
-    // The taller c. 1729 block roof unit from 1808 parcel 823 hides the eastern part of the face and roof.
-    for (const [x, y, wall] of [[564, wallY + 8, true], [596, slopeY, false], [588, ridgeY, false], [624, slopeY - 12, false]]) {
+    // The taller c. 1729 block roof unit from 1808 parcel 823 hides the eastern part of the face and roof. The kept wall
+    // takes the height of the roof unit beneath it, so its east face rises behind the slope picks.
+    for (const [x, y, wall] of [[564, wallY + 8, true], [596, slopeY, false], [588, ridgeY, false], [604, slopeY + 4, false]]) {
       await page.mouse.click(x, y)
       await expect(dialog.locator('.record-id')).toHaveText('c1729 / osm-66393180-ac9f027d075e5f18')
       const note = dialog.getByText(/horizontal sills and fine surrounds|davanzali chiari e le cornici sottili/)

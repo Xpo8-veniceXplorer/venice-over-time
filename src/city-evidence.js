@@ -299,18 +299,18 @@ export function featureEvidence(eraId, id) {
     if (surveyed) return surveyed
     if (id === ponteScuole.buildingId) {
       const record = entry(id, 'giudecca', 'present', bi('Building by Ponte de le Scuole', 'Edificio presso il ponte de le Scuole'),
-        'CCCDDC', ['arpav-ctrn-edifici', 'today'], bi(
+        `CCC${ponteScuole.roofGrade}CC`, ['arpav-ctrn-edifici', 'today'], bi(
           'The detailed CTRN outline supplies the approximate footprint. The wall uses the survey eaves elevation above the nominal atlas zero.',
           'La sagoma CTRN di dettaglio documenta la pianta approssimativa. Il muro usa la quota di gronda del rilievo sopra lo zero convenzionale dell’atlante.'), [])
       record.attributes.height = { grade: 'C', sourceIds: ['arpav-ctrn-edifici'], note: bi(
         'The survey gives 0.93 m at the foot, 14.63 m at the eaves and a relative height of 13.70 m. The link between the survey datum and the atlas zero remains open.',
         'Il rilievo indica 0,93 m al piede, 14,63 m alla gronda e un’altezza relativa di 13,70 m. Resta da verificare il raccordo tra il riferimento altimetrico del rilievo e lo zero dell’atlante.') }
       record.attributes.roof.note = bi(
-        'The atlas generates a schematic roof from the corrected wall outline. Ridge elevation, slope and roof profile remain open.',
-        'L’atlante genera una copertura schematica dalla sagoma muraria corretta. Restano da verificare la quota di colmo, la pendenza e il profilo della copertura.')
+        'The atlas generates a pitched roof from the corrected wall outline, inferred from the building type as for its other houses. Ridge elevation, slope and roof profile are not measured.',
+        'L’atlante genera dalla sagoma muraria corretta un tetto a falde, dedotto dal tipo edilizio come per le altre case. Quota di colmo, pendenza e profilo della copertura non sono misurati.')
       record.attributes.appearance.note = bi(
-        'The atlas applies its ordinary building palette. Wall and roof finishes remain unverified.',
-        'L’atlante applica la tavolozza degli edifici ordinari. Restano da verificare le finiture di muri e copertura.')
+        'The atlas applies the palette of its building type, an inference from the type. Wall and roof finishes are not observed.',
+        'L’atlante applica la tavolozza del tipo edilizio, dedotta dal tipo. Le finiture di muri e copertura non sono osservate.')
       record.attributes.date.note = bi(
         'The CTRN database field reads 2020-05-16Z. The individual capture date and continuity to earlier editions remain open.',
         'Il campo della banca dati CTRN riporta 2020-05-16Z. Restano da verificare la data del singolo rilievo e la continuità con le edizioni precedenti.')
@@ -477,8 +477,8 @@ export function featureEvidence(eraId, id) {
     const agea = 'fenice-agea-2012'
     const chronology = feniceChronology
     const height = bi(
-      'The 28.0 m eaves and 7.6 m rise follow the height tags of OpenStreetMap way 813451654 v1. The atlas grades explicit OpenStreetMap heights C, and the drawn wall takes that grade at the next Today bake. The height datum and independent measurements remain unverified.',
-      'La gronda a 28,0 m e il rialzo al colmo di 7,6 m seguono i tag di altezza dell’elemento lineare 813451654 v1 di OpenStreetMap. L’atlante assegna il grado C alle altezze esplicite di OpenStreetMap e il muro disegnato riceverà quel grado con il prossimo bake di Oggi. Restano da verificare il riferimento altimetrico e le misure indipendenti.')
+      'The 28.0 m eaves and 7.6 m rise follow the height tags of OpenStreetMap way 813451654 v1. The atlas grades explicit OpenStreetMap heights C, and the drawn wall takes that grade. The height datum and independent measurements remain unverified.',
+      'La gronda a 28,0 m e il rialzo al colmo di 7,6 m seguono i tag di altezza dell’elemento lineare 813451654 v1 di OpenStreetMap. L’atlante assegna il grado C alle altezze esplicite di OpenStreetMap e il muro disegnato ha quel grado. Restano da verificare il riferimento altimetrico e le misure indipendenti.')
     const roof = bi(
       'OpenStreetMap tags a gable with its ridge along the short axis. The AGEA 2012 orthophoto corroborates the ridge direction. The acquisition day at La Fenice remains unverified.',
       'I tag di OpenStreetMap indicano un tetto a due falde con il colmo lungo l’asse corto. L’ortofoto AGEA 2012 conferma la direzione del colmo. Il giorno della ripresa alla Fenice resta da verificare.')

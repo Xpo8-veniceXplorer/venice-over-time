@@ -2,12 +2,14 @@
 
 import argparse
 from collections import Counter, defaultdict
+import csv
 from dataclasses import dataclass
 import gzip
 from hashlib import sha256
 import json
 from math import atan, atan2, degrees, pi, sinh
 from pathlib import Path
+import re
 from statistics import median
 from subprocess import check_output
 from tempfile import NamedTemporaryFile
@@ -35,6 +37,17 @@ PRESENT = 0.15
 PERSISTED = 0.80
 HEIGHT_MATCH = 0.85
 STOREY = 3.1
+# The 1808 register's textual entries (Sommarioni), pinned as in scripts/period_city/bake.py.
+ENTRIES = (ROOT / '.cache/epfl-1808-entries.csv', 'https://raw.githubusercontent.com/epfl-timemachine/venice-1808-landregister/'
+           '15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717/venice_1808_landregister_textual_entries.csv',
+           '846f009f02493807ab504acd0ffc239cc7ceb0127beccf412ac1aa9828021f31')
+ORDINALS = ('primo', 'secondo', 'terzo', 'quarto', 'quinto', 'sesto', 'settimo', 'ottavo', 'nono')
+ORDINAL_EN = ('first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth')
+# An entry that speaks of floors ("piano", "piani", and the spellings "paino" and "pano") names each one by an ordinal
+# word or numeral, before or after the noun: "al primo, secondo, e terzo piano", "al primo piano, e secondo",
+# "al primo. 2° e 3° piano".
+FLOOR_WORD = re.compile(r'p(?:ia|ai)n[oi]|\bpano\b', re.I)
+FLOOR_NAMES = re.compile(r'\b(' + '|'.join(ORDINALS) + r')\b|\b([1-9])°', re.I)
 
 
 def records(path=OUTPUT / FILENAME):
@@ -75,6 +88,35 @@ def read_epfl(cache, source):
             staging.flush()
             Path(staging.name).replace(cache)
     return json.loads(raw)['features']
+
+
+def register_floors(path=ENTRIES[0]):
+    """The highest floor that the 1808 register names for each geometry, counting the first floor above ground as 1.
+    The building then had at least that many levels plus one (san-polo-1846-independent-final.json)."""
+    if not path.exists():
+        with urlopen(ENTRIES[1], timeout=120) as response:
+            raw = response.read()
+        if sha256(raw).hexdigest() != ENTRIES[2]:
+            raise ValueError(f'Register checksum mismatch: {ENTRIES[1]}')
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(raw)
+    raw = path.read_bytes()
+    if sha256(raw).hexdigest() != ENTRIES[2]:
+        raise ValueError(f'Register checksum mismatch: {path}')
+    floors = {}
+    for row in csv.DictReader(raw.decode('utf-8').splitlines()):
+        floor = named_floor(row['quality'])
+        if row['geometry_id'] and floor:
+            floors[row['geometry_id']] = max(floors.get(row['geometry_id'], 0), floor)
+    return floors
+
+
+def named_floor(quality):
+    """The highest floor that one register entry names, or 0 when it names none."""
+    if not FLOOR_WORD.search(quality):
+        return 0
+    return max([ORDINALS.index(word.lower()) + 1 if word else int(number)
+                for word, number in FLOOR_NAMES.findall(quality)], default=0)
 
 
 def parcel_ids(parcels):
@@ -277,14 +319,18 @@ def height_notes(evidence, samples, storeys):
     )
 
 
-def feature(identifier, geometry, props, area, state, evidence, neighbors, heights, public_space, check):
+def feature(identifier, geometry, props, area, state, evidence, neighbors, heights, public_space, check, floor=None):
     base = STOREY if props['geometry_type'] == 'sottoportico' else 0.
+    raised = False
     if evidence:
         height = round(evidence['survey_height_m'], 2)
         storeys = max(1, round((height - base) / STOREY))
         samples = 0
     else:
         storeys, samples = inferred_storeys(geometry, neighbors, heights, base)
+        # The floors the 1808 register names set a minimum. Under a sottoportico the public passage is the ground level.
+        if floor and floor + 1 - round(base / STOREY) > storeys:
+            storeys, raised = floor + 1 - round(base / STOREY), True
         height = round(base + storeys * STOREY, 2)
     ridge, front = frontage(geometry, public_space)
     grades = dict.fromkeys(ATTRIBUTES, 'C')
@@ -292,6 +338,12 @@ def feature(identifier, geometry, props, area, state, evidence, neighbors, heigh
                    [*TYPOLOGY, *([CTRN] if samples else [])], roof=[EPFL, *TYPOLOGY],
                    appearance=[EPFL, *TYPOLOGY], date=[EPFL])
     notes = height_notes(evidence, samples, storeys)
+    if raised:
+        sources['height'] = [EPFL, *sources['height']]
+        notes = dict(
+            en=f'The 1808 register names the {ORDINAL_EN[floor - 1]} floor of this parcel, so the building had at least {floor + 1} levels, {storeys} storeys at 3.1 m each above the ground or passage level. The estimate from {"similar nearby surveyed footprints" if samples else "the footprint area"} was lower.',
+            it=f'Il catasto del 1808 nomina il {ORDINALS[floor - 1]} piano di questa particella: l’edificio aveva quindi almeno {floor + 1} livelli, {storeys} piani di 3,1 m sopra il piano terra o il passaggio. La stima da {"sagome simili vicine rilevate" if samples else "superficie in pianta"} era inferiore.',
+        )
     if check:
         archive_id, status, observation = check
         if status == 'match':
@@ -399,6 +451,7 @@ def build(epfl_features, source):
     heights = [survey[ctrn_matches[index].target][1]['survey_height_m'] for index in neighbor_indices]
     frontage_tree = STRtree(fronts)
     check_sources, checks = austrian_checks()
+    floors = register_floors()
     source_catalogue = {
         EPFL: dict(title=source['credit'], url=source['doi'], license=source['license'], sha256=source['sha256']),
         OSM: dict(title='OpenStreetMap contributors', url='https://www.openstreetmap.org/copyright'),
@@ -411,7 +464,8 @@ def build(epfl_features, source):
     }
     result = []
     epfl_counts = {slug: Counter(building=0, sottoportico=0) for slug in areas}
-    height_source = Counter(ctrn=0, neighbor=0, typology=0)
+    height_source = Counter(ctrn=0, neighbor=0, register=0, typology=0)
+    register_raised = Counter()
     area_counts = {slug: 0 for slug in areas}
     persistence_counts = Counter(persisted=0, modified=0, gone=0)
     grades = {attribute: Counter() for attribute in ATTRIBUTES}
@@ -422,11 +476,14 @@ def build(epfl_features, source):
             continue
         state = persistence(osm_matches[index], ctrn_matches[index])
         item = feature(identifiers[index], footprint, props, area, state, measured.get(index),
-                       neighbors, heights, frontage_tree, checks.get(props['id']))
+                       neighbors, heights, frontage_tree, checks.get(props['id']), floors.get(str(props['geometry_id'])))
         result.append(item)
         properties = item['properties']
         sources = properties['sources']['height']
-        height_source['ctrn' if sources == [CTRN] else 'neighbor' if CTRN in sources else 'typology'] += 1
+        height_source['ctrn' if sources == [CTRN] else 'register' if sources[0] == EPFL else
+                      'neighbor' if CTRN in sources else 'typology'] += 1
+        if sources[0] == EPFL:
+            register_raised[area] += 1
         area_counts[area] += 1
         persistence_counts[state] += 1
         for attribute, grade in properties['grades'].items():
@@ -440,7 +497,7 @@ def build(epfl_features, source):
     summary = dict(
         features=len(result), byArea=area_counts, byPersistence=persistence_counts,
         byHeightSource=height_source, byGrade=grades, inputByArea=epfl_counts, modern=modern,
-        neighborHeightAnchors=len(neighbor_indices),
+        neighborHeightAnchors=len(neighbor_indices), registerFloorMinimumByArea=dict(sorted(register_raised.items())),
         heightMeters=dict(min=min(totals), median=median(totals), max=max(totals)),
     )
     return dict(type='FeatureCollection', features=sorted(result, key=lambda row: row['properties']['id']),

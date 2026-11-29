@@ -11,7 +11,9 @@ for (const { properties: p } of packet.features) {
     for (const source of record.sourceIds) assert.ok(coverage.sourceIds.includes(source), source)
     assert.equal(record.id, p.id)
     assert.equal(featureEvidence('1997', p.id), undefined)
-    assert.equal(record.attributes.roof.grade, 'D')
+    // The final review grades the flat cap C as an inference from the observed roof range
+    // (data/district-work/final-review-regrades.json).
+    assert.equal(record.attributes.roof.grade, 'C')
     assert.equal(p.roofColourObservationId, undefined)
     for (const locale of ['en', 'it']) {
       const card = featureCard('today', 'ordinary-building', locale, {

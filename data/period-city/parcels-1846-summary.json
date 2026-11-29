@@ -32,8 +32,9 @@
   },
   "byHeightSource": {
     "ctrn": 14,
-    "neighbor": 3713,
-    "typology": 12223
+    "neighbor": 3519,
+    "register": 1545,
+    "typology": 10872
   },
   "byPersistence": {
     "gone": 1137,
@@ -41,9 +42,9 @@
     "persisted": 782
   },
   "features": 15950,
-  "gzipBytes": 1036753,
+  "gzipBytes": 1107746,
   "heightMeters": {
-    "max": 25.69,
+    "max": 27.9,
     "median": 9.3,
     "min": 3.1
   },
@@ -219,5 +220,13 @@
       "historicalWithDirectMatch": 48
     }
   },
-  "neighborHeightAnchors": 309
+  "neighborHeightAnchors": 309,
+  "registerFloorMinimumByArea": {
+    "cannaregio": 549,
+    "castello": 102,
+    "dorsoduro": 142,
+    "san-marco": 119,
+    "san-polo": 411,
+    "santa-croce": 222
+  }
 }

@@ -34,7 +34,7 @@ const retiredEdges = new Set(retirements.retired.flatMap(({ wall, edge, editions
 export const parcel2091WallId = 'osm-4492680980-d07a8da04fae4d6d'
 const reservedFrontages = new Set([paradisoHouse.wallId, cannaregioHouse.id, 'osm-19269730-85198f5bbbd31cdc'])
 
-export const heldWalls = new Set([
+const heldWalls = new Set([
   'osm-19269730-c4878cc25064f2d5', // Calle Gambara court
   'osm-19269730-46761328914815a2', // Accademia proxy spanning two lots
   'osm-18041640-e2969aa41c8d605a', // San Gallo parcel boundary
@@ -42,6 +42,14 @@ export const heldWalls = new Set([
   'osm-20804210-f6726d0537930a01', // Stucky
   'osm-20804210-9012c7bd7c0d2a73', // Junghans
 ])
+// The Calle Gambara hold covers the 1808 court in 1500–1913. In 1997 and Today the wall takes the pipeline
+// height and grades (public/reviews/district-audits/dorsoduro-1997-independent-final.json).
+const heldWallEditions = new Map([['osm-19269730-c4878cc25064f2d5', ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913']]])
+
+/** Whether a wall is held in an edition. @param {string} eraId @param {string} id */
+export function isHeldWall(eraId, id) {
+  return heldWalls.has(id) && (heldWallEditions.get(id)?.includes(eraId) ?? true)
+}
 /** @type {(SourceId | undefined)[]} */
 const periodSources = [undefined, 'domestic-1740-study', 'domestic-1846-plan', 'domestic-1863-plan',
   'domestic-1886-plan', 'domestic-1913-plan', 'domestic-1996-aerial']
@@ -187,7 +195,7 @@ export function domesticFacadeFor(eraId, properties, keepRetired = false) {
   if (edition < 0 || tier !== 'wall' || base !== 0 || typeof id !== 'string' || typeof height !== 'number' ||
       !Number.isFinite(height) || height < 5 || height > 24 || typeof first !== 'number' || !Number.isInteger(first) ||
       typeof last !== 'number' || !Number.isInteger(last) || edition < first || edition > last ||
-      heldWalls.has(id) || isRialtoNonHouse(id) || appearanceFieldsFor(eraId, id).length ||
+      isHeldWall(eraId, id) || isRialtoNonHouse(id) || appearanceFieldsFor(eraId, id).length ||
       !((modernStockSources.includes(String(source)) && id.startsWith('osm-')) ||
         (source === surveySource && id.startsWith('ctrn-')))) return
 
@@ -224,7 +232,7 @@ export function domesticIdsFor(eraId) {
   const active = Object.keys(domesticCohorts).filter(id =>
     domesticCohorts[id].some(([, mask]) => mask & (1 << edition)))
   return [...new Set([...active, ...earlyDomesticIds(eraId)])].filter(id =>
-    !heldWalls.has(id) && !isRialtoNonHouse(id) &&
+    !isHeldWall(eraId, id) && !isRialtoNonHouse(id) &&
     !(edition >= 2 && edition <= 5 && reservedFrontages.has(id)) &&
     !appearanceFieldsFor(eraId, id).length && !featureEvidence(eraId, id))
 }

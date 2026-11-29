@@ -116,7 +116,7 @@ test('Cannaregio pairs one upper bay on the 1500 canal edge in the normal façad
         assert.equal(facadeLayout.getZ(i), 7)
         assert.equal(facadeTrim.getX(i), 0)
         assert.equal(position.getZ(i), 0)
-        assert.equal(position.getZ(i + 2), wall.height)
+        assert.equal(position.getZ(i + 2), Math.fround(wall.height))
         assert.ok(normal.getX(i) < 0 && normal.getY(i) < 0)
       }
     }
