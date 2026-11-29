@@ -14,7 +14,7 @@ import { fromGeojsonVt } from '@maplibre/vt-pbf'
 import { Color, createPropertyExpression, featureFilter, latest } from '@maplibre/maplibre-gl-style-spec'
 import { cityStyle } from '../src/city-style.js'
 import { cityModelBounds } from '../src/lagoon-coverage.js'
-import { giudeccaWaterTile } from '../src/giudecca-water.js'
+import { giudeccaWaterTile, modernPondIds } from '../src/giudecca-water.js'
 
 globalThis.location ??= /** @type {any} */ (new URL('http://bake.invalid/'))
 
@@ -196,9 +196,8 @@ export function shoreLines(water, surfaces) {
   return lines
 }
 
-// Two garden ponds on the Giudecca (OSM 1232459025 and 1232459031) are modern and stay out of the period editions,
-// as in the city style's water layer.
-const modernPonds = new Set([1232459025, 1232459031])
+// The two modern garden ponds stay out of the period editions, as in the city style's water layer.
+const modernPonds = new Set(modernPondIds)
 
 /** @param {string} file @param {boolean} [period] @returns {Point[][][]} */
 function waterTile(file, period = false) {

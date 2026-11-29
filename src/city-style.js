@@ -1,3 +1,4 @@
+import { modernPondIds } from './giudecca-water.js'
 import { dogesPalacePaint } from './doges-palace.js'
 import { addCityPaving } from './city-paving.js'
 import { appearanceFor, ordinaryWallColour, periodMaterials } from './period-materials.js'
@@ -64,9 +65,9 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
   // Shore lines come from each edition's water and dated ground, with the seams
   // between adjacent water polygons removed (scripts/shore-tiles.mjs). Water lies
   // to their right.
-  // Two garden ponds on the Giudecca (OSM 1232459025 and 1232459031) are modern and stay out of the period editions.
+  // The two modern garden ponds on the Giudecca stay out of the period editions.
   /** @type {import('maplibre-gl').FilterSpecification} */
-  const modernPonds = ['!', ['in', ['get', 'id'], ['literal', [1232459025, 1232459031]]]]
+  const modernPonds = ['!', ['in', ['get', 'id'], ['literal', modernPondIds]]]
   /** @type {import('maplibre-gl').LayerSpecification[]} */
   const waterEdges = [
     {

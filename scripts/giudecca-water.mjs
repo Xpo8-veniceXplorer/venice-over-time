@@ -8,7 +8,7 @@ import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
 import { GeoJSONVT } from '@maplibre/geojson-vt'
 import { fromGeojsonVt } from '@maplibre/vt-pbf'
-import { giudeccaWaterTile } from '../src/giudecca-water.js'
+import { giudeccaWaterTile, modernPondIds } from '../src/giudecca-water.js'
 
 const root = fileURLToPath(new URL('../public/', import.meta.url))
 const [operation, input] = argv.slice(2)
@@ -20,8 +20,10 @@ if (operation === 'read') {
         if (!tile.endsWith('.pbf') || !giudeccaWaterTile(z, Number(column), Number(tile.slice(0, -4)))) continue
         const path = join(String(z), column, tile)
         const layer = new VectorTile(new Pbf(readFileSync(join(root, 'modern', path)))).layers.water
-        output[path] = Array.from({ length: layer?.length ?? 0 }, (_, i) =>
-          layer.feature(i).toGeoJSON(Number(column), Number(tile.slice(0, -4)), z).geometry)
+        // The 1997 water leaves out the two modern garden ponds, whose IDs the dated tiles do not keep.
+        output[path] = Array.from({ length: layer?.length ?? 0 }, (_, i) => layer.feature(i))
+          .filter(feature => !modernPondIds.includes(Number(feature.properties.id)))
+          .map(feature => feature.toGeoJSON(Number(column), Number(tile.slice(0, -4)), z).geometry)
       }
     }
   }

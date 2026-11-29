@@ -491,7 +491,9 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     const roof = earlyDomesticFacade(eraId, sanLucaFrontage.wallId)?.appearance.roof
     if (roof) appearance = appearanceSection({ roof }, locale)
   }
+  // A wall with its own roof record, such as a Doge's Palace wing, keeps it on its roof picks.
   if (featureId === 'ordinary-building' && ['roof', 'ridge'].includes(properties.tier) &&
+      !appearanceFieldsFor(eraId, String(properties.building_id)).includes('roof') &&
       ((eraId === '1846' && !auditedDorsoduro1846) ||
        (eraId === 'c1863' && (properties.building_id === calleOrbiWallId || properties.schematicRoof)))) {
     const roof = appearanceFor(eraId).roof
