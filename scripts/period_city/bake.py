@@ -750,6 +750,12 @@ def modern_heights(buildings, bespoke, reviewed, special, evidence):
                 # A Today outline is the mapped standing building (docs/period-city-modern.md).
                 values = grades({attribute: 'C' for attribute in ATTRIBUTES}, **({'footprint': 'B'} if edition == 7 else {}))
                 en, it = TODAY_NOTES[row['source']]
+                if 'match' in row:
+                    # An OpenStreetMap height that includes the roof gives way to the CTRN record covering the outline.
+                    tagged, share, eaves = row['match']['taggedHeight'], round(100 * row['match']['coverShare']), row['height']
+                    en = f'OpenStreetMap tags this outline {tagged:g} m, a height that includes the roof. CTRN survey record {row["sourceId"]}, which covers {share}% of the outline, gives eaves of {eaves:g} m, so the eaves are used. The survey dates from 2007 or earlier with later updates, so the measurement carried forward to Today is graded C.'
+                    it = (f'OpenStreetMap indica per questa sagoma {tagged:g} m, un’altezza che comprende il tetto. Il record {row["sourceId"]} del rilievo CTRN, che copre il {share}% della sagoma, dà una gronda di {eaves:g} m, perciò si usa la gronda. Il rilievo risale al 2007 o prima, con aggiornamenti successivi: la misura riportata a oggi ha grado C.'
+                          .replace(f'{tagged:g} m', f'{tagged:g} m'.replace('.', ',')).replace(f'{eaves:g} m', f'{eaves:g} m'.replace('.', ',')))
                 if edition == 6:
                     carried = 'tall' if tall_median or silhouette else 'fallback'
                     if carried == 'fallback':
@@ -758,7 +764,8 @@ def modern_heights(buildings, bespoke, reviewed, special, evidence):
                 surveyed = row['source'].startswith(('arpav', 'ctrn'))
                 key = evidence.key('t' if edition == 7 else 'y', 'city-today' if edition == 7 else 'city-1997',
                                    {'en': en, 'it': it}, {
-                    attribute: ['arpav-ctrn-edifici'] if attribute == 'height' and surveyed else ['openstreetmap']
+                    attribute: (['arpav-ctrn-edifici', *(['osm-2026-11-15-tags'] if 'match' in row else [])]
+                                if attribute == 'height' and surveyed else ['openstreetmap'])
                     for attribute in ATTRIBUTES})
                 method, kind = row['source'], row['type']
                 source_id = row.get('sourceId')
