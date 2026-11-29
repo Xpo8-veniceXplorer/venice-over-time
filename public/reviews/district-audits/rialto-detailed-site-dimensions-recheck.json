@@ -502,6 +502,11 @@
       }
     ],
     "registryImpact": "None applied. data/city-reviews.json and docs/release-status.md belong to the coordinator. For release gap 5, the Rialto’s height in 1846 now rests on a re-checked measured drawing.",
-    "checksRun": []
+    "checksRun": [
+      "`npm test` on origin/main dc162279 before the re-check: 795 pass, 0 fail.",
+      "With the grade assertion changed and before the data change, `node --test test/open-structure-roofs.test.js` failed (expected A, actual C). With the change it passes.",
+      "Rebased onto origin/main 50361759 (PR #322, Giudecca records only): `npm run lint` pass, `npm run typecheck` pass, `npm test` 795 pass and 0 fail, `npm run build` pass.",
+      "`PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/rialto-comparison-views.spec.js e2e/reconstruction.spec.js`: 22 passed. These include the Rialto orbit across eight editions and the saved comparison views in English and Italian."
+    ]
   }
 }
