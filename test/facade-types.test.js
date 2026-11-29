@@ -6,11 +6,13 @@ import maplibregl from 'maplibre-gl'
 import Pbf from 'pbf'
 import { Color, Scene, ShaderLib } from 'three'
 import data from '../data/facade-types.json' with { type: 'json' }
+import arsenale from '../data/district-work/castello-arsenale-precinct.json' with { type: 'json' }
+import cadastreSource from '../public/cadastre/source.json' with { type: 'json' }
 import santaCroce1913Audit from '../public/reviews/district-audits/santa-croce-1913.json' with { type: 'json' }
 import { domesticFacadeEditions, domesticFacadeFor } from '../src/domestic-facades.js'
 import { evidenceCards } from '../src/evidence-cards/index.js'
-import { facadeTypeEditions, facadeTypeFor, facadeTypeIds, facadeTypeRule, inferFacadeType, trimWidth, typeFacadeEligible,
-  typeFacadeFor } from '../src/facade-types.js'
+import { arsenaleBasis, facadeTypeEditions, facadeTypeFor, facadeTypeIds, facadeTypeRule, inferFacadeType, trimWidth,
+  typeFacadeEligible, typeFacadeFor } from '../src/facade-types.js'
 import { fraternaFrontage } from '../src/fraterna-1913-frontage.js'
 import { mendicantiFrontage } from '../src/mendicanti-1913-frontage.js'
 import { ramoQuintoTodayFrontage } from '../src/ramo-quinto-today-frontage.js'
@@ -287,6 +289,62 @@ test('each generated façade frames its openings in its building’s palette sto
     assert.deepEqual(drawn, expected, eraId)
     assert.ok(drawn.size > 1, eraId)
     dispose()
+  }
+})
+
+test('Arsenale workshops in 1997 and Today take the industrial type from the 1808 precinct or a named shed', () => {
+  // castello-1997-independent-final.json and castello-today-independent-final.json, bakeCorrections[1].
+  const tiles = [35016, 35017].flatMap(x => [23461, 23462].flatMap(y => buildingTile({ x, y, z: 16 })))
+  const walls = edition => tiles.filter(({ properties: p }) => p.tier === 'wall' && p.base === 0 && p.first <= edition &&
+    edition <= p.last).map(({ properties }) => properties)
+  const wallOf = (id, edition) => walls(edition).find(p => p.building_id === id)
+  const reviewed = [
+    ['osm-20716090-c91e6599171e6f42', 'arsenale-1808', 'domestic-1808-sommarioni'],
+    ['osm-20716090-99b92ecc6e633c1b', 'arsenale-1808', 'domestic-1808-sommarioni'],
+    ['osm-20716090-71004bbe9c51b817', 'arsenale-shed', 'facade-type-arsenale-lamierini'],
+  ]
+  for (const [eraId, edition] of [['1997', 6], ['today', 7]]) {
+    for (const [id, basis, source] of reviewed) {
+      const wall = wallOf(id, edition)
+      assert.equal(wall?.facade_type, 'casa', id)
+      assert.ok(typeFacadeEligible(eraId, wall), id)
+      assert.deepEqual(facadeTypeFor(wall), { type: 'industrial', basis }, id)
+      const facade = typeFacadeFor(eraId, wall)
+      assert.equal(facade.value, 'industrial', id)
+      assert.equal(facade.grade, 'C', id)
+      assert.ok(facade.sourceIds.includes(source), id)
+      assert.match(periodAppearanceSources[source].url, /^https:\/\//)
+    }
+    // Every wall the rule retypes is drawn, and the walls just outside the precinct keep the type the tiles assign.
+    const retyped = walls(edition).filter(p => facadeTypeFor(p).basis !== 'tiles' && facadeTypeFor(p).basis !== 'height')
+    assert.equal(new Set(retyped.map(p => p.building_id)).size, 15, eraId)
+    assert.ok(retyped.every(p => typeFacadeEligible(eraId, p) && ['casa', 'casa-a-schiera', 'palazzetto', 'palazzo'].includes(p.facade_type)))
+    for (const id of ['osm-20716090-0feffb13a178ad24', 'osm-20716090-37d80b74521ccf3c']) {
+      assert.deepEqual(facadeTypeFor(wallOf(id, edition)), { type: 'casa', basis: 'tiles' }, id)
+    }
+    // A wall the tiles already type inside the precinct, such as the Artiglieria, keeps that type.
+    assert.deepEqual(facadeTypeFor(wallOf('osm-20716090-092ba1fb199b874e', edition)), { type: 'industrial', basis: 'tiles' })
+  }
+  // Other editions draw these outlines through other pipelines and keep the type their tiles assign.
+  const lamierini = wallOf('osm-20716090-71004bbe9c51b817', 2)
+  assert.equal(arsenaleBasis(lamierini), undefined)
+  assert.deepEqual(facadeTypeFor(lamierini), { type: 'casa', basis: 'tiles' })
+  const inside = wallOf('osm-20716090-c91e6599171e6f42', 6)
+  assert.equal(arsenaleBasis({ ...inside, height_source: 'period-city-typology' }), undefined)
+  assert.equal(arsenaleBasis({ ...inside, facade_type: 'none' }), 'arsenale-1808')
+  assert.deepEqual(facadeTypeFor({ ...inside, facade_type: 'none' }), { type: 'casa', basis: 'height' })
+
+  // The precinct is the pinned 1808 trace: 67 "Cantieri" parts and the 9 parts of the register's Arsenale entry.
+  assert.equal(arsenale.precinct.sha256, cadastreSource.sha256)
+  assert.deepEqual(Object.values(arsenale.precinct.parts).map(parts => parts.length), [67, 9])
+  assert.ok(arsenale.precinct.geometry.coordinates.every(([ring]) => ring.length > 3 && ring[0].join() === ring.at(-1).join()))
+  for (const locale of ['en', 'it']) {
+    const card = featureCard('1997', 'ordinary-building', locale, inside)
+    assert.ok(card.includes(`${data.types.industrial.label[locale]} · ${locale === 'en' ? 'C · Inferred' : 'C · Inferito'}`), locale)
+    assert.ok(card.includes('Sommarioni reg. 6bis, p. 213'), locale)
+    assert.ok(card.includes('https://doi.org/10.5281/zenodo.16761169'), locale)
+    const shed = featureCard('today', 'ordinary-building', locale, wallOf('osm-20716090-71004bbe9c51b817', 7))
+    assert.ok(shed.includes('Lamierini') && shed.includes('infobuild.it'), locale)
   }
 })
 

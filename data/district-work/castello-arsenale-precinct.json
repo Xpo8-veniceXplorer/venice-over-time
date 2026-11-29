@@ -1,0 +1,163 @@
+{
+  "id": "castello-arsenale-precinct",
+  "area": "castello",
+  "editions": [
+    "1997",
+    "today"
+  ],
+  "heightSources": [
+    "period-city-1997",
+    "period-city-today"
+  ],
+  "review": [
+    "public/reviews/district-audits/castello-1997-independent-final.json#bakeCorrections[1]",
+    "public/reviews/district-audits/castello-today-independent-final.json#bakeCorrections[1]"
+  ],
+  "note": {
+    "en": "The 1997 and Today pipeline gives an untagged component a house type unless OpenStreetMap places it in port or industrial land, and OpenStreetMap maps no land use over the Arsenale at the pinned 2026-11-15 timestamp. The reader therefore gives the industrial type to a 1997 or Today pipeline wall that the tiles type as a house when its anchor lies inside the Arsenale precinct of the 1808 register, or when it is a named Arsenale shed below. Inside the precinct the pipeline matches no OpenStreetMap housing tag. The industrial type is a typology inference (appearance C); the wall heights, roofs and grades in the tiles are unchanged.",
+    "it": "La pipeline del 1997 e di oggi assegna un tipo abitativo a un corpo senza classe, salvo che OpenStreetMap lo collochi in un’area portuale o industriale, e OpenStreetMap non mappa alcuna destinazione d’uso sull’Arsenale alla data fissata del 15 novembre 2026. Il lettore assegna quindi il tipo industriale a un muro della pipeline del 1997 o di oggi a cui le tessere danno un tipo abitativo, quando il suo punto di riferimento ricade nel recinto dell’Arsenale del catasto del 1808 oppure quando è uno dei capannoni dell’Arsenale indicati sotto. Nel recinto la pipeline non trova alcun tag abitativo di OpenStreetMap. Il tipo industriale è una deduzione tipologica (aspetto C); altezze, coperture e gradi dei muri nelle tessere restano invariati."
+  },
+  "precinct": {
+    "sourceId": "domestic-1808-sommarioni",
+    "geometries": "https://raw.githubusercontent.com/epfl-timemachine/venice-1808-landregister/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717/venice_1808_landregister_geometries.geojson",
+    "sha256": "144775c748b0bac22b7388ad603f8c5d0dc9513f31e99f2b46a4215fb5aacc8d",
+    "entries": "https://raw.githubusercontent.com/epfl-timemachine/venice-1808-landregister/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717/venice_1808_landregister_textual_entries.csv",
+    "entriesSha256": "846f009f02493807ab504acd0ffc239cc7ceb0127beccf412ac1aa9828021f31",
+    "register": {
+      "parcelNumber": "DR",
+      "geometryId": "15817",
+      "entry": 23695,
+      "quality": "Arsenale della reale marina italiana e per esso delle truppe di terra , ed artiglieria con alcuni locali per gli uffici dell’amministrazione dell’arsenale suddetto",
+      "owner": "Demanio e per esso il ministero della guerra e marina",
+      "citation": "ASVe, Censo Stabile, Catasto Napoleonico, Sommarioni, Reg 6bis, pg. 213"
+    },
+    "derivation": {
+      "en": "The union of the 76 EPFL 1808 geometries whose map parcel number is “Cantieri” (geometry ID 15800, the shipyards, 67 buildings and courtyards with no register entry) or “DR” (geometry ID 15817, the register’s Arsenale entry), from the pinned geometry file (sha256 as in public/cadastre/source.json), in WGS 84 rounded to 7 decimals. The union is three polygons without holes, about 17.6 ha of buildings and yards; the basins are open water in 1808 and lie outside it. A wall belongs to the precinct when its building_lon and building_lat anchor lies inside.",
+      "it": "L’unione delle 76 geometrie EPFL del 1808 il cui numero di mappa è «Cantieri» (geometria 15800, i cantieri, 67 edifici e corti senza voce nei Sommarioni) o «DR» (geometria 15817, la voce Arsenale dei Sommarioni), dal file delle geometrie fissato (sha256 come in public/cadastre/source.json), in WGS 84 arrotondata a 7 decimali. L’unione è formata da tre poligoni senza fori, circa 17,6 ha di edifici e piazzali; le darsene sono acqua nel 1808 e restano fuori. Un muro appartiene al recinto quando il suo punto di riferimento building_lon e building_lat vi ricade."
+    },
+    "parts": {
+      "Cantieri": [
+        "relation/1041",
+        "way/2187",
+        "way/2252",
+        "way/2262",
+        "way/2265",
+        "way/2279",
+        "way/2280",
+        "way/2281",
+        "way/2283",
+        "way/2284",
+        "way/2286",
+        "way/2287",
+        "way/2663",
+        "way/2665",
+        "way/2666",
+        "way/2711",
+        "way/2712",
+        "way/2713",
+        "way/2714",
+        "way/2715",
+        "way/2716",
+        "way/2719",
+        "way/2722",
+        "way/2724",
+        "way/2725",
+        "way/2993",
+        "way/2994",
+        "way/2997",
+        "way/2998",
+        "way/2999",
+        "way/3000",
+        "way/3034",
+        "way/3035",
+        "way/3056",
+        "way/3102",
+        "way/4246",
+        "way/10830",
+        "way/10831",
+        "way/10834",
+        "way/10835",
+        "way/10836",
+        "way/10840",
+        "way/10841",
+        "way/10842",
+        "way/10843",
+        "way/10855",
+        "way/10856",
+        "way/10857",
+        "way/10858",
+        "way/10859",
+        "way/10860",
+        "way/10867",
+        "way/10870",
+        "way/10871",
+        "way/12044",
+        "way/30781",
+        "way/30784",
+        "way/30785",
+        "way/30786",
+        "way/30794",
+        "way/30795",
+        "way/30798",
+        "way/30799",
+        "way/31504",
+        "way/31505",
+        "way/31506",
+        "way/31507"
+      ],
+      "DR": [
+        "way/2282",
+        "way/2285",
+        "way/2717",
+        "way/2718",
+        "way/2723",
+        "way/3057",
+        "way/3058",
+        "way/30796",
+        "way/30797"
+      ]
+    },
+    "geometry": {
+      "type": "MultiPolygon",
+      "coordinates": [
+        [[[12.3515488, 45.4340492], [12.3515567, 45.4340712], [12.3517072, 45.4344918], [12.3516917, 45.4344945], [12.3516646, 45.4345064], [12.3516648, 45.434535], [12.3515383, 45.434557], [12.3511153, 45.43464], [12.3512084, 45.4350694], [12.351169, 45.4350998], [12.3511489, 45.4351136], [12.3510583, 45.4351361], [12.3505796, 45.4353029], [12.3505466, 45.4353083], [12.3502891, 45.434922], [12.3502864, 45.4349163], [12.3500653, 45.4349275], [12.3500599, 45.4350311], [12.3497631, 45.4351314], [12.3497712, 45.4352074], [12.3497741, 45.4352289], [12.3497818, 45.4353815], [12.3500456, 45.4359442], [12.3503883, 45.4365863], [12.3504505, 45.4366601], [12.3505519, 45.4366939], [12.3507682, 45.436647], [12.3508874, 45.4366095], [12.3511031, 45.4365396], [12.3511241, 45.4365848], [12.3509137, 45.436641], [12.3507856, 45.4366779], [12.3505963, 45.4367334], [12.351359, 45.4379829], [12.3513531, 45.43799], [12.351057, 45.4380679], [12.3510295, 45.4380226], [12.350306, 45.4382025], [12.3497349, 45.438361], [12.3499871, 45.4388152], [12.3500164, 45.4388643], [12.350155, 45.4388378], [12.3506327, 45.4387544], [12.3513398, 45.438643], [12.3521997, 45.438504], [12.3523088, 45.4384876], [12.3529895, 45.4383725], [12.3536652, 45.4382365], [12.3545374, 45.4380431], [12.3557054, 45.4377885], [12.3557696, 45.4377759], [12.3583086, 45.4372354], [12.3583611, 45.4372235], [12.3584457, 45.4372063], [12.3584175, 45.4371768], [12.3580894, 45.4368863], [12.3580192, 45.4368197], [12.3578717, 45.4366686], [12.3576866, 45.4367119], [12.3577282, 45.4367947], [12.357492, 45.4368566], [12.3542549, 45.4375963], [12.3545194, 45.438009], [12.3542724, 45.4380655], [12.3540039, 45.4376542], [12.3539976, 45.4376427], [12.3539513, 45.437655], [12.3539576, 45.4376666], [12.35422, 45.4380774], [12.3539676, 45.4381379], [12.3538935, 45.4380241], [12.3538887, 45.4380155], [12.3538785, 45.4380107], [12.3538681, 45.4380074], [12.3538504, 45.4380098], [12.353844, 45.4380194], [12.3538418, 45.4380278], [12.3539172, 45.4381481], [12.3536542, 45.4382115], [12.3526445, 45.4366393], [12.3525059, 45.4363712], [12.3525126, 45.4363392], [12.3525381, 45.4363034], [12.3525884, 45.4362762], [12.3526789, 45.4362423], [12.3527864, 45.4362178], [12.3528593, 45.4362034], [12.3528292, 45.4361348], [12.353321, 45.4360121], [12.3533364, 45.436009], [12.3531442, 45.4355324], [12.3533158, 45.4354919], [12.3535149, 45.4359629], [12.353531, 45.4359596], [12.3535638, 45.4360325], [12.3537629, 45.4365217], [12.353806, 45.4365157], [12.3567161, 45.4357093], [12.3567629, 45.4358078], [12.3568817, 45.4357649], [12.3567962, 45.435685], [12.356541, 45.4354521], [12.3565006, 45.4354164], [12.3564447, 45.4354266], [12.3563316, 45.4354452], [12.3555241, 45.4355655], [12.3555036, 45.4354556], [12.3556059, 45.4344507], [12.3556859, 45.4339447], [12.355689, 45.4339197], [12.3557558, 45.4334164], [12.3557648, 45.4333665], [12.3552767, 45.4333978], [12.3549829, 45.4334156], [12.354762, 45.4334276], [12.3547548, 45.4334404], [12.3545349, 45.433456], [12.354528, 45.4336532], [12.3545332, 45.4337098], [12.35452, 45.4337364], [12.3545291, 45.4337393], [12.3545277, 45.4337958], [12.3539957, 45.4337659], [12.3533849, 45.4338408], [12.3521239, 45.4339782], [12.3521098, 45.4339793], [12.3518461, 45.4340127], [12.3518199, 45.4340154], [12.3515488, 45.4340492]]],
+        [[[12.356305, 45.4361116], [12.3562997, 45.436102], [12.3569824, 45.4359253], [12.357149, 45.4360843], [12.3564528, 45.4362758], [12.3564806, 45.4363068], [12.3571807, 45.4361143], [12.3573277, 45.4362526], [12.356635, 45.4364561], [12.356665, 45.4364856], [12.3573424, 45.4362922], [12.3575604, 45.4365216], [12.3576677, 45.4364902], [12.3574133, 45.4362559], [12.3570139, 45.4358862], [12.3562875, 45.4360804], [12.356263, 45.4360872], [12.3562805, 45.4361184], [12.356305, 45.4361116]]],
+        [[[12.3537695, 45.4378614], [12.3537768, 45.4378573], [12.3537815, 45.43785], [12.353777, 45.4378403], [12.3536968, 45.4377268], [12.3536894, 45.4377143], [12.3536485, 45.4377257], [12.3536549, 45.437739], [12.3537324, 45.4378508], [12.3537398, 45.4378582], [12.3537547, 45.4378616], [12.3537695, 45.4378614]]]
+      ]
+    }
+  },
+  "sheds": [
+    {
+      "id": "osm-20716090-71004bbe9c51b817",
+      "osm": "https://www.openstreetmap.org/way/138801197",
+      "name": "Lamierini",
+      "sourceId": "facade-type-arsenale-lamierini",
+      "note": {
+        "en": "OpenStreetMap way 138801197 (v5, building=yes, name=Lamierini) is the Lamierini shed on the ground north of the Novissima, which the 1808 register maps as lagoon water. The cited account of the Thetis conversion (January 1996 to March 1997) describes the “Lamierini” sheds as brick sheds with brick piers and arches, metal trusses, large windows and skylights, used as workshops and test bays.",
+        "it": "La way 138801197 di OpenStreetMap (v5, building=yes, name=Lamierini) è il capannone Lamierini sul terreno a nord della Novissima, che il catasto del 1808 registra come acqua della laguna. Il resoconto citato del recupero per Thetis (gennaio 1996 – marzo 1997) descrive i capannoni «Lamierini» come capannoni in laterizio con pilastri e archi in laterizio, capriate metalliche, ampie finestre e lucernari, usati come officine e spazi per prove."
+      }
+    }
+  ],
+  "open": [
+    {
+      "id": "post-1808-ground",
+      "en": "Walls on ground made after 1808, north and east of the Novissima and around the dry docks, keep the house type the tiles assign unless named above. Their anchors lie outside the 1808 precinct (some by 3–4 m), and no dated trace of the later precinct was reachable: OpenStreetMap maps none, the regional topographic database (idt2-geoserver.regione.veneto.it) and ARPAV (gaia.arpa.veneto.it) reset every connection, and the Comune’s geoportal and open-data pages returned HTTP 403 on 29 November 2026.",
+      "it": "I muri sul terreno formato dopo il 1808, a nord e a est della Novissima e attorno ai bacini di carenaggio, mantengono il tipo abitativo assegnato dalle tessere, salvo quelli indicati sopra. I loro punti di riferimento ricadono fuori dal recinto del 1808 (alcuni di 3–4 m) e non è stato possibile consultare un tracciato datato del recinto successivo: OpenStreetMap non ne mappa alcuno, la banca dati topografica regionale (idt2-geoserver.regione.veneto.it) e ARPAV (gaia.arpa.veneto.it) hanno interrotto ogni connessione e il geoportale e le pagine open data del Comune hanno risposto HTTP 403 il 29 novembre 2026."
+    },
+    {
+      "id": "galeazze-ruins-roof",
+      "en": "osm-20716090-99b92ecc6e633c1b covers the Galeazze sheds, which OpenStreetMap way 438281062 (v3) tags building=ruins. The reader now draws it with the industrial type, but the tiles still give it a closed roof at the CTRN block median. Whether the sheds were roofed in 1997 and Today needs a dated photograph before the bake changes the roof.",
+      "it": "osm-20716090-99b92ecc6e633c1b comprende le tese delle Galeazze, che la way 438281062 di OpenStreetMap (v3) indica come building=ruins. Il lettore le disegna ora con il tipo industriale, ma le tessere danno ancora una copertura chiusa alla mediana CTRN dell’isolato. Prima che la rielaborazione modifichi la copertura occorre una fotografia datata che mostri se le tese erano coperte nel 1997 e oggi."
+    },
+    {
+      "id": "lamierini-before-1997",
+      "en": "The tiles also draw osm-20716090-71004bbe9c51b817 in 1500–1913 under the typology carry-back, on ground the 1808 register maps as lagoon water (relation/1098 of the EPFL geometries). The cited account calls the shed a twentieth-century industrial building. Retiring it before its date is a bake change outside this record.",
+      "it": "Le tessere disegnano osm-20716090-71004bbe9c51b817 anche nel 1500–1913 con il riporto tipologico, su un terreno che il catasto del 1808 registra come acqua della laguna (relation/1098 delle geometrie EPFL). Il resoconto citato definisce il capannone un manufatto industriale del Novecento. Ritirarlo prima della sua data è una modifica della rielaborazione che esula da questo record."
+    },
+    {
+      "id": "earlier-editions",
+      "en": "In 1846–1913 the 1808 “Cantieri” parcels inside the same precinct take house types from the parcel pipeline (for example epfl1808-15800-way-2286, palazzo). This record covers the 1997 and Today pipeline only.",
+      "it": "Nel 1846–1913 le particelle «Cantieri» del 1808 nello stesso recinto ricevono tipi abitativi dalla pipeline delle particelle (per esempio epfl1808-15800-way-2286, palazzo). Questo record riguarda solo la pipeline del 1997 e di oggi."
+    }
+  ]
+}
