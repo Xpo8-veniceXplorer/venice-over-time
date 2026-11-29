@@ -2,9 +2,11 @@ import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { once } from 'node:events'
+import { readFileSync } from 'node:fs'
 import { cp, mkdir, mkdtemp, readFile, rm } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import test from 'node:test'
+import { gunzipSync } from 'node:zlib'
 import { build, createServer } from 'vite'
 import { fileURLToPath } from 'node:url'
 import market from '../data/district-work/san-polo-market-1997.json' with { type: 'json' }
@@ -14,11 +16,13 @@ import { earlyCoverageRows, earlyEditionIds } from '../src/early-editions.js'
 import { earlyReview } from '../src/early-reader.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
 import { earlyLandscape } from '../src/early-landscape.js'
+import { evidenceAttributes } from '../src/evidence-editions.js'
 import { featureCard, reviewPanel, traceCard } from '../src/review-reader.js'
 import { santaLucia1913Locator } from '../src/santa-lucia-frontage-evidence.js'
 import { escape as h } from '../src/template.js'
 import { churchReadings } from '../src/state.js'
 import { reviewWithReportLinks } from '../scripts/district-tracings.mjs'
+import { earlyInventory } from '../scripts/early-coverage.mjs'
 import { verifyCollection } from '../scripts/release/collection.mjs'
 import { createStageServer } from '../scripts/release/serve.mjs'
 import { stageCollection } from '../scripts/release/stage.mjs'
@@ -30,6 +34,16 @@ const combinedPath = '/reviews/coverage.json'
 const cannaregio1913AuditPath = '/reviews/district-audits/cannaregio-1913.json'
 const fixedAuditPath = '/reviews/district-audits/cannaregio-1997.json'
 
+// The coverage fields every row carries, early and city alike.
+function checkRowFields(row) {
+  const key = row.areaId + '/' + row.eraId
+  for (const field of ['extent', 'geometry']) assert.ok(row[field]?.en?.trim() && row[field].it?.trim(), `${key} ${field}`)
+  assert.ok(typeof row.owner === 'string' && row.owner.trim(), key + ' owner')
+  assert.ok(Array.isArray(row.eventIds) && row.eventIds.every(id => typeof id === 'string' && id), key + ' eventIds')
+  assert.deepEqual(Object.keys(row.grades), evidenceAttributes, key + ' grades')
+  assert.ok(Object.values(row.grades).every(grade => /^[ABCDN]$/.test(grade)), key + ' grades')
+}
+
 function checkInventories(early, late, combined) {
   assert.equal(early.rows.length, 30)
   assert.equal(late.rows.length, 56)
@@ -38,8 +52,10 @@ function checkInventories(early, late, combined) {
   assert.deepEqual(combined.sources, late.sources)
   assert.deepEqual(combined.earlySources, early.sources)
   assert.deepEqual(combined.rows.slice(0, 30), early.rows)
+  for (const row of combined.rows) checkRowFields(row)
   for (const [index, row] of early.rows.entries()) {
     const registry = earlyCoverageRows[index]
+    assert.deepEqual([row.extent, row.owner, row.geometry], [registry.extent, registry.owner, registry.geometry])
     assert.equal(row.status, registry.status)
     assert.deepEqual(row.review, reviewWithReportLinks(registry.review, './'))
     assert.equal(Object.hasOwn(row.review, 'archaeology'), true)
@@ -583,6 +599,64 @@ test('the early inventory exhausts delivered geometry and separates church readi
   assert.ok(!row('c1346', 'san-polo').featureIds.includes('medieval-rialto-east-bank'))
   assert.ok(row('c540', 'northern-lagoon').featureIds.includes('torcello-port-warehouse'))
   assert.equal(row('c840', 'lido-mainland-edge').featureIds.length, 0)
+})
+
+test('every early row names its extent, owner and geometry and derives its events and grades', () => {
+  const { rows } = earlyInventory()
+  const readExport = file => JSON.parse(gunzipSync(readFileSync('data/period-city/' + file)).toString('utf8'))
+  const exports = Object.fromEntries(['c1200', 'c1346'].map(eraId =>
+    [eraId, { blocks: readExport(`blocks-${eraId}.geojson.gz`), canals: readExport(`canals-${eraId}.geojson.gz`) }]))
+  const eventAreas = new Map(JSON.parse(readFileSync('data/period-city/events.json', 'utf8')).events
+    .map(event => [event.id, event.area]))
+  // The abbreviation in "c. 1200" ends no sentence. Each English sentence has its Italian counterpart.
+  const sentences = text => text.split(/(?<!\bc)\.(?:\s|$)/).filter(Boolean).length
+  // A sorts before D, so the last graded letter is the weakest.
+  const weakest = list => Object.fromEntries(evidenceAttributes.map(attribute =>
+    [attribute, list.map(grades => grades[attribute]).filter(grade => grade !== 'N').sort().at(-1) ?? 'N']))
+  for (const row of rows) {
+    const key = row.areaId + '/' + row.eraId
+    checkRowFields(row)
+    assert.equal(row.owner, row.name.en)
+    for (const field of ['extent', 'geometry']) {
+      assert.notEqual(row[field].en, row[field].it, `${key} ${field}`)
+      assert.equal(sentences(row[field].en), sentences(row[field].it), `${key} ${field}`)
+    }
+    const site = new Map(churchReadings.flatMap(reading => earlySiteFeatures(row.eraId, reading).features)
+      .map(({ properties }) => [properties.id, properties.grades]))
+    const ground = new Map(earlyLandscape(row.eraId).features.map(({ id, properties }) => [id, properties.grades]))
+    const grades = [...row.featureIds.map(id => site.get(id)), ...row.landscapeFeatureIds.map(id => ground.get(id))]
+    const events = []
+    const { blocks, canals } = exports[row.eraId] ?? { blocks: { features: [] }, canals: { features: [] } }
+    for (const { properties } of blocks.features) {
+      if (properties.area !== row.areaId || !['roof-unit', 'open-plot'].includes(properties.kind)) continue
+      grades.push(blocks.profiles[properties.setting][properties.kind === 'open-plot' ? 'plotGrades' : 'grades'])
+      events.push(...properties.events ?? [])
+    }
+    for (const { properties } of canals.features) {
+      if (!properties.event || !eventAreas.get(properties.event).includes(row.areaId)) continue
+      grades.push(properties.grades)
+      events.push(properties.event)
+    }
+    assert.deepEqual(row.grades, weakest(grades), key)
+    assert.deepEqual(row.eventIds, [...new Set(events)].sort().map(id => 'period-city-' + id), key)
+  }
+  // The 1808 canal reaches and the churches name no area. Nothing in them is weaker than the houses' C.
+  for (const { blocks, canals } of Object.values(exports)) {
+    const unassigned = [...canals.features.map(({ properties }) => properties.grades),
+      ...Object.values(blocks.landmarks.records).map(record => record.grades)]
+    assert.ok(unassigned.every(grades => Object.values(grades).every(grade => /^[ABCN]$/.test(grade))))
+  }
+  const sestieri = rows.filter(row => exports[row.eraId] && row.areaId !== 'giudecca' &&
+    !['northern-lagoon', 'lido-mainland-edge'].includes(row.areaId))
+  assert.equal(sestieri.length, 12)
+  for (const row of sestieri) assert.ok(Object.values(row.grades).every(grade => grade === 'C' || grade === 'D'))
+  const row = (eraId, areaId) => rows.find(row => row.eraId === eraId && row.areaId === areaId)
+  // The houses give c. 1200 Dorsoduro, which has no dated site, its roof grade.
+  assert.deepEqual([row('c1200', 'dorsoduro').featureIds, row('c1200', 'dorsoduro').grades.roof], [[], 'C'])
+  assert.equal(row('421', 'rivoalto').grades.roof, 'N')
+  assert.deepEqual(row('c1200', 'castello').eventIds, ['period-city-rio-de-sant-antonin-fill'])
+  assert.ok(row('c1346', 'cannaregio').eventIds.includes('period-city-rio-de-la-maddalena-fill'))
+  assert.deepEqual(rows.filter(row => row.eventIds.length), sestieri)
 })
 
 const audit = fileURLToPath(new URL('../scripts/evidence-audit.mjs', import.meta.url))
