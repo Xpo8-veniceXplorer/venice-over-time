@@ -62,13 +62,13 @@
   "san-marco/1846": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent final review · san-marco (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent final re-check · San Marco (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "Eleven of the 12 sampled walls match their 1808 parcels and the storey rule, but the wall of the Mint is a 36 m² remnant of its 1,174 m² parcel that still claims the full outline, the housing storey rule and a house façade. With the Fondaco height, which cited no measurement and now cites the CTRN survey, 4 of 101 attributes fail. Fixing the Mint, with the 57 remnants and 22 public buildings that share its causes, needs a re-bake; the San Giorgio card now describes the scene from c. 1729 to 1913.",
-        "it": "Undici dei 12 muri del campione corrispondono alle particelle del 1808 e alla regola dei piani, ma il muro della Zecca è un residuo di 36 m² della particella di 1.174 m² e riporta ancora l’intera sagoma, la regola dei piani delle abitazioni e una facciata da casa. Con l’altezza del Fondaco, che non citava alcuna misura e ora cita il rilievo CTRN, 4 attributi su 101 non sono conformi. La correzione della Zecca, estesa ai 57 residui e ai 22 edifici pubblici con le stesse cause, richiede una nuova elaborazione; la scheda di San Giorgio descrive ora la scena dal 1729 circa al 1913."
+        "en": "The Mint and the other 25 parcel slivers cut by kept walls are gone, the 31 remnants that stand say they draw part of their parcel, and the 20 parcels the register names as theatres or other public buildings draw no house façade and grade their placeholder height D. 76 of the 77 kept walls now carry their 1808 or Today heights with C grades, but the held wall at Campo San Gallo still shows the district record’s D height, appearance and date, which needs the next bake. The San Giorgio bell tower is still the 71 m modern block, and its card grades that height C although the 1970 survey puts the roof seat at about 56 m; F-CS’s records from PR #286 replace it when I3 bakes the 1970 model.",
+        "it": "La Zecca e le altre 25 schegge di particelle tagliate dai muri conservati sono state rimosse, i 31 resti ancora presenti dichiarano di disegnare parte della loro particella, e le 20 particelle che il registro indica come teatri o altri edifici pubblici non hanno facciata d’abitazione e danno grado D alla loro altezza provvisoria. 76 dei 77 muri conservati hanno ora le altezze del 1808 o attuali con gradi C, ma il muro vincolato di Campo San Gallo mostra ancora altezza, aspetto e data D della scheda di quartiere, il che richiede la prossima rielaborazione. Il campanile di San Giorgio è ancora il blocco moderno di 71 m, e la sua scheda dà a quell’altezza grado C sebbene il rilievo del 1970 collochi l’imposta della copertura a circa 56 m; i dati di F-CS della PR #286 lo sostituiscono quando I3 incorporerà il modello del 1970."
       },
-      "record": "/reviews/district-audits/san-marco-1846-independent-final.json"
+      "record": "/reviews/district-audits/san-marco-1846-independent-final-recheck.json"
     }
   },
   "cannaregio/1846": {
@@ -266,13 +266,13 @@
   "san-marco/1500": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent final review · san-marco (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent final re-check · San Marco (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "The 1500 scene leaves the old south side of the Piazza and the Piazzetta front of the future Libreria as open ground, although the atlas dates their clearance to 1537–1591, so the row needs a traced footprint and a re-bake. In the sample, the parcel of the Teatro San Benedetto, built in 1755, is drawn as one 15.5 m block, and a modern shelter on San Giorgio claims C grades that the site record gives as D (6 of 125 attributes fail). The campanile under its timber cap and the medieval north arcade hold.",
-        "it": "Nella scena del 1500 il vecchio lato meridionale della Piazza e il fronte della Piazzetta dove sorgerà la Libreria restano spazi vuoti, benché l’atlante dati il loro sgombero al 1537–1591; la sezione richiede quindi il tracciato della pianta e una nuova elaborazione. Nel campione, la particella del Teatro San Benedetto, costruito nel 1755, è resa come un unico volume di 15,5 m e una tettoia moderna a San Giorgio riporta gradi C che la scheda del sito indica come D (6 attributi su 125 non conformi). Il campanile con la copertura provvisoria in legno e il porticato medievale sul lato nord risultano confermati."
+        "en": "The 14 lost buildings traced for 1500 now close the old south side of the Piazza and the Piazzetta front: they follow di Lenardo et al. (2025, fig. 1) and the Libreria zone plan, the fig. 1 registration re-fits to a 0.49 m residual, and the theatre halls, San Giorgio proxies and kept parcel walls follow the pipeline. Four walls kept for a roof fitting, a hold, a finish record or a frontage still show the district record’s D height and date, and two stand at heights their own other editions contradict, which needs the next bake. The strip behind the old south side and a court behind the Piazzetta inns stay open where the woodcut shows roofs, and the reader now says so.",
+        "it": "I 14 edifici scomparsi ricostruiti per il 1500 chiudono ora il vecchio lato sud della Piazza e il fronte della Piazzetta: seguono di Lenardo et al. (2025, fig. 1) e la pianta delle zone della Libreria, la georeferenziazione della fig. 1 si ricalcola con un residuo di 0,49 m, e le sale teatrali, le approssimazioni di San Giorgio e i muri conservati delle particelle seguono la procedura. Quattro muri conservati per un comignolo, un vincolo, un riscontro sulla finitura o un fronte mostrano ancora altezza e data D della scheda di quartiere, e due hanno altezze smentite dalle loro altre edizioni, il che richiede la prossima rielaborazione. La fascia dietro il vecchio lato sud e una corte dietro le osterie della Piazzetta restano scoperte dove la xilografia mostra tetti, e ora la scheda lo dichiara."
       },
-      "record": "/reviews/district-audits/san-marco-1500-independent-final.json"
+      "record": "/reviews/district-audits/san-marco-1500-independent-final-recheck.json"
     }
   },
   "giudecca/today": {
@@ -962,25 +962,25 @@
   "castello/today": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent final re-check · Castello (Claude)",
+      "reviewer": "Independent final re-check 2 · Castello (Claude)",
       "date": "2026-11-29",
       "note": {
-        "en": "As in 1997, the Fondamente Nove and Sant’Elena ferry piers are now 4.56 m small structures without a house façade, and the other 22 Castello walls that the change touched keep their grades. The Arsenale typing was not applied in I2, so the 8,970 m² component around the industrial way/438293972 and two other Arsenale components still draw house façades; fix agent F-CS owns that correction, which needs the next bake.",
-        "it": "Come nel 1997, i pontili delle Fondamente Nove e di Sant’Elena sono ora piccoli manufatti di 4,56 m senza facciata domestica, e gli altri 22 muri di Castello toccati dalla modifica mantengono i loro gradi. La classificazione dell’Arsenale non è stata applicata in I2, quindi la componente di 8.970 m² attorno all’edificio industriale way/438293972 e altre due componenti dell’Arsenale hanno ancora facciate domestiche; la correzione spetta all’agente F-CS e richiede la prossima rigenerazione."
+        "en": "As in 1997, PR #286 now draws the Lamierini shed, the 8,971 m² Darsena component and the Galeazze sheds as industrial at appearance C, and its 11 retyped walls and its trace of the 1808 parcels check out. The trace takes only the parcels labelled “Cantieri” and “DR”, so 16 untagged walls on the parcels the same map labels “Arsenale”, “Cantieri dell’Arsenale” and “Fabrica de’ Cordami” still draw house façades, among them the 18.05 m courtyard building at the water gate in all three fixed Arsenale views. Adding those parcels is a reader change that needs no bake; the walls on the 1808 basin and lagoon and on the San Daniele parcels stay open, and the submarine S 513, drawn at the Arsenale as an 11.56 m house-typed wall, needs the next bake.",
+        "it": "Come nel 1997, con la PR #286 il capannone Lamierini, il corpo di 8.971 m² sulla darsena e le tese delle Galeazze hanno ora il tipo industriale con aspetto C, e gli 11 muri riclassificati e il tracciato delle particelle del 1808 risultano corretti. Il tracciato comprende solo le particelle «Cantieri» e «DR», quindi 16 muri senza classe sulle particelle che la stessa mappa indica come «Arsenale», «Cantieri dell’Arsenale» e «Fabrica de’ Cordami» hanno ancora facciate domestiche, tra cui l’edificio a corte di 18,05 m presso la porta d’acqua, visibile in tutte e tre le inquadrature fisse dell’Arsenale. Aggiungere quelle particelle è una modifica del lettore che non richiede una nuova elaborazione; i muri sull’acqua delle darsene e sulla laguna del 1808 e sulle particelle di San Daniele restano aperti, e il sottomarino S 513, disegnato all’Arsenale come un muro abitativo di 11,56 m, richiede la prossima elaborazione."
       },
-      "record": "/reviews/district-audits/castello-today-independent-final-recheck.json"
+      "record": "/reviews/district-audits/castello-today-independent-final-recheck-2.json"
     }
   },
   "castello/1997": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent final re-check · Castello (Claude)",
+      "reviewer": "Independent final re-check 2 · Castello (Claude)",
       "date": "2026-11-29",
       "note": {
-        "en": "The Fondamente Nove and Sant’Elena ferry piers are now 4.56 m small structures without a house façade, and the other 22 Castello walls that the change touched keep their grades. The Arsenale typing was not applied in I2, so the Lamierini workshop and two other Arsenale components still draw house façades; fix agent F-CS owns that correction, which needs the next bake.",
-        "it": "I pontili delle Fondamente Nove e di Sant’Elena sono ora piccoli manufatti di 4,56 m senza facciata domestica, e gli altri 22 muri di Castello toccati dalla modifica mantengono i loro gradi. La classificazione dell’Arsenale non è stata applicata in I2, quindi l’officina dei Lamierini e altre due componenti dell’Arsenale hanno ancora facciate domestiche; la correzione spetta all’agente F-CS e richiede la prossima rigenerazione."
+        "en": "PR #286 now draws the Lamierini shed, the 8,971 m² Darsena component and the Galeazze sheds as industrial at appearance C, and its 11 retyped walls and its trace of the 1808 parcels check out. The trace takes only the parcels labelled “Cantieri” and “DR”, so 16 untagged walls on the parcels the same map labels “Arsenale”, “Cantieri dell’Arsenale” and “Fabrica de’ Cordami” still draw house façades, among them the 18.05 m courtyard building at the water gate in all three fixed Arsenale views. Adding those parcels is a reader change that needs no bake; the walls on the 1808 basin and lagoon and on the San Daniele parcels stay open, and the submarine S 513, drawn at the Arsenale as an 11.56 m house-typed wall, needs the next bake.",
+        "it": "Con la PR #286 il capannone Lamierini, il corpo di 8.971 m² sulla darsena e le tese delle Galeazze hanno ora il tipo industriale con aspetto C, e gli 11 muri riclassificati e il tracciato delle particelle del 1808 risultano corretti. Il tracciato comprende solo le particelle «Cantieri» e «DR», quindi 16 muri senza classe sulle particelle che la stessa mappa indica come «Arsenale», «Cantieri dell’Arsenale» e «Fabrica de’ Cordami» hanno ancora facciate domestiche, tra cui l’edificio a corte di 18,05 m presso la porta d’acqua, visibile in tutte e tre le inquadrature fisse dell’Arsenale. Aggiungere quelle particelle è una modifica del lettore che non richiede una nuova elaborazione; i muri sull’acqua delle darsene e sulla laguna del 1808 e sulle particelle di San Daniele restano aperti, e il sottomarino S 513, disegnato all’Arsenale come un muro abitativo di 11,56 m, richiede la prossima elaborazione."
       },
-      "record": "/reviews/district-audits/castello-1997-independent-final-recheck.json"
+      "record": "/reviews/district-audits/castello-1997-independent-final-recheck-2.json"
     }
   },
   "cannaregio/today": {
@@ -1096,13 +1096,13 @@
     },
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent final review · san-marco (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent final re-check · San Marco (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "A Libreria component over the Mint’s parcel is drawn as kept modern massing at 13 m with height and date D, although the Today survey measures 16.32 m and the atlas dates the Libreria to 1537–1588; with the Fondaco’s unsourced height D, 3 of 100 attributes fail. The Fondaco height now cites the CTRN survey at C, but the 79 kept walls in San Marco need a re-bake. The rebuilt campanile, measured by Donghi in June 1913, holds at A.",
-        "it": "Un corpo della Libreria sulla particella della Zecca è reso come volume moderno mantenuto a 13 m, con altezza e data D, mentre il rilievo attuale indica 16,32 m e l’atlante data la Libreria al 1537–1588; con l’altezza D senza fonte del Fondaco, 3 attributi su 100 non sono conformi. L’altezza del Fondaco cita ora il rilievo CTRN con grado C, ma i 79 muri mantenuti a San Marco richiedono una nuova elaborazione. Il campanile ricostruito, misurato da Donghi nel giugno 1913, conferma il grado A."
+        "en": "The Libreria component over the old Mint parcel now stands at the 16.32 m survey height with the Libreria’s 1537–1588 date at B, and 75 of the 79 kept walls follow the pipeline; the two San Giorgio tower walls keep their card’s massing with height D. The held wall at Campo San Gallo and the Ala Napoleonica wall kept for the 1913 relief still show the district record’s D height, appearance and date, which needs the next bake. The rebuilt Campanile and the Fondaco’s survey height still hold.",
+        "it": "La parte della Libreria sulla particella della vecchia Zecca ha ora l’altezza rilevata di 16,32 m e la data della Libreria, 1537–1588, con grado B, e 75 dei 79 muri conservati seguono la procedura; i due muri del campanile di San Giorgio mantengono la volumetria della loro scheda con altezza D. Il muro vincolato di Campo San Gallo e il muro dell’Ala Napoleonica conservato per il rilievo del 1913 mostrano ancora altezza, aspetto e data D della scheda di quartiere, il che richiede la prossima rielaborazione. Il Campanile ricostruito e l’altezza rilevata del Fondaco restano validi."
       },
-      "record": "/reviews/district-audits/san-marco-1913-independent-final.json"
+      "record": "/reviews/district-audits/san-marco-1913-independent-final-recheck.json"
     }
   },
   "san-polo/1997": {
@@ -1294,13 +1294,13 @@
   "san-marco/c1729": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent final review · san-marco (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent final re-check · San Marco (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "The c. 1729 Piazza lacks San Geminiano at its west end, demolished only in 1807, so the row needs a traced footprint and a re-bake. In the sample a Rialto wall kept for its façade shows height, appearance and date D, although the 1808 register, the Today survey and its own Canaletto-based finish support C, a cause that 117 San Marco walls share. With the Fondaco height, which cited no measurement and now cites the CTRN survey, 4 of 119 attributes fail; the Procuratie Nuove, the Libreria and the spired campanile hold.",
-        "it": "Nella Piazza del 1729 circa manca San Geminiano sul lato occidentale, demolita solo nel 1807; la sezione richiede quindi il tracciato della pianta e una nuova elaborazione. Nel campione un muro di Rialto mantenuto per la facciata riporta altezza, aspetto e data D, mentre il catasto del 1808, il rilievo attuale e la sua stessa finitura basata su Canaletto giustificano il grado C, una causa comune a 117 muri di San Marco. Con l’altezza del Fondaco, che non citava alcuna misura e ora cita il rilievo CTRN, 4 attributi su 119 non sono conformi; le Procuratie Nuove, la Libreria e il campanile con la cuspide risultano confermati."
+        "en": "Sansovino’s San Geminiano now closes the west end of the Piazza between the Procuratie wings, at the heights scaled from Canaletto and with its dome recorded as undrawn, and the four Terranova granaries stand on the basin. The Teatro San Benedetto hall gives way to a site locator, and 115 of the 117 kept walls, including the Rialto wall of the sample, now carry their 1808 or Today heights with C grades. Two walls kept for a hold and a frontage, at Campo San Gallo and in the San Luca lanes, still show the district record’s D height and date, which needs the next bake.",
+        "it": "Il San Geminiano di Sansovino chiude ora il lato occidentale della Piazza tra le ali delle Procuratie, alle altezze desunte da Canaletto e con la cupola dichiarata non disegnata, e i quattro granai di Terranova sorgono sul bacino. La sala del Teatro San Benedetto lascia il posto a un indicatore del sito, e 115 dei 117 muri conservati, compreso il muro di Rialto del campione, hanno ora le altezze del 1808 o attuali con gradi C. Due muri conservati per un vincolo e per un fronte, a Campo San Gallo e nelle calli di San Luca, mostrano ancora altezza e data D della scheda di quartiere, il che richiede la prossima rielaborazione."
       },
-      "record": "/reviews/district-audits/san-marco-c1729-independent-final.json"
+      "record": "/reviews/district-audits/san-marco-c1729-independent-final-recheck.json"
     }
   },
   "san-marco/c1863": {
@@ -1329,14 +1329,14 @@
   },
   "san-marco/today": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final review · san-marco (Claude)",
-      "date": "2026-11-28",
+      "status": "passed",
+      "reviewer": "Independent final re-check · San Marco (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "The La Fenice stage house still carries height D in the tiles, a correction the earlier audit asked for that #265 did not apply, and the Santa Maria del Giglio ferry shelter is drawn as a closed block; both need a re-bake. The San Giorgio card still described a 38 m tower that #265 had replaced with the 1970 survey model, and the Fondaco height cited no measurement; both now grade height C (4 of 106 attributes failed, two fixed). The other earlier corrections hold, including the removal of 1,204 triangular survey walls.",
-        "it": "La torre scenica della Fenice riporta ancora l’altezza D nelle tessere, una correzione chiesta dalla verifica precedente che la #265 non ha applicato, e la pensilina dell’imbarcadero di Santa Maria del Giglio è resa come un volume chiuso; entrambe richiedono una nuova elaborazione. La scheda di San Giorgio descriveva ancora un campanile di 38 m, che la #265 aveva sostituito con il modello del rilievo del 1970, e l’altezza del Fondaco non citava alcuna misura; entrambe hanno ora il grado C (4 attributi su 106 non conformi, due corretti). Le altre correzioni precedenti risultano applicate, compresa la rimozione di 1.204 muri triangolari del rilievo."
+        "en": "The La Fenice stage house now grades its height C in the tiles, as its record states from OpenStreetMap way 813451654, and all 11 San Marco outlines that OpenStreetMap tags as roofs are drawn as roofs on open supports, with a note that the supports are not drawn. The San Giorgio card describes the 1970 survey model at height C, the Fondaco height cites the CTRN survey, and the fixed cameras show nothing new.",
+        "it": "La torre scenica della Fenice ha ora grado C per l’altezza nelle tessere, come indica la sua scheda in base alla via OpenStreetMap 813451654, e tutte le 11 sagome di San Marco che OpenStreetMap indica come tettoie sono disegnate come coperture su sostegni aperti, con una nota che i sostegni non sono disegnati. La scheda di San Giorgio descrive il modello del rilievo del 1970 con altezza C, l’altezza del Fondaco cita il rilievo CTRN, e le inquadrature fisse non mostrano nulla di nuovo."
       },
-      "record": "/reviews/district-audits/san-marco-today-independent-final.json"
+      "record": "/reviews/district-audits/san-marco-today-independent-final-recheck.json"
     }
   },
   "dorsoduro/c1200": {
