@@ -1,0 +1,98 @@
+{
+  "area": "santa-croce",
+  "edition": "c1729",
+  "key": "santa-croce/c1729",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final re-check after I3 · santa-croce (Claude)",
+  "date": "2026-11-29",
+  "record": "/reviews/district-audits/santa-croce-c1729-independent-final-recheck-i3.json",
+  "note": {
+    "en": "The I3 bake dates both palaces from their events at grade C: Palazzo Soranzo Cappello (1550–1600) from the encyclopaedia’s late-sixteenth-century date, and Palazzo Mocenigo (1600–1630) from the Musei Civici, whose card says that the museum dates its present form only probably to the early seventeenth century. Both draw their present outlines at their Today heights with six C grades, the note that no record dates them no longer applies, and the fixed views show nothing new, so the row passes.",
+    "it": "La rielaborazione I3 data entrambi i palazzi dai rispettivi eventi con grado C: Palazzo Soranzo Cappello (1550–1600) dalla datazione al tardo Cinquecento dell’enciclopedia, e Palazzo Mocenigo (1600–1630) dai Musei Civici, e la sua scheda dice che il museo data la forma attuale solo probabilmente all’inizio del Seicento. Entrambi hanno le sagome attuali alle altezze odierne con sei gradi C, la nota secondo cui nessun documento li data non si applica più e le inquadrature fisse non mostrano nulla di nuovo, perciò la riga supera la verifica."
+  },
+  "method": {
+    "en": "A re-check after the I3 bake under owner rule 4 of 28 November, by a Claude agent that built neither the row, I3 nor its fixes and wrote neither its final review nor its first re-check, on origin/main at c7c26099 (PR #295, the I3 bake). Only the items that the first re-check left failing and the features that bake-i3-corrections.json lists for this row were re-checked, with no fresh sample. Walls were decoded from the shipped tiles per edition, their reader cards rendered in English and Italian from the tile properties, the cited sources opened, and the row viewed from its fixed cameras and closer views on a local release build in Chrome.",
+    "it": "Una riverifica dopo la rielaborazione I3 secondo la regola 4 del proprietario del 28 novembre, svolta da un agente Claude che non ha costruito né la riga né la rielaborazione I3 né le sue correzioni e non ne ha scritto né la revisione finale né la prima riverifica, su origin/main a c7c26099 (PR #295, la rielaborazione I3). Sono stati riverificati solo i punti che la prima riverifica aveva lasciato non superati e gli elementi che bake-i3-corrections.json elenca per questa riga, senza un nuovo campione. I muri sono stati decodificati dalle tessere pubblicate per ogni edizione, le loro schede del lettore generate in inglese e in italiano dalle proprietà delle tessere, le fonti citate consultate, e la riga osservata in Chrome dalle inquadrature fisse e da viste ravvicinate su una build locale."
+  },
+  "reviewedHead": "c7c26099d9e23b6963da3a492c3e1a7ade0d037e",
+  "rechecks": "/reviews/district-audits/santa-croce-c1729-independent-final-recheck.json",
+  "originalRecord": "/reviews/district-audits/santa-croce-c1729-independent-final.json",
+  "bakeOutcome": "/reviews/district-audits/bake-i3-corrections.json",
+  "scope": "The first re-check’s failing item, santa-croce-later-landmarks-carried-back · alsoCheck in c. 1729, for Palazzo Soranzo Cappello and Palazzo Mocenigo, and its bakeCorrections entry santa-croce-dated-palaces. bake-i3-corrections.json applied it as the cause santa-croce-palaces, whose two c. 1729 changes were both checked here, and its errata record that I2 had applied the date D in c. 1729 too. The items that held in the first re-check are not re-checked.",
+  "checked": [
+    {
+      "id": "osm-18047380-7470dca60f65a448",
+      "name": "Palazzo Soranzo Cappello",
+      "rechecks": "checked[2].walls[0] and bakeCorrections[0] of santa-croce-c1729-independent-final-recheck.json",
+      "finding": "The palace stood with date D and the c3 note “No record dates it before the 1808 register”, which its published history contradicts.",
+      "fix": "PR #295: the event palazzo-soranzo-cappello-built (1550–1600, C) dates the wall from c. 1729 (evidence e1).",
+      "tile": "In c. 1729 the wall draws 21.98 m, height_source period-city-event, method arpav-ctrn-edifici, event palazzo-soranzo-cappello-built, evidence e1, grades CCCCCC, covering 605 of the 606 m² site.",
+      "reader": "The card, titled “Building dated by an event” in English and “Edificio datato da un evento” in Italian, gives “Palazzo Soranzo Cappello built (1550–1600)”, cites Wikipedia (it) for the date with grade C and lists the dated change with the status “primary record or independent corroboration needed”. The c3 note no longer appears.",
+      "record": "it.wikipedia: “Il palazzo fu eretto nel tardo XVI secolo”. Rößler’s page gives the sixteenth century independently. Both place the palace after 1500 and before c. 1729.",
+      "outcome": "holds"
+    },
+    {
+      "id": "osm-19269730-0f1fa96540a557b8",
+      "name": "Palazzo Mocenigo",
+      "rechecks": "checked[2].walls[1] and bakeCorrections[0] of santa-croce-c1729-independent-final-recheck.json",
+      "finding": "The palace stood with date D and the c3 note that no record dates it, which the museum and the published history contradict.",
+      "fix": "PR #295: the event palazzo-mocenigo-san-stae-enlarged (1600–1630, C), with a cardNote on the museum’s qualified dating, dates the present outline from c. 1729 (evidence e2).",
+      "tile": "In c. 1729 the wall draws its present outline, 1,154 m² in a minimum rectangle of 25.9 × 49.4 m with its 17 m² court, at 22.16 m, height_source period-city-event, evidence e2, grades CCCCCC, institutional façade type.",
+      "reader": "The card gives “Palazzo Mocenigo at San Stae enlarged to its present form (1600–1630)” and, in English and Italian, “The Musei Civici date the palace’s present appearance only probably to the beginning of the seventeenth century, and when the works were done is not known, so the range is a probable reading, not a record.” The date cites the museum’s page at grade C. The c3 note no longer appears.",
+      "record": "mocenigo.visitmuve.it dates the present appearance probably to the early seventeenth century and says the timing and the architect are unknown; it.wikipedia says “nelle attuali caratteristiche, di impronta seicentesca”, citing a museum page, as the event notes.",
+      "outcome": "holds",
+      "decision": "A probable reading by the museum supports the inferred range at C, and the card says it is not a record."
+    }
+  ],
+  "sameCause": {
+    "en": "In c. 1729 santa-croce-palaces changed only the two palace walls, and both were checked. The Soranzo Cappello wall meets the roof unit of parcel 1685 along their shared edge with a 1.5 m² seam that does not show, and the Mocenigo wall overlaps no other wall by more than 1 m². The cause’s 1500 changes are checked in the 1500 re-check, and its 1846–1913 changes belong to other rows and are outside this re-check. The other two walls of the final review’s alsoCheck held in the first re-check and keep date D. I3 also changed two kept frontage walls in this row under the separate cause kept-walls (osm-20804300-2f35176fd10fb478 and osm-20804300-e914268fea54670d: grades ··DC·· to CCDCCC, geometry unchanged); they are outside this re-check.",
+    "it": "Nel 1729 circa santa-croce-palaces ha modificato solo i muri dei due palazzi, ed entrambi sono stati verificati. Il muro di Palazzo Soranzo Cappello incontra l’unità di tetto della particella 1685 lungo il lato comune con una giunzione di 1,5 m² che non si vede, e il muro di Palazzo Mocenigo non si sovrappone ad altri muri per più di 1 m². Le modifiche della causa nel 1500 sono verificate nella riverifica del 1500, e quelle del 1846–1913 appartengono ad altre righe e restano fuori da questa riverifica. Gli altri due muri dell’alsoCheck della revisione finale avevano retto nella prima riverifica e mantengono la data D. La rielaborazione I3 ha modificato in questa riga anche due muri di facciata conservati, per la causa distinta kept-walls (osm-20804300-2f35176fd10fb478 e osm-20804300-e914268fea54670d: gradi da ··DC·· a CCDCCC, geometria invariata); restano fuori da questa riverifica."
+  },
+  "visual": {
+    "cameras": [
+      "Santa Croce district overview (12.3213, 45.4381, zoom 14.6, pitch 35, bearing 80)",
+      "Santa Croce boundary approach (12.32179, 45.44093, zoom 16.5, pitch 52, bearing 132)",
+      "San Stae detailed-site approaches first, second and third (12.33064, 45.44132, zoom 17.5, pitch 55, bearings 110, 230 and 350)"
+    ],
+    "closerViews": "Palazzo Mocenigo (12.33001, 45.44069) at zoom 17.6, pitch 55, bearing 300 and at zoom 17.7 from overhead; Palazzo Soranzo Cappello (12.32433, 45.43977) at zoom 17.6, pitch 55, bearing 20 and at zoom 17.7 from overhead; each in 1500 and c. 1729.",
+    "observations": "Close views: both palaces stand in their present outlines, Soranzo Cappello as the 22 m block on the Rio Marin beside open ground and Mocenigo as the long block between the salizada and the rio. The fixed views show no floating or water-borne geometry, double roofs, anachronisms or missing landmarks, and San Stae stands in all three approaches."
+  },
+  "visibleErrors": 0,
+  "verdict": "passed",
+  "checksRun": [
+    "`npm test` on origin/main c7c26099 before the re-check: 764 pass, 0 fail.",
+    "Tiles decoded with @mapbox/vector-tile from public/city/tiles/16: the wall, roof and ridge tiers of each named ID per edition slot, and for the two palace sites every wall in a box around each site.",
+    "Reader cards: `featureCard` from src/review-reader.js in English and Italian, called with each wall’s shipped tile properties.",
+    "Row membership: `node scripts/city-audit-tiles.mjs | python scripts/city-audit-inventory.py --area <area> --era <era> --run rc3west`, giving 666 walls in Dorsoduro 1997, 1,558 in Santa Croce 1500 and 1,575 in Santa Croce c. 1729, intersected with every feature ID in bake-i3-corrections.json (entries, sameCause and exempted).",
+    "Cameras: `generateReviewGallery` from scripts/review-cameras.mjs with the plan filtered to the three rows of this re-check and the San Stae detailed site in 1500 and c. 1729, plus close views of each fix, on a local release build of c7c26099 in Chrome 158 at 1280×800. Images not committed.",
+    "Site measures: Shapely 2.2 over the decoded walls, each clipped to its tile bounds, against the OSM ways pinned in data/period-city/event-ways.json, data/period-city/blocks-1500.geojson.gz and data/period-city/parcels-1846.geojson.gz, in a local equirectangular frame at 45.44° N.",
+    "Gate on the branch with these records: `npm run lint` and `npm run typecheck` pass, `npm test` gives 764 pass and 0 fail, `npm run build` succeeds, and `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/formenti-south-today.spec.js e2e/santa-croce-sample-history.spec.js e2e/reconstruction.spec.js` passes 23 of 23."
+  ],
+  "sourcesOpened": [
+    "https://mocenigo.visitmuve.it/la-sede-e-la-storia/",
+    "https://it.wikipedia.org/wiki/Palazzo_Mocenigo_(Santa_Croce)",
+    "https://it.wikipedia.org/wiki/Palazzo_Soranzo_Cappello",
+    "http://www.jc-r.net/venezia/palazzi/bragadin-soranzo-cappello.htm"
+  ],
+  "sourcesNote": "The museum and Wikipedia pages were read on 29 November 2026. Jan-Christoph Rößler’s page on the palace gives “XVI secolo”, says that it replaced a medieval house of the d’Armer that the Bragadin inherited, and cites Bassi (1976), pp. 436 and 566, which were not consulted. The Soprintendenza’s page on its own seat (soprintendenza.venezia.beniculturali.it, quarto percorso) reset the connection twice and was not read.",
+  "followUps": [
+    {
+      "ids": [
+        "osm-18047380-7470dca60f65a448"
+      ],
+      "severity": "nit",
+      "note": "The event palazzo-soranzo-cappello-built says that the it.wikipedia page “cites” Brusegan (2007), p. 339, and Favaro (2005). The page has no inline notes and lists both only in its bibliography. Rößler’s page gives the century independently and cites Bassi (1976); adding it would give the event a second lead. Neither changes which editions the palace stands in."
+    }
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final re-check after I3 · santa-croce (Claude)",
+    "date": "2026-11-29",
+    "note": {
+      "en": "The I3 bake dates both palaces from their events at grade C: Palazzo Soranzo Cappello (1550–1600) from the encyclopaedia’s late-sixteenth-century date, and Palazzo Mocenigo (1600–1630) from the Musei Civici, whose card says that the museum dates its present form only probably to the early seventeenth century. Both draw their present outlines at their Today heights with six C grades, the note that no record dates them no longer applies, and the fixed views show nothing new, so the row passes.",
+      "it": "La rielaborazione I3 data entrambi i palazzi dai rispettivi eventi con grado C: Palazzo Soranzo Cappello (1550–1600) dalla datazione al tardo Cinquecento dell’enciclopedia, e Palazzo Mocenigo (1600–1630) dai Musei Civici, e la sua scheda dice che il museo data la forma attuale solo probabilmente all’inizio del Seicento. Entrambi hanno le sagome attuali alle altezze odierne con sei gradi C, la nota secondo cui nessun documento li data non si applica più e le inquadrature fisse non mostrano nulla di nuovo, perciò la riga supera la verifica."
+    },
+    "record": "/reviews/district-audits/santa-croce-c1729-independent-final-recheck-i3.json"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "area": "dorsoduro",
+  "edition": "1997",
+  "key": "dorsoduro/1997",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final re-check after I3 · dorsoduro (Claude)",
+  "date": "2026-11-29",
+  "record": "/reviews/district-audits/dorsoduro-1997-independent-final-recheck-i3.json",
+  "note": {
+    "en": "The I3 bake (PR #295) wrote the pipeline grades into the ordinary-building download that the cards of the 18 signed walls link: each wall model now gives C for every attribute its packet profile grades D, the 81 values that the first re-check found, beside the height grade it already gave, and these match the tiles and the cards. Only those 18 records changed and the tiles did not, so the row passes.",
+    "it": "La rielaborazione I3 (PR #295) ha scritto i gradi della pipeline nel file scaricabile degli edifici ordinari collegato dalle schede dei 18 muri firmati: ogni modello del muro dà ora C per ogni attributo che il profilo della scheda classifica D, gli 81 valori rilevati dalla prima riverifica, accanto al grado dell’altezza già presente, e questi coincidono con le tessere e con le schede. Sono cambiate solo quelle 18 voci e non le tessere, perciò la riga supera la verifica."
+  },
+  "method": {
+    "en": "A re-check after the I3 bake under owner rule 4 of 28 November, by a Claude agent that built neither the row, I3 nor its fixes and wrote neither its final review nor its first re-check, on origin/main at c7c26099 (PR #295, the I3 bake). Only the items that the first re-check left failing and the features that bake-i3-corrections.json lists for this row were re-checked, with no fresh sample. Walls were decoded from the shipped tiles per edition, their reader cards rendered in English and Italian from the tile properties, the cited sources opened, and the row viewed from its fixed cameras and closer views on a local release build in Chrome. The download was compared with its state before I3 (`git show 3b3e5a3a:public/reviews/ordinary/dorsoduro-1997.json`).",
+    "it": "Una riverifica dopo la rielaborazione I3 secondo la regola 4 del proprietario del 28 novembre, svolta da un agente Claude che non ha costruito né la riga né la rielaborazione I3 né le sue correzioni e non ne ha scritto né la revisione finale né la prima riverifica, su origin/main a c7c26099 (PR #295, la rielaborazione I3). Sono stati riverificati solo i punti che la prima riverifica aveva lasciato non superati e gli elementi che bake-i3-corrections.json elenca per questa riga, senza un nuovo campione. I muri sono stati decodificati dalle tessere pubblicate per ogni edizione, le loro schede del lettore generate in inglese e in italiano dalle proprietà delle tessere, le fonti citate consultate, e la riga osservata in Chrome dalle inquadrature fisse e da viste ravvicinate su una build locale. Il file scaricabile è stato confrontato con il suo stato prima della rielaborazione I3 (`git show 3b3e5a3a:public/reviews/ordinary/dorsoduro-1997.json`)."
+  },
+  "reviewedHead": "c7c26099d9e23b6963da3a492c3e1a7ade0d037e",
+  "rechecks": "/reviews/district-audits/dorsoduro-1997-independent-final-recheck.json",
+  "originalRecord": "/reviews/district-audits/dorsoduro-1997-independent-final.json",
+  "bakeOutcome": "/reviews/district-audits/bake-i3-corrections.json",
+  "scope": "The first re-check’s one failing item and its bakeCorrections entry, dorsoduro-1997-download-pipeline-grades (checked[0] there). bake-i3-corrections.json applied it as the cause dorsoduro-download and lists the same 18 walls in 1997, all of which were checked. The Calle Gambara wall held in the first re-check and is not re-checked.",
+  "checked": [
+    {
+      "id": "dorsoduro-1997-download-pipeline-grades",
+      "rechecks": "checked[0] and bakeCorrections[0] of dorsoduro-1997-independent-final-recheck.json",
+      "featureIds": {
+        "unlocatedDispositions": [
+          "osm-1388413090-117cfbc18c9d254c",
+          "osm-20804300-4e946e77c3432c3c",
+          "osm-20804300-53dc9ee65759e2ef",
+          "osm-20804300-54775d1d87447d9a",
+          "osm-20804300-79e53a76693123da",
+          "osm-20804300-be21bde23e8919f2",
+          "osm-20804300-c6dcfc52e02f8f33",
+          "osm-20804300-ce009909eb899176",
+          "osm-20804300-e4a96155c4b70345",
+          "osm-20901570-65e0f459f8cb15a5",
+          "osm-20901570-6a567a2e66a3b279",
+          "osm-20901570-8ce1f2ce68772606",
+          "osm-20901570-dfbdf4a2fa08b76a",
+          "osm-23758130-00a9a3bb9d2b181e",
+          "osm-23758130-f2edd4de6510847c"
+        ],
+        "formentiProfiles": [
+          "osm-20804300-16cd6fba9e7834f1",
+          "osm-20804300-22dc23d32e279751",
+          "osm-20804300-d25f92ec62ccd8de"
+        ]
+      },
+      "finding": "public/reviews/ordinary/dorsoduro-1997.json listed the 18 signed walls under packet profiles that grade them D, with only the pipeline height grade in each wall model, so the download contradicted the tiles and cards on 81 attribute values.",
+      "fix": "PR #295 (cause dorsoduro-download): scripts/ordinary_review.py writes into the wall model of each signed wall of the retired Dorsoduro packet the pipeline grade of every attribute its profile grades D; the bake rewrote the download.",
+      "download": "Against `git show 3b3e5a3a:…`, 18 of the 666 records changed, exactly the 18 named walls. In each, the one wall model kept every earlier key and value and gained position_grade, footprint_grade, roof_grade, appearance_grade and date_grade where the profile grades them D: all five for the 15 unlocated dispositions (profile DDDDDD) and roof and appearance for the three Formenti walls (formenti-riosa, formenti-south and boldine-formenti, CCDDDC), 81 values, all C. With the height_grade C already given, every D in these profiles (99 values) now has a C beside it in the wall model, and each equals the grade on the 1997 wall tile. The profiles themselves still record the packet’s D, and the wall model gives the pipeline grade, as height_grade did before, which is the form the correction asked for. Nothing else in the file changed, so the 648 records marked retiredInBake are as before.",
+      "tiles": "All 18 walls still draw in 1997 with grades CCCCCC and their pipeline heights of 6.92–17.75 m; I3 did not change them.",
+      "reader": "The 1997 card of each of the 18 grades all six attributes C in English and Italian (36 cards rendered) and links /reviews/ordinary/dorsoduro-1997.json as its ordinary building evidence. docs/period-city.md (the Dorsoduro 1997 paragraph and the I3 list) now says that the wall model of each of the 18 signed walls gives the pipeline grade of every attribute its profile grades D.",
+      "outcome": "holds"
+    }
+  ],
+  "sameCause": {
+    "en": "The cause dorsoduro-download changed only the download records of these 18 walls, and all 18 were checked in the file, on the tiles and in both reader languages. No other I3 cause changed a Dorsoduro wall in 1997: the kept-walls and church-remainders changes that touch Dorsoduro IDs fall in other editions.",
+    "it": "La causa dorsoduro-download ha modificato solo le voci del file scaricabile di questi 18 muri, e tutti e 18 sono stati verificati nel file, sulle tessere e nel lettore in entrambe le lingue. Nessun’altra causa della rielaborazione I3 ha modificato un muro di Dorsoduro nel 1997: le modifiche kept-walls e church-remainders che toccano identificativi di Dorsoduro riguardano altre edizioni."
+  },
+  "visual": {
+    "cameras": [
+      "Dorsoduro district overview (12.3244, 45.4316, zoom 14.5, pitch 35, bearing 100)",
+      "Dorsoduro boundary approach (12.32894, 45.43169, zoom 16.4, pitch 52, bearing 305)"
+    ],
+    "closerViews": "The Formenti and Santa Marta walls (12.3133, 45.4326) at zoom 17.4, pitch 50, bearing 20.",
+    "observations": "The fix is in a download, not in the scene, and I3 left the 1997 Dorsoduro tiles unchanged. The fixed views and the close view show no floating or water-borne geometry, double roofs or missing landmarks."
+  },
+  "visibleErrors": 0,
+  "verdict": "passed",
+  "checksRun": [
+    "`npm test` on origin/main c7c26099 before the re-check: 764 pass, 0 fail.",
+    "Tiles decoded with @mapbox/vector-tile from public/city/tiles/16: the wall, roof and ridge tiers of each named ID per edition slot, and for the two palace sites every wall in a box around each site.",
+    "Reader cards: `featureCard` from src/review-reader.js in English and Italian, called with each wall’s shipped tile properties.",
+    "Row membership: `node scripts/city-audit-tiles.mjs | python scripts/city-audit-inventory.py --area <area> --era <era> --run rc3west`, giving 666 walls in Dorsoduro 1997, 1,558 in Santa Croce 1500 and 1,575 in Santa Croce c. 1729, intersected with every feature ID in bake-i3-corrections.json (entries, sameCause and exempted).",
+    "Cameras: `generateReviewGallery` from scripts/review-cameras.mjs with the plan filtered to the three rows of this re-check and the San Stae detailed site in 1500 and c. 1729, plus close views of each fix, on a local release build of c7c26099 in Chrome 158 at 1280×800. Images not committed.",
+    "Download: public/reviews/ordinary/dorsoduro-1997.json compared record by record with `git show 3b3e5a3a:public/reviews/ordinary/dorsoduro-1997.json`, and each added grade compared with the 1997 wall tile of the same ID.",
+    "Gate on the branch with these records: `npm run lint` and `npm run typecheck` pass, `npm test` gives 764 pass and 0 fail, `npm run build` succeeds, and `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/formenti-south-today.spec.js e2e/santa-croce-sample-history.spec.js e2e/reconstruction.spec.js` passes 23 of 23."
+  ],
+  "sourcesOpened": [],
+  "sourcesNote": "No external source was needed: the item concerns a bake output, checked against the shipped tiles and the packet in data/district-work/dorsoduro-1997-ordinary-review.json.",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final re-check after I3 · dorsoduro (Claude)",
+    "date": "2026-11-29",
+    "note": {
+      "en": "The I3 bake (PR #295) wrote the pipeline grades into the ordinary-building download that the cards of the 18 signed walls link: each wall model now gives C for every attribute its packet profile grades D, the 81 values that the first re-check found, beside the height grade it already gave, and these match the tiles and the cards. Only those 18 records changed and the tiles did not, so the row passes.",
+      "it": "La rielaborazione I3 (PR #295) ha scritto i gradi della pipeline nel file scaricabile degli edifici ordinari collegato dalle schede dei 18 muri firmati: ogni modello del muro dà ora C per ogni attributo che il profilo della scheda classifica D, gli 81 valori rilevati dalla prima riverifica, accanto al grado dell’altezza già presente, e questi coincidono con le tessere e con le schede. Sono cambiate solo quelle 18 voci e non le tessere, perciò la riga supera la verifica."
+    },
+    "record": "/reviews/district-audits/dorsoduro-1997-independent-final-recheck-i3.json"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "area": "santa-croce",
+  "edition": "1500",
+  "key": "santa-croce/1500",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final re-check after I3 · santa-croce (Claude)",
+  "date": "2026-11-29",
+  "record": "/reviews/district-audits/santa-croce-1500-independent-final-recheck-i3.json",
+  "note": {
+    "en": "The I3 bake applied both corrections. Palazzo Soranzo Cappello, built in the late sixteenth century, is absent from 1500: the 1808 roof units take most of its later site, and the remaining 155 m² or so, which the 1808 building parcels leave almost entirely uncovered, stays open. Palazzo Mocenigo stands as the nearly square palace around a central court that the Musei Civici read in de’ Barbari’s view, drawn at an estimated 9.3 m and about 22 × 23.5 m with a reason for each of its six C grades, and the full-resolution woodcut shows a compact court block south of San Stae that is consistent with that reading, so the row passes.",
+    "it": "La rielaborazione I3 ha applicato entrambe le correzioni. Palazzo Soranzo Cappello, costruito nel tardo Cinquecento, è assente nell’edizione del 1500: le unità di tetto del 1808 occupano la maggior parte del suo sito successivo, e i circa 155 m² restanti, che le particelle edificate del 1808 lasciano quasi del tutto scoperti, restano liberi. Palazzo Mocenigo è il palazzo pressoché quadrato attorno a un cortile centrale che i Musei Civici riconoscono nella veduta di de’ Barbari, disegnato con un’altezza stimata di 9,3 m e circa 22 × 23,5 m e con un motivo per ciascuno dei suoi sei gradi C, e la xilografia a piena risoluzione mostra a sud di San Stae un corpo compatto attorno a una corte coerente con quella lettura, perciò la riga supera la verifica."
+  },
+  "method": {
+    "en": "A re-check after the I3 bake under owner rule 4 of 28 November, by a Claude agent that built neither the row, I3 nor its fixes and wrote neither its final review nor its first re-check, on origin/main at c7c26099 (PR #295, the I3 bake). Only the items that the first re-check left failing and the features that bake-i3-corrections.json lists for this row were re-checked, with no fresh sample. Walls were decoded from the shipped tiles per edition, their reader cards rendered in English and Italian from the tile properties, the cited sources opened, and the row viewed from its fixed cameras and closer views on a local release build in Chrome. The woodcut was read at full resolution from the museum’s master.",
+    "it": "Una riverifica dopo la rielaborazione I3 secondo la regola 4 del proprietario del 28 novembre, svolta da un agente Claude che non ha costruito né la riga né la rielaborazione I3 né le sue correzioni e non ne ha scritto né la revisione finale né la prima riverifica, su origin/main a c7c26099 (PR #295, la rielaborazione I3). Sono stati riverificati solo i punti che la prima riverifica aveva lasciato non superati e gli elementi che bake-i3-corrections.json elenca per questa riga, senza un nuovo campione. I muri sono stati decodificati dalle tessere pubblicate per ogni edizione, le loro schede del lettore generate in inglese e in italiano dalle proprietà delle tessere, le fonti citate consultate, e la riga osservata in Chrome dalle inquadrature fisse e da viste ravvicinate su una build locale. La xilografia è stata letta a piena risoluzione dal file originale del museo."
+  },
+  "reviewedHead": "c7c26099d9e23b6963da3a492c3e1a7ade0d037e",
+  "rechecks": "/reviews/district-audits/santa-croce-1500-independent-final-recheck.json",
+  "originalRecord": "/reviews/district-audits/santa-croce-1500-independent-final.json",
+  "bakeOutcome": "/reviews/district-audits/bake-i3-corrections.json",
+  "scope": "The first re-check’s failing item, santa-croce-later-landmarks-carried-back · alsoCheck, for Palazzo Soranzo Cappello and Palazzo Mocenigo, and its bakeCorrections entry santa-croce-dated-palaces. bake-i3-corrections.json applied it as the cause santa-croce-palaces with ten changes: the five in 1500 were all checked here, the two in c. 1729 belong to the c. 1729 re-check, and the three in 1846–1913 belong to other rows. The items that held in the first re-check are not re-checked.",
+  "checked": [
+    {
+      "id": "osm-18047380-7470dca60f65a448",
+      "name": "Palazzo Soranzo Cappello",
+      "rechecks": "checked[1].walls[0] and bakeCorrections[0] of santa-croce-1500-independent-final-recheck.json",
+      "finding": "A palace built in the late sixteenth century stood 21.98 m high in 1500.",
+      "fix": "PR #295 (cause santa-croce-palaces): the event palazzo-soranzo-cappello-built (1550–1600, C) with OSM way 138841367 v6 pinned in data/period-city/event-ways.json; in 1500 the stock retires and the 1808 roof units take its site.",
+      "tile": "The wall draws nothing in 1500. The roof units roof-epfl1808-1685-block-9e641de7d9b814c2 (9.3 m, b12, CCCCCC) and roof-epfl1808-1808-block-9e641de7d9b814c2 (6.2 m) cover 439 and 12 m² of the 606 m² site, 74%. The other 155 m² of the later site stays open: it lies inside the 1808 block outline, and all but about 1 m² of it, along the edges of parcels 1685 and 1808, lies outside every 1808 building parcel (data/period-city/parcels-1846.geojson.gz) and every roof unit of data/period-city/blocks-1500.geojson.gz, as the register leaves it.",
+      "record": "it.wikipedia: “Il palazzo fu eretto nel tardo XVI secolo, secondo la maniera allora in auge di Michele Sanmicheli”. Rößler’s page adds that the palace replaced a medieval d’Armer house, so a lower house on the site in 1500, as the roof units draw, agrees with it.",
+      "outcome": "holds"
+    },
+    {
+      "id": "osm-19269730-0f1fa96540a557b8",
+      "name": "Palazzo Mocenigo",
+      "rechecks": "checked[1].walls[1] and bakeCorrections[0] of santa-croce-1500-independent-final-recheck.json",
+      "finding": "The 1500 wall carried back the present outline, about 26 × 49 m, at the Today height of 22.16 m with date D, in place of the nearly square palace around a central court that the Musei Civici read in de’ Barbari’s view.",
+      "fix": "PR #295 (cause santa-croce-palaces): the event palazzo-mocenigo-san-stae-enlarged (1600–1630, C) and, in 1500, the square of the present depth centred on the surviving court, clipped to the present outline, at the 9.3 m of the 1808 roof unit of parcel 1008, with evidence record c17.",
+      "tile": "In 1500 the wall draws 9.3 m, height_source period-city-persisted, method period-city-blocks, evidence c17, grades CCCCCC, palace façade type, parcel epfl1808-1008. It covers 479 m² in a minimum rectangle of 22.1 × 23.5 m around one court of 17 m², whose centroid lies 2.7 m from the centre of the square’s bounding box, and 477 m² of it lies inside the present outline (OSM way 138841555, the outer way of relation 2382816: 1,179 m², 25.8 × 49.7 m). The roof unit roof-epfl1808-1008-block-ac53ae93c3338e89 (9.3 m, b12, CCCCCC) covers 519 m² of the rest of that outline, with no overlap with the palace. About 166 m² stays open besides the court, 136 m² of it outside the 1808 block outline, which agrees within about 10 m² with the outcome record’s 520 of 676 m² and 155 m² open.",
+      "reader": "The 1500 card, in English and Italian, grades all six attributes C with a reason each: the position and date from the Musei Civici’s identification in de’ Barbari’s view, the footprint as the inferred square clipped to the present outline, the height from the 1808 roof unit, and the appearance as the generic palace type, since the present appearance probably dates from the early seventeenth century. It cites the museum, the woodcut and the typology studies and lists the dated change of 1600–1630.",
+      "museum": "mocenigo.visitmuve.it: in de’ Barbari’s plan of 1500 the building appeared “a base pressoché quadrata con cortile al centro”; it was later progressively enlarged after the heirs bought neighbouring properties; its present appearance probably dates from the early seventeenth century, when the works were done is not known, and “non se ne conosce l’architetto”.",
+      "woodcut": "In the full-resolution master, at about (968, 491) in the 3,400 × 1,637 proof pixels of docs/woodcut-1500.md, just south of the San Stae tower (967, 470), the woodcut draws a compact block of roof ranges around a small central court, a plausible candidate for the palace. It lies between the paved salizada on its west and a rio drawn with water strokes on its east, which is where the present palace stands between Salizada San Stae and the rio on the 1500 tiles. The block is consistent with the museum’s reading, but this re-check does not identify the palace in the print with certainty. The woodcut is compressed here and gives no measurement, so it cannot fix the block’s size, its height or which part of the present outline it occupied: the 9.3 m height and the 22.1 × 23.5 m bounding rectangle of the modeled footprint are the model’s estimates, and the footprint stays inferred at C, as the card says. The card’s date note, that the atlas has not matched the palace in the woodcut itself, is conservative and stands.",
+      "outcome": "holds",
+      "decision": "The 1500 palace now follows the documented form, and each of its six C grades states an inference the sources support."
+    }
+  ],
+  "sameCause": {
+    "en": "In 1500 santa-croce-palaces changed five features: the two palace walls (Soranzo Cappello absent, Mocenigo redrawn) and the roof units of parcels 1008, 1685 and 1808, whose outlines changed. All five were checked, and none overlaps another 1500 wall by more than 1 m². The cause’s two c. 1729 changes are checked in the c. 1729 re-check, and its 1846–1913 changes belong to other rows and are outside this re-check. The other two walls of the final review’s alsoCheck held in the first re-check and keep date D.",
+    "it": "Nel 1500 santa-croce-palaces ha modificato cinque elementi: i muri dei due palazzi (Palazzo Soranzo Cappello assente, Palazzo Mocenigo ridisegnato) e le unità di tetto delle particelle 1008, 1685 e 1808, con le sagome modificate. Sono stati verificati tutti e cinque, e nessuno si sovrappone a un altro muro del 1500 per più di 1 m². Le due modifiche della causa nel 1729 circa sono verificate nella riverifica del 1729 circa, e quelle del 1846–1913 appartengono ad altre righe e restano fuori da questa riverifica. Gli altri due muri dell’alsoCheck della revisione finale avevano retto nella prima riverifica e mantengono la data D."
+  },
+  "visual": {
+    "cameras": [
+      "Santa Croce district overview (12.3213, 45.4381, zoom 14.6, pitch 35, bearing 80)",
+      "Santa Croce boundary approach (12.32179, 45.44093, zoom 16.5, pitch 52, bearing 132)",
+      "San Stae detailed-site approaches first, second and third (12.33064, 45.44132, zoom 17.5, pitch 55, bearings 110, 230 and 350)"
+    ],
+    "closerViews": "Palazzo Mocenigo (12.33001, 45.44069) at zoom 17.6, pitch 55, bearing 300 and at zoom 17.7 from overhead; Palazzo Soranzo Cappello (12.32433, 45.43977) at zoom 17.6, pitch 55, bearing 20 and at zoom 17.7 from overhead; each in 1500 and c. 1729.",
+    "observations": "Close views: in 1500 the Soranzo Cappello site on the Rio Marin shows the low roof unit of parcel 1685 around its courts, beside open ground, where c. 1729 shows the 22 m palace; the Mocenigo site shows the 9.3 m square with its court and the roof unit of parcel 1008 north-east of it, between the salizada and the rio, where c. 1729 shows the long present block. The fixed views show no floating or water-borne geometry, double roofs, anachronisms or missing landmarks, and San Stae stands in all three approaches."
+  },
+  "visibleErrors": 0,
+  "verdict": "passed",
+  "checksRun": [
+    "`npm test` on origin/main c7c26099 before the re-check: 764 pass, 0 fail.",
+    "Tiles decoded with @mapbox/vector-tile from public/city/tiles/16: the wall, roof and ridge tiers of each named ID per edition slot, and for the two palace sites every wall in a box around each site.",
+    "Reader cards: `featureCard` from src/review-reader.js in English and Italian, called with each wall’s shipped tile properties.",
+    "Row membership: `node scripts/city-audit-tiles.mjs | python scripts/city-audit-inventory.py --area <area> --era <era> --run rc3west`, giving 666 walls in Dorsoduro 1997, 1,558 in Santa Croce 1500 and 1,575 in Santa Croce c. 1729, intersected with every feature ID in bake-i3-corrections.json (entries, sameCause and exempted).",
+    "Cameras: `generateReviewGallery` from scripts/review-cameras.mjs with the plan filtered to the three rows of this re-check and the San Stae detailed site in 1500 and c. 1729, plus close views of each fix, on a local release build of c7c26099 in Chrome 158 at 1280×800. Images not committed.",
+    "Site measures: Shapely 2.2 over the decoded walls, each clipped to its tile bounds, against the OSM ways pinned in data/period-city/event-ways.json, data/period-city/blocks-1500.geojson.gz and data/period-city/parcels-1846.geojson.gz, in a local equirectangular frame at 45.44° N.",
+    "Woodcut: the shipped tiles of public/prints/1500-v1 at level 13 around San Stae, then the Cleveland master TIFF (SHA-256 f9048e86…1660, as in docs/woodcut-1500.md) cropped with Pillow at full resolution. Crops not committed.",
+    "A plan of the 1500 walls and shorelines around San Stae drawn from the decoded tiles to place the palace between the salizada and the rio before reading the woodcut.",
+    "Gate on the branch with these records: `npm run lint` and `npm run typecheck` pass, `npm test` gives 764 pass and 0 fail, `npm run build` succeeds, and `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/formenti-south-today.spec.js e2e/santa-croce-sample-history.spec.js e2e/reconstruction.spec.js` passes 23 of 23."
+  ],
+  "sourcesOpened": [
+    "https://mocenigo.visitmuve.it/la-sede-e-la-storia/",
+    "https://it.wikipedia.org/wiki/Palazzo_Mocenigo_(Santa_Croce)",
+    "https://it.wikipedia.org/wiki/Palazzo_Soranzo_Cappello",
+    "http://www.jc-r.net/venezia/palazzi/bragadin-soranzo-cappello.htm",
+    "https://openaccess-cdn.clevelandart.org/1949.565/1949.565_full.tif"
+  ],
+  "sourcesNote": "The museum and Wikipedia pages were read on 29 November 2026. Jan-Christoph Rößler’s page on the palace gives “XVI secolo”, says that it replaced a medieval house of the d’Armer that the Bragadin inherited, and cites Bassi (1976), pp. 436 and 566, which were not consulted. The Soprintendenza’s page on its own seat (soprintendenza.venezia.beniculturali.it, quarto percorso) reset the connection twice and was not read. The woodcut is the Cleveland Museum of Art master, 1949.565, CC0; its SHA-256 matched docs/woodcut-1500.md, and it was cropped locally and deleted.",
+  "followUps": [
+    {
+      "ids": [
+        "osm-18047380-7470dca60f65a448"
+      ],
+      "severity": "nit",
+      "note": "The event palazzo-soranzo-cappello-built says that the it.wikipedia page “cites” Brusegan (2007), p. 339, and Favaro (2005). The page has no inline notes and lists both only in its bibliography. Rößler’s page gives the century independently and cites Bassi (1976); adding it would give the event a second lead. Neither changes which editions the palace stands in."
+    },
+    {
+      "ids": [
+        "osm-19269730-0f1fa96540a557b8"
+      ],
+      "editions": [
+        "1500"
+      ],
+      "severity": "nit",
+      "note": "The 1500 card is headed “Church, tower or large building carried back”, the generic heading of a persisted record, although the palace is drawn in its 1500 plan rather than its present outline. The note under the heading says so."
+    }
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final re-check after I3 · santa-croce (Claude)",
+    "date": "2026-11-29",
+    "note": {
+      "en": "The I3 bake applied both corrections. Palazzo Soranzo Cappello, built in the late sixteenth century, is absent from 1500: the 1808 roof units take most of its later site, and the remaining 155 m² or so, which the 1808 building parcels leave almost entirely uncovered, stays open. Palazzo Mocenigo stands as the nearly square palace around a central court that the Musei Civici read in de’ Barbari’s view, drawn at an estimated 9.3 m and about 22 × 23.5 m with a reason for each of its six C grades, and the full-resolution woodcut shows a compact court block south of San Stae that is consistent with that reading, so the row passes.",
+      "it": "La rielaborazione I3 ha applicato entrambe le correzioni. Palazzo Soranzo Cappello, costruito nel tardo Cinquecento, è assente nell’edizione del 1500: le unità di tetto del 1808 occupano la maggior parte del suo sito successivo, e i circa 155 m² restanti, che le particelle edificate del 1808 lasciano quasi del tutto scoperti, restano liberi. Palazzo Mocenigo è il palazzo pressoché quadrato attorno a un cortile centrale che i Musei Civici riconoscono nella veduta di de’ Barbari, disegnato con un’altezza stimata di 9,3 m e circa 22 × 23,5 m e con un motivo per ciascuno dei suoi sei gradi C, e la xilografia a piena risoluzione mostra a sud di San Stae un corpo compatto attorno a una corte coerente con quella lettura, perciò la riga supera la verifica."
+    },
+    "record": "/reviews/district-audits/santa-croce-1500-independent-final-recheck-i3.json"
+  }
+}
