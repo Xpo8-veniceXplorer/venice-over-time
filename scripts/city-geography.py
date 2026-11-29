@@ -1289,7 +1289,8 @@ def mocenigo_1500(footprint, evidence, pipelines):
             'en': 'The Musei Civici identify the palace in de’ Barbari’s view of 1500. The atlas has not matched it in the woodcut itself, so the date is inferred from that reading.',
             'it': 'I Musei Civici riconoscono il palazzo nella veduta di de’ Barbari del 1500. L’atlante non lo ha individuato direttamente nella xilografia, quindi la data è dedotta da quella lettura.'},
     }
-    key = evidence.key('c', 'persisted', note, {
+    # The card is headed as a palace drawn in its period plan, not as a building carried back (santa-croce-1500 re-check after I3).
+    key = evidence.key('c', 'period-plan', note, {
         'position': ['de-barbari-1500', 'mocenigo-muve'], 'footprint': ['mocenigo-muve', 'openstreetmap'],
         'height': ['epfl-1808', *unit['sources']['height']], 'roof': bake.TYPOLOGY,
         'appearance': ['mocenigo-muve', 'mocenigo-wikipedia', *bake.TYPOLOGY], 'date': ['de-barbari-1500', 'mocenigo-muve']},
@@ -1298,6 +1299,141 @@ def mocenigo_1500(footprint, evidence, pipelines):
         building(0, 0, part, height, stock, identifier, part.representative_point(), wall_decimals=7,
                  height_source=bake.PERSISTED_SOURCE, height_method=bake.BLOCK_SOURCE, facade_type='palazzo',
                  evidence_id=key, event_ids=event_id, parcel_id=parcel, **bake.grades({attribute: 'C' for attribute in bake.ATTRIBUTES}))
+
+
+DOGES_PALACE = ROOT / 'data/period-city/doges-palace.json'
+
+
+def doges_palace(evidence):
+    """The Doge's Palace pieces in every edition: their CTRN eaves and tagged roof heights, lead roofs on the three
+    wings, no house façade and the palace's own evidence (public/reviews/district-audits/san-marco-doges-palace-review.json).
+    Returns the plan that restyles them after the integration."""
+    palace = json.loads(DOGES_PALACE.read_text())
+    for identifier, source in palace['sources'].items():
+        evidence.cite(identifier, source['title'], source['url'])
+    parts, site, drawn = palace['parts'], palace['site1500'], palace['drawn']
+    join = lambda *texts: {language: ' '.join(text[language] for text in texts if text) for language in ('en', 'it')}
+    plan = defaultdict(dict)
+    for identifier, piece in palace['pieces'].items():
+        part = parts[piece['part']]
+        wing = piece['part'] in ('basin', 'piazzetta', 'canal')
+        way = piece.get('way')
+        # Each piece cites the OpenStreetMap version that its outline and roof height come from.
+        part_source = []
+        if way:
+            number, version = way.split(' v')
+            part_source = [f'osm-way-{number}-v{version}']
+            evidence.cite(part_source[0], f'OpenStreetMap · way {number} v{version}',
+                          f'https://www.openstreetmap.org/way/{number}/history/{version}')
+        for edition in piece.get('editions', range(8)):
+            carried = edition < 6
+            building_site = edition == 0 and piece.get('site1500')
+            outline = bi('OpenStreetMap way 138803915 and its building part' + (f' (way {way})' if way else '') +
+                         ' give the outline.', 'La way 138803915 di OpenStreetMap e la sua parte di edificio' +
+                         (f' (way {way})' if way else '') + ' danno la sagoma.')
+            if carried:
+                outline = join(outline, bi(
+                    'Before 1997 it is carried back on MUVE’s statement that the fires of 1574 and 1577 left the structure and appearance unchanged. The 1808 cadastre maps the palace as parcel 15798 without the street arcades on the basin and Piazzetta fronts, so the modern outline replaces it.',
+                    'Prima del 1997 è riportata indietro sulla base di MUVE, secondo cui gli incendi del 1574 e del 1577 non mutarono struttura e aspetto. Il catasto del 1808 rappresenta il palazzo come particella 15798 senza i portici pubblici sui fronti del bacino e della Piazzetta, perciò la sagoma moderna la sostituisce.'))
+            eaves = piece['eaves']
+            eaves_it = f'{eaves:g}'.replace('.', ',')
+            if 'kept' in piece:
+                height = bi(piece['kept'] + '.', 'OpenStreetMap lo indica alto 28 m, 0,41 m sopra la gronda di 27,59 m del record CTRN 2848406, perciò il muro disegnato conserva il valore indicato.')
+            else:
+                height = bi(f'The eaves are the {eaves:g} m of CTRN survey record {piece["ctrn"]}.',
+                            f'La gronda è a {eaves_it} m, dal record {piece["ctrn"]} del rilievo CTRN.')
+                if 'rise' in piece:
+                    height = join(height, bi(
+                        f'The roof rises {piece["rise"]:g} m, the roof:height that OpenStreetMap tags on way {way}. OpenStreetMap’s total height includes the roof, so it is not used as the eaves.',
+                        f'Il tetto si alza di {piece["rise"]:g} m, il roof:height che OpenStreetMap indica sulla way {way}. L’altezza totale di OpenStreetMap comprende il tetto, perciò non è usata come gronda.'))
+            if carried:
+                height = join(height, bi('Before 1997 the measurement is carried back with the outline.',
+                                         'Prima del 1997 la misura è riportata indietro con la sagoma.'))
+            if piece.get('roof') == 'lead':
+                roof = bi(f'Lead: OpenStreetMap tags roof:material metal on way {way}, and MUVE names the Piombi prisons after the palace’s lead roof. The sources do not date when the lead was laid or say which wing covers the Piombi.',
+                          f'Piombo: OpenStreetMap indica roof:material metal sulla way {way}, e MUVE ricorda che le prigioni dei Piombi prendono nome dal tetto di piombo del palazzo. Le fonti non datano la posa del piombo né dicono quale ala copra i Piombi.')
+                if edition == 1 and piece['part'] in ('basin', 'canal'):
+                    roof = join(roof, bi('Canaletto shows grey roofs on this wing in 1743.', 'Canaletto mostra tetti grigi su quest’ala nel 1743.'))
+            elif piece.get('roof') == 'tiles':
+                roof = bi(f'Clay tiles, as OpenStreetMap tags roof:material roof_tiles on way {way}.',
+                          f'Coppi, come indica OpenStreetMap con roof:material roof_tiles sulla way {way}.')
+            else:
+                roof = bi('No cited source names the covering, so the roof is the generic pitched roof.',
+                          'Nessuna fonte citata indica il manto, perciò il tetto è quello generico a falde.')
+            appearance = join(part['appearance'], drawn if wing else bi('The atlas draws it as a plain mass.', 'L’atlante lo disegna come un volume semplice.'))
+            date = join(part['date'], part.get('depicted', {}).get(str(edition)),
+                        bi('The building stands as mapped.', 'L’edificio è quello cartografato.') if not carried else None)
+            if building_site:
+                height, date = join(height, site), join(date, site)
+            notes = dict(position=outline, footprint=outline, height=height, roof=roof, appearance=appearance, date=date)
+            sources = dict(
+                position=['osm-138803915', *part_source, *(['muve-history', 'epfl-1808'] if carried else [])],
+                height=['arpav-ctrn-edifici', *part_source, *(['muve-guide'] if carried else [])],
+                roof=[*(part_source or ['osm-138803915']), *(['muve-guide'] if piece.get('roof') == 'lead' else []),
+                      *(['canaletto-molo-1743'] if edition == 1 and piece['part'] in ('basin', 'canal') else [])],
+                appearance={'basin': ['de-barbari-1500', 'canaletto-molo-1743', 'muve-guide'],
+                            'piazzetta': ['san-marco-bellini-1496', 'muve-guide'],
+                            'canal': ['muve-guide', 'canaletto-molo-1743']}.get(piece['part'], part_source or ['osm-138803915']),
+                date={'basin': ['muve-history', 'muve-guide', *({0: ['de-barbari-1500'], 1: ['canaletto-molo-1743']}.get(edition, []))],
+                      'piazzetta': ['muve-guide', 'san-marco-bellini-1496'],
+                      'canal': ['muve-guide', 'canaletto-molo-1743']}.get(piece['part'], ['muve-history']))
+            sources['footprint'] = sources['position']
+            key = evidence.key('g', 'palazzo-ducale', palace['note'], sources, notes)
+            values = bake.grades({attribute: 'C' for attribute in bake.ATTRIBUTES},
+                                 **({'footprint': 'B'} if edition == 7 else {}),
+                                 **({'date': 'B'} if piece['part'] == 'basin' and edition in (0, 1) else {}))
+            surveyed = 'kept' not in piece
+            changes = dict(height_source='period-city-persisted' if carried else bake.MODERN_SOURCES[edition],
+                           height_method='arpav-ctrn-edifici' if surveyed else 'osm-height', facade_type='none',
+                           evidence_id=key, **values,
+                           **(dict(height_source_id=piece['ctrn'], survey_eaves_m=eaves) if surveyed else {}),
+                           **({'roof_rise': piece['rise']} if 'rise' in piece else {}),
+                           **({'roof_form': piece['roofForm']} if 'roofForm' in piece else {}))
+            plan[identifier][edition] = (changes, eaves)
+    return plan
+
+
+def bi(en, it):
+    return {'en': en, 'it': it}
+
+
+def giudecca_grades(evidence, mask):
+    """The Giudecca grade records of the period mask: each listed edition of a wall keeps its record and takes the
+    record's grade, sources and note for the attributes it lists (docs/period-city.md#giudecca-period-mask)."""
+    for identifier, source in mask['gradeSources'].items():
+        evidence.cite(identifier, source['title']['en'], source['url'])
+    eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
+    records = {row['id']: row for row in mask['gradeRecords']}
+    current = {}
+    for item in buildings:
+        props = item['properties']
+        if props['tier'] != 'wall' or props['building_id'] not in records:
+            continue
+        for variant in bake.variants(props):
+            for edition in range(variant['first'], variant['last'] + 1):
+                current.setdefault((props['building_id'], edition), {**props, **variant})
+    plan = defaultdict(dict)
+    for identifier, row in records.items():
+        for era in row['editions']:
+            edition = eras.index(era)
+            wall = current.get((identifier, edition))
+            if wall is None:
+                raise ValueError(f'Giudecca grade record without a wall: {identifier} in {era}')
+            record = evidence.records[wall['evidence_id']]
+            sources, notes = dict(record['sources']), dict(record.get('notes') or {})
+            for attribute, change in row['attributes'].items():
+                sources[attribute] = sorted({evidence.source(item) for item in change['sources']})
+                notes[attribute] = change['note']
+            key = evidence.registered('gz', record['kind'], record['note'], sources, notes)
+            values = {attribute: wall[attribute + '_grade'] for attribute in bake.ATTRIBUTES}
+            changes = dict(evidence_id=key, **bake.grades(values, **{attribute: change['grade']
+                                                                   for attribute, change in row['attributes'].items()}))
+            if 'height' in row:
+                # The Zitelle keep each edition's pipeline height_source, so the reader shows the record's height note.
+                changes.update(height_method='arpav-ctrn-edifici', survey_eaves_m=row['height'],
+                               height_source_id=','.join(row['attributes']['height']['surveyIds']))
+            plan[identifier][edition] = (changes, row.get('height', wall['height']))
+    return plan
 
 
 def lost_buildings(evidence, pipelines):
@@ -1471,7 +1607,12 @@ if __name__ == '__main__':
     special_stock[2]['osm-1388414470-b4e983193cce910a'] = 'carmini-1846-church'
     special_stock[3]['osm-19269730-ce80a21211d73f72'] = 'fondaco-dei-turchi-c1863-relief'
     special_stock[5]['osm-19269990-0f41ec2fda59daaa'] = 'camerlenghi-1913-frontage'
-    # The c. 1886 and 1913 Ala Napoleonica reliefs are fitted to the 18 m front wall (src/ala-napoleonica-1913.js).
+    # The Doge's Palace wings and north pieces stand in 1500–1913 and cut the 1808 parcel and roof units of the palace.
+    for identifier, piece in json.loads(DOGES_PALACE.read_text())['pieces'].items():
+        for edition in range(6):
+            if edition in piece.get('editions', range(8)):
+                special_stock[edition][identifier] = bake.PALACE
+    # The c. 1886 and 1913 Ala Napoleonica reliefs are scaled to the front wall’s height (src/ala-napoleonica-1913.js).
     for edition in (4, 5):
         special_stock[edition]['osm-1388006700-77e889127e35a22c'] = 'ala-napoleonica-relief'
     market_1997 = json.loads((ROOT / 'data/district-work/san-polo-market-1997.json').read_text())
@@ -1513,6 +1654,12 @@ if __name__ == '__main__':
     eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913']
     plan_retired = defaultdict(set)
     for row in json.loads((ROOT / 'data/period-city/giudecca-plan-retirements.json').read_text())['retirements']:
+        for identifier in row['ids']:
+            plan_retired[identifier].add(eras.index(row['edition']))
+    # The Giudecca period mask: outlines on open ground in each edition's registered plan, and the bunker, boat store,
+    # greenhouse and held-wall decisions (docs/period-city.md#giudecca-period-mask).
+    giudecca_mask = json.loads((ROOT / 'data/period-city/giudecca-period-mask.json').read_text())
+    for row in giudecca_mask['retirements']:
         for identifier in row['ids']:
             plan_retired[identifier].add(eras.index(row['edition']))
     bake.retire(buildings, plan_retired)
@@ -1575,7 +1722,8 @@ if __name__ == '__main__':
     mocenigo_1500(mocenigo, evidence, pipelines)
     with gzip.open(ROOT / 'data/period-city/parcels-1846.geojson.gz', 'rt') as source:
         parcel_sources = json.load(source)['sources']
-    evidence.write({**modern_sources, **blocks.pop('sources'), **parcel_sources})
+    palace = doges_palace(evidence)
+    catalogue = {**modern_sources, **blocks.pop('sources'), **parcel_sources}
     classes = {**blocks.pop('byEdition'), **parcels.pop('byEdition')}
     frozen = bake.freeze_draws(buildings, classes, project)
     # One pass gives the carried-back and storey-rule walls their values in 1500–1913, so equal runs stay joined.
@@ -1585,6 +1733,17 @@ if __name__ == '__main__':
             plan[identifier].update(editions)
     bake.restyle(buildings, plan)
     attach_san_giorgio_campanile(campanile)
+    bake.restyle(buildings, palace)
+    # The palace's overview ridge tiers reach the tagged roof height, as its roof meshes do.
+    rises = {identifier: piece['rise'] for identifier, piece in json.loads(DOGES_PALACE.read_text())['pieces'].items()
+             if 'rise' in piece}
+    for item in buildings:
+        props = item['properties']
+        if props['tier'] == 'ridge' and props['building_id'] in rises:
+            props['height'] = round(props['base'] - 0.95 + rises[props['building_id']], 2)
+    # The Giudecca grade records come last, so nothing overwrites them, and their keys are written with the rest.
+    bake.restyle(buildings, giudecca_grades(evidence, giudecca_mask))
+    evidence.write(catalogue)
     mark_superseded(ROOT, bake.restyled_runs(plan), modern['omitted'])
     bake.write_overrides(classes, blocks, parcels, bespoke, modern, carried_back, event_water,
                          {edition: len(footprints) for edition, footprints in omitted_footprints.items()},

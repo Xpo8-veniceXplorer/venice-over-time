@@ -249,16 +249,16 @@ export function featureEvidence(eraId, id) {
   if (eraId === '1913' && id === alaNapoleonicaId) {
     const photo = [alaNapoleonicaSourceId]
     const record = entry(id, 'san-marco', 'present', bi('Ala Napoleonica · Piazza façade', 'Ala Napoleonica · prospetto sulla Piazza'),
-      'CCDDBB', [...photo, 'today'], bi(
+      'CCCDBB', [...photo, 'today', 'arpav-ctrn-edifici'], bi(
         'The west end of Piazza San Marco is identifiable between the Procuratie Nuove and Vecchie in Auguste Léon’s autochrome. The model covers the face towards the Piazza. Other elevations, arcade depth, interior details and roof fabric remain unverified.',
         'L’estremità occidentale di Piazza San Marco è riconoscibile tra le Procuratie Nuove e Vecchie nell’autocromia di Auguste Léon. Il modello riguarda il prospetto verso la Piazza. Restano da verificare gli altri prospetti, la profondità del portico, i dettagli interni e il manto di copertura.'), [])
     const placement = bi('The straight Piazza-facing edge in the atlas’s modern-outline tiles gives the alignment and approximate span.',
       'Il lato rettilineo verso la Piazza, nei tasselli dell’atlante ricavati dalle sagome moderne, indica l’allineamento e la larghezza approssimativa.')
     record.attributes.position = { grade: 'C', sourceIds: ['today'], note: placement }
     record.attributes.footprint = { grade: 'C', sourceIds: ['today'], note: placement }
-    record.attributes.height = { grade: 'D', sourceIds: [...photo, 'today'], note: bi(
-      'The two levels and attic guide the proportions. The 18 m top follows the existing schematic extrusion. Absolute heights and opening dimensions remain unverified.',
-      'I due livelli e l’attico suggeriscono le proporzioni. La sommità a 18 m segue l’estrusione schematica esistente. Restano da verificare le altezze assolute e le dimensioni delle aperture.') }
+    record.attributes.height = { grade: 'C', sourceIds: [...photo, 'arpav-ctrn-edifici'], note: bi(
+      'The 19.01 m top follows the wall, which stands at the surveyed eaves of the present building (CTRN), carried back on the assumption that the 1810s front persisted. The two levels and attic are scaled to it in the proportions the photograph guides. The heights of the individual levels and openings remain unverified.',
+      'La sommità a 19,01 m segue il muro, alto quanto la gronda rilevata dell’edificio attuale (CTRN), riportata indietro nell’ipotesi che il prospetto degli anni 1810 sia rimasto. I due livelli e l’attico vi sono scalati nelle proporzioni suggerite dalla fotografia. Restano da verificare le altezze dei singoli livelli e delle aperture.') }
     record.attributes.roof = { grade: 'D', sourceIds: [], note: bi('The roof behind the attic uses the ordinary scene’s schematic massing.',
       'La copertura dietro l’attico riprende il volume schematico della scena ordinaria.') }
     record.attributes.appearance = { grade: 'B', sourceIds: photo, note: bi(

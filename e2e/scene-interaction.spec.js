@@ -86,7 +86,8 @@ test('c. 1863 overview roofs open the frontmost building and its roof evidence',
   await page.keyboard.press('Escape')
   await expect(dialog).toBeHidden()
 
-  await page.mouse.click(644, 365)
+  // The corner house stands at its 15.5 m parcel estimate, so its roof now covers the old pick (bake-i4-corrections.json).
+  await page.mouse.click(644, 366)
   await expect(dialog.locator('.record-id')).toHaveText('c1863 / osm-19269730-cd36371d1833614f')
   await expect(dialog.locator('a[href$="/GEO0002960"]')).toHaveCount(1)
 })
@@ -102,8 +103,8 @@ test('a c. 1863 roof raised by a dated construction opens its building and cites
 })
 
 for (const [path, roofY, wallY, title] of [
-  ['/', 334, 358, 'Palazzo Dolfin in the 1912 autochrome'],
-  ['/it/', 334, 358, 'Palazzo Dolfin nell’autocromia del 1912'],
+  ['/', 300, 358, 'Palazzo Dolfin in the 1912 autochrome'],
+  ['/it/', 300, 358, 'Palazzo Dolfin nell’autocromia del 1912'],
 ]) {
   test(`1913 Dolfin roof and photographed strip open distinct evidence (${path})`, async ({ page }) => {
     await page.goto(`${path}?era=1913&view=3d&cam=12.33602,45.43957,18.00,60.0,58.0`)

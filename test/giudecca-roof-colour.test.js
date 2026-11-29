@@ -4,6 +4,7 @@ import { Color as StyleColor, createPropertyExpression, latest, validateStyleMin
 import { Color } from 'three'
 import data from '../data/giudecca-roof-colour.json' with { type: 'json' }
 import { cityStyle } from '../src/city-style.js'
+import { dogesPalacePaint } from '../src/doges-palace.js'
 import { featureCard } from '../src/review-reader.js'
 import { roofscapeBuffers } from '../src/roofscape.js'
 import { roofTone, wallToneExpression } from '../src/city-tones.js'
@@ -35,8 +36,9 @@ test('distant Giudecca roof and ridge paint follows the exact dated building ID'
         StyleColor.parse(roofTone('1913', 2).colour))
     }
   }
+  // The Doge's Palace wings take their own stone paint over the edition's wall tones (src/doges-palace.js).
   assert.deepEqual(cityStyle('1997').layers.find(item => item.id === 'city-buildings').paint['fill-extrusion-color'],
-    wallToneExpression('1997'))
+    dogesPalacePaint('1997', 'wall', wallToneExpression('1997')))
   // A painted roof keeps its family colour, so no palette tone is reported for it.
   assert.equal(appearanceFor('1997', paintedId, { building_id: paintedId, tone: 3 }).roofColour, undefined)
   assert.equal(appearanceFor('1997', held, { building_id: held, tone: 3 }).roofColour?.value, roofTone('1997', 3).colour)

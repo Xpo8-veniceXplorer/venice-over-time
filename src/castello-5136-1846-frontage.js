@@ -7,7 +7,7 @@ export const castello5136Frontage = {
   edition: '1846',
   wallId: 'osm-20223010-0028a9aabbad89c6',
   tileKey: '35014/23461',
-  proxyHeight: 15,
+  proxyHeight: 12.4,
   // Global z16/4096 coordinates, west to east, opposite the baked ring winding.
   edge: [[143420996, 96100124], [143421280, 96100088]],
   span: [0, .253],

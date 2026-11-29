@@ -6,7 +6,7 @@ import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
 import maplibregl from 'maplibre-gl'
 import { Matrix4, OrthographicCamera, Raycaster, Vector3 } from 'three'
-import { doganaC1729 } from '../src/dogana-c1729.js'
+import { doganaC1729, doganaWarehouseHeight } from '../src/dogana-c1729.js'
 import { grandCanalMouthView } from '../src/grand-canal-mouth.js'
 import { featureCard } from '../src/review-reader.js'
 import { installSceneDoubles } from './support/scene-entry.js'
@@ -15,7 +15,7 @@ const { MercatorCoordinate } = maplibregl
 const tile = new URL('../public/city/tiles/16/35013/23463.pbf', import.meta.url)
 const buildings = new VectorTile(new Pbf(readFileSync(tile))).layers.buildings
 const warehouse = Array.from({ length: buildings.length }, (_, index) => buildings.feature(index))
-  // The belvedere stands on the warehouse proxy in c. 1729. In 1500 the traced predecessor and from 1846
+  // The belvedere stands on the warehouse wall in c. 1729. In 1500 the traced predecessor and from 1846
   // the 1808 parcels replace the modern warehouse outline.
   .filter(({ properties: p }) => p.building_id === 'osm-19269730-6bfe1bc016e5b557' && p.first === 1 && p.last === 1)
 const wall = warehouse.find(({ properties }) => properties.tier === 'wall').toGeoJSON(35013, 23463, 16)
@@ -49,7 +49,7 @@ test('Dogana evidence describes the belvedere and its limits in both languages',
   ]) {
     const card = featureCard('c1729', doganaC1729.id, locale, { id: doganaC1729.id })
     assert.match(card, title)
-    for (const phrase of [crown, limits, 'RCIN 400519', 'collection/400520', '15183', '1682', '24 m']) {
+    for (const phrase of [crown, limits, 'RCIN 400519', 'collection/400520', '15183', '1682', '31 m']) {
       assert.ok(card.includes(phrase), phrase)
     }
     for (const id of ['1500', '1846']) {
@@ -92,8 +92,10 @@ test('the saved canal-mouth scene picks the tower and crown above the ordinary w
 
   // View the dark arched opening from the basin side, then pick through
   // the normal click handler to check the owning evidence card.
-  const opening = model.localToWorld(new Vector3(0, -2.92, 9.65))
-  const basin = model.localToWorld(new Vector3(0, -100, 30)).sub(opening)
+  const lift = doganaWarehouseHeight - 5
+  assert.equal(wall.properties.height, doganaWarehouseHeight)
+  const opening = model.localToWorld(new Vector3(0, -2.92, 9.65 + lift))
+  const basin = model.localToWorld(new Vector3(0, -100, 30 + lift)).sub(opening)
   drawToward(layer, opening, basin)
   assert.equal(cityPick()?.properties.id, doganaC1729.id)
   const click = () => map.fire('click', { point: app.click, lngLat: map.getCenter() })
@@ -102,8 +104,8 @@ test('the saved canal-mouth scene picks the tower and crown above the ordinary w
 
   // From the warehouse side a real pitched-roof triangle hides the low
   // back of the tower. The taller authored meshes remain independently pickable.
-  const toe = model.localToWorld(new Vector3(0, 3.5, 5.02))
-  const roofRay = new Raycaster(model.localToWorld(new Vector3(0, 12, 50)), new Vector3(0, 0, -1))
+  const toe = model.localToWorld(new Vector3(0, 3.5, 5.02 + lift))
+  const roofRay = new Raycaster(model.localToWorld(new Vector3(0, 12, 50 + lift)), new Vector3(0, 0, -1))
   await waitFor(() => {
     app.draw()
     return roofRay.intersectObjects(roofChunks(scene))[0]?.point.z > toe.z

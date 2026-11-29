@@ -21,9 +21,9 @@ const wallFeatures = Array.from({ length: buildings.length }, (_, index) => buil
   .filter(({ properties: { tier, base, first, last } }) => tier === 'wall' && base === 0 && first <= edition && last >= edition)
 const walls = wallFeatures.map(({ properties }) => properties)
 const frontages = [
-  [mosto1913.wallId, 'Ca’ da Mosto', 5, false],
-  ['osm-19269730-821931ceb79590b1', 'Palazzo Dolfin', 5, true],
-  [benvenuti1913.wallId, 'Casa Sernagiotto', 15, false],
+  [mosto1913.wallId, 'Ca’ da Mosto', mosto1913.wallHeight, false],
+  ['osm-19269730-821931ceb79590b1', 'Palazzo Dolfin', dolfin1913.wallHeight, true],
+  [benvenuti1913.wallId, 'Casa Sernagiotto', 15.5, false],
 ]
 const section = /data-rialto-right-bank-evidence/
 
@@ -37,7 +37,7 @@ test('the 1913 wall cards link the dated and comparison photographs in both lang
   for (const [id, name, height, roof] of frontages) {
     const wall = walls.find(({ building_id }) => building_id === id)
     assert.equal(wall.height, height)
-    assert.equal(wall.height_grade, 'D')
+    assert.equal(wall.height_grade, 'C')
     assert.deepEqual(appearanceFieldsFor('1913', id), [])
     for (const [locale, date, depicted, unresolved] of [
       ['en', 'October 1912', 'B · Depicted', 'D · Unresolved'],
@@ -51,7 +51,7 @@ test('the 1913 wall cards link the dated and comparison photographs in both lang
       assert.match(html, /fortepan\.hu\/en\/photos\/\?id=11916/)
       assert.equal(html.includes('Giovanni Battista Benvenuti'), id === benvenuti1913.wallId)
       if (id === mosto1913.wallId) {
-        assert.match(html, /joined 5 m wall proxy|volume murario accorpato di 5 m/)
+        assert.match(html, /scaled to the height of the atlas’s joined wall|scalato all’altezza del volume murario accorpato/)
         assert.match(html, /ground-level openings and roof profile remain unresolved|aperture a livello dell’acqua e il profilo del tetto restano da verificare/)
       }
       assert.equal(/Visible roof silhouette|Sagoma visibile del tetto/.test(html), roof)
@@ -60,7 +60,7 @@ test('the 1913 wall cards link the dated and comparison photographs in both lang
   }
 })
 
-test('the Ca’ da Mosto strip follows the actual canal edge of the joined proxy', () => {
+test('the Ca’ da Mosto strip follows the actual canal edge of the joined wall', () => {
   const [feature, ...others] = wallFeatures.filter(({ properties }) => properties.building_id === mosto1913.wallId)
   assert.ok(feature)
   assert.deepEqual(others, [])
@@ -111,18 +111,20 @@ test('the normal 3D overlay fits the two arched rows on the registered Dolfin wa
     const [hit] = new Raycaster(from, outward.clone().multiplyScalar(-side)).intersectObject(mesh)
     return hit && new Color().fromBufferAttribute(mesh.geometry.attributes.color, hit.face.a).getHexString()
   }
-  const field = swatch(.35, 3)
-  const shadow = swatch(.49, 3)
+  // The rows are drawn for a 5 m wall and scaled to the wall's height.
+  const rise = dolfin1913.wallHeight / 5
+  const field = swatch(.35, 3 * rise)
+  const shadow = swatch(.49, 3 * rise)
   assert.ok(new Color(`#${shadow}`).r < new Color(`#${field}`).r)
-  assert.ok(new Color(`#${swatch(.055, 3)}`).r > new Color(`#${field}`).r)
+  assert.ok(new Color(`#${swatch(.055, 3 * rise)}`).r > new Color(`#${field}`).r)
   for (const u of [.23, .49, .66, .81]) {
-    assert.equal(swatch(u, 1.4), shadow)
-    assert.equal(swatch(u, 3.1), shadow)
-    assert.equal(swatch(u, 2.4), field)
+    assert.equal(swatch(u, 1.4 * rise), shadow)
+    assert.equal(swatch(u, 3.1 * rise), shadow)
+    assert.equal(swatch(u, 2.4 * rise), field)
   }
-  assert.equal(swatch(.49, 4.05), shadow)
-  assert.equal(swatch(.507, 4.05), field)
-  for (const [u, z, side] of [[.02, 3], [.96, 3], [.49, .1], [.49, feature.properties.height], [.49, 3, -1]]) {
+  assert.equal(swatch(.49, 4.05 * rise), shadow)
+  assert.equal(swatch(.507, 4.05 * rise), field)
+  for (const [u, z, side] of [[.02, 3 * rise], [.96, 3 * rise], [.49, .1], [.49, feature.properties.height], [.49, 3 * rise, -1]]) {
     assert.equal(swatch(u, z, side), undefined)
   }
   remove()

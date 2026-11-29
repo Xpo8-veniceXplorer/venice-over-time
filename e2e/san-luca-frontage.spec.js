@@ -28,8 +28,8 @@ test('the San Luca lane wall, roof and neighbor retain their own dated cards', a
   await expect(appearance.locator('a[href$="/way/180933259"]')).toHaveCount(1)
   await closeCard()
 
-  // Dated chimneys (PR #215) now stand at the old roof pick; pick the bare roof beside them.
-  await clickMap(8, -38)
+  // Dated chimneys (PR #215) now stand at the old roof pick; pick the bare roof beside them, on the two-storey wall.
+  await clickMap(8, -25)
   await expect(dialog.locator('.record-id')).toHaveText(`1500 / ${wallId}`)
   await expect(appearance.locator('dt')).toHaveText(['Roof material'])
   await closeCard()

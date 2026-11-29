@@ -127,6 +127,7 @@ REGISTRY = {
     'epfl-1808-santa-croce-block-controls': 'cadastre-1808', 'sp1729-epfl': 'cadastre-1808', 'cadoro-epfl': 'cadastre-1808',
     'osm': 'today', 'cadoro-osm': 'today', 'osm-giudecca-controls': 'today',
     'ctrn': 'arpav-ctrn-edifici', 'ct-rn': 'arpav-ctrn-edifici',
+    'san-marco-bellini-1496': 'san-marco-bellini-1496',
 }
 EVENT_REFERENCE = 'period-city-event-'
 REFERENCES = {
@@ -604,6 +605,11 @@ FOLLOWS_PIPELINE = (('domestic-facade:historic', 'domestic-facade:block', 'domes
 HEIGHT_FREE = (*FOLLOWS_PIPELINE[0], 'roof-fitting')
 # The Bovolo finish record marks the courtyard. Its model merges the stair and the palace wall (src/bovolo.js).
 FINISH_RECORDS = {'osm-19269730-81d2e2beac69b1ba'}
+# Kept walls whose frontage is fitted to the surveyed eaves of the present building take their Today height, like
+# dated stock: the 1913 Camerlenghi frontage (src/camerlenghi-frontage.js).
+SURVEY_FITTED = ('camerlenghi-1913-frontage',)
+# The Doge's Palace pieces that stand in 1500–1913. scripts/city-geography.py gives them their own values in every edition.
+PALACE = 'doges-palace'
 # The flag that scripts/period-city-bespoke.mjs gives a kept wall whose card falls back to the district record.
 DISTRICT_RECORD = 'district-record'
 FACADE = ('its listed or pilot façade', 'la sua facciata schedata o pilota')
@@ -613,7 +619,7 @@ KEPT_FOR = {
     'held': ('the hold of its district audit', 'la sospensione decisa dalla verifica del sestiere'),
     'finish': ('its finish record', 'la sua scheda sulla finitura'),
     'card': ('its evidence card', 'la sua scheda'),
-    'frontage': ('its frontage', 'la sua facciata'),
+    'frontage': ('its frontage', 'il suo fronte'),
     'relief': ('its relief', 'il suo rilievo'),
     'model': ('the model it carries', 'il modello che sostiene'),
 }
@@ -744,6 +750,12 @@ def modern_heights(buildings, bespoke, reviewed, special, evidence):
                 # A Today outline is the mapped standing building (docs/period-city-modern.md).
                 values = grades({attribute: 'C' for attribute in ATTRIBUTES}, **({'footprint': 'B'} if edition == 7 else {}))
                 en, it = TODAY_NOTES[row['source']]
+                if 'match' in row:
+                    # An OpenStreetMap height that includes the roof gives way to the CTRN record covering the outline.
+                    tagged, share, eaves = row['match']['taggedHeight'], round(100 * row['match']['coverShare']), row['height']
+                    en = f'OpenStreetMap tags this outline {tagged:g} m, a height that includes the roof. CTRN survey record {row["sourceId"]}, which covers {share}% of the outline, gives eaves of {eaves:g} m, so the eaves are used. The survey dates from 2007 or earlier with later updates, so the measurement carried forward to Today is graded C.'
+                    it = (f'OpenStreetMap indica per questa sagoma {tagged:g} m, un’altezza che comprende il tetto. Il record {row["sourceId"]} del rilievo CTRN, che copre il {share}% della sagoma, dà una gronda di {eaves:g} m, perciò si usa la gronda. Il rilievo risale al 2007 o prima, con aggiornamenti successivi: la misura riportata a oggi ha grado C.'
+                          .replace(f'{tagged:g} m', f'{tagged:g} m'.replace('.', ',')).replace(f'{eaves:g} m', f'{eaves:g} m'.replace('.', ',')))
                 if edition == 6:
                     carried = 'tall' if tall_median or silhouette else 'fallback'
                     if carried == 'fallback':
@@ -752,7 +764,8 @@ def modern_heights(buildings, bespoke, reviewed, special, evidence):
                 surveyed = row['source'].startswith(('arpav', 'ctrn'))
                 key = evidence.key('t' if edition == 7 else 'y', 'city-today' if edition == 7 else 'city-1997',
                                    {'en': en, 'it': it}, {
-                    attribute: ['arpav-ctrn-edifici'] if attribute == 'height' and surveyed else ['openstreetmap']
+                    attribute: (['arpav-ctrn-edifici', *(['osm-2026-11-15-tags'] if 'match' in row else [])]
+                                if attribute == 'height' and surveyed else ['openstreetmap'])
                     for attribute in ATTRIBUTES})
                 method, kind = row['source'], row['type']
                 source_id = row.get('sourceId')
@@ -782,6 +795,16 @@ def modern_heights(buildings, bespoke, reviewed, special, evidence):
             plans[edition][identifier] = (dict(height_source=MODERN_SOURCES[edition], height_method=method,
                                                facade_type='none' if silhouette else modern_facade(kind, method),
                                                evidence_id=key, **survey, **values), height)
+    # The Arsenale precinct record leaves the use of 32 walls beside the Arsenale open and no dated photograph shows
+    # whether the Galeazze sheds were roofed, so the reader grades their appearance and that roof D
+    # (data/district-work/castello-arsenale-precinct.json). The tiles carry the same grades.
+    arsenale = json.loads((ROOT / 'data/district-work/castello-arsenale-precinct.json').read_text())
+    for edition in (6, 7):
+        for row in arsenale['open']:
+            for identifier, attribute in [*((i, 'appearance') for i in row.get('ids', [])),
+                                          *((i, 'roof') for i in row.get('roofIds', []))]:
+                if identifier in plans[edition]:
+                    plans[edition][identifier][0][attribute + '_grade'] = 'D'
     for edition in (6, 7):
         restyle(buildings, {identifier: ({edition}, changes, height)
                             for identifier, (changes, height) in plans[edition].items()})
@@ -874,6 +897,12 @@ def stock_pieces(buildings, editions, project):
     return pieces, others, stock_heights
 
 
+def sample_draws():
+    """The grades of the titled draws of the Santa Croce 1913 fixed-sample audit, by (edition, ID)."""
+    audit = json.loads((ROOT / 'public/reviews/district-audits/santa-croce-1913.json').read_text())
+    return {(5, row['id']): row['grades'] for row in audit['ordinary'] if 'title' in row}
+
+
 class Carryback:
     """Classify modern stock walls against the 1808 register and give the kept ones pipeline values."""
 
@@ -901,6 +930,9 @@ class Carryback:
         self.stock_events = {}
         # (edition, ID) pairs of kept walls whose card falls back to the district record (set by scripts/city-geography.py).
         self.district = set()
+        # Grades of the fixed-sample audit draws that a click routes to their audit (src/review-reader.js), by
+        # (edition, ID). The Santa Croce 1913 audit grades its four titled draws on direct evidence.
+        self.sample_draws = sample_draws()
 
     def kind(self, identifier, edition, footprint, stock_height, bespoke, extra, special):
         """The class of a stock wall in an edition with 1808 parcels or blocks."""
@@ -999,10 +1031,9 @@ class Carryback:
                        **grades({attribute: 'C' for attribute in ATTRIBUTES}, **({'date': 'D'} if undated else {})))
         return changes, round(row['height'], 2)
 
-    def facade_host(self, edition, host, kept_for=FACADE, kept=None):
-        """Changes and height for a wall kept for its listed or pilot façade: the 1808 parcel or roof unit that covers
-        most of it supplies the height and grades, as the parcel pipeline does in 1997 and Today. With `kept`, the wall
-        keeps that height instead (kept_record)."""
+    def facade_host(self, edition, host, kept_for=FACADE):
+        """Changes and height for a wall kept for its listed or pilot façade or another treatment: the 1808 parcel or
+        roof unit that covers most of it supplies the height and grades, as the parcel pipeline does in 1997 and Today."""
         block = edition in BLOCK_EDITIONS
         parcel = host['id'][len('roof-'):-len(host['block_id']) - 1] if block else host['id']
         record = 'roof unit carried back from the 1808 cadastre' if block else '1808 parcel'
@@ -1011,8 +1042,6 @@ class Carryback:
             'en': f'This modern outline is kept for {kept_for[0]}, so it stands in place of the {record} that covers the largest part of it. Its height is that record’s estimate, and its roof, appearance and date are inferred as for that record.',
             'it': f'Questa sagoma moderna è mantenuta per {kept_for[1]}, e sostituisce la {record_it} che ne copre la parte maggiore. L’altezza è la stima di quel record; copertura, aspetto e data sono dedotti come per quel record.',
         }
-        basis = (f'It stands in place of the {record} that covers the largest part of it, which gives that estimate, and its roof, appearance and date are inferred as for that record.',
-                 f'Sostituisce la {record_it} che ne copre la parte maggiore, da cui viene la stima; copertura, aspetto e data sono dedotti come per quel record.')
         sources = host['sources']
         values = grades({attribute: 'C' for attribute in ATTRIBUTES}, height=host['grades']['height'],
                         date=host['grades']['date'])
@@ -1020,9 +1049,9 @@ class Carryback:
             'position': ['openstreetmap'], 'footprint': ['openstreetmap'], 'height': sources['height'],
             'roof': sources['roof'], 'appearance': sources['appearance'], 'date': sources['date']},
             dict(height_source=KEPT_SOURCE, height_method=BLOCK_SOURCE if block else PARCEL_SOURCE, parcel_id=parcel,
-                 **values), host['height'], kept_for, kept, basis)
+                 **values), host['height'], kept_for)
 
-    def facade_today(self, identifier, stock_height, kept_for=FACADE, kept=None):
+    def facade_today(self, identifier, stock_height, kept_for=FACADE):
         """Changes and height for a wall kept for its listed façade that lies mostly off the 1808 records: its Today
         height, assuming the building persisted."""
         row = today_row(self.today, identifier, stock_height)
@@ -1031,16 +1060,14 @@ class Carryback:
             'en': f'This modern outline is kept for {kept_for[0]}. Less than half of it lies on 1808 parcels or roof units, so its height is the Today estimate, assuming the building persisted, and its roof and appearance are inferred from its type.',
             'it': f'Questa sagoma moderna è mantenuta per {kept_for[1]}. Meno della metà ricade su particelle o unità di tetto del 1808: l’altezza è quindi la stima odierna, nell’ipotesi che l’edificio sia rimasto, e copertura e aspetto sono dedotti dal tipo.',
         }
-        basis = ('Less than half of it lies on 1808 parcels or roof units, so the estimate is its Today height, assuming the building persisted, and its roof and appearance are inferred from its type.',
-                 'Meno della metà ricade su particelle o unità di tetto del 1808: la stima è quindi l’altezza odierna, nell’ipotesi che l’edificio sia rimasto, e copertura e aspetto sono dedotti dal tipo.')
         return self.kept_record('c', 'persisted', note, {
             'position': ['openstreetmap'], 'footprint': ['openstreetmap'],
             'height': ['arpav-ctrn-edifici'] if surveyed else ['openstreetmap'], 'roof': TYPOLOGY, 'appearance': TYPOLOGY,
             'date': ['epfl-1808']}, dict(height_source=KEPT_SOURCE, height_method=row['source'],
                                         **grades({attribute: 'C' for attribute in ATTRIBUTES})),
-            round(row['height'], 2), kept_for, kept, basis)
+            round(row['height'], 2), kept_for)
 
-    def dated_stock(self, identifier, stock_height, kept_for=FACADE, kept=None):
+    def dated_stock(self, identifier, stock_height, kept_for=FACADE):
         """Changes and height for stock with a dated first edition: its Today height, assuming the building persisted,
         and the date of its dated construction where the event list has one."""
         context, evidence = self.context, self.evidence
@@ -1060,8 +1087,6 @@ class Carryback:
             'en': 'This modern outline stands for a building that first appears in an earlier edition of the atlas. Its height is the Today estimate, assuming the building persisted. ' + date['en'],
             'it': 'Questa sagoma moderna rappresenta un edificio che compare in un’edizione precedente dell’atlante. L’altezza è la stima odierna, nell’ipotesi che l’edificio sia rimasto. ' + date['it'],
         }
-        basis = ('The estimate is its Today height, assuming the building persisted. ' + date['en'],
-                 'La stima è l’altezza odierna, nell’ipotesi che l’edificio sia rimasto. ' + date['it'])
         return self.kept_record('c', 'persisted', note, {
             'position': ['openstreetmap'], 'footprint': ['openstreetmap'],
             'height': ['arpav-ctrn-edifici'] if surveyed else ['openstreetmap'], 'roof': ['openstreetmap'],
@@ -1069,31 +1094,17 @@ class Carryback:
             dict(height_source=PERSISTED_SOURCE, height_method=row['source'],
                  facade_type=modern_facade(row['type'], row['source']), **date['ids'],
                  **grades({attribute: 'C' for attribute in ATTRIBUTES}, date=date['grade'])),
-            round(row['height'], 2), kept_for, kept, basis)
+            round(row['height'], 2), kept_for)
 
-    def kept_record(self, prefix, kind, note, sources, changes, height, kept_for, kept, basis):
+    def kept_record(self, prefix, kind, note, sources, changes, height, kept_for):
         """Register the record of a kept wall's pipeline estimate and return its changes and height.
 
         A wall kept for its listed façade, or dated stock, takes the estimate under the record's own prefix. A wall kept
-        for a roof fitting or a finish record takes it under prefix f, and so the keys of the other records do not
-        shift. With `kept`, the wall keeps that massing for its card, frontage, hold, model or relief, under prefix m:
-        the kept height is a placeholder fitted to that treatment (D), as the frontage records say, and the note gives
-        the estimate beside it. The other attributes take the estimate's grades and sources
-        (san-marco-1500-independent-final-recheck.json)."""
-        if kept is None:
-            key = self.evidence.key(prefix if kept_for == FACADE else 'f', kind, note, sources)
-            return dict(changes, evidence_id=key), height
-        agree = abs(kept - height) <= AGREEMENT
-        kept_text, estimate = f'{kept:g}', f'{height:g}'
-        note = {
-            'en': f'This modern outline keeps its earlier massing, {kept_text} m, for {kept_for[0]}. That height is a placeholder fitted to the treatment, so it is graded D. The pipeline estimate for the outline is {estimate} m' +
-                  (', which agrees with it within 0.5 m. ' if agree else ', more than 0.5 m away. ') + basis[0],
-            'it': f'Questa sagoma moderna conserva la volumetria precedente, {kept_text.replace(".", ",")} m, per {kept_for[1]}. Quell’altezza è provvisoria e adattata a quel trattamento, quindi ha grado D. La stima della pipeline per la sagoma è di {estimate.replace(".", ",")} m' +
-                  (', che concorda con essa entro 0,5 m. ' if agree else ', a oltre 0,5 m di distanza. ') + basis[1],
-        }
-        values = {name: value for name, value in changes.items() if name.endswith('_grade') or name in ('parcel_id', 'event_ids')}
-        return dict(height_source=STOCK_SOURCE, evidence_id=self.evidence.key('m', kind, note, sources),
-                    **dict(values, height_grade='D')), kept
+        for a roof fitting, a finish record, or its card, frontage, hold, model or relief takes it under prefix f, and so
+        the keys of the other records do not shift. The treatment is fitted to the estimate's height
+        (san-marco-1913-independent-final-recheck-i3.json)."""
+        key = self.evidence.key(prefix if kept_for == FACADE else 'f', kind, note, sources)
+        return dict(changes, evidence_id=key), height
 
     def storey_rule(self, kind, identifier, edition, footprint, stock_height):
         """Changes and height for stock kept where no 1808 parcel or block exists.
@@ -1258,19 +1269,23 @@ def kept_pipeline(carryback, classes, pieces, stock_heights, bespoke, special, h
     """Plan pipeline values for the kept walls of the 1500–1913 editions. A wall with a listed or pilot façade, a roof
     fitting or the Bovolo finish record takes the height and grades of the 1808 parcel or roof unit that covers most of
     it, and keeps its treatment. Dated stock takes its Today height. A wall kept for its card, frontage, hold, model or
-    relief whose card would fall back to the district record keeps its massing with the estimate's evidence
-    (Carryback.kept_record). `hosts(edition, footprint)` gives the record that covers the largest part of the wall and the
-    share of the wall that 1808 records cover."""
+    relief whose card would fall back to the district record takes the estimate too, and its treatment is fitted to that
+    height (Carryback.kept_record), except a fixed-sample audit draw, which keeps the massing and grades of its audit.
+    `hosts(edition, footprint)` gives the record that covers the largest part of the wall and the share of the wall that
+    1808 records cover."""
     for (identifier, edition), geometries in sorted(pieces.items()):
         # A wall with a whole-wall audit in the edition keeps the massing that the audit describes.
         if classes[edition].get(identifier, '').split(':')[0] not in ('bespoke', 'special') or (identifier, edition) in reviewed:
             continue
+        if special.get(edition, {}).get(identifier) == PALACE:
+            continue
         footprint = union_all(geometries)
         follows = follows_pipeline(identifier, edition, bespoke, special)
         if not follows:
-            # A wall kept for a roof fitting or the Bovolo finish record follows the pipeline too. A wall kept for its
-            # card, frontage, hold, model or relief keeps its massing, and takes the pipeline evidence where the reader
-            # has no record of its own. Off the register land the storey-rule exceptions keep the wall as it is.
+            # A wall kept for a roof fitting or the Bovolo finish record follows the pipeline too. So does a wall kept
+            # for its card, frontage, hold, model or relief where the reader has no record of its own: its treatment is
+            # fitted to the estimate (san-marco-1913-independent-final-recheck-i3.json). Off the register land the
+            # storey-rule exceptions keep the wall as it is.
             free = height_free(identifier, edition, bespoke)
             # A special wall kept for a model, relief or frontage has no reader record of its own unless the reader
             # lists a treatment for it, which the bespoke flag then decides.
@@ -1278,20 +1293,25 @@ def kept_pipeline(carryback, classes, pieces, stock_heights, bespoke, special, h
                 special.get(edition, {}).get(identifier) not in (None, FOLLOWS_PIPELINE[1])
             if not free and not district or carryback.context.register_share(footprint) < REGISTER_SHARE:
                 continue
+            # A click on a fixed-sample audit draw opens its audit, which grades the outline on direct evidence. The wall
+            # keeps the massing the audit describes, with the audit's grades, so the grade inspection agrees with the card.
+            draw = carryback.sample_draws.get((edition, identifier))
+            if draw:
+                plan[identifier][edition] = dict(height_source=STOCK_SOURCE, **grades(draw)), stock_heights[identifier]
+                continue
             follows = free
         stock_height = stock_heights[identifier]
         kept_for = kept_treatment(identifier, edition, bespoke, special)
-        kept = None if follows else stock_height
-        if special.get(edition, {}).get(identifier) == FOLLOWS_PIPELINE[1] or \
+        if special.get(edition, {}).get(identifier) in (FOLLOWS_PIPELINE[1], *SURVEY_FITTED) or \
                 (not follows and identifier in carryback.stock_events):
-            plan[identifier][edition] = carryback.dated_stock(identifier, stock_height, kept_for, kept)
+            plan[identifier][edition] = carryback.dated_stock(identifier, stock_height, kept_for)
             continue
         host, share = hosts(edition, footprint)
         if host and share >= REGISTER_SHARE:
-            plan[identifier][edition] = carryback.facade_host(edition, host, kept_for, kept)
+            plan[identifier][edition] = carryback.facade_host(edition, host, kept_for)
         elif identifier in carryback.today:
             # Mostly off the 1808 records, the wall takes its Today height, assuming the building persisted.
-            plan[identifier][edition] = carryback.facade_today(identifier, stock_height, kept_for, kept)
+            plan[identifier][edition] = carryback.facade_today(identifier, stock_height, kept_for)
 
 
 def restyled_runs(plan):

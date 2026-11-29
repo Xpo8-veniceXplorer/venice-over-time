@@ -8,6 +8,10 @@ const portico = /** @type {Point[]} */ ([[772, 496], [868, 416], [912, 468], [81
 const drum = /** @type {Point[]} */ ([[832, 580], [856, 524], [904, 496], [932, 492],
   [988, 512], [1008, 536], [1020, 564]])
 const worldExtent = 4096 * 2 ** 16
+// The portico wall stands at its CTRN eaves, 18.8 m (public/reviews/district-audits/bake-i4-corrections.json). Its face
+// is drawn for a 15 m wall and scaled to it, and the drum band starts the same distance higher, above the portico roof.
+export const sanSimeonPorticoHeight = 18.8
+const porticoRise = sanSimeonPorticoHeight / 15
 
 // Illustrative shades of the relative tones in the plates.
 const dressedStone = new Color('#bbb5a7')
@@ -31,7 +35,7 @@ export function attachSanSimeonFrontage(map, scene, eraId, origin, scale) {
   const originY = origin.y * worldExtent - 23461 * 4096
 
   /** @param {Point} a @param {Point} b */
-  function face([ax, ay], [bx, by]) {
+  function face([ax, ay], [bx, by], rise = 1) {
     const x = (ax - originX) * metresPerUnit
     const y = (originY - ay) * metresPerUnit
     const dx = (bx - ax) * metresPerUnit
@@ -43,7 +47,7 @@ export function attachSanSimeonFrontage(map, scene, eraId, origin, scale) {
       for (let i = 1; i < outline.length - 1; i++) {
         for (const [u, z] of [outline[0], outline[i + 1], outline[i]]) {
           // A small outward offset clears the vector wall's depth surface.
-          positions.push(x + u * dx - .06 * dy / length, y + u * dy + .06 * dx / length, z)
+          positions.push(x + u * dx - .06 * dy / length, y + u * dy + .06 * dx / length, z * rise)
           const tone = colour === endColour ? colour : colour.clone().lerp(endColour, u)
           colours.push(tone.r, tone.g, tone.b)
         }
@@ -58,7 +62,7 @@ export function attachSanSimeonFrontage(map, scene, eraId, origin, scale) {
     }
   }
 
-  const front = face(portico[0], portico[1])
+  const front = face(portico[0], portico[1], porticoRise)
   // Use the wall plane for the stair and trim tones. The open bays and
   // the sculpture in the pediment have no separate surfaces here.
   front.band(0, .05, .08, 2.85, dressedStone)
@@ -76,16 +80,16 @@ export function attachSanSimeonFrontage(map, scene, eraId, origin, scale) {
   front.paint([[0, 11.45], [.5, 14.45], [.5, 14.75], [0, 11.74]], moulding)
   front.paint([[.5, 14.45], [1, 11.45], [1, 11.74], [.5, 14.75]], moulding)
   for (const [a, b, left, right] of [[1, 2, 0, .5], [3, 0, .5, 1]]) {
-    const nearReturn = face(portico[a], portico[b])
+    const nearReturn = face(portico[a], portico[b], porticoRise)
     nearReturn.band(left, right, .08, 2.85, dressedStone)
     nearReturn.band(left, right, 10.9, 11.45, moulding)
   }
 
   for (let i = 1; i < drum.length; i++) {
     const canalFace = face(drum[i - 1], drum[i])
-    // Start above the portico's detailed proxy roof. The lower parts
+    // Start above the portico's roof. The lower parts
     // visible on either side of it are only partially registered.
-    canalFace.band(0, 1, 17.5, 29.3, grey[(i - 1) % grey.length], grey[i % grey.length])
+    canalFace.band(0, 1, 17.5 + sanSimeonPorticoHeight - 15, 29.3, grey[(i - 1) % grey.length], grey[i % grey.length])
     canalFace.band(0, 1, 29.3, 29.9, moulding)
   }
 

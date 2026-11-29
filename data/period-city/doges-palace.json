@@ -1,0 +1,49 @@
+{
+ "$comment": "The Doge's Palace (OpenStreetMap way 138803915 v60) in every city edition, from the independent review public/reviews/district-audits/san-marco-doges-palace-review.json (bakeCorrections). scripts/city-geography.py keeps the wings and north pieces in 1500–1913, gives every piece its CTRN eaves and tagged roof height, and registers the palace's own evidence. src/doges-palace.js paints the wings in pale stone with lead roofs. Edition slots: 0 = 1500 … 7 = Today.",
+ "id": "palazzo-ducale",
+ "review": "public/reviews/district-audits/san-marco-doges-palace-review.json",
+ "outline": 138803915,
+ "sources": {
+  "muve-history": {"title": "Fondazione Musei Civici di Venezia, Palazzo Ducale, Building and history", "url": "https://palazzoducale.visitmuve.it/en/building-and-history/"},
+  "muve-guide": {"title": "Fondazione Musei Civici di Venezia, Palazzo Ducale guide (English, 2025)", "url": "https://palazzoducale.visitmuve.it/wp-content/uploads/sites/2/2025/07/Guida-Ducale-ENG.pdf"},
+  "osm-138803915": {"title": "OpenStreetMap way 138803915 v60, Palazzo Ducale", "url": "https://www.openstreetmap.org/way/138803915"},
+  "canaletto-molo-1743": {"title": "Canaletto, Venice: The Molo with the Prisons and the Doges’ Palace, 1743, Royal Collection RCIN 400517", "url": "https://www.rct.uk/collection/400517/venice-the-molo-with-the-prisons-and-the-doges-palace"}
+ },
+ "pieces": {
+  "osm-4308969490-58f59cd31c6c6efb": {"part": "basin", "way": "430896949 v12", "ctrn": "2848386", "eaves": 26.29, "rise": 5, "roofForm": "hip", "roof": "lead"},
+  "osm-4310037262-9a9c323a96cad073": {"part": "piazzetta", "way": "431003726 v7", "ctrn": "2848386", "eaves": 26.29, "rise": 3, "roofForm": "hip", "roof": "lead"},
+  "osm-4310037190-6f0b0bf09fdbd928": {"part": "canal", "way": "431003719 v6", "ctrn": "2848251", "eaves": 25.95, "rise": 4, "roofForm": "gable", "roof": "lead", "site1500": true},
+  "osm-176512880-8ef01e446dbacbb0": {"part": "north", "way": "452881848 v3", "ctrn": "2848254", "eaves": 26.48, "rise": 4, "roof": "tiles", "site1500": true},
+  "osm-1388040650-35c7af70dd15ecc1": {"part": "north", "way": "452881858 v2", "ctrn": "2848250", "eaves": 25.1, "rise": 3, "roofForm": "hip", "roof": "tiles"},
+  "osm-176512880-62958d7e851d725a": {"part": "north", "way": "810476267 v1", "ctrn": "2848406", "eaves": 28, "kept": "OpenStreetMap tags it 28 m, 0.41 m above the 27.59 m eaves of CTRN 2848406, so the drawn wall keeps the tag", "roof": "tiles"},
+  "osm-1388039152-01b768420bdff8c7": {"part": "courtyard", "ctrn": "2848385", "eaves": 13.52, "editions": [6, 7]},
+  "osm-1388039152-84892528758f3987": {"part": "courtyard", "ctrn": "2848397", "eaves": 13.48, "editions": [6, 7]},
+  "osm-1388039152-67fa79dc855d598f": {"part": "courtyard", "ctrn": "2848398", "eaves": 6.16, "editions": [6, 7]}
+ },
+ "parts": {
+  "basin": {
+   "date": {"en": "MUVE dates the basin wing, the oldest, from 1340: works began under Bartolomeo Gradenigo and the Great Council first met in its hall in 1419.", "it": "MUVE data l’ala verso il bacino, la più antica, dal 1340: i lavori iniziarono sotto Bartolomeo Gradenigo e il Maggior Consiglio si riunì per la prima volta nella sua sala nel 1419."},
+   "depicted": {"0": {"en": "De’ Barbari’s view of 1500 shows the basin front labelled PALACIVS.", "it": "La veduta di de’ Barbari del 1500 mostra il fronte sul bacino con la scritta PALACIVS."}, "1": {"en": "Canaletto’s Molo of 1743 shows the basin front.", "it": "Il Molo di Canaletto del 1743 mostra il fronte sul bacino."}},
+   "appearance": {"en": "The Gothic basin front has a ground-floor arcade, a first-floor loggia and an upper wall in a white and pink lozenge pattern (de’ Barbari 1500, Canaletto 1743).", "it": "Il fronte gotico sul bacino ha un portico a terra, una loggia al primo piano e un paramento superiore a losanghe bianche e rosa (de’ Barbari 1500, Canaletto 1743)."}
+  },
+  "piazzetta": {
+   "date": {"en": "MUVE dates the Piazzetta wing from 1424, when it was designed under Francesco Foscari as a continuation of the basin wing, with a ground-floor arcade and open first-floor balconies. Bellini’s Procession of 1496 shows its north end.", "it": "MUVE data l’ala verso la Piazzetta dal 1424, quando fu progettata sotto Francesco Foscari come prosecuzione dell’ala sul bacino, con un portico a terra e balconate aperte al primo piano. La Processione di Bellini del 1496 ne mostra l’estremità nord."},
+   "appearance": {"en": "The Piazzetta front repeats the arcade, the loggia and the lozenge wall of the basin front (Bellini 1496 for its north end; MUVE).", "it": "Il fronte sulla Piazzetta ripete il portico, la loggia e il paramento a losanghe del fronte sul bacino (Bellini 1496 per l’estremità nord; MUVE)."}
+  },
+  "canal": {
+   "date": {"en": "MUVE dates the canal wing after the 1483 fire: Antonio Rizzo, then Pietro Lombardo, completed its structure by 1510, and the works ended by 1559, with Sansovino’s statues in 1565. Canaletto’s Molo of 1743 shows its south end.", "it": "MUVE data l’ala sul rio dopo l’incendio del 1483: Antonio Rizzo, poi Pietro Lombardo, ne completarono la struttura entro il 1510, e i lavori terminarono entro il 1559, con le statue di Sansovino del 1565. Il Molo di Canaletto del 1743 ne mostra l’estremità sud."},
+   "appearance": {"en": "The Renaissance canal front raised after 1483 has neither the arcade, the loggia nor the lozenge wall of the basin and Piazzetta fronts. No cited source shows its wall colour or names its stone.", "it": "Il fronte rinascimentale sul rio, innalzato dopo il 1483, non ha il portico, la loggia né il paramento a losanghe dei fronti sul bacino e sulla Piazzetta. Nessuna fonte citata ne mostra il colore o ne indica la pietra."}
+  },
+  "north": {
+   "date": {"en": "The pieces on the north side of the courtyard belong to the palace as OpenStreetMap maps it. No cited view shows them, so their date follows the palace’s documented exterior from the MUVE history.", "it": "I corpi sul lato nord del cortile fanno parte del palazzo come lo cartografa OpenStreetMap. Nessuna veduta citata li mostra, perciò la data segue l’esterno documentato del palazzo nella storia di MUVE."},
+   "appearance": {"en": "No depiction is cited for the north pieces.", "it": "Per i corpi a nord non è citata alcuna raffigurazione."}
+  },
+  "courtyard": {
+   "date": {"en": "The courtyard pieces are not carried back before 1997: MUVE records courtyard works after 1600, such as the colonnade and the clock façade of 1615, and no dated source places these outlines.", "it": "I corpi del cortile non sono riportati prima del 1997: MUVE ricorda lavori nel cortile dopo il 1600, come il colonnato e la facciata dell’orologio del 1615, e nessuna fonte datata colloca queste sagome."},
+   "appearance": {"en": "No depiction is cited for the courtyard pieces.", "it": "Per i corpi del cortile non è citata alcuna raffigurazione."}
+  }
+ },
+ "note": {"en": "MUVE dates the basin wing from 1340, the Piazzetta wing from 1424 and the canal wing to 1483–1565. The fires of 1574 and 1577 destroyed rooms and halls without undermining the structure, and the restorations preserved the original appearance, so the present outline and surveyed eaves stand for the palace from 1500, except the canal wing, which was being rebuilt in 1500.", "it": "MUVE data l’ala sul bacino dal 1340, l’ala sulla Piazzetta dal 1424 e l’ala sul rio al 1483–1565. Gli incendi del 1574 e del 1577 distrussero sale e ambienti senza intaccare la struttura, e i restauri conservarono l’aspetto originario: la sagoma attuale e le gronde rilevate valgono quindi per il palazzo dal 1500, tranne l’ala sul rio, in ricostruzione nel 1500."},
+ "site1500": {"en": "In 1500 this part was being rebuilt after the 1483 fire, and its structure was completed by 1510 (MUVE guide, p. 2). De’ Barbari shows pitched roofs along the canal side behind the basin front, but its elevation is not legible, so the finished wing stands in for the building site.", "it": "Nel 1500 questa parte era in ricostruzione dopo l’incendio del 1483, e la sua struttura fu completata entro il 1510 (guida MUVE, p. 2). De’ Barbari mostra tetti a falde lungo il rio dietro il fronte sul bacino, ma il prospetto non è leggibile: l’ala compiuta sostituisce il cantiere."},
+ "drawn": {"en": "The atlas draws the wing as a plain mass in a pale stone tone, without the arcade, loggia, openings or lozenge pattern, which the renderer cannot draw on this volume yet.", "it": "L’atlante disegna l’ala come un volume semplice in un tono di pietra chiara, senza portico, loggia, aperture né paramento a losanghe, che il motore di resa non può ancora disegnare su questo volume."}
+}

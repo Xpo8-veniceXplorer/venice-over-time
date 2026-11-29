@@ -28,12 +28,13 @@ export function attachMostoFrontage(map, scene, eraId, origin, scale) {
   const length = Math.hypot(dx, dy)
   const positions = []
   const colours = []
+  const rise = mosto1913.wallHeight / 5
 
   /** @param {number[][]} outline @param {Color} colour */
   function paint(outline, colour, offset) {
     for (let index = 1; index < outline.length - 1; index++) {
       for (const [u, z] of [outline[0], outline[index], outline[index + 1]]) {
-        positions.push(x + u * dx + offset * dy / length, y + u * dy - offset * dx / length, z)
+        positions.push(x + u * dx + offset * dy / length, y + u * dy - offset * dx / length, z * rise)
         colours.push(colour.r, colour.g, colour.b)
       }
     }
@@ -44,7 +45,8 @@ export function attachMostoFrontage(map, scene, eraId, origin, scale) {
     paint([[left, low], [right, low], [right, high], [left, high]], colour, offset)
   }
 
-  // Keep the treatment inside the visible wall strip, above the obscured base.
+  // Keep the treatment inside the visible wall strip, above the obscured base. It is drawn for a 5 m wall and
+  // scaled to the wall's height.
   strip(.035, .97, .76, 2.38, lowerWall, .08)
   strip(.035, .97, 2.38, 4.82, upperWall, .08)
   for (const [low, high] of [[2.33, 2.47], [3.60, 3.77], [4.70, 4.82]]) {

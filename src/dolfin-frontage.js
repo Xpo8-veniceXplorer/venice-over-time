@@ -24,18 +24,19 @@ export function attachDolfinFrontage(map, scene, eraId, origin, scale) {
   const length = Math.hypot(dx, dy)
   const positions = []
   const colours = []
+  const rise = dolfin1913.wallHeight / 5
 
   /** @param {number[][]} outline @param {Color} colour */
   function paint(outline, colour, offset) {
     for (let i = 1; i < outline.length - 1; i++) {
       for (const [u, z] of [outline[0], outline[i], outline[i + 1]]) {
-        positions.push(x + u * dx + offset * dy / length, y + u * dy - offset * dx / length, z)
+        positions.push(x + u * dx + offset * dy / length, y + u * dy - offset * dx / length, z * rise)
         colours.push(colour.r, colour.g, colour.b)
       }
     }
   }
 
-  // Fit just the two photographed arched rows to the 5 m proxy, inside the
+  // Fit just the two photographed arched rows to a 5 m wall, scaled to the wall's height, inside the
   // matched face and clear of the joined fabric at the bend.
   paint([[.03, .55], [.92, .55], [.92, 4.55], [.03, 4.55]], wall, .08)
   paint([[.03, .55], [.085, .55], [.085, 4.55], [.03, 4.55]], corner, .12)

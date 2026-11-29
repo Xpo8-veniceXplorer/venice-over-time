@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
+import { calleOrbiFrontage } from '../src/calle-orbi-c1863-frontage.js'
 import { evidenceEditionIds } from '../src/city-evidence.js'
 import { domesticFacadeFor } from '../src/domestic-facades.js'
 import { appearanceFieldsFor } from '../src/period-materials.js'
@@ -28,8 +29,8 @@ const wall = house.find(part => part.tier === 'wall' && active(part, editionInde
 
 test('the c. 1863 inspector describes the depicted bridge corner in English and Italian', () => {
   assert.ok(wall)
-  assert.equal(wall.height, 5)
-  assert.equal(wall.height_grade, 'D')
+  assert.equal(wall.height, calleOrbiFrontage.proxyHeight)
+  assert.equal(wall.height_grade, 'C')
   assert.deepEqual(appearanceFieldsFor(edition, wallId), [])
   for (const [locale, phrases] of [
     ['en', ['catalogued to 1863', 'round-headed upper openings', 'campo approach',

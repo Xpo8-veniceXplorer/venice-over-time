@@ -134,9 +134,10 @@ test('the western Giudecca findings omit only draw 23 and preserve the dated obs
   const layer = new VectorTile(new Pbf(readFileSync(path))).layers.buildings
   const features = Array.from({ length: layer.length }, (_, index) => layer.feature(index).properties)
   const active = (edition, id) => features.filter(p => p.building_id === id && p.first <= edition && p.last >= edition)
-  for (const edition of [4, 6, 7]) {
+  for (const edition of [6, 7]) {
     assert.deepEqual(new Set(active(edition, ids[0]).map(p => p.tier)), new Set(['ridge', 'roof', 'wall']))
   }
-  assert.equal(active(editionSlot, ids[0]).length, 0)
+  // The housing of 1984–86 stands on open ground in the c. 1886 plan, so the period mask retires it there too.
+  for (const edition of [4, editionSlot]) assert.equal(active(edition, ids[0]).length, 0)
   assert.ok(active(editionSlot, ids[1]).some(p => p.tier === 'wall'))
 })

@@ -24,9 +24,9 @@ const [wall] = walls
 test('the 1913 Barbarigo card confines the depicted evidence to the lower Rio di San Polo façade', () => {
   assert.equal(walls.length, 1)
   assert.equal(wall.base, 0)
-  assert.equal(wall.height, 5)
-  assert.equal(wall.height_grade, 'D')
-  assert.equal(wall.height_source, 'atlas-modern-massing')
+  assert.equal(wall.height, 12.4)
+  assert.equal(wall.height_grade, 'C')
+  assert.equal(wall.height_source, 'period-city-kept')
   for (const [locale, scope, depicted, unresolved, palette, record] of [
     ['en', /October 1912 autochrome shows the lower main façade.*comparison for the 1913 edition/,
       /B · Depicted<\/strong> · .*arched water portal, flanking oval openings, bracketed balcony, pale trim, muted grey-brown wall finish and dark grilles\.<\/p>/,
@@ -43,7 +43,7 @@ test('the 1913 Barbarigo card confines the depicted evidence to the lower Rio di
     const evidence = card.match(section)?.[0]
     assert.ok(evidence)
     for (const pattern of [scope, depicted, unresolved, record]) assert.match(evidence, pattern)
-    for (const phrase of ['Palazzo Barbarigo della Terrazza', 'Rio di San Polo', '5 m',
+    for (const phrase of ['Palazzo Barbarigo della Terrazza', 'Rio di San Polo', locale === 'en' ? '12.4 m' : '12,4 m',
       'A 4 020 S (IF56347)', 'A 71 252 XS (IF59412)', 'Musée départemental Albert-Kahn · CC0',
       '617a7a43cf8b8968b337e72a', '617a7a43cf8b8968b337f6e3', 'Didier Descouens',
       'Palazzo_Barbarigo_della_Terrazza_(Venice)_rio_san_Polo.jpg']) {

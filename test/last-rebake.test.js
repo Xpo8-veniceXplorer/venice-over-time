@@ -56,6 +56,10 @@ test('the Santa Croce palaces follow their dated sources in 1500 and c. 1729', (
       assert.ok(evidence.records[p.evidence_id].notes[attribute].en.length > 40, attribute)
     }
     assert.match(evidence.records[p.evidence_id].notes.footprint.en, /nearly square around a central court/)
+    // The card names the palace's own form rather than the generic carried-back heading (bake-i4-corrections.json).
+    assert.equal(evidence.records[p.evidence_id].kind, 'period-plan')
+    assert.match(featureCard('1500', 'ordinary-building', 'en', p), /Palace drawn in its period plan/)
+    assert.match(featureCard('1500', 'ordinary-building', 'it', p), /Palazzo disegnato nella sua pianta d’epoca/)
   }
   for (const edition of [1, 5]) {
     const present = walls(mocenigo, edition)
@@ -89,24 +93,11 @@ test('the submarine at the Arsenale draws only in Today, as a plain hull without
 
 test('kept 1500–1913 walls without a record of their own carry the pipeline evidence', () => {
   // The Carpaccio chimney wall and the Bovolo wall follow the 1500 roof units; the chimney samples the roof height.
+  // I4 extends the rule to the walls kept for a card, frontage, hold, model or relief (test/i4-rebake.test.js).
   for (const id of ['osm-1388022190-95b07b2addc3ff60', 'osm-19269730-81d2e2beac69b1ba']) {
     const [wall] = walls(id, 0)
     assert.equal(wall.height_source, 'period-city-kept', id)
     assert.equal(grades(wall), 'CCCCCC', id)
-  }
-  // The San Gallo hold, the San Luca frontage and the Ala Napoleonica relief keep their massing at height D, and the
-  // note gives the pipeline estimate beside it.
-  for (const [id, editions] of [['osm-18041640-e2969aa41c8d605a', [0, 1, 2, 3, 4, 5]],
-    ['osm-19269990-0a66cfcfbd881ba0', [0, 1]], ['osm-1388006700-77e889127e35a22c', [4, 5]]]) {
-    for (const edition of editions) {
-      assert.ok(walls(id, edition).length, `${id} ${edition}`)
-      for (const wall of walls(id, edition)) {
-        assert.equal(wall.height_source, 'atlas-modern-massing', `${id} ${edition}`)
-        assert.equal(wall.height_grade, 'D', `${id} ${edition}`)
-        assert.ok(['C', 'B'].includes(wall.date_grade), `${id} ${edition}`)
-        assert.match(note(wall), /keeps its earlier massing, [\d.]+ m, for .* The pipeline estimate for the outline is [\d.]+ m/)
-      }
-    }
   }
 })
 

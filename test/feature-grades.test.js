@@ -228,12 +228,9 @@ const cardGaps = Object.freeze(Object.fromEntries([
     'Its roof and ridge open the ordinary record.'],
   ['1846 osm-19269850-2ae5f2658f045afe', 'The 1846 Dorsoduro locator for the Spirito Santo court on Calle del Zuccaro ' +
     '(dorsoduro1846Disposition in src/review-reader.js) shows the audit note and sources but no grade per attribute.'],
-  ...giudeccaDraw(4, 'osm-7917867142-19c04422da87f907', ['wall', 'roof', 'ridge']),
-  ...giudeccaDraw(5, 'osm-1388413220-d1b4dc2e316ea2c8', ['wall', 'roof']),
-  ...giudeccaDraw(19, 'osm-1388413220-c15482248d960440', ['wall', 'roof']),
+  // The Giudecca period mask retires draws 4, 5, 19 and 30 in 1913 (data/period-city/giudecca-period-mask.json).
   ...giudeccaDraw(25, 'osm-1388412270-f17c4cb851aa0d92', ['wall', 'roof', 'ridge']),
   ...giudeccaDraw(29, 'osm-1388412270-223da441a639b4ab', ['wall', 'roof', 'ridge']),
-  ...giudeccaDraw(30, 'osm-23827960-070a460089f3ab14', ['wall', 'roof']),
 ]))
 
 /** A deterministic sequence in [0, 1) (mulberry32). */

@@ -9,9 +9,9 @@ const rearView = '12.33592,45.43976,18,60,236'
 
 for (const [path, shift, mostoTitle, dolfinTitle, heightLimit, roofLimit] of [
   ['/', 0, 'Ca’ da Mosto in the 1912 autochrome', 'Palazzo Dolfin in the 1912 autochrome',
-    'joined 5 m wall proxy', 'ground-level openings and roof profile remain unresolved'],
+    'scaled to the height of the atlas’s joined wall', 'ground-level openings and roof profile remain unresolved'],
   ['/it/', 0, 'Ca’ da Mosto nell’autocromia del 1912', 'Palazzo Dolfin nell’autocromia del 1912',
-    'volume murario accorpato di 5 m', 'aperture a livello dell’acqua e il profilo del tetto restano da verificare'],
+    'scalato all’altezza del volume murario accorpato', 'aperture a livello dell’acqua e il profilo del tetto restano da verificare'],
 ]) {
   test(`1913 Ca’ da Mosto evidence belongs to the visible canal strip (${path})`, async ({ page }) => {
     const dialog = page.getByRole('dialog')
@@ -30,7 +30,8 @@ for (const [path, shift, mostoTitle, dolfinTitle, heightLimit, roofLimit] of [
     }
 
     await open('1913', canalView)
-    for (const y of [353, 362]) {
+    // The strip is scaled to the 12.4 m wall, so it spans more of the face (bake-i4-corrections.json).
+    for (const y of [330, 353]) {
       await pick(638, y, '1913', mosto)
       await expect(evidence.locator('summary')).toHaveText(mostoTitle)
       await evidence.locator('summary').click()
@@ -39,7 +40,7 @@ for (const [path, shift, mostoTitle, dolfinTitle, heightLimit, roofLimit] of [
       await expect(evidence.locator('a[href$="/617a7a43cf8b8968b337e65a"]')).toBeVisible()
       await close()
     }
-    for (const [x, y, owner] of [[638, 322, mosto], [638, 369, mosto], [550, 359, zago]]) {
+    for (const [x, y, owner] of [[638, 310, mosto], [638, 369, mosto], [550, 359, zago]]) {
       await pick(x, y, '1913', owner)
       await expect(evidence).toHaveCount(0)
       await close()
@@ -49,8 +50,9 @@ for (const [path, shift, mostoTitle, dolfinTitle, heightLimit, roofLimit] of [
     await close()
 
     await open('1913', rearView)
-    // From 1846 the 1808 parcels behind the house, at the floors the register names, hide the lower rear picks.
-    await pick(635, 370, '1913', mosto)
+    // From 1846 the 1808 parcels behind the house, at the floors the register names, hide the lower rear picks. The
+    // house rises above them at its 12.4 m parcel estimate.
+    await pick(635, 345, '1913', mosto)
     await expect(evidence).toHaveCount(0)
     await close()
 

@@ -1,4 +1,5 @@
-import { camerlenghiId, camerlenghiRise } from './camerlenghi-1913.js'
+import { modernPondIds } from './giudecca-water.js'
+import { dogesPalacePaint } from './doges-palace.js'
 import { addCityPaving } from './city-paving.js'
 import { appearanceFor, ordinaryWallColour, periodMaterials } from './period-materials.js'
 import { domesticWallPaint } from './domestic-facades.js'
@@ -64,6 +65,9 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
   // Shore lines come from each edition's water and dated ground, with the seams
   // between adjacent water polygons removed (scripts/shore-tiles.mjs). Water lies
   // to their right.
+  // The two modern garden ponds on the Giudecca stay out of the period editions.
+  /** @type {import('maplibre-gl').FilterSpecification} */
+  const modernPonds = ['!', ['in', ['get', 'id'], ['literal', modernPondIds]]]
   /** @type {import('maplibre-gl').LayerSpecification[]} */
   const waterEdges = [
     {
@@ -193,6 +197,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         type: 'fill',
         source: baseWater,
         'source-layer': 'water',
+        ...(id !== 'today' ? { filter: modernPonds } : {}),
         paint: giudecca ? { 'fill-color': water, 'fill-antialias': false } : { 'fill-color': water, 'fill-outline-color': plain ? water : shore },
       },
       {
@@ -200,7 +205,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         type: 'line',
         source: baseWater,
         'source-layer': 'water',
-        ...(giudecca ? { filter: ['!=', ['get', 'dated'], true] } : {}),
+        ...(giudecca ? { filter: ['all', ['!=', ['get', 'dated'], true], modernPonds] } : id !== 'today' ? { filter: modernPonds } : {}),
         minzoom: 13,
         // The kerbs replace the polygon outline, which also traces open-water seams.
         ...(plain ? { layout: { visibility: 'none' } } : {}),
@@ -364,7 +369,8 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         'source-layer': 'buildings',
         filter: walls,
         paint: {
-          'fill-extrusion-color': domesticWallPaint(id, ordinaryWallColour(id, wallColour)),
+          'fill-extrusion-color': plain ? dogesPalacePaint(id, 'wall', domesticWallPaint(id, ordinaryWallColour(id, wallColour)))
+            : domesticWallPaint(id, ordinaryWallColour(id, wallColour)),
           'fill-extrusion-height': ['get', 'height'],
           'fill-extrusion-base': ['coalesce', ['get', 'base'], 0],
           'fill-extrusion-vertical-gradient': false,
@@ -377,7 +383,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         'source-layer': 'buildings',
         filter: ['all', dated, ['==', ['get', 'tier'], 'roof']],
         paint: {
-          'fill-extrusion-color': roofColour,
+          'fill-extrusion-color': plain ? dogesPalacePaint(id, 'roof', roofColour) : roofColour,
           'fill-extrusion-height': ['step', ['zoom'], ['get', 'height'], 15, ['+', ['get', 'base'], 0.04]],
           'fill-extrusion-base': ['get', 'base'],
           'fill-extrusion-vertical-gradient': false,
@@ -419,7 +425,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         minzoom: 14.5,
         maxzoom: 15,
         paint: {
-          'fill-extrusion-color': roofColour,
+          'fill-extrusion-color': plain ? dogesPalacePaint(id, 'roof', roofColour) : roofColour,
           'fill-extrusion-height': ['get', 'height'],
           'fill-extrusion-base': ['get', 'base'],
         },
@@ -457,22 +463,6 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         'line-dasharray': [2, 1.5],
       },
     })
-  }
-  if (id === '1913' && !cadastre && !grade && !tracings) {
-    // The late survey provides the scale for the plate-matched wall. Move
-    // the existing roof tiers up with that wall, preserving their shape.
-    /** @param {'base' | 'height'} key @returns {import('maplibre-gl').ExpressionSpecification} */
-    const raised = key => ['case', ['==', ['get', 'building_id'], camerlenghiId], ['+', ['get', key], camerlenghiRise], ['get', key]]
-    for (const layer of style.layers) {
-      if (layer.type !== 'fill-extrusion') continue
-      if (layer.id === 'city-buildings') layer.paint['fill-extrusion-height'] = raised('height')
-      if (layer.id === 'city-roofs' || layer.id === 'city-ridges') {
-        layer.paint['fill-extrusion-base'] = raised('base')
-        layer.paint['fill-extrusion-height'] = layer.id === 'city-roofs'
-          ? ['step', ['zoom'], raised('height'), 15, ['+', raised('base'), 0.04]]
-          : raised('height')
-      }
-    }
   }
   if (cadastre) {
     style.sources.cadastre = cadastreSource()

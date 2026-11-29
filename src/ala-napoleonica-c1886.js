@@ -28,9 +28,9 @@ export const alaNapoleonica1886Evidence = {
   attributes: {
     position: { grade: 'C', sourceIds: ['today'], note: registration },
     footprint: { grade: 'C', sourceIds: ['today'], note: registration },
-    height: { grade: 'D', sourceIds: photos, note: bi(
-      'The two levels and attic guide relative proportions. The 18 m top follows the schematic wall extrusion. Absolute heights and bay dimensions remain unverified.',
-      'I due livelli e l’attico guidano le proporzioni relative. La sommità a 18 m segue l’estrusione schematica del muro. Restano da verificare le quote assolute e le misure delle campate.') },
+    height: { grade: 'C', sourceIds: [...photos, 'arpav-ctrn-edifici'], note: bi(
+      'The 19.01 m top follows the wall, which stands at the surveyed eaves of the present building (CTRN), carried back on the assumption that the 1810s front persisted. The two levels and attic are scaled to it in the relative proportions the photographs guide. The heights of the individual levels and bays remain unverified.',
+      'La sommità a 19,01 m segue il muro, alto quanto la gronda rilevata dell’edificio attuale (CTRN), riportata indietro nell’ipotesi che il prospetto degli anni 1810 sia rimasto. I due livelli e l’attico vi sono scalati nelle proporzioni relative suggerite dalle fotografie. Restano da verificare le quote dei singoli livelli e delle campate.') },
     roof: { grade: 'D', sourceIds: photos, note: bi(
       'A pitched plane is visible behind the attic. The atlas uses schematic roof massing. Exact roof geometry, pitch and covering remain unresolved.',
       'Dietro l’attico si vede una falda. L’atlante usa un volume di copertura schematico. Restano da verificare la geometria esatta, la pendenza e il manto.') },
@@ -41,5 +41,5 @@ export const alaNapoleonica1886Evidence = {
       'The catalogue intervals of 1880–81 and c. 1880–90 support the visible late nineteenth-century form. Exact exposure dates remain unresolved.',
       'Gli intervalli di catalogo 1880–81 e 1880–90 circa documentano la forma visibile di fine Ottocento. Restano da verificare le date esatte degli scatti.') },
   },
-  sourceIds: [...photos, 'today'], events: [],
+  sourceIds: [...photos, 'today', 'arpav-ctrn-edifici'], events: [],
 }

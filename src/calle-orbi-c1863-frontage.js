@@ -10,14 +10,15 @@ export const calleOrbiFrontage = {
   campoEnd: grid(2856, 3916),
   corner: grid(2972, 4088),
   canalEnd: grid(3088, 3980),
-  proxyHeight: 5,
+  // The wall stands at the 15.5 m that the parcel pipeline estimates for 1808 parcel 8602 (bake-i4-corrections.json).
+  proxyHeight: 15.5,
   // Cecchini depicts the upper pair sharing a rail and the lower balcony turning the corner.
   // Moro corroborates the form. His catalogue date does not establish an earlier edition.
   form: { grade: 'B', source: 'https://www.europeana.eu/item/447/GEO0002960',
     corroboration: 'https://www.europeana.eu/item/447/GEO0002889', review: 'a31c36f7' },
   placement: { parcel: '3587', lot: '497', bridge: 'Ponte de Ruga Giuffa',
     source: 'https://asve.arianna4.cloud/patrimonio/e4853284-b19a-453d-bae9-ca39c805a4bc' },
-  // Metres within the stock proxy. Along-wall distances start at the bridge corner.
+  // Metres above the foot of the wall. Along-wall distances start at the bridge corner.
   // The last generic bay falls within the schematic 6 m campo fragment.
   dimensions: { grade: 'C', historicalMeasurementGrade: 'D', campoSpan: 6,
     upper: { centres: [2.45, 4.25], radius: 0.60, sill: 2.75, height: 1.30,

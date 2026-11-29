@@ -228,6 +228,44 @@ def tall_part(row):
     return height is not None and height >= TALL_PART and ('building:part' in tags or osm_class(tags) == 'tower')
 
 
+# A tagged height that exceeds the eaves of a CTRN record covering most of the part by more than 1 m and at most
+# ROOF_RISE includes the roof. OpenStreetMap measures height to the top of the roof, and the snapshot keeps no
+# roof:height (san-marco-doges-palace-review.json, sameCause[1]).
+ROOF_RISE = 5
+
+
+def roofed_parts(buildings, entries, records):
+    """Stock whose height is an OpenStreetMap total height that includes the roof, other than towers and churches,
+    matched to the CTRN record that covers more than half of it. A tower or church tag describes a crown or tower top
+    above the surveyed eaves of the nave, so it keeps its tag. A record that already supplies a component's eaves, or
+    covers several such parts, supplies only the one it covers most."""
+    spatial = STRtree([survey for survey, _ in records])
+    used = {ref for row in entries.values() if row['source'] == CTRN for ref in row.get('surveyIds', [])}
+    best = {}
+    for key, entry in entries.items():
+        footprint = buildings[key]
+        if entry['source'] != 'osm-height' or entry['type'] in NON_HOUSE or footprint.area <= 0:
+            continue
+        cover = max(((records[i][0].intersection(footprint).area, str(records[i][1]['height_source_id']), i)
+                     for i in spatial.query(footprint, predicate='intersects')), default=None)
+        if not cover or cover[0] <= .5 * footprint.area or cover[1] in used:
+            continue
+        evidence = records[cover[2]][1]
+        if 1 < entry['height'] - evidence['survey_eaves_m'] <= ROOF_RISE and \
+                (cover[1] not in best or (cover[0], key) > best[cover[1]][:2]):
+            best[cover[1]] = (cover[0], key, evidence)
+    return {key: dict(evidence, grade='B', surveyIds=[ref], coverShare=round(area / buildings[key].area, 2))
+            for ref, (area, key, evidence) in best.items()}
+
+
+def surveyed_roofs(entries, roofed):
+    """Give the roofed parts their CTRN eaves. They do not join the block and type medians of the other stock."""
+    for key, row in roofed.items():
+        entries[key] = dict(entries[key], height=round(row['survey_eaves_m'], 4), source=CTRN, grade=row['grade'],
+                            sourceId=str(row['height_source_id']), surveyIds=row['surveyIds'],
+                            match=dict(taggedHeight=entries[key]['height'], coverShare=row['coverShare']))
+
+
 def lower_median(values):
     """The observed value at the lower median, as the eaves selection uses."""
     return sorted(values)[(len(values) - 1) // 2]
@@ -449,7 +487,14 @@ def historical_feature(key, footprint, entry, check, unresolved):
     height_sources = [CTRN] if entry['source'] not in ('osm-height', 'osm-levels') else [OSM_TAGS]
     if entry['source'] == 'osm-levels':
         height_sources.append(CTRN)
-    if entry['source'] == CTRN and grade == 'B':
+    if 'match' in entry:
+        tagged, share = entry['match']['taggedHeight'], round(100 * entry['match']['coverShare'])
+        height_sources.append(OSM_TAGS)
+        height_note = dict(
+            en=f'OpenStreetMap tags this outline {tagged:g} m, a height that includes the roof. CTRN survey record {entry["sourceId"]}, which covers {share}% of the outline, gives eaves of {entry["height"]:g} m, so the eaves are used. The CTRN mapping dates from 2007 or earlier, with later updates. Persistence to 1997 is assumed.',
+            it=f'OpenStreetMap indica per questa sagoma {tagged:g} m, un’altezza che comprende il tetto. Il record {entry["sourceId"]} del rilievo CTRN, che copre il {share}% della sagoma, dà una gronda di {entry["height"]:g} m, perciò si usa la gronda. La CTRN risale al 2007 o prima, con aggiornamenti successivi. Si presume la permanenza fino al 1997.'
+            .replace(f'{tagged:g} m', f'{tagged:g} m'.replace('.', ',')).replace(f'{entry["height"]:g} m', f'{entry["height"]:g} m'.replace('.', ',')))
+    elif entry['source'] == CTRN and grade == 'B':
         height_note = dict(
             en='The height is the lower median of the CTRN eaves elevations whose records are centred in this outline and have every vertex within 1.5 m of it. The CTRN mapping dates from 2007 or earlier, with later updates. Persistence to 1997 is assumed.',
             it='L’altezza è la mediana inferiore delle quote di gronda CTRN i cui record sono centrati in questa sagoma e hanno tutti i vertici entro 1,5 m da essa. La CTRN risale al 2007 o prima, con aggiornamenti successivi. Si presume la permanenza fino al 1997.')
@@ -514,6 +559,7 @@ def build(extract, output=OUTPUT, overpass=None):
     survey = {key: row for key, row in match_survey(attached).items() if not tall_part(osm.get(key, {}))}
     calibration = calibrate(survey, osm)
     today = height_estimates(buildings, areas, survey, osm, calibration['storeyHeightM'])
+    surveyed_roofs(today, roofed_parts(buildings, today, records))
 
     packet = read_json(output / 'post-1997.json')
     inventory = packet['entries']
@@ -548,6 +594,10 @@ def build(extract, output=OUTPUT, overpass=None):
              if key not in unresolved and aerial.get(key, {}).get('result') not in ('changed', 'inconclusive')
              and not tall_part(osm.get(key, {}))}
     heights = height_estimates(historical, areas, carry, osm, calibration['storeyHeightM'])
+    roofed = {key: row for key, row in roofed_parts(historical, heights, records).items()
+              if key not in unresolved and aerial.get(key, {}).get('result') not in ('changed', 'inconclusive')}
+    surveyed_roofs(heights, roofed)
+    carry.update(roofed)
     for key, entry in heights.items():
         # A carried-back measurement is B only where its attachment is unambiguous.
         entry['grade'] = 'B' if carry.get(key, {}).get('grade') == 'A' else 'C'
@@ -585,7 +635,7 @@ def build(extract, output=OUTPUT, overpass=None):
                                    city1997=dict(total=6199, byGrade={'D': 6199})),
         ),
         coverage=dict(population='candidate OSM stock footprint IDs',
-                      todaySurveyPercent=round(100 * len(survey) / len(today), 2),
+                      todaySurveyPercent=round(100 * sum(row['source'] == CTRN for row in today.values()) / len(today), 2),
                       city1997SurveyPercent=round(100 * len(carry) / len(heights), 2),
                       todayWithSourcePercent=100, city1997WithSourcePercent=100),
         integration=dict(bakeMaskStockOmitted=masked,

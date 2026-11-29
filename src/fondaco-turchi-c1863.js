@@ -27,7 +27,7 @@ function canalFront(overview) {
   const wingWidth = (width - 10 * pitch) / 2
   const wingPitch = (wingWidth - 1.35) / 3
 
-  // The relief uses the lower 5 m stock wall. Its recessed shadows suggest
+  // The relief uses the lower 5 m of the wall. Its recessed shadows suggest
   // the loggia without assigning an unobstructed passage to individual bays.
   g.box(0, .18, 0, width, .30, 4.98, 'brick')
   g.box(0, .31, 4.76, width, .28, .22, 'trim')

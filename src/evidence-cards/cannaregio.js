@@ -101,11 +101,11 @@ export default [
           },
           {
             label: bi('Height and roof', 'Altezza e tetto'),
-            grade: 'D',
-            gradeLabel: 'placeholder',
+            grade: 'C',
+            gradeLabel: 'inferred',
             note: bi(
-              'The atlas uses a 19 m wall proxy. The photograph crops the upper façade and roof. Historical height, roof form, balcony depth, exact materials and shades remain unresolved.',
-              'Il modello dell’atlante usa un muro schematico di 19 m. La fotografia taglia il registro superiore e il tetto. Restano da accertare l’altezza storica, la forma del tetto, l’aggetto del balcone, i materiali e le tinte esatte.',
+              'The atlas wall stands at the 15.5 m that the parcel pipeline estimates for the 1808 parcel 8462 beneath it, as in c. 1729–c. 1886, under an inferred pitched roof. The photograph crops the upper façade and roof, so the historical height and roof form remain unverified. Balcony depth, exact materials and shades remain unresolved.',
+              'Il muro dell’atlante è alto 15,5 m secondo la stima della pipeline particellare per la particella 8462 del 1808 sottostante, come nel 1729–1886 circa, sotto un tetto a falde dedotto. La fotografia taglia il registro superiore e il tetto: restano quindi da verificare l’altezza storica e la forma del tetto. Restano da accertare l’aggetto del balcone, i materiali e le tinte esatte.',
             ),
           },
         ],
@@ -181,14 +181,14 @@ export default [
     blocks: [
       {
         text: bi(
-          'The October 1912 autochrome shows only part of the Grand Canal elevation. The atlas wall height is schematic.',
-          'L’autocromia dell’ottobre 1912 mostra solo una parte del prospetto sul Canal Grande. L’altezza del muro nell’atlante è schematica.',
+          'The October 1912 autochrome shows only part of the Grand Canal elevation. The atlas wall stands at the 12.4 m that the parcel pipeline estimates for the 1808 parcel beneath it.',
+          'L’autocromia dell’ottobre 1912 mostra solo una parte del prospetto sul Canal Grande. Il muro dell’atlante è alto 12,4 m secondo la stima della pipeline particellare per la particella del 1808 sottostante.',
         ),
       },
       {
         text: bi(
-          'The visible strip is fitted to the atlas’s joined 5 m wall proxy. The shades, positions and dimensions of the openings are illustrative. The ground-level openings and roof profile remain unresolved.',
-          'Il tratto visibile è adattato al volume murario accorpato di 5 m dell’atlante. Le tinte, le posizioni e le dimensioni delle aperture sono indicative. Le aperture a livello dell’acqua e il profilo del tetto restano da verificare.',
+          'The visible strip is scaled to the height of the atlas’s joined wall. The shades, positions and dimensions of the openings are illustrative. The ground-level openings and roof profile remain unresolved.',
+          'Il tratto visibile è scalato all’altezza del volume murario accorpato dell’atlante. Le tinte, le posizioni e le dimensioni delle aperture sono indicative. Le aperture a livello dell’acqua e il profilo del tetto restano da verificare.',
         ),
       },
       {
@@ -233,14 +233,14 @@ export default [
     blocks: [
       {
         text: bi(
-          'The October 1912 autochrome shows only part of the Grand Canal elevation. The atlas wall height is schematic.',
-          'L’autocromia dell’ottobre 1912 mostra solo una parte del prospetto sul Canal Grande. L’altezza del muro nell’atlante è schematica.',
+          'The October 1912 autochrome shows only part of the Grand Canal elevation. The atlas wall stands at the 12.4 m that the parcel pipeline estimates for the 1808 parcel beneath it.',
+          'L’autocromia dell’ottobre 1912 mostra solo una parte del prospetto sul Canal Grande. Il muro dell’atlante è alto 12,4 m secondo la stima della pipeline particellare per la particella del 1808 sottostante.',
         ),
       },
       {
         text: bi(
-          'The 3D view fits these details to the registered canal-facing strip of the schematic atlas wall. The shades and dimensions are illustrative.',
-          'La vista 3D riproduce questi dettagli sul tratto del muro schematico dell’atlante corrispondente al prospetto sul canale. Le tinte e le dimensioni sono indicative.',
+          'The 3D view fits these details to the registered canal-facing strip of the atlas wall, scaled to its height. The shades and dimensions are illustrative.',
+          'La vista 3D riproduce questi dettagli sul tratto del muro dell’atlante corrispondente al prospetto sul canale, scalati alla sua altezza. Le tinte e le dimensioni sono indicative.',
         ),
       },
       {
@@ -294,14 +294,14 @@ export default [
     blocks: [
       {
         text: bi(
-          'The October 1912 autochrome shows only part of the Grand Canal elevation. The atlas wall height is schematic.',
-          'L’autocromia dell’ottobre 1912 mostra solo una parte del prospetto sul Canal Grande. L’altezza del muro nell’atlante è schematica.',
+          'The October 1912 autochrome shows only part of the Grand Canal elevation.',
+          'L’autocromia dell’ottobre 1912 mostra solo una parte del prospetto sul Canal Grande.',
         ),
       },
       {
         text: bi(
-          'Tassini identifies the Sernagiotto family as the builders and Giovanni Battista Benvenuti as the designer. The 3D view fits the visible strip to the canal-facing edge of the schematic 15 m atlas wall. The shades and dimensions are illustrative.',
-          'Tassini attribuisce la costruzione alla famiglia Sernagiotto e il progetto a Giovanni Battista Benvenuti. La vista 3D adatta il tratto visibile al lato sul canale del muro schematico di 15 m dell’atlante. Le tinte e le dimensioni sono indicative.',
+          'Tassini identifies the Sernagiotto family as the builders and Giovanni Battista Benvenuti as the designer. The 3D view fits the visible strip to the canal-facing edge of the atlas wall, which stands at the 15.5 m that the pipeline estimates for the 1808 parcel beneath it. The shades and dimensions are illustrative.',
+          'Tassini attribuisce la costruzione alla famiglia Sernagiotto e il progetto a Giovanni Battista Benvenuti. La vista 3D adatta il tratto visibile al lato sul canale del muro dell’atlante, alto 15,5 m secondo la stima della pipeline per la particella del 1808 sottostante. Le tinte e le dimensioni sono indicative.',
         ),
       },
       {

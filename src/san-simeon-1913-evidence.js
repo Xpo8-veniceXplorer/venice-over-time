@@ -40,11 +40,11 @@ export const sanSimeonWalls = new Map([
         },
       },
       {
-        grade: 'D',
+        grade: 'C',
         label: { en: 'Historical height', it: 'Altezza storica' },
         note: {
-          en: 'The atlas uses a 15 m placeholder wall height. The plates show the profile in perspective. A dated height measurement is still needed.',
-          it: 'Nell’atlante la parete ha un’altezza convenzionale di 15 m. Le lastre mostrano il profilo in prospettiva. Serve ancora una misura d’epoca.',
+          en: 'The atlas draws the portico at 18.8 m, the eaves that the CTRN survey gives for its present outline, carried back on the assumption that the church of 1718–38 persisted. The plates show the profile in perspective. A dated height measurement is still needed.',
+          it: 'Nell’atlante il portico è alto 18,8 m, la gronda che il rilievo CTRN dà per la sua sagoma attuale, riportata indietro nell’ipotesi che la chiesa del 1718–38 sia rimasta. Le lastre mostrano il profilo in prospettiva. Serve ancora una misura d’epoca.',
         },
       },
       {
@@ -85,11 +85,11 @@ export const sanSimeonWalls = new Map([
         },
       },
       {
-        grade: 'D',
+        grade: 'C',
         label: { en: 'Historical height', it: 'Altezza storica' },
         note: {
-          en: 'The atlas uses a 30 m placeholder wall height. The complete profile in A 4 029 establishes the order of the cornice, dome and lantern. Their metric heights still need a dated measurement.',
-          it: 'Nell’atlante la parete ha un’altezza convenzionale di 30 m. Il profilo completo nella A 4 029 mostra la successione di cornicione, cupola e lanterna. Le loro quote richiedono ancora una misura d’epoca.',
+          en: 'The atlas draws the rotunda wall at 30 m, the height that OpenStreetMap tags for its present outline, carried back on the assumption that the church of 1718–38 persisted. The complete profile in A 4 029 establishes the order of the cornice, dome and lantern. Their metric heights still need a dated measurement.',
+          it: 'Nell’atlante la parete della rotonda è alta 30 m, l’altezza che OpenStreetMap indica per la sua sagoma attuale, riportata indietro nell’ipotesi che la chiesa del 1718–38 sia rimasta. Il profilo completo nella A 4 029 mostra la successione di cornicione, cupola e lanterna. Le loro quote richiedono ancora una misura d’epoca.',
         },
       },
       {

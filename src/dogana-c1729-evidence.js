@@ -39,8 +39,8 @@ export const doganaEvidence = {
     height: {
       grade: 'D', sourceIds: views,
       note: bi(
-        'The model uses a platform about 7 m across and reaches about 24 m above atlas zero. The painted proportions are approximate. Historical heights, widths and levels remain unmeasured.',
-        'Nel modello il basamento è largo circa 7 m e il coronamento raggiunge circa 24 m sopra lo zero dell’atlante. Le proporzioni ricavate dai dipinti sono approssimative. Altezze, larghezze e quote storiche restano da misurare.',
+        'The model uses a platform about 7 m across. It stands on the warehouse wall, which takes the 12.4 m that the parcel pipeline estimates for the 1808 parcel, and reaches about 31 m above atlas zero. The surveyed eaves of the present warehouse are about 9 m (CTRN), so the tower may stand about 3.4 m too high. The painted proportions are approximate. Historical heights, widths and levels remain unmeasured.',
+        'Nel modello il basamento è largo circa 7 m. Poggia sul muro dei magazzini, alto 12,4 m secondo la stima della pipeline particellare per la particella del 1808, e il coronamento raggiunge circa 31 m sopra lo zero dell’atlante. La gronda rilevata dei magazzini attuali è di circa 9 m (CTRN): la torre potrebbe quindi risultare più alta di circa 3,4 m. Le proporzioni ricavate dai dipinti sono approssimative. Altezze, larghezze e quote storiche restano da misurare.',
       ),
     },
     roof: {

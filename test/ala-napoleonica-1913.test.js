@@ -8,7 +8,7 @@ import maplibregl from 'maplibre-gl'
 import Pbf from 'pbf'
 import { Box3, Matrix4, OrthographicCamera, Raycaster, Vector3 } from 'three'
 import { alaNapoleonicaEdge, alaNapoleonicaId, alaNapoleonicaSourceId, alaNapoleonicaSourceUrl,
-  alaNapoleonicaStoneSwatch, alaNapoleonicaWallId } from '../src/ala-napoleonica-1913.js'
+  alaNapoleonicaStoneSwatch, alaNapoleonicaWallHeight, alaNapoleonicaWallId } from '../src/ala-napoleonica-1913.js'
 import { alaNapoleonica1886Id } from '../src/ala-napoleonica-c1886.js'
 import { editions, places } from '../src/catalog.js'
 import { evidenceEditionIds, featureEvidence } from '../src/city-evidence.js'
@@ -31,7 +31,8 @@ const rear = 'osm-20658830-b818462088a70d73'
 test('the relief follows the exact Piazza edge and the 1913 style keeps both stock masses and roofs', () => {
   const [ring] = front.toGeoJSON(x, y, z).geometry.coordinates
   assert.deepEqual([ring[1], ring[0]], alaNapoleonicaEdge)
-  assert.equal(front.properties.height, 18)
+  assert.equal(front.properties.height, alaNapoleonicaWallHeight)
+  assert.equal(front.properties.height_grade, 'C')
   globalThis.location ??= new URL('https://example.com')
   const layers = cityStyle(era).layers
   // From 1846 the 1808 parcel epfl1808-15803-way-4724 replaces the adjoining stock wall osm-4528817562-517938c561eb25bb.
@@ -65,9 +66,9 @@ test('both detail levels render fifteen recessed bays per storey and a continuou
       .intersectObject(model)[0]?.object.material.name
     for (let i = 0; i < 15; i++) {
       const bay = (i - 7) * pitch
-      for (const z of [2, 10]) assert.equal(visibleMaterial(bay, z), 'landmark-ink')
-      for (const z of [2, 10]) assert.equal(visibleMaterial(bay - pitch / 2, z), 'landmark-wall')
-      for (const z of [6.2, 14.2, 16.3]) assert.equal(visibleMaterial(bay, z), 'landmark-wall')
+      for (const z of [2, 10]) assert.equal(visibleMaterial(bay, z * alaNapoleonicaWallHeight / 18), 'landmark-ink')
+      for (const z of [2, 10]) assert.equal(visibleMaterial(bay - pitch / 2, z * alaNapoleonicaWallHeight / 18), 'landmark-wall')
+      for (const z of [6.2, 14.2, 16.3]) assert.equal(visibleMaterial(bay, z * alaNapoleonicaWallHeight / 18), 'landmark-wall')
     }
   }
 })
@@ -115,7 +116,7 @@ test('both bilingual inspectors give the plate and limits only for the 1913 Piaz
   const record = featureEvidence(era, alaNapoleonicaId)
   assert.equal(record.attributes.appearance.grade, 'B')
   assert.deepEqual(record.attributes.appearance.sourceIds, [alaNapoleonicaSourceId])
-  assert.equal(record.attributes.height.grade, 'D')
+  assert.equal(record.attributes.height.grade, 'C')
   assert.equal(record.attributes.roof.grade, 'D')
   const piazza = places.find(place => place.id === 'piazza-san-marco')
   const palazzo = places.find(place => place.id === 'palazzo-ducale')
@@ -149,7 +150,7 @@ test('c. 1886 registers the two fifteen-bay levels to the Piazza wall and scopes
     p.building_id === alaNapoleonicaWallId && p.tier === 'wall' && p.first <= edition && edition <= p.last)
   const [ring] = stock.toGeoJSON(x, y, z).geometry.coordinates
   assert.deepEqual([ring[1], ring[0]], alaNapoleonicaEdge)
-  assert.equal(stock.properties.height, 18)
+  assert.equal(stock.properties.height, alaNapoleonicaWallHeight)
 
   for (const eraId of evidenceEditionIds) {
     const landmark = landmarkDefinitions(eraId).find(({ id }) => id === alaNapoleonica1886Id)

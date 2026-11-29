@@ -30,8 +30,8 @@ const walls = Array.from({ length: buildings.length }, (_, index) => buildings.f
 
 test('the portico is registered to a canal-facing edge visible from the two approximate photograph stations', () => {
   const target = walls.find(({ properties }) => properties.building_id === benvenuti1913.wallId)
-  assert.equal(target.properties.height, 15)
-  assert.equal(target.properties.height_grade, 'D')
+  assert.equal(target.properties.height, 15.5)
+  assert.equal(target.properties.height_grade, 'C')
   const ring = target.geometry.coordinates[0]
   const index = ring.findIndex(([lng, lat]) => lng === end[0] && lat === end[1])
   assert.deepEqual(ring.slice(index, index + 2), [end, start])
@@ -64,7 +64,7 @@ test('the portico is registered to a canal-facing edge visible from the two appr
   }
 })
 
-test('only the 1913 canal-facing strip has frontal geometry inside the proxy height', () => {
+test('only the 1913 canal-facing strip has frontal geometry inside the wall height', () => {
   const scene = new Scene()
   const listeners = new Set()
   let zoom = 15.9

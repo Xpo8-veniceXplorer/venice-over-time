@@ -1,10 +1,10 @@
+import { dogesPalaceRoofColour } from './doges-palace.js'
 import maplibregl from 'maplibre-gl'
 import {
   BufferAttribute, BufferGeometry, Color, Float32BufferAttribute, Group, LineBasicMaterial, LineSegments, Mesh, MeshStandardMaterial, DoubleSide,
 } from 'three'
 import { appearanceFor, periodMaterials } from './period-materials.js'
 import { evidenceEditionIds } from './city-evidence.js'
-import { liftCamerlenghiRoof } from './camerlenghi-1913.js'
 import { giudeccaRoofColour } from './giudecca-roof-colour.js'
 import { releasePath } from './release-path.js'
 import { hasRialtoCoppi, rialtoCoppiChunk, rialtoCoppiCoordinates, rialtoCoppiMaterial } from './rialto-coppi.js'
@@ -107,7 +107,7 @@ export function roofscapeBuffers(batches, edition, quantization) {
     const references = Array.isArray(key) ? key : extraReferences
     let referenceIndex = 0
     let surfaceColor
-    const colour = typeof key === 'string' ? giudeccaRoofColour(eraId, key) : undefined
+    const colour = typeof key === 'string' ? giudeccaRoofColour(eraId, key) ?? dogesPalaceRoofColour(eraId, key) : undefined
     const color = colour ? new Color(colour) : fallback
     for (let i = 0; i < vertices.length; i += 9) {
       const ax = vertices[i + 3] - vertices[i]
@@ -323,9 +323,7 @@ export function attachRoofscape(map, scene, eraId, origin, scale, engrave, onBus
         return
       }
       if (current !== sequence) return
-      const roofBatches = eraId === '1913' && !engrave && id === '0_0'
-        ? liftCamerlenghiRoof(data, index.quantization) : data
-      const buffers = roofscapeBuffers(roofBatches, edition, index.quantization)
+      const buffers = roofscapeBuffers(data, edition, index.quantization)
       const group = chunkGroup(buffers, material, ridgeMaterial)
       group.scale.setScalar(ratio)
       group.position.set(x * ratio + dx, y * ratio + dy, 0)
