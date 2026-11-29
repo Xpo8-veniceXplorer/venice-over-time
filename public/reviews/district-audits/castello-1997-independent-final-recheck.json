@@ -1,0 +1,122 @@
+{
+  "area": "castello",
+  "edition": "1997",
+  "key": "castello/1997",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final re-check · Castello (Claude)",
+  "date": "2026-11-29",
+  "record": "/reviews/district-audits/castello-1997-independent-final-recheck.json",
+  "note": {
+    "en": "The Fondamente Nove and Sant’Elena ferry piers are now 4.56 m small structures without a house façade, and the other 22 Castello walls whose height moved with that change keep their grades. The Arsenale typing was not applied in I2, so the Lamierini workshop and two other Arsenale components still draw house façades; fix agent F-CS owns that correction, which needs the next bake.",
+    "it": "I pontili delle Fondamente Nove e di Sant’Elena sono ora piccoli manufatti di 4,56 m senza facciata domestica, e gli altri 22 muri di Castello la cui altezza è cambiata con questa modifica mantengono i loro gradi. La classificazione dell’Arsenale non è stata applicata in I2, quindi l’officina dei Lamierini e altre due componenti dell’Arsenale hanno ancora facciate domestiche; la correzione spetta all’agente F-CS e richiede la prossima rigenerazione."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November, by a Claude agent that built neither the row nor its fixes and was not its final reviewer, on origin/main at cd803964 (the I2 bake, PR #281). Only the failed items of the final review, its bake corrections and the features that bake-i2-corrections.json lists for the same cause were re-checked, with no fresh sample. Walls were decoded from the shipped tiles and compared in UTM 33N with the 1808 parcels and the pre-I2 tiles at d8076e22, and the row was viewed from its fixed cameras and closer views on a local release build.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, svolta da un agente Claude che non ha costruito né la sezione né le sue correzioni e non ne è stato il revisore finale, su origin/main a cd803964 (la rigenerazione I2, PR #281). Sono stati riverificati solo i punti non confermati della revisione finale, le sue correzioni dei tasselli e gli elementi che bake-i2-corrections.json elenca per la stessa causa, senza un nuovo campione. I muri sono stati decodificati dai tasselli pubblicati e confrontati in UTM 33N con le particelle del 1808 e con i tasselli precedenti a I2 a d8076e22, e la sezione è stata osservata dalle inquadrature fisse e da viste ravvicinate su una build locale."
+  },
+  "reviewedHead": "cd803964f05b8d91d800f46d1bb85701844d4a86",
+  "rechecks": "/reviews/district-audits/castello-1997-independent-final.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i2-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "osm-20716090-71004bbe9c51b817"
+      ],
+      "attributes": [
+        "appearance"
+      ],
+      "finding": "Façade type casa on the 2,425 m² Lamierini workshop in the Arsenale.",
+      "source": "findings[0], bakeCorrections[1]",
+      "fix": "Not applied in I2 (cause arsenale, outcome not-applied). Owned by fix agent F-CS.",
+      "evidence": "facade_type casa in 1997 at cd803964; the closer 1997 view shows rows of house windows on the workshop.",
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "osm-19269730-3579bc0a971fe158",
+        "osm-19222710-c4572d3abe091d58"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "finding": "The Fondamente Nove and Sant’Elena ferry piers, tagged building=yes and man_made=pier, stood in the water as 11.56 m house blocks with casa façades.",
+      "source": "findings[1], bakeCorrections[0]",
+      "fix": "PR #281 (I2), cause pier-class: scripts/period_city/modern.py treats man_made=pier as a small structure.",
+      "evidence": "At cd803964 both walls stand at 4.56 m in 1997 (ctrn-type-median, the small-structure cohort), facade_type none, grades CCCCCC, evidence key y9, whose note says the height is inferred from modern tags or surveyed comparables. The closer Fondamente Nove and Sant’Elena views show low pier structures at the quay edge.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-19269730-a73efd0caf1bc26f"
+      ],
+      "attributes": [
+        "height"
+      ],
+      "finding": "The bake correction asked for a check of this 60 m² building=hut near San Zaccaria, which takes 16.52 m CTRN eaves.",
+      "source": "bakeCorrections[0]",
+      "fix": "None in I2.",
+      "evidence": "OpenStreetMap way 138803159 is version 1 of 28 November 2011, tagged only building=hut, a 3 × 20 m strip about 30 m south of San Zaccaria. The CTRN record 2853370 (data/ctrn-venice.json.gz: foot 1.26 m, eaves 16.52 m, height 15.26 m, data_ini 2020-05-16) is centred inside it, and evidence key y5 says the height is the median of the CTRN eaves of records centred in the outline, assumed to persist to 1997. Its neighbours stand at 10.33, 17.07 and 19.57 m; the closer top-down and oblique views show no tower above them.",
+      "outcome": "holds",
+      "decision": "Height C holds: a 2020 survey record of a 15.26 m building centred in a 3 m wide outline outweighs an unrevised 2011 type tag, and C states that the survey is carried to the edition."
+    }
+  ],
+  "sameCause": {
+    "en": "bake-i2-corrections.json lists 24 Castello walls under sameCause.pier-class for 1997, and all 24 were checked against the tiles before and after I2. The two Riva pontoons tagged building=transportation keep their 3.78 and 4.28 m CTRN eaves and lose the institutional façade; the two piers drop from 11.56 to 4.56 m; 17 huts, boathouses and roofs move from 4.73 to 4.56 m with the small-structure median; and a government, a school and a hospital outline move from 12.43 to 13.40 m because the pontoons left the institutional cohort. Every grade is unchanged, and each wall keeps an evidence key that states the method.",
+    "it": "bake-i2-corrections.json elenca 24 muri di Castello in sameCause.pier-class per 1997, e tutti i 24 sono stati confrontati con i tasselli prima e dopo I2. I due pontili della Riva classificati building=transportation mantengono le gronde CTRN di 3,78 e 4,28 m e perdono la facciata istituzionale; i due pontili scendono da 11,56 a 4,56 m; 17 capanni, rimesse per barche e tettoie passano da 4,73 a 4,56 m con la mediana dei piccoli manufatti; e un edificio governativo, una scuola e un ospedale passano da 12,43 a 13,40 m perché i pontili hanno lasciato il gruppo istituzionale. Tutti i gradi restano invariati, e ogni muro conserva una chiave di prova che indica il metodo."
+  },
+  "visual": {
+    "cameras": [
+      "Castello district overview (12.3528, 45.4355, zoom 14.3, pitch 35, bearing 88)",
+      "Castello boundary approach (12.3414, 45.43433, zoom 16.6, pitch 52, bearing 5)",
+      "Arsenale detailed-site approaches (first, second, third)"
+    ],
+    "closerViews": "Riva, Fondamente Nove, Sant’Elena and the Arsenale boathouse site from the water; San Zaccaria from the south and from above; the Arsenale workshops from the south.",
+    "observations": "Boundary: low pontoons and their shelters at the Riva quay; the roofs that OpenStreetMap tags as roofs are drawn as 0.5 m slabs whose supports are not drawn, as their evidence note says. Closer views: the two piers are low structures; the Arsenale workshops still show house windows. No floating geometry, double roofs or missing landmarks beyond the stated open supports."
+  },
+  "visibleErrors": 1,
+  "verdict": "corrections-required",
+  "checksRun": [
+    "`npm test` on origin/main at cd803964 before the re-check: 755 pass, 0 fail.",
+    "All features of public/city/tiles at zoom 16 decoded with @mapbox/vector-tile, and the tiles of d8076e22 (the I2 base) decoded the same way for the before state.",
+    "Row membership by footprint overlap with data/production-areas.geojson, using identify_buildings() from scripts/city-audit-inventory.py on the output of scripts/city-audit-tiles.mjs, at cd803964 and at d8076e22. Castello walls at cd803964: 1500 3,028; c. 1729 3,090; 1846 3,066; c. 1863 3,085; c. 1886 3,109; 1913 3,096; 1997 1,250; Today 1,254.",
+    "Areas, widths and overlaps in UTM 33N with Shapely 2.2 and pyproj 3.8 against data/period-city/parcels-1846.geojson.gz, data/period-city/osm-tags.json.gz and public/city/revisions.geojson.",
+    "scripts/review-cameras.mjs generateReviewGallery with the plan filtered to the eight Castello rows and the Arsenale detailed site, on a local release build of cd803964 in Chrome at 1280 × 800, plus closer views at zoom 17.6–18 of each re-checked site; 90 images, no capture errors."
+  ],
+  "sourcesOpened": [
+    "https://api.openstreetmap.org/api/0.6/map"
+  ],
+  "bakeCorrections": [
+    {
+      "ids": [
+        "osm-20716090-71004bbe9c51b817",
+        "osm-20716090-c91e6599171e6f42",
+        "osm-20716090-99b92ecc6e633c1b"
+      ],
+      "editions": [
+        "1997",
+        "today"
+      ],
+      "attribute": [
+        "appearance"
+      ],
+      "owner": "F-CS",
+      "status": "Not applied in I2 (bake-i2-corrections.json entries[9] and entries[16], outcome not-applied, cause arsenale). Fix agent F-CS owns the correction.",
+      "cause": "scripts/period_city/modern.py osm_class() types an unclassed component as industrial only inside landuse=port or landuse=industrial. OpenStreetMap maps no landuse=military polygon over the Arsenale land at the pinned 2026-11-15 timestamp, and the repo holds no traced precinct, so untagged Arsenale workshops fall back to casa and draw a house façade. At cd803964 all three components still carry facade_type casa in 1997 and Today.",
+      "fix": "Type unclassed components inside a traced Arsenale precinct as industrial, and check the Galeazze ruins against a dated photograph before giving them a roof. Re-bake public/city/tiles.",
+      "evidence": "Decoded tiles at cd803964: osm-20716090-71004bbe9c51b817 (8.81 m, CTRN 2859330), osm-20716090-c91e6599171e6f42 (8.45 m, CTRN 2859053) and osm-20716090-99b92ecc6e633c1b (8.81 m, ctrn-block-median) all facade_type casa; the closer 1997 and Today views show rows of house windows on the workshops."
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final re-check · Castello (Claude)",
+    "date": "2026-11-29",
+    "note": {
+      "en": "The Fondamente Nove and Sant’Elena ferry piers are now 4.56 m small structures without a house façade, and the other 22 Castello walls whose height moved with that change keep their grades. The Arsenale typing was not applied in I2, so the Lamierini workshop and two other Arsenale components still draw house façades; fix agent F-CS owns that correction, which needs the next bake.",
+      "it": "I pontili delle Fondamente Nove e di Sant’Elena sono ora piccoli manufatti di 4,56 m senza facciata domestica, e gli altri 22 muri di Castello la cui altezza è cambiata con questa modifica mantengono i loro gradi. La classificazione dell’Arsenale non è stata applicata in I2, quindi l’officina dei Lamierini e altre due componenti dell’Arsenale hanno ancora facciate domestiche; la correzione spetta all’agente F-CS e richiede la prossima rigenerazione."
+    },
+    "record": "/reviews/district-audits/castello-1997-independent-final-recheck.json"
+  }
+}
