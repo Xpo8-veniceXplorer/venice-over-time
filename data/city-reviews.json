@@ -1,14 +1,14 @@
 {
   "castello/1500": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final review · Castello (Claude)",
-      "date": "2026-11-28",
+      "status": "passed",
+      "reviewer": "Independent final re-check · Castello (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "The 12 sampled roof units match their 1808 parcels and the 1500 storey rule, and the one failed attribute, the San Lorenzo bridge roof graded B, is now N. The boundary camera shows five modern vaporetto pontoons and pier roofs on the Riva drawn as 6–12 m buildings standing in the water. Removing them needs the next bake.",
-        "it": "Le 12 unità di tetto del campione corrispondono alle particelle del 1808 e alla regola dei piani del 1500, e l’unico attributo errato, la copertura del ponte di San Lorenzo con grado B, è ora N. L’inquadratura del confine mostra cinque pontili moderni dei vaporetti e coperture di imbarcaderi sulla Riva, disegnati come edifici di 6–12 m in acqua. Per rimuoverli serve la prossima rigenerazione dei tasselli."
+        "en": "The five modern pontoons and pier roofs that stood in the water off the Riva as 6–12 m buildings are gone: I2 no longer carries outlines that OpenStreetMap tags as piers or small structures back under the storey rule, and no other carried-back outline of the row carries such a tag. The San Lorenzo bridge keeps roof N, and the boundary camera shows open water off the Riva.",
+        "it": "I cinque pontili moderni e coperture di imbarcaderi che sorgevano in acqua davanti alla Riva come edifici di 6–12 m sono scomparsi: I2 non riporta più indietro con la regola dei piani le sagome che OpenStreetMap indica come pontili o piccoli manufatti, e nessun’altra sagoma riportata indietro della sezione ha tale attributo. Il ponte di San Lorenzo mantiene la copertura N, e l’inquadratura del confine mostra acqua libera davanti alla Riva."
       },
-      "record": "/reviews/district-audits/castello-1500-independent-final.json"
+      "record": "/reviews/district-audits/castello-1500-independent-final-recheck.json"
     }
   },
   "san-polo/1846": {
@@ -50,13 +50,13 @@
   "castello/1846": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent final review · Castello (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent final re-check · Castello (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "In the seeded sample of 12 parcel walls, one wall fails three attributes: a 1 m wide strip of the San Francesco della Vigna church parcel stands 24 m tall beside the carried-back nave. The cause recurs on 24 church and bell-tower parcels from 1846 to 1913, and seven modern pontoons and pier roofs, five of them in the boundary camera, are drawn as 6–12 m buildings in the water. Both corrections need the next bake.",
-        "it": "Nel campione con seme fisso di 12 muri particellari, un muro non conferma tre attributi: una striscia larga 1 m della particella della chiesa di San Francesco della Vigna si alza per 24 m accanto alla navata riportata indietro. La stessa causa ricorre su 24 particelle di chiese e campanili dal 1846 al 1913, e sette pontili e coperture di imbarcaderi moderni, cinque dei quali nell’inquadratura del confine, sono disegnati come edifici di 6–12 m in acqua. Entrambe le correzioni richiedono la prossima rigenerazione dei tasselli."
+        "en": "The pontoons are gone from the water and 23 of the 24 church-parcel remainders no longer stand, including the 1 m strip beside San Francesco della Vigna. One remains: epfl1808-15793, a sliver of the San Giuseppe di Castello parcel about 2.3 m wide on average, stands 12.4 m tall along the church, because the Giardini garden surface covers most of the nave and the carried-back church no longer covers half of the parcel. Removing it, and taking the standing church out of the garden surface, needs the next bake.",
+        "it": "I pontili sono scomparsi dall’acqua e 23 dei 24 resti di particelle di chiese non sono più disegnati, compresa la striscia di 1 m accanto a San Francesco della Vigna. Ne resta uno: epfl1808-15793, una scheggia della particella di San Giuseppe di Castello larga in media circa 2,3 m, alta 12,4 m lungo la chiesa, perché la superficie a giardino dei Giardini copre gran parte della navata e la chiesa riportata indietro non copre più metà della particella. Eliminarla, e togliere la chiesa ancora in piedi dalla superficie a giardino, richiede la prossima rigenerazione."
       },
-      "record": "/reviews/district-audits/castello-1846-independent-final.json"
+      "record": "/reviews/district-audits/castello-1846-independent-final-recheck.json"
     }
   },
   "san-marco/1846": {
@@ -86,13 +86,13 @@
   "giudecca/1997": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent final review · Giudecca (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent final re-check · Giudecca (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "The 12 sampled walls match their CTRN records and grades, but 93 of the row’s mandatory buildings are drawn flat with height and roof graded D. Their records cite aerials that show each roof; 61 share an OpenStreetMap way with a wall measured by a CTRN eaves record, and the four Ex-Fregnan Lot 1 ranges, finished in 1989, have their own CTRN records. The Zitelle stand at 7.63 m without their dome.",
-        "it": "I 12 muri estratti corrispondono ai record CTRN e ai gradi, ma 93 degli edifici obbligatori della riga sono resi piani con altezza e copertura di grado D. Le loro schede citano foto aeree che mostrano ciascuna copertura; 61 condividono la via OpenStreetMap con un muro misurato da un record CTRN di gronda, e i quattro corpi del primo lotto ex Fregnan, completato nel 1989, hanno record CTRN propri. Le Zitelle sono alte 7,63 m e prive della cupola."
+        "en": "The Zitelle grade date and appearance C, as the tiles already did before the bake, but they are still one 7.63 m block without their dome. The 93 buildings of the flat-plan layer, the four Ex-Fregnan Lot 1 ranges among them, are still flat with height and roof graded D, and still read as cleared ground from every camera. The I2 bake did not apply either correction; fix agent F-GIU holds both.",
+        "it": "Le Zitelle hanno grado C per data e aspetto, come le tessere avevano già prima dell’elaborazione, ma sono ancora un unico corpo di 7,63 m senza cupola. I 93 edifici dello strato in pianta, tra cui i quattro corpi del Lotto 1 dell’ex Fregnan, sono ancora piatti con altezza e copertura di grado D, e da ogni inquadratura sembrano ancora terreno sgombro. L’elaborazione I2 non ha applicato nessuna delle due correzioni; entrambe sono affidate all’agente di correzione F-GIU."
       },
-      "record": "/reviews/district-audits/giudecca-1997-independent-final.json"
+      "record": "/reviews/district-audits/giudecca-1997-independent-final-recheck.json"
     }
   },
   "rivoalto/421": {
@@ -254,13 +254,13 @@
   "giudecca/1846": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent final review · Giudecca (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent final re-check · Giudecca (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "Four of the 12 sampled walls stand on gardens or open ground of the registered 1846 plan, among them a modern greenhouse drawn as a 12.4 m house. Beyond the three walls the scene omits, the modern stock covers the gardens of the eastern end, and modern industrial structures of 33 m and 23 m stand in the San Biagio gardens. The Zitelle stand at 7.63 m without their dome.",
-        "it": "Quattro dei 12 muri estratti sorgono su orti o terreno libero della pianta del 1846 georeferenziata, tra cui una serra moderna resa come casa di 12,4 m. Oltre ai tre muri omessi dalla scena, il tessuto moderno copre gli orti della punta orientale, e strutture industriali moderne di 33 m e 23 m sorgono negli orti di San Biagio. Le Zitelle sono alte 7,63 m e prive della cupola."
+        "en": "The I2 bake retires the four sampled walls that stand on open ground of the registered 1846 plan and the two modern San Biagio structures, and the Zitelle now carry the 1586 construction date. The Zitelle are still one 7.63 m block without their dome, with height and roof graded C against a 24.58 m CTRN record under the church, and 330 modern outlines are still kept without a plan check, among them a boat store and a bunker drawn as 9.3 m houses. Both need a re-bake, which fix agent F-GIU holds.",
+        "it": "L’elaborazione I2 ritira i quattro muri del campione che sorgono su terreno aperto secondo la pianta del 1846 georeferenziata e le due strutture moderne di San Biagio, e le Zitelle hanno ora la data di costruzione del 1586. Le Zitelle sono ancora un unico corpo di 7,63 m senza cupola, con altezza e copertura di grado C a fronte di un record CTRN di 24,58 m sotto la chiesa, e 330 sagome moderne sono ancora mantenute senza confronto con la pianta, tra cui una rimessa per barche e un bunker disegnati come edifici di 9,3 m. Entrambi i punti richiedono una nuova elaborazione, affidata all’agente di correzione F-GIU."
       },
-      "record": "/reviews/district-audits/giudecca-1846-independent-final.json"
+      "record": "/reviews/district-audits/giudecca-1846-independent-final-recheck.json"
     }
   },
   "san-marco/1500": {
@@ -278,13 +278,13 @@
   "giudecca/today": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent final review · Giudecca (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent final re-check · Giudecca (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "The 12 sampled walls match their CTRN records, OpenStreetMap levels or type medians. Three reviewed walls keep grade D for a roof generated from the outline or observed in the 2025 image, and for a palette inferred from type, although the owner’s rule allows D only when nothing beyond built ground is known. The Zitelle stand at 7.63 m without their dome.",
-        "it": "I 12 muri estratti corrispondono ai record CTRN, ai piani di OpenStreetMap o alle mediane per tipo. Tre muri verificati mantengono il grado D per una copertura generata dalla sagoma o osservata nell’immagine del 2025 e per una tavolozza desunta dal tipo, benché la regola del proprietario ammetta D solo quando non si sa altro che la presenza di terreno edificato. Le Zitelle sono alte 7,63 m e prive della cupola."
+        "en": "The Ponte de le Scuole unit now grades its generated roof and type palette C, and the Junghans A2–A3 flat caps grade roof C as an inference from the observed roof range, in the tiles and in the reader. The Zitelle grade date and appearance C but are still one 7.63 m block without their dome, so the row still fails on that one item, which fix agent F-GIU holds.",
+        "it": "L’unità di Ponte de le Scuole ha ora grado C per la copertura generata e la tavolozza del tipo, e le coperture piane dei corpi A2–A3 della Junghans hanno grado C come deduzione dal tratto di coperture osservato, nelle tessere e nella scheda di lettura. Le Zitelle hanno grado C per data e aspetto ma sono ancora un unico corpo di 7,63 m senza cupola, quindi la sezione non supera ancora la verifica per questo solo punto, affidato all’agente di correzione F-GIU."
       },
-      "record": "/reviews/district-audits/giudecca-today-independent-final.json"
+      "record": "/reviews/district-audits/giudecca-today-independent-final-recheck.json"
     }
   },
   "dorsoduro/1997": {
@@ -540,13 +540,13 @@
   "castello/1913": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent final review · Castello (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent final re-check · Castello (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "The 12 sampled parcel walls hold their grades. Six attributes failed: the C footprint, height, roof and appearance of the first exhibition buildings and the C footprints of the two schematic exhibition volumes, which no dated plan traces; all are now D. The boundary camera shows eight modern pontoons, pier roofs and a boathouse drawn as 6–12 m buildings in the water, and the church-parcel remainders found in 1846 recur, so both corrections need the next bake.",
-        "it": "I 12 muri particellari del campione confermano i propri gradi. Sei attributi erano errati: pianta, altezza, copertura e aspetto C dei primi edifici espositivi e le piante C dei due volumi espositivi schematici, che nessuna pianta datata traccia; ora sono tutti D. L’inquadratura del confine mostra otto pontili, coperture di imbarcaderi e una rimessa per barche moderni disegnati come edifici di 6–12 m in acqua, e ricorrono i residui delle particelle di chiese rilevati nel 1846: entrambe le correzioni richiedono la prossima rigenerazione dei tasselli."
+        "en": "The first exhibition buildings and the two schematic exhibition volumes keep their D grades, and the pontoons, pier roofs and boathouse no longer stand in the water. 23 of the 24 church-parcel remainders are gone, but epfl1808-15793, a sliver of the San Giuseppe di Castello parcel about 2.3 m wide on average, still stands 12.4 m tall along the church, because the Giardini garden surface covers most of the nave. Removing it, and taking the standing church out of the garden surface, needs the next bake.",
+        "it": "I primi edifici dell’esposizione e i due volumi schematici dell’esposizione mantengono i gradi D, e i pontili, le coperture degli imbarcaderi e la rimessa per barche non sorgono più in acqua. 23 dei 24 resti di particelle di chiese sono scomparsi, ma epfl1808-15793, una scheggia della particella di San Giuseppe di Castello larga in media circa 2,3 m, è ancora alta 12,4 m lungo la chiesa, perché la superficie a giardino dei Giardini copre gran parte della navata. Eliminarla, e togliere la chiesa ancora in piedi dalla superficie a giardino, richiede la prossima rigenerazione."
       },
-      "record": "/reviews/district-audits/castello-1913-independent-final.json"
+      "record": "/reviews/district-audits/castello-1913-independent-final-recheck.json"
     }
   },
   "san-marco/c1200": {
@@ -962,25 +962,25 @@
   "castello/today": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent final review · Castello (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent final re-check · Castello (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "In the seeded sample of 12, one attribute fails: an 8,970 m² Arsenale component that OpenStreetMap maps as industrial takes a house façade. As in 1997, the Fondamente Nove and Sant’Elena ferry piers stand in the water as 11.56 m house blocks. Both causes lie in the modern pipeline’s building classes and need the next bake.",
-        "it": "Nel campione con seme fisso di 12 edifici un attributo non è confermato: un volume di 8.970 m² nell’Arsenale, che OpenStreetMap classifica come industriale, riceve una facciata da abitazione. Come nel 1997, i pontili delle Fondamente Nove e di Sant’Elena sorgono in acqua come blocchi abitativi di 11,56 m. Entrambe le cause risiedono nelle classi edilizie della pipeline moderna e richiedono la prossima rigenerazione dei tasselli."
+        "en": "As in 1997, the Fondamente Nove and Sant’Elena ferry piers are now 4.56 m small structures without a house façade, and the other 22 Castello walls that the change touched keep their grades. The Arsenale typing was not applied in I2, so the 8,970 m² component around the industrial way/438293972 and two other Arsenale components still draw house façades; fix agent F-CS owns that correction, which needs the next bake.",
+        "it": "Come nel 1997, i pontili delle Fondamente Nove e di Sant’Elena sono ora piccoli manufatti di 4,56 m senza facciata domestica, e gli altri 22 muri di Castello toccati dalla modifica mantengono i loro gradi. La classificazione dell’Arsenale non è stata applicata in I2, quindi la componente di 8.970 m² attorno all’edificio industriale way/438293972 e altre due componenti dell’Arsenale hanno ancora facciate domestiche; la correzione spetta all’agente F-CS e richiede la prossima rigenerazione."
       },
-      "record": "/reviews/district-audits/castello-today-independent-final.json"
+      "record": "/reviews/district-audits/castello-today-independent-final-recheck.json"
     }
   },
   "castello/1997": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent final review · Castello (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent final re-check · Castello (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "In the seeded sample of 12, one attribute fails: the Lamierini workshop in the Arsenale takes a house façade, as untagged Arsenale buildings do. Two ferry piers tagged only as buildings, at the Fondamente Nove and Sant’Elena, stand in the water as 11.56 m house blocks. Both causes lie in the modern pipeline’s building classes and need the next bake.",
-        "it": "Nel campione con seme fisso di 12 edifici un attributo non è confermato: l’officina dei Lamierini nell’Arsenale riceve una facciata da abitazione, come gli altri edifici dell’Arsenale senza classe. Due pontili classificati solo come edifici, alle Fondamente Nove e a Sant’Elena, sorgono in acqua come blocchi abitativi di 11,56 m. Entrambe le cause risiedono nelle classi edilizie della pipeline moderna e richiedono la prossima rigenerazione dei tasselli."
+        "en": "The Fondamente Nove and Sant’Elena ferry piers are now 4.56 m small structures without a house façade, and the other 22 Castello walls that the change touched keep their grades. The Arsenale typing was not applied in I2, so the Lamierini workshop and two other Arsenale components still draw house façades; fix agent F-CS owns that correction, which needs the next bake.",
+        "it": "I pontili delle Fondamente Nove e di Sant’Elena sono ora piccoli manufatti di 4,56 m senza facciata domestica, e gli altri 22 muri di Castello toccati dalla modifica mantengono i loro gradi. La classificazione dell’Arsenale non è stata applicata in I2, quindi l’officina dei Lamierini e altre due componenti dell’Arsenale hanno ancora facciate domestiche; la correzione spetta all’agente F-CS e richiede la prossima rigenerazione."
       },
-      "record": "/reviews/district-audits/castello-1997-independent-final.json"
+      "record": "/reviews/district-audits/castello-1997-independent-final-recheck.json"
     }
   },
   "cannaregio/today": {
@@ -1010,13 +1010,13 @@
   "giudecca/c1863": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent final review · Giudecca (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent final re-check · Giudecca (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "Two of the 12 sampled walls stand on ground that the registered Ettling plan and the 1846 plan both show without buildings. The modern stock outside the four traced selections is carried back unmasked, and modern industrial structures of 33 m and 23 m stand on open ground at San Biagio. The Zitelle stand at 7.63 m without their dome.",
-        "it": "Due dei 12 muri estratti sorgono su terreno che la pianta di Ettling georeferenziata e quella del 1846 mostrano entrambe senza edifici. Il tessuto moderno esterno alle quattro selezioni tracciate è riportato senza maschera, e strutture industriali moderne di 33 m e 23 m sorgono su terreno libero a San Biagio. Le Zitelle sono alte 7,63 m e prive della cupola."
+        "en": "The I2 bake retires the two sampled walls that stand on open ground of the registered Ettling plan and the two modern San Biagio structures, and the Zitelle now carry the 1586 construction date. The Zitelle are still one 7.63 m block without their dome, with height and roof graded C against a 24.58 m CTRN record under the church, and 330 modern outlines are still kept without a plan check, among them a boat store and a bunker drawn as 9.3 m houses. Both need a re-bake, which fix agent F-GIU holds.",
+        "it": "L’elaborazione I2 ritira i due muri del campione che sorgono su terreno aperto secondo la pianta di Ettling georeferenziata e le due strutture moderne di San Biagio, e le Zitelle hanno ora la data di costruzione del 1586. Le Zitelle sono ancora un unico corpo di 7,63 m senza cupola, con altezza e copertura di grado C a fronte di un record CTRN di 24,58 m sotto la chiesa, e 330 sagome moderne sono ancora mantenute senza confronto con la pianta, tra cui una rimessa per barche e un bunker disegnati come edifici di 9,3 m. Entrambi i punti richiedono una nuova elaborazione, affidata all’agente di correzione F-GIU."
       },
-      "record": "/reviews/district-audits/giudecca-c1863-independent-final.json"
+      "record": "/reviews/district-audits/giudecca-c1863-independent-final-recheck.json"
     }
   },
   "cannaregio/1913": {
@@ -1257,38 +1257,38 @@
   },
   "castello/c1729": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final review · Castello (Claude)",
-      "date": "2026-11-28",
+      "status": "passed",
+      "reviewer": "Independent final re-check · Castello (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "The 12 sampled roof units match their 1808 parcels and the eaves carried back from the parcel baseline, and every mandatory record holds its grade. The boundary camera shows modern vaporetto pontoons and pier roofs drawn as 6–12 m buildings in the water, seven in all with the two at the Fondamente Nove. Removing them needs the next bake.",
-        "it": "Le 12 unità di tetto del campione corrispondono alle particelle del 1808 e alle gronde riprese dal modello particellare, e ogni scheda obbligatoria conferma il proprio grado. L’inquadratura del confine mostra pontili moderni dei vaporetti e coperture di imbarcaderi disegnati come edifici di 6–12 m in acqua, sette in tutto con i due delle Fondamente Nove. Per rimuoverli serve la prossima rigenerazione dei tasselli."
+        "en": "The seven modern pontoons and pier roofs that stood in the water off the Riva and the Fondamente Nove as 6–12 m buildings are gone, because I2 no longer carries piers and small structures back under the storey rule. No other carried-back outline of the row carries a pier or small-structure tag, and the boundary camera and closer views of both shores show open water.",
+        "it": "I sette pontili moderni e coperture di imbarcaderi che sorgevano in acqua davanti alla Riva e alle Fondamente Nove come edifici di 6–12 m sono scomparsi, perché I2 non riporta più indietro pontili e piccoli manufatti con la regola dei piani. Nessun’altra sagoma riportata indietro della sezione ha un attributo di pontile o di piccolo manufatto, e l’inquadratura del confine e le viste ravvicinate di entrambe le rive mostrano acqua libera."
       },
-      "record": "/reviews/district-audits/castello-c1729-independent-final.json"
+      "record": "/reviews/district-audits/castello-c1729-independent-final-recheck.json"
     }
   },
   "castello/c1863": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent final review · Castello (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent final re-check · Castello (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "In the seeded sample of 12 parcel walls, one wall fails three attributes: a 9.3 m stub, the part of the San Pietro di Castello bell-tower parcel that the carried-back campanile does not cover, stands against the tower under the housing storey rule. The cause recurs on 24 church and bell-tower parcels from 1846 to 1913, and seven modern pontoons and pier roofs are drawn as 6–12 m buildings in the water. Both corrections need the next bake.",
-        "it": "Nel campione con seme fisso di 12 muri particellari, un muro non conferma tre attributi: un moncone di 9,3 m, la parte della particella del campanile di San Pietro di Castello non coperta dalla torre riportata indietro, sorge addossato alla torre secondo la regola dei piani delle abitazioni. La stessa causa ricorre su 24 particelle di chiese e campanili dal 1846 al 1913, e sette pontili e coperture di imbarcaderi moderni sono disegnati come edifici di 6–12 m in acqua. Entrambe le correzioni richiedono la prossima rigenerazione dei tasselli."
+        "en": "The 9.3 m stub against the San Pietro di Castello campanile is gone, as are the pontoons in the water and 23 of the 24 church-parcel remainders. As in 1846, epfl1808-15793, a sliver of the San Giuseppe di Castello parcel about 2.3 m wide on average, still stands 12.4 m tall along the church, because the Giardini garden surface covers most of the nave. Removing it, and taking the standing church out of the garden surface, needs the next bake.",
+        "it": "Il moncone di 9,3 m addossato al campanile di San Pietro di Castello è scomparso, come i pontili in acqua e 23 dei 24 resti di particelle di chiese. Come nel 1846, epfl1808-15793, una scheggia della particella di San Giuseppe di Castello larga in media circa 2,3 m, è ancora alta 12,4 m lungo la chiesa, perché la superficie a giardino dei Giardini copre gran parte della navata. Eliminarla, e togliere la chiesa ancora in piedi dalla superficie a giardino, richiede la prossima rigenerazione."
       },
-      "record": "/reviews/district-audits/castello-c1863-independent-final.json"
+      "record": "/reviews/district-audits/castello-c1863-independent-final-recheck.json"
     }
   },
   "castello/c1886": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent final review · Castello (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent final re-check · Castello (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "The 12 sampled parcel walls and the mandatory records, including the Corderie and the Sant’Elena parade ground, hold their grades. The boundary camera shows the modern pontoons and pier roofs drawn as 6–12 m buildings in the water, eight in all with a boathouse in the Arsenale, and the church-parcel remainders found in 1846 recur here. Both corrections need the next bake.",
-        "it": "I 12 muri particellari del campione e le schede obbligatorie, comprese le Corderie e la piazza d’armi di Sant’Elena, confermano i propri gradi. L’inquadratura del confine mostra i pontili e le coperture di imbarcaderi moderni disegnati come edifici di 6–12 m in acqua, otto in tutto con una rimessa per barche nell’Arsenale, e qui ricorrono i residui delle particelle di chiese rilevati nel 1846. Entrambe le correzioni richiedono la prossima rigenerazione dei tasselli."
+        "en": "The pontoons, pier roofs and the Arsenale boathouse no longer stand in the water, and 25 of the 26 church-parcel remainders are gone, including the two on parcel 15779 beside the school massing. As in 1846, epfl1808-15793, a sliver of the San Giuseppe di Castello parcel about 2.3 m wide on average, still stands 12.4 m tall along the church, because the Giardini garden surface covers most of the nave. Removing it, and taking the standing church out of the garden surface, needs the next bake.",
+        "it": "I pontili, le coperture degli imbarcaderi e la rimessa per barche dell’Arsenale non sorgono più in acqua, e 25 dei 26 resti di particelle di chiese sono scomparsi, compresi i due sulla particella 15779 accanto al volume della scuola. Come nel 1846, epfl1808-15793, una scheggia della particella di San Giuseppe di Castello larga in media circa 2,3 m, è ancora alta 12,4 m lungo la chiesa, perché la superficie a giardino dei Giardini copre gran parte della navata. Eliminarla, e togliere la chiesa ancora in piedi dalla superficie a giardino, richiede la prossima rigenerazione."
       },
-      "record": "/reviews/district-audits/castello-c1886-independent-final.json"
+      "record": "/reviews/district-audits/castello-c1886-independent-final-recheck.json"
     }
   },
   "san-marco/c1729": {
@@ -1666,49 +1666,49 @@
   "giudecca/1500": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent final review · Giudecca (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent final re-check · Giudecca (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "Giudecca in 1500 keeps 358 modern outlines with storey-rule heights and only two traced frontage groups. Two of the 12 sampled walls stand where de’ Barbari’s view and the registered Ughi plan show gardens or open shore, and a 33 m industrial structure, a 23 m industrial block and the Zitelle, inaugurated in 1586, also stand. The Redentore locator now grades its undrawn attributes N; the stock needs a period mask at the next bake.",
-        "it": "Nel 1500 la Giudecca conserva 358 sagome moderne con altezze dalla regola dei piani e solo due gruppi di fronte tracciati. Due dei 12 muri estratti sorgono dove la veduta di de’ Barbari e la pianta di Ughi georeferenziata mostrano orti o riva aperta, e sorgono anche una struttura industriale di 33 m, un corpo industriale di 23 m e le Zitelle, inaugurate nel 1586. Il punto del Redentore ha ora grado N per gli attributi non disegnati; il tessuto richiede una maschera d’epoca alla prossima elaborazione."
+        "en": "The I2 bake retires in 1500 the two sampled walls on open ground, the two modern San Biagio structures and the Zitelle, and the Redentore locator still grades its undrawn attributes N. The period mask is only partly applied: 28 modern huts, roof canopies and greenhouses are gone, but 330 modern outlines are still kept by the storey or kept-tall rule without a check against de’ Barbari and the Ughi plan, and a modern bunker still stands as a 6.2 m house. That remainder needs a built-ground trace and a re-bake, which fix agent F-GIU holds.",
+        "it": "L’elaborazione I2 ritira nel 1500 i due muri del campione su terreno aperto, le due strutture moderne di San Biagio e le Zitelle, e il punto del Redentore mantiene il grado N per gli attributi non disegnati. La maschera d’epoca è applicata solo in parte: 28 baracche, tettoie e serre moderne sono state rimosse, ma 330 sagome moderne sono ancora mantenute dalla regola dei piani o degli edifici alti senza un confronto con de’ Barbari e con la pianta di Ughi, e un bunker moderno è ancora un edificio di 6,2 m. Questa parte richiede un tracciato del terreno edificato e una nuova elaborazione, affidati all’agente di correzione F-GIU."
       },
-      "record": "/reviews/district-audits/giudecca-1500-independent-final.json"
+      "record": "/reviews/district-audits/giudecca-1500-independent-final-recheck.json"
     }
   },
   "giudecca/c1729": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent final review · Giudecca (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent final re-check · Giudecca (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "Three of the 12 sampled walls stand in gardens on the registered Ughi plan, including the radiating garden where the 1846 scene already omits the same wall. The modern stock outside the two traced groups covers the gardens of the eastern end, and modern industrial structures of 33 m and 23 m stand in the San Biagio gardens. The Zitelle stand at 7.63 m without their dome.",
-        "it": "Tre dei 12 muri estratti sorgono in giardini della pianta di Ughi georeferenziata, compreso il giardino a raggiera dove la scena del 1846 omette già lo stesso muro. Il tessuto moderno esterno ai due gruppi tracciati copre i giardini della punta orientale, e strutture industriali moderne di 33 m e 23 m sorgono negli orti di San Biagio. Le Zitelle sono alte 7,63 m e prive della cupola."
+        "en": "The I2 bake retires the three sampled walls that stand on open ground of the registered Ughi plan and the two modern San Biagio structures, and the Zitelle now carry the 1586 construction date. The Zitelle are still one 7.63 m block without their dome, with height and roof graded C against a 24.58 m CTRN record under the church, and 329 modern outlines are still kept without a plan check, among them a boat store and a bunker drawn as 9.3 m houses. Both need a re-bake, which fix agent F-GIU holds.",
+        "it": "L’elaborazione I2 ritira i tre muri del campione che sorgono su terreno aperto secondo la pianta di Ughi georeferenziata e le due strutture moderne di San Biagio, e le Zitelle hanno ora la data di costruzione del 1586. Le Zitelle sono ancora un unico corpo di 7,63 m senza cupola, con altezza e copertura di grado C a fronte di un record CTRN di 24,58 m sotto la chiesa, e 329 sagome moderne sono ancora mantenute senza confronto con la pianta, tra cui una rimessa per barche e un bunker disegnati come edifici di 9,3 m. Entrambi i punti richiedono una nuova elaborazione, affidata all’agente di correzione F-GIU."
       },
-      "record": "/reviews/district-audits/giudecca-c1729-independent-final.json"
+      "record": "/reviews/district-audits/giudecca-c1729-independent-final-recheck.json"
     }
   },
   "giudecca/c1886": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent final review · Giudecca (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent final re-check · Giudecca (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "Three of the 12 sampled walls stand in gardens on the registered Wagner & Debes plan, which still shows most of the southern and eastern Giudecca as gardens. Beside the flat first Stucky group, modern industrial structures of 33 m and 23 m stand in those gardens. The Zitelle stand at 7.63 m without their dome.",
-        "it": "Tre dei 12 muri estratti sorgono in orti della pianta di Wagner & Debes georeferenziata, che mostra ancora a orti gran parte della Giudecca meridionale e orientale. Accanto al primo gruppo Stucky, reso piano, strutture industriali moderne di 33 m e 23 m sorgono in quegli orti. Le Zitelle sono alte 7,63 m e prive della cupola."
+        "en": "The I2 bake retires the three sampled walls that stand on open ground of the registered Wagner & Debes plan and the two modern San Biagio structures, and the Zitelle now carry the 1586 construction date. The Zitelle are still one 7.63 m block without their dome, with height and roof graded C against a 24.58 m CTRN record under the church, and 333 modern outlines are still kept without a plan check, among them a boat store and a bunker drawn as 9.3 m houses. Both need a re-bake, which fix agent F-GIU holds.",
+        "it": "L’elaborazione I2 ritira i tre muri del campione che sorgono su terreno aperto secondo la pianta di Wagner & Debes georeferenziata e le due strutture moderne di San Biagio, e le Zitelle hanno ora la data di costruzione del 1586. Le Zitelle sono ancora un unico corpo di 7,63 m senza cupola, con altezza e copertura di grado C a fronte di un record CTRN di 24,58 m sotto la chiesa, e 333 sagome moderne sono ancora mantenute senza confronto con la pianta, tra cui una rimessa per barche e un bunker disegnati come edifici di 9,3 m. Entrambi i punti richiedono una nuova elaborazione, affidata all’agente di correzione F-GIU."
       },
-      "record": "/reviews/district-audits/giudecca-c1886-independent-final.json"
+      "record": "/reviews/district-audits/giudecca-c1886-independent-final-recheck.json"
     }
   },
   "giudecca/1913": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent final review · Giudecca (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent final re-check · Giudecca (Claude)",
+      "date": "2026-11-29",
       "note": {
-        "en": "Four of the 12 sampled walls stand in gardens on the registered 1913 Baedeker plan, which shows the eastern end and much of the southern shore as gardens. The sampled Zitelle complex is drawn at 7.63 m without the dome that the 1911 photoplan shows, and walls that the earlier 1913 audit held on garden sites still stand. The stock needs a period mask at the next bake.",
-        "it": "Quattro dei 12 muri estratti sorgono in orti della pianta Baedeker del 1913 georeferenziata, che mostra a orti la punta orientale e gran parte della riva meridionale. Il complesso delle Zitelle, estratto nel campione, è alto 7,63 m e privo della cupola che il fotopiano del 1911 mostra, e restano in piedi muri che la verifica precedente del 1913 aveva sospeso su aree a orto. Il tessuto richiede una maschera d’epoca alla prossima elaborazione."
+        "en": "The I2 bake retires the four sampled walls on the Baedeker plan’s gardens, and the Zitelle now carry the 1586 construction date. The mapped locations of the two San Biagio structures fall on built ground of the Stucky group in the 1911 Tardivo photoplan, but their modern footprints and heights are still unassessed, the Zitelle are still one 7.63 m block without their dome, and the walls held as modern massing still stand, among them a 2 m greenhouse drawn at 11.6 m. These items and the 324 outlines still kept without a plan check need a re-bake, which fix agent F-GIU holds.",
+        "it": "L’elaborazione I2 ritira i quattro muri del campione sui giardini della pianta Baedeker, e le Zitelle hanno ora la data di costruzione del 1586. Le posizioni cartografate delle due strutture di San Biagio cadono su terreno edificato del complesso Stucky nel fotopiano di Tardivo del 1911, ma le loro sagome e altezze moderne non sono ancora valutate, le Zitelle sono ancora un unico corpo di 7,63 m senza cupola, e i muri trattenuti come volumi moderni sono ancora in piedi, tra cui una serra di 2 m disegnata a 11,6 m. Questi punti e le 324 sagome ancora mantenute senza confronto con la pianta richiedono una nuova elaborazione, affidata all’agente di correzione F-GIU."
       },
-      "record": "/reviews/district-audits/giudecca-1913-independent-final.json"
+      "record": "/reviews/district-audits/giudecca-1913-independent-final-recheck.json"
     }
   }
 }
