@@ -2,10 +2,10 @@
  "schema": "bake-outcome/1",
  "id": "bake-i4-corrections",
  "kind": "bake-outcome",
- "base": "520121875d72441e0fa86c33ad5a5c9e95d5b12a",
+ "base": "591d35620e75d3d0cd57151729ae837855f85337",
  "note": {
-  "en": "Outcome of the items of the I4 list in the I4 city bake: the San Marco kept walls that the review of PR #302 found drawn at placeholder heights graded D although their records give a pipeline estimate, the same cause citywide (owner rule 4), the four Santa Croce 1913 fixed-sample draws, the Castello tile grades, the Doge’s Palace review of PR #304 with its two same-cause searches and the wording follow-ups. Giudecca follows once PR #296 merges. Each entry names its source and index, its cause and its outcome (applied, not-applied with the reason, or pending), and, where applied, each changed feature as [id, editions, before, after]. A before or after value gives the wall height in metres, its height_source and its six grades in the order position, footprint, height, roof, appearance, date (· where the wall carries none), with the evidence key and the number of parts where more than one; absent means the wall draws nothing in that edition. refits gives, for each kept wall, the treatment it is kept for, the module that draws it and how it was fitted to the new height. sameCause lists by edition every other feature the cause changed. exempted lists the kept 1500–1913 walls that still keep their earlier massing, with the reason. renumbered lists the walls whose evidence key changed only because records were added or removed. Before values come from a bake of main’s code, which reproduces the tiles committed on main byte for byte.",
-  "it": "Esito delle voci dell’elenco I4 nella rielaborazione della città I4: i muri conservati di San Marco che la revisione della PR #302 ha trovato disegnati ad altezze provvisorie di grado D benché la loro scheda dia una stima della pipeline, la stessa causa in tutta la città (regola 4 del proprietario), le quattro estrazioni del campione fisso di Santa Croce del 1913, i gradi delle tessere di Castello, la revisione di Palazzo Ducale della PR #304 con le sue due ricerche della stessa causa e le correzioni di testo. La Giudecca segue quando la PR #296 sarà unita. Ogni voce indica la fonte e l’indice, la causa e l’esito (applied, not-applied con il motivo, o pending) e, se applicata, ogni elemento modificato come [id, edizioni, prima, dopo]. Un valore prima o dopo dà l’altezza del muro in metri, la sua height_source e i sei gradi nell’ordine posizione, sagoma, altezza, copertura, aspetto, data (· dove il muro non ne ha), con la chiave delle evidenze e il numero di parti se più d’una; absent significa che il muro non è disegnato in quell’edizione. refits indica per ogni muro conservato il trattamento per cui è conservato, il modulo che lo disegna e come è stato adattato alla nuova altezza. sameCause elenca per edizione ogni altro elemento modificato dalla stessa causa. exempted elenca i muri conservati del 1500–1913 che mantengono la volumetria precedente, con il motivo. renumbered elenca i muri la cui chiave delle evidenze è cambiata solo perché sono stati aggiunti o tolti dei record. I valori prima vengono da una rielaborazione con il codice di main, che riproduce byte per byte le tessere pubblicate su main."
+  "en": "Outcome of the items of the I4 list in the I4 city bake: the San Marco kept walls that the review of PR #302 found drawn at placeholder heights graded D although their records give a pipeline estimate, the same cause citywide (owner rule 4), the four Santa Croce 1913 fixed-sample draws, the Castello tile grades, the Doge’s Palace review of PR #304 with its two same-cause searches, the wording follow-ups and F-GIU’s Giudecca period mask of PR #296 with the 16 Giudecca entries that I3 left. Each entry names its source and index, its cause and its outcome (applied, already-applied with the PR, or not-applied with the reason), and, where applied, each changed feature as [id, editions, before, after]. A before or after value gives the wall height in metres, its height_source and its six grades in the order position, footprint, height, roof, appearance, date (· where the wall carries none), with the evidence key and the number of parts where more than one; absent means the wall draws nothing in that edition. refits gives, for each kept wall, the treatment it is kept for, the module that draws it and how it was fitted to the new height. sameCause lists by edition every other feature the cause changed. exempted lists the kept 1500–1913 walls that still keep their earlier massing, with the reason. renumbered lists the walls whose evidence key changed only because records were added or removed. Before values come from a bake of main’s code, which reproduces the tiles committed on main byte for byte.",
+  "it": "Esito delle voci dell’elenco I4 nella rielaborazione della città I4: i muri conservati di San Marco che la revisione della PR #302 ha trovato disegnati ad altezze provvisorie di grado D benché la loro scheda dia una stima della pipeline, la stessa causa in tutta la città (regola 4 del proprietario), le quattro estrazioni del campione fisso di Santa Croce del 1913, i gradi delle tessere di Castello, la revisione di Palazzo Ducale della PR #304 con le sue due ricerche della stessa causa, le correzioni di testo e la maschera d’epoca della Giudecca di F-GIU (PR #296) con le 16 voci della Giudecca lasciate da I3. Ogni voce indica la fonte e l’indice, la causa e l’esito (applied, already-applied con la PR, o not-applied con il motivo) e, se applicata, ogni elemento modificato come [id, edizioni, prima, dopo]. Un valore prima o dopo dà l’altezza del muro in metri, la sua height_source e i sei gradi nell’ordine posizione, sagoma, altezza, copertura, aspetto, data (· dove il muro non ne ha), con la chiave delle evidenze e il numero di parti se più d’una; absent significa che il muro non è disegnato in quell’edizione. refits indica per ogni muro conservato il trattamento per cui è conservato, il modulo che lo disegna e come è stato adattato alla nuova altezza. sameCause elenca per edizione ogni altro elemento modificato dalla stessa causa. exempted elenca i muri conservati del 1500–1913 che mantengono la volumetria precedente, con il motivo. renumbered elenca i muri la cui chiave delle evidenze è cambiata solo perché sono stati aggiunti o tolti dei record. I valori prima vengono da una rielaborazione con il codice di main, che riproduce byte per byte le tessere pubblicate su main."
  },
  "bake": {
   "chain": [
@@ -31,7 +31,7 @@
   "wording": "Text corrections that the re-checks listed as follow-ups.",
   "doges-palace": "The Doge’s Palace review (PR #304): the palace pieces stand in every edition with their CTRN eaves, tagged roof heights, lead roofs on the three wings, plain pale-stone wings and their own evidence (data/period-city/doges-palace.json).",
   "roofed-heights": "A wall whose height is an OpenStreetMap total height including the roof takes the eaves of the CTRN record that covers it (scripts/period_city/modern.py).",
-  "giudecca": "Pending F-GIU’s inputs (PR #296)."
+  "giudecca": "F-GIU’s Giudecca period mask (PR #296): retirements, held walls and grade records, and the garden ponds."
  },
  "entries": [
   {
@@ -855,11 +855,2334 @@
    "changes": []
   },
   {
-   "source": "I4 list: Giudecca, all rows from 1500 to Today",
-   "entry": "F-GIU inputs (PR #296) and the 16 Giudecca entries of bake-i3-corrections.json",
+   "source": "docs/period-city.md#giudecca-period-mask (PR #296)",
+   "entry": "Bake steps 1–3",
    "cause": "giudecca",
-   "outcome": "pending",
-   "detail": "Applied after PR #296 merges, in this PR, before merge.",
+   "outcome": "applied",
+   "detail": "Retirements: every row of giudecca-period-mask.json retires its IDs in its edition (91 in 1500, 118 in c1729, 78 in 1846, 87 in c1863, 113 in c1886, 63 in 1913, with the bunker, boat store, greenhouse and held-wall rows); none of them is drawn in its edition after the bake. Sources: the four gradeSources are cited. Grade records: applied after the palace pass, the last other restyle, with evidence.write() moved below them (prefix gz): osm-7914047330-35bd0b5c95612dd8 and osm-6180992802-b899c5e9d7b436e1 in 1913, and the Zitelle (osm-19269850-175f98d4d669b13d) in c. 1729–Today at 16.01 m with height_method arpav-ctrn-edifici, height_source_id 2813309,2812329,2813310 and its pipeline height_source.",
+   "changes": [
+    [
+     "osm-1388010420-e652e61422b84974",
+     "1500–c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-1388010420-e652e61422b84974",
+     "c1886–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-1388010670-100db40e904ea287",
+     "c1863–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-1388022540-c132b2663d314ff8",
+     "1500–c1729",
+     "6.2 m period-city-typology CCCCDD s0",
+     "absent"
+    ],
+    [
+     "osm-1388022540-c132b2663d314ff8",
+     "c1886–1913",
+     "6.2 m period-city-typology CCCCDD s0",
+     "absent"
+    ],
+    [
+     "osm-1388412270-243006bfd4ea782b",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-1388412270-243006bfd4ea782b",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-1388412270-243006bfd4ea782b",
+     "c1886–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-1388412270-30b64390af0d8406",
+     "c1863–c1886",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-1388412270-3b704c30d0ab6fcd",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-1388412270-3b704c30d0ab6fcd",
+     "c1729–1846",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-1388412270-3c346c280d2529fd",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-1388412270-3c346c280d2529fd",
+     "c1729",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-1388412270-3c346c280d2529fd",
+     "c1863–c1886",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-1388412270-4bdadd1090a4fc18",
+     "c1863",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-1388412270-692b063a0310de3d",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-1388412270-692b063a0310de3d",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-1388412270-692b063a0310de3d",
+     "c1886–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-1388412270-6d060e76f0fd15c1",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-1388412270-6d060e76f0fd15c1",
+     "c1729–1846",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-1388412270-7e25e7252caf9cfb",
+     "c1863",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-1388412270-c76c29473d2d096d",
+     "1846",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-1388412270-c76c29473d2d096d",
+     "c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-1388412270-f17c4cb851aa0d92",
+     "1846",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-1388412270-f77fbb0066849a18",
+     "c1886–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-1388413220-32342c72731a0ac1",
+     "1846",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-1388413220-5fd35c2671ce3662",
+     "c1886",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-1388413220-675de4abb1586609",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-1388413220-675de4abb1586609",
+     "c1729–c1863",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-1388413220-692a8797698a2e8d",
+     "c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-1388413220-6ca34b880f86079a",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-1388413220-6ca34b880f86079a",
+     "c1729–c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-1388413220-71d78dbf96915327",
+     "c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-1388413220-7d7108d672826519",
+     "c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-1388413220-93b376de776ee1d6",
+     "c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-1388413220-abcc979252f7b05f",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-1388413220-abcc979252f7b05f",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-1388413220-abcc979252f7b05f",
+     "c1863–c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-1388413220-b2a83901e6bdf77c",
+     "c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-1388413220-c15482248d960440",
+     "c1886",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-1388413220-c15482248d960440",
+     "1913",
+     "10.5 m atlas-modern-massing ··DC··",
+     "absent"
+    ],
+    [
+     "osm-1388413220-c2daa74fad9b7047",
+     "c1863",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-1388413220-d1b4dc2e316ea2c8",
+     "c1886",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-1388413220-d1b4dc2e316ea2c8",
+     "1913",
+     "10.5 m atlas-modern-massing ··DC··",
+     "absent"
+    ],
+    [
+     "osm-1388413220-e2b75646a18598f3",
+     "c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-1388416750-89cb638b182e603e",
+     "1500–1846",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-1388416750-a8d7fb3bdbb22618",
+     "1500–c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-19269850-0b909c3caf7c3271",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-19269850-0b909c3caf7c3271",
+     "c1729–c1886",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-19269850-121be726b0828ba5",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-19269850-121be726b0828ba5",
+     "c1729–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "c1729–1913",
+     "7.63 m period-city-event CCCCCC e3",
+     "16.01 m period-city-event CCCDCB gz2"
+    ],
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "1997",
+     "7.63 m period-city-1997 CCCCCC y5",
+     "16.01 m period-city-1997 CCCDCB gz3"
+    ],
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "today",
+     "7.63 m period-city-today CBCCCC t1",
+     "16.01 m period-city-today CBCDCB gz4"
+    ],
+    [
+     "osm-19269850-477b0d857d3c900a",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-19269850-477b0d857d3c900a",
+     "c1729",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-19269850-4a540762d5629f31",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-19269850-4a540762d5629f31",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-19269850-4d14962c3b073fa0",
+     "1846–c1863",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-19269850-607583fab4a3b469",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-19269850-607583fab4a3b469",
+     "c1729–c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-19269850-6659736242c043f3",
+     "1500–c1886",
+     "6.2 m period-city-typology CCCCDD s0",
+     "absent"
+    ],
+    [
+     "osm-19269850-75fe6c3eaea17b88",
+     "1500–c1729",
+     "6.2 m period-city-typology CCCCDD s0",
+     "absent"
+    ],
+    [
+     "osm-19269850-75fe6c3eaea17b88",
+     "c1886–1913",
+     "6.2 m period-city-typology CCCCDD s0",
+     "absent"
+    ],
+    [
+     "osm-19269850-788e9051811ac815",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-19269850-788e9051811ac815",
+     "c1729–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-19269850-7b78871f332d1f0d",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-19269850-7b78871f332d1f0d",
+     "c1729–c1863",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-19269850-7c4408690f7a775f",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-19269850-7c4408690f7a775f",
+     "c1729–1913",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-19269850-8322ae0ca685e343",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-19269850-8322ae0ca685e343",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-19269850-8322ae0ca685e343",
+     "c1863–c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-19269850-92cdbc56833dd3b8",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-19269850-92cdbc56833dd3b8",
+     "c1729–1846",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-19269850-92cdbc56833dd3b8",
+     "1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-19269850-9f408a540c4afb34",
+     "1500–c1729",
+     "6.2 m period-city-typology CCCCDD s0",
+     "absent"
+    ],
+    [
+     "osm-19269850-9f408a540c4afb34",
+     "c1886–1913",
+     "6.2 m period-city-typology CCCCDD s0",
+     "absent"
+    ],
+    [
+     "osm-19269850-a206ae60ff3cfe4c",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-19269850-a206ae60ff3cfe4c",
+     "c1729",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-19269850-a206ae60ff3cfe4c",
+     "c1863–c1886",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-19269850-adab7ad991b2cd32",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-19269850-adab7ad991b2cd32",
+     "c1729–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-19269850-b6282d322e52e8af",
+     "1846",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-19269850-b6282d322e52e8af",
+     "c1886–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-19269850-bb13dc98dd7c6867",
+     "1500–1846",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-19269850-bb13dc98dd7c6867",
+     "c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-19269850-c3bc16dc4a18df12",
+     "1846–c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-19269850-c6bab60fb20ae955",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-19269850-c6bab60fb20ae955",
+     "c1729–c1863",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-19269850-c6bab60fb20ae955",
+     "1913",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-19269850-c74c92dedf636348",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-19269850-c74c92dedf636348",
+     "c1729–1846",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-19269850-d75fdc25b745fd3a",
+     "1500–c1729",
+     "6.2 m period-city-typology CCCCDD s0",
+     "absent"
+    ],
+    [
+     "osm-19269850-ec1bfba0aa79db70",
+     "1500–c1729",
+     "6.2 m period-city-typology CCCCDD s0",
+     "absent"
+    ],
+    [
+     "osm-19269850-ec1bfba0aa79db70",
+     "c1863–c1886",
+     "6.2 m period-city-typology CCCCDD s0",
+     "absent"
+    ],
+    [
+     "osm-19269850-f54872c16e0b09ed",
+     "c1863",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-19269850-fc650c387607e7e5",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-19269850-fc650c387607e7e5",
+     "c1729–c1886",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-20804210-07db60df9c12c60f",
+     "1846",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-07db60df9c12c60f",
+     "c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-184ca2718f36a0bd",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-20804210-184ca2718f36a0bd",
+     "c1729–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-27bf2365db779e06",
+     "c1863–c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-29e342fa0ce7e202",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-20804210-29e342fa0ce7e202",
+     "c1729–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-2e0c30b49a1dd670",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-20804210-2e0c30b49a1dd670",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-2e0c30b49a1dd670",
+     "c1863–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-2ee00dadec5bf730",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-20804210-2ee00dadec5bf730",
+     "c1729–1913",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-20804210-3444c699aec921ab",
+     "c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-37c1471ceb986023",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-20804210-37c1471ceb986023",
+     "c1729–c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-38aa9576d035a6d8",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-20804210-38aa9576d035a6d8",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-38aa9576d035a6d8",
+     "c1863",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-38aa9576d035a6d8",
+     "1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-40386016652afce8",
+     "1846",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-58711bd54c8b28e1",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-20804210-58711bd54c8b28e1",
+     "c1729–1846",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-58711bd54c8b28e1",
+     "c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-5e6369961b2988ac",
+     "c1863",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-6463648dea6756bb",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-6788b4e20ae19c40",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-20804210-6788b4e20ae19c40",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-6788b4e20ae19c40",
+     "c1863–c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-6ef309186b7fb4ed",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-20804210-6ef309186b7fb4ed",
+     "c1729–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-7ae4f6fb7122500a",
+     "c1863–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-7cdfa40832c32b5c",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-20804210-7cdfa40832c32b5c",
+     "c1729–1846",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-7cdfa40832c32b5c",
+     "c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-89931a3e814985ee",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-20804210-89931a3e814985ee",
+     "c1729–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-8b15fd71b5b9d1ee",
+     "c1863",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-8b66cf9ce6261bef",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-20804210-8b66cf9ce6261bef",
+     "c1729–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-8f0eb4a7e6604cb6",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-20804210-8f0eb4a7e6604cb6",
+     "c1729–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-96833128949da3bd",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-20804210-96833128949da3bd",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-96833128949da3bd",
+     "c1863–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-a4319efc23f5c70b",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-20804210-a4319efc23f5c70b",
+     "c1729–c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-a687bdcaea51c0fb",
+     "1500–1846",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-a687bdcaea51c0fb",
+     "c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-aa0585545e69569f",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-20804210-aa0585545e69569f",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-aa0585545e69569f",
+     "c1886–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-b31cefef404e0bdd",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-20804210-b31cefef404e0bdd",
+     "c1729–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-b4a09ff9d1952511",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-20804210-b4a09ff9d1952511",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-b4a09ff9d1952511",
+     "c1863–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-c2860c0cabb3b483",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-20804210-c2860c0cabb3b483",
+     "c1729–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-c8cc5e881b52c635",
+     "1500–1846",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-c8da60de148cee30",
+     "c1863",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-d543f69cd24079c2",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-20804210-d543f69cd24079c2",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-d543f69cd24079c2",
+     "c1886–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-dacbc2007e793662",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-20804210-dacbc2007e793662",
+     "c1729–c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-db08a15dd20b400d",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-20804210-db08a15dd20b400d",
+     "c1729–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-ddfaea6127537a65",
+     "1846",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-ddfaea6127537a65",
+     "c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-e32f3dad487757cb",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-20804210-e32f3dad487757cb",
+     "c1729–c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-eba9c29a41c37923",
+     "1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-ebba7a0c24f29a12",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-20804210-ebba7a0c24f29a12",
+     "c1729–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-f22df1243bbe3f83",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-20804210-f22df1243bbe3f83",
+     "c1729–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-f3d24d446fdac4e0",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-20804210-f3d24d446fdac4e0",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-f3d24d446fdac4e0",
+     "c1863",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-f3d24d446fdac4e0",
+     "1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-f6726d0537930a01",
+     "1500–1846",
+     "11 m atlas-modern-massing ··DC·· (2 parts)",
+     "absent"
+    ],
+    [
+     "osm-20804210-fd35b4914772a0c3",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-20804210-fd35b4914772a0c3",
+     "c1729–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-fe266e30517704e8",
+     "1846",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-20804210-fe266e30517704e8",
+     "c1886",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-20804210-fee63f515bce4620",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-20804210-fee63f515bce4620",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-fee63f515bce4620",
+     "c1886–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23758100-1936dda893efba2c",
+     "1500–c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23758100-1936dda893efba2c",
+     "c1863–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23758100-535fa3d713d19b41",
+     "c1729",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-23758100-61af48834b612b13",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-23758100-61af48834b612b13",
+     "c1729–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23758100-621e59d089cb903a",
+     "1500–c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23758100-7d89d79a568d4ed0",
+     "1846–c1863",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23758100-a36cd2dd37a476b9",
+     "1500–c1863",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23758100-a36cd2dd37a476b9",
+     "1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23758100-a41f3fae70a6d5b3",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-23758100-a41f3fae70a6d5b3",
+     "c1729–1846",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-23758100-a41f3fae70a6d5b3",
+     "c1886–1913",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-23758100-b9cb4ee9792e5632",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-23758100-b9cb4ee9792e5632",
+     "c1729–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23758100-c2c6c6d48c67ea87",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23758100-c2c6c6d48c67ea87",
+     "c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23758100-d49f88a3e9fb0958",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-23758100-d49f88a3e9fb0958",
+     "c1729–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23758100-fd2f37f7a4844d06",
+     "1846–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-070a460089f3ab14",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-23827960-070a460089f3ab14",
+     "c1729–c1886",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-23827960-070a460089f3ab14",
+     "1913",
+     "5 m atlas-modern-massing ··DC··",
+     "absent"
+    ],
+    [
+     "osm-23827960-0faa138fee73c9fb",
+     "c1729–1846",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-23827960-1cb957386f141426",
+     "c1729–1846",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-1d371c82b24e7afa",
+     "1500–c1729",
+     "6.2 m period-city-typology CCCCDD s0",
+     "absent"
+    ],
+    [
+     "osm-23827960-1d371c82b24e7afa",
+     "c1886",
+     "6.2 m period-city-typology CCCCDD s0",
+     "absent"
+    ],
+    [
+     "osm-23827960-2299b4335bc31478",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-26e0e838faae7372",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-23827960-26e0e838faae7372",
+     "c1729",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-23827960-26e0e838faae7372",
+     "c1886",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-23827960-287eff238a591363",
+     "c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-2b437a600a3d5ba0",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-23827960-2b437a600a3d5ba0",
+     "c1729–c1863",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-23827960-2ec6f73181e5bbc6",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-2ec6f73181e5bbc6",
+     "c1863",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-32ea7c4e179a6845",
+     "c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-3614c1d4831d3017",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-361bab1d445f5edb",
+     "c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-3b9ea1415e8215e0",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-3d0f08cc79e04c5d",
+     "c1729–1846",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-3e7c8a03ed4a64de",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-23827960-3e7c8a03ed4a64de",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-44efd4cb121c7d4c",
+     "c1729",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-23827960-533d69eb86b94881",
+     "c1729",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-23827960-541edba62f46c18a",
+     "1846",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-23827960-541edba62f46c18a",
+     "c1886",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-23827960-56cc9d62ddeb1072",
+     "c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-5a31635cf78c45ff",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-60f25705c7b48cf5",
+     "c1729",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-23827960-62b3f8429dc64cd2",
+     "c1863–c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-6ba7b616f2b26396",
+     "c1729",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-23827960-6cf03b81a2c2c6ff",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-75080402db68ff79",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-23827960-75080402db68ff79",
+     "c1729–c1863",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-7d638c6ffebe9e12",
+     "c1886",
+     "6.2 m period-city-typology CCCCDD s0",
+     "absent"
+    ],
+    [
+     "osm-23827960-7d717e5531d9f8f3",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-7fdf43cd2d55c6cd",
+     "c1863",
+     "6.2 m period-city-typology CCCCDD s0",
+     "absent"
+    ],
+    [
+     "osm-23827960-837a2d779560bcca",
+     "c1729",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-23827960-855e5ef537ef8dad",
+     "1500–c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-855e5ef537ef8dad",
+     "c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-9176d707cb575180",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-984b547e5b898844",
+     "1500–c1729",
+     "6.2 m period-city-typology CCCCDD s0",
+     "absent"
+    ],
+    [
+     "osm-23827960-984b547e5b898844",
+     "c1886",
+     "6.2 m period-city-typology CCCCDD s0",
+     "absent"
+    ],
+    [
+     "osm-23827960-9feab509adc14a04",
+     "c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-a8ac917897bca167",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-bab1a164793ea684",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-c52645f0e9d6d07d",
+     "c1729–1913",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-23827960-cd7be36c876aad43",
+     "c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-d572674bbb33d2ce",
+     "c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-d63ba78ac03fceac",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-dc2e6219f8e0d4c8",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-e075cbdc591a7db6",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-ea71eec7093ede5d",
+     "1846",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-23827960-eff9cbcfccb2e405",
+     "c1863",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-f0fc5ced9590433e",
+     "c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-f611ef19bdcce220",
+     "c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-fc1212b949f9a754",
+     "c1863",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23828290-07463e32abf74fd0",
+     "c1863–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23828290-0bdce4fe47a4761a",
+     "1500–1846",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23828290-103473736392c1dd",
+     "1846–c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23828290-1ecc7949c45b4f2a",
+     "c1863",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-23828290-1edd6b70154a14c9",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-23828290-1edd6b70154a14c9",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23828290-1edd6b70154a14c9",
+     "c1863–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23828290-23a27da61126f8fd",
+     "1846",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-23828290-25a5ff48cabdf2f3",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-23828290-25a5ff48cabdf2f3",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23828290-25a5ff48cabdf2f3",
+     "c1863–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23828290-2c9e97bc488021a8",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-23828290-2c9e97bc488021a8",
+     "c1729–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23828290-3cb9e2216d4f5332",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-23828290-3cb9e2216d4f5332",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23828290-654d594f66b9a90f",
+     "c1863–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23828290-767272e7d3f34440",
+     "1846",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23828290-856c7cc374c76c7e",
+     "1500–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23828290-9d7b20317fcd2a18",
+     "c1863",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23828290-c7629c456f7e4290",
+     "1500–c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23828290-ca0bbf2a4793c935",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-23828290-ca0bbf2a4793c935",
+     "c1729–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23828290-d8fcfcd2ca270128",
+     "c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23828290-dee668d13746eabe",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-23828290-dee668d13746eabe",
+     "c1729–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23828290-f0543250e4ca58f3",
+     "1846",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23828290-f1ab7d4688e7e429",
+     "1500–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23828290-f59a5d9f2c0374c6",
+     "c1886",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-23828290-f9deb588304d11b9",
+     "1500–c1863",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-490573610-5d1c90bb0d3eeb81",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-490573610-67a6525137efe380",
+     "c1863–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-490573610-98579d1ecc948aeb",
+     "c1863–c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-490573610-9f29a913e4657672",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-490573610-9f29a913e4657672",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-490573610-da41edaa0fdf3955",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-490573610-da41edaa0fdf3955",
+     "c1863–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-490573610-e701a15846611982",
+     "c1886",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-490573610-e9d3aa38e13f8509",
+     "c1863",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-6180992802-b899c5e9d7b436e1",
+     "1913",
+     "33 m period-city-typology CCCCDD k5",
+     "33 m period-city-typology CDDCDD gz1"
+    ],
+    [
+     "osm-7914047330-35bd0b5c95612dd8",
+     "1913",
+     "23.06 m period-city-typology CCCCDD k2",
+     "23.06 m period-city-typology CCCCDD gz0"
+    ],
+    [
+     "osm-7917867142-19c04422da87f907",
+     "1913",
+     "11.6 m atlas-modern-massing ··DC··",
+     "absent"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-1500-independent-final-recheck.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "giudecca",
+   "outcome": "applied",
+   "detail": "The period mask checks the outlines against each edition’s registered plan and retires those on open ground, with the bunker, boat store, greenhouse and held-wall decisions (heldOutlines). Not applied, as F-GIU records them open: 25 outlines in 1500 that Ughi shows on open ground stand because the woodcut hides their stretch; 31 outlines off Ettling’s sheet in c. 1863 and 16 off Baedeker’s in 1913 stay unchecked; the 1846 tolerance of 30 m keeps outlines inside garden blocks narrower than about 60 m.",
+   "changes": [
+    [
+     "osm-20804210-f6726d0537930a01",
+     "1500–1846",
+     "11 m atlas-modern-massing ··DC·· (2 parts)",
+     "absent"
+    ],
+    [
+     "osm-23827960-070a460089f3ab14",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-23827960-070a460089f3ab14",
+     "c1729–c1886",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-23827960-070a460089f3ab14",
+     "1913",
+     "5 m atlas-modern-massing ··DC··",
+     "absent"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-1846-independent-final-recheck.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "giudecca",
+   "outcome": "applied",
+   "detail": "In part. The Zitelle outline stands at the 16.01 m CTRN eaves of its hospice wings (records 2813309, 2812329, 2813310), height C, with the mask’s grade record. Not applied: splitting out the church body and dome. OpenStreetMap and the provincial layer map the complex as one polygon, the Palladio Museum catalogue holds no survey, and ARPAV’s CTRN service, which holds the body’s polygon (record 2813366), refused connections on 29 November 2026, so the roof stays D (F-GIU, docs/period-city.md#giudecca-period-mask, Open).",
+   "changes": [
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "c1729–1913",
+     "7.63 m period-city-event CCCCCC e3",
+     "16.01 m period-city-event CCCDCB gz2"
+    ],
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "1997",
+     "7.63 m period-city-1997 CCCCCC y5",
+     "16.01 m period-city-1997 CCCDCB gz3"
+    ],
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "today",
+     "7.63 m period-city-today CBCCCC t1",
+     "16.01 m period-city-today CBCDCB gz4"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-1846-independent-final-recheck.json",
+   "entry": "bakeCorrections[1]",
+   "cause": "giudecca",
+   "outcome": "applied",
+   "detail": "The period mask checks the outlines against each edition’s registered plan and retires those on open ground, with the bunker, boat store, greenhouse and held-wall decisions (heldOutlines). Not applied, as F-GIU records them open: 25 outlines in 1500 that Ughi shows on open ground stand because the woodcut hides their stretch; 31 outlines off Ettling’s sheet in c. 1863 and 16 off Baedeker’s in 1913 stay unchecked; the 1846 tolerance of 30 m keeps outlines inside garden blocks narrower than about 60 m.",
+   "changes": [
+    [
+     "osm-20804210-f6726d0537930a01",
+     "1500–1846",
+     "11 m atlas-modern-massing ··DC·· (2 parts)",
+     "absent"
+    ],
+    [
+     "osm-23827960-070a460089f3ab14",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-23827960-070a460089f3ab14",
+     "c1729–c1886",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-23827960-070a460089f3ab14",
+     "1913",
+     "5 m atlas-modern-massing ··DC··",
+     "absent"
+    ],
+    [
+     "osm-23827960-c52645f0e9d6d07d",
+     "c1729–1913",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-1913-independent-final-recheck.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "giudecca",
+   "outcome": "applied",
+   "detail": "In part. The Zitelle outline stands at the 16.01 m CTRN eaves of its hospice wings (records 2813309, 2812329, 2813310), height C, with the mask’s grade record. Not applied: splitting out the church body and dome. OpenStreetMap and the provincial layer map the complex as one polygon, the Palladio Museum catalogue holds no survey, and ARPAV’s CTRN service, which holds the body’s polygon (record 2813366), refused connections on 29 November 2026, so the roof stays D (F-GIU, docs/period-city.md#giudecca-period-mask, Open).",
+   "changes": [
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "c1729–1913",
+     "7.63 m period-city-event CCCCCC e3",
+     "16.01 m period-city-event CCCDCB gz2"
+    ],
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "1997",
+     "7.63 m period-city-1997 CCCCCC y5",
+     "16.01 m period-city-1997 CCCDCB gz3"
+    ],
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "today",
+     "7.63 m period-city-today CBCCCC t1",
+     "16.01 m period-city-today CBCDCB gz4"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-1913-independent-final-recheck.json",
+   "entry": "bakeCorrections[1]",
+   "cause": "giudecca",
+   "outcome": "applied",
+   "detail": "The two walls take the mask’s grade records against the 1911 Tardivo photoplan: osm-7914047330-35bd0b5c95612dd8 footprint and height C (CTRN 23.06 m carried back), osm-6180992802-b899c5e9d7b436e1 footprint and height D.",
+   "changes": [
+    [
+     "osm-6180992802-b899c5e9d7b436e1",
+     "1913",
+     "33 m period-city-typology CCCCDD k5",
+     "33 m period-city-typology CDDCDD gz1"
+    ],
+    [
+     "osm-7914047330-35bd0b5c95612dd8",
+     "1913",
+     "23.06 m period-city-typology CCCCDD k2",
+     "23.06 m period-city-typology CCCCDD gz0"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-1913-independent-final-recheck.json",
+   "entry": "bakeCorrections[2]",
+   "cause": "giudecca",
+   "outcome": "applied",
+   "detail": "The period mask checks the outlines against each edition’s registered plan and retires those on open ground, with the bunker, boat store, greenhouse and held-wall decisions (heldOutlines). Not applied, as F-GIU records them open: 25 outlines in 1500 that Ughi shows on open ground stand because the woodcut hides their stretch; 31 outlines off Ettling’s sheet in c. 1863 and 16 off Baedeker’s in 1913 stay unchecked; the 1846 tolerance of 30 m keeps outlines inside garden blocks narrower than about 60 m.",
+   "changes": [
+    [
+     "osm-1388412270-f17c4cb851aa0d92",
+     "1846",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-1388413220-c15482248d960440",
+     "c1886",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-1388413220-c15482248d960440",
+     "1913",
+     "10.5 m atlas-modern-massing ··DC··",
+     "absent"
+    ],
+    [
+     "osm-1388413220-d1b4dc2e316ea2c8",
+     "c1886",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-1388413220-d1b4dc2e316ea2c8",
+     "1913",
+     "10.5 m atlas-modern-massing ··DC··",
+     "absent"
+    ],
+    [
+     "osm-20804210-f6726d0537930a01",
+     "1500–1846",
+     "11 m atlas-modern-massing ··DC·· (2 parts)",
+     "absent"
+    ],
+    [
+     "osm-23827960-070a460089f3ab14",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-23827960-070a460089f3ab14",
+     "c1729–c1886",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-23827960-070a460089f3ab14",
+     "1913",
+     "5 m atlas-modern-massing ··DC··",
+     "absent"
+    ],
+    [
+     "osm-23827960-c52645f0e9d6d07d",
+     "c1729–1913",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-7917867142-19c04422da87f907",
+     "1913",
+     "11.6 m atlas-modern-massing ··DC··",
+     "absent"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-1997-independent-final-recheck.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "giudecca",
+   "outcome": "applied",
+   "detail": "In part. The Zitelle outline stands at the 16.01 m CTRN eaves of its hospice wings (records 2813309, 2812329, 2813310), height C, with the mask’s grade record. Not applied: splitting out the church body and dome. OpenStreetMap and the provincial layer map the complex as one polygon, the Palladio Museum catalogue holds no survey, and ARPAV’s CTRN service, which holds the body’s polygon (record 2813366), refused connections on 29 November 2026, so the roof stays D (F-GIU, docs/period-city.md#giudecca-period-mask, Open).",
+   "changes": [
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "c1729–1913",
+     "7.63 m period-city-event CCCCCC e3",
+     "16.01 m period-city-event CCCDCB gz2"
+    ],
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "1997",
+     "7.63 m period-city-1997 CCCCCC y5",
+     "16.01 m period-city-1997 CCCDCB gz3"
+    ],
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "today",
+     "7.63 m period-city-today CBCCCC t1",
+     "16.01 m period-city-today CBCDCB gz4"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-1997-independent-final-recheck.json",
+   "entry": "bakeCorrections[1]",
+   "cause": "giudecca",
+   "outcome": "already-applied",
+   "detail": "PR #296, without a bake: all 93 of the 1997 Giudecca buildings in data/giudecca-1997.json stand to their eaves under a flat roof cap, with height and roof C (scripts/giudecca_1997.py, building_heights).",
+   "changes": []
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-1997-independent-final-recheck.json",
+   "entry": "bakeCorrections[2]",
+   "cause": "giudecca",
+   "outcome": "already-applied",
+   "detail": "PR #296, without a bake: all 93 of the 1997 Giudecca buildings in data/giudecca-1997.json stand to their eaves under a flat roof cap, with height and roof C (scripts/giudecca_1997.py, building_heights).",
+   "changes": []
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-c1729-independent-final-recheck.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "giudecca",
+   "outcome": "applied",
+   "detail": "In part. The Zitelle outline stands at the 16.01 m CTRN eaves of its hospice wings (records 2813309, 2812329, 2813310), height C, with the mask’s grade record. Not applied: splitting out the church body and dome. OpenStreetMap and the provincial layer map the complex as one polygon, the Palladio Museum catalogue holds no survey, and ARPAV’s CTRN service, which holds the body’s polygon (record 2813366), refused connections on 29 November 2026, so the roof stays D (F-GIU, docs/period-city.md#giudecca-period-mask, Open).",
+   "changes": [
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "c1729–1913",
+     "7.63 m period-city-event CCCCCC e3",
+     "16.01 m period-city-event CCCDCB gz2"
+    ],
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "1997",
+     "7.63 m period-city-1997 CCCCCC y5",
+     "16.01 m period-city-1997 CCCDCB gz3"
+    ],
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "today",
+     "7.63 m period-city-today CBCCCC t1",
+     "16.01 m period-city-today CBCDCB gz4"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-c1729-independent-final-recheck.json",
+   "entry": "bakeCorrections[1]",
+   "cause": "giudecca",
+   "outcome": "applied",
+   "detail": "The period mask checks the outlines against each edition’s registered plan and retires those on open ground, with the bunker, boat store, greenhouse and held-wall decisions (heldOutlines). Not applied, as F-GIU records them open: 25 outlines in 1500 that Ughi shows on open ground stand because the woodcut hides their stretch; 31 outlines off Ettling’s sheet in c. 1863 and 16 off Baedeker’s in 1913 stay unchecked; the 1846 tolerance of 30 m keeps outlines inside garden blocks narrower than about 60 m.",
+   "changes": [
+    [
+     "osm-20804210-f6726d0537930a01",
+     "1500–1846",
+     "11 m atlas-modern-massing ··DC·· (2 parts)",
+     "absent"
+    ],
+    [
+     "osm-23827960-070a460089f3ab14",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-23827960-070a460089f3ab14",
+     "c1729–c1886",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-23827960-070a460089f3ab14",
+     "1913",
+     "5 m atlas-modern-massing ··DC··",
+     "absent"
+    ],
+    [
+     "osm-23827960-c52645f0e9d6d07d",
+     "c1729–1913",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-c1863-independent-final-recheck.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "giudecca",
+   "outcome": "applied",
+   "detail": "In part. The Zitelle outline stands at the 16.01 m CTRN eaves of its hospice wings (records 2813309, 2812329, 2813310), height C, with the mask’s grade record. Not applied: splitting out the church body and dome. OpenStreetMap and the provincial layer map the complex as one polygon, the Palladio Museum catalogue holds no survey, and ARPAV’s CTRN service, which holds the body’s polygon (record 2813366), refused connections on 29 November 2026, so the roof stays D (F-GIU, docs/period-city.md#giudecca-period-mask, Open).",
+   "changes": [
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "c1729–1913",
+     "7.63 m period-city-event CCCCCC e3",
+     "16.01 m period-city-event CCCDCB gz2"
+    ],
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "1997",
+     "7.63 m period-city-1997 CCCCCC y5",
+     "16.01 m period-city-1997 CCCDCB gz3"
+    ],
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "today",
+     "7.63 m period-city-today CBCCCC t1",
+     "16.01 m period-city-today CBCDCB gz4"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-c1863-independent-final-recheck.json",
+   "entry": "bakeCorrections[1]",
+   "cause": "giudecca",
+   "outcome": "applied",
+   "detail": "The period mask checks the outlines against each edition’s registered plan and retires those on open ground, with the bunker, boat store, greenhouse and held-wall decisions (heldOutlines). Not applied, as F-GIU records them open: 25 outlines in 1500 that Ughi shows on open ground stand because the woodcut hides their stretch; 31 outlines off Ettling’s sheet in c. 1863 and 16 off Baedeker’s in 1913 stay unchecked; the 1846 tolerance of 30 m keeps outlines inside garden blocks narrower than about 60 m.",
+   "changes": [
+    [
+     "osm-23827960-070a460089f3ab14",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-23827960-070a460089f3ab14",
+     "c1729–c1886",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-23827960-070a460089f3ab14",
+     "1913",
+     "5 m atlas-modern-massing ··DC··",
+     "absent"
+    ],
+    [
+     "osm-23827960-c52645f0e9d6d07d",
+     "c1729–1913",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-c1886-independent-final-recheck.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "giudecca",
+   "outcome": "applied",
+   "detail": "In part. The Zitelle outline stands at the 16.01 m CTRN eaves of its hospice wings (records 2813309, 2812329, 2813310), height C, with the mask’s grade record. Not applied: splitting out the church body and dome. OpenStreetMap and the provincial layer map the complex as one polygon, the Palladio Museum catalogue holds no survey, and ARPAV’s CTRN service, which holds the body’s polygon (record 2813366), refused connections on 29 November 2026, so the roof stays D (F-GIU, docs/period-city.md#giudecca-period-mask, Open).",
+   "changes": [
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "c1729–1913",
+     "7.63 m period-city-event CCCCCC e3",
+     "16.01 m period-city-event CCCDCB gz2"
+    ],
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "1997",
+     "7.63 m period-city-1997 CCCCCC y5",
+     "16.01 m period-city-1997 CCCDCB gz3"
+    ],
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "today",
+     "7.63 m period-city-today CBCCCC t1",
+     "16.01 m period-city-today CBCDCB gz4"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-c1886-independent-final-recheck.json",
+   "entry": "bakeCorrections[1]",
+   "cause": "giudecca",
+   "outcome": "applied",
+   "detail": "The period mask checks the outlines against each edition’s registered plan and retires those on open ground, with the bunker, boat store, greenhouse and held-wall decisions (heldOutlines). Not applied, as F-GIU records them open: 25 outlines in 1500 that Ughi shows on open ground stand because the woodcut hides their stretch; 31 outlines off Ettling’s sheet in c. 1863 and 16 off Baedeker’s in 1913 stay unchecked; the 1846 tolerance of 30 m keeps outlines inside garden blocks narrower than about 60 m.",
+   "changes": [
+    [
+     "osm-20804210-f6726d0537930a01",
+     "1500–1846",
+     "11 m atlas-modern-massing ··DC·· (2 parts)",
+     "absent"
+    ],
+    [
+     "osm-23827960-070a460089f3ab14",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-23827960-070a460089f3ab14",
+     "c1729–c1886",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-23827960-070a460089f3ab14",
+     "1913",
+     "5 m atlas-modern-massing ··DC··",
+     "absent"
+    ],
+    [
+     "osm-23827960-c52645f0e9d6d07d",
+     "c1729–1913",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-today-independent-final-recheck.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "giudecca",
+   "outcome": "applied",
+   "detail": "In part. The Zitelle outline stands at the 16.01 m CTRN eaves of its hospice wings (records 2813309, 2812329, 2813310), height C, with the mask’s grade record. Not applied: splitting out the church body and dome. OpenStreetMap and the provincial layer map the complex as one polygon, the Palladio Museum catalogue holds no survey, and ARPAV’s CTRN service, which holds the body’s polygon (record 2813366), refused connections on 29 November 2026, so the roof stays D (F-GIU, docs/period-city.md#giudecca-period-mask, Open).",
+   "changes": [
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "c1729–1913",
+     "7.63 m period-city-event CCCCCC e3",
+     "16.01 m period-city-event CCCDCB gz2"
+    ],
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "1997",
+     "7.63 m period-city-1997 CCCCCC y5",
+     "16.01 m period-city-1997 CCCDCB gz3"
+    ],
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "today",
+     "7.63 m period-city-today CBCCCC t1",
+     "16.01 m period-city-today CBCDCB gz4"
+    ]
+   ]
+  },
+  {
+   "source": "Coordinator, 29 November 2026 (docs/period-city.md#giudecca-period-mask, Open: Ponds)",
+   "entry": "garden ponds",
+   "cause": "giudecca",
+   "outcome": "applied",
+   "detail": "The city-water and city-quays layers (src/city-style.js) and the shore tiles (scripts/shore-tiles.mjs) leave out the two modern garden ponds, OSM 1232459025 and 1232459031, in every edition before Today.",
    "changes": []
   },
   {
@@ -1069,6 +3392,12 @@
    "outcome": "applied",
    "detail": "scripts/period_city/modern.py (roofed_parts): a wall whose height is an OpenStreetMap total height, other than a tower or church, takes the eaves of the CTRN record that covers more than half of it where the tag exceeds them by more than 1 m and at most 5 m, one component per record, without changing the block and type medians. 11 components in Today and 1997, three of them palace pieces, and their carry-backs; osm-4501127340-01e4168cbb179e9d falls below 20 m, so in 1846–1913 its 1808 parcel epfl1808-6906 stands in its place. Not applied: 47 churches and towers whose tag exceeds a covering record by 1–5 m, because their tag describes a crown, dome or tower top above the surveyed nave eaves and several carry landmark models; and walls whose tag is lower than the covering record, which is not this cause.",
    "changes": [
+    [
+     "block-giudecca-san-biagio-east-frontage-block-1500",
+     "1500",
+     "6.2 m period-city-blocks CCCCCC b9 (2 parts)",
+     "6.2 m period-city-blocks CCCCCC b9 (outline changed)"
+    ],
     [
      "epfl1808-6906",
      "1846–1913",
@@ -1679,12 +4008,6 @@
     "off the register land: kept by the storey-rule exceptions (held); F-GIU’s held outlines decide it"
    ],
    [
-    "osm-20804210-f6726d0537930a01",
-    "1500",
-    "11 m atlas-modern-massing, grades ··DC··",
-    "off the register land: kept by the storey-rule exceptions (held); F-GIU’s held outlines decide it"
-   ],
-   [
     "osm-19269730-f84b955786ac1f67",
     "c1729",
     "5 m atlas-modern-massing, grades ··DC··",
@@ -1692,12 +4015,6 @@
    ],
    [
     "osm-20804210-9012c7bd7c0d2a73",
-    "c1729",
-    "11 m atlas-modern-massing, grades ··DC··",
-    "off the register land: kept by the storey-rule exceptions (held); F-GIU’s held outlines decide it"
-   ],
-   [
-    "osm-20804210-f6726d0537930a01",
     "c1729",
     "11 m atlas-modern-massing, grades ··DC··",
     "off the register land: kept by the storey-rule exceptions (held); F-GIU’s held outlines decide it"
@@ -1716,12 +4033,6 @@
    ],
    [
     "osm-20804210-9012c7bd7c0d2a73",
-    "1846",
-    "11 m atlas-modern-massing, grades ··DC··",
-    "off the register land: kept by the storey-rule exceptions (held); F-GIU’s held outlines decide it"
-   ],
-   [
-    "osm-20804210-f6726d0537930a01",
     "1846",
     "11 m atlas-modern-massing, grades ··DC··",
     "off the register land: kept by the storey-rule exceptions (held); F-GIU’s held outlines decide it"
@@ -1748,18 +4059,6 @@
     "osm-1388412270-f17c4cb851aa0d92",
     "1913",
     "8 m atlas-modern-massing, grades ··DC··",
-    "off the register land: kept by the storey-rule exceptions (giudecca-1913-disposition)"
-   ],
-   [
-    "osm-1388413220-c15482248d960440",
-    "1913",
-    "10.5 m atlas-modern-massing, grades ··DC··",
-    "off the register land: kept by the storey-rule exceptions (giudecca-1913-disposition)"
-   ],
-   [
-    "osm-1388413220-d1b4dc2e316ea2c8",
-    "1913",
-    "10.5 m atlas-modern-massing, grades ··DC··",
     "off the register land: kept by the storey-rule exceptions (giudecca-1913-disposition)"
    ],
    [
@@ -1941,18 +4240,6 @@
     "1913",
     "11 m atlas-modern-massing, grades CDDDDD",
     "whole-wall audit (block) that describes the massing"
-   ],
-   [
-    "osm-23827960-070a460089f3ab14",
-    "1913",
-    "5 m atlas-modern-massing, grades ··DC··",
-    "off the register land: kept by the storey-rule exceptions (giudecca-1913-disposition)"
-   ],
-   [
-    "osm-7917867142-19c04422da87f907",
-    "1913",
-    "11.6 m atlas-modern-massing, grades ··DC··",
-    "off the register land: kept by the storey-rule exceptions (giudecca-1913-disposition)"
    ],
    [
     "osm-8154422202-d4c62db875f9a624",
