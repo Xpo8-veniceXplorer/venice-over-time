@@ -628,9 +628,11 @@ test('every early row names its extent, owner and geometry and derives its event
     const events = []
     const { blocks, canals } = exports[row.eraId] ?? { blocks: { features: [] }, canals: { features: [] } }
     for (const { properties } of blocks.features) {
-      if (properties.area !== row.areaId || !['roof-unit', 'open-plot'].includes(properties.kind)) continue
-      grades.push(blocks.profiles[properties.setting][properties.kind === 'open-plot' ? 'plotGrades' : 'grades'])
+      if (properties.area !== row.areaId) continue
+      // Block groups carry the events of their open plots.
       events.push(...properties.events ?? [])
+      if (!['roof-unit', 'open-plot'].includes(properties.kind)) continue
+      grades.push(blocks.profiles[properties.setting][properties.kind === 'open-plot' ? 'plotGrades' : 'grades'])
     }
     for (const { properties } of canals.features) {
       if (!properties.event || !eventAreas.get(properties.event).includes(row.areaId)) continue

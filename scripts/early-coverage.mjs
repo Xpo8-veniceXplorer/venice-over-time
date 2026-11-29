@@ -142,6 +142,9 @@ function addGrades(row, grades, key) {
 
 const periodCity = new URL('../data/period-city/', import.meta.url)
 const readExport = file => JSON.parse(gunzipSync(readFileSync(new URL(file, periodCity))).toString('utf8'))
+const blockEditions = ['c1200', 'c1346']
+const medievalInputs = ['events.json', ...blockEditions.flatMap(eraId => [`blocks-${eraId}.geojson.gz`, `canals-${eraId}.geojson.gz`])]
+  .map(file => new URL(file, periodCity).pathname)
 
 // The houses, open plots and canals that src/early-block-groups.js draws in c. 1200 and c. 1346. Houses and plots
 // name their area. A canal filled after the edition takes the areas of its event in the register of dated changes.
@@ -149,7 +152,7 @@ const readExport = file => JSON.parse(gunzipSync(readFileSync(new URL(file, peri
 function addMedievalBlocks(byKey) {
   const register = JSON.parse(readFileSync(new URL('events.json', periodCity), 'utf8'))
   const eventAreas = new Map(register.events.map(event => [event.id, event.area]))
-  for (const eraId of ['c1200', 'c1346']) {
+  for (const eraId of blockEditions) {
     const blocks = readExport(`blocks-${eraId}.geojson.gz`)
     const canals = readExport(`canals-${eraId}.geojson.gz`)
     function rowFor(area, id) {
@@ -158,12 +161,15 @@ function addMedievalBlocks(byKey) {
       return row
     }
     for (const { properties } of blocks.features) {
+      // An open plot records its events on its block group, so every record with events contributes them.
+      if (properties.events) {
+        rowFor(properties.area, properties.id).eventIds.push(...properties.events.map(id => 'period-city-' + id))
+      }
       if (properties.kind !== 'roof-unit' && properties.kind !== 'open-plot') continue
       const profile = blocks.profiles[properties.setting]
       if (!profile) throw new Error('Missing block profile: ' + properties.id)
-      const row = rowFor(properties.area, properties.id)
-      addGrades(row, properties.kind === 'open-plot' ? profile.plotGrades : profile.grades, properties.id)
-      row.eventIds.push(...(properties.events ?? []).map(id => 'period-city-' + id))
+      addGrades(rowFor(properties.area, properties.id),
+        properties.kind === 'open-plot' ? profile.plotGrades : profile.grades, properties.id)
     }
     for (const { properties } of canals.features) {
       if (!properties.event) continue
@@ -301,9 +307,11 @@ export function earlyCoveragePlugin() {
     },
     configureServer(server) {
       let combined, early
-      server.watcher.add([districtDirectory.pathname, publicationFile.pathname])
+      server.watcher.add([districtDirectory.pathname, publicationFile.pathname, ...medievalInputs])
       server.watcher.on('all', (_event, file) => {
-        if (file.startsWith(districtDirectory.pathname) || file === publicationFile.pathname) combined = undefined
+        // The medieval exports and the register feed the early rows, so both inventories are rebuilt.
+        if (medievalInputs.includes(file)) early = combined = undefined
+        else if (file.startsWith(districtDirectory.pathname) || file === publicationFile.pathname) combined = undefined
       })
       server.middlewares.use((req, res, next) => {
         const path = req.url?.slice(1).split('?')[0]
