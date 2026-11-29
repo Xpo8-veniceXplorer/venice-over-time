@@ -61,14 +61,14 @@
   },
   "san-marco/1846": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check · San Marco (Claude)",
+      "status": "passed",
+      "reviewer": "Independent final re-check after I5 · San Marco (Claude)",
       "date": "2026-11-29",
       "note": {
-        "en": "The Mint and the other 25 parcel slivers cut by kept walls are gone, the 31 remnants that stand say they draw part of their parcel, and the 20 parcels the register names as theatres or other public buildings draw no house façade and grade their placeholder height D. 76 of the 77 kept walls now carry their 1808 or Today heights with C grades, but the held wall at Campo San Gallo still shows the district record’s D height, appearance and date, which needs the next bake. The San Giorgio bell tower is still the 71 m modern block, and its card grades that height C although the 1970 survey puts the roof seat at about 56 m; F-CS’s records from PR #286 replace it when I3 bakes the 1970 model.",
-        "it": "La Zecca e le altre 25 schegge di particelle tagliate dai muri conservati sono state rimosse, i 31 resti ancora presenti dichiarano di disegnare parte della loro particella, e le 20 particelle che il registro indica come teatri o altri edifici pubblici non hanno facciata d’abitazione e danno grado D alla loro altezza provvisoria. 76 dei 77 muri conservati hanno ora le altezze del 1808 o attuali con gradi C, ma il muro vincolato di Campo San Gallo mostra ancora altezza, aspetto e data D della scheda di quartiere, il che richiede la prossima rielaborazione. Il campanile di San Giorgio è ancora il blocco moderno di 71 m, e la sua scheda dà a quell’altezza grado C sebbene il rilievo del 1970 collochi l’imposta della copertura a circa 56 m; i dati di F-CS della PR #286 lo sostituiscono quando I3 incorporerà il modello del 1970."
+        "en": "San Moisè’s nave stands at its CTRN eaves of 19.73 m, San Fantin’s body at 15.5 m, La Fenice’s west stage range at 28 m under its 3.4 m single-pitch roof and the Calle Larga tower part at its CTRN eaves of 20.53 m. Each card calls the present eaves an estimate for this edition, graded C, with the rebuilding dates or the lack of any dated source. The same-cause San Fantin part stands at 17 m under its 1 m roof, graded C, and the kept walls and the Doge’s Palace are unchanged in height and form by I5.",
+        "it": "La navata di San Moisè è alla gronda CTRN di 19,73 m, il corpo di San Fantin a 15,5 m, il corpo occidentale della scena della Fenice a 28 m sotto il suo tetto a una falda di 3,4 m e la parte a torre di Calle Larga alla gronda CTRN di 20,53 m. Ogni scheda chiama la gronda attuale una stima per questa edizione, di grado C, con le date di ricostruzione o l’assenza di fonti datate. La parte di San Fantin con la stessa causa è a 17 m sotto il suo tetto di 1 m, di grado C, e I5 non ha cambiato altezza e forma dei muri mantenuti né di Palazzo Ducale."
       },
-      "record": "/reviews/district-audits/san-marco-1846-independent-final-recheck.json"
+      "record": "/reviews/district-audits/san-marco-1846-independent-final-recheck-i5.json"
     }
   },
   "cannaregio/1846": {
@@ -266,13 +266,13 @@
   "san-marco/1500": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent final re-check · San Marco (Claude)",
+      "reviewer": "Independent final re-check after I5 · San Marco (Claude)",
       "date": "2026-11-29",
       "note": {
-        "en": "The 14 lost buildings traced for 1500 now close the old south side of the Piazza and the Piazzetta front: they follow di Lenardo et al. (2025, fig. 1) and the Libreria zone plan, the fig. 1 registration re-fits to a 0.49 m residual, and the theatre halls, San Giorgio proxies and kept parcel walls follow the pipeline. Four walls kept for a roof fitting, a hold, a finish record or a frontage still show the district record’s D height and date, and two stand at heights their own other editions contradict, which needs the next bake. The strip behind the old south side and a court behind the Piazzetta inns stay open where the woodcut shows roofs, and the reader now says so.",
-        "it": "I 14 edifici scomparsi ricostruiti per il 1500 chiudono ora il vecchio lato sud della Piazza e il fronte della Piazzetta: seguono di Lenardo et al. (2025, fig. 1) e la pianta delle zone della Libreria, la georeferenziazione della fig. 1 si ricalcola con un residuo di 0,49 m, e le sale teatrali, le approssimazioni di San Giorgio e i muri conservati delle particelle seguono la procedura. Quattro muri conservati per un comignolo, un vincolo, un riscontro sulla finitura o un fronte mostrano ancora altezza e data D della scheda di quartiere, e due hanno altezze smentite dalle loro altre edizioni, il che richiede la prossima rielaborazione. La fascia dietro il vecchio lato sud e una corte dietro le osterie della Piazzetta restano scoperte dove la xilografia mostra tetti, e ora la scheda lo dichiara."
+        "en": "San Moisè’s nave and San Fantin’s body now stand at 9 m, the atlas type for parish churches of the eleventh to thirteenth centuries, graded C, and their cards say the medieval churches stood in 1500; the kept walls and the Doge’s Palace are unchanged by I5. The same cause still fails and needs a re-bake. The other parts of both present churches stand in 1500 at their present heights, among them San Fantin’s part osm-1388006700-1e515ed130c061b1 at 17 m and San Moisè’s 26 m front, with cards that assume they persisted although the churches date from 1507–1564 and 1632, so each 9 m nave sits inside a taller later shell.",
+        "it": "La navata di San Moisè e il corpo di San Fantin sono ora a 9 m, il tipo dell’atlante per le chiese parrocchiali dei secoli XI–XIII, con grado C, e le loro schede dicono che nel 1500 sorgevano le chiese medievali; I5 non ha cambiato i muri mantenuti né Palazzo Ducale. Non regge ancora la stessa causa, che richiede una nuova rielaborazione. Le altre parti di entrambe le chiese attuali sono nel 1500 alle altezze odierne, fra cui la parte di San Fantin osm-1388006700-1e515ed130c061b1 a 17 m e la fronte di 26 m di San Moisè, con schede che le suppongono rimaste benché le chiese risalgano al 1507–1564 e al 1632, perciò ogni navata di 9 m sta dentro un involucro più alto e più tardo."
       },
-      "record": "/reviews/district-audits/san-marco-1500-independent-final-recheck.json"
+      "record": "/reviews/district-audits/san-marco-1500-independent-final-recheck-i5.json"
     }
   },
   "giudecca/today": {
@@ -779,14 +779,14 @@
   },
   "san-marco/1997": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent landmark review · Palazzo Ducale (Claude)",
+      "status": "passed",
+      "reviewer": "Independent final re-check after I5 · San Marco (Claude)",
       "date": "2026-11-29",
       "note": {
-        "en": "The Doge’s Palace fails in all eight editions from 1500 to Today. From 1500 to 1913 the Piazzetta and canal wings are drawn at 9.3–12.4 m and leave 29% of the outline open, although the CTRN survey measures the eaves at 26.29 m and the views of 1496–1743 show the arcaded Piazzetta wing at full height. In every edition the wings show a plastered window grid under clay tiles, whereas the basin and Piazzetta fronts have the arcade, loggia and pink and white lozenge-patterned wall and the wings are roofed in lead. Correcting the drawn palace needs the next bake.",
-        "it": "Palazzo Ducale non supera la verifica in nessuna delle otto edizioni, dal 1500 a oggi. Dal 1500 al 1913 le ali sulla Piazzetta e sul rio sono disegnate a 9,3–12,4 m e lasciano scoperto il 29% della sagoma, benché il rilievo CTRN misuri la gronda a 26,29 m e le vedute del 1496–1743 mostrino l’ala porticata sulla Piazzetta a piena altezza. In ogni edizione le ali mostrano una griglia di finestre su intonaco sotto tegole in laterizio, mentre i prospetti sul bacino e sulla Piazzetta hanno il portico, la loggia e il paramento a losanghe bianche e rosa e le ali sono coperte di piombo. Correggere il palazzo disegnato richiede la prossima rigenerazione."
+        "en": "San Moisè’s nave and the Calle Larga tower part stand at their CTRN eaves of 19.73 and 20.53 m and San Fantin’s body at 15.5 m, each under its tagged roof, graded C. La Fenice’s west stage range stands as an open perimeter without a roof, a reading the theatre’s history and the orthophotos of 1996 and 1998 support and post-1997.json leaves open, with its walls at the modern eaves estimate of 28 m from OpenStreetMap, since no source records their height after the fire; height and roof are graded C. The same-cause San Fantin part stands at 17 m under its 1 m roof, and the kept walls and the Doge’s Palace are unchanged by I5.",
+        "it": "La navata di San Moisè e la parte a torre di Calle Larga sono alle gronde CTRN di 19,73 e 20,53 m e il corpo di San Fantin a 15,5 m, ciascuno sotto il proprio tetto indicato, di grado C. Il corpo occidentale della scena della Fenice è un perimetro aperto senza tetto, una lettura che la storia del teatro e le ortofoto del 1996 e del 1998 sostengono e che post-1997.json lascia aperta, con i muri alla stima moderna della gronda di 28 m da OpenStreetMap, poiché nessuna fonte ne registra l’altezza dopo l’incendio; altezza e copertura hanno grado C. La parte di San Fantin con la stessa causa è a 17 m sotto il suo tetto di 1 m, e I5 non ha cambiato i muri mantenuti né Palazzo Ducale."
       },
-      "record": "/reviews/district-audits/san-marco-doges-palace-review.json"
+      "record": "/reviews/district-audits/san-marco-1997-independent-final-recheck-i5.json"
     }
   },
   "santa-croce/1997": {
@@ -1095,14 +1095,14 @@
       }
     },
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check · San Marco (Claude)",
+      "status": "passed",
+      "reviewer": "Independent final re-check after I5 · San Marco (Claude)",
       "date": "2026-11-29",
       "note": {
-        "en": "The Libreria component over the old Mint parcel now stands at the 16.32 m survey height with the Libreria’s 1537–1588 date at B, and 75 of the 79 kept walls follow the pipeline; the two San Giorgio tower walls keep their card’s massing with height D. The held wall at Campo San Gallo and the Ala Napoleonica wall kept for the 1913 relief still show the district record’s D height, appearance and date, which needs the next bake. The rebuilt Campanile and the Fondaco’s survey height still hold.",
-        "it": "La parte della Libreria sulla particella della vecchia Zecca ha ora l’altezza rilevata di 16,32 m e la data della Libreria, 1537–1588, con grado B, e 75 dei 79 muri conservati seguono la procedura; i due muri del campanile di San Giorgio mantengono la volumetria della loro scheda con altezza D. Il muro vincolato di Campo San Gallo e il muro dell’Ala Napoleonica conservato per il rilievo del 1913 mostrano ancora altezza, aspetto e data D della scheda di quartiere, il che richiede la prossima rielaborazione. Il Campanile ricostruito e l’altezza rilevata del Fondaco restano validi."
+        "en": "San Moisè’s nave stands at its CTRN eaves of 19.73 m, San Fantin’s body at 15.5 m, La Fenice’s west stage range at 28 m under its 3.4 m single-pitch roof and the Calle Larga tower part at its CTRN eaves of 20.53 m. Each card calls the present eaves an estimate for this edition, graded C, with the rebuilding dates or the lack of any dated source. The same-cause San Fantin part stands at 17 m under its 1 m roof, graded C, and the kept walls and the Doge’s Palace are unchanged in height and form by I5.",
+        "it": "La navata di San Moisè è alla gronda CTRN di 19,73 m, il corpo di San Fantin a 15,5 m, il corpo occidentale della scena della Fenice a 28 m sotto il suo tetto a una falda di 3,4 m e la parte a torre di Calle Larga alla gronda CTRN di 20,53 m. Ogni scheda chiama la gronda attuale una stima per questa edizione, di grado C, con le date di ricostruzione o l’assenza di fonti datate. La parte di San Fantin con la stessa causa è a 17 m sotto il suo tetto di 1 m, di grado C, e I5 non ha cambiato altezza e forma dei muri mantenuti né di Palazzo Ducale."
       },
-      "record": "/reviews/district-audits/san-marco-1913-independent-final-recheck.json"
+      "record": "/reviews/district-audits/san-marco-1913-independent-final-recheck-i5.json"
     }
   },
   "san-polo/1997": {
@@ -1293,50 +1293,50 @@
   },
   "san-marco/c1729": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check · San Marco (Claude)",
+      "status": "passed",
+      "reviewer": "Independent final re-check after I5 · San Marco (Claude)",
       "date": "2026-11-29",
       "note": {
-        "en": "Sansovino’s San Geminiano now closes the west end of the Piazza between the Procuratie wings, at the heights scaled from Canaletto and with its dome recorded as undrawn, and the four Terranova granaries stand on the basin. The Teatro San Benedetto hall gives way to a site locator, and 115 of the 117 kept walls, including the Rialto wall of the sample, now carry their 1808 or Today heights with C grades. Two walls kept for a hold and a frontage, at Campo San Gallo and in the San Luca lanes, still show the district record’s D height and date, which needs the next bake.",
-        "it": "Il San Geminiano di Sansovino chiude ora il lato occidentale della Piazza tra le ali delle Procuratie, alle altezze desunte da Canaletto e con la cupola dichiarata non disegnata, e i quattro granai di Terranova sorgono sul bacino. La sala del Teatro San Benedetto lascia il posto a un indicatore del sito, e 115 dei 117 muri conservati, compreso il muro di Rialto del campione, hanno ora le altezze del 1808 o attuali con gradi C. Due muri conservati per un vincolo e per un fronte, a Campo San Gallo e nelle calli di San Luca, mostrano ancora altezza e data D della scheda di quartiere, il che richiede la prossima rielaborazione."
+        "en": "San Moisè’s nave stands at its CTRN eaves of 19.73 m, San Fantin’s body at 15.5 m and the Calle Larga tower part at its CTRN eaves of 20.53 m, each under its tagged roof. Each card calls the present eaves an estimate for this edition, graded C, with the rebuilding dates or the lack of any dated source. The same-cause San Fantin part stands at 17 m under its 1 m roof, graded C, and the kept walls and the Doge’s Palace are unchanged in height and form by I5.",
+        "it": "La navata di San Moisè è alla gronda CTRN di 19,73 m, il corpo di San Fantin a 15,5 m e la parte a torre di Calle Larga alla gronda CTRN di 20,53 m, ciascuna sotto il proprio tetto indicato. Ogni scheda chiama la gronda attuale una stima per questa edizione, di grado C, con le date di ricostruzione o l’assenza di fonti datate. La parte di San Fantin con la stessa causa è a 17 m sotto il suo tetto di 1 m, di grado C, e I5 non ha cambiato altezza e forma dei muri mantenuti né di Palazzo Ducale."
       },
-      "record": "/reviews/district-audits/san-marco-c1729-independent-final-recheck.json"
+      "record": "/reviews/district-audits/san-marco-c1729-independent-final-recheck-i5.json"
     }
   },
   "san-marco/c1863": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent landmark review · Palazzo Ducale (Claude)",
+      "status": "passed",
+      "reviewer": "Independent final re-check after I5 · San Marco (Claude)",
       "date": "2026-11-29",
       "note": {
-        "en": "The Doge’s Palace fails in all eight editions from 1500 to Today. From 1500 to 1913 the Piazzetta and canal wings are drawn at 9.3–12.4 m and leave 29% of the outline open, although the CTRN survey measures the eaves at 26.29 m and the views of 1496–1743 show the arcaded Piazzetta wing at full height. In every edition the wings show a plastered window grid under clay tiles, whereas the basin and Piazzetta fronts have the arcade, loggia and pink and white lozenge-patterned wall and the wings are roofed in lead. Correcting the drawn palace needs the next bake.",
-        "it": "Palazzo Ducale non supera la verifica in nessuna delle otto edizioni, dal 1500 a oggi. Dal 1500 al 1913 le ali sulla Piazzetta e sul rio sono disegnate a 9,3–12,4 m e lasciano scoperto il 29% della sagoma, benché il rilievo CTRN misuri la gronda a 26,29 m e le vedute del 1496–1743 mostrino l’ala porticata sulla Piazzetta a piena altezza. In ogni edizione le ali mostrano una griglia di finestre su intonaco sotto tegole in laterizio, mentre i prospetti sul bacino e sulla Piazzetta hanno il portico, la loggia e il paramento a losanghe bianche e rosa e le ali sono coperte di piombo. Correggere il palazzo disegnato richiede la prossima rigenerazione."
+        "en": "San Moisè’s nave stands at its CTRN eaves of 19.73 m, San Fantin’s body at 15.5 m, La Fenice’s west stage range at 28 m under its 3.4 m single-pitch roof and the Calle Larga tower part at its CTRN eaves of 20.53 m. Each card calls the present eaves an estimate for this edition, graded C, with the rebuilding dates or the lack of any dated source. The same-cause San Fantin part stands at 17 m under its 1 m roof, graded C, and the kept walls and the Doge’s Palace are unchanged in height and form by I5.",
+        "it": "La navata di San Moisè è alla gronda CTRN di 19,73 m, il corpo di San Fantin a 15,5 m, il corpo occidentale della scena della Fenice a 28 m sotto il suo tetto a una falda di 3,4 m e la parte a torre di Calle Larga alla gronda CTRN di 20,53 m. Ogni scheda chiama la gronda attuale una stima per questa edizione, di grado C, con le date di ricostruzione o l’assenza di fonti datate. La parte di San Fantin con la stessa causa è a 17 m sotto il suo tetto di 1 m, di grado C, e I5 non ha cambiato altezza e forma dei muri mantenuti né di Palazzo Ducale."
       },
-      "record": "/reviews/district-audits/san-marco-doges-palace-review.json"
+      "record": "/reviews/district-audits/san-marco-c1863-independent-final-recheck-i5.json"
     }
   },
   "san-marco/c1886": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent landmark review · Palazzo Ducale (Claude)",
+      "status": "passed",
+      "reviewer": "Independent final re-check after I5 · San Marco (Claude)",
       "date": "2026-11-29",
       "note": {
-        "en": "The Doge’s Palace fails in all eight editions from 1500 to Today. From 1500 to 1913 the Piazzetta and canal wings are drawn at 9.3–12.4 m and leave 29% of the outline open, although the CTRN survey measures the eaves at 26.29 m and the views of 1496–1743 show the arcaded Piazzetta wing at full height. In every edition the wings show a plastered window grid under clay tiles, whereas the basin and Piazzetta fronts have the arcade, loggia and pink and white lozenge-patterned wall and the wings are roofed in lead. Correcting the drawn palace needs the next bake.",
-        "it": "Palazzo Ducale non supera la verifica in nessuna delle otto edizioni, dal 1500 a oggi. Dal 1500 al 1913 le ali sulla Piazzetta e sul rio sono disegnate a 9,3–12,4 m e lasciano scoperto il 29% della sagoma, benché il rilievo CTRN misuri la gronda a 26,29 m e le vedute del 1496–1743 mostrino l’ala porticata sulla Piazzetta a piena altezza. In ogni edizione le ali mostrano una griglia di finestre su intonaco sotto tegole in laterizio, mentre i prospetti sul bacino e sulla Piazzetta hanno il portico, la loggia e il paramento a losanghe bianche e rosa e le ali sono coperte di piombo. Correggere il palazzo disegnato richiede la prossima rigenerazione."
+        "en": "San Moisè’s nave stands at its CTRN eaves of 19.73 m, San Fantin’s body at 15.5 m, La Fenice’s west stage range at 28 m under its 3.4 m single-pitch roof and the Calle Larga tower part at its CTRN eaves of 20.53 m. Each card calls the present eaves an estimate for this edition, graded C, with the rebuilding dates or the lack of any dated source. The same-cause San Fantin part stands at 17 m under its 1 m roof, graded C, and the kept walls and the Doge’s Palace are unchanged in height and form by I5.",
+        "it": "La navata di San Moisè è alla gronda CTRN di 19,73 m, il corpo di San Fantin a 15,5 m, il corpo occidentale della scena della Fenice a 28 m sotto il suo tetto a una falda di 3,4 m e la parte a torre di Calle Larga alla gronda CTRN di 20,53 m. Ogni scheda chiama la gronda attuale una stima per questa edizione, di grado C, con le date di ricostruzione o l’assenza di fonti datate. La parte di San Fantin con la stessa causa è a 17 m sotto il suo tetto di 1 m, di grado C, e I5 non ha cambiato altezza e forma dei muri mantenuti né di Palazzo Ducale."
       },
-      "record": "/reviews/district-audits/san-marco-doges-palace-review.json"
+      "record": "/reviews/district-audits/san-marco-c1886-independent-final-recheck-i5.json"
     }
   },
   "san-marco/today": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent landmark review · Palazzo Ducale (Claude)",
+      "status": "passed",
+      "reviewer": "Independent final re-check after I5 · San Marco (Claude)",
       "date": "2026-11-29",
       "note": {
-        "en": "The Doge’s Palace fails in all eight editions from 1500 to Today. From 1500 to 1913 the Piazzetta and canal wings are drawn at 9.3–12.4 m and leave 29% of the outline open, although the CTRN survey measures the eaves at 26.29 m and the views of 1496–1743 show the arcaded Piazzetta wing at full height. In every edition the wings show a plastered window grid under clay tiles, whereas the basin and Piazzetta fronts have the arcade, loggia and pink and white lozenge-patterned wall and the wings are roofed in lead. Correcting the drawn palace needs the next bake.",
-        "it": "Palazzo Ducale non supera la verifica in nessuna delle otto edizioni, dal 1500 a oggi. Dal 1500 al 1913 le ali sulla Piazzetta e sul rio sono disegnate a 9,3–12,4 m e lasciano scoperto il 29% della sagoma, benché il rilievo CTRN misuri la gronda a 26,29 m e le vedute del 1496–1743 mostrino l’ala porticata sulla Piazzetta a piena altezza. In ogni edizione le ali mostrano una griglia di finestre su intonaco sotto tegole in laterizio, mentre i prospetti sul bacino e sulla Piazzetta hanno il portico, la loggia e il paramento a losanghe bianche e rosa e le ali sono coperte di piombo. Correggere il palazzo disegnato richiede la prossima rigenerazione."
+        "en": "San Moisè’s nave and the Calle Larga tower part stand at their CTRN eaves of 19.73 and 20.53 m, San Fantin’s body at 15.5 m and La Fenice’s west stage range at 28 m, the last two from the tagged height less the tagged roof, graded C. Each stands under its tagged roof, so no wall rises to a total with another roof on top. The same-cause San Fantin part stands at 17 m under its 1 m roof, and the kept walls and the Doge’s Palace are unchanged by I5.",
+        "it": "La navata di San Moisè e la parte a torre di Calle Larga sono alle gronde CTRN di 19,73 e 20,53 m, il corpo di San Fantin a 15,5 m e il corpo occidentale della scena della Fenice a 28 m, gli ultimi due dall’altezza indicata meno il tetto indicato, di grado C. Ciascuno sta sotto il proprio tetto indicato, perciò nessun muro sale a un’altezza totale con un altro tetto sopra. La parte di San Fantin con la stessa causa è a 17 m sotto il suo tetto di 1 m, e I5 non ha cambiato i muri mantenuti né Palazzo Ducale."
       },
-      "record": "/reviews/district-audits/san-marco-doges-palace-review.json"
+      "record": "/reviews/district-audits/san-marco-today-independent-final-recheck-i5.json"
     }
   },
   "dorsoduro/c1200": {
