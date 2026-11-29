@@ -1,0 +1,468 @@
+{
+  "area": "giudecca",
+  "edition": "1500",
+  "key": "giudecca/1500",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final re-check after I5 · Giudecca (Claude)",
+  "date": "2026-11-29",
+  "record": "/reviews/district-audits/giudecca-1500-independent-final-recheck-i5.json",
+  "note": {
+    "en": "The I5 bake retires the 25 outlines under the woodcut’s clouds and the 14 on Ughi’s narrow strips or water, grades the two the tolerance keeps on open ground D with cards that say so, and takes both swimming pools out of the water. The period mask still keeps outlines on ground Ughi shows open: the trace counts Ughi’s south-shore water and the Rio della Croce mouth as built ground (13 outlines here, at C), east of the Rio della Croce no control fixes Ughi’s placement (its Zitelle lie about 163 m from the modern church), and two outlines that the c. 1729 final review retired on Ughi stand in 1500 unchecked. Each needs a change to the mask and a re-bake.",
+    "it": "L’elaborazione I5 ritira le 25 sagome sotto le nuvole della xilografia e le 14 sulle strisce strette o sull’acqua di Ughi, dà grado D alle due che la tolleranza mantiene su terreno aperto, con schede che lo dicono, e toglie dall’acqua entrambe le piscine. La maschera d’epoca mantiene però sagome su terreno che Ughi mostra aperto: il tracciato conta come costruito l’acqua della riva meridionale di Ughi e lo sbocco del Rio della Croce (qui 13 sagome, di grado C), a est del Rio della Croce nessun punto di controllo fissa la collocazione di Ughi (le sue Zitelle cadono a circa 163 m dalla chiesa moderna), e due sagome che la revisione finale del c. 1729 ha ritirato su Ughi restano nel 1500 senza verifica. Ciascun punto richiede una modifica della maschera e una nuova elaborazione."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November and the coordinator’s I5 note, after the I5 city bake (PR #325, merge 7a16e7ac), by a Claude agent that built neither the row nor its fixes and wrote none of its earlier review records. Only the items still failing in giudecca-1500-independent-final-recheck-i4.json, the two swimming pools that the I5 bake took out of the earlier editions, and the same-cause changes that bake-i5-corrections.json lists for the Giudecca were re-checked, with no fresh sample of the row, other than the seeded draw of the period mask that the coordinator asked for: 12 retired and 12 kept outlines, each drawn over the registered Ughi tiles of public/maps/v1 through the mask’s own registration and read before the mask’s decision was looked up, then redrawn with the mask’s built ground where the reading differed, with de’ Barbari’s view read by stretch. Walls were decoded with all their properties from the z16 city tiles and assigned to the Giudecca as scripts/giudecca-period-mask.py assigns them; every Giudecca change in the outcome record and every retirement of the period mask was compared with the tiles; reader cards were rendered with featureCard (src/review-reader.js) from the shipped tile properties; and the row was viewed from its fixed cameras and close views on a local release build.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre e la nota I5 del coordinatore, dopo l’elaborazione cittadina I5 (PR #325, merge 7a16e7ac), svolta da un agente Claude che non ha costruito né la sezione né le sue correzioni e non ha scritto nessuno dei suoi documenti di revisione precedenti. Sono stati riverificati solo i punti ancora non superati in giudecca-1500-independent-final-recheck-i4.json, le due piscine che l’elaborazione I5 ha tolto dalle edizioni precedenti e le modifiche con la stessa causa che bake-i5-corrections.json elenca per la Giudecca, senza un nuovo campione della sezione, oltre all’estrazione con seme della maschera d’epoca chiesta dal coordinatore: 12 sagome ritirate e 12 mantenute, ciascuna disegnata sui tasselli registrati di Ughi in public/maps/v1 con la registrazione della maschera stessa e letta prima di consultare la decisione della maschera, poi ridisegnata con il costruito della maschera dove la lettura differiva, con la veduta di de’ Barbari letta per tratti. I muri sono stati decodificati con tutte le loro proprietà dalle tessere cittadine allo zoom 16 e assegnati alla Giudecca come li assegna scripts/giudecca-period-mask.py; ogni modifica della Giudecca nel documento degli esiti e ogni ritiro della maschera d’epoca sono stati confrontati con le tessere; le schede del lettore sono state generate con featureCard (src/review-reader.js) dalle proprietà pubblicate delle tessere; e la sezione è stata osservata dalle inquadrature fisse e da viste ravvicinate su una build locale."
+  },
+  "reviewedHead": "7a16e7ac602235d2569ffd74bab1479187b0af0f",
+  "bake": "I5, PR #325, merge 7a16e7ac602235d2569ffd74bab1479187b0af0f",
+  "rechecks": "/reviews/district-audits/giudecca-1500-independent-final-recheck-i4.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i5-corrections.json",
+  "population": {
+    "walls": 204,
+    "note": "Walls assigned to the Giudecca in this edition as scripts/giudecca-period-mask.py assigns them."
+  },
+  "checked": [
+    {
+      "ids": [
+        "osm-1388412270-63a0eb1ea5517341",
+        "osm-1388412270-84f558935e9f0597",
+        "osm-1388412270-c76c29473d2d096d",
+        "osm-1388412270-f17c4cb851aa0d92",
+        "osm-1388413220-32342c72731a0ac1",
+        "osm-1388413220-7d7108d672826519",
+        "osm-19269850-4d14962c3b073fa0",
+        "osm-19269850-8f63d52bff5da220",
+        "osm-20804210-adb0b681dc0b386f",
+        "osm-20804210-fe266e30517704e8",
+        "osm-23827960-32ea7c4e179a6845",
+        "osm-23827960-541edba62f46c18a",
+        "osm-23827960-ea71eec7093ede5d",
+        "osm-23828290-103473736392c1dd",
+        "osm-23828290-23a27da61126f8fd",
+        "osm-23828290-767272e7d3f34440"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "date"
+      ],
+      "finding": "Kept outlines of the seeded draw stood on Ughi’s water, shore or gardens, kept only by the strips that the hand trace leaves between its land line and its garden polygons.",
+      "source": "giudecca-1500-independent-final-recheck-i4.json bakeCorrections[0]",
+      "fix": "I5 (PR #325), bake-i5-corrections.json entries[19], applied: built strips under 8 m dropped (STRIP_HALF_WIDTH) and UGHI_READINGS.",
+      "evidence": "All 14 retirements of the entry are absent from the 1500 tiles: 13 on the strip rule and osm-23828290-23a27da61126f8fd, in Ughi’s water off the south shore, on the plan reading. Of the outlines the I4 re-check named, osm-23827960-32ea7c4e179a6845 is retired; osm-1388413220-7d7108d672826519 and osm-20804210-adb0b681dc0b386f stand at 9.3 m with position and footprint D (DDCCDD), and their cards give Ughi’s reading (across the west shore into the engraved water; on the pale quay band of the north shore) and the 20 m tolerance that keeps them, in both languages. Redrawn on the Ughi tiles, each lies where its card says. The seeded draw (sample) drew osm-1388413220-7d7108d672826519 again; it agrees with its D grade and card.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-20804210-6463648dea6756bb",
+        "osm-23758100-535fa3d713d19b41",
+        "osm-23758100-c2c6c6d48c67ea87",
+        "osm-23827960-0faa138fee73c9fb",
+        "osm-23827960-1cb957386f141426",
+        "osm-23827960-2299b4335bc31478",
+        "osm-23827960-2ec6f73181e5bbc6",
+        "osm-23827960-3614c1d4831d3017",
+        "osm-23827960-3b9ea1415e8215e0",
+        "osm-23827960-3d0f08cc79e04c5d",
+        "osm-23827960-44efd4cb121c7d4c",
+        "osm-23827960-533d69eb86b94881",
+        "osm-23827960-5a31635cf78c45ff",
+        "osm-23827960-60f25705c7b48cf5",
+        "osm-23827960-6ba7b616f2b26396",
+        "osm-23827960-6cf03b81a2c2c6ff",
+        "osm-23827960-7d717e5531d9f8f3",
+        "osm-23827960-837a2d779560bcca",
+        "osm-23827960-9176d707cb575180",
+        "osm-23827960-a8ac917897bca167",
+        "osm-23827960-bab1a164793ea684",
+        "osm-23827960-d63ba78ac03fceac",
+        "osm-23827960-dc2e6219f8e0d4c8",
+        "osm-23827960-e075cbdc591a7db6",
+        "osm-490573610-da41edaa0fdf3955"
+      ],
+      "attributes": [
+        "position",
+        "footprint"
+      ],
+      "finding": "25 outlines that Ughi shows on open ground stood in 1500 under the Auster clouds with position and footprint C and the generic card.",
+      "source": "giudecca-1500-independent-final-recheck-i4.json bakeCorrections[1]",
+      "fix": "I5 (PR #325), bake-i5-corrections.json entries[20], applied: retire-hidden, cause plan-woodcut-hidden.",
+      "evidence": "All 25 are absent from the 1500 tiles, as from c. 1729. De’ Barbari’s view (Cleveland Museum of Art 1949.565) shows walled gardens and orchards behind the built north frontage on both sides of the Auster clouds and open marsh along the south shore, so Ughi’s open ground is the better reading for the hidden band too. The three retire-hidden outlines of the seeded draw lie on Ughi’s gardens or a garden edge.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [],
+      "attributes": [
+        "position",
+        "footprint",
+        "date"
+      ],
+      "finding": "Over 320 outlines were kept by the storey or kept-tall rule without a check against the edition’s plan.",
+      "source": "giudecca-1500-independent-final-recheck-i4.json checked[0]",
+      "fix": "I4 and I5, bake-i4-corrections.json entries[28] and bake-i5-corrections.json entries[19]–[21]: the plan retirements of data/period-city/giudecca-period-mask.json.",
+      "evidence": "In the seeded draw (sample) all 12 retirements lie on Ughi’s gardens, a rio bank or water, five of them east of the Rio della Croce, where Ughi shows gardens behind the frontage throughout, and de’ Barbari’s view shows walled gardens behind the frontage and open marsh on the south shore in both stretches. Of the 12 kept outlines, eight stand on Ughi’s built ground or within its 20 m tolerance and osm-1388413220-7d7108d672826519 agrees with its D grade. Three do not hold: osm-23828290-4add6fd73e1cf4b4 stands in Ughi’s water at the south mouth of the Rio della Croce, kept because the trace counts the rio as built ground, and osm-1388010670-318b2f6f04da7928 and osm-19269850-5623cdf3a3a654bf, about 70 m west of the Zitelle, stand where Ughi’s placement misses by about 160 m, so the plan cannot settle them. The next three items give the causes.",
+      "outcome": "fails (see the causes below)"
+    },
+    {
+      "ids": [
+        "osm-1388413220-5fd35c2671ce3662",
+        "osm-1388413220-71d78dbf96915327",
+        "osm-1388413220-e2b75646a18598f3",
+        "osm-20804210-5849a89095b9d731",
+        "osm-23827960-361bab1d445f5edb",
+        "osm-23828290-ec649b67fe3b0da2",
+        "osm-23827960-287eff238a591363",
+        "osm-23827960-c6dedbfcc5dc75b5",
+        "osm-23758100-f7728fc9ff1340af",
+        "osm-20804210-07db60df9c12c60f",
+        "osm-20804210-40386016652afce8",
+        "osm-20804210-ddfaea6127537a65",
+        "osm-23828290-4add6fd73e1cf4b4"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "date"
+      ],
+      "finding": "Recorded limit (docs/period-city.md, Giudecca period mask, Open: The Ughi shore): LAND runs past Ughi’s engraved south shore, so the tolerance rule counts the water there as built ground. The I4 re-check found one outline in that water; I5 retired it on a plan reading and left the re-trace open.",
+      "source": "coordinator’s I5 note (judge whether the open re-trace blocks c. 1729 and whether any outline still stands on the south-shore water); the seeded draw",
+      "fix": "Not applied: re-tracing LAND along the engraved shore is recorded open.",
+      "evidence": "Ughi engraves the south shore on the sheet, with a band of water 40–80 m wide between it and the sheet edge west of the Rio del Ponte Longo; the hand-traced LAND line runs to the sheet edge there, and south of the gardens east of the Rio della Croce it lies a few metres into the engraved water, leaving a strip about 8–15 m wide that the 8 m opening keeps. The builtGround of the mask covers both. With the engraved shore west of the Rio del Ponte Longo traced by hand on 5× gridded crops and the water south of it removed from builtGround, seven kept c. 1729 outlines fall more than half beyond 20 m of built ground, and ten with the 8 m opening re-applied; the strip south of the eastern gardens keeps three more, and the rio mouth one. 13 1500 outlines stand this way, all at position and footprint C with the generic storey-rule card, which does not say that Ughi shows water or gardens under them: osm-20804210-40386016652afce8 and osm-20804210-ddfaea6127537a65 wholly in the water south of the eastern star garden; osm-1388413220-5fd35c2671ce3662, osm-1388413220-71d78dbf96915327 and osm-1388413220-e2b75646a18598f3 mostly in the water of the south-west shore; the others half in gardens and half in the water band. De’ Barbari’s view shows open marsh along the south shore in both stretches. A further eight kept outlines on the south-west shore lie in the water band within 20 m of the pale shore margins and may stay under the tolerance with a corrected trace. The close views show these outlines in a row along the south shore and three blocks alone on the open ground south of the eastern gardens. The limit does not hold: the grades do not match what is drawn and the cards do not say what is missing.",
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "osm-19269850-175f98d4d669b13d",
+        "osm-1388010670-318b2f6f04da7928",
+        "osm-19269850-5623cdf3a3a654bf"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "date"
+      ],
+      "finding": "Found in the seeded draw: east of the Rio della Croce no control fixes Ughi’s placement, so the mask’s plan check there compares outlines with features of the plan far from them.",
+      "source": "the seeded draw (sample); registration of data/period-city/giudecca-period-mask.json",
+      "fix": "None yet.",
+      "evidence": "The Ughi registration uses nine controls, all between San Biagio and the Rio della Croce (the easternmost, CR, at 12.33367° E), and east of them the mask keeps the atlas placement with the documented shift. Ughi engraves the Zitelle as a domed church labelled ‘le Citelle’ on the north shore, at global z16 pixel (8963583, 6006987) of the registered tiles; the mask’s placement puts it at 12.33743° E, 45.42623° N, about 163 m (152 m west, 58 m south) from the anchor of the modern Zitelle outline. The modern outline itself falls on Ughi’s north-shore band and a garden. 82 1500 decisions (50 retirements, 31 keeps and 1 plan reading) lie more than 40 m east of the last control, where the 20 m tolerance, set from the held-out residuals of the western controls, does not describe the error. Across the shore the frontage still falls on Ughi’s frontage band and the gardens on its gardens, which is why the retirements read right in the draw, but which outline stands on a building and which on a garden there is not settled by the plan.",
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "osm-19269850-b6282d322e52e8af",
+        "osm-490573610-fea7bc36539bd441"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "date"
+      ],
+      "finding": "Found in the plan check: two 1500 outlines have no c. 1729 decision of the mask, because the c. 1729 final review had already retired them.",
+      "source": "checks of data/period-city/giudecca-period-mask.json (1500 against c. 1729); giudecca-plan-retirements.json",
+      "fix": "None yet.",
+      "evidence": "The 1500 step of scripts/giudecca-period-mask.py copies only the mask’s own c. 1729 retirements, so outlines that the c. 1729 final review retired on Ughi (giudecca-plan-retirements.json: “The registered Ughi plan shows open ground.”) are kept in 1500 without a decision. osm-19269850-b6282d322e52e8af stands at 12.4 m in a formal garden near the south shore, 59 m from Ughi’s built ground and outside the woodcut’s hidden band, and osm-490573610-fea7bc36539bd441 at 6.2 m in the star garden south of the Calle Larga, 44 m from built ground inside the hidden band; both carry C, C, C, C, D, D and the generic storey-rule card. Both rules of the mask retire them in 1500, and the close view shows the first alone on the garden ground in 1500 and gone in c. 1729. The five other 1500 outlines without a c. 1729 decision lie under the Corte Grande block of c. 1729, on Ughi’s built ground, and hold.",
+      "outcome": "fails"
+    },
+    {
+      "ids": [],
+      "attributes": [
+        "position",
+        "footprint",
+        "date"
+      ],
+      "finding": "The modern basemap’s water drew two swimming pools, OpenStreetMap ways 138995740 (east of the Zitelle) and 138988145 (by San Biagio), in every edition from 1500 to 1913.",
+      "source": "giudecca-1500-independent-final-recheck-i4.json outsideScope; coordinator, 29 November 2026",
+      "fix": "I5 (PR #325), bake-i5-corrections.json entries[24], cause giudecca-pools, applied: modernPoolIds in src/giudecca-water.js.",
+      "evidence": "omittedWaterIds('1500') leaves both ways out of the water layer, and the 1500 shore tiles carry no edge around either pool: within 20 m of the San Biagio pool lies only one vertex, on the straight bank of the rio south of it. A view straight down on each pool on the release build shows plain ground where each pool lies.",
+      "outcome": "holds"
+    }
+  ],
+  "sameCause": {
+    "en": "bake-i5-corrections.json lists the Giudecca mask changes as entries[12]–[23] (72 wall–edition changes) and the pools as entries[24]. Every change was compared with the tiles rather than sampled, and all match: each wall absent or at its listed height, source, grades and record, and all 606 retirements of data/period-city/giudecca-period-mask.json absent from their editions. This row’s entries are [19]–[20], [24].",
+    "it": "bake-i5-corrections.json elenca le modifiche della maschera della Giudecca come entries[12]–[23] (72 modifiche muro–edizione) e le piscine come entries[24]. Ogni modifica è stata confrontata con le tessere invece di estrarne un campione, e tutte corrispondono: ciascun muro assente o con altezza, fonte, gradi e record indicati, e tutti i 606 ritiri di data/period-city/giudecca-period-mask.json assenti dalle loro edizioni. Le voci di questa sezione sono [19]–[20], [24]."
+  },
+  "sample": {
+    "run": "RC5-GIU-I5-2026-11-29",
+    "method": "Python random.Random('RC5-GIU-I5-2026-11-29'): for 1500 and then c. 1729, 12 IDs sampled from the sorted IDs of that edition’s plan, plan-woodcut-hidden and plan-reading retirement rows of data/period-city/giudecca-period-mask.json, then 12 from the sorted IDs of the edition’s Giudecca walls in the tiles, and the 24 shuffled. Each outline was drawn in the order of the shuffle over the registered Ughi tiles of public/maps/v1/c1729 at z16 through the mask’s registration and read before the mask’s decision was looked up; readings that differed were redrawn with the mask’s builtGround and its 20 m band. “East of the last control” marks outlines more than 40 m east of the Rio della Croce. De’ Barbari’s view, which has no geographic fit, was read by stretch.",
+    "population": {
+      "retired": 129,
+      "kept": 204
+    },
+    "columns": [
+      "id",
+      "drawn as",
+      "mask decision",
+      "reading",
+      "outcome"
+    ],
+    "drawn": [
+      [
+        "osm-1388412270-41de55ed25f54140",
+        "keep",
+        "keep",
+        "on a built block by the Convertite",
+        "agrees"
+      ],
+      [
+        "osm-1388010670-100db40e904ea287",
+        "keep",
+        "keep",
+        "on the pale strip beside the S. Giovanni Battista block at the eastern tip, within 20 m of its buildings (east of the last control)",
+        "agrees within the tolerance"
+      ],
+      [
+        "osm-23758100-c2c6c6d48c67ea87",
+        "retire",
+        "retire-hidden",
+        "on a formal garden in the band the woodcut hides",
+        "agrees"
+      ],
+      [
+        "osm-23758100-a36cd2dd37a476b9",
+        "retire",
+        "retire",
+        "across a formal garden of the east end (east of the last control)",
+        "agrees"
+      ],
+      [
+        "osm-23758100-621e59d089cb903a",
+        "retire",
+        "retire",
+        "across a formal garden of the east end (east of the last control)",
+        "agrees"
+      ],
+      [
+        "osm-23828290-1edd6b70154a14c9",
+        "retire",
+        "retire",
+        "on garden beds of the east end (east of the last control)",
+        "agrees"
+      ],
+      [
+        "osm-23828290-4add6fd73e1cf4b4",
+        "keep",
+        "keep",
+        "in Ughi’s water at the south mouth of the Rio della Croce; kept because the trace counts the rio as built ground",
+        "disagrees"
+      ],
+      [
+        "osm-23828290-c7629c456f7e4290",
+        "retire",
+        "retire",
+        "on a rio bank and a garden",
+        "agrees"
+      ],
+      [
+        "osm-19269850-0577857e5864c10d",
+        "keep",
+        "keep",
+        "on a calle between built blocks by the Ponte Picolo",
+        "agrees"
+      ],
+      [
+        "osm-23758100-61af48834b612b13",
+        "retire",
+        "retire",
+        "on a garden with a circular parterre (east of the last control)",
+        "agrees"
+      ],
+      [
+        "osm-23828290-3cb9e2216d4f5332",
+        "retire",
+        "retire",
+        "on a garden inside a built block",
+        "agrees"
+      ],
+      [
+        "osm-1388010670-318b2f6f04da7928",
+        "keep",
+        "keep",
+        "on a garden behind the north-shore band, about 70 m west of the Zitelle site, where Ughi’s placement misses by about 160 m (east of the last control)",
+        "unsettled"
+      ],
+      [
+        "osm-19269850-5623cdf3a3a654bf",
+        "keep",
+        "keep",
+        "on the pale north-shore band and a garden, about 70 m west of the Zitelle site, as the previous row (east of the last control)",
+        "unsettled"
+      ],
+      [
+        "osm-1388412270-dfb8fe2d3f61b3ba",
+        "keep",
+        "keep",
+        "on a pale block beside a garden",
+        "agrees"
+      ],
+      [
+        "osm-23827960-2b437a600a3d5ba0",
+        "retire",
+        "retire",
+        "on the garden beds of the west tip",
+        "agrees"
+      ],
+      [
+        "osm-1388413220-7d7108d672826519",
+        "keep",
+        "keep-graded-d",
+        "across the west shore into the engraved water",
+        "agrees with its D grade and card"
+      ],
+      [
+        "osm-23827960-dfa769952b296c88",
+        "keep",
+        "keep",
+        "on a court between built blocks",
+        "agrees"
+      ],
+      [
+        "osm-23827960-d63ba78ac03fceac",
+        "retire",
+        "retire-hidden",
+        "on a star garden near the south shore",
+        "agrees"
+      ],
+      [
+        "osm-19269850-badec63fdbc05b9a",
+        "keep",
+        "keep",
+        "on a pale strip beside the S. Giovanni Battista church block at the eastern tip (east of the last control)",
+        "agrees within the tolerance"
+      ],
+      [
+        "osm-23827960-2299b4335bc31478",
+        "retire",
+        "retire-hidden",
+        "on a garden edge, beside a pale walk inside the traced garden",
+        "agrees"
+      ],
+      [
+        "osm-23828290-aeae363fb9ebe267",
+        "keep",
+        "keep",
+        "on pale built ground east of the Redentore (east of the last control)",
+        "agrees"
+      ],
+      [
+        "osm-23827960-a091b37b61e7b81c",
+        "keep",
+        "keep",
+        "on the built north frontage",
+        "agrees"
+      ],
+      [
+        "osm-1388416750-89cb638b182e603e",
+        "retire",
+        "retire",
+        "across a formal garden",
+        "agrees"
+      ],
+      [
+        "osm-20804210-fe266e30517704e8",
+        "retire",
+        "retire",
+        "on the west-shore water and the edge of an orchard",
+        "agrees"
+      ]
+    ]
+  },
+  "visual": {
+    "cameras": [
+      "giudecca-1500-overview",
+      "giudecca-1500-boundary",
+      "il-redentore-1500-first",
+      "il-redentore-1500-second",
+      "il-redentore-1500-third"
+    ],
+    "closerViews": "The Zitelle (12.3394, 45.4262, z17.6, pitch 55), the pool east of the Zitelle (12.3412, 45.4258, z17.8, pitch 50), the San Biagio pool (12.3203, 45.4258, z17.6, pitch 55), the south-west shore (12.3205, 45.4236, z16.9, pitch 50), the south-east shore (12.3362, 45.4225, z17.2, pitch 55), two garden stretches (12.3316, 45.4229, z17.2 and 12.3270, 45.4234, z17.4, pitch 50) and the west shore (12.317, 45.427, z16.8, pitch 50, bearing 90), and views straight down on both pools (z17.9, pitch 5)",
+    "result": "The island reads as the built north frontage and scattered blocks among open ground; the outlines under the clouds and on the strips are gone, and the Redentore is a locator. The south-west and south-east shore views show the outlines kept on Ughi’s water in a row along the south shore and three blocks alone on the open ground south of the eastern gardens; the garden view shows osm-19269850-b6282d322e52e8af alone on garden ground in 1500 and gone in c. 1729. Neither pool is drawn. I5 introduced no floating geometry, double roof or missing landmark that these views show."
+  },
+  "visibleErrors": 2,
+  "verdict": "corrections-required",
+  "checksRun": [
+    "`npm run lint`, `npm run typecheck` and `npm test` on origin/main at 7a16e7ac before the re-check: lint and typecheck clean, 802 tests, 802 pass, 0 fail.",
+    "Walls of public/city/tiles decoded at z16 with all their properties (@mapbox/vector-tile) and assigned to the Giudecca as scripts/giudecca-period-mask.py assigns them: 204, 202, 255, 242, 225, 271, 377 and 465 walls from 1500 to Today.",
+    "Every Giudecca change of bake-i5-corrections.json (entries[12]–[23], 72 wall–editions) compared with the tiles: no mismatch. All 606 retirements of data/period-city/giudecca-period-mask.json absent from their editions.",
+    "Seeded draw RC5-GIU-I5-2026-11-29 (sample) over public/maps/v1/c1729 at z16 with Shapely 2.2 and Pillow 12 through the mask’s registration; disagreements redrawn with the mask’s builtGround and its 20 m band.",
+    "Sensitivity test: Ughi’s engraved south shore west of the Rio del Ponte Longo traced by hand on 5× gridded crops of the registered tiles, and the water south of it removed from builtGround, with and without the 8 m opening re-applied; every kept c. 1729 and 1500 outline re-tested with the mask’s rule.",
+    "Ughi’s Zitelle (label “le Citelle”) read on the registered tiles at global z16 pixel (8963583, 6006987) and placed through the mask’s registration; the 1846 plan checked at the same outline.",
+    "De’ Barbari’s view, Cleveland Museum of Art 1949.565 print (CC0), cropped along both Giudecca stretches.",
+    "Reader cards rendered with featureCard (src/review-reader.js) in Node from the shipped tile properties, in English and Italian, for the two D outlines, an outline of each failing cause and the unchecked 1500 outlines.",
+    "Shore tiles of public/city/shore decoded at z14 and searched for vertices within about 20 m of either pool.",
+    "scripts/review-cameras.mjs generateReviewGallery with the plan filtered to the Giudecca and Il Redentore in the eight city editions, plus eight close views per edition (104 images) and views straight down on both pools in 1500, 1913, 1997 and Today (8 images), on a local release build of 7a16e7ac in Chrome at 1280×800.",
+    "Rebased on origin/main at 5ee53e41 before opening the PR: the commits since 7a16e7ac add other districts’ re-checks after I5, their registry rows and event corroboration on reader cards, and change no Giudecca tile, mask or style file; the cards this record quotes render the same.",
+    "On the re-check branch at 5ee53e41, which adds only these records: lint and typecheck clean, `npm test` 806 pass, 0 fail, `npm run build` passes, and `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/giudecca-1913-audit.spec.js` 8 passed."
+  ],
+  "sourcesOpened": [
+    "https://openaccess-cdn.clevelandart.org/1949.565/1949.565_print.jpg"
+  ],
+  "bakeCorrections": [
+    {
+      "cause": "giudecca-mask-ughi-water",
+      "ids": [
+        "osm-1388413220-5fd35c2671ce3662",
+        "osm-1388413220-71d78dbf96915327",
+        "osm-1388413220-e2b75646a18598f3",
+        "osm-20804210-5849a89095b9d731",
+        "osm-23827960-361bab1d445f5edb",
+        "osm-23828290-ec649b67fe3b0da2",
+        "osm-23827960-287eff238a591363",
+        "osm-23827960-c6dedbfcc5dc75b5",
+        "osm-23758100-f7728fc9ff1340af",
+        "osm-20804210-07db60df9c12c60f",
+        "osm-20804210-40386016652afce8",
+        "osm-20804210-ddfaea6127537a65",
+        "osm-23828290-4add6fd73e1cf4b4"
+      ],
+      "editions": [
+        "1500"
+      ],
+      "attribute": "position, footprint, date",
+      "finding": "Kept on Ughi’s engraved water or on gardens next to it, because the trace counts the water south of the engraved south shore (west of the Rio del Ponte Longo and south of the eastern gardens) and the Rio della Croce as built ground; all carry position and footprint C and the generic card.",
+      "change": "In scripts/giudecca-period-mask.py, re-trace LAND (c1729) along Ughi’s engraved south shore west of the Rio del Ponte Longo and along the south edge of the gardens east of the Rio della Croce, and leave the rios Ughi engraves out of builtGround (or subtract the modern rios of data/giudecca-1997.json, as the I4 re-check’s sensitivity test did). Rerun on the wall export of a bake without the mask, re-bake and re-check the outlines that change. An outline the corrected trace still keeps in the water within 20 m of the shore may stay with position and footprint D and a card that gives Ughi’s reading, as osm-1388413220-7d7108d672826519 does. Also correct the Trace paragraph of docs/period-city.md, which still says that the outlines on Ughi’s south-west shore lie off the sheet.",
+      "blocking": true,
+      "owner": "F-GIU"
+    },
+    {
+      "cause": "giudecca-mask-ughi-east-registration",
+      "ids": [
+        "osm-19269850-175f98d4d669b13d"
+      ],
+      "editions": [
+        "1500"
+      ],
+      "attribute": "position, footprint, date",
+      "finding": "No control fixes Ughi’s placement east of the Rio della Croce: Ughi’s Zitelle lie about 163 m from the modern church under the mask’s placement, and the 82 1500 decisions east of 12.3342° E rest on it.",
+      "change": "Add controls east of the Rio della Croce, at least Ughi’s Zitelle (global z16 pixel 8963583, 6006987, against the modern church) and a second point toward the eastern tip such as the S. Giovanni Battista block, fit the eastern stretch locally (as the 1913 audit fits W, M and E), take its tolerance from its own held-out residuals, rerun on an unmasked export and re-bake, then re-check the decisions east of the Rio della Croce that change.",
+      "blocking": true,
+      "owner": "F-GIU"
+    },
+    {
+      "cause": "giudecca-mask-1500-unchecked",
+      "ids": [
+        "osm-19269850-b6282d322e52e8af",
+        "osm-490573610-fea7bc36539bd441"
+      ],
+      "editions": [
+        "1500"
+      ],
+      "attribute": "position, footprint, date",
+      "finding": "Stand in 1500 with C grades and the generic card on gardens where the c. 1729 final review retired them on Ughi, because the 1500 step reads only the mask’s own c. 1729 retirements.",
+      "change": "In the 1500 step of scripts/giudecca-period-mask.py, treat the c. 1729 rows of giudecca-plan-retirements.json as c. 1729 retirements, as the off-sheet step already does (retire, or retire-hidden inside WOODCUT_HIDDEN), and re-bake.",
+      "blocking": true,
+      "owner": "F-GIU"
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final re-check after I5 · Giudecca (Claude)",
+    "date": "2026-11-29",
+    "note": {
+      "en": "The I5 bake retires the 25 outlines under the woodcut’s clouds and the 14 on Ughi’s narrow strips or water, grades the two the tolerance keeps on open ground D with cards that say so, and takes both swimming pools out of the water. The period mask still keeps outlines on ground Ughi shows open: the trace counts Ughi’s south-shore water and the Rio della Croce mouth as built ground (13 outlines here, at C), east of the Rio della Croce no control fixes Ughi’s placement (its Zitelle lie about 163 m from the modern church), and two outlines that the c. 1729 final review retired on Ughi stand in 1500 unchecked. Each needs a change to the mask and a re-bake.",
+      "it": "L’elaborazione I5 ritira le 25 sagome sotto le nuvole della xilografia e le 14 sulle strisce strette o sull’acqua di Ughi, dà grado D alle due che la tolleranza mantiene su terreno aperto, con schede che lo dicono, e toglie dall’acqua entrambe le piscine. La maschera d’epoca mantiene però sagome su terreno che Ughi mostra aperto: il tracciato conta come costruito l’acqua della riva meridionale di Ughi e lo sbocco del Rio della Croce (qui 13 sagome, di grado C), a est del Rio della Croce nessun punto di controllo fissa la collocazione di Ughi (le sue Zitelle cadono a circa 163 m dalla chiesa moderna), e due sagome che la revisione finale del c. 1729 ha ritirato su Ughi restano nel 1500 senza verifica. Ciascun punto richiede una modifica della maschera e una nuova elaborazione."
+    },
+    "record": "/reviews/district-audits/giudecca-1500-independent-final-recheck-i5.json"
+  }
+}
