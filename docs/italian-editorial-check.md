@@ -1,6 +1,6 @@
 # Italian editorial and historical copy check
 
-Automated comparison of the bilingual place catalogue, reconstruction notes and evidence cards for the eight principal sites. I retrieved Italian institutional, scholarly and historical records over HTTP, read the relevant pages, and inspected the cited images where available. The historical publications and transcriptions below identify their own sources. This comparison leaves the release’s required native-speaking historian review pending.
+Automated comparison of the bilingual place catalogue, reconstruction notes and evidence cards for the eight principal sites. I retrieved Italian institutional, scholarly and historical records over HTTP, read the relevant pages, and inspected the cited images where available. The historical publications and transcriptions below identify their own sources. This comparison is not a native-speaker review. Under the owner’s rules that review is optional ([row 21](human-actions.md#actions)), and none is recorded. Comparing the Italian reader text with the English for each accepted area–edition is agent gap 7 in [release status](release-status.md#gaps-an-agent-can-close-in-priority-order).
 
 ## Principal sites
 
