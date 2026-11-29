@@ -13,6 +13,7 @@ const labelsIt = {
   'Ex-Fregnan lot 1, southwest range': 'Ex Fregnan, lotto 1 · corpo sud-ovest',
   'Ex-Fregnan lot 1, northwest corner': 'Ex Fregnan, lotto 1 · angolo nord-ovest',
   'Ex-Fregnan lot 1, Lavraneri range': 'Ex Fregnan, lotto 1 · corpo lungo i Lavraneri',
+  'Swimming pool by San Biagio': 'Piscina presso San Biagio',
 }
 
 

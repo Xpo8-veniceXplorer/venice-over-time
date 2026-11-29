@@ -165,6 +165,9 @@ TODAY_NOTES = {
     'ctrn-type-median': (
         'The height is the median surveyed eaves of this building type, in this area where available and otherwise citywide. Churches, towers, small structures and industrial buildings never take the housing median of their block.',
         'L’altezza è la mediana delle gronde rilevate per questo tipo edilizio, nella stessa zona se disponibile, altrimenti in tutta la città. Chiese, torri, piccoli manufatti ed edifici industriali non ricevono mai la mediana abitativa del loro isolato.'),
+    'osm-roof-height': (
+        'OpenStreetMap tags this part’s height together with its own roof, so the eaves are the tagged height less the tagged roof, inferred and graded C.',
+        'OpenStreetMap indica l’altezza di questa parte insieme al suo tetto, perciò la gronda è l’altezza indicata meno il tetto indicato, dedotta e di grado C.'),
     'osm-render-height': (
         'The height pipeline has only a neighbourhood median for this tall component, or it keeps its mapped silhouette. The atlas keeps the height that the OpenStreetMap extract renders from its tags.',
         'Per questo elemento alto la pipeline delle altezze dispone solo di una mediana di zona, oppure l’elemento conserva la sua sagoma cartografata. L’atlante mantiene l’altezza che l’estratto OpenStreetMap ricava dai suoi attributi.'),
@@ -188,6 +191,116 @@ DOME_NOTE = {
     'en': ' OpenStreetMap way {way} v{version} tags a metal dome {rise:g} m high on this {height:g} m part, so the wall stops at {seat:g} m and a tapered metal cap rises to {height:g} m. The dome’s curvature is not modelled.',
     'it': ' L’elemento lineare {way} v{version} di OpenStreetMap indica una cupola metallica alta {rise_it} m su questa parte di {height_it} m: il muro si ferma a {seat_it} m e una copertura metallica rastremata sale fino a {height_it} m. La curvatura della cupola non è modellata.',
 }
+
+
+# OpenStreetMap parts whose way tags their own roof, with the San Marco parts' reasoning for each edition before 1997
+# (data/period-city/tagged-roofs.json, san-marco-*-independent-final-recheck-i4.json, bakeCorrections[0]).
+TAGGED_ROOFS = json.loads((DATA / 'tagged-roofs.json').read_text())
+ROOF_SHAPES = {'gabled': ('gabled', 'a due falde'), 'hipped': ('hipped', 'a padiglione'),
+               'skillion': ('single-pitch', 'a una falda'), 'pyramidal': ('pyramidal', 'a piramide')}
+# The roof-bake form of each tagged shape (scripts/roofscape-build.py). A pyramidal roof is a tapered cap.
+ROOF_FORMS = {'gabled': 'gable', 'hipped': 'hip', 'skillion': 'lean-to'}
+# The sentences of a carried-back record that give its Today height, which an earlier building's estimate replaces.
+TODAY_ESTIMATES = (
+    ('Its height is the Today estimate, assuming the structure persisted.',
+     'L’altezza è la stima odierna, nell’ipotesi che la struttura sia rimasta.'),
+    ('Its height is the Today estimate, assuming the building persisted.',
+     'L’altezza è la stima odierna, nell’ipotesi che l’edificio sia rimasto.'),
+)
+
+
+def roof_note(entry):
+    """The reasoning for the eaves of a part that tags its own roof, in English and Italian
+    (scripts/period_city/modern.py, tagged_roofs)."""
+    roof, height = entry['roof'], entry['height']
+    shape, shape_it = ROOF_SHAPES[roof['shape']]
+    comma = lambda value: f'{value:g}'.replace('.', ',')
+    en = (f'OpenStreetMap way {roof["way"]} v{roof["version"]} tags this part {roof["total"]:g} m high with a '
+          f'{roof["rise"]:g} m {shape} roof, so its height includes the roof. ')
+    it = (f'La way {roof["way"]} v{roof["version"]} di OpenStreetMap indica questa parte alta {comma(roof["total"])} m con '
+          f'un tetto {shape_it} di {comma(roof["rise"])} m, perciò la sua altezza comprende il tetto. ')
+    if entry['source'] == 'arpav-ctrn-edifici':
+        share = round(100 * roof['recordShare'])
+        en += (f'CTRN survey record {entry["sourceId"]}, centred in the part with {share}% of it inside, gives eaves of '
+               f'{height:g} m, so the wall stands at the eaves and the tagged roof rises above it.')
+        it += (f'Il record {entry["sourceId"]} del rilievo CTRN, centrato nella parte e per il {share}% al suo interno, dà '
+               f'una gronda di {comma(height)} m: il muro sta alla gronda e il tetto indicato sale sopra di essa.')
+    else:
+        en += (f'No survey record measures the part on its own, so the wall stands at the tagged height less the roof, '
+               f'{height:g} m, inferred and graded C, and the tagged roof rises above it.')
+        it += (f'Nessun record del rilievo misura la parte da sola, perciò il muro sta all’altezza indicata meno il tetto, '
+               f'{comma(height)} m, dedotta e di grado C, e il tetto indicato sale sopra di essa.')
+    return dict(en=en, it=it)
+
+
+def way_source(roof):
+    """The source ID of the OpenStreetMap way version that tags a part's roof."""
+    return f'osm-way-{roof["way"]}-v{roof["version"]}'
+
+
+def cite_tagged_roofs(evidence):
+    """Register the way versions and the sources that the tagged-roof records cite."""
+    for part in TAGGED_ROOFS['parts'].values():
+        way_id = way_source(part)
+        evidence.cite(way_id, f'OpenStreetMap · way {part["way"]} v{part["version"]}',
+                      f'https://www.openstreetmap.org/way/{part["way"]}/history/{part["version"]}')
+    for identifier, source in TAGGED_ROOFS['sources'].items():
+        evidence.cite(identifier, source['title'], source['url'])
+
+
+def roof_props(roof):
+    """The wall properties that draw the roof a part tags on itself (scripts/roofscape-build.py)."""
+    if roof['shape'] == 'pyramidal':
+        return dict(taper_rise=roof['rise'])
+    props = dict(roof_rise=roof['rise'], roof_form=ROOF_FORMS[roof['shape']])
+    if roof['shape'] == 'skillion':
+        # roof:direction is the compass bearing the slope faces, so the roof rises towards the opposite side.
+        high = (float(roof['direction']) + 180) % 360
+        props['roof_high_side'] = min((('north', 0), ('east', 90), ('south', 180), ('west', 270), ('north', 360)),
+                                      key=lambda side: abs(high - side[1]))[0]
+    if roof.get('orientation') == 'across':
+        props['gable_across_rise'] = roof['rise']
+    return props
+
+
+def drop_caps(buildings, plan):
+    """Remove the roof and ridge tiers of the named IDs in the named editions, where the wall stands without a roof."""
+    revised = []
+    for item in buildings:
+        props = item['properties']
+        editions = plan.get(props['building_id'], set())
+        if props['tier'] not in ('roof', 'ridge') or not editions & set(range(props['first'], props['last'] + 1)):
+            revised.append(item)
+            continue
+        start = props['first']
+        for edition in range(props['first'], props['last'] + 2):
+            if edition > props['last'] or edition in editions:
+                if start < edition:
+                    revised.append(dict(item, properties=dict(props, first=start, last=edition - 1)))
+                start = edition + 1
+    buildings[:] = revised
+
+
+def ridges_to_rise(buildings):
+    """Fit the overview cap and ridge tiers of a wall with a tagged roof rise to the top of that roof, as its roof mesh
+    does: the ridge reaches the top, and a roof lower than the cap's 0.95 m lowers the cap and leaves no ridge."""
+    rises = {(props['building_id'], props['first'], props['last']): (props['height'], props['roof_rise'])
+             for item in buildings if (props := item['properties'])['tier'] == 'wall' and props.get('roof_rise') is not None}
+    revised = []
+    for item in buildings:
+        props = item['properties']
+        key = (props['building_id'], props['first'], props['last'])
+        if props['tier'] in ('roof', 'ridge') and key in rises:
+            height, rise = rises[key]
+            top = round(height + rise, 2)
+            if props['tier'] == 'roof':
+                props['height'] = min(props['height'], top)
+            elif top > props['base']:
+                props['height'] = top
+            else:
+                continue
+        revised.append(item)
+    buildings[:] = revised
 
 
 def roof_only(row):
@@ -689,6 +802,8 @@ def modern_heights(buildings, bespoke, reviewed, special, evidence):
     kept = {6: {}, 7: {}}
     omitted = {}
     fallback = set()
+    cite_tagged_roofs(evidence)
+    capless = {}
     for item in buildings:
         props = item['properties']
         identifier = props['building_id']
@@ -745,6 +860,7 @@ def modern_heights(buildings, bespoke, reviewed, special, evidence):
                 key = evidence.key('y', 'city-1997', record['note'], record['sources'])
                 method, kind = record['height_source'], record['type']
                 source_id = record.get('height_source_id')
+                roof = record.get('roof')
             else:
                 height = round(row['height'], 2)
                 # A Today outline is the mapped standing building (docs/period-city-modern.md).
@@ -756,6 +872,15 @@ def modern_heights(buildings, bespoke, reviewed, special, evidence):
                     en = f'OpenStreetMap tags this outline {tagged:g} m, a height that includes the roof. CTRN survey record {row["sourceId"]}, which covers {share}% of the outline, gives eaves of {eaves:g} m, so the eaves are used. The survey dates from 2007 or earlier with later updates, so the measurement carried forward to Today is graded C.'
                     it = (f'OpenStreetMap indica per questa sagoma {tagged:g} m, un’altezza che comprende il tetto. Il record {row["sourceId"]} del rilievo CTRN, che copre il {share}% della sagoma, dà una gronda di {eaves:g} m, perciò si usa la gronda. Il rilievo risale al 2007 o prima, con aggiornamenti successivi: la misura riportata a oggi ha grado C.'
                           .replace(f'{tagged:g} m', f'{tagged:g} m'.replace('.', ',')).replace(f'{eaves:g} m', f'{eaves:g} m'.replace('.', ',')))
+                roof = row.get('roof')
+                if roof:
+                    # A part that tags its own roof stands at its eaves with the tagged roof above
+                    # (data/period-city/tagged-roofs.json).
+                    note = roof_note(row)
+                    en, it = note['en'], note['it']
+                    if row['source'] == 'arpav-ctrn-edifici':
+                        en += ' The survey dates from 2007 or earlier with later updates, so the measurement carried forward to Today is graded C.'
+                        it += ' Il rilievo risale al 2007 o prima, con aggiornamenti successivi: la misura riportata a oggi ha grado C.'
                 if edition == 6:
                     carried = 'tall' if tall_median or silhouette else 'fallback'
                     if carried == 'fallback':
@@ -766,6 +891,7 @@ def modern_heights(buildings, bespoke, reviewed, special, evidence):
                                    {'en': en, 'it': it}, {
                     attribute: (['arpav-ctrn-edifici', *(['osm-2026-11-15-tags'] if 'match' in row else [])]
                                 if attribute == 'height' and surveyed else ['openstreetmap'])
+                    + ([way_source(roof)] if roof and attribute in ('height', 'roof') else [])
                     for attribute in ATTRIBUTES})
                 method, kind = row['source'], row['type']
                 source_id = row.get('sourceId')
@@ -792,6 +918,26 @@ def modern_heights(buildings, bespoke, reviewed, special, evidence):
                                           dict(record['sources'], height=[evidence.source(way)], roof=[evidence.source(way)]),
                                           {'roof': {language: text.strip() for language, text in addition.items()}})
                 survey.update(taper_rise=dome['rise'], taper_colour=dome['colour'])
+            if roof:
+                roofless = TAGGED_ROOFS['sanMarco'].get(identifier, {}).get('roofless')
+                if roofless and ERAS[edition] in roofless['editions']:
+                    # La Fenice's west stage range after the fire of January 1996: an open perimeter without a roof
+                    # (city-geography.py, open_shells). Its record gives the modern eaves estimate and the fire evidence
+                    # in place of the tagged-roof reasoning.
+                    record = evidence.records[key]
+                    tagged_note = roof_note(dict(roof=roof, height=height, source=method, sourceId=source_id))
+                    if not all(tagged_note[language] in record['note'][language] for language in ('en', 'it')):
+                        raise ValueError(f'No tagged-roof note to replace for {identifier}')
+                    key = evidence.registered('y', record['kind'], {
+                        language: text.replace(tagged_note[language], roofless[language])
+                        for language, text in record['note'].items()},
+                        dict(record['sources'], **{attribute: sorted({*record['sources'][attribute],
+                                                                      *(evidence.source(item) for item in roofless['sources'])})
+                                                   for attribute in ('height', 'roof')}))
+                    survey['roofless'] = True
+                    capless.setdefault(identifier, set()).add(edition)
+                else:
+                    survey.update(roof_props(roof))
             plans[edition][identifier] = (dict(height_source=MODERN_SOURCES[edition], height_method=method,
                                                facade_type='none' if silhouette else modern_facade(kind, method),
                                                evidence_id=key, **survey, **values), height)
@@ -808,6 +954,7 @@ def modern_heights(buildings, bespoke, reviewed, special, evidence):
     for edition in (6, 7):
         restyle(buildings, {identifier: ({edition}, changes, height)
                             for identifier, (changes, height) in plans[edition].items()})
+    drop_caps(buildings, capless)
     return dict(applied={edition: len(plans[edition]) for edition in (6, 7)},
                 kept={edition: dict(sorted(kept[edition].items())) for edition in (6, 7)},
                 omitted=dict(sorted(omitted.items()))), \
@@ -928,11 +1075,14 @@ class Carryback:
         self.small_omitted = defaultdict(set)
         # Dated stock that first stands with a dated construction, by stock ID (set by scripts/city-geography.py).
         self.stock_events = {}
+        # Kept walls inside a dated construction site, by (ID, edition) after the event (set by kind).
+        self.site_walls = {}
         # (edition, ID) pairs of kept walls whose card falls back to the district record (set by scripts/city-geography.py).
         self.district = set()
         # Grades of the fixed-sample audit draws that a click routes to their audit (src/review-reader.js), by
         # (edition, ID). The Santa Croce 1913 audit grades its four titled draws on direct evidence.
         self.sample_draws = sample_draws()
+        cite_tagged_roofs(evidence)
 
     def kind(self, identifier, edition, footprint, stock_height, bespoke, extra, special):
         """The class of a stock wall in an edition with 1808 parcels or blocks."""
@@ -953,6 +1103,10 @@ class Carryback:
         # or outside the cadastre.
         if site and identifier in today and not individual:
             return 'event:' + site if edition in context.slots(site, 'after') else 'retired'
+        # A wall kept for its own treatment keeps the site's dated construction too, as kept_pipeline gives it
+        # (i4-followups-recheck.json: San Simeon Piccolo lost its 1718–38 rebuilding in 1913).
+        if site and identifier in today and edition in context.slots(site, 'after'):
+            self.site_walls[identifier, edition] = site
         # Outside the six sestieri, an outline that lies mostly on land the 1808 register maps is still covered by it,
         # such as the Santa Chiara block inside the Stazione Marittima area (santa-croce-1846-independent-final.json).
         register = context.register_share(footprint)
@@ -995,7 +1149,7 @@ class Carryback:
             changes = dict(height_source=EVENT_SOURCE, height_method=row['source'], event_ids=site,
                            facade_type=modern_facade(row['type'], row['source']), evidence_id=key,
                            **grades({attribute: 'C' for attribute in ATTRIBUTES}, date=event['dateGrade']))
-            return changes, round(row['height'], 2)
+            return self.tagged(identifier, edition, row, changes, round(row['height'], 2))
         parcel = kind.split(':', 1)[1]
         if parcel == 'tower':
             note = {
@@ -1029,7 +1183,35 @@ class Carryback:
                        facade_type=modern_facade(row['type'], row['source']) if monument else 'none', evidence_id=key,
                        **({} if parcel == 'tower' else {'parcel_id': parcel}),
                        **grades({attribute: 'C' for attribute in ATTRIBUTES}, **({'date': 'D'} if undated else {})))
-        return changes, round(row['height'], 2)
+        return self.tagged(identifier, edition, row, changes, round(row['height'], 2))
+
+    def tagged(self, identifier, edition, row, changes, height):
+        """A part whose OpenStreetMap way tags its own roof stands at its eaves, the Today row, with the tagged roof
+        above, and its record says so. The San Marco parts add their reasoning for the edition, or give an earlier
+        church's estimate in its place (data/period-city/tagged-roofs.json)."""
+        roof = row.get('roof')
+        if not roof:
+            return changes, height
+        evidence = self.evidence
+        record = evidence.records[changes['evidence_id']]
+        prefix = changes['evidence_id'].rstrip('0123456789')
+        part = TAGGED_ROOFS['sanMarco'].get(identifier, {})
+        before = part.get('before')
+        if before and edition is not None and ERAS[edition] in before['editions']:
+            en, it = next(pair for pair in TODAY_ESTIMATES if pair[0] in record['note']['en'])
+            note = {'en': record['note']['en'].replace(en, before['en']), 'it': record['note']['it'].replace(it, before['it'])}
+            sources = dict(record['sources'], height=sorted({evidence.source(item) for item in before['sources']}))
+            return dict(changes, evidence_id=evidence.registered(prefix, record['kind'], note, sources),
+                        height_method='atlas-church-type', height_grade='C'), before['height']
+        addition, carry = roof_note(row), part.get('carryBack', {})
+        note = {language: ' '.join(text for text in (record['note'][language], addition[language], carry.get(language))
+                                   if text) for language in ('en', 'it')}
+        way = evidence.source(way_source(roof))
+        sources = dict(record['sources'], roof=sorted({*record['sources']['roof'], way}),
+                       height=sorted({*record['sources']['height'], way,
+                                      *(evidence.source(item) for item in carry.get('sources', []))}))
+        key = evidence.registered(prefix, record['kind'], note, sources, record.get('notes'))
+        return dict(changes, evidence_id=key, **roof_props(roof)), height
 
     def facade_host(self, edition, host, kept_for=FACADE):
         """Changes and height for a wall kept for its listed or pilot façade or another treatment: the 1808 parcel or
@@ -1060,20 +1242,22 @@ class Carryback:
             'en': f'This modern outline is kept for {kept_for[0]}. Less than half of it lies on 1808 parcels or roof units, so its height is the Today estimate, assuming the building persisted, and its roof and appearance are inferred from its type.',
             'it': f'Questa sagoma moderna è mantenuta per {kept_for[1]}. Meno della metà ricade su particelle o unità di tetto del 1808: l’altezza è quindi la stima odierna, nell’ipotesi che l’edificio sia rimasto, e copertura e aspetto sono dedotti dal tipo.',
         }
-        return self.kept_record('c', 'persisted', note, {
+        changes, height = self.kept_record('c', 'persisted', note, {
             'position': ['openstreetmap'], 'footprint': ['openstreetmap'],
             'height': ['arpav-ctrn-edifici'] if surveyed else ['openstreetmap'], 'roof': TYPOLOGY, 'appearance': TYPOLOGY,
             'date': ['epfl-1808']}, dict(height_source=KEPT_SOURCE, height_method=row['source'],
                                         **grades({attribute: 'C' for attribute in ATTRIBUTES})),
             round(row['height'], 2), kept_for)
+        return self.tagged(identifier, None, row, changes, height)
 
-    def dated_stock(self, identifier, stock_height, kept_for=FACADE):
-        """Changes and height for stock with a dated first edition: its Today height, assuming the building persisted,
-        and the date of its dated construction where the event list has one."""
+    def dated_stock(self, identifier, stock_height, kept_for=FACADE, site=None):
+        """Changes and height for stock with a dated first edition, or a kept wall inside a dated construction site: its
+        Today height, assuming the building persisted, and the date of its dated construction where the event list has
+        one."""
         context, evidence = self.context, self.evidence
         row = today_row(self.today, identifier, stock_height)
         surveyed = row['source'].startswith(('arpav', 'ctrn'))
-        site = self.stock_events.get(identifier)
+        site = site or self.stock_events.get(identifier)
         if site:
             event = context.events[site]
             evidence.event(event)
@@ -1087,7 +1271,7 @@ class Carryback:
             'en': 'This modern outline stands for a building that first appears in an earlier edition of the atlas. Its height is the Today estimate, assuming the building persisted. ' + date['en'],
             'it': 'Questa sagoma moderna rappresenta un edificio che compare in un’edizione precedente dell’atlante. L’altezza è la stima odierna, nell’ipotesi che l’edificio sia rimasto. ' + date['it'],
         }
-        return self.kept_record('c', 'persisted', note, {
+        changes, height = self.kept_record('c', 'persisted', note, {
             'position': ['openstreetmap'], 'footprint': ['openstreetmap'],
             'height': ['arpav-ctrn-edifici'] if surveyed else ['openstreetmap'], 'roof': ['openstreetmap'],
             'appearance': ['openstreetmap'], 'date': date['sources']},
@@ -1095,6 +1279,7 @@ class Carryback:
                  facade_type=modern_facade(row['type'], row['source']), **date['ids'],
                  **grades({attribute: 'C' for attribute in ATTRIBUTES}, date=date['grade'])),
             round(row['height'], 2), kept_for)
+        return self.tagged(identifier, None, row, changes, height)
 
     def kept_record(self, prefix, kind, note, sources, changes, height, kept_for):
         """Register the record of a kept wall's pipeline estimate and return its changes and height.
@@ -1302,9 +1487,12 @@ def kept_pipeline(carryback, classes, pieces, stock_heights, bespoke, special, h
             follows = free
         stock_height = stock_heights[identifier]
         kept_for = kept_treatment(identifier, edition, bespoke, special)
+        # A kept wall inside a dated construction site stands for that construction. Its 1808 cover leaves out the
+        # parcels the event retires, so it is not measured against them.
+        site = carryback.site_walls.get((identifier, edition))
         if special.get(edition, {}).get(identifier) in (FOLLOWS_PIPELINE[1], *SURVEY_FITTED) or \
-                (not follows and identifier in carryback.stock_events):
-            plan[identifier][edition] = carryback.dated_stock(identifier, stock_height, kept_for)
+                (not follows and identifier in carryback.stock_events) or site:
+            plan[identifier][edition] = carryback.dated_stock(identifier, stock_height, kept_for, site)
             continue
         host, share = hosts(edition, footprint)
         if host and share >= REGISTER_SHARE:

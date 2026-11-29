@@ -22,9 +22,9 @@ Three canals were checked differently. The Rio de Sant’Andrea was checked at i
 
 **Date grades.** These follow the plan's [accuracy standard](citywide-3d-delivery-plan.md#accuracy-standard):
 
-- **A:** a primary record read online fixes the dates. The test enforces this. There are 10: the railway bridge, the Strada Nova from Santi Apostoli to Santa Sofia, Campo Manin, the Arsenale dry docks and their 1887–90 extension, Via XXII Marzo, the first Molino Stucky, the 1901–08 Pescheria, the collapse of the Santa Ternita bell tower and the stone Rialto bridge (1588–1591).
-- **B:** a dated depiction brackets the change, a study cites a specific dated record that was not read, or two independent secondary sources agree. There are 48.
-- **C:** a single secondary account, compiled lists from one author, or brackets between plans of unknown survey date. There are 106.
+- **A:** a primary record read online fixes the dates. The test enforces this. There are 12: the railway bridge, the Strada Nova from Santi Apostoli to Santa Sofia, Campo Manin, the Arsenale dry docks and their 1887–90 extension, Via XXII Marzo, the first Molino Stucky, the 1901–08 Pescheria, the collapse of the Santa Ternita bell tower, the stone Rialto bridge (1588–1591), and the fall and rebuilding of the San Marco campanile (1902, 1903–1912), from dated wire reports in the Library of Congress.
+- **B:** a dated depiction brackets the change, a study cites a specific dated record that was not read, or two independent secondary sources agree. Since the [source audit](event-sources-audit.md), this must hold at each end of the range, including the start of works. There are 38.
+- **C:** a single secondary account, compiled lists from one author, or brackets between plans of unknown survey date, or independent support at one end of the range only. There are 121.
 
 Every canal fill taken from the two lists is C, because the Conoscere Venezia list and the Wikipedia list both come from Zucchetta and are not independent. Via Eugenia is B: a decree is cited and the 1808 survey agrees. Where the 1808 survey contradicts a listed year, the record says so and the range is narrowed.
 
@@ -45,18 +45,18 @@ Area rows count an event once in each area it names, so they sum to more than th
 | Cannaregio | 9 | 19 | 3 | 2 | 2 | 35 |
 | Castello | 4 | 12 | 4 | 1 | 6 | 27 |
 | Dorsoduro | 5 | 15 | 4 | 1 | 3 | 28 |
-| Giudecca | 3 | 7 | 4 | 2 | 1 | 17 |
+| Giudecca | 3 | 7 | 4 | 1 | 2 | 17 |
 | San Marco | 21 | 12 | 4 | 0 | 2 | 39 |
 | San Polo | 4 | 10 | 0 | 0 | 0 | 14 |
 | Santa Croce | 6 | 6 | 8 | 1 | 1 | 22 |
-| All events | 49 | 78 | 23 | 6 | 15 | 171 |
+| All events | 49 | 78 | 23 | 5 | 16 | 171 |
 
-The 15 events that cross a boundary are:
+The 16 events that cross a boundary are:
 
 - six that straddle 1808, mostly canal fills and the Napoleonic gardens
 - the San Giorgio harbour wall and the Santa Marta beach, which also straddle 1808 and are each bracketed between two depictions
 - the Rio Morto, the Rio dei Sechi, the Marittima western mole, the Junghans factory, the Piemonte dock and the later Sant’Elena fill, each of which crosses 1913
-- the Fenice reconstruction, which runs from 1996 to 2004
+- the Fenice reconstruction, which runs from 1996 to 2004, and the second ex-Fregnan lot, whose works ran from November 1995 to January 1998
 
 By kind, there are 44 canal fills, 61 constructions, 31 demolitions, 13 reclamations, 10 bridges, 6 quays, 4 canal cuts and 2 street cuts.
 
@@ -79,9 +79,10 @@ The bake carries every 1808 parcel into 1846–1913 unless an event removes it. 
   - **Corpus Domini.** Cannaregio XI shows the convent ground as one unbuilt parcel and the church front as the “Campo del Corpus Domini”.
   - **Servi.** Cannaregio VIII shows the church nave, the west and east wings and most of both cloisters as open parcels. Buildings still stand on both fondamente: the north range, the north-east cloister’s frontage, a block north of the church’s north-west corner, the south chapels and a small building by the passage. The sheet was fitted to the 1808 vector at three points with residuals under 1 m. The event records the cleared and the surviving parts as separate polygons cut from the 1808 outlines. Only the east wing is cleared whole, so a bake has to cut the other parcels.
   - **Santa Marina.** Castello II shows houses, not a church.
-- **Sant’Agostin (B)**, demolished in 1872–73. Tassini’s 1872 edition reports the work in progress.
+- **Sant’Agostin (C)**, demolished in 1872–73. Tassini’s 1872 edition reports the work in progress. The completion in 1873 rests on the Wikipedia article alone.
 - **The Santa Ternita bell tower (A).** The *Gazzetta di Venezia* of 15 December 1880 reports its collapse, and gives it as 22 m tall.
-- **Thirteen more (C):** San Vio, San Mattio, Santa Maria in Broglio, the Umiltà, San Boldo, San Severo, the Incurabili church, Sant’Angelo, the Santa Ternita church, the Santa Maria Nova bell tower and church, San Stin and the Anconetta oratory (1855). Each rests on Tassini’s *Curiosità veneziane* (1872) and Wikipedia, which may not be independent, or on one of them alone.
+- **The Santa Maria Nova bell tower (B)**, demolished in January 1839. Levi (1890) and the encyclopaedia agree independently.
+- **Twelve more (C):** San Vio, San Mattio, Santa Maria in Broglio, the Umiltà, San Boldo, San Severo, the Incurabili church, Sant’Angelo, the Santa Ternita church, the Santa Maria Nova church, San Stin and the Anconetta oratory (1855). Each rests on Tassini’s *Curiosità veneziane* (1872) and Wikipedia, which may not be independent, or on one of them alone.
 
 Moschini’s 1815 guide calls several churches “atterrata” years before other accounts date their demolition, among them Santa Marina and San Nicolò della Lattuga. It is cited as a contemporary witness, never alone.
 
@@ -91,13 +92,13 @@ Where houses or a public building replaced a church, the bake’s church rule ca
 
 - **Cotonificio Veneziano.** The 1883 block survives as the IUAV Cotonificio (OSM way 138843454), with grade C for the footprint. The c. 1886 and 1913 plans draw one block of the same proportions. Its 55 m offset on the registered plans matches San Nicolò dei Mendicoli and the Terese beside it. The Wagner & Debes plan that defines c. 1886 labels the mill, so the event now runs from 1882 to the c. 1886 plan, with completion reported in 1883, and c. 1886 shows it.
 - **First Santa Lucia station (1861).** No defensible building footprint was found. The guidebook plans merge the passenger building with the train shed and sit 35–40 m off at the Scalzi, and the building was replaced. Only the yard extent is traced.
-- **Palazzo dell’Esposizione (1895).** No defensible footprint was found. The palace reused Meduna’s Cavallerizza and the 1887 Palazzo dei Concerti and was enlarged until 1977, so today’s outline is not the 1895 one. Only the guidebook site mark is traced.
+- **Palazzo dell’Esposizione (1894–95).** No defensible footprint was found. The palace reused Meduna’s Cavallerizza and the 1887 Palazzo dei Concerti and was enlarged until 1977, so today’s outline is not the 1895 one. Only the guidebook site mark is traced.
 
 ## Gaps from the district audits
 
 The 1997 and Today district audits found six gaps. Five events were added and four records were corrected.
 
-- **Australian pavilion (Castello).** Philip Cox’s pavilion (1987–88) and its replacement by Denton Corker Marshall (2014–15) are separate events, so the 1997 scene must not show the 2015 building. The Cox outline is not digitized. OSM created way 138800546 in November 2011, before the replacement, but moved its vertices about 6 m in October 2015 and added one in 2022, so its history yields no Cox outline. The 9 July 1998 frame shows a smaller roof in the north-east part of the present outline, so the Cox event gives the site only.
+- **Australian pavilion (Castello).** Philip Cox’s pavilion (1988) and its replacement by Denton Corker Marshall (2014–15) are separate events, so the 1997 scene must not show the 2015 building. The Cox outline is not digitized. OSM created way 138800546 in November 2011, before the replacement, but moved its vertices about 6 m in October 2015 and added one in 2022, so its history yields no Cox outline. The 9 July 1998 frame shows a smaller roof in the north-east part of the present outline, so the Cox event gives the site only.
 - **Santa Marta housing (Dorsoduro).** The IACP quarter, 1924–34, rests on De Battisti Besi’s reading of the ATER files, Conoscere Venezia and Bauwelt. Its 21 present blocks are the ones on Zorzi’s 1931 plan. The six houses on Calle de le Case Nove are left out (see [Not yet covered](#not-yet-covered)).
 - **The Cubo court (Dorsoduro).** The frames of 9 July 1998, 2006 and 30 May 2012 show a continuous roof with two light wells. OSM mapped the 421 m² court on 31 May 2024. A dated photograph shows the court open on 19 December 2019. The event ties the opening to the 2017–19 student-residence conversion at grade C, so 1997 keeps the roof whole.
 - **Accademia bridge (1984–86).** The designer’s project list, the Art Bonus page and the municipality date the rebuild, which kept Miozzi’s profile. The footprint does not change.
@@ -110,7 +111,7 @@ The 1997 and Today district audits found six gaps. Five events were added and fo
 
 The San Marco final reviews of 1500 and c. 1729 found two causes that need dated events ([1500 record](../public/reviews/district-audits/san-marco-1500-independent-final.json), [c. 1729 record](../public/reviews/district-audits/san-marco-c1729-independent-final.json)). Eleven events were added.
 
-- **Theatre halls (C).** The block export carried the halls that the 1808 register names as theatres back to 1500 as single palazzi, such as San Benedetto at 15.5 m. Every register entry with the quality “TEATRO” was checked. Seven are halls, and each now has a construction event with its 1808 outline as `after` geometry: San Benedetto (1755–56), Sant’Angelo with its two timber porticoes (1676–77), San Moisè (1620–40), San Samuele (1655–56) and San Luca (1595–1622) in San Marco, San Giovanni Grisostomo (1677–78) in Cannaregio and San Cassiano in Santa Croce. San Cassiano’s 1808 hall is the theatre lengthened in 1763 by demolishing two houses. A theatre stood there from 1581, but no source maps it, so the outline is masked in c. 1729 too. A demolition event dates its end to 1812; the houses built in its place are not traced. La Fenice already had an event. The other entries are houses or rooms let to a theatre. Each date rests on the Italian and English encyclopedia entries, which are not independent, so all seven are C.
+- **Theatre halls (C, San Cassiano B).** The block export carried the halls that the 1808 register names as theatres back to 1500 as single palazzi, such as San Benedetto at 15.5 m. Every register entry with the quality “TEATRO” was checked. Seven are halls, and each now has a construction event with its 1808 outline as `after` geometry: San Benedetto (1755–56), Sant’Angelo with its two timber porticoes (1676–77), San Moisè (1620–40), San Samuele (1655–56) and San Luca (1595–1622) in San Marco, San Giovanni Grisostomo (1677–78) in Cannaregio and San Cassiano in Santa Croce. San Cassiano’s 1808 hall is the theatre lengthened in 1763 by demolishing two houses. A theatre stood there from 1581, but no source maps it, so the outline is masked in c. 1729 too. A demolition event dates its end to 1812; the houses built in its place are not traced. La Fenice already had an event. The other entries are houses or rooms let to a theatre. Each date rests on the Italian and English encyclopedia entries, which are not independent, so six are C. San Cassiano’s 1763 rebuilding is B: the 1847 *Venezia e le sue lagune* dates it independently.
 - **San Geminiano rebuilt (B), 1505–1557.** The encyclopedia entry and Balletti and others (2020) agree that Cristoforo da Legname began the new church in 1505 and Sansovino completed it in 1557. The woodcut shows the Gothic church before the works.
 - **Procuratie Vecchie rebuilt (C), 1514–1538**, after the fire of 1512, including the five bays on the west side of the Piazza that Sansovino finished.
 - **Zecca rebuilt (C), 1536–1545.** The sources differ on 1536 or 1537 for the start.

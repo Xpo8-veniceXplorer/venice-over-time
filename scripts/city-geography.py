@@ -872,6 +872,19 @@ FENICE_THEATRE = {
 }
 
 
+def open_shells():
+    """A part drawn without a roof after a fire stands as an open perimeter of schematic walls, so the extrusion has no
+    solid top: La Fenice's west stage range in 1997 (data/period-city/tagged-roofs.json, roofless)."""
+    shells = {identifier: part['roofless']['wallThicknessM'] for identifier, part in bake.TAGGED_ROOFS['sanMarco'].items()
+              if 'roofless' in part}
+    for item in buildings:
+        props = item['properties']
+        if props['tier'] == 'wall' and props['building_id'] in shells and props.get('roofless'):
+            footprint = make_valid(project(shape(item['geometry'])))
+            ring = footprint.difference(footprint.buffer(-shells[props['building_id']], join_style='mitre'))
+            item['geometry'] = feature(ring, coordinate_decimals=7)['geometry']
+
+
 def fenice_pre_theatre():
     for item in buildings:
         props = item['properties']
@@ -916,6 +929,9 @@ def san_polo_market_stock():
     buildings[:] = revised
 
 
+RIALTO_CUTOUT = ROOT / 'data/period-city/rialto-cutout.json'
+
+
 def extract_buildings(extract):
     bounds = project(box(*BOUNDS))
     cutouts = [
@@ -929,14 +945,14 @@ def extract_buildings(extract):
         # The entrance and stairs extend north of the main church volume.
         (1, affinity.translate(affinity.rotate(box(-15, 20, 15, 40), -9, origin=(0, 0)),
                                *metric(12.33238, 45.42495))),
-        # Actual outer edge of the OSM Rialto parts, including projecting corners.
-        (0, project(Polygon([(12.335603, 45.438111), (12.335790, 45.438269),
-                             (12.336257, 45.437994), (12.336075, 45.437836)])).buffer(0.6)),
+        # The stone Rialto's footprint after the ramp, end-landing, end-flight and axis correction (stoneRialto in
+        # src/landmark-bridges.js, bearing 40): F-RIALTO2's polygon, unbuffered. It contains the OSM outline, and a
+        # buffer above 0.05 m would trim ctrn-2847779-7af0516f14ca3c0f at the San Marco landing in Today.
+        (0, project(Polygon(json.loads(RIALTO_CUTOUT.read_text())['polygon']['coordinates'][0]))),
     ]
     # These bridge footprints occupy water and are modeled independently. The narrow
     # masks extend only to the immediate approaches and are active during absences.
     for x, y, bearing, length, width in [
-        (12.335939, 45.438053, 42, 50, 23),
         (12.328944, 45.431685, -62, 75, 6),
         (12.325543, 45.443652, -22, 30, 7),
         (12.319437, 45.438842, -52, 96, 8),
@@ -1631,6 +1647,7 @@ if __name__ == '__main__':
     modern, carried_back, modern_sources = bake.modern_heights(buildings, bespoke, named_reviews(ROOT), special_stock,
                                                                evidence)
     apply_ordinary_reviews(ROOT, buildings)
+    open_shells()
     # After the review variants, so that a reviewed wall loses its 1997 run too. Stock that the inventory dates
     # after 1997 stood in no earlier edition either.
     bake.retire(buildings, {identifier: set(range(7)) for identifier in modern['omitted']})
@@ -1743,6 +1760,8 @@ if __name__ == '__main__':
             props['height'] = round(props['base'] - 0.95 + rises[props['building_id']], 2)
     # The Giudecca grade records come last, so nothing overwrites them, and their keys are written with the rest.
     bake.restyle(buildings, giudecca_grades(evidence, giudecca_mask))
+    # The parts that tag their own roof (data/period-city/tagged-roofs.json) reach its top in the overview ridges too.
+    bake.ridges_to_rise(buildings)
     evidence.write(catalogue)
     mark_superseded(ROOT, bake.restyled_runs(plan), modern['omitted'])
     bake.write_overrides(classes, blocks, parcels, bespoke, modern, carried_back, event_water,

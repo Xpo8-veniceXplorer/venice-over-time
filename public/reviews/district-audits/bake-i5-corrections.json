@@ -1,0 +1,1644 @@
+{
+ "schema": "bake-outcome/1",
+ "id": "bake-i5-corrections",
+ "kind": "bake-outcome",
+ "base": "50361759856a6659517b5e334ce8492a98e4c20a",
+ "note": {
+  "en": "Outcome of the items of the I5 list in the I5 city bake: the four San Marco parts that tag their own roof (the eight San Marco re-checks after I4, bakeCorrections[0]) and the same cause among the 24 parts I4 left on OpenStreetMap totals, San Simeon Piccolo’s dated rebuilding in Santa Croce 1913 (i4-followups-recheck.json), the Rialto cutout of F-RIALTO2 (PR #321), the event dates and grades of the source audit (PR #310), and the Giudecca items of the re-check after I4 (PR #322). Each entry names its source and index, its cause and its outcome (applied, already-applied with the PR, or not-applied with the reason), and, where applied, each changed feature as [id, editions, before, after]. A before or after value gives the wall height in metres, its height_source and its six grades in the order position, footprint, height, roof, appearance, date, with the evidence key, the tagged roof the roof bake draws and the number of parts where more than one; absent means the wall draws nothing in that edition. sameCause lists every other feature the tagged-roof cause changed; exempted lists the parts that keep their tag, in every edition where they do, with the reason. renumbered counts, by key prefix, the wall–editions whose evidence key changed only because records were added. Before values come from a bake of main’s code, which reproduces the tiles committed on main byte for byte.",
+  "it": "Esito delle voci dell’elenco I5 nella rielaborazione della città I5: le quattro parti di San Marco che indicano il proprio tetto (le otto riverifiche di San Marco dopo I4, bakeCorrections[0]) e la stessa causa fra le 24 parti che I4 ha lasciato all’altezza totale di OpenStreetMap, la ricostruzione datata di San Simeon Piccolo a Santa Croce nel 1913 (i4-followups-recheck.json), il ritaglio di Rialto di F-RIALTO2 (PR #321), le date e i gradi degli eventi della verifica delle fonti (PR #310) e le voci della Giudecca della riverifica dopo I4 (PR #322). Ogni voce indica la fonte e l’indice, la causa e l’esito (applied, already-applied con la PR, o not-applied con il motivo) e, se applicata, ogni elemento modificato come [id, edizioni, prima, dopo]. Un valore prima o dopo dà l’altezza del muro in metri, la sua height_source e i sei gradi nell’ordine posizione, sagoma, altezza, copertura, aspetto, data, con la chiave delle evidenze, il tetto indicato che l’elaborazione dei tetti disegna e il numero di parti se più d’una; absent significa che il muro non è disegnato in quell’edizione. sameCause elenca ogni altro elemento modificato dalla causa dei tetti indicati; exempted elenca le parti che mantengono l’attributo, in ogni edizione in cui lo fanno, con il motivo. renumbered conta, per prefisso, le coppie muro–edizione la cui chiave è cambiata solo perché sono stati aggiunti record. I valori prima vengono da un’elaborazione del codice di main, che riproduce byte per byte le tessere su main."
+ },
+ "bake": {
+  "chain": [
+   "scripts.period_city.parcels_1846",
+   "scripts.period_city.blocks",
+   "scripts.period_city.medieval_canals",
+   "scripts.period_city.medieval_blocks",
+   "scripts.period_city.modern",
+   "scripts/city-geography.py --keep-buildings",
+   "scripts/roofscape-build.py",
+   "scripts/shore-tiles.mjs",
+   "scripts/period-city-draws.mjs",
+   "scripts/listed-facade-exposure.mjs --write"
+  ],
+  "python": "3.13, shapely 2.2.0, pyproj 3.8.0, -B",
+  "giudeccaMask": "scripts/giudecca-period-mask.py on node scripts/city-audit-tiles.mjs of a city-geography run with an empty retirements list"
+ },
+ "causes": {
+  "tagged-roofs": "A building part whose OpenStreetMap way tags roof:height and a roof:shape, and no min_height, stands at its own CTRN eaves (a record centred in the part, more than half inside it, covering more than half of it and setting no other wall), else at its tagged height less roof:height graded C, with the tagged roof drawn above and the overview tiers fitted to its top: the ridge reaches the top, and a roof lower than the cap’s 0.95 m lowers the cap and leaves no ridge (data/period-city/tagged-roofs.json; scripts/period_city/modern.py, tagged_roofs; scripts/period_city/bake.py, Carryback.tagged). Before I5 these parts stood at the total, with a generic roof on top.",
+  "kept-dated-site": "A wall kept for its own treatment inside a dated construction site keeps the site’s event in the editions after it (Carryback.site_walls, dated_stock).",
+  "rialto-cutout": "The landmark cutout of the stone Rialto is F-RIALTO2’s footprint polygon.",
+  "event-sources": "The source audit’s field changes to data/period-city/events.json flow into the date grades of the walls the events date.",
+  "giudecca-mask": "The Giudecca period mask after the re-checks of PR #322 (scripts/giudecca-period-mask.py, data/period-city/giudecca-period-mask.json).",
+  "giudecca-pools": "Modern Giudecca water features left out of the earlier editions (src/giudecca-water.js).",
+  "lost-buildings-untraced": "A lost building with no traced footprint."
+ },
+ "entries": [
+  {
+   "source": "public/reviews/district-audits/san-marco-1500-independent-final-recheck-i4.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "tagged-roofs",
+   "outcome": "applied",
+   "detail": "San Moisè’s nave and San Fantin’s body take 9 m, the nave eaves of the atlas type for Venetian parish churches of the eleventh to thirteenth centuries (Dorigo; the atlas model of San Nicolò al Lido), graded C, with the generic roof: the present churches date from 1632 and 1507–1564, and the 1500 cards say so.",
+   "changes": [
+    [
+     "osm-1388025550-c18bd917c55a731f",
+     "1500",
+     "23 m period-city-persisted CCCCCC c1",
+     "9 m period-city-persisted CCCCCC c6"
+    ],
+    [
+     "osm-21069800-8400ab0c3f7a4b62",
+     "1500",
+     "20 m period-city-persisted CCCCCC c1",
+     "9 m period-city-persisted CCCCCC c15"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-c1729-independent-final-recheck-i4.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "tagged-roofs",
+   "outcome": "applied",
+   "detail": "San Moisè (CTRN 2844601, 19.73 m), San Fantin (20 − 4.5 = 15.5 m) and the Calle Larga part (CTRN 2845936, 20.53 m) stand at their present eaves with the tagged roof above. No dated view, plan or measurement shows that their eaves persisted, so each card calls the present eaves an estimate for the edition, graded C, and gives the rebuilding dates.",
+   "changes": [
+    [
+     "osm-1388025550-c18bd917c55a731f",
+     "c1729",
+     "23 m period-city-persisted CCCCCC c1",
+     "19.73 m period-city-persisted CCCCCC c7 (gabled roof 6 m)"
+    ],
+    [
+     "osm-20658890-97f298feafa50591",
+     "c1729",
+     "22 m period-city-persisted CCCCCC c2",
+     "20.53 m period-city-persisted CCCCCC c14 (gabled roof 1 m)"
+    ],
+    [
+     "osm-21069800-8400ab0c3f7a4b62",
+     "c1729",
+     "20 m period-city-persisted CCCCCC c1",
+     "15.5 m period-city-persisted CCCCCC c16 (gabled roof 4.5 m)"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-1846-independent-final-recheck-i4.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "tagged-roofs",
+   "outcome": "applied",
+   "detail": "The four parts stand at their present eaves with the tagged roof above: San Moisè 19.73 m (CTRN 2844601), San Fantin 15.5 m, La Fenice’s west stage range 28 m (31.4 − 3.4, single-pitch roof rising to the east-north-east) and the Calle Larga part 20.53 m (CTRN 2845936). Each card calls the present eaves an estimate for the edition, graded C, with the rebuilding dates (San Fantin 1507–1564, San Moisè from 1632, La Fenice 1792 and 1837).",
+   "changes": [
+    [
+     "osm-1388025550-c18bd917c55a731f",
+     "1846",
+     "23 m period-city-persisted CCCCCC c1",
+     "19.73 m period-city-persisted CCCCCC c7 (gabled roof 6 m)"
+    ],
+    [
+     "osm-20658890-97f298feafa50591",
+     "1846",
+     "22 m period-city-persisted CCCCCC c2",
+     "20.53 m period-city-persisted CCCCCC c14 (gabled roof 1 m)"
+    ],
+    [
+     "osm-21069800-8400ab0c3f7a4b62",
+     "1846",
+     "20 m period-city-persisted CCCCCC c1",
+     "15.5 m period-city-persisted CCCCCC c16 (gabled roof 4.5 m)"
+    ],
+    [
+     "osm-4500894290-2f718d4352430e7a",
+     "1846",
+     "31.4 m period-city-persisted CCCCCC c12",
+     "28 m period-city-persisted CCCCCC c30 (single-pitch roof 3.4 m)"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-c1863-independent-final-recheck-i4.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "tagged-roofs",
+   "outcome": "applied",
+   "detail": "The four parts stand at their present eaves with the tagged roof above: San Moisè 19.73 m (CTRN 2844601), San Fantin 15.5 m, La Fenice’s west stage range 28 m (31.4 − 3.4, single-pitch roof rising to the east-north-east) and the Calle Larga part 20.53 m (CTRN 2845936). Each card calls the present eaves an estimate for the edition, graded C, with the rebuilding dates (San Fantin 1507–1564, San Moisè from 1632, La Fenice 1792 and 1837).",
+   "changes": [
+    [
+     "osm-1388025550-c18bd917c55a731f",
+     "c1863",
+     "23 m period-city-persisted CCCCCC c1",
+     "19.73 m period-city-persisted CCCCCC c7 (gabled roof 6 m)"
+    ],
+    [
+     "osm-20658890-97f298feafa50591",
+     "c1863",
+     "22 m period-city-persisted CCCCCC c2",
+     "20.53 m period-city-persisted CCCCCC c14 (gabled roof 1 m)"
+    ],
+    [
+     "osm-21069800-8400ab0c3f7a4b62",
+     "c1863",
+     "20 m period-city-persisted CCCCCC c1",
+     "15.5 m period-city-persisted CCCCCC c16 (gabled roof 4.5 m)"
+    ],
+    [
+     "osm-4500894290-2f718d4352430e7a",
+     "c1863",
+     "31.4 m period-city-persisted CCCCCC c12",
+     "28 m period-city-persisted CCCCCC c30 (single-pitch roof 3.4 m)"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-c1886-independent-final-recheck-i4.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "tagged-roofs",
+   "outcome": "applied",
+   "detail": "The four parts stand at their present eaves with the tagged roof above: San Moisè 19.73 m (CTRN 2844601), San Fantin 15.5 m, La Fenice’s west stage range 28 m (31.4 − 3.4, single-pitch roof rising to the east-north-east) and the Calle Larga part 20.53 m (CTRN 2845936). Each card calls the present eaves an estimate for the edition, graded C, with the rebuilding dates (San Fantin 1507–1564, San Moisè from 1632, La Fenice 1792 and 1837).",
+   "changes": [
+    [
+     "osm-1388025550-c18bd917c55a731f",
+     "c1886",
+     "23 m period-city-persisted CCCCCC c1",
+     "19.73 m period-city-persisted CCCCCC c7 (gabled roof 6 m)"
+    ],
+    [
+     "osm-20658890-97f298feafa50591",
+     "c1886",
+     "22 m period-city-persisted CCCCCC c2",
+     "20.53 m period-city-persisted CCCCCC c14 (gabled roof 1 m)"
+    ],
+    [
+     "osm-21069800-8400ab0c3f7a4b62",
+     "c1886",
+     "20 m period-city-persisted CCCCCC c1",
+     "15.5 m period-city-persisted CCCCCC c16 (gabled roof 4.5 m)"
+    ],
+    [
+     "osm-4500894290-2f718d4352430e7a",
+     "c1886",
+     "31.4 m period-city-persisted CCCCCC c12",
+     "28 m period-city-persisted CCCCCC c30 (single-pitch roof 3.4 m)"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-1913-independent-final-recheck-i4.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "tagged-roofs",
+   "outcome": "applied",
+   "detail": "The four parts stand at their present eaves with the tagged roof above: San Moisè 19.73 m (CTRN 2844601), San Fantin 15.5 m, La Fenice’s west stage range 28 m (31.4 − 3.4, single-pitch roof rising to the east-north-east) and the Calle Larga part 20.53 m (CTRN 2845936). Each card calls the present eaves an estimate for the edition, graded C, with the rebuilding dates (San Fantin 1507–1564, San Moisè from 1632, La Fenice 1792 and 1837).",
+   "changes": [
+    [
+     "osm-1388025550-c18bd917c55a731f",
+     "1913",
+     "23 m period-city-persisted CCCCCC c1",
+     "19.73 m period-city-persisted CCCCCC c7 (gabled roof 6 m)"
+    ],
+    [
+     "osm-20658890-97f298feafa50591",
+     "1913",
+     "22 m period-city-persisted CCCCCC c2",
+     "20.53 m period-city-persisted CCCCCC c14 (gabled roof 1 m)"
+    ],
+    [
+     "osm-21069800-8400ab0c3f7a4b62",
+     "1913",
+     "20 m period-city-persisted CCCCCC c1",
+     "15.5 m period-city-persisted CCCCCC c16 (gabled roof 4.5 m)"
+    ],
+    [
+     "osm-4500894290-2f718d4352430e7a",
+     "1913",
+     "31.4 m period-city-persisted CCCCCC c12",
+     "28 m period-city-persisted CCCCCC c30 (single-pitch roof 3.4 m)"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-1997-independent-final-recheck-i4.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "tagged-roofs",
+   "outcome": "applied",
+   "detail": "The four parts stand at their eaves: San Moisè 19.73 m and the Calle Larga part 20.53 m from their own CTRN records, San Fantin 15.5 m and La Fenice’s west stage range 28 m from the tagged height less the tagged roof, graded C. San Moisè, San Fantin and the Calle Larga part take the tagged roof. La Fenice’s range stands as an open perimeter of schematic 0.6 m walls at the inferred 28 m, without a roof: the theatre’s history records the stage devastated by the fire of 29 January 1996 and the perimeter walls propped, and the AIMA orthophoto of August 1996 and the MASE orthophoto of 9 July 1998 show the burnt stage block open with no roof over the range. Its cap and ridge tiers are dropped, and its card gives the modern eaves estimate and the fire evidence as separate statements, with height and roof graded C.",
+   "changes": [
+    [
+     "osm-1388025550-c18bd917c55a731f",
+     "1997",
+     "23 m period-city-1997 CCCCCC y0",
+     "19.73 m period-city-1997 CCCCCC y18 (gabled roof 6 m)"
+    ],
+    [
+     "osm-20658890-97f298feafa50591",
+     "1997",
+     "22 m period-city-1997 CCCCCC y0",
+     "20.53 m period-city-1997 CCCCCC y23 (gabled roof 1 m)"
+    ],
+    [
+     "osm-21069800-8400ab0c3f7a4b62",
+     "1997",
+     "20 m period-city-1997 CCCCCC y0",
+     "15.5 m period-city-1997 CCCCCC y100 (gabled roof 4.5 m)"
+    ],
+    [
+     "osm-4500894290-2f718d4352430e7a",
+     "1997",
+     "31.4 m period-city-1997 CCCCCC y0",
+     "28 m period-city-1997 CCCCCC y7 (open perimeter, no roof)"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-today-independent-final-recheck-i4.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "tagged-roofs",
+   "outcome": "applied",
+   "detail": "The four parts stand at their eaves with the tagged roof above: San Moisè 19.73 m and the Calle Larga part 20.53 m from their own CTRN records, San Fantin 15.5 m and La Fenice’s west stage range 28 m from the tagged height less the tagged roof, graded C.",
+   "changes": [
+    [
+     "osm-1388025550-c18bd917c55a731f",
+     "today",
+     "23 m period-city-today CBCCCC t0",
+     "19.73 m period-city-today CBCCCC t14 (gabled roof 6 m)"
+    ],
+    [
+     "osm-20658890-97f298feafa50591",
+     "today",
+     "22 m period-city-today CBCCCC t0",
+     "20.53 m period-city-today CBCCCC t18 (gabled roof 1 m)"
+    ],
+    [
+     "osm-21069800-8400ab0c3f7a4b62",
+     "today",
+     "20 m period-city-today CBCCCC t0",
+     "15.5 m period-city-today CBCCCC t36 (gabled roof 4.5 m)"
+    ],
+    [
+     "osm-4500894290-2f718d4352430e7a",
+     "today",
+     "31.4 m period-city-today CBCCCC t0",
+     "28 m period-city-today CBCCCC t4 (single-pitch roof 3.4 m)"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-1500-independent-final-recheck-i4.json",
+   "entry": "bakeCorrections[1]",
+   "cause": "lost-buildings-untraced",
+   "outcome": "not-applied",
+   "detail": "Not blocking and not on the I5 list: the 1500 Procuratie Nuove and Libreria sites need a footprint registered on the woodcut, and none has been traced (as in bake-i4-corrections.json).",
+   "changes": []
+  },
+  {
+   "source": "public/reviews/district-audits/i4-followups-recheck.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "kept-dated-site",
+   "outcome": "applied",
+   "detail": "In 1913 the San Simeon Piccolo portico and rotunda, kept for their card and frontage, take the dated-construction record of the 1718–1738 rebuilding (event san-simeon-piccolo-rebuilt, height_source period-city-persisted) at the same heights, 18.8 m (CTRN eaves) and 30 m (OpenStreetMap height), graded C. The record no longer says that less than half of each outline lies on 1808 records (80% and 98% do; the event retires parcel epfl1808-15932). Cause: Carryback.kind() gave the event class only to walls without their own treatment, and kept_pipeline measured the cover without the parcels the event retires. Every kept wall inside a dated construction site now keeps the site’s event after it (Carryback.site_walls); no other wall changes. The date grade is B because EV3 raised the event to B (Corner 1758 and the basilica’s history).",
+   "changes": [
+    [
+     "osm-20804300-0bbe2e9068a1bad4",
+     "1913",
+     "18.8 m period-city-kept CCCCCC f25",
+     "18.8 m period-city-persisted CCCCCB f25"
+    ],
+    [
+     "osm-8154422150-df3a776b84ba4d50",
+     "1913",
+     "30 m period-city-kept CCCCCC f26",
+     "30 m period-city-persisted CCCCCB f26"
+    ]
+   ]
+  },
+  {
+   "source": "F-RIALTO2, PR #321 (stoneRialto in src/landmark-bridges.js)",
+   "entry": "Rialto cutout polygon",
+   "cause": "rialto-cutout",
+   "outcome": "applied",
+   "detail": "The cutout is the stone bridge’s footprint polygon (data/period-city/rialto-cutout.json), unbuffered, in place of the 50 × 23 m rectangle at bearing 42 and the 0.6 m buffer of the OSM outline, which lies inside it. No wall of any edition intersects the polygon; the nearest is ctrn-2847779-7af0516f14ca3c0f in Today at 0.05 m. The polygon covers 279.5 m² the rectangle left open, along the end flights, and leaves open 15.1 m² of the rectangle’s corners, which two 1808 parcels regain in 1846–1913.",
+   "changes": [
+    [
+     "epfl1808-6700",
+     "1846–1913",
+     "15.5 m epfl-1808-parcels CCCCCC p20",
+     "15.5 m epfl-1808-parcels CCCCCC p20 (outline changed)"
+    ],
+    [
+     "epfl1808-6701",
+     "1846–1913",
+     "15.5 m epfl-1808-parcels CCCCCC p20",
+     "15.5 m epfl-1808-parcels CCCCCC p20 (outline changed)"
+    ]
+   ]
+  },
+  {
+   "source": "docs/event-sources-audit.md (PR #310) and the coordinator’s ruling on it",
+   "entry": "126 field changes over 49 events",
+   "cause": "event-sources",
+   "outcome": "applied",
+   "detail": "Every from value was checked against data/period-city/events.json before writing; all 126 matched (the second ex-Fregnan lot’s effectNote was absent, which the list records as null). Date grades go from A 10, B 49, C 112 to A 12, B 38, C 121. Ten ranges move: the Dogana from 1682 to 1676, the campanile rebuilding from 1902 to 1903, the Teatro Verde from 1954 to 1952, the Junghans conversion to 2003, the second ex-Fregnan lot from 1998 to 1995, the Ponte della Costituzione from 2007 to 2003, the Zitelle to 1581–1588, the Accademia iron bridge from 1854 to 1852, the Cox pavilion from 1987 to 1988 and the Biennale palace from 1895 to 1894. Only the second ex-Fregnan lot now spans an edition year: its works run from November 1995 to January 1998, across 1997. Its effect still keeps 1997 before the works, as the new effectNote records, so no effect changes and no wall appears or disappears. The walls these events date take the new date grades.",
+   "events": [
+    "accademia-bridge-rebuilt",
+    "accademia-iron-bridge",
+    "arsenale-piemonte-dock",
+    "australian-pavilion-cox",
+    "australian-pavilion-replaced",
+    "biennale-first-pavilions",
+    "biennale-palazzo-esposizione",
+    "ca-pesaro-built",
+    "campanile-collapse",
+    "campanile-rebuilt",
+    "cotonificio-veneziano",
+    "dogana-da-mar-built",
+    "ex-fregnan-lot-2",
+    "fenice-fire-1836",
+    "fenice-fire-1996",
+    "fenice-first-theatre",
+    "fenice-rebuilt-1837",
+    "fenice-reconstruction",
+    "junghans-conversion",
+    "libreria-sansoviniana-built",
+    "macello-san-giobbe",
+    "palasport-gianquinto",
+    "palazzo-grassi-built",
+    "piazzale-roma",
+    "ponte-della-costituzione",
+    "procuratie-nuove-built",
+    "procuratie-vecchie-rebuilt",
+    "riva-degli-schiavoni-widened",
+    "salute-built",
+    "san-geminiano-demolished",
+    "san-giorgio-campanile-rebuilt",
+    "san-giorgio-maggiore-church",
+    "san-nicola-da-tolentino-built",
+    "san-simeon-piccolo-rebuilt",
+    "sant-agostin-demolished",
+    "santa-maria-nova-campanile-demolished",
+    "santa-maria-nova-demolished",
+    "stazione-marittima-west-mole",
+    "teatro-san-benedetto-built",
+    "teatro-san-cassiano-rebuilt",
+    "teatro-san-giovanni-grisostomo-built",
+    "teatro-san-luca-built",
+    "teatro-san-moise-built",
+    "teatro-san-samuele-built",
+    "teatro-sant-angelo-built",
+    "teatro-verde",
+    "tronchetto-reclaimed",
+    "zitelle-built",
+    "zitelle-church-built"
+   ],
+   "changes": [
+    [
+     "osm-1388413080-3bfbd04d558bfa6b",
+     "c1729–1913",
+     "16 m period-city-event CCCCCC e0",
+     "16 m period-city-event CCCCCB e0"
+    ],
+    [
+     "osm-1388417330-5e41a04c513e187e",
+     "1846–1913",
+     "8.45 m period-city-event CCCCCC e6",
+     "8.45 m period-city-event CCCCCB e6"
+    ],
+    [
+     "osm-1388427630-ad93f98f5abd95ec",
+     "1846–1913",
+     "24.5 m period-city-event CCCCCC e7",
+     "24.5 m period-city-event CCCCCB e7"
+    ],
+    [
+     "osm-176512910-07658f2688430445",
+     "c1729–1913",
+     "22.97 m period-city-persisted CCCCCB c8",
+     "22.97 m period-city-persisted CCCCCC c22"
+    ],
+    [
+     "osm-176512910-938545cb7f3fb40b",
+     "c1729–1913",
+     "25 m period-city-persisted CCCCCB c9",
+     "25 m period-city-persisted CCCCCC c23"
+    ],
+    [
+     "osm-176512910-b8eaaf018f5ede51",
+     "c1729–1913",
+     "25 m period-city-persisted CCCCCB c9",
+     "25 m period-city-persisted CCCCCC c23"
+    ],
+    [
+     "osm-18047380-4d563db149ddc73c",
+     "1846–1913",
+     "10.55 m period-city-event CCCCCB e8",
+     "10.55 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-19270230-aaa9b8a3e0f98a0f",
+     "c1729–1913",
+     "16 m period-city-persisted CCCCCB c10",
+     "16 m period-city-persisted CCCCCC c24"
+    ],
+    [
+     "osm-2063332422-12c3c1843ab03ac1",
+     "c1729–1913",
+     "16.32 m period-city-persisted CCCCCB c11",
+     "16.32 m period-city-persisted CCCCCC c25"
+    ],
+    [
+     "osm-2063332422-cf0164ae50bc9d32",
+     "c1729–1913",
+     "7.66 m period-city-persisted CCCCCB c11",
+     "7.66 m period-city-persisted CCCCCC c25"
+    ],
+    [
+     "osm-20804300-0bbe2e9068a1bad4",
+     "1846–c1886",
+     "18.8 m period-city-event CCCCCC e6",
+     "18.8 m period-city-event CCCCCB e6"
+    ],
+    [
+     "osm-20804400-6c3f26713462f57d",
+     "1846–1913",
+     "12.52 m period-city-event CCCCCB e8",
+     "12.52 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-20901590-27ad43ecc13200f5",
+     "c1729–1913",
+     "10.82 m period-city-event CCCCCC e5",
+     "10.82 m period-city-event CCCCCB e5"
+    ],
+    [
+     "osm-20901590-3bc86551b1cd21f5",
+     "c1729–1913",
+     "10.82 m period-city-event CCCCCC e5",
+     "10.82 m period-city-event CCCCCB e5"
+    ],
+    [
+     "osm-20901590-c2cdea6135af82df",
+     "c1729–1913",
+     "10.98 m period-city-event CCCCCC e5",
+     "10.98 m period-city-event CCCCCB e5"
+    ],
+    [
+     "osm-22910980-0bb2f2f07be5b31a",
+     "1846–1913",
+     "12.25 m period-city-event CCCCCB e8",
+     "12.25 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-22910980-2d16e583bac8814c",
+     "1846–1913",
+     "8.7 m period-city-event CCCCCB e8",
+     "8.7 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-22910980-4d458d13a08fb59c",
+     "1846–1913",
+     "13.07 m period-city-event CCCCCB e8",
+     "13.07 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-22910980-653dd583fcf61898",
+     "1846–1913",
+     "8.5 m period-city-event CCCCCB e8",
+     "8.5 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-22910980-6f2ce7d43bcf15df",
+     "1846–1913",
+     "8.14 m period-city-event CCCCCB e8",
+     "8.14 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-22910980-7ecaeea10d986122",
+     "1846–1913",
+     "15.61 m period-city-event CCCCCB e8",
+     "15.61 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-22910980-7f425845a766ff79",
+     "1846–1913",
+     "6.92 m period-city-event CCCCCB e8",
+     "6.92 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-22910980-8c10fc3d3540542e",
+     "1846–1913",
+     "6.92 m period-city-event CCCCCB e8",
+     "6.92 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-22910980-962b025b44228378",
+     "1846–1913",
+     "6.77 m period-city-event CCCCCB e8",
+     "6.77 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-22910980-c107302d6a4765a5",
+     "1846–1913",
+     "8.7 m period-city-event CCCCCB e8",
+     "8.7 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-22910980-c5506e03b0e18c5a",
+     "1846–1913",
+     "9.07 m period-city-event CCCCCB e8",
+     "9.07 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-22910980-c760c7e66a2cdf69",
+     "1846–1913",
+     "15.55 m period-city-event CCCCCB e8",
+     "15.55 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-22910980-d39250af4297df4b",
+     "1846–1913",
+     "16.16 m period-city-event CCCCCB e8",
+     "16.16 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-22910980-def9c42aac5b03e0",
+     "1846–1913",
+     "10.89 m period-city-event CCCCCB e8",
+     "10.89 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-22910980-dfbd011653d0d116",
+     "1846–1913",
+     "4.49 m period-city-event CCCCCB e8",
+     "4.49 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-22910980-f22cb5c8eb4048c8",
+     "1846–1913",
+     "10.89 m period-city-event CCCCCB e8",
+     "10.89 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-22910980-f34d98975923bc14",
+     "1846–1913",
+     "7.03 m period-city-event CCCCCB e8",
+     "7.03 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-22910980-fdae5695d9dab900",
+     "1846–1913",
+     "6.92 m period-city-event CCCCCB e8",
+     "6.92 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-22910980-feb9d4f183a0264f",
+     "1846–1913",
+     "8.03 m period-city-event CCCCCB e8",
+     "8.03 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-23257450-28fb00a7ed86eedc",
+     "1846–1913",
+     "10.44 m period-city-event CCCCCB e8",
+     "10.44 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-23257450-29753f458bf8e4c5",
+     "1846–1913",
+     "7.86 m period-city-event CCCCCB e8",
+     "7.86 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-23257450-3ea483cec7b8f974",
+     "1846–1913",
+     "8.03 m period-city-event CCCCCB e8",
+     "8.03 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-23257520-9934ac90104b1d6f",
+     "1846–1913",
+     "12.99 m period-city-event CCCCCB e8",
+     "12.99 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-23733090-6e7ebeb90ce0b4c2",
+     "c1729–1913",
+     "17.34 m period-city-persisted CCCCCB c11",
+     "17.34 m period-city-persisted CCCCCC c25"
+    ],
+    [
+     "osm-23758130-4e817393f5011036",
+     "c1729–1913",
+     "10.82 m period-city-event CCCCCC e5",
+     "10.82 m period-city-event CCCCCB e5"
+    ],
+    [
+     "osm-23758130-6578b66d05e976c4",
+     "c1729–1913",
+     "10.82 m period-city-event CCCCCC e5",
+     "10.82 m period-city-event CCCCCB e5"
+    ],
+    [
+     "osm-23758130-748d375a1ba7d36c",
+     "c1729–1913",
+     "10.82 m period-city-event CCCCCC e5",
+     "10.82 m period-city-event CCCCCB e5"
+    ],
+    [
+     "osm-23758130-ab590d35790bad5b",
+     "c1729–1913",
+     "10.82 m period-city-event CCCCCC e5",
+     "10.82 m period-city-event CCCCCB e5"
+    ],
+    [
+     "osm-23758130-cb12e695e93ebe8f",
+     "c1729–1913",
+     "12.41 m period-city-event CCCCCC e5",
+     "12.41 m period-city-event CCCCCB e5"
+    ],
+    [
+     "osm-23758130-f865ff0d636fcdf3",
+     "c1886–1913",
+     "15.18 m period-city-event CCCCCB e11",
+     "15.18 m period-city-event CCCCCC e11"
+    ],
+    [
+     "osm-3460643740-87a4c7d97d6d2ea5",
+     "1846–1913",
+     "7.1 m period-city-event CCCCCB e8",
+     "7.1 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-3978244592-6130e9187370a4aa",
+     "1846–1913",
+     "55.5 m san-giorgio-1970-local-model CCCCDB k1",
+     "55.5 m san-giorgio-1970-local-model CCCCDC k1"
+    ],
+    [
+     "osm-4310036220-7d6cd0d7228a44fc",
+     "c1729–1913",
+     "20.59 m period-city-persisted CCCCCB c11",
+     "20.59 m period-city-persisted CCCCCC c25"
+    ],
+    [
+     "osm-4316137040-7f2229aeb077a9ba",
+     "c1729–1913",
+     "15.17 m period-city-persisted CCCCCB c11",
+     "15.17 m period-city-persisted CCCCCC c25"
+    ],
+    [
+     "osm-560545670-ae58b7dfd61f483f",
+     "c1729–1913",
+     "34.57 m period-city-event CCCCCC e5",
+     "34.57 m period-city-event CCCCCB e5"
+    ],
+    [
+     "osm-7772233822-b93d68e722cba9d2",
+     "1846–1913",
+     "41.7 m san-giorgio-1970-local-model CCCCDB k1 (no roof)",
+     "41.7 m san-giorgio-1970-local-model CCCCDC k1 (no roof)"
+    ],
+    [
+     "osm-8108088212-fff9be87f88c691c",
+     "c1729–c1863",
+     "14.1 m period-city-persisted CCCCCB c11",
+     "14.1 m period-city-persisted CCCCCC c25"
+    ],
+    [
+     "osm-8108088212-fff9be87f88c691c",
+     "1913",
+     "14.1 m period-city-persisted CCCCCB c11",
+     "14.1 m period-city-persisted CCCCCC c25"
+    ],
+    [
+     "osm-8154422150-df3a776b84ba4d50",
+     "1846–c1886",
+     "30 m period-city-event CCCCCC e7",
+     "30 m period-city-event CCCCCB e7"
+    ],
+    [
+     "osm-8175457232-e2c174e57015bd83",
+     "c1729–1913",
+     "29 m period-city-event CCCCCC e0",
+     "29 m period-city-event CCCCCB e0"
+    ],
+    [
+     "osm-8175457290-20447d9b26618362",
+     "c1729–1913",
+     "24 m period-city-event CCCCCC e0",
+     "24 m period-city-event CCCCCB e0"
+    ],
+    [
+     "osm-8175457290-6868483d7476dda9",
+     "c1729–1913",
+     "18.85 m period-city-event CCCCCC e5",
+     "18.85 m period-city-event CCCCCB e5"
+    ],
+    [
+     "osm-8175457290-c6652130901318a1",
+     "c1729–1913",
+     "24 m period-city-event CCCCCC e0",
+     "24 m period-city-event CCCCCB e0"
+    ],
+    [
+     "osm-8175457290-db02e72a7049fa85",
+     "c1729–1913",
+     "23.07 m period-city-event CCCCCC e5",
+     "23.07 m period-city-event CCCCCB e5"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-c1729-independent-final-recheck-i4.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "giudecca-mask",
+   "outcome": "applied",
+   "detail": "The Zitelle’s date is graded C in the grade record, as its event zitelle-church-built (1581–1588 after EV3), and the note says the dates rest on secondary accounts.",
+   "changes": [
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "c1729",
+     "16.01 m period-city-event CCCDCB gz2",
+     "16.01 m period-city-event CCCDCC gz2"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-1846-independent-final-recheck-i4.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "giudecca-mask",
+   "outcome": "applied",
+   "detail": "The Zitelle’s date is graded C in the grade record, as its event zitelle-church-built (1581–1588 after EV3), and the note says the dates rest on secondary accounts.",
+   "changes": [
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "1846",
+     "16.01 m period-city-event CCCDCB gz2",
+     "16.01 m period-city-event CCCDCC gz2"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-c1863-independent-final-recheck-i4.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "giudecca-mask",
+   "outcome": "applied",
+   "detail": "The Zitelle’s date is graded C in the grade record, as its event zitelle-church-built (1581–1588 after EV3), and the note says the dates rest on secondary accounts.",
+   "changes": [
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "c1863",
+     "16.01 m period-city-event CCCDCB gz2",
+     "16.01 m period-city-event CCCDCC gz2"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-c1886-independent-final-recheck-i4.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "giudecca-mask",
+   "outcome": "applied",
+   "detail": "The Zitelle’s date is graded C in the grade record, as its event zitelle-church-built (1581–1588 after EV3), and the note says the dates rest on secondary accounts.",
+   "changes": [
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "c1886",
+     "16.01 m period-city-event CCCDCB gz2",
+     "16.01 m period-city-event CCCDCC gz2"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-1913-independent-final-recheck-i4.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "giudecca-mask",
+   "outcome": "applied",
+   "detail": "The Zitelle’s date is graded C in the grade record, as its event zitelle-church-built (1581–1588 after EV3), and the note says the dates rest on secondary accounts.",
+   "changes": [
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "1913",
+     "16.01 m period-city-event CCCDCB gz2",
+     "16.01 m period-city-event CCCDCC gz2"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-1997-independent-final-recheck-i4.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "giudecca-mask",
+   "outcome": "applied",
+   "detail": "The Zitelle’s date is graded C in the grade record, as its event zitelle-church-built (1581–1588 after EV3), and the note says the dates rest on secondary accounts.",
+   "changes": [
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "1997",
+     "16.01 m period-city-1997 CCCDCB gz3",
+     "16.01 m period-city-1997 CCCDCC gz3"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-today-independent-final-recheck-i4.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "giudecca-mask",
+   "outcome": "applied",
+   "detail": "The Zitelle’s date is graded C in the grade record, as its event zitelle-church-built (1581–1588 after EV3), and the note says the dates rest on secondary accounts.",
+   "changes": [
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "today",
+     "16.01 m period-city-today CBCDCB gz4",
+     "16.01 m period-city-today CBCDCC gz4"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-1500-independent-final-recheck-i4.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "giudecca-mask",
+   "outcome": "applied",
+   "detail": "The Ughi trace drops built strips narrower than 8 m (a 4 m opening of builtGround, round joins, the re-check’s measure), rerun on the wall export of a bake without the mask; main’s script reproduces the committed mask byte for byte on that export, and every earlier retirement stands. 13 more outlines retire in c. 1729, and with them in 1500; each was checked on the registered Ughi tiles and lies on gardens, orchards, shore margins or water. Of the three the re-check names, osm-23827960-32ea7c4e179a6845 retires on the strip rule. osm-1388413220-7d7108d672826519 (16% beyond 20 m) and osm-20804210-adb0b681dc0b386f (none beyond) stand within Ughi’s 20 m tolerance of built ground wider than 8 m but on ground Ughi draws open, so they keep position and footprint D in 1500 and c. 1729, with the plan reading and the tolerance on their cards (UGHI_READINGS, gradeRecords). osm-23828290-23a27da61126f8fd, in Ughi’s water off the south shore, retires on that reading in c. 1729 and so in 1500 (cause plan-reading).",
+   "changes": [
+    [
+     "osm-1388412270-63a0eb1ea5517341",
+     "1500",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-1388412270-84f558935e9f0597",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-1388412270-c76c29473d2d096d",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-1388412270-f17c4cb851aa0d92",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-1388413220-32342c72731a0ac1",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-1388413220-7d7108d672826519",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "9.3 m period-city-typology DDCCDD gz5"
+    ],
+    [
+     "osm-19269850-4d14962c3b073fa0",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-19269850-8f63d52bff5da220",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-20804210-adb0b681dc0b386f",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "9.3 m period-city-typology DDCCDD gz7"
+    ],
+    [
+     "osm-20804210-fe266e30517704e8",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-23827960-32ea7c4e179a6845",
+     "1500",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-541edba62f46c18a",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-23827960-ea71eec7093ede5d",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-23828290-103473736392c1dd",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-23828290-23a27da61126f8fd",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-23828290-767272e7d3f34440",
+     "1500",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-1500-independent-final-recheck-i4.json",
+   "entry": "bakeCorrections[1]",
+   "cause": "giudecca-mask",
+   "outcome": "applied",
+   "detail": "The 25 outlines under the Auster clouds retire in 1500 on Ughi’s reading (cause plan-woodcut-hidden), since the woodcut shows walled gardens behind the frontage on both sides of the clouds.",
+   "changes": [
+    [
+     "osm-20804210-6463648dea6756bb",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-23758100-535fa3d713d19b41",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-23758100-c2c6c6d48c67ea87",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-23827960-0faa138fee73c9fb",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-23827960-1cb957386f141426",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-23827960-2299b4335bc31478",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-23827960-2ec6f73181e5bbc6",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-23827960-3614c1d4831d3017",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-23827960-3b9ea1415e8215e0",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-23827960-3d0f08cc79e04c5d",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-23827960-44efd4cb121c7d4c",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-23827960-533d69eb86b94881",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-23827960-5a31635cf78c45ff",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-23827960-60f25705c7b48cf5",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-23827960-6ba7b616f2b26396",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-23827960-6cf03b81a2c2c6ff",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-23827960-7d717e5531d9f8f3",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-23827960-837a2d779560bcca",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8",
+     "absent"
+    ],
+    [
+     "osm-23827960-9176d707cb575180",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-23827960-a8ac917897bca167",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-23827960-bab1a164793ea684",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-23827960-d63ba78ac03fceac",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-23827960-dc2e6219f8e0d4c8",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-23827960-e075cbdc591a7db6",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ],
+    [
+     "osm-490573610-da41edaa0fdf3955",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2",
+     "absent"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-c1729-independent-final-recheck-i4.json",
+   "entry": "bakeCorrections[1]",
+   "cause": "giudecca-mask",
+   "outcome": "applied",
+   "detail": "The same strip rule retires 13 more outlines in c. 1729, among them osm-1388412270-f17c4cb851aa0d92 and osm-20804210-fe266e30517704e8 on the west-shore orchards. osm-23828290-23a27da61126f8fd, in Ughi’s water off the south shore inside the hand-traced land line, which runs past the engraved shore there, retires on that plan reading (cause plan-reading); re-tracing LAND along the engraved shore stays open. The two 1500 outlines the tolerance keeps on open ground keep position and footprint D here too.",
+   "changes": [
+    [
+     "osm-1388412270-63a0eb1ea5517341",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-1388412270-84f558935e9f0597",
+     "c1729",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-1388412270-c76c29473d2d096d",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-1388412270-f17c4cb851aa0d92",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-1388413220-32342c72731a0ac1",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-1388413220-7d7108d672826519",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "12.4 m period-city-typology DDCCDD gz6"
+    ],
+    [
+     "osm-19269850-4d14962c3b073fa0",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-19269850-8f63d52bff5da220",
+     "c1729",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-20804210-adb0b681dc0b386f",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "12.4 m period-city-typology DDCCDD gz8"
+    ],
+    [
+     "osm-20804210-fe266e30517704e8",
+     "c1729",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-23827960-32ea7c4e179a6845",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23827960-541edba62f46c18a",
+     "c1729",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-23827960-ea71eec7093ede5d",
+     "c1729",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-23828290-103473736392c1dd",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-23828290-23a27da61126f8fd",
+     "c1729",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-23828290-767272e7d3f34440",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-c1863-independent-final-recheck-i4.json",
+   "entry": "bakeCorrections[1]",
+   "cause": "giudecca-mask",
+   "outcome": "applied",
+   "detail": "Off Ettling’s sheet, an outline that the 1846 and c. 1886 plans both retire retires (cause plans-bracketing), counting the final review’s c. 1886 plan retirement of osm-20804210-40386016652afce8. That rule retires exactly the two the re-check names.",
+   "changes": [
+    [
+     "osm-20804210-40386016652afce8",
+     "c1863",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-ddfaea6127537a65",
+     "c1863",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-1913-independent-final-recheck-i4.json",
+   "entry": "bakeCorrections[1]",
+   "cause": "giudecca-mask",
+   "outcome": "applied",
+   "detail": "Off Baedeker’s sheet, an outline the c. 1886 plan retires takes the re-check’s 1911 photoplan reading: osm-19269850-bb13dc98dd7c6867, on an orchard strip (fit M), retires (cause off-sheet-photoplan); osm-23827960-361bab1d445f5edb, under a roof (fit W), stays; the other five, which the photoplan cannot settle (four through fit E, which misses by up to 44.3 m, and one through fit M), stay with position and footprint D and a card that gives both readings (gradeRecords).",
+   "changes": [
+    [
+     "osm-19269850-bb13dc98dd7c6867",
+     "1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-20804210-07db60df9c12c60f",
+     "1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "12.4 m period-city-typology DDCCDD gz9"
+    ],
+    [
+     "osm-20804210-40386016652afce8",
+     "1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "12.4 m period-city-typology DDCCDD gz9"
+    ],
+    [
+     "osm-20804210-7cdfa40832c32b5c",
+     "1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "12.4 m period-city-typology DDCCDD gz9"
+    ],
+    [
+     "osm-20804210-ddfaea6127537a65",
+     "1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "12.4 m period-city-typology DDCCDD gz9"
+    ],
+    [
+     "osm-23828290-f59a5d9f2c0374c6",
+     "1913",
+     "9.3 m period-city-typology CCCCDD s9",
+     "9.3 m period-city-typology DDCCDD gz10"
+    ]
+   ]
+  },
+  {
+   "source": "Coordinator, 29 November 2026 (public/reviews/district-audits/giudecca-1500-…-1913-independent-final-recheck-i4.json, outsideScope)",
+   "entry": "swimming pools OSM 138995740 and 138988145",
+   "cause": "giudecca-pools",
+   "outcome": "applied",
+   "detail": "The two swimming pools leave the water and shore tiles of 1500–1913 (modernPoolIds in src/giudecca-water.js). Both stand in 1997, departing from the request to add them to modernPondIds: the AIMA orthophoto of August 1996 and the MASE orthophoto of 9 July 1998, which bracket 17 September 1997, show both. The Zitelle pool keeps the modern water of the dated 1997 tile. The San Biagio pool lies on the reviewed 1997 land (giudecca-land-main-island-03), which left it dry on main, so the 1997 packet draws it as dated water (giudecca-pool-san-biagio in data/giudecca-1997.json, OSM way 138988145 v1, date C). No wall changes.",
+   "changes": []
+  }
+ ],
+ "sameCause": {
+  "tagged-roofs": [
+   [
+    "osm-1388006700-1e515ed130c061b1",
+    "1500–1913",
+    "18 m period-city-persisted CCCCCC c1",
+    "17 m period-city-persisted CCCCCC c2 (gabled roof 1 m)"
+   ],
+   [
+    "osm-1388006700-1e515ed130c061b1",
+    "1997",
+    "18 m period-city-1997 CCCCCC y0",
+    "17 m period-city-1997 CCCCCC y34 (gabled roof 1 m)"
+   ],
+   [
+    "osm-1388006700-1e515ed130c061b1",
+    "today",
+    "18 m period-city-today CBCCCC t0",
+    "17 m period-city-today CBCCCC t25 (gabled roof 1 m)"
+   ],
+   [
+    "osm-1388008450-59c22f88965268a4",
+    "1500–1913",
+    "21 m period-city-persisted CCCCCC c1",
+    "18 m period-city-persisted CCCCCC c3 (gabled roof 3 m)"
+   ],
+   [
+    "osm-1388008450-59c22f88965268a4",
+    "1997",
+    "21 m period-city-1997 CCCCCC y0",
+    "18 m period-city-1997 CCCCCC y24 (gabled roof 3 m)"
+   ],
+   [
+    "osm-1388008450-59c22f88965268a4",
+    "today",
+    "21 m period-city-today CBCCCC t0",
+    "18 m period-city-today CBCCCC t19 (gabled roof 3 m)"
+   ],
+   [
+    "osm-1741865510-3e7b1bafeec1c5dd",
+    "1997",
+    "22 m period-city-1997 CCCCCC y0",
+    "19.59 m period-city-1997 CCCCCC y21 (gabled roof 3 m)"
+   ],
+   [
+    "osm-1741865510-3e7b1bafeec1c5dd",
+    "today",
+    "22 m period-city-today CBCCCC t0",
+    "19.59 m period-city-today CBCCCC t17 (gabled roof 3 m)"
+   ],
+   [
+    "osm-176512910-bf6d2e6eb798252d",
+    "1500–1913",
+    "25 m period-city-persisted CCCCCC c1",
+    "20 m period-city-persisted CCCCCC c10 (gabled roof 5 m)"
+   ],
+   [
+    "osm-176512910-bf6d2e6eb798252d",
+    "1997",
+    "25 m period-city-1997 CCCCCC y0",
+    "20 m period-city-1997 CCCCCC y15 (gabled roof 5 m)"
+   ],
+   [
+    "osm-176512910-bf6d2e6eb798252d",
+    "today",
+    "25 m period-city-today CBCCCC t0",
+    "20 m period-city-today CBCCCC t11 (gabled roof 5 m)"
+   ],
+   [
+    "osm-20223010-115186f48580ea23",
+    "1997",
+    "15 m period-city-1997 CCCCCC y0",
+    "13 m period-city-1997 CCCCCC y52 (gabled roof 2 m)"
+   ],
+   [
+    "osm-20223010-115186f48580ea23",
+    "today",
+    "15 m period-city-today CBCCCC t0",
+    "13 m period-city-today CBCCCC t29 (gabled roof 2 m)"
+   ],
+   [
+    "osm-20223010-1368ab04c2601d96",
+    "1500–1913",
+    "14.5 m period-city-persisted CCCCCC c1",
+    "12.5 m period-city-persisted CCCCCC c11 (gabled roof 2 m)"
+   ],
+   [
+    "osm-20223010-1368ab04c2601d96",
+    "1997",
+    "14.5 m period-city-1997 CCCCCC y0",
+    "12.5 m period-city-1997 CCCCCC y50 (gabled roof 2 m)"
+   ],
+   [
+    "osm-20223010-1368ab04c2601d96",
+    "today",
+    "14.5 m period-city-today CBCCCC t0",
+    "12.5 m period-city-today CBCCCC t28 (gabled roof 2 m)"
+   ],
+   [
+    "osm-20223010-e052f24780c30191",
+    "1500–1913",
+    "15 m period-city-persisted CCCCCC c1",
+    "13.5 m period-city-persisted CCCCCC c12 (gabled roof 1.5 m)"
+   ],
+   [
+    "osm-20223010-e052f24780c30191",
+    "1997",
+    "15 m period-city-1997 CCCCCC y0",
+    "13.5 m period-city-1997 CCCCCC y46 (gabled roof 1.5 m)"
+   ],
+   [
+    "osm-20223010-e052f24780c30191",
+    "today",
+    "15 m period-city-today CBCCCC t0",
+    "13.5 m period-city-today CBCCCC t27 (gabled roof 1.5 m)"
+   ],
+   [
+    "osm-20223010-fa7fb78ec971787e",
+    "1500–1913",
+    "14.5 m period-city-persisted CCCCCC c1",
+    "12.5 m period-city-persisted CCCCCC c13 (gabled roof 2 m)"
+   ],
+   [
+    "osm-20223010-fa7fb78ec971787e",
+    "1997",
+    "14.5 m period-city-1997 CCCCCC y0",
+    "12.5 m period-city-1997 CCCCCC y53 (gabled roof 2 m)"
+   ],
+   [
+    "osm-20223010-fa7fb78ec971787e",
+    "today",
+    "14.5 m period-city-today CBCCCC t0",
+    "12.5 m period-city-today CBCCCC t30 (gabled roof 2 m)"
+   ],
+   [
+    "osm-8134516540-248d4f5d023eafd2",
+    "1500–1913",
+    "36 m period-city-persisted CCCCCC c1",
+    "33 m period-city-persisted CCCCCC c17 (gabled roof 3 m)"
+   ],
+   [
+    "osm-8134516540-248d4f5d023eafd2",
+    "1997",
+    "36 m period-city-1997 CCCCCC y0",
+    "33 m period-city-1997 CCCCCC y4 (gabled roof 3 m)"
+   ],
+   [
+    "osm-8134516540-248d4f5d023eafd2",
+    "today",
+    "36 m period-city-today CBCCCC t0",
+    "33 m period-city-today CBCCCC t3 (gabled roof 3 m)"
+   ],
+   [
+    "osm-8146268370-efcb2c4c6a788de1",
+    "1500–1913",
+    "16 m period-city-persisted CCCCCC c1",
+    "15.5 m period-city-persisted CCCCCC c18 (hipped roof 0.5 m)"
+   ],
+   [
+    "osm-8146268370-efcb2c4c6a788de1",
+    "1997",
+    "16 m period-city-1997 CCCCCC y0",
+    "15.5 m period-city-1997 CCCCCC y38 (hipped roof 0.5 m)"
+   ],
+   [
+    "osm-8146268370-efcb2c4c6a788de1",
+    "today",
+    "16 m period-city-today CBCCCC t0",
+    "15.5 m period-city-today CBCCCC t26 (hipped roof 0.5 m)"
+   ],
+   [
+    "osm-8154422150-0217af1ded36a8b9",
+    "1500–1913",
+    "30 m period-city-persisted CCCCCC c1",
+    "25 m period-city-persisted CCCCCC c19 (gabled roof 5 m)"
+   ],
+   [
+    "osm-8154422150-0217af1ded36a8b9",
+    "1997",
+    "30 m period-city-1997 CCCCCC y0",
+    "25 m period-city-1997 CCCCCC y8 (gabled roof 5 m)"
+   ],
+   [
+    "osm-8154422150-0217af1ded36a8b9",
+    "today",
+    "30 m period-city-today CBCCCC t0",
+    "25 m period-city-today CBCCCC t5 (gabled roof 5 m)"
+   ]
+  ]
+ },
+ "exempted": {
+  "tagged-roofs": [
+   [
+    "osm-20658890-61fad9da1df9260a",
+    "1500–1913",
+    "22 m period-city-typology CCCCDD k8",
+    "tower whose inferred eaves stand above CTRN 2845931"
+   ],
+   [
+    "osm-20658890-61fad9da1df9260a",
+    "1997",
+    "22 m period-city-1997 CCCCCC y0",
+    "tower whose inferred eaves stand above CTRN 2845931"
+   ],
+   [
+    "osm-20658890-61fad9da1df9260a",
+    "today",
+    "22 m period-city-today CBCCCC t0",
+    "tower whose inferred eaves stand above CTRN 2845931"
+   ],
+   [
+    "osm-20658890-a59be3445516556b",
+    "1846–1913",
+    "22 m period-city-persisted CCCCCC c4",
+    "no tagged roof shape"
+   ],
+   [
+    "osm-20658890-a59be3445516556b",
+    "1997",
+    "22 m period-city-1997 CCCCCC y0",
+    "no tagged roof shape"
+   ],
+   [
+    "osm-20658890-a59be3445516556b",
+    "today",
+    "22 m period-city-today CBCCCC t0",
+    "no tagged roof shape"
+   ],
+   [
+    "osm-20658890-d7383d50c54aab25",
+    "1846–1913",
+    "22 m period-city-persisted CCCCCC c4",
+    "no tagged roof shape"
+   ],
+   [
+    "osm-20658890-d7383d50c54aab25",
+    "1997",
+    "22 m period-city-1997 CCCCCC y0",
+    "no tagged roof shape"
+   ],
+   [
+    "osm-20658890-d7383d50c54aab25",
+    "today",
+    "22 m period-city-today CBCCCC t0",
+    "no tagged roof shape"
+   ],
+   [
+    "osm-20658890-f4eb64c810a6f325",
+    "1846–1913",
+    "22 m period-city-persisted CCCCCC c4",
+    "no tagged roof shape"
+   ],
+   [
+    "osm-20658890-f4eb64c810a6f325",
+    "1997",
+    "22 m period-city-1997 CCCCCC y0",
+    "no tagged roof shape"
+   ],
+   [
+    "osm-20658890-f4eb64c810a6f325",
+    "today",
+    "22 m period-city-today CBCCCC t0",
+    "no tagged roof shape"
+   ],
+   [
+    "osm-21069800-7be572f646791c36",
+    "1500–1913",
+    "20 m period-city-persisted CCCCCC c4",
+    "no tagged roof shape"
+   ],
+   [
+    "osm-21069800-7be572f646791c36",
+    "1997",
+    "20 m period-city-1997 CCCCCC y0",
+    "no tagged roof shape"
+   ],
+   [
+    "osm-21069800-7be572f646791c36",
+    "today",
+    "20 m period-city-today CBCCCC t0",
+    "no tagged roof shape"
+   ],
+   [
+    "osm-4492680980-e0eb5e0ec3939791",
+    "1997",
+    "17 m period-city-1997 CCCCCC y36",
+    "unresolved or changed in the 1997 aerial check"
+   ],
+   [
+    "osm-8134186892-3a828ee0f0113413",
+    "1500–1913",
+    "21 m period-city-persisted CCCCCC c1",
+    "raised top (min_height)"
+   ],
+   [
+    "osm-8134186892-3a828ee0f0113413",
+    "1997",
+    "21 m period-city-1997 CCCCCC y0",
+    "raised top (min_height)"
+   ],
+   [
+    "osm-8134186892-3a828ee0f0113413",
+    "today",
+    "21 m period-city-today CBCCCC t0",
+    "raised top (min_height)"
+   ],
+   [
+    "osm-8158546582-c18749b537517295",
+    "1846–1913",
+    "48 m period-city-persisted CCCCCC c4",
+    "raised top (min_height)"
+   ],
+   [
+    "osm-8158546582-c18749b537517295",
+    "1997",
+    "48 m period-city-1997 CCCCCC y0",
+    "raised top (min_height)"
+   ],
+   [
+    "osm-8158546582-c18749b537517295",
+    "today",
+    "48 m period-city-today CBCCCC t0",
+    "raised top (min_height)"
+   ],
+   [
+    "osm-8183839752-b69c2c595f5e1506",
+    "1846–1913",
+    "36 m period-city-persisted CCCCCC c4",
+    "raised top (min_height)"
+   ],
+   [
+    "osm-8183839752-b69c2c595f5e1506",
+    "1997",
+    "36 m period-city-1997 CCCCCC y0",
+    "raised top (min_height)"
+   ],
+   [
+    "osm-8183839752-b69c2c595f5e1506",
+    "today",
+    "36 m period-city-today CBCCCC t0",
+    "raised top (min_height)"
+   ]
+  ]
+ },
+ "renumbered": {
+  "c": 650,
+  "t": 1218,
+  "y": 4019
+ }
+}

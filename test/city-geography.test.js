@@ -249,7 +249,8 @@ test('Today preserves mapped landmark silhouettes with adjacent survey eaves', (
   const landmarks = [
     ['osm-3978244582-ff984173b2dd1d17', 40, [12.343204, 45.429437], 'osm-render-height', 20, [12.3432514, 45.4295475]],
     ['osm-8158546642-a39f496389bde33d', 35, [12.325403, 45.442645], 'ctrn-type-median', 11.46, [12.325162, 45.4426521]],
-    ['osm-8146217882-06325432c85e1012', 28, [12.344782, 45.435428], 'osm-height', 21, [12.3446606, 45.4354556]],
+    // The neighbour tags a 3 m gabled roof on its 21 m, so it stands at 18 m (data/period-city/tagged-roofs.json).
+    ['osm-8146217882-06325432c85e1012', 28, [12.344782, 45.435428], 'osm-roof-height', 18, [12.3446606, 45.4354556]],
     ['osm-8149364012-4a716921fac5b7ba', 35, [12.359965, 45.434547], 'arpav-ctrn-edifici', 14.91, [12.360099, 45.434568]],
     ['osm-8201732402-19e65abfd80be860', 34, [12.357677, 45.430615], 'arpav-ctrn-edifici', 17.36, [12.3576114, 45.4306493]],
   ]
@@ -337,13 +338,19 @@ test('Today preserves mapped landmark silhouettes with adjacent survey eaves', (
     assert.ok(shoulder.walls.some(({ building_id }) => building_id === feniceId), String(slope))
     assert.ok(Math.abs(shoulder.roofs[1] - 30.52) < 0.09, String(slope))
   }
-  // The adjoining west stage range takes its tagged OSM height in Today.
+  // The adjoining west stage range stands at its tagged 31.4 m less its tagged 3.4 m single-pitch roof in Today, and
+  // without a roof after the January 1996 fire in 1997 (data/period-city/tagged-roofs.json).
   const feniceControl = sample([12.3330470, 45.4333819])
   const feniceRange = feniceControl.walls.find(({ last }) => last === 7)
   assert.equal(feniceRange?.building_id, 'osm-4500894290-2f718d4352430e7a')
-  assert.equal(feniceRange.height_method, 'osm-height')
-  assert.equal(feniceRange.height, 31.4)
-  assert.ok(feniceControl.roofs[1] > 31.4 && feniceControl.roofs[1] <= 31.4 + 4.6)
+  assert.equal(feniceRange.height_method, 'osm-roof-height')
+  assert.equal(feniceRange.height, 28)
+  assert.ok(feniceControl.roofs[1] > 28 && feniceControl.roofs[1] <= 28 + 3.4 + 0.2)
+  // In 1997 the range is an open perimeter, so the point inside it meets neither its wall nor any roof
+  // (test/i5-rebake.test.js checks the wall's height and inner ring).
+  assert.ok(!feniceControl.walls.some(({ building_id, first, last }) =>
+    building_id === 'osm-4500894290-2f718d4352430e7a' && first <= 6 && 6 <= last))
+  assert.equal(feniceControl.roofs[0], 0)
 })
 
 test('La Fenice omits the burned volumes in 1997 and keeps the Today stage-house gable', () => {

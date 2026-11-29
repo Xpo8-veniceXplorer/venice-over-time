@@ -14,7 +14,7 @@ import { fromGeojsonVt } from '@maplibre/vt-pbf'
 import { Color, createPropertyExpression, featureFilter, latest } from '@maplibre/maplibre-gl-style-spec'
 import { cityStyle } from '../src/city-style.js'
 import { cityModelBounds } from '../src/lagoon-coverage.js'
-import { giudeccaWaterTile, modernPondIds } from '../src/giudecca-water.js'
+import { giudeccaWaterTile, omittedWaterIds } from '../src/giudecca-water.js'
 
 globalThis.location ??= /** @type {any} */ (new URL('http://bake.invalid/'))
 
@@ -196,16 +196,17 @@ export function shoreLines(water, surfaces) {
   return lines
 }
 
-// The two modern garden ponds stay out of the period editions, as in the city style's water layer.
-const modernPonds = new Set(modernPondIds)
-
-/** @param {string} file @param {boolean} [period] @returns {Point[][][]} */
-function waterTile(file, period = false) {
+/**
+ * The modern ponds, and before 1997 the pools, stay out of the period editions, as in the city style's water layer.
+ * @param {string} file @param {string} [id] @returns {Point[][][]}
+ */
+function waterTile(file, id = 'today') {
   if (!existsSync(file)) return []
   const layer = new VectorTile(new Pbf(readFileSync(file))).layers.water
   if (!layer) return []
+  const omitted = new Set(omittedWaterIds(id))
   return Array.from({ length: layer.length }, (_, i) => layer.feature(i))
-    .filter(feature => !period || !modernPonds.has(Number(feature.properties.id)))
+    .filter(feature => !omitted.has(Number(feature.properties.id)))
     .map(feature => feature.loadGeometry())
 }
 
@@ -299,7 +300,7 @@ if (argv[1] && import.meta.url === pathToFileURL(argv[1]).href) {
           const tile = `${z}/${x}/${y}.pbf`
           const base = id === '1997' && giudeccaWaterTile(z, x, y)
             ? join(root, 'city', 'giudecca-1997-water', tile) : join(root, 'modern', tile)
-          const lines = shoreLines(waterTile(base, id !== 'today'), tileSurfaces(ground, z, x, y))
+          const lines = shoreLines(waterTile(base, id), tileSurfaces(ground, z, x, y))
           const features = lines.length ? [{ type: 2, geometry: lines, tags: {} }] : []
           const path = join(output, id, tile)
           mkdirSync(dirname(path), { recursive: true })

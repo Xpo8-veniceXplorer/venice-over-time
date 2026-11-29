@@ -45,7 +45,9 @@ test('the two church wall controls resolve to distinct bilingual 1913 inspector 
     const [wall] = matches
     const outline = startAt(wall.loadGeometry()[0], ({ x, y }) => x === firstEdge[0][0] && y === firstEdge[0][1])
     assert.deepEqual(outline.slice(0, 2).map(({ x, y }) => [x, y]), firstEdge)
-    assert.equal(wall.properties.height_source, 'period-city-kept')
+    // The walls keep the dated 1718–38 rebuilding of 1846–c. 1886 in 1913 (i4-followups-recheck.json).
+    assert.equal(wall.properties.height_source, 'period-city-persisted')
+    assert.equal(wall.properties.event_ids, 'san-simeon-piccolo-rebuilt')
     assert.equal(wall.properties.height_grade, 'C')
     assert.equal(wall.properties.height, modelHeight)
     for (const locale of ['en', 'it']) {

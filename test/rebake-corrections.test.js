@@ -70,7 +70,8 @@ test('towers keep their full tagged heights and San Giorgio carries the 1970 mod
     assert.equal(Math.max(...spire.map(({ feature: { properties: p } }) => p.height)), 68.8)
     if (edition <= 5) {
       assert.ok(spire.every(({ feature: { properties: p } }) => p.event_ids === 'san-giorgio-campanile-rebuilt' &&
-        p.date_grade === 'B' && p.appearance_grade === 'D' && p.height_grade === 'C'), String(edition))
+        // The rebuilding is dated C since the source audit of PR #310 (data/period-city/events.json).
+        p.date_grade === 'C' && p.appearance_grade === 'D' && p.height_grade === 'C'), String(edition))
     }
   }
 })

@@ -28,6 +28,7 @@ test('modern height lookup and 1997 stock have traceable, non-placeholder height
     assert.ok({
       'arpav-ctrn-edifici': ['A', 'B'],
       'osm-height': ['B'],
+      'osm-roof-height': ['C'],
       'osm-levels': ['C'],
       'ctrn-block-median': ['C'],
       'ctrn-type-median': ['C']
@@ -124,7 +125,11 @@ test('audited church components and small structures take non-house types and he
     // below the tag (san-marco-doges-palace-review.json, sameCause[1]).
     const roofed = row.source === 'arpav-ctrn-edifici' && !['tower', 'church'].includes(row.type) &&
       Number(height) - row.height > 1 && Number(height) - row.height <= 5
-    if (row.type === 'tower' || part) assert.ok(!(Number(height) >= 20) || row.source === 'osm-height' || roofed, id)
+    // A part whose way tags its own roof stands at its own CTRN eaves, or at its tag less roof:height
+    // (data/period-city/tagged-roofs.json).
+    const tagged = row.roof && Number(height) === row.roof.total &&
+      (row.source === 'arpav-ctrn-edifici' || Math.abs(row.roof.total - row.roof.rise - row.height) < 1e-6)
+    if (row.type === 'tower' || part) assert.ok(!(Number(height) >= 20) || row.source === 'osm-height' || roofed || tagged, id)
   }
   const inferred = Object.values(today).filter(row => row.type === 'pavilion' && row.source === 'ctrn-type-median')
   assert.ok(inferred.length > 50)

@@ -12,7 +12,7 @@
       "attached": 25310,
       "componentsByGrade": {
         "B": 2818,
-        "C": 1727
+        "C": 1730
       },
       "fullOutlineRecords": {
         "largestOverlap": 457,
@@ -26,7 +26,7 @@
         "p10ShiftM": -1.81,
         "p90ShiftM": 2.13
       },
-      "recordsUsed": 17846,
+      "recordsUsed": 17849,
       "unambiguous": 15412,
       "unattached": 5521,
       "validRecords": 30831
@@ -36,7 +36,7 @@
       "attached": 25656,
       "componentsByGrade": {
         "A": 2871,
-        "B": 1794
+        "B": 1797
       },
       "fullOutlineRecords": {
         "largestOverlap": 466,
@@ -50,7 +50,7 @@
         "p10ShiftM": -1.81,
         "p90ShiftM": 2.12
       },
-      "recordsUsed": 18110,
+      "recordsUsed": 18113,
       "unambiguous": 15583,
       "unattached": 5175,
       "validRecords": 30831
@@ -113,10 +113,10 @@
           "C": 931
         },
         "bySource": {
-          "arpav-ctrn-edifici": 1307,
+          "arpav-ctrn-edifici": 1308,
           "ctrn-block-median": 107,
           "ctrn-type-median": 141,
-          "osm-height": 52,
+          "osm-height": 51,
           "osm-levels": 123
         },
         "total": 1730
@@ -130,8 +130,9 @@
           "arpav-ctrn-edifici": 1000,
           "ctrn-block-median": 31,
           "ctrn-type-median": 154,
-          "osm-height": 44,
-          "osm-levels": 21
+          "osm-height": 37,
+          "osm-levels": 21,
+          "osm-roof-height": 7
         },
         "total": 1250
       },
@@ -183,11 +184,12 @@
           "C": 440
         },
         "bySource": {
-          "arpav-ctrn-edifici": 609,
+          "arpav-ctrn-edifici": 611,
           "ctrn-block-median": 35,
           "ctrn-type-median": 59,
-          "osm-height": 99,
-          "osm-levels": 12
+          "osm-height": 94,
+          "osm-levels": 12,
+          "osm-roof-height": 3
         },
         "total": 814
       },
@@ -200,8 +202,9 @@
           "arpav-ctrn-edifici": 265,
           "ctrn-block-median": 13,
           "ctrn-type-median": 27,
-          "osm-height": 12,
-          "osm-levels": 4
+          "osm-height": 10,
+          "osm-levels": 4,
+          "osm-roof-height": 2
         },
         "total": 321
       },
@@ -225,11 +228,12 @@
       "C": 3383
     },
     "bySource": {
-      "arpav-ctrn-edifici": 4545,
+      "arpav-ctrn-edifici": 4548,
       "ctrn-block-median": 250,
       "ctrn-type-median": 696,
-      "osm-height": 425,
-      "osm-levels": 285
+      "osm-height": 410,
+      "osm-levels": 285,
+      "osm-roof-height": 12
     },
     "total": 6201
   },
@@ -237,7 +241,7 @@
     "city1997SurveyPercent": 73.29,
     "city1997WithSourcePercent": 100,
     "population": "candidate OSM stock footprint IDs",
-    "todaySurveyPercent": 73.45,
+    "todaySurveyPercent": 73.5,
     "todayWithSourcePercent": 100
   },
   "giudecca": {
@@ -264,6 +268,59 @@
     "stockOmitted": 22,
     "unresolvedRetained": 7
   },
+  "taggedRoofs": {
+    "city1997": {
+      "osm-1388006700-1e515ed130c061b1": "tagged height less roof:height",
+      "osm-1388008450-59c22f88965268a4": "tagged height less roof:height",
+      "osm-1388025550-c18bd917c55a731f": "eaves of CTRN 2844601",
+      "osm-1741865510-3e7b1bafeec1c5dd": "eaves of CTRN 2827781",
+      "osm-176512910-bf6d2e6eb798252d": "tagged height less roof:height",
+      "osm-20223010-115186f48580ea23": "tagged height less roof:height",
+      "osm-20223010-1368ab04c2601d96": "tagged height less roof:height",
+      "osm-20223010-e052f24780c30191": "tagged height less roof:height",
+      "osm-20223010-fa7fb78ec971787e": "tagged height less roof:height",
+      "osm-20658890-61fad9da1df9260a": "kept: tower whose inferred eaves stand above CTRN 2845931",
+      "osm-20658890-97f298feafa50591": "eaves of CTRN 2845936",
+      "osm-20658890-a59be3445516556b": "kept: no tagged roof shape",
+      "osm-20658890-d7383d50c54aab25": "kept: no tagged roof shape",
+      "osm-20658890-f4eb64c810a6f325": "kept: no tagged roof shape",
+      "osm-21069800-7be572f646791c36": "kept: no tagged roof shape",
+      "osm-21069800-8400ab0c3f7a4b62": "tagged height less roof:height",
+      "osm-4492680980-e0eb5e0ec3939791": "kept: unresolved or changed in the 1997 aerial check",
+      "osm-4500894290-2f718d4352430e7a": "tagged height less roof:height",
+      "osm-8134186892-3a828ee0f0113413": "kept: raised top (min_height)",
+      "osm-8134516540-248d4f5d023eafd2": "tagged height less roof:height",
+      "osm-8146268370-efcb2c4c6a788de1": "tagged height less roof:height",
+      "osm-8154422150-0217af1ded36a8b9": "tagged height less roof:height",
+      "osm-8158546582-c18749b537517295": "kept: raised top (min_height)",
+      "osm-8183839752-b69c2c595f5e1506": "kept: raised top (min_height)"
+    },
+    "today": {
+      "osm-1388006700-1e515ed130c061b1": "tagged height less roof:height",
+      "osm-1388008450-59c22f88965268a4": "tagged height less roof:height",
+      "osm-1388025550-c18bd917c55a731f": "eaves of CTRN 2844601",
+      "osm-1741865510-3e7b1bafeec1c5dd": "eaves of CTRN 2827781",
+      "osm-176512910-bf6d2e6eb798252d": "tagged height less roof:height",
+      "osm-20223010-115186f48580ea23": "tagged height less roof:height",
+      "osm-20223010-1368ab04c2601d96": "tagged height less roof:height",
+      "osm-20223010-e052f24780c30191": "tagged height less roof:height",
+      "osm-20223010-fa7fb78ec971787e": "tagged height less roof:height",
+      "osm-20658890-61fad9da1df9260a": "kept: tower whose inferred eaves stand above CTRN 2845931",
+      "osm-20658890-97f298feafa50591": "eaves of CTRN 2845936",
+      "osm-20658890-a59be3445516556b": "kept: no tagged roof shape",
+      "osm-20658890-d7383d50c54aab25": "kept: no tagged roof shape",
+      "osm-20658890-f4eb64c810a6f325": "kept: no tagged roof shape",
+      "osm-21069800-7be572f646791c36": "kept: no tagged roof shape",
+      "osm-21069800-8400ab0c3f7a4b62": "tagged height less roof:height",
+      "osm-4500894290-2f718d4352430e7a": "tagged height less roof:height",
+      "osm-8134186892-3a828ee0f0113413": "kept: raised top (min_height)",
+      "osm-8134516540-248d4f5d023eafd2": "tagged height less roof:height",
+      "osm-8146268370-efcb2c4c6a788de1": "tagged height less roof:height",
+      "osm-8154422150-0217af1ded36a8b9": "tagged height less roof:height",
+      "osm-8158546582-c18749b537517295": "kept: raised top (min_height)",
+      "osm-8183839752-b69c2c595f5e1506": "kept: raised top (min_height)"
+    }
+  },
   "today": {
     "byArea": {
       "cannaregio": {
@@ -273,10 +330,10 @@
           "C": 369
         },
         "bySource": {
-          "arpav-ctrn-edifici": 1310,
+          "arpav-ctrn-edifici": 1311,
           "ctrn-block-median": 106,
           "ctrn-type-median": 141,
-          "osm-height": 52,
+          "osm-height": 51,
           "osm-levels": 122
         },
         "total": 1731
@@ -284,15 +341,16 @@
       "castello": {
         "byGrade": {
           "A": 637,
-          "B": 408,
-          "C": 207
+          "B": 401,
+          "C": 214
         },
         "bySource": {
           "arpav-ctrn-edifici": 1001,
           "ctrn-block-median": 31,
           "ctrn-type-median": 155,
-          "osm-height": 44,
-          "osm-levels": 21
+          "osm-height": 37,
+          "osm-levels": 21,
+          "osm-roof-height": 7
         },
         "total": 1252
       },
@@ -344,30 +402,32 @@
       "san-marco": {
         "byGrade": {
           "A": 375,
-          "B": 347,
-          "C": 108
+          "B": 344,
+          "C": 111
         },
         "bySource": {
-          "arpav-ctrn-edifici": 615,
+          "arpav-ctrn-edifici": 617,
           "ctrn-block-median": 36,
           "ctrn-type-median": 60,
-          "osm-height": 107,
-          "osm-levels": 12
+          "osm-height": 102,
+          "osm-levels": 12,
+          "osm-roof-height": 3
         },
         "total": 830
       },
       "san-polo": {
         "byGrade": {
           "A": 195,
-          "B": 90,
-          "C": 42
+          "B": 88,
+          "C": 44
         },
         "bySource": {
           "arpav-ctrn-edifici": 269,
           "ctrn-block-median": 11,
           "ctrn-type-median": 27,
-          "osm-height": 16,
-          "osm-levels": 4
+          "osm-height": 14,
+          "osm-levels": 4,
+          "osm-roof-height": 2
         },
         "total": 327
       },
@@ -389,15 +449,16 @@
     },
     "byGrade": {
       "A": 2871,
-      "B": 2236,
-      "C": 1244
+      "B": 2224,
+      "C": 1256
     },
     "bySource": {
-      "arpav-ctrn-edifici": 4665,
+      "arpav-ctrn-edifici": 4668,
       "ctrn-block-median": 251,
       "ctrn-type-median": 702,
-      "osm-height": 442,
-      "osm-levels": 291
+      "osm-height": 427,
+      "osm-levels": 291,
+      "osm-roof-height": 12
     },
     "total": 6351
   }

@@ -209,6 +209,39 @@ LAND = {
         (8963133.5, 6007170.3), (8962979.7, 6007166.5), (8962872, 6007151.1), (8962748.9, 6007085.7),
         (8962702.8, 6007074.2), (8962672, 6007028), (8962687.4, 6006904.9)],
 }
+# On the hand-traced Ughi plan built ground is the land less the open ground, so the strips between the land line and the
+# garden polygons (quays, shore margins, corridors between gardens) would count as built. Built strips narrower than
+# twice this width are dropped, an opening of builtGround (giudecca-c1729-independent-final-recheck-i4.json,
+# bakeCorrections[1]).
+STRIP_HALF_WIDTH = {'c1729': 4}
+# Outlines that the hand trace keeps on Ughi but that the plan check of the re-check after I4 reads elsewhere
+# (giudecca-1500- and giudecca-c1729-independent-final-recheck-i4.json, checked). One stands in Ughi's water off the south
+# shore, where LAND runs past the engraved shore, and retires; two stand within the 20 m tolerance of built ground but on
+# ground Ughi draws open, and keep position and footprint D (GRADES).
+UGHI_READINGS = {
+    'osm-23828290-23a27da61126f8fd': ('retire', 'in Ughi’s water off the south shore, inside the hand-traced land line, which runs past the engraved shore there',
+                                      'nell’acqua di Ughi al largo della riva meridionale, dentro la linea di terra tracciata a mano, che lì oltrepassa la riva incisa'),
+    'osm-1388413220-7d7108d672826519': ('graded-d', 'across the west shore into the engraved water, with 16% of it more than 20 m from built ground',
+                                        'a cavallo della riva occidentale, fino nell’acqua incisa, con il 16% a oltre 20 m dal costruito'),
+    'osm-20804210-adb0b681dc0b386f': ('graded-d', 'on the pale quay band of the north shore, where Ughi draws no building, within 20 m of built ground',
+                                      'sulla fascia chiara della fondamenta settentrionale, dove Ughi non disegna edifici, entro 20 m dal costruito'),
+}
+# 1913 outlines off Baedeker's sheet that the registered c. 1886 plan shows on open ground, with the 1911 photoplan
+# reading through the fit the mask uses (giudecca-1913-independent-final-recheck-i4.json, checked[7]). An outline the
+# photoplan shows on open ground retires, one it shows under a roof stays, and the others stay with position and
+# footprint D (GRADES).
+WATER_E = ('water, which settles nothing, since fit E misses by up to 44.3 m here',
+           'acqua, che non decide nulla, perché qui la registrazione E sbaglia fino a 44,3 m')
+OFF_SHEET_1913 = {
+    'osm-19269850-bb13dc98dd7c6867': ('M', 'open', 'a long orchard strip beside a path', 'una lunga striscia di frutteto accanto a un sentiero'),
+    'osm-20804210-07db60df9c12c60f': ('E', 'unsettled', *WATER_E),
+    'osm-20804210-40386016652afce8': ('E', 'unsettled', *WATER_E),
+    'osm-20804210-7cdfa40832c32b5c': ('E', 'unsettled', *WATER_E),
+    'osm-20804210-ddfaea6127537a65': ('E', 'unsettled', *WATER_E),
+    'osm-23827960-361bab1d445f5edb': ('W', 'roof', 'a pale roof under its north half', 'una copertura chiara sotto la sua metà settentrionale'),
+    'osm-23828290-f59a5d9f2c0374c6': ('M', 'unsettled', 'a path at a garden edge, with a building about 15 m away, within the fit’s error',
+                                      'un sentiero al margine di un giardino, con un edificio a circa 15 m, entro l’errore della registrazione'),
+}
 # De' Barbari's 1500 view has no geographic fit for the Giudecca (docs/woodcut-1500-alignment.md). It shows the west
 # stretch and the east stretch, from the Redentore strip to the S. Zuane Battista campanile, with walled gardens and
 # open marsh behind the north frontage; the Auster wind head hides the middle. The stretches are matched to the
@@ -252,6 +285,12 @@ GRADE_SOURCES = {
                          url=CISA),
     'osm-way-618099280': dict(title=dict(en='© OpenStreetMap contributors · way 618099280', it='© OpenStreetMap contributors · elemento 618099280'),
                               url='https://www.openstreetmap.org/way/618099280'),
+    'ughi-c1729': dict(title=dict(en='Lodovico Ughi, Iconografica rappresentatione della inclita città di Venezia, c. 1729',
+                                  it='Lodovico Ughi, Iconografica rappresentatione della inclita città di Venezia, c. 1729'),
+                       url=PLANS['c1729'][1]),
+    'wagner-debes-c1886': dict(title=dict(en='Wagner & Debes, Venezia, c. 1886', it='Wagner & Debes, Venezia, 1886 circa'),
+                               url=PLANS['c1886'][1]),
+    'baedeker-1913': dict(title=dict(en='Baedeker, Venezia, 1913', it='Baedeker, Venezia, 1913'), url=PLANS['1913'][1]),
 }
 # Grade records the re-baker writes onto walls the mask keeps (docs/period-city.md, "Giudecca period mask").
 GRADES = [
@@ -279,9 +318,21 @@ GRADES = [
         appearance=dict(grade='C', sources=['fai-zitelle', 'tardivo-1911'], note=dict(
             en='Inferred from type: the walls take the bake’s period palette for masonry. FAI and the 1911 photoplan record the church’s form, a façade between the hospice wings under a central dome, but not its colours.',
             it='Dedotto dal tipo: i muri prendono la tavolozza d’epoca dell’elaborazione per la muratura. Il FAI e il fotopiano del 1911 documentano la forma della chiesa, una facciata fra le ali dell’ospizio sotto una cupola centrale, ma non i suoi colori.')),
-        date=dict(grade='B', sources=['period-city-event-zitelle-church-built', 'fai-zitelle', 'cisa-zitelle'], note=dict(
-            en='The church stands from its construction: the Palladio Museum dates the first stone to 1581 and the consecration to 1588, and FAI records the inauguration in 1586 (event zitelle-church-built).',
-            it='La chiesa esiste dalla sua costruzione: il Palladio Museum data la prima pietra al 1581 e la consacrazione al 1588, e il FAI ne registra l’inaugurazione nel 1586 (evento zitelle-church-built).')))),
+        date=dict(grade='C', sources=['period-city-event-zitelle-church-built', 'fai-zitelle', 'cisa-zitelle'], note=dict(
+            en='The church stands from its construction: the Palladio Museum dates the first stone to 1581 and the consecration to 1588, and FAI records the inauguration in 1586 (event zitelle-church-built). These are secondary accounts, and the event grades the date C, so the date is C.',
+            it='La chiesa esiste dalla sua costruzione: il Palladio Museum data la prima pietra al 1581 e la consacrazione al 1588, e il FAI ne registra l’inaugurazione nel 1586 (evento zitelle-church-built). Sono resoconti secondari e l’evento ha grado C, perciò la data ha grado C.')))),
+    # Outlines the tolerance keeps on ground Ughi draws open (UGHI_READINGS), in c. 1729 and in 1500, which follows Ughi.
+    *(dict(id=identifier, editions=['1500', 'c1729'], attributes={attribute: dict(grade='D', sources=['ughi-c1729'], note=dict(
+        en=f'On the registered Ughi plan this outline stands {reading}. The plan’s registration misses by a held-out median of 17 m, so the 20 m tolerance keeps the outline, but Ughi draws no building here; in 1500 the atlas follows Ughi, as de’ Barbari’s view gives no fit. Its position and footprint are graded D.',
+        it=f'Nella pianta registrata di Ughi questa sagoma cade {reading_it}. La registrazione della pianta sbaglia con una mediana di 17 m sui punti di controllo esclusi, per cui la tolleranza di 20 m mantiene la sagoma, ma Ughi qui non disegna edifici; nel 1500 l’atlante segue Ughi, perché la veduta di de’ Barbari non ha registrazione. Posizione e sagoma hanno grado D.'))
+        for attribute in ('position', 'footprint')})
+      for identifier, (verdict, reading, reading_it) in UGHI_READINGS.items() if verdict == 'graded-d'),
+    # 1913 outlines off Baedeker's sheet that the c. 1886 plan shows open and the 1911 photoplan cannot settle.
+    *(dict(id=identifier, editions=['1913'], attributes={attribute: dict(grade='D', sources=['wagner-debes-c1886', 'tardivo-1911'], note=dict(
+        en=f'This outline lies off Baedeker’s 1913 sheet. The registered c. 1886 plan shows open ground under it, and the 1911 photoplan, through fit {fit}, shows {reading}. No 1913-era source shows a building here, so the modern outline is kept but its position and footprint are graded D.',
+        it=f'Questa sagoma cade fuori dal foglio Baedeker del 1913. La pianta registrata del 1886 circa vi mostra terreno aperto, e il fotopiano del 1911, con la registrazione {fit}, mostra {reading_it}. Nessuna fonte dell’epoca del 1913 vi mostra un edificio, perciò la sagoma moderna resta ma posizione e sagoma hanno grado D.'))
+        for attribute in ('position', 'footprint')})
+      for identifier, (fit, verdict, reading, reading_it) in OFF_SHEET_1913.items() if verdict == 'unsettled'),
 ]
 ZITELLE_CTRN_REQUEST = ('https://gaia.arpa.veneto.it/geoserver/wms?service=WMS&version=1.1.1&request=GetFeatureInfo'
                         '&layers=geonode%3Av_edifici&query_layers=geonode%3Av_edifici&srs=EPSG%3A4326'
@@ -525,6 +576,9 @@ def main(walls_path):
                                      for ring in OPEN[edition].values()])
             land = to_ground(edition, matrix, Polygon([(x - TILE_X * 256, y - TILE_Y * 256) for x, y in LAND[edition]]))
             ground = coverage.intersection(land).difference(open_ground)
+            if edition in STRIP_HALF_WIDTH:
+                width = STRIP_HALF_WIDTH[edition]
+                ground = ground.buffer(-width).buffer(width)
         else:
             ground = to_ground(edition, matrix, vectorize(built).simplify(0.6)).buffer(0)
             open_ground = None
@@ -539,6 +593,10 @@ def main(walls_path):
             decision = 'retire' if retire else 'keep'
             if retire and edition == '1913' and (identifier in SAN_BIAGIO or identifier in PHOTOPLAN_KEEP):
                 retire, decision = False, 'keep-photoplan'
+            if edition == 'c1729' and not retire and UGHI_READINGS.get(identifier, ('',))[0] == 'retire':
+                retire, decision = True, 'retire-reading'
+            elif edition == 'c1729' and not retire and identifier in UGHI_READINGS:
+                decision = 'keep-graded-d'
             checks.append([identifier, round(covered, 2), round(beyond, 2), decision])
             if retire:
                 ids.append(identifier)
@@ -552,30 +610,72 @@ def main(walls_path):
         record['editions'][edition] = entry
         print(edition, 'outlines', len(checks), 'retire', len(ids), 'tolerance', tolerance,
               'held-out median', record['registration'][edition]['heldOutMedianM'], file=sys.stderr)
-    # 1500: an outline on Ughi's open ground retires where the woodcut shows that stretch; under the clouds it stays.
+    # Off the sheets. In c. 1863 an outline off Ettling's sheet retires where the 1846 and c. 1886 plans that bracket it
+    # both retire it; in 1913 an outline off Baedeker's sheet that the c. 1886 plan retires takes the 1911 photoplan
+    # reading (OFF_SHEET_1913) (giudecca-c1863- and giudecca-1913-independent-final-recheck-i4.json, bakeCorrections[1]).
+    decisions = {edition: {row[0]: row[-1] for row in record['checks'][edition]} for edition in EDITIONS[1:]}
+    # The final reviews' plan readings (giudecca-plan-retirements.json) retire outlines before the mask sees them.
+    for row in json.loads((ROOT / 'data/period-city/giudecca-plan-retirements.json').read_text())['retirements']:
+        if row['edition'] in decisions:
+            decisions[row['edition']].update(dict.fromkeys(row['ids'], 'retire'))
+    # The modern structures retire in every edition by their own rows (NON_PLAN).
+    structures = {item['id'] for item in NON_PLAN}
+    for edition in ('c1863', '1913'):
+        for row in record['checks'][edition]:
+            identifier, covered = row[0], row[1]
+            if covered >= SHARE or identifier in structures:
+                continue
+            if edition == 'c1863' and decisions['1846'].get(identifier) == decisions['c1886'].get(identifier) == 'retire':
+                row[-1] = 'retire-bracketed'
+                retired[edition].append(identifier)
+            elif edition == '1913' and decisions['c1886'].get(identifier) == 'retire':
+                reading = OFF_SHEET_1913.get(identifier)
+                if reading is None:
+                    raise ValueError(f'No 1911 photoplan reading for off-sheet {identifier}')
+                row[-1] = {'open': 'retire-photoplan', 'roof': 'keep-photoplan', 'unsettled': 'keep-graded-d'}[reading[1]]
+                if reading[1] == 'open':
+                    retired[edition].append(identifier)
+    # 1500: an outline on Ughi's open ground retires. Where the woodcut shows that stretch it shows walled gardens and
+    # marsh behind the north frontage; under the Auster clouds, which hide the middle of the island, the woodcut shows
+    # walled gardens on both sides, so Ughi's reading decides there too (giudecca-1500-independent-final-recheck-i4.json,
+    # bakeCorrections[1]).
     checks = []
     for identifier, footprint in sorted(stock[0].items()):
         hidden = WOODCUT_HIDDEN[0] <= lonlat(*footprint.centroid.coords[0])[0] <= WOODCUT_HIDDEN[1]
-        decision = 'keep' if identifier not in retired['c1729'] else 'unresolved-woodcut' if hidden else 'retire'
+        decision = 'keep' if identifier not in retired['c1729'] else 'retire-hidden' if hidden else 'retire'
+        # The Ughi readings decide in 1500 as in c. 1729.
+        reading = UGHI_READINGS.get(identifier, ('',))[0]
+        if decision == 'keep' and reading == 'graded-d':
+            decision = 'keep-graded-d'
+        elif decision == 'retire' and reading == 'retire':
+            decision = 'retire-reading'
         checks.append([identifier, decision])
     record['checks']['1500'] = checks
-    retired['1500'] = [identifier for identifier, decision in checks if decision == 'retire']
+    retired['1500'] = [identifier for identifier, decision in checks if decision.startswith('retire')]
     return record, retired
 
 
 REASONS = {
-    '1500': ('These outlines stand on gardens, courts, open shore or water of the registered Ughi plan, in the west and east stretches where de’ Barbari’s 1500 view shows walled gardens and open marsh behind the north frontage (read qualitatively). The Auster wind head hides the middle of the island, where the outlines stay.',
-             'Queste sagome cadono su giardini, corti, rive aperte o acqua della pianta registrata di Ughi, nei tratti occidentale e orientale dove la veduta di de’ Barbari del 1500 mostra orti recintati e barene dietro il fronte settentrionale (lettura qualitativa). La testa del vento Auster copre il centro dell’isola, dove le sagome restano.'),
+    '1500': ('These outlines stand on gardens, courts, open shore or water of the registered Ughi plan, in the west and east stretches where de’ Barbari’s 1500 view shows walled gardens and open marsh behind the north frontage (read qualitatively).',
+             'Queste sagome cadono su giardini, corti, rive aperte o acqua della pianta registrata di Ughi, nei tratti occidentale e orientale dove la veduta di de’ Barbari del 1500 mostra orti recintati e barene dietro il fronte settentrionale (lettura qualitativa).'),
+    '1500-hidden': ('These outlines stand on gardens, courts, open shore or water of the registered Ughi plan, in the middle of the island, which the Auster wind head hides in de’ Barbari’s 1500 view. The view shows walled gardens behind the north frontage on both sides of the clouds, so Ughi’s reading decides here too.',
+                    'Queste sagome cadono su giardini, corti, rive aperte o acqua della pianta registrata di Ughi, al centro dell’isola, che la testa del vento Auster copre nella veduta di de’ Barbari del 1500. La veduta mostra orti recintati dietro il fronte settentrionale ai due lati delle nuvole, perciò anche qui decide la lettura di Ughi.'),
     'c1729': ('These outlines stand on gardens, courts, open shore or water of the registered Ughi plan.',
               'Queste sagome cadono su giardini, corti, rive aperte o acqua della pianta registrata di Ughi.'),
     '1846': ('These outlines stand on gardens, courts, the spianada or water of the registered 1846 plan.',
              'Queste sagome cadono su giardini, corti, sulla spianada o sull’acqua della pianta registrata del 1846.'),
     'c1863': ('These outlines stand on ground that the registered Ettling plan leaves unhatched, or on water.',
               'Queste sagome cadono su terreno che la pianta registrata di Ettling lascia senza tratteggio, o sull’acqua.'),
+    'ughi-reading': ('This outline stands in Ughi’s water off the south shore. The hand-traced land line runs past the engraved shore there, so the tolerance rule counts the water as built ground; the plan check of the re-check after I4 reads it as water.',
+                      'Questa sagoma cade nell’acqua di Ughi al largo della riva meridionale. Lì la linea di terra tracciata a mano oltrepassa la riva incisa, per cui la regola della tolleranza conta l’acqua come costruito; la verifica sulla pianta della riverifica dopo I4 la legge come acqua.'),
+    'c1863-bracketed': ('These outlines lie off Ettling’s sheet. The registered 1846 and c. 1886 plans, which bracket it, both show open ground under them.',
+                        'Queste sagome cadono fuori dal foglio di Ettling. Le piante registrate del 1846 e del 1886 circa, che lo comprendono fra le loro date, vi mostrano entrambe terreno aperto.'),
     'c1886': ('These outlines stand off the built ground that the registered Wagner & Debes plan prints in red, on gardens, courts or water.',
               'Queste sagome cadono fuori dal costruito che la pianta registrata di Wagner & Debes stampa in rosso, su giardini, corti o acqua.'),
     '1913': ('These outlines stand off the built ground that the registered Baedeker plan prints in red, on gardens, courts or water, and the 1911 photoplan shows open ground under them.',
              'Queste sagome cadono fuori dal costruito che la pianta registrata di Baedeker stampa in rosso, su giardini, corti o acqua, e il fotopiano del 1911 vi mostra terreno aperto.'),
+    '1913-off-sheet': ('This outline lies off Baedeker’s sheet. The registered c. 1886 plan shows open ground under it, and the 1911 photoplan (fit M) shows a long orchard strip beside a path.',
+                       'Questa sagoma cade fuori dal foglio Baedeker. La pianta registrata del 1886 circa vi mostra terreno aperto, e il fotopiano del 1911 (registrazione M) una lunga striscia di frutteto accanto a un sentiero.'),
     '1913-baedeker': ('These outlines stand off the built ground that the registered Baedeker plan prints in red, at the eastern tip. The 1911 photoplan cannot confirm it: its local fit E places them in the water, so they rest on the Baedeker plan alone.',
                       'Queste sagome cadono fuori dal costruito che la pianta registrata di Baedeker stampa in rosso, all’estremità orientale. Il fotopiano del 1911 non può confermarlo: la sua registrazione locale E le colloca nell’acqua, per cui si basano sulla sola pianta Baedeker.'),
 }
@@ -583,12 +683,22 @@ REASONS = {
 
 def write(record, retired):
     rows = []
+    # Each kind of retirement has its own reason and cause (the checks decision in brackets).
+    kinds = {'retire': (None, 'plan'), 'retire-hidden': ('1500-hidden', 'plan-woodcut-hidden'),
+             'retire-reading': ('ughi-reading', 'plan-reading'),
+             'retire-bracketed': ('c1863-bracketed', 'plans-bracketing'), 'retire-photoplan': ('1913-off-sheet', 'off-sheet-photoplan')}
     for edition in EDITIONS:
-        groups = [(edition, [i for i in retired[edition] if not (edition == '1913' and i in BAEDEKER_ONLY)])]
-        if edition == '1913':
-            groups.append(('1913-baedeker', [i for i in retired[edition] if i in BAEDEKER_ONLY]))
-        rows += [dict(edition=edition, ids=ids, record=RECHECK.format(edition), cause='plan' if key == edition else 'plan-baedeker',
-                      reason=REASONS[key][0], reasonIt=REASONS[key][1]) for key, ids in groups if ids]
+        decided = {row[0]: row[-1] for row in record['checks'][edition]}
+        groups = []
+        for decision, (key, cause) in kinds.items():
+            ids = [i for i in retired[edition] if decided[i] == decision]
+            if decision == 'retire' and edition == '1913':
+                groups += [(edition, 'plan', [i for i in ids if i not in BAEDEKER_ONLY]),
+                           ('1913-baedeker', 'plan-baedeker', [i for i in ids if i in BAEDEKER_ONLY])]
+            else:
+                groups.append((key or edition, cause, ids))
+        rows += [dict(edition=edition, ids=ids, record=RECHECK.format(edition), cause=cause,
+                      reason=REASONS[key][0], reasonIt=REASONS[key][1]) for key, cause, ids in groups if ids]
     rows += [dict(edition=edition, ids=[item['id']], record=RECHECK.format(edition), cause='modern-structure',
                   reason=item['reason']['en'], reasonIt=item['reason']['it'], osm=item['osm'])
              for item in NON_PLAN for edition in item['editions']]
@@ -600,8 +710,8 @@ def write(record, retired):
             en='Giudecca lies outside the 1808 cadastre, so the bake carries its modern outlines back. This record traces each edition’s built ground on its registered plan and lists the stock outlines that stand on gardens, courts, open shore or water there. The re-baker retires the listed IDs in the edition named, as for giudecca-plan-retirements.json, and writes the grade records onto the walls named. Written by scripts/giudecca-period-mask.py.',
             it='La Giudecca è fuori dal catasto del 1808, per cui l’elaborazione vi riporta a ritroso le sagome moderne. Questo documento traccia il costruito di ogni edizione sulla sua pianta registrata ed elenca le sagome che vi cadono su giardini, corti, rive aperte o acqua. Chi rielabora ritira gli ID elencati nell’edizione indicata, come per giudecca-plan-retirements.json, e applica le schede dei gradi ai muri indicati. Prodotto da scripts/giudecca-period-mask.py.'),
         method=dict(
-            en=f'Plans are the registered tiles in public/maps/v1 at zoom 16. Ughi, c. 1886 and 1913 keep the atlas fit and the documented Giudecca shift; 1846 and c. 1863 are refitted (similarity and affine) to the control picks, because the documented placement misses them by a median of 29 and 45 m. Built ground is the red print of c. 1886 and 1913 and Ettling’s hatching (c. 1863), excluding the engraved shore band; on the Ughi and 1846 engravings, where gardens are hatched too, the island’s land and its open ground were traced by hand and built ground is the land outside the open ground, so water counts as open. An outline retires in an edition when at least {int(SHARE * 100)}% of it lies on the sheet and farther than the tolerance (the held-out median residual rounded up to 5 m, at least 10 m) from built ground. In 1913 an outline the 1911 photoplan shows under a roof, or on ground it does not show as open, is kept (checks: keep-photoplan; photoplanKept1913 gives the fit and reading), and the outlines retired at the eastern tip, where the photoplan fit fails, are listed apart (cause plan-baedeker). In 1500 an outline open on Ughi retires where de’ Barbari’s view shows that stretch, and stays under the Auster clouds (checks: unresolved-woodcut). Outlines off a sheet are kept.',
-            it=f'Le piante sono i tasselli registrati di public/maps/v1 allo zoom 16. Ughi, c. 1886 e 1913 mantengono la registrazione dell’atlante e lo spostamento documentato per la Giudecca; 1846 e c. 1863 sono registrate di nuovo (similitudine e affinità) sui punti di controllo, perché la collocazione documentata li manca con mediane di 29 e 45 m. Il costruito è la stampa rossa del c. 1886 e del 1913 e il tratteggio di Ettling (c. 1863), esclusa la fascia incisa della riva; nelle incisioni di Ughi e del 1846, dove anche i giardini sono tratteggiati, la terraferma dell’isola e il terreno aperto sono tracciati a mano e il costruito è la terraferma fuori dal terreno aperto, per cui l’acqua conta come aperta. Una sagoma è ritirata in un’edizione quando almeno il {int(SHARE * 100)}% cade sul foglio e oltre la tolleranza (la mediana degli scarti indipendenti arrotondata per eccesso a 5 m, almeno 10 m) dal costruito. Nel 1913 resta una sagoma che il fotopiano del 1911 mostra sotto una copertura, o su terreno che non vi appare aperto (checks: keep-photoplan; photoplanKept1913 indica registrazione e lettura), e le sagome ritirate all’estremità orientale, dove la registrazione del fotopiano non regge, sono elencate a parte (cause plan-baedeker). Nel 1500 una sagoma aperta in Ughi è ritirata dove la veduta di de’ Barbari mostra quel tratto, e resta sotto le nuvole dell’Auster (checks: unresolved-woodcut). Le sagome fuori dal foglio restano.'),
+            en=f'Plans are the registered tiles in public/maps/v1 at zoom 16. Ughi, c. 1886 and 1913 keep the atlas fit and the documented Giudecca shift; 1846 and c. 1863 are refitted (similarity and affine) to the control picks, because the documented placement misses them by a median of 29 and 45 m. Built ground is the red print of c. 1886 and 1913 and Ettling’s hatching (c. 1863), excluding the engraved shore band; on the Ughi and 1846 engravings, where gardens are hatched too, the island’s land and its open ground were traced by hand and built ground is the land outside the open ground, so water counts as open; on Ughi built strips narrower than 8 m, such as quays and shore margins, are dropped. An outline retires in an edition when at least {int(SHARE * 100)}% of it lies on the sheet and farther than the tolerance (the held-out median residual rounded up to 5 m, at least 10 m) from built ground. In 1913 an outline the 1911 photoplan shows under a roof, or on ground it does not show as open, is kept (checks: keep-photoplan; photoplanKept1913 gives the fit and reading), and the outlines retired at the eastern tip, where the photoplan fit fails, are listed apart (cause plan-baedeker). In 1500 an outline open on Ughi retires; under the Auster clouds, which hide the middle of the island in de’ Barbari’s view, the view’s walled gardens on both sides let Ughi decide (checks: retire-hidden). Outlines off a sheet are kept, except in c. 1863, where one that the 1846 and c. 1886 plans both retire retires (retire-bracketed), and in 1913, where one that the c. 1886 plan retires takes the 1911 photoplan reading: open ground retires it (retire-photoplan), and an unsettled reading keeps it with position and footprint D (keep-graded-d; gradeRecords).',
+            it=f'Le piante sono i tasselli registrati di public/maps/v1 allo zoom 16. Ughi, c. 1886 e 1913 mantengono la registrazione dell’atlante e lo spostamento documentato per la Giudecca; 1846 e c. 1863 sono registrate di nuovo (similitudine e affinità) sui punti di controllo, perché la collocazione documentata li manca con mediane di 29 e 45 m. Il costruito è la stampa rossa del c. 1886 e del 1913 e il tratteggio di Ettling (c. 1863), esclusa la fascia incisa della riva; nelle incisioni di Ughi e del 1846, dove anche i giardini sono tratteggiati, la terraferma dell’isola e il terreno aperto sono tracciati a mano e il costruito è la terraferma fuori dal terreno aperto, per cui l’acqua conta come aperta; in Ughi si escludono le strisce costruite più strette di 8 m, come rive e margini della costa. Una sagoma è ritirata in un’edizione quando almeno il {int(SHARE * 100)}% cade sul foglio e oltre la tolleranza (la mediana degli scarti indipendenti arrotondata per eccesso a 5 m, almeno 10 m) dal costruito. Nel 1913 resta una sagoma che il fotopiano del 1911 mostra sotto una copertura, o su terreno che non vi appare aperto (checks: keep-photoplan; photoplanKept1913 indica registrazione e lettura), e le sagome ritirate all’estremità orientale, dove la registrazione del fotopiano non regge, sono elencate a parte (cause plan-baedeker). Nel 1500 una sagoma aperta in Ughi è ritirata; sotto le nuvole dell’Auster, che nella veduta di de’ Barbari coprono il centro dell’isola, gli orti recintati della veduta ai due lati fanno decidere Ughi (checks: retire-hidden). Le sagome fuori dal foglio restano, salvo nel c. 1863, dove è ritirata quella che le piante del 1846 e del 1886 circa ritirano entrambe (retire-bracketed), e nel 1913, dove quella che la pianta del 1886 circa ritira prende la lettura del fotopiano del 1911: il terreno aperto la ritira (retire-photoplan), una lettura incerta la mantiene con posizione e sagoma D (keep-graded-d; gradeRecords).'),
         sources=dict(**{plan: dict(edition=edition, url=url) for edition, (plan, url) in PLANS.items()},
                      **{'de-barbari-1500': dict(edition='1500', url='https://www.clevelandart.org/art/1949.565'),
                         'tardivo-1911': PHOTOPLAN, 'fai-zitelle': dict(url=FAI), 'cisa-zitelle': dict(url=CISA),
