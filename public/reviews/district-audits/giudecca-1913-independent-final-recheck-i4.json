@@ -473,7 +473,7 @@
       ],
       "attribute": "date",
       "finding": "Date B grades the 1581–1588 construction chronology, which rests on secondary sources (event graded C).",
-      "change": "Grade the date C, as the I2 re-check accepted, in the grade record (gradeRecords in data/period-city/giudecca-period-mask.json and GRADES in scripts/giudecca-period-mask.py), and re-bake. The card claims the 1581–1588 construction chronology, which only secondary sources report; a dated depiction such as the 1911 photoplan, which the card already cites for the roof would support only the narrower claim that the church stood by that depiction’s date. Restating the date that way needs a depiction for each edition and, because c. 1729–1913 share one evidence key, distinct keys in place of gz2, so it needs a re-bake as well.",
+      "change": "Grade the date C, as the I2 re-check accepted, in the grade record (gradeRecords in data/period-city/giudecca-period-mask.json and GRADES in scripts/giudecca-period-mask.py), and re-bake. The card claims the 1581–1588 construction chronology, which only secondary sources report; a dated depiction such as the 1911 photoplan, which the card already cites for the roof, would support only the narrower claim that the church stood by that depiction’s date. Restating the date that way needs a depiction for each edition and, because c. 1729–1913 share one evidence key, distinct keys in place of gz2, so it needs a re-bake as well.",
       "blocking": true,
       "owner": "F-GIU"
     },
@@ -491,8 +491,8 @@
         "1913"
       ],
       "attribute": "position, footprint, date",
-      "finding": "Kept off the plan’s sheet with C grades and the generic card although the bracketing dated sources show open ground under them.",
-      "change": "Retire the six in 1913, as the c. 1886 plan shows open ground under them and no 1913-era source shows a building, or check them against the 1911 photoplan with a fit controlled on the south shore and keep only those it shows under a roof; where it cannot settle one, grade position and footprint D with a card that states the c. 1886 reading. Check the other off-sheet outlines the same way.",
+      "finding": "Kept off Baedeker’s sheet with C grades and the generic card although the registered c. 1886 plan shows open ground under all six; the 1911 photoplan, through the fits the mask uses, shows an orchard under osm-19269850-bb13dc98dd7c6867 and settles nothing for the other five (four through fit E, which misses by up to 44.3 m, and osm-23828290-f59a5d9f2c0374c6 with a building within fit M’s error), so no 1913-era source shows a building under any of them.",
+      "change": "Check the six against the 1911 photoplan with a fit controlled on the south shore: keep those it shows under a roof and retire those it shows on open ground or water. Where it cannot settle one, either retire it on the c. 1886 reading or keep it with position and footprint D and a card that states that reading and the missing 1913 check. Check the other off-sheet outlines the same way.",
       "blocking": true,
       "owner": "F-GIU"
     }

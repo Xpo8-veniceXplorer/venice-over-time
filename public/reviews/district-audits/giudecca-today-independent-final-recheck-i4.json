@@ -91,7 +91,7 @@
       ],
       "attribute": "date",
       "finding": "Date B grades the 1581–1588 construction chronology, which rests on secondary sources (event graded C).",
-      "change": "Grade the date C, as the I2 re-check accepted, in the grade record (gradeRecords in data/period-city/giudecca-period-mask.json and GRADES in scripts/giudecca-period-mask.py), and re-bake. The card claims the 1581–1588 construction chronology, which only secondary sources report; a dated depiction such as the 15 November 2026 OpenStreetMap extract would support only the narrower claim that the church stood by that depiction’s date. Restating the date that way needs a depiction for each edition and, because c. 1729–1913 share one evidence key, distinct keys in place of gz4, so it needs a re-bake as well.",
+      "change": "Grade the date C, as the I2 re-check accepted, in the grade record (gradeRecords in data/period-city/giudecca-period-mask.json and GRADES in scripts/giudecca-period-mask.py), and re-bake. The card claims the 1581–1588 construction chronology, which only secondary sources report; a dated depiction such as the 15 November 2026 OpenStreetMap extract would support only the narrower claim that the church stood by that depiction’s date. Restating the date that way needs that depiction cited for this edition in the grade record and in record gz4, which is this edition’s own key.",
       "blocking": true,
       "owner": "F-GIU"
     }
