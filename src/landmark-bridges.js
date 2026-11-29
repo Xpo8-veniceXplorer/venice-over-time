@@ -86,41 +86,88 @@ export function timberRialto(overview = false) {
 export function stoneRialto(overview = false, today = false) {
   const g = new LandmarkGeometry(overview)
   const half = 24
-  const width = 21.5
-  const span = 31.8
-  const deck = x => 1.15 + 7.3 * (1 - Math.abs(x / half) ** 1.4)
-  const underside = x => Math.abs(x) < span / 2 ? 0.36 + 6.6 * Math.sqrt(1 - (2 * x / span) ** 2) : -0.35
-  const inner = Array.from({ length: 33 }, (_, i) => {
-    const angle = Math.PI * (32 - i) / 32
-    const x = Math.cos(angle) * span / 2
-    return [x, 0.36 + 6.6 * Math.sin(angle)]
-  })
+  // Rondelet 1841, p. 26: 22.93 m between the balustrades, whose inner faces
+  // rail() sets 0.415 m inside the deck's edges. The central street is 6.45 m
+  // and each shop row 5.01 m, which leaves the side lanes 3.22 m.
+  const width = 23.75
+  const street = 6.45
+  const depth = 5.01
+  // Tav. IV, with heights above Temanza's mean water, provisionally the atlas
+  // zero. The intrados is a segment of Rondelet's 38.44 m circle with its crown
+  // 7.5 m up. The deck's crown is 1.7 m above it.
+  const radius = 19.22
+  const crown = 7.5
+  const centre = crown - radius
+  const arc = angle => [radius * Math.cos(angle), centre + radius * Math.sin(angle)]
+  // The abutment faces stand 27.6 m apart at the water. The right face splays
+  // to meet the arc where the circle is 28.83 m wide, Rondelet's chord. The
+  // left face rises almost vertically to meet it higher, so the opening 6.39 m
+  // below the crown is about 28.2 m.
+  const water = 13.8
+  const spring = [Math.PI - Math.acos((water + 0.1) / radius), Math.acos(28.83 / 2 / radius)]
+  const intrados = Array.from({ length: 33 }, (_, i) => arc(spring[0] + (spring[1] - spring[0]) * i / 32))
+  const top = crown + 1.7
+  const deck = x => 1.15 + (top - 1.15) * (1 - Math.abs(x / half) ** 1.4)
   const upper = Array.from({ length: 49 }, (_, i) => {
     const x = half * (1 - i / 24)
-    // The ramp rises up to 0.19 m across half a tread. Bed the entire
+    // The ramp rises up to 0.21 m across half a tread. Bed the entire
     // photographed pavement in the stone support, including its downhill lip.
-    return [x, deck(x) - (today ? 0.20 : 0)]
+    return [x, deck(x) - (today ? 0.22 : 0)]
   })
-  g.profile([[-half, underside(-half)], [-span / 2, -0.35], ...inner, [span / 2, -0.35], [half, -0.35], ...upper], 0, width)
-  treads(g, half, width - 0.5, 28, deck, 'trim', today ? 'tread' : 'trim', today ? 0.40 : 0.19)
-  for (const y of [-10.82, 10.82]) g.arch(0, y, 0.36, span, 6.6, 0.75, 0.36, 'trim', 32)
+  g.profile([[-half, -0.35], [-water, -0.35], [-water, 0], ...intrados, [water, 0], [water, -0.35], [half, -0.35], ...upper], 0, width)
+  treads(g, half, width - 0.5, 28, deck, 'trim', today ? 'tread' : 'trim', today ? 0.44 : 0.19)
+  for (const y of [-1, 1]) {
+    const ring = Array.from({ length: 33 }, (_, i) => spring[0] + (spring[1] - spring[0]) * i / 32)
+    g.profile([
+      ...ring.map(angle => [(radius + 0.75) * Math.cos(angle), centre + (radius + 0.75) * Math.sin(angle)]),
+      ...ring.toReversed().map(arc),
+    ], y * (width / 2 + 0.07), 0.36, 'trim')
+  }
   rail(g, half, width, 24, deck, { tone: 'trim', height: 1.15 })
 
+  // Tav. IV: six bays of 3.25 m on each side of a 6.83 m loggia, under one
+  // cornice 5.42 m above the lane that falls with the ramp. Each bay's roof
+  // steps from the cornice at its upper end.
+  const loggia = 6.83 / 2
+  const bay = 3.25
+  const cornice = x => deck(x) + 5.42
   for (const row of [-1, 1]) {
-    const y = row * 5.6
+    const y = row * (street + depth) / 2
     for (const side of [-1, 1]) {
+      const ends = Array.from({ length: 7 }, (_, i) => side * (loggia + i * bay))
+      const along = Array.from({ length: 25 }, (_, i) => side * (loggia + i * bay / 4))
+      const eaves = ends.slice(0, 6).map(x => cornice(x) + 0.15)
+      g.profile([
+        ...along.map(x => [x, deck(x) - 0.26]),
+        ...ends.toReversed().flatMap((x, i) => i === 0 ? [[x, eaves[5]]] : i === 6 ? [[x, eaves[0]]] : [[x, eaves[6 - i]], [x, eaves[5 - i]]]),
+      ], y, depth, 'stone')
+      g.profile([
+        ...along.map(x => [x, cornice(x) - 0.15]),
+        ...along.toReversed().map(x => [x, cornice(x) + 0.15]),
+      ], y, depth + 0.2, 'trim')
       for (let i = 0; i < 6; i++) {
-        const x = side * (3.65 + i * 2.72)
+        const x = (ends[i] + ends[i + 1]) / 2
         const z = deck(x) - 0.26
-        g.box(x, y, z, 2.76, 4.65, 3.52, 'stone')
-        g.gable(x, y, z + 3.45, 3.05, 4.9, 0.95)
-        g.archedPanel(x, y - row * 2.35, z + 0.32, 1.42, 2.56)
-        g.archedPanel(x, y + row * 2.35, z + 1.25, 0.94, 1.5)
+        g.gable(x, y, eaves[i], bay, depth + 0.25, 0.95)
+        g.archedPanel(x, y - row * (depth / 2 + 0.025), z + 0.32, 1.42, 2.56)
+        g.archedPanel(x, y + row * (depth / 2 + 0.025), z + 1.25, 0.94, 1.5)
       }
     }
-    for (const x of [-2.9, 2.9]) g.box(x, y, 8.15, 0.8, 4.8, 4.1, 'trim')
-    g.arch(0, y, 10.62, 5.0, 2.25, 0.65, 4.8)
-    g.gable(0, y, 13.47, 7.25, 5.25, 1.7, 'trim', today ? 'roof' : 'trim')
+    // The opening is 4.46 m wide and rises 7.42 m above the deck, into the
+    // cornice at 7.05–7.45 m. The pediment's apex is 8.73 m up.
+    const opening = 4.46 / 2
+    const springing = top + 7.42 - opening
+    const band = [top + 7.05, top + 7.45]
+    const pier = loggia - opening
+    for (const x of [-1, 1]) g.box(x * (loggia - pier / 2), y, deck(loggia) - 0.26, pier, depth + 0.15, springing - deck(loggia) + 0.26, 'trim')
+    const vault = from => Array.from({ length: 17 }, (_, i) => {
+      const angle = Math.PI - from + (2 * from - Math.PI) * i / 16
+      return [opening * Math.cos(angle), springing + opening * Math.sin(angle)]
+    })
+    g.profile([[-loggia, springing], ...vault(0), [loggia, springing], [loggia, band[1]], [-loggia, band[1]]], y, depth + 0.15, 'trim')
+    const cut = Math.acos(Math.sqrt(opening ** 2 - (band[0] - springing) ** 2) / opening)
+    g.profile([[-loggia - 0.18, band[0]], ...vault(cut), [loggia + 0.18, band[0]], [loggia + 0.18, band[1]], [-loggia - 0.18, band[1]]], y, depth + 0.35, 'trim')
+    g.gable(0, y, band[1], 7.25, depth + 0.44, top + 8.73 - band[1], 'trim', today ? 'roof' : 'trim')
   }
   return g.finish('Stone Rialto with shop rows')
 }

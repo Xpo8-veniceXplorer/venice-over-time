@@ -8,8 +8,8 @@ const iuav = (id, title, record, handle, year, limits, rights) => addReference(i
 
 iuav('rialto-iuav-survey', 'Il rilievo dei monumenti come strumento di conoscenza. Il caso studio del Ponte di Rialto',
   'Francesco Guerra and Giovanna Luisa Fanello · 11578/48288 · SIFET 3, pp. 43–59', '48288', '2011',
-  bi('The catalogue abstract documents topographically controlled pavement photogrammetry and laser scanning of the arch soffit. It reports slight deformation in the northeast section. Obtain the numerical survey and align it to the model before grading dimensions.',
-    'L’abstract documenta la fotogrammetria della pavimentazione con controllo topografico e il rilievo laser dell’intradosso. Segnala una lieve deformazione nella sezione nord-est. Acquisire il rilievo numerico e allinearlo al modello prima di valutare le dimensioni.'))
+  bi('The catalogue abstract documents topographically controlled pavement photogrammetry and laser scanning of the arch soffit. It reports slight deformation in the northeast section. The record has no file attached (checked 29 November 2026), so the atlas compares the bridge with Rondelet’s measured drawing of 1841 instead.',
+    'L’abstract documenta la fotogrammetria della pavimentazione con controllo topografico e il rilievo laser dell’intradosso. Segnala una lieve deformazione nella sezione nord-est. La scheda non ha file allegati (verifica del 29 novembre 2026), perciò l’atlante confronta il ponte con il disegno di rilievo di Rondelet del 1841.'))
 iuav('accademia-revellini', 'Ponte dell’Accademia',
   'Rosaria Revellini · Accessibilità urbana a Venezia, pp. 284–289', '275735', '2018',
   bi('Documents the iron single-girder form and the timber successor. Quotes Miozzi’s report of 24 March 1932, which gives a 48 m chord and a 6 m rise for the original arches. The 1986 replacement kept the profile and used wood-clad steel.',

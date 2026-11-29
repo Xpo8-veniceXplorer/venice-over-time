@@ -23,7 +23,7 @@ test('Today separates Rialto crest roof slopes from the stone gable ends without
     const historical = triangles('c1729', overview)
     const modern = triangles('today', overview)
     const key = ({ vertices }) => JSON.stringify(vertices)
-    const crest = row => row.vertices.every(([, , z]) => z >= 13.46)
+    const crest = row => row.vertices.every(([, , z]) => z >= 16.64)
     assert.deepEqual(modern.filter(crest).map(key).sort(), historical.filter(crest).map(key).sort())
     const priorRoles = new Map(historical.map(row => [key(row), row.role]))
     const reassigned = modern.filter(row =>
@@ -32,7 +32,7 @@ test('Today separates Rialto crest roof slopes from the stone gable ends without
     assert.ok(reassigned.every(row => row.role === 'landmark-roof' &&
       priorRoles.get(key(row)) === 'landmark-trim' && row.up > 0.5))
     const crestEnds = modern.filter(row => row.vertices.every(([x, , z]) =>
-      Math.abs(x) <= 3.625 && z >= 13.469) && Math.abs(row.up) < 1e-6)
+      Math.abs(x) <= 3.625 && z >= 16.649) && Math.abs(row.up) < 1e-6)
     assert.equal(crestEnds.length, 4)
     assert.ok(crestEnds.every(row => row.role === 'landmark-trim'))
     assert.ok(triangles('1500', overview).every(row => row.role === 'landmark-wood' || row.role === 'landmark-roof'))
@@ -48,10 +48,10 @@ test('Today colors Rialto stair tops charcoal and keeps the step faces pale', ()
     assert.equal(treads.length, 112)
     assert.ok(treads.every(row => row.up === 1 &&
       priorRoles.get(JSON.stringify(row.vertices)) === 'landmark-trim'))
-    const deck = modern.filter(row => row.role === 'landmark-stone' && row.up > 0 &&
-      row.vertices.some(([, y]) => y === -10.75) && row.vertices.some(([, y]) => y === 10.75))
+    const deck = modern.filter(row => row.role === 'landmark-stone' && row.up > 0.8 &&
+      row.vertices.some(([, y]) => y === -11.875) && row.vertices.some(([, y]) => y === 11.875))
     const risers = modern.filter(row => row.role === 'landmark-trim' &&
-      row.vertices.every(([x, y]) => x === row.vertices[0][0] && Math.abs(y) === 10.5))
+      row.vertices.every(([x, y]) => x === row.vertices[0][0] && Math.abs(y) === 11.625))
     assert.equal(risers.length, 4 * 56)
     assert.ok(deck.length > 0)
     for (const { vertices } of treads) {
