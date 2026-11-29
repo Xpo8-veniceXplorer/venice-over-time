@@ -2,7 +2,7 @@
  "schema": "bake-outcome/1",
  "id": "bake-i3-corrections",
  "kind": "bake-outcome",
- "base": "0c768bb25fed7abe309b106d342061be3ab364a1",
+ "base": "3b3e5a3ae70e62ab969a8b1027c1088acc73b8a0",
  "note": {
   "en": "Outcome of every bakeCorrections entry of the re-checks after the final review re-bake (public/reviews/district-audits/*-independent-final-recheck*.json) and of the items in the I3 list, in the last city re-bake (I3). Each entry names its source record and index, its cause, its outcome (applied, already-applied with the PR, or not-applied with the reason) and, where applied, each changed feature as [id, editions, before, after]. A before or after value gives the wall height in metres, its height_source and its six grades in the order position, footprint, height, roof, appearance, date (· where the wall carries none), with the evidence key where only the key changed and the number of parts where more than one; absent means the wall draws nothing in that edition, and (outline changed) that the drawn outline changed. sameCause lists, by cause and edition, every other feature the same cause changed citywide (owner rule 4). exempted lists the walls a rule exempts or skips, with the reason. renumbered counts the walls whose evidence key changed only because records registered earlier in the bake were added or removed. The re-check reviewers work from this record.",
   "it": "Esito di ogni voce bakeCorrections delle verifiche successive alla rielaborazione delle revisioni finali (public/reviews/district-audits/*-independent-final-recheck*.json) e delle voci dell’elenco I3, nell’ultima rielaborazione della città (I3). Ogni voce indica il record di origine e l’indice, la causa, l’esito (applied, already-applied con la PR, o not-applied con il motivo) e, se applicata, ogni elemento modificato come [id, edizioni, prima, dopo]. Un valore prima o dopo dà l’altezza del muro in metri, la sua height_source e i sei gradi nell’ordine posizione, sagoma, altezza, copertura, aspetto, data (· dove il muro non ne porta), con la chiave delle evidenze quando cambia solo quella e il numero di parti quando sono più d’una; absent indica che il muro non è disegnato in quell’edizione e (outline changed) che la sagoma disegnata è cambiata. sameCause elenca, per causa ed edizione, ogni altro elemento che la stessa causa ha modificato in tutta la città (regola 4 del committente). exempted elenca i muri che una regola esclude o salta, con il motivo. renumbered conta i muri la cui chiave delle evidenze è cambiata solo perché record registrati prima nella rielaborazione sono stati aggiunti o tolti. I revisori della verifica lavorano su questo record."
@@ -306,7 +306,7 @@
    "entry": "bakeCorrections[0]",
    "cause": "submarine",
    "outcome": "applied",
-   "detail": "Removed from 1500–1997 by the post-1997 inventory; Today draws a plain 4.75 m hull without a roof or façade. The 1808 Cantieri parcel and roof unit under it are no longer cut by the earlier storey-rule wall.",
+   "detail": "Removed from 1500–1997 by the post-1997 inventory; Today draws a plain 4.75 m hull without a roof or façade. The 1808 Cantieri parcel and roof unit under it are no longer cut by the earlier storey-rule wall. The Castello 1913 review download, whose packet lists the wall, names the removal under omittedInBake (scripts/ordinary_review.py now does so for every packet up to 1997).",
    "changes": [
     [
      "osm-20716090-5741f082a3b88fbe",
@@ -357,7 +357,7 @@
    "entry": "bakeCorrections[0]",
    "cause": "submarine",
    "outcome": "applied",
-   "detail": "Removed from 1500–1997 by the post-1997 inventory; Today draws a plain 4.75 m hull without a roof or façade. The 1808 Cantieri parcel and roof unit under it are no longer cut by the earlier storey-rule wall.",
+   "detail": "Removed from 1500–1997 by the post-1997 inventory; Today draws a plain 4.75 m hull without a roof or façade. The 1808 Cantieri parcel and roof unit under it are no longer cut by the earlier storey-rule wall. The Castello 1913 review download, whose packet lists the wall, names the removal under omittedInBake (scripts/ordinary_review.py now does so for every packet up to 1997).",
    "changes": [
     [
      "osm-20716090-5741f082a3b88fbe",
