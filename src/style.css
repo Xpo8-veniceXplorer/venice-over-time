@@ -856,7 +856,7 @@ body:has(#reader:target) #app {
   color: inherit;
 }
 .map-credit-label,
-#regional-credit {
+[data-credit-editions] {
   font-weight: 700;
 }
 .pictorial .map-credit {
@@ -1647,8 +1647,12 @@ dialog input {
   .map-credit {
     bottom: 1px;
   }
+  /* The dataset credits can wrap the credit line to a second 10px row. */
+  .stage:has([data-credit-editions]:not([hidden])) {
+    --credit-lift: 10px;
+  }
   .survey-credit {
-    bottom: 18px;
+    bottom: calc(18px + var(--credit-lift, 0px));
   }
   /* The inspection legend sits just above a one-line credit. */
   .stage:has(#review-key:not([hidden])) .survey-credit span {
@@ -1705,8 +1709,9 @@ dialog input {
 }
 #review-key b, #review-key small, #review-key > span { display: block; }
 @media (max-width: 760px) {
-  /* Clear the one-line credit: its 18px offset, 0.54rem × 1.35 line, 6px padding and a 4px gap. */
-  #review-key { left: 5px; bottom: calc(28px + 0.73rem); }
+  /* Clear the one-line source credit: its 18px offset, 0.54rem × 1.35 line, 6px padding and a 4px gap,
+     and any second row of the credit line below it. */
+  #review-key { left: 5px; bottom: calc(28px + 0.73rem + var(--credit-lift, 0px)); }
 }
 .attribute-grades dd { margin: 0; max-width: 75%; }
 .attribute-grades dd details { border: 0; padding: 0; }

@@ -448,7 +448,9 @@ function renderReviewKey() {
   const early = findEra().mode === 'early'
   const inspect = (city || early) && !state.terrainReference && state.inspection
   const waterKey = city && !early && inspect === 'appearance' ? `<span>${h(rt.waterAppearance)}</span>` : ''
-  $('regional-credit').hidden = !city || !['1997', 'today'].includes(state.era) || inspect === 'cadastre'
+  // Only the city model and the early views draw these datasets. The parcel inspector names its own source.
+  for (const credit of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('[data-credit-editions]')))
+    credit.hidden = !(city || early) || inspect === 'cadastre' || !credit.dataset.creditEditions.split(' ').includes(state.era)
   $('review-key').hidden = !inspect
   if (inspect) $('review-key').innerHTML = inspect === 'cadastre'
     ? `<b>${h(rt.cadastre)}</b><span>${h(rt.inspector)}</span><small>${cadastreCredit()}</small>`

@@ -4,11 +4,15 @@ import { gzipSync } from 'node:zlib'
 import { districtTracingPlugin } from './scripts/district-tracings.mjs'
 import { earlyPolygonAuditPlugin } from './scripts/audit-early-polygons.mjs'
 import { earlyCoveragePlugin } from './scripts/early-coverage.mjs'
+import { editionDatasets } from './scripts/edition-datasets.mjs'
+import { thirdPartyNoticesPlugin } from './scripts/third-party-notices.mjs'
 import { writeManifest } from './scripts/release/collection.mjs'
 import { defineConfig } from 'vite'
 import { reader, shell } from './src/template.js'
 import { validateCatalog } from './scripts/validate.js'
 import { places, editions } from './src/catalog.js'
+
+let datasets
 
 export default defineConfig({
   base: './',
@@ -16,6 +20,7 @@ export default defineConfig({
     districtTracingPlugin(),
     earlyCoveragePlugin(),
     earlyPolygonAuditPlugin(),
+    thirdPartyNoticesPlugin(),
     {
       name: 'pocket-static-pages',
       buildStart() {
@@ -30,9 +35,10 @@ export default defineConfig({
       transformIndexHtml(html, context) {
         const locale = context.path.startsWith('/it/') ? 'it' : 'en'
         const prefix = locale === 'it' ? '..' : '.'
+        datasets ??= editionDatasets()
         return html.replace(
           '<!--pocket-->',
-          () => shell(locale, prefix) + reader(locale, prefix),
+          () => shell(locale, prefix, datasets) + reader(locale, prefix),
         )
       },
     },
