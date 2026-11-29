@@ -9,6 +9,7 @@ import { cadastre1808 } from './cadastre-1808.js'
 import { addReference, bilingual as bi } from './evidence-sources.js'
 import { finalRegrade, openRoof } from './final-review-regrades.js'
 import { datedEvent, placeEvents } from './evidence-landmarks.js'
+import { corroborationIds } from './event-corroboration.js'
 import { waterfrontRevisions, waterfrontVolumes } from './waterfront-evidence.js'
 
 addReference('arsenale-works', 'Le trasformazioni dell’Arsenale', 'Ateneo Veneto · Claudio Menichelli, pp. 145–151, figs. 15–16', 'https://ateneoveneto.org/wp-content/uploads/2023/06/2.CCVIII.20.1_Menichelli.pdf')
@@ -271,6 +272,14 @@ for (const [event, sourceIds] of fillSources) {
   if (!record) throw new Error('Missing event surface ' + event)
   record.events[0].sourceIds.push(...sourceIds)
   if (sanPoloFills.includes(event)) record.events[0].status = 'corroborated'
+}
+// A surface dated by an event that the source audit raised to B on a second account cites that account too.
+for (const row of eventSurfaces) {
+  const sourceIds = corroborationIds(row.event)
+  if (!sourceIds.length) continue
+  const [event] = eventRevisions[row.id].events
+  event.sourceIds.push(...sourceIds)
+  event.status = 'corroborated'
 }
 
 export const revisions = {
