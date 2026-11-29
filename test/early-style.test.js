@@ -348,9 +348,12 @@ test('Santa Croce shows high-water marsh through the parish envelope, and block 
     assert.equal(parish.properties.terrainOverlay, true)
     assert.ok(opacity.evaluate({ zoom: 18 }, { type: 3, properties: parish.properties }) < 1)
     assert.deepEqual([parish.properties.footprint_grade, parish.properties.date_grade], ['D', 'D'])
-    const flat = ground(style, 'c1346-rivoalto-flats-1').properties
-    assert.equal(flat.classification, water === 'high' ? 'marsh' : 'land')
-    assert.deepEqual([flat.grades.position, flat.grades.footprint, flat.grades.date], ['C', 'D', 'D'])
+    // The built ground of the dated edge under the parish envelope floods to marsh at high water.
+    const built = ground(style, 'c1346-built-ground-santa-croce-1').properties
+    assert.equal(built.classification, water === 'high' ? 'marsh' : 'land')
+    assert.deepEqual([built.grades.position, built.grades.footprint, built.grades.date], ['C', 'D', 'C'])
+    // The tidal flats around the town lie below working water.
+    assert.equal(ground(style, 'c1346-rivoalto-flats-1').properties.classification, water === 'low' ? 'marsh' : 'mudflat')
     const canal = 'medieval-grand-canal'
     const bed = ground(style, 'c1346-medieval-grand-canal-1').properties
     assert.equal(site(style, canal).properties.footprint_grade, bed.grades.footprint)

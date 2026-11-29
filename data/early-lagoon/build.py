@@ -83,7 +83,12 @@ def built_ground(era, clipped, assigned, working):
                          if feature["properties"]["kind"] in {"water", "marsh"} and era in feature["properties"]["eras"]])
     wet = unary_union([cell for zone in clipped if classify(working + zone[-2], working) != "land"
                        for cell in assigned[zone[0]]])
-    remaining = set_precision(unary_union(list(edges.values())).difference(dated), PRECISION).intersection(wet)
+    town = unary_union(list(edges.values()))
+    # Where the edges border the Rivoalto tidal flats, the ground reaches past the 3 m simplification
+    # of the edges, so no house of the block groups crosses onto the flats. Quays on open water keep the edge.
+    flats = unary_union(assigned["rivoalto-flats"])
+    town = town.union(town.buffer(EDGE_REACH).intersection(flats))
+    remaining = set_precision(town.difference(dated), PRECISION).intersection(wet)
     # Keep the areas only: the intersection also returns the lines where the outlines touch.
     remaining = unary_union(list(polygons(remaining)))
     pieces = {}

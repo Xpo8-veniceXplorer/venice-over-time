@@ -331,8 +331,8 @@ const castello1346Terrain = {
 
 // The dated edges of built ground take precedence over the regional proxies (data/early-lagoon/build.py).
 const builtGroundNote = {
-  en: 'The dated research edge of built ground places houses here, where the regional proxy had channel water or tidal flat. The edge takes precedence, so this ground is dry at low and working water. Its height is that of the Rivoalto tidal flats in this edition, so at high water it reads as marsh and the houses stand in the water. The outline follows the edge and the proxy cells it replaces. Outline and height are schematic (D).',
-  it: 'Il limite datato del suolo edificato della ricerca pone qui delle case, dove il modello regionale aveva un canale o una piana di marea. Il limite prevale, perciò questo terreno è asciutto con acqua bassa e di riferimento. La quota è quella delle piane di marea di Rivoalto in questa edizione: con acqua alta il terreno appare come barena e le case stanno nell’acqua. Il perimetro segue il limite e le unità del modello che sostituisce. Perimetro e quota sono schematici (D).',
+  en: 'The dated research edge of built ground places houses here, where the regional proxy had channel water or tidal flat. The edge takes precedence, so this ground is dry at low and working water. Its schematic height keeps it dry at low and working water, so at high water it reads as marsh and the houses stand in the water. The outline follows the edge and the proxy cells it replaces. Outline and height are schematic (D).',
+  it: 'Il limite datato del suolo edificato della ricerca pone qui delle case, dove il modello regionale aveva un canale o una piana di marea. Il limite prevale, perciò questo terreno è asciutto con acqua bassa e di riferimento. La quota schematica lo mantiene asciutto con acqua bassa e di riferimento: con acqua alta il terreno appare come barena e le case stanno nell’acqua. Il perimetro segue il limite e le unità del modello che sostituisce. Perimetro e quota sono schematici (D).',
 }
 
 const rivoaltoEarlyZones = new Set([
@@ -349,8 +349,8 @@ const cannaregio1200Terrain = {
     it: 'Il modello regionale assegna a questa unità una quota schematica di +0,43 m ZMPS e la classifica come emersa nei tre scenari. Il grado C per la data riguarda l’attribuzione della cella all’edizione del 1200 circa. La data locale di emersione o consolidamento è di grado D. Restano incerti i limiti, le quote e le zone umide locali.',
   },
   'rivoalto-flats': {
-    en: 'The regional model sets this shared Rivoalto cell at −0.24 m ZMPS. It changes from land at low and working water to marsh at high water. The change shows model sensitivity. Date grade C refers to the assignment of this cell to the c. 1200 edition. The local date of emergence or reclamation is grade D. The cell boundary and local ground level remain uncertain.',
-    it: 'Il modello regionale assegna a questa unità condivisa di Rivoalto una quota di −0,24 m ZMPS. Passa da terreno emerso negli scenari basso e di riferimento a barena nello scenario alto. Il passaggio indica la sensibilità del modello. Il grado C per la data riguarda l’attribuzione della cella all’edizione del 1200 circa. La data locale di emersione o bonifica è di grado D. Restano incerti il limite dell’unità e la quota locale.',
+    en: 'The regional model sets this shared Rivoalto cell at −0.82 m ZMPS, below working water. The dated built ground carries the houses, and the flats around it change from marsh at low water to tidal flat at working and high water. The change shows model sensitivity. Date grade C refers to the assignment of this cell to the c. 1200 edition. The local date of emergence or reclamation is grade D. The cell boundary and local ground level remain uncertain.',
+    it: 'Il modello regionale assegna a questa unità condivisa di Rivoalto una quota di −0,82 m ZMPS, sotto il livello di riferimento. Il suolo edificato datato porta le case, e le piane intorno passano da barena nello scenario basso a velma negli scenari di riferimento e alto. Il passaggio indica la sensibilità del modello. Il grado C per la data riguarda l’attribuzione della cella all’edizione del 1200 circa. La data locale di emersione o bonifica è di grado D. Restano incerti il limite dell’unità e la quota locale.',
   },
 }
 

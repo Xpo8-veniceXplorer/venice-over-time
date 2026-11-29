@@ -4,6 +4,7 @@ import { setTimeout } from 'node:timers/promises'
 import { copy } from '../src/copy.js'
 import { editions } from '../src/catalog.js'
 import { earlyFeatureCard, earlyLandscapeCard } from '../src/early-reader.js'
+import { earlyLandscape } from '../src/early-landscape.js'
 import { insideFootprint } from '../src/state.js'
 import { installSceneDoubles } from './support/scene-entry.js'
 
@@ -12,6 +13,8 @@ const overlaps = [
   ['medieval-rialto-west-bank', 'c1200-rialto-west-bank-1'],
 ]
 const waters = ['low', 'working', 'high']
+// The flats around the town split into many parts between the dated built ground.
+const flatsParts = earlyLandscape('c1200').features.filter(({ properties }) => properties.zone === 'rivoalto-flats').length
 
 async function waitFor(predicate) {
   for (let i = 0; i < 100 && !predicate(); i++) await setTimeout(10)
@@ -72,6 +75,7 @@ test('ordinary map selection opens both layers of c. 1200 Rialto evidence', asyn
     // on marsh at high water stay drawn, standing in the water.
     await waitFor(() => map.getSource('early-blocks').data.features.length > 0)
     const flats = hit('early-landscape', 'early-landscape', 'c1200-rivoalto-flats-1')
+    const builtGround = hit('early-landscape', 'early-landscape', 'c1200-built-ground-san-polo-1')
     const stableGround = hit('early-landscape', 'early-landscape', 'c1200-rivoalto-north-2')
     const on = (ground, { geometry: { coordinates: [ring] } }) => {
       const vertices = ring.slice(0, -1)
@@ -85,7 +89,7 @@ test('ordinary map selection opens both layers of c. 1200 Rialto evidence', asyn
       const [outer, ...holes] = ground.geometry.coordinates
       return ring.every(point => insideFootprint(point, outer) && holes.every(hole => !insideFootprint(point, hole)))
     }
-    assert.ok(units.some(unit => wholly(flats, unit)))
+    assert.ok(units.some(unit => wholly(builtGround, unit)))
     const unit = units.find(unit => on(stableGround, unit))
     assert.ok(unit, 'a San Polo unit on stable ground')
     map.foreground = [{ ...unit, source: 'early-blocks', layer: map.getLayer('early-block-volume') }, stableGround]
@@ -116,7 +120,7 @@ test('c. 1200 San Polo cards name the source readings and distinguish terrain fr
     const landscape = (id, water) => earlyLandscapeCard(id, era, { water, terrainReference: false }, locale)
     assert.match(site('rialto-boats'), /1180.*1173.*1255.*burchielle/)
     assert.match(site('san-silvestro-palace'), /1164.*1156.*1182.*Minotto.*Corner.*Ca’ del Papa/)
-    assert.match(site('san-polo-early'), /591.*c1200-rivoalto-flats-1/)
+    assert.match(site('san-polo-early'), /591.*c1200-built-ground-san-polo-1/)
     for (const water of waters) {
       for (const [index, [siteId, terrainId]] of overlaps.entries()) {
         const card = landscape(terrainId, water)
@@ -125,7 +129,7 @@ test('c. 1200 San Polo cards name the source readings and distinguish terrain fr
         assert.ok(card.includes(`data-review-feature="${siteId}"`))
         assert.ok(card.includes(new Intl.NumberFormat(locale, { minimumFractionDigits: 2 }).format([-1.97, 0.18][index]) + ' m ZMPS'))
       }
-      for (const [zone, count] of [['flats', 7], ['north', 2], ['south', 2]]) {
+      for (const [zone, count] of [['flats', flatsParts], ['north', 2], ['south', 2]]) {
         for (let part = 1; part <= count; part++) {
           const id = `c1200-rivoalto-${zone}-${part}`
           const card = landscape(id, water)
