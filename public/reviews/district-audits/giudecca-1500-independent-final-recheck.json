@@ -62,7 +62,7 @@
       "ids": [],
       "finding": "Every kept modern outline was to be checked against de’ Barbari’s 1500 view and the registered Ughi plan and retired where it stands on gardens, courts, open shore or water, and the storey and kept-tall rules were not to be applied to modern non-housing outlines.",
       "bakeOutcome": "partly applied (giudecca-mask): 33 changes, of which 28 retire modern huts, roof canopies and greenhouses; the plan check of the other outlines is not applied because no built-ground trace of the Giudecca exists",
-      "shipped": "Each of the 33 changes matches the tiles (checked in full, not sampled). 330 outlines are still kept by the storey or kept-tall rule (height_source period-city-typology) without a plan check, and the same-cause filter misses modern non-housing outlines that still stand as houses (see sameCause).",
+      "shipped": "Each of the 33 changes matches the tiles (checked in full, not sampled). 330 outlines are still kept by the storey or kept-tall rule (height_source period-city-typology) without a plan check, and the same-cause filter misses modern non-housing outlines that still stand as houses (see sameCause). Two further outlines from the final review’s list, osm-20804210-9012c7bd7c0d2a73 and osm-20804210-f6726d0537930a01, stand at 11 m as held modern massing without a plan check.",
       "decision": "fails",
       "owner": "F-GIU"
     },
@@ -103,7 +103,9 @@
   "bakeCorrections": [
     {
       "ids": [
-        "osm-23827960-070a460089f3ab14"
+        "osm-23827960-070a460089f3ab14",
+        "osm-20804210-9012c7bd7c0d2a73",
+        "osm-20804210-f6726d0537930a01"
       ],
       "editions": [
         "1500"
@@ -117,7 +119,7 @@
         "date"
       ],
       "owner": "F-GIU",
-      "change": "Still open from the final review’s period-mask correction: check the 330 outlines still kept by the storey or kept-tall rule against de’ Barbari’s 1500 view and the registered Ughi plan and retire those on gardens, courts, open shore or water. The listed IDs are modern non-housing outlines that the I2 filter missed and that still stand as houses; they need no plan check to retire.",
+      "change": "Still open from the final review’s period-mask correction: check the 330 outlines still kept by the storey or kept-tall rule against de’ Barbari’s 1500 view and the registered Ughi plan and retire those on gardens, courts, open shore or water. The first listed ID is a modern non-housing outline that the I2 filter missed and that still stands as a house; it needs no plan check to retire. The last two IDs are held outlines drawn at 11 m as modern massing (height_source atlas-modern-massing), which the final review’s list includes; they need the same plan check.",
       "status": "Not applied in the I2 bake (bake-i2-corrections.json, outcome not-applied or partly applied). Fix agent F-GIU holds this item; it needs a re-bake, so this re-check does not fix it."
     }
   ],

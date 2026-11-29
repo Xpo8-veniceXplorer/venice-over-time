@@ -56,7 +56,7 @@
       ],
       "finding": "The church-and-hospice outline stands as one 7.63 m block without its dome, and the review asked for a split.",
       "bakeOutcome": "partly applied (zitelle): the construction event zitelle-church-built (FAI, inaugurated 1586) now dates it; the split and the dome are not applied",
-      "shipped": "One wall, 7.63 m, height_source period-city-event, grades C for all six attributes, tile record e1 (“Le Zitelle church built to Palladio’s design (1586–1586) … Its height is the Today estimate”). The date and appearance grades, D before the bake, are now C from the event and hold. Height C still overstates the evidence: in data/ctrn-venice.json.gz, CTRN 2813366 gives 24.58 m eaves in the canal-front part that the final review identifies as the church, and 2813309, 2812329 and 2813310 give 15.95–16.67 m for the wings, while the whole outline is drawn at 7.63 m, the eaves of CTRN 2813176. Roof C still caps the outline with a generated roof where the final review cites FAI’s large central dome and the 1911 photoplan.",
+      "shipped": "One wall, 7.63 m, height_source period-city-event, grades C for all six attributes, tile record e1 (“Le Zitelle church built to Palladio’s design (1586–1586) … Its height is the Today estimate”). The date and appearance grades, D before the bake, are now C. Date C cites the construction event and holds. Appearance C cites only today’s building, so it rests on the type palette the atlas draws as an inference; that does not overstate what is drawn, and naming its basis is left with the F-GIU item. Height C still overstates the evidence: in data/ctrn-venice.json.gz, CTRN 2813366 gives 24.58 m eaves in the canal-front part that the final review identifies as the church, and 2813309, 2812329 and 2813310 give 15.95–16.67 m for the wings, while the whole outline is drawn at 7.63 m, the eaves of CTRN 2813176. Roof C still caps the outline with a generated roof where the final review cites FAI’s large central dome and the 1911 photoplan.",
       "decision": "fails",
       "owner": "F-GIU"
     },
@@ -65,7 +65,7 @@
       "ids": [],
       "finding": "Every kept modern outline was to be checked against the registered 1846 plan and retired where it stands on gardens, courts, open shore or water, and the storey and kept-tall rules were not to be applied to modern non-housing outlines.",
       "bakeOutcome": "partly applied (giudecca-mask): 34 changes, of which 28 retire modern huts, roof canopies and greenhouses; the plan check of the other outlines is not applied because no built-ground trace of the Giudecca exists",
-      "shipped": "Each of the 34 changes matches the tiles (checked in full, not sampled). 330 outlines are still kept by the storey or kept-tall rule (height_source period-city-typology) without a plan check, and the same-cause filter misses modern non-housing outlines that still stand as houses (see sameCause).",
+      "shipped": "Each of the 34 changes matches the tiles (checked in full, not sampled). 330 outlines are still kept by the storey or kept-tall rule (height_source period-city-typology) without a plan check, and the same-cause filter misses modern non-housing outlines that still stand as houses (see sameCause). Two further outlines from the final review’s list, osm-20804210-9012c7bd7c0d2a73 and osm-20804210-f6726d0537930a01, stand at 11 m as held modern massing without a plan check.",
       "decision": "fails",
       "owner": "F-GIU"
     }
@@ -106,13 +106,15 @@
         "roof"
       ],
       "owner": "F-GIU",
-      "change": "Still open from the final review: split the church-and-hospice outline, or at least draw the church body from CTRN 2813366 (24.58 m eaves) and the wings from 2813309, 2812329 and 2813310 (15.95–16.67 m), and model the dome once a measured source gives its size. The shipped wall is still one 7.63 m outline under a generated roof.",
+      "change": "Still open from the final review: split the church-and-hospice outline, or at least draw the church body from CTRN 2813366 (24.58 m eaves) and the wings from 2813309, 2812329 and 2813310 (15.95–16.67 m), and model the dome once a measured source gives its size. The shipped wall is still one 7.63 m outline under a generated roof. Record e1 cites the construction event for the date but only today’s building for the appearance; name the basis of appearance C when the outline is re-baked.",
       "status": "Not applied in the I2 bake (bake-i2-corrections.json, outcome not-applied or partly applied). Fix agent F-GIU holds this item; it needs a re-bake, so this re-check does not fix it."
     },
     {
       "ids": [
         "osm-23827960-070a460089f3ab14",
-        "osm-23827960-c52645f0e9d6d07d"
+        "osm-23827960-c52645f0e9d6d07d",
+        "osm-20804210-9012c7bd7c0d2a73",
+        "osm-20804210-f6726d0537930a01"
       ],
       "editions": [
         "1846"
@@ -126,7 +128,7 @@
         "date"
       ],
       "owner": "F-GIU",
-      "change": "Still open from the final review’s period-mask correction: check the 330 outlines still kept by the storey or kept-tall rule against the registered 1846 plan and retire those on gardens, courts, open shore or water. The listed IDs are modern non-housing outlines that the I2 filter missed and that still stand as houses; they need no plan check to retire.",
+      "change": "Still open from the final review’s period-mask correction: check the 330 outlines still kept by the storey or kept-tall rule against the registered 1846 plan and retire those on gardens, courts, open shore or water. The first two listed IDs are modern non-housing outlines that the I2 filter missed and that still stand as houses; they need no plan check to retire. The last two IDs are held outlines drawn at 11 m as modern massing (height_source atlas-modern-massing), which the final review’s list includes; they need the same plan check.",
       "status": "Not applied in the I2 bake (bake-i2-corrections.json, outcome not-applied or partly applied). Fix agent F-GIU holds this item; it needs a re-bake, so this re-check does not fix it."
     }
   ],

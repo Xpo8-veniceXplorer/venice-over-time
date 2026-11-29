@@ -8,8 +8,8 @@
   "date": "2026-11-29",
   "record": "/reviews/district-audits/giudecca-1997-independent-final-recheck.json",
   "note": {
-    "en": "The Zitelle now grade date and appearance C instead of D, but they are still one 7.63 m block without their dome. The 93 buildings of the flat-plan layer, the four Ex-Fregnan Lot 1 ranges among them, are still flat with height and roof graded D, and still read as cleared ground from every camera. The I2 bake did not apply either correction; fix agent F-GIU holds both.",
-    "it": "Le Zitelle hanno ora grado C invece di D per data e aspetto, ma sono ancora un unico corpo di 7,63 m senza cupola. I 93 edifici dello strato in pianta, tra cui i quattro corpi del Lotto 1 dell’ex Fregnan, sono ancora piatti con altezza e copertura di grado D, e da ogni inquadratura sembrano ancora terreno sgombro. L’elaborazione I2 non ha applicato nessuna delle due correzioni; entrambe sono affidate all’agente di correzione F-GIU."
+    "en": "The Zitelle grade date and appearance C, as the tiles already did before the bake, but they are still one 7.63 m block without their dome. The 93 buildings of the flat-plan layer, the four Ex-Fregnan Lot 1 ranges among them, are still flat with height and roof graded D, and still read as cleared ground from every camera. The I2 bake did not apply either correction; fix agent F-GIU holds both.",
+    "it": "Le Zitelle hanno grado C per data e aspetto, come le tessere avevano già prima dell’elaborazione, ma sono ancora un unico corpo di 7,63 m senza cupola. I 93 edifici dello strato in pianta, tra cui i quattro corpi del Lotto 1 dell’ex Fregnan, sono ancora piatti con altezza e copertura di grado D, e da ogni inquadratura sembrano ancora terreno sgombro. L’elaborazione I2 non ha applicato nessuna delle due correzioni; entrambe sono affidate all’agente di correzione F-GIU."
   },
   "method": {
     "en": "A re-check under owner rule 4 of 28 November, by a Claude agent that built neither the row nor its fixes and did not write its final review, on origin/main at cd803964 (the I2 bake, PR #281). Only the failed items of the final review and the features changed for the same cause were re-checked, with no fresh sample. The shipped walls were decoded from public/city/tiles, assigned to the Giudecca with scripts/city-audit-inventory.py and compared with bake-i2-corrections.json, data/period-city/giudecca-plan-retirements.json and the OpenStreetMap tags in data/period-city/osm-tags.json.gz, and the row was viewed from its fixed cameras and four closer views on a local release build.",
@@ -30,9 +30,9 @@
       "ids": [
         "osm-19269850-175f98d4d669b13d"
       ],
-      "finding": "One 7.63 m block without the dome; date and appearance graded D although the 1586 inauguration is known.",
+      "finding": "One 7.63 m block without the dome; the review read date and appearance as D although the 1586 inauguration is known.",
       "bakeOutcome": "not applied (zitelle-modern): the pipeline already grades date and appearance C; no source gives the church body’s footprint and the dome needs a measured source",
-      "shipped": "The 1997 wall is 7.63 m (CTRN 2813176), height_source period-city-1997, grades C for all six attributes, tile record y5. The date and appearance grades now hold; record y5 cites today’s outline and the housing typology for them rather than the 1586 event, which the re-bake should correct. The split and the dome are not applied, so height and roof C still overstate the evidence as in the earlier editions.",
+      "shipped": "The 1997 wall is 7.63 m (CTRN 2813176), height_source period-city-1997, grades C for all six attributes, tile record y5. The tile at the pre-bake commit d8076e22 (16/35014/23464) already carried date and appearance C, so the review’s D premise did not match the tile, and the C grades hold. Record y5 cites today’s outline and the housing typology for them rather than the 1586 event, which stays with the F-GIU item. The split and the dome are not applied, so height and roof C still overstate the evidence as in the earlier editions.",
       "decision": "fails",
       "owner": "F-GIU"
     },
@@ -93,7 +93,7 @@
         "roof"
       ],
       "owner": "F-GIU",
-      "change": "Still open from the final review: split the church-and-hospice outline, or at least draw the church body from CTRN 2813366 (24.58 m eaves) and the wings from 2813309, 2812329 and 2813310 (15.95–16.67 m), and model the dome once a measured source gives its size. The shipped wall is still one 7.63 m outline under a generated roof.",
+      "change": "Still open from the final review: split the church-and-hospice outline, or at least draw the church body from CTRN 2813366 (24.58 m eaves) and the wings from 2813309, 2812329 and 2813310 (15.95–16.67 m), and model the dome once a measured source gives its size. The shipped wall is still one 7.63 m outline under a generated roof. Record y5 cites today’s outline and the housing typology for the date and appearance rather than the 1586 event; cite the event and the basis of appearance C when the outline is re-baked.",
       "status": "Not applied in the I2 bake (bake-i2-corrections.json, outcome not-applied or partly applied). Fix agent F-GIU holds this item; it needs a re-bake, so this re-check does not fix it."
     },
     {
@@ -133,8 +133,8 @@
     "reviewer": "Independent final re-check · Giudecca (Claude)",
     "date": "2026-11-29",
     "note": {
-      "en": "The Zitelle now grade date and appearance C instead of D, but they are still one 7.63 m block without their dome. The 93 buildings of the flat-plan layer, the four Ex-Fregnan Lot 1 ranges among them, are still flat with height and roof graded D, and still read as cleared ground from every camera. The I2 bake did not apply either correction; fix agent F-GIU holds both.",
-      "it": "Le Zitelle hanno ora grado C invece di D per data e aspetto, ma sono ancora un unico corpo di 7,63 m senza cupola. I 93 edifici dello strato in pianta, tra cui i quattro corpi del Lotto 1 dell’ex Fregnan, sono ancora piatti con altezza e copertura di grado D, e da ogni inquadratura sembrano ancora terreno sgombro. L’elaborazione I2 non ha applicato nessuna delle due correzioni; entrambe sono affidate all’agente di correzione F-GIU."
+      "en": "The Zitelle grade date and appearance C, as the tiles already did before the bake, but they are still one 7.63 m block without their dome. The 93 buildings of the flat-plan layer, the four Ex-Fregnan Lot 1 ranges among them, are still flat with height and roof graded D, and still read as cleared ground from every camera. The I2 bake did not apply either correction; fix agent F-GIU holds both.",
+      "it": "Le Zitelle hanno grado C per data e aspetto, come le tessere avevano già prima dell’elaborazione, ma sono ancora un unico corpo di 7,63 m senza cupola. I 93 edifici dello strato in pianta, tra cui i quattro corpi del Lotto 1 dell’ex Fregnan, sono ancora piatti con altezza e copertura di grado D, e da ogni inquadratura sembrano ancora terreno sgombro. L’elaborazione I2 non ha applicato nessuna delle due correzioni; entrambe sono affidate all’agente di correzione F-GIU."
     },
     "record": "/reviews/district-audits/giudecca-1997-independent-final-recheck.json"
   }

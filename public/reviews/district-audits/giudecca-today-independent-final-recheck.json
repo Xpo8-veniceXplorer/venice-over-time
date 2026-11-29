@@ -30,9 +30,9 @@
       "ids": [
         "osm-19269850-175f98d4d669b13d"
       ],
-      "finding": "One 7.63 m block without the dome; date and appearance graded D although the 1586 inauguration is known.",
+      "finding": "One 7.63 m block without the dome; the review read date and appearance as D although the 1586 inauguration is known.",
       "bakeOutcome": "not applied (zitelle-modern): the pipeline already grades date and appearance C",
-      "shipped": "The Today wall is 7.63 m, height_source period-city-today, grades C, B, C, C, C, C, tile record t1. The date and appearance grades now hold. The split and the dome are not applied: the height comes from CTRN record 2813176 (7.63 m), while CTRN 2813366 gives 24.58 m eaves in the canal-front part that the final review identifies as the church, so height and roof C still overstate the evidence.",
+      "shipped": "The Today wall is 7.63 m, height_source period-city-today, grades C, B, C, C, C, C, tile record t1. The tile at the pre-bake commit d8076e22 (16/35014/23464) already carried date and appearance C, so the review’s D premise did not match the tile, and the C grades hold; record t1 cites today’s building for them, which stays with the F-GIU item. The split and the dome are not applied: the height comes from CTRN record 2813176 (7.63 m), while CTRN 2813366 gives 24.58 m eaves in the canal-front part that the final review identifies as the church, so height and roof C still overstate the evidence.",
       "decision": "fails",
       "owner": "F-GIU"
     },
@@ -90,7 +90,7 @@
         "roof"
       ],
       "owner": "F-GIU",
-      "change": "Still open from the final review: split the church-and-hospice outline, or at least draw the church body from CTRN 2813366 (24.58 m eaves) and the wings from 2813309, 2812329 and 2813310 (15.95–16.67 m), and model the dome once a measured source gives its size. The shipped wall is still one 7.63 m outline under a generated roof.",
+      "change": "Still open from the final review: split the church-and-hospice outline, or at least draw the church body from CTRN 2813366 (24.58 m eaves) and the wings from 2813309, 2812329 and 2813310 (15.95–16.67 m), and model the dome once a measured source gives its size. The shipped wall is still one 7.63 m outline under a generated roof. Record t1 cites today’s building for the date and appearance; cite the 1586 event and the basis of appearance C when the outline is re-baked.",
       "status": "Not applied in the I2 bake (bake-i2-corrections.json, outcome not-applied or partly applied). Fix agent F-GIU holds this item; it needs a re-bake, so this re-check does not fix it."
     }
   ],
