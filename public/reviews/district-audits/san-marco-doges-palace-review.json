@@ -18,8 +18,8 @@
   "record": "/reviews/district-audits/san-marco-doges-palace-review.json",
   "reviewedHead": "451a0c1d7ea5e9c2bbbdffe4464423e0fbfe4659",
   "note": {
-    "en": "The Doge’s Palace fails in all eight editions from 1500 to Today. From 1500 to 1913 the Piazzetta and canal wings are drawn at 9.3–12.4 m and leave 29% of the outline open, although the CTRN survey measures the eaves at 26.29 m and the 1496–1743 views show complete arcaded wings. In every edition the fronts are a plastered window grid under clay roofs, not the arcade, loggia and pink and white lozenge-patterned wall under lead, and the corrections all need the next bake.",
-    "it": "Palazzo Ducale non supera la verifica in nessuna delle otto edizioni, dal 1500 a oggi. Dal 1500 al 1913 le ali sulla Piazzetta e sul rio sono disegnate a 9,3–12,4 m e lasciano scoperto il 29% della sagoma, benché il rilievo CTRN misuri la gronda a 26,29 m e le vedute dal 1496 al 1743 mostrino ali complete e porticate. In ogni edizione i prospetti sono una griglia di finestre su intonaco sotto coppi, non il portico, la loggia e il paramento a losanghe bianche e rosa sotto il piombo, e tutte le correzioni richiedono la prossima rigenerazione."
+    "en": "The Doge’s Palace fails in all eight editions from 1500 to Today. From 1500 to 1913 the Piazzetta and canal wings are drawn at 9.3–12.4 m and leave 29% of the outline open, although the CTRN survey measures the eaves at 26.29 m and the views of 1496–1743 show complete arcaded wings. In every edition the wings show a plastered window grid under clay tiles, not the arcade, loggia and pink and white lozenge-patterned wall under lead. Correcting the drawn palace needs the next bake.",
+    "it": "Palazzo Ducale non supera la verifica in nessuna delle otto edizioni, dal 1500 a oggi. Dal 1500 al 1913 le ali sulla Piazzetta e sul rio sono disegnate a 9,3–12,4 m e lasciano scoperto il 29% della sagoma, benché il rilievo CTRN misuri la gronda a 26,29 m e le vedute del 1496–1743 mostrino ali complete e porticate. In ogni edizione le ali mostrano una griglia di finestre su intonaco sotto tegole in laterizio, non il portico, la loggia e il paramento a losanghe bianche e rosa sotto il piombo. Correggere il palazzo disegnato richiede la prossima rigenerazione."
   },
   "scope": "Requested by the coordinator after the owner asked whether the Doge’s Palace is accepted. It is not a named or mandatory feature in any San Marco final review from 1500 to Today. OSM way 138803915 appears there only as a registration control, and san-marco-1500.json (ducal-gothic-fronts) keeps its walls as exclusion or context. The palace has no landmark record (featureEvidence returns nothing for palazzo-ducale) and no detailed-site status: it is drawn by the citywide pipeline as the pieces listed per edition.",
   "method": [
@@ -39,7 +39,7 @@
     "osm-palace-parts": {
       "title": "OpenStreetMap building parts 430896949 v12 (basin wing), 431003726 v7 (Piazzetta wing) and 431003719 v6 (canal wing), read 29 November 2026",
       "url": "https://www.openstreetmap.org/way/430896949",
-      "use": "Total heights 30, 28 and 29 m with roof:height 5, 3 and 4 m (hipped, hipped, gabled), roof:material metal, roof:colour #D8D5D8. These totals include the roof."
+      "use": "The three wings: total heights 30, 28 and 29 m with roof:height 5, 3 and 4 m (hipped, hipped, gabled), roof:material metal, roof:colour #D8D5D8. These totals include the roof. The north pieces: ways 452881848 v3 (28 m, roof:height 4, skillion), 810476267 v1 (28 m, roof:height 3, skillion) and 452881858 v2 (27 m, roof:height 3, hipped), all roof:material roof_tiles, roof:colour #BD492F."
     },
     "arpav-ctrn-edifici": {
       "title": "Regione Veneto / ARPAV, CTRN Edifici (v_edifici), the atlas snapshot data/ctrn-venice.json.gz",
@@ -59,12 +59,12 @@
     "muve-guide": {
       "title": "Fondazione Musei Civici di Venezia, Palazzo Ducale guide (English, 2025)",
       "url": "https://palazzoducale.visitmuve.it/wp-content/uploads/sites/2/2025/07/Guida-Ducale-ENG.pdf",
-      "use": "PDF p. 2: works from about 1340 on the lagoon side; in 1424 the Piazzetta wing was designed as a continuation of it, “a ground-floor arcade on the outside, with open first-floor balconies”; after the 1483 fire the canal-side structure was completed by 1510 and the works by 1559. PDF pp. 2–3: the 1574 fire destroyed some second-floor rooms “without undermining the structure”; after the 1577 fire the Great Council Chamber and Sala dello Scrutinio were restored “to [their] original appearance, completed by 1579-80”. PDF p. 8: the Great Council Chamber is 53 m by 25 m. PDF p. 16: the Piombi cells take their name “from the lead [piombo] covering on the roof”."
+      "use": "PDF p. 2: works from about 1340 on the lagoon side; in 1424 the Piazzetta wing was designed as a continuation of it, “a ground-floor arcade on the outside, with open first-floor balconies”; after the 1483 fire the canal-side structure was completed by 1510 and the works by 1559. PDF pp. 2–3: the 1574 fire destroyed some second-floor rooms “without undermining the structure”; after the 1577 fire, which damaged the Sala dello Scrutinio and the Great Council Chamber, “Reconstruction works were rapidly undertaken to restore it to its original appearance, completed by 1579-80.” The canal-side structure ran “from the Ponte della Canonica to the Ponte della Paglia”. PDF p. 8: the Great Council Chamber is 53 m by 25 m. PDF p. 16: the Piombi cells take their name “from the lead [piombo] covering on the roof”."
     },
     "1500": {
       "title": "Jacopo de’ Barbari, View of Venice, 1500, Cleveland Museum of Art 1949.565 (atlas print viewer, level 13 tiles)",
       "url": "https://www.clevelandart.org/art/1949.565",
-      "use": "The basin front labelled PALACIVS: a pointed ground-floor arcade, a traceried loggia above, an upper wall with Gothic windows and roundels, a cresting, and pitched roofs running north towards the basilica. Black and white, so it grades form, not colour."
+      "use": "The basin front labelled PALACIVS: a pointed ground-floor arcade, a traceried loggia above, an upper wall with Gothic windows and roundels, a cresting, and pitched roofs running north towards the basilica. Behind the east end of the basin front, pitched roofs run north along the canal side, but the canal elevation is not legible, so its 1500 height cannot be read. Black and white, so it grades form, not colour."
     },
     "san-marco-bellini-1496": {
       "title": "Gentile Bellini, Processione in piazza San Marco, 1496, Gallerie dell’Accademia, cat. 567",
@@ -74,7 +74,7 @@
     "canaletto-molo-1743": {
       "title": "Canaletto, Venice: The Molo with the Prisons and the Doges’ Palace, 1743, Royal Collection RCIN 400517",
       "url": "https://www.royalcollection.org.uk/collection/400517/venice-the-molo-with-the-prisons-and-the-doges-palace",
-      "use": "The basin front with its arcade, quatrefoil loggia, pink and white lozenge-patterned upper wall, crenellated parapet and grey roofs. The collection page returned HTTP 403 to the reviewer, so the public-domain Wikimedia Commons reproduction of RCIN 400517 was inspected instead."
+      "use": "The basin front with its arcade, quatrefoil loggia, pink and white lozenge-patterned upper wall, crenellated parapet and grey roofs. Beyond the Ponte della Paglia, the south end of the canal wing in pale grey stone. The collection page returned HTTP 403 to the reviewer, so the public-domain Wikimedia Commons reproduction of RCIN 400517 was inspected instead."
     }
   },
   "dates": {
@@ -108,7 +108,7 @@
         },
         "footprint": {
           "outcome": "fails",
-          "drawn": "The drawn pieces cover 71% of the outline (5,652 m²). 1,651 m² stays open: a 5.3 m by 77 m strip along the Piazzetta front (328 m², the arcade), the courtyard half of the Piazzetta wing (507 m²) and the courtyard half of the canal wing (793 m²). The Piazzetta wing is drawn as one narrow range.",
+          "drawn": "The drawn walls cover 70.8% of the outline, which is about 5,650 m². 1,651 m² (29.2%) stays open: a 5.3 m by 77 m strip along the Piazzetta front (328 m², the arcade), the courtyard half of the Piazzetta wing (507 m²) and the courtyard half of the canal wing (793 m²). The Piazzetta wing is drawn as one narrow range.",
           "evidence": [
             "osm-138803915",
             "cadastre-1808",
@@ -116,46 +116,46 @@
             "1500",
             "san-marco-bellini-1496"
           ],
-          "gradeCheck": "C does not hold. The 1808 parcel leaves out the public arcades, and the pipeline carried back only the OSM parts that lie inside one 1808 parcel. The views show all three wings complete and arcaded. MUVE says the 1424 wing continued the basin wing with an outer arcade."
+          "gradeCheck": "C does not hold. The 1808 parcel leaves out the public arcades, and the pipeline carried back only the OSM parts that lie inside one 1808 parcel. MUVE says the 1424 wing continued the basin wing with an outer arcade. Bellini shows the north end of the Piazzetta front and de’ Barbari the basin front with roofs running north behind it. In 1500 the canal wing was being rebuilt (structure completed by 1510, MUVE guide p. 2), so its extent in 1500 is an inference."
         },
         "height": {
           "outcome": "fails",
-          "drawn": "The basin wing osm-4308969490-58f59cd31c6c6efb has eaves at 30.00 m. The Piazzetta and canal wings are drawn at 9.3 m: 1808 roof units carried back to 1500 by the block rule. North pieces: 28.00, 28.00 and 27.00 m.",
+          "drawn": "roof-epfl1808-15798-block-828bba769e19bca5 and roof-epfl1808-15798-way-4861-block-828bba769e19bca5 stand for the Piazzetta and canal wings at 9.3 m (1808 roof units carried back by the block rule). Three small 1808 pieces (ways 4395, 4476 and 4819, 38 m² together) are drawn as 6.2 m houses (casa). The basin wing osm-4308969490-58f59cd31c6c6efb is 30.00 m. The north pieces are 28.00, 28.00 and 27.00 m.",
           "evidence": [
             "arpav-ctrn-edifici",
             "osm-palace-parts",
             "muve-guide",
             "1500"
           ],
-          "gradeCheck": "C does not hold. CTRN 2848386 measures the eaves of all three wings at 26.29 m. The Piazzetta and canal wings are 17.0 m too low, and the basin wing is 3.76 m too high: OSM’s 30 m includes its 5 m roof. The storey rule for housing cannot grade a palace whose principal hall is 53 m by 25 m. MUVE records that the 1574 and 1577 fires did not change the structure or its appearance, so the measured eaves carry back. In 1500 the canal wing was still being rebuilt (completed by 1510, MUVE), so a carried-back height there needs that reasoning recorded."
+          "gradeCheck": "C does not hold. CTRN 2848386 measures the eaves of all three wings at 26.29 m, so the two large pieces are 16.99 m too low. The basin wing is 3.71 m too high, because OSM’s 30 m includes its 5 m roof. The north pieces are +1.52 m (osm-176512880-8ef01e446dbacbb0 against CTRN 2848254, 26.48 m), +0.41 m (osm-176512880-62958d7e851d725a against 2848406, 27.59 m) and +1.90 m (osm-1388040650-35c7af70dd15ecc1 against 2848250, 25.10 m). The storey rule for housing cannot grade a palace whose principal hall is 53 m by 25 m. MUVE records that the 1574 and 1577 fires did not change the structure or its appearance, so the measured eaves carry back. In 1500 the canal wing and the canal-side north pieces were still being rebuilt (completed by 1510), so a carried-back height there needs that reasoning recorded."
         },
         "roof": {
           "outcome": "fails",
-          "drawn": "A pitched or hipped mesh on each piece. Basin wing 30.0–34.5 m; Piazzetta and canal pieces 9.3–13.8 m. The reader gives every piece “Clay roof tiles · C”.",
+          "drawn": "A pitched or hipped mesh on each piece. Basin wing 30.0–34.5 m; the two large 1808 pieces 9.3–13.8 m. The reader gives every piece “Clay roof tiles · C”.",
           "evidence": [
             "muve-guide",
             "osm-palace-parts"
           ],
-          "gradeCheck": "Form is acceptable as C, but it sits on the wrong eaves. The covering does not hold: the palace is lead-roofed. MUVE says the Piombi are named after the lead covering of the roof, Canaletto paints grey roofs, and OSM tags metal roofs in #D8D5D8."
+          "gradeCheck": "Form is acceptable as C, but it sits on the wrong eaves. The covering does not hold on the three wings. OSM tags their parts metal (#D8D5D8), MUVE names the Piombi after the lead roof. The north pieces’ clay tiles agree with OSM roof:material roof_tiles and hold."
         },
         "appearance": {
           "outcome": "fails",
-          "drawn": "“Lime plaster · C”, the generic palace (palazzo) façade type with a grid of windows and string courses, and edition-palette wall tones (for example #806456 on the basin wing and #bb9276). No arcade, no loggia and no lozenge-patterned wall.",
+          "drawn": "The wings carry “Lime plaster · C” and the generic palace (palazzo) façade type, a window grid with string courses, in edition-palette tones (for example #806456 on the basin wing and #bb9276). The north pieces osm-176512880-62958d7e851d725a and osm-1388040650-35c7af70dd15ecc1 carry no façade (keys c2 and c1), and the small 1808 pieces are typed as houses (casa). No arcade, no loggia and no lozenge-patterned wall appear.",
           "evidence": [
             "san-marco-bellini-1496",
             "1500"
           ],
-          "gradeCheck": "C does not hold. The ordinary type may stand only where no dated depiction shows the frontage. Bellini (1496) and de’ Barbari (1500) show the two-storey arcade and loggia, and Bellini shows the pink and white lozenge-patterned upper wall."
+          "gradeCheck": "C does not hold. The ordinary type may stand only where no dated depiction shows the frontage. Bellini (1496) shows the arcade, the loggia and the pink and white lozenge-patterned wall at the north end of the Piazzetta front. De’ Barbari (1500) shows the arcade and loggia of the basin front."
         },
         "date": {
           "outcome": "fails",
-          "drawn": "osm-4308969490-58f59cd31c6c6efb (basin wing) and osm-176512880-8ef01e446dbacbb0 carry date D under note c4 (“No record dates it before the 1808 register”).",
+          "drawn": "Date D on osm-4308969490-58f59cd31c6c6efb (the basin wing) and osm-176512880-8ef01e446dbacbb0, under key c4: “No record dates it before the 1808 register”.",
           "evidence": [
             "muve-history",
             "muve-guide",
             "1500"
           ],
-          "gradeCheck": "D does not hold, and nothing records a reason for it. MUVE dates the basin wing from 1340 and the Piazzetta wing from 1424, and the dated woodcut shows them standing (B)."
+          "gradeCheck": "The D’s recorded reason is contradicted. MUVE dates the basin wing from 1340, and the dated woodcut shows it standing (B). osm-176512880-8ef01e446dbacbb0 lies on the canal side between the Ponte della Canonica and the Ponte della Paglia, where MUVE dates a new structure raised after 1483 and completed by 1510. That supports C, with no view cited for that stretch; in 1500 it was a building site."
         }
       },
       "verdict": "fails: footprint, height, roof, appearance, date"
@@ -184,7 +184,7 @@
         },
         "footprint": {
           "outcome": "fails",
-          "drawn": "The drawn pieces cover 71% of the outline (5,652 m²). 1,651 m² stays open: a 5.3 m by 77 m strip along the Piazzetta front (328 m², the arcade), the courtyard half of the Piazzetta wing (507 m²) and the courtyard half of the canal wing (793 m²). The Piazzetta wing is drawn as one narrow range.",
+          "drawn": "The drawn walls cover 70.8% of the outline, which is about 5,650 m². 1,651 m² (29.2%) stays open: a 5.3 m by 77 m strip along the Piazzetta front (328 m², the arcade), the courtyard half of the Piazzetta wing (507 m²) and the courtyard half of the canal wing (793 m²). The Piazzetta wing is drawn as one narrow range.",
           "evidence": [
             "osm-138803915",
             "cadastre-1808",
@@ -193,47 +193,47 @@
             "san-marco-bellini-1496",
             "canaletto-molo-1743"
           ],
-          "gradeCheck": "C does not hold. The 1808 parcel leaves out the public arcades, and the pipeline carried back only the OSM parts that lie inside one 1808 parcel. The views show all three wings complete and arcaded. MUVE says the 1424 wing continued the basin wing with an outer arcade."
+          "gradeCheck": "C does not hold. The 1808 parcel leaves out the public arcades, and the pipeline carried back only the OSM parts that lie inside one 1808 parcel. MUVE says the 1424 wing continued the basin wing with an outer arcade. Bellini shows the north end of the Piazzetta front and de’ Barbari the basin front with roofs running north behind it. Canaletto shows the basin front and the south end of the canal wing."
         },
         "height": {
           "outcome": "fails",
-          "drawn": "The basin wing osm-4308969490-58f59cd31c6c6efb has eaves at 30.00 m. The Piazzetta and canal wings are drawn at 12.4 m: 1808 roof units carried back to 1500 by the block rule. North pieces: 28.00, 28.00 and 27.00 m.",
+          "drawn": "roof-epfl1808-15798-block-828bba769e19bca5 and roof-epfl1808-15798-way-4861-block-828bba769e19bca5 stand for the Piazzetta and canal wings at 12.4 m (1808 roof units carried back by the block rule). Three small 1808 pieces (ways 4395, 4476 and 4819, 38 m² together) are drawn as 6.2 m houses (casa). The basin wing osm-4308969490-58f59cd31c6c6efb is 30.00 m. The north pieces are 28.00, 28.00 and 27.00 m.",
           "evidence": [
             "arpav-ctrn-edifici",
             "osm-palace-parts",
             "muve-guide",
             "1500"
           ],
-          "gradeCheck": "C does not hold. CTRN 2848386 measures the eaves of all three wings at 26.29 m. The Piazzetta and canal wings are 13.9 m too low, and the basin wing is 3.76 m too high: OSM’s 30 m includes its 5 m roof. The storey rule for housing cannot grade a palace whose principal hall is 53 m by 25 m. MUVE records that the 1574 and 1577 fires did not change the structure or its appearance, so the measured eaves carry back."
+          "gradeCheck": "C does not hold. CTRN 2848386 measures the eaves of all three wings at 26.29 m, so the two large pieces are 13.89 m too low. The basin wing is 3.71 m too high, because OSM’s 30 m includes its 5 m roof. The north pieces are +1.52 m (osm-176512880-8ef01e446dbacbb0 against CTRN 2848254, 26.48 m), +0.41 m (osm-176512880-62958d7e851d725a against 2848406, 27.59 m) and +1.90 m (osm-1388040650-35c7af70dd15ecc1 against 2848250, 25.10 m). The storey rule for housing cannot grade a palace whose principal hall is 53 m by 25 m. MUVE records that the 1574 and 1577 fires did not change the structure or its appearance, so the measured eaves carry back."
         },
         "roof": {
           "outcome": "fails",
-          "drawn": "A pitched or hipped mesh on each piece. Basin wing 30.0–34.5 m; Piazzetta and canal pieces 12.4–16.9 m. The reader gives every piece “Clay roof tiles · C”.",
+          "drawn": "A pitched or hipped mesh on each piece. Basin wing 30.0–34.5 m; the two large 1808 pieces 12.4–16.9 m. The reader gives every piece “Clay roof tiles · C”.",
           "evidence": [
             "muve-guide",
             "osm-palace-parts",
             "canaletto-molo-1743"
           ],
-          "gradeCheck": "Form is acceptable as C, but it sits on the wrong eaves. The covering does not hold: the palace is lead-roofed. MUVE says the Piombi are named after the lead covering of the roof, Canaletto paints grey roofs, and OSM tags metal roofs in #D8D5D8."
+          "gradeCheck": "Form is acceptable as C, but it sits on the wrong eaves. The covering does not hold on the three wings. OSM tags their parts metal (#D8D5D8), MUVE names the Piombi after the lead roof, and Canaletto paints them grey. The north pieces’ clay tiles agree with OSM roof:material roof_tiles and hold."
         },
         "appearance": {
           "outcome": "fails",
-          "drawn": "“Lime plaster · C”, the generic palace (palazzo) façade type with a grid of windows and string courses, and edition-palette wall tones (for example #725648 on the basin wing and #957c5d). No arcade, no loggia and no lozenge-patterned wall.",
+          "drawn": "The wings carry “Lime plaster · C” and the generic palace (palazzo) façade type, a window grid with string courses, in edition-palette tones (for example #725648 on the basin wing and #957c5d). The north pieces osm-176512880-62958d7e851d725a and osm-1388040650-35c7af70dd15ecc1 carry no façade (keys c2 and c1), and the small 1808 pieces are typed as houses (casa). No arcade, no loggia and no lozenge-patterned wall appear.",
           "evidence": [
             "canaletto-molo-1743"
           ],
-          "gradeCheck": "C does not hold. The ordinary type may stand only where no dated depiction shows the frontage. Canaletto (1743) shows the arcade, the loggia and the pink and white lozenge-patterned upper wall."
+          "gradeCheck": "C does not hold. The ordinary type may stand only where no dated depiction shows the frontage. Canaletto (1743) shows the arcade, the loggia and the pink and white lozenge-patterned wall on the basin front, and pale grey stone on the south end of the canal wing."
         },
         "date": {
           "outcome": "fails",
-          "drawn": "osm-4308969490-58f59cd31c6c6efb (basin wing) and osm-176512880-8ef01e446dbacbb0 carry date D under note c4 (“No record dates it before the 1808 register”).",
+          "drawn": "Date D on osm-4308969490-58f59cd31c6c6efb (the basin wing) and osm-176512880-8ef01e446dbacbb0, under key c4: “No record dates it before the 1808 register”.",
           "evidence": [
             "muve-history",
             "muve-guide",
             "1500",
             "canaletto-molo-1743"
           ],
-          "gradeCheck": "D does not hold, and nothing records a reason for it. MUVE dates the basin wing from 1340 and the Piazzetta wing from 1424, and the dated Canaletto view shows them standing (B)."
+          "gradeCheck": "The D’s recorded reason is contradicted. MUVE dates the basin wing from 1340, and the dated Canaletto view shows it standing (B). osm-176512880-8ef01e446dbacbb0 lies on the canal side between the Ponte della Canonica and the Ponte della Paglia, where MUVE dates a new structure raised after 1483 and completed by 1510. That supports C, with no view cited for that stretch."
         }
       },
       "verdict": "fails: footprint, height, roof, appearance, date"
@@ -262,7 +262,7 @@
         },
         "footprint": {
           "outcome": "fails",
-          "drawn": "The drawn pieces cover 71% of the outline (5,652 m²). 1,651 m² stays open: a 5.3 m by 77 m strip along the Piazzetta front (328 m², the arcade), the courtyard half of the Piazzetta wing (507 m²) and the courtyard half of the canal wing (793 m²). The Piazzetta wing is drawn as one narrow range.",
+          "drawn": "The drawn walls cover 70.8% of the outline, which is about 5,650 m². 1,651 m² (29.2%) stays open: a 5.3 m by 77 m strip along the Piazzetta front (328 m², the arcade), the courtyard half of the Piazzetta wing (507 m²) and the courtyard half of the canal wing (793 m²). The Piazzetta wing is drawn as one narrow range.",
           "evidence": [
             "osm-138803915",
             "cadastre-1808",
@@ -270,38 +270,38 @@
             "1500",
             "san-marco-bellini-1496"
           ],
-          "gradeCheck": "C does not hold. The 1808 parcel leaves out the public arcades, and the pipeline carried back only the OSM parts that lie inside one 1808 parcel. The views show all three wings complete and arcaded. MUVE says the 1424 wing continued the basin wing with an outer arcade."
+          "gradeCheck": "C does not hold. The 1808 parcel leaves out the public arcades, and the pipeline carried back only the OSM parts that lie inside one 1808 parcel. MUVE says the 1424 wing continued the basin wing with an outer arcade. Bellini shows the north end of the Piazzetta front and de’ Barbari the basin front with roofs running north behind it."
         },
         "height": {
           "outcome": "fails",
-          "drawn": "The basin wing osm-4308969490-58f59cd31c6c6efb has eaves at 30.00 m. The Piazzetta and canal wings are drawn at 12.4 m: 1808 parcels at 4 storeys of 3.1 m by the footprint storey rule. North pieces: 28.00, 28.00 and 27.00 m.",
+          "drawn": "epfl1808-15798 and epfl1808-15798-way-4861 stand for the Piazzetta and canal wings at 12.4 m (1808 parcels at 4 storeys of 3.1 m by the footprint storey rule). Three small 1808 pieces (ways 4395, 4476 and 4819, 38 m² together) are drawn as 6.2 m houses (casa). The basin wing osm-4308969490-58f59cd31c6c6efb is 30.00 m. The north pieces are 28.00, 28.00 and 27.00 m.",
           "evidence": [
             "arpav-ctrn-edifici",
             "osm-palace-parts",
             "muve-guide",
             "1500"
           ],
-          "gradeCheck": "C does not hold. CTRN 2848386 measures the eaves of all three wings at 26.29 m. The Piazzetta and canal wings are 13.9 m too low, and the basin wing is 3.76 m too high: OSM’s 30 m includes its 5 m roof. The storey rule for housing cannot grade a palace whose principal hall is 53 m by 25 m. MUVE records that the 1574 and 1577 fires did not change the structure or its appearance, so the measured eaves carry back."
+          "gradeCheck": "C does not hold. CTRN 2848386 measures the eaves of all three wings at 26.29 m, so the two large pieces are 13.89 m too low. The basin wing is 3.71 m too high, because OSM’s 30 m includes its 5 m roof. The north pieces are +1.52 m (osm-176512880-8ef01e446dbacbb0 against CTRN 2848254, 26.48 m), +0.41 m (osm-176512880-62958d7e851d725a against 2848406, 27.59 m) and +1.90 m (osm-1388040650-35c7af70dd15ecc1 against 2848250, 25.10 m). The storey rule for housing cannot grade a palace whose principal hall is 53 m by 25 m. MUVE records that the 1574 and 1577 fires did not change the structure or its appearance, so the measured eaves carry back."
         },
         "roof": {
           "outcome": "fails",
-          "drawn": "A pitched or hipped mesh on each piece. Basin wing 30.0–34.5 m; Piazzetta and canal pieces 12.4–16.9 m. The reader gives every piece “Clay roof tiles · C”.",
+          "drawn": "A pitched or hipped mesh on each piece. Basin wing 30.0–34.5 m; the two large 1808 pieces 12.4–16.9 m. The reader gives every piece “Clay roof tiles · C”.",
           "evidence": [
             "muve-guide",
             "osm-palace-parts"
           ],
-          "gradeCheck": "Form is acceptable as C, but it sits on the wrong eaves. The covering does not hold: the palace is lead-roofed. MUVE says the Piombi are named after the lead covering of the roof, Canaletto paints grey roofs, and OSM tags metal roofs in #D8D5D8."
+          "gradeCheck": "Form is acceptable as C, but it sits on the wrong eaves. The covering does not hold on the three wings. OSM tags their parts metal (#D8D5D8), MUVE names the Piombi after the lead roof. The north pieces’ clay tiles agree with OSM roof:material roof_tiles and hold."
         },
         "appearance": {
           "outcome": "fails",
-          "drawn": "“Lime plaster · C”, the generic palace (palazzo) façade type with a grid of windows and string courses, and edition-palette wall tones (#65646d blue-grey on the basin wing, #bca399). No arcade, no loggia and no lozenge-patterned wall.",
+          "drawn": "The wings carry “Lime plaster · C” and the generic palace (palazzo) façade type, a window grid with string courses, in edition-palette tones (#65646d blue-grey on the basin wing, #bca399). The north pieces osm-176512880-62958d7e851d725a and osm-1388040650-35c7af70dd15ecc1 carry no façade (keys c2 and c1), and the small 1808 pieces are typed as houses (casa). No arcade, no loggia and no lozenge-patterned wall appear.",
           "evidence": [
             "muve-history",
             "1500",
             "san-marco-bellini-1496",
             "canaletto-molo-1743"
           ],
-          "gradeCheck": "C does not hold. The ordinary type may stand only where no dated depiction shows the frontage. The MUVE history says the post-1577 restorations kept the original appearance. The arcade, loggia and lozenge-patterned wall shown by Bellini, de’ Barbari and Canaletto stand today."
+          "gradeCheck": "C does not hold. The ordinary type may stand only where no dated depiction shows the frontage. The MUVE history says the post-1577 restorations kept the original appearance. The fronts that Bellini, de’ Barbari and Canaletto depict still stand."
         },
         "date": {
           "outcome": "holds",
@@ -340,7 +340,7 @@
         },
         "footprint": {
           "outcome": "fails",
-          "drawn": "The drawn pieces cover 71% of the outline (5,652 m²). 1,651 m² stays open: a 5.3 m by 77 m strip along the Piazzetta front (328 m², the arcade), the courtyard half of the Piazzetta wing (507 m²) and the courtyard half of the canal wing (793 m²). The Piazzetta wing is drawn as one narrow range.",
+          "drawn": "The drawn walls cover 70.8% of the outline, which is about 5,650 m². 1,651 m² (29.2%) stays open: a 5.3 m by 77 m strip along the Piazzetta front (328 m², the arcade), the courtyard half of the Piazzetta wing (507 m²) and the courtyard half of the canal wing (793 m²). The Piazzetta wing is drawn as one narrow range.",
           "evidence": [
             "osm-138803915",
             "cadastre-1808",
@@ -348,38 +348,38 @@
             "1500",
             "san-marco-bellini-1496"
           ],
-          "gradeCheck": "C does not hold. The 1808 parcel leaves out the public arcades, and the pipeline carried back only the OSM parts that lie inside one 1808 parcel. The views show all three wings complete and arcaded. MUVE says the 1424 wing continued the basin wing with an outer arcade."
+          "gradeCheck": "C does not hold. The 1808 parcel leaves out the public arcades, and the pipeline carried back only the OSM parts that lie inside one 1808 parcel. MUVE says the 1424 wing continued the basin wing with an outer arcade. Bellini shows the north end of the Piazzetta front and de’ Barbari the basin front with roofs running north behind it."
         },
         "height": {
           "outcome": "fails",
-          "drawn": "The basin wing osm-4308969490-58f59cd31c6c6efb has eaves at 30.00 m. The Piazzetta and canal wings are drawn at 12.4 m: 1808 parcels at 4 storeys of 3.1 m by the footprint storey rule. North pieces: 28.00, 28.00 and 27.00 m.",
+          "drawn": "epfl1808-15798 and epfl1808-15798-way-4861 stand for the Piazzetta and canal wings at 12.4 m (1808 parcels at 4 storeys of 3.1 m by the footprint storey rule). Three small 1808 pieces (ways 4395, 4476 and 4819, 38 m² together) are drawn as 6.2 m houses (casa). The basin wing osm-4308969490-58f59cd31c6c6efb is 30.00 m. The north pieces are 28.00, 28.00 and 27.00 m.",
           "evidence": [
             "arpav-ctrn-edifici",
             "osm-palace-parts",
             "muve-guide",
             "1500"
           ],
-          "gradeCheck": "C does not hold. CTRN 2848386 measures the eaves of all three wings at 26.29 m. The Piazzetta and canal wings are 13.9 m too low, and the basin wing is 3.76 m too high: OSM’s 30 m includes its 5 m roof. The storey rule for housing cannot grade a palace whose principal hall is 53 m by 25 m. MUVE records that the 1574 and 1577 fires did not change the structure or its appearance, so the measured eaves carry back."
+          "gradeCheck": "C does not hold. CTRN 2848386 measures the eaves of all three wings at 26.29 m, so the two large pieces are 13.89 m too low. The basin wing is 3.71 m too high, because OSM’s 30 m includes its 5 m roof. The north pieces are +1.52 m (osm-176512880-8ef01e446dbacbb0 against CTRN 2848254, 26.48 m), +0.41 m (osm-176512880-62958d7e851d725a against 2848406, 27.59 m) and +1.90 m (osm-1388040650-35c7af70dd15ecc1 against 2848250, 25.10 m). The storey rule for housing cannot grade a palace whose principal hall is 53 m by 25 m. MUVE records that the 1574 and 1577 fires did not change the structure or its appearance, so the measured eaves carry back."
         },
         "roof": {
           "outcome": "fails",
-          "drawn": "A pitched or hipped mesh on each piece. Basin wing 30.0–34.5 m; Piazzetta and canal pieces 12.4–16.9 m. The reader gives every piece “Clay roof tiles · C”.",
+          "drawn": "A pitched or hipped mesh on each piece. Basin wing 30.0–34.5 m; the two large 1808 pieces 12.4–16.9 m. The reader gives every piece “Clay roof tiles · C”.",
           "evidence": [
             "muve-guide",
             "osm-palace-parts"
           ],
-          "gradeCheck": "Form is acceptable as C, but it sits on the wrong eaves. The covering does not hold: the palace is lead-roofed. MUVE says the Piombi are named after the lead covering of the roof, Canaletto paints grey roofs, and OSM tags metal roofs in #D8D5D8."
+          "gradeCheck": "Form is acceptable as C, but it sits on the wrong eaves. The covering does not hold on the three wings. OSM tags their parts metal (#D8D5D8), MUVE names the Piombi after the lead roof. The north pieces’ clay tiles agree with OSM roof:material roof_tiles and hold."
         },
         "appearance": {
           "outcome": "fails",
-          "drawn": "“Lime plaster · C”, the generic palace (palazzo) façade type with a grid of windows and string courses, and edition-palette wall tones (#65646d blue-grey on the basin wing, #bca399). No arcade, no loggia and no lozenge-patterned wall.",
+          "drawn": "The wings carry “Lime plaster · C” and the generic palace (palazzo) façade type, a window grid with string courses, in edition-palette tones (#65646d blue-grey on the basin wing, #bca399). The north pieces osm-176512880-62958d7e851d725a and osm-1388040650-35c7af70dd15ecc1 carry no façade (keys c2 and c1), and the small 1808 pieces are typed as houses (casa). No arcade, no loggia and no lozenge-patterned wall appear.",
           "evidence": [
             "muve-history",
             "1500",
             "san-marco-bellini-1496",
             "canaletto-molo-1743"
           ],
-          "gradeCheck": "C does not hold. The ordinary type may stand only where no dated depiction shows the frontage. The MUVE history says the post-1577 restorations kept the original appearance. The arcade, loggia and lozenge-patterned wall shown by Bellini, de’ Barbari and Canaletto stand today."
+          "gradeCheck": "C does not hold. The ordinary type may stand only where no dated depiction shows the frontage. The MUVE history says the post-1577 restorations kept the original appearance. The fronts that Bellini, de’ Barbari and Canaletto depict still stand."
         },
         "date": {
           "outcome": "holds",
@@ -418,7 +418,7 @@
         },
         "footprint": {
           "outcome": "fails",
-          "drawn": "The drawn pieces cover 71% of the outline (5,652 m²). 1,651 m² stays open: a 5.3 m by 77 m strip along the Piazzetta front (328 m², the arcade), the courtyard half of the Piazzetta wing (507 m²) and the courtyard half of the canal wing (793 m²). The Piazzetta wing is drawn as one narrow range.",
+          "drawn": "The drawn walls cover 70.8% of the outline, which is about 5,650 m². 1,651 m² (29.2%) stays open: a 5.3 m by 77 m strip along the Piazzetta front (328 m², the arcade), the courtyard half of the Piazzetta wing (507 m²) and the courtyard half of the canal wing (793 m²). The Piazzetta wing is drawn as one narrow range.",
           "evidence": [
             "osm-138803915",
             "cadastre-1808",
@@ -426,38 +426,38 @@
             "1500",
             "san-marco-bellini-1496"
           ],
-          "gradeCheck": "C does not hold. The 1808 parcel leaves out the public arcades, and the pipeline carried back only the OSM parts that lie inside one 1808 parcel. The views show all three wings complete and arcaded. MUVE says the 1424 wing continued the basin wing with an outer arcade."
+          "gradeCheck": "C does not hold. The 1808 parcel leaves out the public arcades, and the pipeline carried back only the OSM parts that lie inside one 1808 parcel. MUVE says the 1424 wing continued the basin wing with an outer arcade. Bellini shows the north end of the Piazzetta front and de’ Barbari the basin front with roofs running north behind it."
         },
         "height": {
           "outcome": "fails",
-          "drawn": "The basin wing osm-4308969490-58f59cd31c6c6efb has eaves at 30.00 m. The Piazzetta and canal wings are drawn at 12.4 m: 1808 parcels at 4 storeys of 3.1 m by the footprint storey rule. North pieces: 28.00, 28.00 and 27.00 m.",
+          "drawn": "epfl1808-15798 and epfl1808-15798-way-4861 stand for the Piazzetta and canal wings at 12.4 m (1808 parcels at 4 storeys of 3.1 m by the footprint storey rule). Three small 1808 pieces (ways 4395, 4476 and 4819, 38 m² together) are drawn as 6.2 m houses (casa). The basin wing osm-4308969490-58f59cd31c6c6efb is 30.00 m. The north pieces are 28.00, 28.00 and 27.00 m.",
           "evidence": [
             "arpav-ctrn-edifici",
             "osm-palace-parts",
             "muve-guide",
             "1500"
           ],
-          "gradeCheck": "C does not hold. CTRN 2848386 measures the eaves of all three wings at 26.29 m. The Piazzetta and canal wings are 13.9 m too low, and the basin wing is 3.76 m too high: OSM’s 30 m includes its 5 m roof. The storey rule for housing cannot grade a palace whose principal hall is 53 m by 25 m. MUVE records that the 1574 and 1577 fires did not change the structure or its appearance, so the measured eaves carry back."
+          "gradeCheck": "C does not hold. CTRN 2848386 measures the eaves of all three wings at 26.29 m, so the two large pieces are 13.89 m too low. The basin wing is 3.71 m too high, because OSM’s 30 m includes its 5 m roof. The north pieces are +1.52 m (osm-176512880-8ef01e446dbacbb0 against CTRN 2848254, 26.48 m), +0.41 m (osm-176512880-62958d7e851d725a against 2848406, 27.59 m) and +1.90 m (osm-1388040650-35c7af70dd15ecc1 against 2848250, 25.10 m). The storey rule for housing cannot grade a palace whose principal hall is 53 m by 25 m. MUVE records that the 1574 and 1577 fires did not change the structure or its appearance, so the measured eaves carry back."
         },
         "roof": {
           "outcome": "fails",
-          "drawn": "A pitched or hipped mesh on each piece. Basin wing 30.0–34.5 m; Piazzetta and canal pieces 12.4–16.9 m. The reader gives every piece “Clay roof tiles · C”.",
+          "drawn": "A pitched or hipped mesh on each piece. Basin wing 30.0–34.5 m; the two large 1808 pieces 12.4–16.9 m. The reader gives every piece “Clay roof tiles · C”.",
           "evidence": [
             "muve-guide",
             "osm-palace-parts"
           ],
-          "gradeCheck": "Form is acceptable as C, but it sits on the wrong eaves. The covering does not hold: the palace is lead-roofed. MUVE says the Piombi are named after the lead covering of the roof, Canaletto paints grey roofs, and OSM tags metal roofs in #D8D5D8."
+          "gradeCheck": "Form is acceptable as C, but it sits on the wrong eaves. The covering does not hold on the three wings. OSM tags their parts metal (#D8D5D8), MUVE names the Piombi after the lead roof. The north pieces’ clay tiles agree with OSM roof:material roof_tiles and hold."
         },
         "appearance": {
           "outcome": "fails",
-          "drawn": "“Lime plaster · C”, the generic palace (palazzo) façade type with a grid of windows and string courses, and edition-palette wall tones (#65646d blue-grey on the basin wing, #9c9597). No arcade, no loggia and no lozenge-patterned wall.",
+          "drawn": "The wings carry “Lime plaster · C” and the generic palace (palazzo) façade type, a window grid with string courses, in edition-palette tones (#65646d blue-grey on the basin wing, #9c9597). The north pieces osm-176512880-62958d7e851d725a and osm-1388040650-35c7af70dd15ecc1 carry no façade (keys c2 and c1), and the small 1808 pieces are typed as houses (casa). No arcade, no loggia and no lozenge-patterned wall appear.",
           "evidence": [
             "muve-history",
             "1500",
             "san-marco-bellini-1496",
             "canaletto-molo-1743"
           ],
-          "gradeCheck": "C does not hold. The ordinary type may stand only where no dated depiction shows the frontage. The MUVE history says the post-1577 restorations kept the original appearance. The arcade, loggia and lozenge-patterned wall shown by Bellini, de’ Barbari and Canaletto stand today."
+          "gradeCheck": "C does not hold. The ordinary type may stand only where no dated depiction shows the frontage. The MUVE history says the post-1577 restorations kept the original appearance. The fronts that Bellini, de’ Barbari and Canaletto depict still stand."
         },
         "date": {
           "outcome": "holds",
@@ -496,7 +496,7 @@
         },
         "footprint": {
           "outcome": "fails",
-          "drawn": "The drawn pieces cover 71% of the outline (5,652 m²). 1,651 m² stays open: a 5.3 m by 77 m strip along the Piazzetta front (328 m², the arcade), the courtyard half of the Piazzetta wing (507 m²) and the courtyard half of the canal wing (793 m²). The Piazzetta wing is drawn as one narrow range.",
+          "drawn": "The drawn walls cover 70.8% of the outline, which is about 5,650 m². 1,651 m² (29.2%) stays open: a 5.3 m by 77 m strip along the Piazzetta front (328 m², the arcade), the courtyard half of the Piazzetta wing (507 m²) and the courtyard half of the canal wing (793 m²). The Piazzetta wing is drawn as one narrow range.",
           "evidence": [
             "osm-138803915",
             "cadastre-1808",
@@ -504,38 +504,38 @@
             "1500",
             "san-marco-bellini-1496"
           ],
-          "gradeCheck": "C does not hold. The 1808 parcel leaves out the public arcades, and the pipeline carried back only the OSM parts that lie inside one 1808 parcel. The views show all three wings complete and arcaded. MUVE says the 1424 wing continued the basin wing with an outer arcade."
+          "gradeCheck": "C does not hold. The 1808 parcel leaves out the public arcades, and the pipeline carried back only the OSM parts that lie inside one 1808 parcel. MUVE says the 1424 wing continued the basin wing with an outer arcade. Bellini shows the north end of the Piazzetta front and de’ Barbari the basin front with roofs running north behind it."
         },
         "height": {
           "outcome": "fails",
-          "drawn": "The basin wing osm-4308969490-58f59cd31c6c6efb has eaves at 30.00 m. The Piazzetta and canal wings are drawn at 12.4 m: 1808 parcels at 4 storeys of 3.1 m by the footprint storey rule. North pieces: 28.00, 28.00 and 27.00 m.",
+          "drawn": "epfl1808-15798 and epfl1808-15798-way-4861 stand for the Piazzetta and canal wings at 12.4 m (1808 parcels at 4 storeys of 3.1 m by the footprint storey rule). Three small 1808 pieces (ways 4395, 4476 and 4819, 38 m² together) are drawn as 6.2 m houses (casa). The basin wing osm-4308969490-58f59cd31c6c6efb is 30.00 m. The north pieces are 28.00, 28.00 and 27.00 m.",
           "evidence": [
             "arpav-ctrn-edifici",
             "osm-palace-parts",
             "muve-guide",
             "1500"
           ],
-          "gradeCheck": "C does not hold. CTRN 2848386 measures the eaves of all three wings at 26.29 m. The Piazzetta and canal wings are 13.9 m too low, and the basin wing is 3.76 m too high: OSM’s 30 m includes its 5 m roof. The storey rule for housing cannot grade a palace whose principal hall is 53 m by 25 m. MUVE records that the 1574 and 1577 fires did not change the structure or its appearance, so the measured eaves carry back."
+          "gradeCheck": "C does not hold. CTRN 2848386 measures the eaves of all three wings at 26.29 m, so the two large pieces are 13.89 m too low. The basin wing is 3.71 m too high, because OSM’s 30 m includes its 5 m roof. The north pieces are +1.52 m (osm-176512880-8ef01e446dbacbb0 against CTRN 2848254, 26.48 m), +0.41 m (osm-176512880-62958d7e851d725a against 2848406, 27.59 m) and +1.90 m (osm-1388040650-35c7af70dd15ecc1 against 2848250, 25.10 m). The storey rule for housing cannot grade a palace whose principal hall is 53 m by 25 m. MUVE records that the 1574 and 1577 fires did not change the structure or its appearance, so the measured eaves carry back."
         },
         "roof": {
           "outcome": "fails",
-          "drawn": "A pitched or hipped mesh on each piece. Basin wing 30.0–34.5 m; Piazzetta and canal pieces 12.4–16.9 m. The reader gives every piece “Clay roof tiles · C”.",
+          "drawn": "A pitched or hipped mesh on each piece. Basin wing 30.0–34.5 m; the two large 1808 pieces 12.4–16.9 m. The reader gives every piece “Clay roof tiles · C”.",
           "evidence": [
             "muve-guide",
             "osm-palace-parts"
           ],
-          "gradeCheck": "Form is acceptable as C, but it sits on the wrong eaves. The covering does not hold: the palace is lead-roofed. MUVE says the Piombi are named after the lead covering of the roof, Canaletto paints grey roofs, and OSM tags metal roofs in #D8D5D8."
+          "gradeCheck": "Form is acceptable as C, but it sits on the wrong eaves. The covering does not hold on the three wings. OSM tags their parts metal (#D8D5D8), MUVE names the Piombi after the lead roof. The north pieces’ clay tiles agree with OSM roof:material roof_tiles and hold."
         },
         "appearance": {
           "outcome": "fails",
-          "drawn": "“Lime plaster · C”, the generic palace (palazzo) façade type with a grid of windows and string courses, and edition-palette wall tones (#65646d blue-grey on the basin wing, #9c9597). No arcade, no loggia and no lozenge-patterned wall.",
+          "drawn": "The wings carry “Lime plaster · C” and the generic palace (palazzo) façade type, a window grid with string courses, in edition-palette tones (#65646d blue-grey on the basin wing, #9c9597). The north pieces osm-176512880-62958d7e851d725a and osm-1388040650-35c7af70dd15ecc1 carry no façade (keys c2 and c1), and the small 1808 pieces are typed as houses (casa). No arcade, no loggia and no lozenge-patterned wall appear.",
           "evidence": [
             "muve-history",
             "1500",
             "san-marco-bellini-1496",
             "canaletto-molo-1743"
           ],
-          "gradeCheck": "C does not hold. The ordinary type may stand only where no dated depiction shows the frontage. The MUVE history says the post-1577 restorations kept the original appearance. The arcade, loggia and lozenge-patterned wall shown by Bellini, de’ Barbari and Canaletto stand today."
+          "gradeCheck": "C does not hold. The ordinary type may stand only where no dated depiction shows the frontage. The MUVE history says the post-1577 restorations kept the original appearance. The fronts that Bellini, de’ Barbari and Canaletto depict still stand."
         },
         "date": {
           "outcome": "holds",
@@ -574,7 +574,7 @@
         },
         "footprint": {
           "outcome": "holds",
-          "drawn": "Nine pieces cover 99% of the outline. 45 m² stays open, 19 m² of it at the north tip.",
+          "drawn": "Nine pieces cover 99.2% of the outline, which is about 5,650 m². 45 m² (0.8%) stays open, 19 m² of it at the north tip.",
           "evidence": [
             "osm-138803915"
           ],
@@ -582,31 +582,31 @@
         },
         "height": {
           "outcome": "fails",
-          "drawn": "Basin wing 30.00 m (OSM height), Piazzetta wing osm-4310037262-9a9c323a96cad073 28.00 m (OSM), canal wing osm-4310037190-6f0b0bf09fdbd928 25.95 m (CTRN 2848251), north pieces 28.00, 28.00 and 27.00 m (OSM), courtyard pieces 13.52, 13.48 and 6.16 m (CTRN).",
+          "drawn": "Basin wing 30.00 m (OSM height). Piazzetta wing osm-4310037262-9a9c323a96cad073 28.00 m (OSM). Canal wing osm-4310037190-6f0b0bf09fdbd928 25.95 m (CTRN 2848251). North pieces 28.00, 28.00 and 27.00 m (OSM). Courtyard pieces 13.52, 13.48 and 6.16 m (CTRN 2848385, 2848397 and 2848398).",
           "evidence": [
             "arpav-ctrn-edifici",
             "osm-palace-parts"
           ],
-          "gradeCheck": "Four of the nine pieces miss the plan’s 1 m target for Today and 1997. The basin wing is 3.76 m above CTRN 2848386 (26.29 m), the Piazzetta wing 1.71 m above it, osm-176512880-8ef01e446dbacbb0 1.59 m above CTRN 2848254 (26.48 m) and osm-1388040650-35c7af70dd15ecc1 1.90 m above CTRN 2848250 (25.10 m). Each takes an OSM total height that includes the roof. The canal wing (−0.27 m), osm-176512880-62958d7e851d725a (+0.81 m against CTRN 2848406) and the three courtyard pieces hold."
+          "gradeCheck": "Four of the nine pieces miss the plan’s 1 m target for Today and 1997, against these CTRN records: the basin wing +3.71 m and the Piazzetta wing +1.71 m (2848386, 26.29 m), osm-176512880-8ef01e446dbacbb0 +1.52 m (2848254, 26.48 m) and osm-1388040650-35c7af70dd15ecc1 +1.90 m (2848250, 25.10 m). Each takes an OSM total height that includes the roof. These hold: the canal wing (equal to its own match 2848251, −0.34 m against 2848386), osm-176512880-62958d7e851d725a (+0.41 m against 2848406) and the three courtyard pieces (equal to their own records)."
         },
         "roof": {
           "outcome": "fails",
-          "drawn": "Hipped or gabled meshes: basin 30.0–34.5 m, Piazzetta 28.0–32.5 m, canal 26.0–30.5 m. The reader gives “Clay roof tiles · C”.",
+          "drawn": "Hipped or gabled meshes: basin 30.0–34.5 m, Piazzetta 28.0–32.5 m, canal 26.0–30.5 m. The reader gives every piece “Clay roof tiles · C”.",
           "evidence": [
             "muve-guide",
             "osm-palace-parts"
           ],
-          "gradeCheck": "Form holds as C. The ridges stand above OSM’s totals (30, 28 and 29 m) because the eaves are too high. The covering fails: the roofs are lead (MUVE; OSM roof:material metal, #D8D5D8)."
+          "gradeCheck": "Form holds as C, but the basin and Piazzetta ridges sit on eaves that are too high. The covering fails on the three wings: OSM tags their roofs metal (#D8D5D8), and MUVE names the Piombi after the lead roof. The north pieces’ clay tiles agree with OSM roof_tiles and hold. No cited source names the covering of the three courtyard pieces."
         },
         "appearance": {
           "outcome": "fails",
-          "drawn": "“Lime plaster · C” and the generic palace façade type, in tones such as #7f4d43, #e4a46e and #9c9597. No arcade, no loggia and no lozenge-patterned wall.",
+          "drawn": "The wings carry “Lime plaster · C” and the generic palace (palazzo) façade type, in tones such as #7f4d43, #e4a46e and #9c9597. No arcade, no loggia and no lozenge-patterned wall appear.",
           "evidence": [
             "muve-guide",
             "muve-history",
             "arpav-ctrn-edifici"
           ],
-          "gradeCheck": "C does not hold. The standing building has the arcade (CTRN even records the arcaded strips with their foot at 6.25 m), the loggia and the pink and white lozenge-patterned upper wall. The generic window grid misdescribes it."
+          "gradeCheck": "C does not hold. The standing building has the arcade (CTRN even records the arcaded strips with their foot at 6.25 m), the loggia and the pink and white lozenge-patterned upper wall on the basin and Piazzetta fronts. The generic window grid misdescribes them."
         },
         "date": {
           "outcome": "holds",
@@ -643,39 +643,39 @@
         },
         "footprint": {
           "outcome": "holds",
-          "drawn": "Nine pieces cover 99% of the outline. 45 m² stays open, 19 m² of it at the north tip.",
+          "drawn": "Nine pieces cover 99.2% of the outline, which is about 5,650 m². 45 m² (0.8%) stays open, 19 m² of it at the north tip.",
           "evidence": [
             "osm-138803915"
           ],
-          "gradeCheck": "B holds: the modern outline, carried back to 1997 as an envelope."
+          "gradeCheck": "B holds: the modern outline."
         },
         "height": {
           "outcome": "fails",
-          "drawn": "Basin wing 30.00 m (OSM height), Piazzetta wing osm-4310037262-9a9c323a96cad073 28.00 m (OSM), canal wing osm-4310037190-6f0b0bf09fdbd928 25.95 m (CTRN 2848251), north pieces 28.00, 28.00 and 27.00 m (OSM), courtyard pieces 13.52, 13.48 and 6.16 m (CTRN).",
+          "drawn": "Basin wing 30.00 m (OSM height). Piazzetta wing osm-4310037262-9a9c323a96cad073 28.00 m (OSM). Canal wing osm-4310037190-6f0b0bf09fdbd928 25.95 m (CTRN 2848251). North pieces 28.00, 28.00 and 27.00 m (OSM). Courtyard pieces 13.52, 13.48 and 6.16 m (CTRN 2848385, 2848397 and 2848398).",
           "evidence": [
             "arpav-ctrn-edifici",
             "osm-palace-parts"
           ],
-          "gradeCheck": "Four of the nine pieces miss the plan’s 1 m target for Today and 1997. The basin wing is 3.76 m above CTRN 2848386 (26.29 m), the Piazzetta wing 1.71 m above it, osm-176512880-8ef01e446dbacbb0 1.59 m above CTRN 2848254 (26.48 m) and osm-1388040650-35c7af70dd15ecc1 1.90 m above CTRN 2848250 (25.10 m). Each takes an OSM total height that includes the roof. The canal wing (−0.27 m), osm-176512880-62958d7e851d725a (+0.81 m against CTRN 2848406) and the three courtyard pieces hold."
+          "gradeCheck": "Four of the nine pieces miss the plan’s 1 m target for Today and 1997, against these CTRN records: the basin wing +3.71 m and the Piazzetta wing +1.71 m (2848386, 26.29 m), osm-176512880-8ef01e446dbacbb0 +1.52 m (2848254, 26.48 m) and osm-1388040650-35c7af70dd15ecc1 +1.90 m (2848250, 25.10 m). Each takes an OSM total height that includes the roof. These hold: the canal wing (equal to its own match 2848251, −0.34 m against 2848386), osm-176512880-62958d7e851d725a (+0.41 m against 2848406) and the three courtyard pieces (equal to their own records)."
         },
         "roof": {
           "outcome": "fails",
-          "drawn": "Hipped or gabled meshes: basin 30.0–34.5 m, Piazzetta 28.0–32.5 m, canal 26.0–30.5 m. The reader gives “Clay roof tiles · C”.",
+          "drawn": "Hipped or gabled meshes: basin 30.0–34.5 m, Piazzetta 28.0–32.5 m, canal 26.0–30.5 m. The reader gives every piece “Clay roof tiles · C”.",
           "evidence": [
             "muve-guide",
             "osm-palace-parts"
           ],
-          "gradeCheck": "Form holds as C. The ridges stand above OSM’s totals (30, 28 and 29 m) because the eaves are too high. The covering fails: the roofs are lead (MUVE; OSM roof:material metal, #D8D5D8)."
+          "gradeCheck": "Form holds as C, but the basin and Piazzetta ridges sit on eaves that are too high. The covering fails on the three wings: OSM tags their roofs metal (#D8D5D8), and MUVE names the Piombi after the lead roof. The north pieces’ clay tiles agree with OSM roof_tiles and hold. No cited source names the covering of the three courtyard pieces."
         },
         "appearance": {
           "outcome": "fails",
-          "drawn": "“Lime plaster · C” and the generic palace façade type, in tones such as #7f4d43, #977d6c and #f0d8b8. No arcade, no loggia and no lozenge-patterned wall.",
+          "drawn": "The wings carry “Lime plaster · C” and the generic palace (palazzo) façade type, in tones such as #7f4d43, #977d6c and #f0d8b8. No arcade, no loggia and no lozenge-patterned wall appear.",
           "evidence": [
             "muve-guide",
             "muve-history",
             "arpav-ctrn-edifici"
           ],
-          "gradeCheck": "C does not hold. The standing building has the arcade (CTRN even records the arcaded strips with their foot at 6.25 m), the loggia and the pink and white lozenge-patterned upper wall. The generic window grid misdescribes it."
+          "gradeCheck": "C does not hold. The standing building has the arcade (CTRN even records the arcaded strips with their foot at 6.25 m), the loggia and the pink and white lozenge-patterned upper wall on the basin and Piazzetta fronts. The generic window grid misdescribes them."
         },
         "date": {
           "outcome": "holds",
@@ -737,7 +737,7 @@
     },
     "note": "Screenshots were taken on a local release build with installed Chrome and are not committed."
   },
-  "gradeRule": "The palace is not a detailed site and dates after 900, so the detailed-site D allowance does not apply. The two date Ds in 1500 and c. 1729 have no recorded reason and fail. Every other attribute is graded C in the tiles, except the Today footprint (B).",
+  "gradeRule": "The palace is not a detailed site and dates after 900, so the detailed-site D allowance does not apply. An ordinary building may carry D only where nothing beyond built land is known. The two date Ds in 1500 and c. 1729 rest on key c4’s reason, that no record dates the building before the 1808 register. MUVE and the dated views contradict that reason, so the Ds fail. Every other attribute is graded C in the tiles, except the Today footprint (B).",
   "sameCause": [
     {
       "cause": "Carried-back parts limited to OSM parts that lie inside one 1808 parcel",
@@ -750,14 +750,14 @@
       "searchFor": "Walls with height_method osm-height that overlap a CTRN record by more than half their area while their height differs from its eaves by more than 1 m."
     }
   ],
-  "readerFixes": "None made. Every failing grade and note comes from the tile properties (the *_grade fields and evidence_id), which pipelineEvidence lets override the reader. A reader-only change would contradict the tiles. The places.json record for palazzo-ducale (1340 and 1923 observations, MUVE) checks out and needs no change.",
+  "readerFixes": "None made. The geometry, the roof meshes and the tile grades (the *_grade fields and evidence_id, which pipelineEvidence lets override the reader) need the bake. The reader’s exact-feature hooks in src/review-reader.js (evidenceCardsFor and appearanceFieldsFor) could change the card text now. But a card describing stone fronts and lead roofs over a drawn plaster grid and clay roofs would misdescribe what is drawn, so the cards should change with the bake, together with the form they describe. The places.json record for palazzo-ducale (1340 and 1923 observations, MUVE) checks out and needs no change.",
   "bakeCorrections": {
     "summary": [
-      "1500–1913: draw the palace as Today does, carrying back osm-4310037262-9a9c323a96cad073 (Piazzetta wing) and osm-4310037190-6f0b0bf09fdbd928 (canal wing) and the three courtyard pieces, in place of the 1808 parcel and roof-unit pieces inside way 138803915.",
-      "All editions: set the wall height of the three wings to the CTRN eaves (26.29 m), and the north pieces to theirs (26.48 and 25.10 m). Keep ridges at or below the OSM totals.",
-      "All editions: lead roof covering, as a period-appearance override for the palace pieces.",
-      "All editions: replace the generic palace façade and lime plaster with the arcaded Gothic front on the basin and Piazzetta sides, and Istrian stone on the canal front, with dated-depiction grades.",
-      "1500 and c. 1729: raise date D to B on the two pieces that carry it, and give the palace pieces a palace evidence key in place of c1, c2 and c4."
+      "Footprint, 1500–1913: carry back the Piazzetta wing (all six editions) and the canal wing (c1729–1913; in 1500 drawn as a building site with its reasoning, or held with the stated criterion). They replace the two large 1808 pieces inside way 138803915. The courtyard pieces are not carried back.",
+      "Height, all editions: eaves from CTRN, ridge at the eaves plus the OSM roof:height. Basin 26.29/31.29 m, Piazzetta 26.29/29.29 m, canal 25.95/29.95 m, osm-176512880-8ef01e446dbacbb0 26.48/30.48 m, osm-1388040650-35c7af70dd15ecc1 25.10/28.10 m.",
+      "Roof covering, the three wings only: lead, graded separately from its colour. The north pieces keep clay tiles (OSM roof_tiles).",
+      "Appearance: the arcaded Gothic front with the lozenge wall on the basin and Piazzetta wings, graded per front and edition. The canal front gets its own source and grade.",
+      "Date and evidence keys: B for the basin wing in 1500 and c1729, C for osm-176512880-8ef01e446dbacbb0, and a palace evidence key in place of c1, c2, c4, c13 and the parcel, block and modern keys."
     ],
     "items": [
       {
@@ -771,31 +771,50 @@
           "c1886",
           "1913"
         ],
-        "remove": {
+        "carryBack": {
+          "osm-4310037262-9a9c323a96cad073": {
+            "editions": [
+              "1500",
+              "c1729",
+              "1846",
+              "c1863",
+              "c1886",
+              "1913"
+            ],
+            "why": "Piazzetta wing from 1424 with an outer arcade (MUVE guide p. 2). Bellini (1496) shows its north end, and de’ Barbari (1500) its roofs running north behind the basin front."
+          },
+          "osm-4310037190-6f0b0bf09fdbd928": {
+            "editions": [
+              "c1729",
+              "1846",
+              "c1863",
+              "c1886",
+              "1913"
+            ],
+            "why": "Canal wing raised after the 1483 fire, structure completed by 1510 and works by 1559 (MUVE guide p. 2). Canaletto (1743) shows its south end.",
+            "1500": "A building site in 1500. Default: draw it at the targets in doge-2, with footprint, height and date C and this note: being rebuilt after the 1483 fire, structure completed by 1510 (MUVE guide p. 2); de’ Barbari shows pitched roofs along the canal side behind the basin front, but its elevation is not legible. Alternative: hold it, record the hold as a row with that reason, and leave its 1,889 m² out of the 1500 coverage check."
+          }
+        },
+        "notCarriedBack": {
+          "pieces": [
+            "osm-1388039152-01b768420bdff8c7",
+            "osm-1388039152-84892528758f3987",
+            "osm-1388039152-67fa79dc855d598f"
+          ],
+          "why": "Courtyard pieces with no dated source in this review. The guide records courtyard works after 1600 (colonnade, clock façade 1615). The 1808 pieces epfl1808-15798-way-4395, way-4476 and way-4819 (and their 1500/c1729 roof units) inside osm-1388039152-01b768420bdff8c7 stay as drawn."
+        },
+        "replace": {
           "1500, c1729": [
             "roof-epfl1808-15798-block-828bba769e19bca5",
-            "roof-epfl1808-15798-way-4861-block-828bba769e19bca5",
-            "roof-epfl1808-15798-way-4395-block-828bba769e19bca5",
-            "roof-epfl1808-15798-way-4476-block-828bba769e19bca5",
-            "roof-epfl1808-15798-way-4819-block-828bba769e19bca5"
+            "roof-epfl1808-15798-way-4861-block-828bba769e19bca5"
           ],
           "1846, c1863, c1886, 1913": [
             "epfl1808-15798",
-            "epfl1808-15798-way-4861",
-            "epfl1808-15798-way-4395",
-            "epfl1808-15798-way-4476",
-            "epfl1808-15798-way-4819"
-          ]
+            "epfl1808-15798-way-4861"
+          ],
+          "how": "Remove these where the carried-back wings and the existing north pieces cover them. Clip any remainder that falls outside them and inside way 138803915, or record it."
         },
-        "carryBack": [
-          "osm-4310037262-9a9c323a96cad073",
-          "osm-4310037190-6f0b0bf09fdbd928",
-          "osm-1388039152-01b768420bdff8c7",
-          "osm-1388039152-84892528758f3987",
-          "osm-1388039152-67fa79dc855d598f"
-        ],
-        "change": "Draw the palace in 1500–1913 with the same nine pieces as 1997 and Today: carry back the Piazzetta wing, the canal wing and the three courtyard pieces in place of the 1808 parcel and roof-unit pieces inside OSM way 138803915. Footprint C, reasoning: the modern outline is carried back because MUVE says the 1574 and 1577 restorations kept the original structure and appearance, and Bellini (1496), de’ Barbari (1500) and Canaletto (1743) show the three wings complete. In 1500 the canal wing was under reconstruction (structure completed by 1510, MUVE guide p. 2): draw it with that reasoning recorded, or hold it with a recorded reason.",
-        "check": "Drawn wall cover of way 138803915 at least 99% in every edition, as in 1997 and Today now (71% in 1500–1913 now). The courtyard stays open.",
+        "check": "In each of 1500–1913, the basin, Piazzetta and canal wings and the three north pieces cover at least 99% of those six pieces’ Today footprint inside way 138803915. That is 5,162 m², 91% of the outline; it is 71% now. If the 1500 canal wing is held, the 1500 check covers the other five pieces (3,273 m²). The courtyard stays open.",
         "sources": [
           "osm-138803915",
           "muve-guide",
@@ -818,48 +837,65 @@
           "1997",
           "today"
         ],
-        "set": {
+        "sourcePriority": "Eaves come from the CTRN record (a measured survey). The ridge is the eaves plus the OSM roof:height (the only tagged roof height). The OSM total height is not a cap: it implies eaves of 25.0 m on all three wings, against measured eaves of 26.29 and 25.95 m.",
+        "targets": {
           "osm-4308969490-58f59cd31c6c6efb": {
-            "from": 30.0,
+            "now": {
+              "eaves": 30.0,
+              "ridge": 34.5
+            },
             "eaves": 26.29,
-            "rise": 5,
+            "ridge": 31.29,
             "ctrn": "2848386",
-            "osm": "way/430896949 v12 height 30, roof:height 5, hipped"
+            "osm": "way/430896949 v12: height 30, roof:height 5, hipped"
           },
           "osm-4310037262-9a9c323a96cad073": {
-            "from": 28.0,
+            "now": {
+              "eaves": 28.0,
+              "ridge": 32.5
+            },
             "eaves": 26.29,
-            "rise": 3,
-            "ctrn": "2848386 (arcade strips 2848371 and 2848372)",
-            "osm": "way/431003726 v7 height 28, roof:height 3, hipped"
+            "ridge": 29.29,
+            "ctrn": "2848386 (arcade strips 2848371 and 2848372 also 26.29)",
+            "osm": "way/431003726 v7: height 28, roof:height 3, hipped"
           },
           "osm-4310037190-6f0b0bf09fdbd928": {
-            "from": 25.95,
+            "now": {
+              "eaves": 25.95,
+              "ridge": 30.5
+            },
             "eaves": 25.95,
-            "rise": 4,
-            "ctrn": "2848251 (2848386 gives 26.29)",
-            "osm": "way/431003719 v6 height 29, roof:height 4, gabled",
-            "note": "Holds in 1997 and Today. Carry it back unchanged."
+            "ridge": 29.95,
+            "ctrn": "2848251 (its own match; 2848386 gives 26.29)",
+            "osm": "way/431003719 v6: height 29, roof:height 4, gabled"
           },
           "osm-176512880-8ef01e446dbacbb0": {
-            "from": 28.0,
+            "now": {
+              "eaves": 28.0
+            },
             "eaves": 26.48,
-            "ctrn": "2848254"
+            "ridge": 30.48,
+            "ctrn": "2848254",
+            "osm": "way/452881848 v3: height 28, roof:height 4, skillion"
           },
           "osm-1388040650-35c7af70dd15ecc1": {
-            "from": 27.0,
+            "now": {
+              "eaves": 27.0
+            },
             "eaves": 25.1,
-            "ctrn": "2848250"
+            "ridge": 28.1,
+            "ctrn": "2848250",
+            "osm": "way/452881858 v2: height 27, roof:height 3, hipped"
           }
         },
         "keep": {
-          "osm-176512880-62958d7e851d725a": "28.00 m, within 1 m of CTRN 2848406 (27.59 m)",
+          "osm-176512880-62958d7e851d725a": "28.00 m, +0.41 m against CTRN 2848406 (27.59 m)",
           "osm-1388039152-01b768420bdff8c7": "13.52 m (CTRN 2848385)",
           "osm-1388039152-84892528758f3987": "13.48 m (CTRN 2848397)",
           "osm-1388039152-67fa79dc855d598f": "6.16 m (CTRN 2848398)"
         },
-        "change": "Set each wall top to its CTRN eaves and raise the roof by the OSM roof:height where tagged. Today the OSM height includes the roof and the bake reads it as eaves: the basin wing is 3.76 m high, the Piazzetta wing 1.71 m high, and the two north pieces 1.59 and 1.90 m high. In 1500–1913 the Piazzetta and canal wings stand at 9.3 or 12.4 m from the housing storey rule; doge-1 replaces them. Height C: measured CTRN eaves, carried back to 1500 on the MUVE statement that the fires changed neither structure nor appearance.",
-        "check": "Every palace wall is within 1 m of its CTRN eaves in 1997 and Today. 1500–1913 carry the same values.",
+        "change": "Apply each target in every edition where the piece is drawn. Height C: measured CTRN eaves, carried back before 1997 on MUVE’s statement that the fires changed neither the structure nor the appearance. In 1500 the canal wing and the canal-side north pieces carry the building-site note.",
+        "check": "Every palace wall is within 1 m of its CTRN eaves in 1997 and Today, and each ridge equals the eaves plus the tagged roof height.",
         "sources": [
           "arpav-ctrn-edifici",
           "osm-palace-parts",
@@ -868,7 +904,7 @@
       },
       {
         "id": "doge-3",
-        "attribute": "roof (covering)",
+        "attribute": "roof covering and colour",
         "editions": [
           "1500",
           "c1729",
@@ -882,12 +918,14 @@
         "features": [
           "osm-4308969490-58f59cd31c6c6efb",
           "osm-4310037262-9a9c323a96cad073",
-          "osm-4310037190-6f0b0bf09fdbd928",
-          "osm-176512880-8ef01e446dbacbb0",
-          "osm-176512880-62958d7e851d725a",
-          "osm-1388040650-35c7af70dd15ecc1"
+          "osm-4310037190-6f0b0bf09fdbd928"
         ],
-        "change": "Give the palace roofs a lead covering (material lead in data/period-appearance.json) and a lead-grey colour, both in the roofscape mesh and on the reader card, in place of “Clay roof tiles · C” and the clay tone bins. Grade B in c1729 (Canaletto 1743 shows grey roofs) and C in the other editions, with MUVE’s note that the Piombi are named after the lead roof (guide PDF p. 16) and OSM roof:material metal, roof:colour #D8D5D8 for Today.",
+        "covering": "Lead (material lead in data/period-appearance.json) in place of “Clay roof tiles · C”. 1997 and Today: C, from OSM roof:material metal on ways 430896949, 431003726 and 431003719, with MUVE’s note that the Piombi are named after the lead roof (guide PDF p. 16). 1500–1913: C, carried back with the same reasoning. The cited sources do not date when the lead was laid or say which wing covers the Piombi.",
+        "colour": "Graded separately. c1729: grey, B, on the roofs Canaletto shows (the basin wing and the south end of the canal wing). Today: #D8D5D8, C (OSM roof:colour). Other roofs and editions: C, from the material.",
+        "noChange": {
+          "osm-176512880-8ef01e446dbacbb0, osm-176512880-62958d7e851d725a, osm-1388040650-35c7af70dd15ecc1": "Clay tiles agree with OSM roof:material roof_tiles (#BD492F).",
+          "osm-1388039152-01b768420bdff8c7, osm-1388039152-84892528758f3987, osm-1388039152-67fa79dc855d598f": "No cited source names their covering. Leave the pipeline covering."
+        },
         "sources": [
           "muve-guide",
           "canaletto-molo-1743",
@@ -907,12 +945,14 @@
           "1997",
           "today"
         ],
-        "features": [
-          "osm-4308969490-58f59cd31c6c6efb",
-          "osm-4310037262-9a9c323a96cad073",
-          "osm-4310037190-6f0b0bf09fdbd928"
-        ],
-        "change": "Replace facade_type palazzo (the generic window grid) and the Lime plaster finish. On the basin and Piazzetta fronts draw the ground-floor arcade and first-floor loggia, with the upper wall in white Istrian stone and pink Verona stone (lozenge pattern). The CTRN arcade strips 2845700, 2848371 and 2848372 have their foot at 6.25 m, so the arcade can be opened under them. On the canal front draw the Renaissance front in Istrian stone. Grades: 1500 B (Bellini 1496 shows colour and form, de’ Barbari 1500 form), c1729 B (Canaletto 1743), 1846–Today C, carried forward. If the arcade cannot be drawn in this wave, at least give stone walls in a pale pink tone with an honest C note, and record the arcade as open.",
+        "fronts": {
+          "osm-4308969490-58f59cd31c6c6efb (basin front)": "A ground-floor arcade, a first-floor loggia and an upper wall in a white and pink lozenge pattern. Form: B in 1500 (de’ Barbari) and c1729 (Canaletto), C elsewhere. Colour: B in c1729 (Canaletto); C in 1500, following Bellini’s Piazzetta front and MUVE’s statement that the 1424 wing continued the basin wing; C from 1846.",
+          "osm-4310037262-9a9c323a96cad073 (Piazzetta front)": "The same arcade, loggia and lozenge wall. Form and colour: B in 1500 for the north end Bellini (1496) shows; C for the rest of the front (MUVE: a continuation of the basin wing with an outer arcade and first-floor balconies) and in the other editions.",
+          "osm-4310037190-6f0b0bf09fdbd928 (canal front)": "The Renaissance front raised after 1483 (Rizzo and Lombardo; works completed by 1559, MUVE guide p. 2). Pale grey stone: B in c1729 for the south end Canaletto shows; C elsewhere; in 1500 a building site. The cited sources do not name the stone, so the material stays C."
+        },
+        "arcade": "CTRN records the arcaded strips 2845700 (basin front), 2848371 and 2848372 (Piazzetta front) with their foot at 6.25 m, so the arcade can be opened under them.",
+        "fallback": "If the arcade cannot be drawn this wave, replace the palazzo window grid and Lime plaster on the three wings with stone walls in a pale tone and a C note, and record the arcade as open.",
+        "noChange": "North and courtyard pieces: no depiction is cited for them.",
         "sources": [
           "san-marco-bellini-1496",
           "1500",
@@ -945,7 +985,11 @@
           "osm-1388039152-84892528758f3987",
           "osm-1388039152-67fa79dc855d598f"
         ],
-        "change": "Give the palace pieces their own evidence key in data/period-city/tile-evidence.json, naming the palace, the wing dates (basin from 1340, Piazzetta from 1424, canal wing 1483–1565), the 1574 and 1577 fires and the sources. That replaces c4 (“No record dates it before the 1808 register”), c2 (which calls osm-176512880-62958d7e851d725a a tower), c1 (which reads osm-1388040650-35c7af70dd15ecc1 as part of the basilica’s parcel 15797), c13, the parcel and block keys, and y0/y1/y5/t0/t1 (“Ordinary building”). In 1500 and c1729 raise date_grade from D to B on osm-4308969490-58f59cd31c6c6efb and osm-176512880-8ef01e446dbacbb0: the dated woodcut and Canaletto show the wings, and MUVE gives the start dates.",
+        "date": {
+          "osm-4308969490-58f59cd31c6c6efb": "D to B in 1500 (de’ Barbari shows the basin wing; MUVE dates it from 1340) and c1729 (Canaletto 1743).",
+          "osm-176512880-8ef01e446dbacbb0": "D to C in 1500 and c1729. It lies on the canal side between the Ponte della Canonica and the Ponte della Paglia, where MUVE dates the new structure raised after 1483 and completed by 1510. No view of that stretch is cited, and in 1500 it was a building site."
+        },
+        "key": "Give the palace pieces their own evidence key in data/period-city/tile-evidence.json. It names the palace, the wing dates (basin from 1340, Piazzetta from 1424, canal wing 1483–1565), the 1574 and 1577 fires and the sources. It replaces c4 (“No record dates it before the 1808 register”), c2 (which calls osm-176512880-62958d7e851d725a a tower), c1 (which reads osm-1388040650-35c7af70dd15ecc1 as part of the basilica’s parcel 15797), c13, the parcel and block keys, and y0/y1/y5/t0/t1 (“Ordinary building”).",
         "sources": [
           "muve-history",
           "muve-guide",
@@ -957,7 +1001,7 @@
   },
   "registryImpact": "Not applied here: data/city-reviews.json is the coordinator’s. Under the final-review rule (pass only when nothing visible is wrong, missing landmarks included), the visible Piazzetta and canal wings in 1500–1913 are a visible error for the San Marco rows. San Marco 1500, c. 1729, 1846 and 1913 are already held for I4. The accepted rows c. 1863 and c. 1886 show the same error, and 1997 and Today show the façade, covering and height failures. Under owner rule 4, re-check only the palace pieces after the bake.",
   "checksRun": [
-    "On origin/main 451a0c1d plus this record: `npm run lint` pass, `npm run typecheck` pass, `npm test` 766 pass and 0 fail, `npm run build` pass.",
-    "`PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npm run test:e2e` on viewer, reconstruction, tracing-selection, bovolo-reader and san-luca-frontage: 52 passed."
+    "On f2c174c4 plus this record (round 1 fixes): `npm run lint` pass, `npm run typecheck` pass, `npm test` 766 pass and 0 fail, `npm run build` pass.",
+    "`PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npm run test:e2e` on viewer, reconstruction, tracing-selection, bovolo-reader and san-luca-frontage: 52 passed (first head; the record is data only and no spec reads it)."
   ]
 }
