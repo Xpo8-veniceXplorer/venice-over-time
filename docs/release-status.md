@@ -12,8 +12,9 @@ The tables below show the state at `451a0c1d`. These items have changed since:
   - The four San Marco rows of c. 1863, c. 1886, 1997 and Today were reopened in #307 for the Doge's Palace review (#304).
   - All eight San Marco rows and all eight Giudecca rows wait on the last small bake (I5). For San Marco, the I5 fix is four parts whose OpenStreetMap tags give their own roof (#318). For Giudecca, it is the Zitelle date grade, the Ughi trace, the outlines under the 1500 clouds, the outlines off the plan sheets and two modern pools (#322).
   - Registry PR #302 stays held until the San Marco rows pass.
-- **Gap 3 (dated changes): researched, still open.** [Event sources audit](event-sources-audit.md) (#310) found a second source for 9 of the 33 single-source events. Under the coordinator's rule, a B needs two independent sources or one primary record at each end of its range. On that rule it regraded 25 events. The 126 changes to `data/period-city/events.json` go into I5.
-  - 24 events still rest on one source, now graded to match.
+- **Gap 3 (dated changes): researched, still open.** [Event sources audit](event-sources-audit.md) (#310) resolved 9 of the 33 single-source events, some with a second independent source and some with a primary record (for example the Campanile collapse). Under the coordinator's rule, a B needs two independent sources or one primary record at each end of its range. On that rule it regraded 25 events. The 126 changes to `data/period-city/events.json` go into I5.
+  - 24 of the 33 still rest on one source. Their lower grades take effect only when I5 applies the changes. Until then, `origin/main` still shows the old grades; for example, the Procuratie Nuove is still B.
+  - Of the other 64 events, 59 still lack the required corroboration at one end or both: 28 have support at one end only or only as a bracket, and 31 rest on sources that are not independent or not shown to be. The 1996 Fenice fire, whose sources share wording, is one of them.
   - The test of the dated-change rule that the gap asks for is not written yet.
 - **Gap 4 (footprint target): measured.** `data/survey-residuals.json` and the [cadastre](cadastre.md) residual section hold the results (#313, #324).
   - **1808 vectors:** each figure is a P90 over 20 held-out houses per area that still match today's outlines. It is not a measure of whole-area compliance. San Polo is 2.75 m and the other areas are 3.66–4.58 m. Giudecca has no sample because the 1808 release has no buildings there.
@@ -25,7 +26,7 @@ The tables below show the state at `451a0c1d`. These items have changed since:
   - Footprint also stays C, because the approaches miss Tav. III. The San Marco side flights are 1.58 m wide, where the plate shows about 3.7 m, and the flight runs are longer. Raising the quays would not fix this.
 - **Gap 6 (early coverage rows): done** (#305).
 - **Gaps 8 and 9 (link check, six-grade test): done.**
-  - `npm run check:links` (#308, #316) opens 2,088 of 2,236 URLs. One is broken: Sant'Anna, which has no archived copy. The 49 that refuse automated requests or fail have a browser result recorded in [link check](link-check.md). Some opened. Others are only "not confirmed", with other evidence that the record exists. A few still do not open for a reader; Project Gutenberg, for example, returned 503.
+  - `npm run check:links` (#308, #316) opens 2,088 of 2,236 URLs. One is broken: Sant'Anna, which has no archived copy. The 49 that refuse automated requests or fail have a browser result recorded in [link check](link-check.md). Some opened. Others are only "not confirmed"; some of those have other evidence that the record exists, and some, such as the Overpass query that returned 406, have none. A few still do not open for a reader; Project Gutenberg, for example, returned 503.
   - `test/feature-grades.test.js` checks every building and roof feature–edition, plus every layer, landmark and site. On the current bake that is 299,593: 298,820 building entries and 773 roof entries.
 - **Gaps 10 and 13 (release docs, rights list): done** (#306, #309).
   - Rows 27–29 were added to [human-only actions](human-actions.md).
@@ -40,7 +41,7 @@ The tables below show the state at `451a0c1d`. These items have changed since:
 - **Doge's Palace:** reviewed in all eight editions (#304) and rebuilt by I4 (#314). Its height, footprint, roof and dates follow the survey and the views. The arcade, loggia and lozenge-patterned wall are not drawn, and its cards say so.
 - **Still to do:**
   - gap 2 (heights);
-  - the rest of gap 3: 24 single-source events and the dated-change test;
+  - the rest of gap 3: the 24 single-source events and the 59 events that lack corroboration, plus the dated-change test;
   - edition notes that state the gap 4 errors;
   - gap 7 (Italian against English);
   - gaps 11–12, after the last bake;
