@@ -122,7 +122,8 @@ test('the 1846–1913 tower card carries the 1970 survey back with Levi’s date
       const model = { building_id: id, height_source: 'san-giorgio-1970-local-model', height_grade: 'C' }
       for (const era of ['1846', 'c1863', 'c1886', '1913']) {
         const card = featureCard(era, 'ordinary-building', locale, model)
-        for (const text of [...expected, 'Cesare Augusto Levi', 'icampanilidivene00levi/page/n43', id]) assert.ok(card.includes(text), `${era} ${text}`)
+        for (const text of [...expected, 'Cesare Augusto Levi', 'icampanilidivene00levi/page/n43', 'R0000084',
+          'immagine.php?id=8550', 'R0000083', 'immagine.php?id=8547', id]) assert.ok(card.includes(text), `${era} ${text}`)
       }
       // 1997 and Today keep their own card. Before 1791, and on the stock walls, no tower card applies.
       for (const era of ['1997', 'today']) assert.ok(!featureCard(era, 'ordinary-building', locale, model).includes(expected[0]), era)

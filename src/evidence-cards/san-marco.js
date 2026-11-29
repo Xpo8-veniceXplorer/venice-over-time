@@ -91,7 +91,15 @@ export default [
       'The present campanile was completed on 24 December 1791 to Benedetto Buratti’s design, after the earlier tower fell in 1774 (Levi 1890), so it stands in this edition. The model carries back Silvio Mazzoleni’s 1970 survey of the same tower, as drawn in 1997 and Today. Two sheets put the roof seat around 56–57 m and the cladding apex around 69–70.5 m above the respective drawn church grades. The reading envelopes are 54–59 m for the seat and 66–73 m for the apex. The model uses a 13.3 m rise and an approximate local zero transferred from the drawn church grade. The tower threshold, vertical offset and tie to ZMPS remain unknown. In 1890 Levi gave the tower’s height as about 63 m without naming the measurement endpoints, and wrote that it was somewhat altered during the nineteenth century without saying how. No source consulted records a change to its height after 1791, so the height takes the survey’s grade C. The colours and belfry details are those of the 1997 model; nothing dates them to this edition, so the appearance stays D.',
       'Il campanile attuale fu ultimato il 24 dicembre 1791 su disegno di Benedetto Buratti, dopo il crollo della torre precedente nel 1774 (Levi 1890), ed è quindi presente in questa edizione. Il modello riporta indietro il rilievo di Silvio Mazzoleni del 1970 dello stesso campanile, come nel 1997 e oggi. Due tavole collocano l’imposta della copertura a circa 56–57 m e la punta del rivestimento a circa 69–70,5 m sopra i rispettivi piani di campagna disegnati per la chiesa. Gli intervalli di lettura sono 54–59 m per l’imposta e 66–73 m per la punta. Il modello usa un rialzo di 13,3 m e uno zero locale ricavato in modo approssimativo dal piano di campagna disegnato per la chiesa. Restano ignoti la quota della soglia del campanile, lo scarto altimetrico e il raccordo allo ZMPS. Nel 1890 Levi indicò per il campanile un’altezza di circa 63 m senza specificare i punti di riferimento della misura, e scrisse che nel corso dell’Ottocento subì qualche modifica, senza precisarla. Nessuna delle fonti consultate registra una variazione della sua altezza dopo il 1791, perciò l’altezza ha il grado C del rilievo. Tinte e dettagli della cella campanaria sono quelli del modello del 1997; nulla li data a questa edizione, perciò l’aspetto resta D.',
     ),
-    sources: ['san-giorgio-levi-1890'],
+    // The model reads sheets R0000084 and R0000083 (scripts/city-geography.py).
+    sources: [
+      'san-giorgio-levi-1890',
+      {
+        title: bi('Silvio Mazzoleni · 1970, R0000084', 'Silvio Mazzoleni · 1970, R0000084'),
+        url: 'https://mediateca.palladiomuseum.org/palladio/immagine.php?id=8550',
+      },
+      'san-giorgio-mazzoleni-transverse',
+    ],
     tileRoofGrade: true,
   },
   {

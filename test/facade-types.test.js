@@ -315,11 +315,11 @@ test('Arsenale workshops in 1997 and Today take the industrial type from the 180
       assert.ok(facade.sourceIds.includes(source), id)
       assert.match(periodAppearanceSources[source].url, /^https:\/\//)
     }
-    // Every wall the rule retypes is drawn, and the walls just outside the precinct keep the type the tiles assign.
+    // Every wall the rule retypes is drawn. Walls just outside the precinct, and on its 1808 water, keep the type the tiles assign.
     const retyped = walls(edition).filter(p => facadeTypeFor(p).basis !== 'tiles' && facadeTypeFor(p).basis !== 'height')
-    assert.equal(new Set(retyped.map(p => p.building_id)).size, 15, eraId)
+    assert.equal(new Set(retyped.map(p => p.building_id)).size, 11, eraId)
     assert.ok(retyped.every(p => typeFacadeEligible(eraId, p) && ['casa', 'casa-a-schiera', 'palazzetto', 'palazzo'].includes(p.facade_type)))
-    for (const id of ['osm-20716090-0feffb13a178ad24', 'osm-20716090-37d80b74521ccf3c']) {
+    for (const id of ['osm-20716090-0feffb13a178ad24', 'osm-20716090-37d80b74521ccf3c', 'osm-20716090-c262accf95cabd37']) {
       assert.deepEqual(facadeTypeFor(wallOf(id, edition)), { type: 'casa', basis: 'tiles' }, id)
     }
     // A wall the tiles already type inside the precinct, such as the Artiglieria, keeps that type.
@@ -334,9 +334,9 @@ test('Arsenale workshops in 1997 and Today take the industrial type from the 180
   assert.equal(arsenaleBasis({ ...inside, facade_type: 'none' }), 'arsenale-1808')
   assert.deepEqual(facadeTypeFor({ ...inside, facade_type: 'none' }), { type: 'casa', basis: 'height' })
 
-  // The precinct is the pinned 1808 trace: 67 "Cantieri" parts and the 9 parts of the register's Arsenale entry.
+  // The precinct is the pinned 1808 trace: 64 "Cantieri" buildings and yards and the 9 parts of the register's Arsenale entry.
   assert.equal(arsenale.precinct.sha256, cadastreSource.sha256)
-  assert.deepEqual(Object.values(arsenale.precinct.parts).map(parts => parts.length), [67, 9])
+  assert.deepEqual(Object.values(arsenale.precinct.parts).map(parts => parts.length), [64, 9])
   assert.ok(arsenale.precinct.geometry.coordinates.every(([ring]) => ring.length > 3 && ring[0].join() === ring.at(-1).join()))
   for (const locale of ['en', 'it']) {
     const card = featureCard('1997', 'ordinary-building', locale, inside)
