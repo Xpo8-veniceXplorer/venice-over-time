@@ -323,7 +323,7 @@ async function checkDownloads(origin, prefix) {
       reports.set(url.pathname, { eraId: row.eraId, note, releaseNotes: row.releaseNotes, download, followUp })
     }
   }
-  assert.ok(reports.has(prefix + '/reviews/district-audits/san-polo-1846-independent-final.json'))
+  assert.ok(reports.has(prefix + areaReview('san-polo', '1846').review.independent.record))
   const previousLocation = globalThis.location
   try {
     for (const [locale, entry, reportLabel] of [['en', '/', 'Review report'], ['it', '/it/', 'Rapporto']]) {
