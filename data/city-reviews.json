@@ -86,13 +86,13 @@
   "giudecca/1997": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent final re-check · Giudecca (Claude)",
+      "reviewer": "Independent final re-check after I5 · Giudecca (Claude)",
       "date": "2026-11-29",
       "note": {
-        "en": "The Zitelle grade date and appearance C, as the tiles already did before the bake, but they are still one 7.63 m block without their dome. The 93 buildings of the flat-plan layer, the four Ex-Fregnan Lot 1 ranges among them, are still flat with height and roof graded D, and still read as cleared ground from every camera. The I2 bake did not apply either correction; fix agent F-GIU holds both.",
-        "it": "Le Zitelle hanno grado C per data e aspetto, come le tessere avevano già prima dell’elaborazione, ma sono ancora un unico corpo di 7,63 m senza cupola. I 93 edifici dello strato in pianta, tra cui i quattro corpi del Lotto 1 dell’ex Fregnan, sono ancora piatti con altezza e copertura di grado D, e da ogni inquadratura sembrano ancora terreno sgombro. L’elaborazione I2 non ha applicato nessuna delle due correzioni; entrambe sono affidate all’agente di correzione F-GIU."
+        "en": "The Zitelle’s date is now C, with a card that says the construction dates rest on secondary accounts, and the August 1996 and 9 July 1998 orthophotos show both swimming pools, so keeping them in 1997 is right. The San Biagio pool is drawn as water, but a wall with the exact outline of the hotel pool east of the Zitelle stands over it at 8.8 m under a roof, graded as an ordinary building, so that pool shows as a house. Retiring that wall needs a re-bake.",
+        "it": "La data delle Zitelle ha ora grado C, con una scheda che dice che le date di costruzione si basano su resoconti secondari, e le ortofoto dell’agosto 1996 e del 9 luglio 1998 mostrano entrambe le piscine, per cui mantenerle nel 1997 è corretto. La piscina di San Biagio è disegnata come acqua, ma un muro con la stessa identica sagoma della piscina dell’albergo a est delle Zitelle vi sorge sopra a 8,8 m sotto un tetto, con i gradi di un edificio ordinario, per cui quella piscina appare come una casa. Ritirare quel muro richiede una nuova elaborazione."
       },
-      "record": "/reviews/district-audits/giudecca-1997-independent-final-recheck.json"
+      "record": "/reviews/district-audits/giudecca-1997-independent-final-recheck-i5.json"
     }
   },
   "rivoalto/421": {
@@ -253,14 +253,14 @@
   },
   "giudecca/1846": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check · Giudecca (Claude)",
+      "status": "passed",
+      "reviewer": "Independent final re-check after I5 · Giudecca (Claude)",
       "date": "2026-11-29",
       "note": {
-        "en": "The I2 bake retires the four sampled walls that stand on open ground of the registered 1846 plan and the two modern San Biagio structures, and the Zitelle now carry the 1586 construction date. The Zitelle are still one 7.63 m block without their dome, with height and roof graded C against a 24.58 m CTRN record under the church, and 330 modern outlines are still kept without a plan check, among them a boat store and a bunker drawn as 9.3 m houses. Both need a re-bake, which fix agent F-GIU holds.",
-        "it": "L’elaborazione I2 ritira i quattro muri del campione che sorgono su terreno aperto secondo la pianta del 1846 georeferenziata e le due strutture moderne di San Biagio, e le Zitelle hanno ora la data di costruzione del 1586. Le Zitelle sono ancora un unico corpo di 7,63 m senza cupola, con altezza e copertura di grado C a fronte di un record CTRN di 24,58 m sotto la chiesa, e 330 sagome moderne sono ancora mantenute senza confronto con la pianta, tra cui una rimessa per barche e un bunker disegnati come edifici di 9,3 m. Entrambi i punti richiedono una nuova elaborazione, affidata all’agente di correzione F-GIU."
+        "en": "The Zitelle’s date is now C in the tile and on the card, which says that the 1581–1588 construction dates rest on secondary accounts, and both modern swimming pools have left the 1846 water and shores. The fixed cameras and close views show nothing new from the I5 bake.",
+        "it": "La data delle Zitelle ha ora grado C nella tessera e nella scheda, che dice che le date di costruzione 1581–1588 si basano su resoconti secondari, ed entrambe le piscine moderne sono uscite dall’acqua e dalle rive del 1846. Le inquadrature fisse e le viste ravvicinate non mostrano nulla di nuovo dovuto all’elaborazione I5."
       },
-      "record": "/reviews/district-audits/giudecca-1846-independent-final-recheck.json"
+      "record": "/reviews/district-audits/giudecca-1846-independent-final-recheck-i5.json"
     }
   },
   "san-marco/1500": {
@@ -278,13 +278,13 @@
   "giudecca/today": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent final re-check · Giudecca (Claude)",
+      "reviewer": "Independent final re-check after I5 · Giudecca (Claude)",
       "date": "2026-11-29",
       "note": {
-        "en": "The Ponte de le Scuole unit now grades its generated roof and type palette C, and the Junghans A2–A3 flat caps grade roof C as an inference from the observed roof range, in the tiles and in the reader. The Zitelle grade date and appearance C but are still one 7.63 m block without their dome, so the row still fails on that one item, which fix agent F-GIU holds.",
-        "it": "L’unità di Ponte de le Scuole ha ora grado C per la copertura generata e la tavolozza del tipo, e le coperture piane dei corpi A2–A3 della Junghans hanno grado C come deduzione dal tratto di coperture osservato, nelle tessere e nella scheda di lettura. Le Zitelle hanno grado C per data e aspetto ma sono ancora un unico corpo di 7,63 m senza cupola, quindi la sezione non supera ancora la verifica per questo solo punto, affidato all’agente di correzione F-GIU."
+        "en": "The Zitelle’s date is now C, with a card that says the 1581–1588 construction dates rest on secondary accounts. The close view of the hotel pool east of the Zitelle shows a wall with the pool’s exact outline standing over it at 8.8 m under a roof, with footprint B and a card that calls it a mapped building, although OpenStreetMap maps it as an outdoor swimming pool; it is the same wall and cause as the 1997 failure. Retiring it needs a re-bake.",
+        "it": "La data delle Zitelle ha ora grado C, con una scheda che dice che le date di costruzione 1581–1588 si basano su resoconti secondari. La vista ravvicinata della piscina dell’albergo a est delle Zitelle mostra un muro con la stessa identica sagoma della piscina che vi sorge sopra a 8,8 m sotto un tetto, con sagoma di grado B e una scheda che lo dice edificio cartografato, benché OpenStreetMap lo descriva come piscina all’aperto; è lo stesso muro, con la stessa causa, dell’esito non superato del 1997. Ritirarlo richiede una nuova elaborazione."
       },
-      "record": "/reviews/district-audits/giudecca-today-independent-final-recheck.json"
+      "record": "/reviews/district-audits/giudecca-today-independent-final-recheck-i5.json"
     }
   },
   "dorsoduro/1997": {
@@ -1010,13 +1010,13 @@
   "giudecca/c1863": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent final re-check · Giudecca (Claude)",
+      "reviewer": "Independent final re-check after I5 · Giudecca (Claude)",
       "date": "2026-11-29",
       "note": {
-        "en": "The I2 bake retires the two sampled walls that stand on open ground of the registered Ettling plan and the two modern San Biagio structures, and the Zitelle now carry the 1586 construction date. The Zitelle are still one 7.63 m block without their dome, with height and roof graded C against a 24.58 m CTRN record under the church, and 330 modern outlines are still kept without a plan check, among them a boat store and a bunker drawn as 9.3 m houses. Both need a re-bake, which fix agent F-GIU holds.",
-        "it": "L’elaborazione I2 ritira i due muri del campione che sorgono su terreno aperto secondo la pianta di Ettling georeferenziata e le due strutture moderne di San Biagio, e le Zitelle hanno ora la data di costruzione del 1586. Le Zitelle sono ancora un unico corpo di 7,63 m senza cupola, con altezza e copertura di grado C a fronte di un record CTRN di 24,58 m sotto la chiesa, e 330 sagome moderne sono ancora mantenute senza confronto con la pianta, tra cui una rimessa per barche e un bunker disegnati come edifici di 9,3 m. Entrambi i punti richiedono una nuova elaborazione, affidata all’agente di correzione F-GIU."
+        "en": "The Zitelle’s date is now C, with a card that says the construction dates rest on secondary accounts, both modern swimming pools have left the water, and the two outlines off Ettling’s sheet that the 1846 and c. 1886 plans both show on open ground are retired. A third outline off the sheet, osm-23828290-23a27da61126f8fd, still stands at C with the generic card: the 1846 plan shows open ground under all of it, and the c. 1886 plan, which the bracketing rule counted as keeping it, covers only 43% of it, all open. It needs a change to the mask and a re-bake.",
+        "it": "La data delle Zitelle ha ora grado C, con una scheda che dice che le date di costruzione si basano su resoconti secondari, entrambe le piscine moderne sono uscite dall’acqua, e le due sagome fuori dal foglio di Ettling che le piante del 1846 e del 1886 circa mostrano entrambe su terreno aperto sono ritirate. Una terza sagoma fuori dal foglio, osm-23828290-23a27da61126f8fd, resta di grado C con la scheda generica: la pianta del 1846 mostra terreno aperto sotto tutta la sagoma, e la pianta del 1886 circa, che la regola delle piante a cavallo contava come se la mantenesse, ne copre solo il 43%, tutto aperto. Richiede una modifica della maschera e una nuova elaborazione."
       },
-      "record": "/reviews/district-audits/giudecca-c1863-independent-final-recheck.json"
+      "record": "/reviews/district-audits/giudecca-c1863-independent-final-recheck-i5.json"
     }
   },
   "cannaregio/1913": {
@@ -1666,49 +1666,49 @@
   "giudecca/1500": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent final re-check · Giudecca (Claude)",
+      "reviewer": "Independent final re-check after I5 · Giudecca (Claude)",
       "date": "2026-11-29",
       "note": {
-        "en": "The I2 bake retires in 1500 the two sampled walls on open ground, the two modern San Biagio structures and the Zitelle, and the Redentore locator still grades its undrawn attributes N. The period mask is only partly applied: 28 modern huts, roof canopies and greenhouses are gone, but 330 modern outlines are still kept by the storey or kept-tall rule without a check against de’ Barbari and the Ughi plan, and a modern bunker still stands as a 6.2 m house. That remainder needs a built-ground trace and a re-bake, which fix agent F-GIU holds.",
-        "it": "L’elaborazione I2 ritira nel 1500 i due muri del campione su terreno aperto, le due strutture moderne di San Biagio e le Zitelle, e il punto del Redentore mantiene il grado N per gli attributi non disegnati. La maschera d’epoca è applicata solo in parte: 28 baracche, tettoie e serre moderne sono state rimosse, ma 330 sagome moderne sono ancora mantenute dalla regola dei piani o degli edifici alti senza un confronto con de’ Barbari e con la pianta di Ughi, e un bunker moderno è ancora un edificio di 6,2 m. Questa parte richiede un tracciato del terreno edificato e una nuova elaborazione, affidati all’agente di correzione F-GIU."
+        "en": "The I5 bake retires the 25 outlines under the woodcut’s clouds and the 14 on Ughi’s narrow strips or water, grades the two the tolerance keeps on open ground D with cards that say so, and takes both swimming pools out of the water. The period mask still keeps outlines on ground Ughi shows open: the trace counts Ughi’s south-shore water and the Rio della Croce mouth as built ground (13 outlines here, at C), east of the Rio della Croce no control fixes Ughi’s placement (its Zitelle lie about 163 m from the modern church), and two outlines that the c. 1729 final review retired on Ughi stand in 1500 unchecked. Each needs a change to the mask and a re-bake.",
+        "it": "L’elaborazione I5 ritira le 25 sagome sotto le nuvole della xilografia e le 14 sulle strisce strette o sull’acqua di Ughi, dà grado D alle due che la tolleranza mantiene su terreno aperto, con schede che lo dicono, e toglie dall’acqua entrambe le piscine. La maschera d’epoca mantiene però sagome su terreno che Ughi mostra aperto: il tracciato conta come costruito l’acqua della riva meridionale di Ughi e lo sbocco del Rio della Croce (qui 13 sagome, di grado C), a est del Rio della Croce nessun punto di controllo fissa la collocazione di Ughi (le sue Zitelle cadono a circa 163 m dalla chiesa moderna), e due sagome che la revisione finale del c. 1729 ha ritirato su Ughi restano nel 1500 senza verifica. Ciascun punto richiede una modifica della maschera e una nuova elaborazione."
       },
-      "record": "/reviews/district-audits/giudecca-1500-independent-final-recheck.json"
+      "record": "/reviews/district-audits/giudecca-1500-independent-final-recheck-i5.json"
     }
   },
   "giudecca/c1729": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent final re-check · Giudecca (Claude)",
+      "reviewer": "Independent final re-check after I5 · Giudecca (Claude)",
       "date": "2026-11-29",
       "note": {
-        "en": "The I2 bake retires the three sampled walls that stand on open ground of the registered Ughi plan and the two modern San Biagio structures, and the Zitelle now carry the 1586 construction date. The Zitelle are still one 7.63 m block without their dome, with height and roof graded C against a 24.58 m CTRN record under the church, and 329 modern outlines are still kept without a plan check, among them a boat store and a bunker drawn as 9.3 m houses. Both need a re-bake, which fix agent F-GIU holds.",
-        "it": "L’elaborazione I2 ritira i tre muri del campione che sorgono su terreno aperto secondo la pianta di Ughi georeferenziata e le due strutture moderne di San Biagio, e le Zitelle hanno ora la data di costruzione del 1586. Le Zitelle sono ancora un unico corpo di 7,63 m senza cupola, con altezza e copertura di grado C a fronte di un record CTRN di 24,58 m sotto la chiesa, e 329 sagome moderne sono ancora mantenute senza confronto con la pianta, tra cui una rimessa per barche e un bunker disegnati come edifici di 9,3 m. Entrambi i punti richiedono una nuova elaborazione, affidata all’agente di correzione F-GIU."
+        "en": "The Zitelle’s date is now C, the 14 outlines on Ughi’s narrow strips or water are retired, the two the tolerance keeps on open ground are D with cards that say so, and both swimming pools are out of the water. The open re-trace of Ughi’s south shore blocks this row: the trace counts Ughi’s engraved south-shore water and the Rio della Croce mouth as built ground, so 14 outlines stand on that water or the gardens beside it at C, one of them in the seeded draw. East of the Rio della Croce no control fixes Ughi’s placement (its Zitelle lie about 163 m from the modern church), so 83 plan decisions there are unsettled; both need a change to the mask and a re-bake.",
+        "it": "La data delle Zitelle ha ora grado C, le 14 sagome sulle strisce strette o sull’acqua di Ughi sono ritirate, le due che la tolleranza mantiene su terreno aperto hanno grado D con schede che lo dicono, ed entrambe le piscine sono fuori dall’acqua. Il nuovo tracciato della riva meridionale di Ughi, rimasto aperto, blocca questa sezione: il tracciato conta come costruito l’acqua incisa della riva meridionale di Ughi e lo sbocco del Rio della Croce, per cui 14 sagome stanno su quell’acqua o sugli orti accanto con grado C, una delle quali nell’estrazione con seme. A est del Rio della Croce nessun punto di controllo fissa la collocazione di Ughi (le sue Zitelle cadono a circa 163 m dalla chiesa moderna), per cui 83 decisioni sulla pianta restano incerte; entrambi i punti richiedono una modifica della maschera e una nuova elaborazione."
       },
-      "record": "/reviews/district-audits/giudecca-c1729-independent-final-recheck.json"
+      "record": "/reviews/district-audits/giudecca-c1729-independent-final-recheck-i5.json"
     }
   },
   "giudecca/c1886": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent final re-check · Giudecca (Claude)",
+      "reviewer": "Independent final re-check after I5 · Giudecca (Claude)",
       "date": "2026-11-29",
       "note": {
-        "en": "The I2 bake retires the three sampled walls that stand on open ground of the registered Wagner & Debes plan and the two modern San Biagio structures, and the Zitelle now carry the 1586 construction date. The Zitelle are still one 7.63 m block without their dome, with height and roof graded C against a 24.58 m CTRN record under the church, and 333 modern outlines are still kept without a plan check, among them a boat store and a bunker drawn as 9.3 m houses. Both need a re-bake, which fix agent F-GIU holds.",
-        "it": "L’elaborazione I2 ritira i tre muri del campione che sorgono su terreno aperto secondo la pianta di Wagner & Debes georeferenziata e le due strutture moderne di San Biagio, e le Zitelle hanno ora la data di costruzione del 1586. Le Zitelle sono ancora un unico corpo di 7,63 m senza cupola, con altezza e copertura di grado C a fronte di un record CTRN di 24,58 m sotto la chiesa, e 333 sagome moderne sono ancora mantenute senza confronto con la pianta, tra cui una rimessa per barche e un bunker disegnati come edifici di 9,3 m. Entrambi i punti richiedono una nuova elaborazione, affidata all’agente di correzione F-GIU."
+        "en": "The Zitelle’s date is now C in the tile and on the card, which says that the 1581–1588 construction dates rest on secondary accounts, and both modern swimming pools have left the c. 1886 water and shores. Three outlines still stand at C with the generic card although less than half of each lies on the Wagner & Debes sheet and the part it covers shows open ground: osm-19269850-4d14962c3b073fa0, osm-23828290-23a27da61126f8fd and osm-23828290-4add6fd73e1cf4b4, the cause that also fails c. 1863 and 1913. They need a reading on the nearest dated source and a re-bake.",
+        "it": "La data delle Zitelle ha ora grado C nella tessera e nella scheda, che dice che le date di costruzione 1581–1588 si basano su resoconti secondari, ed entrambe le piscine moderne sono uscite dall’acqua e dalle rive del 1886 circa. Tre sagome restano però di grado C con la scheda generica benché meno della metà di ciascuna cada sul foglio di Wagner & Debes e la parte che esso copre mostri terreno aperto: osm-19269850-4d14962c3b073fa0, osm-23828290-23a27da61126f8fd e osm-23828290-4add6fd73e1cf4b4, la causa che fa fallire anche il 1863 circa e il 1913. Richiedono una lettura sulla fonte datata più vicina e una nuova elaborazione."
       },
-      "record": "/reviews/district-audits/giudecca-c1886-independent-final-recheck.json"
+      "record": "/reviews/district-audits/giudecca-c1886-independent-final-recheck-i5.json"
     }
   },
   "giudecca/1913": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent final re-check · Giudecca (Claude)",
+      "reviewer": "Independent final re-check after I5 · Giudecca (Claude)",
       "date": "2026-11-29",
       "note": {
-        "en": "The I2 bake retires the four sampled walls on the Baedeker plan’s gardens, and the Zitelle now carry the 1586 construction date. The mapped locations of the two San Biagio structures fall on built ground of the Stucky group in the 1911 Tardivo photoplan, but their modern footprints and heights are still unassessed, the Zitelle are still one 7.63 m block without their dome, and the walls held as modern massing still stand, among them a 2 m greenhouse drawn at 11.6 m. These items and the 324 outlines still kept without a plan check need a re-bake, which fix agent F-GIU holds.",
-        "it": "L’elaborazione I2 ritira i quattro muri del campione sui giardini della pianta Baedeker, e le Zitelle hanno ora la data di costruzione del 1586. Le posizioni cartografate delle due strutture di San Biagio cadono su terreno edificato del complesso Stucky nel fotopiano di Tardivo del 1911, ma le loro sagome e altezze moderne non sono ancora valutate, le Zitelle sono ancora un unico corpo di 7,63 m senza cupola, e i muri trattenuti come volumi moderni sono ancora in piedi, tra cui una serra di 2 m disegnata a 11,6 m. Questi punti e le 324 sagome ancora mantenute senza confronto con la pianta richiedono una nuova elaborazione, affidata all’agente di correzione F-GIU."
+        "en": "The Zitelle’s date is now C, both modern swimming pools have left the water, and of the six outlines off Baedeker’s sheet on ground the c. 1886 plan shows open, the one the 1911 photoplan shows on an orchard is retired and the five it cannot settle are graded D with cards that give both readings. Three more off-sheet outlines stand at C with the generic card, kept only because less than half of each lies on the c. 1886 sheet, although the plans that cover them show open ground or water and the I4 re-check asked for the other off-sheet outlines to be checked the same way. They need a photoplan reading and a re-bake.",
+        "it": "La data delle Zitelle ha ora grado C, entrambe le piscine moderne sono uscite dall’acqua e, delle sei sagome fuori dal foglio Baedeker su terreno che la pianta del 1886 circa mostra aperto, quella che il fotopiano del 1911 mostra su un frutteto è ritirata e le cinque che non può decidere hanno grado D, con schede che danno entrambe le letture. Altre tre sagome fuori dal foglio restano di grado C con la scheda generica, mantenute solo perché meno della metà di ciascuna cade sul foglio del 1886 circa, benché le piante che le coprono mostrino terreno aperto o acqua e la riverifica dopo I4 chiedesse di verificare allo stesso modo le altre sagome fuori dal foglio. Richiedono una lettura sul fotopiano e una nuova elaborazione."
       },
-      "record": "/reviews/district-audits/giudecca-1913-independent-final-recheck.json"
+      "record": "/reviews/district-audits/giudecca-1913-independent-final-recheck-i5.json"
     }
   }
 }
