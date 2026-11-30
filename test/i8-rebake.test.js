@@ -4,8 +4,11 @@
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import test from 'node:test'
+import { gunzipSync } from 'node:zlib'
 import { VectorTile } from '@mapbox/vector-tile'
+import maplibregl from 'maplibre-gl'
 import Pbf from 'pbf'
+import roofIndex from '../public/roofscape/index.json' with { type: 'json' }
 import evidence from '../data/period-city/tile-evidence.json' with { type: 'json' }
 import towers from '../data/period-city/bell-towers.json' with { type: 'json' }
 import mask from '../data/period-city/giudecca-period-mask.json' with { type: 'json' }
@@ -25,6 +28,13 @@ const grades = wall => ['position', 'footprint', 'height', 'roof', 'appearance',
 const record = wall => evidence.records[wall.evidence_id]
 const note = wall => record(wall).note
 const parcelWalls = (gid, edition) => [...units(`roof-epfl1808-${gid}-`, edition), ...drawn(`epfl1808-${gid}`, edition)]
+const spireTiers = readdirSync(root).flatMap(x => readdirSync(new URL(x + '/', root)).flatMap(file => {
+  const layer = new VectorTile(new Pbf(Uint8Array.from(readFileSync(new URL(`${x}/${file}`, root))))).layers.buildings
+  return Array.from({ length: layer?.length ?? 0 }, (_, i) => layer.feature(i).properties).filter(p => p.tier === 'spire-overview')
+}))
+// The overview tiers of a tower's cap in an edition, counted once per height step (a tier can span several tiles).
+const spires = (id, edition) => [...new Set(spireTiers.filter(p => p.building_id === id && p.first <= edition && edition <= p.last)
+  .map(p => p.base))]
 
 test('no bell-tower parcel keeps a house roof, a housing appearance grade or a storey estimate on its card', () => {
   let checked = 0
@@ -49,6 +59,7 @@ test('San Moisè’s tower stands at its CTRN eaves with Levi’s spire from c. 
     assert.deepEqual([wall.height, wall.taper_rise, grades(wall)], [31.3, 15.7, 'CCCCDC'], eras[edition])
     assert.match(note(wall).en, /CTRN survey record 2842338 puts the eaves of the standing tower at 31\.3 m/)
     assert.match(note(wall).en, /pyramidal spire from the eaves to his 47 m/)
+    assert.equal(spires(wall.building_id, edition).length, 5, eras[edition])
   }
   // 1997 and Today draw the standing tower on its 1808 outline (bell-towers.json, volumes).
   for (const edition of [6, 7]) {
@@ -56,6 +67,22 @@ test('San Moisè’s tower stands at its CTRN eaves with Levi’s spire from c. 
     assert.deepEqual([wall.height, wall.taper_rise, wall.height_source_id], [31.3, 15.7, '2842338'], eras[edition])
     assert.match(note(wall).en, /No modern outline draws the standing tower/)
   }
+})
+
+test('San Moisè’s roof mesh is flat in 1500 and rises to Levi’s 47 m from c. 1729 (review round 1)', () => {
+  // The 1500 and c. 1729 block units share one mesh only where their roofs agree (scripts/roofscape-build.py).
+  const { origin: anchor, quantization } = roofIndex
+  const origin = maplibregl.MercatorCoordinate.fromLngLat(anchor)
+  const tower = maplibregl.MercatorCoordinate.fromLngLat([12.336075, 45.432982])
+  const scale = origin.meterInMercatorCoordinateUnits()
+  const [x, y] = [(tower.x - origin.x) / scale, (origin.y - tower.y) / scale]
+  const top = edition => Math.max(...roofIndex.chunks.flatMap(([key, cx, cy]) =>
+    JSON.parse(gunzipSync(readFileSync(new URL(`../public/roofscape/${key}.json.gz`, import.meta.url))))
+      .filter(([first, last]) => first <= edition && edition <= last)
+      .flatMap(([,,, positions]) => positions.flatMap((value, i) => i % 3 === 0 &&
+        Math.hypot(value / quantization + cx - x, positions[i + 1] / quantization + cy - y) < 4 ? [positions[i + 2] / quantization] : []))))
+  assert.ok(top(0) < 32, String(top(0)))
+  for (const edition of [1, 2, 5, 6, 7]) assert.equal(Math.round(top(edition)), 47, eras[edition])
 })
 
 test('the standing towers measured by CTRN stand at their eaves, and Levi’s 81 m for San Polo is not used', () => {
@@ -89,7 +116,7 @@ test('no bell tower is drawn twice: the 1808 parcel gives way to a drawn tower o
   // Before its outline is drawn, San Nicolò dei Mendicoli’s parcel stands for the tower, with height D.
   for (const edition of [0, 1]) {
     const [wall] = parcelWalls('15970', edition)
-    assert.deepEqual([wall.height, wall.height_grade], [27, 'D'])
+    assert.deepEqual([wall.height, wall.height_grade], [26, 'D'])
   }
 })
 
@@ -102,27 +129,74 @@ test('Santa Ternita’s tower stands at the Gazzetta’s 22 m with height D unti
   for (const edition of [4, 5]) assert.deepEqual(parcelWalls('15776', edition), [])
 })
 
-test('every bell-tower outline carried back or standing in ends flat at its height, with the roof D', () => {
+test('every bell-tower outline stands at its eaves with no house roof: a tagged pyramidal cap, or a flat top with roof D', () => {
   let checked = 0
-  for (const id of Object.keys(towers.outlines)) {
+  let capped = 0
+  for (const [id, row] of Object.entries(towers.outlines)) {
     for (let edition = 0; edition <= 5; edition++) {
       for (const wall of drawn(id, edition)) {
         if (!['period-city-persisted', 'period-city-event', 'period-city-typology'].includes(wall.height_source)) continue
         checked++
-        assert.equal(wall.gable_across_rise, 0, `${id} ${eras[edition]}`)
-        assert.equal(wall.roof_grade, 'D', `${id} ${eras[edition]}`)
-        assert.match(record(wall).notes.roof.en, /The tower’s cap or spire is not drawn/, id)
+        const { osm } = row
+        // Where the pinned way tags a roof, the walls stand at the tagged height less the roof (review round 1).
+        if (osm?.roofHeight && Math.abs(wall.height + osm.roofHeight - osm.height) < 0.01) {
+          assert.match(note(wall).en, new RegExp(`OpenStreetMap way ${osm.way} v${osm.version} tags this tower`), id)
+        }
+        if (wall.taper_rise > 0) {
+          capped++
+          // A drawn cap is the tagged pyramidal roof of a tower carried back as itself, with its overview spire.
+          assert.deepEqual([osm.roofShape, wall.taper_rise, wall.roof_grade], ['pyramidal', osm.roofHeight, 'C'], `${id} ${eras[edition]}`)
+          assert.notEqual(wall.height_source, 'period-city-event', id)
+          assert.ok(walls.length && spires(id, edition).length === 5, `${id} ${eras[edition]}`)
+        } else {
+          assert.equal(wall.gable_across_rise, 0, `${id} ${eras[edition]}`)
+          assert.equal(wall.roof_grade, 'D', `${id} ${eras[edition]}`)
+          assert.match(record(wall).notes.roof.en, /The tower’s cap or spire is not drawn/, id)
+        }
       }
     }
   }
-  assert.ok(checked > 150, String(checked))
-  // Santa Sofia’s tower: its reduction is undated, so before Levi’s account of 1890 it stands in with height D.
+  assert.ok(checked > 150 && capped > 60, `${checked} ${capped}`)
+  // Santa Sofia’s tower: its reduction is undated, so before Levi’s account of 1890 it stands in, flat, with height D; from
+  // 1913 it stands at its tagged eaves of 18 m under its 2 m cap.
   for (const edition of [0, 1, 2, 3, 4]) {
-    assert.equal(grades(drawn('osm-20658830-2f13b6c0f723ed73', edition)[0]).slice(2, 5), 'DDD', eras[edition])
+    const [wall] = drawn('osm-20658830-2f13b6c0f723ed73', edition)
+    assert.deepEqual([wall.height, grades(wall).slice(2, 5), wall.taper_rise], [18, 'DDD', undefined], eras[edition])
   }
   const [sofia] = drawn('osm-20658830-2f13b6c0f723ed73', 5)
-  assert.equal(grades(sofia).slice(2, 5), 'CDC')
+  assert.deepEqual([sofia.height, grades(sofia).slice(2, 5), sofia.taper_rise], [18, 'CCC', 2])
   assert.match(note(sofia).en, /a thirteenth-century turret a little over 18 m high/)
+})
+
+test('the towers the first review named: Grisostomo, San Canciano, Santa Margherita, San Giorgio and San Simeon Profeta', () => {
+  // San Giovanni Grisostomo’s event names its own tower: not drawn in 1500, dated by its completion of 1590 after it.
+  assert.deepEqual(drawn('osm-1629510362-14bba8ce62308626', 0), [])
+  for (const edition of [1, 2, 5]) {
+    const [wall] = drawn('osm-1629510362-14bba8ce62308626', edition)
+    assert.deepEqual([wall.height, wall.taper_rise, wall.event_ids], [20.5, 1.6, 'san-giovanni-grisostomo-campanile-built'])
+  }
+  // San Canciano’s fourteenth-century tower keeps its own carry-back, height D against Levi’s 21 m.
+  for (const edition of [0, 1, 2, 5]) {
+    const [wall] = drawn('osm-1388037940-0405fc2f9fe0a4f2', edition)
+    assert.deepEqual([wall.height, wall.height_grade, wall.taper_rise], [28, 'D', 2], eras[edition])
+    assert.match(note(wall).en, /Levi \(1890, p\. 22\) describes the bell tower as a fourteenth-century tower about 21 m high/)
+    // Before the nave was raised in 1760–63 the card says why the tower is not lowered with it.
+    if (edition < 2) assert.match(note(wall).en, /keeps its own carry-back/)
+  }
+  // Santa Margherita’s stump stands at Levi’s 14 m after its partial demolition of 1808.
+  for (const edition of [2, 5]) {
+    const [wall] = drawn('osm-1388423982-c5d66f61fa2e476d', edition)
+    assert.deepEqual([wall.height, wall.height_grade, wall.roof_grade], [14, 'C', 'D'])
+    assert.match(note(wall).en, /partly demolished in 1808/)
+  }
+  // San Giorgio’s two parts stand in for the earlier pointed tower in 1500 and c. 1729, flat at their eaves.
+  for (const edition of [0, 1]) {
+    assert.deepEqual(drawn('osm-3978244592-6130e9187370a4aa', edition).map(wall => [wall.height, wall.gable_across_rise]), [[57, 0]])
+    assert.deepEqual(drawn('osm-7772233822-b93d68e722cba9d2', edition).map(wall => [wall.height, wall.gable_across_rise]), [[51, 0]])
+  }
+  // San Simeon Profeta’s rebuildings are undated, so the measured height is D up to 1846, as in I7.
+  for (const edition of [0, 1, 2]) assert.equal(drawn('osm-18047380-826c20879b56eb0f', edition)[0].height_grade, 'D')
+  assert.equal(drawn('osm-18047380-826c20879b56eb0f', 3)[0].height_grade, 'C')
 })
 
 test('the church parcels say what their 1808 register entries list', () => {
