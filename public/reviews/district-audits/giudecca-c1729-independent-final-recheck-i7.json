@@ -357,7 +357,7 @@
     "Reader cards rendered with featureCard (src/review-reader.js) in Node from the shipped tile properties, in English and Italian, for the Zitelle volumes, the Zitelle outline and every wall graded D by F-GIU2.",
     "scripts/review-cameras.mjs generateReviewGallery with the plan filtered to the Giudecca and Il Redentore in the eight city editions, plus seven close views per edition (96 images), on a local release build of b3fd52ba in Chrome at 1280×800.",
     "Rebased on origin/main at 1002fcd9 before opening the PR: the commits since b3fd52ba add other districts’ re-checks after I7 and a Santa Maria della Fava citation in src/pipeline-evidence.js, change no Giudecca tile, mask or bake input, and the cards this record quotes render the same.",
-    "On the re-check branch rebased on 37cc9bae, which adds only these eight records: `npm run lint` and `npm run typecheck` clean, `npm test` 832 pass, 0 fail, `npm run build` passes, and `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/giudecca-1913-audit.spec.js` 8 passed (on 1002fcd9 with the same records)."
+    "On the re-check branch rebased on 37cc9bae, which adds only these eight records, in their final text: `npm run lint` and `npm run typecheck` clean, `npm test` 832 pass, 0 fail, `npm run build` passes, and `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/giudecca-1913-audit.spec.js` 8 passed."
   ],
   "sourcesOpened": [
     "https://gaia.arpa.veneto.it/geoserver/wms?service=WMS&version=1.1.1&request=GetFeatureInfo&layers=geonode%3Av_edifici&query_layers=geonode%3Av_edifici&srs=EPSG%3A4326&bbox=12.33830%2C45.42620%2C12.34000%2C45.42740&width=256&height=256&x=128&y=128&buffer=60&format=image%2Fpng&info_format=application%2Fjson&feature_count=60",
@@ -394,7 +394,7 @@
         "c1729"
       ],
       "attribute": "roof, appearance, date (card text)",
-      "finding": "In c. 1729 the roof rows of the Zitelle church body, the drum and the outline credit FAI with describing a dome with a lantern; FAI’s page describes the central dome and never mentions a lantern. The volumes’ Appearance rows give no basis for their grade C and their Date rows give no dates, because records z0 and z1 carry only a roof note. Their Italian note doubles a phrase and writes decimal points, and their heading reads “Ordinary buildings”.",
+      "finding": "In c. 1729 the roof rows of the Zitelle church body, the drum and the outline credit FAI with describing a dome with a lantern; FAI’s page describes the central dome and never mentions a lantern. The volumes’ Appearance rows give no basis for their grade C, and their Date rows omit the 1581–1588 construction dates, which appear only in the dated-change list, because records z0 and z1 carry only a roof note. Their Italian note doubles a phrase and writes decimal points, and their heading reads “Ordinary buildings”.",
       "change": "In zitelle_volumes (scripts/city-geography.py) and in the outline’s roof note in GRADES (scripts/giudecca-period-mask.py), keep FAI for the central dome only and cite the lantern only to a source that shows it. Give the volumes appearance and date notes as the outline’s record does: the period palette, C, and 1581–1588 from the Palladio Museum and FAI, secondary accounts, C. Write the Italian part names without the doubled phrase and with decimal commas. Add a form label for the survey kind in src/pipeline-evidence.js. Then re-bake the card text and re-check these three walls. No grade changes.",
       "blocking": true,
       "owner": "coordinator (next bake)"
