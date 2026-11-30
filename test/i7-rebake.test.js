@@ -27,7 +27,7 @@ test('the Angelo Raffaele towers and the Carmini chancel stand in at their prese
   for (const [id, height] of [['osm-23758210-03849a2de467bf7d', 28.82], ['osm-23758210-8fcc7be92bcb35df', 13.68]]) {
     const [wall] = drawn(id, 0)
     assert.equal(wall.height, height, id)
-    assert.equal(grades(wall), 'CDDDDC', id)
+    assert.equal(grades(wall), 'DDDDDC', id)
     assert.match(note(wall).en, /no source gives the number, position or form of its towers/)
     assert.match(note(wall).en, /Levi \(1890, p\. 16\) dates its bell tower, about 31 m high, to the rebuilding of 1618/)
   }
@@ -134,7 +134,11 @@ test('Santa Maria della Fava stands from 1715, without Massari’s apse of 1750'
   }
   for (const id of apse) {
     assert.deepEqual(drawn(id, 1), [], id)
-    for (const edition of [2, 5]) assert.equal(drawn(id, edition)[0].event_ids, 'santa-maria-della-fava-apse-built', id)
+    for (const edition of [2, 5]) {
+      const [wall] = drawn(id, edition)
+      assert.equal(wall.event_ids, 'santa-maria-della-fava-apse-built', id)
+      assert.match(note(wall).en, /^Santa Maria della Fava’s apse built \(1750\)\./, id)
+    }
   }
 })
 
@@ -200,6 +204,11 @@ test('a church parcel says why it stands with the earlier church', () => {
   assert.doesNotMatch(note(strip).en, /The parcel lies mostly inside the present church/)
   const [inside] = units('roof-epfl1808-15759-block-', 0)
   assert.match(note(inside).en, /The parcel lies mostly inside the present church/)
+  // A parcel's card describes the parcel's outline, not the present church's (review round 2).
+  for (const wall of [strip, inside, ...units('roof-epfl1808-15824-way-6934-', 0)]) {
+    assert.match(note(wall).en, /The outline is the 1808 parcel’s/, wall.building_id)
+    assert.doesNotMatch(note(wall).en, /The outline is the present church’s/, wall.building_id)
+  }
 })
 
 test('San Lio’s earlier-church card says its bell tower is not drawn', () => {

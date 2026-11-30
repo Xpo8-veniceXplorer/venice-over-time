@@ -1296,7 +1296,8 @@ class Carryback:
             evidence.event(event)
             # An event whose source qualifies its date says so on the card (santa-croce-1500-independent-final-recheck.json).
             qualified = event.get('cardNote', {})
-            note = {language: f'{event["title"][language]} ({event["earliest"]}–{event["latest"]}). ' +
+            span = str(event['earliest']) if event['earliest'] == event['latest'] else f'{event["earliest"]}–{event["latest"]}'
+            note = {language: f'{event["title"][language]} ({span}). ' +
                     (qualified[language] + ' ' if language in qualified else '') + text
                     for language, text in (
                         ('en', 'The dated site contains this modern outline, which supplies the footprint from that date. Its height is the Today estimate, assuming the building persisted.'),
@@ -1369,7 +1370,17 @@ class Carryback:
             part = {'en': 'this part of the present outline', 'it': 'questa parte della sagoma attuale'}
             if parcel:
                 part = {'en': 'this part of the 1808 register’s church parcel', 'it': 'questa parte della particella della chiesa del catasto del 1808'}
-                outline = {language: f'{parcel[language]} {outline[language]}' for language in ('en', 'it')}
+                # The parcel's own outline, with the reason the entry grades the footprint or roof D where it does.
+                graded = [attribute for attribute in ('footprint', 'roof') if entry.get('grades', {}).get(attribute) == 'D']
+                which = {'en': ' and '.join({'footprint': 'the footprint', 'roof': 'the generic roof'}[a] for a in graded),
+                         'it': ' e '.join({'footprint': 'la sagoma', 'roof': 'il tetto generico'}[a] for a in graded)}
+                plural = len(graded) > 1
+                outline = {
+                    'en': f'{parcel["en"]} The outline is the 1808 parcel’s, an approximation of the earlier church, and the roof is the generic roof.' +
+                          (f' The 1808 parcel records the later church, which the source says differs from the earlier one, so {which["en"]} {"are" if plural else "is"} graded D.' if graded else ''),
+                    'it': f'{parcel["it"]} La sagoma è quella della particella del 1808, un’approssimazione della chiesa precedente, e il tetto è quello generico.' +
+                          (f' La particella del 1808 registra la chiesa successiva, che secondo la fonte differisce da quella precedente, perciò {which["it"]} {"hanno" if plural else "ha"} grado D.' if graded else ''),
+                }
             note = {
                 'en': entry['earlier']['en'] + dated['en'] + f' No source gives the earlier church’s height, so {part["en"]} takes {CHURCH_TYPE_EAVES:g} m, the nave eaves of the atlas type for Venetian parish churches of the eleventh to thirteenth centuries (Dorigo; the atlas model of San Nicolò al Lido), graded C. ' + outline['en'],
                 'it': entry['earlier']['it'] + dated['it'] + f' Nessuna fonte dà l’altezza della chiesa precedente, perciò {part["it"]} prende {CHURCH_TYPE_EAVES:g} m, la gronda della navata del tipo dell’atlante per le chiese parrocchiali veneziane dei secoli XI–XIII (Dorigo; il modello dell’atlante di San Nicolò al Lido), di grado C. ' + outline['it'],
