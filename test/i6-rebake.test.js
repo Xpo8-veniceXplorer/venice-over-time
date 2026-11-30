@@ -28,13 +28,16 @@ const inside = way => Object.entries(tags).filter(([, row]) => row.container?.re
 test('each rebuilt church or tower names a dated construction whose earlier editions it treats', () => {
   for (const [id, entry] of Object.entries(rebuilds.events)) {
     const event = byId[id]
-    assert.equal(event?.kind, 'construction', id)
+    // A demolished church stands in before its demolition, mapped by its 1808 parcel, such as San Severo
+    // (castello-1500-independent-final-recheck-i7.json, bakeCorrections[2]).
+    const demolished = event?.kind === 'demolition'
+    assert.ok(event?.kind === 'construction' || (demolished && event.geometryRef.some(ref => ref.type === 'epfl-1808')), id)
     assert.deepEqual(Object.keys(entry.treatment).map(era => eras.indexOf(era)).sort(), [...event.effect.before].sort(), id)
     for (const treatment of Object.values(entry.treatment)) {
       assert.ok(['earlier', 'omitted', 'standin'].includes(treatment), id)
       if (treatment !== 'omitted') assert.ok(entry.earlier.en && entry.earlier.it, id)
     }
-    assert.match(event.secondarySources[0].url, /^https:\/\/it\.wikipedia\.org\/w\/index\.php\?title=.+&oldid=\d+$/, id)
+    if (!demolished) assert.match(event.secondarySources[0].url, /^https:\/\/it\.wikipedia\.org\/w\/index\.php\?title=.+&oldid=\d+$/, id)
   }
 })
 

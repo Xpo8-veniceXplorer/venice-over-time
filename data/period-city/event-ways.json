@@ -1,5 +1,5 @@
 {
- "$comment": "OpenStreetMap ways named by data/period-city/events.json, fetched from the OSM API on 27 November 2026, and ways 138843454, 491800818, 491800819, 1131683701, 816952444, 816952443, 138841179, 138841815, 817545723, 817545727, 343543714 (the outer way of relation 2382783), 138804537 and 138803385 (the outer way of relation 2382773) on 28 November 2026, and ways 138803936 (the San Giuseppe di Castello church outline, which the 1846–1913 garden surface leaves open), 138841367 and 138841555 (the outer way of relation 2382816) on 29 November 2026, and the church and bell tower outlines that the I6 church events name on 29 November 2026 (ways 814626838, 370395380, 138804072, 138803200, 138803298, 138801661, 118714648, 138801674, 138843126, 138801138, 138842954, 416601131, 138843464, 138801057, 166171823, 138801433, 138803554, 138804531, 410105956, 410105957, 138843633, 162951037, 314754899, 138801077, 138843471, 138803218, 286784078, 138800554, 138843630, 138803652, 439574789, 205848942, 138800730, 166138926, 138800353, 138843118, 138803603, 104686433, 138842959, 138802078, 138842110, 138803318, 138843459, 138842597, 138804157, 654068299; the outlines of 138843633 and 410105957 are pinned at the last version before the 15 November 2026 snapshot, whose node list the later version keeps), and ways 138841364, 138803207, 815455016, 138843642, 138803212, 138800508, 138801086, 138841723, 138800998 for the review round on 30 November 2026 (way/<id>/full, relation/<id>/full). Way 314636453, the Scuola di San Giorgio degli Schiavoni, was fetched on 30 November 2026 for the I7 bake (way/<id>/full) in place of way 446912055, which lies on the site of San Severo. Used by scripts/period_city/bake.py to apply the dated events and by scripts/city-geography.py. © OpenStreetMap contributors, ODbL 1.0.",
+ "$comment": "OpenStreetMap ways named by data/period-city/events.json, fetched from the OSM API on 27 November 2026, and ways 138843454, 491800818, 491800819, 1131683701, 816952444, 816952443, 138841179, 138841815, 817545723, 817545727, 343543714 (the outer way of relation 2382783), 138804537 and 138803385 (the outer way of relation 2382773) on 28 November 2026, and ways 138803936 (the San Giuseppe di Castello church outline, which the 1846–1913 garden surface leaves open), 138841367 and 138841555 (the outer way of relation 2382816) on 29 November 2026, and the church and bell tower outlines that the I6 church events name on 29 November 2026 (ways 814626838, 370395380, 138804072, 138803200, 138803298, 138801661, 118714648, 138801674, 138843126, 138801138, 138842954, 416601131, 138843464, 138801057, 166171823, 138801433, 138803554, 138804531, 410105956, 410105957, 138843633, 162951037, 314754899, 138801077, 138843471, 138803218, 286784078, 138800554, 138843630, 138803652, 439574789, 205848942, 138800730, 166138926, 138800353, 138843118, 138803603, 104686433, 138842959, 138802078, 138842110, 138803318, 138843459, 138842597, 138804157, 654068299; the outlines of 138843633 and 410105957 are pinned at the last version before the 15 November 2026 snapshot, whose node list the later version keeps), and ways 138841364, 138803207, 815455016, 138843642, 138803212, 138800508, 138801086, 138841723, 138800998 for the review round on 30 November 2026 (way/<id>/full, relation/<id>/full). Way 314636453, the Scuola di San Giorgio degli Schiavoni, was fetched on 30 November 2026 for the I7 bake (way/<id>/full) in place of way 446912055, which lies on the site of San Severo. Way 162951036, San Giovanni Grisostomo’s bell tower, was fetched on 30 November 2026 for the I8 bake (way/<id>/full) in place of way 162951037, which is San Canciano’s. Used by scripts/period_city/bake.py to apply the dated events and by scripts/city-geography.py. © OpenStreetMap contributors, ODbL 1.0.",
  "licence": "https://opendatacommons.org/licenses/odbl/1-0/",
  "ways": {
   "163084742": {
@@ -15191,6 +15191,70 @@
       [
        12.3458352,
        45.4362682
+      ]
+     ]
+    ]
+   }
+  },
+  "162951036": {
+   "version": 5,
+   "timestamp": "2026-09-07T20:39:47Z",
+   "tags": {
+    "building:material": "plaster",
+    "building:part": "yes",
+    "height": "22.1",
+    "man_made": "tower",
+    "roof:height": "1.6",
+    "roof:shape": "pyramidal",
+    "tower:type": "bell_tower"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       12.3371188,
+       45.4392093
+      ],
+      [
+       12.3371162,
+       45.4392229
+      ],
+      [
+       12.3371137,
+       45.4392226
+      ],
+      [
+       12.3371126,
+       45.4392283
+      ],
+      [
+       12.3371141,
+       45.4392285
+      ],
+      [
+       12.3371105,
+       45.4392476
+      ],
+      [
+       12.3371685,
+       45.4392529
+      ],
+      [
+       12.3371699,
+       45.4392453
+      ],
+      [
+       12.3371713,
+       45.4392377
+      ],
+      [
+       12.3371756,
+       45.4392145
+      ],
+      [
+       12.3371188,
+       45.4392093
       ]
      ]
     ]

@@ -93,11 +93,18 @@ test('San Maurizio is the church of 1105 in 1500 and the church of 1590 in c. 17
   assert.match(note(early).en, /^In 1500 the church rebuilt after the fire of 1105 stood/)
   const [later] = drawn('osm-4316137040-3c3efe51cfcd3574', 1)
   assert.equal(later.height, 10.96)
-  assert.equal(grades(later), 'CCDDDC')
+  // I8: the present outline follows San Geminiano's plan, so the stand-in's footprint is D too
+  // (san-marco-c1729-independent-final-recheck-i7.json, bakeCorrections[1]).
+  assert.equal(grades(later), 'CDDDDC')
   assert.match(note(later).en, /^In c\. 1729 the church rebuilt in the sixteenth century and consecrated in 1590 stood/)
-  // The church parcel and the register's annexed rooms are not drawn beside the stand-in (review round 1).
+  assert.match(note(later).en, /which the present outline follows/)
+  // The church parcel is not drawn beside the stand-in (review round 1). I8: the register's annexed rooms are drawn as
+  // their own 1808 roof unit, with the register's reason on the card (bakeCorrections[2]).
   assert.deepEqual(units('roof-epfl1808-15822-', 1), [])
-  assert.deepEqual(units('roof-epfl1808-15824-way-6934-', 1), [])
+  const [rooms] = units('roof-epfl1808-15824-way-6934-', 1)
+  assert.equal(grades(rooms), 'CCCCCC')
+  assert.match(note(rooms).en, /sacred rooms annexed to the church with a courtyard/)
+  assert.match(note(rooms).en, /drawn as the 1808 roof unit at its storey estimate/)
   const [annex] = units('roof-epfl1808-15824-way-6934-', 0)
   assert.equal(annex.height, 9)
   assert.match(note(annex).en, /sacred rooms annexed to the church with a courtyard/)
@@ -144,42 +151,12 @@ test('Santa Maria della Fava stands from 1715, without Massari’s apse of 1750'
   }
 })
 
-test('the Scuola Dalmata’s event names its own outline, and San Severo’s site keeps its carry-back in 1500', () => {
+test('the Scuola Dalmata’s event names its own outline', () => {
   assert.deepEqual(byId['scuola-dalmata-seat-built'].geometryRef[0].ways, [314636453])
-  const [severo] = drawn('osm-66393180-280d4d832f960219', 0)
-  assert.equal(severo.height_source, 'period-city-persisted')
-  assert.equal(severo.event_ids, undefined)
+  // I8 stands San Severo's site in for the razed church in 1500 and c. 1729 (test/i8-rebake.test.js).
 })
 
-test('a bell tower on a parcel of its own takes Levi’s height, or is graded D', () => {
-  for (const [gid, tower] of Object.entries(rebuilds.towers)) {
-    for (let edition = 0; edition <= 5; edition++) {
-      const era = eras[Math.min(edition, 2)]
-      const found = [...units(`roof-epfl1808-${gid}-`, edition), ...drawn(`epfl1808-${gid}`, edition)]
-      for (const wall of found) {
-        const leviHeight = !tower.from || eras.indexOf(tower.from) <= Math.min(edition, 2)
-        assert.equal(wall.height_grade, leviHeight ? tower.grades[era] ?? 'C' : 'D', `${gid} ${eras[edition]}`)
-        if (leviHeight) {
-          // Levi's figure is the tower's overall height: a flat-topped volume, with no storey estimate on its card.
-          assert.equal(wall.height, tower.height, `${gid} ${eras[edition]}`)
-          assert.equal(wall.gable_across_rise, 0, `${gid} ${eras[edition]}`)
-          assert.equal(wall.roof_grade, 'D', `${gid} ${eras[edition]}`)
-          assert.match(note(wall).en, new RegExp(`Levi \\(1890, p\\. ${tower.page}\\)`), gid)
-          assert.doesNotMatch(note(wall).en, /storey/, gid)
-        }
-      }
-    }
-  }
-  // San Moisè’s tower: 47 m in every edition from 1500 to 1913, its 1500 height unknown before it was raised.
-  assert.deepEqual(units('roof-epfl1808-15819-', 0).map(wall => [wall.height, wall.height_grade]), [[47, 'D']])
-  assert.deepEqual(units('roof-epfl1808-15819-', 1).map(wall => [wall.height, wall.height_grade]), [[47, 'C']])
-  assert.deepEqual(drawn('epfl1808-15819', 3).map(wall => wall.height), [47])
-  // San Polo’s tower, whose printed height Levi gives as 81 m, is a placeholder graded D.
-  for (const wall of units('roof-epfl1808-15912-', 0)) {
-    assert.equal(wall.height_grade, 'D')
-    assert.match(note(wall).en, /does not describe this bell tower, so its height is a placeholder/)
-  }
-})
+// I8 replaces the Levi heights of the bell-tower parcels with the citywide tower rule (test/i8-rebake.test.js).
 
 test('the Zitelle church body and dome drum stand at their CTRN eaves from c. 1729 to Today', () => {
   for (const { properties } of zitelle.features) {

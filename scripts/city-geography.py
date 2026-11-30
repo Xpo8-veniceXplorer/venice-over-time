@@ -574,10 +574,16 @@ def junghans_volumes():
                      survey_height_m=survey['altezzaM'], gable_across_rise=0, flat_cap=True)
 
 
+# The Zitelle outline, whose record gives the volumes their appearance and date rows
+# (data/period-city/giudecca-period-mask.json, gradeRecords).
+ZITELLE_OUTLINE = 'osm-19269850-175f98d4d669b13d'
+
+
 def zitelle_volumes(evidence, pipelines, mask):
     """The Zitelle church body and the drum of its dome, from their CTRN records, above the outline of the church and
     its hospice wings from c. 1729 to Today (data/period-city/zitelle-ctrn.json; docs/period-city.md#giudecca-period-mask)."""
     packet = json.loads((ROOT / 'data/period-city/zitelle-ctrn.json').read_text())
+    outline, = (row['attributes'] for row in mask['gradeRecords'] if row['id'] == ZITELLE_OUTLINE)
     for identifier, source in mask['gradeSources'].items():
         evidence.cite(identifier, source['title']['en'], source['url'])
     evidence.event(pipelines.events['zitelle-church-built'])
@@ -586,11 +592,14 @@ def zitelle_volumes(evidence, pipelines, mask):
         survey, part_en, part_it = props['survey'], props['part']['en'], props['part']['it']
         note = {
             'en': f'The {part_en} of the Zitelle church, as CTRN record {props["idedi"]} maps it, stands above the outline of the church and its hospice wings at its eaves, {survey["grondaM"]:g} m. ARPAV’s CTRN service returned the record on 30 November 2026. The record is dated 16 May 2020 in the layer, and persistence since the church’s construction is assumed.',
-            'it': f'Il {part_it} della chiesa delle Zitelle, come lo disegna il record CTRN {props["idedi"]}, sorge sopra la sagoma della chiesa e delle ali dell’ospizio alla sua gronda, {survey["grondaM"]:g} m. Il servizio CTRN di ARPAV ha restituito il record il 30 novembre 2026. Il record è datato 16 maggio 2020 nello strato, e si presume la permanenza dalla costruzione della chiesa.',
+            'it': f'Il {part_it} delle Zitelle, come lo disegna il record CTRN {props["idedi"]}, sorge sopra la sagoma della chiesa e delle ali dell’ospizio alla sua gronda, {bake.comma(survey["grondaM"])} m. Il servizio CTRN di ARPAV ha restituito il record il 30 novembre 2026. Il record è datato 16 maggio 2020 nello strato, e si presume la permanenza dalla costruzione della chiesa.',
         }
+        # FAI describes the central dome but no lantern, and the volumes give the basis of their appearance and date as
+        # the outline's record does (giudecca-*-independent-final-recheck-i7.json, bakeCorrections).
         notes = {'roof': {
-            'en': 'The volume has a flat cap at its eaves. FAI describes a large central dome with a lantern and the 1911 photoplan shows it, but no source gives its profile, so the dome and lantern are not drawn.',
-            'it': 'Il volume ha una copertura piana alla gronda. Il FAI descrive una grande cupola centrale con lanterna e il fotopiano del 1911 la mostra, ma nessuna fonte ne dà il profilo, perciò cupola e lanterna non sono disegnate.'}}
+            'en': 'The volume has a flat cap at its eaves. FAI describes a large central dome, which the 1911 photoplan shows, but no source gives its profile, so the dome is not drawn.',
+            'it': 'Il volume ha una copertura piana alla gronda. Il FAI descrive una grande cupola centrale, che il fotopiano del 1911 mostra, ma nessuna fonte ne dà il profilo, perciò la cupola non è disegnata.'},
+            'appearance': outline['appearance']['note'], 'date': outline['date']['note']}
         key = evidence.key('z', 'survey', note, {
             'position': ['arpav-ctrn-edifici'], 'footprint': ['arpav-ctrn-edifici'], 'height': ['arpav-ctrn-edifici'],
             'roof': ['fai-zitelle', 'tardivo-1911'], 'appearance': ['fai-zitelle', 'tardivo-1911'],
@@ -603,6 +612,72 @@ def zitelle_volumes(evidence, pipelines, mask):
                      event_ids='zitelle-church-built', facade_type='none', height_source='arpav-ctrn-edifici',
                      height_source_id=props['idedi'], survey_foot_m=survey['piedeM'], survey_eaves_m=survey['grondaM'],
                      survey_height_m=survey['altezzaM'], gable_across_rise=0)
+
+
+def tower_volumes(evidence, pipelines, carryback):
+    """The standing bell towers that no modern outline draws, on their 1808 parcels at the eaves of their CTRN records,
+    in the editions the citywide tower rule lists (data/period-city/bell-towers.json, volumes): San Bartolomeo's in every
+    edition, standing in for the earlier tower before 1846, and the others in 1997 and Today."""
+    shapes = {props['id']: geometry for props, geometry in carryback.parcels}
+    for gid, eras in sorted(bake.BELL_TOWERS['volumes'].items(), key=lambda item: int(item[0])):
+        footprint = shapes[f'epfl1808-{gid}']
+        runs = []
+        for era in eras:
+            edition = bake.ERAS.index(era)
+            dated = []
+            sources = {attribute: ['epfl-1808'] for attribute in bake.ATTRIBUTES}
+            height, grades, note, sources, drawing = bake.tower_record(gid, edition, 0, sources, dated, volume=True)
+            for event_id in dated:
+                evidence.event(pipelines.events[event_id])
+            key = evidence.key('w', 'tower', note, sources)
+            values = dict(height=height, evidence_id=key, drawing=drawing,
+                          **{f'{attribute}_grade': grades.get(attribute, 'C') for attribute in bake.ATTRIBUTES},
+                          **({'event_ids': bake.TOWERS[gid]['event']} if 'event' in bake.TOWERS[gid] else {}))
+            if runs and runs[-1][1] == edition - 1 and runs[-1][2] == values:
+                runs[-1][1] = edition
+            else:
+                runs.append([edition, edition, values])
+        survey = bake.TOWERS[gid]['ctrn']
+        for first, last, values in runs:
+            values = dict(values)
+            drawing = values.pop('drawing')
+            height = values.pop('height')
+            for part in features(footprint, 'Polygon'):
+                building(first, last, part, height, bake.tone(gid), f'campanile-epfl1808-{gid}', part.representative_point(),
+                         wall_decimals=8, facade_type='none', height_source='arpav-ctrn-edifici',
+                         height_source_id=survey['record'], **drawing, **values)
+
+
+# The stepped overview of a bell tower's pyramidal cap, as for the San Giorgio spire: the roof mesh draws the cap from
+# zoom 15, and these tiers stand in for it below (src/city-style.js, city-spire-overview). The colour is a neutral roof
+# tone, since no source gives a cap's covering (appearance D).
+SPIRE_SCALES = (1, 0.80, 0.60, 0.42, 0.29)
+SPIRE_COLOUR = '#8a7d70'
+SPIRE_TAGS = ('first', 'last', 'tone', 'building_id', 'building_lon', 'building_lat', 'height_source', 'evidence_id',
+              'position_grade', 'footprint_grade', 'height_grade', 'roof_grade', 'appearance_grade', 'date_grade', 'event_ids')
+
+
+def tower_spires(evidence):
+    """Overview tiers for the bell towers whose cap the citywide tower rule draws (data/period-city/bell-towers.json)."""
+    towers = set(bake.TOWER_OUTLINES)
+    spires = []
+    for item in buildings:
+        props = item['properties']
+        identifier = props['building_id']
+        if props['tier'] != 'wall' or 'taper_rise' not in props or 'taper_colour' in props or \
+                props.get('height_source') == SAN_GIORGIO_MODEL or \
+                not (identifier in towers or evidence.records.get(props.get('evidence_id'), {}).get('kind') == 'tower'):
+            continue
+        footprint = project(make_valid(shape(item['geometry'])))
+        seat, rise = props['height'], props['taper_rise']
+        tags = {key: props[key] for key in SPIRE_TAGS if key in props}
+        for i, scale in enumerate(SPIRE_SCALES):
+            part = affinity.scale(footprint, scale, scale, origin='centroid')
+            spires.append(feature(part, coordinate_decimals=8, tier='spire-overview', **tags,
+                                  base=round(seat + rise * i / len(SPIRE_SCALES), 3),
+                                  height=round(seat + rise * (i + 1) / len(SPIRE_SCALES), 3),
+                                  surface_colour=SPIRE_COLOUR, spire_apex=round(seat + rise, 3)))
+    buildings.extend(spires)
 
 
 def cannaregio_today_volumes():
@@ -1789,6 +1864,10 @@ if __name__ == '__main__':
         for identifier, editions in rows.items():
             plan[identifier].update(editions)
     bake.restyle(buildings, plan)
+    # The bell-tower outlines carried back or standing in end flat at their eaves (bell-towers.json).
+    bake.drop_caps(buildings, carryback.capless)
+    tower_volumes(evidence, pipelines, carryback)
+    tower_spires(evidence)
     attach_san_giorgio_campanile(campanile)
     bake.restyle(buildings, palace)
     # The palace's overview ridge tiers reach the tagged roof height, as its roof meshes do.

@@ -63,6 +63,10 @@ const forms = {
   'kept-tall': bi('Church, tower or tall building kept from the modern outline', 'Chiesa, torre o edificio alto dalla sagoma moderna'),
   traced: bi('Lost building traced from period sources', 'Edificio scomparso ricostruito da fonti d’epoca'),
   vessel: bi('Vessel drawn as a plain hull', 'Imbarcazione disegnata come scafo semplice'),
+  // The Zitelle church body and dome drum, drawn from their CTRN records (giudecca-*-independent-final-recheck-i7.json).
+  survey: bi('Church volume from a survey record', 'Volume di chiesa da un record del rilievo'),
+  // The 1808 bell-tower parcels and the standing towers drawn on them (data/period-city/bell-towers.json).
+  tower: bi('Bell tower', 'Campanile'),
 }
 
 // A Today record's note explains only how the height was found. The other attributes rest on the mapped outline.
