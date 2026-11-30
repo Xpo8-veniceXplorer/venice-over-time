@@ -37,7 +37,14 @@ test('the two 1913 stock parts leave source anchors but no overlapping extrusion
     assert.deepEqual(visible('1913', zoom, stock, { grade: 'height' }), [])
     // From 1500 the church parcel carries the components back with their Today heights: the tagged
     // 61 m crown and the outer shaft at its 55 m extract height, no longer capped at 38 m.
-    for (const era of ['1500', 'c1886', '1997', 'today']) {
+    // From 1500 to c. 1886 the bell tower ends flat at its height under the citywide tower rule, with no house roof
+    // (data/period-city/bell-towers.json); 1997 and Today keep the generated roof.
+    for (const era of ['1500', 'c1886']) {
+      assert.deepEqual(visible(era, zoom, stock).map(({ properties: p }) => [p.building_id, p.tier, p.height]), [
+        [frari1913Id, 'wall', 61], [outer, 'wall', 55],
+      ])
+    }
+    for (const era of ['1997', 'today']) {
       assert.deepEqual(visible(era, zoom, stock).map(({ properties: p }) => [p.building_id, p.tier, p.height]), [
         [frari1913Id, 'wall', 61], [outer, 'wall', 55], [frari1913Id, 'roof', 61.95], [outer, 'roof', 55.95],
       ])
@@ -55,7 +62,7 @@ test('the two 1913 stock parts leave source anchors but no overlapping extrusion
   assert.ok(nearby.some(({ properties }) => properties.tier === 'wall' && properties.height_source === 'epfl-1808-parcels'))
 })
 
-test('the two stock roof meshes are omitted only in 1913', () => {
+test('the two stock roof meshes are omitted only in 1913, and are flat before 1913', () => {
   const batches = JSON.parse(gunzipSync(readFileSync(new URL('roofscape/-1080_0.json.gz', assets))))
   function roofTriangles(edition) {
     return batches.filter(([first, last]) => first <= edition && edition <= last).reduce((count, [,,, vertices]) => {
@@ -66,7 +73,8 @@ test('the two stock roof meshes are omitted only in 1913', () => {
       return count
     }, 0)
   }
-  assert.deepEqual([4, 5, 6, 7].map(roofTriangles), [85, 0, 85, 85])
+  // The flat tops of 1500–c. 1886 (bell-towers.json) and the generated roofs of 1997 and Today.
+  assert.deepEqual([0, 4, 5, 6, 7].map(roofTriangles), [24, 24, 0, 85, 85])
 })
 
 test('the 1913 model has a filled shaft, open belfry, raised terrace and inset crown at both zoom levels', () => {

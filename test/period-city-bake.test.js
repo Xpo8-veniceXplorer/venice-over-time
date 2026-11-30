@@ -9,6 +9,7 @@ import eventSurfaces from '../data/period-city/event-surfaces.json' with { type:
 import post1997 from '../data/period-city/post-1997.json' with { type: 'json' }
 import giudeccaMask from '../data/period-city/giudecca-period-mask.json' with { type: 'json' }
 import churchRebuilds from '../data/period-city/church-rebuilds.json' with { type: 'json' }
+import bellTowers from '../data/period-city/bell-towers.json' with { type: 'json' }
 import { evidenceCards } from '../src/evidence-cards/index.js'
 import { facadeTypeFor, typeFacadeEligible } from '../src/facade-types.js'
 import { featureCard } from '../src/review-reader.js'
@@ -31,10 +32,20 @@ function churchEntry(wall, era) {
   const merged = { ...entry, ...(entry.parts?.[wall.building_id] ?? {}) }
   return { site, ...merged, ...(merged.editions?.[era] ?? {}), treatment: merged.treatment[era] }
 }
-// The register entry of a parcel wall or roof unit, and the bell-tower parcels with a height from Levi (1890).
+// The register entry of a parcel wall or roof unit.
 const registerEntry = id => /^(?:roof-)?epfl1808-(\d+)/.exec(id)?.[1]
-const levi = /Levi’s figure is taken as the overall height of the tower/
-const towerPlaceholder = /does not describe this bell tower, so its height is a placeholder/
+// The grades the citywide tower rule gives a bell-tower parcel in an edition (scripts/period_city/bake.py, tower_record):
+// a standing tower's CTRN eaves are C unless the edition stands it in for an earlier form, a printed height takes its
+// entry's grade, anything else is a placeholder (D); the top is flat with the roof D, or Levi's pointed cap (C); the
+// walls are plain, so the appearance is D. 1846–1913 share one record, under 1846.
+function towerRule(gid, era) {
+  const entry = bellTowers.parcels[gid] ?? {}
+  const state = { ...entry, ...(entry.editions?.[era] ?? {}) }
+  const measured = Boolean(state.ctrn) && !state.standin
+  return { height: measured ? 'C' : state.grades?.height ?? 'D', roof: measured && state.cap ? 'C' : 'D', appearance: 'D',
+    ...(state.grades ?? {}), state }
+}
+const isTower = wall => tileEvidence.records[wall.evidence_id]?.kind === 'tower'
 
 // Every feature of the z14 tiles, which hold each wall of the city at least once.
 const overview = readdirSync(new URL('../public/city/tiles/14/', import.meta.url)).flatMap(x =>
@@ -72,12 +83,17 @@ test('a parcel wall appears in 1846–1913 with the grades, height, type and not
     // The earlier church grades D what its source says the present outline does not describe, such as San Lorenzo's
     // footprint and roof; a church parcel standing with it takes the same grades.
     const earlier = wall.height_method === 'atlas-church-type' ? churchEntry(wall, eras[wall.first]) : null
-    // A bell tower on a parcel of its own takes Levi's height with its roof D, or is a placeholder (D).
-    const tower = churchRebuilds.towers[registerEntry(wall.building_id)]
-    const towerHeight = levi.test(note) ? tower.grades[eras[Math.min(wall.first, 2)]] ?? 'C' : null
+    // A bell tower on a parcel of its own follows the citywide tower rule (data/period-city/bell-towers.json).
+    const tower = isTower(wall) ? towerRule(registerEntry(wall.building_id), eras[Math.min(wall.first, 2)]) : null
+    // A bell-tower outline ends flat at its height with the roof D, takes its own edition grades, and a tower without a
+    // measured or tagged height is a placeholder (D).
+    const outline = bellTowers.outlines[wall.building_id]
+    const own = outline?.editions?.[eras[wall.first]]?.grades ?? {}
+    const outlineD = attribute => Boolean(outline) && ((attribute === 'roof' && wall.gable_across_rise === 0) ||
+      own[attribute] === 'D' || (attribute === 'height' && /No survey record or tag gives this tower’s height/.test(note)))
     for (const attribute of attributes) {
-      const unknown = (attribute === 'height' && (placeholder || standin || towerPlaceholder.test(note) || towerHeight === 'D')) ||
-        (attribute === 'date' && undated) || (attribute === 'roof' && towerHeight) || masked[attribute]?.grade === 'D' ||
+      const unknown = (attribute === 'height' && (placeholder || standin)) || tower?.[attribute] === 'D' || outlineD(attribute) ||
+        (attribute === 'date' && undated) || masked[attribute]?.grade === 'D' ||
         standin?.grades?.[attribute] === 'D' || earlier?.grades?.[attribute] === 'D'
       assert.match(wall[attribute + '_grade'], unknown ? /^D$/ : /^[ABC]$/, wall.building_id)
     }
@@ -367,20 +383,33 @@ test('block roof units stand in 1500 and c. 1729 with the grades, height, type a
         assert.equal(entry.treatment, 'earlier', wall.building_id)
         assert.equal(wall.height, 9, wall.building_id)
         assert.deepEqual(attributes.map(attribute => wall[attribute + '_grade']), attributes.map(attribute => entry.grades?.[attribute] ?? 'C'))
-        assert.match(tileEvidence.records[wall.evidence_id].note.en, /this part of the 1808 register’s church parcel takes 9 m/, wall.building_id)
+        // A parcel the register lists as something besides the church says so (cannaregio-1500-independent-final-recheck-i7.json).
+        assert.match(tileEvidence.records[wall.evidence_id].note.en,
+          /(this part of the 1808 register’s church parcel|this 1808 parcel) takes 9 m/, wall.building_id)
         assert.equal(String(wall.event_ids), [...new Set([...record.events, entry.site])].sort().join(','), wall.building_id)
         continue
       }
-      // A bell tower on a parcel of its own takes Levi's height, with its roof D, or is a placeholder (D).
+      // A church parcel whose register entry lists a house keeps the house's 1808 estimate (keepHeight), such as 15841.
+      if (wall.height_method === 'epfl-1808-estimate') {
+        const entry = churchEntry(wall, era)
+        assert.equal(entry.treatment, 'earlier', wall.building_id)
+        assert.ok(entry.parcelNotes?.[`epfl1808-${registerEntry(wall.building_id)}`]?.keepHeight, wall.building_id)
+        assert.match(tileEvidence.records[wall.evidence_id].note.en, /keeps its 1808 eaves estimate/, wall.building_id)
+        continue
+      }
+      // A bell tower on a parcel of its own follows the citywide tower rule (data/period-city/bell-towers.json).
       const note = tileEvidence.records[wall.evidence_id].note.en
-      const tower = levi.test(note) ? churchRebuilds.towers[registerEntry(wall.building_id)] : null
-      const changed = tower ? { height: tower.grades[era] ?? 'C', roof: 'D' } : towerPlaceholder.test(note) ? { height: 'D' } : {}
-      assert.deepEqual(attributes.map(attribute => wall[attribute + '_grade']), attributes.map(attribute => changed[attribute] ?? record.grades[attribute]))
+      const tower = isTower(wall) ? towerRule(registerEntry(wall.building_id), era) : null
+      assert.deepEqual(attributes.map(attribute => wall[attribute + '_grade']), attributes.map(attribute => tower?.[attribute] ?? record.grades[attribute]))
       assert.equal(String(wall.event_ids ?? ''), [...record.events].sort().join(','), wall.building_id)
-      // A sourced tower's card describes the tower alone, and the tower stops at Levi's overall height.
+      // A tower stands at its CTRN eaves or its printed height, or at the storey estimate as a placeholder, with no house
+      // roof: a flat top, or Levi's pointed cap.
       if (tower) {
-        assert.equal(wall.height, tower.height, wall.building_id)
-        assert.equal(wall.gable_across_rise, 0, wall.building_id)
+        const { state } = tower
+        if (state.ctrn) assert.equal(wall.height, state.ctrn.eaves, wall.building_id)
+        else if (state.height) assert.equal(wall.height, state.height, wall.building_id)
+        assert.ok(wall.gable_across_rise === 0 || wall.taper_rise > 0, wall.building_id)
+        assert.match(note, /^The 1808 register lists this parcel as /, wall.building_id)
         continue
       }
       assert.ok(note.startsWith(record.note.en), wall.building_id)

@@ -1,0 +1,190 @@
+// The I8 city bake: the citywide bell-tower rule (data/period-city/bell-towers.json), the church-parcel cards read against
+// their 1808 register entries, San Severo, the Scuola Dalmata, San Maurizio's annexed rooms, San Bartolomeo's kept wall,
+// the Zitelle cards and the Ponte Longo outlines (public/reviews/district-audits/bake-i8-corrections.json).
+import assert from 'node:assert/strict'
+import { readdirSync, readFileSync } from 'node:fs'
+import test from 'node:test'
+import { VectorTile } from '@mapbox/vector-tile'
+import Pbf from 'pbf'
+import evidence from '../data/period-city/tile-evidence.json' with { type: 'json' }
+import towers from '../data/period-city/bell-towers.json' with { type: 'json' }
+import mask from '../data/period-city/giudecca-period-mask.json' with { type: 'json' }
+import { featureCard } from '../src/review-reader.js'
+
+globalThis.location ??= new URL('https://example.org')
+const eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
+const root = new URL('../public/city/tiles/16/', import.meta.url)
+const walls = readdirSync(root).flatMap(x => readdirSync(new URL(x + '/', root)).flatMap(file => {
+  // A pooled Node buffer can start at a byte offset that Pbf ignores, so copy the bytes first.
+  const layer = new VectorTile(new Pbf(Uint8Array.from(readFileSync(new URL(`${x}/${file}`, root))))).layers.buildings
+  return Array.from({ length: layer?.length ?? 0 }, (_, i) => layer.feature(i).properties).filter(p => p.tier === 'wall')
+}))
+const drawn = (id, edition) => walls.filter(p => p.building_id === id && p.first <= edition && edition <= p.last)
+const units = (prefix, edition) => walls.filter(p => p.building_id.startsWith(prefix) && p.first <= edition && edition <= p.last)
+const grades = wall => ['position', 'footprint', 'height', 'roof', 'appearance', 'date'].map(a => wall[a + '_grade']).join('')
+const record = wall => evidence.records[wall.evidence_id]
+const note = wall => record(wall).note
+const parcelWalls = (gid, edition) => [...units(`roof-epfl1808-${gid}-`, edition), ...drawn(`epfl1808-${gid}`, edition)]
+
+test('no bell-tower parcel keeps a house roof, a housing appearance grade or a storey estimate on its card', () => {
+  let checked = 0
+  for (const wall of walls.filter(p => record(p)?.kind === 'tower' && p.first <= 5)) {
+    checked++
+    assert.ok(wall.gable_across_rise === 0 || wall.taper_rise > 0, wall.building_id)
+    assert.equal(wall.appearance_grade, 'D', wall.building_id)
+    assert.equal(wall.roof_grade, wall.taper_rise > 0 ? 'C' : 'D', wall.building_id)
+    assert.match(note(wall).en, /^The 1808 register lists this parcel as /, wall.building_id)
+    assert.doesNotMatch(note(wall).en, /storeys at 3\.1 m|Roof subdivision follows 1808 parcels/, wall.building_id)
+    assert.doesNotMatch(note(wall).it, / ([a-zà-ù]+) \1 /, wall.building_id)
+  }
+  assert.ok(checked >= 30, String(checked))
+})
+
+test('San Moisè’s tower stands at its CTRN eaves with Levi’s spire from c. 1729, and stands in for 1500', () => {
+  const [early] = parcelWalls('15819', 0)
+  assert.deepEqual([early.height, grades(early), early.gable_across_rise, early.taper_rise], [31.3, 'CCDDDC', 0, undefined])
+  assert.match(note(early).en, /before it was raised, are unknown/)
+  for (const edition of [1, 2, 5]) {
+    const [wall] = parcelWalls('15819', edition)
+    assert.deepEqual([wall.height, wall.taper_rise, grades(wall)], [31.3, 15.7, 'CCCCDC'], eras[edition])
+    assert.match(note(wall).en, /CTRN survey record 2842338 puts the eaves of the standing tower at 31\.3 m/)
+    assert.match(note(wall).en, /pyramidal spire from the eaves to his 47 m/)
+  }
+  // 1997 and Today draw the standing tower on its 1808 outline (bell-towers.json, volumes).
+  for (const edition of [6, 7]) {
+    const [wall] = drawn('campanile-epfl1808-15819', edition)
+    assert.deepEqual([wall.height, wall.taper_rise, wall.height_source_id], [31.3, 15.7, '2842338'], eras[edition])
+    assert.match(note(wall).en, /No modern outline draws the standing tower/)
+  }
+})
+
+test('the standing towers measured by CTRN stand at their eaves, and Levi’s 81 m for San Polo is not used', () => {
+  for (const [gid, eaves] of [['15912', 27.42], ['15839', 28.73], ['15992', 25.42]]) {
+    for (let edition = 0; edition <= 5; edition++) {
+      for (const wall of parcelWalls(gid, edition)) {
+        assert.deepEqual([wall.height, grades(wall).slice(2, 5)], [eaves, 'CDD'], `${gid} ${eras[edition]}`)
+      }
+    }
+    for (const edition of [6, 7]) assert.equal(drawn(`campanile-epfl1808-${gid}`, edition)[0].height, eaves, gid)
+  }
+  assert.match(note(parcelWalls('15912', 0)[0]).en, /prints its height as 81 m, which the surveyed eaves do not support/)
+})
+
+test('San Bartolomeo’s tower is drawn in every edition, standing in for the earlier tower before 1846', () => {
+  for (let edition = 0; edition < eras.length; edition++) {
+    const [wall] = drawn('campanile-epfl1808-15886', edition)
+    assert.equal(wall.height, 32.48, eras[edition])
+    assert.equal(grades(wall), edition < 2 ? 'CDDDDC' : 'CCCDDC', eras[edition])
+    // The tower cites the enlargement of 1723–55 that ended with it, before as the change that followed and after as its date.
+    assert.equal(wall.event_ids, 'san-bartolomeo-rebuilt', eras[edition])
+  }
+  assert.match(note(drawn('campanile-epfl1808-15886', 0)[0]).en, /lower medieval bell tower with its spire/)
+})
+
+test('no bell tower is drawn twice: the 1808 parcel gives way to a drawn tower outline or model', () => {
+  for (const [gid, editions] of [['15766', [0, 1, 2, 3, 4, 5]], ['15987', [0, 1, 2, 3, 4, 5]], ['15929', [0, 1, 2, 3, 4, 5]],
+    ['15970', [2, 3, 4, 5]]]) {
+    for (const edition of editions) assert.deepEqual(parcelWalls(gid, edition), [], `${gid} ${eras[edition]}`)
+  }
+  // Before its outline is drawn, San Nicolò dei Mendicoli’s parcel stands for the tower, with height D.
+  for (const edition of [0, 1]) {
+    const [wall] = parcelWalls('15970', edition)
+    assert.deepEqual([wall.height, wall.height_grade], [27, 'D'])
+  }
+})
+
+test('Santa Ternita’s tower stands at the Gazzetta’s 22 m with height D until it fell', () => {
+  for (const edition of [0, 1, 2, 3]) {
+    const [wall] = parcelWalls('15776', edition)
+    assert.deepEqual([wall.height, grades(wall)], [22, 'CCDDDC'], eras[edition])
+    assert.match(note(wall).en, /halved many years before he wrote/)
+  }
+  for (const edition of [4, 5]) assert.deepEqual(parcelWalls('15776', edition), [])
+})
+
+test('every bell-tower outline carried back or standing in ends flat at its height, with the roof D', () => {
+  let checked = 0
+  for (const id of Object.keys(towers.outlines)) {
+    for (let edition = 0; edition <= 5; edition++) {
+      for (const wall of drawn(id, edition)) {
+        if (!['period-city-persisted', 'period-city-event', 'period-city-typology'].includes(wall.height_source)) continue
+        checked++
+        assert.equal(wall.gable_across_rise, 0, `${id} ${eras[edition]}`)
+        assert.equal(wall.roof_grade, 'D', `${id} ${eras[edition]}`)
+        assert.match(record(wall).notes.roof.en, /The tower’s cap or spire is not drawn/, id)
+      }
+    }
+  }
+  assert.ok(checked > 150, String(checked))
+  // Santa Sofia’s tower: its reduction is undated, so before Levi’s account of 1890 it stands in with height D.
+  for (const edition of [0, 1, 2, 3, 4]) {
+    assert.equal(grades(drawn('osm-20658830-2f13b6c0f723ed73', edition)[0]).slice(2, 5), 'DDD', eras[edition])
+  }
+  const [sofia] = drawn('osm-20658830-2f13b6c0f723ed73', 5)
+  assert.equal(grades(sofia).slice(2, 5), 'CDC')
+  assert.match(note(sofia).en, /a thirteenth-century turret a little over 18 m high/)
+})
+
+test('the church parcels say what their 1808 register entries list', () => {
+  const [chapel] = units('roof-epfl1808-15841-', 0)
+  assert.equal(chapel.height, 6.2)
+  assert.match(note(chapel).en, /chapel open to public worship dedicated to San Gerardo and part of a rental house on two floors/)
+  assert.match(note(chapel).en, /keeps its 1808 eaves estimate of 6\.2 m/)
+  assert.match(note(units('roof-epfl1808-15845-', 0)[0]).en, /the Oratorio del Cristo/)
+  assert.match(note(units('roof-epfl1808-15825-', 0)[0]).en, /taken as Santi Apostoli’s by its position/)
+  for (const wall of units('roof-epfl1808-15937-', 0)) assert.match(note(wall).en, /The register lists this parcel as oratory, not as a church alone/)
+})
+
+test('San Severo’s site stands in for the razed church, and the Scuola Dalmata’s outline is left open in 1500', () => {
+  for (const edition of [0, 1]) {
+    const [severo] = drawn('osm-66393180-280d4d832f960219', edition)
+    assert.deepEqual([severo.event_ids, grades(severo)], ['san-severo-demolished', 'CDDDDC'])
+    assert.match(note(severo).en, /razed in 1829 and the political prisons were built on its site/)
+  }
+  for (const id of ['roof-epfl1808-15773-', 'roof-epfl1808-9587-']) assert.deepEqual(units(id, 0), [], id)
+})
+
+test('San Bartolomeo’s kept wall says that most of it lies on shops, with its footprint D', () => {
+  for (const edition of [0, 1]) {
+    const [wall] = drawn('osm-19269990-7cb61851d9704e0f', edition)
+    assert.equal(grades(wall), 'CDCCCC')
+    assert.match(note(wall).en, /the rest lies on parcels the register lists as .*shop/)
+  }
+})
+
+test('the Zitelle cards credit FAI with the dome only and give the basis of every row', () => {
+  for (const id of ['giudecca-zitelle-church-body-ctrn-2813552', 'giudecca-zitelle-dome-drum-ctrn-2813380']) {
+    for (const edition of [1, 2, 6, 7]) {
+      const [wall] = drawn(id, edition)
+      const { note: text, notes } = record(wall)
+      assert.doesNotMatch(JSON.stringify(record(wall)), /lantern|lanterna/, id)
+      assert.doesNotMatch(text.it, /della chiesa della chiesa/, id)
+      assert.match(text.it, /\d,\d+ m/, id)
+      assert.match(notes.appearance.en, /period palette/, id)
+      assert.match(notes.date.en, /1581 and the consecration to 1588/, id)
+      for (const [locale, form] of [['en', 'Church volume from a survey record'], ['it', 'Volume di chiesa da un record del rilievo']]) {
+        assert.ok(featureCard(eras[edition], 'ordinary-building', locale, wall).includes(form), `${id} ${locale}`)
+      }
+    }
+  }
+  const outline = mask.gradeRecords.find(row => row.id === 'osm-19269850-175f98d4d669b13d')
+  assert.doesNotMatch(JSON.stringify(outline), /lantern|lanterna/)
+})
+
+test('the four outlines in Ughi’s Rio del Ponte Longo keep position and footprint D with his reading', () => {
+  for (const id of ['osm-19269850-89fd4452a691287d', 'osm-23828290-108befcf8539f3ab', 'osm-23828290-8b72f994b5325b2b',
+    'osm-23828290-abeec0aff2a0f53b']) {
+    assert.equal(mask.inRio[id], 'ponte-longo', id)
+    for (const edition of [0, 1]) {
+      const [wall] = drawn(id, edition)
+      assert.equal(grades(wall).slice(0, 2), 'DD', `${id} ${eras[edition]}`)
+      assert.match(record(wall).notes.position.en, /Rio del Ponte Longo near its mouth/, id)
+    }
+  }
+})
+
+test('the c. 1729 card of Santa Fosca gives Levi’s renewal and the last consecration of 1733', () => {
+  const [wall] = drawn('osm-19270230-c1337699f15b621a', 1)
+  assert.match(note(wall).en, /Levi \(1890, p\. 33\) dates a renewal to the end of the seventeenth century/)
+  assert.match(note(wall).en, /last consecration as 1733/)
+})

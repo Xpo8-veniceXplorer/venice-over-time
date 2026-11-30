@@ -22,6 +22,8 @@ const churchWallId = 'osm-1388414470-b4e983193cce910a'
 const tiles = [[12, 2188, 1466], [13, 4376, 2932], [14, 8752, 5865], [15, 17505, 11731], [16, 35011, 23463]]
 const editionIndex = evidenceEditionIds.indexOf(carminiEdition)
 const towerParts = /^osm-81804013[12]2-/
+// The flat top of the tower's roof mesh in c. 1729 and c. 1863.
+const FLAT_VERTICES = 24
 
 function tileFeatures([z, x, y]) {
   const bytes = readFileSync(new URL(`../public/city/tiles/${z}/${x}/${y}.pbf`, import.meta.url))
@@ -37,7 +39,12 @@ test('all five vector zooms and the pitched roofs retire only the 1846 tower sto
     const parts = features.filter(({ properties }) => towerParts.test(properties.building_id))
     assert.ok(parts.some(({ properties }) => properties.building_id === carminiDrawId))
     assert.ok(parts.every(part => !active(part, editionIndex)))
-    for (const index of [1, 3, 6, 7]) {
+    // From 1500 to 1913 the bell tower ends flat at its height under the citywide tower rule, with no house roof
+    // (data/period-city/bell-towers.json); 1997 and Today keep the generated roof.
+    for (const index of [1, 3]) {
+      assert.deepEqual(parts.filter(part => active(part, index)).map(part => part.properties.tier), ['wall'])
+    }
+    for (const index of [6, 7]) {
       assert.deepEqual(parts.filter(part => active(part, index)).map(part => part.properties.tier), ['wall', 'roof'])
     }
     const church = features.filter(feature => active(feature, editionIndex) && feature.properties.building_id === churchWallId)
@@ -55,8 +62,9 @@ test('all five vector zooms and the pitched roofs retire only the 1846 tower sto
   for (const index of [1, editionIndex, 3, 6, 7]) {
     const { positions, ridges } = roofscapeBuffers(batches, index, quantization)
     const towerVertices = values => values.filter((px, i) => i % 3 === 0 && isTowerVertex(px, values[i + 1], values[i + 2])).length
-    assert.equal(towerVertices(positions), index === editionIndex ? 0 : 90)
-    assert.equal(towerVertices(ridges) > 0, index !== editionIndex)
+    const flat = index === 1 || index === 3
+    assert.equal(towerVertices(positions), index === editionIndex ? 0 : flat ? FLAT_VERTICES : 90)
+    assert.equal(towerVertices(ridges) > 0, index !== editionIndex && !flat)
   }
 })
 
