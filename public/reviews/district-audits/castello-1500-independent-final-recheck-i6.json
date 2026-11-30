@@ -212,7 +212,7 @@
       "finding": "San Francesco della Vigna’s bell tower outline is drawn as part of the earlier church at 9 m, CCCCCC (record e51), whose card says the tower was begun only in 1543. San Francesco di Paola’s 24 m bell tower, which I6 keeps under the case san-francesco-di-paola-rebuilt because no source dated it, is carried back at its present height, CCCCCC (record c4), on the assumption that it persisted.",
       "source": "bake-i6-corrections.json entries[2], cases san-francesco-della-vigna-campanile-built (earlier in 1500) and san-francesco-di-paola-rebuilt (keep); round 1 review of PR #336 for San Francesco della Vigna, and the same cause for San Francesco di Paola",
       "fix": "None in I6; needs a re-bake (bakeCorrections[2]).",
-      "evidence": "Levi (1890), §52, p. 35, records at San Francesco della Vigna “un antico campanile stato colpito da un fulmine nel 1489” (Cicogna), rebuilt perhaps with the church and finished in 1581, so a tower stood in 1500 and its site does not belong to the earlier nave. Levi, §53, p. 36, says San Francesco di Paola’s “campanile primitivo era a punta”, as de’ Barbari’s view shows, and that the present one rises about 4 m above the roof, so the present tower is not the one that stood in 1500 and C on the assumption that it persisted overstates the evidence. In both cases a tower stood whose form no source gives, which is I6’s stand-in, as for Sant’Antonin.",
+      "evidence": "Levi (1890), §52, p. 35, records at San Francesco della Vigna “un antico campanile stato colpito da un fulmine nel 1489” (Cicogna), rebuilt perhaps with the church and finished in 1581, so a tower stood in 1500 and its site does not belong to the earlier nave. Levi, §53, p. 36, says San Francesco di Paola’s “campanile primitivo era a punta”, as de’ Barbari’s view shows, and that the present one rises about 4 m above the roof, so the present tower is not the one that stood in 1500 and C on the assumption that it persisted overstates the evidence. In both cases a tower stood whose height no source gives, which is I6’s stand-in, as for Sant’Antonin; at San Francesco della Vigna no source gives its form either, and at San Francesco di Paola Levi gives only that it was pointed.",
       "outcome": "fails"
     },
     {
@@ -359,7 +359,7 @@
         "roof"
       ],
       "finding": "The earlier churches of San Lorenzo and San Martino stand on their present outlines under the generic roof with footprint and roof C, but their pinned revisions describe San Lorenzo in de’ Barbari’s 1500 view as a smaller cross-plan church with a dome under a low pointed roof, and say Sansovino turned San Martino through ninety degrees onto a square plan.",
-      "change": "Grade the footprint and roof of these parts D and say on their cards how the earlier church differed (data/period-city/church-rebuilds.json, with grades for the earlier treatment), or draw San Lorenzo’s domed cross-plan church from de’ Barbari’s view.",
+      "change": "Grade the footprint and roof of these parts D and say on their cards how the earlier church differed, or draw San Lorenzo’s domed cross-plan church from de’ Barbari’s view. The grades need grade entries in data/period-city/church-rebuilds.json and an earlier treatment that honours them: scripts/period_city/bake.py, Carryback.earlier, now gives every attribute C and reads entry grades only for stand-ins.",
       "sources": [
         "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Lorenzo_(Venezia)&oldid=152614102",
         "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Martino_(Venezia%2C_Castello)&oldid=146813159"
@@ -383,7 +383,7 @@
         "appearance"
       ],
       "finding": "Levi (1890) records an older bell tower at San Francesco della Vigna, struck by lightning in 1489, and a pointed original tower at San Francesco di Paola, different from the present one. The bake draws the first site as part of the earlier nave and carries the second tower back at C as if it had persisted.",
-      "change": "Let both outlines stand in for the older towers with height D, as Sant’Antonin’s does (treatment standin for san-francesco-della-vigna-campanile-built; a standin entry for the San Francesco di Paola tower in place of its keep), citing Levi, §§52–53, pp. 35–36.",
+      "change": "Let both outlines stand in for the older towers, as Sant’Antonin’s does, with height, footprint, roof and appearance D (treatment standin for san-francesco-della-vigna-campanile-built, with grades as in sant-antonin-campanile-completed; a standin entry for the San Francesco di Paola tower in place of its keep), citing Levi, §§52–53, pp. 35–36. At San Francesco di Paola record on the card that de’ Barbari shows the earlier tower with a pointed spire, and draw a pointed roof or keep the generic roof graded D as a proxy.",
       "sources": [
         "https://archive.org/details/icampanilidivene00levi/page/n36/mode/1up",
         "https://archive.org/details/icampanilidivene00levi/page/n37/mode/1up",
