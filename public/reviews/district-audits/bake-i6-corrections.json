@@ -23,7 +23,7 @@
   "python": "3.13, shapely 2.2.0, pyproj 3.8.0, -B"
  },
  "causes": {
-  "church-rebuilds": "A church, tower, scuola or monument part that the bake would carry back in its present form to an edition before its dated construction or rebuilding (data/period-city/events.json) stands as the earlier church at 9 m, the nave eaves of the atlas church type, graded C; stands in at its present height with height D; or is left out, with the edition’s 1808 roof units kept off its footprint (data/period-city/church-rebuilds.json; scripts/period_city/bake.py, Carryback.kind and Carryback.earlier). Kept walls, bell towers listed under keep, and the editions after each event are unchanged.",
+  "church-rebuilds": "A church, tower, scuola or monument part that the bake would carry back in its present form, or that the storey rule keeps at its Today height, to an edition before its dated construction, rebuilding or restructuring (data/period-city/events.json) stands as the earlier church at 9 m, the nave eaves of the atlas church type, graded C; stands in at its present height with height D; or is left out. A left-out church or tower keeps the edition’s 1808 roof units off its whole present outline, and a church, bell-tower or chapel parcel lying mostly inside it does not stand. A kept wall at its Today height takes the earlier church’s height and record and keeps its own treatment (data/period-city/church-rebuilds.json; scripts/period_city/bake.py, Carryback.kind, Carryback.earlier, kept_pipeline and integrate_blocks). Bell towers listed under keep, and the editions after each event, are unchanged.",
   "giudecca-pool-wall": "A wall whose outline is an OpenStreetMap swimming pool is not drawn as a building (scripts/city-geography.py, SWIMMING_POOLS).",
   "lost-buildings-untraced": "A lost building with no traced footprint."
  },
@@ -38,62 +38,62 @@
     [
      "osm-1388025550-c18bd917c55a731f",
      "1500",
-     "9 m period-city-persisted CCCCCC c6",
-     "9 m period-city-event CCCCCC e11"
+     "9 m period-city-persisted CCCCCC c6 [573 m²]",
+     "9 m period-city-event CCCCCC e13 [573 m²]"
     ],
     [
      "osm-20658830-e4c9f9549f2dee86",
      "1500",
-     "20 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e11"
+     "20 m period-city-persisted CCCCCC c1 [75 m²]",
+     "9 m period-city-event CCCCCC e13 [75 m²]"
     ],
     [
      "osm-23733090-908df9b0b49c7bc1",
      "1500",
-     "12.59 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e11"
+     "12.59 m period-city-persisted CCCCCC c0 [44 m²]",
+     "9 m period-city-event CCCCCC e13 [44 m²]"
     ],
     [
      "osm-8134032532-09f6cd997ab59d05",
      "1500",
-     "26 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e11"
+     "26 m period-city-persisted CCCCCC c1 [21 m²]",
+     "9 m period-city-event CCCCCC e13 [21 m²]"
     ],
     [
      "osm-1388006700-1e515ed130c061b1",
      "1500",
-     "17 m period-city-persisted CCCCCC c2 (gable roof 1.0 m)",
-     "9 m period-city-event CCCCCC e5"
+     "17 m period-city-persisted CCCCCC c2 (gable roof 1.0 m) [67 m²]",
+     "9 m period-city-event CCCCCC e6 [67 m²]"
     ],
     [
      "osm-1388006700-9261f844c53d17e2",
      "1500",
-     "14.92 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e5"
+     "14.92 m period-city-persisted CCCCCC c0 [48 m²]",
+     "9 m period-city-event CCCCCC e6 [48 m²]"
     ],
     [
      "osm-20658830-6233f76d6269df18",
      "1500",
-     "11.7 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e5"
+     "11.7 m period-city-persisted CCCCCC c0 [93 m²]",
+     "9 m period-city-event CCCCCC e6 [93 m²]"
     ],
     [
      "osm-20658830-86ea6a13a786cba9",
      "1500",
-     "16.95 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e5"
+     "16.95 m period-city-persisted CCCCCC c0 [166 m²]",
+     "9 m period-city-event CCCCCC e6 [166 m²]"
     ],
     [
      "osm-21069800-8400ab0c3f7a4b62",
      "1500",
-     "9 m period-city-persisted CCCCCC c15",
-     "9 m period-city-event CCCCCC e5"
+     "9 m period-city-persisted CCCCCC c15 [159 m²]",
+     "9 m period-city-event CCCCCC e6 [159 m²]"
     ],
     [
      "osm-8134186892-3a828ee0f0113413",
      "1500",
-     "21 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e5"
+     "21 m period-city-persisted CCCCCC c1 [50 m²]",
+     "9 m period-city-event CCCCCC e6 [50 m²]"
     ]
    ]
   },
@@ -107,68 +107,104 @@
     [
      "osm-1388008450-59c22f88965268a4",
      "1500",
-     "18 m period-city-persisted CCCCCC c3 (gable roof 3.0 m)",
+     "18 m period-city-persisted CCCCCC c3 (gable roof 3.0 m) [304 m²]",
      "absent"
     ],
     [
      "osm-8146217882-06325432c85e1012",
      "1500",
-     "28 m period-city-persisted CCCCCC c1",
+     "28 m period-city-persisted CCCCCC c1 [99 m²]",
      "absent"
     ],
     [
      "osm-19269730-2195750615238f49",
      "1500",
-     "8.26 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e24"
+     "8.26 m period-city-persisted CCCCCC c0 [42 m²]",
+     "9 m period-city-event CCCCCC e29 [42 m²]"
     ],
     [
      "osm-8146268370-0d807a15524e6f1a",
      "1500",
-     "8.83 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e24"
+     "8.83 m period-city-persisted CCCCCC c0 [319 m²]",
+     "9 m period-city-event CCCCCC e29 [319 m²]"
     ],
     [
      "osm-8146268370-efcb2c4c6a788de1",
      "1500",
-     "15.5 m period-city-persisted CCCCCC c18 (hip roof 0.5 m)",
-     "9 m period-city-event CCCCCC e24"
+     "15.5 m period-city-persisted CCCCCC c18 (hip roof 0.5 m) [69 m²]",
+     "9 m period-city-event CCCCCC e29 [69 m²]"
     ],
     [
      "osm-4308969490-7e4b023a247566f0",
      "1500–c1729",
-     "30 m period-city-persisted CCCCCC c1",
-     "30 m period-city-event CDDDDC e35"
+     "30 m period-city-persisted CCCCCC c1 [32 m²]",
+     "30 m period-city-event CDDDDC e43 [32 m²]"
     ],
     [
      "osm-1388025550-1bf96009963acad7",
      "1500–c1729",
-     "23 m period-city-persisted CCCCCC c4",
+     "23 m period-city-persisted CCCCCC c4 [48 m²]",
      "absent"
     ],
     [
      "osm-176512910-bf6d2e6eb798252d",
      "1500–c1729",
-     "20 m period-city-persisted CCCCCC c10 (gable roof 5.0 m)",
+     "20 m period-city-persisted CCCCCC c10 (gable roof 5.0 m) [246 m²]",
      "absent"
     ],
     [
      "osm-19270180-0c0595aa70623ce8",
      "1500–c1729",
-     "24 m period-city-persisted CCCCCC c1",
+     "24 m period-city-persisted CCCCCC c1 [93 m²]",
      "absent"
     ],
     [
      "osm-8147253520-8a90301a449e7f14",
      "1500–c1729",
-     "23 m period-city-persisted CCCCCC c1",
+     "23 m period-city-persisted CCCCCC c1 [146 m²]",
      "absent"
     ],
     [
      "osm-8147253520-a9faac01ad3dbda2",
      "1500–c1729",
-     "17.9 m period-city-persisted CCCCCC c0",
+     "17.9 m period-city-persisted CCCCCC c0 [109 m²]",
      "absent"
+    ],
+    [
+     "roof-epfl1808-15754-way-3138-block-2ee44d521aa84fe8",
+     "1500",
+     "9.3 m period-city-blocks CCCCCC b23 [42 m²]",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-15754-way-3138-block-2ee44d521aa84fe8",
+     "c1729",
+     "9.3 m period-city-blocks CCCCCC b68 [42 m²]",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-15754-way-3216-block-2ee44d521aa84fe8",
+     "1500",
+     "12.4 m period-city-blocks CCCCCC b23 [233 m²]",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-15754-way-3216-block-2ee44d521aa84fe8",
+     "c1729",
+     "12.4 m period-city-blocks CCCCCC b68 [233 m²]",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-15755-block-2ee44d521aa84fe8",
+     "1500",
+     "9.3 m period-city-blocks CCCCCC b12 [1612 m²]",
+     "9.3 m period-city-blocks CCCCCC b12 [1609 m²]"
+    ],
+    [
+     "roof-epfl1808-15755-block-2ee44d521aa84fe8",
+     "c1729",
+     "12.4 m period-city-blocks CCCCCC b61 [1612 m²]",
+     "12.4 m period-city-blocks CCCCCC b61 [1609 m²]"
     ]
    ]
   },
@@ -177,907 +213,1135 @@
    "entry": "citywide sweep",
    "cause": "church-rebuilds",
    "outcome": "applied",
-   "detail": "Every other church, tower and scuola that the bake carried back in its present form to an edition before its dated construction or rebuilding, by event (see cases); the cases that hold are listed under holds.",
+   "detail": "Every other church, tower and scuola that the bake carried back in its present form to an edition before its dated construction, rebuilding or restructuring, by event (see cases), including those the first review round of PR #333 found: San Canciano, the Carmini chancel, San Rocco and its dome, San Biagio, San Giacomo di Rialto, the Santo Stefano tower, Santa Sofia, San Samuele and Santa Maria del Giglio. The cases that hold are listed under holds.",
    "changes": [
     [
      "osm-1388438570-08f92d28b0e6a782",
      "1500",
-     "13.68 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e17"
+     "13.68 m period-city-persisted CCCCCC c0 [160 m²]",
+     "9 m period-city-event CCCCCC e22 [160 m²]"
     ],
     [
      "osm-1388438570-a80649499bea3733",
      "1500",
-     "13.68 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e17"
+     "13.68 m period-city-persisted CCCCCC c0 [124 m²]",
+     "9 m period-city-event CCCCCC e22 [124 m²]"
     ],
     [
      "osm-1388438570-ec16f7a33c05ef6b",
      "1500",
-     "13.68 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e17"
+     "13.68 m period-city-persisted CCCCCC c0 [123 m²]",
+     "9 m period-city-event CCCCCC e22 [123 m²]"
     ],
     [
      "osm-23758210-03849a2de467bf7d",
      "1500",
-     "28.82 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e17"
+     "28.82 m period-city-persisted CCCCCC c0 [35 m²]",
+     "9 m period-city-event CCCCCC e22 [35 m²]"
     ],
     [
      "osm-23758210-8fcc7be92bcb35df",
      "1500",
-     "13.68 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e17"
+     "13.68 m period-city-persisted CCCCCC c0 [36 m²]",
+     "9 m period-city-event CCCCCC e22 [36 m²]"
     ],
     [
      "osm-42141070-0617661db22f3215",
      "1500",
-     "22 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e17"
+     "22 m period-city-persisted CCCCCC c1 [125 m²]",
+     "9 m period-city-event CCCCCC e22 [125 m²]"
     ],
     [
      "osm-42141070-0b69f7141a6ec391",
      "1500",
-     "22 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e17"
+     "22 m period-city-persisted CCCCCC c1 [125 m²]",
+     "9 m period-city-event CCCCCC e22 [125 m²]"
     ],
     [
      "osm-42141070-b183cf376b965c97",
      "1500",
-     "22 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e17"
+     "22 m period-city-persisted CCCCCC c1 [74 m²]",
+     "9 m period-city-event CCCCCC e22 [74 m²]"
     ],
     [
      "osm-42141070-c54ee043a87d54bd",
      "1500",
-     "20.76 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e17"
+     "20.76 m period-city-persisted CCCCCC c0 [237 m²]",
+     "9 m period-city-event CCCCCC e22 [237 m²]"
     ],
     [
      "osm-560545670-69cd943b6331cc0b",
      "1500",
-     "13.92 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e17"
+     "13.92 m period-city-persisted CCCCCC c0 [57 m²]",
+     "9 m period-city-event CCCCCC e22 [57 m²]"
     ],
     [
      "osm-8180401322-029202a202400220",
      "1500",
-     "46 m period-city-persisted CCCCCC c4",
-     "46 m period-city-event CDDDDC e41"
+     "46 m period-city-persisted CCCCCC c4 [28 m²]",
+     "46 m period-city-event CDDDDC e52 [28 m²]"
+    ],
+    [
+     "osm-1388437500-251656516714aac4",
+     "1500",
+     "20 m period-city-persisted CCCCCC c4 [50 m²]",
+     "9 m period-city-event CCCCCC e19 [50 m²]"
     ],
     [
      "osm-18047380-e799633a24a37e40",
      "1500",
-     "11.12 m period-city-persisted CCCCCC c0",
+     "11.12 m period-city-persisted CCCCCC c0 [113 m²]",
      "absent"
+    ],
+    [
+     "roof-epfl1808-15994-block-a89e4c14a53075c3",
+     "1500",
+     "9.3 m period-city-blocks CCCCCC b23 [80 m²]",
+     "9.3 m period-city-blocks CCCCCC b23 [77 m²]"
+    ],
+    [
+     "roof-epfl1808-15995-block-a89e4c14a53075c3",
+     "1500",
+     "9.3 m period-city-blocks CCCCCC b12 [1471 m²]",
+     "9.3 m period-city-blocks CCCCCC b12 [1470 m²]"
     ],
     [
      "osm-1388006700-01534c03730679b8",
      "1500–c1729",
-     "13.68 m period-city-persisted CCCCCC c0",
+     "13.68 m period-city-persisted CCCCCC c0 [24 m²]",
      "absent"
     ],
     [
      "osm-1388006700-c4062ad48b74eeee",
      "1500–c1729",
-     "13.68 m period-city-persisted CCCCCC c0",
+     "13.68 m period-city-persisted CCCCCC c0 [24 m²]",
      "absent"
     ],
     [
      "osm-176512910-fc945a958ad8ede7",
      "1500–c1729",
-     "25 m period-city-persisted CCCCCC c1",
+     "25 m period-city-persisted CCCCCC c1 [564 m²]",
      "absent"
     ],
     [
      "osm-19270180-100e3be1f8e4deff",
      "1500–c1729",
-     "24 m period-city-persisted CCCCCC c1",
+     "24 m period-city-persisted CCCCCC c1 [43 m²]",
      "absent"
     ],
     [
      "osm-19270180-60d6d8401cc9d848",
      "1500–c1729",
-     "22.35 m period-city-persisted CCCCCC c8",
+     "22.35 m period-city-persisted CCCCCC c8 [46 m²]",
      "absent"
     ],
     [
      "osm-19270180-6b6b158893c1a3d4",
      "1500–c1729",
-     "24 m period-city-persisted CCCCCC c1",
+     "24 m period-city-persisted CCCCCC c1 [41 m²]",
      "absent"
     ],
     [
      "osm-19270180-ad465e21f5083172",
      "1500–c1729",
-     "22.49 m period-city-persisted CCCCCC c0",
+     "22.49 m period-city-persisted CCCCCC c0 [49 m²]",
      "absent"
     ],
     [
      "osm-19270180-bbe5a18885c1b735",
      "1500–c1729",
-     "24 m period-city-persisted CCCCCC c1",
+     "24 m period-city-persisted CCCCCC c1 [20 m²]",
      "absent"
     ],
     [
      "osm-19270180-f8fcbad13acb8e48",
      "1500–c1729",
-     "24 m period-city-persisted CCCCCC c1",
+     "24 m period-city-persisted CCCCCC c1 [79 m²]",
      "absent"
     ],
     [
      "osm-19270180-fdbaaa04444e2b1c",
      "1500–c1729",
-     "24 m period-city-persisted CCCCCC c1",
+     "24 m period-city-persisted CCCCCC c1 [25 m²]",
      "absent"
     ],
     [
      "osm-4310035210-6881c5498d26d78f",
      "1500–c1729",
-     "30 m period-city-persisted CCCCCC c1",
+     "30 m period-city-persisted CCCCCC c1 [94 m²]",
      "absent"
+    ],
+    [
+     "roof-epfl1808-16001-block-d0d0d859ec336d0a",
+     "1500",
+     "9.3 m period-city-blocks CCCCCC b51 [2794 m²]",
+     "9.3 m period-city-blocks CCCCCC b51 [2732 m²]"
+    ],
+    [
+     "roof-epfl1808-16001-block-d0d0d859ec336d0a",
+     "c1729",
+     "12.4 m period-city-blocks CCCCCC b61 [2794 m²]",
+     "12.4 m period-city-blocks CCCCCC b61 [2732 m²]"
     ],
     [
      "osm-1388003650-daa1096e909e5f63",
      "1500–c1729",
-     "9 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e3"
+     "9 m period-city-persisted CCCCCC c1 [59 m²]",
+     "9 m period-city-event CCCCCC e3 [59 m²]"
     ],
     [
      "osm-20658830-8b825ff095c0f43f",
      "1500–c1729",
-     "20 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e3"
+     "20 m period-city-persisted CCCCCC c1 [202 m²]",
+     "9 m period-city-event CCCCCC e3 [202 m²]"
     ],
     [
      "osm-21069800-a32ee333138d3c06",
      "1500–c1729",
-     "11.46 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e3"
+     "11.46 m period-city-persisted CCCCCC c0 [38 m²]",
+     "9 m period-city-event CCCCCC e3 [38 m²]"
     ],
     [
      "osm-19270230-6755f1b49add9b8c",
      "1500",
-     "13.31 m period-city-persisted CCCCCC c0",
+     "13.31 m period-city-persisted CCCCCC c0 [392 m²]",
      "absent"
     ],
     [
      "osm-4492680980-0a4ffebbfb020eaa",
      "1500",
-     "17 m period-city-persisted CCCCCC c1",
+     "17 m period-city-persisted CCCCCC c1 [38 m²]",
      "absent"
+    ],
+    [
+     "roof-epfl1808-15745-block-e62479f650889e81",
+     "1500",
+     "15.5 m period-city-blocks CCCCCC b11 [2106 m²]",
+     "15.5 m period-city-blocks CCCCCC b11 [2100 m²]"
     ],
     [
      "osm-1388437500-dd21cbd1034042b2",
      "1500–c1729",
-     "20 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e16"
+     "20 m period-city-persisted CCCCCC c1 [64 m²]",
+     "9 m period-city-event CCCCCC e21 [64 m²]"
     ],
     [
      "osm-42141070-e81d1202bd8a553a",
      "1500–c1729",
-     "22 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e16"
+     "22 m period-city-persisted CCCCCC c1 [644 m²]",
+     "9 m period-city-event CCCCCC e21 [644 m²]"
     ],
     [
      "osm-560545670-5f102920968e6354",
      "1500–c1729",
-     "10.16 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e16"
+     "10.16 m period-city-persisted CCCCCC c0 [45 m²]",
+     "9 m period-city-event CCCCCC e21 [45 m²]"
     ],
     [
      "osm-1388006700-23c82af9fe860342",
      "1500–c1729",
-     "15.42 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e6"
+     "15.42 m period-city-persisted CCCCCC c0 [144 m²]",
+     "9 m period-city-event CCCCCC e7 [144 m²]"
     ],
     [
      "osm-1388006700-514d81f0c66d720e",
      "1500–c1729",
-     "21.81 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e6"
+     "21.81 m period-city-persisted CCCCCC c0 [39 m²]",
+     "9 m period-city-event CCCCCC e7 [39 m²]"
     ],
     [
      "osm-1388006700-7693dc95c7ec6d5b",
      "1500–c1729",
-     "4.47 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e6"
+     "4.47 m period-city-persisted CCCCCC c0 [40 m²]",
+     "9 m period-city-event CCCCCC e7 [40 m²]"
     ],
     [
      "osm-1388006700-df78b5f6d1228953",
      "1500–c1729",
-     "18 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e6"
+     "18 m period-city-persisted CCCCCC c1 [33 m²]",
+     "9 m period-city-event CCCCCC e7 [33 m²]"
     ],
     [
      "osm-19270180-df9239d4917c6bc9",
      "1500–c1729",
-     "24 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e6"
+     "24 m period-city-persisted CCCCCC c1 [54 m²]",
+     "9 m period-city-event CCCCCC e7 [54 m²]"
     ],
     [
      "osm-19270040-0a2480f3a408ed53",
      "1500",
-     "12 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e28"
+     "12 m period-city-persisted CCCCCC c1 [21 m²]",
+     "9 m period-city-event CCCCCC e35 [21 m²]"
     ],
     [
      "osm-23733090-f7581f902bafbea2",
      "1500",
-     "14.14 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e28"
+     "14.14 m period-city-persisted CCCCCC c0 [205 m²]",
+     "9 m period-city-event CCCCCC e35 [205 m²]"
+    ],
+    [
+     "osm-1388013580-48872e08ff5d392e",
+     "1500–c1729",
+     "15.67 m period-city-persisted CCCCCC c0 [450 m²]",
+     "9 m period-city-event CCCCCC e12 [450 m²]"
+    ],
+    [
+     "osm-1388006700-0fafba4055cbb96f",
+     "1500–c1729",
+     "9.94 m period-city-persisted CCCCCC c0 [33 m²]",
+     "9 m period-city-event CCCCCC e5 [33 m²]"
+    ],
+    [
+     "osm-19270040-85106279bfcba219",
+     "1500–c1729",
+     "12 m period-city-persisted CCCCCC c1 [20 m²]",
+     "9 m period-city-event CCCCCC e5 [20 m²]"
+    ],
+    [
+     "osm-20223010-6acf68f2ee728ea3",
+     "1500–c1729",
+     "10.95 m period-city-persisted CCCCCC c0 [225 m²]",
+     "9 m period-city-event CCCCCC e5 [225 m²]"
     ],
     [
      "osm-19269730-1c789dc784a60408",
      "1500",
-     "13.68 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e23"
+     "13.68 m period-city-persisted CCCCCC c0 [471 m²]",
+     "9 m period-city-event CCCCCC e28 [471 m²]"
     ],
     [
      "osm-8148715072-00bd6c47ff5b96f4",
      "1500",
-     "75 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e40"
+     "75 m period-city-persisted CCCCCC c1 [49 m²]",
+     "9 m period-city-event CCCCCC e51 [49 m²]"
     ],
     [
      "osm-19270180-05d198e5baca1903",
      "1500",
-     "24 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e29"
+     "24 m period-city-persisted CCCCCC c1 [887 m²]",
+     "9 m period-city-event CCCCCC e36 [887 m²]"
     ],
     [
      "osm-20658830-9ee7c5e5dddcbdc8",
      "1500",
-     "11.58 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e29"
+     "11.58 m period-city-persisted CCCCCC c0 [825 m²]",
+     "9 m period-city-event CCCCCC e36 [825 m²]"
     ],
     [
      "osm-20717560-6f1ee1e060f70ed5",
      "1500",
-     "16.81 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e29"
+     "16.81 m period-city-persisted CCCCCC c0 [343 m²]",
+     "9 m period-city-event CCCCCC e36 [343 m²]"
     ],
     [
      "osm-66393180-2fd0bdf890b6ba8a",
      "1500",
-     "11.91 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e29"
+     "11.91 m period-city-persisted CCCCCC c0 [42 m²]",
+     "9 m period-city-event CCCCCC e36 [42 m²]"
     ],
     [
      "osm-8201913272-c7f36ff22039708b",
      "1500",
-     "20 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e42"
+     "20 m period-city-persisted CCCCCC c1 [449 m²]",
+     "9 m period-city-event CCCCCC e53 [449 m²]"
     ],
     [
      "osm-19269730-d674a23deaa554a0",
      "1500",
-     "6.01 m period-city-persisted CCCCCC c0",
+     "6.01 m period-city-persisted CCCCCC c0 [109 m²]",
      "absent"
     ],
     [
      "osm-1388438570-094b99d10c83be2b",
      "1500–c1729",
-     "11.46 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e18"
+     "11.46 m period-city-persisted CCCCCC c0 [79 m²]",
+     "9 m period-city-event CCCCCC e23 [79 m²]"
     ],
     [
      "osm-1388438570-9e09b6bef728d926",
      "1500–c1729",
-     "9.28 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e18"
+     "9.28 m period-city-persisted CCCCCC c0 [356 m²]",
+     "9 m period-city-event CCCCCC e23 [356 m²]"
     ],
     [
      "osm-1388438570-a4492a8291ce3a87",
      "1500–c1729",
-     "16.54 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e18"
+     "16.54 m period-city-persisted CCCCCC c0 [411 m²]",
+     "9 m period-city-event CCCCCC e23 [411 m²]"
     ],
     [
      "osm-1388438570-f01e3d5e4d884675",
      "1500–c1729",
-     "11.46 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e18"
+     "11.46 m period-city-persisted CCCCCC c0 [72 m²]",
+     "9 m period-city-event CCCCCC e23 [72 m²]"
     ],
     [
      "osm-23757980-bff3c35153824ed4",
      "1500–c1729",
-     "15.91 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e18"
+     "15.91 m period-city-persisted CCCCCC c0 [180 m²]",
+     "9 m period-city-event CCCCCC e23 [180 m²]"
     ],
     [
      "osm-23757980-efa7dc2f3ff355a4",
      "1500–c1729",
-     "11.46 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e18"
+     "11.46 m period-city-persisted CCCCCC c0 [19 m²]",
+     "9 m period-city-event CCCCCC e23 [19 m²]"
     ],
     [
      "osm-560545670-28e159c94f7aa91f",
      "1500–c1729",
-     "11.46 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e18"
+     "11.46 m period-city-persisted CCCCCC c0 [74 m²]",
+     "9 m period-city-event CCCCCC e23 [74 m²]"
     ],
     [
      "osm-560545670-3e98f239776bc09e",
      "1500–c1729",
-     "11.46 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e18"
+     "11.46 m period-city-persisted CCCCCC c0 [54 m²]",
+     "9 m period-city-event CCCCCC e23 [54 m²]"
     ],
     [
      "osm-560545670-cb4c2e8dd4719353",
      "1500–c1729",
-     "11.46 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e18"
+     "11.46 m period-city-persisted CCCCCC c0 [54 m²]",
+     "9 m period-city-event CCCCCC e23 [54 m²]"
     ],
     [
      "osm-560545670-f6c0dd0a45244a4d",
      "1500–c1729",
-     "11.46 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e18"
+     "11.46 m period-city-persisted CCCCCC c0 [21 m²]",
+     "9 m period-city-event CCCCCC e23 [21 m²]"
     ],
     [
      "osm-8158546642-a39f496389bde33d",
      "1500–c1729",
-     "35 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e18"
+     "35 m period-city-persisted CCCCCC c1 [131 m²]",
+     "9 m period-city-event CCCCCC e23 [131 m²]"
     ],
     [
      "osm-8158546910-25947115b8edbbc4",
      "1500–c1729",
-     "28 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e18"
+     "28 m period-city-persisted CCCCCC c1 [63 m²]",
+     "9 m period-city-event CCCCCC e23 [63 m²]"
     ],
     [
      "osm-8158546910-279bbc2ac400d567",
      "1500–c1729",
-     "28 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e18"
+     "28 m period-city-persisted CCCCCC c1 [62 m²]",
+     "9 m period-city-event CCCCCC e23 [62 m²]"
     ],
     [
      "osm-8158546910-2ef31744a0d1f477",
      "1500–c1729",
-     "15.12 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e18"
+     "15.12 m period-city-persisted CCCCCC c0 [75 m²]",
+     "9 m period-city-event CCCCCC e23 [75 m²]"
     ],
     [
      "osm-8158546910-4ba142f332fd5cd9",
      "1500–c1729",
-     "28 m period-city-persisted CCCCCC c4",
-     "9 m period-city-event CCCCCC e18"
+     "28 m period-city-persisted CCCCCC c4 [75 m²]",
+     "9 m period-city-event CCCCCC e23 [75 m²]"
     ],
     [
      "osm-8158546910-6b7adfbc159847f9",
      "1500–c1729",
-     "17.42 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e18"
+     "17.42 m period-city-persisted CCCCCC c0 [77 m²]",
+     "9 m period-city-event CCCCCC e23 [77 m²]"
     ],
     [
      "osm-8158546910-70c04e93bb9a8675",
      "1500–c1729",
-     "28 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e18"
+     "28 m period-city-persisted CCCCCC c1 [58 m²]",
+     "9 m period-city-event CCCCCC e23 [58 m²]"
     ],
     [
      "osm-8158546910-7716514f02ce6340",
      "1500–c1729",
-     "15.92 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e18"
+     "15.92 m period-city-persisted CCCCCC c0 [75 m²]",
+     "9 m period-city-event CCCCCC e23 [75 m²]"
     ],
     [
      "osm-8158546910-d81e5ecd2cfc71ce",
      "1500–c1729",
-     "28 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e18"
+     "28 m period-city-persisted CCCCCC c1 [58 m²]",
+     "9 m period-city-event CCCCCC e23 [58 m²]"
+    ],
+    [
+     "osm-20223010-e052f24780c30191",
+     "1500",
+     "13.5 m period-city-persisted CCCCCC c12 (gable roof 1.5 m) [20 m²]",
+     "9 m period-city-event CCCCCC e40 [20 m²]"
+    ],
+    [
+     "osm-20717560-86aa7525803ae7fc",
+     "1500",
+     "13.31 m period-city-kept CCCCCC c27 [28 m²]",
+     "9 m period-city-kept CCCCCC e40 [28 m²]"
     ],
     [
      "osm-23733090-e6df7a7a871ea99b",
      "1500",
-     "9.85 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e34"
+     "9.85 m period-city-persisted CCCCCC c0 [381 m²]",
+     "9 m period-city-event CCCCCC e42 [381 m²]"
     ],
     [
      "osm-1388037940-0405fc2f9fe0a4f2",
      "1500",
-     "30 m period-city-persisted CCCCCC c1",
+     "30 m period-city-persisted CCCCCC c1 [30 m²]",
      "absent"
+    ],
+    [
+     "roof-epfl1808-15739-way-13499-block-3283283ab90f3d3e",
+     "1500",
+     "6.2 m period-city-blocks CCCCCC b24 [20 m²]",
+     "6.2 m period-city-blocks CCCCCC b24 [19 m²]"
     ],
     [
      "osm-1388003650-6d4bc59b3a524acc",
      "1500",
-     "5.78 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e2"
+     "5.78 m period-city-persisted CCCCCC c0 [62 m²]",
+     "9 m period-city-event CCCCCC e2 [62 m²]"
     ],
     [
      "osm-19269990-145fcf2e24038fb4",
      "1500",
-     "8.45 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e2"
+     "8.45 m period-city-persisted CCCCCC c0 [131 m²]",
+     "9 m period-city-event CCCCCC e2 [131 m²]"
     ],
     [
      "osm-19269990-82220044770e4996",
      "1500",
-     "11.91 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e2"
+     "11.91 m period-city-persisted CCCCCC c0 [127 m²]",
+     "9 m period-city-event CCCCCC e2 [127 m²]"
     ],
     [
      "osm-21069800-541e9bfcce813cd4",
      "1500",
-     "6.07 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e2"
+     "6.07 m period-city-persisted CCCCCC c0 [59 m²]",
+     "9 m period-city-event CCCCCC e2 [59 m²]"
     ],
     [
      "osm-23733090-3425befb6244493d",
      "1500",
-     "13.37 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e2"
+     "13.37 m period-city-persisted CCCCCC c0 [259 m²]",
+     "9 m period-city-event CCCCCC e2 [259 m²]"
     ],
     [
      "osm-8147499090-531b1177c8f62fe5",
      "1500",
-     "10.48 m period-city-persisted CCCCCC c0",
+     "10.48 m period-city-persisted CCCCCC c0 [43 m²]",
      "absent"
     ],
     [
      "osm-8147499120-a7a9c09287ac1c6b",
      "1500",
-     "20 m period-city-persisted CCCCCC c1",
+     "20 m period-city-persisted CCCCCC c1 [611 m²]",
      "absent"
     ],
     [
      "osm-8201732422-076d2bbf557a21c6",
      "1500",
-     "16.21 m period-city-persisted CCCCCC c0",
+     "16.21 m period-city-persisted CCCCCC c0 [30 m²]",
      "absent"
     ],
     [
      "osm-8201732432-fd9e7b935c08c65e",
      "1500",
-     "17.36 m period-city-persisted CCCCCC c0",
+     "17.36 m period-city-persisted CCCCCC c0 [72 m²]",
      "absent"
+    ],
+    [
+     "roof-epfl1808-15793-way-143-block-bcf4f1e435781cc7",
+     "1500",
+     "9.3 m period-city-blocks CCCCCC b23 [83 m²]",
+     "9.3 m period-city-blocks CCCCCC b23 [81 m²]"
+    ],
+    [
+     "roof-epfl1808-15794-block-bcf4f1e435781cc7",
+     "1500",
+     "9.3 m period-city-blocks CCCCCC b14 [2970 m²]",
+     "9.3 m period-city-blocks CCCCCC b14 [2968 m²]"
     ],
     [
      "osm-1388413080-a043f9a8ad293f76",
      "1500–c1729",
-     "12.78 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e13"
+     "12.78 m period-city-persisted CCCCCC c0 [306 m²]",
+     "9 m period-city-event CCCCCC e15 [306 m²]"
     ],
     [
      "osm-560545670-ca9466a591844e30",
      "1500–c1729",
-     "11.46 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e13"
+     "11.46 m period-city-persisted CCCCCC c0 [28 m²]",
+     "9 m period-city-event CCCCCC e15 [28 m²]"
     ],
     [
      "osm-19270230-b1b74a4b85249f89",
      "1500–c1729",
-     "14.61 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e30"
+     "14.61 m period-city-persisted CCCCCC c0 [33 m²]",
+     "9 m period-city-event CCCCCC e37 [33 m²]"
     ],
     [
      "osm-20717560-100a0b6442de1661",
      "1500–c1729",
-     "20.67 m period-city-persisted CCCCCC c8",
-     "9 m period-city-event CCCCCC e30"
+     "20.67 m period-city-persisted CCCCCC c8 [30 m²]",
+     "9 m period-city-event CCCCCC e37 [30 m²]"
     ],
     [
      "osm-4492680980-958ec7d4c8699d94",
      "1500–c1729",
-     "10.85 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e30"
+     "10.85 m period-city-persisted CCCCCC c0 [434 m²]",
+     "9 m period-city-event CCCCCC e37 [434 m²]"
     ],
     [
      "osm-8145948922-b8f40a98ecf9bc86",
      "1500",
-     "31 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e39"
+     "31 m period-city-persisted CCCCCC c1 [1334 m²]",
+     "9 m period-city-event CCCCCC e50 [1334 m²]"
     ],
     [
      "osm-18041640-5b88d0454a0644c4",
      "1500",
-     "17.16 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e20"
+     "17.16 m period-city-persisted CCCCCC c0 [382 m²]",
+     "9 m period-city-event CCCCCC e25 [382 m²]"
     ],
     [
      "osm-1388003650-eb77f12c87d9143e",
      "1500–c1729",
-     "11.46 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e4"
+     "11.46 m period-city-persisted CCCCCC c0 [34 m²]",
+     "9 m period-city-event CCCCCC e4 [34 m²]"
     ],
     [
      "osm-1388008450-6c17ff8955fed05a",
      "1500–c1729",
-     "21 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e4"
+     "21 m period-city-persisted CCCCCC c1 [582 m²]",
+     "9 m period-city-event CCCCCC e4 [582 m²]"
     ],
     [
      "osm-1388006700-590ac6451dbe2f15",
      "1500",
-     "11.91 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e7"
+     "11.91 m period-city-persisted CCCCCC c0 [29 m²]",
+     "9 m period-city-event CCCCCC e8 [29 m²]"
     ],
     [
      "osm-1388006700-ee54a549a634b027",
      "1500",
-     "11.91 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e7"
+     "11.91 m period-city-persisted CCCCCC c0 [40 m²]",
+     "9 m period-city-event CCCCCC e8 [40 m²]"
     ],
     [
      "osm-20658830-73ddcff09fdc446c",
      "1500",
-     "20 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e7"
+     "20 m period-city-persisted CCCCCC c1 [177 m²]",
+     "9 m period-city-event CCCCCC e8 [177 m²]"
     ],
     [
      "osm-8147499120-57df836c1b4c2155",
      "1500",
-     "17.25 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e7"
+     "17.25 m period-city-persisted CCCCCC c0 [174 m²]",
+     "9 m period-city-event CCCCCC e8 [174 m²]"
     ],
     [
      "osm-8147499130-7c7aa670f1d7d8ca",
      "1500",
-     "7.96 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e7"
+     "7.96 m period-city-persisted CCCCCC c0 [32 m²]",
+     "9 m period-city-event CCCCCC e8 [32 m²]"
     ],
     [
      "osm-8147499130-f7b744903fc020af",
      "1500",
-     "11.91 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e7"
+     "11.91 m period-city-persisted CCCCCC c0 [53 m²]",
+     "9 m period-city-event CCCCCC e8 [53 m²]"
     ],
     [
      "osm-20223010-153ed932481dc5ee",
      "1500",
-     "17.3 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e32"
+     "17.3 m period-city-persisted CCCCCC c0 [494 m²]",
+     "9 m period-city-event CCCCCC e39 [494 m²]"
     ],
     [
      "osm-4316137040-3c3efe51cfcd3574",
      "1500–c1729",
-     "10.96 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e36"
+     "10.96 m period-city-persisted CCCCCC c0 [317 m²]",
+     "9 m period-city-event CCCCCC e44 [317 m²]"
     ],
     [
      "osm-4486533400-7e6c3c16e35cc83e",
      "1500–c1729",
-     "15 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e36"
+     "15 m period-city-persisted CCCCCC c1 [19 m²]",
+     "9 m period-city-event CCCCCC e44 [19 m²]"
     ],
     [
      "osm-4486533400-a563454ad451509a",
      "1500–c1729",
-     "12.78 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e36"
+     "12.78 m period-city-persisted CCCCCC c0 [39 m²]",
+     "9 m period-city-event CCCCCC e44 [39 m²]"
     ],
     [
      "osm-8134722440-14b47a711451e20b",
      "1500–c1729",
-     "15.27 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e36"
+     "15.27 m period-city-persisted CCCCCC c0 [48 m²]",
+     "9 m period-city-event CCCCCC e44 [48 m²]"
     ],
     [
      "osm-1388007300-38e0392f5765a5c9",
      "1500",
-     "11.91 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e8"
+     "11.91 m period-city-persisted CCCCCC c0 [53 m²]",
+     "9 m period-city-event CCCCCC e9 [53 m²]"
     ],
     [
      "osm-8147499130-17abc1c4674659db",
      "1500",
-     "11.91 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e8"
+     "11.91 m period-city-persisted CCCCCC c0 [30 m²]",
+     "9 m period-city-event CCCCCC e9 [30 m²]"
     ],
     [
      "osm-8147499130-5f5dc0a0beff8bd2",
      "1500",
-     "14.91 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e8"
+     "14.91 m period-city-persisted CCCCCC c0 [102 m²]",
+     "9 m period-city-event CCCCCC e9 [102 m²]"
     ],
     [
      "osm-8147499130-aba61966959236e3",
      "1500",
-     "11.91 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e8"
+     "11.91 m period-city-persisted CCCCCC c0 [50 m²]",
+     "9 m period-city-event CCCCCC e9 [50 m²]"
     ],
     [
      "osm-8147499130-b39bb5f5481dedfd",
      "1500",
-     "11.91 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e8"
+     "11.91 m period-city-persisted CCCCCC c0 [257 m²]",
+     "9 m period-city-event CCCCCC e9 [257 m²]"
     ],
     [
      "osm-8147499130-cae9405527fd6afc",
      "1500",
-     "10.23 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e8"
+     "10.23 m period-city-persisted CCCCCC c0 [325 m²]",
+     "9 m period-city-event CCCCCC e9 [325 m²]"
     ],
     [
      "osm-8147499130-dcc1a31ef1aecca2",
      "1500",
-     "11.91 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e8"
+     "11.91 m period-city-persisted CCCCCC c0 [31 m²]",
+     "9 m period-city-event CCCCCC e9 [31 m²]"
     ],
     [
      "osm-8149363980-283fd7a10d563034",
      "1500",
-     "26 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e8"
+     "26 m period-city-persisted CCCCCC c1 [457 m²]",
+     "9 m period-city-event CCCCCC e9 [457 m²]"
     ],
     [
      "osm-8149363980-385b6f44a7c65c63",
      "1500",
-     "26 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e8"
+     "26 m period-city-persisted CCCCCC c1 [129 m²]",
+     "9 m period-city-event CCCCCC e9 [129 m²]"
     ],
     [
      "osm-8149363980-451b611e9591629b",
      "1500",
-     "26 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e8"
+     "26 m period-city-persisted CCCCCC c1 [131 m²]",
+     "9 m period-city-event CCCCCC e9 [131 m²]"
     ],
     [
      "osm-8149363980-d1dc74175f243db3",
      "1500",
-     "24.5 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e8"
+     "24.5 m period-city-persisted CCCCCC c0 [144 m²]",
+     "9 m period-city-event CCCCCC e9 [144 m²]"
     ],
     [
      "osm-8149364012-4a716921fac5b7ba",
      "1500",
-     "35 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e8"
+     "35 m period-city-persisted CCCCCC c1 [180 m²]",
+     "9 m period-city-event CCCCCC e9 [180 m²]"
+    ],
+    [
+     "osm-1388430950-e98c7e7b8d7dc461",
+     "1500",
+     "26 m period-city-persisted CCCCCC c1 [57 m²]",
+     "9 m period-city-event CCCCCC e18 [57 m²]"
+    ],
+    [
+     "osm-1388437500-3d67f76079bec580",
+     "1500–c1729",
+     "20 m period-city-persisted CCCCCC c1 [32 m²]",
+     "9 m period-city-event CCCCCC e20 [32 m²]"
+    ],
+    [
+     "osm-1388437500-a4595043605d1312",
+     "1500–c1729",
+     "20 m period-city-persisted CCCCCC c1 [491 m²]",
+     "9 m period-city-event CCCCCC e20 [491 m²]"
+    ],
+    [
+     "osm-23758130-55fcc5d94c3bd6a8",
+     "1500–c1729",
+     "13.31 m period-city-persisted CCCCCC c0 [24 m²]",
+     "9 m period-city-event CCCCCC e20 [24 m²]"
+    ],
+    [
+     "osm-23758130-c2b15e59b641413e",
+     "1500–c1729",
+     "13.31 m period-city-persisted CCCCCC c0 [29 m²]",
+     "9 m period-city-event CCCCCC e20 [29 m²]"
     ],
     [
      "osm-1661389262-86318e5dd1a6d2c5",
      "1500–c1886",
-     "44 m period-city-persisted CCCCCC c1",
-     "44 m period-city-event CCDDDC e19"
+     "44 m period-city-persisted CCCCCC c1 [59 m²]",
+     "44 m period-city-event CCDDDC e24 [59 m²]"
     ],
     [
      "osm-1388003532-eb887f1b7c9bbaba",
      "1500",
-     "23.26 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e0"
+     "23.26 m period-city-persisted CCCCCC c0 [1441 m²]",
+     "9 m period-city-event CCCCCC e0 [1441 m²]"
+    ],
+    [
+     "osm-19269990-dfcfdded584827dd",
+     "1500",
+     "8.9 m period-city-persisted CCCCCC c0 [482 m²]",
+     "9 m period-city-event CCCCCC e33 [482 m²]"
+    ],
+    [
+     "osm-3321261780-d48f751e50147856",
+     "1500",
+     "7 m period-city-persisted CCCCCC c1 [74 m²]",
+     "9 m period-city-event CCCCCC e33 [74 m²]"
     ],
     [
      "osm-1388413080-e3f38b66f8968a85",
      "1500",
-     "16 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e14"
+     "16 m period-city-persisted CCCCCC c1 [378 m²]",
+     "9 m period-city-event CCCCCC e16 [378 m²]"
     ],
     [
      "osm-1388414470-2015d24e14f4f43e",
      "1500",
-     "9 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e14"
+     "9 m period-city-persisted CCCCCC c1 [33 m²]",
+     "9 m period-city-event CCCCCC e16 [33 m²]"
     ],
     [
      "osm-1388414470-80e08a8fde85bbe1",
      "1500",
-     "13.68 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e14"
+     "13.68 m period-city-persisted CCCCCC c0 [18 m²]",
+     "9 m period-city-event CCCCCC e16 [18 m²]"
     ],
     [
      "osm-1388414470-9af35792af106c87",
      "1500",
-     "13.68 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e14"
+     "13.68 m period-city-persisted CCCCCC c0 [24 m²]",
+     "9 m period-city-event CCCCCC e16 [24 m²]"
     ],
     [
      "osm-1388438570-1a8c5905a2afa376",
      "1500",
-     "18.55 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e14"
+     "18.55 m period-city-persisted CCCCCC c0 [39 m²]",
+     "9 m period-city-event CCCCCC e16 [39 m²]"
     ],
     [
      "osm-23757980-9e366a6097606679",
      "1500",
-     "13.68 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e14"
+     "13.68 m period-city-persisted CCCCCC c0 [19 m²]",
+     "9 m period-city-event CCCCCC e16 [19 m²]"
     ],
     [
      "osm-19269730-8ebdaa058a5d5507",
      "1500–c1729",
-     "16.7 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e25"
+     "16.7 m period-city-persisted CCCCCC c0 [383 m²]",
+     "9 m period-city-event CCCCCC e30 [383 m²]"
     ],
     [
      "osm-19269730-b5bc93b0da3a9087",
      "1500–c1729",
-     "11.03 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e25"
+     "11.03 m period-city-persisted CCCCCC c0 [118 m²]",
+     "9 m period-city-event CCCCCC e30 [118 m²]"
     ],
     [
      "osm-1388420550-93c5b0973dbe69cd",
      "1500",
-     "5.8 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e15"
+     "5.8 m period-city-persisted CCCCCC c0 [43 m²]",
+     "9 m period-city-event CCCCCC e17 [43 m²]"
     ],
     [
      "osm-23757980-591074ac5b8051e9",
      "1500",
-     "10.64 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e15"
+     "10.64 m period-city-persisted CCCCCC c0 [83 m²]",
+     "9 m period-city-event CCCCCC e17 [83 m²]"
     ],
     [
      "osm-23758130-48bcfbc2f47cf6b5",
      "1500",
-     "13.18 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e15"
+     "13.18 m period-city-persisted CCCCCC c0 [33 m²]",
+     "9 m period-city-event CCCCCC e17 [33 m²]"
     ],
     [
      "osm-560545670-2ea2b3ce36aeae39",
      "1500",
-     "19.82 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e15"
+     "19.82 m period-city-persisted CCCCCC c0 [201 m²]",
+     "9 m period-city-event CCCCCC e17 [201 m²]"
     ],
     [
      "osm-8169289030-3475f5ac0cd663f7",
      "1500",
-     "21 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e15"
+     "21 m period-city-persisted CCCCCC c1 [185 m²]",
+     "9 m period-city-event CCCCCC e17 [185 m²]"
     ],
     [
      "osm-8169289030-e653737ccb4af07b",
      "1500",
-     "7.37 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e15"
+     "7.37 m period-city-persisted CCCCCC c0 [91 m²]",
+     "9 m period-city-event CCCCCC e17 [91 m²]"
     ],
     [
      "osm-8169289030-f9b755a3b4829143",
      "1500",
-     "21 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e15"
+     "21 m period-city-persisted CCCCCC c1 [225 m²]",
+     "9 m period-city-event CCCCCC e17 [225 m²]"
     ],
     [
      "osm-1388003650-321476654c4eef72",
      "1500",
-     "9.02 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e1"
+     "9.02 m period-city-persisted CCCCCC c0 [75 m²]",
+     "9 m period-city-event CCCCCC e1 [75 m²]"
     ],
     [
      "osm-20223010-c62d79bec2b3e616",
      "1500",
-     "26.11 m period-city-persisted CCCCCC c8",
-     "9 m period-city-event CCCCCC e1"
+     "26.11 m period-city-persisted CCCCCC c8 [103 m²]",
+     "9 m period-city-event CCCCCC e1 [103 m²]"
     ],
     [
      "osm-4492680980-b207d97879233992",
      "1500",
-     "14.81 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e37"
+     "14.81 m period-city-persisted CCCCCC c0 [477 m²]",
+     "9 m period-city-event CCCCCC e45 [477 m²]"
     ],
     [
      "osm-19270230-c1337699f15b621a",
      "1500–c1729",
-     "8.89 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e31"
+     "8.89 m period-city-persisted CCCCCC c0 [430 m²]",
+     "9 m period-city-event CCCCCC e38 [430 m²]"
     ],
     [
      "osm-23733090-7343bc12bf7fc1d0",
      "1500–c1729",
-     "14 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e31"
+     "14 m period-city-persisted CCCCCC c1 [79 m²]",
+     "9 m period-city-event CCCCCC e38 [79 m²]"
     ],
     [
      "osm-3321261780-67d0a36116ca0a69",
      "1500–c1729",
-     "7 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e31"
+     "7 m period-city-persisted CCCCCC c1 [57 m²]",
+     "9 m period-city-event CCCCCC e38 [57 m²]"
+    ],
+    [
+     "osm-8125565770-e6994b32fd865c61",
+     "1500",
+     "15.86 m period-city-persisted CCCCCC c0 [40 m²]",
+     "9 m period-city-event CCCCCC e47 [40 m²]"
+    ],
+    [
+     "osm-8134722520-fe1a8295910a27f5",
+     "1500",
+     "20 m period-city-persisted CCCCCC c1 [362 m²]",
+     "9 m period-city-event CCCCCC e47 [362 m²]"
+    ],
+    [
+     "osm-8134722542-5d1379c5818c5cd9",
+     "1500",
+     "12.78 m period-city-persisted CCCCCC c0 [60 m²]",
+     "9 m period-city-event CCCCCC e47 [60 m²]"
     ],
     [
      "osm-1388013470-63df927853c7e429",
      "1500",
-     "26 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e10"
+     "26 m period-city-persisted CCCCCC c1 [427 m²]",
+     "9 m period-city-event CCCCCC e11 [427 m²]"
     ],
     [
      "osm-1388013470-63df927853c7e429",
      "c1729",
-     "26 m period-city-persisted CCCCCC c1",
+     "26 m period-city-persisted CCCCCC c1 [427 m²]",
      "absent"
     ],
     [
      "osm-1692766742-295f95a20d6525f0",
      "1500",
-     "20 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e10"
+     "20 m period-city-persisted CCCCCC c1 [46 m²]",
+     "9 m period-city-event CCCCCC e11 [46 m²]"
     ],
     [
      "osm-1692766742-295f95a20d6525f0",
      "c1729",
-     "20 m period-city-persisted CCCCCC c1",
+     "20 m period-city-persisted CCCCCC c1 [46 m²]",
      "absent"
     ],
     [
      "osm-20658830-06d47f12a1508f12",
      "1500",
-     "28.34 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e10"
+     "28.34 m period-city-persisted CCCCCC c0 [53 m²]",
+     "9 m period-city-event CCCCCC e11 [53 m²]"
     ],
     [
      "osm-20658830-06d47f12a1508f12",
      "c1729",
-     "28.34 m period-city-persisted CCCCCC c0",
+     "28.34 m period-city-persisted CCCCCC c0 [53 m²]",
      "absent"
     ],
     [
      "osm-20658830-adc210e4c5f1d80f",
      "1500",
-     "20 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e10"
+     "20 m period-city-persisted CCCCCC c1 [53 m²]",
+     "9 m period-city-event CCCCCC e11 [53 m²]"
     ],
     [
      "osm-20658830-adc210e4c5f1d80f",
      "c1729",
-     "20 m period-city-persisted CCCCCC c1",
+     "20 m period-city-persisted CCCCCC c1 [53 m²]",
      "absent"
     ],
     [
      "osm-8141200842-9ebf00cea4fee2e7",
      "1500",
-     "23 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e10"
+     "23 m period-city-persisted CCCCCC c1 [71 m²]",
+     "9 m period-city-event CCCCCC e11 [71 m²]"
     ],
     [
      "osm-8141200842-9ebf00cea4fee2e7",
      "c1729",
-     "23 m period-city-persisted CCCCCC c1",
+     "23 m period-city-persisted CCCCCC c1 [71 m²]",
      "absent"
+    ],
+    [
+     "roof-epfl1808-16007-block-27b145819ac6f9f3",
+     "c1729",
+     "12.4 m period-city-blocks CCCCCC b60 [711 m²]",
+     "12.4 m period-city-blocks CCCCCC b60 [251 m²] | 12.4 m period-city-blocks CCCCCC b60 [60 m²]"
+    ],
+    [
+     "roof-epfl1808-7651-block-27b145819ac6f9f3",
+     "c1729",
+     "9.3 m period-city-blocks CCCCCC b61 [123 m²]",
+     "9.3 m period-city-blocks CCCCCC b61 [120 m²]"
     ],
     [
      "osm-20804300-7d3ef07a4d5a1a2d",
      "1500",
-     "11.46 m period-city-persisted CCCCCC c0",
+     "11.46 m period-city-persisted CCCCCC c0 [33 m²]",
      "absent"
     ],
     [
      "osm-20804300-dad419ab1ee74734",
      "1500",
-     "11.46 m period-city-persisted CCCCCC c0",
+     "11.46 m period-city-persisted CCCCCC c0 [36 m²]",
      "absent"
     ],
     [
      "osm-8169289030-2780d3b7d0780a5c",
      "1500",
-     "20.5 m period-city-persisted CCCCCC c1",
+     "20.5 m period-city-persisted CCCCCC c1 [139 m²]",
      "absent"
+    ],
+    [
+     "roof-epfl1808-13929-block-fc53b56142266bef",
+     "1500",
+     "6.2 m period-city-blocks CCCCCC b12 [141 m²]",
+     "6.2 m period-city-blocks CCCCCC b12 [137 m²]"
+    ],
+    [
+     "roof-epfl1808-15866-block-fc53b56142266bef",
+     "1500",
+     "12.4 m period-city-blocks CCCCCC b23 [677 m²]",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-15868-block-fc53b56142266bef",
+     "1500",
+     "9.3 m period-city-blocks CCCCCC b12 [2185 m²]",
+     "9.3 m period-city-blocks CCCCCC b12 [1906 m²]"
     ],
     [
      "osm-19269730-7d6feb2a0cfe350b",
      "1500",
-     "30.6 m period-city-persisted CCCCCC c8",
+     "30.6 m period-city-persisted CCCCCC c8 [29 m²]",
      "absent"
+    ],
+    [
+     "roof-epfl1808-8627-block-f47a7a7cc05ba74c",
+     "1500",
+     "12.4 m period-city-blocks CCCCCC b11 [77 m²]",
+     "12.4 m period-city-blocks CCCCCC b11 [76 m²]"
+    ],
+    [
+     "osm-19269990-e9644bd868ae3aba",
+     "1500",
+     "11.46 m period-city-persisted CCCCCC c0 [31 m²]",
+     "9 m period-city-event CCCCCC e34 [31 m²]"
+    ],
+    [
+     "osm-19270040-32783e002f680987",
+     "1500",
+     "10.37 m period-city-persisted CCCCCC c0 [273 m²]",
+     "9 m period-city-event CCCCCC e34 [273 m²]"
+    ],
+    [
+     "osm-20658830-2f13b6c0f723ed73",
+     "1500",
+     "20 m period-city-persisted CCCCCC c4 [20 m²]",
+     "9 m period-city-event CCCCCC e34 [20 m²]"
     ],
     [
      "osm-1388008450-44637b01ae25cd79",
      "1500",
-     "21 m period-city-persisted CCCCCC c1",
-     "9 m period-city-event CCCCCC e9"
+     "21 m period-city-persisted CCCCCC c1 [721 m²]",
+     "9 m period-city-event CCCCCC e10 [721 m²]"
     ],
     [
      "osm-20717560-f593066743571ee6",
      "1500",
-     "11.25 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e9"
+     "11.25 m period-city-persisted CCCCCC c0 [24 m²]",
+     "9 m period-city-event CCCCCC e10 [24 m²]"
     ],
     [
      "osm-21069800-08cecac539e4bba6",
      "1500",
-     "11.46 m period-city-persisted CCCCCC c0",
-     "9 m period-city-event CCCCCC e9"
+     "11.46 m period-city-persisted CCCCCC c0 [41 m²]",
+     "9 m period-city-event CCCCCC e10 [41 m²]"
+    ],
+    [
+     "osm-8128696272-66a6348f946c8a96",
+     "1500",
+     "50 m period-city-typology CCCCDD k8 [27 m²]",
+     "50 m period-city-event CCDDDC e48 [27 m²]"
+    ],
+    [
+     "osm-8132287572-820383332f505224",
+     "1500",
+     "49.73 m period-city-typology CCCCDD k10 [26 m²]",
+     "49.73 m period-city-event CCDDDC e49 [26 m²]"
     ],
     [
      "osm-66393180-280d4d832f960219",
      "1500",
-     "7.42 m period-city-persisted CCCCCC c1",
-     "7.42 m period-city-event CDDDDC e38"
+     "7.42 m period-city-persisted CCCCCC c1 [436 m²]",
+     "7.42 m period-city-event CDDDDC e46 [436 m²]"
     ],
     [
      "osm-20716090-63ffbbdc4d1da1d7",
      "1500–c1729",
-     "25.47 m period-city-persisted CCCCCD c5",
+     "25.47 m period-city-persisted CCCCCD c5 [303 m²]",
      "absent"
+    ],
+    [
+     "roof-epfl1808-15800-way-30795-block-78919b54f795e260",
+     "1500",
+     "9.3 m period-city-blocks CCCCCC b12 [140 m²]",
+     "9.3 m period-city-blocks CCCCCC b12 [139 m²]"
+    ],
+    [
+     "roof-epfl1808-15800-way-30795-block-78919b54f795e260",
+     "c1729",
+     "12.4 m period-city-blocks CCCCCC b61 [140 m²]",
+     "12.4 m period-city-blocks CCCCCC b61 [139 m²]"
     ]
    ]
   },
@@ -1091,13 +1355,13 @@
     [
      "osm-23828290-dee668d13746eabe",
      "1997",
-     "8.8 m period-city-1997 CCCCCC y27",
+     "8.8 m period-city-1997 CCCCCC y27 [488 m²]",
      "absent"
     ],
     [
      "osm-23828290-dee668d13746eabe",
      "today",
-     "8.8 m period-city-today CBCCCC t23",
+     "8.8 m period-city-today CBCCCC t23 [488 m²]",
      "absent"
     ]
    ]
@@ -1207,7 +1471,10 @@
     "osm-176512910-bf6d2e6eb798252d",
     "osm-19270180-0c0595aa70623ce8",
     "osm-8147253520-8a90301a449e7f14",
-    "osm-8147253520-a9faac01ad3dbda2"
+    "osm-8147253520-a9faac01ad3dbda2",
+    "roof-epfl1808-15754-way-3138-block-2ee44d521aa84fe8",
+    "roof-epfl1808-15754-way-3216-block-2ee44d521aa84fe8",
+    "roof-epfl1808-15755-block-2ee44d521aa84fe8"
    ]
   },
   {
@@ -1252,7 +1519,8 @@
     "osm-19270180-bbe5a18885c1b735",
     "osm-19270180-f8fcbad13acb8e48",
     "osm-19270180-fdbaaa04444e2b1c",
-    "osm-4310035210-6881c5498d26d78f"
+    "osm-4310035210-6881c5498d26d78f",
+    "roof-epfl1808-16001-block-d0d0d859ec336d0a"
    ]
   },
   {
@@ -1312,7 +1580,8 @@
    ],
    "ids": [
     "osm-19270230-6755f1b49add9b8c",
-    "osm-4492680980-0a4ffebbfb020eaa"
+    "osm-4492680980-0a4ffebbfb020eaa",
+    "roof-epfl1808-15745-block-e62479f650889e81"
    ]
   },
   {
@@ -1348,7 +1617,9 @@
     "dorsoduro/1500"
    ],
    "ids": [
-    "osm-18047380-e799633a24a37e40"
+    "osm-18047380-e799633a24a37e40",
+    "roof-epfl1808-15994-block-a89e4c14a53075c3",
+    "roof-epfl1808-15995-block-a89e4c14a53075c3"
    ]
   },
   {
@@ -1548,7 +1819,8 @@
     "cannaregio/1500"
    ],
    "ids": [
-    "osm-1388037940-0405fc2f9fe0a4f2"
+    "osm-1388037940-0405fc2f9fe0a4f2",
+    "roof-epfl1808-15739-way-13499-block-3283283ab90f3d3e"
    ]
   },
   {
@@ -1603,7 +1875,9 @@
     "osm-8147499090-531b1177c8f62fe5",
     "osm-8147499120-a7a9c09287ac1c6b",
     "osm-8201732422-076d2bbf557a21c6",
-    "osm-8201732432-fd9e7b935c08c65e"
+    "osm-8201732432-fd9e7b935c08c65e",
+    "roof-epfl1808-15793-way-143-block-bcf4f1e435781cc7",
+    "roof-epfl1808-15794-block-bcf4f1e435781cc7"
    ]
   },
   {
@@ -1955,7 +2229,9 @@
     "osm-1692766742-295f95a20d6525f0",
     "osm-20658830-06d47f12a1508f12",
     "osm-20658830-adc210e4c5f1d80f",
-    "osm-8141200842-9ebf00cea4fee2e7"
+    "osm-8141200842-9ebf00cea4fee2e7",
+    "roof-epfl1808-16007-block-27b145819ac6f9f3",
+    "roof-epfl1808-7651-block-27b145819ac6f9f3"
    ]
   },
   {
@@ -1973,7 +2249,10 @@
    "ids": [
     "osm-20804300-7d3ef07a4d5a1a2d",
     "osm-20804300-dad419ab1ee74734",
-    "osm-8169289030-2780d3b7d0780a5c"
+    "osm-8169289030-2780d3b7d0780a5c",
+    "roof-epfl1808-13929-block-fc53b56142266bef",
+    "roof-epfl1808-15866-block-fc53b56142266bef",
+    "roof-epfl1808-15868-block-fc53b56142266bef"
    ]
   },
   {
@@ -2023,7 +2302,8 @@
     "castello/c1729"
    ],
    "ids": [
-    "osm-20716090-63ffbbdc4d1da1d7"
+    "osm-20716090-63ffbbdc4d1da1d7",
+    "roof-epfl1808-15800-way-30795-block-78919b54f795e260"
    ]
   },
   {
@@ -2039,7 +2319,186 @@
     "castello/1500"
    ],
    "ids": [
-    "osm-19269730-7d6feb2a0cfe350b"
+    "osm-19269730-7d6feb2a0cfe350b",
+    "roof-epfl1808-8627-block-f47a7a7cc05ba74c"
+   ]
+  },
+  {
+   "event": "santo-stefano-campanile-restored",
+   "title": "Santo Stefano bell tower restored without its spire",
+   "dates": "1585–1585",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santo_Stefano_(Venezia%2C_San_Marco)&oldid=148023366",
+   "treatment": {
+    "1500": "standin"
+   },
+   "rows": [
+    "san-marco/1500"
+   ],
+   "ids": [
+    "osm-8128696272-66a6348f946c8a96",
+    "osm-8132287572-820383332f505224"
+   ]
+  },
+  {
+   "event": "san-canciano-nave-raised",
+   "title": "San Canciano’s nave raised by Massari",
+   "dates": "1760–1763",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Canciano_(Venezia)&oldid=147520373",
+   "treatment": {
+    "1500": "earlier",
+    "c1729": "earlier"
+   },
+   "rows": [
+    "cannaregio/1500",
+    "cannaregio/c1729"
+   ],
+   "ids": [
+    "osm-1388006700-0fafba4055cbb96f",
+    "osm-19270040-85106279bfcba219",
+    "osm-20223010-6acf68f2ee728ea3"
+   ]
+  },
+  {
+   "event": "carmini-chancel-rebuilt",
+   "title": "Carmini chancel rebuilt",
+   "dates": "1507–1514",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_dei_Carmini&oldid=146654390",
+   "treatment": {
+    "1500": "earlier"
+   },
+   "rows": [
+    "dorsoduro/1500"
+   ],
+   "ids": [
+    "osm-1388437500-251656516714aac4"
+   ]
+  },
+  {
+   "event": "san-rocco-dome-completed",
+   "title": "San Rocco’s dome completed",
+   "dates": "1507–1507",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Rocco_(Venezia%2C_San_Polo)&oldid=145878685",
+   "treatment": {
+    "1500": "earlier"
+   },
+   "rows": [
+    "san-polo/1500"
+   ],
+   "ids": [
+    "osm-1388430950-e98c7e7b8d7dc461"
+   ]
+  },
+  {
+   "event": "san-rocco-rebuilt",
+   "title": "San Rocco rebuilt by Scalfarotto",
+   "dates": "1726–1732",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Rocco_(Venezia%2C_San_Polo)&oldid=145878685",
+   "treatment": {
+    "1500": "earlier",
+    "c1729": "earlier"
+   },
+   "rows": [
+    "san-polo/1500",
+    "san-polo/c1729"
+   ],
+   "ids": [
+    "osm-1388437500-3d67f76079bec580",
+    "osm-1388437500-a4595043605d1312",
+    "osm-23758130-55fcc5d94c3bd6a8",
+    "osm-23758130-c2b15e59b641413e"
+   ]
+  },
+  {
+   "event": "san-biagio-restructured",
+   "title": "San Biagio restructured by Filippo Rossi",
+   "dates": "1749–1754",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Biagio_(Venezia)&oldid=150434783",
+   "treatment": {
+    "1500": "earlier",
+    "c1729": "earlier"
+   },
+   "rows": [
+    "castello/1500",
+    "castello/c1729"
+   ],
+   "ids": [
+    "osm-1388013580-48872e08ff5d392e"
+   ]
+  },
+  {
+   "event": "san-giacomo-di-rialto-replanned",
+   "title": "San Giacomo di Rialto replanned as a Greek cross",
+   "dates": "1601–1601",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Giacomo_di_Rialto&oldid=153496219",
+   "treatment": {
+    "1500": "earlier"
+   },
+   "rows": [
+    "san-polo/1500"
+   ],
+   "ids": [
+    "osm-20223010-e052f24780c30191",
+    "osm-20717560-86aa7525803ae7fc"
+   ]
+  },
+  {
+   "event": "santa-sofia-restructured",
+   "title": "Santa Sofia restructured by Gaspari",
+   "dates": "1690–1700",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Sofia_(Venezia)&oldid=133753512",
+   "treatment": {
+    "1500": "earlier"
+   },
+   "rows": [
+    "cannaregio/1500"
+   ],
+   "ids": [
+    "osm-19269990-e9644bd868ae3aba",
+    "osm-19270040-32783e002f680987",
+    "osm-20658830-2f13b6c0f723ed73"
+   ]
+  },
+  {
+   "event": "san-samuele-restructured",
+   "title": "San Samuele restructured",
+   "dates": "1685–1685",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Samuele&oldid=141188051",
+   "treatment": {
+    "1500": "earlier"
+   },
+   "rows": [
+    "san-marco/1500"
+   ],
+   "ids": [
+    "osm-19269990-dfcfdded584827dd",
+    "osm-3321261780-d48f751e50147856"
+   ]
+  },
+  {
+   "event": "santa-maria-del-giglio-restored",
+   "title": "Santa Maria del Giglio restored",
+   "dates": "1680–1680",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_del_Giglio_(Venezia)&oldid=149823321",
+   "treatment": {
+    "1500": "earlier"
+   },
+   "rows": [
+    "san-marco/1500"
+   ],
+   "ids": [
+    "osm-8125565770-e6994b32fd865c61",
+    "osm-8134722520-fe1a8295910a27f5",
+    "osm-8134722542-5d1379c5818c5cd9"
    ]
   }
  ],
@@ -2080,25 +2539,11 @@
    "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_dei_Gesuiti_(Venezia)&oldid=153269700"
   },
   {
-   "name": "San Canciano",
-   "osm": "way/138803207",
-   "editions": "1500–1913",
-   "reason": "Renewed in 1330 and consecrated on 20 May 1351; only the façade was completed early in the eighteenth century.",
-   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Canciano_(Venezia)&oldid=147520373"
-  },
-  {
    "name": "San Giacomo dall’Orio and its bell tower",
    "osm": "way/138843481, way/138841821",
    "editions": "1500–1913",
    "reason": "Rebuilt in 1225 and altered inside in the sixteenth century; no later rebuilding of the church or tower is recorded.",
    "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Giacomo_da_l%27Orio&oldid=138328950"
-  },
-  {
-   "name": "San Giacomo di Rialto",
-   "osm": "way/138800508",
-   "editions": "1500–c1729",
-   "reason": "A twelfth-century church consecrated in 1177, spared by the fire of 1513 and restored in 1531.",
-   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Giacomo_di_Rialto&oldid=153496219"
   },
   {
    "name": "San Giobbe and its bell tower",
@@ -2136,20 +2581,6 @@
    "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Polo_(Venezia)&oldid=153269450"
   },
   {
-   "name": "San Rocco",
-   "osm": "way/138843642",
-   "editions": "1500–1913",
-   "reason": "Inaugurated in 1494, with the dome finished by 1507, so it was in use in 1500. The 1726–32 works replaced the flat ceiling with a vault, and the façade dates from 1765–69.",
-   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Rocco_(Venezia%2C_San_Polo)&oldid=145878685"
-  },
-  {
-   "name": "San Samuele",
-   "osm": "way/138841723",
-   "editions": "1500–1913",
-   "reason": "Restructured almost completely in 1685; the source records no rebuilding of the body.",
-   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Samuele&oldid=141188051"
-  },
-  {
    "name": "San Simeone Profeta",
    "osm": "way/138841670",
    "editions": "1500–1913",
@@ -2181,22 +2612,15 @@
    "name": "Santa Maria Formosa",
    "osm": "way/138804512",
    "editions": "1500–1913",
-   "reason": "Rebuilt by Mauro Codussi from 1492; the façades of 1542 are façades only. Its bell tower of 1611–88 is a case.",
+   "reason": "Rebuilt by Mauro Codussi from 1492, keeping part of the old Greek-cross plan; the source gives no later rebuilding of the body, and the façades of 1542 are façades only. Its bell tower of 1611–88 is a case.",
    "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_Formosa&oldid=151447677"
   },
   {
    "name": "Santa Maria dei Carmini",
    "osm": "way/138843914",
    "editions": "1500–1913",
-   "reason": "Consecrated in 1348. The chancel and the two apse chapels were rebuilt in 1507–14 and the façade early in the sixteenth century; the outline keeps them, a recorded limit of the 1500 edition. Its bell tower, rebuilt in 1676–88, is a case.",
+   "reason": "Consecrated in 1348; the façade was redone early in the sixteenth century. Its chancel, rebuilt in 1507–14, and its bell tower, rebuilt in 1676–88, are cases (carmini-chancel-rebuilt, carmini-campanile-rebuilt).",
    "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_dei_Carmini&oldid=146654390"
-  },
-  {
-   "name": "Santa Maria del Giglio",
-   "osm": "way/138800998",
-   "editions": "1500–1913",
-   "reason": "Rebuilt in 966 and 1105; the restoration of 1680 gave it its present appearance, with no rebuilding of the body recorded.",
-   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_del_Giglio_(Venezia)&oldid=149823321"
   },
   {
    "name": "Santa Maria del Pianto",
@@ -2206,17 +2630,10 @@
    "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_del_Pianto_(Venezia)&oldid=152091397"
   },
   {
-   "name": "Santa Sofia and its bell tower",
-   "osm": "way/138801086, way/162227292",
-   "editions": "1500–1913",
-   "reason": "Restructured in 1225, the fifteenth century, 1508 and at the end of the seventeenth century, with no rebuilding of the body recorded. The nineteenth-century reduction for the Strada Nova makes the earlier church larger, not smaller, than the outline.",
-   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Sofia_(Venezia)&oldid=133753512"
-  },
-  {
    "name": "Santo Stefano",
    "osm": "way/138842928",
    "editions": "1500–1913",
-   "reason": "Rebuilt in the fourteenth century and enlarged in the fifteenth.",
+   "reason": "Rebuilt in the fourteenth century and enlarged in the fifteenth. Its bell tower, whose spire lightning destroyed in 1585, is a case (santo-stefano-campanile-restored).",
    "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santo_Stefano_(Venezia%2C_San_Marco)&oldid=148023366"
   },
   {
@@ -2259,14 +2676,6 @@
    "reason": "Not carried back as modern outlines in their present form in 1500 or c. 1729: the 1808 roof units draw them there. Only the Scuola di San Giorgio degli Schiavoni was, and it is a case."
   },
   {
-   "name": "San Biagio",
-   "osm": "way/138803212",
-   "editions": "as drawn",
-   "reason": "The source gives no date for a rebuilding of the present church (its summary says only “XVII secolo”). Kept as baked; a dated source is needed.",
-   "outcome": "undated",
-   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Biagio_(Venezia)&oldid=150434783"
-  },
-  {
    "name": "Santa Croce on the Giudecca",
    "osm": "way/138804279",
    "editions": "as drawn",
@@ -2290,24 +2699,25 @@
    "outcome": "undated"
   },
   {
-   "name": "Santo Stefano bell tower",
-   "osm": "way/138841364",
-   "editions": "as drawn",
-   "reason": "No source was read for this tower. Kept as baked; a dated source is needed.",
-   "outcome": "undated"
-  },
-  {
    "name": "Oratorio di Santa Maria dell’Addolorata",
    "osm": "way/138841333",
    "editions": "as drawn",
    "reason": "OpenStreetMap gives no Wikipedia or Wikidata link and no source was found. Kept as baked; a dated source is needed.",
    "outcome": "undated"
+  },
+  {
+   "name": "Santa Sofia bell tower",
+   "osm": "way/162227292",
+   "editions": "1500–1913",
+   "reason": "The source says the tower keeps part of its original shaft but was cut down, perhaps for stability, losing two orders of pilasters, its belfry and its spire; it gives no date or height, so the present, lower tower is kept as baked. The church itself is a case (santa-sofia-restructured).",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Sofia_(Venezia)&oldid=133753512"
   }
  ],
  "perRow": {
   "cannaregio/1500": [
    "osm-1388003650-daa1096e909e5f63",
    "osm-1388003650-eb77f12c87d9143e",
+   "osm-1388006700-0fafba4055cbb96f",
    "osm-1388008450-44637b01ae25cd79",
    "osm-1388008450-6c17ff8955fed05a",
    "osm-1388037940-0405fc2f9fe0a4f2",
@@ -2317,8 +2727,13 @@
    "osm-1388438570-a4492a8291ce3a87",
    "osm-1388438570-f01e3d5e4d884675",
    "osm-19269730-1c789dc784a60408",
+   "osm-19269990-e9644bd868ae3aba",
+   "osm-19270040-32783e002f680987",
+   "osm-19270040-85106279bfcba219",
    "osm-19270230-c1337699f15b621a",
    "osm-20223010-153ed932481dc5ee",
+   "osm-20223010-6acf68f2ee728ea3",
+   "osm-20658830-2f13b6c0f723ed73",
    "osm-20658830-8b825ff095c0f43f",
    "osm-20717560-f593066743571ee6",
    "osm-20804300-7d3ef07a4d5a1a2d",
@@ -2343,18 +2758,25 @@
    "osm-8158546910-70c04e93bb9a8675",
    "osm-8158546910-7716514f02ce6340",
    "osm-8158546910-d81e5ecd2cfc71ce",
-   "osm-8169289030-2780d3b7d0780a5c"
+   "osm-8169289030-2780d3b7d0780a5c",
+   "roof-epfl1808-13929-block-fc53b56142266bef",
+   "roof-epfl1808-15739-way-13499-block-3283283ab90f3d3e",
+   "roof-epfl1808-15866-block-fc53b56142266bef",
+   "roof-epfl1808-15868-block-fc53b56142266bef"
   ],
   "cannaregio/c1729": [
    "osm-1388003650-daa1096e909e5f63",
    "osm-1388003650-eb77f12c87d9143e",
+   "osm-1388006700-0fafba4055cbb96f",
    "osm-1388008450-6c17ff8955fed05a",
    "osm-1388413080-a043f9a8ad293f76",
    "osm-1388438570-094b99d10c83be2b",
    "osm-1388438570-9e09b6bef728d926",
    "osm-1388438570-a4492a8291ce3a87",
    "osm-1388438570-f01e3d5e4d884675",
+   "osm-19270040-85106279bfcba219",
    "osm-19270230-c1337699f15b621a",
+   "osm-20223010-6acf68f2ee728ea3",
    "osm-20658830-8b825ff095c0f43f",
    "osm-21069800-a32ee333138d3c06",
    "osm-23733090-7343bc12bf7fc1d0",
@@ -2383,6 +2805,7 @@
    "osm-1388007300-38e0392f5765a5c9",
    "osm-1388008450-59c22f88965268a4",
    "osm-1388013470-63df927853c7e429",
+   "osm-1388013580-48872e08ff5d392e",
    "osm-1388025550-1bf96009963acad7",
    "osm-1692766742-295f95a20d6525f0",
    "osm-176512910-bf6d2e6eb798252d",
@@ -2435,10 +2858,19 @@
    "osm-8149364012-4a716921fac5b7ba",
    "osm-8201732422-076d2bbf557a21c6",
    "osm-8201732432-fd9e7b935c08c65e",
-   "osm-8201913272-c7f36ff22039708b"
+   "osm-8201913272-c7f36ff22039708b",
+   "roof-epfl1808-15745-block-e62479f650889e81",
+   "roof-epfl1808-15754-way-3138-block-2ee44d521aa84fe8",
+   "roof-epfl1808-15754-way-3216-block-2ee44d521aa84fe8",
+   "roof-epfl1808-15755-block-2ee44d521aa84fe8",
+   "roof-epfl1808-15793-way-143-block-bcf4f1e435781cc7",
+   "roof-epfl1808-15794-block-bcf4f1e435781cc7",
+   "roof-epfl1808-15800-way-30795-block-78919b54f795e260",
+   "roof-epfl1808-8627-block-f47a7a7cc05ba74c"
   ],
   "castello/c1729": [
    "osm-1388013470-63df927853c7e429",
+   "osm-1388013580-48872e08ff5d392e",
    "osm-1388025550-1bf96009963acad7",
    "osm-1692766742-295f95a20d6525f0",
    "osm-176512910-bf6d2e6eb798252d",
@@ -2452,7 +2884,13 @@
    "osm-4492680980-958ec7d4c8699d94",
    "osm-8141200842-9ebf00cea4fee2e7",
    "osm-8147253520-8a90301a449e7f14",
-   "osm-8147253520-a9faac01ad3dbda2"
+   "osm-8147253520-a9faac01ad3dbda2",
+   "roof-epfl1808-15754-way-3138-block-2ee44d521aa84fe8",
+   "roof-epfl1808-15754-way-3216-block-2ee44d521aa84fe8",
+   "roof-epfl1808-15755-block-2ee44d521aa84fe8",
+   "roof-epfl1808-15800-way-30795-block-78919b54f795e260",
+   "roof-epfl1808-16007-block-27b145819ac6f9f3",
+   "roof-epfl1808-7651-block-27b145819ac6f9f3"
   ],
   "dorsoduro/1500": [
    "osm-1388006700-01534c03730679b8",
@@ -2462,6 +2900,7 @@
    "osm-1388414470-80e08a8fde85bbe1",
    "osm-1388414470-9af35792af106c87",
    "osm-1388420550-93c5b0973dbe69cd",
+   "osm-1388437500-251656516714aac4",
    "osm-1388437500-dd21cbd1034042b2",
    "osm-1388438570-08f92d28b0e6a782",
    "osm-1388438570-1a8c5905a2afa376",
@@ -2493,7 +2932,10 @@
    "osm-8169289030-3475f5ac0cd663f7",
    "osm-8169289030-e653737ccb4af07b",
    "osm-8169289030-f9b755a3b4829143",
-   "osm-8180401322-029202a202400220"
+   "osm-8180401322-029202a202400220",
+   "roof-epfl1808-15994-block-a89e4c14a53075c3",
+   "roof-epfl1808-15995-block-a89e4c14a53075c3",
+   "roof-epfl1808-16001-block-d0d0d859ec336d0a"
   ],
   "dorsoduro/c1729": [
    "osm-1388006700-01534c03730679b8",
@@ -2509,7 +2951,8 @@
    "osm-19270180-fdbaaa04444e2b1c",
    "osm-42141070-e81d1202bd8a553a",
    "osm-4310035210-6881c5498d26d78f",
-   "osm-560545670-5f102920968e6354"
+   "osm-560545670-5f102920968e6354",
+   "roof-epfl1808-16001-block-d0d0d859ec336d0a"
   ],
   "giudecca/1997": [
    "osm-23828290-dee668d13746eabe"
@@ -2530,6 +2973,7 @@
    "osm-1661389262-86318e5dd1a6d2c5",
    "osm-18041640-5b88d0454a0644c4",
    "osm-19269730-d674a23deaa554a0",
+   "osm-19269990-dfcfdded584827dd",
    "osm-19270040-0a2480f3a408ed53",
    "osm-19270180-df9239d4917c6bc9",
    "osm-20223010-c62d79bec2b3e616",
@@ -2539,13 +2983,19 @@
    "osm-21069800-8400ab0c3f7a4b62",
    "osm-23733090-908df9b0b49c7bc1",
    "osm-23733090-f7581f902bafbea2",
+   "osm-3321261780-d48f751e50147856",
    "osm-4316137040-3c3efe51cfcd3574",
    "osm-4486533400-7e6c3c16e35cc83e",
    "osm-4486533400-a563454ad451509a",
    "osm-4492680980-b207d97879233992",
+   "osm-8125565770-e6994b32fd865c61",
+   "osm-8128696272-66a6348f946c8a96",
+   "osm-8132287572-820383332f505224",
    "osm-8134032532-09f6cd997ab59d05",
    "osm-8134186892-3a828ee0f0113413",
-   "osm-8134722440-14b47a711451e20b"
+   "osm-8134722440-14b47a711451e20b",
+   "osm-8134722520-fe1a8295910a27f5",
+   "osm-8134722542-5d1379c5818c5cd9"
   ],
   "san-marco/1846": [
    "osm-1661389262-86318e5dd1a6d2c5"
@@ -2569,12 +3019,23 @@
    "osm-1661389262-86318e5dd1a6d2c5"
   ],
   "san-polo/1500": [
+   "osm-1388430950-e98c7e7b8d7dc461",
+   "osm-1388437500-3d67f76079bec580",
+   "osm-1388437500-a4595043605d1312",
    "osm-19269730-8ebdaa058a5d5507",
-   "osm-19269730-b5bc93b0da3a9087"
+   "osm-19269730-b5bc93b0da3a9087",
+   "osm-20223010-e052f24780c30191",
+   "osm-20717560-86aa7525803ae7fc",
+   "osm-23758130-55fcc5d94c3bd6a8",
+   "osm-23758130-c2b15e59b641413e"
   ],
   "san-polo/c1729": [
+   "osm-1388437500-3d67f76079bec580",
+   "osm-1388437500-a4595043605d1312",
    "osm-19269730-8ebdaa058a5d5507",
-   "osm-19269730-b5bc93b0da3a9087"
+   "osm-19269730-b5bc93b0da3a9087",
+   "osm-23758130-55fcc5d94c3bd6a8",
+   "osm-23758130-c2b15e59b641413e"
   ]
  },
  "reopened": [
@@ -2590,7 +3051,7 @@
   "san-polo/c1729"
  ],
  "renumbered": {
-  "c": 471,
+  "c": 469,
   "e": 226
  }
 }
