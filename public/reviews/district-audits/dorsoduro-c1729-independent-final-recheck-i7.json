@@ -122,7 +122,8 @@
     "roof-epfl1808-16008-block-face82df4c707203",
     "epfl1808-15987",
     "epfl1808-16008",
-    "osm-8180401322-029202a202400220"
+    "osm-8180401322-029202a202400220",
+    "santa-maria-dei-carmini-campanile"
    ],
    "editions": [
     "1500",
@@ -133,8 +134,8 @@
     "1913"
    ],
    "attribute": "roof",
-   "finding": "The 1808 bell-tower parcels 15983, 15987 and 16008, drawn at 6.2 m placeholders with height D, keep a roof graded C from the housing typologies, with a ridge that follows the parcel frontage, though their cards say the storey rule does not describe a bell tower. Parcel 15987 also overlaps the carried-back Carmini bell-tower outline osm-8180401322-029202a202400220 by 13.6 m², so its remainder draws the same tower a second time beside it in 1500, c. 1729, c. 1863, c. 1886 and 1913.",
-   "change": "Grade the roof D on every bell-tower parcel drawn as a placeholder, as on the towers drawn at Levi’s heights, and say on the card that no tower roof is drawn. Drop the remainder of parcel 15987 in the editions where the Carmini tower outline draws the tower.",
+   "finding": "The 1808 bell-tower parcels 15983, 15987 and 16008, drawn at 6.2 m placeholders with height D, keep a roof graded C from the housing typologies, with a ridge that follows the parcel frontage, though their cards say the storey rule does not describe a bell tower. Parcel 15987 also overlaps the carried-back Carmini bell-tower outline osm-8180401322-029202a202400220 by 13.6 m², so its remainder draws the same tower a second time beside that outline in 1500, c. 1729, c. 1863, c. 1886 and 1913, and in 1846 beside the atlas’s own model of the tower (santa-maria-dei-carmini-campanile, src/carmini-1846.js), whose 5.75 m shaft the strip overlaps by about 2 m².",
+   "change": "Grade the roof D on every bell-tower parcel drawn as a placeholder, as on the towers drawn at Levi’s heights, and say on the card that no tower roof is drawn. Drop the remainder of parcel 15987 in every edition from 1500 to 1913, where the Carmini tower outline or, in 1846, the atlas’s model draws the tower.",
    "blocking": true
   }
  ],
