@@ -1,7 +1,7 @@
 {
  "note": {
-  "en": "Churches and bell towers that the present stock outlines would draw in an edition before their dated construction or rebuilding (public/reviews/district-audits/san-marco-1500-independent-final-recheck-i5.json and i5-followups-recheck.json, bakeCorrections[0]). Each entry names a construction event in events.json and what the bake draws in each edition before it: earlier, the earlier church that stood on the site, at the nave eaves of the atlas type for Venetian parish churches (medieval-landmarks.json, churchType), graded C; omitted, nothing, with the edition’s 1808 roof units kept off the site; standin, the present outline at its present height with height D, where the same or an earlier building stood but no source gives its form. A bell tower listed under keep keeps its own carry-back. Dates and readings come from the Italian Wikipedia revisions cited in each event, read on 29 November 2026.",
-  "it": "Chiese e campanili che le sagome attuali disegnerebbero in un’edizione anteriore alla loro costruzione o ricostruzione datata. Ogni voce indica un evento di costruzione in events.json e ciò che l’elaborazione disegna in ciascuna edizione precedente: earlier, la chiesa precedente sul sito, alla gronda della navata del tipo dell’atlante per le chiese parrocchiali veneziane (medieval-landmarks.json, churchType), di grado C; omitted, nulla, tenendo fuori dal sito le unità di tetto del 1808 dell’edizione; standin, la sagoma attuale all’altezza attuale con altezza D, dove sorgeva lo stesso edificio o uno precedente ma nessuna fonte ne dà la forma. Un campanile elencato in keep mantiene la propria retrodatazione. Date e letture vengono dalle revisioni di Wikipedia in italiano citate in ogni evento, lette il 29 novembre 2026."
+  "en": "Churches and bell towers that the present stock outlines would draw in an edition before their dated construction or rebuilding (public/reviews/district-audits/san-marco-1500-independent-final-recheck-i5.json and i5-followups-recheck.json, bakeCorrections[0]). Each entry names a construction event in events.json and what the bake draws in each edition before it: earlier, the earlier church that stood on the site, at the nave eaves of the atlas type for Venetian parish churches (medieval-landmarks.json, churchType), graded C; omitted, nothing, with the edition’s 1808 roof units kept off the site; standin, the present outline at its present height with height D, where the same or an earlier building stood but no source gives its form. A bell tower listed under keep keeps its own carry-back. Dates and readings come from the Italian Wikipedia revisions cited in each event, read on 29 November 2026. A part listed under parts takes its own treatment, text and grades, and an edition listed under editions its own text and grades; outline replaces the sentence on the present outline. towers gives the height of each bell tower that the 1808 register lists on a parcel of its own and that no modern outline draws, from Levi (1890), read on 30 November 2026. parcels lists 1808 parcels that stand with a church although they lie mostly outside its present outline, with the register’s reason; citeAfter makes the present outline cite the event in the editions after it up to 1913, where the church first stands then.",
+  "it": "Chiese e campanili che le sagome attuali disegnerebbero in un’edizione anteriore alla loro costruzione o ricostruzione datata. Ogni voce indica un evento di costruzione in events.json e ciò che l’elaborazione disegna in ciascuna edizione precedente: earlier, la chiesa precedente sul sito, alla gronda della navata del tipo dell’atlante per le chiese parrocchiali veneziane (medieval-landmarks.json, churchType), di grado C; omitted, nulla, tenendo fuori dal sito le unità di tetto del 1808 dell’edizione; standin, la sagoma attuale all’altezza attuale con altezza D, dove sorgeva lo stesso edificio o uno precedente ma nessuna fonte ne dà la forma. Un campanile elencato in keep mantiene la propria retrodatazione. Date e letture vengono dalle revisioni di Wikipedia in italiano citate in ogni evento, lette il 29 novembre 2026. Una parte elencata in parts ha trattamento, testo e gradi propri, e un’edizione elencata in editions testo e gradi propri; outline sostituisce la frase sulla sagoma attuale. towers dà l’altezza di ogni campanile che il catasto del 1808 registra su una particella propria e che nessuna sagoma moderna disegna, da Levi (1890), letto il 30 novembre 2026. parcels elenca particelle del 1808 che stanno con una chiesa pur cadendo per lo più fuori dalla sagoma attuale, con il motivo del catasto; citeAfter fa citare l’evento alla sagoma attuale nelle edizioni successive fino al 1913, dove la chiesa compare solo allora."
  },
  "sources": {
   "dorigo-1995": {
@@ -11,6 +11,14 @@
   "atlas-san-nicolo-lido": {
    "title": "Atlas model of the Romanesque basilica of San Nicolò al Lido, after Lazzaretto et al., San Nicolò del Lido (2025)",
    "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/src/early-san-nicolo.js"
+  },
+  "levi-1890": {
+   "title": "Cesare Augusto Levi, I campanili di Venezia: notizie storiche (Venice, 1890)",
+   "url": "https://archive.org/details/icampanilidivene00levi"
+  },
+  "corner-1758": {
+   "title": "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padua, 1758)",
+   "url": "https://archive.org/details/notiziestoriched00corn"
   }
  },
  "events": {
@@ -98,6 +106,44 @@
    "earlier": {
     "en": "In 1500 the earlier church stood, which the rebuilding of the early seventeenth century replaced.",
     "it": "Nel 1500 sorgeva la chiesa precedente, sostituita dalla ricostruzione dell’inizio del Seicento."
+   },
+   "parts": {
+    "osm-23758210-03849a2de467bf7d": {
+     "treatment": {
+      "1500": "standin"
+     },
+     "earlier": {
+      "en": "In 1500 the earlier church may have had a bell tower here, but no source gives the number, position or form of its towers: the pinned revision describes the church’s two square bell towers as Romanesque in plan without dating them, and Levi (1890, p. 16) dates its bell tower, about 31 m high, to the rebuilding of 1618 on Francesco Contin’s model. So the position, footprint, roof and appearance are graded D as well.",
+      "it": "Nel 1500 la chiesa precedente poteva avere qui un campanile, ma nessuna fonte dà il numero, la posizione o la forma dei suoi campanili: la revisione fissata descrive i due campanili quadrati della chiesa di impianto romanico senza datarli, e Levi (1890, p. 16) data il suo campanile, alto circa 31 m, alla ricostruzione del 1618 sul modello di Francesco Contin. Perciò anche la posizione, la sagoma, il tetto e l’aspetto hanno grado D."
+     },
+     "sources": [
+      "levi-1890"
+     ],
+     "grades": {
+      "position": "D",
+      "footprint": "D",
+      "roof": "D",
+      "appearance": "D"
+     }
+    },
+    "osm-23758210-8fcc7be92bcb35df": {
+     "treatment": {
+      "1500": "standin"
+     },
+     "earlier": {
+      "en": "In 1500 the earlier church may have had a bell tower here, but no source gives the number, position or form of its towers: the pinned revision describes the church’s two square bell towers as Romanesque in plan without dating them, and Levi (1890, p. 16) dates its bell tower, about 31 m high, to the rebuilding of 1618 on Francesco Contin’s model. So the position, footprint, roof and appearance are graded D as well.",
+      "it": "Nel 1500 la chiesa precedente poteva avere qui un campanile, ma nessuna fonte dà il numero, la posizione o la forma dei suoi campanili: la revisione fissata descrive i due campanili quadrati della chiesa di impianto romanico senza datarli, e Levi (1890, p. 16) data il suo campanile, alto circa 31 m, alla ricostruzione del 1618 sul modello di Francesco Contin. Perciò anche la posizione, la sagoma, il tetto e l’aspetto hanno grado D."
+     },
+     "sources": [
+      "levi-1890"
+     ],
+     "grades": {
+      "position": "D",
+      "footprint": "D",
+      "roof": "D",
+      "appearance": "D"
+     }
+    }
    }
   },
   "ospedaletto-church-built": {
@@ -138,6 +184,14 @@
    "earlier": {
     "en": "In this edition the earlier church stood, before the radical enlargement of 1723–55.",
     "it": "In questa edizione sorgeva la chiesa precedente, prima del radicale ampliamento del 1723–55."
+   },
+   "editions": {
+    "c1729": {
+     "earlier": {
+      "en": "In c. 1729 the earlier church is drawn. Its radical enlargement began in 1723 and ended with the bell tower in 1755, and no source says how far the works had gone by 1729.",
+      "it": "Nel 1729 circa è disegnata la chiesa precedente. Il suo radicale ampliamento iniziò nel 1723 e si concluse con il campanile nel 1755, e nessuna fonte dice a che punto fossero i lavori nel 1729."
+     }
+    }
    }
   },
   "san-beneto-rebuilt": {
@@ -160,11 +214,19 @@
   },
   "san-francesco-della-vigna-campanile-built": {
    "treatment": {
-    "1500": "earlier"
+    "1500": "standin"
    },
    "earlier": {
-    "en": "In 1500 the earlier church of San Francesco della Vigna stood; the bell tower was begun only in 1543, so its outline is drawn as part of the earlier church.",
-    "it": "Nel 1500 sorgeva la chiesa precedente di San Francesco della Vigna; il campanile fu iniziato solo nel 1543, perciò la sua sagoma è disegnata come parte della chiesa precedente."
+    "en": "In 1500 an older bell tower stood: Levi (1890, p. 35) records an ancient bell tower struck by lightning in 1489, and the present tower was begun in 1543 and finished in 1581. No source gives the older tower’s form, height or exact site, so its footprint, roof and appearance are graded D as well.",
+    "it": "Nel 1500 sorgeva un campanile più antico: Levi (1890, p. 35) ricorda un antico campanile colpito da un fulmine nel 1489, e il campanile attuale fu iniziato nel 1543 e finito nel 1581. Nessuna fonte dà la forma, l’altezza o il sito preciso del campanile più antico, perciò anche la sagoma, il tetto e l’aspetto hanno grado D."
+   },
+   "sources": [
+    "levi-1890"
+   ],
+   "grades": {
+    "footprint": "D",
+    "roof": "D",
+    "appearance": "D"
    }
   },
   "san-francesco-della-vigna-rebuilt": {
@@ -184,10 +246,24 @@
     "en": "In 1500 the earlier church of San Bartolomeo stood beside the hospital, built in the second half of the fourteenth century.",
     "it": "Nel 1500 sorgeva la chiesa precedente di San Bartolomeo accanto all’ospedale, costruita nella seconda metà del Trecento."
    },
-   "keep": {
+   "parts": {
     "osm-4101059602-c39ff7ebe8f23baa": {
-     "en": "No source found dates the bell tower, so it keeps its own carry-back.",
-     "it": "Nessuna fonte trovata data il campanile, perciò mantiene la propria retrodatazione."
+     "treatment": {
+      "1500": "standin"
+     },
+     "earlier": {
+      "en": "In 1500 an earlier bell tower stood. Levi (1890, p. 36) says the first tower was pointed, as the view of 1500 then attributed to Dürer, de’ Barbari’s, shows, unlike the present one. No source gives its height or exact site, so its footprint, roof and appearance are graded D as well, and the generic roof stands in for its spire.",
+      "it": "Nel 1500 sorgeva un campanile precedente. Levi (1890, p. 36) dice che il primo campanile era a punta, come mostra la veduta del 1500 allora attribuita a Dürer, quella di de’ Barbari, a differenza di quello attuale. Nessuna fonte ne dà l’altezza o il sito preciso, perciò anche la sagoma, il tetto e l’aspetto hanno grado D, e il tetto generico sta al posto della sua cuspide."
+     },
+     "sources": [
+      "levi-1890",
+      "de-barbari-1500"
+     ],
+     "grades": {
+      "footprint": "D",
+      "roof": "D",
+      "appearance": "D"
+     }
     }
    }
   },
@@ -259,8 +335,8 @@
     "c1729": "earlier"
    },
    "earlier": {
-    "en": "In this edition the earlier church stood, a three-aisled basilica in Byzantine forms with a bell tower.",
-    "it": "In questa edizione sorgeva la chiesa precedente, una basilica a tre navate di forme bizantine con il campanile."
+    "en": "In this edition the earlier church stood, a three-aisled basilica in Byzantine forms with a bell tower. The bell tower, pulled down in 1783, has no outline and is not drawn.",
+    "it": "In questa edizione sorgeva la chiesa precedente, una basilica a tre navate di forme bizantine con il campanile. Il campanile, abbattuto nel 1783, non ha una sagoma e non è disegnato."
    }
   },
   "san-lorenzo-rebuilt": {
@@ -270,6 +346,14 @@
    "earlier": {
     "en": "In 1500 the earlier church stood, which the rebuilding of 1592–1602 replaced.",
     "it": "Nel 1500 sorgeva la chiesa precedente, sostituita dalla ricostruzione del 1592–1602."
+   },
+   "grades": {
+    "footprint": "D",
+    "roof": "D"
+   },
+   "outline": {
+    "en": "The outline is the present church’s. The source describes the church in de’ Barbari’s view as ‘not very large’ (Sansovino and Martinioni, 1663) and cross-shaped in plan, under a dome with a low pointed roof, apparently fronted towards the campo by a long narthex or portico. So the footprint and the generic roof are graded D.",
+    "it": "La sagoma è quella della chiesa attuale. La fonte descrive la chiesa nella veduta di de’ Barbari come «non molto grande di corpo» (Sansovino e Martinioni, 1663) e a pianta a croce, sormontata da una cupola coperta da un tetto a bassa cuspide, preceduta forse verso il campo da un lungo nartece o da un portico. Perciò la sagoma e il tetto generico hanno grado D."
    }
   },
   "san-luca-rebuilt": {
@@ -298,6 +382,14 @@
    "earlier": {
     "en": "In 1500 the earlier church stood, which the chronicles say was finished and consecrated in 932.",
     "it": "Nel 1500 sorgeva la chiesa precedente, che le cronache dicono conclusa e consacrata nel 932."
+   },
+   "grades": {
+    "footprint": "D",
+    "roof": "D"
+   },
+   "outline": {
+    "en": "The outline is the present church’s. The source says that Sansovino turned the whole building through ninety degrees and gave it a square plan, so the present outline does not describe the earlier church, and the footprint and the generic roof are graded D.",
+    "it": "La sagoma è quella della chiesa attuale. La fonte dice che il Sansovino ruotò l’intera struttura di novanta gradi e le diede una pianta quadrata, perciò la sagoma attuale non descrive la chiesa precedente, e la sagoma e il tetto generico hanno grado D."
    }
   },
   "san-marziale-rebuilt": {
@@ -312,11 +404,36 @@
   "san-maurizio-rebuilt": {
    "treatment": {
     "1500": "earlier",
-    "c1729": "earlier"
+    "c1729": "standin"
    },
    "earlier": {
-    "en": "In this edition an earlier church stood: the old fabric was rebuilt in the sixteenth century and consecrated in 1590, and pulled down in 1806.",
-    "it": "In questa edizione sorgeva una chiesa precedente: la vecchia fabbrica fu riedificata nel XVI secolo e consacrata nel 1590, e demolita nel 1806."
+    "en": "In 1500 the church rebuilt after the fire of 1105 stood. It was rebuilt in the sixteenth century and consecrated in 1590, and pulled down in 1806.",
+    "it": "Nel 1500 sorgeva la chiesa ricostruita dopo l’incendio del 1105. Fu riedificata nel XVI secolo e consacrata nel 1590, e demolita nel 1806."
+   },
+   "grades": {
+    "footprint": "D"
+   },
+   "outline": {
+    "en": "The outline is the present church’s, built from 1807 on the plan of Sansovino’s San Geminiano. The source says that the rebuilding consecrated in 1590 turned the church to face the campo, with its apse to the east, so the present outline does not describe the church of 1500 and the footprint is graded D. The roof is the generic roof.",
+    "it": "La sagoma è quella della chiesa attuale, ricostruita dal 1807 sulla pianta del San Geminiano del Sansovino. La fonte dice che la riedificazione consacrata nel 1590 volse la chiesa verso il campo, con l’abside a levante, perciò la sagoma attuale non descrive la chiesa del 1500 e ha grado D. Il tetto è quello generico."
+   },
+   "editions": {
+    "c1729": {
+     "earlier": {
+      "en": "In c. 1729 the church rebuilt in the sixteenth century and consecrated in 1590 stood, with its apse to the east and its front on the campo. It was pulled down in 1806 and rebuilt from 1807 on the plan of Sansovino’s San Geminiano. No source gives the form of the church of 1590, so its roof and appearance are graded D as well, and the 1808 register’s church parcel is not drawn beside it.",
+      "it": "Nel 1729 circa sorgeva la chiesa riedificata nel XVI secolo e consacrata nel 1590, con l’abside a levante e la facciata sul campo. Fu demolita nel 1806 e ricostruita dal 1807 sulla pianta del San Geminiano del Sansovino. Nessuna fonte dà la forma della chiesa del 1590, perciò anche il tetto e l’aspetto hanno grado D, e la particella della chiesa del catasto del 1808 non è disegnata accanto."
+     },
+     "grades": {
+      "roof": "D",
+      "appearance": "D"
+     }
+    }
+   },
+   "parcels": {
+    "epfl1808-15824-way-6934": {
+     "en": "The register lists this polygon as San Maurizio’s parcel H, the sacred rooms annexed to the church with a courtyard, owned by the church; the geometry ID it shares also holds Santi Apostoli’s parcel H and two gardens.",
+     "it": "Il catasto registra questo poligono come particella H di San Maurizio, i locali sacri annessi alla chiesa con cortile, di proprietà della chiesa; l’identificativo di geometria che condivide comprende anche la particella H dei Santi Apostoli e due giardini."
+    }
    }
   },
   "san-pietro-di-castello-rebuilt": {
@@ -352,6 +469,13 @@
    "earlier": {
     "en": "In 1500 the old three-aisled basilica stood, which was demolished early in 1507.",
     "it": "Nel 1500 sorgeva la vecchia basilica a tre navate, demolita all’inizio del 1507."
+   },
+   "grades": {
+    "footprint": "D"
+   },
+   "outline": {
+    "en": "The outline is the present church’s, which the source records as much larger than the old one: its aisles took in much of the old portico and of the campo. So the footprint is graded D, and the roof is the generic roof.",
+    "it": "La sagoma è quella della chiesa attuale, che secondo la fonte è ben più ampia della precedente: le sue navate occuparono gran parte del vecchio portico e del campo. Perciò la sagoma ha grado D, e il tetto è quello generico."
    }
   },
   "san-sebastiano-rebuilt": {
@@ -408,17 +532,28 @@
    "earlier": {
     "en": "In this edition the earlier church stood, founded around the tenth century.",
     "it": "In questa edizione sorgeva la chiesa precedente, fondata intorno al X secolo."
+   },
+   "editions": {
+    "c1729": {
+     "earlier": {
+      "en": "In c. 1729 the earlier church is drawn, founded around the tenth century. The source dates the rebuilding only to the first half of the eighteenth century and the façade to 1733–41, so it does not say how far the works had gone by 1729.",
+      "it": "Nel 1729 circa è disegnata la chiesa precedente, fondata intorno al X secolo. La fonte data la ricostruzione solo alla prima metà del Settecento e la facciata al 1733–41, perciò non dice a che punto fossero i lavori nel 1729."
+     }
+    }
    }
+  },
+  "santa-maria-della-fava-apse-built": {
+   "treatment": {
+    "1500": "omitted",
+    "c1729": "omitted"
+   },
+   "citeAfter": true
   },
   "santa-maria-della-fava-rebuilt": {
    "treatment": {
-    "1500": "earlier",
-    "c1729": "omitted"
+    "1500": "omitted"
    },
-   "earlier": {
-    "en": "In 1500 the earlier church stood, finished that year for an image of the Virgin from a wall of Ca’ Dolce.",
-    "it": "Nel 1500 sorgeva la chiesa precedente, terminata quell’anno per un’immagine della Vergine da un muro di Ca’ Dolce."
-   }
+   "citeAfter": true
   },
   "santa-maria-di-nazareth-built": {
    "treatment": {
@@ -489,11 +624,16 @@
   },
   "carmini-chancel-rebuilt": {
    "treatment": {
-    "1500": "earlier"
+    "1500": "standin"
    },
    "earlier": {
-    "en": "In 1500 the earlier chancel of the Gothic church stood, which Sebastiano Mariani rebuilt in 1507–14.",
-    "it": "Nel 1500 sorgeva il presbiterio precedente della chiesa gotica, ricostruito da Sebastiano Mariani nel 1507–14."
+    "en": "In 1500 the earlier chancel of the Gothic church stood, which Sebastiano Mariani rebuilt with the two other apse chapels in 1507–14. No source gives its form before then, so its footprint, roof and appearance are graded D as well.",
+    "it": "Nel 1500 sorgeva il presbiterio precedente della chiesa gotica, ricostruito da Sebastiano Mariani con le altre due cappelle absidali nel 1507–14. Nessuna fonte ne dà la forma di prima, perciò anche la sagoma, il tetto e l’aspetto hanno grado D."
+   },
+   "grades": {
+    "footprint": "D",
+    "roof": "D",
+    "appearance": "D"
    }
   },
   "san-rocco-dome-completed": {
@@ -513,6 +653,28 @@
    "earlier": {
     "en": "In this edition the church begun in 1489 and inaugurated in 1494 stood, a single nave with an apsed chancel, domed from 1507, flanked by two side chapels.",
     "it": "In questa edizione sorgeva la chiesa iniziata nel 1489 e inaugurata nel 1494, a navata unica con presbiterio absidato, coperto da cupola dal 1507, affiancato da due cappelle laterali."
+   },
+   "keep": {
+    "osm-1388437500-3d67f76079bec580": {
+     "en": "This part is one of the three around the dome that match the old apses, which the source says the restructuring of 1726–32 kept, so it keeps its own carry-back as part of the church of 1489–94.",
+     "it": "Questa parte è una delle tre attorno alla cupola che corrispondono alle antiche absidi, che secondo la fonte la ristrutturazione del 1726–32 conservò, perciò mantiene la propria retrodatazione come parte della chiesa del 1489–94."
+    },
+    "osm-23758130-55fcc5d94c3bd6a8": {
+     "en": "This part is one of the three around the dome that match the old apses, which the source says the restructuring of 1726–32 kept, so it keeps its own carry-back as part of the church of 1489–94.",
+     "it": "Questa parte è una delle tre attorno alla cupola che corrispondono alle antiche absidi, che secondo la fonte la ristrutturazione del 1726–32 conservò, perciò mantiene la propria retrodatazione come parte della chiesa del 1489–94."
+    },
+    "osm-23758130-c2b15e59b641413e": {
+     "en": "This part is one of the three around the dome that match the old apses, which the source says the restructuring of 1726–32 kept, so it keeps its own carry-back as part of the church of 1489–94.",
+     "it": "Questa parte è una delle tre attorno alla cupola che corrispondono alle antiche absidi, che secondo la fonte la ristrutturazione del 1726–32 conservò, perciò mantiene la propria retrodatazione come parte della chiesa del 1489–94."
+    }
+   },
+   "editions": {
+    "c1729": {
+     "earlier": {
+      "en": "In c. 1729 the church begun in 1489 and inaugurated in 1494 is drawn, a single nave with an apsed chancel, domed from 1507, flanked by two side chapels. Scalfarotto’s restructuring of 1726–32 had begun, and no source says how far it had gone by 1729.",
+      "it": "Nel 1729 circa è disegnata la chiesa iniziata nel 1489 e inaugurata nel 1494, a navata unica con presbiterio absidato, coperto da cupola dal 1507, affiancato da due cappelle laterali. La ristrutturazione dello Scalfarotto del 1726–32 era iniziata, e nessuna fonte dice a che punto fosse nel 1729."
+     }
+    }
    }
   },
   "san-biagio-restructured": {
@@ -566,6 +728,89 @@
     "en": "In 1500 the earlier church stood, rebuilt after the fire of 1105; it took its present appearance after the restoration of 1680.",
     "it": "Nel 1500 sorgeva la chiesa precedente, ricostruita dopo l’incendio del 1105; prese l’aspetto attuale dopo il restauro del 1680."
    }
+  }
+ },
+ "towers": {
+  "15819": {
+   "name": "San Moisè",
+   "height": 47,
+   "page": 86,
+   "url": "https://archive.org/details/icampanilidivene00levi/page/n87/mode/1up",
+   "grades": {
+    "1500": "D"
+   },
+   "note": {
+    "en": "Levi (1890, p. 86) describes San Moisè’s bell tower as of the twelfth century, Gothic and pointed, 47 m high, rising south of the church; the pinned revision of the church’s article says it was raised during the sixteenth century and spared by the rebuilding of 1632.",
+    "it": "Levi (1890, p. 86) descrive il campanile di San Moisè come del XII secolo, gotico e a punta, alto 47 m, a mezzodì della chiesa; la revisione fissata della voce sulla chiesa dice che fu portato in altezza nel corso del Cinquecento e risparmiato dalla ricostruzione del 1632."
+   },
+   "d": {
+    "en": "Its height in 1500, before it was raised, is unknown, so the height is graded D.",
+    "it": "L’altezza nel 1500, prima che fosse portato in altezza, è ignota, perciò l’altezza ha grado D."
+   }
+  },
+  "15839": {
+   "name": "Santa Fosca",
+   "height": 31,
+   "page": 34,
+   "url": "https://archive.org/details/icampanilidivene00levi/page/n35/mode/1up",
+   "grades": {},
+   "note": {
+    "en": "Levi (1890, p. 34) describes Santa Fosca’s bell tower as medieval, of the fifteenth century, with its bell chamber later than 1410, and 31 m high.",
+    "it": "Levi (1890, p. 34) descrive il campanile di Santa Fosca come medievale, del XV secolo, con la cella campanaria posteriore al 1410, e alto 31 m."
+   }
+  },
+  "15992": {
+   "name": "San Barnaba",
+   "height": 35,
+   "page": 20,
+   "url": "https://archive.org/details/icampanilidivene00levi/page/n21/mode/1up",
+   "grades": {},
+   "note": {
+    "en": "Levi (1890, p. 20) describes San Barnaba’s bell tower as Gothic, about 35 m high, raised in 1359.",
+    "it": "Levi (1890, p. 20) descrive il campanile di San Barnaba come gotico, alto circa 35 m, innalzato nel 1359."
+   }
+  },
+  "15970": {
+   "name": "San Nicolò dei Mendicoli",
+   "height": 20,
+   "page": 87,
+   "url": "https://archive.org/details/icampanilidivene00levi/page/n88/mode/1up",
+   "grades": {},
+   "note": {
+    "en": "Levi (1890, p. 87) describes San Nicolò dei Mendicoli’s bell tower as a sturdy tower of the twelfth century, about 20 m high.",
+    "it": "Levi (1890, p. 87) descrive il campanile di San Nicolò dei Mendicoli come una robusta torre del XII secolo, alta circa 20 m."
+   }
+  },
+  "15929": {
+   "name": "San Simeon Profeta",
+   "height": 23,
+   "page": 103,
+   "url": "https://archive.org/details/icampanilidivene00levi/page/n104/mode/1up",
+   "grades": {
+    "1500": "D",
+    "c1729": "D",
+    "1846": "D"
+   },
+   "note": {
+    "en": "Levi (1890, p. 103) gives San Simeon Profeta’s bell tower, a small tower with a lantern, as about 23 m high, and says it was rebuilt several times.",
+    "it": "Levi (1890, p. 103) dà il campanile di San Simeon Profeta, un campanile a torretta con feral, alto circa 23 m, e dice che ebbe varie rifabbriche."
+   },
+   "d": {
+    "en": "No source dates the rebuildings, so the height is graded D.",
+    "it": "Nessuna fonte data le rifabbriche, perciò l’altezza ha grado D."
+   }
+  },
+  "15951": {
+   "name": "San Tomà",
+   "height": 11,
+   "page": 106,
+   "url": "https://archive.org/details/icampanilidivene00levi/page/n107/mode/1up",
+   "from": "1846",
+   "note": {
+    "en": "Levi (1890, p. 106) says the earlier bell tower was tall and square, as a print by Luca Carlevaris shows, and that its base now carries a small tower 11 m high, restored in 1809.",
+    "it": "Levi (1890, p. 106) dice che il campanile precedente era elevato e quadrilatero, come mostra una stampa di Luca Carlevaris, e che la sua base sostiene ora un campanile alla romana alto 11 m, restaurato nel 1809."
+   },
+   "grades": {}
   }
  }
 }

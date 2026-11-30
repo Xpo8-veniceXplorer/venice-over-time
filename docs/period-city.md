@@ -317,7 +317,7 @@ Built strips narrower than 8 m are still dropped (a 4 m opening, `STRIP_HALF_WID
 - *Retired without a plan check:* the bunker (`osm-23827960-070a460089f3ab14`, 1500–1913), the boat store (`osm-23827960-c52645f0e9d6d07d`, c. 1729–1913) and the 2 m greenhouse held at 11.6 m (`osm-7917867142-19c04422da87f907`, 1913).
 - *Held walls (`heldOutlines`):* the restored mill envelope (`osm-20804210-f6726d0537930a01`) retires in 1500–1846 and stands from c. 1886. Of the four 1913 stock walls held under review, two retire and two stand.
 
-**Bake steps.** The I4 bake applied them ([outcome record](../public/reviews/district-audits/bake-i4-corrections.json)); every listed ID is absent from its edition. I7 runs the same steps on the F-GIU2 mask, with no change to `scripts/city-geography.py`. The new rows are:
+**Bake steps.** The I4 bake applied them ([outcome record](../public/reviews/district-audits/bake-i4-corrections.json)); every listed ID is absent from its edition. I7 runs the same steps on the F-GIU2 mask; `scripts/city-geography.py` changes only to draw the Zitelle (see Open). The new rows are:
 - *Retirements:* the 38 new c. 1729 and 38 new 1500 retirements, `osm-23828290-23a27da61126f8fd` in c. 1863, and the two `off-sheet-plan` rows of c. 1886. Step 1 applies rows of every cause.
 - *Grade sources:* the `bpl-1846` grade source (step 2).
 - *Grade records:* position and footprint D for `osm-23828290-4add6fd73e1cf4b4` in c. 1886 and 1913, in one record, and for `osm-19269850-4d14962c3b073fa0` and `osm-23828290-23a27da61126f8fd` in 1913 (step 3). Each wall has one record, as `giudecca_grades` indexes them by ID.
@@ -350,12 +350,12 @@ Each card lists the CTRN records with their eaves, the one that gives the height
 The bake’s `dated_surfaces` writes their `height` into `public/city/giudecca-1997.geojson`. The geometry is unchanged, so the stock mask in `scripts/period_city/modern.py` is too.
 
 **Open.**
-- *Zitelle.* The church body and dome are not drawn. OpenStreetMap and the provincial buildings layer map the complex as one polygon, and the Palladio Museum catalogue holds no survey. ARPAV's CTRN service refused connections on 29 November 2026. The record keeps the exact request (`sources.arpav-ctrn-edifici.zitelleRequest`). The service answered on 30 November with close-scale records:
-  - 2813552: the body, 19.52 m eaves.
-  - 2813380: a round drum about 15.5 m across, 22.36 m eaves.
+- *Zitelle (resolved in I7).* ARPAV's CTRN service refused connections on 29 November 2026 and answered on 30 November with close-scale records (`sources.arpav-ctrn-edifici.zitelleRequest`):
+  - 2813552: the church body, 19.52 m eaves.
+  - 2813380: the round drum of the dome, about 15.5 m across, 22.36 m eaves.
   - 2813366 and 2813367: two small blocks of about 20 m² each at the front corners, 24.57–24.58 m eaves.
 
-  So record 2813366, which the height and roof notes name as the body, is not the body. Those notes and the roof's D stay until the Zitelle is drawn from these records.
+  The I7 bake draws the body and the drum from c. 1729 to Today at their eaves, with flat caps, above the outline of the church and its hospice wings ([`zitelle-ctrn.json`](../data/period-city/zitelle-ctrn.json), `zitelle_volumes` in `scripts/city-geography.py`). Their roof is D, because no source gives the dome's profile, so the dome and lantern are not drawn. The outline's height and roof notes now name these records in place of 2813366, and the outline's roof stays D.
 - *Off the sheets.* Off Ettling's sheet in c. 1863, an outline that a bracketing plan reads as kept stays unchecked. Off Baedeker's in 1913, so does one that the c. 1886 plan reads as kept (see the rule).
 - *Ughi's eastern frontage.* Ughi's Zitelle is 153 m from the church, so his drawing of the frontage between Santa Croce and the tip may be displaced along the shore. No decision depends on where his Zitelle stands (`zitelleUnsettled` is empty). The north quay band still counts as built where the land line takes in part of it, as before. `osm-20804210-adb0b681dc0b386f` on that band keeps position and footprint D in 1500 and c. 1729.
 - *Tolerances.* The 1846 tolerance (30 m) keeps modern outlines that stand inside garden blocks narrower than about 60 m. More controls on that plan would narrow it.
@@ -400,6 +400,30 @@ The I6 bake fixes the last failing San Marco row (1500) and the follow-up re-che
 - **Rebuilt churches.** 58 construction events in [`events.json`](../data/period-city/events.json) date the present churches and towers, and [`church-rebuilds.json`](../data/period-city/church-rebuilds.json) says what stands before each (see [the events doc](period-city-events.md#churches-and-towers-built-or-rebuilt-after-an-edition)). `Carryback.kind` applies them only to a part that the bake would otherwise carry back in its present form, or that the storey rule keeps at its Today height, and only in the editions before the event. Such a part stands as the earlier church at 9 m (C), stands in at its present height with height D, or is left out. Where it is left out, the edition's 1808 roof units stay off the whole present outline. A kept wall at its Today height takes the earlier church's height and record, and keeps its own treatment. The editions after each event and everything else are unchanged.
 - **San Moisè and San Fantin.** In 1500 every part of both present churches stands at 9 m, so each reads as one earlier church. This replaces the I5 treatment of the nave and the body alone (the `before` entries of [`tagged-roofs.json`](../data/period-city/tagged-roofs.json)).
 - **The block export.** The block export lists the new events among its unresolved events, as it does for San Simeon Piccolo and the Tolentini, because their outlines are not among its pinned shapes. The bake applies them.
+
+### The I7 bake
+
+The I7 bake applies the bake items of the re-checks after I6 (Dorsoduro, San Polo, San Marco and Castello) and F-GIU2's Giudecca mask. [`bake-i7-corrections.json`](../public/reviews/district-audits/bake-i7-corrections.json) gives each item's outcome and every changed wall, by row and edition.
+
+- **Parts of a rebuilt church.** [`church-rebuilds.json`](../data/period-city/church-rebuilds.json) now lets a part take its own treatment, text and grades (`parts`), and an edition its own text and grades (`editions`). The earlier church takes the entry's grades too, and `outline` replaces the sentence on the present outline.
+  - San Rocco's three apses, which the restructuring of 1726–32 kept, keep their own carry-back, and their cards say so, as do those of the San Geremia and Santa Sofia towers.
+  - Levi (1890) dates the Angelo Raffaele bell tower to the rebuilding of 1618, and no source gives the number or position of the earlier towers, so both present towers stand in for them in 1500 with position, footprint, height, roof and appearance D.
+  - The Carmini chancel, the San Francesco della Vigna tower and the San Francesco di Paola tower stand in too.
+  - San Salvador, San Lorenzo, San Martino and San Maurizio grade D the footprint, and where it applies the roof, that their sources say the present outline does not show.
+  - San Maurizio is the church of 1590 in c. 1729, as a stand-in. Neither its 1808 church parcel nor the annexed rooms that the register ties to it (`parcels`) are drawn beside it.
+- **Church parcels and kept walls.** A church parcel of the 1808 register that lies mostly inside a church standing as the earlier church stands with it at 9 m, with the church's record and grades, and its card says why and describes the parcel's own outline (`Carryback.parcel_church`). So does another polygon of the same register entry that the register lists only as church and that lies within 2 m of that church. A kept wall inside the church, or on such a parcel, takes the earlier church where its 1808 estimate stands taller. Where the present outline stands in for the church, the parcel is not drawn beside it.
+- **Bell towers on parcels of their own.** A parcel that the register lists only as a bell tower, and that no modern outline draws, takes Levi's height where he gives one (`towers`):
+  - San Moisè, 47 m, D in 1500, before the tower was raised;
+  - Santa Fosca, 31 m;
+  - San Barnaba, 35 m;
+  - San Nicolò dei Mendicoli, 20 m;
+  - San Simeon Profeta, 23 m, D, since its rebuildings are undated;
+  - San Tomà, 11 m, from 1846.
+
+  Levi's figure is the tower's overall height, so each stands as a flat-topped volume without its spire, and its roof is D. The other tower parcels stand at their 1808 estimate graded D in 1500 and c. 1729, as they already did in 1846–1913. Levi prints San Polo's height as 81 m, which no other figure supports, so it is not used.
+- **Santa Maria della Fava.** Corner (1758, p. 92) dates the new church from the first stone of 5 August 1705 to the first Mass of 11 December 1715, so c. 1729 draws it, without Massari's apse of 1750 (`santa-maria-della-fava-apse-built`). Up to 1913 the church and its apse cite these events in the editions after them (`citeAfter`). In 1500 the present outline is left out: the small old chapel stood in front of it, on part of today's campo, and has no outline.
+- **The Scuola Dalmata.** Its event named way 446912055, on the site of San Severo, 190 m west of the Scuola. It now names way 314636453, the Scuola's own outline, so San Severo's site keeps its carry-back in 1500.
+- **Giudecca.** F-GIU2's retirements and grade records apply as the [bake steps](#giudecca-period-mask) describe. The Zitelle's body and drum are drawn from their CTRN records, with flat caps.
 
 ### Known conflicts and decisions
 

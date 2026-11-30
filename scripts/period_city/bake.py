@@ -207,6 +207,56 @@ CHURCH_REBUILDS = json.loads((DATA / 'church-rebuilds.json').read_text())
 EARLIER, OMITTED = 'earlier', 'omitted'
 # The nave eaves of the atlas type for Venetian parish churches of the eleventh to thirteenth centuries.
 CHURCH_TYPE_EAVES = json.loads((DATA / 'medieval-landmarks.json').read_text())['churchType']['naveEavesM']
+# A church parcel of the 1808 register stands with the church that a construction event treats as earlier when this
+# share of it lies inside the present outline (san-marco-1500-independent-final-recheck-i6.json, bakeCorrections[0]).
+CHURCH_PARCEL_SHARE = 0.5
+# The register qualities of a parcel that is only church, and how near the present outline another polygon of a church
+# parcel's register entry lies to stand with it (Carryback.parcel_sites).
+CHURCH_QUALITIES = {'CHIESA', 'CAPPELLA', 'ORATORIO', 'ANDITO DI CHIESA', 'SACRESTIA DI ORATORIO'}
+CHURCH_TOUCH = 2
+# Bell towers that the 1808 register lists on a parcel of their own, and that no modern outline draws, with a height
+# from Levi (1890) (data/period-city/church-rebuilds.json, towers; san-marco-1500-independent-final-recheck-i6.json,
+# bakeCorrections[1]). A tower parcel without one is a placeholder, graded D, as in 1846–1913.
+TOWERS = CHURCH_REBUILDS['towers']
+TOWER_QUALITIES = {'CAMPANILE', 'TORRE'}
+
+
+def church_entry(site, identifier, edition):
+    """What stands of a part of a rebuilt church or tower in an edition before its event: the event's entry, with the
+    part's own entry under `parts` and the edition's own text and grades under `editions` (church-rebuilds.json)."""
+    entry = CHURCH_REBUILDS['events'][site]
+    merged = {**entry, **entry.get('parts', {}).get(identifier, {})}
+    return {**merged, **merged.get('editions', {}).get(ERAS[edition], {}), 'treatment': merged['treatment'][ERAS[edition]]}
+
+
+def tower_parcel(qualities):
+    """Whether the register lists a parcel only as a bell tower or tower, given all its register qualities."""
+    return bool(qualities) and set(qualities) <= TOWER_QUALITIES
+
+
+def tower_record(gid, edition, height, note, sources):
+    """Height, grade changes, note, sources and drawing properties of a bell-tower parcel of the 1808 register in an
+    edition: the tower's overall height from Levi (1890) where the table gives one for the edition, drawn as a plain
+    volume with a flat top, or else the placeholder, graded D (TOWERS). 1846–1913 share one entry, under 1846."""
+    tower = TOWERS.get(gid)
+    era = ERAS[min(edition, 2)]
+    if not tower or ERAS.index(tower.get('from', '1500')) > min(edition, 2):
+        return height, {'height': 'D'}, {
+            'en': note['en'] + ' The storey rule describes housing and does not describe this bell tower, so its height is a placeholder.',
+            'it': note['it'] + ' La regola dei piani descrive le abitazioni e non questo campanile: l’altezza è quindi provvisoria.',
+        }, sources, {}
+    grade = tower['grades'].get(era, 'C')
+    # The storey estimate of the parcel's own note no longer applies, so the card describes the tower alone.
+    text = {
+        'en': f'The 1808 register lists this parcel as a bell tower. {tower["note"]["en"]}' +
+              (f' {tower["d"]["en"]}' if grade == 'D' else '') +
+              ' Levi’s figure is taken as the overall height of the tower, drawn as a plain volume without its spire or roof, so the roof is graded D.',
+        'it': f'Il catasto del 1808 registra questa particella come campanile. {tower["note"]["it"]}' +
+              (f' {tower["d"]["it"]}' if grade == 'D' else '') +
+              ' La misura di Levi è presa come altezza complessiva del campanile, disegnato come volume semplice senza cuspide né copertura, perciò la copertura ha grado D.',
+    }
+    return tower['height'], {'height': grade, 'roof': 'D'}, text, dict(sources, height=['levi-1890'], roof=['levi-1890']), \
+        {'flat_cap': True, 'gable_across_rise': 0}
 
 
 def roof_note(entry):
@@ -407,6 +457,7 @@ class Context:
             if row['geometry_id'] and row['qualities'].startswith('['):
                 qualities[row['geometry_id']].update(ast.literal_eval(row['qualities']))
         self.religious = {gid: sorted(values & RELIGIOUS.keys()) for gid, values in qualities.items() if values & RELIGIOUS.keys()}
+        self.qualities = qualities
         self.institutional = {gid: sorted(values & INSTITUTIONAL.keys()) for gid, values in qualities.items()
                               if values & INSTITUTIONAL.keys() and gid not in self.religious}
         areas = json.loads((ROOT / 'data/production-areas.geojson').read_text())['features']
@@ -1079,6 +1130,41 @@ class Carryback:
             for era, treatment in entry['treatment'].items():
                 if treatment == OMITTED and ERAS.index(era) in BLOCK_EDITIONS:
                     self.church_omitted[ERAS.index(era)].append(self.church_sites[event_id])
+        # A part that keeps its own carry-back says why on its card, before its church's event.
+        self.kept = {identifier: (event_id, reason) for event_id, entry in CHURCH_REBUILDS['events'].items()
+                     for identifier, reason in entry.get('keep', {}).items()}
+        # The rebuilt church whose present outline holds most of each 1808 church parcel, with that share. A bell-tower
+        # parcel is a tower, not part of the church (TOWERS).
+        self.parcel_sites, self.parcel_basis = {}, {}
+        for props, geometry in self.religious:
+            if tower_parcel(context.qualities.get(geometry_id(props['id']))):
+                continue
+            share, site = max(((geometry.intersection(site_geometry).area / (geometry.area or 1), event_id)
+                               for event_id, site_geometry in self.church_sites.items()), default=(0, None))
+            if share >= CHURCH_PARCEL_SHARE:
+                self.parcel_sites[props['id']] = site
+                self.parcel_basis[props['id']] = {
+                    'en': 'The parcel lies mostly inside the present church, so it stands with the earlier church.',
+                    'it': 'La particella ricade per lo più nella chiesa attuale, perciò sta con la chiesa precedente.'}
+        # Another polygon of the same register entry that the register lists only as church, against that church, is
+        # part of it too, such as the 15.5 m strip of San Lio's church parcel outside the present outline.
+        entries = {geometry_id(parcel): site for parcel, site in self.parcel_sites.items()}
+        for props, geometry in self.religious:
+            gid = geometry_id(props['id'])
+            site = entries.get(gid)
+            if props['id'] not in self.parcel_sites and site and context.qualities.get(gid, set()) <= CHURCH_QUALITIES and \
+                    geometry.distance(self.church_sites[site]) <= CHURCH_TOUCH:
+                self.parcel_sites[props['id']] = site
+                self.parcel_basis[props['id']] = {
+                    'en': 'The parcel is another polygon of the register entry of a church parcel that lies mostly inside the present church; the register lists it only as church, and it lies against the church, so it stands with the earlier church.',
+                    'it': 'La particella è un altro poligono della voce di catasto di una particella della chiesa che ricade per lo più nella chiesa attuale; il catasto la registra solo come chiesa, e confina con la chiesa, perciò sta con la chiesa precedente.'}
+        # A parcel that the register ties to a church although it lies mostly outside the present outline, listed with
+        # the register's reason (church-rebuilds.json, parcels), such as San Maurizio's annexed rooms.
+        for event_id, entry in CHURCH_REBUILDS['events'].items():
+            for parcel, reason in entry.get('parcels', {}).items():
+                self.parcel_sites[parcel] = event_id
+                self.parcel_basis[parcel] = {
+                    'en': f'{reason["en"]} So it stands with the church.', 'it': f'{reason["it"]} Perciò sta con la chiesa.'}
         self.church = context.way(SAN_GIORGIO_CHURCH[1])
         # Parcels removed by dated events, with the editions after each removal (set by integrate_parcels).
         self.demolished = {}
@@ -1108,8 +1194,10 @@ class Carryback:
         present = kind.startswith('persisted:') or kind in STOREY_NOTES and self.keeps_today(identifier, stock_height)
         site = present and self.church_site(identifier, edition, footprint)
         if not site:
-            return kind
-        if CHURCH_REBUILDS['events'][site]['treatment'][ERAS[edition]] == OMITTED:
+            # After its event, a church whose entry says so cites the event, which dates its first edition.
+            after = present and self.church_after(identifier, edition, footprint)
+            return 'event:' + after if after else kind
+        if church_entry(site, identifier, edition)['treatment'] == OMITTED:
             # The edition's 1808 roof units stay off its footprint too (integrate_blocks).
             self.church_omitted[edition].append(footprint)
             return 'retired'
@@ -1122,6 +1210,26 @@ class Carryback:
                      if footprint.intersection(geometry).area >= 0.5 * footprint.area), None)
         if site is None or edition not in self.context.slots(site, 'before') or \
                 identifier in CHURCH_REBUILDS['events'][site].get('keep', {}):
+            return None
+        return site
+
+    def church_after(self, identifier, edition, footprint):
+        """The rebuilt church whose outline holds most of a wall, if the edition comes after its event, up to 1913, and its
+        entry has the wall cite the event then (church-rebuilds.json, citeAfter), as Santa Maria della Fava and its apse do."""
+        site = next((event_id for event_id, geometry in self.church_sites.items()
+                     if footprint.intersection(geometry).area >= 0.5 * footprint.area), None)
+        if site and CHURCH_REBUILDS['events'][site].get('citeAfter') and edition in self.context.slots(site, 'after') and \
+                edition <= 5:
+            return site
+        return None
+
+    def parcel_church(self, parcel, edition):
+        """The rebuilt church whose present outline holds most of a church parcel of the 1808 register, if the edition
+        comes before its event and the church stands there as the earlier church or a stand-in. The parcel then takes the
+        church's before-state (san-marco-1500- and san-marco-c1729-independent-final-recheck-i6.json)."""
+        site = self.parcel_sites.get(parcel)
+        if site is None or edition not in self.context.slots(site, 'before') or \
+                church_entry(site, parcel, edition)['treatment'] == OMITTED:
             return None
         return site
 
@@ -1188,7 +1296,8 @@ class Carryback:
             evidence.event(event)
             # An event whose source qualifies its date says so on the card (santa-croce-1500-independent-final-recheck.json).
             qualified = event.get('cardNote', {})
-            note = {language: f'{event["title"][language]} ({event["earliest"]}–{event["latest"]}). ' +
+            span = str(event['earliest']) if event['earliest'] == event['latest'] else f'{event["earliest"]}–{event["latest"]}'
+            note = {language: f'{event["title"][language]} ({span}). ' +
                     (qualified[language] + ' ' if language in qualified else '') + text
                     for language, text in (
                         ('en', 'The dated site contains this modern outline, which supplies the footprint from that date. Its height is the Today estimate, assuming the building persisted.'),
@@ -1221,6 +1330,10 @@ class Carryback:
         # of its construction, the date of a monument carried back to 1500 or c. 1729 is unknown
         # (santa-croce-1500-independent-final.json).
         undated = monument and edition in BLOCK_EDITIONS
+        # A part that keeps its own carry-back before its church's rebuilding says why (church-rebuilds.json, keep).
+        kept = self.kept.get(identifier)
+        if kept and edition in context.slots(kept[0], 'before'):
+            note = {language: f'{text} {kept[1][language]}' for language, text in note.items()}
         if undated:
             note = {
                 'en': note['en'] + ' No record dates it before the 1808 register, so its date in this edition is unknown.',
@@ -1235,29 +1348,51 @@ class Carryback:
                        **grades({attribute: 'C' for attribute in ATTRIBUTES}, **({'date': 'D'} if undated else {})))
         return self.tagged(identifier, edition, row, changes, round(row['height'], 2))
 
-    def earlier(self, site, identifier, edition, row):
+    def earlier(self, site, identifier, edition, row, parcel=None):
         """Changes and height for a part of a present church or tower in an edition before its dated rebuilding: the
-        earlier church at the nave eaves of the atlas church type, graded C, or the present outline standing in for the
-        same or an earlier building, with height D (data/period-city/church-rebuilds.json)."""
+        earlier church at the nave eaves of the atlas church type, or the present outline standing in for the same or an
+        earlier building, with height D (data/period-city/church-rebuilds.json). The other attributes are C unless the
+        entry grades them. A church parcel of the 1808 register on the site of an earlier church stands with it, and `parcel`
+        gives the reason (Carryback.parcel_church, parcel_basis)."""
         evidence, event = self.evidence, self.context.events[site]
         evidence.event(event)
-        entry = CHURCH_REBUILDS['events'][site]
-        treatment = entry['treatment'][ERAS[edition]]
+        entry = church_entry(site, identifier, edition)
+        treatment = entry['treatment']
         span = str(event['earliest']) if event['earliest'] == event['latest'] else f'{event["earliest"]}–{event["latest"]}'
         reference = EVENT_REFERENCE + site
         dated = {'en': f' The dated change that followed: {event["title"]["en"]} ({span}).',
                  'it': f' Il cambiamento datato che seguì: {event["title"]["it"]} ({span}).'}
         if treatment == EARLIER:
-            note = {
-                'en': entry['earlier']['en'] + dated['en'] + f' No source gives the earlier church’s height, so this part of the present outline takes {CHURCH_TYPE_EAVES:g} m, the nave eaves of the atlas type for Venetian parish churches of the eleventh to thirteenth centuries (Dorigo; the atlas model of San Nicolò al Lido), graded C. The outline is the present church’s, an approximation of the earlier one, and the roof is the generic roof.',
-                'it': entry['earlier']['it'] + dated['it'] + f' Nessuna fonte dà l’altezza della chiesa precedente, perciò questa parte della sagoma attuale prende {CHURCH_TYPE_EAVES:g} m, la gronda della navata del tipo dell’atlante per le chiese parrocchiali veneziane dei secoli XI–XIII (Dorigo; il modello dell’atlante di San Nicolò al Lido), di grado C. La sagoma è quella della chiesa attuale, un’approssimazione di quella precedente, e il tetto è quello generico.',
+            outline = entry.get('outline') or {
+                'en': 'The outline is the present church’s, an approximation of the earlier one, and the roof is the generic roof.',
+                'it': 'La sagoma è quella della chiesa attuale, un’approssimazione di quella precedente, e il tetto è quello generico.',
             }
+            part = {'en': 'this part of the present outline', 'it': 'questa parte della sagoma attuale'}
+            if parcel:
+                part = {'en': 'this part of the 1808 register’s church parcel', 'it': 'questa parte della particella della chiesa del catasto del 1808'}
+                # The parcel's own outline, with the reason the entry grades the footprint or roof D where it does.
+                graded = [attribute for attribute in ('footprint', 'roof') if entry.get('grades', {}).get(attribute) == 'D']
+                which = {'en': ' and '.join({'footprint': 'the footprint', 'roof': 'the generic roof'}[a] for a in graded),
+                         'it': ' e '.join({'footprint': 'la sagoma', 'roof': 'il tetto generico'}[a] for a in graded)}
+                plural = len(graded) > 1
+                outline = {
+                    'en': f'{parcel["en"]} The outline is the 1808 parcel’s, an approximation of the earlier church, and the roof is the generic roof.' +
+                          (f' The 1808 parcel does not establish the earlier church’s form, so {which["en"]} {"are" if plural else "is"} graded D.' if graded else ''),
+                    'it': f'{parcel["it"]} La sagoma è quella della particella del 1808, un’approssimazione della chiesa precedente, e il tetto è quello generico.' +
+                          (f' La particella del 1808 non stabilisce la forma della chiesa precedente, perciò {which["it"]} {"hanno" if plural else "ha"} grado D.' if graded else ''),
+                }
+            note = {
+                'en': entry['earlier']['en'] + dated['en'] + f' No source gives the earlier church’s height, so {part["en"]} takes {CHURCH_TYPE_EAVES:g} m, the nave eaves of the atlas type for Venetian parish churches of the eleventh to thirteenth centuries (Dorigo; the atlas model of San Nicolò al Lido), graded C. ' + outline['en'],
+                'it': entry['earlier']['it'] + dated['it'] + f' Nessuna fonte dà l’altezza della chiesa precedente, perciò {part["it"]} prende {CHURCH_TYPE_EAVES:g} m, la gronda della navata del tipo dell’atlante per le chiese parrocchiali veneziane dei secoli XI–XIII (Dorigo; il modello dell’atlante di San Nicolò al Lido), di grado C. ' + outline['it'],
+            }
+            mapped = ['epfl-1808'] if parcel else ['openstreetmap']
             key = evidence.key('e', 'event', note, {
-                'position': ['openstreetmap'], 'footprint': ['openstreetmap'],
+                'position': mapped, 'footprint': mapped,
                 'height': ['dorigo-1995', 'atlas-san-nicolo-lido'], 'roof': ['dorigo-1995'], 'appearance': ['dorigo-1995'],
                 'date': [reference, *entry.get('sources', [])]})
             return dict(height_source=EVENT_SOURCE, height_method='atlas-church-type', event_ids=site, facade_type='none',
-                        evidence_id=key, **grades({attribute: 'C' for attribute in ATTRIBUTES})), CHURCH_TYPE_EAVES
+                        evidence_id=key, **grades({attribute: 'C' for attribute in ATTRIBUTES}, **entry.get('grades', {}))), \
+                CHURCH_TYPE_EAVES
         surveyed = row['source'].startswith(('arpav', 'ctrn'))
         note = {
             'en': entry['earlier']['en'] + dated['en'] + ' The present outline stands in for it at its present height, which no source gives for this edition, so the height is graded D.',
@@ -1574,17 +1709,27 @@ def kept_pipeline(carryback, classes, pieces, stock_heights, bespoke, special, h
             plan[identifier][edition] = carryback.dated_stock(identifier, stock_height, kept_for, site)
             continue
         host, share = hosts(edition, footprint)
-        if host and share >= REGISTER_SHARE:
-            plan[identifier][edition] = carryback.facade_host(edition, host, kept_for)
-            continue
-        # A kept wall at its Today height inside a church rebuilt after the edition stands as the earlier church too,
-        # and keeps its own treatment (data/period-city/church-rebuilds.json).
-        church = identifier in carryback.today and carryback.church_site(identifier, edition, footprint)
-        if church and CHURCH_REBUILDS['events'][church]['treatment'][ERAS[edition]] != OMITTED:
-            changes, height = carryback.earlier(church, identifier, edition,
-                                                today_row(carryback.today, identifier, stock_height))
+        # A kept wall inside a church rebuilt after the edition, or on the 1808 parcel of such a church, stands as the
+        # earlier church where the 1808 estimate would stand taller, and keeps its own treatment (church-rebuilds.json;
+        # san-marco-1500- and san-marco-c1729-independent-final-recheck-i6.json). Off the 1808 records a wall at its
+        # Today height inside the church stands as the earlier church, or stands in at that height where the church does.
+        hosted = bool(host) and share >= REGISTER_SHARE
+        church = carryback.church_site(identifier, edition, footprint)
+        if hosted and host['height'] <= CHURCH_TYPE_EAVES:
+            church = None
+        treatment = church and church_entry(church, identifier, edition)['treatment']
+        if not church and hosted and host['height'] > CHURCH_TYPE_EAVES:
+            parcel = host['id'][len('roof-'):-len(host['block_id']) - 1] if edition in BLOCK_EDITIONS else host['id']
+            church = carryback.parcel_church(parcel, edition)
+            treatment = church and church_entry(church, parcel, edition)['treatment']
+        if treatment == EARLIER or (treatment and treatment != OMITTED and not hosted and identifier in carryback.today):
+            row = today_row(carryback.today, identifier, stock_height) if identifier in carryback.today else None
+            changes, height = carryback.earlier(church, identifier, edition, row)
             plan[identifier][edition] = {**{k: v for k, v in changes.items() if k != 'facade_type'},
                                          'height_source': KEPT_SOURCE}, height
+            continue
+        if hosted:
+            plan[identifier][edition] = carryback.facade_host(edition, host, kept_for)
         elif identifier in carryback.today:
             # Mostly off the 1808 records, the wall takes its Today height, assuming the building persisted.
             plan[identifier][edition] = carryback.facade_today(identifier, stock_height, kept_for)
@@ -1743,10 +1888,15 @@ def integrate_parcels(buildings, periods, context, carryback, masks, omitted, be
                 'it': note['it'] + ' Il catasto del 1808 registra questa particella come ' + ', '.join(it for _, it in labels) +
                       '. L’atlante non vi disegna una facciata domestica.',
             }
-        height, height_grade, method = props['height'], props['grades']['height'], {}
+        height, height_grade, method, changed, drawing = props['height'], props['grades']['height'], {}, {}, {}
         if storey_rule:
             match = sorted(set(standing[identifier].values()))
-            if len(match) == 1:
+            if tower_parcel(context.qualities.get(gid)) and gid in TOWERS:
+                # A bell tower on a parcel of its own takes its height from Levi (1890) (TOWERS).
+                height, changed, note, sources, drawing = tower_record(gid, 2, height, note, props['sources'])
+                height_grade = changed['height']
+                dropped['bellTowerHeight'].add(identifier)
+            elif len(match) == 1:
                 row = today_row(carryback.today, match[0], stock_heights[match[0]])
                 height, height_grade = round(row['height'], 2), 'C'
                 method = {'height_method': row['source']}
@@ -1763,13 +1913,14 @@ def integrate_parcels(buildings, periods, context, carryback, masks, omitted, be
                     'it': note['it'] + ' La regola dei piani descrive le abitazioni e non questo edificio: l’altezza è quindi provvisoria.',
                 }
                 sources = props['sources']
-            dropped['storeyRuleTodayHeight' if len(match) == 1 else 'storeyRulePlaceholder'].add(identifier)
+            if not changed:
+                dropped['storeyRuleTodayHeight' if len(match) == 1 else 'storeyRulePlaceholder'].add(identifier)
         else:
             sources = props['sources']
         lon, lat = context.geographic(*geometry.centroid.coords[0])
         common = dict(height_source=PARCEL_SOURCE, facade_type='none' if labels else props['type'],
-                      ridge_deg=ridge_bearing(lon, lat, props['ridge_deg']), **method,
-                      **grades(props['grades'], height=height_grade))
+                      ridge_deg=ridge_bearing(lon, lat, props['ridge_deg']), **method, **drawing,
+                      **grades(props['grades'], **{**changed, 'height': height_grade}))
         for first, last, visible, cited in runs:
             if visible is None:
                 continue
@@ -1905,6 +2056,8 @@ def integrate_blocks(buildings, periods, context, carryback, masks, omitted, bes
     for edition in BLOCK_EDITIONS:
         categories, tree = cutters[edition]
         omitted_churches = union_all(carryback.church_omitted[edition])
+        # The rebuilt churches and towers whose present outlines stand in the edition.
+        drawn_sites = {kind.split(':', 1)[1] for kind in classes[edition].values() if kind.startswith('event:')}
         for props, geometry in units[edition]:
             identifier = props['id']
             group = props['kind'] == 'block-group'
@@ -1922,6 +2075,15 @@ def integrate_blocks(buildings, periods, context, carryback, masks, omitted, bes
                     parcel_shapes[parcel].intersection(omitted_churches).area >= 0.5 * parcel_areas[parcel]:
                 hidden[edition]['later-construction'] += 1
                 continue
+            # A church parcel that lies mostly inside a present church standing as the earlier church stands with it.
+            # Where the present outline stands in for the church, the parcel is that church, which the outline draws, so
+            # none of it stands (san-marco-1500- and san-marco-c1729-independent-final-recheck-i6.json, bakeCorrections[0]).
+            church = carryback.parcel_church(parcel, edition) if parcel else None
+            if church and church_entry(church, parcel, edition)['treatment'] != EARLIER:
+                if church in drawn_sites:
+                    hidden[edition]['church-stand-in'] += 1
+                    continue
+                church = None
             nearby = tree.query(geometry, predicate='intersects')
             visible = geometry.difference(union_all(tree.geometries.take(nearby))) if len(nearby) else geometry
             # A cut remainder narrower than about 3 m would stand as a thin wall along the edge of a kept building,
@@ -1967,15 +2129,26 @@ def integrate_blocks(buildings, periods, context, carryback, masks, omitted, bes
                     }
             for event_id in props['events']:
                 evidence.event(context.events[event_id])
-            key = evidence.key('b', 'block-group' if group else 'block', note, props['sources'])
+            sources, changed, events = props['sources'], {}, set(props['events'])
+            # A bell tower on a parcel of its own takes its height from Levi (1890), or is a placeholder (TOWERS).
+            drawing = {}
+            if parcel and tower_parcel(context.qualities.get(geometry_id(parcel))):
+                height, changed, note, sources, drawing = tower_record(geometry_id(parcel), edition, height, note, sources)
+            if church:
+                changes, height = carryback.earlier(church, parcel, edition, None, parcel=carryback.parcel_basis[parcel])
+                key, events = changes['evidence_id'], events | {church}
+                unit_grades = {attribute: value for attribute, value in changes.items() if attribute.endswith('_grade')}
+            else:
+                key = evidence.key('b', 'block-group' if group else 'block', note, sources)
+                unit_grades = grades(props['grades'], **changed)
             lon, lat = context.geographic(*geometry.centroid.coords[0])
             common = dict(height_source=BLOCK_SOURCE, evidence_id=key, ridge_deg=ridge_bearing(lon, lat, props['ridge_deg']),
-                          **grades(props['grades']))
+                          **unit_grades, **({'height_method': 'atlas-church-type'} if church else {}), **drawing)
             # Group outlines take the height fallback of src/facade-types.js.
             if not group:
                 common['facade_type'] = 'none' if religious else props['type']
-            if props['events']:
-                common['event_ids'] = ','.join(sorted(props['events']))
+            if events:
+                common['event_ids'] = ','.join(sorted(events))
             for part in parts:
                 building(edition, edition, part, height, tone(identifier), identifier, part.representative_point(),
                          base=props.get('base', 0), wall_decimals=7, **common)

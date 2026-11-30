@@ -13798,15 +13798,25 @@
       "area": [
         "castello"
       ],
-      "earliest": 1700,
-      "latest": 1750,
+      "earliest": 1705,
+      "latest": 1715,
       "primaryRecord": null,
-      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "primaryRecordMissing": "Primary record not found. No building record is cited; Flaminio Corner’s Notizie storiche (1758), which gives the first stone and the first Mass, was read online.",
       "secondarySources": [
         {
           "title": "Wikipedia (it), Chiesa di Santa Maria della Fava",
           "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_della_Fava&oldid=152659215",
           "note": "The church built for an image of the Virgin from a wall of Ca’ Dolce was finished in 1500. Early in the eighteenth century the old church was pulled down for Antonio Gaspari’s new building, which Giorgio Massari finished in 1750 with the apse."
+        },
+        {
+          "title": "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padua, 1758), pp. 90–92",
+          "url": "https://archive.org/details/notiziestoriched00corn/page/n139/mode/1up",
+          "note": "After 1480 a chapel, not very large, was built for the image. Patriarch Giovanni Badoer laid the first stone of the new church on 5 August 1705; after a decade’s work the first Mass was said in it on 11 December 1715, and the old chapel was then pulled down to enlarge the square in front of the new church."
+        },
+        {
+          "title": "Cesare Augusto Levi, I campanili di Venezia (Venice, 1890), §105, p. 74",
+          "url": "https://archive.org/details/icampanilidivene00levi/page/n75/mode/1up",
+          "note": "In 1705 the church was erected (citing Zanotto)."
         }
       ],
       "geometryRef": [
@@ -13816,11 +13826,78 @@
           "ways": [
             138803318
           ],
-          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json). The small old chapel stood in front of it, on part of today’s campo, until after 11 December 1715 (Corner 1758, p. 92); no source maps it, so it has no outline."
         }
       ],
       "dateGrade": "C",
-      "dateNote": "One secondary account dates the demolition to the beginning of the eighteenth century and the completion to 1750; the start of the range is that reading.",
+      "dateNote": "Corner (1758, p. 92) gives the first stone on 5 August 1705 and the first Mass in the new church on 11 December 1715; Levi (1890, p. 74) gives 1705. The range runs from the first stone to the first Mass. The revision dates the completion to 1750, when Massari built the apse, which is a separate event.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "santa-maria-della-fava-apse-built",
+      "title": {
+        "en": "Santa Maria della Fava’s apse built",
+        "it": "Costruzione dell’abside di Santa Maria della Fava"
+      },
+      "kind": "construction",
+      "area": [
+        "castello"
+      ],
+      "earliest": 1750,
+      "latest": 1750,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for this date, and Flaminio Corner’s Notizie storiche (1758) does not mention the apse.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di Santa Maria della Fava",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_della_Fava&oldid=152659215",
+          "note": "Giorgio Massari finished the church in 1750 by building the apse, and the interiors were completed the same year. The apse is square in plan under a domed vault."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "polygon",
+          "role": "after",
+          "coordinates": [
+            [
+              12.33843,
+              45.436861
+            ],
+            [
+              12.338301,
+              45.436884
+            ],
+            [
+              12.338335,
+              45.436982
+            ],
+            [
+              12.338467,
+              45.436956
+            ],
+            [
+              12.33843,
+              45.436861
+            ]
+          ],
+          "derivation": "The outer outline of stock part osm-1692766742-295f95a20d6525f0, the square east end of the church that holds the dome part osm-8141200842-9ebf00cea4fee2e7, from the OpenFreeMap tiles of the 15 November 2026 snapshot; OpenStreetMap maps it inside way 169276674."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account dates the apse to 1750, when Massari finished the church, and cites no building record.",
       "effect": {
         "before": [
           0,
@@ -13834,8 +13911,7 @@
           6,
           7
         ]
-      },
-      "effectNote": "c. 1729 falls inside the range: the old church had been pulled down early in the eighteenth century and the new one was finished in 1750, so the bake draws neither then."
+      }
     },
     {
       "id": "santa-maria-di-nazareth-built",
@@ -13959,9 +14035,9 @@
           "type": "osm",
           "role": "after",
           "ways": [
-            446912055
+            314636453
           ],
-          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+          "note": "The present outline, OSM way 314636453, named Scuola di San Giorgio degli Schiavoni (fetched 30 November 2026; data/period-city/event-ways.json), at the coordinates of the pinned revision. It replaces way 446912055, which lies on the site of San Severo, 190 m west."
         }
       ],
       "dateGrade": "C",

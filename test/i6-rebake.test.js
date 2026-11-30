@@ -48,9 +48,11 @@ test('before its dated event a church stands at the church type, stands in at he
   let checked = 0
   for (const [id, entry] of Object.entries(rebuilds.events)) {
     const ways = byId[id].geometryRef.flatMap(ref => ref.ways ?? [])
-    for (const [era, treatment] of Object.entries(entry.treatment)) {
+    for (const era of Object.keys(entry.treatment)) {
       const edition = eras.indexOf(era)
       for (const part of ways.flatMap(inside).filter(part => !Object.hasOwn(entry.keep ?? {}, part))) {
+        // A part listed under parts takes its own treatment (bake-i7-corrections.json).
+        const treatment = (entry.parts?.[part]?.treatment ?? entry.treatment)[era]
         for (const wall of drawn(part, edition)) {
           // Kept walls are checked below, and a tower or dome ahead of its church follows its own event.
           if (wall.height_source === 'period-city-kept' || owner.get(part) !== id) continue

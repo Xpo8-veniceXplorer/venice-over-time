@@ -22,6 +22,19 @@ const eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today'
 const parcels = JSON.parse(gunzipSync(readFileSync(new URL('../data/period-city/parcels-1846.geojson.gz', import.meta.url))))
 const parcel = id => parcels.features.find(({ properties }) => properties.id === id).properties
 const attributes = ['position', 'footprint', 'height', 'roof', 'appearance', 'date']
+// The church-rebuilds entry a wall stands under in an edition: the event's, with the part's own entry and the edition's
+// own text and grades (scripts/period_city/bake.py, church_entry).
+function churchEntry(wall, era) {
+  const site = String(wall.event_ids ?? '').split(',').find(id => Object.hasOwn(churchRebuilds.events, id))
+  if (!site) return null
+  const entry = churchRebuilds.events[site]
+  const merged = { ...entry, ...(entry.parts?.[wall.building_id] ?? {}) }
+  return { site, ...merged, ...(merged.editions?.[era] ?? {}), treatment: merged.treatment[era] }
+}
+// The register entry of a parcel wall or roof unit, and the bell-tower parcels with a height from Levi (1890).
+const registerEntry = id => /^(?:roof-)?epfl1808-(\d+)/.exec(id)?.[1]
+const levi = /Levi’s figure is taken as the overall height of the tower/
+const towerPlaceholder = /does not describe this bell tower, so its height is a placeholder/
 
 // Every feature of the z14 tiles, which hold each wall of the city at least once.
 const overview = readdirSync(new URL('../public/city/tiles/14/', import.meta.url)).flatMap(x =>
@@ -55,10 +68,17 @@ test('a parcel wall appears in 1846–1913 with the grades, height, type and not
     const masked = giudeccaMask.gradeRecords.find(row => row.id === wall.building_id)?.attributes ?? {}
     // A present tower standing in for the same or an earlier tower before its dated completion has height D, and D
     // for whatever else no source gives (data/period-city/church-rebuilds.json).
-    const standin = /stands in for it at its present height/.test(note) ? churchRebuilds.events[wall.event_ids] : null
+    const standin = /stands in for it at its present height/.test(note) ? churchEntry(wall, eras[wall.first]) : null
+    // The earlier church grades D what its source says the present outline does not describe, such as San Lorenzo's
+    // footprint and roof; a church parcel standing with it takes the same grades.
+    const earlier = wall.height_method === 'atlas-church-type' ? churchEntry(wall, eras[wall.first]) : null
+    // A bell tower on a parcel of its own takes Levi's height with its roof D, or is a placeholder (D).
+    const tower = churchRebuilds.towers[registerEntry(wall.building_id)]
+    const towerHeight = levi.test(note) ? tower.grades[eras[Math.min(wall.first, 2)]] ?? 'C' : null
     for (const attribute of attributes) {
-      const unknown = (attribute === 'height' && (placeholder || standin)) || (attribute === 'date' && undated) ||
-        masked[attribute]?.grade === 'D' || standin?.grades?.[attribute] === 'D'
+      const unknown = (attribute === 'height' && (placeholder || standin || towerPlaceholder.test(note) || towerHeight === 'D')) ||
+        (attribute === 'date' && undated) || (attribute === 'roof' && towerHeight) || masked[attribute]?.grade === 'D' ||
+        standin?.grades?.[attribute] === 'D' || earlier?.grades?.[attribute] === 'D'
       assert.match(wall[attribute + '_grade'], unknown ? /^D$/ : /^[ABC]$/, wall.building_id)
     }
     assert.ok(Object.hasOwn(tileEvidence.records, wall.evidence_id), wall.building_id)
@@ -340,9 +360,30 @@ test('block roof units stand in 1500 and c. 1729 with the grades, height, type a
       const record = blockRecords[era].get(wall.building_id)
       assert.ok(record, wall.building_id)
       assert.deepEqual([wall.first, wall.last], [edition, edition], wall.building_id)
-      assert.deepEqual(attributes.map(attribute => wall[attribute + '_grade']), attributes.map(attribute => record.grades[attribute]))
-      assert.ok(tileEvidence.records[wall.evidence_id].note.en.startsWith(record.note.en), wall.building_id)
+      // A church parcel lying mostly inside a church that the edition draws as the earlier church stands with it, at
+      // 9 m with the church's record and grades (san-marco-1500-independent-final-recheck-i6.json, bakeCorrections[0]).
+      if (wall.height_method === 'atlas-church-type') {
+        const entry = churchEntry(wall, era)
+        assert.equal(entry.treatment, 'earlier', wall.building_id)
+        assert.equal(wall.height, 9, wall.building_id)
+        assert.deepEqual(attributes.map(attribute => wall[attribute + '_grade']), attributes.map(attribute => entry.grades?.[attribute] ?? 'C'))
+        assert.match(tileEvidence.records[wall.evidence_id].note.en, /this part of the 1808 register’s church parcel takes 9 m/, wall.building_id)
+        assert.equal(String(wall.event_ids), [...new Set([...record.events, entry.site])].sort().join(','), wall.building_id)
+        continue
+      }
+      // A bell tower on a parcel of its own takes Levi's height, with its roof D, or is a placeholder (D).
+      const note = tileEvidence.records[wall.evidence_id].note.en
+      const tower = levi.test(note) ? churchRebuilds.towers[registerEntry(wall.building_id)] : null
+      const changed = tower ? { height: tower.grades[era] ?? 'C', roof: 'D' } : towerPlaceholder.test(note) ? { height: 'D' } : {}
+      assert.deepEqual(attributes.map(attribute => wall[attribute + '_grade']), attributes.map(attribute => changed[attribute] ?? record.grades[attribute]))
       assert.equal(String(wall.event_ids ?? ''), [...record.events].sort().join(','), wall.building_id)
+      // A sourced tower's card describes the tower alone, and the tower stops at Levi's overall height.
+      if (tower) {
+        assert.equal(wall.height, tower.height, wall.building_id)
+        assert.equal(wall.gable_across_rise, 0, wall.building_id)
+        continue
+      }
+      assert.ok(note.startsWith(record.note.en), wall.building_id)
       // A group outline is drawn only where the group has no roof units. It takes the height fallback for its type.
       if (record.kind === 'block-group') assert.equal(wall.facade_type, undefined, wall.building_id)
       else assert.ok([record.type, noFacade].includes(wall.facade_type), wall.building_id)
