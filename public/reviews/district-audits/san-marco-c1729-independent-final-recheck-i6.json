@@ -1,0 +1,212 @@
+{
+  "area": "san-marco",
+  "edition": "c1729",
+  "key": "san-marco/c1729",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final re-check after I6 · San Marco (Claude)",
+  "date": "2026-11-30",
+  "record": "/reviews/district-audits/san-marco-c1729-independent-final-recheck-i6.json",
+  "note": {
+    "en": "I6 holds for San Salvador’s bell tower, which stands in at 44 m with height D until its completion in 1895, and for San Bartolomeo’s dates and its earlier treatment. Two churches that I6 changed fail. San Maurizio stands at the 9 m type for churches of the eleventh to thirteenth centuries, graded C, although its card says that the church of this edition was the sixteenth-century rebuilding consecrated in 1590, and the 1808 church parcel beside it stands at 12.4 m. San Bartolomeo’s 9 m nave now sits between two kept side parts at 12.4 m, and its card says the earlier church stood before the enlargement of 1723–55 without saying that the works had begun in 1723.",
+    "it": "I6 regge per il campanile di San Salvador, che fa da segnaposto a 44 m con altezza D fino al completamento del 1895, e per le date e il trattamento come chiesa precedente di San Bartolomeo. Due chiese cambiate da I6 non reggono. San Maurizio è a 9 m, il tipo delle chiese dei secoli XI–XIII, con grado C, benché la sua scheda dica che la chiesa di questa edizione era la riedificazione del XVI secolo consacrata nel 1590, e accanto la particella della chiesa del 1808 è a 12,4 m. La navata di 9 m di San Bartolomeo sta ora fra due parti laterali mantenute a 12,4 m, e la sua scheda dice che la chiesa precedente sorgeva prima dell’ampliamento del 1723–55, senza dire che i lavori erano iniziati nel 1723."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November, after the I6 city bake (PR #333, merge efe10217), by a Claude agent that built neither the row nor I6 and wrote none of the row’s earlier review records. The row was accepted, so only the walls that I6 changed in it were re-checked: all ten that bake-i6-corrections.json lists for san-marco/c1729 under perRow (San Bartolomeo’s five parts, San Maurizio’s four and San Salvador’s bell tower), every one of them, so no sample was drawn, against the before and after values in its entries[2], with the kept walls and 1808 units that adjoin them. Walls were decoded from the shipped tiles at z12–z16 and compared with the same tiles at I6’s base 4b93ebd8, cards rendered with featureCard in English and Italian and opened by clicks in the app, roof meshes read from public/roofscape, footprints and 1808 parcel overlaps measured with Shapely 2.2 in UTM 33N, each pinned Italian Wikipedia revision read through the MediaWiki API on 30 November 2026, and the row viewed from its fixed district cameras and closer views on a local release build of efe10217, beside the same build serving the base tiles and roofs.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, dopo la rielaborazione della città I6 (PR #333, merge efe10217), svolta da un agente Claude che non ha costruito né la sezione né I6 e non ha scritto nessuno dei record di revisione precedenti della sezione. La sezione era accettata, perciò sono stati riverificati solo i muri che I6 vi ha cambiato: tutti i dieci che bake-i6-corrections.json elenca per san-marco/c1729 in perRow (le cinque parti di San Bartolomeo, le quattro di San Maurizio e il campanile di San Salvador), ciascuno, senza estrarre un campione, rispetto ai valori prima e dopo delle sue entries[2], con i muri mantenuti e le unità del 1808 adiacenti. I muri sono stati decodificati dalle tessere pubblicate a z12–z16 e confrontati con le stesse tessere della base di I6, 4b93ebd8, le schede generate con featureCard in inglese e in italiano e aperte con clic nell’app, le mesh dei tetti lette da public/roofscape, le sagome e le sovrapposizioni con le particelle del 1808 misurate con Shapely 2.2 in UTM 33N, ogni revisione fissata di Wikipedia in italiano letta tramite l’API MediaWiki il 30 novembre 2026, e la sezione osservata dalle inquadrature fisse del sestiere e da viste più ravvicinate su una build locale di efe10217, accanto alla stessa build con le tessere e i tetti della base."
+  },
+  "reviewedHead": "efe1021799581698632d51c300bd8155e018357e",
+  "bake": "I6, PR #333, merge efe1021799581698632d51c300bd8155e018357e",
+  "rechecks": "/reviews/district-audits/san-marco-c1729-independent-final-recheck-i5.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i6-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "osm-1388006700-23c82af9fe860342",
+        "osm-1388006700-514d81f0c66d720e",
+        "osm-1388006700-7693dc95c7ec6d5b",
+        "osm-1388006700-df78b5f6d1228953",
+        "osm-19270180-df9239d4917c6bc9"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "date"
+      ],
+      "finding": "Five parts of San Bartolomeo (way 138801057) stood in c. 1729 at 4.47–24 m, as carried back from the church enlarged in 1723–55.",
+      "source": "bake-i6-corrections.json entries[2], case san-bartolomeo-rebuilt; perRow",
+      "fix": "I6 (PR #333), entries[2], cause church-rebuilds, applied: earlier in 1500 and c. 1729.",
+      "evidence": "All five parts stand at 9 m, atlas-church-type, CCCCCC, record e7, at z12–z16, with roof meshes from 9.12 to at most 11.44 m (before I6 up to 26 m). The 24 m part, OSM way 450089307 (building:part, pyramidal roof), is part of the church body. The bell tower is OSM way 164684905, outside the outline and absent from the stock in every edition. Italian Wikipedia oldid 152659218 says that the twelfth-century church had three aisles, as de’ Barbari shows it, and that a radical enlargement began in 1723 and ended with Scalfarotto’s bell tower in 1755, on the site of the lower medieval tower with its spire. The event cites that revision for 1723–1755 at date grade C. Its effect note says that no source says how far the enlargement had gone by 1729, so the bake draws the earlier church in c. 1729. That choice is supported, and the type fits a twelfth-century church. The six grades on each card match the tile. The card text and the kept side parts are the next two items.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-1388006700-23c82af9fe860342",
+        "osm-1388006700-514d81f0c66d720e",
+        "osm-1388006700-7693dc95c7ec6d5b",
+        "osm-1388006700-df78b5f6d1228953",
+        "osm-19270180-df9239d4917c6bc9"
+      ],
+      "attributes": [
+        "date",
+        "card"
+      ],
+      "finding": "The c. 1729 card should say what is inferred about an edition that falls inside the dated works.",
+      "source": "recheck-i6-note.md: does the card say what is inferred; data/period-city/events.json, san-bartolomeo-rebuilt effectNote",
+      "fix": "None.",
+      "evidence": "In English and Italian, record e7 (shared by 1500 and c. 1729) says: “In this edition the earlier church stood, before the radical enlargement of 1723–55.” The card’s dated changes add that the atlas applies the change to the editions after that date. For c. 1729 the enlargement had begun six years earlier. That the earlier church still stood is the bake’s assumption, which the event’s effect note states (“no source says how far the enlargement begun in 1723 had gone by 1729”). The card presents it as fact and places 1729 before 1723. A click at z18 on the nave in c. 1729 opens c1729 / osm-1388006700-23c82af9fe860342 with this text.",
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "osm-20223010-1bb264d8757bf4cf",
+        "osm-20223010-1c5019a5e44d4f45",
+        "osm-19269990-7cb61851d9704e0f"
+      ],
+      "attributes": [
+        "height"
+      ],
+      "finding": "Lowering San Bartolomeo’s nave should leave the earlier church standing as one mass, as I5’s item asked for San Moisè and San Fantin.",
+      "source": "recheck-brief.md step 4: check that the bake introduced nothing new; bake-i6-corrections.json causes.church-rebuilds, kept walls",
+      "fix": "None. These kept walls are identical in the tiles of 4b93ebd8 and efe10217.",
+      "evidence": "The two long side parts of the present church, osm-20223010-1bb264d8757bf4cf (OSM way 450089437, 60 m²) and osm-20223010-1c5019a5e44d4f45 (way 1287815427, 62 m²), both 14.5 m in OSM and inside the church outline, stand in c. 1729 as kept walls at 12.4 m, CCCCCC, record b1, with osm-19269990-7cb61851d9704e0f (13 m² inside) at 12.4 m. They lie on 1808 parcel 15882, the parcel of the church parts from 1846. Record b1 says that each is kept for a listed or pilot façade at the estimate of the 1808 roof unit it replaces. I6 moves a kept wall to the earlier church only when it stands at its Today height, so these walls keep 12.4 m. Before I6 the nave stood at 15.42 m above them. Now the 9 m nave of the earlier church sits between two 12.4 m side parts whose cards describe a different building: the inverted section that I5 failed for San Moisè. In 1500 the same walls stand at 9.3 m, within 0.3 m of the nave, and the 1500 record lists them under its same-cause correction.",
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "osm-4316137040-3c3efe51cfcd3574",
+        "osm-4486533400-7e6c3c16e35cc83e",
+        "osm-4486533400-a563454ad451509a",
+        "osm-8134722440-14b47a711451e20b",
+        "roof-epfl1808-15822-block-98f5470db6dd2e52",
+        "roof-epfl1808-15824-way-6934-block-98f5470db6dd2e52"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "finding": "Four parts of San Maurizio (way 205848942) stood in c. 1729 at 10.96–15.27 m, as carried back from the church rebuilt from 1806.",
+      "source": "bake-i6-corrections.json entries[2], case san-maurizio-rebuilt; perRow",
+      "fix": "I6, entries[2], applied: earlier in 1500 and c. 1729.",
+      "evidence": "All four stand at 9 m, atlas-church-type, CCCCCC, record e44, with roof meshes from 9.12 to at most 12.81 m. The date holds. Italian Wikipedia oldid 148059138 says that the church rebuilt after the fire of 1105 was rebuilt again in the sixteenth century, re-oriented with its apse to the east and its façade on the campo, and consecrated in 1590, then demolished in 1806 and rebuilt from 1807 on the plan of Sansovino’s San Geminiano, reopening in 1817 and reconsecrated in 1818. The event cites it for 1806–1818 at date grade C. In c. 1729 the church that stood was therefore the rebuilding consecrated in 1590, as the card says (“the old fabric was rebuilt in the sixteenth century and consecrated in 1590, and pulled down in 1806”). The same card then gives it 9 m, the nave eaves of the atlas type for Venetian parish churches of the eleventh to thirteenth centuries (Dorigo; the atlas model of San Nicolò al Lido), graded C, with the roof and appearance taken from Dorigo’s history of the medieval commune. That type describes churches three to six centuries older than the one it is applied to, and the atlas’s own sixteenth-century churches stand at 14.81 m (San Zulian) to 23.26 m (San Salvador) at their CTRN eaves. An inference from a type that does not cover the building is not a grade C estimate, so the height, roof and appearance grades overstate the evidence. Beside the outline, the 1808 parcel that the register lists as church stands in c. 1729 as roof-epfl1808-15822-block-98f5470db6dd2e52 (223 m², 9 inside the outline) at 12.4 m and roof-epfl1808-15824-way-6934-block-98f5470db6dd2e52 (88 m², 13 inside) at 9.3 m, records b68, a band along the north side. The church of c. 1729 is therefore drawn twice, as the present outline at 9 m and as the 1808 parcel at 12.4 m, with cards that disagree. A click at z18 in c. 1729 opens c1729 / osm-4316137040-3c3efe51cfcd3574 with record e44.",
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "osm-1661389262-86318e5dd1a6d2c5"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "finding": "I6 makes San Salvador’s bell tower (OSM way 166138926, bell_tower, height 44) a stand-in until its completion in 1895: before I6 it stood here at 44 m, carried back with CCCCCC (record c1).",
+      "source": "bake-i6-corrections.json entries[2], case san-salvador-campanile-completed; perRow",
+      "fix": "I6 (PR #333), entries[2], cause church-rebuilds, applied: standin in 1500, c. 1729, 1846, c. 1863 and c. 1886.",
+      "evidence": "44 m from the ground, height_source period-city-event, height_method osm-height, CCDDDC, record e24, at z12–z16, roof mesh 44.12–46.12 m as before; the 59 m² footprint is unchanged and trims no neighbour. The date holds: Italian Wikipedia oldid 148264495 says the great twelfth-century tower stayed unfinished until the end of the nineteenth century and was completed in a sixteenth-century manner in 1895, and the event cites that revision at date grade C. The stand-in is supported, because the tower stood here, unfinished, and no source gives its height before 1895. The card says, in English and Italian, that the tower stood unfinished and was completed only in 1895, and that the present outline stands in for it at its present height, which no source gives for this edition, so the height is graded D; roof and appearance are D as well, and the six grades on the card match the tile. A click at z18 in 1846 opens 1846 / osm-1661389262-86318e5dd1a6d2c5 with this card. From 1913 the tower carries its own record, unchanged by I6.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "san-marco area, editions 1500–c. 1886"
+      ],
+      "attributes": [
+        "height",
+        "footprint",
+        "roof",
+        "grades"
+      ],
+      "finding": "I6 should change nothing in the area beyond the walls its perRow lists.",
+      "source": "recheck-i6-note.md: check that the bake introduced nothing new",
+      "fix": "None expected.",
+      "evidence": "Every wall, roof and ridge feature at z16 whose geometry intersects 12.326–12.342 E, 45.429–45.440 N was compared between efe10217 and 4b93ebd8 for each edition from 1500 to c. 1886: features were selected as active in an edition by their first and last fields, then compared on geometry and on every property except first, last and the evidence key. 70 building IDs differ, across 105 ID–edition pairs, and every one is listed under perRow for a San Marco row or a neighbouring row. All other walls differ at most in their evidence-key numbers, which I6 renumbered when it added records.",
+      "outcome": "holds"
+    }
+  ],
+  "sameCause": {
+    "en": "bake-i6-corrections.json lists ten walls for san-marco/c1729, from three events: san-bartolomeo-rebuilt, san-maurizio-rebuilt and san-salvador-campanile-completed. All ten were checked, so no sample was drawn. Every stock part inside the three event outlines was decoded as well: San Bartolomeo’s two side parts and a third kept wall stand at 12.4 m beside the 9 m nave, and San Maurizio’s 1808 church parcel stands beside its outline at 12.4 and 9.3 m.",
+    "it": "bake-i6-corrections.json elenca dieci muri per san-marco/c1729, da tre eventi: san-bartolomeo-rebuilt, san-maurizio-rebuilt e san-salvador-campanile-completed. Sono stati verificati tutti e dieci, perciò non si è estratto alcun campione. Sono state decodificate anche tutte le parti dentro le tre sagome degli eventi: le due parti laterali di San Bartolomeo e un terzo muro mantenuto sono a 12,4 m accanto alla navata di 9 m, e la particella della chiesa di San Maurizio del 1808 è accanto alla sua sagoma a 12,4 e 9,3 m."
+  },
+  "visual": {
+    "cameras": [
+      "san-marco-c1729-overview",
+      "san-marco-c1729-boundary"
+    ],
+    "closerViews": "San Bartolomeo (12.33639, 45.43755, z18, pitch 50, bearing 30); San Maurizio (12.33158, 45.43305, z18, pitch 50, bearing 200); San Salvador’s tower (12.33669, 45.43641, z17.6, pitch 60, bearing 200); San Moisè from the east (12.33640, 45.43325, z18, pitch 58, bearing 240), on efe10217 and on the same build with the 4b93ebd8 tiles and roofs.",
+    "result": "San Bartolomeo and San Maurizio read as low masses at about 9 m under the generic roof, beside taller blocks of their own 1808 parcels. At San Bartolomeo the side parts rise above the nave. San Salvador’s tower stands at 44 m as before. No roof floats above a lowered wall. At the fixed district cameras the changes are too small to read. I6 introduced no water-borne geometry, double roof or missing landmark that these views show."
+  },
+  "visibleErrors": 1,
+  "verdict": "corrections-required",
+  "checksRun": [
+    "`npm test` on origin/main at efe10217 before the re-check: 813 pass, 0 fail.",
+    "Walls, roof and ridge tiers of public/city/tiles decoded at z12–z16 with @mapbox/vector-tile for every wall that bake-i6-corrections.json lists for San Marco and for every stock part inside the 14 event outlines, and compared with the same tiles at 4b93ebd8; the values match the before and after values in entries[0] and entries[2], and z12–z16 agree.",
+    "Every wall, roof and ridge feature at z16 whose geometry intersects 12.326–12.342 E, 45.429–45.440 N compared between efe10217 and 4b93ebd8 for each edition from 1500 to c. 1886, selecting the features active in an edition by first and last and comparing geometry and every property except first, last and the evidence key: 70 IDs differ across 105 ID–edition pairs, all listed under perRow.",
+    "Roof meshes read from public/roofscape (quantization 16, chunk-relative vertices) by matching each triangle to the wall’s footprint, before and after I6.",
+    "Footprints, coverage of each event outline (data/period-city/event-ways.json) and 1808 parcel overlaps measured in UTM 33N with Shapely 2.2 and pyproj 3.8.",
+    "Reader cards rendered with `featureCard` in English and Italian for every San Marco wall I6 changed, in every edition where it changed (96 cards); the six grades on each card match the tile.",
+    "Pinned revisions read through the MediaWiki API on 30 November 2026: Italian Wikipedia oldid 150720917 (San Moisè), 142550991 (San Fantin), 152659218 (San Bartolomeo), 144587567 (San Beneto), 148957971 (San Gallo), 144587608 (San Luca), 148059138 (San Maurizio), 148264495 (San Salvador), 144587554 (San Vidal), 152061750 (San Zulian), 148023366 (Santo Stefano), 141188051 (San Samuele) and 149823321 (Santa Maria del Giglio); each resolves to its church’s article. OSM ways 450089307, 164684905 and the parts named here read from the OSM API.",
+    "Clicks at z18 in the app on San Bartolomeo’s nave and San Maurizio’s main part (c. 1729) open their own records, e7 and e44.",
+    "Fixed district cameras `san-marco` overview (12.3345, 45.4345, z14.6, pitch 35, bearing 78) and boundary (12.32894, 45.43169, z17.05, pitch 52, bearing 238), and closer views at z17.6–18, on a local release build of efe10217 in Chrome at 1280×800, beside the same build serving the 4b93ebd8 tiles and roofs.",
+    "`PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/san-luca-frontage.spec.js e2e/bovolo-reader.spec.js e2e/roof-fittings.spec.js e2e/reconstruction.spec.js e2e/viewer.spec.js`: 49 passed."
+  ],
+  "bakeCorrections": [
+    {
+      "cause": "earlier-church type applied to a sixteenth-century church",
+      "ids": [
+        "osm-4316137040-3c3efe51cfcd3574",
+        "osm-4486533400-7e6c3c16e35cc83e",
+        "osm-4486533400-a563454ad451509a",
+        "osm-8134722440-14b47a711451e20b",
+        "roof-epfl1808-15822-block-98f5470db6dd2e52",
+        "roof-epfl1808-15824-way-6934-block-98f5470db6dd2e52"
+      ],
+      "editions": [
+        "c1729"
+      ],
+      "attribute": "height, roof and appearance",
+      "finding": "In c. 1729 San Maurizio was the sixteenth-century rebuilding consecrated in 1590, as its card says. I6 gives it 9 m from the atlas type for parish churches of the eleventh to thirteenth centuries, graded C, with roof and appearance from Dorigo’s medieval history, so the grades rest on a type that does not cover the building. The 1808 parcel that the register lists as church also stands beside the outline at 12.4 and 9.3 m, so the church is drawn twice with cards that disagree.",
+      "change": "Use the stand-in for San Maurizio in c. 1729 (the present outline at its present height with height D, roof D and appearance D), or a cited type for late-sixteenth-century Venetian churches graded C with its reasoning. Draw one church: the present outline or the 1808 church parcel, not both.",
+      "blocking": true
+    },
+    {
+      "cause": "church-rebuilds: an inverted section and a card that misplaces the edition",
+      "ids": [
+        "osm-1388006700-23c82af9fe860342",
+        "osm-1388006700-514d81f0c66d720e",
+        "osm-1388006700-7693dc95c7ec6d5b",
+        "osm-1388006700-df78b5f6d1228953",
+        "osm-19270180-df9239d4917c6bc9",
+        "osm-20223010-1bb264d8757bf4cf",
+        "osm-20223010-1c5019a5e44d4f45",
+        "osm-19269990-7cb61851d9704e0f"
+      ],
+      "editions": [
+        "c1729"
+      ],
+      "attribute": "height and card",
+      "finding": "San Bartolomeo’s 9 m earlier church sits between two kept side parts and a third kept wall at 12.4 m, whose cards describe a building kept for a façade at the 1808 estimate. Its card says the earlier church stood “before the radical enlargement of 1723–55”, but c. 1729 falls six years into the works, which the event’s effect note says is an assumption.",
+      "change": "Give the kept walls on the church’s parcel the earlier church’s height and record, as I6 does for kept walls at their Today height. Give c. 1729 its own card text saying that the enlargement had begun in 1723 and that no source says how far it had gone by 1729, so the atlas draws the earlier church.",
+      "blocking": true
+    }
+  ],
+  "outsideScope": [
+    {
+      "ids": [
+        "roof-epfl1808-15819-block-1424cec24b39d104"
+      ],
+      "finding": "San Moisè’s 1808 bell-tower parcel stands in c. 1729 at 6.2 m, graded C on the housing typology (record b71), although the source says the medieval tower stood and was raised during the sixteenth century. I6 did not change it, so it does not decide this row’s verdict. The 1500 record’s bakeCorrections[1] asks for the fix in both editions."
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final re-check after I6 · San Marco (Claude)",
+    "date": "2026-11-30",
+    "note": {
+      "en": "I6 holds for San Salvador’s bell tower, which stands in at 44 m with height D until its completion in 1895, and for San Bartolomeo’s dates and its earlier treatment. Two churches that I6 changed fail. San Maurizio stands at the 9 m type for churches of the eleventh to thirteenth centuries, graded C, although its card says that the church of this edition was the sixteenth-century rebuilding consecrated in 1590, and the 1808 church parcel beside it stands at 12.4 m. San Bartolomeo’s 9 m nave now sits between two kept side parts at 12.4 m, and its card says the earlier church stood before the enlargement of 1723–55 without saying that the works had begun in 1723.",
+      "it": "I6 regge per il campanile di San Salvador, che fa da segnaposto a 44 m con altezza D fino al completamento del 1895, e per le date e il trattamento come chiesa precedente di San Bartolomeo. Due chiese cambiate da I6 non reggono. San Maurizio è a 9 m, il tipo delle chiese dei secoli XI–XIII, con grado C, benché la sua scheda dica che la chiesa di questa edizione era la riedificazione del XVI secolo consacrata nel 1590, e accanto la particella della chiesa del 1808 è a 12,4 m. La navata di 9 m di San Bartolomeo sta ora fra due parti laterali mantenute a 12,4 m, e la sua scheda dice che la chiesa precedente sorgeva prima dell’ampliamento del 1723–55, senza dire che i lavori erano iniziati nel 1723."
+    },
+    "record": "/reviews/district-audits/san-marco-c1729-independent-final-recheck-i6.json"
+  }
+}
