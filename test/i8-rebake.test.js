@@ -183,11 +183,13 @@ test('the towers the first review named: Grisostomo, San Canciano, Santa Margher
     // Before the nave was raised in 1760–63 the card says why the tower is not lowered with it.
     if (edition < 2) assert.match(note(wall).en, /keeps its own carry-back/)
   }
-  // Santa Margherita’s stump stands at Levi’s 14 m after its partial demolition of 1808.
+  // Santa Margherita’s stump stands at Levi’s 14 m after its partial demolition of 1808; its card and method no longer
+  // describe the Today height (review round 2, finding 10).
   for (const edition of [2, 5]) {
     const [wall] = drawn('osm-1388423982-c5d66f61fa2e476d', edition)
-    assert.deepEqual([wall.height, wall.height_grade, wall.roof_grade], [14, 'C', 'D'])
+    assert.deepEqual([wall.height, wall.height_grade, wall.roof_grade, wall.height_method], [14, 'C', 'D', 'printed-height'])
     assert.match(note(wall).en, /partly demolished in 1808/)
+    assert.doesNotMatch(note(wall).en, /Today/)
   }
   // San Giorgio’s two parts stand in for the earlier pointed tower in 1500 and c. 1729, flat at their eaves.
   for (const edition of [0, 1]) {
@@ -197,6 +199,29 @@ test('the towers the first review named: Grisostomo, San Canciano, Santa Margher
   // San Simeon Profeta’s rebuildings are undated, so the measured height is D up to 1846, as in I7.
   for (const edition of [0, 1, 2]) assert.equal(drawn('osm-18047380-826c20879b56eb0f', edition)[0].height_grade, 'D')
   assert.equal(drawn('osm-18047380-826c20879b56eb0f', 3)[0].height_grade, 'C')
+})
+
+test('an upper tower part names the shaft beside it only where that outline is drawn (review round 2)', () => {
+  for (const [id, row] of Object.entries(towers.outlines)) {
+    if (!row.osm?.minHeight) continue
+    for (let edition = 0; edition <= 5; edition++) {
+      for (const wall of drawn(id, edition)) {
+        // Model anchors carry no pipeline record.
+        if (!record(wall) || !note(wall).en.includes('The way maps the upper part')) continue
+        const shaft = row.shaft && drawn(row.shaft, edition).length > 0
+        assert.equal(note(wall).en.includes(`the outline beside it, ${row.shaft}, draws the tower’s shaft`), Boolean(shaft), `${id} ${eras[edition]}`)
+        assert.equal(note(wall).en.includes('so this outline stands for the whole tower'), !shaft, `${id} ${eras[edition]}`)
+      }
+    }
+  }
+  // San Vidal’s and San Trovaso’s cards no longer say their drawn caps are left out (finding 8).
+  for (const id of ['osm-8134783002-d09649f52c7fdf02', 'osm-8183839752-b69c2c595f5e1506']) {
+    for (const edition of [2, 5]) {
+      const [wall] = drawn(id, edition)
+      assert.ok(wall.taper_rise > 0, id)
+      assert.doesNotMatch(note(wall).en, /not drawn|does not carry/, id)
+    }
+  }
 })
 
 test('the church parcels say what their 1808 register entries list', () => {

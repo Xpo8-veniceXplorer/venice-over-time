@@ -24,8 +24,8 @@
   "python": "3.13, shapely 2.2.0, pyproj 3.8.0, -B"
  },
  "rule": {
-  "en": "The citywide bell-tower rule of the I8 bake (.worktrees brief i8-list, “One citywide tower rule”), applied to every bell-tower feature from 1500 to 1913 and to the standing towers that 1997 and Today did not draw. A tower that still stands takes its walls from its own CTRN eaves record, or from OpenStreetMap where it has none, and is carried back only with persistence evidence. A tower that no longer stands, or whose earlier form differed, takes a printed height only where the source gives an eaves or shaft height; otherwise it stands in at height D. A printed overall height is never drawn as a full-width shaft. No tower takes a house roof: its top is flat at the eaves with the roof graded D, or a pyramidal cap where a source gives the tower as pointed with its overall height. No tower is drawn twice: an 1808 bell-tower parcel that a drawn tower outline overlaps is left out. parcels lists the 1808 bell-tower parcels with a source of their own; a tower parcel not listed is a placeholder at its storey estimate, graded D. outlines lists the modern outlines that are bell towers, with any edition text and grades of their own. volumes lists the standing towers that no modern outline draws, drawn on their 1808 parcel at their CTRN eaves in the editions given. An outline’s osm gives the way version that the pinned extract of 15 November 2026 drew, with its tagged height, roof and lowest level: the walls stand at the tagged height less the tagged roof, and a tagged pyramidal roof is drawn above them where the tower is carried back as itself. height gives a printed height where no survey record measures the tower.",
-  "it": "La regola unica dei campanili dell’elaborazione I8, applicata a ogni campanile dal 1500 al 1913 e ai campanili ancora in piedi che il 1997 e l’oggi non disegnavano. Un campanile ancora in piedi prende i muri dal proprio record di gronda CTRN, o da OpenStreetMap se non ne ha, ed è riportato indietro solo con prove di permanenza. Un campanile scomparso, o la cui forma precedente era diversa, prende un’altezza stampata solo se la fonte dà una gronda o un’altezza della canna; altrimenti è una sagoma sostitutiva con altezza D. Un’altezza complessiva stampata non è mai disegnata come canna a piena larghezza. Nessun campanile ha un tetto da casa: la sommità è piana alla gronda con la copertura di grado D, o una cuspide piramidale dove una fonte dà il campanile a punta con la sua altezza complessiva. Nessun campanile è disegnato due volte: una particella del campanile del 1808 su cui cade la sagoma di un campanile disegnato è esclusa. parcels elenca le particelle dei campanili del 1808 con una fonte propria; una particella di campanile non elencata è provvisoria alla stima dei piani, con grado D. outlines elenca le sagome moderne che sono campanili, con testo e gradi propri per edizione. volumes elenca i campanili in piedi che nessuna sagoma moderna disegna, disegnati sulla particella del 1808 alla gronda CTRN nelle edizioni indicate. osm di una sagoma dà la versione della way che l’estrazione fissata del 15 novembre 2026 disegnava, con altezza, tetto e livello più basso indicati: i muri stanno all’altezza indicata meno il tetto, e un tetto a piramide indicato è disegnato sopra di essi dove il campanile è riportato indietro come tale. height dà un’altezza stampata dove nessun record del rilievo misura il campanile."
+  "en": "The citywide bell-tower rule of the I8 bake (.worktrees brief i8-list, “One citywide tower rule”), applied to every bell-tower feature from 1500 to 1913 and to the standing towers that 1997 and Today did not draw. A tower that still stands takes its walls from its own CTRN eaves record, or from OpenStreetMap where it has none, and is carried back only with persistence evidence. A tower that no longer stands, or whose earlier form differed, takes a printed height only where the source gives an eaves or shaft height; otherwise it stands in at height D. A printed overall height is never drawn as a full-width shaft. No tower takes a house roof: its top is flat at the eaves with the roof graded D, or a pyramidal cap where a source gives the tower as pointed with its overall height. No tower is drawn twice: an 1808 bell-tower parcel that a drawn tower outline overlaps is left out. parcels lists the 1808 bell-tower parcels with a source of their own; a tower parcel not listed is a placeholder at its storey estimate, graded D. outlines lists the modern outlines that are bell towers, with any edition text and grades of their own. volumes lists the standing towers that no modern outline draws, drawn on their 1808 parcel at their CTRN eaves in the editions given. An outline’s osm gives the way version that the pinned extract of 15 November 2026 drew, with its tagged height, roof and lowest level: the walls stand at the tagged height less the tagged roof, and a tagged pyramidal roof is drawn above them where the tower is carried back as itself. height gives a printed height where no survey record measures the tower. shaft names another outline of the same tower that draws its shaft beside an upper part.",
+  "it": "La regola unica dei campanili dell’elaborazione I8, applicata a ogni campanile dal 1500 al 1913 e ai campanili ancora in piedi che il 1997 e l’oggi non disegnavano. Un campanile ancora in piedi prende i muri dal proprio record di gronda CTRN, o da OpenStreetMap se non ne ha, ed è riportato indietro solo con prove di permanenza. Un campanile scomparso, o la cui forma precedente era diversa, prende un’altezza stampata solo se la fonte dà una gronda o un’altezza della canna; altrimenti è una sagoma sostitutiva con altezza D. Un’altezza complessiva stampata non è mai disegnata come canna a piena larghezza. Nessun campanile ha un tetto da casa: la sommità è piana alla gronda con la copertura di grado D, o una cuspide piramidale dove una fonte dà il campanile a punta con la sua altezza complessiva. Nessun campanile è disegnato due volte: una particella del campanile del 1808 su cui cade la sagoma di un campanile disegnato è esclusa. parcels elenca le particelle dei campanili del 1808 con una fonte propria; una particella di campanile non elencata è provvisoria alla stima dei piani, con grado D. outlines elenca le sagome moderne che sono campanili, con testo e gradi propri per edizione. volumes elenca i campanili in piedi che nessuna sagoma moderna disegna, disegnati sulla particella del 1808 alla gronda CTRN nelle edizioni indicate. osm di una sagoma dà la versione della way che l’estrazione fissata del 15 novembre 2026 disegnava, con altezza, tetto e livello più basso indicati: i muri stanno all’altezza indicata meno il tetto, e un tetto a piramide indicato è disegnato sopra di essi dove il campanile è riportato indietro come tale. height dà un’altezza stampata dove nessun record del rilievo misura il campanile. shaft indica un’altra sagoma dello stesso campanile che ne disegna la canna accanto a una parte superiore."
  },
  "causes": {
   "bell-towers": "The citywide tower rule (bell-towers.json): standing towers at their CTRN eaves or their Today height, earlier forms standing in at height D, no printed overall height as a full-width shaft, no house roof, no tower drawn twice, and the standing towers that no outline draws added on their 1808 parcels.",
@@ -896,7 +896,7 @@
    "entry": "finding 3",
    "cause": "bell-towers",
    "outcome": "applied",
-   "detail": "Every bell-tower outline with an OpenStreetMap height takes the way version the pinned extract drew (bell-towers.json, outlines.osm; the latest version on or before 15 November 2026): the walls stand at the tagged height less the tagged roof, and a tagged pyramidal roof is drawn as a cap (roof C) where the tower is carried back as itself. The Gesuiti stand at 39 m under a 2 m cap, San Vidal at 24 m under an 8 m cap and San Trovaso at 34 m under a 2 m cap. Eleven of these ways, San Trovaso’s among them (min_height 31 m), map only the tower’s upper part; no other outline draws the shaft below any of them, so each outline stands for its whole tower, and its card says so. The other towers are in sweeps[0].",
+   "detail": "Every bell-tower outline with an OpenStreetMap height takes the way version the pinned extract drew (bell-towers.json, outlines.osm; the latest version on or before 15 November 2026): the walls stand at the tagged height less the tagged roof, and a tagged pyramidal roof is drawn as a cap (roof C) where the tower is carried back as itself. The Gesuiti stand at 39 m under a 2 m cap, San Vidal at 24 m under an 8 m cap and San Trovaso at 34 m under a 2 m cap. Eleven of these ways, San Trovaso’s among them (min_height 31 m), map only the tower’s upper part. Where another outline of the same tower draws the shaft beside it in the edition (the Frari, San Giorgio, the Madonna dell’Orto, San Pietro di Castello, San Geremia and Santo Stefano; bell-towers.json, shaft), the card names it and the part stands from the ground on its own footprint; otherwise the outline stands for the whole tower, and its card says so (corrected in review round 2, finding 9). The other towers are in sweeps[0].",
    "changes": [
     [
      "osm-1388042320-4dca5faee7e96da0",
@@ -914,7 +914,7 @@
      "osm-8183839752-b69c2c595f5e1506",
      "1846–1913",
      "36 m period-city-persisted CCCCCC c4 [21.22 m²]",
-     "34 m period-city-persisted CCCCCC c65 [21.22 m²]"
+     "34 m period-city-persisted CCCCCC c66 [21.22 m²]"
     ]
    ]
   },
@@ -1007,6 +1007,30 @@
      "22 m period-city-persisted CCCCCC c41 [22.45 m²]"
     ]
    ]
+  },
+  {
+   "source": "PR #348, independent review round 2 (gpt-6.2-sol)",
+   "entry": "finding 8",
+   "cause": "card",
+   "outcome": "applied",
+   "detail": "San Vidal’s and San Trovaso’s cards no longer say that their caps are not drawn: the notes written before their ways were pinned are removed, and their tagged 8 m and 2 m caps stand from 1846 (osm-8134783002-d09649f52c7fdf02, osm-8183839752-b69c2c595f5e1506; changes under finding 3).",
+   "changes": []
+  },
+  {
+   "source": "PR #348, independent review round 2 (gpt-6.2-sol)",
+   "entry": "finding 9",
+   "cause": "card",
+   "outcome": "applied",
+   "detail": "An upper tower part names the outline that draws its shaft, in the editions that draw it, in place of saying that no other outline does: the Frari 1500–c. 1886, San Giorgio 1500 and c. 1729, the Madonna dell’Orto and San Pietro di Castello 1846–1913, San Geremia 1846–1913 and Santo Stefano 1500–1913 (bell-towers.json, shaft; changes under sweeps[0] and finding 5).",
+   "changes": []
+  },
+  {
+   "source": "PR #348, independent review round 2 (gpt-6.2-sol)",
+   "entry": "finding 10",
+   "cause": "card",
+   "outcome": "applied",
+   "detail": "Santa Margherita’s card opens with the carry-back of the bell tower in place of the Today height it no longer uses, and its height_method is printed-height (changes under finding 4).",
+   "changes": []
   }
  ],
  "sweeps": [
@@ -1185,9 +1209,15 @@
     ],
     [
      "osm-8149363962-cec2b5c6b68a35b6",
-     "1500–1913",
+     "1500–c1729",
      "46.5 m period-city-persisted CCCCCC c1 [30.72 m²]",
      "45 m period-city-persisted CCCCCC c44 [30.72 m²]"
+    ],
+    [
+     "osm-8149363962-cec2b5c6b68a35b6",
+     "1846–1913",
+     "46.5 m period-city-persisted CCCCCC c1 [30.72 m²]",
+     "45 m period-city-persisted CCCCCC c63 [30.72 m²]"
     ],
     [
      "osm-8154422202-d4c62db875f9a624",
@@ -1205,13 +1235,13 @@
      "osm-8158546582-c18749b537517295",
      "1846–1913",
      "48 m period-city-persisted CCCCCC c4 [29.30 m²]",
-     "46 m period-city-persisted CCCCCC c63 [29.30 m²]"
+     "46 m period-city-persisted CCCCCC c64 [29.30 m²]"
     ],
     [
      "osm-8159542892-625d829f779bb33b",
      "1846–1913",
      "55 m period-city-persisted CCCCCC c4 [39.33 m²]",
-     "50 m period-city-persisted CCCDCC c64 [39.33 m²]"
+     "50 m period-city-persisted CCCDCC c65 [39.33 m²]"
     ],
     [
      "osm-8166372842-9cd9f51fe56ae781",
@@ -1223,13 +1253,13 @@
      "osm-8194664252-4d567bdc86541b55",
      "1846–1913",
      "51 m period-city-persisted CCCCCC c4 [19.99 m²]",
-     "46 m period-city-persisted CCCCCC c66 [19.99 m²]"
+     "46 m period-city-persisted CCCCCC c67 [19.99 m²]"
     ],
     [
      "osm-8201732402-19e65abfd80be860",
      "1846–1913",
      "34 m period-city-persisted CCCCCC c4 [19.20 m²]",
-     "31 m period-city-persisted CCCCCC c67 [19.20 m²]"
+     "31 m period-city-persisted CCCCCC c68 [19.20 m²]"
     ],
     [
      "roof-epfl1808-15839-block-aaea983d124a5bf0",
@@ -2211,10 +2241,10 @@
     "drawn": {
      "1500": "45 m period-city-persisted CCCCCC c44 + cap 1.5 m",
      "c1729": "45 m period-city-persisted CCCCCC c44 + cap 1.5 m",
-     "1846": "45 m period-city-persisted CCCCCC c44 + cap 1.5 m",
-     "c1863": "45 m period-city-persisted CCCCCC c44 + cap 1.5 m",
-     "c1886": "45 m period-city-persisted CCCCCC c44 + cap 1.5 m",
-     "1913": "45 m period-city-persisted CCCCCC c44 + cap 1.5 m",
+     "1846": "45 m period-city-persisted CCCCCC c63 + cap 1.5 m",
+     "c1863": "45 m period-city-persisted CCCCCC c63 + cap 1.5 m",
+     "c1886": "45 m period-city-persisted CCCCCC c63 + cap 1.5 m",
+     "1913": "45 m period-city-persisted CCCCCC c63 + cap 1.5 m",
      "1997": "46.5 m period-city-1997 CCCCCC y0",
      "today": "46.5 m period-city-today CBCCCC t0"
     }
@@ -2274,10 +2304,10 @@
      "minHeight": 43.0
     },
     "drawn": {
-     "1846": "46 m period-city-persisted CCCCCC c63 + cap 2 m",
-     "c1863": "46 m period-city-persisted CCCCCC c63 + cap 2 m",
-     "c1886": "46 m period-city-persisted CCCCCC c63 + cap 2 m",
-     "1913": "46 m period-city-persisted CCCCCC c63 + cap 2 m",
+     "1846": "46 m period-city-persisted CCCCCC c64 + cap 2 m",
+     "c1863": "46 m period-city-persisted CCCCCC c64 + cap 2 m",
+     "c1886": "46 m period-city-persisted CCCCCC c64 + cap 2 m",
+     "1913": "46 m period-city-persisted CCCCCC c64 + cap 2 m",
      "1997": "48 m period-city-1997 CCCCCC y0",
      "today": "48 m period-city-today CBCCCC t0"
     }
@@ -2294,10 +2324,10 @@
      "minHeight": 46.0
     },
     "drawn": {
-     "1846": "50 m period-city-persisted CCCDCC c64",
-     "c1863": "50 m period-city-persisted CCCDCC c64",
-     "c1886": "50 m period-city-persisted CCCDCC c64",
-     "1913": "50 m period-city-persisted CCCDCC c64",
+     "1846": "50 m period-city-persisted CCCDCC c65",
+     "c1863": "50 m period-city-persisted CCCDCC c65",
+     "c1886": "50 m period-city-persisted CCCDCC c65",
+     "1913": "50 m period-city-persisted CCCDCC c65",
      "1997": "55 m period-city-1997 CCCCCC y0",
      "today": "55 m period-city-today CBCCCC t0"
     }
@@ -2356,10 +2386,10 @@
      "minHeight": 31.0
     },
     "drawn": {
-     "1846": "34 m period-city-persisted CCCCCC c65 + cap 2 m",
-     "c1863": "34 m period-city-persisted CCCCCC c65 + cap 2 m",
-     "c1886": "34 m period-city-persisted CCCCCC c65 + cap 2 m",
-     "1913": "34 m period-city-persisted CCCCCC c65 + cap 2 m",
+     "1846": "34 m period-city-persisted CCCCCC c66 + cap 2 m",
+     "c1863": "34 m period-city-persisted CCCCCC c66 + cap 2 m",
+     "c1886": "34 m period-city-persisted CCCCCC c66 + cap 2 m",
+     "1913": "34 m period-city-persisted CCCCCC c66 + cap 2 m",
      "1997": "36 m period-city-1997 CCCCCC y0",
      "today": "36 m period-city-today CBCCCC t0"
     }
@@ -2376,10 +2406,10 @@
      "minHeight": 42.0
     },
     "drawn": {
-     "1846": "46 m period-city-persisted CCCCCC c66 + cap 5 m",
-     "c1863": "46 m period-city-persisted CCCCCC c66 + cap 5 m",
-     "c1886": "46 m period-city-persisted CCCCCC c66 + cap 5 m",
-     "1913": "46 m period-city-persisted CCCCCC c66 + cap 5 m",
+     "1846": "46 m period-city-persisted CCCCCC c67 + cap 5 m",
+     "c1863": "46 m period-city-persisted CCCCCC c67 + cap 5 m",
+     "c1886": "46 m period-city-persisted CCCCCC c67 + cap 5 m",
+     "1913": "46 m period-city-persisted CCCCCC c67 + cap 5 m",
      "1997": "51 m period-city-1997 CCCCCC y0",
      "today": "51 m period-city-today CBCCCC t0"
     }
@@ -2396,10 +2426,10 @@
      "minHeight": 27.0
     },
     "drawn": {
-     "1846": "31 m period-city-persisted CCCCCC c67 + cap 3 m",
-     "c1863": "31 m period-city-persisted CCCCCC c67 + cap 3 m",
-     "c1886": "31 m period-city-persisted CCCCCC c67 + cap 3 m",
-     "1913": "31 m period-city-persisted CCCCCC c67 + cap 3 m",
+     "1846": "31 m period-city-persisted CCCCCC c68 + cap 3 m",
+     "c1863": "31 m period-city-persisted CCCCCC c68 + cap 3 m",
+     "c1886": "31 m period-city-persisted CCCCCC c68 + cap 3 m",
+     "1913": "31 m period-city-persisted CCCCCC c68 + cap 3 m",
      "1997": "34 m period-city-1997 CCCCCC y3",
      "today": "34 m period-city-today CBCCCC t0"
     }
@@ -2473,6 +2503,13 @@
    "reason": "Parts that OpenStreetMap types as towers on house, palace, theatre or Arsenale parcels (the Palazzo Reale, the Clock Tower, La Fenice’s fly tower, the Arsenale towers) or that are Santa Maria della Fava’s apse; they are not bell towers."
   },
   {
+   "name": "Tagged caps that are not pyramidal",
+   "ids": [
+    "osm-8159542892-625d829f779bb33b"
+   ],
+   "reason": "The Madonna dell’Orto’s upper part tags a 5 m dome (way 815954289 v1): the walls stand at its eaves, 50 m, and the dome is not drawn (roof D)."
+  },
+  {
    "name": "Towers drawn by atlas models",
    "ids": [
     "osm-3978244592-6130e9187370a4aa",
@@ -2494,13 +2531,6 @@
     "osm-1388037940-0405fc2f9fe0a4f2"
    ],
    "reason": "Levi’s figures for Santa Fosca (31 m), San Barnaba (about 35 m), San Polo (81 m), San Tomà (11 m), San Nicolò dei Mendicoli (about 20 m) and San Canciano (about 21 m) are overall heights, so none is drawn as a full-width shaft; the cards cite them, and where they disagree with the tagged height the height is D."
-  },
-  {
-   "name": "Tagged caps that are not pyramidal",
-   "ids": [
-    "osm-8159542892-625d829f779bb33b"
-   ],
-   "reason": "The Madonna dell’Orto’s upper part tags a 5 m dome (way 815954289 v1): the walls stand at its eaves, 50 m, and the dome is not drawn (roof D)."
   }
  ],
  "perRow": {
@@ -3275,7 +3305,8 @@
    "failures": {},
    "fixed": [
     "San Salvador’s and Sant’Antonin’s tower stand-ins graded the appearance D without saying so: tower_outline now adds an appearance row when the grade is D and the card does not explain it.",
-    "Review round 1: the shared 1500 and c. 1729 roof mesh, Grisostomo’s event way, the tagged eaves and caps, Santa Margherita, San Giorgio’s early proxies, San Simeon Profeta’s early grade, and two card details (entries 23–29)."
+    "Review round 1: the shared 1500 and c. 1729 roof mesh, Grisostomo’s event way, the tagged eaves and caps, Santa Margherita, San Giorgio’s early proxies, San Simeon Profeta’s early grade, and two card details (entries 23–29).",
+    "Review round 2: San Vidal’s and San Trovaso’s stale cap notes, the shaft named beside an upper tower part where another outline draws it, and Santa Margherita’s card and height method (entries 30–32)."
    ]
   },
   "sources": [

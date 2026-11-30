@@ -1,7 +1,7 @@
 {
  "note": {
-  "en": "The citywide bell-tower rule of the I8 bake (.worktrees brief i8-list, “One citywide tower rule”), applied to every bell-tower feature from 1500 to 1913 and to the standing towers that 1997 and Today did not draw. A tower that still stands takes its walls from its own CTRN eaves record, or from OpenStreetMap where it has none, and is carried back only with persistence evidence. A tower that no longer stands, or whose earlier form differed, takes a printed height only where the source gives an eaves or shaft height; otherwise it stands in at height D. A printed overall height is never drawn as a full-width shaft. No tower takes a house roof: its top is flat at the eaves with the roof graded D, or a pyramidal cap where a source gives the tower as pointed with its overall height. No tower is drawn twice: an 1808 bell-tower parcel that a drawn tower outline overlaps is left out. parcels lists the 1808 bell-tower parcels with a source of their own; a tower parcel not listed is a placeholder at its storey estimate, graded D. outlines lists the modern outlines that are bell towers, with any edition text and grades of their own. volumes lists the standing towers that no modern outline draws, drawn on their 1808 parcel at their CTRN eaves in the editions given. An outline’s osm gives the way version that the pinned extract of 15 November 2026 drew, with its tagged height, roof and lowest level: the walls stand at the tagged height less the tagged roof, and a tagged pyramidal roof is drawn above them where the tower is carried back as itself. height gives a printed height where no survey record measures the tower.",
-  "it": "La regola unica dei campanili dell’elaborazione I8, applicata a ogni campanile dal 1500 al 1913 e ai campanili ancora in piedi che il 1997 e l’oggi non disegnavano. Un campanile ancora in piedi prende i muri dal proprio record di gronda CTRN, o da OpenStreetMap se non ne ha, ed è riportato indietro solo con prove di permanenza. Un campanile scomparso, o la cui forma precedente era diversa, prende un’altezza stampata solo se la fonte dà una gronda o un’altezza della canna; altrimenti è una sagoma sostitutiva con altezza D. Un’altezza complessiva stampata non è mai disegnata come canna a piena larghezza. Nessun campanile ha un tetto da casa: la sommità è piana alla gronda con la copertura di grado D, o una cuspide piramidale dove una fonte dà il campanile a punta con la sua altezza complessiva. Nessun campanile è disegnato due volte: una particella del campanile del 1808 su cui cade la sagoma di un campanile disegnato è esclusa. parcels elenca le particelle dei campanili del 1808 con una fonte propria; una particella di campanile non elencata è provvisoria alla stima dei piani, con grado D. outlines elenca le sagome moderne che sono campanili, con testo e gradi propri per edizione. volumes elenca i campanili in piedi che nessuna sagoma moderna disegna, disegnati sulla particella del 1808 alla gronda CTRN nelle edizioni indicate. osm di una sagoma dà la versione della way che l’estrazione fissata del 15 novembre 2026 disegnava, con altezza, tetto e livello più basso indicati: i muri stanno all’altezza indicata meno il tetto, e un tetto a piramide indicato è disegnato sopra di essi dove il campanile è riportato indietro come tale. height dà un’altezza stampata dove nessun record del rilievo misura il campanile."
+  "en": "The citywide bell-tower rule of the I8 bake (.worktrees brief i8-list, “One citywide tower rule”), applied to every bell-tower feature from 1500 to 1913 and to the standing towers that 1997 and Today did not draw. A tower that still stands takes its walls from its own CTRN eaves record, or from OpenStreetMap where it has none, and is carried back only with persistence evidence. A tower that no longer stands, or whose earlier form differed, takes a printed height only where the source gives an eaves or shaft height; otherwise it stands in at height D. A printed overall height is never drawn as a full-width shaft. No tower takes a house roof: its top is flat at the eaves with the roof graded D, or a pyramidal cap where a source gives the tower as pointed with its overall height. No tower is drawn twice: an 1808 bell-tower parcel that a drawn tower outline overlaps is left out. parcels lists the 1808 bell-tower parcels with a source of their own; a tower parcel not listed is a placeholder at its storey estimate, graded D. outlines lists the modern outlines that are bell towers, with any edition text and grades of their own. volumes lists the standing towers that no modern outline draws, drawn on their 1808 parcel at their CTRN eaves in the editions given. An outline’s osm gives the way version that the pinned extract of 15 November 2026 drew, with its tagged height, roof and lowest level: the walls stand at the tagged height less the tagged roof, and a tagged pyramidal roof is drawn above them where the tower is carried back as itself. height gives a printed height where no survey record measures the tower. shaft names another outline of the same tower that draws its shaft beside an upper part.",
+  "it": "La regola unica dei campanili dell’elaborazione I8, applicata a ogni campanile dal 1500 al 1913 e ai campanili ancora in piedi che il 1997 e l’oggi non disegnavano. Un campanile ancora in piedi prende i muri dal proprio record di gronda CTRN, o da OpenStreetMap se non ne ha, ed è riportato indietro solo con prove di permanenza. Un campanile scomparso, o la cui forma precedente era diversa, prende un’altezza stampata solo se la fonte dà una gronda o un’altezza della canna; altrimenti è una sagoma sostitutiva con altezza D. Un’altezza complessiva stampata non è mai disegnata come canna a piena larghezza. Nessun campanile ha un tetto da casa: la sommità è piana alla gronda con la copertura di grado D, o una cuspide piramidale dove una fonte dà il campanile a punta con la sua altezza complessiva. Nessun campanile è disegnato due volte: una particella del campanile del 1808 su cui cade la sagoma di un campanile disegnato è esclusa. parcels elenca le particelle dei campanili del 1808 con una fonte propria; una particella di campanile non elencata è provvisoria alla stima dei piani, con grado D. outlines elenca le sagome moderne che sono campanili, con testo e gradi propri per edizione. volumes elenca i campanili in piedi che nessuna sagoma moderna disegna, disegnati sulla particella del 1808 alla gronda CTRN nelle edizioni indicate. osm di una sagoma dà la versione della way che l’estrazione fissata del 15 novembre 2026 disegnava, con altezza, tetto e livello più basso indicati: i muri stanno all’altezza indicata meno il tetto, e un tetto a piramide indicato è disegnato sopra di essi dove il campanile è riportato indietro come tale. height dà un’altezza stampata dove nessun record del rilievo misura il campanile. shaft indica un’altra sagoma dello stesso campanile che ne disegna la canna accanto a una parte superiore."
  },
  "sources": {
   "levi-1890": {
@@ -509,7 +509,8 @@
     "roofHeight": 14.0,
     "roofShape": "pyramidal",
     "minHeight": 51.0
-   }
+   },
+   "shaft": "osm-7772233822-b93d68e722cba9d2"
   },
   "osm-4101059602-c39ff7ebe8f23baa": {
    "name": {
@@ -637,7 +638,8 @@
     "roofHeight": 2.0,
     "roofShape": "pyramidal",
     "minHeight": 42.0
-   }
+   },
+   "shaft": "osm-8132287572-820383332f505224"
   },
   "osm-8132287572-820383332f505224": {
    "name": {
@@ -649,10 +651,6 @@
    "name": {
     "en": "San Vidal",
     "it": "San Vidal"
-   },
-   "note": {
-    "en": "OpenStreetMap way 813478300, read on 30 November 2026, tags this part 32 m high with an 8 m pyramidal roof, a tag the atlas’s pinned extract does not carry, so the cap is not drawn.",
-    "it": "La way 813478300 di OpenStreetMap, letta il 30 novembre 2026, indica questa parte alta 32 m con un tetto a piramide di 8 m, un attributo che l’estrazione fissata dell’atlante non contiene, perciò la cuspide non è disegnata."
    },
    "osm": {
     "way": 813478300,
@@ -688,7 +686,8 @@
     "roofHeight": 1.5,
     "roofShape": "pyramidal",
     "minHeight": 40.0
-   }
+   },
+   "shaft": "osm-1388025222-2cfa74b0165dd266"
   },
   "osm-8154422202-d4c62db875f9a624": {
    "name": {
@@ -702,7 +701,8 @@
     "roofHeight": 1.0,
     "roofShape": "pyramidal",
     "minHeight": 55.0
-   }
+   },
+   "shaft": "osm-1575710792-f6fa751025c864d2"
   },
   "osm-8156214902-98e771def32ff67f": {
    "name": {
@@ -729,7 +729,8 @@
     "roofHeight": 2.0,
     "roofShape": "pyramidal",
     "minHeight": 43.0
-   }
+   },
+   "shaft": "osm-1388432942-13e83a38078f3014"
   },
   "osm-8159542892-625d829f779bb33b": {
    "name": {
@@ -743,7 +744,8 @@
     "roofHeight": 5.0,
     "roofShape": "dome",
     "minHeight": 46.0
-   }
+   },
+   "shaft": "osm-1625090162-dab9100e2c3cfa51"
   },
   "osm-8166372842-9cd9f51fe56ae781": {
    "name": {
@@ -779,10 +781,6 @@
    "name": {
     "en": "San Trovaso",
     "it": "San Trovaso"
-   },
-   "note": {
-    "en": "OpenStreetMap way 818383975, read on 30 November 2026, tags this part 36 m high with a 2 m pyramidal roof, a tag the atlas’s pinned extract does not carry, so the cap is not drawn.",
-    "it": "La way 818383975 di OpenStreetMap, letta il 30 novembre 2026, indica questa parte alta 36 m con un tetto a piramide di 2 m, un attributo che l’estrazione fissata dell’atlante non contiene, perciò la cuspide non è disegnata."
    },
    "osm": {
     "way": 818383975,

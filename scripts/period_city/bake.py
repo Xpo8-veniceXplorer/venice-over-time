@@ -244,6 +244,11 @@ TOWER_SHARED = {'BOTTEGA'}
 # A tower parcel this close to a drawn bell-tower outline is the same tower, offset by the registration of the 1808 outline.
 TOWER_TOUCH = 1
 FLAT_TOP = {'flat_cap': True, 'gable_across_rise': 0}
+# The card of a carried-back bell tower whose height is printed, not measured (bell-towers.json, outlines.height).
+PRINTED_TOWER = {
+    'en': 'This modern outline lies on ground that the 1808 register maps as built, and is carried back as the bell tower that stood there. The atlas draws no house façade on it.',
+    'it': 'Questa sagoma moderna sorge su un terreno che il catasto del 1808 indica come edificato, ed è riportata indietro come il campanile che vi sorgeva. L’atlante non vi disegna una facciata domestica.',
+}
 # The roof shapes that OpenStreetMap tags on bell towers, in words.
 TOWER_ROOFS = {'pyramidal': ('pyramidal', 'a piramide'), 'dome': ('domed', 'a cupola'), 'onion': ('onion', 'a cipolla'),
                'gabled': ('gabled', 'a due falde'), 'hipped': ('hipped', 'a padiglione')}
@@ -1579,7 +1584,7 @@ class Carryback:
             'it': f' Solo il {percent}% di questo muro conservato cade sulla chiesa o sulla sua particella del 1808; il resto cade su particelle che il catasto registra come {labels["it"]}. Sta all’altezza della chiesa precedente come approssimazione, e la sagoma ha grado D.'}
         return dict(changes, evidence_id=self.evidence.amended(changes['evidence_id'], addition), footprint_grade='D')
 
-    def tower_outline(self, identifier, edition, changes, height):
+    def tower_outline(self, identifier, edition, changes, height, plan):
         """A bell-tower outline carried back or standing in, under the citywide tower rule (bell-towers.json).
         - Height: where its pinned way tags a roof, the walls stand at the tagged height less the roof; a printed height
           stands where no survey record measures the tower (Santa Maria Margherita); a tower without a measured, tagged
@@ -1593,6 +1598,9 @@ class Carryback:
         record = evidence.records[changes['evidence_id']]
         sources = {attribute: list(values) for attribute, values in record['sources'].items()}
         en, it = [record['note']['en']], [record['note']['it']]
+        if 'height' in row:
+            # The carry-back's sentence on the Today height gives way to the printed height (Santa Margherita).
+            en, it = [PRINTED_TOWER['en']], [PRINTED_TOWER['it']]
         for text in (row.get('note'), own.get('note')):
             if text:
                 en.append(text['en'])
@@ -1605,6 +1613,7 @@ class Carryback:
             height = row['height']
             update.setdefault('height', 'C')
             sources['height'] = [evidence.source('levi-1890')]
+            changes['height_method'] = 'printed-height'
         elif tagged and method in ('osm-height', 'osm-render-height') and abs(height - tagged['height']) < 0.01 and \
                 'roofHeight' in tagged:
             way = evidence.source(way_source(tagged))
@@ -1612,11 +1621,17 @@ class Carryback:
             sources['roof'] = sorted({*sources['roof'], way})
             eaves = round(tagged['height'] - tagged['roofHeight'], 2)
             shape_en, shape_it = TOWER_ROOFS.get(tagged['roofShape'], (tagged['roofShape'], tagged['roofShape']))
-            en.append(f'OpenStreetMap way {tagged["way"]} v{tagged["version"]} tags this tower {tagged["height"]:g} m high with a {tagged["roofHeight"]:g} m {shape_en} roof, so the walls stand at the eaves, {eaves:g} m.')
+            article = 'an' if f'{tagged["roofHeight"]:g}'.startswith(('8', '11', '18')) else 'a'
+            en.append(f'OpenStreetMap way {tagged["way"]} v{tagged["version"]} tags this tower {tagged["height"]:g} m high with {article} {tagged["roofHeight"]:g} m {shape_en} roof, so the walls stand at the eaves, {eaves:g} m.')
             it.append(f'La way {tagged["way"]} v{tagged["version"]} di OpenStreetMap indica questo campanile alto {comma(tagged["height"])} m con un tetto {shape_it} di {comma(tagged["roofHeight"])} m, perciò i muri stanno alla gronda, {comma(eaves)} m.')
-            if 'minHeight' in tagged:
-                en.append(f'The way maps the upper part of the tower, from {tagged["minHeight"]:g} m; no other outline draws the shaft below it, so this outline stands for the whole tower.')
-                it.append(f'La way disegna la parte superiore del campanile, da {comma(tagged["minHeight"])} m; nessun’altra sagoma disegna la canna sottostante, perciò questa sagoma rappresenta l’intero campanile.')
+            # An upper part stands from the ground on its own footprint. Where another outline of the tower draws its shaft
+            # in this edition, the card names it; otherwise the part stands for the whole tower (round 2, finding 9).
+            if 'minHeight' in tagged and edition in plan.get(row.get('shaft'), {}):
+                en.append(f'The way maps the upper part of the tower, from {tagged["minHeight"]:g} m; the outline beside it, {row["shaft"]}, draws the tower’s shaft, so this part is drawn from the ground on its own footprint.')
+                it.append(f'La way disegna la parte superiore del campanile, da {comma(tagged["minHeight"])} m; la sagoma accanto, {row["shaft"]}, ne disegna la canna, perciò questa parte è disegnata da terra sulla propria sagoma.')
+            elif 'minHeight' in tagged:
+                en.append(f'The way maps the upper part of the tower, from {tagged["minHeight"]:g} m; no other outline draws the shaft below it in this edition, so this outline stands for the whole tower.')
+                it.append(f'La way disegna la parte superiore del campanile, da {comma(tagged["minHeight"])} m; nessun’altra sagoma ne disegna la canna sottostante in questa edizione, perciò questa sagoma rappresenta l’intero campanile.')
             height = eaves
             # The tagged cap belongs to the tower as it stands; a stand-in for an earlier form or a D roof leaves it out.
             if tagged['roofShape'] == 'pyramidal' and changes.get('height_source') != EVENT_SOURCE and update.get('roof') != 'D' \
@@ -1673,7 +1688,7 @@ class Carryback:
             for edition, (changes, height) in sorted(plan.get(identifier, {}).items()):
                 if edition in editions and changes.get('height_source') in (PERSISTED_SOURCE, EVENT_SOURCE, TYPOLOGY_SOURCE) and \
                         changes.get('height_method') != 'atlas-church-type':
-                    plan[identifier][edition] = self.tower_outline(identifier, edition, changes, height)
+                    plan[identifier][edition] = self.tower_outline(identifier, edition, changes, height, plan)
 
     def tagged(self, identifier, edition, row, changes, height):
         """A part whose OpenStreetMap way tags its own roof stands at its eaves, the Today row, with the tagged roof
