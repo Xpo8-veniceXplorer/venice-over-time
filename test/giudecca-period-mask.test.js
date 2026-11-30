@@ -132,10 +132,25 @@ test('off-sheet outlines follow the plans that read them and the 1911 photoplan'
   for (const [edition, ids] of [['1913', unsettled], ['c1886', ['osm-23828290-4add6fd73e1cf4b4']]]) {
     for (const id of ids) {
       const record = graded(id, edition)
-      assert.deepEqual(record?.editions, [edition], id)
+      assert.deepEqual(record?.editions, id.endsWith('4add6fd73e1cf4b4') ? ['c1886', '1913'] : [edition], id)
       assert.deepEqual([record.attributes.position.grade, record.attributes.footprint.grade], ['D', 'D'], id)
     }
   }
+  // The cards of the three south-shore outlines give the 1846 reading too (giudecca-1913-independent-final-recheck-i5.json,
+  // bakeCorrections[0]), and the merged card of the one graded in both editions gives each edition's evidence.
+  for (const id of ['osm-19269850-4d14962c3b073fa0', 'osm-23828290-23a27da61126f8fd', 'osm-23828290-4add6fd73e1cf4b4']) {
+    const { position } = graded(id, '1913').attributes
+    assert.ok(position.sources.includes('bpl-1846') && /1846 plan shows/.test(position.note.en) && /pianta del 1846/.test(position.note.it), id)
+  }
+  const both = graded('osm-23828290-4add6fd73e1cf4b4', 'c1886').attributes.position.note
+  assert.match(both.en, /^c\. 1886: .* 1913: .*photoplan/)
+  assert.match(both.it, /^1886 circa: .* 1913: .*fotopiano/)
+})
+
+test('each wall has one grade record, as the bake indexes them by ID', () => {
+  // scripts/city-geography.py, giudecca_grades: {row.id: row for row in gradeRecords}.
+  const ids = mask.gradeRecords.map(record => record.id)
+  assert.equal(new Set(ids).size, ids.length)
 })
 
 test('the Ughi trace counts engraved water as water and the Zitelle date is C', () => {
