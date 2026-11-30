@@ -173,7 +173,7 @@
     "Overlap of every changed wall with every other wall of its edition at both heads: none above 1 m².",
     "The outlines of the Fava (way 138803318) and its apse (events.json), the Scuola (way 314636453) and the former Scuola way 446912055 (event-ways.json at 69155e7e), and what each edition draws on them, measured from the decoded tiles.",
     "The pinned 1808 register entries (sha256 846f009f…, as recorded) read for geometries 7651, 7660, 7662, 8824, 9586–9588, 15762, 15766, 15773–15777, 15781, 15783, 15788, 15789, 15905, 15957 and 16007.",
-    "featureCard (src/review-reader.js) run in Node 22 on the decoded tile properties of all 66 changed wall–editions still drawn, in English and Italian.",
+    "featureCard (src/review-reader.js) run in Node 22 on the decoded tile properties of the 62 perRow wall–editions still drawn in Castello and the four renumbered San Lio wall–editions of 1846–1913, 66 in all, in English and Italian.",
     "The pinned revisions read through the Wikipedia API; Corner (1758), p. 92, Levi (1890), pp. 35–36 and 106–107, and the Gazzetta di Venezia, 15 December 1880, p. 2, read on the archive.org page images; Levi, p. 74, and Tassini (1872), p. 673, read in the archive.org text.",
     "`npm run build`, then `vite preview` on 127.0.0.1 and Playwright with the installed Chrome at 1280×800: the fixed cameras of the six rows and close views of the changed sites, plain and under height or footprint inspection (not committed); the page logged no errors.",
     "With the reader fix on this branch: `npm run lint` and `npm run typecheck` clean, `npm test` 832 pass, 0 fail (two new tests in test/santa-maria-della-fava-dates.test.js, the first of which failed before the fix), `npm run build` passes.",
