@@ -1,0 +1,303 @@
+{
+  "area": "san-marco",
+  "edition": "c1729",
+  "key": "san-marco/c1729",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final re-check after I7 · San Marco (Claude)",
+  "date": "2026-11-30",
+  "record": "/reviews/district-audits/san-marco-c1729-independent-final-recheck-i7.json",
+  "note": {
+    "en": "I7 fixes what the row’s I6 re-check asked: San Bartolomeo’s kept walls no longer rise above the earlier church, whose c. 1729 card now says that the enlargement had begun in 1723, and San Maurizio is the church of 1590, drawn once as a stand-in. Four items fail and need a re-bake: San Moisè’s bell tower stands as a flat-topped volume to the tip of Levi’s 47 m spire, 15.7 m above its surveyed eaves; San Maurizio’s stand-in keeps footprint C although its source says the present church follows the plan of San Geminiano; San Maurizio’s annexed rooms, drawn in 1500 and from 1846, are left out with no source or card; and the San Bartolomeo kept wall that lies mostly on 1808 shops carries the church’s card.",
+    "it": "I7 corregge ciò che la riverifica I6 della sezione chiedeva: i muri mantenuti di San Bartolomeo non superano più la chiesa precedente, la cui scheda del 1729 circa dice ora che l’ampliamento era iniziato nel 1723, e San Maurizio è la chiesa del 1590, disegnata una sola volta come segnaposto. Quattro punti non reggono e richiedono una nuova rielaborazione: il campanile di San Moisè è un volume a sommità piana fino alla punta della cuspide dei 47 m di Levi, 15,7 m sopra la gronda rilevata; il segnaposto di San Maurizio mantiene la sagoma di grado C benché la fonte dica che la chiesa attuale segue la pianta di San Geminiano; i locali annessi di San Maurizio, disegnati nel 1500 e dal 1846, sono omessi senza fonte né scheda; e il muro mantenuto di San Bartolomeo che ricade per lo più su botteghe del 1808 porta la scheda della chiesa."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November and recheck-i7-note.md, after the I7 city bake (PR #341, merge b3fd52ba), by a Claude agent that built neither the row nor I7 and wrote none of the row’s earlier review records. The items still failing in the row’s I6 re-check (bakeCorrections[0] and [1]) and all 16 walls that bake-i7-corrections.json lists for san-marco/c1729 under perRow were re-checked, every one of them, so no sample was drawn, against the before and after values in entries[8], entries[12], entries[13] and sweeps[2]. Walls were decoded from the shipped tiles at z12–z16 and compared with the same tiles at I7’s base 69155e7e, cards rendered with featureCard in English and Italian from each wall’s tile properties, roof meshes read from public/roofscape, footprints, outline shares and overlaps measured with Shapely 2.2 in UTM 33N, the 1808 register entries read from the EPFL file the bake pins (checksum verified), Levi (1890) read in the archive.org text, the pinned Italian Wikipedia revisions read through the MediaWiki API, and CTRN building 2842338 read from ARPAV’s v_edifici service at close scale, all on 30 November 2026. The row was viewed from its fixed district cameras and closer views on a local release build of b3fd52ba, beside the same build serving the base tiles and roofs.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre e recheck-i7-note.md, dopo la rielaborazione della città I7 (PR #341, merge b3fd52ba), svolta da un agente Claude che non ha costruito né la sezione né I7 e non ha scritto nessuno dei record di revisione precedenti della sezione. Sono stati riverificati i punti ancora non superati nella riverifica I6 della sezione (bakeCorrections[0] e [1]) e tutti i 16 muri che bake-i7-corrections.json elenca per san-marco/c1729 in perRow, ciascuno, senza estrarre un campione, rispetto ai valori prima e dopo di entries[8], entries[12], entries[13] e sweeps[2]. I muri sono stati decodificati dalle tessere pubblicate a z12–z16 e confrontati con le stesse tessere della base di I7, 69155e7e, le schede generate con featureCard in inglese e in italiano dalle proprietà di ciascun muro, le mesh dei tetti lette da public/roofscape, le sagome, le quote dentro le sagome e le sovrapposizioni misurate con Shapely 2.2 in UTM 33N, le voci del catasto del 1808 lette dal file EPFL fissato dalla rielaborazione (somma di controllo verificata), Levi (1890) letto nel testo di archive.org, le revisioni fissate di Wikipedia in italiano lette tramite l’API MediaWiki e l’edificio CTRN 2842338 letto dal servizio v_edifici dell’ARPAV a scala ravvicinata, tutto il 30 novembre 2026. La sezione è stata osservata dalle inquadrature fisse del sestiere e da viste più ravvicinate su una build locale di b3fd52ba, accanto alla stessa build con le tessere e i tetti della base."
+  },
+  "reviewedHead": "b3fd52ba0cdae10c8f266849483164ae901c2be2",
+  "bake": "I7, PR #341, merge b3fd52ba0cdae10c8f266849483164ae901c2be2",
+  "rechecks": "/reviews/district-audits/san-marco-c1729-independent-final-recheck-i6.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i7-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "osm-4316137040-3c3efe51cfcd3574",
+        "osm-4486533400-7e6c3c16e35cc83e",
+        "osm-4486533400-a563454ad451509a",
+        "osm-8134722440-14b47a711451e20b"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "appearance",
+        "card"
+      ],
+      "finding": "In c. 1729 San Maurizio was the church of 1590, which I6 had drawn at the medieval 9 m type with roof and appearance from a medieval history.",
+      "source": "san-marco-c1729-independent-final-recheck-i6.json bakeCorrections[0]; bake-i7-corrections.json entries[12]",
+      "fix": "I7 (PR #341), entries[12], cause before-state-grades, applied.",
+      "evidence": "The four parts stand at their present heights, 10.96, 15, 12.78 and 15.27 m, height_source period-city-event, CCDDDC, records e51 and e52, at z12–z16, under roofs of 11.06–16.75 m, and the card says that the church of 1590 stood with its apse to the east and its front on the campo, that it was pulled down in 1806 and rebuilt from 1807 on the plan of Sansovino’s San Geminiano, that no source gives its form, and that the present outline stands in for it at its present height, which no source gives. Italian Wikipedia oldid 148059138 says the same. Height, roof and appearance D match the evidence.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-4316137040-3c3efe51cfcd3574",
+        "osm-4486533400-7e6c3c16e35cc83e",
+        "osm-4486533400-a563454ad451509a",
+        "osm-8134722440-14b47a711451e20b"
+      ],
+      "attributes": [
+        "footprint"
+      ],
+      "finding": "The stand-in grades the footprint of the church of 1590 C on the present outline.",
+      "source": "san-marco-c1729-independent-final-recheck-i6.json bakeCorrections[0]; bake-i7-corrections.json entries[12]",
+      "fix": "I7 (PR #341), entries[12]: footprint C kept.",
+      "evidence": "The pinned revision says that the church was pulled down in 1806 and rebuilt from 1807 ‘esemplando la pianta di San Geminiano del Sansovino’, so the present 426 m² outline follows another church’s plan, and the card says that no source gives the form of the church of 1590. The 1808 register’s church parcel (geometry 15822, parcel G) is 542 m², and only 60% of it lies inside the present outline. I7 grades D the footprint of its other stand-ins for a different, earlier building (the Carmini chancel and the two San Francesco towers, CDDDDC) and of San Maurizio in 1500, where the source says the present outline does not show the earlier church. Footprint C overstates the evidence here too.",
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "roof-epfl1808-15822-block-98f5470db6dd2e52"
+      ],
+      "attributes": [
+        "presence"
+      ],
+      "finding": "The 1808 church parcel stood beside the stand-in, so the church was drawn twice.",
+      "source": "san-marco-c1729-independent-final-recheck-i6.json bakeCorrections[0]; bake-i7-corrections.json entries[12]",
+      "fix": "I7 (PR #341), entries[12]: not drawn in c. 1729.",
+      "evidence": "The unit is no longer drawn in c. 1729 and nothing else covers its 222 m², which lie west of the church; the card says that the 1808 register’s church parcel is not drawn beside it. In 1846–1913 the same ground is open beside the new church, so c. 1729 matches the later editions. The church is drawn once.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "roof-epfl1808-15824-way-6934-block-98f5470db6dd2e52"
+      ],
+      "attributes": [
+        "presence",
+        "card"
+      ],
+      "finding": "I7 also stops drawing San Maurizio’s annexed rooms in c. 1729, so that the church is drawn once.",
+      "source": "bake-i7-corrections.json entries[12] (after review round 1 of PR #341)",
+      "fix": "I7 (PR #341), entries[12]: not drawn in c. 1729.",
+      "evidence": "The unit is not drawn in c. 1729 and nothing else covers it, so its 88.2 m² east of the church are open ground. Before I7 it stood here at 9.3 m (record b68). The register lists the polygon as San Maurizio’s parcel H, ‘Locali Sacri annessi con Cortile’, rooms and a courtyard annexed to the church, not the church itself, and 85% of it lies outside the present outline, so leaving it out does not avoid drawing the church twice. It is drawn in 1500 (9 m, with the earlier church) and in 1846–1913 (epfl1808-15824-way-6934, 9.3 m), so c. 1729 alone leaves its site empty. No source says the rooms did not stand in c. 1729, and no card says why they are left out.",
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "osm-1388006700-23c82af9fe860342",
+        "osm-1388006700-514d81f0c66d720e",
+        "osm-1388006700-7693dc95c7ec6d5b",
+        "osm-1388006700-df78b5f6d1228953",
+        "osm-19270180-df9239d4917c6bc9"
+      ],
+      "attributes": [
+        "card"
+      ],
+      "finding": "San Bartolomeo’s c. 1729 card said that the earlier church stood before the enlargement of 1723–55, although c. 1729 falls six years into the works.",
+      "source": "san-marco-c1729-independent-final-recheck-i6.json bakeCorrections[1]; bake-i7-corrections.json entries[13]",
+      "fix": "I7 (PR #341), entries[13], cause church-parcels, applied.",
+      "evidence": "The five parts stand at 9 m, atlas-church-type, CCCCCC, now with record e8, at z12–z16; roof meshes 9.12–11.44 m, unchanged. The card says, in English and Italian, that in c. 1729 the earlier church is drawn, that its radical enlargement began in 1723 and ended with the bell tower in 1755, and that no source says how far the works had gone by 1729. Italian Wikipedia oldid 152659218 says: ‘Un radicale intervento di ampliamento si ebbe nel 1723 che terminò con l’erezione del campanile conclusa nel 1755’, and gives no stage for 1729.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-20223010-1bb264d8757bf4cf",
+        "osm-20223010-1c5019a5e44d4f45"
+      ],
+      "attributes": [
+        "height",
+        "card"
+      ],
+      "finding": "I7 gives San Bartolomeo’s kept walls the earlier church’s 9 m and record in c. 1729.",
+      "source": "san-marco-c1729-independent-final-recheck-i6.json bakeCorrections[1]; bake-i7-corrections.json entries[13]",
+      "fix": "I7 (PR #341), entries[13], cause church-parcels, applied.",
+      "evidence": "Both stand at 9 m, height_source period-city-kept, height_method atlas-church-type, CCCCCC, with record e8 and the event san-bartolomeo-rebuilt, at z12–z16, where before I7 they stood at 12.4 m; their roof meshes now run 9.12–10.31 m and 9.12–10.25 m. Both are building:parts of the church (OSM ways 450089437 and 1287815427, height 14.5), 100% and 98% inside its outline (way 138801057), and lie on the church’s 1808 parcel 15882 at 99% and 72%, the rest of the second on the sacristy, 15884 (parcel OO). The card describes them. In 1846–1913 they keep their present 14.5 and 12.04 m, unchanged.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-19269990-7cb61851d9704e0f"
+      ],
+      "attributes": [
+        "footprint",
+        "card"
+      ],
+      "finding": "I7 gives San Bartolomeo’s three kept walls the earlier church’s 9 m and record in c. 1729. This one is not mostly the church’s.",
+      "source": "san-marco-c1729-independent-final-recheck-i6.json bakeCorrections[1]; bake-i7-corrections.json entries[13]",
+      "fix": "I7 (PR #341), entries[13], cause church-parcels, applied.",
+      "evidence": "The wall stands at 9 m, height_source period-city-kept, height_method atlas-church-type, CCCCCC, with record e8 and the event san-bartolomeo-rebuilt, where before I7 it stood at 12.4 m, record b1; its roof mesh now runs 9.12–10.50 m, where before it ran 12.50–13.88 m, so it no longer rises above the church. Its OSM container is way 450089499, tagged building=roof, and only 41% of its 32.15 m² lies inside the church outline (way 138801057). In the 1808 register 10.9 m² (34%) lies on the church parcel, geometry 15882 (parcel NN, ‘Chiesa Parrocchiale di S. Bartolameo di Rialto’), and 21.3 m² (66%) on four shops on Campo San Bartolomeo, geometries 6686–6689 (‘Bottega d’affitto’, privately owned). The card says that ‘this part of the present outline takes 9 m’ and that ‘the outline is the present church’s, an approximation of the earlier one’, with the footprint graded C, which does not describe a wall that is mostly 1808 shops outside the church. The view holds; the card and the footprint grade do not.",
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "roof-epfl1808-15819-block-1424cec24b39d104"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "card"
+      ],
+      "finding": "I7 gives San Moisè’s bell-tower parcel of the 1808 register (parcel EE, ‘Campanile’) the 47 m that Levi prints, drawn as a flat-topped volume, where before it stood at a housing estimate of 6.2 m.",
+      "source": "bake-i7-corrections.json entries[8] (san-marco-1500-independent-final-recheck-i6.json bakeCorrections[1]) and perRow; recheck-i7-note.md, flat-topped towers",
+      "fix": "I7 (PR #341), entries[8], cause bell-towers, applied.",
+      "evidence": "47 m from the ground with no roof tier and gable_across_rise 0, CCCDCC with record b86, at z12–z16, where before I7 it stood at 6.2 m, CCCCCC (record b71), under a roof of 6.31–7.50 m; its roof mesh is now a flat cap at 47.12 m. The card cites Levi and the pinned revision and says that Levi’s figure is drawn as a plain volume without its spire or roof, so the roof is D. Levi (1890, §136, p. 86), read in the archive.org text of I campanili di Venezia on 30 November 2026, says: ‘Il campanile del secolo XII di stile gotico e a punta alto m. 47 s’innalza a mezzodì della chiesa’, so 47 m is the height of a pointed tower, spire included. The tower still stands (Italian Wikipedia oldid 150720917: the bell tower is the medieval church’s only surviving element, raised during the sixteenth century and spared by the rebuilding of 1632), and the CTRN survey records it: building 2842338 in ARPAV’s v_edifici layer, read at close scale on 30 November 2026 (‘Altri edifici – senza residenti’, record dated 16 May 2020), has a 27.7 m² outline that overlaps the 1808 parcel with an intersection over union of 0.55 and centroids 1.1 m apart, 13.8 m south of the church as Levi says, with its eaves at 31.3 m (30.15 m above its 1.15 m foot). No other CTRN volume within 40 m is taller than 29.6 m. The flat-topped volume therefore carries full-width masonry 15.7 m above the surveyed eaves, to the tip of the spire. Under the accuracy standard a standing building’s height is its CTRN eaves height, carried back while its footprint is unchanged, so the drawn height overstates the evidence. The card says that the tower is ‘drawn as a plain volume without its spire or roof’, but the volume takes in the spire’s height, so the card misdescribes what is drawn. A flat top at Levi’s figure is not honest for this tower.",
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "roof-epfl1808-2971-block-1ea0a1666c51d345"
+      ],
+      "attributes": [
+        "height"
+      ],
+      "finding": "I7 grades the height of San Paternian’s bell-tower parcel D in c. 1729, as a placeholder.",
+      "source": "bake-i7-corrections.json sweeps[2], cause bell-towers",
+      "fix": "I7 (PR #341), sweeps[2], applied.",
+      "evidence": "6.2 m, CCDCCC, record b78, event campo-manin-san-paternian, at z12–z16, as before I7 except for the height grade; roof mesh 6.31–7.50 m, unchanged. The 1808 register lists geometry 2971 as ‘Campanile della Chiesa di S. Paterniano’ (parcel 1267). Levi (1890, §147, pp. 91–92) describes the pentagonal tower of 999, pulled down with the church about 1871, without a height, so no source gives one, and the card says that the storey rule does not describe this bell tower, so its height is a placeholder. Grade D matches the evidence.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "san-marco c. 1729, earlier churches"
+      ],
+      "attributes": [
+        "height"
+      ],
+      "finding": "No other 1808 church parcel or kept wall should stand above San Bartolomeo’s 9 m earlier church.",
+      "source": "recheck-brief.md: same-cause features",
+      "fix": "None expected.",
+      "evidence": "No wall drawn in c. 1729 above 9 m covers 2 m² or more of San Bartolomeo’s present outline, the one church in San Marco that c. 1729 draws as the earlier church.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "san-marco area, editions 1500–1913"
+      ],
+      "attributes": [
+        "height",
+        "footprint",
+        "roof",
+        "grades"
+      ],
+      "finding": "I7 should change nothing in the area beyond the walls its perRow lists.",
+      "source": "recheck-brief.md: check that the bake introduced nothing new",
+      "fix": "None expected.",
+      "evidence": "Every wall, roof and ridge feature in the z16 tiles that cover 12.326–12.342 E, 45.429–45.440 N was compared between b3fd52ba and I7’s base 69155e7e for each edition from 1500 to 1913, selecting the features active in an edition by first and last and comparing geometry and every property except first, last and the evidence key. 58 building IDs differ, and every one is listed under perRow for each edition in which it differs, for a San Marco row or a neighbouring row. In c. 1729 37 IDs differ. All other walls differ at most in their evidence-key numbers, which I7 renumbered when it added records.",
+      "outcome": "holds"
+    }
+  ],
+  "sameCause": {
+    "en": "bake-i7-corrections.json lists 16 walls for san-marco/c1729: San Maurizio’s four parts, its church parcel and its annexed rooms under entries[12], San Bartolomeo’s five parts and three kept walls under entries[13], San Moisè’s tower under entries[8] and San Paternian’s tower parcel under sweeps[2]. Every one was checked, so no sample was drawn.",
+    "it": "bake-i7-corrections.json elenca 16 muri per san-marco/c1729: le quattro parti di San Maurizio, la particella della chiesa e i locali annessi in entries[12], le cinque parti di San Bartolomeo e i tre muri mantenuti in entries[13], il campanile di San Moisè in entries[8] e la particella del campanile di San Paternian in sweeps[2]. Sono stati verificati tutti, perciò non si è estratto alcun campione."
+  },
+  "visual": {
+    "cameras": [
+      "san-marco-c1729-overview",
+      "san-marco-c1729-boundary"
+    ],
+    "closerViews": "San Moisè’s tower (12.33608, 45.43298, z17.2, pitch 45, bearings 20, 160 and 240) and San Moisè from the east (12.33640, 45.43325, z18, pitch 58, bearing 240); San Maurizio (12.33161, 45.43311, z18, pitch 55, bearings 200 and 20); San Bartolomeo (12.33636, 45.43770, z18, pitch 50, bearing 30); on b3fd52ba and on the same build with the 69155e7e tiles and roofs.",
+    "result": "San Bartolomeo’s kept walls no longer rise above the church: the 12.4 m block beside it is gone and the church reads as one mass at 9 m. San Maurizio stands at its present heights, 10.96–15.27 m, with no 1808 unit beside it, and the annexed rooms’ site east of the church is open ground, which shows one failing item. San Moisè’s tower rises as a flat-topped shaft to 47 m. No floating roof, double roof or water-borne geometry is new in these views."
+  },
+  "visibleErrors": 2,
+  "verdict": "corrections-required",
+  "checksRun": [
+    "`npm test` on origin/main at b3fd52ba before the re-check: 830 pass, 0 fail.",
+    "Walls, roof and ridge tiers of public/city/tiles decoded at z12–z16 with @mapbox/vector-tile for every wall that bake-i7-corrections.json lists for San Marco, compared with the same tiles at 69155e7e; the values match the before and after values in entries[7]–[13], sweeps[1] and sweeps[2], and z12–z16 agree.",
+    "Every wall, roof and ridge feature in the z16 tiles covering 12.326–12.342 E, 45.429–45.440 N compared between b3fd52ba and 69155e7e for each edition from 1500 to 1913: 58 IDs differ, each listed under perRow for the editions in which it differs.",
+    "Roof meshes read from public/roofscape (quantization 16, chunk-relative vertices) by matching each triangle to the wall’s footprint, before and after I7.",
+    "Footprints, shares inside each event outline (data/period-city/event-ways.json), 1808 parcel shares (data/period-city/parcels-1846.geojson.gz) and overlaps measured in UTM 33N with Shapely 2.2 and pyproj 3.8.",
+    "The 1808 register entries read from venice_1808_landregister_textual_entries.csv at EPFL commit 15dafe2f, whose SHA-256 matches the 846f009f… that scripts/period_city/bake.py pins.",
+    "Levi (1890) read in the archive.org text of I campanili di Venezia (icampanilidivene00levi): §17, p. 20; §136, p. 86; §147, pp. 91–92.",
+    "Pinned revisions read through the MediaWiki API on 30 November 2026: Italian Wikipedia oldid 150720917 (San Moisè), 148059138 (San Maurizio), 148264495 (San Salvador) and 152659218 (San Bartolomeo).",
+    "CTRN building 2842338 read from ARPAV’s v_edifici GetFeatureInfo at close scale (12.33546–12.33666 E, 45.43264–45.43334 N), and the tallest CTRN volumes within 40 m of the tower parcel listed from data/ctrn-venice.json.gz.",
+    "Fixed district cameras `san-marco` overview (12.3345, 45.4345, z14.6, pitch 35, bearing 78) and boundary (12.32894, 45.43169, z17.05, pitch 52, bearing 238), and the closer views named under visual, on a local release build of b3fd52ba in Chrome at 1280×800, beside the same build serving the 69155e7e tiles and roofs; changed pixels located by differencing each pair.",
+    "`PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/san-luca-frontage.spec.js e2e/bovolo-reader.spec.js e2e/roof-fittings.spec.js e2e/reconstruction.spec.js e2e/viewer.spec.js`: 49 passed.",
+    "With the six records added: `npm run lint`, `npm run typecheck` and `npm run build` pass, and `npm test` gives 830 pass, 0 fail."
+  ],
+  "bakeCorrections": [
+    {
+      "cause": "bell tower drawn to the tip of its spire",
+      "ids": [
+        "roof-epfl1808-15819-block-1424cec24b39d104"
+      ],
+      "editions": [
+        "c1729"
+      ],
+      "attribute": "height, roof and card",
+      "finding": "San Moisè’s bell tower stands as a flat-topped volume at Levi’s 47 m, which is the height of a pointed tower, while the CTRN survey of the standing tower (building 2842338) puts its eaves at 31.3 m. The volume draws 15.7 m of spire as full-width masonry, and the card’s ‘without its spire’ misdescribes it.",
+      "change": "Draw the tower’s walls to the eaves of CTRN building 2842338, 31.3 m, with the height graded C, and draw the spire above them up to Levi’s 47 m from his ‘a punta’ (roof C), or leave a flat top at 31.3 m with the roof graded D. Say on the card which height is surveyed and which is Levi’s. The other towers that take Levi’s height and still stand can be checked against their CTRN eaves the same way.",
+      "blocking": true
+    },
+    {
+      "cause": "stand-in footprint graded above its source",
+      "ids": [
+        "osm-4316137040-3c3efe51cfcd3574",
+        "osm-4486533400-7e6c3c16e35cc83e",
+        "osm-4486533400-a563454ad451509a",
+        "osm-8134722440-14b47a711451e20b"
+      ],
+      "editions": [
+        "c1729"
+      ],
+      "attribute": "footprint",
+      "finding": "San Maurizio’s stand-in grades the footprint of the church of 1590 C, although the source says the present church was built from 1807 on the plan of San Geminiano and the card says no source gives the form of the church of 1590.",
+      "change": "Grade the stand-in’s footprint D in c. 1729 (CDDDDC), as I7 does for its other stand-ins for a different earlier building, and say on the card that the present outline follows the plan of San Geminiano.",
+      "blocking": true
+    },
+    {
+      "cause": "coverage gap: annexed rooms left out",
+      "ids": [
+        "roof-epfl1808-15824-way-6934-block-98f5470db6dd2e52"
+      ],
+      "editions": [
+        "c1729"
+      ],
+      "attribute": "presence and card",
+      "finding": "San Maurizio’s annexed rooms with their courtyard, drawn in 1500 and in 1846–1913, are not drawn in c. 1729, which leaves 88 m² open with no source and no card.",
+      "change": "Draw the annexed rooms in c. 1729 as the register’s own parcel beside the church of 1590, at the carried-back 9.3 m they had before I7 and with a card that names them, or say on San Maurizio’s card why they are left out.",
+      "blocking": true
+    },
+    {
+      "cause": "kept wall that the church’s card does not describe",
+      "ids": [
+        "osm-19269990-7cb61851d9704e0f"
+      ],
+      "editions": [
+        "c1729"
+      ],
+      "attribute": "footprint and card",
+      "finding": "This kept wall carries San Bartolomeo’s card, which calls it part of the present church’s outline, although 59% of it lies outside the church and two thirds of it on four shops that the 1808 register lists on Campo San Bartolomeo.",
+      "change": "Give the wall its own card saying that a third of it lies on the church’s 1808 parcel and two thirds on shops, so it is drawn at the earlier church’s 9 m as an approximation with the footprint graded D; or give a kept wall the church’s record only when it lies mostly inside the church or on its parcel, and give this one its own carry-back.",
+      "blocking": true
+    }
+  ],
+  "followUps": [
+    {
+      "ids": [
+        "epfl1808-15886"
+      ],
+      "finding": "San Bartolomeo’s bell tower is not drawn: in c. 1729 this is the lower medieval tower with a spire that stood until 1747 (Italian Wikipedia oldid 152659218). The 1808 register lists geometry 15886 as ‘Campanile della suddetta Chiesa [di S. Bartolameo di Rialto]’ (parcel PP) but leaves its qualities empty, so the bell-tower rule does not see it; no wall stands on the parcel in any edition from 1500 to Today, and no wall above 24.54 m stands within 40 m.",
+      "blocking": false,
+      "note": "Not changed by I7 and not one of its causes, so it does not decide this re-check (owner rule 4). Recorded for the next bake of the bell-tower rule."
+    },
+    {
+      "ids": [
+        "roof-epfl1808-15819-block-1424cec24b39d104",
+        "roof-epfl1808-2971-block-1ea0a1666c51d345"
+      ],
+      "finding": "Both bell-tower parcels grade their appearance C on the housing typology (Gianighian and Pavanini; Trincanato), which describes houses, not bell towers; the atlas grades the appearance of its other tower stand-ins D.",
+      "blocking": false,
+      "note": "Not changed by I7. The next bake of the tower parcels can grade it D."
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final re-check after I7 · San Marco (Claude)",
+    "date": "2026-11-30",
+    "note": {
+      "en": "I7 fixes what the row’s I6 re-check asked: San Bartolomeo’s kept walls no longer rise above the earlier church, whose c. 1729 card now says that the enlargement had begun in 1723, and San Maurizio is the church of 1590, drawn once as a stand-in. Four items fail and need a re-bake: San Moisè’s bell tower stands as a flat-topped volume to the tip of Levi’s 47 m spire, 15.7 m above its surveyed eaves; San Maurizio’s stand-in keeps footprint C although its source says the present church follows the plan of San Geminiano; San Maurizio’s annexed rooms, drawn in 1500 and from 1846, are left out with no source or card; and the San Bartolomeo kept wall that lies mostly on 1808 shops carries the church’s card.",
+      "it": "I7 corregge ciò che la riverifica I6 della sezione chiedeva: i muri mantenuti di San Bartolomeo non superano più la chiesa precedente, la cui scheda del 1729 circa dice ora che l’ampliamento era iniziato nel 1723, e San Maurizio è la chiesa del 1590, disegnata una sola volta come segnaposto. Quattro punti non reggono e richiedono una nuova rielaborazione: il campanile di San Moisè è un volume a sommità piana fino alla punta della cuspide dei 47 m di Levi, 15,7 m sopra la gronda rilevata; il segnaposto di San Maurizio mantiene la sagoma di grado C benché la fonte dica che la chiesa attuale segue la pianta di San Geminiano; i locali annessi di San Maurizio, disegnati nel 1500 e dal 1846, sono omessi senza fonte né scheda; e il muro mantenuto di San Bartolomeo che ricade per lo più su botteghe del 1808 porta la scheda della chiesa."
+    },
+    "record": "/reviews/district-audits/san-marco-c1729-independent-final-recheck-i7.json"
+  }
+}

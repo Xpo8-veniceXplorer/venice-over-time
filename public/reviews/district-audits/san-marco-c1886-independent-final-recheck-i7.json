@@ -1,0 +1,126 @@
+{
+  "area": "san-marco",
+  "edition": "c1886",
+  "key": "san-marco/c1886",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final re-check after I7 · San Marco (Claude)",
+  "date": "2026-11-30",
+  "record": "/reviews/district-audits/san-marco-c1886-independent-final-recheck-i7.json",
+  "note": {
+    "en": "I7 changed one wall in this row, San Moisè’s bell-tower parcel of the 1808 register, which now stands at the 47 m that Levi (1890, p. 86) prints, drawn flat-topped with the roof graded D, where before it stood at a 6.2 m housing estimate. It does not hold: Levi gives 47 m for a pointed tower (‘a punta’), and the tower still stands with its eaves at 31.3 m in the CTRN survey (building 2842338), so the volume draws 15.7 m of spire as full-width masonry and the card’s ‘without its spire’ misdescribes it. The row becomes corrections-required for this one wall, which needs a re-bake; nothing else in the area changed beyond the walls I7 lists.",
+    "it": "I7 ha cambiato un solo muro in questa sezione, la particella del campanile di San Moisè del catasto del 1808, che ora sta ai 47 m stampati da Levi (1890, p. 86), disegnata a sommità piana con la copertura di grado D, mentre prima stava a una stima abitativa di 6,2 m. Non regge: Levi dà 47 m per un campanile «a punta», e la torre esiste tuttora con la gronda a 31,3 m nel rilievo CTRN (edificio 2842338), perciò il volume disegna 15,7 m di cuspide come muratura piena e il «senza cuspide» della scheda lo descrive male. La sezione diventa da correggere per questo solo muro, che richiede una nuova rielaborazione; nella zona non è cambiato altro oltre ai muri elencati da I7."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November and recheck-i7-note.md, after the I7 city bake (PR #341, merge b3fd52ba), by a Claude agent that built neither the row nor I7 and wrote none of the row’s earlier review records. The row was accepted, so only the wall that I7 changed in it was re-checked: epfl1808-15819, the one wall that bake-i7-corrections.json lists for san-marco/c1886 under perRow, which reopenedCauses gives under bell-towers, against the before and after values in its entries[8]. Walls were decoded from the shipped tiles at z12–z16 and compared with the same tiles at I7’s base 69155e7e, cards rendered with featureCard in English and Italian from each wall’s tile properties, roof meshes read from public/roofscape, footprints, outline shares and overlaps measured with Shapely 2.2 in UTM 33N, the 1808 register entries read from the EPFL file the bake pins (checksum verified), Levi (1890) read in the archive.org text, the pinned Italian Wikipedia revisions read through the MediaWiki API, and CTRN building 2842338 read from ARPAV’s v_edifici service at close scale, all on 30 November 2026. The row was viewed from its fixed district cameras and closer views on a local release build of b3fd52ba, beside the same build serving the base tiles and roofs.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre e recheck-i7-note.md, dopo la rielaborazione della città I7 (PR #341, merge b3fd52ba), svolta da un agente Claude che non ha costruito né la sezione né I7 e non ha scritto nessuno dei record di revisione precedenti della sezione. La sezione era accettata, perciò è stato riverificato solo il muro che I7 vi ha cambiato: epfl1808-15819, l’unico muro che bake-i7-corrections.json elenca per san-marco/c1886 in perRow, che reopenedCauses riporta sotto bell-towers, rispetto ai valori prima e dopo delle sue entries[8]. I muri sono stati decodificati dalle tessere pubblicate a z12–z16 e confrontati con le stesse tessere della base di I7, 69155e7e, le schede generate con featureCard in inglese e in italiano dalle proprietà di ciascun muro, le mesh dei tetti lette da public/roofscape, le sagome, le quote dentro le sagome e le sovrapposizioni misurate con Shapely 2.2 in UTM 33N, le voci del catasto del 1808 lette dal file EPFL fissato dalla rielaborazione (somma di controllo verificata), Levi (1890) letto nel testo di archive.org, le revisioni fissate di Wikipedia in italiano lette tramite l’API MediaWiki e l’edificio CTRN 2842338 letto dal servizio v_edifici dell’ARPAV a scala ravvicinata, tutto il 30 novembre 2026. La sezione è stata osservata dalle inquadrature fisse del sestiere e da viste più ravvicinate su una build locale di b3fd52ba, accanto alla stessa build con le tessere e i tetti della base."
+  },
+  "reviewedHead": "b3fd52ba0cdae10c8f266849483164ae901c2be2",
+  "bake": "I7, PR #341, merge b3fd52ba0cdae10c8f266849483164ae901c2be2",
+  "rechecks": "/reviews/district-audits/san-marco-c1886-independent-final-recheck-i6.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i7-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "epfl1808-15819"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "card"
+      ],
+      "finding": "I7 gives San Moisè’s bell-tower parcel of the 1808 register (parcel EE, ‘Campanile’) the 47 m that Levi prints, drawn as a flat-topped volume, where before it stood at a housing estimate of 6.2 m.",
+      "source": "bake-i7-corrections.json entries[8] (san-marco-1500-independent-final-recheck-i6.json bakeCorrections[1]) and perRow, reopenedCauses ‘bell-towers’; recheck-i7-note.md, flat-topped towers",
+      "fix": "I7 (PR #341), entries[8], cause bell-towers, applied.",
+      "evidence": "47 m from the ground with no roof tier and gable_across_rise 0, CCCDCC with record p155, at z12–z16, where before I7 it stood at 6.2 m, CCDCCC (record p128), under a roof of 6.31–7.50 m; its roof mesh is now a flat cap at 47.12 m. The 21.46 m² outline overlaps no other wall. The card cites Levi and the pinned revision and says that Levi’s figure is drawn as a plain volume without its spire or roof, so the roof is D. Levi (1890, §136, p. 86), read in the archive.org text of I campanili di Venezia on 30 November 2026, says: ‘Il campanile del secolo XII di stile gotico e a punta alto m. 47 s’innalza a mezzodì della chiesa’, so 47 m is the height of a pointed tower, spire included. The tower still stands (Italian Wikipedia oldid 150720917: the bell tower is the medieval church’s only surviving element, raised during the sixteenth century and spared by the rebuilding of 1632), and the CTRN survey records it: building 2842338 in ARPAV’s v_edifici layer, read at close scale on 30 November 2026 (‘Altri edifici – senza residenti’, record dated 16 May 2020), has a 27.7 m² outline that overlaps the 1808 parcel with an intersection over union of 0.55 and centroids 1.1 m apart, 13.8 m south of the church as Levi says, with its eaves at 31.3 m (30.15 m above its 1.15 m foot). No other CTRN volume within 40 m is taller than 29.6 m. The flat-topped volume therefore carries full-width masonry 15.7 m above the surveyed eaves, to the tip of the spire. Under the accuracy standard a standing building’s height is its CTRN eaves height, carried back while its footprint is unchanged, so the drawn height overstates the evidence. The card says that the tower is ‘drawn as a plain volume without its spire or roof’, but the volume takes in the spire’s height, so the card misdescribes what is drawn. A flat top at Levi’s figure is not honest for this tower.",
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "san-marco area, editions 1500–1913"
+      ],
+      "attributes": [
+        "height",
+        "footprint",
+        "roof",
+        "grades"
+      ],
+      "finding": "I7 should change nothing in the area beyond the walls its perRow lists.",
+      "source": "recheck-brief.md: check that the bake introduced nothing new",
+      "fix": "None expected.",
+      "evidence": "Every wall, roof and ridge feature in the z16 tiles that cover 12.326–12.342 E, 45.429–45.440 N was compared between b3fd52ba and I7’s base 69155e7e for each edition from 1500 to 1913, selecting the features active in an edition by first and last and comparing geometry and every property except first, last and the evidence key. 58 building IDs differ, and every one is listed under perRow for each edition in which it differs, for a San Marco row or a neighbouring row. In c. 1886 11 IDs differ. All other walls differ at most in their evidence-key numbers, which I7 renumbered when it added records.",
+      "outcome": "holds"
+    }
+  ],
+  "sameCause": {
+    "en": "bake-i7-corrections.json lists one wall for san-marco/c1886, San Moisè’s bell-tower parcel, under entries[8], cause bell-towers. It was checked, so no sample was drawn.",
+    "it": "bake-i7-corrections.json elenca un solo muro per san-marco/c1886, la particella del campanile di San Moisè, in entries[8], causa bell-towers. È stato verificato, perciò non si è estratto alcun campione."
+  },
+  "visual": {
+    "cameras": [
+      "san-marco-c1886-overview",
+      "san-marco-c1886-boundary"
+    ],
+    "closerViews": "San Moisè’s tower (12.33608, 45.43298, z17.2, pitch 45, bearings 20, 160 and 240) and San Moisè from the east (12.33640, 45.43325, z18, pitch 58, bearing 240), in this edition, on b3fd52ba and on the same build with the 69155e7e tiles and roofs.",
+    "result": "At the overview camera the 21 m² tower is about a pixel wide, and the boundary camera looks away from San Moisè; its only changed pixels lie across the Grand Canal, outside San Marco. In the closer views the tower rises as a plain flat-topped shaft beside the church’s 26 m west front, where before a 6.2 m block stood. No roof floats and nothing overlaps it. The view shows the failing item: a full-width block to 47 m where the surveyed tower’s walls end at 31.3 m under a spire."
+  },
+  "visibleErrors": 1,
+  "verdict": "corrections-required",
+  "checksRun": [
+    "`npm test` on origin/main at b3fd52ba before the re-check: 830 pass, 0 fail.",
+    "Walls, roof and ridge tiers of public/city/tiles decoded at z12–z16 with @mapbox/vector-tile for every wall that bake-i7-corrections.json lists for San Marco, compared with the same tiles at 69155e7e; the values match the before and after values in entries[7]–[13], sweeps[1] and sweeps[2], and z12–z16 agree.",
+    "Every wall, roof and ridge feature in the z16 tiles covering 12.326–12.342 E, 45.429–45.440 N compared between b3fd52ba and 69155e7e for each edition from 1500 to 1913: 58 IDs differ, each listed under perRow for the editions in which it differs.",
+    "Roof meshes read from public/roofscape (quantization 16, chunk-relative vertices) by matching each triangle to the wall’s footprint, before and after I7.",
+    "Footprints, shares inside each event outline (data/period-city/event-ways.json), 1808 parcel shares (data/period-city/parcels-1846.geojson.gz) and overlaps measured in UTM 33N with Shapely 2.2 and pyproj 3.8.",
+    "The 1808 register entries read from venice_1808_landregister_textual_entries.csv at EPFL commit 15dafe2f, whose SHA-256 matches the 846f009f… that scripts/period_city/bake.py pins.",
+    "Levi (1890) read in the archive.org text of I campanili di Venezia (icampanilidivene00levi): §17, p. 20; §136, p. 86; §147, pp. 91–92.",
+    "Pinned revisions read through the MediaWiki API on 30 November 2026: Italian Wikipedia oldid 150720917 (San Moisè), 148059138 (San Maurizio), 148264495 (San Salvador) and 152659218 (San Bartolomeo).",
+    "CTRN building 2842338 read from ARPAV’s v_edifici GetFeatureInfo at close scale (12.33546–12.33666 E, 45.43264–45.43334 N), and the tallest CTRN volumes within 40 m of the tower parcel listed from data/ctrn-venice.json.gz.",
+    "Fixed district cameras `san-marco` overview (12.3345, 45.4345, z14.6, pitch 35, bearing 78) and boundary (12.32894, 45.43169, z17.05, pitch 52, bearing 238), and the closer views named under visual, on a local release build of b3fd52ba in Chrome at 1280×800, beside the same build serving the 69155e7e tiles and roofs; changed pixels located by differencing each pair.",
+    "`PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/san-luca-frontage.spec.js e2e/bovolo-reader.spec.js e2e/roof-fittings.spec.js e2e/reconstruction.spec.js e2e/viewer.spec.js`: 49 passed.",
+    "With the six records added: `npm run lint`, `npm run typecheck` and `npm run build` pass, and `npm test` gives 830 pass, 0 fail."
+  ],
+  "bakeCorrections": [
+    {
+      "cause": "bell tower drawn to the tip of its spire",
+      "ids": [
+        "epfl1808-15819"
+      ],
+      "editions": [
+        "c1886"
+      ],
+      "attribute": "height, roof and card",
+      "finding": "San Moisè’s bell tower stands as a flat-topped volume at Levi’s 47 m, which is the height of a pointed tower, while the CTRN survey of the standing tower (building 2842338) puts its eaves at 31.3 m. The volume draws 15.7 m of spire as full-width masonry, and the card’s ‘without its spire’ misdescribes it.",
+      "change": "Draw the tower’s walls to the eaves of CTRN building 2842338, 31.3 m, with the height graded B or C under the accuracy standard’s height rule, and draw the spire above them up to Levi’s 47 m from his ‘a punta’ (roof C), or leave a flat top at 31.3 m with the roof graded D. Say on the card which height is surveyed and which is Levi’s. The other towers that take Levi’s height and still stand can be checked against their CTRN eaves the same way.",
+      "blocking": true
+    }
+  ],
+  "followUps": [
+    {
+      "ids": [
+        "epfl1808-15886"
+      ],
+      "finding": "San Bartolomeo’s bell tower is not drawn: in c. 1886 this is the 1747–55 tower, which Levi (1890, §17, p. 20) gives as about 50 m after Moschini. The 1808 register lists geometry 15886 as ‘Campanile della suddetta Chiesa [di S. Bartolameo di Rialto]’ (parcel PP) but leaves its qualities empty, so the bell-tower rule does not see it; no wall stands on the parcel in any edition from 1500 to Today, and no wall above 24.54 m stands within 40 m.",
+      "blocking": false,
+      "note": "Not changed by I7 and not one of its causes, so it does not decide this re-check (owner rule 4). Recorded for the next bake of the bell-tower rule."
+    },
+    {
+      "ids": [
+        "epfl1808-15819"
+      ],
+      "finding": "The tower parcel grades its appearance C on the housing typology (Gianighian and Pavanini; Trincanato), which describes houses, not bell towers. In 1997 and Today the tower is not drawn: an OSM part of the church at 13.53 m covers 45% of the parcel, and nothing stands at CTRN 2842338’s 31.3 m.",
+      "blocking": false,
+      "note": "The appearance grade is not changed by I7; 1997 and Today are other rows. Recorded for the next bake."
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final re-check after I7 · San Marco (Claude)",
+    "date": "2026-11-30",
+    "note": {
+      "en": "I7 changed one wall in this row, San Moisè’s bell-tower parcel of the 1808 register, which now stands at the 47 m that Levi (1890, p. 86) prints, drawn flat-topped with the roof graded D, where before it stood at a 6.2 m housing estimate. It does not hold: Levi gives 47 m for a pointed tower (‘a punta’), and the tower still stands with its eaves at 31.3 m in the CTRN survey (building 2842338), so the volume draws 15.7 m of spire as full-width masonry and the card’s ‘without its spire’ misdescribes it. The row becomes corrections-required for this one wall, which needs a re-bake; nothing else in the area changed beyond the walls I7 lists.",
+      "it": "I7 ha cambiato un solo muro in questa sezione, la particella del campanile di San Moisè del catasto del 1808, che ora sta ai 47 m stampati da Levi (1890, p. 86), disegnata a sommità piana con la copertura di grado D, mentre prima stava a una stima abitativa di 6,2 m. Non regge: Levi dà 47 m per un campanile «a punta», e la torre esiste tuttora con la gronda a 31,3 m nel rilievo CTRN (edificio 2842338), perciò il volume disegna 15,7 m di cuspide come muratura piena e il «senza cuspide» della scheda lo descrive male. La sezione diventa da correggere per questo solo muro, che richiede una nuova rielaborazione; nella zona non è cambiato altro oltre ai muri elencati da I7."
+    },
+    "record": "/reviews/district-audits/san-marco-c1886-independent-final-recheck-i7.json"
+  }
+}
