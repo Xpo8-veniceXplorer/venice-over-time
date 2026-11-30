@@ -13,6 +13,7 @@ import { railwayOpeningIds } from './railway-1846-evidence.js'
 import { dorsoduro1846Plan } from './dorsoduro-1846-ordinary.js'
 import { santaLucia1913Locator, santaLucia1913LocatorLayer, santaLuciaFrontageEvidence } from './santa-lucia-frontage-evidence.js'
 import { hasPalette, roofToneExpression, wallToneExpression } from './city-tones.js'
+import { earlyTextureSprite, texture, texturesSupported } from './early-textures.js'
 
 const editions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 // The normal render's palette, with the trachyte paving of the campi and calli.
@@ -556,6 +557,34 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         'fill-extrusion-vertical-gradient': false,
       },
     })
+  }
+  if (plain && texturesSupported()) {
+    // Ripples and swell over each water fill, drawn by the early editions' texture
+    // sprite. As there, each zoom range packs one version of the texture per tile.
+    style.sprite = earlyTextureSprite
+    /** @type {[string, import('maplibre-gl').FilterSpecification | undefined][]} */
+    const waters = [['city-water', undefined], ['city-historic-ground', undefined], ['city-giudecca-water', undefined],
+      ['city-giudecca-c1863-ground', ['all', surfaces, ['==', ['get', 'kind'], 'giudecca-c1863-water']]]]
+    for (const [id, filter] of waters) {
+      const layer = style.layers.find(item => item.id === id)
+      if (layer?.type !== 'fill') continue
+      style.layers.splice(style.layers.indexOf(layer) + 1, 0, ...['-far', ''].map(version => (
+        /** @type {import('maplibre-gl').FillLayerSpecification} */ ({
+          id: id + '-texture' + version,
+          type: 'fill',
+          source: layer.source,
+          ...(layer['source-layer'] ? { 'source-layer': layer['source-layer'] } : {}),
+          ...(filter ?? layer.filter ? { filter: filter ?? layer.filter } : {}),
+          ...(version ? { maxzoom: 15 } : { minzoom: 15 }),
+          paint: {
+            // No feature has a texture property. Reading one makes MapLibre pack the
+            // pattern per drawn feature, so only tiles with water carry it.
+            'fill-pattern': ['image', ['coalesce', ['get', 'texture'], texture('water' + version)]],
+            'fill-opacity': ['interpolate', ['linear'], ['zoom'], 12, 0.35, 15, 0.7, 17, 0.8],
+            'fill-antialias': false,
+          },
+        }))))
+    }
   }
   if (plain) {
     // The shore follows the dated ground, so it draws above every ground fill.

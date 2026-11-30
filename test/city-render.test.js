@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
+import { createPropertyExpression, latest, validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
 import { cityStyle } from '../src/city-style.js'
+import { earlyTextureSprite } from '../src/early-textures.js'
 
 globalThis.location ??= new URL('https://example.com')
 
@@ -88,5 +89,49 @@ test('the water bands along the quays are opaque, unblurred and a few metres wid
       // At zoom 18 one metre is about 4.8 pixels.
       assert.ok(width <= 5 * 4.8, `${era} ${id} ${width}`)
     }
+  }
+})
+
+/** Build styles as a browser with the canvas APIs the textures need would. */
+function withTextures(run) {
+  const saved = [globalThis.OffscreenCanvas, globalThis.createImageBitmap]
+  globalThis.OffscreenCanvas = /** @type {any} */ (class {})
+  globalThis.createImageBitmap = async () => /** @type {any} */ ({})
+  try {
+    return run()
+  } finally {
+    [globalThis.OffscreenCanvas, globalThis.createImageBitmap] = saved
+  }
+}
+
+test('the water carries the lagoon texture in the normal render only', () => {
+  const textured = (/** @type {any} */ layer) => JSON.stringify(layer.paint?.['fill-pattern'] ?? '').includes('lagoon:water')
+  for (const era of editions) {
+    const style = withTextures(() => cityStyle(era))
+    assert.deepEqual(validateStyleMin(style), [], era)
+    assert.deepEqual(style.sprite, earlyTextureSprite)
+    const ids = style.layers.map(layer => layer.id)
+    for (const water of ['city-water', 'city-historic-ground', 'city-giudecca-water', 'city-giudecca-c1863-ground']) {
+      if (!ids.includes(water)) continue
+      // Each water fill is followed by its wide and close versions of the texture.
+      assert.deepEqual(ids.slice(ids.indexOf(water) + 1, ids.indexOf(water) + 3), [water + '-texture-far', water + '-texture'], era)
+    }
+    const patterned = style.layers.filter(textured)
+    assert.ok(patterned.length >= 4, era)
+    for (const layer of /** @type {any[]} */ (patterned)) {
+      const pattern = createPropertyExpression(layer.paint['fill-pattern'], latest.paint_fill['fill-pattern'])
+      assert.equal(pattern.result, 'success', layer.id)
+      // Read per feature, so a tile packs the texture only where it draws water.
+      assert.equal(/** @type {any} */ (pattern).value.kind, 'source', layer.id)
+      const image = /** @type {any} */ (pattern).value.evaluate({ zoom: 14 }, { type: 3, properties: {} }).name
+      assert.equal(image.endsWith('-far'), layer.maxzoom === 15, layer.id)
+      assert.ok(ids.indexOf(layer.id) < ids.indexOf('lagoon-context'), layer.id)
+    }
+    for (const options of modes.slice(1)) {
+      const inspection = withTextures(() => cityStyle(era, options))
+      assert.equal(inspection.sprite, undefined, `${era} ${JSON.stringify(options)}`)
+      assert.ok(!inspection.layers.some(textured), `${era} ${JSON.stringify(options)}`)
+    }
+    assert.ok(!cityStyle(era).layers.some(textured), era)
   }
 })
