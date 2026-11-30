@@ -3,13 +3,13 @@
   "edition": "c1729",
   "key": "san-polo/c1729",
   "stage": "independent",
-  "status": "passed",
+  "status": "corrections-required",
   "reviewer": "Independent final re-check after I6 · San Polo (Claude)",
   "date": "2026-11-30",
   "record": "/reviews/district-audits/san-polo-c1729-independent-final-recheck-i6.json",
   "note": {
-    "en": "Every change I6 made in San Polo c. 1729 holds: San Rocco and San Silvestro stand at the 9 m church type with cards that say what is inferred, and San Rocco’s dome of 1507, which the restructuring of 1726–32 kept, still stands at 26 m. San Rocco’s card should say that the restructuring dated 1726–32 spans this edition, a non-blocking follow-up, since its date grade C matches the one account.",
-    "it": "Tutte le modifiche di I6 a San Polo 1729 circa reggono: San Rocco e San Silvestro sono al tipo di chiesa di 9 m con schede che dicono che cosa è dedotto, e la cupola di San Rocco del 1507, che la ristrutturazione del 1726–32 conservò, è ancora a 26 m. La scheda di San Rocco dovrebbe dire che la ristrutturazione datata 1726–32 comprende questa edizione, un seguito non bloccante, perché il suo grado di data C corrisponde all’unica fonte."
+    "en": "One of I6’s changes in San Polo c. 1729 fails and needs a re-bake: the three parts around San Rocco’s dome are the apses that the cited revision says the restructuring of 1726–32 kept, yet I6 lowers them with the nave to the 9 m parish-church type while the dome part they surround stands at 26 m. San Rocco’s nave and San Silvestro hold at the 9 m church type. San Rocco’s card should also say that the restructuring dated 1726–32 spans this edition, a non-blocking follow-up.",
+    "it": "Una modifica di I6 a San Polo 1729 circa non regge e richiede una nuova rielaborazione: le tre parti intorno alla cupola di San Rocco sono le absidi che la revisione citata dice conservate dalla ristrutturazione del 1726–32, eppure I6 le abbassa con la navata al tipo di 9 m delle chiese parrocchiali mentre la parte della cupola che circondano è a 26 m. La navata di San Rocco e San Silvestro reggono al tipo di chiesa di 9 m. La scheda di San Rocco dovrebbe anche dire che la ristrutturazione datata 1726–32 comprende questa edizione, un seguito non bloccante."
   },
   "method": {
     "en": "A re-check under owner rule 4 of 28 November, after the I6 city bake (PR #333, merge efe10217), by a Claude agent that built neither the row nor I6 and wrote none of the row’s earlier review records. Only what I6 changed in the row was re-checked: the 6 walls that perRow in bake-i6-corrections.json lists, under 2 construction events. Every wall was checked mechanically and every event by hand, so no sample was drawn. Walls were decoded from the shipped z16 tiles and compared with the same tiles at I6’s base 4b93ebd8; footprints, trims and overlaps measured with Shapely 2.2 in UTM 33N; cards rendered with featureCard in English and Italian; each event’s pinned Italian Wikipedia revision read in full; OpenStreetMap part tags read from the API; and the row viewed from its fixed cameras and closer views on a local release build of efe10217.",
@@ -44,17 +44,36 @@
       "source": "bake-i6-corrections.json perRow and entries[2]",
       "fix": "I6 (PR #333, merge efe10217), bake-i6-corrections.json entries[2], cause church-rebuilds, applied.",
       "evidence": {
-        "en": "At efe10217 every wall–edition of the row has the height, height source, six grades and evidence key that entries[2] gives as its after value, and at 4b93ebd8 its before value. Every wall that changed between the two in 1500 and c. 1729 west of 12.352° E (361 wall–editions) is in I6’s list, so no neighbour changed unrecorded; the 86 wall–editions there whose evidence key alone changed point to identical records. Each changed wall’s card renders in English and Italian with the tile’s six grades and links its event’s pinned revision. The changed walls overlap other walls by at most 1.5 m², slivers that were there before I6.",
-        "it": "A efe10217 ogni muro–edizione della sezione ha l’altezza, la fonte dell’altezza, i sei gradi e la chiave di riscontro che entries[2] dà come valore dopo, e a 4b93ebd8 il valore prima. Ogni muro cambiato fra le due nel 1500 e nel 1729 circa a ovest di 12,352° E (361 muri–edizione) è nell’elenco di I6, perciò nessun edificio vicino è cambiato senza registrazione; gli 86 muri–edizione della zona in cui è cambiata solo la chiave di riscontro puntano a record identici. La scheda di ogni muro cambiato si genera in inglese e in italiano con i sei gradi della tessera e collega la revisione fissata del suo evento. I muri cambiati si sovrappongono ad altri al massimo per 1,5 m², schegge che c’erano già prima di I6."
+        "en": "At efe10217 every wall–edition of the row has the height, height source, six grades and evidence key that entries[2] gives as its after value, and at 4b93ebd8 its before value. Every wall that changed between the two in 1500 and c. 1729 west of 12.352° E (361 wall–editions) is in I6’s list, so no neighbour changed unrecorded; the 86 wall–editions there whose evidence key alone changed point to identical records. Of the row’s 6 wall–editions, 0 are not drawn and have no card, 6 render event cards in English and Italian with the tile’s six grades and a link to their event’s pinned revision, and 0 trimmed 1808 roof units render their unchanged parcel cards, which do not cite the church event. The changed walls overlap other walls by at most 1.5 m², slivers that were there before I6.",
+        "it": "A efe10217 ogni muro–edizione della sezione ha l’altezza, la fonte dell’altezza, i sei gradi e la chiave di riscontro che entries[2] dà come valore dopo, e a 4b93ebd8 il valore prima. Ogni muro cambiato fra le due nel 1500 e nel 1729 circa a ovest di 12,352° E (361 muri–edizione) è nell’elenco di I6, perciò nessun edificio vicino è cambiato senza registrazione; gli 86 muri–edizione della zona in cui è cambiata solo la chiave di riscontro puntano a record identici. Dei 6 muri–edizione della sezione, 0 non sono disegnati e non hanno scheda, 6 generano schede di evento in inglese e in italiano con i sei gradi della tessera e un collegamento alla revisione fissata del loro evento, e 0 unità di tetto del 1808 ritagliate generano le loro schede di particella invariate, che non citano l’evento della chiesa. I muri cambiati si sovrappongono ad altri al massimo per 1,5 m², schegge che c’erano già prima di I6."
       },
       "outcome": "holds"
     },
     {
       "ids": [
         "osm-1388437500-3d67f76079bec580",
-        "osm-1388437500-a4595043605d1312",
         "osm-23758130-55fcc5d94c3bd6a8",
         "osm-23758130-c2b15e59b641413e"
+      ],
+      "attributes": [
+        "height",
+        "footprint"
+      ],
+      "finding": {
+        "en": "I6 lowered the three small parts that ring San Rocco’s dome, osm-1388437500-3d67f76079bec580 (20 m, an OpenStreetMap render height) and osm-23758130-55fcc5d94c3bd6a8 and osm-23758130-c2b15e59b641413e (13.31 m, CTRN type medians), to the 9 m church type with the nave.",
+        "it": "I6 ha abbassato con la navata al tipo di chiesa di 9 m le tre piccole parti che circondano la cupola di San Rocco, osm-1388437500-3d67f76079bec580 (20 m, un’altezza di resa OpenStreetMap) e osm-23758130-55fcc5d94c3bd6a8 e osm-23758130-c2b15e59b641413e (13,31 m, mediane di tipo CTRN)."
+      },
+      "source": "bake-i6-corrections.json cases (san-rocco-rebuilt) and entries[2]",
+      "fix": "I6 (PR #333, merge efe10217), bake-i6-corrections.json entries[2], cause church-rebuilds, applied.",
+      "evidence": {
+        "en": "Each part shares an edge of 5.7–9.1 m with the dome part osm-1388430950-e98c7e7b8d7dc461, so together they are the apse and the two side chapels of the apsed, domed presbytery. The pinned revision 145878685 describes the church of 1489–94 that way and says Scalfarotto’s restructuring of 1726–32 kept only the old apses and the small dome over the presbytery. These parts are therefore the apses of 1494 that still stand, and their present outline is the earlier one, not an approximation of it. Yet they stand at 9 m, period-city-event, CCCCCC, record e20, whose card gives the nave eaves of the parish-church type of the eleventh to thirteenth centuries and calls the outline an approximation. That type has no basis for a surviving part of a church begun in 1489, and the uncertainty in the parts’ present heights does not support it.",
+        "it": "Ogni parte condivide un lato di 5,7–9,1 m con la parte della cupola osm-1388430950-e98c7e7b8d7dc461, perciò insieme sono l’abside e le due cappelle laterali del presbiterio absidato e cupolato. La revisione fissata 145878685 descrive così la chiesa del 1489–94 e dice che la ristrutturazione dello Scalfarotto del 1726–32 conservò soltanto le antiche absidi e la piccola cupola sopra il presbiterio. Queste parti sono dunque le absidi del 1494 ancora in piedi, e la loro sagoma attuale è quella precedente, non un’approssimazione. Eppure sono a 9 m, period-city-event, CCCCCC, record e20, la cui scheda dà la gronda della navata del tipo delle chiese parrocchiali dei secoli XI–XIII e dice la sagoma un’approssimazione. Quel tipo non ha fondamento per una parte superstite di una chiesa iniziata nel 1489, e l’incertezza sulle altezze attuali delle parti non lo sostiene."
+      },
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "osm-1388437500-a4595043605d1312"
       ],
       "attributes": [
         "height",
@@ -62,14 +81,14 @@
         "date"
       ],
       "finding": {
-        "en": "I6 lowered San Rocco’s 20 m nave and three small parts around the dome (20, 13.31 and 13.31 m) to the 9 m church type.",
-        "it": "I6 ha abbassato al tipo di chiesa di 9 m la navata di 20 m di San Rocco e tre piccole parti intorno alla cupola (20, 13,31 e 13,31 m)."
+        "en": "I6 lowered San Rocco’s 20 m nave (osm-1388437500-a4595043605d1312, 493.5 m²) to the 9 m church type.",
+        "it": "I6 ha abbassato al tipo di chiesa di 9 m la navata di 20 m di San Rocco (osm-1388437500-a4595043605d1312, 493,5 m²)."
       },
       "source": "bake-i6-corrections.json cases (san-rocco-rebuilt) and entries[2]",
       "fix": "I6 (PR #333, merge efe10217), bake-i6-corrections.json entries[2], cause church-rebuilds, applied.",
       "evidence": {
-        "en": "The pinned revision 145878685 says the church begun in 1489 was a single nave with an apsed, domed presbytery flanked by two side chapels, and that Scalfarotto restructured it in 1726–32, replacing the flat ceiling with a vault lit by thermal windows. The four parts stand at 9 m, period-city-event, CCCCCC, record e20. Its cards, in English and Italian, say what stood, name the dated change, and say that no source gives the earlier height, that the outline approximates the earlier one and that the roof is generic. The three small parts around the dome are probably the old apses that the source says survived; their present heights are themselves estimates (an OpenStreetMap render height and a CTRN type median), so 9 m at C overstates nothing. In c. 1729, which falls inside 1726–32, the card says as a fact that the church of 1489–94 stood; the event’s effectNote, which says no source tells how far the works had gone by 1729, is not shown. The date grade C matches the one account, so the item holds, and the wording is recorded as a non-blocking follow-up.",
-        "it": "La revisione fissata 145878685 dice che la chiesa iniziata nel 1489 era a navata unica con presbiterio absidato e cupolato affiancato da due cappelle laterali, e che lo Scalfarotto la ristrutturò nel 1726–32, sostituendo il soffitto piatto con una volta illuminata da finestre termali. Le quattro parti sono a 9 m, period-city-event, CCCCCC, record e20. Le sue schede, in inglese e in italiano, dicono che cosa sorgeva, nominano il cambiamento datato e dicono che nessuna fonte dà l’altezza precedente, che la sagoma approssima quella precedente e che il tetto è generico. Le tre piccole parti intorno alla cupola sono probabilmente le antiche absidi che la fonte dice conservate; le loro altezze attuali sono anch’esse stime (un’altezza di resa OpenStreetMap e una mediana di tipo CTRN), perciò 9 m con grado C non sovrastima nulla. Nel 1729 circa, che cade dentro il 1726–32, la scheda afferma come un fatto che sorgeva la chiesa del 1489–94; l’effectNote dell’evento, che dice che nessuna fonte indica a che punto fossero i lavori nel 1729, non è mostrata. Il grado di data C corrisponde all’unica fonte, perciò il punto regge, e la formulazione è registrata come seguito non bloccante."
+        "en": "The pinned revision 145878685 says the church begun in 1489 was a single nave with an apsed, domed presbytery flanked by two side chapels, and that Scalfarotto restructured it in 1726–32, replacing the flat ceiling with a vault lit by thermal windows. The nave stands at 9 m, period-city-event, CCCCCC, record e20. Its cards, in English and Italian, say what stood, name the dated change, and say that no source gives the earlier height, that the outline approximates the earlier one and that the roof is generic. No source gives the height of the nave before the vault, so the type estimate at C holds for it. In c. 1729, which falls inside 1726–32, the card says as a fact that the church of 1489–94 stood; the event’s effectNote, which says no source tells how far the works had gone by 1729, is not shown. The date grade C matches the one account, so the item holds, and the wording is recorded as a non-blocking follow-up.",
+        "it": "La revisione fissata 145878685 dice che la chiesa iniziata nel 1489 era a navata unica con presbiterio absidato e cupolato affiancato da due cappelle laterali, e che lo Scalfarotto la ristrutturò nel 1726–32, sostituendo il soffitto piatto con una volta illuminata da finestre termali. La navata è a 9 m, period-city-event, CCCCCC, record e20. Le sue schede, in inglese e in italiano, dicono che cosa sorgeva, nominano il cambiamento datato e dicono che nessuna fonte dà l’altezza precedente, che la sagoma approssima quella precedente e che il tetto è generico. Nessuna fonte dà l’altezza della navata prima della volta, perciò per essa la stima di tipo con grado C regge. Nel 1729 circa, che cade dentro il 1726–32, la scheda afferma come un fatto che sorgeva la chiesa del 1489–94; l’effectNote dell’evento, che dice che nessuna fonte indica a che punto fossero i lavori nel 1729, non è mostrata. Il grado di data C corrisponde all’unica fonte, perciò il punto regge, e la formulazione è registrata come seguito non bloccante."
       },
       "outcome": "holds"
     },
@@ -103,30 +122,42 @@
     ],
     "closerViews": "Each changed church at zoom 17.7 and pitch 58 (bearing 30 unless noted), in its treated editions and the next: san-rocco-rebuilt (1500, c1729, 1846); san-silvestro-rebuilt (1500, c1729, 1846). The Angelo Raffaele also in Today (bearing 340); the Carmini (bearing 250 and 290), San Rocco (bearing 300) and Santa Sofia (bearing 200) also at pitch 55.",
     "result": {
-      "en": "The closer views show San Rocco’s 26 m dome rising over its 9 m church and San Silvestro as a low mass, both becoming the later churches in 1846. I6 introduced no floating or water-borne geometry, double roof, anachronism or missing landmark that these views show.",
-      "it": "Le viste ravvicinate mostrano la cupola di 26 m di San Rocco sopra la sua chiesa di 9 m e San Silvestro come una massa bassa, entrambe che diventano le chiese successive nel 1846. I6 non ha introdotto geometria galleggiante o sull’acqua, tetti doppi, anacronismi o monumenti mancanti visibili in queste viste."
+      "en": "The closer views show San Rocco’s dome part as an unchanged 26 m wall under a generic roof (the tapered cap appears only in 1997 and Today), rising over a 9 m church whose surviving apses are lowered with the nave, and San Silvestro as a low mass; both churches become the later ones in 1846. I6 introduced no floating or water-borne geometry, double roof or missing landmark that these views show.",
+      "it": "Le viste ravvicinate mostrano la parte della cupola di San Rocco come un muro invariato di 26 m sotto un tetto generico (il cappello rastremato compare solo nel 1997 e oggi), che sale sopra una chiesa di 9 m le cui absidi superstiti sono abbassate con la navata, e San Silvestro come una massa bassa; entrambe le chiese diventano quelle successive nel 1846. I6 non ha introdotto geometria galleggiante o sull’acqua, tetti doppi o monumenti mancanti visibili in queste viste."
     }
   },
-  "visibleErrors": 0,
-  "verdict": "passed",
+  "visibleErrors": 1,
+  "verdict": "corrections-required",
   "checksRun": [
     "`npm test` on origin/main at efe10217 before the re-check: 813 pass, 0 fail.",
     "Walls of public/city/tiles decoded at z16 with @mapbox/vector-tile at efe10217 and at I6’s base 4b93ebd8, for 1500 and c. 1729 between 12.300° and 12.352° E (33,913 and 33,847 wall features), each wall–edition unioned across tiles and measured in UTM 33N with Shapely 2.2 and pyproj 3.8.",
     "The 154 wall–editions of the six rows compared with bake-i6-corrections.json entries[2], before at 4b93ebd8 and after at efe10217: 0 mismatches. All 361 wall–editions that changed in that area are in I6’s list; the 86 whose evidence key alone changed point to identical records in data/period-city/tile-evidence.json.",
     "Trims and removals of the omitted sites measured against data/period-city/event-ways.json (ways 138843459, 118714648, 416601131, 162951037); overlaps of every changed wall with all other walls of its edition measured with an STRtree.",
-    "348 cards rendered with featureCard in English and Italian for every changed wall in 1500 and c. 1729; the six grades on each match the tile. 398 cards of I6’s rebuilt-church events in the area link their pinned Italian Wikipedia revision.",
+    "348 cards rendered with featureCard in English and Italian for every drawn wall of the rows’ changed IDs in 1500 and c. 1729; the six grades on each match the tile. Of the 154 changed wall–editions in the six rows, 28 are not drawn, 117 render event cards that link their pinned Italian Wikipedia revision, and 9 trimmed 1808 roof units render their unchanged parcel cards.",
     "The 22 pinned Italian Wikipedia revisions cited by the rows’ events read in full (action=raw) on 30 November 2026. OpenStreetMap ways 815455017, 815854664, 817945568, 817945572, 818014661, 818383967 and 819204524 read from the API; an Overpass query for bell towers within 80 m of seven churches; English Wikipedia, Angelo San Raffaele, Venice, and Chorus Venezia, Chiesa di San Trovaso, read online.",
     "`scripts/review-cameras.mjs` generateReviewGallery on a local release build of efe10217 in Chrome at 1280×800: the six rows’ 12 fixed district views, 59 closer views of the 24 changed churches in their treated editions and the next, and 10 further views of the Angelo Raffaele, the Carmini, Santa Sofia and San Rocco.",
     "Gate on this branch: `npm run lint`, `npm run typecheck`, `npm test` (813 pass, 0 fail) and `npm run build` pass; `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/san-rocco-dome.spec.js e2e/ghetto-nuovo-frontage.spec.js e2e/dorsoduro-1846-surfaces.spec.js e2e/viewer.spec.js e2e/reconstruction.spec.js`: 50 passed."
   ],
   "bakeCorrections": [
     {
-      "cause": "church-rebuilds: a card that states the earlier church as fact in an edition inside the event’s dated range",
+      "cause": "church-rebuilds: parts of the earlier church that the source says the rebuilding kept, given the parish-church type",
       "ids": [
         "osm-1388437500-3d67f76079bec580",
-        "osm-1388437500-a4595043605d1312",
         "osm-23758130-55fcc5d94c3bd6a8",
         "osm-23758130-c2b15e59b641413e"
+      ],
+      "attribute": "height",
+      "finding": "San Rocco’s apse and two side-chapel parts, which ring the dome and which the cited revision (oldid 145878685) says Scalfarotto’s restructuring of 1726–32 kept, stand at 9 m with the nave, graded C, with a card that gives the parish-church type and calls their outline an approximation of the earlier church.",
+      "change": "List the three parts under keep for san-rocco-rebuilt in data/period-city/church-rebuilds.json, so they keep their own carry-back as parts of the church of 1489–94, with a card that says the restructuring kept them.",
+      "blocking": true,
+      "editions": [
+        "c1729"
+      ]
+    },
+    {
+      "cause": "church-rebuilds: a card that states the earlier church as fact in an edition inside the event’s dated range",
+      "ids": [
+        "osm-1388437500-a4595043605d1312"
       ],
       "editions": [
         "c1729"
@@ -138,12 +169,12 @@
     }
   ],
   "registryEntry": {
-    "status": "passed",
+    "status": "corrections-required",
     "reviewer": "Independent final re-check after I6 · San Polo (Claude)",
     "date": "2026-11-30",
     "note": {
-      "en": "Every change I6 made in San Polo c. 1729 holds: San Rocco and San Silvestro stand at the 9 m church type with cards that say what is inferred, and San Rocco’s dome of 1507, which the restructuring of 1726–32 kept, still stands at 26 m. San Rocco’s card should say that the restructuring dated 1726–32 spans this edition, a non-blocking follow-up, since its date grade C matches the one account.",
-      "it": "Tutte le modifiche di I6 a San Polo 1729 circa reggono: San Rocco e San Silvestro sono al tipo di chiesa di 9 m con schede che dicono che cosa è dedotto, e la cupola di San Rocco del 1507, che la ristrutturazione del 1726–32 conservò, è ancora a 26 m. La scheda di San Rocco dovrebbe dire che la ristrutturazione datata 1726–32 comprende questa edizione, un seguito non bloccante, perché il suo grado di data C corrisponde all’unica fonte."
+      "en": "One of I6’s changes in San Polo c. 1729 fails and needs a re-bake: the three parts around San Rocco’s dome are the apses that the cited revision says the restructuring of 1726–32 kept, yet I6 lowers them with the nave to the 9 m parish-church type while the dome part they surround stands at 26 m. San Rocco’s nave and San Silvestro hold at the 9 m church type. San Rocco’s card should also say that the restructuring dated 1726–32 spans this edition, a non-blocking follow-up.",
+      "it": "Una modifica di I6 a San Polo 1729 circa non regge e richiede una nuova rielaborazione: le tre parti intorno alla cupola di San Rocco sono le absidi che la revisione citata dice conservate dalla ristrutturazione del 1726–32, eppure I6 le abbassa con la navata al tipo di 9 m delle chiese parrocchiali mentre la parte della cupola che circondano è a 26 m. La navata di San Rocco e San Silvestro reggono al tipo di chiesa di 9 m. La scheda di San Rocco dovrebbe anche dire che la ristrutturazione datata 1726–32 comprende questa edizione, un seguito non bloccante."
     },
     "record": "/reviews/district-audits/san-polo-c1729-independent-final-recheck-i6.json"
   }
