@@ -1,0 +1,93 @@
+{
+  "area": "giudecca",
+  "edition": "today",
+  "key": "giudecca/today",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final re-check after I6 · Giudecca (Claude)",
+  "date": "2026-11-30",
+  "record": "/reviews/district-audits/giudecca-today-independent-final-recheck-i6.json",
+  "note": {
+    "en": "I6 retires the wall that stood over the hotel pool east of the Zitelle in every edition, so in Today the pool now shows as water, drawn by the Today basemap. No other wall on the Giudecca overlaps an OpenStreetMap swimming pool, fountain, basin or pond in any edition, and I6 changed nothing else in this row.",
+    "it": "I6 ritira in ogni edizione il muro che sorgeva sopra la piscina dell’albergo a est delle Zitelle, per cui nell’edizione di Oggi la piscina appare ora come acqua, disegnata dalla mappa di base di Oggi. Nessun altro muro della Giudecca si sovrappone in alcuna edizione a una piscina, una fontana, una vasca o uno stagno di OpenStreetMap, e I6 non ha cambiato nient’altro in questa sezione."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 and the coordinator’s I6 note, after the I6 city bake (PR #333, merge efe10217), by a Claude agent that built neither the row, I6 nor its fixes and wrote none of the row’s earlier review records. It covers only the item still failing in the row’s re-check after I5, the wall over the hotel pool east of the Zitelle, and asks whether any other wall stands on a pool, fountain or basin, with no fresh sample of the row. The city tiles at every zoom were decoded at efe10217 and at its first parent 4b93ebd8 and compared wall by wall in UTM 33N with shapely 2.2.0 and pyproj 3.8.0; the 1997 water tile and the Today basemap were searched at the pool; every OpenStreetMap swimming pool, fountain, basin and pond around the Giudecca was fetched from the Overpass API and intersected with every wall of every edition; and the row was viewed from its fixed cameras and close views on a local release build in Chrome.",
+    "it": "Una riverifica secondo la regola 4 del proprietario e la nota I6 del coordinatore, dopo l’elaborazione cittadina I6 (PR #333, merge efe10217), svolta da un agente Claude che non ha costruito né la sezione, né I6, né le sue correzioni e non ha scritto nessuno dei documenti di revisione precedenti della sezione. Copre solo il punto ancora non superato nella riverifica della sezione dopo I5, il muro sopra la piscina dell’albergo a est delle Zitelle, e verifica se un altro muro sorga su una piscina, una fontana o una vasca, senza un nuovo campione della sezione. Le tessere cittadine a ogni livello di zoom sono state decodificate a efe10217 e al suo primo genitore 4b93ebd8 e confrontate muro per muro in UTM 33N con shapely 2.2.0 e pyproj 3.8.0; la tessera delle acque del 1997 e la mappa di base di Oggi sono state interrogate in corrispondenza della piscina; ogni piscina, fontana, vasca e stagno di OpenStreetMap intorno alla Giudecca è stato scaricato dall’API Overpass e intersecato con ogni muro di ogni edizione; e la sezione è stata osservata dalle inquadrature fisse e da viste ravvicinate su una build locale, in Chrome."
+  },
+  "reviewedHead": "efe1021799581698632d51c300bd8155e018357e",
+  "bake": "I6, PR #333, merge efe1021799581698632d51c300bd8155e018357e",
+  "rechecks": "/reviews/district-audits/giudecca-today-independent-final-recheck-i5.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i6-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "osm-23828290-dee668d13746eabe"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "height",
+        "roof"
+      ],
+      "finding": "A wall with the exact outline of the hotel pool east of the Zitelle (OpenStreetMap way 138995740, leisure=swimming_pool, location=outdoor) stood over it at 8.8 m under a generated roof, so the pool showed as a house.",
+      "source": "giudecca-today-independent-final-recheck-i5.json bakeCorrections[0]",
+      "fix": "I6 (PR #333), bake-i6-corrections.json entries[3], cause giudecca-pool-wall, applied: scripts/city-geography.py, SWIMMING_POOLS, retires the wall in all eight editions.",
+      "evidence": "At 4b93ebd8 the wall stood in 1997 and Today as wall, roof and ridge pieces (8.8 m, 489.5 m², intersection over union 0.98 with the pool). At efe10217 it is absent from the city tiles at every zoom from 12 to 16 in every edition, the Today basemap tile (public/modern/14/8753/5866.pbf) draws the pool as water of class swimming_pool, OpenStreetMap 138995740, and the close view at 12.3412, 45.4262 (z17.8, pitch 50, bearing 0) shows open water in the courtyard with nothing standing on it.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [],
+      "attributes": [
+        "position",
+        "footprint",
+        "height",
+        "roof"
+      ],
+      "finding": "Coordinator’s I6 note: confirm that no other wall matches a pool, fountain or basin.",
+      "source": "Coordinator’s I6 note (RC6-CAS brief)",
+      "fix": "None needed.",
+      "evidence": "The Overpass API returns, around the Giudecca (45.418–45.433 N, 12.298–12.347 E), OpenStreetMap ways 138995740 and 138988145 (leisure=swimming_pool), 555729365 (amenity=fountain, water=basin) and 1232459025, 1232459031, 1232459032 and 1455319562 (natural=water). At efe10217 no wall of any edition overlaps any of them by more than 1 m²; at 4b93ebd8 the only overlap was the retired wall over 138995740.",
+      "outcome": "holds"
+    }
+  ],
+  "sameCause": {
+    "en": "bake-i6-corrections.json lists one wall for giudecca/today under perRow, this one. The pair-by-pair diff of every Giudecca wall in Today between 4b93ebd8 and efe10217 finds that wall alone, so I6 changed nothing else in the row.",
+    "it": "bake-i6-corrections.json elenca per giudecca/today in perRow un solo muro, questo. Il confronto a coppie di ogni muro della Giudecca nell’edizione di Oggi tra 4b93ebd8 ed efe10217 trova solo quel muro, per cui I6 non ha cambiato nient’altro nella sezione."
+  },
+  "visual": {
+    "cameras": [
+      "giudecca-today-overview",
+      "giudecca-today-boundary"
+    ],
+    "closerViews": "The pool east of the Zitelle (12.3412, 45.4262, z17.8, pitch 50) and the Zitelle (12.3394, 45.4262, z17.6, pitch 55), bearing 0",
+    "result": "The hotel pool shows as water in its courtyard, with no roof over it. The row otherwise reads as before I6, and no floating or water-borne geometry, double roof or missing landmark was seen; the page logged no errors.",
+    "screenshotsCommitted": false
+  },
+  "visibleErrors": 0,
+  "verdict": "passed",
+  "checksRun": [
+    "At efe10217 before any edit: `npm run lint` and `npm run typecheck` clean, `npm test` 813 pass, 0 fail, `npm run build` passes.",
+    "Every z16 city tile decoded with @mapbox/vector-tile at efe10217 and at 4b93ebd8 (git archive into the system temp folder); pieces clipped to their tiles, merged per wall, edition and record, measured in UTM 33N with shapely 2.2.0 and pyproj 3.8.0, and assigned to an area by largest overlap with data/production-areas.geojson.",
+    "Every perRow wall of the four rows compared with its before and after value in bake-i6-corrections.json entries: 94 wall–editions, all matching in height, height source, grades and record, and in area within the z16 quantisation (at most 2.7%, on walls under 65 m²).",
+    "The city tiles at zooms 12–15 searched for the retired wall; the 1997 water tile and the Today basemap tile searched at the pool’s centroid (12.34134, 45.42673).",
+    "Every OpenStreetMap way tagged leisure=swimming_pool or water_park, amenity=fountain, landuse=basin or reservoir, natural=water or water=* (canals, lagoon and harbours set aside) fetched from the Overpass API around the Giudecca and intersected with every decoded wall of every edition, at both commits.",
+    "`npm run build`, then `vite preview` on 127.0.0.1 and Playwright with the installed Chrome at 1280×800: the fixed cameras and close views (not committed).",
+    "With the reader fix on this branch: `npm run lint` and `npm run typecheck` clean, `npm test` 815 pass, 0 fail (two new tests in test/santa-maria-formosa-drum.test.js, which failed before the fix, the second time on the roof cap that a click in the app opens), `npm run build` passes.",
+    "`PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/inspector-chunk.spec.js e2e/san-rocco-dome.spec.js e2e/giudecca-1913-audit.spec.js e2e/scene-interaction.spec.js`: 35 passed."
+  ],
+  "sourcesOpened": [
+    "https://overpass-api.de/api/interpreter",
+    "https://www.openstreetmap.org/way/138995740"
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final re-check after I6 · Giudecca (Claude)",
+    "date": "2026-11-30",
+    "note": {
+      "en": "I6 retires the wall that stood over the hotel pool east of the Zitelle in every edition, so in Today the pool now shows as water, drawn by the Today basemap. No other wall on the Giudecca overlaps an OpenStreetMap swimming pool, fountain, basin or pond in any edition, and I6 changed nothing else in this row.",
+      "it": "I6 ritira in ogni edizione il muro che sorgeva sopra la piscina dell’albergo a est delle Zitelle, per cui nell’edizione di Oggi la piscina appare ora come acqua, disegnata dalla mappa di base di Oggi. Nessun altro muro della Giudecca si sovrappone in alcuna edizione a una piscina, una fontana, una vasca o uno stagno di OpenStreetMap, e I6 non ha cambiato nient’altro in questa sezione."
+    },
+    "record": "/reviews/district-audits/giudecca-today-independent-final-recheck-i6.json"
+  }
+}
