@@ -2,13 +2,13 @@
   "castello/1500": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent follow-up re-check after I5 (Claude)",
-      "date": "2026-11-29",
+      "reviewer": "Independent final re-check after I6 · Castello (Claude)",
+      "date": "2026-11-30",
       "note": {
-        "en": "Of the 31 accepted area–editions that I5’s bake (PR #325, merge 7a16e7ac) touched, 29 hold and Castello 1500 and c. 1729 need corrections, and Santa Croce 1913 now passes. In those two rows the bake still carries back the present San Giorgio dei Greci (built 1539–73), Sant’Antonin (rebuilt and consecrated in 1680) and the Pietà (built 1745–60) at grade C on the assumption that they persisted, the case I5 corrected for San Moisè and San Fantin. The other same-cause parts, the Rialto cutout and its two parcels, and the 126 dated-event changes match I5’s record and their evidence, and this re-check’s reader fix makes the cards of the four events that the source audit raised to B cite the account that raised them.",
-        "it": "Delle 31 aree–edizioni accettate interessate dalla rielaborazione I5 (PR #325, merge 7a16e7ac), 29 reggono, Castello 1500 e 1729 circa richiedono correzioni e Santa Croce 1913 ora supera la verifica. In quelle due righe la rielaborazione riporta ancora indietro San Giorgio dei Greci (costruita nel 1539–73), Sant’Antonin (ricostruita e consacrata nel 1680) e la Pietà (costruita nel 1745–60) nella forma attuale, con grado C, supponendo che fossero già in piedi: è il caso che I5 ha corretto per San Moisè e San Fantin. Le altre parti con la stessa causa, il ritaglio di Rialto con le sue due particelle e le 126 modifiche degli eventi datati concordano con il record di I5 e con le loro evidenze, e la correzione del lettore di questa riverifica fa citare alle schede dei quattro eventi che la verifica delle fonti ha portato a B la fonte che li ha portati a B."
+        "en": "I6 no longer draws San Giorgio dei Greci or the Pietà in 1500 and stands Sant’Antonin as its earlier church with a stand-in bell tower, every I6 date matches its pinned source, and this re-check’s reader fix makes the Santa Maria Formosa crossing’s height and roof rows say that the drum removed in 1926 is not drawn. Five before-states overstate their sources: Flaminio Corner (1758) puts Santa Maria della Fava’s small old chapel in front of the present church, not on its outline; the pinned revisions describe San Lorenzo in 1500 as a smaller domed church and say San Martino was turned through ninety degrees, yet both keep the present outline at C; and Levi (1890) records older bell towers at San Francesco della Vigna, drawn as part of the nave, and San Francesco di Paola, whose present tower is carried back at C. Each needs a re-bake.",
+        "it": "I6 non disegna più nel 1500 San Giorgio dei Greci né la Pietà e rappresenta Sant’Antonin con la chiesa precedente e un campanile sostitutivo, ogni data di I6 concorda con la sua fonte fissata, e la correzione del lettore di questa riverifica fa dire alle righe dell’altezza e del tetto della crociera di Santa Maria Formosa che il tamburo eliminato nel 1926 non è disegnato. Cinque stati precedenti vanno oltre le loro fonti: Flaminio Corner (1758) colloca la piccola cappella antica di Santa Maria della Fava davanti alla chiesa attuale, non sulla sua sagoma; le revisioni fissate descrivono San Lorenzo nel 1500 come una chiesa più piccola con cupola e dicono che San Martino fu ruotata di novanta gradi, eppure entrambe mantengono la sagoma attuale con grado C; e Levi (1890) registra campanili più antichi a San Francesco della Vigna, disegnato come parte della navata, e a San Francesco di Paola, il cui campanile attuale è riportato indietro con grado C. Ognuno richiede una nuova elaborazione."
       },
-      "record": "/reviews/district-audits/i5-followups-recheck.json"
+      "record": "/reviews/district-audits/castello-1500-independent-final-recheck-i6.json"
     }
   },
   "san-polo/1846": {
@@ -62,13 +62,13 @@
   "san-marco/1846": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent final re-check after I5 · San Marco (Claude)",
-      "date": "2026-11-29",
+      "reviewer": "Independent final re-check after I6 · San Marco (Claude)",
+      "date": "2026-11-30",
       "note": {
-        "en": "San Moisè’s nave stands at its CTRN eaves of 19.73 m, San Fantin’s body at 15.5 m, La Fenice’s west stage range at 28 m under its 3.4 m single-pitch roof and the Calle Larga tower part at its CTRN eaves of 20.53 m. Each card calls the present eaves an estimate for this edition, graded C, with the rebuilding dates or the lack of any dated source. The same-cause San Fantin part stands at 17 m under its 1 m roof, graded C, and the kept walls and the Doge’s Palace are unchanged in height and form by I5.",
-        "it": "La navata di San Moisè è alla gronda CTRN di 19,73 m, il corpo di San Fantin a 15,5 m, il corpo occidentale della scena della Fenice a 28 m sotto il suo tetto a una falda di 3,4 m e la parte a torre di Calle Larga alla gronda CTRN di 20,53 m. Ogni scheda chiama la gronda attuale una stima per questa edizione, di grado C, con le date di ricostruzione o l’assenza di fonti datate. La parte di San Fantin con la stessa causa è a 17 m sotto il suo tetto di 1 m, di grado C, e I5 non ha cambiato altezza e forma dei muri mantenuti né di Palazzo Ducale."
+        "en": "I6 changed one wall in this row, San Salvador’s bell tower, which now stands in at its present 44 m with height, roof and appearance D until its completion in 1895, and it holds. The date matches the pinned Italian Wikipedia revision, and the card says that the twelfth-century tower stood unfinished and that the present outline stands in for it. Nothing else in the area changed beyond the walls I6 lists.",
+        "it": "I6 ha cambiato un solo muro in questa sezione, il campanile di San Salvador, che ora fa da segnaposto alla sua altezza attuale di 44 m con altezza, tetto e aspetto D fino al completamento del 1895, e regge. La data corrisponde alla revisione fissata di Wikipedia in italiano, e la scheda dice che la torre del XII secolo era incompiuta e che la sagoma attuale ne fa le veci. Nella zona non è cambiato altro oltre ai muri elencati da I6."
       },
-      "record": "/reviews/district-audits/san-marco-1846-independent-final-recheck-i5.json"
+      "record": "/reviews/district-audits/san-marco-1846-independent-final-recheck-i6.json"
     }
   },
   "cannaregio/1846": {
@@ -85,14 +85,14 @@
   },
   "giudecca/1997": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I5 · Giudecca (Claude)",
-      "date": "2026-11-29",
+      "status": "passed",
+      "reviewer": "Independent final re-check after I6 · Giudecca (Claude)",
+      "date": "2026-11-30",
       "note": {
-        "en": "The Zitelle’s date is now C, with a card that says the construction dates rest on secondary accounts, and the August 1996 and 9 July 1998 orthophotos show both swimming pools, so keeping them in 1997 is right. The San Biagio pool is drawn as water, but a wall with the exact outline of the hotel pool east of the Zitelle stands over it at 8.8 m under a roof, graded as an ordinary building, so that pool shows as a house. Retiring that wall needs a re-bake.",
-        "it": "La data delle Zitelle ha ora grado C, con una scheda che dice che le date di costruzione si basano su resoconti secondari, e le ortofoto dell’agosto 1996 e del 9 luglio 1998 mostrano entrambe le piscine, per cui mantenerle nel 1997 è corretto. La piscina di San Biagio è disegnata come acqua, ma un muro con la stessa identica sagoma della piscina dell’albergo a est delle Zitelle vi sorge sopra a 8,8 m sotto un tetto, con i gradi di un edificio ordinario, per cui quella piscina appare come una casa. Ritirare quel muro richiede una nuova elaborazione."
+        "en": "I6 retires the wall that stood over the hotel pool east of the Zitelle in every edition, so in 1997 the pool now shows as water, drawn by the dated 1997 water tile. No other wall on the Giudecca overlaps an OpenStreetMap swimming pool, fountain, basin or pond in any edition, and I6 changed nothing else in this row.",
+        "it": "I6 ritira in ogni edizione il muro che sorgeva sopra la piscina dell’albergo a est delle Zitelle, per cui nel 1997 la piscina appare ora come acqua, disegnata dalla tessera datata delle acque del 1997. Nessun altro muro della Giudecca si sovrappone in alcuna edizione a una piscina, una fontana, una vasca o uno stagno di OpenStreetMap, e I6 non ha cambiato nient’altro in questa sezione."
       },
-      "record": "/reviews/district-audits/giudecca-1997-independent-final-recheck-i5.json"
+      "record": "/reviews/district-audits/giudecca-1997-independent-final-recheck-i6.json"
     }
   },
   "rivoalto/421": {
@@ -266,25 +266,25 @@
   "san-marco/1500": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent final re-check after I5 · San Marco (Claude)",
-      "date": "2026-11-29",
+      "reviewer": "Independent final re-check after I6 · San Marco (Claude)",
+      "date": "2026-11-30",
       "note": {
-        "en": "San Moisè’s nave and San Fantin’s body now stand at 9 m, the atlas type for parish churches of the eleventh to thirteenth centuries, graded C, and their cards say the medieval churches stood in 1500; the kept walls and the Doge’s Palace are unchanged by I5. The same cause still fails and needs a re-bake. The other parts of both present churches stand in 1500 at their present heights, among them San Fantin’s part osm-1388006700-1e515ed130c061b1 at 17 m and San Moisè’s 26 m front, with cards that assume they persisted although the churches date from 1507–1564 and 1632, so each 9 m nave sits inside a taller later shell.",
-        "it": "La navata di San Moisè e il corpo di San Fantin sono ora a 9 m, il tipo dell’atlante per le chiese parrocchiali dei secoli XI–XIII, con grado C, e le loro schede dicono che nel 1500 sorgevano le chiese medievali; I5 non ha cambiato i muri mantenuti né Palazzo Ducale. Non regge ancora la stessa causa, che richiede una nuova rielaborazione. Le altre parti di entrambe le chiese attuali sono nel 1500 alle altezze odierne, fra cui la parte di San Fantin osm-1388006700-1e515ed130c061b1 a 17 m e la fronte di 26 m di San Moisè, con schede che le suppongono rimaste benché le chiese risalgano al 1507–1564 e al 1632, perciò ogni navata di 9 m sta dentro un involucro più alto e più tardo."
+        "en": "I6 holds for the walls it changed in 1500: every stock part of San Moisè and San Fantin now stands at the 9 m church type with a card saying the medieval church stood, nine more churches take the earlier church at 9 m, the San Salvador and Santo Stefano bell towers stand in with height D, San Gallo is left out, and each date matches its pinned Italian Wikipedia revision. Four items still fail and need a re-bake. Beside the 9 m churches, the 1808 cadastre’s church parcels and three kept walls keep their storey estimates of 9.3–13.92 m with cards that contradict them, most visibly 1808 units of 12.4 and 9.3 m filling 340 m² of San Vidal and a 12.4 m strip along San Moisè’s front; San Moisè’s 1808 bell-tower parcel stands at 6.2 m graded C; and two cards misstate the church of 1500: San Salvador’s offers the present outline as an approximation although its cited source says the present church is much larger, and San Maurizio’s names the rebuilding of 1590 instead of the church rebuilt after 1105.",
+        "it": "I6 regge per i muri che ha cambiato nel 1500: ogni parte di San Moisè e di San Fantin è ora a 9 m, il tipo di chiesa, con una scheda che dice che sorgeva la chiesa medievale, altre nove chiese prendono la chiesa precedente a 9 m, i campanili di San Salvador e di Santo Stefano fanno da segnaposto con altezza D, San Gallo è escluso, e ogni data corrisponde alla revisione fissata di Wikipedia in italiano. Quattro punti non reggono ancora e richiedono una nuova rielaborazione. Accanto alle chiese di 9 m, le particelle registrate come chiesa nel catasto del 1808 e tre muri mantenuti conservano le stime per piani di 9,3–13,92 m, con schede che le contraddicono, soprattutto unità del 1808 di 12,4 e 9,3 m su 340 m² di San Vidal e una striscia di 12,4 m lungo la fronte di San Moisè; la particella del campanile di San Moisè del 1808 è a 6,2 m con grado C; e due schede descrivono male la chiesa del 1500: quella di San Salvador presenta la sagoma attuale come approssimazione benché la fonte citata dica che la chiesa attuale è molto più ampia, e quella di San Maurizio nomina la riedificazione del 1590 invece della chiesa ricostruita dopo il 1105."
       },
-      "record": "/reviews/district-audits/san-marco-1500-independent-final-recheck-i5.json"
+      "record": "/reviews/district-audits/san-marco-1500-independent-final-recheck-i6.json"
     }
   },
   "giudecca/today": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I5 · Giudecca (Claude)",
-      "date": "2026-11-29",
+      "status": "passed",
+      "reviewer": "Independent final re-check after I6 · Giudecca (Claude)",
+      "date": "2026-11-30",
       "note": {
-        "en": "The Zitelle’s date is now C, with a card that says the 1581–1588 construction dates rest on secondary accounts. The close view of the hotel pool east of the Zitelle shows a wall with the pool’s exact outline standing over it at 8.8 m under a roof, with footprint B and a card that calls it a mapped building, although OpenStreetMap maps it as an outdoor swimming pool; it is the same wall and cause as the 1997 failure. Retiring it needs a re-bake.",
-        "it": "La data delle Zitelle ha ora grado C, con una scheda che dice che le date di costruzione 1581–1588 si basano su resoconti secondari. La vista ravvicinata della piscina dell’albergo a est delle Zitelle mostra un muro con la stessa identica sagoma della piscina che vi sorge sopra a 8,8 m sotto un tetto, con sagoma di grado B e una scheda che lo dice edificio cartografato, benché OpenStreetMap lo descriva come piscina all’aperto; è lo stesso muro, con la stessa causa, dell’esito non superato del 1997. Ritirarlo richiede una nuova elaborazione."
+        "en": "I6 retires the wall that stood over the hotel pool east of the Zitelle in every edition, so in Today the pool now shows as water, drawn by the Today basemap. No other wall on the Giudecca overlaps an OpenStreetMap swimming pool, fountain, basin or pond in any edition, and I6 changed nothing else in this row.",
+        "it": "I6 ritira in ogni edizione il muro che sorgeva sopra la piscina dell’albergo a est delle Zitelle, per cui nell’edizione di Oggi la piscina appare ora come acqua, disegnata dalla mappa di base di Oggi. Nessun altro muro della Giudecca si sovrappone in alcuna edizione a una piscina, una fontana, una vasca o uno stagno di OpenStreetMap, e I6 non ha cambiato nient’altro in questa sezione."
       },
-      "record": "/reviews/district-audits/giudecca-today-independent-final-recheck-i5.json"
+      "record": "/reviews/district-audits/giudecca-today-independent-final-recheck-i6.json"
     }
   },
   "dorsoduro/1997": {
@@ -1258,13 +1258,13 @@
   "castello/c1729": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent follow-up re-check after I5 (Claude)",
-      "date": "2026-11-29",
+      "reviewer": "Independent final re-check after I6 · Castello (Claude)",
+      "date": "2026-11-30",
       "note": {
-        "en": "Of the 31 accepted area–editions that I5’s bake (PR #325, merge 7a16e7ac) touched, 29 hold and Castello 1500 and c. 1729 need corrections, and Santa Croce 1913 now passes. In those two rows the bake still carries back the present San Giorgio dei Greci (built 1539–73), Sant’Antonin (rebuilt and consecrated in 1680) and the Pietà (built 1745–60) at grade C on the assumption that they persisted, the case I5 corrected for San Moisè and San Fantin. The other same-cause parts, the Rialto cutout and its two parcels, and the 126 dated-event changes match I5’s record and their evidence, and this re-check’s reader fix makes the cards of the four events that the source audit raised to B cite the account that raised them.",
-        "it": "Delle 31 aree–edizioni accettate interessate dalla rielaborazione I5 (PR #325, merge 7a16e7ac), 29 reggono, Castello 1500 e 1729 circa richiedono correzioni e Santa Croce 1913 ora supera la verifica. In quelle due righe la rielaborazione riporta ancora indietro San Giorgio dei Greci (costruita nel 1539–73), Sant’Antonin (ricostruita e consacrata nel 1680) e la Pietà (costruita nel 1745–60) nella forma attuale, con grado C, supponendo che fossero già in piedi: è il caso che I5 ha corretto per San Moisè e San Fantin. Le altre parti con la stessa causa, il ritaglio di Rialto con le sue due particelle e le 126 modifiche degli eventi datati concordano con il record di I5 e con le loro evidenze, e la correzione del lettore di questa riverifica fa citare alle schede dei quattro eventi che la verifica delle fonti ha portato a B la fonte che li ha portati a B."
+        "en": "I6 no longer draws the Pietà in c. 1729, and its changes to San Lio, San Biagio, the Sant’Antonin bell tower and the Porta Nuova tower match their pinned sources; this re-check’s reader fix makes the Santa Maria Formosa crossing’s height and roof rows say that the drum removed in 1926 is not drawn. One change fails: the bake leaves Santa Maria della Fava out of c. 1729 as if it were being built, but Flaminio Corner (1758) records the first stone in 1705 and the first Mass in the new church on 11 December 1715, so the church stood in this edition and its site is drawn as open paving. Drawing it needs a re-bake.",
+        "it": "I6 non disegna più la Pietà nel 1729 circa, e le sue modifiche a San Lio, San Biagio, al campanile di Sant’Antonin e alla torre di Porta Nuova concordano con le fonti fissate; la correzione del lettore di questa riverifica fa dire alle righe dell’altezza e del tetto della crociera di Santa Maria Formosa che il tamburo eliminato nel 1926 non è disegnato. Una modifica non regge: l’elaborazione toglie Santa Maria della Fava dal 1729 circa come se fosse in costruzione, ma Flaminio Corner (1758) registra la prima pietra nel 1705 e la prima messa nella nuova chiesa l’11 dicembre 1715, per cui la chiesa sorgeva in questa edizione e il suo sito è disegnato come uno spazio lastricato vuoto. Disegnarla richiede una nuova elaborazione."
       },
-      "record": "/reviews/district-audits/i5-followups-recheck.json"
+      "record": "/reviews/district-audits/castello-c1729-independent-final-recheck-i6.json"
     }
   },
   "castello/c1863": {
@@ -1293,38 +1293,38 @@
   },
   "san-marco/c1729": {
     "independent": {
-      "status": "passed",
-      "reviewer": "Independent final re-check after I5 · San Marco (Claude)",
-      "date": "2026-11-29",
+      "status": "corrections-required",
+      "reviewer": "Independent final re-check after I6 · San Marco (Claude)",
+      "date": "2026-11-30",
       "note": {
-        "en": "San Moisè’s nave stands at its CTRN eaves of 19.73 m, San Fantin’s body at 15.5 m and the Calle Larga tower part at its CTRN eaves of 20.53 m, each under its tagged roof. Each card calls the present eaves an estimate for this edition, graded C, with the rebuilding dates or the lack of any dated source. The same-cause San Fantin part stands at 17 m under its 1 m roof, graded C, and the kept walls and the Doge’s Palace are unchanged in height and form by I5.",
-        "it": "La navata di San Moisè è alla gronda CTRN di 19,73 m, il corpo di San Fantin a 15,5 m e la parte a torre di Calle Larga alla gronda CTRN di 20,53 m, ciascuna sotto il proprio tetto indicato. Ogni scheda chiama la gronda attuale una stima per questa edizione, di grado C, con le date di ricostruzione o l’assenza di fonti datate. La parte di San Fantin con la stessa causa è a 17 m sotto il suo tetto di 1 m, di grado C, e I5 non ha cambiato altezza e forma dei muri mantenuti né di Palazzo Ducale."
+        "en": "I6 holds for San Salvador’s bell tower, which stands in at 44 m with height D until its completion in 1895, and for San Bartolomeo’s dates and its earlier treatment. Two churches that I6 changed fail. San Maurizio stands at the 9 m type for churches of the eleventh to thirteenth centuries, graded C, although its card says that the church of this edition was the sixteenth-century rebuilding consecrated in 1590, and the 1808 church parcel beside it stands at 12.4 m. San Bartolomeo’s 9 m nave now sits between two kept side parts at 12.4 m, and its card says the earlier church stood before the enlargement of 1723–55 without saying that the works had begun in 1723.",
+        "it": "I6 regge per il campanile di San Salvador, che fa da segnaposto a 44 m con altezza D fino al completamento del 1895, e per le date e il trattamento come chiesa precedente di San Bartolomeo. Due chiese cambiate da I6 non reggono. San Maurizio è a 9 m, il tipo delle chiese dei secoli XI–XIII, con grado C, benché la sua scheda dica che la chiesa di questa edizione era la riedificazione del XVI secolo consacrata nel 1590, e accanto la particella della chiesa del 1808 è a 12,4 m. La navata di 9 m di San Bartolomeo sta ora fra due parti laterali mantenute a 12,4 m, e la sua scheda dice che la chiesa precedente sorgeva prima dell’ampliamento del 1723–55, senza dire che i lavori erano iniziati nel 1723."
       },
-      "record": "/reviews/district-audits/san-marco-c1729-independent-final-recheck-i5.json"
+      "record": "/reviews/district-audits/san-marco-c1729-independent-final-recheck-i6.json"
     }
   },
   "san-marco/c1863": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent final re-check after I5 · San Marco (Claude)",
-      "date": "2026-11-29",
+      "reviewer": "Independent final re-check after I6 · San Marco (Claude)",
+      "date": "2026-11-30",
       "note": {
-        "en": "San Moisè’s nave stands at its CTRN eaves of 19.73 m, San Fantin’s body at 15.5 m, La Fenice’s west stage range at 28 m under its 3.4 m single-pitch roof and the Calle Larga tower part at its CTRN eaves of 20.53 m. Each card calls the present eaves an estimate for this edition, graded C, with the rebuilding dates or the lack of any dated source. The same-cause San Fantin part stands at 17 m under its 1 m roof, graded C, and the kept walls and the Doge’s Palace are unchanged in height and form by I5.",
-        "it": "La navata di San Moisè è alla gronda CTRN di 19,73 m, il corpo di San Fantin a 15,5 m, il corpo occidentale della scena della Fenice a 28 m sotto il suo tetto a una falda di 3,4 m e la parte a torre di Calle Larga alla gronda CTRN di 20,53 m. Ogni scheda chiama la gronda attuale una stima per questa edizione, di grado C, con le date di ricostruzione o l’assenza di fonti datate. La parte di San Fantin con la stessa causa è a 17 m sotto il suo tetto di 1 m, di grado C, e I5 non ha cambiato altezza e forma dei muri mantenuti né di Palazzo Ducale."
+        "en": "I6 changed one wall in this row, San Salvador’s bell tower, which now stands in at its present 44 m with height, roof and appearance D until its completion in 1895, and it holds. The date matches the pinned Italian Wikipedia revision, and the card says that the twelfth-century tower stood unfinished and that the present outline stands in for it. Nothing else in the area changed beyond the walls I6 lists.",
+        "it": "I6 ha cambiato un solo muro in questa sezione, il campanile di San Salvador, che ora fa da segnaposto alla sua altezza attuale di 44 m con altezza, tetto e aspetto D fino al completamento del 1895, e regge. La data corrisponde alla revisione fissata di Wikipedia in italiano, e la scheda dice che la torre del XII secolo era incompiuta e che la sagoma attuale ne fa le veci. Nella zona non è cambiato altro oltre ai muri elencati da I6."
       },
-      "record": "/reviews/district-audits/san-marco-c1863-independent-final-recheck-i5.json"
+      "record": "/reviews/district-audits/san-marco-c1863-independent-final-recheck-i6.json"
     }
   },
   "san-marco/c1886": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent final re-check after I5 · San Marco (Claude)",
-      "date": "2026-11-29",
+      "reviewer": "Independent final re-check after I6 · San Marco (Claude)",
+      "date": "2026-11-30",
       "note": {
-        "en": "San Moisè’s nave stands at its CTRN eaves of 19.73 m, San Fantin’s body at 15.5 m, La Fenice’s west stage range at 28 m under its 3.4 m single-pitch roof and the Calle Larga tower part at its CTRN eaves of 20.53 m. Each card calls the present eaves an estimate for this edition, graded C, with the rebuilding dates or the lack of any dated source. The same-cause San Fantin part stands at 17 m under its 1 m roof, graded C, and the kept walls and the Doge’s Palace are unchanged in height and form by I5.",
-        "it": "La navata di San Moisè è alla gronda CTRN di 19,73 m, il corpo di San Fantin a 15,5 m, il corpo occidentale della scena della Fenice a 28 m sotto il suo tetto a una falda di 3,4 m e la parte a torre di Calle Larga alla gronda CTRN di 20,53 m. Ogni scheda chiama la gronda attuale una stima per questa edizione, di grado C, con le date di ricostruzione o l’assenza di fonti datate. La parte di San Fantin con la stessa causa è a 17 m sotto il suo tetto di 1 m, di grado C, e I5 non ha cambiato altezza e forma dei muri mantenuti né di Palazzo Ducale."
+        "en": "I6 changed one wall in this row, San Salvador’s bell tower, which now stands in at its present 44 m with height, roof and appearance D until its completion in 1895, and it holds. The date matches the pinned Italian Wikipedia revision, and the card says that the twelfth-century tower stood unfinished and that the present outline stands in for it. Nothing else in the area changed beyond the walls I6 lists.",
+        "it": "I6 ha cambiato un solo muro in questa sezione, il campanile di San Salvador, che ora fa da segnaposto alla sua altezza attuale di 44 m con altezza, tetto e aspetto D fino al completamento del 1895, e regge. La data corrisponde alla revisione fissata di Wikipedia in italiano, e la scheda dice che la torre del XII secolo era incompiuta e che la sagoma attuale ne fa le veci. Nella zona non è cambiato altro oltre ai muri elencati da I6."
       },
-      "record": "/reviews/district-audits/san-marco-c1886-independent-final-recheck-i5.json"
+      "record": "/reviews/district-audits/san-marco-c1886-independent-final-recheck-i6.json"
     }
   },
   "san-marco/today": {
