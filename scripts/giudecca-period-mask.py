@@ -3,13 +3,17 @@
 The Giudecca lies outside the 1808 cadastre, so the bake carries its modern outlines back. This script reads the
 registered plan tiles (public/maps/v1), refits each plan locally where the measured residuals require it, traces the
 built ground and lists, per edition, the stock walls that stand on gardens, courts, open shore or water. It writes
-data/period-city/giudecca-period-mask.json, a bake input (docs/period-city.md, "Giudecca period mask").
+data/period-city/giudecca-period-mask.json, a bake input (docs/period-city.md, "Giudecca period mask"), and
+data/period-city/giudecca-ughi-east-registration.json.
 
-From the repository root:
+It reads the walls of a bake without the mask. From the repository root, rebuild them from the shipped tiles with the
+mask those tiles were baked with:
 
     node scripts/city-audit-tiles.mjs > "$TMPDIR/walls.ndjson"
+    git show <bake commit>:data/period-city/giudecca-period-mask.json > "$TMPDIR/baked-mask.json"
+    python3 -I scripts/giudecca-unmasked-walls.py "$TMPDIR/walls.ndjson" "$TMPDIR/baked-mask.json" "$TMPDIR/unmasked.ndjson"
     uv run --with 'shapely==2.2.0' --with 'pillow==12.0.0' --with 'numpy==2.3.5' --with 'scipy==1.16.3' \
-        python scripts/giudecca-period-mask.py "$TMPDIR/walls.ndjson"
+        python scripts/giudecca-period-mask.py "$TMPDIR/unmasked.ndjson"
 """
 
 import csv
