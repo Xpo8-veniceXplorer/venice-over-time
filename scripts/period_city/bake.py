@@ -1069,9 +1069,16 @@ class Carryback:
         self.sites = {event_id: union_all([context.way(way) for way in ways]) for event_id, ways in CONSTRUCTIONS.items()}
         # The rebuilt churches and towers, each bell tower ahead of the church outline that contains it, and the
         # footprints of their parts that stand in no form before the event, by edition.
-        self.church_sites = {event_id: union_all([context.way(way) for ref in context.events[event_id]['geometryRef']
-                                                  for way in ref['ways']]) for event_id in CHURCH_REBUILDS['events']}
+        self.church_sites = {event_id: union_all([
+            *(context.way(way) for ref in context.events[event_id]['geometryRef'] for way in ref.get('ways', [])),
+            *(context.project(Polygon(ref['coordinates'])) for ref in context.events[event_id]['geometryRef']
+              if ref['type'] == 'polygon')]) for event_id in CHURCH_REBUILDS['events']}
+        # A church or tower left out of an edition keeps that edition's 1808 roof units off its whole present outline.
         self.church_omitted = defaultdict(list)
+        for event_id, entry in CHURCH_REBUILDS['events'].items():
+            for era, treatment in entry['treatment'].items():
+                if treatment == OMITTED and ERAS.index(era) in BLOCK_EDITIONS:
+                    self.church_omitted[ERAS.index(era)].append(self.church_sites[event_id])
         self.church = context.way(SAN_GIORGIO_CHURCH[1])
         # Parcels removed by dated events, with the editions after each removal (set by integrate_parcels).
         self.demolished = {}
@@ -1097,18 +1104,33 @@ class Carryback:
         rebuilding stands as the earlier church, or as a stand-in for the earlier tower, or not at all
         (data/period-city/church-rebuilds.json). Nothing else changes in those editions or after the event."""
         kind = self.stock_kind(identifier, edition, footprint, stock_height, bespoke, extra, special)
-        if not kind.startswith('persisted:'):
+        # Off the 1808 records the storey rule keeps a church, a tower or a part of at least 20 m at its Today height.
+        present = kind.startswith('persisted:') or kind in STOREY_NOTES and self.keeps_today(identifier, stock_height)
+        site = present and self.church_site(identifier, edition, footprint)
+        if not site:
             return kind
-        site = next((event_id for event_id, geometry in self.church_sites.items()
-                     if footprint.intersection(geometry).area >= 0.5 * footprint.area), None)
-        entry = CHURCH_REBUILDS['events'].get(site, {})
-        if site is None or edition not in self.context.slots(site, 'before') or identifier in entry.get('keep', {}):
-            return kind
-        if entry['treatment'][ERAS[edition]] == OMITTED:
+        if CHURCH_REBUILDS['events'][site]['treatment'][ERAS[edition]] == OMITTED:
             # The edition's 1808 roof units stay off its footprint too (integrate_blocks).
             self.church_omitted[edition].append(footprint)
             return 'retired'
         return 'event:' + site
+
+    def church_site(self, identifier, edition, footprint):
+        """The rebuilt church or tower whose outline holds most of a wall, if the edition comes before its dated event and
+        the wall is not a bell tower that keeps its own carry-back (data/period-city/church-rebuilds.json)."""
+        site = next((event_id for event_id, geometry in self.church_sites.items()
+                     if footprint.intersection(geometry).area >= 0.5 * footprint.area), None)
+        if site is None or edition not in self.context.slots(site, 'before') or \
+                identifier in CHURCH_REBUILDS['events'][site].get('keep', {}):
+            return None
+        return site
+
+    def keeps_today(self, identifier, stock_height):
+        """Whether the storey rule keeps a wall at its Today height (Carryback.storey_estimate)."""
+        if identifier not in self.today:
+            return False
+        row = today_row(self.today, identifier, stock_height)
+        return row['type'] in TALL_TYPES or row['height'] >= MONUMENT_HEIGHT
 
     def stock_kind(self, identifier, edition, footprint, stock_height, bespoke, extra, special):
         """The class of a stock wall in an edition with 1808 parcels or blocks, before any church rebuilding."""
@@ -1554,6 +1576,15 @@ def kept_pipeline(carryback, classes, pieces, stock_heights, bespoke, special, h
         host, share = hosts(edition, footprint)
         if host and share >= REGISTER_SHARE:
             plan[identifier][edition] = carryback.facade_host(edition, host, kept_for)
+            continue
+        # A kept wall at its Today height inside a church rebuilt after the edition stands as the earlier church too,
+        # and keeps its own treatment (data/period-city/church-rebuilds.json).
+        church = identifier in carryback.today and carryback.church_site(identifier, edition, footprint)
+        if church and CHURCH_REBUILDS['events'][church]['treatment'][ERAS[edition]] != OMITTED:
+            changes, height = carryback.earlier(church, identifier, edition,
+                                                today_row(carryback.today, identifier, stock_height))
+            plan[identifier][edition] = {**{k: v for k, v in changes.items() if k != 'facade_type'},
+                                         'height_source': KEPT_SOURCE}, height
         elif identifier in carryback.today:
             # Mostly off the 1808 records, the wall takes its Today height, assuming the building persisted.
             plan[identifier][edition] = carryback.facade_today(identifier, stock_height, kept_for)
@@ -1870,8 +1901,10 @@ def integrate_blocks(buildings, periods, context, carryback, masks, omitted, bes
     hidden = defaultdict(lambda: defaultdict(int))
     parcel_records = {props['id']: props for props, _ in carryback.parcels}
     parcel_areas = {props['id']: geometry.area for props, geometry in carryback.parcels}
+    parcel_shapes = {props['id']: geometry for props, geometry in carryback.parcels}
     for edition in BLOCK_EDITIONS:
         categories, tree = cutters[edition]
+        omitted_churches = union_all(carryback.church_omitted[edition])
         for props, geometry in units[edition]:
             identifier = props['id']
             group = props['kind'] == 'block-group'
@@ -1881,6 +1914,12 @@ def integrate_blocks(buildings, periods, context, carryback, masks, omitted, bes
             later = [event_id for event_id in props['events'] if context.events[event_id]['kind'] == 'construction'
                      and edition in context.slots(event_id, 'before')]
             if later and parcel in parcel_areas and geometry.area < 0.5 * parcel_areas[parcel]:
+                hidden[edition]['later-construction'] += 1
+                continue
+            # A church, bell-tower or chapel parcel that lies mostly inside a church or tower that the edition leaves out
+            # belongs to that later building, so none of it stands (data/period-city/church-rebuilds.json).
+            if parcel in parcel_shapes and context.religious.get(geometry_id(parcel)) and not omitted_churches.is_empty and \
+                    parcel_shapes[parcel].intersection(omitted_churches).area >= 0.5 * parcel_areas[parcel]:
                 hidden[edition]['later-construction'] += 1
                 continue
             nearby = tree.query(geometry, predicate='intersects')

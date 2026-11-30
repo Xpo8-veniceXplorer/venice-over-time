@@ -463,6 +463,103 @@
    "treatment": {
     "1500": "omitted"
    }
+  },
+  "santo-stefano-campanile-restored": {
+   "treatment": {
+    "1500": "standin"
+   },
+   "earlier": {
+    "en": "In 1500 the bell tower stood with its original spire, which lightning destroyed in 1585.",
+    "it": "Nel 1500 il campanile aveva la cuspide originale, distrutta da un fulmine nel 1585."
+   },
+   "grades": {
+    "roof": "D",
+    "appearance": "D"
+   }
+  },
+  "san-canciano-nave-raised": {
+   "treatment": {
+    "1500": "earlier",
+    "c1729": "earlier"
+   },
+   "earlier": {
+    "en": "In this edition an earlier form of the church stood: Giorgio Massari raised its nave and built a windowed drum over its main chapel only in 1760–63.",
+    "it": "In questa edizione sorgeva una forma precedente della chiesa: Giorgio Massari ne sopraelevò la navata e costruì un tiburio finestrato sulla cappella maggiore solo nel 1760–63."
+   }
+  },
+  "carmini-chancel-rebuilt": {
+   "treatment": {
+    "1500": "earlier"
+   },
+   "earlier": {
+    "en": "In 1500 the earlier chancel of the Gothic church stood, which Sebastiano Mariani rebuilt in 1507–14.",
+    "it": "Nel 1500 sorgeva il presbiterio precedente della chiesa gotica, ricostruito da Sebastiano Mariani nel 1507–14."
+   }
+  },
+  "san-rocco-dome-completed": {
+   "treatment": {
+    "1500": "earlier"
+   },
+   "earlier": {
+    "en": "In 1500 the church inaugurated in 1494 stood, but its dome was not finished before 1507, so this outline is drawn as part of that church.",
+    "it": "Nel 1500 sorgeva la chiesa inaugurata nel 1494, ma la sua cupola non fu finita prima del 1507, perciò questa sagoma è disegnata come parte di quella chiesa."
+   }
+  },
+  "san-rocco-rebuilt": {
+   "treatment": {
+    "1500": "earlier",
+    "c1729": "earlier"
+   },
+   "earlier": {
+    "en": "In this edition the church begun in 1489 and inaugurated in 1494 stood, a single nave with an apsed, domed chancel flanked by two side chapels.",
+    "it": "In questa edizione sorgeva la chiesa iniziata nel 1489 e inaugurata nel 1494, a navata unica con presbiterio absidato e cupolato affiancato da due cappelle laterali."
+   }
+  },
+  "san-biagio-restructured": {
+   "treatment": {
+    "1500": "earlier",
+    "c1729": "earlier"
+   },
+   "earlier": {
+    "en": "In this edition the earlier church stood, restructured in 1332; Filippo Rossi’s restructuring of 1749–54 gave the present church.",
+    "it": "In questa edizione sorgeva la chiesa precedente, ristrutturata nel 1332; la ristrutturazione di Filippo Rossi del 1749–54 diede la chiesa attuale."
+   }
+  },
+  "san-giacomo-di-rialto-replanned": {
+   "treatment": {
+    "1500": "earlier"
+   },
+   "earlier": {
+    "en": "In 1500 the medieval church stood on its original Latin plan, which the restoration of 1601 turned into the present Greek cross.",
+    "it": "Nel 1500 sorgeva la chiesa medievale nella pianta latina originale, trasformata nell’attuale croce greca dal restauro del 1601."
+   }
+  },
+  "santa-sofia-restructured": {
+   "treatment": {
+    "1500": "earlier"
+   },
+   "earlier": {
+    "en": "In 1500 the earlier church stood, first built with three aisles and octagonal apses; Antonio Gaspari gave it its present appearance at the end of the seventeenth century, and it was reduced in the nineteenth.",
+    "it": "Nel 1500 sorgeva la chiesa precedente, costruita a tre navate con absidi ottagonali; Antonio Gaspari le diede l’aspetto attuale alla fine del Seicento, e fu ridimensionata nell’Ottocento."
+   }
+  },
+  "san-samuele-restructured": {
+   "treatment": {
+    "1500": "earlier"
+   },
+   "earlier": {
+    "en": "In 1500 the earlier church stood, rebuilt after the fires of the early twelfth century; it was almost completely restructured in 1685.",
+    "it": "Nel 1500 sorgeva la chiesa precedente, ricostruita dopo gli incendi dell’inizio del XII secolo; fu quasi completamente ristrutturata nel 1685."
+   }
+  },
+  "santa-maria-del-giglio-restored": {
+   "treatment": {
+    "1500": "earlier"
+   },
+   "earlier": {
+    "en": "In 1500 the earlier church stood, rebuilt after the fire of 1105; it took its present appearance after the restoration of 1680.",
+    "it": "Nel 1500 sorgeva la chiesa precedente, ricostruita dopo l’incendio del 1105; prese l’aspetto attuale dopo il restauro del 1680."
+   }
   }
  }
 }

@@ -40,15 +40,20 @@ test('each rebuilt church or tower names a dated construction whose earlier edit
 
 test('before its dated event a church stands at the church type, stands in at height D, or is not drawn', () => {
   const eaves = landmarks.churchType.naveEavesM
+  // A part belongs to the first event whose outline holds it, as in the bake: a tower or dome ahead of its church.
+  const owner = new Map()
+  for (const id of Object.keys(rebuilds.events)) {
+    for (const part of byId[id].geometryRef.flatMap(ref => ref.ways ?? []).flatMap(inside)) if (!owner.has(part)) owner.set(part, id)
+  }
   let checked = 0
   for (const [id, entry] of Object.entries(rebuilds.events)) {
-    const ways = byId[id].geometryRef.flatMap(ref => ref.ways)
+    const ways = byId[id].geometryRef.flatMap(ref => ref.ways ?? [])
     for (const [era, treatment] of Object.entries(entry.treatment)) {
       const edition = eras.indexOf(era)
       for (const part of ways.flatMap(inside).filter(part => !Object.hasOwn(entry.keep ?? {}, part))) {
         for (const wall of drawn(part, edition)) {
-          // Kept walls keep their own treatment, and a tower ahead of its church takes the tower's.
-          if (wall.height_source === 'period-city-kept' || (wall.event_ids && wall.event_ids !== id)) continue
+          // Kept walls are checked below, and a tower or dome ahead of its church follows its own event.
+          if (wall.height_source === 'period-city-kept' || owner.get(part) !== id) continue
           checked++
           assert.notEqual(treatment, 'omitted', `${id} ${era} ${part}`)
           assert.equal(wall.event_ids, id, `${id} ${era} ${part}`)
@@ -125,4 +130,23 @@ test('the Castello churches of the follow-up re-check are not drawn before they 
 test('the hotel swimming pool east of the Zitelle is not drawn as a building in any edition', () => {
   // Its outline is OSM way 138995740, tagged leisure=swimming_pool (giudecca-1997-independent-final-recheck-i5.json).
   for (let edition = 0; edition < eras.length; edition++) assert.deepEqual(drawn('osm-23828290-dee668d13746eabe', edition), [], eras[edition])
+})
+
+test('review round 1: kept walls, storey-rule towers and the church parcels of omitted churches follow the rule too', () => {
+  // San Giacomo di Rialto's kept wall stands as the earlier church in 1500 and keeps its own treatment.
+  const [kept] = drawn('osm-20717560-86aa7525803ae7fc', 0)
+  assert.equal(kept.height, landmarks.churchType.naveEavesM)
+  assert.equal(kept.height_source, 'period-city-kept')
+  assert.equal(kept.event_ids, 'san-giacomo-di-rialto-replanned')
+  // Santo Stefano's tower, which the storey rule keeps at its Today height, stands in with height D in 1500.
+  for (const id of ['osm-8128696272-66a6348f946c8a96', 'osm-8132287572-820383332f505224']) {
+    const [tower] = drawn(id, 0)
+    assert.equal(tower.event_ids, 'santo-stefano-campanile-restored', id)
+    assert.equal(tower.height_grade, 'D', id)
+  }
+  // The Pietà's and the Scalzi's 1808 church parcels belong to the later churches, so no roof unit of them stands.
+  for (const [id, editions] of [['roof-epfl1808-15754-way-3216-block-2ee44d521aa84fe8', [0, 1]],
+    ['roof-epfl1808-15754-way-3138-block-2ee44d521aa84fe8', [0, 1]], ['roof-epfl1808-15866-block-fc53b56142266bef', [0]]]) {
+    for (const edition of editions) assert.deepEqual(drawn(id, edition), [], `${id} ${eras[edition]}`)
+  }
 })
