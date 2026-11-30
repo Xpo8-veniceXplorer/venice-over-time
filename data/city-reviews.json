@@ -997,14 +997,14 @@
   },
   "san-polo/c1729": {
     "independent": {
-      "status": "passed",
-      "reviewer": "Independent final re-check · San Polo (Claude)",
-      "date": "2026-11-29",
+      "status": "corrections-required",
+      "reviewer": "Independent final re-check after I6 · San Polo (Claude)",
+      "date": "2026-11-30",
       "note": {
-        "en": "The house over the Sottoportico del Forner now rises to 12.4 m, four levels with the passage as the ground level, and 12 drawn of the 211 raised c. 1729 roof units match the register rule. The Fabbriche Nuove frontage and the Rialto roof keep the final review’s fixes, the Rialto events now rest on independent records (1590 B, 1591 A), and the four canal fills are bracketed by the 1808 and 1846 surveys (B).",
-        "it": "La casa sopra il Sottoportico del Forner ora sale a 12,4 m, quattro livelli con il passaggio come piano terra, e 12 estratte delle 211 unità di tetto del 1729 circa rialzate rispettano la regola del catasto. Il fronte delle Fabbriche Nuove e la copertura di Rialto mantengono le correzioni della revisione finale, gli eventi di Rialto poggiano ora su documenti indipendenti (1590 B, 1591 A) e i quattro interramenti sono compresi fra i rilievi del 1808 e del 1846 (B)."
+        "en": "One of I6’s changes in San Polo c. 1729 fails and needs a re-bake: the three parts around San Rocco’s dome are consistent with the apses that the cited revision says the restructuring of 1726–32 kept, yet I6 lowers them with the nave to the 9 m parish-church type while the dome part they surround stands at 26 m. San Rocco’s nave and San Silvestro hold at the 9 m church type. San Rocco’s card should also say that the restructuring dated 1726–32 spans this edition, a non-blocking follow-up.",
+        "it": "Una modifica di I6 a San Polo 1729 circa non regge e richiede una nuova rielaborazione: le tre parti intorno alla cupola di San Rocco sono compatibili con le absidi che la revisione citata dice conservate dalla ristrutturazione del 1726–32, eppure I6 le abbassa con la navata al tipo di 9 m delle chiese parrocchiali mentre la parte della cupola che circondano è a 26 m. La navata di San Rocco e San Silvestro reggono al tipo di chiesa di 9 m. La scheda di San Rocco dovrebbe anche dire che la ristrutturazione datata 1726–32 comprende questa edizione, un seguito non bloccante."
       },
-      "record": "/reviews/district-audits/san-polo-c1729-independent-final-recheck.json"
+      "record": "/reviews/district-audits/san-polo-c1729-independent-final-recheck-i6.json"
     }
   },
   "giudecca/c1863": {
@@ -1353,26 +1353,26 @@
   },
   "dorsoduro/1500": {
     "independent": {
-      "status": "passed",
-      "reviewer": "Independent final review · dorsoduro (Claude)",
-      "date": "2026-11-28",
+      "status": "corrections-required",
+      "reviewer": "Independent final re-check after I6 · Dorsoduro (Claude)",
+      "date": "2026-11-30",
       "note": {
-        "en": "Twelve sampled roof units match their 1500 block-group outlines and storey-rule heights at grade C. The Trinità precinct stands on the Salute site, the Grand Canal is open where the Accademia bridge will cross, and the seven canals filled later are open water. The fixed cameras show no floating, doubled or anachronistic buildings.",
-        "it": "Le dodici unità di tetto del campione corrispondono ai contorni degli isolati del 1500 e alle altezze della regola dei piani, al grado C. Sul sito della Salute sorge il recinto della Trinità, il Canal Grande è libero dove passerà il ponte dell’Accademia, e i sette rii interrati in seguito sono acqua. Le inquadrature fisse non mostrano edifici sospesi, doppi o anacronistici."
+        "en": "Two of I6’s changes in Dorsoduro 1500 fail and need a re-bake. The Angelo Raffaele’s twin square bell towers, which I6’s cited revision describes as Romanesque in layout without dating them, are lowered to 9 m as nave massing, though I6 keeps undated towers such as Santa Sofia’s; and the Carmini chancel takes the 9 m parish-church type beside its own Gothic nave at 20 m. The other 41 changed walls hold, among them the Eremite site left clear, the Carmini tower standing in at height D and the Gesuati’s later walls removed, though the cloister wing and canal branch on part of that site in 1500 are a recorded coverage gap.",
+        "it": "Due modifiche di I6 a Dorsoduro 1500 non reggono e richiedono una nuova rielaborazione. I campanili quadrati gemelli dell’Angelo Raffaele, che la revisione citata da I6 descrive di impianto romanico senza datarli, sono abbassati a 9 m come massa della navata, benché I6 mantenga i campanili non datati come quello di Santa Sofia; e il presbiterio dei Carmini prende il tipo di 9 m delle chiese parrocchiali accanto alla propria navata gotica di 20 m. Gli altri 41 muri cambiati reggono, fra cui il sito delle Eremite lasciato libero, il campanile dei Carmini sostituito con altezza D e i muri successivi dei Gesuati rimossi, benché l’ala del chiostro e il braccio del canale su parte di quel sito nel 1500 siano una lacuna di copertura registrata."
       },
-      "record": "/reviews/district-audits/dorsoduro-1500-independent-final.json"
+      "record": "/reviews/district-audits/dorsoduro-1500-independent-final-recheck-i6.json"
     }
   },
   "dorsoduro/c1729": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent final review · dorsoduro (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent final re-check after I6 · Dorsoduro (Claude)",
+      "date": "2026-11-30",
       "note": {
-        "en": "Twelve sampled roof units match their c. 1729 block-group outlines and heights at grade C. The Salute with both domes, Palazzo Balbi and the open channel where the Accademia bridge will cross are graded and sourced, and the seven canals filled later are still water. The fixed cameras show no visible errors.",
-        "it": "Le dodici unità di tetto del campione corrispondono ai contorni e alle altezze degli isolati del 1729 circa, al grado C. La Salute con le due cupole, palazzo Balbi e il canale libero dove passerà il ponte dell’Accademia hanno gradi e fonti, e i sette rii interrati in seguito sono ancora acqua. Le inquadrature fisse non mostrano errori visibili."
+        "en": "Every change I6 made in Dorsoduro c. 1729 holds. The Gesuati, built in 1724–36, is left out while it was being built, with its 1808 roof unit trimmed only inside the church outline, and San Barnaba stands at the 9 m church type until its renewal of 1749–79, with a card that says what is inferred. The fixed cameras show open ground on the Zattere and nothing floating, doubled or anachronistic.",
+        "it": "Tutte le modifiche di I6 a Dorsoduro 1729 circa reggono. I Gesuati, costruiti nel 1724–36, sono omessi mentre erano in costruzione, con l’unità di tetto del 1808 ritagliata solo dentro la sagoma della chiesa, e San Barnaba è al tipo di chiesa di 9 m fino al rinnovamento del 1749–79, con una scheda che dice che cosa è dedotto. Le inquadrature fisse mostrano terreno libero sulle Zattere e nulla che galleggi, sia doppio o anacronistico."
       },
-      "record": "/reviews/district-audits/dorsoduro-c1729-independent-final.json"
+      "record": "/reviews/district-audits/dorsoduro-c1729-independent-final-recheck-i6.json"
     }
   },
   "dorsoduro/c1863": {
@@ -1498,25 +1498,25 @@
   "cannaregio/1500": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent final review · cannaregio (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent final re-check after I6 · Cannaregio (Claude)",
+      "date": "2026-11-30",
       "note": {
-        "en": "Of 147 sampled attributes, one fails (0.7%): the 100 m lagoon band behind the Fondamente Nove takes its extent from the 1500 woodcut, which its footprint does not cite. That source is recorded for the next bake. The 12 sampled roof units match the 1500 block export in outline, height and grades, the Guglie crossing is timber, and the Rio di San Leonardo and the canals filled later are open.",
-        "it": "Dei 147 attributi campionati, uno non supera la verifica (0,7%): la fascia lagunare di 100 m dietro le Fondamente Nove deriva la sua estensione dalla xilografia del 1500, che l’impronta non cita. La fonte è registrata per la prossima rigenerazione della città. Le 12 unità di tetto campionate coincidono con l’esportazione degli isolati del 1500 per sagoma, altezza e gradi, il ponte delle Guglie è in legno, e il rio di San Leonardo e i canali interrati in seguito sono aperti."
+        "en": "Every change I6 made in Cannaregio 1500 holds: the 48 walls of twelve churches and towers match I6’s record, each date matches its pinned Italian Wikipedia revision, and each before-state follows its source. Santa Sofia’s and San Geremia’s bell towers keep their own carry-back unchanged beside their 9 m earlier churches, and the Scalzi and the Grisostomo tower leave their sites clear without hiding a neighbour. The fixed cameras show nothing new that is floating, doubled or anachronistic.",
+        "it": "Tutte le modifiche di I6 a Cannaregio 1500 reggono: i 48 muri di dodici chiese e campanili corrispondono al record di I6, ogni data corrisponde alla sua revisione fissata di Wikipedia in italiano e ogni stato precedente segue la sua fonte. I campanili di Santa Sofia e di San Geremia mantengono invariata la propria retrodatazione accanto alle chiese precedenti di 9 m, e gli Scalzi e il campanile di San Giovanni Grisostomo lasciano libero il loro sito senza nascondere edifici vicini. Le inquadrature fisse non mostrano nulla di nuovo che galleggi, sia doppio o anacronistico."
       },
-      "record": "/reviews/district-audits/cannaregio-1500-independent-final.json"
+      "record": "/reviews/district-audits/cannaregio-1500-independent-final-recheck-i6.json"
     }
   },
   "cannaregio/c1729": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent final review · cannaregio (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent final re-check after I6 · Cannaregio (Claude)",
+      "date": "2026-11-30",
       "note": {
-        "en": "The 12 sampled walls (ten roof units and two carried-back parts of the Santa Fosca and San Canciano churches) match their sources and grades, and all 25 mandatory records hold. A print of 1750 after Canaletto confirms the Guglie arch before its pinnacles. Nothing visibly wrong appears from the fixed cameras.",
-        "it": "I 12 muri campionati, cioè dieci unità di tetto e due parti riportate delle chiese di Santa Fosca e San Canciano, coincidono con le fonti e i gradi, e le 25 schede obbligatorie sono confermate. Una stampa del 1750 da Canaletto conferma l’arco delle Guglie ancora privo dei pinnacoli. Dalle inquadrature fisse non emergono errori visibili."
+        "en": "Every change I6 made in Cannaregio c. 1729 holds: the 32 walls of six churches stand at the 9 m church type with cards that say what is inferred, and each date matches its pinned revision. San Geremia’s bell tower keeps its carry-back. Santa Fosca’s card should say that the rebuilding dated 1700–1741 spans this edition, a non-blocking follow-up, since its date grade C matches the one account.",
+        "it": "Tutte le modifiche di I6 a Cannaregio 1729 circa reggono: i 32 muri di sei chiese sono al tipo di chiesa di 9 m con schede che dicono che cosa è dedotto, e ogni data corrisponde alla sua revisione fissata. Il campanile di San Geremia mantiene la propria retrodatazione. La scheda di Santa Fosca dovrebbe dire che la riedificazione datata 1700–1741 comprende questa edizione, un seguito non bloccante, perché il suo grado di data C corrisponde all’unica fonte."
       },
-      "record": "/reviews/district-audits/cannaregio-c1729-independent-final.json"
+      "record": "/reviews/district-audits/cannaregio-c1729-independent-final-recheck-i6.json"
     }
   },
   "cannaregio/c1886": {
@@ -1593,14 +1593,14 @@
   },
   "san-polo/1500": {
     "independent": {
-      "status": "passed",
-      "reviewer": "Independent final re-check · San Polo (Claude)",
-      "date": "2026-11-29",
+      "status": "corrections-required",
+      "reviewer": "Independent final re-check after I6 · San Polo (Claude)",
+      "date": "2026-11-30",
       "note": {
-        "en": "The two sampled houses that the 1808 register showed two storeys too low now stand at 12.4 m, and 12 drawn of the 75 San Polo roof units raised for the same cause match the register rule. The 1590 event is now the closing of the arch on two independent accounts (B), the completion is 1591 on Morosini’s history and Stringa’s eyewitness description (A), and the four canal fills are bracketed by the 1808 survey and Combatti’s 1846 survey (B), each read in its source.",
-        "it": "Le due case del campione che il catasto del 1808 indicava più basse di due piani ora sono alte 12,4 m, e 12 estratte delle 75 unità di tetto di San Polo rialzate per la stessa causa rispettano la regola del catasto. L’evento del 1590 è ora la chiusura dell’arco su due resoconti indipendenti (B), il compimento è il 1591 sulla storia di Morosini e sulla descrizione di Stringa, testimone dei lavori (A), e i quattro interramenti sono compresi fra il rilievo del 1808 e quello di Combatti del 1846 (B), ciascuno letto nella sua fonte."
+        "en": "One of I6’s changes in San Polo 1500 fails and needs a re-bake. The three parts around San Rocco’s dome are consistent with the apses that the cited revision says survived the restructuring of 1726–32, yet I6 lowers them with the nave to the 9 m parish-church type and calls their outline an approximation of the earlier church. The other six changed walls hold: San Rocco’s nave at the 9 m church type, its dome footprint drawn as generic 9 m church massing because the dome was not finished before 1507, and San Silvestro and San Giacomo di Rialto as their earlier churches.",
+        "it": "Una modifica di I6 a San Polo 1500 non regge e richiede una nuova rielaborazione. Le tre parti intorno alla cupola di San Rocco sono compatibili con le absidi che la revisione citata dice conservate nella ristrutturazione del 1726–32, eppure I6 le abbassa con la navata al tipo di 9 m delle chiese parrocchiali e ne dice la sagoma un’approssimazione della chiesa precedente. Gli altri sei muri cambiati reggono: la navata di San Rocco al tipo di chiesa di 9 m, l’impronta della sua cupola disegnata come massa generica della chiesa di 9 m perché la cupola non fu finita prima del 1507, e San Silvestro e San Giacomo di Rialto come chiese precedenti."
       },
-      "record": "/reviews/district-audits/san-polo-1500-independent-final-recheck.json"
+      "record": "/reviews/district-audits/san-polo-1500-independent-final-recheck-i6.json"
     }
   },
   "san-polo/c1863": {
