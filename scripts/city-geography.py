@@ -574,6 +574,37 @@ def junghans_volumes():
                      survey_height_m=survey['altezzaM'], gable_across_rise=0, flat_cap=True)
 
 
+def zitelle_volumes(evidence, pipelines, mask):
+    """The Zitelle church body and the drum of its dome, from their CTRN records, above the outline of the church and
+    its hospice wings from c. 1729 to Today (data/period-city/zitelle-ctrn.json; docs/period-city.md#giudecca-period-mask)."""
+    packet = json.loads((ROOT / 'data/period-city/zitelle-ctrn.json').read_text())
+    for identifier, source in mask['gradeSources'].items():
+        evidence.cite(identifier, source['title']['en'], source['url'])
+    evidence.event(pipelines.events['zitelle-church-built'])
+    for item in packet['features']:
+        props = item['properties']
+        survey, part_en, part_it = props['survey'], props['part']['en'], props['part']['it']
+        note = {
+            'en': f'The {part_en} of the Zitelle church, as CTRN record {props["idedi"]} maps it, stands above the outline of the church and its hospice wings at its eaves, {survey["grondaM"]:g} m. ARPAV’s CTRN service returned the record on 30 November 2026. The record is dated 16 May 2020 in the layer, and persistence since the church’s construction is assumed.',
+            'it': f'Il {part_it} della chiesa delle Zitelle, come lo disegna il record CTRN {props["idedi"]}, sorge sopra la sagoma della chiesa e delle ali dell’ospizio alla sua gronda, {survey["grondaM"]:g} m. Il servizio CTRN di ARPAV ha restituito il record il 30 novembre 2026. Il record è datato 16 maggio 2020 nello strato, e si presume la permanenza dalla costruzione della chiesa.',
+        }
+        notes = {'roof': {
+            'en': 'The volume has a flat cap at its eaves. FAI describes a large central dome with a lantern and the 1911 photoplan shows it, but no source gives its profile, so the dome and lantern are not drawn.',
+            'it': 'Il volume ha una copertura piana alla gronda. Il FAI descrive una grande cupola centrale con lanterna e il fotopiano del 1911 la mostra, ma nessuna fonte ne dà il profilo, perciò cupola e lanterna non sono disegnate.'}}
+        key = evidence.key('z', 'survey', note, {
+            'position': ['arpav-ctrn-edifici'], 'footprint': ['arpav-ctrn-edifici'], 'height': ['arpav-ctrn-edifici'],
+            'roof': ['fai-zitelle', 'tardivo-1911'], 'appearance': ['fai-zitelle', 'tardivo-1911'],
+            'date': ['period-city-event-zitelle-church-built', 'fai-zitelle', 'cisa-zitelle']}, notes)
+        footprint = project(shape(item['geometry']))
+        for part in features(footprint, 'Polygon'):
+            building(props['first'], props['last'], part, survey['grondaM'], 0, props['id'], part.representative_point(),
+                     wall_decimals=8, flat_cap=True, evidence_id=key, position_grade='C', footprint_grade='C',
+                     height_grade='C', roof_grade='D', appearance_grade='C', date_grade='C',
+                     event_ids='zitelle-church-built', facade_type='none', height_source='arpav-ctrn-edifici',
+                     height_source_id=props['idedi'], survey_foot_m=survey['piedeM'], survey_eaves_m=survey['grondaM'],
+                     survey_height_m=survey['altezzaM'])
+
+
 def cannaregio_today_volumes():
     packet = ROOT / 'data' / 'district-work' / 'cannaregio-today-capuzzine.json'
     evidence = json.loads(packet.read_text())['features']
@@ -1720,6 +1751,7 @@ if __name__ == '__main__':
     carryback.district = district_records
     campanile = san_giorgio_campanile(evidence, carryback)
     lost_buildings(evidence, pipelines)
+    zitelle_volumes(evidence, pipelines, giudecca_mask)
     # The dated stock with a construction in the event list takes its date from that event.
     carryback.stock_events = {**{identifier: 'libreria-sansoviniana-built' for identifier in marciana_footprints},
                               **{identifier: 'procuratie-nuove-built' for identifier in PROCURATIE_NUOVE},
