@@ -41,19 +41,19 @@
    "entry": "bakeCorrections[0]",
    "cause": "church-parts",
    "outcome": "applied",
-   "detail": "The two square towers of the Angelo Raffaele stand in for the earlier towers in 1500 at their present heights, 28.82 m (CTRN) and 13.68 m, with height, roof and appearance D. The re-check asked for keep, or a stand-in if the 1500 form is judged unknown. Levi (1890, §9, p. 16) dates the bell tower, about 31 m, to the rebuilding of 1618 on Francesco Contin’s model, while the pinned revision calls both towers Romanesque in plan, so the 1500 form is unknown and the stand-in applies (church-rebuilds.json, angelo-raffaele-rebuilt, parts).",
+   "detail": "The two square towers of the Angelo Raffaele stand in for the earlier towers in 1500 at their present heights, 28.82 m (CTRN) and 13.68 m, with footprint, height, roof and appearance D. The re-check asked for keep, or a stand-in if the 1500 form is judged unknown. Levi (1890, §9, p. 16) dates the bell tower, about 31 m, to the rebuilding of 1618 on Francesco Contin’s model, while the pinned revision calls both towers Romanesque in plan without dating them, so the 1500 form is unknown and the stand-in applies (church-rebuilds.json, angelo-raffaele-rebuilt, parts). After review round 1 the cards say that no source gives the number, position or form of the earlier towers, and the footprint is D.",
    "changes": [
     [
      "osm-23758210-03849a2de467bf7d",
      "1500",
      "9 m period-city-event CCCCCC e22 [34.76 m²]",
-     "28.82 m period-city-event CCDDDC e45 [34.76 m²]"
+     "28.82 m period-city-event CDDDDC e47 [34.76 m²]"
     ],
     [
      "osm-23758210-8fcc7be92bcb35df",
      "1500",
      "9 m period-city-event CCCCCC e22 [35.91 m²]",
-     "13.68 m period-city-event CCDDDC e45 [35.91 m²]"
+     "13.68 m period-city-event CDDDDC e47 [35.91 m²]"
     ]
    ]
   },
@@ -68,7 +68,7 @@
      "osm-1388437500-251656516714aac4",
      "1500",
      "9 m period-city-event CCCCCC e19 [50.25 m²]",
-     "20 m period-city-event CDDDDC e19 [50.25 m²]"
+     "20 m period-city-event CDDDDC e20 [50.25 m²]"
     ]
    ]
   },
@@ -144,7 +144,7 @@
      "osm-1388437500-a4595043605d1312",
      "c1729",
      "9 m period-city-event CCCCCC e20 [493.17 m²]",
-     "9 m period-city-event CCCCCC e21 [493.17 m²]"
+     "9 m period-city-event CCCCCC e22 [493.17 m²]"
     ]
    ]
   },
@@ -159,19 +159,19 @@
      "osm-19270230-c1337699f15b621a",
      "c1729",
      "9 m period-city-event CCCCCC e38 [431.79 m²]",
-     "9 m period-city-event CCCCCC e40 [431.79 m²]"
+     "9 m period-city-event CCCCCC e41 [431.79 m²]"
     ],
     [
      "osm-23733090-7343bc12bf7fc1d0",
      "c1729",
      "9 m period-city-event CCCCCC e38 [79.12 m²]",
-     "9 m period-city-event CCCCCC e40 [79.12 m²]"
+     "9 m period-city-event CCCCCC e41 [79.12 m²]"
     ],
     [
      "osm-3321261780-67d0a36116ca0a69",
      "c1729",
      "9 m period-city-event CCCCCC e38 [57.48 m²]",
-     "9 m period-city-event CCCCCC e40 [57.48 m²]"
+     "9 m period-city-event CCCCCC e41 [57.48 m²]"
     ]
    ]
   },
@@ -180,7 +180,7 @@
    "entry": "bakeCorrections[0]",
    "cause": "church-parcels",
    "outcome": "applied",
-   "detail": "A church parcel of the 1808 register that lies mostly inside a church standing as the earlier church now stands with it at 9 m, with the church’s record and grades (Carryback.parcel_church), and a kept wall inside the church or on such a parcel takes the earlier church where its 1808 estimate stands taller. In 1500 that lowers San Vidal’s 12.4 and 9.3 m units, San Moisè’s 12.4 m front strip, the San Luca, Santa Maria del Giglio, San Zulian and San Maurizio church units, and San Bartolomeo’s three kept walls to 9 m. San Maurizio’s second polygon, roof-epfl1808-15824-way-6934, belongs to a register entry that lies mostly in San Salvador and is listed as church, courtyard, garden and room, so it keeps its 9.3 m.",
+   "detail": "A church parcel of the 1808 register that lies mostly inside a church standing as the earlier church now stands with it at 9 m, with the church’s record and grades (Carryback.parcel_church), and a kept wall inside the church or on such a parcel takes the earlier church where its 1808 estimate stands taller. In 1500 that lowers San Vidal’s 12.4 and 9.3 m units, San Moisè’s 12.4 m front strip, the San Luca, Santa Maria del Giglio, San Zulian and San Maurizio church units, and San Bartolomeo’s three kept walls to 9 m. After review round 1, San Maurizio’s annexed rooms, roof-epfl1808-15824-way-6934, stand with the church too (church-rebuilds.json, parcels): the register lists that polygon as San Maurizio’s parcel H, ‘Locali Sacri annessi con Cortile’, owned by the church, while the geometry ID it shares also holds Santi Apostoli’s parcel H and two gardens. Each church parcel’s card gives its own reason for standing with the church.",
    "changes": [
     [
      "osm-19269990-7cb61851d9704e0f",
@@ -204,43 +204,49 @@
      "roof-epfl1808-15756-block-d1137bbc57d38015",
      "1500",
      "12.4 m period-city-blocks CCCCCC b23 [34.54 m²]",
-     "9 m period-city-blocks CCCCCC e61 [34.54 m²]"
+     "9 m period-city-blocks CCCCCC e64 [34.54 m²]"
     ],
     [
      "roof-epfl1808-15759-block-9c4a85f4d5dcfa1d",
      "1500",
      "12.4 m period-city-blocks CCCCCC b23 [268.46 m²]",
-     "9 m period-city-blocks CCCCCC e62 [268.46 m²]"
+     "9 m period-city-blocks CCCCCC e65 [268.46 m²]"
     ],
     [
      "roof-epfl1808-15759-way-6790-block-9c4a85f4d5dcfa1d",
      "1500",
      "9.3 m period-city-blocks CCCCCC b23 [70.43 m²]",
-     "9 m period-city-blocks CCCCCC e62 [70.43 m²]"
+     "9 m period-city-blocks CCCCCC e65 [70.43 m²]"
     ],
     [
      "roof-epfl1808-15806-block-1424cec24b39d104",
      "1500",
      "12.4 m period-city-blocks CCCCCC b23 [159.45 m²]",
-     "9 m period-city-blocks CCCCCC e69 [159.45 m²]"
+     "9 m period-city-blocks CCCCCC e73 [159.45 m²]"
     ],
     [
      "roof-epfl1808-15818-block-97ae241c3669338f",
      "1500",
      "12.4 m period-city-blocks CCCCCC b23 [127.15 m²]",
-     "9 m period-city-blocks CCCCCC e70 [127.15 m²]"
+     "9 m period-city-blocks CCCCCC e74 [127.15 m²]"
     ],
     [
      "roof-epfl1808-15822-block-98f5470db6dd2e52",
      "1500",
      "12.4 m period-city-blocks CCCCCC b23 [222.80 m²]",
-     "9 m period-city-blocks CDCCCC e71 [222.80 m²]"
+     "9 m period-city-blocks CDCCCC e75 [222.80 m²]"
+    ],
+    [
+     "roof-epfl1808-15824-way-6934-block-98f5470db6dd2e52",
+     "1500",
+     "9.3 m period-city-blocks CCCCCC b23 [88.37 m²]",
+     "9 m period-city-blocks CDCCCC e76 [88.37 m²]"
     ],
     [
      "roof-epfl1808-15888-block-c2d5a3431f99af18",
      "1500",
      "13.92 m period-city-blocks CCCCCC b25 [99.43 m²]",
-     "9 m period-city-blocks CCCCCC e76 [99.43 m²]"
+     "9 m period-city-blocks CCCCCC e82 [99.43 m²]"
     ]
    ]
   },
@@ -249,7 +255,7 @@
    "entry": "bakeCorrections[1]",
    "cause": "bell-towers",
    "outcome": "applied",
-   "detail": "San Moisè’s bell-tower parcel takes the height Levi (1890, §136, p. 86) gives, 47 m, in every edition that draws it: D in 1500, because the pinned revision says the tower was raised during the sixteenth century, and C from c. 1729 to 1913. Its roof is D. The entries[0] detail of bake-i6-corrections.json, which says the tower is not among the stock outlines, stays true: the tower is the 1808 register’s parcel.",
+   "detail": "San Moisè’s bell-tower parcel takes the height Levi (1890, §136, p. 86) gives, 47 m, in every edition that draws it: D in 1500, because the pinned revision says the tower was raised during the sixteenth century, and C from c. 1729 to 1913. After review round 1 Levi’s figure is the tower’s overall height, drawn as a flat-topped volume without its spire (roof D), and the card describes the tower alone, without the storey estimate. The entries[0] detail of bake-i6-corrections.json, which says the tower is not among the stock outlines, stays true: the tower is the 1808 register’s parcel.",
    "changes": [
     [
      "roof-epfl1808-15819-block-1424cec24b39d104",
@@ -297,25 +303,25 @@
      "osm-4316137040-3c3efe51cfcd3574",
      "1500",
      "9 m period-city-event CCCCCC e44 [318.58 m²]",
-     "9 m period-city-event CDCCCC e48 [318.58 m²]"
+     "9 m period-city-event CDCCCC e50 [318.58 m²]"
     ],
     [
      "osm-4486533400-7e6c3c16e35cc83e",
      "1500",
      "9 m period-city-event CCCCCC e44 [19.33 m²]",
-     "9 m period-city-event CDCCCC e48 [19.33 m²]"
+     "9 m period-city-event CDCCCC e50 [19.33 m²]"
     ],
     [
      "osm-4486533400-a563454ad451509a",
      "1500",
      "9 m period-city-event CCCCCC e44 [39.48 m²]",
-     "9 m period-city-event CDCCCC e48 [39.48 m²]"
+     "9 m period-city-event CDCCCC e50 [39.48 m²]"
     ],
     [
      "osm-8134722440-14b47a711451e20b",
      "1500",
      "9 m period-city-event CCCCCC e44 [48.40 m²]",
-     "9 m period-city-event CDCCCC e48 [48.40 m²]"
+     "9 m period-city-event CDCCCC e50 [48.40 m²]"
     ]
    ]
   },
@@ -331,36 +337,42 @@
    "entry": "bakeCorrections[0]",
    "cause": "before-state-grades",
    "outcome": "applied",
-   "detail": "In c. 1729 San Maurizio is the church of 1590, drawn as a stand-in: the present outline at its present height with height, roof and appearance D, and its own card. The 1808 register’s church parcel beside it, roof-epfl1808-15822, is no longer drawn, so the church is drawn once.",
+   "detail": "In c. 1729 San Maurizio is the church of 1590, drawn as a stand-in: the present outline at its present height with height, roof and appearance D, and its own card. The 1808 register’s church parcel beside it, roof-epfl1808-15822, and, after review round 1, the annexed rooms roof-epfl1808-15824-way-6934 are no longer drawn, so the church is drawn once.",
    "changes": [
     [
      "osm-4316137040-3c3efe51cfcd3574",
      "c1729",
      "9 m period-city-event CCCCCC e44 [318.58 m²]",
-     "10.96 m period-city-event CCDDDC e49 [318.58 m²]"
+     "10.96 m period-city-event CCDDDC e51 [318.58 m²]"
     ],
     [
      "osm-4486533400-7e6c3c16e35cc83e",
      "c1729",
      "9 m period-city-event CCCCCC e44 [19.33 m²]",
-     "15 m period-city-event CCDDDC e50 [19.33 m²]"
+     "15 m period-city-event CCDDDC e52 [19.33 m²]"
     ],
     [
      "osm-4486533400-a563454ad451509a",
      "c1729",
      "9 m period-city-event CCCCCC e44 [39.48 m²]",
-     "12.78 m period-city-event CCDDDC e49 [39.48 m²]"
+     "12.78 m period-city-event CCDDDC e51 [39.48 m²]"
     ],
     [
      "osm-8134722440-14b47a711451e20b",
      "c1729",
      "9 m period-city-event CCCCCC e44 [48.40 m²]",
-     "15.27 m period-city-event CCDDDC e49 [48.40 m²]"
+     "15.27 m period-city-event CCDDDC e51 [48.40 m²]"
     ],
     [
      "roof-epfl1808-15822-block-98f5470db6dd2e52",
      "c1729",
      "12.4 m period-city-blocks CCCCCC b68 [222.80 m²]",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-15824-way-6934-block-98f5470db6dd2e52",
+     "c1729",
+     "9.3 m period-city-blocks CCCCCC b68 [88.37 m²]",
      "absent"
     ]
    ]
@@ -490,25 +502,25 @@
    "entry": "bakeCorrections[0]",
    "cause": "before-state-grades",
    "outcome": "applied",
-   "detail": "With the new dates the Fava stands in c. 1729 at its present heights, without Massari’s apse of 1750, which is its own event (santa-maria-della-fava-apse-built) with the apse’s outline, osm-1692766742-295f95a20d6525f0, and its dome part osm-8141200842-9ebf00cea4fee2e7. The 1808 roof units around it return to their extent before I6.",
+   "detail": "With the new dates the Fava stands in c. 1729 at its present heights, without Massari’s apse of 1750, which is its own event (santa-maria-della-fava-apse-built) with the apse’s outline, osm-1692766742-295f95a20d6525f0, and its dome part osm-8141200842-9ebf00cea4fee2e7. The 1808 roof units around it return to their extent before I6. After review round 1 the church cites its event in c. 1729–1913 and the apse cites its own in 1846–1913 (church-rebuilds.json, citeAfter), in place of the generic 1808 card.",
    "changes": [
     [
      "osm-1388013470-63df927853c7e429",
      "c1729",
      "absent",
-     "26 m period-city-persisted CCCCCC c1 [428.41 m²]"
+     "26 m period-city-event CCCCCC e12 [428.41 m²]"
     ],
     [
      "osm-20658830-06d47f12a1508f12",
      "c1729",
      "absent",
-     "28.34 m period-city-persisted CCCCCC c0 [53.45 m²]"
+     "28.34 m period-city-event CCCCCC e44 [53.45 m²]"
     ],
     [
      "osm-20658830-adc210e4c5f1d80f",
      "c1729",
      "absent",
-     "20 m period-city-persisted CCCCCC c1 [53.74 m²]"
+     "20 m period-city-event CCCCCC e12 [53.74 m²]"
     ],
     [
      "roof-epfl1808-16007-block-27b145819ac6f9f3",
@@ -533,6 +545,36 @@
      "c1729",
      "15.5 m period-city-blocks CCCCCC b60 [115.29 m²]",
      "15.5 m period-city-blocks CCCCCC b65 [115.46 m²]"
+    ],
+    [
+     "osm-1388013470-63df927853c7e429",
+     "1846–1913",
+     "26 m period-city-persisted CCCCCC c1 [428.41 m²]",
+     "26 m period-city-event CCCCCC e12 [428.41 m²]"
+    ],
+    [
+     "osm-1692766742-295f95a20d6525f0",
+     "1846–1913",
+     "20 m period-city-persisted CCCCCC c1 [46.03 m²]",
+     "20 m period-city-event CCCCCC e97 [46.03 m²]"
+    ],
+    [
+     "osm-20658830-06d47f12a1508f12",
+     "1846–1913",
+     "28.34 m period-city-persisted CCCCCC c0 [53.45 m²]",
+     "28.34 m period-city-event CCCCCC e44 [53.45 m²]"
+    ],
+    [
+     "osm-20658830-adc210e4c5f1d80f",
+     "1846–1913",
+     "20 m period-city-persisted CCCCCC c1 [53.74 m²]",
+     "20 m period-city-event CCCCCC e12 [53.74 m²]"
+    ],
+    [
+     "osm-8141200842-9ebf00cea4fee2e7",
+     "1846–1913",
+     "23 m period-city-persisted CCCCCC c1 [71.08 m²]",
+     "23 m period-city-event CCCCCC e97 [71.08 m²]"
     ]
    ]
   },
@@ -565,7 +607,7 @@
      "osm-8145948922-b8f40a98ecf9bc86",
      "1500",
      "9 m period-city-event CCCCCC e50 [1338.91 m²]",
-     "9 m period-city-event CDCDCC e55 [1338.91 m²]"
+     "9 m period-city-event CDCDCC e57 [1338.91 m²]"
     ],
     [
      "osm-8147499120-57df836c1b4c2155",
@@ -598,13 +640,13 @@
      "osm-4101059602-c39ff7ebe8f23baa",
      "1500",
      "24 m period-city-persisted CCCCCC c4 [22.61 m²]",
-     "24 m period-city-event CDDDDC e46 [22.61 m²]"
+     "24 m period-city-event CDDDDC e48 [22.61 m²]"
     ],
     [
      "osm-8148715072-00bd6c47ff5b96f4",
      "1500",
      "9 m period-city-event CCCCCC e51 [49.38 m²]",
-     "75 m period-city-event CDDDDC e56 [49.38 m²]"
+     "75 m period-city-event CDDDDC e58 [49.38 m²]"
     ]
    ]
   },
@@ -626,19 +668,19 @@
      "osm-19270230-b1b74a4b85249f89",
      "1500–c1729",
      "9 m period-city-event CCCCCC e37 [33.19 m²]",
-     "9 m period-city-event CCCCCC e38 [33.19 m²]"
+     "9 m period-city-event CCCCCC e39 [33.19 m²]"
     ],
     [
      "osm-20717560-100a0b6442de1661",
      "1500–c1729",
      "9 m period-city-event CCCCCC e37 [30.15 m²]",
-     "9 m period-city-event CCCCCC e38 [30.15 m²]"
+     "9 m period-city-event CCCCCC e39 [30.15 m²]"
     ],
     [
      "osm-4492680980-958ec7d4c8699d94",
      "1500–c1729",
      "9 m period-city-event CCCCCC e37 [435.44 m²]",
-     "9 m period-city-event CCCCCC e38 [435.44 m²]"
+     "9 m period-city-event CCCCCC e39 [435.44 m²]"
     ]
    ]
   },
@@ -1118,7 +1160,7 @@
    "entry": "Zitelle",
    "cause": "giudecca-zitelle",
    "outcome": "applied",
-   "detail": "ARPAV’s CTRN service returned records 2813552 (the church body, 19.52 m eaves) and 2813380 (the drum of the dome, 22.36 m eaves) with their footprints. Both stand from c. 1729 to Today at their eaves with flat caps above the outline of the church and its hospice wings (data/period-city/zitelle-ctrn.json); the dome and lantern are not drawn, so their roof is D. The outline’s height and roof notes name these records in place of 2813366, a 20 m² corner block.",
+   "detail": "ARPAV’s CTRN service returned records 2813552 (the church body, 19.52 m eaves) and 2813380 (the drum of the dome, 22.36 m eaves) with their footprints. Both stand from c. 1729 to Today at their eaves with flat caps (gable_across_rise 0 since review round 1, so the roof bake adds no pitch) above the outline of the church and its hospice wings (data/period-city/zitelle-ctrn.json); the dome and lantern are not drawn, so their roof is D. The outline’s height and roof notes name these records in place of 2813366, a 20 m² corner block.",
    "changes": [
     [
      "giudecca-zitelle-church-body-ctrn-2813552",
@@ -1164,254 +1206,254 @@
      "osm-19269990-d983e2e31e90b589",
      "1500",
      "9.3 m period-city-kept CCCCCC b0 [123.81 m²]",
-     "9 m period-city-kept CCCCCC e42 [123.81 m²]"
+     "9 m period-city-kept CCCCCC e43 [123.81 m²]"
     ],
     [
      "osm-21069800-ff80a2dd0b27c3d2",
      "1500",
      "12.4 m period-city-kept CCCCCC f9 [261.29 m²]",
-     "9 m period-city-kept CCCCCC e31 [261.29 m²]"
+     "9 m period-city-kept CCCCCC e32 [261.29 m²]"
     ],
     [
      "roof-epfl1808-12554-block-b323010096a82c7c",
      "1500",
      "12.4 m period-city-blocks CCCCCC b23 [67.15 m²]",
-     "9 m period-city-blocks CCCCCC e59 [67.15 m²]"
+     "9 m period-city-blocks CCCCCC e61 [67.15 m²]"
     ],
     [
      "roof-epfl1808-15739-block-3283283ab90f3d3e",
      "1500",
      "12.4 m period-city-blocks CCCCCC b23 [151.18 m²]",
-     "9 m period-city-blocks CCCCCC e60 [151.18 m²]"
+     "9 m period-city-blocks CCCCCC e62 [151.18 m²]"
     ],
     [
      "roof-epfl1808-15739-way-13499-block-3283283ab90f3d3e",
      "1500",
      "6.2 m period-city-blocks CCCCCC b24 [19.56 m²]",
-     "9 m period-city-blocks CCCCCC e60 [19.56 m²]"
+     "9 m period-city-blocks CCCCCC e63 [19.56 m²]"
     ],
     [
      "roof-epfl1808-15739-way-13505-block-3283283ab90f3d3e",
      "1500",
      "12.4 m period-city-blocks CCCCCC b23 [114.79 m²]",
-     "9 m period-city-blocks CCCCCC e60 [114.79 m²]"
+     "9 m period-city-blocks CCCCCC e63 [114.79 m²]"
     ],
     [
      "roof-epfl1808-15762-block-6d73611fce83f78d",
      "1500",
      "12.4 m period-city-blocks CCCCCC b23 [49.84 m²]",
-     "9 m period-city-blocks CCCCCC e63 [49.84 m²]"
+     "9 m period-city-blocks CCCCCC e66 [49.84 m²]"
     ],
     [
      "roof-epfl1808-15774-block-c9d881116028f070",
      "1500",
      "12.4 m period-city-blocks CCCCCC b28 [25.63 m²]",
-     "9 m period-city-blocks CCCCCC e64 [25.63 m²]"
+     "9 m period-city-blocks CCCCCC e67 [25.63 m²]"
     ],
     [
      "roof-epfl1808-15774-way-3666-block-c9d881116028f070",
      "1500",
      "12.4 m period-city-blocks CCCCCC b25 [115.96 m²]",
-     "9 m period-city-blocks CCCCCC e64 [115.96 m²]"
+     "9 m period-city-blocks CCCCCC e67 [115.96 m²]"
     ],
     [
      "roof-epfl1808-15781-way-3451-block-6c89d49cdc3d6265",
      "1500",
      "9.3 m period-city-blocks CCCCCC b25 [39.14 m²]",
-     "9 m period-city-blocks CCCCCC e65 [39.14 m²]"
+     "9 m period-city-blocks CCCCCC e68 [39.14 m²]"
     ],
     [
      "roof-epfl1808-15783-block-bf72548c46960f87",
      "1500",
      "12.4 m period-city-blocks CCCCCC b23 [261.96 m²]",
-     "9 m period-city-blocks CDCDCC e66 [261.96 m²]"
+     "9 m period-city-blocks CDCDCC e69 [261.96 m²]"
     ],
     [
      "roof-epfl1808-15783-way-3439-block-bf72548c46960f87",
      "1500",
      "6.2 m period-city-blocks CCCCCC b24 [44.07 m²]",
-     "9 m period-city-blocks CDCDCC e66 [44.07 m²]"
+     "9 m period-city-blocks CDCDCC e70 [44.07 m²]"
     ],
     [
      "roof-epfl1808-15788-way-2197-block-fe36c4f30c84bca7",
      "1500",
      "12.4 m period-city-blocks CCCCCC b23 [203.41 m²]",
-     "9 m period-city-blocks CCCCCC e67 [203.41 m²]"
+     "9 m period-city-blocks CCCCCC e71 [203.41 m²]"
     ],
     [
      "roof-epfl1808-15789-way-1985-block-a4e13063371179a5",
      "1500",
      "6.2 m period-city-blocks CCCCCC b24 [13.70 m²]",
-     "9 m period-city-blocks CCCCCC e68 [13.70 m²]"
+     "9 m period-city-blocks CCCCCC e72 [13.70 m²]"
     ],
     [
      "roof-epfl1808-15825-block-5e454e560881d7e2",
      "1500",
      "12.4 m period-city-blocks CCCCCC b23 [319.41 m²]",
-     "9 m period-city-blocks CCCCCC e72 [319.41 m²]"
+     "9 m period-city-blocks CCCCCC e77 [319.41 m²]"
     ],
     [
      "roof-epfl1808-15838-block-748f3b70bce0069d",
      "1500",
      "12.4 m period-city-blocks CCCCCC b23 [69.42 m²] + 12.4 m period-city-blocks CCCCCC b23 [29.37 m²]",
-     "9 m period-city-blocks CCCCCC e73 [69.42 m²] + 9 m period-city-blocks CCCCCC e73 [29.37 m²]"
+     "9 m period-city-blocks CCCCCC e78 [69.42 m²] + 9 m period-city-blocks CCCCCC e78 [29.37 m²]"
     ],
     [
      "roof-epfl1808-15841-block-aaea983d124a5bf0",
      "1500",
      "6.2 m period-city-blocks CCCCCC b37 [26.00 m²]",
-     "9 m period-city-blocks CCCCCC e74 [26.00 m²]"
+     "9 m period-city-blocks CCCCCC e79 [26.00 m²]"
     ],
     [
      "roof-epfl1808-15844-block-b0993cf24b8fd902",
      "1500",
      "12.4 m period-city-blocks CCCCCC b23 [171.88 m²] + 12.4 m period-city-blocks CCCCCC b23 [37.65 m²]",
-     "9 m period-city-blocks CCCCCC e75 [171.88 m²] + 9 m period-city-blocks CCCCCC e75 [37.65 m²]"
+     "9 m period-city-blocks CCCCCC e80 [171.88 m²] + 9 m period-city-blocks CCCCCC e80 [37.65 m²]"
     ],
     [
      "roof-epfl1808-15844-way-21257-block-b0993cf24b8fd902",
      "1500",
      "6.2 m period-city-blocks CCCCCC b24 [38.73 m²]",
-     "9 m period-city-blocks CCCCCC e75 [38.73 m²]"
+     "9 m period-city-blocks CCCCCC e81 [38.73 m²]"
     ],
     [
      "roof-epfl1808-15845-block-b0993cf24b8fd902",
      "1500",
      "12.4 m period-city-blocks CCCCCC b38 [210.16 m²]",
-     "9 m period-city-blocks CCCCCC e75 [210.16 m²]"
+     "9 m period-city-blocks CCCCCC e80 [210.16 m²]"
     ],
     [
      "roof-epfl1808-15890-block-64c8cc9226696a4c",
      "1500",
      "12.4 m period-city-blocks CCCCCC b38 [35.61 m²]",
-     "9 m period-city-blocks CCCCCC e77 [35.61 m²]"
+     "9 m period-city-blocks CCCCCC e83 [35.61 m²]"
     ],
     [
      "roof-epfl1808-15905-way-12713-block-c853fcd7ac5a4731",
      "1500",
      "15.5 m period-city-blocks CCCCCC b25 [41.72 m²]",
-     "9 m period-city-blocks CCCCCC e78 [41.72 m²]"
+     "9 m period-city-blocks CCCCCC e84 [41.72 m²]"
     ],
     [
      "roof-epfl1808-15937-block-577cb208c5b9024e",
      "1500",
      "12.4 m period-city-blocks CCCCCC b46 [75.60 m²]",
-     "9 m period-city-blocks CCCCCC e79 [75.60 m²]"
+     "9 m period-city-blocks CCCCCC e85 [75.60 m²]"
     ],
     [
      "roof-epfl1808-15938-block-c324d0909791e7ca",
      "1500",
      "12.4 m period-city-blocks CCCCCC b30 [132.12 m²]",
-     "9 m period-city-blocks CCCCCC e80 [132.12 m²]"
+     "9 m period-city-blocks CCCCCC e86 [132.12 m²]"
     ],
     [
      "roof-epfl1808-15975-block-a38097420cb2f8ce",
      "1500",
      "12.4 m period-city-blocks CCCCCC b23 [128.73 m²] + 12.4 m period-city-blocks CCCCCC b23 [31.75 m²] + 12.4 m period-city-blocks CCCCCC b23 [34.46 m²]",
-     "9 m period-city-blocks CCCCCC e81 [128.73 m²] + 9 m period-city-blocks CCCCCC e81 [31.75 m²] + 9 m period-city-blocks CCCCCC e81 [34.46 m²]"
+     "9 m period-city-blocks CCCCCC e87 [128.73 m²] + 9 m period-city-blocks CCCCCC e87 [31.75 m²] + 9 m period-city-blocks CCCCCC e87 [34.46 m²]"
     ],
     [
      "roof-epfl1808-15977-block-0ff137fb17b6e3a4",
      "1500",
      "12.4 m period-city-blocks CCCCCC b30 [54.20 m²] + 12.4 m period-city-blocks CCCCCC b30 [126.20 m²]",
-     "9 m period-city-blocks CCCCCC e82 [54.20 m²] + 9 m period-city-blocks CCCCCC e82 [126.20 m²]"
+     "9 m period-city-blocks CCCCCC e88 [54.20 m²] + 9 m period-city-blocks CCCCCC e88 [126.20 m²]"
     ],
     [
      "roof-epfl1808-15977-block-0ff137fb17b6e3a4-cd47312e3a042445",
      "1500",
      "12.4 m period-city-blocks CCCCCC b30 [16.87 m²]",
-     "9 m period-city-blocks CCCCCC e82 [16.87 m²]"
+     "9 m period-city-blocks CCCCCC e88 [16.87 m²]"
     ],
     [
      "roof-epfl1808-16000-block-9a86fca2459341c2",
      "1500",
      "12.4 m period-city-blocks CCCCCC b23 [49.42 m²] + 12.4 m period-city-blocks CCCCCC b23 [92.92 m²]",
-     "9 m period-city-blocks CCCCCC e83 [49.42 m²] + 9 m period-city-blocks CCCCCC e83 [92.92 m²]"
+     "9 m period-city-blocks CCCCCC e89 [49.42 m²] + 9 m period-city-blocks CCCCCC e89 [92.92 m²]"
     ],
     [
      "roof-epfl1808-16000-way-1243-block-9a86fca2459341c2",
      "1500",
      "6.2 m period-city-blocks CCCCCC b24 [28.93 m²]",
-     "9 m period-city-blocks CCCCCC e83 [28.93 m²]"
+     "9 m period-city-blocks CCCCCC e90 [28.93 m²]"
     ],
     [
      "roof-epfl1808-9588-block-27406854f5eaa240",
      "1500",
      "12.4 m period-city-blocks CCCCCC b23 [30.68 m²]",
-     "9 m period-city-blocks CCCCCC e84 [30.68 m²]"
+     "9 m period-city-blocks CCCCCC e91 [30.68 m²]"
     ],
     [
      "roof-epfl1808-12554-block-b323010096a82c7c",
      "c1729",
      "12.4 m period-city-blocks CCCCCC b68 [67.15 m²]",
-     "9 m period-city-blocks CCCCCC e59 [67.15 m²]"
+     "9 m period-city-blocks CCCCCC e61 [67.15 m²]"
     ],
     [
      "roof-epfl1808-15739-block-3283283ab90f3d3e",
      "c1729",
      "12.4 m period-city-blocks CCCCCC b68 [151.60 m²]",
-     "9 m period-city-blocks CCCCCC e60 [151.60 m²]"
+     "9 m period-city-blocks CCCCCC e62 [151.60 m²]"
     ],
     [
      "roof-epfl1808-15739-way-13499-block-3283283ab90f3d3e",
      "c1729",
      "6.2 m period-city-blocks CCCCCC b68 [20.33 m²]",
-     "9 m period-city-blocks CCCCCC e60 [20.33 m²]"
+     "9 m period-city-blocks CCCCCC e63 [20.33 m²]"
     ],
     [
      "roof-epfl1808-15739-way-13505-block-3283283ab90f3d3e",
      "c1729",
      "12.4 m period-city-blocks CCCCCC b68 [114.79 m²]",
-     "9 m period-city-blocks CCCCCC e60 [114.79 m²]"
+     "9 m period-city-blocks CCCCCC e63 [114.79 m²]"
     ],
     [
      "roof-epfl1808-15841-block-aaea983d124a5bf0",
      "c1729",
      "6.2 m period-city-blocks CCCCCC b70 [26.00 m²]",
-     "9 m period-city-blocks CCCCCC e85 [26.00 m²]"
+     "9 m period-city-blocks CCCCCC e92 [26.00 m²]"
     ],
     [
      "roof-epfl1808-15844-block-b0993cf24b8fd902",
      "c1729",
      "12.4 m period-city-blocks CCCCCC b68 [171.88 m²] + 12.4 m period-city-blocks CCCCCC b68 [37.65 m²]",
-     "9 m period-city-blocks CCCCCC e75 [171.88 m²] + 9 m period-city-blocks CCCCCC e75 [37.65 m²]"
+     "9 m period-city-blocks CCCCCC e80 [171.88 m²] + 9 m period-city-blocks CCCCCC e80 [37.65 m²]"
     ],
     [
      "roof-epfl1808-15844-way-21257-block-b0993cf24b8fd902",
      "c1729",
      "6.2 m period-city-blocks CCCCCC b68 [38.73 m²]",
-     "9 m period-city-blocks CCCCCC e75 [38.73 m²]"
+     "9 m period-city-blocks CCCCCC e81 [38.73 m²]"
     ],
     [
      "roof-epfl1808-15845-block-b0993cf24b8fd902",
      "c1729",
      "12.4 m period-city-blocks CCCCCC b65 [210.16 m²]",
-     "9 m period-city-blocks CCCCCC e75 [210.16 m²]"
+     "9 m period-city-blocks CCCCCC e80 [210.16 m²]"
     ],
     [
      "roof-epfl1808-15901-block-f15d632176f8af9f",
      "c1729",
      "15.5 m period-city-blocks CCCCCC b69 [264.52 m²]",
-     "9 m period-city-blocks CCCCCC e86 [264.52 m²]"
+     "9 m period-city-blocks CCCCCC e93 [264.52 m²]"
     ],
     [
      "roof-epfl1808-15905-way-12713-block-c853fcd7ac5a4731",
      "c1729",
      "15.5 m period-city-blocks CCCCCC b69 [41.72 m²]",
-     "9 m period-city-blocks CCCCCC e78 [41.72 m²]"
+     "9 m period-city-blocks CCCCCC e84 [41.72 m²]"
     ],
     [
      "roof-epfl1808-15937-block-577cb208c5b9024e",
      "c1729",
      "12.4 m period-city-blocks CCCCCC b65 [75.60 m²]",
-     "9 m period-city-blocks CCCCCC e87 [75.60 m²]"
+     "9 m period-city-blocks CCCCCC e94 [75.60 m²]"
     ]
    ]
   },
   {
    "cause": "bell-towers",
    "outcome": "applied",
-   "detail": "Every 1808 parcel that the register lists only as a bell tower or tower, and that no modern outline draws, was checked against Levi (1890). Five more take his height, checked on the printed pages: Santa Fosca (§51, p. 34, 31 m, fifteenth century), San Barnaba (§16, p. 20, about 35 m, raised 1359), San Nicolò dei Mendicoli (§138, p. 87, about 20 m, twelfth century), San Simeon Profeta (§166, p. 103, about 23 m, D because its rebuildings are undated) and San Tomà (§173, p. 106, 11 m from 1846; the earlier tall tower’s height is unknown). San Polo’s printed height, 81 m (§146, p. 90), is not used. The other tower parcels stand at their 1808 estimate with height D and a placeholder note in 1500 and c. 1729, as they already do in 1846–1913.",
+   "detail": "Every 1808 parcel that the register lists only as a bell tower or tower, and that no modern outline draws, was checked against Levi (1890). Levi’s figure is the tower’s overall height, drawn flat-topped. Five more take his height, checked on the printed pages: Santa Fosca (§51, p. 34, 31 m, fifteenth century), San Barnaba (§16, p. 20, about 35 m, raised 1359), San Nicolò dei Mendicoli (§138, p. 87, about 20 m, twelfth century), San Simeon Profeta (§166, p. 103, about 23 m, D because its rebuildings are undated) and San Tomà (§173, p. 106, 11 m from 1846; the earlier tall tower’s height is unknown). San Polo’s printed height, 81 m (§146, p. 90), is not used. The other tower parcels stand at their 1808 estimate with height D and a placeholder note in 1500 and c. 1729, as they already do in 1846–1913.",
    "changes": [
     [
      "roof-epfl1808-15766-block-6d73611fce83f78d",
@@ -1750,6 +1792,20 @@
    "roof-epfl1808-7662-block-001130652770d681",
    "roof-epfl1808-9588-block-27406854f5eaa240"
   ],
+  "castello/1846": [
+   "osm-1388013470-63df927853c7e429",
+   "osm-1692766742-295f95a20d6525f0",
+   "osm-20658830-06d47f12a1508f12",
+   "osm-20658830-adc210e4c5f1d80f",
+   "osm-8141200842-9ebf00cea4fee2e7"
+  ],
+  "castello/1913": [
+   "osm-1388013470-63df927853c7e429",
+   "osm-1692766742-295f95a20d6525f0",
+   "osm-20658830-06d47f12a1508f12",
+   "osm-20658830-adc210e4c5f1d80f",
+   "osm-8141200842-9ebf00cea4fee2e7"
+  ],
   "castello/c1729": [
    "osm-1388013470-63df927853c7e429",
    "osm-19270230-b1b74a4b85249f89",
@@ -1764,6 +1820,20 @@
    "roof-epfl1808-7651-block-27b145819ac6f9f3",
    "roof-epfl1808-7660-block-608aabc3d7400b1b",
    "roof-epfl1808-7662-block-001130652770d681"
+  ],
+  "castello/c1863": [
+   "osm-1388013470-63df927853c7e429",
+   "osm-1692766742-295f95a20d6525f0",
+   "osm-20658830-06d47f12a1508f12",
+   "osm-20658830-adc210e4c5f1d80f",
+   "osm-8141200842-9ebf00cea4fee2e7"
+  ],
+  "castello/c1886": [
+   "osm-1388013470-63df927853c7e429",
+   "osm-1692766742-295f95a20d6525f0",
+   "osm-20658830-06d47f12a1508f12",
+   "osm-20658830-adc210e4c5f1d80f",
+   "osm-8141200842-9ebf00cea4fee2e7"
   ],
   "dorsoduro/1500": [
    "osm-1388437500-251656516714aac4",
@@ -1936,6 +2006,7 @@
    "roof-epfl1808-15818-block-97ae241c3669338f",
    "roof-epfl1808-15819-block-1424cec24b39d104",
    "roof-epfl1808-15822-block-98f5470db6dd2e52",
+   "roof-epfl1808-15824-way-6934-block-98f5470db6dd2e52",
    "roof-epfl1808-15888-block-c2d5a3431f99af18",
    "roof-epfl1808-15938-block-c324d0909791e7ca",
    "roof-epfl1808-2971-block-1ea0a1666c51d345"
@@ -1961,6 +2032,7 @@
    "osm-8134722440-14b47a711451e20b",
    "roof-epfl1808-15819-block-1424cec24b39d104",
    "roof-epfl1808-15822-block-98f5470db6dd2e52",
+   "roof-epfl1808-15824-way-6934-block-98f5470db6dd2e52",
    "roof-epfl1808-2971-block-1ea0a1666c51d345"
   ],
   "san-marco/c1863": [
@@ -2028,6 +2100,10 @@
   "cannaregio/c1729",
   "cannaregio/c1863",
   "cannaregio/c1886",
+  "castello/1846",
+  "castello/1913",
+  "castello/c1863",
+  "castello/c1886",
   "dorsoduro/1846",
   "dorsoduro/1913",
   "dorsoduro/c1729",
@@ -2074,6 +2150,18 @@
   ],
   "cannaregio/c1886": [
    "bell-towers"
+  ],
+  "castello/1846": [
+   "before-state-grades"
+  ],
+  "castello/1913": [
+   "before-state-grades"
+  ],
+  "castello/c1863": [
+   "before-state-grades"
+  ],
+  "castello/c1886": [
+   "before-state-grades"
   ],
   "dorsoduro/1846": [
    "bell-towers"
@@ -2146,9 +2234,9 @@
   ]
  },
  "renumbered": {
-  "b": 14884,
+  "b": 14883,
   "c": 462,
-  "e": 314,
+  "e": 359,
   "gz": 3,
   "p": 572
  }
