@@ -1,0 +1,413 @@
+{
+  "area": "giudecca",
+  "edition": "c1729",
+  "key": "giudecca/c1729",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final re-check after I7 · Giudecca (Claude)",
+  "date": "2026-11-30",
+  "record": "/reviews/district-audits/giudecca-c1729-independent-final-recheck-i7.json",
+  "note": {
+    "en": "I7 applies F-GIU2’s mask: the 14 outlines the re-check after I5 found on Ughi’s south-shore water are gone, a seeded draw of 24 outlines agrees with the mask, and the Zitelle 153 m off its site is Ughi’s own drawing error, which changes no stock-outline decision. Four outlines that the re-traced Rio del Ponte Longo leaves wholly in Ughi’s water still stand at C with the generic card, kept only because the built block across the rio lies within 20 m, and need position and footprint D with a card, or retirement. The new Zitelle church body and drum match their CTRN records, but the Zitelle cards credit FAI with a lantern its page does not mention and give no basis for the volumes’ appearance grade; both items need a re-bake.",
+    "it": "I7 applica la maschera di F-GIU2: le 14 sagome che la riverifica dopo I5 ha trovato sull’acqua della riva meridionale di Ughi non ci sono più, un’estrazione con seme di 24 sagome concorda con la maschera, e le Zitelle a 153 m dal loro sito sono un errore di disegno di Ughi, che non cambia alcuna decisione sulle sagome. Quattro sagome che il rio del Ponte Longo ritracciato lascia per intero nell’acqua di Ughi restano di grado C con la scheda generica, mantenute solo perché il blocco costruito oltre il rio è entro 20 m, e richiedono posizione e sagoma D con una scheda, o il ritiro. Il nuovo corpo della chiesa e il tamburo delle Zitelle corrispondono ai loro record CTRN, ma le schede delle Zitelle attribuiscono al FAI una lanterna che la sua pagina non nomina e non danno il fondamento del grado di aspetto dei volumi; entrambi i punti richiedono una nuova elaborazione."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 and the coordinator’s I7 note, after the I7 city bake (PR #341, merge b3fd52ba), by a Claude agent that built neither the row, F-GIU2 nor I7 and wrote none of the row’s earlier review records. It covers the items still failing in giudecca-c1729-independent-final-recheck-i5.json and every wall that bake-i7-corrections.json perRow lists for giudecca/c1729, with no fresh sample of the row other than the seeded draw of the mask the coordinator asked for (sample). Walls were decoded with all their properties from the z16 city tiles; the mask script’s own logic was re-run on the I7 tiles; the Zitelle’s CTRN records and date sources were opened; reader cards were rendered with featureCard from the shipped tile properties; and the row was viewed from its fixed cameras and close views on a local release build.",
+    "it": "Una riverifica secondo la regola 4 del proprietario e la nota I7 del coordinatore, dopo l’elaborazione cittadina I7 (PR #341, merge b3fd52ba), svolta da un agente Claude che non ha costruito né la sezione, né F-GIU2, né I7 e non ha scritto nessuno dei documenti di revisione precedenti della sezione. Comprende i punti ancora non superati in giudecca-c1729-independent-final-recheck-i5.json e ogni muro che bake-i7-corrections.json elenca in perRow per giudecca/c1729, senza un nuovo campione della sezione oltre all’estrazione con seme della maschera chiesta dal coordinatore (sample). I muri sono stati decodificati con tutte le loro proprietà dalle tessere cittadine allo zoom 16; la logica dello script della maschera è stata rieseguita sulle tessere I7; sono stati aperti i record CTRN delle Zitelle e le fonti della data; le schede del lettore sono state generate con featureCard dalle proprietà pubblicate delle tessere; e la sezione è stata osservata dalle inquadrature fisse e da viste ravvicinate su una build locale."
+  },
+  "reviewedHead": "b3fd52ba0cdae10c8f266849483164ae901c2be2",
+  "bake": "I7, PR #341, merge b3fd52ba0cdae10c8f266849483164ae901c2be2",
+  "rechecks": "/reviews/district-audits/giudecca-c1729-independent-final-recheck-i5.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i7-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "osm-1388413220-5fd35c2671ce3662",
+        "osm-1388413220-71d78dbf96915327",
+        "osm-1388413220-e2b75646a18598f3",
+        "osm-20804210-5849a89095b9d731",
+        "osm-20804210-eba9c29a41c37923",
+        "osm-23827960-361bab1d445f5edb",
+        "osm-23828290-ec649b67fe3b0da2",
+        "osm-23827960-287eff238a591363",
+        "osm-23827960-c6dedbfcc5dc75b5",
+        "osm-23758100-f7728fc9ff1340af",
+        "osm-20804210-07db60df9c12c60f",
+        "osm-20804210-40386016652afce8",
+        "osm-20804210-ddfaea6127537a65",
+        "osm-23828290-4add6fd73e1cf4b4"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "date"
+      ],
+      "finding": "Kept on Ughi’s engraved south-shore water, the gardens beside it or the Rio della Croce, because the trace counted that water as built ground.",
+      "source": "giudecca-c1729-independent-final-recheck-i5.json bakeCorrections[0]",
+      "fix": "F-GIU2 (PR #338) re-traced LAND along Ughi’s engraved west, south and east shores, ran the gardens that reach the shore into the water and traced the four rios engraved between gardens as WATER; the Trace paragraph of docs/period-city.md is corrected. I7 (PR #341) applied the retirements, bake-i7-corrections.json entries[20].",
+      "evidence": "All 14 named outlines are absent from c. 1729 in the tiles, among the 36 that I7 newly retires there. The seeded draw (sample) read 12 of those on Ughi’s water, rios or gardens, and all 12 agree. The close views of the south-west, south and Croce-mouth shores show no wall left in Ughi’s water. The Trace paragraph now says that Ughi engraves his whole shore on the sheet.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-19269850-89fd4452a691287d",
+        "osm-23828290-108befcf8539f3ab",
+        "osm-23828290-8b72f994b5325b2b",
+        "osm-23828290-abeec0aff2a0f53b"
+      ],
+      "attributes": [
+        "position",
+        "footprint"
+      ],
+      "finding": "Same cause, found by testing every outline the corrected trace keeps. Four outlines lie wholly inside the reach of the Rio del Ponte Longo that F-GIU2 traces as water, near its mouth on the south lagoon. The 20 m tolerance keeps them only because the built block across the rio, at Calle Longo, lies within 20 m. They stand at position and footprint C with the generic card.",
+      "source": "giudecca-c1729-independent-final-recheck-i5.json bakeCorrections[0], change: “An outline the corrected trace still keeps in the water within 20 m of the shore may stay with position and footprint D and a card that gives Ughi’s reading”",
+      "fix": "None: F-GIU2 adds no grade record for them.",
+      "evidence": "osm-19269850-89fd4452a691287d (192 m²), osm-23828290-108befcf8539f3ab (65 m²), osm-23828290-8b72f994b5325b2b (300 m²) and osm-23828290-abeec0aff2a0f53b (142 m²) each lie 100% inside the mask’s WATER ‘ponte-longo’ polygon. The tiles give them position and footprint C in c. 1729 (records s4 and s9). The modern rio of data/giudecca-1997.json runs along their west sides. Ughi engraves the rio 15–20 m east of it, as he does at the Calle della Palada (the PL control misses by 15.4 m). On that correction they stand on the garden of the east bank with the semicircular parterre. Neither reading of Ughi puts a building under them, and the 1846 plan shows garden beds there, although its mask keeps them within its own 30 m tolerance. Every other kept outline was tested too. osm-23827960-2da5a6ae48d0428d, 55% in the Sant’Eufemia reach, is kept within 20 m of a block on its bank, and the 1846 plan shows built ground under its north half. osm-19269850-86b0cafc196305d0 (19 m²) is 33% in the Croce reach. The kept outlines outside the traced land on the north quay band are the treatment the re-checks after I4 and I5 accepted, not this cause.",
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "osm-19269850-175f98d4d669b13d"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "date"
+      ],
+      "finding": "No control fixed Ughi’s placement east of the Rio della Croce: Ughi’s Zitelle lie about 163 m from the modern church under the mask’s placement, and the decisions east of 12.3342° E rest on it.",
+      "source": "giudecca-c1729-independent-final-recheck-i5.json bakeCorrections[1]",
+      "fix": "F-GIU2 (PR #338) adds four check points east of the Croce (data/period-city/giudecca-ughi-east-registration.json) and re-decides every Ughi outline with Ughi’s Zitelle complex as drawn and again moved onto the church’s site (zitelleUnsettled); I7 (PR #341) applied the mask, bake-i7-corrections.json entries[20].",
+      "evidence": "The check points give residuals of 4.4 m at the Croce mouth, 4.8 m at Santa Croce, 9.7 m at the island’s tip and 153.3 m at the Zitelle under the documented placement, and none is a fit point. With four points the P90 of sheetResiduals is the largest residual, so the 153.3 m is the Zitelle alone; over the three frame checks it would be 9.7 m. The Zitelle residual is Ughi’s drawing, not the frame: his engraved north shore, the S. Giovanni block at the tip and the Santa Croce block all fit, the c. 1886 plan prints “Le Zitelle” at the CTRN site, and at that site Ughi engraves formal gardens with a circular parterre. A placement that holds within 10 m at the Croce and the tip cannot miss by 153 m between them. The 20 m tolerance is the held-out median of the ten western controls (16.6 m) rounded up, and the three eastern frame checks all lie under 10 m, so it is honest for the frame. It cannot absorb a misplaced church, which the dual reading handles. Re-running main() of scripts/giudecca-period-mask.py on the I7 tiles reproduces every shipped decision, and moving Ughi’s complex onto the site changes no stock outline: 82 eastern decisions, 56 retire and 26 stay. Only the new CTRN church body reads differently, and the mask does not decide it, since it is surveyed and baked apart. A harsher test that slides all of Ughi’s built ground between Santa Croce and the tip along the shore, by the full Zitelle offset at the church and by none at either check, flips 4 of the 82. Two are kept beside Ughi’s drawn complex: osm-20804210-27bf2365db779e06 and osm-20804210-7ae4f6fb7122500a, where the 1846 plan also shows a built court block and keeps both. Two are retired on gardens: osm-19269850-9f408a540c4afb34 (43 m²) and osm-19269850-ec1bfba0aa79db70 (18 m²). Nothing supports the slide over the misplaced symbol, so the P90 of 153.3 m stands as an honest record, flagged outside-target, and the 20 m tolerance stays honest east of the Croce.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "giudecca-zitelle-church-body-ctrn-2813552",
+        "giudecca-zitelle-dome-drum-ctrn-2813380"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "height",
+        "roof",
+        "date"
+      ],
+      "finding": "I7 draws the Zitelle church body and the drum of its dome from CTRN records 2813552 and 2813380 from c. 1729 to Today; the notes previously cited record 2813366.",
+      "source": "recheck-i7-note (coordinator’s I7 note), bake-i7-corrections.json reopenedCauses and entries[21]",
+      "fix": "I7 (PR #341), bake-i7-corrections.json entries[21], cause giudecca-zitelle, applied: zitelle_volumes in scripts/city-geography.py from data/period-city/zitelle-ctrn.json.",
+      "evidence": "ARPAV’s CTRN service, queried on 30 November 2026 with the request in data/period-city/zitelle-ctrn.json, returns 2813552 (base 1.42 m, height 18.10 m, eaves 19.52 m) and 2813380 (1.45, 20.91 and 22.36 m), both dated 16 May 2020. Their footprints equal the packet’s (symmetric difference 0 m²) and the tiles’ within the z16 quantisation (2.4 and 1.0 m²). The body is a 100 m² ring around the drum’s circle of about 187 m², at the canal end of the outline of the church and its hospice wings. In c. 1729 both stand at their eaves, the atlas’s convention for CTRN walls, with flat caps (gable_across_rise 0). They are absent in 1500, since the church was built in 1581–1588. Grades are C, C, C, D, C, C. Position, footprint and height are C because the 2020 survey is carried back on the assumption that the church persisted. The date is C from the event zitelle-church-built: the Palladio Museum gives the first stone in 1581 and the consecration in 1588, and FAI the inauguration in 1586; both pages were opened. The roof is D because the dome and lantern are not drawn, which the roof row says. The volumes stand above the 16.01 m outline and hide no neighbour. The close views show the body and drum over the wings, with no generated roof piercing the caps. Their card text fails (the next item).",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "giudecca-zitelle-church-body-ctrn-2813552",
+        "giudecca-zitelle-dome-drum-ctrn-2813380",
+        "osm-19269850-175f98d4d669b13d"
+      ],
+      "attributes": [
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "finding": "The card text of the walls I7 changed: the coordinator’s I7 note asks for each changed feature’s card to be checked.",
+      "source": "recheck-i7-note (coordinator’s I7 note), What to check",
+      "fix": "None.",
+      "evidence": "Rendered in c. 1729 with featureCard from the shipped tile properties, in English and Italian. The roof rows of both volumes say that FAI describes a large central dome with a lantern and that the 1911 photoplan shows it; the outline’s roof row says the same. FAI’s page, opened on 30 November 2026, says the church is crowned by an imposing central dome (“sovrastata da una imponente cupola centrale”) and never mentions a lantern. The volumes’ records (z0, z1) carry only a roof note, so their Appearance and Date rows repeat the general note: the part, its CTRN record, its eaves and the persistence assumption. Appearance C has no stated basis on the card, and the dates appear only in the dated-change list (1581–1588, date grade C). The Italian note reads “Il corpo della chiesa della chiesa delle Zitelle” and “19.52 m”, and the heading reads “Ordinary buildings” (“Edifici ordinari”). No grade is wrong, but the roof rows misreport a source.",
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "osm-19269850-175f98d4d669b13d"
+      ],
+      "attributes": [
+        "height",
+        "roof"
+      ],
+      "finding": "The outline’s height and roof notes named CTRN record 2813366, a 20 m² corner block, for the church.",
+      "source": "recheck-i7-note (coordinator’s I7 note), bake-i7-corrections.json entries[21] detail",
+      "fix": "I7 (PR #341) rewrote the notes; entries[20] lists the outline with unchanged height and grades (16.01 m; CCCDCC to 1997, CBCDCC in Today).",
+      "evidence": "In c. 1729 the tile gives 16.01 m with height_source_id 2813309,2812329,2813310. The service returns 2813309 (16.67 m), 2812329 (16.01 m) and 2813310 (15.95 m), the cross range and the two hospice wings, whose median is 16.01 m. The 4.74–9.10 m lower ranges the height note cites match the pinned snapshot data/ctrn-venice.json.gz. The roof note says that the church body (2813552) and drum (2813380) stand above the outline with flat caps and that the dome and lantern are not drawn; its credit to FAI for the lantern is part of the cards item.",
+      "outcome": "holds"
+    }
+  ],
+  "sameCause": {
+    "en": "bake-i7-corrections.json perRow lists 39 walls for giudecca/c1729. 36 are newly absent; a seeded draw took 12 of them and 12 kept outlines on the same ground. The other three are the two Zitelle volumes and the outline, all checked. Every kept c. 1729 outline was also tested against Ughi’s traced WATER and LAND, which found the four in bakeCorrections.",
+    "it": "bake-i7-corrections.json elenca in perRow 39 muri per giudecca/c1729. 36 sono ora assenti; un’estrazione con seme ne ha presi 12, più 12 sagome mantenute sullo stesso terreno. Gli altri tre sono i due volumi delle Zitelle e la sagoma, tutti verificati. Ogni sagoma mantenuta nel 1729 circa è stata anche confrontata con WATER e LAND tracciati su Ughi, il che ha trovato le quattro di bakeCorrections."
+  },
+  "sample": {
+    "run": "RC7-GIU-I7-2026-11-30",
+    "method": "Python random.Random('RC7-GIU-I7-2026-11-30'), first for c. 1729 and then for 1500: 12 IDs sampled from the sorted outlines that bake-i7-corrections.json perRow lists as newly absent in the edition, then 12 from the sorted outlines the mask keeps there that lie within 60 m of Ughi’s water (outside the traced LAND or inside WATER) or east of 12.3342° E, the ground the failed causes covered, and the 24 shuffled. Each outline was drawn alone over the registered Ughi tiles of public/maps/v1/c1729 at z16 through the mask’s registration, six to a contact sheet that showed no decision, and read before the mask’s decision was looked up. The reviewer had seen the list of I7’s newly absent IDs beforehand but not which sheet position each held. “East of the Croce” marks outlines east of the Rio della Croce.",
+    "population": {
+      "retiredByI7": 36,
+      "kept": 116,
+      "keptInEdition": 166
+    },
+    "columns": [
+      "id",
+      "drawn as",
+      "mask decision",
+      "reading",
+      "outcome"
+    ],
+    "drawn": [
+      [
+        "osm-23828290-9d7b20317fcd2a18",
+        "kept",
+        "keep",
+        "on built ground beside S. Giacomo",
+        "agrees"
+      ],
+      [
+        "osm-19269850-37a7d2e90b3810e1",
+        "kept",
+        "keep",
+        "across the edge of a garden and the built block at Calle Longo, within 20 m of it",
+        "agrees within the tolerance"
+      ],
+      [
+        "osm-1388010670-559ed6003bcc1dee",
+        "kept",
+        "keep",
+        "on the pale strip east of the Rio della Croce by the sheet join, within 20 m of built ground (east of the Croce)",
+        "agrees within the tolerance"
+      ],
+      [
+        "osm-23828290-654d594f66b9a90f",
+        "retired by I7",
+        "retire",
+        "on the garden with circular parterres by the south-east shore (east of the Croce)",
+        "agrees"
+      ],
+      [
+        "osm-1388412270-c591eaa6acd3944b",
+        "kept",
+        "keep",
+        "on the north quay band at the head of a formal garden",
+        "agrees"
+      ],
+      [
+        "osm-20804210-29530f056c3f76a3",
+        "kept",
+        "keep",
+        "across the north quay band into the garden behind it",
+        "agrees within the tolerance"
+      ],
+      [
+        "osm-1388010670-100db40e904ea287",
+        "kept",
+        "keep",
+        "on the pale strip beside the S. Giovanni block at the eastern tip, within 20 m of it (east of the Croce)",
+        "agrees within the tolerance"
+      ],
+      [
+        "osm-23828290-e5d7a6c83c9af12d",
+        "kept",
+        "keep",
+        "along the built block north of a garden by the Rio del Ponte Longo and down its bank",
+        "agrees"
+      ],
+      [
+        "osm-1388413220-692a8797698a2e8d",
+        "retired by I7",
+        "retire",
+        "in the water off the engraved south shore",
+        "agrees"
+      ],
+      [
+        "osm-23827960-30615ea699c8742d",
+        "retired by I7",
+        "retire",
+        "on a rio engraved between gardens",
+        "agrees"
+      ],
+      [
+        "osm-23828290-fa37467e4741b0b3",
+        "kept",
+        "keep",
+        "on the pale ground north of the Santa Croce block, within 20 m of built ground (east of the Croce)",
+        "agrees"
+      ],
+      [
+        "osm-23828290-3d220c8478567c36",
+        "kept",
+        "keep",
+        "on the built block at Calle Longo, at the north edge of a garden",
+        "agrees"
+      ],
+      [
+        "osm-23828290-ec649b67fe3b0da2",
+        "retired by I7",
+        "retire",
+        "across the south shore, mostly in the water",
+        "agrees"
+      ],
+      [
+        "osm-19269850-0577857e5864c10d",
+        "kept",
+        "keep",
+        "on a calle between built blocks by the Ponte Picolo",
+        "agrees"
+      ],
+      [
+        "osm-1388413220-d1b4dc2e316ea2c8",
+        "retired by I7",
+        "retire",
+        "on the engraved south shore at the foot of a garden",
+        "agrees"
+      ],
+      [
+        "osm-1388413220-c15482248d960440",
+        "retired by I7",
+        "retire",
+        "on the south shore line between a garden and the water",
+        "agrees"
+      ],
+      [
+        "osm-1388413220-5fd35c2671ce3662",
+        "retired by I7",
+        "retire",
+        "in the water off the south shore",
+        "agrees"
+      ],
+      [
+        "osm-1388413220-93b376de776ee1d6",
+        "retired by I7",
+        "retire",
+        "across the south shore and the foot of a garden",
+        "agrees"
+      ],
+      [
+        "osm-23828290-4add6fd73e1cf4b4",
+        "retired by I7",
+        "retire",
+        "in the water off the south mouth of the Rio della Croce",
+        "agrees"
+      ],
+      [
+        "osm-20804210-f6b825433fc2760c",
+        "kept",
+        "keep",
+        "on the built block between Calle della Palada and Calle Longo",
+        "agrees"
+      ],
+      [
+        "osm-23828290-106914da7095e597",
+        "kept",
+        "keep",
+        "on the built block between Calle della Palada and Calle Longo",
+        "agrees"
+      ],
+      [
+        "osm-20804210-40386016652afce8",
+        "retired by I7",
+        "retire",
+        "in the water off the south shore below a formal garden",
+        "agrees"
+      ],
+      [
+        "osm-23758100-f7728fc9ff1340af",
+        "retired by I7",
+        "retire",
+        "mostly in the water off the south shore, its north tip at the corner of a built block",
+        "agrees (53% beyond the tolerance)"
+      ],
+      [
+        "osm-1388413220-2fc1d0ef5c77900d",
+        "retired by I7",
+        "retire",
+        "on garden beds by the south shore",
+        "agrees"
+      ]
+    ],
+    "result": "All 24 agree: the 12 retired outlines lie on Ughi’s water, rios or gardens, and the 12 kept ones on built ground or within 20 m of it (three of them 35–46% beyond the tolerance). The ground this draw covers also holds the four outlines in bakeCorrections, which a full pass over every kept outline found, not the draw."
+  },
+  "visual": {
+    "cameras": [
+      "giudecca-c1729-overview",
+      "giudecca-c1729-boundary",
+      "il-redentore-c1729-first",
+      "il-redentore-c1729-second",
+      "il-redentore-c1729-third"
+    ],
+    "closerViews": "The Zitelle from the canal (12.3391, 45.4272, z18, pitch 60, bearing 170) and from above (12.3391, 45.4269, z17.9, pitch 5), the south-west shore (12.3205, 45.4236, z16.9, pitch 50), the south shore (12.3270, 45.4234, z17.2, pitch 50), the Croce mouth (12.3337, 45.4236, z17.4, pitch 50), the south-east shore (12.3362, 45.4225, z17.2, pitch 55) and the eastern tip (12.3405, 45.4262, z17, pitch 50, bearing 200)",
+    "result": "The south-west, south and Croce-mouth shores carry no wall in Ughi’s water, and the eastern gardens are open. From the canal the Zitelle church body rises over the hospice wings, with the drum above it, both flat-capped; from above they read as a square block with the drum’s circle inside. The four outlines at the mouth of the Rio del Ponte Longo stand on the modern bank, so they do not float; their failure is their grade and card. No floating or water-borne geometry, double roof or missing landmark was seen.",
+    "screenshotsCommitted": false
+  },
+  "visibleErrors": 0,
+  "verdict": "corrections-required",
+  "followUps": [
+    {
+      "blocking": false,
+      "ids": [
+        "giudecca-zitelle-church-body-ctrn-2813552",
+        "giudecca-zitelle-dome-drum-ctrn-2813380"
+      ],
+      "en": "scripts/giudecca-period-mask.py no longer reproduces the shipped mask on the I7 tiles. Its walls() now takes in the two Zitelle CTRN volumes. As Ughi draws the church, the body retires (51% beyond 20 m); on its site it stays. So a rerun would add zitelleUnsettled and a position-and-footprint D grade record for a surveyed landmark volume. Every stock decision still reproduces. Leave the giudecca-zitelle- volumes out of the mask’s population, as the modern structures are listed apart, and say so in docs/period-city.md.",
+      "it": "scripts/giudecca-period-mask.py non riproduce più la maschera pubblicata sulle tessere I7. La sua walls() ora include i due volumi CTRN delle Zitelle. Con la chiesa dove la disegna Ughi il corpo viene ritirato (51% oltre i 20 m); al suo sito resta. Una nuova esecuzione aggiungerebbe quindi zitelleUnsettled e una scheda con posizione e sagoma D per un volume rilevato di un monumento. Tutte le decisioni sulle sagome restano riprodotte. I volumi giudecca-zitelle- vanno esclusi dalla popolazione della maschera, come le strutture moderne elencate a parte, e va detto in docs/period-city.md."
+    }
+  ],
+  "checksRun": [
+    "At b3fd52ba, before any edit: `npm run lint` and `npm run typecheck` clean, `npm test` 830 pass, 0 fail, `npm run build` passes.",
+    "Walls of public/city/tiles decoded at z16 with all their properties (@mapbox/vector-tile), for the Giudecca box 12.3045–12.3475° E, 45.420–45.432° N, and assigned to the Giudecca as scripts/giudecca-period-mask.py assigns them.",
+    "Every Giudecca change of bake-i7-corrections.json, entries[20] (giudecca-mask) and entries[21] (giudecca-zitelle), compared with the tiles: 101 wall–editions, no mismatch in presence, height, height source, grades or record. All 707 retirements of data/period-city/giudecca-period-mask.json and giudecca-plan-retirements.json are absent from their editions, and the 12 gradeRecords match the tile grades.",
+    "main() of scripts/giudecca-period-mask.py run without writing (uv, shapely 2.2.0, pillow 12.0.0, numpy 2.3.5, scipy 1.16.3) on the export that scripts/giudecca-unmasked-walls.py rebuilds from the I7 tiles and the I7 mask. Every retirement and stock decision of the shipped mask reproduces; the only difference is the two CTRN volumes entering the population (followUps).",
+    "`uv run` Python over public/maps/v1/c1729 at z16 through the mask’s registration for the seeded draw RC7-GIU-I7-2026-11-30; the east-registration sensitivity tests (the dual reading and the along-shore slide) and the test of every kept outline against WATER and the traced LAND, on the same rebuilt export.",
+    "The c. 1886 (public/maps/v1/c1886) and 1846 (public/maps/v1/1846) plans resampled into the mask’s ground frame through its registrations to compare the east stretch and read the off-sheet outlines; de’ Barbari’s view read from public/prints/1500-v1 at zoom 12 along both Giudecca stretches.",
+    "ARPAV CTRN v_edifici queried on 30 November 2026 with the request of data/period-city/zitelle-ctrn.json and a wider box; footprints compared with the packet and the tiles in Shapely. FAI and Palladio Museum pages opened for the dates.",
+    "Reader cards rendered with featureCard (src/review-reader.js) in Node from the shipped tile properties, in English and Italian, for the Zitelle volumes, the Zitelle outline and every wall graded D by F-GIU2.",
+    "scripts/review-cameras.mjs generateReviewGallery with the plan filtered to the Giudecca and Il Redentore in the eight city editions, plus seven close views per edition (96 images), on a local release build of b3fd52ba in Chrome at 1280×800.",
+    "Rebased on origin/main at 1002fcd9 before opening the PR: the commits since b3fd52ba add other districts’ re-checks after I7 and a Santa Maria della Fava citation in src/pipeline-evidence.js, change no Giudecca tile, mask or bake input, and the cards this record quotes render the same.",
+    "On the re-check branch rebased on 37cc9bae, which adds only these eight records, in their final text: `npm run lint` and `npm run typecheck` clean, `npm test` 832 pass, 0 fail, `npm run build` passes, and `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/giudecca-1913-audit.spec.js` 8 passed."
+  ],
+  "sourcesOpened": [
+    "https://gaia.arpa.veneto.it/geoserver/wms?service=WMS&version=1.1.1&request=GetFeatureInfo&layers=geonode%3Av_edifici&query_layers=geonode%3Av_edifici&srs=EPSG%3A4326&bbox=12.33830%2C45.42620%2C12.34000%2C45.42740&width=256&height=256&x=128&y=128&buffer=60&format=image%2Fpng&info_format=application%2Fjson&feature_count=60",
+    "https://gaia.arpa.veneto.it/geoserver/wms?service=WMS&version=1.1.1&request=GetFeatureInfo&layers=geonode%3Av_edifici&query_layers=geonode%3Av_edifici&srs=EPSG%3A4326&bbox=12.33800%2C45.42590%2C12.34030%2C45.42770&width=256&height=256&x=128&y=128&buffer=128&format=image%2Fpng&info_format=application%2Fjson&feature_count=200",
+    "https://fondoambiente.it/luoghi/chiesa-di-santa-maria-della-presentazione-detta-delle-zitelle",
+    "https://mediateca.palladiomuseum.org/palladio/opera.php?id=10"
+  ],
+  "bakeCorrections": [
+    {
+      "cause": "giudecca-mask-ughi-rio-tolerance",
+      "ids": [
+        "osm-19269850-89fd4452a691287d",
+        "osm-23828290-108befcf8539f3ab",
+        "osm-23828290-8b72f994b5325b2b",
+        "osm-23828290-abeec0aff2a0f53b"
+      ],
+      "editions": [
+        "c1729"
+      ],
+      "attribute": "position, footprint",
+      "finding": "Kept at position and footprint C with the generic card in c. 1729. Each lies wholly inside the reach of the Rio del Ponte Longo that F-GIU2 traces as water, near its mouth. The 20 m tolerance keeps it only because the built block across the rio lies within 20 m. On the modern rio’s line, which runs 15–20 m west of Ughi’s, they stand on the garden of the east bank, and the 1846 plan shows garden there. No reading of Ughi shows a building.",
+      "change": "In scripts/giudecca-period-mask.py, give an outline that the tolerance keeps with all of it inside WATER position and footprint D in 1500 and c. 1729. Its card gives Ughi’s reading: in the engraved Rio del Ponte Longo near its mouth, which Ughi draws 15–20 m east of the modern rio, so on the modern line on the garden of the east bank, with the 1846 garden. UGHI_READINGS does this for osm-20804210-adb0b681dc0b386f. Alternatively retire them on that reading. Then re-bake and re-check these four in both editions.",
+      "blocking": true,
+      "owner": "F-GIU"
+    },
+    {
+      "cause": "giudecca-zitelle-cards",
+      "ids": [
+        "giudecca-zitelle-church-body-ctrn-2813552",
+        "giudecca-zitelle-dome-drum-ctrn-2813380",
+        "osm-19269850-175f98d4d669b13d"
+      ],
+      "editions": [
+        "c1729"
+      ],
+      "attribute": "roof, appearance, date (card text)",
+      "finding": "In c. 1729 the roof rows of the Zitelle church body, the drum and the outline credit FAI with describing a dome with a lantern; FAI’s page describes the central dome and never mentions a lantern. The volumes’ Appearance rows give no basis for their grade C, and their Date rows omit the 1581–1588 construction dates, which appear only in the dated-change list, because records z0 and z1 carry only a roof note. Their Italian note doubles a phrase and writes decimal points, and their heading reads “Ordinary buildings”.",
+      "change": "In zitelle_volumes (scripts/city-geography.py) and in the outline’s roof note in GRADES (scripts/giudecca-period-mask.py), keep FAI for the central dome only and cite the lantern only to a source that shows it. Give the volumes appearance and date notes as the outline’s record does: the period palette, C, and 1581–1588 from the Palladio Museum and FAI, secondary accounts, C. Write the Italian part names without the doubled phrase and with decimal commas. Add a form label for the survey kind in src/pipeline-evidence.js. Then re-bake the card text and re-check these three walls. No grade changes.",
+      "blocking": true,
+      "owner": "coordinator (next bake)"
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final re-check after I7 · Giudecca (Claude)",
+    "date": "2026-11-30",
+    "note": {
+      "en": "I7 applies F-GIU2’s mask: the 14 outlines the re-check after I5 found on Ughi’s south-shore water are gone, a seeded draw of 24 outlines agrees with the mask, and the Zitelle 153 m off its site is Ughi’s own drawing error, which changes no stock-outline decision. Four outlines that the re-traced Rio del Ponte Longo leaves wholly in Ughi’s water still stand at C with the generic card, kept only because the built block across the rio lies within 20 m, and need position and footprint D with a card, or retirement. The new Zitelle church body and drum match their CTRN records, but the Zitelle cards credit FAI with a lantern its page does not mention and give no basis for the volumes’ appearance grade; both items need a re-bake.",
+      "it": "I7 applica la maschera di F-GIU2: le 14 sagome che la riverifica dopo I5 ha trovato sull’acqua della riva meridionale di Ughi non ci sono più, un’estrazione con seme di 24 sagome concorda con la maschera, e le Zitelle a 153 m dal loro sito sono un errore di disegno di Ughi, che non cambia alcuna decisione sulle sagome. Quattro sagome che il rio del Ponte Longo ritracciato lascia per intero nell’acqua di Ughi restano di grado C con la scheda generica, mantenute solo perché il blocco costruito oltre il rio è entro 20 m, e richiedono posizione e sagoma D con una scheda, o il ritiro. Il nuovo corpo della chiesa e il tamburo delle Zitelle corrispondono ai loro record CTRN, ma le schede delle Zitelle attribuiscono al FAI una lanterna che la sua pagina non nomina e non danno il fondamento del grado di aspetto dei volumi; entrambi i punti richiedono una nuova elaborazione."
+    },
+    "record": "/reviews/district-audits/giudecca-c1729-independent-final-recheck-i7.json"
+  }
+}
