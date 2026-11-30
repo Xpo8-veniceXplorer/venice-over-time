@@ -1,0 +1,2596 @@
+{
+ "schema": "bake-outcome/1",
+ "id": "bake-i6-corrections",
+ "kind": "bake-outcome",
+ "base": "4b93ebd81162520a5d6bfe1276d5f7472f32362b",
+ "note": {
+  "en": "Outcome of the I6 city bake: the San Marco 1500 re-check after I5 (bakeCorrections[0]), the follow-up re-check after I5 (bakeCorrections[0]), the same rule applied citywide to every church, scuola, convent church and bell tower that the bake carried back in its present form to an edition from 1500 to 1913, and the Giudecca pool wall of the re-checks after I5. Each entry names its source and index, its cause and its outcome, and each changed wall as [id, editions, before, after]. A before or after value gives the wall height in metres, its height_source and its six grades in the order position, footprint, height, roof, appearance, date, with the evidence key and any tagged roof; absent means the wall draws nothing in that edition. cases gives each construction event, its treatment by edition and the rows and walls it changes; holds lists every church or tower checked that needs no change, with the reason; perRow lists the changed walls by row for the re-checks; reopened lists the rows that were accepted and now change. renumbered counts, by key prefix, the wall–editions whose evidence key changed only because records were added. Before values come from a bake of main’s code, which reproduces the tiles committed on main byte for byte.",
+  "it": "Esito della rielaborazione della città I6: la riverifica di San Marco 1500 dopo I5 (bakeCorrections[0]), la riverifica dei seguiti dopo I5 (bakeCorrections[0]), la stessa regola applicata a tutta la città per ogni chiesa, scuola, chiesa conventuale e campanile che l’elaborazione riportava nella forma attuale a un’edizione dal 1500 al 1913, e il muro della piscina della Giudecca delle riverifiche dopo I5. Ogni voce indica la fonte e l’indice, la causa e l’esito, e ogni muro modificato come [id, edizioni, prima, dopo]. Un valore prima o dopo dà l’altezza del muro in metri, la sua height_source e i sei gradi nell’ordine posizione, sagoma, altezza, copertura, aspetto, data, con la chiave delle evidenze e l’eventuale tetto indicato; absent significa che il muro non è disegnato in quell’edizione. cases dà ogni evento di costruzione, il trattamento per edizione e le sezioni e i muri che cambia; holds elenca ogni chiesa o campanile verificato che non richiede modifiche, con il motivo; perRow elenca i muri modificati per sezione per le riverifiche; reopened elenca le sezioni accettate che ora cambiano. renumbered conta, per prefisso, le coppie muro–edizione la cui chiave è cambiata solo perché sono stati aggiunti record. I valori prima vengono da un’elaborazione del codice di main, che riproduce byte per byte le tessere di main."
+ },
+ "bake": {
+  "chain": [
+   "scripts.period_city.parcels_1846",
+   "scripts.period_city.blocks",
+   "scripts.period_city.medieval_canals",
+   "scripts.period_city.medieval_blocks",
+   "scripts.period_city.modern",
+   "scripts/city-geography.py --keep-buildings",
+   "scripts/roofscape-build.py",
+   "scripts/shore-tiles.mjs",
+   "scripts/period-city-draws.mjs",
+   "scripts/listed-facade-exposure.mjs --write"
+  ],
+  "python": "3.13, shapely 2.2.0, pyproj 3.8.0, -B"
+ },
+ "causes": {
+  "church-rebuilds": "A church, tower, scuola or monument part that the bake would carry back in its present form to an edition before its dated construction or rebuilding (data/period-city/events.json) stands as the earlier church at 9 m, the nave eaves of the atlas church type, graded C; stands in at its present height with height D; or is left out, with the edition’s 1808 roof units kept off its footprint (data/period-city/church-rebuilds.json; scripts/period_city/bake.py, Carryback.kind and Carryback.earlier). Kept walls, bell towers listed under keep, and the editions after each event are unchanged.",
+  "giudecca-pool-wall": "A wall whose outline is an OpenStreetMap swimming pool is not drawn as a building (scripts/city-geography.py, SWIMMING_POOLS).",
+  "lost-buildings-untraced": "A lost building with no traced footprint."
+ },
+ "entries": [
+  {
+   "source": "public/reviews/district-audits/san-marco-1500-independent-final-recheck-i5.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "church-rebuilds",
+   "outcome": "applied",
+   "detail": "Every part of both present churches that the bake carried back to 1500 now stands at 9 m, the nave eaves of the atlas church type, graded C, as the earlier church, with a card that says what stood there and what replaced it: San Moisè’s west-front crown, east end and north-east part, and San Fantin’s west part, two side parts, chancel part and raised dome top, beside the nave and the body that I5 had lowered. Their events, san-moise-rebuilt (1632–1668) and san-fantin-rebuilt (1507–1564), cite the Italian Wikipedia revisions. San Moisè’s bell tower, which the 1632 rebuilding spared, is not among the stock outlines in any edition.",
+   "changes": [
+    [
+     "osm-1388025550-c18bd917c55a731f",
+     "1500",
+     "9 m period-city-persisted CCCCCC c6",
+     "9 m period-city-event CCCCCC e11"
+    ],
+    [
+     "osm-20658830-e4c9f9549f2dee86",
+     "1500",
+     "20 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e11"
+    ],
+    [
+     "osm-23733090-908df9b0b49c7bc1",
+     "1500",
+     "12.59 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e11"
+    ],
+    [
+     "osm-8134032532-09f6cd997ab59d05",
+     "1500",
+     "26 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e11"
+    ],
+    [
+     "osm-1388006700-1e515ed130c061b1",
+     "1500",
+     "17 m period-city-persisted CCCCCC c2 (gable roof 1.0 m)",
+     "9 m period-city-event CCCCCC e5"
+    ],
+    [
+     "osm-1388006700-9261f844c53d17e2",
+     "1500",
+     "14.92 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e5"
+    ],
+    [
+     "osm-20658830-6233f76d6269df18",
+     "1500",
+     "11.7 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e5"
+    ],
+    [
+     "osm-20658830-86ea6a13a786cba9",
+     "1500",
+     "16.95 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e5"
+    ],
+    [
+     "osm-21069800-8400ab0c3f7a4b62",
+     "1500",
+     "9 m period-city-persisted CCCCCC c15",
+     "9 m period-city-event CCCCCC e5"
+    ],
+    [
+     "osm-8134186892-3a828ee0f0113413",
+     "1500",
+     "21 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e5"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/i5-followups-recheck.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "church-rebuilds",
+   "outcome": "applied",
+   "detail": "San Giorgio dei Greci (1539–1577) and the Pietà (1745–1760) are not drawn before their dates, and the 1808 roof units stay off their footprints. Sant’Antonin’s 1500 church is the earlier Gothic church at 9 m (C), and its 30 m part, the bell tower completed in 1750, stands in for the earlier tower with height D in 1500 and c. 1729.",
+   "changes": [
+    [
+     "osm-1388008450-59c22f88965268a4",
+     "1500",
+     "18 m period-city-persisted CCCCCC c3 (gable roof 3.0 m)",
+     "absent"
+    ],
+    [
+     "osm-8146217882-06325432c85e1012",
+     "1500",
+     "28 m period-city-persisted CCCCCC c1",
+     "absent"
+    ],
+    [
+     "osm-19269730-2195750615238f49",
+     "1500",
+     "8.26 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e24"
+    ],
+    [
+     "osm-8146268370-0d807a15524e6f1a",
+     "1500",
+     "8.83 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e24"
+    ],
+    [
+     "osm-8146268370-efcb2c4c6a788de1",
+     "1500",
+     "15.5 m period-city-persisted CCCCCC c18 (hip roof 0.5 m)",
+     "9 m period-city-event CCCCCC e24"
+    ],
+    [
+     "osm-4308969490-7e4b023a247566f0",
+     "1500–c1729",
+     "30 m period-city-persisted CCCCCC c1",
+     "30 m period-city-event CDDDDC e35"
+    ],
+    [
+     "osm-1388025550-1bf96009963acad7",
+     "1500–c1729",
+     "23 m period-city-persisted CCCCCC c4",
+     "absent"
+    ],
+    [
+     "osm-176512910-bf6d2e6eb798252d",
+     "1500–c1729",
+     "20 m period-city-persisted CCCCCC c10 (gable roof 5.0 m)",
+     "absent"
+    ],
+    [
+     "osm-19270180-0c0595aa70623ce8",
+     "1500–c1729",
+     "24 m period-city-persisted CCCCCC c1",
+     "absent"
+    ],
+    [
+     "osm-8147253520-8a90301a449e7f14",
+     "1500–c1729",
+     "23 m period-city-persisted CCCCCC c1",
+     "absent"
+    ],
+    [
+     "osm-8147253520-a9faac01ad3dbda2",
+     "1500–c1729",
+     "17.9 m period-city-persisted CCCCCC c0",
+     "absent"
+    ]
+   ]
+  },
+  {
+   "source": "Coordinator, 29 November 2026: the same rule citywide for every church, scuola, convent church and bell tower from 1500 to 1913",
+   "entry": "citywide sweep",
+   "cause": "church-rebuilds",
+   "outcome": "applied",
+   "detail": "Every other church, tower and scuola that the bake carried back in its present form to an edition before its dated construction or rebuilding, by event (see cases); the cases that hold are listed under holds.",
+   "changes": [
+    [
+     "osm-1388438570-08f92d28b0e6a782",
+     "1500",
+     "13.68 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e17"
+    ],
+    [
+     "osm-1388438570-a80649499bea3733",
+     "1500",
+     "13.68 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e17"
+    ],
+    [
+     "osm-1388438570-ec16f7a33c05ef6b",
+     "1500",
+     "13.68 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e17"
+    ],
+    [
+     "osm-23758210-03849a2de467bf7d",
+     "1500",
+     "28.82 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e17"
+    ],
+    [
+     "osm-23758210-8fcc7be92bcb35df",
+     "1500",
+     "13.68 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e17"
+    ],
+    [
+     "osm-42141070-0617661db22f3215",
+     "1500",
+     "22 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e17"
+    ],
+    [
+     "osm-42141070-0b69f7141a6ec391",
+     "1500",
+     "22 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e17"
+    ],
+    [
+     "osm-42141070-b183cf376b965c97",
+     "1500",
+     "22 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e17"
+    ],
+    [
+     "osm-42141070-c54ee043a87d54bd",
+     "1500",
+     "20.76 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e17"
+    ],
+    [
+     "osm-560545670-69cd943b6331cc0b",
+     "1500",
+     "13.92 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e17"
+    ],
+    [
+     "osm-8180401322-029202a202400220",
+     "1500",
+     "46 m period-city-persisted CCCCCC c4",
+     "46 m period-city-event CDDDDC e41"
+    ],
+    [
+     "osm-18047380-e799633a24a37e40",
+     "1500",
+     "11.12 m period-city-persisted CCCCCC c0",
+     "absent"
+    ],
+    [
+     "osm-1388006700-01534c03730679b8",
+     "1500–c1729",
+     "13.68 m period-city-persisted CCCCCC c0",
+     "absent"
+    ],
+    [
+     "osm-1388006700-c4062ad48b74eeee",
+     "1500–c1729",
+     "13.68 m period-city-persisted CCCCCC c0",
+     "absent"
+    ],
+    [
+     "osm-176512910-fc945a958ad8ede7",
+     "1500–c1729",
+     "25 m period-city-persisted CCCCCC c1",
+     "absent"
+    ],
+    [
+     "osm-19270180-100e3be1f8e4deff",
+     "1500–c1729",
+     "24 m period-city-persisted CCCCCC c1",
+     "absent"
+    ],
+    [
+     "osm-19270180-60d6d8401cc9d848",
+     "1500–c1729",
+     "22.35 m period-city-persisted CCCCCC c8",
+     "absent"
+    ],
+    [
+     "osm-19270180-6b6b158893c1a3d4",
+     "1500–c1729",
+     "24 m period-city-persisted CCCCCC c1",
+     "absent"
+    ],
+    [
+     "osm-19270180-ad465e21f5083172",
+     "1500–c1729",
+     "22.49 m period-city-persisted CCCCCC c0",
+     "absent"
+    ],
+    [
+     "osm-19270180-bbe5a18885c1b735",
+     "1500–c1729",
+     "24 m period-city-persisted CCCCCC c1",
+     "absent"
+    ],
+    [
+     "osm-19270180-f8fcbad13acb8e48",
+     "1500–c1729",
+     "24 m period-city-persisted CCCCCC c1",
+     "absent"
+    ],
+    [
+     "osm-19270180-fdbaaa04444e2b1c",
+     "1500–c1729",
+     "24 m period-city-persisted CCCCCC c1",
+     "absent"
+    ],
+    [
+     "osm-4310035210-6881c5498d26d78f",
+     "1500–c1729",
+     "30 m period-city-persisted CCCCCC c1",
+     "absent"
+    ],
+    [
+     "osm-1388003650-daa1096e909e5f63",
+     "1500–c1729",
+     "9 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e3"
+    ],
+    [
+     "osm-20658830-8b825ff095c0f43f",
+     "1500–c1729",
+     "20 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e3"
+    ],
+    [
+     "osm-21069800-a32ee333138d3c06",
+     "1500–c1729",
+     "11.46 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e3"
+    ],
+    [
+     "osm-19270230-6755f1b49add9b8c",
+     "1500",
+     "13.31 m period-city-persisted CCCCCC c0",
+     "absent"
+    ],
+    [
+     "osm-4492680980-0a4ffebbfb020eaa",
+     "1500",
+     "17 m period-city-persisted CCCCCC c1",
+     "absent"
+    ],
+    [
+     "osm-1388437500-dd21cbd1034042b2",
+     "1500–c1729",
+     "20 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e16"
+    ],
+    [
+     "osm-42141070-e81d1202bd8a553a",
+     "1500–c1729",
+     "22 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e16"
+    ],
+    [
+     "osm-560545670-5f102920968e6354",
+     "1500–c1729",
+     "10.16 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e16"
+    ],
+    [
+     "osm-1388006700-23c82af9fe860342",
+     "1500–c1729",
+     "15.42 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e6"
+    ],
+    [
+     "osm-1388006700-514d81f0c66d720e",
+     "1500–c1729",
+     "21.81 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e6"
+    ],
+    [
+     "osm-1388006700-7693dc95c7ec6d5b",
+     "1500–c1729",
+     "4.47 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e6"
+    ],
+    [
+     "osm-1388006700-df78b5f6d1228953",
+     "1500–c1729",
+     "18 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e6"
+    ],
+    [
+     "osm-19270180-df9239d4917c6bc9",
+     "1500–c1729",
+     "24 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e6"
+    ],
+    [
+     "osm-19270040-0a2480f3a408ed53",
+     "1500",
+     "12 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e28"
+    ],
+    [
+     "osm-23733090-f7581f902bafbea2",
+     "1500",
+     "14.14 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e28"
+    ],
+    [
+     "osm-19269730-1c789dc784a60408",
+     "1500",
+     "13.68 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e23"
+    ],
+    [
+     "osm-8148715072-00bd6c47ff5b96f4",
+     "1500",
+     "75 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e40"
+    ],
+    [
+     "osm-19270180-05d198e5baca1903",
+     "1500",
+     "24 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e29"
+    ],
+    [
+     "osm-20658830-9ee7c5e5dddcbdc8",
+     "1500",
+     "11.58 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e29"
+    ],
+    [
+     "osm-20717560-6f1ee1e060f70ed5",
+     "1500",
+     "16.81 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e29"
+    ],
+    [
+     "osm-66393180-2fd0bdf890b6ba8a",
+     "1500",
+     "11.91 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e29"
+    ],
+    [
+     "osm-8201913272-c7f36ff22039708b",
+     "1500",
+     "20 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e42"
+    ],
+    [
+     "osm-19269730-d674a23deaa554a0",
+     "1500",
+     "6.01 m period-city-persisted CCCCCC c0",
+     "absent"
+    ],
+    [
+     "osm-1388438570-094b99d10c83be2b",
+     "1500–c1729",
+     "11.46 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e18"
+    ],
+    [
+     "osm-1388438570-9e09b6bef728d926",
+     "1500–c1729",
+     "9.28 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e18"
+    ],
+    [
+     "osm-1388438570-a4492a8291ce3a87",
+     "1500–c1729",
+     "16.54 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e18"
+    ],
+    [
+     "osm-1388438570-f01e3d5e4d884675",
+     "1500–c1729",
+     "11.46 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e18"
+    ],
+    [
+     "osm-23757980-bff3c35153824ed4",
+     "1500–c1729",
+     "15.91 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e18"
+    ],
+    [
+     "osm-23757980-efa7dc2f3ff355a4",
+     "1500–c1729",
+     "11.46 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e18"
+    ],
+    [
+     "osm-560545670-28e159c94f7aa91f",
+     "1500–c1729",
+     "11.46 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e18"
+    ],
+    [
+     "osm-560545670-3e98f239776bc09e",
+     "1500–c1729",
+     "11.46 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e18"
+    ],
+    [
+     "osm-560545670-cb4c2e8dd4719353",
+     "1500–c1729",
+     "11.46 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e18"
+    ],
+    [
+     "osm-560545670-f6c0dd0a45244a4d",
+     "1500–c1729",
+     "11.46 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e18"
+    ],
+    [
+     "osm-8158546642-a39f496389bde33d",
+     "1500–c1729",
+     "35 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e18"
+    ],
+    [
+     "osm-8158546910-25947115b8edbbc4",
+     "1500–c1729",
+     "28 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e18"
+    ],
+    [
+     "osm-8158546910-279bbc2ac400d567",
+     "1500–c1729",
+     "28 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e18"
+    ],
+    [
+     "osm-8158546910-2ef31744a0d1f477",
+     "1500–c1729",
+     "15.12 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e18"
+    ],
+    [
+     "osm-8158546910-4ba142f332fd5cd9",
+     "1500–c1729",
+     "28 m period-city-persisted CCCCCC c4",
+     "9 m period-city-event CCCCCC e18"
+    ],
+    [
+     "osm-8158546910-6b7adfbc159847f9",
+     "1500–c1729",
+     "17.42 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e18"
+    ],
+    [
+     "osm-8158546910-70c04e93bb9a8675",
+     "1500–c1729",
+     "28 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e18"
+    ],
+    [
+     "osm-8158546910-7716514f02ce6340",
+     "1500–c1729",
+     "15.92 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e18"
+    ],
+    [
+     "osm-8158546910-d81e5ecd2cfc71ce",
+     "1500–c1729",
+     "28 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e18"
+    ],
+    [
+     "osm-23733090-e6df7a7a871ea99b",
+     "1500",
+     "9.85 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e34"
+    ],
+    [
+     "osm-1388037940-0405fc2f9fe0a4f2",
+     "1500",
+     "30 m period-city-persisted CCCCCC c1",
+     "absent"
+    ],
+    [
+     "osm-1388003650-6d4bc59b3a524acc",
+     "1500",
+     "5.78 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e2"
+    ],
+    [
+     "osm-19269990-145fcf2e24038fb4",
+     "1500",
+     "8.45 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e2"
+    ],
+    [
+     "osm-19269990-82220044770e4996",
+     "1500",
+     "11.91 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e2"
+    ],
+    [
+     "osm-21069800-541e9bfcce813cd4",
+     "1500",
+     "6.07 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e2"
+    ],
+    [
+     "osm-23733090-3425befb6244493d",
+     "1500",
+     "13.37 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e2"
+    ],
+    [
+     "osm-8147499090-531b1177c8f62fe5",
+     "1500",
+     "10.48 m period-city-persisted CCCCCC c0",
+     "absent"
+    ],
+    [
+     "osm-8147499120-a7a9c09287ac1c6b",
+     "1500",
+     "20 m period-city-persisted CCCCCC c1",
+     "absent"
+    ],
+    [
+     "osm-8201732422-076d2bbf557a21c6",
+     "1500",
+     "16.21 m period-city-persisted CCCCCC c0",
+     "absent"
+    ],
+    [
+     "osm-8201732432-fd9e7b935c08c65e",
+     "1500",
+     "17.36 m period-city-persisted CCCCCC c0",
+     "absent"
+    ],
+    [
+     "osm-1388413080-a043f9a8ad293f76",
+     "1500–c1729",
+     "12.78 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e13"
+    ],
+    [
+     "osm-560545670-ca9466a591844e30",
+     "1500–c1729",
+     "11.46 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e13"
+    ],
+    [
+     "osm-19270230-b1b74a4b85249f89",
+     "1500–c1729",
+     "14.61 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e30"
+    ],
+    [
+     "osm-20717560-100a0b6442de1661",
+     "1500–c1729",
+     "20.67 m period-city-persisted CCCCCC c8",
+     "9 m period-city-event CCCCCC e30"
+    ],
+    [
+     "osm-4492680980-958ec7d4c8699d94",
+     "1500–c1729",
+     "10.85 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e30"
+    ],
+    [
+     "osm-8145948922-b8f40a98ecf9bc86",
+     "1500",
+     "31 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e39"
+    ],
+    [
+     "osm-18041640-5b88d0454a0644c4",
+     "1500",
+     "17.16 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e20"
+    ],
+    [
+     "osm-1388003650-eb77f12c87d9143e",
+     "1500–c1729",
+     "11.46 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e4"
+    ],
+    [
+     "osm-1388008450-6c17ff8955fed05a",
+     "1500–c1729",
+     "21 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e4"
+    ],
+    [
+     "osm-1388006700-590ac6451dbe2f15",
+     "1500",
+     "11.91 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e7"
+    ],
+    [
+     "osm-1388006700-ee54a549a634b027",
+     "1500",
+     "11.91 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e7"
+    ],
+    [
+     "osm-20658830-73ddcff09fdc446c",
+     "1500",
+     "20 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e7"
+    ],
+    [
+     "osm-8147499120-57df836c1b4c2155",
+     "1500",
+     "17.25 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e7"
+    ],
+    [
+     "osm-8147499130-7c7aa670f1d7d8ca",
+     "1500",
+     "7.96 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e7"
+    ],
+    [
+     "osm-8147499130-f7b744903fc020af",
+     "1500",
+     "11.91 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e7"
+    ],
+    [
+     "osm-20223010-153ed932481dc5ee",
+     "1500",
+     "17.3 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e32"
+    ],
+    [
+     "osm-4316137040-3c3efe51cfcd3574",
+     "1500–c1729",
+     "10.96 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e36"
+    ],
+    [
+     "osm-4486533400-7e6c3c16e35cc83e",
+     "1500–c1729",
+     "15 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e36"
+    ],
+    [
+     "osm-4486533400-a563454ad451509a",
+     "1500–c1729",
+     "12.78 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e36"
+    ],
+    [
+     "osm-8134722440-14b47a711451e20b",
+     "1500–c1729",
+     "15.27 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e36"
+    ],
+    [
+     "osm-1388007300-38e0392f5765a5c9",
+     "1500",
+     "11.91 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-8147499130-17abc1c4674659db",
+     "1500",
+     "11.91 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-8147499130-5f5dc0a0beff8bd2",
+     "1500",
+     "14.91 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-8147499130-aba61966959236e3",
+     "1500",
+     "11.91 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-8147499130-b39bb5f5481dedfd",
+     "1500",
+     "11.91 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-8147499130-cae9405527fd6afc",
+     "1500",
+     "10.23 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-8147499130-dcc1a31ef1aecca2",
+     "1500",
+     "11.91 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-8149363980-283fd7a10d563034",
+     "1500",
+     "26 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-8149363980-385b6f44a7c65c63",
+     "1500",
+     "26 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-8149363980-451b611e9591629b",
+     "1500",
+     "26 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-8149363980-d1dc74175f243db3",
+     "1500",
+     "24.5 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-8149364012-4a716921fac5b7ba",
+     "1500",
+     "35 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e8"
+    ],
+    [
+     "osm-1661389262-86318e5dd1a6d2c5",
+     "1500–c1886",
+     "44 m period-city-persisted CCCCCC c1",
+     "44 m period-city-event CCDDDC e19"
+    ],
+    [
+     "osm-1388003532-eb887f1b7c9bbaba",
+     "1500",
+     "23.26 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e0"
+    ],
+    [
+     "osm-1388413080-e3f38b66f8968a85",
+     "1500",
+     "16 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e14"
+    ],
+    [
+     "osm-1388414470-2015d24e14f4f43e",
+     "1500",
+     "9 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e14"
+    ],
+    [
+     "osm-1388414470-80e08a8fde85bbe1",
+     "1500",
+     "13.68 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e14"
+    ],
+    [
+     "osm-1388414470-9af35792af106c87",
+     "1500",
+     "13.68 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e14"
+    ],
+    [
+     "osm-1388438570-1a8c5905a2afa376",
+     "1500",
+     "18.55 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e14"
+    ],
+    [
+     "osm-23757980-9e366a6097606679",
+     "1500",
+     "13.68 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e14"
+    ],
+    [
+     "osm-19269730-8ebdaa058a5d5507",
+     "1500–c1729",
+     "16.7 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e25"
+    ],
+    [
+     "osm-19269730-b5bc93b0da3a9087",
+     "1500–c1729",
+     "11.03 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e25"
+    ],
+    [
+     "osm-1388420550-93c5b0973dbe69cd",
+     "1500",
+     "5.8 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e15"
+    ],
+    [
+     "osm-23757980-591074ac5b8051e9",
+     "1500",
+     "10.64 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e15"
+    ],
+    [
+     "osm-23758130-48bcfbc2f47cf6b5",
+     "1500",
+     "13.18 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e15"
+    ],
+    [
+     "osm-560545670-2ea2b3ce36aeae39",
+     "1500",
+     "19.82 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e15"
+    ],
+    [
+     "osm-8169289030-3475f5ac0cd663f7",
+     "1500",
+     "21 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e15"
+    ],
+    [
+     "osm-8169289030-e653737ccb4af07b",
+     "1500",
+     "7.37 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e15"
+    ],
+    [
+     "osm-8169289030-f9b755a3b4829143",
+     "1500",
+     "21 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e15"
+    ],
+    [
+     "osm-1388003650-321476654c4eef72",
+     "1500",
+     "9.02 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e1"
+    ],
+    [
+     "osm-20223010-c62d79bec2b3e616",
+     "1500",
+     "26.11 m period-city-persisted CCCCCC c8",
+     "9 m period-city-event CCCCCC e1"
+    ],
+    [
+     "osm-4492680980-b207d97879233992",
+     "1500",
+     "14.81 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e37"
+    ],
+    [
+     "osm-19270230-c1337699f15b621a",
+     "1500–c1729",
+     "8.89 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e31"
+    ],
+    [
+     "osm-23733090-7343bc12bf7fc1d0",
+     "1500–c1729",
+     "14 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e31"
+    ],
+    [
+     "osm-3321261780-67d0a36116ca0a69",
+     "1500–c1729",
+     "7 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e31"
+    ],
+    [
+     "osm-1388013470-63df927853c7e429",
+     "1500",
+     "26 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e10"
+    ],
+    [
+     "osm-1388013470-63df927853c7e429",
+     "c1729",
+     "26 m period-city-persisted CCCCCC c1",
+     "absent"
+    ],
+    [
+     "osm-1692766742-295f95a20d6525f0",
+     "1500",
+     "20 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e10"
+    ],
+    [
+     "osm-1692766742-295f95a20d6525f0",
+     "c1729",
+     "20 m period-city-persisted CCCCCC c1",
+     "absent"
+    ],
+    [
+     "osm-20658830-06d47f12a1508f12",
+     "1500",
+     "28.34 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e10"
+    ],
+    [
+     "osm-20658830-06d47f12a1508f12",
+     "c1729",
+     "28.34 m period-city-persisted CCCCCC c0",
+     "absent"
+    ],
+    [
+     "osm-20658830-adc210e4c5f1d80f",
+     "1500",
+     "20 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e10"
+    ],
+    [
+     "osm-20658830-adc210e4c5f1d80f",
+     "c1729",
+     "20 m period-city-persisted CCCCCC c1",
+     "absent"
+    ],
+    [
+     "osm-8141200842-9ebf00cea4fee2e7",
+     "1500",
+     "23 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e10"
+    ],
+    [
+     "osm-8141200842-9ebf00cea4fee2e7",
+     "c1729",
+     "23 m period-city-persisted CCCCCC c1",
+     "absent"
+    ],
+    [
+     "osm-20804300-7d3ef07a4d5a1a2d",
+     "1500",
+     "11.46 m period-city-persisted CCCCCC c0",
+     "absent"
+    ],
+    [
+     "osm-20804300-dad419ab1ee74734",
+     "1500",
+     "11.46 m period-city-persisted CCCCCC c0",
+     "absent"
+    ],
+    [
+     "osm-8169289030-2780d3b7d0780a5c",
+     "1500",
+     "20.5 m period-city-persisted CCCCCC c1",
+     "absent"
+    ],
+    [
+     "osm-19269730-7d6feb2a0cfe350b",
+     "1500",
+     "30.6 m period-city-persisted CCCCCC c8",
+     "absent"
+    ],
+    [
+     "osm-1388008450-44637b01ae25cd79",
+     "1500",
+     "21 m period-city-persisted CCCCCC c1",
+     "9 m period-city-event CCCCCC e9"
+    ],
+    [
+     "osm-20717560-f593066743571ee6",
+     "1500",
+     "11.25 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e9"
+    ],
+    [
+     "osm-21069800-08cecac539e4bba6",
+     "1500",
+     "11.46 m period-city-persisted CCCCCC c0",
+     "9 m period-city-event CCCCCC e9"
+    ],
+    [
+     "osm-66393180-280d4d832f960219",
+     "1500",
+     "7.42 m period-city-persisted CCCCCC c1",
+     "7.42 m period-city-event CDDDDC e38"
+    ],
+    [
+     "osm-20716090-63ffbbdc4d1da1d7",
+     "1500–c1729",
+     "25.47 m period-city-persisted CCCCCD c5",
+     "absent"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-1997-independent-final-recheck-i5.json and giudecca-today-independent-final-recheck-i5.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "giudecca-pool-wall",
+   "outcome": "applied",
+   "detail": "The wall with the outline of OSM way 138995740 (leisure=swimming_pool) is retired in every edition with the Teatro Verde parts (scripts/city-geography.py, SWIMMING_POOLS), so the pool’s water shows in 1997 and Today. No other wall’s outline matches one of the 35 swimming pools, fountains and basins that OpenStreetMap maps in the city (IoU at least 0.5 or 80% of the wall), checked against an Overpass query of 30 November 2026. Only the Giudecca trace files and the period mask are untouched.",
+   "changes": [
+    [
+     "osm-23828290-dee668d13746eabe",
+     "1997",
+     "8.8 m period-city-1997 CCCCCC y27",
+     "absent"
+    ],
+    [
+     "osm-23828290-dee668d13746eabe",
+     "today",
+     "8.8 m period-city-today CBCCCC t23",
+     "absent"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-1500-independent-final-recheck-i5.json",
+   "entry": "bakeCorrections[1]",
+   "cause": "lost-buildings-untraced",
+   "outcome": "not-applied",
+   "detail": "Not blocking: no footprint of the Procuratie Nuove or Libreria remainders registered on the woodcut has been traced.",
+   "changes": []
+  }
+ ],
+ "cases": [
+  {
+   "event": "sant-antonin-campanile-completed",
+   "title": "Sant’Antonin bell tower completed",
+   "dates": "1750–1750",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Sant%27Antonin&oldid=149764512",
+   "treatment": {
+    "1500": "standin",
+    "c1729": "standin"
+   },
+   "rows": [
+    "castello/1500",
+    "castello/c1729"
+   ],
+   "ids": [
+    "osm-4308969490-7e4b023a247566f0"
+   ]
+  },
+  {
+   "event": "sant-antonin-rebuilt",
+   "title": "Sant’Antonin rebuilt",
+   "dates": "1650–1680",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Sant%27Antonin&oldid=149764512",
+   "treatment": {
+    "1500": "earlier"
+   },
+   "rows": [
+    "castello/1500"
+   ],
+   "ids": [
+    "osm-19269730-2195750615238f49",
+    "osm-8146268370-0d807a15524e6f1a",
+    "osm-8146268370-efcb2c4c6a788de1"
+   ]
+  },
+  {
+   "event": "san-moise-rebuilt",
+   "title": "San Moisè rebuilt in its present form",
+   "dates": "1632–1668",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Mois%C3%A8&oldid=150720917",
+   "treatment": {
+    "1500": "earlier"
+   },
+   "rows": [
+    "san-marco/1500"
+   ],
+   "ids": [
+    "osm-1388025550-c18bd917c55a731f",
+    "osm-20658830-e4c9f9549f2dee86",
+    "osm-23733090-908df9b0b49c7bc1",
+    "osm-8134032532-09f6cd997ab59d05"
+   ]
+  },
+  {
+   "event": "san-fantin-rebuilt",
+   "title": "San Fantin rebuilt",
+   "dates": "1507–1564",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Fantin&oldid=142550991",
+   "treatment": {
+    "1500": "earlier"
+   },
+   "rows": [
+    "san-marco/1500"
+   ],
+   "ids": [
+    "osm-1388006700-1e515ed130c061b1",
+    "osm-1388006700-9261f844c53d17e2",
+    "osm-20658830-6233f76d6269df18",
+    "osm-20658830-86ea6a13a786cba9",
+    "osm-21069800-8400ab0c3f7a4b62",
+    "osm-8134186892-3a828ee0f0113413"
+   ]
+  },
+  {
+   "event": "pieta-church-built",
+   "title": "Santa Maria della Pietà built",
+   "dates": "1745–1760",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_della_Piet%C3%A0_(Venezia)&oldid=143877905",
+   "treatment": {
+    "1500": "omitted",
+    "c1729": "omitted"
+   },
+   "rows": [
+    "castello/1500",
+    "castello/c1729"
+   ],
+   "ids": [
+    "osm-1388025550-1bf96009963acad7",
+    "osm-176512910-bf6d2e6eb798252d",
+    "osm-19270180-0c0595aa70623ce8",
+    "osm-8147253520-8a90301a449e7f14",
+    "osm-8147253520-a9faac01ad3dbda2"
+   ]
+  },
+  {
+   "event": "san-giorgio-dei-greci-built",
+   "title": "San Giorgio dei Greci built",
+   "dates": "1539–1577",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Giorgio_dei_Greci&oldid=152557800",
+   "treatment": {
+    "1500": "omitted"
+   },
+   "rows": [
+    "castello/1500"
+   ],
+   "ids": [
+    "osm-1388008450-59c22f88965268a4",
+    "osm-8146217882-06325432c85e1012"
+   ]
+  },
+  {
+   "event": "gesuati-church-built",
+   "title": "Santa Maria del Rosario (the Gesuati) built",
+   "dates": "1724–1736",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_dei_Gesuati&oldid=153269677",
+   "treatment": {
+    "1500": "omitted",
+    "c1729": "omitted"
+   },
+   "rows": [
+    "dorsoduro/1500",
+    "dorsoduro/c1729"
+   ],
+   "ids": [
+    "osm-1388006700-01534c03730679b8",
+    "osm-1388006700-c4062ad48b74eeee",
+    "osm-176512910-fc945a958ad8ede7",
+    "osm-19270180-100e3be1f8e4deff",
+    "osm-19270180-60d6d8401cc9d848",
+    "osm-19270180-6b6b158893c1a3d4",
+    "osm-19270180-ad465e21f5083172",
+    "osm-19270180-bbe5a18885c1b735",
+    "osm-19270180-f8fcbad13acb8e48",
+    "osm-19270180-fdbaaa04444e2b1c",
+    "osm-4310035210-6881c5498d26d78f"
+   ]
+  },
+  {
+   "event": "santi-apostoli-rebuilt",
+   "title": "Santi Apostoli rebuilt",
+   "dates": "1575–1575",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_dei_Santi_Apostoli_(Venezia)&oldid=141219490",
+   "treatment": {
+    "1500": "earlier"
+   },
+   "rows": [
+    "cannaregio/1500"
+   ],
+   "ids": [
+    "osm-1388008450-44637b01ae25cd79",
+    "osm-20717560-f593066743571ee6",
+    "osm-21069800-08cecac539e4bba6"
+   ]
+  },
+  {
+   "event": "angelo-raffaele-rebuilt",
+   "title": "Angelo Raffaele rebuilt",
+   "dates": "1618–1639",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_dell%27Angelo_Raffaele&oldid=150206115",
+   "treatment": {
+    "1500": "earlier"
+   },
+   "rows": [
+    "dorsoduro/1500"
+   ],
+   "ids": [
+    "osm-1388438570-08f92d28b0e6a782",
+    "osm-1388438570-a80649499bea3733",
+    "osm-1388438570-ec16f7a33c05ef6b",
+    "osm-23758210-03849a2de467bf7d",
+    "osm-23758210-8fcc7be92bcb35df",
+    "osm-42141070-0617661db22f3215",
+    "osm-42141070-0b69f7141a6ec391",
+    "osm-42141070-b183cf376b965c97",
+    "osm-42141070-c54ee043a87d54bd",
+    "osm-560545670-69cd943b6331cc0b"
+   ]
+  },
+  {
+   "event": "ospedaletto-church-built",
+   "title": "Church of the Ospedaletto built",
+   "dates": "1575–1575",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_dell%27Ospedaletto&oldid=151849598",
+   "treatment": {
+    "1500": "omitted"
+   },
+   "rows": [
+    "castello/1500"
+   ],
+   "ids": [
+    "osm-19270230-6755f1b49add9b8c",
+    "osm-4492680980-0a4ffebbfb020eaa"
+   ]
+  },
+  {
+   "event": "maddalena-rebuilt",
+   "title": "La Maddalena rebuilt on a circular plan",
+   "dates": "1763–1790",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_della_Maddalena_(Venezia)&oldid=150250935",
+   "treatment": {
+    "1500": "earlier",
+    "c1729": "earlier"
+   },
+   "rows": [
+    "cannaregio/1500",
+    "cannaregio/c1729"
+   ],
+   "ids": [
+    "osm-1388003650-daa1096e909e5f63",
+    "osm-20658830-8b825ff095c0f43f",
+    "osm-21069800-a32ee333138d3c06"
+   ]
+  },
+  {
+   "event": "eremite-church-built",
+   "title": "Church of the Eremite built",
+   "dates": "1693–1694",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_delle_Eremite&oldid=138202547",
+   "treatment": {
+    "1500": "omitted"
+   },
+   "rows": [
+    "dorsoduro/1500"
+   ],
+   "ids": [
+    "osm-18047380-e799633a24a37e40"
+   ]
+  },
+  {
+   "event": "san-barnaba-rebuilt",
+   "title": "San Barnaba renewed",
+   "dates": "1749–1779",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Barnaba_(Venezia)&oldid=148008635",
+   "treatment": {
+    "1500": "earlier",
+    "c1729": "earlier"
+   },
+   "rows": [
+    "dorsoduro/1500",
+    "dorsoduro/c1729"
+   ],
+   "ids": [
+    "osm-1388437500-dd21cbd1034042b2",
+    "osm-42141070-e81d1202bd8a553a",
+    "osm-560545670-5f102920968e6354"
+   ]
+  },
+  {
+   "event": "san-bartolomeo-rebuilt",
+   "title": "San Bartolomeo enlarged",
+   "dates": "1723–1755",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Bartolomeo_(Venezia)&oldid=152659218",
+   "treatment": {
+    "1500": "earlier",
+    "c1729": "earlier"
+   },
+   "rows": [
+    "san-marco/1500",
+    "san-marco/c1729"
+   ],
+   "ids": [
+    "osm-1388006700-23c82af9fe860342",
+    "osm-1388006700-514d81f0c66d720e",
+    "osm-1388006700-7693dc95c7ec6d5b",
+    "osm-1388006700-df78b5f6d1228953",
+    "osm-19270180-df9239d4917c6bc9"
+   ]
+  },
+  {
+   "event": "san-beneto-rebuilt",
+   "title": "San Beneto rebuilt",
+   "dates": "1619–1685",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Beneto&oldid=144587567",
+   "treatment": {
+    "1500": "earlier"
+   },
+   "rows": [
+    "san-marco/1500"
+   ],
+   "ids": [
+    "osm-19270040-0a2480f3a408ed53",
+    "osm-23733090-f7581f902bafbea2"
+   ]
+  },
+  {
+   "event": "san-felice-rebuilt",
+   "title": "San Felice rebuilt",
+   "dates": "1531–1531",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Felice_(Venezia)&oldid=151728481",
+   "treatment": {
+    "1500": "earlier"
+   },
+   "rows": [
+    "cannaregio/1500"
+   ],
+   "ids": [
+    "osm-19269730-1c789dc784a60408"
+   ]
+  },
+  {
+   "event": "san-francesco-della-vigna-campanile-built",
+   "title": "San Francesco della Vigna bell tower built",
+   "dates": "1543–1581",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Francesco_della_Vigna&oldid=150537911",
+   "treatment": {
+    "1500": "earlier"
+   },
+   "rows": [
+    "castello/1500"
+   ],
+   "ids": [
+    "osm-8148715072-00bd6c47ff5b96f4"
+   ]
+  },
+  {
+   "event": "san-francesco-della-vigna-rebuilt",
+   "title": "San Francesco della Vigna rebuilt",
+   "dates": "1534–1582",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Francesco_della_Vigna&oldid=150537911",
+   "treatment": {
+    "1500": "earlier"
+   },
+   "rows": [
+    "castello/1500"
+   ],
+   "ids": [
+    "osm-19270180-05d198e5baca1903",
+    "osm-20658830-9ee7c5e5dddcbdc8",
+    "osm-20717560-6f1ee1e060f70ed5",
+    "osm-66393180-2fd0bdf890b6ba8a"
+   ]
+  },
+  {
+   "event": "san-francesco-di-paola-rebuilt",
+   "title": "San Francesco di Paola rebuilt",
+   "dates": "1588–1588",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Francesco_di_Paola_(Venezia)&oldid=143221156",
+   "treatment": {
+    "1500": "earlier"
+   },
+   "rows": [
+    "castello/1500"
+   ],
+   "ids": [
+    "osm-8201913272-c7f36ff22039708b"
+   ],
+   "keep": {
+    "osm-4101059602-c39ff7ebe8f23baa": "No source found dates the bell tower, so it keeps its own carry-back."
+   }
+  },
+  {
+   "event": "san-gallo-church-built",
+   "title": "San Gallo built",
+   "dates": "1581–1581",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Gallo_(Venezia)&oldid=148957971",
+   "treatment": {
+    "1500": "omitted"
+   },
+   "rows": [
+    "san-marco/1500"
+   ],
+   "ids": [
+    "osm-19269730-d674a23deaa554a0"
+   ]
+  },
+  {
+   "event": "san-geremia-rebuilt",
+   "title": "San Geremia rebuilt",
+   "dates": "1753–1760",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Geremia&oldid=151748361",
+   "treatment": {
+    "1500": "earlier",
+    "c1729": "earlier"
+   },
+   "rows": [
+    "cannaregio/1500",
+    "cannaregio/c1729"
+   ],
+   "ids": [
+    "osm-1388438570-094b99d10c83be2b",
+    "osm-1388438570-9e09b6bef728d926",
+    "osm-1388438570-a4492a8291ce3a87",
+    "osm-1388438570-f01e3d5e4d884675",
+    "osm-23757980-bff3c35153824ed4",
+    "osm-23757980-efa7dc2f3ff355a4",
+    "osm-560545670-28e159c94f7aa91f",
+    "osm-560545670-3e98f239776bc09e",
+    "osm-560545670-cb4c2e8dd4719353",
+    "osm-560545670-f6c0dd0a45244a4d",
+    "osm-8158546642-a39f496389bde33d",
+    "osm-8158546910-25947115b8edbbc4",
+    "osm-8158546910-279bbc2ac400d567",
+    "osm-8158546910-2ef31744a0d1f477",
+    "osm-8158546910-4ba142f332fd5cd9",
+    "osm-8158546910-6b7adfbc159847f9",
+    "osm-8158546910-70c04e93bb9a8675",
+    "osm-8158546910-7716514f02ce6340",
+    "osm-8158546910-d81e5ecd2cfc71ce"
+   ],
+   "keep": {
+    "osm-1388432942-13e83a38078f3014": "The brick bell tower, perhaps of the twelfth century, with two narrow Romanesque two-light windows at its base, predates the rebuilding, so it keeps its own carry-back."
+   }
+  },
+  {
+   "event": "san-giovanni-grisostomo-campanile-built",
+   "title": "San Giovanni Grisostomo bell tower completed",
+   "dates": "1590–1590",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Giovanni_Grisostomo&oldid=153271867",
+   "treatment": {
+    "1500": "omitted"
+   },
+   "rows": [
+    "cannaregio/1500"
+   ],
+   "ids": [
+    "osm-1388037940-0405fc2f9fe0a4f2"
+   ]
+  },
+  {
+   "event": "san-giovanni-di-malta-rebuilt",
+   "title": "San Giovanni di Malta restructured",
+   "dates": "1565–1565",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Giovanni_di_Malta_(Venezia)&oldid=152681836",
+   "treatment": {
+    "1500": "earlier"
+   },
+   "rows": [
+    "castello/1500"
+   ],
+   "ids": [
+    "osm-23733090-e6df7a7a871ea99b"
+   ]
+  },
+  {
+   "event": "san-giovanni-in-bragora-rebuilt",
+   "title": "San Giovanni in Bragora rebuilt",
+   "dates": "1475–1505",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Giovanni_in_Bragora&oldid=148950323",
+   "treatment": {
+    "1500": "earlier"
+   },
+   "rows": [
+    "castello/1500"
+   ],
+   "ids": [
+    "osm-1388003650-6d4bc59b3a524acc",
+    "osm-19269990-145fcf2e24038fb4",
+    "osm-19269990-82220044770e4996",
+    "osm-21069800-541e9bfcce813cd4",
+    "osm-23733090-3425befb6244493d"
+   ]
+  },
+  {
+   "event": "san-giuseppe-di-castello-built",
+   "title": "San Giuseppe di Castello built",
+   "dates": "1512–1525",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Giuseppe_di_Castello&oldid=127596864",
+   "treatment": {
+    "1500": "omitted"
+   },
+   "rows": [
+    "castello/1500"
+   ],
+   "ids": [
+    "osm-8147499090-531b1177c8f62fe5",
+    "osm-8147499120-a7a9c09287ac1c6b",
+    "osm-8201732422-076d2bbf557a21c6",
+    "osm-8201732432-fd9e7b935c08c65e"
+   ]
+  },
+  {
+   "event": "san-leonardo-rebuilt",
+   "title": "San Leonardo rebuilt",
+   "dates": "1794–1794",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Leonardo_(Venezia)&oldid=148874911",
+   "treatment": {
+    "1500": "earlier",
+    "c1729": "earlier"
+   },
+   "rows": [
+    "cannaregio/1500",
+    "cannaregio/c1729"
+   ],
+   "ids": [
+    "osm-1388413080-a043f9a8ad293f76",
+    "osm-560545670-ca9466a591844e30"
+   ]
+  },
+  {
+   "event": "san-lio-transformed",
+   "title": "San Lio transformed into a single hall",
+   "dates": "1783–1783",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Lio&oldid=152165739",
+   "treatment": {
+    "1500": "earlier",
+    "c1729": "earlier"
+   },
+   "rows": [
+    "castello/1500",
+    "castello/c1729"
+   ],
+   "ids": [
+    "osm-19270230-b1b74a4b85249f89",
+    "osm-20717560-100a0b6442de1661",
+    "osm-4492680980-958ec7d4c8699d94"
+   ]
+  },
+  {
+   "event": "san-lorenzo-rebuilt",
+   "title": "San Lorenzo rebuilt",
+   "dates": "1592–1602",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Lorenzo_(Venezia)&oldid=152614102",
+   "treatment": {
+    "1500": "earlier"
+   },
+   "rows": [
+    "castello/1500"
+   ],
+   "ids": [
+    "osm-8145948922-b8f40a98ecf9bc86"
+   ]
+  },
+  {
+   "event": "san-luca-rebuilt",
+   "title": "San Luca rebuilt",
+   "dates": "1550–1617",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Luca_(Venezia)&oldid=144587608",
+   "treatment": {
+    "1500": "earlier"
+   },
+   "rows": [
+    "san-marco/1500"
+   ],
+   "ids": [
+    "osm-18041640-5b88d0454a0644c4"
+   ]
+  },
+  {
+   "event": "san-marcuola-rebuilt",
+   "title": "San Marcuola rebuilt",
+   "dates": "1730–1736",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Marcuola&oldid=152761254",
+   "treatment": {
+    "1500": "earlier",
+    "c1729": "earlier"
+   },
+   "rows": [
+    "cannaregio/1500",
+    "cannaregio/c1729"
+   ],
+   "ids": [
+    "osm-1388003650-eb77f12c87d9143e",
+    "osm-1388008450-6c17ff8955fed05a"
+   ]
+  },
+  {
+   "event": "san-martino-castello-rebuilt",
+   "title": "San Martino rebuilt",
+   "dates": "1546–1546",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Martino_(Venezia%2C_Castello)&oldid=146813159",
+   "treatment": {
+    "1500": "earlier"
+   },
+   "rows": [
+    "castello/1500"
+   ],
+   "ids": [
+    "osm-1388006700-590ac6451dbe2f15",
+    "osm-1388006700-ee54a549a634b027",
+    "osm-20658830-73ddcff09fdc446c",
+    "osm-8147499120-57df836c1b4c2155",
+    "osm-8147499130-7c7aa670f1d7d8ca",
+    "osm-8147499130-f7b744903fc020af"
+   ]
+  },
+  {
+   "event": "san-marziale-rebuilt",
+   "title": "San Marziale rebuilt",
+   "dates": "1693–1721",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Marziale_(Venezia)&oldid=137180968",
+   "treatment": {
+    "1500": "earlier"
+   },
+   "rows": [
+    "cannaregio/1500"
+   ],
+   "ids": [
+    "osm-20223010-153ed932481dc5ee"
+   ]
+  },
+  {
+   "event": "san-maurizio-rebuilt",
+   "title": "San Maurizio rebuilt",
+   "dates": "1806–1818",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Maurizio_(Venezia)&oldid=148059138",
+   "treatment": {
+    "1500": "earlier",
+    "c1729": "earlier"
+   },
+   "rows": [
+    "san-marco/1500",
+    "san-marco/c1729"
+   ],
+   "ids": [
+    "osm-4316137040-3c3efe51cfcd3574",
+    "osm-4486533400-7e6c3c16e35cc83e",
+    "osm-4486533400-a563454ad451509a",
+    "osm-8134722440-14b47a711451e20b"
+   ]
+  },
+  {
+   "event": "san-pietro-di-castello-rebuilt",
+   "title": "San Pietro di Castello rebuilt",
+   "dates": "1596–1619",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Basilica_di_San_Pietro_di_Castello&oldid=153397125",
+   "treatment": {
+    "1500": "earlier"
+   },
+   "rows": [
+    "castello/1500"
+   ],
+   "ids": [
+    "osm-1388007300-38e0392f5765a5c9",
+    "osm-8147499130-17abc1c4674659db",
+    "osm-8147499130-5f5dc0a0beff8bd2",
+    "osm-8147499130-aba61966959236e3",
+    "osm-8147499130-b39bb5f5481dedfd",
+    "osm-8147499130-cae9405527fd6afc",
+    "osm-8147499130-dcc1a31ef1aecca2",
+    "osm-8149363980-283fd7a10d563034",
+    "osm-8149363980-385b6f44a7c65c63",
+    "osm-8149363980-451b611e9591629b",
+    "osm-8149363980-d1dc74175f243db3",
+    "osm-8149364012-4a716921fac5b7ba"
+   ]
+  },
+  {
+   "event": "san-salvador-campanile-completed",
+   "title": "San Salvador bell tower completed",
+   "dates": "1895–1895",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Salvador&oldid=148264495",
+   "treatment": {
+    "1500": "standin",
+    "c1729": "standin",
+    "1846": "standin",
+    "c1863": "standin",
+    "c1886": "standin"
+   },
+   "rows": [
+    "san-marco/1500",
+    "san-marco/1846",
+    "san-marco/c1729",
+    "san-marco/c1863",
+    "san-marco/c1886"
+   ],
+   "ids": [
+    "osm-1661389262-86318e5dd1a6d2c5"
+   ]
+  },
+  {
+   "event": "san-salvador-rebuilt",
+   "title": "San Salvador rebuilt",
+   "dates": "1507–1534",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Salvador&oldid=148264495",
+   "treatment": {
+    "1500": "earlier"
+   },
+   "rows": [
+    "san-marco/1500"
+   ],
+   "ids": [
+    "osm-1388003532-eb887f1b7c9bbaba"
+   ]
+  },
+  {
+   "event": "san-sebastiano-rebuilt",
+   "title": "San Sebastiano rebuilt",
+   "dates": "1506–1548",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Sebastiano_(Venezia)&oldid=149162093",
+   "treatment": {
+    "1500": "earlier"
+   },
+   "rows": [
+    "dorsoduro/1500"
+   ],
+   "ids": [
+    "osm-1388413080-e3f38b66f8968a85",
+    "osm-1388414470-2015d24e14f4f43e",
+    "osm-1388414470-80e08a8fde85bbe1",
+    "osm-1388414470-9af35792af106c87",
+    "osm-1388438570-1a8c5905a2afa376",
+    "osm-23757980-9e366a6097606679"
+   ]
+  },
+  {
+   "event": "san-silvestro-rebuilt",
+   "title": "San Silvestro rebuilt",
+   "dates": "1837–1843",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Silvestro_(Venezia)&oldid=153106103",
+   "treatment": {
+    "1500": "earlier",
+    "c1729": "earlier"
+   },
+   "rows": [
+    "san-polo/1500",
+    "san-polo/c1729"
+   ],
+   "ids": [
+    "osm-19269730-8ebdaa058a5d5507",
+    "osm-19269730-b5bc93b0da3a9087"
+   ]
+  },
+  {
+   "event": "san-trovaso-rebuilt",
+   "title": "San Trovaso rebuilt",
+   "dates": "1584–1591",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Trovaso&oldid=151325063",
+   "treatment": {
+    "1500": "earlier"
+   },
+   "rows": [
+    "dorsoduro/1500"
+   ],
+   "ids": [
+    "osm-1388420550-93c5b0973dbe69cd",
+    "osm-23757980-591074ac5b8051e9",
+    "osm-23758130-48bcfbc2f47cf6b5",
+    "osm-560545670-2ea2b3ce36aeae39",
+    "osm-8169289030-3475f5ac0cd663f7",
+    "osm-8169289030-e653737ccb4af07b",
+    "osm-8169289030-f9b755a3b4829143"
+   ]
+  },
+  {
+   "event": "san-vidal-rebuilt",
+   "title": "San Vidal rebuilt",
+   "dates": "1680–1700",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Vidal&oldid=144587554",
+   "treatment": {
+    "1500": "earlier"
+   },
+   "rows": [
+    "san-marco/1500"
+   ],
+   "ids": [
+    "osm-1388003650-321476654c4eef72",
+    "osm-20223010-c62d79bec2b3e616"
+   ]
+  },
+  {
+   "event": "san-zulian-rebuilt",
+   "title": "San Zulian rebuilt",
+   "dates": "1553–1580",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Zulian&oldid=152061750",
+   "treatment": {
+    "1500": "earlier"
+   },
+   "rows": [
+    "san-marco/1500"
+   ],
+   "ids": [
+    "osm-4492680980-b207d97879233992"
+   ]
+  },
+  {
+   "event": "santa-fosca-rebuilt",
+   "title": "Santa Fosca rebuilt",
+   "dates": "1700–1741",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Fosca_(Venezia%2C_Cannaregio)&oldid=125265108",
+   "treatment": {
+    "1500": "earlier",
+    "c1729": "earlier"
+   },
+   "rows": [
+    "cannaregio/1500",
+    "cannaregio/c1729"
+   ],
+   "ids": [
+    "osm-19270230-c1337699f15b621a",
+    "osm-23733090-7343bc12bf7fc1d0",
+    "osm-3321261780-67d0a36116ca0a69"
+   ]
+  },
+  {
+   "event": "santa-maria-della-fava-rebuilt",
+   "title": "Santa Maria della Fava rebuilt",
+   "dates": "1700–1750",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_della_Fava&oldid=152659215",
+   "treatment": {
+    "1500": "earlier",
+    "c1729": "omitted"
+   },
+   "rows": [
+    "castello/1500",
+    "castello/c1729"
+   ],
+   "ids": [
+    "osm-1388013470-63df927853c7e429",
+    "osm-1692766742-295f95a20d6525f0",
+    "osm-20658830-06d47f12a1508f12",
+    "osm-20658830-adc210e4c5f1d80f",
+    "osm-8141200842-9ebf00cea4fee2e7"
+   ]
+  },
+  {
+   "event": "santa-maria-di-nazareth-built",
+   "title": "Santa Maria di Nazareth (the Scalzi) built",
+   "dates": "1672–1705",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_di_Nazareth_(Venezia)&oldid=152048160",
+   "treatment": {
+    "1500": "omitted"
+   },
+   "rows": [
+    "cannaregio/1500"
+   ],
+   "ids": [
+    "osm-20804300-7d3ef07a4d5a1a2d",
+    "osm-20804300-dad419ab1ee74734",
+    "osm-8169289030-2780d3b7d0780a5c"
+   ]
+  },
+  {
+   "event": "carmini-campanile-rebuilt",
+   "title": "Carmini bell tower rebuilt",
+   "dates": "1676–1688",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_dei_Carmini&oldid=146654390",
+   "treatment": {
+    "1500": "standin"
+   },
+   "rows": [
+    "dorsoduro/1500"
+   ],
+   "ids": [
+    "osm-8180401322-029202a202400220"
+   ]
+  },
+  {
+   "event": "scuola-dalmata-seat-built",
+   "title": "Seat of the Scuola di San Giorgio degli Schiavoni built",
+   "dates": "1501–1552",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Scuola_di_San_Giorgio_degli_Schiavoni&oldid=153581472",
+   "treatment": {
+    "1500": "standin"
+   },
+   "rows": [
+    "castello/1500"
+   ],
+   "ids": [
+    "osm-66393180-280d4d832f960219"
+   ]
+  },
+  {
+   "event": "torre-di-porta-nuova-built",
+   "title": "Torre di Porta Nuova built",
+   "dates": "1809–1815",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Arsenale_di_Venezia&oldid=152898548",
+   "treatment": {
+    "1500": "omitted",
+    "c1729": "omitted"
+   },
+   "rows": [
+    "castello/1500",
+    "castello/c1729"
+   ],
+   "ids": [
+    "osm-20716090-63ffbbdc4d1da1d7"
+   ]
+  },
+  {
+   "event": "santa-maria-formosa-campanile-built",
+   "title": "Santa Maria Formosa bell tower built",
+   "dates": "1611–1688",
+   "dateGrade": "C",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_Formosa&oldid=151447677",
+   "treatment": {
+    "1500": "omitted"
+   },
+   "rows": [
+    "castello/1500"
+   ],
+   "ids": [
+    "osm-19269730-7d6feb2a0cfe350b"
+   ]
+  }
+ ],
+ "holds": [
+  {
+   "name": "Santi Giovanni e Paolo",
+   "osm": "way/153483298",
+   "editions": "1500–1913",
+   "reason": "The building site closed in 1343 and the church was consecrated on 14 November 1430.",
+   "source": "https://it.wikipedia.org/w/index.php?title=Basilica_dei_Santi_Giovanni_e_Paolo_(Venezia)&oldid=152541407"
+  },
+  {
+   "name": "Santa Maria Gloriosa dei Frari and its bell tower",
+   "osm": "way/138841819, way/157571079",
+   "editions": "1500–1913",
+   "reason": "The church dates from 1250–1338; a chapel was built at the foot of the bell tower in 1432–34, so the tower stood by then.",
+   "source": "https://it.wikipedia.org/w/index.php?title=Basilica_di_Santa_Maria_Gloriosa_dei_Frari&oldid=152583430"
+  },
+  {
+   "name": "Basilica di San Marco",
+   "osm": "way/138800932",
+   "editions": "1500–1913",
+   "reason": "The present basilica dates from 1063; the later works the summary runs to 1617 are its decoration, not a rebuilding.",
+   "source": "https://it.wikipedia.org/w/index.php?title=Basilica_di_San_Marco&oldid=152908769"
+  },
+  {
+   "name": "San Pietro di Castello bell tower",
+   "osm": "way/138802522",
+   "editions": "1500–1913",
+   "reason": "Begun in 1463, struck by lightning and rebuilt in 1482 by Mauro Codussi.",
+   "source": "https://it.wikipedia.org/w/index.php?title=Basilica_di_San_Pietro_di_Castello&oldid=153397125"
+  },
+  {
+   "name": "Gesuiti (Santa Maria Assunta) and its bell tower",
+   "osm": "way/138803921, way/138804232",
+   "editions": "c1729–1913",
+   "reason": "The new church was consecrated in 1728; the 1715 demolition spared the inner façade and the bell tower. The bake does not draw them in 1500.",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_dei_Gesuiti_(Venezia)&oldid=153269700"
+  },
+  {
+   "name": "San Canciano",
+   "osm": "way/138803207",
+   "editions": "1500–1913",
+   "reason": "Renewed in 1330 and consecrated on 20 May 1351; only the façade was completed early in the eighteenth century.",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Canciano_(Venezia)&oldid=147520373"
+  },
+  {
+   "name": "San Giacomo dall’Orio and its bell tower",
+   "osm": "way/138843481, way/138841821",
+   "editions": "1500–1913",
+   "reason": "Rebuilt in 1225 and altered inside in the sixteenth century; no later rebuilding of the church or tower is recorded.",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Giacomo_da_l%27Orio&oldid=138328950"
+  },
+  {
+   "name": "San Giacomo di Rialto",
+   "osm": "way/138800508",
+   "editions": "1500–c1729",
+   "reason": "A twelfth-century church consecrated in 1177, spared by the fire of 1513 and restored in 1531.",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Giacomo_di_Rialto&oldid=153496219"
+  },
+  {
+   "name": "San Giobbe and its bell tower",
+   "osm": "way/138843137, way/816637284",
+   "editions": "1500–1913",
+   "reason": "Built from 1450 and consecrated in 1493; the bell tower was finished in 1464.",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Giobbe&oldid=152116160"
+  },
+  {
+   "name": "San Giovanni Grisostomo",
+   "osm": "way/138804284",
+   "editions": "1500–c1729",
+   "reason": "Rebuilt in 1495–c. 1525, but the bake draws its parts only as walls kept at the 1500 and c. 1729 roof-unit estimates, not in the present form. Its bell tower, completed in 1590, is a case.",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Giovanni_Grisostomo&oldid=153271867"
+  },
+  {
+   "name": "San Michele in Isola",
+   "osm": "way/142022168",
+   "editions": "1500–1913",
+   "reason": "No rebuilding after 1500 is recorded; the bell tower dates from about 1456–60.",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Michele_in_Isola&oldid=152910220"
+  },
+  {
+   "name": "San Nicolò dei Mendicoli",
+   "osm": "way/138841862",
+   "editions": "1500–1913",
+   "reason": "No rebuilding after 1500 is recorded.",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Nicol%C3%B2_dei_Mendicoli&oldid=139448527"
+  },
+  {
+   "name": "San Polo",
+   "osm": "way/138842011",
+   "editions": "1500–1913",
+   "reason": "The works of 1804–39 changed the nave columns, openings and interior, not the massing.",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Polo_(Venezia)&oldid=153269450"
+  },
+  {
+   "name": "San Rocco",
+   "osm": "way/138843642",
+   "editions": "1500–1913",
+   "reason": "Inaugurated in 1494, with the dome finished by 1507, so it was in use in 1500. The 1726–32 works replaced the flat ceiling with a vault, and the façade dates from 1765–69.",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Rocco_(Venezia%2C_San_Polo)&oldid=145878685"
+  },
+  {
+   "name": "San Samuele",
+   "osm": "way/138841723",
+   "editions": "1500–1913",
+   "reason": "Restructured almost completely in 1685; the source records no rebuilding of the body.",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Samuele&oldid=141188051"
+  },
+  {
+   "name": "San Simeone Profeta",
+   "osm": "way/138841670",
+   "editions": "1500–1913",
+   "reason": "Rebuilt in stone in 1150; the interior was rebuilt early in the eighteenth century and the façade dates from 1861.",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Simeone_Profeta_(Venezia)&oldid=143994383"
+  },
+  {
+   "name": "San Zaccaria and its bell tower",
+   "osm": "way/162035005, way/138804526",
+   "editions": "1500–1913",
+   "reason": "The new church was built from 1458 to about 1490, beside the old one; no later rebuilding of the tower is recorded.",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Zaccaria&oldid=144080262"
+  },
+  {
+   "name": "Sant’Agnese",
+   "osm": "way/138842963",
+   "editions": "1500–1913",
+   "reason": "Its last intervention, in 1939, falls after 1913.",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Sant%27Agnese_(Venezia)&oldid=140587446"
+  },
+  {
+   "name": "Sant’Aponal",
+   "osm": "way/138801285",
+   "editions": "1500–1913",
+   "reason": "Rebuilt in late Gothic forms in 1450; the bell tower was built in 1407–30.",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Sant%27Aponal&oldid=150619717"
+  },
+  {
+   "name": "Santa Maria Formosa",
+   "osm": "way/138804512",
+   "editions": "1500–1913",
+   "reason": "Rebuilt by Mauro Codussi from 1492; the façades of 1542 are façades only. Its bell tower of 1611–88 is a case.",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_Formosa&oldid=151447677"
+  },
+  {
+   "name": "Santa Maria dei Carmini",
+   "osm": "way/138843914",
+   "editions": "1500–1913",
+   "reason": "Consecrated in 1348. The chancel and the two apse chapels were rebuilt in 1507–14 and the façade early in the sixteenth century; the outline keeps them, a recorded limit of the 1500 edition. Its bell tower, rebuilt in 1676–88, is a case.",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_dei_Carmini&oldid=146654390"
+  },
+  {
+   "name": "Santa Maria del Giglio",
+   "osm": "way/138800998",
+   "editions": "1500–1913",
+   "reason": "Rebuilt in 966 and 1105; the restoration of 1680 gave it its present appearance, with no rebuilding of the body recorded.",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_del_Giglio_(Venezia)&oldid=149823321"
+  },
+  {
+   "name": "Santa Maria del Pianto",
+   "osm": "way/138801532",
+   "editions": "c1729–1913",
+   "reason": "First stone in 1647, building finished in 1658, consecrated in 1687; the bake does not draw it in 1500.",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_del_Pianto_(Venezia)&oldid=152091397"
+  },
+  {
+   "name": "Santa Sofia and its bell tower",
+   "osm": "way/138801086, way/162227292",
+   "editions": "1500–1913",
+   "reason": "Restructured in 1225, the fifteenth century, 1508 and at the end of the seventeenth century, with no rebuilding of the body recorded. The nineteenth-century reduction for the Strada Nova makes the earlier church larger, not smaller, than the outline.",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Sofia_(Venezia)&oldid=133753512"
+  },
+  {
+   "name": "Santo Stefano",
+   "osm": "way/138842928",
+   "editions": "1500–1913",
+   "reason": "Rebuilt in the fourteenth century and enlarged in the fifteenth.",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santo_Stefano_(Venezia%2C_San_Marco)&oldid=148023366"
+  },
+  {
+   "name": "Madonna dell’Orto",
+   "osm": "way/142378731",
+   "editions": "1500–1913",
+   "reason": "A church of the fourteenth and fifteenth centuries, restored in 1845–69. Its bell tower, finished in 1503, is not among the stock outlines.",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_della_Madonna_dell%27Orto&oldid=150868428"
+  },
+  {
+   "name": "San Geremia bell tower",
+   "osm": "way/138843294",
+   "editions": "1500–c1729",
+   "reason": "Perhaps of the twelfth century; it keeps its carry-back beside the earlier church (keep).",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Geremia&oldid=151748361"
+  },
+  {
+   "name": "San Francesco di Paola bell tower",
+   "osm": "way/410105960",
+   "editions": "1500",
+   "reason": "No source found dates it; it keeps its carry-back (keep).",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Francesco_di_Paola_(Venezia)&oldid=143221156"
+  },
+  {
+   "name": "Existing dated events",
+   "osm": "San Simeon Piccolo, San Nicola da Tolentino, the Zitelle, San Giorgio Maggiore and its bell tower",
+   "editions": "1500–1913",
+   "reason": "Already dated by their events (bake-i2 and bake-i3 records); unchanged."
+  },
+  {
+   "name": "Churches demolished after 1808",
+   "osm": "events.json",
+   "editions": "1846–1913",
+   "reason": "Removed by their demolition events (docs/period-city-events.md, Churches demolished after 1808); not present-form carry-backs."
+  },
+  {
+   "name": "Scuole",
+   "osm": "Scuola Grande di San Rocco, San Marco, della Misericordia, dei Carmini, di San Giovanni Evangelista, di San Teodoro, della Carità",
+   "editions": "1500–1913",
+   "reason": "Not carried back as modern outlines in their present form in 1500 or c. 1729: the 1808 roof units draw them there. Only the Scuola di San Giorgio degli Schiavoni was, and it is a case."
+  },
+  {
+   "name": "San Biagio",
+   "osm": "way/138803212",
+   "editions": "as drawn",
+   "reason": "The source gives no date for a rebuilding of the present church (its summary says only “XVII secolo”). Kept as baked; a dated source is needed.",
+   "outcome": "undated",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Biagio_(Venezia)&oldid=150434783"
+  },
+  {
+   "name": "Santa Croce on the Giudecca",
+   "osm": "way/138804279",
+   "editions": "as drawn",
+   "reason": "The source gives no date for the present church. Kept as baked; a dated source is needed.",
+   "outcome": "undated",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Croce_(Venezia%2C_Giudecca)&oldid=143541699"
+  },
+  {
+   "name": "Santa Margherita and its bell tower",
+   "osm": "way/138841764, way/138842398",
+   "editions": "as drawn",
+   "reason": "The source gives no date for the present church; the bell tower, truncated in 1808, is drawn only from 1846. Kept as baked; a dated source is needed.",
+   "outcome": "undated",
+   "source": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Margherita_(Venezia)&oldid=147402886"
+  },
+  {
+   "name": "Santa Maria della Misericordia (Abbazia) bell tower",
+   "osm": "way/138802555",
+   "editions": "as drawn",
+   "reason": "No source was read for this tower. Kept as baked; a dated source is needed.",
+   "outcome": "undated"
+  },
+  {
+   "name": "Santo Stefano bell tower",
+   "osm": "way/138841364",
+   "editions": "as drawn",
+   "reason": "No source was read for this tower. Kept as baked; a dated source is needed.",
+   "outcome": "undated"
+  },
+  {
+   "name": "Oratorio di Santa Maria dell’Addolorata",
+   "osm": "way/138841333",
+   "editions": "as drawn",
+   "reason": "OpenStreetMap gives no Wikipedia or Wikidata link and no source was found. Kept as baked; a dated source is needed.",
+   "outcome": "undated"
+  }
+ ],
+ "perRow": {
+  "cannaregio/1500": [
+   "osm-1388003650-daa1096e909e5f63",
+   "osm-1388003650-eb77f12c87d9143e",
+   "osm-1388008450-44637b01ae25cd79",
+   "osm-1388008450-6c17ff8955fed05a",
+   "osm-1388037940-0405fc2f9fe0a4f2",
+   "osm-1388413080-a043f9a8ad293f76",
+   "osm-1388438570-094b99d10c83be2b",
+   "osm-1388438570-9e09b6bef728d926",
+   "osm-1388438570-a4492a8291ce3a87",
+   "osm-1388438570-f01e3d5e4d884675",
+   "osm-19269730-1c789dc784a60408",
+   "osm-19270230-c1337699f15b621a",
+   "osm-20223010-153ed932481dc5ee",
+   "osm-20658830-8b825ff095c0f43f",
+   "osm-20717560-f593066743571ee6",
+   "osm-20804300-7d3ef07a4d5a1a2d",
+   "osm-20804300-dad419ab1ee74734",
+   "osm-21069800-08cecac539e4bba6",
+   "osm-21069800-a32ee333138d3c06",
+   "osm-23733090-7343bc12bf7fc1d0",
+   "osm-23757980-bff3c35153824ed4",
+   "osm-23757980-efa7dc2f3ff355a4",
+   "osm-3321261780-67d0a36116ca0a69",
+   "osm-560545670-28e159c94f7aa91f",
+   "osm-560545670-3e98f239776bc09e",
+   "osm-560545670-ca9466a591844e30",
+   "osm-560545670-cb4c2e8dd4719353",
+   "osm-560545670-f6c0dd0a45244a4d",
+   "osm-8158546642-a39f496389bde33d",
+   "osm-8158546910-25947115b8edbbc4",
+   "osm-8158546910-279bbc2ac400d567",
+   "osm-8158546910-2ef31744a0d1f477",
+   "osm-8158546910-4ba142f332fd5cd9",
+   "osm-8158546910-6b7adfbc159847f9",
+   "osm-8158546910-70c04e93bb9a8675",
+   "osm-8158546910-7716514f02ce6340",
+   "osm-8158546910-d81e5ecd2cfc71ce",
+   "osm-8169289030-2780d3b7d0780a5c"
+  ],
+  "cannaregio/c1729": [
+   "osm-1388003650-daa1096e909e5f63",
+   "osm-1388003650-eb77f12c87d9143e",
+   "osm-1388008450-6c17ff8955fed05a",
+   "osm-1388413080-a043f9a8ad293f76",
+   "osm-1388438570-094b99d10c83be2b",
+   "osm-1388438570-9e09b6bef728d926",
+   "osm-1388438570-a4492a8291ce3a87",
+   "osm-1388438570-f01e3d5e4d884675",
+   "osm-19270230-c1337699f15b621a",
+   "osm-20658830-8b825ff095c0f43f",
+   "osm-21069800-a32ee333138d3c06",
+   "osm-23733090-7343bc12bf7fc1d0",
+   "osm-23757980-bff3c35153824ed4",
+   "osm-23757980-efa7dc2f3ff355a4",
+   "osm-3321261780-67d0a36116ca0a69",
+   "osm-560545670-28e159c94f7aa91f",
+   "osm-560545670-3e98f239776bc09e",
+   "osm-560545670-ca9466a591844e30",
+   "osm-560545670-cb4c2e8dd4719353",
+   "osm-560545670-f6c0dd0a45244a4d",
+   "osm-8158546642-a39f496389bde33d",
+   "osm-8158546910-25947115b8edbbc4",
+   "osm-8158546910-279bbc2ac400d567",
+   "osm-8158546910-2ef31744a0d1f477",
+   "osm-8158546910-4ba142f332fd5cd9",
+   "osm-8158546910-6b7adfbc159847f9",
+   "osm-8158546910-70c04e93bb9a8675",
+   "osm-8158546910-7716514f02ce6340",
+   "osm-8158546910-d81e5ecd2cfc71ce"
+  ],
+  "castello/1500": [
+   "osm-1388003650-6d4bc59b3a524acc",
+   "osm-1388006700-590ac6451dbe2f15",
+   "osm-1388006700-ee54a549a634b027",
+   "osm-1388007300-38e0392f5765a5c9",
+   "osm-1388008450-59c22f88965268a4",
+   "osm-1388013470-63df927853c7e429",
+   "osm-1388025550-1bf96009963acad7",
+   "osm-1692766742-295f95a20d6525f0",
+   "osm-176512910-bf6d2e6eb798252d",
+   "osm-19269730-2195750615238f49",
+   "osm-19269730-7d6feb2a0cfe350b",
+   "osm-19269990-145fcf2e24038fb4",
+   "osm-19269990-82220044770e4996",
+   "osm-19270180-05d198e5baca1903",
+   "osm-19270180-0c0595aa70623ce8",
+   "osm-19270230-6755f1b49add9b8c",
+   "osm-19270230-b1b74a4b85249f89",
+   "osm-20658830-06d47f12a1508f12",
+   "osm-20658830-73ddcff09fdc446c",
+   "osm-20658830-9ee7c5e5dddcbdc8",
+   "osm-20658830-adc210e4c5f1d80f",
+   "osm-20716090-63ffbbdc4d1da1d7",
+   "osm-20717560-100a0b6442de1661",
+   "osm-20717560-6f1ee1e060f70ed5",
+   "osm-21069800-541e9bfcce813cd4",
+   "osm-23733090-3425befb6244493d",
+   "osm-23733090-e6df7a7a871ea99b",
+   "osm-4308969490-7e4b023a247566f0",
+   "osm-4492680980-0a4ffebbfb020eaa",
+   "osm-4492680980-958ec7d4c8699d94",
+   "osm-66393180-280d4d832f960219",
+   "osm-66393180-2fd0bdf890b6ba8a",
+   "osm-8141200842-9ebf00cea4fee2e7",
+   "osm-8145948922-b8f40a98ecf9bc86",
+   "osm-8146217882-06325432c85e1012",
+   "osm-8146268370-0d807a15524e6f1a",
+   "osm-8146268370-efcb2c4c6a788de1",
+   "osm-8147253520-8a90301a449e7f14",
+   "osm-8147253520-a9faac01ad3dbda2",
+   "osm-8147499090-531b1177c8f62fe5",
+   "osm-8147499120-57df836c1b4c2155",
+   "osm-8147499120-a7a9c09287ac1c6b",
+   "osm-8147499130-17abc1c4674659db",
+   "osm-8147499130-5f5dc0a0beff8bd2",
+   "osm-8147499130-7c7aa670f1d7d8ca",
+   "osm-8147499130-aba61966959236e3",
+   "osm-8147499130-b39bb5f5481dedfd",
+   "osm-8147499130-cae9405527fd6afc",
+   "osm-8147499130-dcc1a31ef1aecca2",
+   "osm-8147499130-f7b744903fc020af",
+   "osm-8148715072-00bd6c47ff5b96f4",
+   "osm-8149363980-283fd7a10d563034",
+   "osm-8149363980-385b6f44a7c65c63",
+   "osm-8149363980-451b611e9591629b",
+   "osm-8149363980-d1dc74175f243db3",
+   "osm-8149364012-4a716921fac5b7ba",
+   "osm-8201732422-076d2bbf557a21c6",
+   "osm-8201732432-fd9e7b935c08c65e",
+   "osm-8201913272-c7f36ff22039708b"
+  ],
+  "castello/c1729": [
+   "osm-1388013470-63df927853c7e429",
+   "osm-1388025550-1bf96009963acad7",
+   "osm-1692766742-295f95a20d6525f0",
+   "osm-176512910-bf6d2e6eb798252d",
+   "osm-19270180-0c0595aa70623ce8",
+   "osm-19270230-b1b74a4b85249f89",
+   "osm-20658830-06d47f12a1508f12",
+   "osm-20658830-adc210e4c5f1d80f",
+   "osm-20716090-63ffbbdc4d1da1d7",
+   "osm-20717560-100a0b6442de1661",
+   "osm-4308969490-7e4b023a247566f0",
+   "osm-4492680980-958ec7d4c8699d94",
+   "osm-8141200842-9ebf00cea4fee2e7",
+   "osm-8147253520-8a90301a449e7f14",
+   "osm-8147253520-a9faac01ad3dbda2"
+  ],
+  "dorsoduro/1500": [
+   "osm-1388006700-01534c03730679b8",
+   "osm-1388006700-c4062ad48b74eeee",
+   "osm-1388413080-e3f38b66f8968a85",
+   "osm-1388414470-2015d24e14f4f43e",
+   "osm-1388414470-80e08a8fde85bbe1",
+   "osm-1388414470-9af35792af106c87",
+   "osm-1388420550-93c5b0973dbe69cd",
+   "osm-1388437500-dd21cbd1034042b2",
+   "osm-1388438570-08f92d28b0e6a782",
+   "osm-1388438570-1a8c5905a2afa376",
+   "osm-1388438570-a80649499bea3733",
+   "osm-1388438570-ec16f7a33c05ef6b",
+   "osm-176512910-fc945a958ad8ede7",
+   "osm-18047380-e799633a24a37e40",
+   "osm-19270180-100e3be1f8e4deff",
+   "osm-19270180-60d6d8401cc9d848",
+   "osm-19270180-6b6b158893c1a3d4",
+   "osm-19270180-ad465e21f5083172",
+   "osm-19270180-bbe5a18885c1b735",
+   "osm-19270180-f8fcbad13acb8e48",
+   "osm-19270180-fdbaaa04444e2b1c",
+   "osm-23757980-591074ac5b8051e9",
+   "osm-23757980-9e366a6097606679",
+   "osm-23758130-48bcfbc2f47cf6b5",
+   "osm-23758210-03849a2de467bf7d",
+   "osm-23758210-8fcc7be92bcb35df",
+   "osm-42141070-0617661db22f3215",
+   "osm-42141070-0b69f7141a6ec391",
+   "osm-42141070-b183cf376b965c97",
+   "osm-42141070-c54ee043a87d54bd",
+   "osm-42141070-e81d1202bd8a553a",
+   "osm-4310035210-6881c5498d26d78f",
+   "osm-560545670-2ea2b3ce36aeae39",
+   "osm-560545670-5f102920968e6354",
+   "osm-560545670-69cd943b6331cc0b",
+   "osm-8169289030-3475f5ac0cd663f7",
+   "osm-8169289030-e653737ccb4af07b",
+   "osm-8169289030-f9b755a3b4829143",
+   "osm-8180401322-029202a202400220"
+  ],
+  "dorsoduro/c1729": [
+   "osm-1388006700-01534c03730679b8",
+   "osm-1388006700-c4062ad48b74eeee",
+   "osm-1388437500-dd21cbd1034042b2",
+   "osm-176512910-fc945a958ad8ede7",
+   "osm-19270180-100e3be1f8e4deff",
+   "osm-19270180-60d6d8401cc9d848",
+   "osm-19270180-6b6b158893c1a3d4",
+   "osm-19270180-ad465e21f5083172",
+   "osm-19270180-bbe5a18885c1b735",
+   "osm-19270180-f8fcbad13acb8e48",
+   "osm-19270180-fdbaaa04444e2b1c",
+   "osm-42141070-e81d1202bd8a553a",
+   "osm-4310035210-6881c5498d26d78f",
+   "osm-560545670-5f102920968e6354"
+  ],
+  "giudecca/1997": [
+   "osm-23828290-dee668d13746eabe"
+  ],
+  "giudecca/today": [
+   "osm-23828290-dee668d13746eabe"
+  ],
+  "san-marco/1500": [
+   "osm-1388003532-eb887f1b7c9bbaba",
+   "osm-1388003650-321476654c4eef72",
+   "osm-1388006700-1e515ed130c061b1",
+   "osm-1388006700-23c82af9fe860342",
+   "osm-1388006700-514d81f0c66d720e",
+   "osm-1388006700-7693dc95c7ec6d5b",
+   "osm-1388006700-9261f844c53d17e2",
+   "osm-1388006700-df78b5f6d1228953",
+   "osm-1388025550-c18bd917c55a731f",
+   "osm-1661389262-86318e5dd1a6d2c5",
+   "osm-18041640-5b88d0454a0644c4",
+   "osm-19269730-d674a23deaa554a0",
+   "osm-19270040-0a2480f3a408ed53",
+   "osm-19270180-df9239d4917c6bc9",
+   "osm-20223010-c62d79bec2b3e616",
+   "osm-20658830-6233f76d6269df18",
+   "osm-20658830-86ea6a13a786cba9",
+   "osm-20658830-e4c9f9549f2dee86",
+   "osm-21069800-8400ab0c3f7a4b62",
+   "osm-23733090-908df9b0b49c7bc1",
+   "osm-23733090-f7581f902bafbea2",
+   "osm-4316137040-3c3efe51cfcd3574",
+   "osm-4486533400-7e6c3c16e35cc83e",
+   "osm-4486533400-a563454ad451509a",
+   "osm-4492680980-b207d97879233992",
+   "osm-8134032532-09f6cd997ab59d05",
+   "osm-8134186892-3a828ee0f0113413",
+   "osm-8134722440-14b47a711451e20b"
+  ],
+  "san-marco/1846": [
+   "osm-1661389262-86318e5dd1a6d2c5"
+  ],
+  "san-marco/c1729": [
+   "osm-1388006700-23c82af9fe860342",
+   "osm-1388006700-514d81f0c66d720e",
+   "osm-1388006700-7693dc95c7ec6d5b",
+   "osm-1388006700-df78b5f6d1228953",
+   "osm-1661389262-86318e5dd1a6d2c5",
+   "osm-19270180-df9239d4917c6bc9",
+   "osm-4316137040-3c3efe51cfcd3574",
+   "osm-4486533400-7e6c3c16e35cc83e",
+   "osm-4486533400-a563454ad451509a",
+   "osm-8134722440-14b47a711451e20b"
+  ],
+  "san-marco/c1863": [
+   "osm-1661389262-86318e5dd1a6d2c5"
+  ],
+  "san-marco/c1886": [
+   "osm-1661389262-86318e5dd1a6d2c5"
+  ],
+  "san-polo/1500": [
+   "osm-19269730-8ebdaa058a5d5507",
+   "osm-19269730-b5bc93b0da3a9087"
+  ],
+  "san-polo/c1729": [
+   "osm-19269730-8ebdaa058a5d5507",
+   "osm-19269730-b5bc93b0da3a9087"
+  ]
+ },
+ "reopened": [
+  "cannaregio/1500",
+  "cannaregio/c1729",
+  "dorsoduro/1500",
+  "dorsoduro/c1729",
+  "san-marco/1846",
+  "san-marco/c1729",
+  "san-marco/c1863",
+  "san-marco/c1886",
+  "san-polo/1500",
+  "san-polo/c1729"
+ ],
+ "renumbered": {
+  "c": 471,
+  "e": 226
+ }
+}
