@@ -1,0 +1,184 @@
+{
+ "area": "dorsoduro",
+ "edition": "1913",
+ "key": "dorsoduro/1913",
+ "stage": "independent",
+ "status": "corrections-required",
+ "reviewer": "Independent final re-check after I7 · Dorsoduro (Claude)",
+ "date": "2026-11-30",
+ "record": "/reviews/district-audits/dorsoduro-1913-independent-final-recheck-i7.json",
+ "note": {
+  "en": "One of I7’s two changes in Dorsoduro 1913 fails and needs a re-bake. San Nicolò dei Mendicoli’s 1808 bell-tower parcel, trimmed here to a 7.1 by 4.1 m strip beside the carried-back modern outline of the same tower at 27 m, now stands at Levi’s 20 m, so the tower is drawn twice as one stepped mass with two cards; the placeholder tower parcels that the same sweep leaves at 6.2 m keep a housing roof graded C, and the Carmini’s draws its tower a second time. San Barnaba’s tower at Levi’s 35 m holds.",
+  "it": "Una delle due modifiche di I7 a Dorsoduro nel 1913 non regge e richiede una nuova rielaborazione. La particella di campanile del 1808 di San Nicolò dei Mendicoli, qui ritagliata in una striscia di 7,1 per 4,1 m accanto alla sagoma moderna riportata dello stesso campanile a 27 m, sta ora ai 20 m di Levi, perciò il campanile è disegnato due volte come un’unica massa a gradoni con due schede; le particelle di campanile provvisorie che la stessa verifica lascia a 6,2 m mantengono un tetto da abitazione di grado C, e quella dei Carmini disegna una seconda volta il suo campanile. Il campanile di San Barnaba ai 35 m di Levi regge."
+ },
+ "method": {
+  "en": "A re-check under owner rule 4 of 28 November, after the I7 city bake (PR #341, merge b3fd52ba), by a Claude agent that built neither the row nor I7 and wrote none of the row’s earlier review records. Only what I7 changed in the row was re-checked: the 2 walls that perRow in bake-i7-corrections.json lists, for the cause reopenedCauses gives (bell-towers), and the row’s other 1808 bell-tower parcels, which the same sweep leaves at their placeholders unchanged in this edition. Every wall was checked, so no sample was drawn. Walls were decoded from the shipped z16 tiles and compared with I7’s after values and with the tiles at I7’s base 69155e7e; footprints and overlaps measured with Shapely 2.2 in UTM 33N; cards rendered with featureCard in English and Italian; Levi (1890) read on the scanned pages and each event’s pinned Italian Wikipedia revision read in full; the CTRN records in data/ctrn-venice.json.gz and the OpenStreetMap tags in data/period-city/osm-tags.json.gz read; and the row viewed from its fixed cameras and closer views on a local release build of b3fd52ba.",
+  "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, dopo la rielaborazione della città I7 (PR #341, merge b3fd52ba), svolta da un agente Claude che non ha costruito né la sezione né I7 e non ha scritto nessuno dei record di revisione precedenti della sezione. È stato riverificato solo ciò che I7 ha cambiato nella sezione: i 2 muri che perRow in bake-i7-corrections.json elenca, per la causa che reopenedCauses indica (bell-towers), e le altre particelle di campanile del 1808 della sezione, che la stessa verifica lascia invariate ai loro segnaposto in questa edizione. Ogni muro è stato controllato, perciò non si è estratto alcun campione. I muri sono stati decodificati dalle tessere z16 pubblicate e confrontati con i valori dopo di I7 e con le tessere della base di I7, 69155e7e; sagome e sovrapposizioni misurate con Shapely 2.2 in UTM 33N; schede generate con featureCard in inglese e in italiano; Levi (1890) letto sulle pagine scansionate e la revisione fissata di Wikipedia in italiano di ogni evento letta per intero; letti i record CTRN in data/ctrn-venice.json.gz e gli attributi OpenStreetMap in data/period-city/osm-tags.json.gz; e la sezione osservata dalle inquadrature fisse e da viste più ravvicinate su una build locale di b3fd52ba."
+ },
+ "reviewedHead": "b3fd52ba0cdae10c8f266849483164ae901c2be2",
+ "bake": "I7, PR #341, merge b3fd52ba0cdae10c8f266849483164ae901c2be2",
+ "rechecks": "/reviews/district-audits/dorsoduro-1913-independent-final.json",
+ "outcomeRecord": "/reviews/district-audits/bake-i7-corrections.json",
+ "checked": [
+  {
+   "ids": [
+    "epfl1808-15970",
+    "osm-4381631090-1756d37f46364c4a"
+   ],
+   "attributes": [
+    "height",
+    "presence"
+   ],
+   "finding": {
+    "en": "I7 raised San Nicolò dei Mendicoli’s 1808 bell-tower parcel epfl1808-15970 from 6.2 m to Levi’s 20 m, flat-topped.",
+    "it": "I7 ha alzato la particella di campanile del 1808 di San Nicolò dei Mendicoli, epfl1808-15970, da 6,2 m ai 20 m di Levi, a sommità piana."
+   },
+   "source": "bake-i7-corrections.json sweeps (bell-towers); data/period-city/church-rebuilds.json towers 15970",
+   "fix": "I7 (PR #341, merge b3fd52ba), sweeps, cause bell-towers, applied.",
+   "evidence": {
+    "en": "The parcel stands at 20 m, epfl-1808-parcels, CCCDCC, record p184, as the sweep gives, and Levi’s reading holds (§138, p. 87). But in this edition the modern outline osm-4381631090-1756d37f46364c4a, OpenStreetMap way 817945566, a building part of way 138841952 tagged man_made=tower and tower:type=bell_tower, is carried back as a tower at its Today height of 27 m, record c4, touching the parcel. In 1500 and c. 1729 the full 1808 parcel is a 7.2 by 7.1 m square of 48.5 m²; it overlaps that outline, a 7.15 by 7.12 m square, by 20.6 m², so the two are the same tower registered about 4 m apart. Here the parcel is trimmed to the 28.3 m² strip outside the outline, 7.1 by 4.1 m, which I7 raised to 20 m with a card calling it San Nicolò’s bell tower at Levi’s height. The sweep’s own scope is tower parcels that no modern outline draws, and in this edition one does. The tower is now drawn twice, a 27 m tower with a 20 m slab against its side, with two cards giving it 20 and 27 m. Before I7 the strip was a 6.2 m placeholder.",
+    "it": "La particella sta a 20 m, epfl-1808-parcels, CCCDCC, record p184, come dà la verifica, e la lettura di Levi regge (§138, p. 87). Ma in questa edizione la sagoma moderna osm-4381631090-1756d37f46364c4a, way OpenStreetMap 817945566, parte di edificio della way 138841952 con attributi man_made=tower e tower:type=bell_tower, è riportata come torre all’altezza odierna di 27 m, record c4, a contatto con la particella. Nel 1500 e nel 1729 circa la particella del 1808 intera è un quadrato di 7,2 per 7,1 m, di 48,5 m²; si sovrappone a quella sagoma, un quadrato di 7,15 per 7,12 m, per 20,6 m², perciò le due sono lo stesso campanile registrato a circa 4 m di distanza. Qui la particella è ritagliata nella striscia di 28,3 m² fuori dalla sagoma, 7,1 per 4,1 m, che I7 ha alzato a 20 m con una scheda che la dice il campanile di San Nicolò all’altezza di Levi. L’ambito della verifica stessa sono le particelle di campanile che nessuna sagoma moderna disegna, e in questa edizione una la disegna. Il campanile è ora disegnato due volte, una torre di 27 m con una lastra di 20 m addossata al fianco, con due schede che gli danno 20 e 27 m. Prima di I7 la striscia era un segnaposto di 6,2 m."
+   },
+   "outcome": "fails"
+  },
+  {
+   "ids": [
+    "epfl1808-15992"
+   ],
+   "attributes": [
+    "height",
+    "roof",
+    "date"
+   ],
+   "finding": {
+    "en": "I7 raised San Barnaba’s 1808 bell-tower parcel epfl1808-15992 from 6.2 m to Levi’s 35 m, flat-topped.",
+    "it": "I7 ha alzato la particella di campanile del 1808 di San Barnaba, epfl1808-15992, da 6,2 m ai 35 m di Levi, a sommità piana."
+   },
+   "source": "bake-i7-corrections.json sweeps (bell-towers); data/period-city/church-rebuilds.json towers 15992",
+   "fix": "I7 (PR #341, merge b3fd52ba), sweeps, cause bell-towers, applied.",
+   "evidence": {
+    "en": "It stands at 35 m, epfl-1808-parcels, CCCDCC, record p186. Levi reads ‘Il campanile gotico, alto m. 35 circa, fu innalzato nel 1359’ (§16, p. 20). No other wall over 12 m lies within 4 m in this edition, and no modern outline draws the tower in any edition. The card says Levi’s figure is the overall height, drawn as a plain volume without spire or roof, graded D; the flat top is honest as drawn, and CTRN record 2834962 on the parcel gives the surviving tower’s eaves at 25.42 m, 25.34 m above its foot, consistent with about 35 m to the spire tip.",
+    "it": "Sta a 35 m, epfl-1808-parcels, CCCDCC, record p186. Levi dice ‘Il campanile gotico, alto m. 35 circa, fu innalzato nel 1359’ (§16, p. 20). Nessun altro muro oltre i 12 m sta entro 4 m in questa edizione, e nessuna sagoma moderna disegna il campanile in alcuna edizione. La scheda dice che la misura di Levi è l’altezza complessiva, disegnata come volume semplice senza cuspide né copertura, con grado D; la sommità piana è onesta così com’è disegnata, e il record CTRN 2834962 sulla particella dà la gronda del campanile superstite a 25,42 m, 25,34 m sopra il piede, in accordo con circa 35 m alla punta della cuspide."
+   },
+   "outcome": "holds"
+  },
+  {
+   "ids": [
+    "epfl1808-15987",
+    "epfl1808-16008",
+    "osm-8180401322-029202a202400220"
+   ],
+   "attributes": [
+    "roof",
+    "presence"
+   ],
+   "finding": {
+    "en": "Same cause, not changed by I7 in this edition: the bell-tower sweep leaves the 1808 tower parcels 15987 and 16008 at their 6.2 m estimates with height D, as it says they already stood in 1846–1913.",
+    "it": "Stessa causa, non cambiata da I7 in questa edizione: la verifica dei campanili lascia le particelle di campanile del 1808 15987 e 16008 alle stime di 6,2 m con altezza D, come dice che già stavano nel 1846–1913."
+   },
+   "source": "bake-i7-corrections.json sweeps (bell-towers, detail); data/period-city/tile-evidence.json records p185 and p128",
+   "evidence": {
+    "en": "Both stand at 6.2 m, epfl-1808-parcels, CCDCCC, with cards that call the height a placeholder. The height grade D matches the evidence, but the roof stays C: the record’s roof sources are the 1808 register and the housing typologies of Gianighian and Pavanini and of Trincanato, and the card runs the ridge along the parcel’s frontage or longest edge, while the same card says the storey rule describes housing and not this bell tower. A housing ridge inferred for a bell tower overstates the evidence; I7 itself grades the roof D on the towers it draws at Levi’s heights. Parcel 15987 is also the Carmini’s tower: untrimmed, it overlaps the carried-back outline osm-8180401322-029202a202400220 (an OpenStreetMap part of 46 m in a way tagged tower:type=bell_tower) by 13.6 m², and its 25.5 m² remainder stands against that tower, a second drawing of the same tower with a card calling it a bell tower.",
+    "it": "Entrambe stanno a 6,2 m, epfl-1808-parcels, CCDCCC, con schede che dicono provvisoria l’altezza. Il grado D dell’altezza corrisponde al riscontro, ma il tetto resta C: le fonti del tetto nel record sono il catasto del 1808 e le tipologie abitative di Gianighian e Pavanini e di Trincanato, e la scheda fa correre il colmo lungo il fronte o il lato più lungo della particella, mentre la stessa scheda dice che la regola dei piani descrive le abitazioni e non questo campanile. Un colmo da abitazione inferito per un campanile sovrastima il riscontro; I7 stesso dà grado D al tetto dei campanili che disegna alle altezze di Levi. La particella 15987 è anche il campanile dei Carmini: non ritagliata, si sovrappone per 13,6 m² alla sagoma riportata osm-8180401322-029202a202400220 (una parte OpenStreetMap di 46 m in una way con attributo tower:type=bell_tower), e il suo resto di 25,5 m² sta addossato a quel campanile, un secondo disegno dello stesso campanile con una scheda che lo dice campanile."
+   },
+   "outcome": "fails"
+  },
+  {
+   "ids": [
+    "epfl1808-15970",
+    "epfl1808-15992"
+   ],
+   "attributes": [
+    "presence",
+    "footprint"
+   ],
+   "finding": {
+    "en": "Whether I7’s changes in this row hid, doubled or exposed a neighbour, or changed a wall it does not list.",
+    "it": "Se le modifiche di I7 in questa sezione hanno nascosto, raddoppiato o scoperto un edificio vicino, o cambiato un muro che non elencano."
+   },
+   "source": "bake-i7-corrections.json perRow, entries and sweeps; decoded tiles at 69155e7e and b3fd52ba",
+   "evidence": {
+    "en": "Every changed wall–edition has the height, height source, six grades, evidence record and footprint that I7 gives as its after value, and no wall in the row changed without being listed. No changed wall overlaps another wall of its edition by more than 0.79 m², before or after I7, and none encloses or lies inside another; footprints are unchanged. San Nicolò’s strip and the tower outline beside it overlap by only 0.2 m², so the overlap test does not catch the doubled tower of the first item.",
+    "it": "Ogni muro–edizione cambiato ha l’altezza, la fonte dell’altezza, i sei gradi, il record di riscontro e la sagoma che I7 dà come valore dopo, e nessun muro della sezione è cambiato senza essere elencato. Nessun muro cambiato si sovrappone a un altro muro della sua edizione per più di 0,79 m², prima o dopo I7, e nessuno ne racchiude un altro o vi è racchiuso; le sagome sono invariate. La striscia di San Nicolò e la sagoma del campanile accanto si sovrappongono per soli 0,2 m², perciò la prova di sovrapposizione non coglie il campanile doppio del primo punto."
+   },
+   "outcome": "holds, except the doubled tower of the first item"
+  }
+ ],
+ "visual": {
+  "cameras": [
+   "dorsoduro-1913-overview",
+   "dorsoduro-1913-boundary"
+  ],
+  "closerViews": "At zoom 18 and pitch 58: San Nicolò dei Mendicoli’s tower at bearing 30 in 1500, c. 1729, 1846 and 1913 and at bearing 300 in 1846; San Barnaba’s tower at bearing 30 in the same editions.",
+  "result": {
+   "en": "The closer views of 1846 and 1913 show San Nicolò’s 27 m tower with the 20 m strip against its side, read as one stepped tower about 11 m wide, where 1500 and c. 1729 show a single 20 m tower. San Barnaba’s 35 m tower stands alone. The Carmini’s strip against its tower is measured from the tiles and not seen in a closer view in this edition. The district views show nothing floating or water-borne.",
+   "it": "Le viste ravvicinate del 1846 e del 1913 mostrano il campanile di San Nicolò di 27 m con la striscia di 20 m addossata al fianco, che si legge come un’unica torre a gradoni larga circa 11 m, dove il 1500 e il 1729 circa mostrano un solo campanile di 20 m. Il campanile di San Barnaba di 35 m sta da solo. La striscia dei Carmini addossata al suo campanile è misurata dalle tessere e non osservata in una vista ravvicinata in questa edizione. Le viste del sestiere non mostrano nulla di galleggiante o sull’acqua."
+  }
+ },
+ "visibleErrors": 2,
+ "verdict": "corrections-required",
+ "checksRun": [
+  "`npm test` on origin/main at b3fd52ba before the re-check: 830 pass, 0 fail.",
+  "Walls of public/city/tiles decoded at z16 with @mapbox/vector-tile at b3fd52ba and at I7’s base 69155e7e, tile columns 35008–35014 (138,576 and 138,698 wall pieces), each wall–edition unioned across tiles and measured in UTM 33N with Shapely 2.2 and pyproj 3.8.",
+  "The 47 wall–editions that perRow lists for the 12 Dorsoduro and San Polo rows from 1500 to 1913 compared with the after values in entries and sweeps: 0 mismatches in height, height source, grades and evidence record. All 269 wall–editions that changed between base and head in those tile columns, evidence records compared by content, are listed in bake-i7-corrections.json, and none inside Dorsoduro or San Polo is filed under another row.",
+  "Overlaps of every changed wall with all other walls of its edition measured before and after with an STRtree: none above 0.79 m², and none enclosing or enclosed. Each 1808 bell-tower parcel I7 changed checked for any other wall over 12 m within 4 m in every edition; untrimmed 1808 church and tower parcels from data/period-city/parcels-1846.geojson.gz measured against their present churches and against the carried-back tower outlines; the evidence records’ roof and height sources read in data/period-city/tile-evidence.json.",
+  "Cards rendered with featureCard in English and Italian for every changed wall–edition and for the walls beside the changed towers.",
+  "Levi (1890) §9 p. 16, §16 p. 20, §138 p. 87, §146 p. 90 and §173 p. 106 read on the scanned leaves n17, n21, n88, n91 and n107 of archive.org icampanilidivene00levi on 30 November 2026; the pinned revisions 150206115, 146654390, 145878685, 153106103, 153496219, 149162093 and 151325063 read (action=raw).",
+  "CTRN records 2834962, 2840419 and 2841160 read from data/ctrn-venice.json.gz (gronda is the eaves elevation, piede the foot); OpenStreetMap tags of osm-4381631090-1756d37f46364c4a and osm-8180401322-029202a202400220 read from data/period-city/osm-tags.json.gz.",
+  "`scripts/review-cameras.mjs` generateReviewGallery on a local release build of b3fd52ba in Chrome at 1280×800: the 12 rows’ 24 fixed district views and 26 closer views of the changed churches and towers.",
+  "Gate on this branch: `npm run lint`, `npm run typecheck`, `npm test` (830 pass, 0 fail) and `npm run build` pass; `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/san-rocco-dome.spec.js e2e/dorsoduro-1846-surfaces.spec.js e2e/san-polo-market-1997.spec.js e2e/rialto-comparison-views.spec.js e2e/viewer.spec.js e2e/reconstruction.spec.js`: 57 passed."
+ ],
+ "bakeCorrections": [
+  {
+   "cause": "bell-towers: a tower parcel given Levi’s height where a modern outline already draws the same tower",
+   "ids": [
+    "epfl1808-15970",
+    "osm-4381631090-1756d37f46364c4a"
+   ],
+   "editions": [
+    "1846",
+    "c1863",
+    "c1886",
+    "1913"
+   ],
+   "attribute": "height",
+   "finding": "San Nicolò dei Mendicoli’s 1808 bell-tower parcel, trimmed in 1846–1913 to a 7.1 by 4.1 m strip beside the carried-back modern outline of the same tower (OpenStreetMap way 817945566, tower:type=bell_tower, 27 m, record c4), stands at Levi’s 20 m with a card calling it the bell tower. The full parcel overlaps that outline by 20.6 m², so the tower is drawn twice, as a 27 m tower with a 20 m slab against its side and two cards. The sweep applies Levi’s height to tower parcels that no modern outline draws, but in these editions one does.",
+   "change": "In 1846–1913, where the bake carries back the modern tower outline, drop the trimmed strip: it is the part of the same tower’s parcel that the registration offset leaves outside the outline, and at any height it draws the tower a second time. Apply Levi’s 20 m to the parcel only in editions where no modern outline draws the tower (1500 and c. 1729), testing each edition’s drawn outlines. Levi’s ‘about 20 m’ of 1890 also bears on the carried-back outline’s Today height of 27 m in c. 1886 and 1913. Check the other Levi towers for the same cause: San Simeon Profeta’s parcel 15929 in Santa Croce stands at 23 m touching osm-18047380-826c20879b56eb0f, a carried-back outline of nearly the same size at 22.59 m.",
+   "blocking": true
+  },
+  {
+   "cause": "bell-towers: placeholder tower parcels with a housing roof graded C, and a tower parcel that duplicates the carried-back outline of its tower",
+   "ids": [
+    "roof-epfl1808-15983-block-576d777204caf1d4",
+    "roof-epfl1808-15987-block-70103f9743e80972",
+    "roof-epfl1808-16008-block-face82df4c707203",
+    "epfl1808-15987",
+    "epfl1808-16008",
+    "osm-8180401322-029202a202400220",
+    "santa-maria-dei-carmini-campanile"
+   ],
+   "editions": [
+    "1500",
+    "c1729",
+    "1846",
+    "c1863",
+    "c1886",
+    "1913"
+   ],
+   "attribute": "roof",
+   "finding": "The 1808 bell-tower parcels 15983, 15987 and 16008, drawn at 6.2 m placeholders with height D, keep a roof graded C from the housing typologies, with a ridge that follows the parcel frontage, though their cards say the storey rule does not describe a bell tower. Parcel 15987 also overlaps the carried-back Carmini bell-tower outline osm-8180401322-029202a202400220 by 13.6 m², so its remainder draws the same tower a second time beside that outline in 1500, c. 1729, c. 1863, c. 1886 and 1913, and in 1846 beside the atlas’s own model of the tower (santa-maria-dei-carmini-campanile, src/carmini-1846.js), whose 5.75 m shaft the strip overlaps by about 2 m².",
+   "change": "Grade the roof D on every bell-tower parcel drawn as a placeholder, as on the towers drawn at Levi’s heights, and say on the card that no tower roof is drawn. Drop the remainder of parcel 15987 in every edition from 1500 to 1913, where the Carmini tower outline or, in 1846, the atlas’s model draws the tower.",
+   "blocking": true
+  }
+ ],
+ "registryEntry": {
+  "status": "corrections-required",
+  "reviewer": "Independent final re-check after I7 · Dorsoduro (Claude)",
+  "date": "2026-11-30",
+  "note": {
+   "en": "One of I7’s two changes in Dorsoduro 1913 fails and needs a re-bake. San Nicolò dei Mendicoli’s 1808 bell-tower parcel, trimmed here to a 7.1 by 4.1 m strip beside the carried-back modern outline of the same tower at 27 m, now stands at Levi’s 20 m, so the tower is drawn twice as one stepped mass with two cards; the placeholder tower parcels that the same sweep leaves at 6.2 m keep a housing roof graded C, and the Carmini’s draws its tower a second time. San Barnaba’s tower at Levi’s 35 m holds.",
+   "it": "Una delle due modifiche di I7 a Dorsoduro nel 1913 non regge e richiede una nuova rielaborazione. La particella di campanile del 1808 di San Nicolò dei Mendicoli, qui ritagliata in una striscia di 7,1 per 4,1 m accanto alla sagoma moderna riportata dello stesso campanile a 27 m, sta ora ai 20 m di Levi, perciò il campanile è disegnato due volte come un’unica massa a gradoni con due schede; le particelle di campanile provvisorie che la stessa verifica lascia a 6,2 m mantengono un tetto da abitazione di grado C, e quella dei Carmini disegna una seconda volta il suo campanile. Il campanile di San Barnaba ai 35 m di Levi regge."
+  },
+  "record": "/reviews/district-audits/dorsoduro-1913-independent-final-recheck-i7.json"
+ }
+}
