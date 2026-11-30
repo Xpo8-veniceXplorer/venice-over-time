@@ -510,12 +510,6 @@
      "9 m period-city-event CCCCCC e5 [225.14 m²]"
     ],
     [
-     "roof-epfl1808-15739-block-3283283ab90f3d3e",
-     "1500",
-     "12.4 m period-city-blocks CCCCCC b23 [151.06 m²]",
-     "12.4 m period-city-blocks CCCCCC b23 [150.64 m²]"
-    ],
-    [
      "osm-19269730-1c789dc784a60408",
      "1500",
      "13.68 m period-city-persisted CCCCCC c0 [471.45 m²]",
@@ -706,6 +700,12 @@
      "1500",
      "30 m period-city-persisted CCCCCC c1 [29.53 m²]",
      "absent"
+    ],
+    [
+     "roof-epfl1808-15739-block-3283283ab90f3d3e",
+     "1500",
+     "12.4 m period-city-blocks CCCCCC b23 [151.06 m²]",
+     "12.4 m period-city-blocks CCCCCC b23 [150.64 m²]"
     ],
     [
      "roof-epfl1808-15739-way-13499-block-3283283ab90f3d3e",
@@ -1846,6 +1846,7 @@
    ],
    "ids": [
     "osm-1388037940-0405fc2f9fe0a4f2",
+    "roof-epfl1808-15739-block-3283283ab90f3d3e",
     "roof-epfl1808-15739-way-13499-block-3283283ab90f3d3e"
    ]
   },
@@ -2385,8 +2386,7 @@
    "ids": [
     "osm-1388006700-0fafba4055cbb96f",
     "osm-19270040-85106279bfcba219",
-    "osm-20223010-6acf68f2ee728ea3",
-    "roof-epfl1808-15739-block-3283283ab90f3d3e"
+    "osm-20223010-6acf68f2ee728ea3"
    ]
   },
   {
