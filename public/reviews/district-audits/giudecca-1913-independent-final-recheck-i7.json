@@ -1,0 +1,132 @@
+{
+  "area": "giudecca",
+  "edition": "1913",
+  "key": "giudecca/1913",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final re-check after I7 · Giudecca (Claude)",
+  "date": "2026-11-30",
+  "record": "/reviews/district-audits/giudecca-1913-independent-final-recheck-i7.json",
+  "note": {
+    "en": "The three outlines off Baedeker’s sheet that the c. 1886 plan covered by less than half now carry position and footprint D, each with a card that gives the c. 1886 coverage, what the 1846 plan shows under it and the 1911 photoplan reading, which settles nothing. I7 also draws the Zitelle church body and drum from CTRN records 2813552 and 2813380, which match the survey exactly, at grades C, C, C, D, C, C. Every item this row failed now holds; the volumes’ cards need a text fix at the next bake, which changes no grade.",
+    "it": "Le tre sagome fuori dal foglio Baedeker che la pianta del 1886 circa copriva per meno di metà hanno ora posizione e sagoma D, ciascuna con una scheda che dà la copertura del 1886 circa, ciò che vi mostra la pianta del 1846 e la lettura del fotopiano del 1911, che non decide nulla. I7 disegna inoltre il corpo della chiesa e il tamburo delle Zitelle dai record CTRN 2813552 e 2813380, che corrispondono esattamente al rilievo, con gradi C, C, C, D, C, C. Ogni punto non superato da questa sezione ora regge; le schede dei volumi richiedono una correzione del testo alla prossima elaborazione, che non cambia alcun grado."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 and the coordinator’s I7 note, after the I7 city bake (PR #341, merge b3fd52ba), by a Claude agent that built neither the row, F-GIU2 nor I7 and wrote none of the row’s earlier review records. It covers the items still failing in giudecca-1913-independent-final-recheck-i5.json and every wall that bake-i7-corrections.json perRow lists for giudecca/1913, with no fresh sample of the row. Walls were decoded with all their properties from the z16 city tiles; the mask script’s own logic was re-run on the I7 tiles; the Zitelle’s CTRN records and date sources were opened; reader cards were rendered with featureCard from the shipped tile properties; and the row was viewed from its fixed cameras and close views on a local release build.",
+    "it": "Una riverifica secondo la regola 4 del proprietario e la nota I7 del coordinatore, dopo l’elaborazione cittadina I7 (PR #341, merge b3fd52ba), svolta da un agente Claude che non ha costruito né la sezione, né F-GIU2, né I7 e non ha scritto nessuno dei documenti di revisione precedenti della sezione. Comprende i punti ancora non superati in giudecca-1913-independent-final-recheck-i5.json e ogni muro che bake-i7-corrections.json elenca in perRow per giudecca/1913, senza un nuovo campione della sezione. I muri sono stati decodificati con tutte le loro proprietà dalle tessere cittadine allo zoom 16; la logica dello script della maschera è stata rieseguita sulle tessere I7; sono stati aperti i record CTRN delle Zitelle e le fonti della data; le schede del lettore sono state generate con featureCard dalle proprietà pubblicate delle tessere; e la sezione è stata osservata dalle inquadrature fisse e da viste ravvicinate su una build locale."
+  },
+  "reviewedHead": "b3fd52ba0cdae10c8f266849483164ae901c2be2",
+  "bake": "I7, PR #341, merge b3fd52ba0cdae10c8f266849483164ae901c2be2",
+  "rechecks": "/reviews/district-audits/giudecca-1913-independent-final-recheck-i5.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i7-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "osm-19269850-4d14962c3b073fa0",
+        "osm-23828290-23a27da61126f8fd",
+        "osm-23828290-4add6fd73e1cf4b4"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "date"
+      ],
+      "finding": "Kept off Baedeker’s sheet at C with the generic card because the c. 1886 plan, which covers less than half of each, kept them by default; no 1913-era source was read for them.",
+      "source": "giudecca-1913-independent-final-recheck-i5.json bakeCorrections[0]",
+      "fix": "F-GIU2 (PR #338), OFF_SHEET_1913 and gradeRecords: the 1911 photoplan read through fit E, which settles nothing, so position and footprint D with one card per wall; I7 (PR #341) applied it, bake-i7-corrections.json entries[20].",
+      "evidence": "The tiles give DDCCDD for all three (records gz8, gz10 and gz7). Each card, in English and Italian, gives three readings: the c. 1886 coverage (45%, 43% and 4%), what the 1846 plan shows under the outline (orchard 116 m from built ground; garden plots 99 m; a garden by the Croce 16 m), and the photoplan through fit E. Fit E puts the outline in water 25–60 m off the shore, as it does the modern outlines beside it, so it settles nothing. The c. 1886 and 1846 readings match the registered plans. The photoplan was not re-read, and position D claims nothing it would have to support. The close views show the three walls on the modern shore land.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "giudecca-zitelle-church-body-ctrn-2813552",
+        "giudecca-zitelle-dome-drum-ctrn-2813380"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "finding": "I7 draws the Zitelle church body and the drum of its dome from CTRN records 2813552 and 2813380 from c. 1729 to Today; the notes previously cited record 2813366.",
+      "source": "recheck-i7-note (coordinator’s I7 note), bake-i7-corrections.json reopenedCauses and entries[21]",
+      "fix": "I7 (PR #341), bake-i7-corrections.json entries[21], cause giudecca-zitelle, applied: zitelle_volumes in scripts/city-geography.py from data/period-city/zitelle-ctrn.json.",
+      "evidence": "ARPAV’s CTRN service, queried on 30 November 2026 with the request in data/period-city/zitelle-ctrn.json, returns 2813552 (base 1.42 m, height 18.10 m, eaves 19.52 m) and 2813380 (1.45, 20.91 and 22.36 m), both dated 16 May 2020. Their footprints equal the packet’s (symmetric difference 0 m²) and the tiles’ within the z16 quantisation (2.4 and 1.0 m²). The body is a 100 m² ring around the drum’s 185 m² circle, at the canal end of the outline of the church and its hospice wings. In 1913 both stand at their eaves, the atlas’s convention for CTRN walls, with flat caps (gable_across_rise 0). They are absent in 1500, since the church was built in 1581–1588. Grades are C, C, C, D, C, C. Position, footprint and height are C because the 2020 survey is carried back on the assumption that the church persisted. The date is C from the event zitelle-church-built: the Palladio Museum gives the first stone in 1581 and the consecration in 1588, and FAI the inauguration in 1586; both pages were opened. The roof is D because the dome and lantern are not drawn, which the roof row says. The volumes stand above the 16.01 m outline and hide no neighbour. The close views show the body and drum over the wings, with no generated roof piercing the caps. The cards need a text fix at the next bake (followUps[0]), which changes no grade.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-19269850-175f98d4d669b13d"
+      ],
+      "attributes": [
+        "height",
+        "roof"
+      ],
+      "finding": "The outline’s height and roof notes named CTRN record 2813366, a 20 m² corner block, for the church.",
+      "source": "recheck-i7-note (coordinator’s I7 note), bake-i7-corrections.json entries[21] detail",
+      "fix": "I7 (PR #341) rewrote the notes; entries[20] lists the outline with unchanged height and grades (16.01 m; CCCDCC to 1997, CBCDCC in Today).",
+      "evidence": "In 1913 the tile gives 16.01 m with height_source_id 2813309,2812329,2813310. The service returns 2813309 (16.67 m), 2812329 (16.01 m) and 2813310 (15.95 m), the cross range and the two hospice wings, whose median is 16.01 m. The 4.74–9.10 m lower ranges the height note cites match the pinned snapshot data/ctrn-venice.json.gz. The roof note says that the church body (2813552) and drum (2813380) stand above the outline with flat caps and that the dome and lantern are not drawn.",
+      "outcome": "holds"
+    }
+  ],
+  "sameCause": {
+    "en": "bake-i7-corrections.json perRow lists six walls for giudecca/1913: the three off-sheet outlines, the two Zitelle volumes and the outline. All six were checked.",
+    "it": "bake-i7-corrections.json elenca in perRow sei muri per giudecca/1913: le tre sagome fuori dal foglio, i due volumi delle Zitelle e la sagoma. Tutti e sei sono stati verificati."
+  },
+  "visual": {
+    "cameras": [
+      "giudecca-1913-overview",
+      "giudecca-1913-boundary",
+      "il-redentore-1913-first",
+      "il-redentore-1913-second",
+      "il-redentore-1913-third"
+    ],
+    "closerViews": "The Zitelle from the canal (12.3391, 45.4272, z18, pitch 60, bearing 170) and from above (12.3391, 45.4269, z17.9, pitch 5), the south-west shore (12.3205, 45.4236, z16.9, pitch 50), the south shore (12.3270, 45.4234, z17.2, pitch 50), the Croce mouth (12.3337, 45.4236, z17.4, pitch 50), the south-east shore (12.3362, 45.4225, z17.2, pitch 55) and the eastern tip (12.3405, 45.4262, z17, pitch 50, bearing 200)",
+    "result": "The three D outlines stand on the modern shore land along the south and south-east shores, not on water. From the canal the Zitelle church body rises over the hospice wings, with the drum above it, both flat-capped. No floating or water-borne geometry, double roof or missing landmark was seen.",
+    "screenshotsCommitted": false
+  },
+  "visibleErrors": 0,
+  "verdict": "passed",
+  "followUps": [
+    {
+      "blocking": false,
+      "ids": [
+        "giudecca-zitelle-church-body-ctrn-2813552",
+        "giudecca-zitelle-dome-drum-ctrn-2813380",
+        "osm-19269850-175f98d4d669b13d"
+      ],
+      "en": "The cards of the two Zitelle volumes need a text fix at the next bake; no grade changes. (1) The Italian note doubles a phrase, “Il corpo della chiesa della chiesa delle Zitelle”, and writes 19.52 and 22.36 with decimal points. (2) The records (z0, z1) carry only a roof note, so the Appearance and Date rows repeat the general note. Those rows lack the appearance reasoning (the period palette, C) and the dates (1581–1588 from secondary accounts, C) that the outline’s own rows give. (3) The reader has no form for the new survey kind, so the heading reads “Ordinary buildings”. (4) The roof notes of the volumes and the outline say that FAI describes a dome with a lantern. FAI’s page describes the imposing central dome but never mentions a lantern. In zitelle_volumes (scripts/city-geography.py), write the Italian part names without the doubled phrase and with decimal commas, add appearance and date notes as on the outline’s record, credit the lantern to the 1911 photoplan alone, add a form label for the survey kind in src/pipeline-evidence.js, and re-bake the card text.",
+      "it": "Le schede dei due volumi delle Zitelle richiedono una correzione del testo alla prossima elaborazione; nessun grado cambia. (1) La nota italiana ripete un sintagma, «Il corpo della chiesa della chiesa delle Zitelle», e scrive 19.52 e 22.36 con il punto decimale. (2) I record (z0, z1) hanno solo una nota per la copertura, per cui le righe Aspetto e Data ripetono la nota generale. In quelle righe mancano la motivazione dell’aspetto (la tavolozza d’epoca, C) e le date (1581–1588 da resoconti secondari, C) che danno le righe della sagoma. (3) Il lettore non ha una forma per il nuovo tipo survey, per cui l’intestazione è «Edifici ordinari». (4) Le note della copertura dei volumi e della sagoma dicono che il FAI descrive una cupola con lanterna. La pagina del FAI descrive l’imponente cupola centrale ma non nomina mai una lanterna. In zitelle_volumes (scripts/city-geography.py) vanno scritti i nomi italiani delle parti senza il sintagma ripetuto e con la virgola decimale, aggiunte le note di aspetto e data come nel record della sagoma, attribuita la lanterna al solo fotopiano del 1911, aggiunta in src/pipeline-evidence.js una forma per il tipo survey, e rielaborato il testo delle schede."
+    }
+  ],
+  "checksRun": [
+    "At b3fd52ba, before any edit: `npm run lint` and `npm run typecheck` clean, `npm test` 830 pass, 0 fail, `npm run build` passes.",
+    "Walls of public/city/tiles decoded at z16 with all their properties (@mapbox/vector-tile), for the Giudecca box 12.3045–12.3475° E, 45.420–45.432° N, and assigned to the Giudecca as scripts/giudecca-period-mask.py assigns them.",
+    "Every Giudecca change of bake-i7-corrections.json, entries[20] (giudecca-mask) and entries[21] (giudecca-zitelle), compared with the tiles: 101 wall–editions, no mismatch in presence, height, height source, grades or record. All 707 retirements of data/period-city/giudecca-period-mask.json and giudecca-plan-retirements.json are absent from their editions, and the 12 gradeRecords match the tile grades.",
+    "main() of scripts/giudecca-period-mask.py run without writing (uv, shapely 2.2.0, pillow 12.0.0, numpy 2.3.5, scipy 1.16.3) on the export that scripts/giudecca-unmasked-walls.py rebuilds from the I7 tiles and the I7 mask. Every retirement and stock decision of the shipped mask reproduces; the only difference is the two CTRN volumes entering the population (followUps).",
+    "The c. 1886 (public/maps/v1/c1886) and 1846 (public/maps/v1/1846) plans resampled into the mask’s ground frame through its registrations to compare the east stretch and read the off-sheet outlines; de’ Barbari’s view read from public/prints/1500-v1 at zoom 12 along both Giudecca stretches.",
+    "ARPAV CTRN v_edifici queried on 30 November 2026 with the request of data/period-city/zitelle-ctrn.json and a wider box; footprints compared with the packet and the tiles in Shapely. FAI and Palladio Museum pages opened for the dates.",
+    "Reader cards rendered with featureCard (src/review-reader.js) in Node from the shipped tile properties, in English and Italian, for the Zitelle volumes, the Zitelle outline and every wall graded D by F-GIU2.",
+    "scripts/review-cameras.mjs generateReviewGallery with the plan filtered to the Giudecca and Il Redentore in the eight city editions, plus seven close views per edition (96 images), on a local release build of b3fd52ba in Chrome at 1280×800.",
+    "Rebased on origin/main at 1002fcd9 before opening the PR: the commits since b3fd52ba add other districts’ re-checks after I7 and a Santa Maria della Fava citation in src/pipeline-evidence.js, change no Giudecca tile, mask or bake input, and the cards this record quotes render the same.",
+    "On the re-check branch at 1002fcd9, which adds only these eight records: `npm run lint` and `npm run typecheck` clean, `npm test` 832 pass, 0 fail, `npm run build` passes, and `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/giudecca-1913-audit.spec.js` 8 passed."
+  ],
+  "sourcesOpened": [
+    "https://gaia.arpa.veneto.it/geoserver/wms?service=WMS&version=1.1.1&request=GetFeatureInfo&layers=geonode%3Av_edifici&query_layers=geonode%3Av_edifici&srs=EPSG%3A4326&bbox=12.33830%2C45.42620%2C12.34000%2C45.42740&width=256&height=256&x=128&y=128&buffer=60&format=image%2Fpng&info_format=application%2Fjson&feature_count=60",
+    "https://gaia.arpa.veneto.it/geoserver/wms?service=WMS&version=1.1.1&request=GetFeatureInfo&layers=geonode%3Av_edifici&query_layers=geonode%3Av_edifici&srs=EPSG%3A4326&bbox=12.33800%2C45.42590%2C12.34030%2C45.42770&width=256&height=256&x=128&y=128&buffer=128&format=image%2Fpng&info_format=application%2Fjson&feature_count=200",
+    "https://fondoambiente.it/luoghi/chiesa-di-santa-maria-della-presentazione-detta-delle-zitelle",
+    "https://mediateca.palladiomuseum.org/palladio/opera.php?id=10"
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final re-check after I7 · Giudecca (Claude)",
+    "date": "2026-11-30",
+    "note": {
+      "en": "The three outlines off Baedeker’s sheet that the c. 1886 plan covered by less than half now carry position and footprint D, each with a card that gives the c. 1886 coverage, what the 1846 plan shows under it and the 1911 photoplan reading, which settles nothing. I7 also draws the Zitelle church body and drum from CTRN records 2813552 and 2813380, which match the survey exactly, at grades C, C, C, D, C, C. Every item this row failed now holds; the volumes’ cards need a text fix at the next bake, which changes no grade.",
+      "it": "Le tre sagome fuori dal foglio Baedeker che la pianta del 1886 circa copriva per meno di metà hanno ora posizione e sagoma D, ciascuna con una scheda che dà la copertura del 1886 circa, ciò che vi mostra la pianta del 1846 e la lettura del fotopiano del 1911, che non decide nulla. I7 disegna inoltre il corpo della chiesa e il tamburo delle Zitelle dai record CTRN 2813552 e 2813380, che corrispondono esattamente al rilievo, con gradi C, C, C, D, C, C. Ogni punto non superato da questa sezione ora regge; le schede dei volumi richiedono una correzione del testo alla prossima elaborazione, che non cambia alcun grado."
+    },
+    "record": "/reviews/district-audits/giudecca-1913-independent-final-recheck-i7.json"
+  }
+}
