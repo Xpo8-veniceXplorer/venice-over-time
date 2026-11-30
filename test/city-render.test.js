@@ -104,8 +104,9 @@ function withTextures(run) {
   }
 }
 
-test('the water carries the lagoon texture in the normal render only', () => {
+test('the water and open ground carry the lagoon textures in the normal render only', () => {
   const textured = (/** @type {any} */ layer) => JSON.stringify(layer.paint?.['fill-pattern'] ?? '').includes('lagoon:water')
+  const ground = (/** @type {any} */ layer) => String(layer.paint?.['background-pattern'] ?? '').startsWith('lagoon:')
   for (const era of editions) {
     const style = withTextures(() => cityStyle(era))
     assert.deepEqual(validateStyleMin(style), [], era)
@@ -116,6 +117,10 @@ test('the water carries the lagoon texture in the normal render only', () => {
       // Each water fill is followed by its wide and close versions of the texture.
       assert.deepEqual(ids.slice(ids.indexOf(water) + 1, ids.indexOf(water) + 3), [water + '-texture-far', water + '-texture'], era)
     }
+    // The ground grain lies over the bare ground and the paved areas, under all water.
+    assert.deepEqual(style.layers.filter(ground).map(layer => layer.id), ['city-ground-texture'], era)
+    assert.equal(ids.indexOf('city-ground-texture'), ids.indexOf('city-paving') + 1, era)
+    assert.ok(ids.indexOf('city-ground-texture') < ids.indexOf('city-water'), era)
     const patterned = style.layers.filter(textured)
     assert.ok(patterned.length >= 4, era)
     for (const layer of /** @type {any[]} */ (patterned)) {
@@ -130,8 +135,8 @@ test('the water carries the lagoon texture in the normal render only', () => {
     for (const options of modes.slice(1)) {
       const inspection = withTextures(() => cityStyle(era, options))
       assert.equal(inspection.sprite, undefined, `${era} ${JSON.stringify(options)}`)
-      assert.ok(!inspection.layers.some(textured), `${era} ${JSON.stringify(options)}`)
+      assert.ok(!inspection.layers.some(layer => textured(layer) || ground(layer)), `${era} ${JSON.stringify(options)}`)
     }
-    assert.ok(!cityStyle(era).layers.some(textured), era)
+    assert.ok(!cityStyle(era).layers.some(layer => textured(layer) || ground(layer)), era)
   }
 })

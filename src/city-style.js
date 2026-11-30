@@ -562,6 +562,12 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
     // Ripples and swell over each water fill, drawn by the early editions' texture
     // sprite. As there, each zoom range packs one version of the texture per tile.
     style.sprite = earlyTextureSprite
+    // A faint mottle and grain of worn stone and brick dust over the open ground.
+    style.layers.splice(style.layers.findIndex(layer => layer.id === 'city-paving') + 1, 0, {
+      id: 'city-ground-texture',
+      type: 'background',
+      paint: { 'background-pattern': texture('settled-far'), 'background-opacity': 0.9 },
+    })
     /** @type {[string, import('maplibre-gl').FilterSpecification | undefined][]} */
     const waters = [['city-water', undefined], ['city-historic-ground', undefined], ['city-giudecca-water', undefined],
       ['city-giudecca-c1863-ground', ['all', surfaces, ['==', ['get', 'kind'], 'giudecca-c1863-water']]]]
