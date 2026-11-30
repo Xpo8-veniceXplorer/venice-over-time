@@ -1377,9 +1377,9 @@ class Carryback:
                 plural = len(graded) > 1
                 outline = {
                     'en': f'{parcel["en"]} The outline is the 1808 parcel’s, an approximation of the earlier church, and the roof is the generic roof.' +
-                          (f' The 1808 parcel records the later church, which the source says differs from the earlier one, so {which["en"]} {"are" if plural else "is"} graded D.' if graded else ''),
+                          (f' The 1808 parcel does not establish the earlier church’s form, so {which["en"]} {"are" if plural else "is"} graded D.' if graded else ''),
                     'it': f'{parcel["it"]} La sagoma è quella della particella del 1808, un’approssimazione della chiesa precedente, e il tetto è quello generico.' +
-                          (f' La particella del 1808 registra la chiesa successiva, che secondo la fonte differisce da quella precedente, perciò {which["it"]} {"hanno" if plural else "ha"} grado D.' if graded else ''),
+                          (f' La particella del 1808 non stabilisce la forma della chiesa precedente, perciò {which["it"]} {"hanno" if plural else "ha"} grado D.' if graded else ''),
                 }
             note = {
                 'en': entry['earlier']['en'] + dated['en'] + f' No source gives the earlier church’s height, so {part["en"]} takes {CHURCH_TYPE_EAVES:g} m, the nave eaves of the atlas type for Venetian parish churches of the eleventh to thirteenth centuries (Dorigo; the atlas model of San Nicolò al Lido), graded C. ' + outline['en'],

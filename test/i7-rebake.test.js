@@ -101,6 +101,8 @@ test('San Maurizio is the church of 1105 in 1500 and the church of 1590 in c. 17
   const [annex] = units('roof-epfl1808-15824-way-6934-', 0)
   assert.equal(annex.height, 9)
   assert.match(note(annex).en, /sacred rooms annexed to the church with a courtyard/)
+  assert.match(note(annex).en, /The 1808 parcel does not establish the earlier church’s form, so the footprint is graded D\./)
+  assert.doesNotMatch(note(annex).en, /records the later church/)
 })
 
 test('San Salvador, San Lorenzo and San Martino grade D what their sources say the present outline does not show', () => {
