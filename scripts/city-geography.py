@@ -602,7 +602,7 @@ def zitelle_volumes(evidence, pipelines, mask):
                      height_grade='C', roof_grade='D', appearance_grade='C', date_grade='C',
                      event_ids='zitelle-church-built', facade_type='none', height_source='arpav-ctrn-edifici',
                      height_source_id=props['idedi'], survey_foot_m=survey['piedeM'], survey_eaves_m=survey['grondaM'],
-                     survey_height_m=survey['altezzaM'])
+                     survey_height_m=survey['altezzaM'], gable_across_rise=0)
 
 
 def cannaregio_today_volumes():

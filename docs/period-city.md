@@ -407,11 +407,11 @@ The I7 bake applies the bake items of the re-checks after I6 (Dorsoduro, San Pol
 
 - **Parts of a rebuilt church.** [`church-rebuilds.json`](../data/period-city/church-rebuilds.json) now lets a part take its own treatment, text and grades (`parts`), and an edition its own text and grades (`editions`). The earlier church takes the entry's grades too, and `outline` replaces the sentence on the present outline.
   - San Rocco's three apses, which the restructuring of 1726–32 kept, keep their own carry-back, and their cards say so, as do those of the San Geremia and Santa Sofia towers.
-  - Levi (1890) dates the Angelo Raffaele bell tower to the rebuilding of 1618, so both towers stand in for the earlier towers in 1500 with height, roof and appearance D.
+  - Levi (1890) dates the Angelo Raffaele bell tower to the rebuilding of 1618, and no source gives the number or position of the earlier towers, so both present towers stand in for them in 1500 with footprint, height, roof and appearance D.
   - The Carmini chancel, the San Francesco della Vigna tower and the San Francesco di Paola tower stand in too.
   - San Salvador, San Lorenzo, San Martino and San Maurizio grade D the footprint, and where it applies the roof, that their sources say the present outline does not show.
-  - San Maurizio is the church of 1590 in c. 1729, as a stand-in.
-- **Church parcels and kept walls.** A church parcel of the 1808 register that lies mostly inside a church standing as the earlier church stands with it at 9 m, with the church's record and grades (`Carryback.parcel_church`). So does another polygon of the same register entry that the register lists only as church and that lies within 2 m of that church. A kept wall inside the church, or on such a parcel, takes the earlier church where its 1808 estimate stands taller. Where the present outline stands in for the church, the parcel is not drawn beside it.
+  - San Maurizio is the church of 1590 in c. 1729, as a stand-in. Neither its 1808 church parcel nor the annexed rooms that the register ties to it (`parcels`) are drawn beside it.
+- **Church parcels and kept walls.** A church parcel of the 1808 register that lies mostly inside a church standing as the earlier church stands with it at 9 m, with the church's record and grades, and its card says why (`Carryback.parcel_church`). So does another polygon of the same register entry that the register lists only as church and that lies within 2 m of that church. A kept wall inside the church, or on such a parcel, takes the earlier church where its 1808 estimate stands taller. Where the present outline stands in for the church, the parcel is not drawn beside it.
 - **Bell towers on parcels of their own.** A parcel that the register lists only as a bell tower, and that no modern outline draws, takes Levi's height where he gives one (`towers`):
   - San Moisè, 47 m, D in 1500, before the tower was raised;
   - Santa Fosca, 31 m;
@@ -420,10 +420,10 @@ The I7 bake applies the bake items of the re-checks after I6 (Dorsoduro, San Pol
   - San Simeon Profeta, 23 m, D, since its rebuildings are undated;
   - San Tomà, 11 m, from 1846.
 
-  Their roof is D. The other tower parcels stand at their 1808 estimate graded D in 1500 and c. 1729, as they already did in 1846–1913. Levi prints San Polo's height as 81 m, which no other figure supports, so it is not used.
-- **Santa Maria della Fava.** Corner (1758, p. 92) dates the new church from the first stone of 5 August 1705 to the first Mass of 11 December 1715, so c. 1729 draws it, without Massari's apse of 1750 (`santa-maria-della-fava-apse-built`). In 1500 the present outline is left out: the small old chapel stood in front of it, on part of today's campo, and has no outline.
+  Levi's figure is the tower's overall height, so each stands as a flat-topped volume without its spire, and its roof is D. The other tower parcels stand at their 1808 estimate graded D in 1500 and c. 1729, as they already did in 1846–1913. Levi prints San Polo's height as 81 m, which no other figure supports, so it is not used.
+- **Santa Maria della Fava.** Corner (1758, p. 92) dates the new church from the first stone of 5 August 1705 to the first Mass of 11 December 1715, so c. 1729 draws it, without Massari's apse of 1750 (`santa-maria-della-fava-apse-built`). Up to 1913 the church and its apse cite these events in the editions after them (`citeAfter`). In 1500 the present outline is left out: the small old chapel stood in front of it, on part of today's campo, and has no outline.
 - **The Scuola Dalmata.** Its event named way 446912055, on the site of San Severo, 190 m west of the Scuola. It now names way 314636453, the Scuola's own outline, so San Severo's site keeps its carry-back in 1500.
-- **Giudecca.** F-GIU2's retirements and grade records apply as the [bake steps](#giudecca-period-mask) describe. The Zitelle's body and drum are drawn from their CTRN records.
+- **Giudecca.** F-GIU2's retirements and grade records apply as the [bake steps](#giudecca-period-mask) describe. The Zitelle's body and drum are drawn from their CTRN records, with flat caps.
 
 ### Known conflicts and decisions
 

@@ -33,7 +33,7 @@ function churchEntry(wall, era) {
 }
 // The register entry of a parcel wall or roof unit, and the bell-tower parcels with a height from Levi (1890).
 const registerEntry = id => /^(?:roof-)?epfl1808-(\d+)/.exec(id)?.[1]
-const levi = /The wall takes that height on the bell-tower parcel/
+const levi = /Levi’s figure is taken as the overall height of the tower/
 const towerPlaceholder = /does not describe this bell tower, so its height is a placeholder/
 
 // Every feature of the z14 tiles, which hold each wall of the city at least once.
@@ -376,12 +376,14 @@ test('block roof units stand in 1500 and c. 1729 with the grades, height, type a
       const tower = levi.test(note) ? churchRebuilds.towers[registerEntry(wall.building_id)] : null
       const changed = tower ? { height: tower.grades[era] ?? 'C', roof: 'D' } : towerPlaceholder.test(note) ? { height: 'D' } : {}
       assert.deepEqual(attributes.map(attribute => wall[attribute + '_grade']), attributes.map(attribute => changed[attribute] ?? record.grades[attribute]))
-      assert.ok(note.startsWith(record.note.en), wall.building_id)
       assert.equal(String(wall.event_ids ?? ''), [...record.events].sort().join(','), wall.building_id)
+      // A sourced tower's card describes the tower alone, and the tower stops at Levi's overall height.
       if (tower) {
         assert.equal(wall.height, tower.height, wall.building_id)
+        assert.equal(wall.gable_across_rise, 0, wall.building_id)
         continue
       }
+      assert.ok(note.startsWith(record.note.en), wall.building_id)
       // A group outline is drawn only where the group has no roof units. It takes the height fallback for its type.
       if (record.kind === 'block-group') assert.equal(wall.facade_type, undefined, wall.building_id)
       else assert.ok([record.type, noFacade].includes(wall.facade_type), wall.building_id)

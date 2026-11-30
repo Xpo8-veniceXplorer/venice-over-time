@@ -1,7 +1,7 @@
 {
  "note": {
-  "en": "Churches and bell towers that the present stock outlines would draw in an edition before their dated construction or rebuilding (public/reviews/district-audits/san-marco-1500-independent-final-recheck-i5.json and i5-followups-recheck.json, bakeCorrections[0]). Each entry names a construction event in events.json and what the bake draws in each edition before it: earlier, the earlier church that stood on the site, at the nave eaves of the atlas type for Venetian parish churches (medieval-landmarks.json, churchType), graded C; omitted, nothing, with the edition’s 1808 roof units kept off the site; standin, the present outline at its present height with height D, where the same or an earlier building stood but no source gives its form. A bell tower listed under keep keeps its own carry-back. Dates and readings come from the Italian Wikipedia revisions cited in each event, read on 29 November 2026. A part listed under parts takes its own treatment, text and grades, and an edition listed under editions its own text and grades; outline replaces the sentence on the present outline. towers gives the height of each bell tower that the 1808 register lists on a parcel of its own and that no modern outline draws, from Levi (1890), read on 30 November 2026.",
-  "it": "Chiese e campanili che le sagome attuali disegnerebbero in un’edizione anteriore alla loro costruzione o ricostruzione datata. Ogni voce indica un evento di costruzione in events.json e ciò che l’elaborazione disegna in ciascuna edizione precedente: earlier, la chiesa precedente sul sito, alla gronda della navata del tipo dell’atlante per le chiese parrocchiali veneziane (medieval-landmarks.json, churchType), di grado C; omitted, nulla, tenendo fuori dal sito le unità di tetto del 1808 dell’edizione; standin, la sagoma attuale all’altezza attuale con altezza D, dove sorgeva lo stesso edificio o uno precedente ma nessuna fonte ne dà la forma. Un campanile elencato in keep mantiene la propria retrodatazione. Date e letture vengono dalle revisioni di Wikipedia in italiano citate in ogni evento, lette il 29 novembre 2026. Una parte elencata in parts ha trattamento, testo e gradi propri, e un’edizione elencata in editions testo e gradi propri; outline sostituisce la frase sulla sagoma attuale. towers dà l’altezza di ogni campanile che il catasto del 1808 registra su una particella propria e che nessuna sagoma moderna disegna, da Levi (1890), letto il 30 novembre 2026."
+  "en": "Churches and bell towers that the present stock outlines would draw in an edition before their dated construction or rebuilding (public/reviews/district-audits/san-marco-1500-independent-final-recheck-i5.json and i5-followups-recheck.json, bakeCorrections[0]). Each entry names a construction event in events.json and what the bake draws in each edition before it: earlier, the earlier church that stood on the site, at the nave eaves of the atlas type for Venetian parish churches (medieval-landmarks.json, churchType), graded C; omitted, nothing, with the edition’s 1808 roof units kept off the site; standin, the present outline at its present height with height D, where the same or an earlier building stood but no source gives its form. A bell tower listed under keep keeps its own carry-back. Dates and readings come from the Italian Wikipedia revisions cited in each event, read on 29 November 2026. A part listed under parts takes its own treatment, text and grades, and an edition listed under editions its own text and grades; outline replaces the sentence on the present outline. towers gives the height of each bell tower that the 1808 register lists on a parcel of its own and that no modern outline draws, from Levi (1890), read on 30 November 2026. parcels lists 1808 parcels that stand with a church although they lie mostly outside its present outline, with the register’s reason; citeAfter makes the present outline cite the event in the editions after it up to 1913, where the church first stands then.",
+  "it": "Chiese e campanili che le sagome attuali disegnerebbero in un’edizione anteriore alla loro costruzione o ricostruzione datata. Ogni voce indica un evento di costruzione in events.json e ciò che l’elaborazione disegna in ciascuna edizione precedente: earlier, la chiesa precedente sul sito, alla gronda della navata del tipo dell’atlante per le chiese parrocchiali veneziane (medieval-landmarks.json, churchType), di grado C; omitted, nulla, tenendo fuori dal sito le unità di tetto del 1808 dell’edizione; standin, la sagoma attuale all’altezza attuale con altezza D, dove sorgeva lo stesso edificio o uno precedente ma nessuna fonte ne dà la forma. Un campanile elencato in keep mantiene la propria retrodatazione. Date e letture vengono dalle revisioni di Wikipedia in italiano citate in ogni evento, lette il 29 novembre 2026. Una parte elencata in parts ha trattamento, testo e gradi propri, e un’edizione elencata in editions testo e gradi propri; outline sostituisce la frase sulla sagoma attuale. towers dà l’altezza di ogni campanile che il catasto del 1808 registra su una particella propria e che nessuna sagoma moderna disegna, da Levi (1890), letto il 30 novembre 2026. parcels elenca particelle del 1808 che stanno con una chiesa pur cadendo per lo più fuori dalla sagoma attuale, con il motivo del catasto; citeAfter fa citare l’evento alla sagoma attuale nelle edizioni successive fino al 1913, dove la chiesa compare solo allora."
  },
  "sources": {
   "dorigo-1995": {
@@ -113,13 +113,14 @@
       "1500": "standin"
      },
      "earlier": {
-      "en": "In 1500 a bell tower of the earlier church stood here. The pinned revision describes the church’s two square bell towers as Romanesque in plan without dating them, and Levi (1890, p. 16) dates its bell tower, about 31 m high, to the rebuilding of 1618 on Francesco Contin’s model, so no source gives the earlier tower’s form. Its roof and appearance are graded D as well.",
-      "it": "Nel 1500 qui sorgeva un campanile della chiesa precedente. La revisione fissata descrive i due campanili quadrati della chiesa di impianto romanico senza datarli, e Levi (1890, p. 16) data il suo campanile, alto circa 31 m, alla ricostruzione del 1618 sul modello di Francesco Contin, perciò nessuna fonte dà la forma del campanile precedente. Anche il tetto e l’aspetto hanno grado D."
+      "en": "In 1500 the earlier church may have had a bell tower here, but no source gives the number, position or form of its towers: the pinned revision describes the church’s two square bell towers as Romanesque in plan without dating them, and Levi (1890, p. 16) dates its bell tower, about 31 m high, to the rebuilding of 1618 on Francesco Contin’s model. So the footprint, roof and appearance are graded D as well.",
+      "it": "Nel 1500 la chiesa precedente poteva avere qui un campanile, ma nessuna fonte dà il numero, la posizione o la forma dei suoi campanili: la revisione fissata descrive i due campanili quadrati della chiesa di impianto romanico senza datarli, e Levi (1890, p. 16) data il suo campanile, alto circa 31 m, alla ricostruzione del 1618 sul modello di Francesco Contin. Perciò anche la sagoma, il tetto e l’aspetto hanno grado D."
      },
      "sources": [
       "levi-1890"
      ],
      "grades": {
+      "footprint": "D",
       "roof": "D",
       "appearance": "D"
      }
@@ -129,13 +130,14 @@
       "1500": "standin"
      },
      "earlier": {
-      "en": "In 1500 a bell tower of the earlier church stood here. The pinned revision describes the church’s two square bell towers as Romanesque in plan without dating them, and Levi (1890, p. 16) dates its bell tower, about 31 m high, to the rebuilding of 1618 on Francesco Contin’s model, so no source gives the earlier tower’s form. Its roof and appearance are graded D as well.",
-      "it": "Nel 1500 qui sorgeva un campanile della chiesa precedente. La revisione fissata descrive i due campanili quadrati della chiesa di impianto romanico senza datarli, e Levi (1890, p. 16) data il suo campanile, alto circa 31 m, alla ricostruzione del 1618 sul modello di Francesco Contin, perciò nessuna fonte dà la forma del campanile precedente. Anche il tetto e l’aspetto hanno grado D."
+      "en": "In 1500 the earlier church may have had a bell tower here, but no source gives the number, position or form of its towers: the pinned revision describes the church’s two square bell towers as Romanesque in plan without dating them, and Levi (1890, p. 16) dates its bell tower, about 31 m high, to the rebuilding of 1618 on Francesco Contin’s model. So the footprint, roof and appearance are graded D as well.",
+      "it": "Nel 1500 la chiesa precedente poteva avere qui un campanile, ma nessuna fonte dà il numero, la posizione o la forma dei suoi campanili: la revisione fissata descrive i due campanili quadrati della chiesa di impianto romanico senza datarli, e Levi (1890, p. 16) data il suo campanile, alto circa 31 m, alla ricostruzione del 1618 sul modello di Francesco Contin. Perciò anche la sagoma, il tetto e l’aspetto hanno grado D."
      },
      "sources": [
       "levi-1890"
      ],
      "grades": {
+      "footprint": "D",
       "roof": "D",
       "appearance": "D"
      }
@@ -424,6 +426,12 @@
       "appearance": "D"
      }
     }
+   },
+   "parcels": {
+    "epfl1808-15824-way-6934": {
+     "en": "The register lists this polygon as San Maurizio’s parcel H, the sacred rooms annexed to the church with a courtyard, owned by the church; the geometry ID it shares also holds Santi Apostoli’s parcel H and two gardens.",
+     "it": "Il catasto registra questo poligono come particella H di San Maurizio, i locali sacri annessi alla chiesa con cortile, di proprietà della chiesa; l’identificativo di geometria che condivide comprende anche la particella H dei Santi Apostoli e due giardini."
+    }
    }
   },
   "san-pietro-di-castello-rebuilt": {
@@ -536,12 +544,14 @@
    "treatment": {
     "1500": "omitted",
     "c1729": "omitted"
-   }
+   },
+   "citeAfter": true
   },
   "santa-maria-della-fava-rebuilt": {
    "treatment": {
     "1500": "omitted"
-   }
+   },
+   "citeAfter": true
   },
   "santa-maria-di-nazareth-built": {
    "treatment": {

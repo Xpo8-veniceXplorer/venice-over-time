@@ -27,7 +27,8 @@ test('the Angelo Raffaele towers and the Carmini chancel stand in at their prese
   for (const [id, height] of [['osm-23758210-03849a2de467bf7d', 28.82], ['osm-23758210-8fcc7be92bcb35df', 13.68]]) {
     const [wall] = drawn(id, 0)
     assert.equal(wall.height, height, id)
-    assert.equal(grades(wall), 'CCDDDC', id)
+    assert.equal(grades(wall), 'CDDDDC', id)
+    assert.match(note(wall).en, /no source gives the number, position or form of its towers/)
     assert.match(note(wall).en, /Levi \(1890, p\. 16\) dates its bell tower, about 31 m high, to the rebuilding of 1618/)
   }
   const [chancel] = drawn('osm-1388437500-251656516714aac4', 0)
@@ -94,7 +95,12 @@ test('San Maurizio is the church of 1105 in 1500 and the church of 1590 in c. 17
   assert.equal(later.height, 10.96)
   assert.equal(grades(later), 'CCDDDC')
   assert.match(note(later).en, /^In c\. 1729 the church rebuilt in the sixteenth century and consecrated in 1590 stood/)
+  // The church parcel and the register's annexed rooms are not drawn beside the stand-in (review round 1).
   assert.deepEqual(units('roof-epfl1808-15822-', 1), [])
+  assert.deepEqual(units('roof-epfl1808-15824-way-6934-', 1), [])
+  const [annex] = units('roof-epfl1808-15824-way-6934-', 0)
+  assert.equal(annex.height, 9)
+  assert.match(note(annex).en, /sacred rooms annexed to the church with a courtyard/)
 })
 
 test('San Salvador, San Lorenzo and San Martino grade D what their sources say the present outline does not show', () => {
@@ -122,10 +128,13 @@ test('Santa Maria della Fava stands from 1715, without Massari’s apse of 1750'
   const parts = ['osm-1388013470-63df927853c7e429', 'osm-20658830-06d47f12a1508f12', 'osm-20658830-adc210e4c5f1d80f']
   const apse = ['osm-1692766742-295f95a20d6525f0', 'osm-8141200842-9ebf00cea4fee2e7']
   for (const id of [...parts, ...apse]) assert.deepEqual(drawn(id, 0), [], id)
-  for (const id of parts) assert.equal(drawn(id, 1)[0].height_source, 'period-city-persisted', id)
+  // After their events the church and its apse cite them (review round 1).
+  for (const edition of [1, 2, 5]) {
+    for (const id of parts) assert.equal(drawn(id, edition)[0].event_ids, 'santa-maria-della-fava-rebuilt', id)
+  }
   for (const id of apse) {
     assert.deepEqual(drawn(id, 1), [], id)
-    assert.ok(drawn(id, 2).length, id)
+    for (const edition of [2, 5]) assert.equal(drawn(id, edition)[0].event_ids, 'santa-maria-della-fava-apse-built', id)
   }
 })
 
@@ -145,9 +154,12 @@ test('a bell tower on a parcel of its own takes Levi’s height, or is graded D'
         const leviHeight = !tower.from || eras.indexOf(tower.from) <= Math.min(edition, 2)
         assert.equal(wall.height_grade, leviHeight ? tower.grades[era] ?? 'C' : 'D', `${gid} ${eras[edition]}`)
         if (leviHeight) {
+          // Levi's figure is the tower's overall height: a flat-topped volume, with no storey estimate on its card.
           assert.equal(wall.height, tower.height, `${gid} ${eras[edition]}`)
+          assert.equal(wall.gable_across_rise, 0, `${gid} ${eras[edition]}`)
           assert.equal(wall.roof_grade, 'D', `${gid} ${eras[edition]}`)
           assert.match(note(wall).en, new RegExp(`Levi \\(1890, p\\. ${tower.page}\\)`), gid)
+          assert.doesNotMatch(note(wall).en, /storey/, gid)
         }
       }
     }
@@ -171,12 +183,23 @@ test('the Zitelle church body and dome drum stand at their CTRN eaves from c. 17
       assert.ok(parts.length, `${properties.id} ${eras[edition]}`)
       for (const wall of parts) {
         assert.equal(wall.height, properties.survey.grondaM, properties.id)
+        assert.equal(wall.gable_across_rise, 0, properties.id)
         assert.equal(wall.height_source_id, properties.idedi, properties.id)
         assert.equal(grades(wall), 'CCCDCC', properties.id)
         assert.match(note(wall).en, new RegExp(`CTRN record ${properties.idedi}`), properties.id)
       }
     }
   }
+})
+
+test('a church parcel says why it stands with the earlier church', () => {
+  // San Lio's strip outside the present outline belongs to the register entry of the church parcel inside it.
+  const [strip] = units('roof-epfl1808-15905-way-12713-', 0)
+  assert.equal(strip.height, 9)
+  assert.match(note(strip).en, /another polygon of the register entry of a church parcel/)
+  assert.doesNotMatch(note(strip).en, /The parcel lies mostly inside the present church/)
+  const [inside] = units('roof-epfl1808-15759-block-', 0)
+  assert.match(note(inside).en, /The parcel lies mostly inside the present church/)
 })
 
 test('San Lio’s earlier-church card says its bell tower is not drawn', () => {
