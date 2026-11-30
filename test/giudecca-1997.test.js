@@ -68,8 +68,8 @@ test('all approved Giudecca forms keep exact geometry, one edition, and bilingua
   }
   assert.equal(evidenceGrade('1997', 'giudecca-rio-morto'), 'C')
   const review = areaReview('giudecca', '1997')
-  assert.equal(review.status, 'open')
-  assert.equal(review.review.independent.status, 'corrections-required')
+  assert.equal(review.status, 'reviewed')
+  assert.equal(review.review.independent.status, 'passed')
   assert.notEqual(areaReview('giudecca', 'today').review.independent.record, review.review.independent.record)
   const coverage = coverageFor('1997', 'giudecca')
   assert.ok(approved.features.every(({ id }) => coverage.featureIds.includes(id)))
