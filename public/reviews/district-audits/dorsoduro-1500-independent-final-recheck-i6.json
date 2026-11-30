@@ -1,0 +1,398 @@
+{
+  "area": "dorsoduro",
+  "edition": "1500",
+  "key": "dorsoduro/1500",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final re-check after I6 · Dorsoduro (Claude)",
+  "date": "2026-11-30",
+  "record": "/reviews/district-audits/dorsoduro-1500-independent-final-recheck-i6.json",
+  "note": {
+    "en": "Two of I6’s changes in Dorsoduro 1500 fail and need a re-bake. The Angelo Raffaele’s twin square bell towers, which I6’s cited revision calls Romanesque in layout and does not date to the 1618–39 rebuilding, are lowered to 9 m as part of the earlier church, the case I6 fixed for Santa Sofia; and the Carmini chancel stands at the 9 m parish-church type beside its own Gothic nave at 20 m, so it does not join its earlier church. The other 41 changed walls hold, among them the Gesuati and Eremite sites left clear and the Carmini tower standing in at height D.",
+    "it": "Due modifiche di I6 a Dorsoduro 1500 non reggono e richiedono una nuova rielaborazione. I campanili quadrati gemelli dell’Angelo Raffaele, che la revisione citata da I6 dice di impianto romanico e non data alla ricostruzione del 1618–39, sono abbassati a 9 m come parte della chiesa precedente, il caso che I6 ha corretto per Santa Sofia; e il presbiterio dei Carmini è al tipo di 9 m delle chiese parrocchiali accanto alla propria navata gotica di 20 m, perciò non si unisce alla chiesa precedente. Gli altri 41 muri cambiati reggono, fra cui i siti dei Gesuati e delle Eremite lasciati liberi e il campanile dei Carmini sostituito con altezza D."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November, after the I6 city bake (PR #333, merge efe10217), by a Claude agent that built neither the row nor I6 and wrote none of the row’s earlier review records. Only what I6 changed in the row was re-checked: the 44 walls that perRow in bake-i6-corrections.json lists, under 8 construction events. Every wall was checked mechanically and every event by hand, so no sample was drawn. Walls were decoded from the shipped z16 tiles and compared with the same tiles at I6’s base 4b93ebd8; footprints, trims and overlaps measured with Shapely 2.2 in UTM 33N; cards rendered with featureCard in English and Italian; each event’s pinned Italian Wikipedia revision read in full; OpenStreetMap part tags read from the API; and the row viewed from its fixed cameras and closer views on a local release build of efe10217.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, dopo la rielaborazione della città I6 (PR #333, merge efe10217), svolta da un agente Claude che non ha costruito né la sezione né I6 e non ha scritto nessuno dei record di revisione precedenti della sezione. È stato riverificato solo ciò che I6 ha cambiato nella sezione: i 44 muri che perRow in bake-i6-corrections.json elenca, sotto 8 eventi di costruzione. Ogni muro è stato controllato in modo automatico e ogni evento a mano, perciò non si è estratto alcun campione. I muri sono stati decodificati dalle tessere z16 pubblicate e confrontati con le stesse tessere della base di I6, 4b93ebd8; sagome, ritagli e sovrapposizioni misurati con Shapely 2.2 in UTM 33N; schede generate con featureCard in inglese e in italiano; la revisione fissata di Wikipedia in italiano di ogni evento letta per intero; gli attributi delle parti OpenStreetMap letti dall’API; e la sezione osservata dalle inquadrature fisse e da viste più ravvicinate su una build locale di efe10217."
+  },
+  "reviewedHead": "efe1021799581698632d51c300bd8155e018357e",
+  "bake": "I6, PR #333, merge efe1021799581698632d51c300bd8155e018357e",
+  "rechecks": "/reviews/district-audits/dorsoduro-1500-independent-final.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i6-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "osm-1388006700-01534c03730679b8",
+        "osm-1388006700-c4062ad48b74eeee",
+        "osm-1388413080-e3f38b66f8968a85",
+        "osm-1388414470-2015d24e14f4f43e",
+        "osm-1388414470-80e08a8fde85bbe1",
+        "osm-1388414470-9af35792af106c87",
+        "osm-1388420550-93c5b0973dbe69cd",
+        "osm-1388437500-251656516714aac4",
+        "osm-1388437500-dd21cbd1034042b2",
+        "osm-1388438570-08f92d28b0e6a782",
+        "osm-1388438570-1a8c5905a2afa376",
+        "osm-1388438570-a80649499bea3733",
+        "osm-1388438570-ec16f7a33c05ef6b",
+        "osm-176512910-fc945a958ad8ede7",
+        "osm-18047380-e799633a24a37e40",
+        "osm-19270180-100e3be1f8e4deff",
+        "osm-19270180-60d6d8401cc9d848",
+        "osm-19270180-6b6b158893c1a3d4",
+        "osm-19270180-ad465e21f5083172",
+        "osm-19270180-bbe5a18885c1b735",
+        "osm-19270180-f8fcbad13acb8e48",
+        "osm-19270180-fdbaaa04444e2b1c",
+        "osm-23757980-591074ac5b8051e9",
+        "osm-23757980-9e366a6097606679",
+        "osm-23758130-48bcfbc2f47cf6b5",
+        "osm-23758210-03849a2de467bf7d",
+        "osm-23758210-8fcc7be92bcb35df",
+        "osm-42141070-0617661db22f3215",
+        "osm-42141070-0b69f7141a6ec391",
+        "osm-42141070-b183cf376b965c97",
+        "osm-42141070-c54ee043a87d54bd",
+        "osm-42141070-e81d1202bd8a553a",
+        "osm-4310035210-6881c5498d26d78f",
+        "osm-560545670-2ea2b3ce36aeae39",
+        "osm-560545670-5f102920968e6354",
+        "osm-560545670-69cd943b6331cc0b",
+        "osm-8169289030-3475f5ac0cd663f7",
+        "osm-8169289030-e653737ccb4af07b",
+        "osm-8169289030-f9b755a3b4829143",
+        "osm-8180401322-029202a202400220",
+        "roof-epfl1808-15994-block-a89e4c14a53075c3",
+        "roof-epfl1808-15995-block-a89e4c14a53075c3",
+        "roof-epfl1808-16001-block-d0d0d859ec336d0a",
+        "roof-epfl1808-4846-block-a89e4c14a53075c3"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "finding": {
+        "en": "I6 lists 44 changed walls in this row (perRow), under 8 construction events.",
+        "it": "I6 elenca 44 muri cambiati in questa sezione (perRow), sotto 8 eventi di costruzione."
+      },
+      "source": "bake-i6-corrections.json perRow and entries[2]",
+      "fix": "I6 (PR #333, merge efe10217), bake-i6-corrections.json entries[2], cause church-rebuilds, applied.",
+      "evidence": {
+        "en": "At efe10217 every wall–edition of the row has the height, height source, six grades and evidence key that entries[2] gives as its after value, and at 4b93ebd8 its before value. Every wall that changed between the two in 1500 and c. 1729 west of 12.352° E (361 wall–editions) is in I6’s list, so no neighbour changed unrecorded; the 86 wall–editions there whose evidence key alone changed point to identical records. Each changed wall’s card renders in English and Italian with the tile’s six grades and links its event’s pinned revision. The changed walls overlap other walls by at most 1.5 m², slivers that were there before I6.",
+        "it": "A efe10217 ogni muro–edizione della sezione ha l’altezza, la fonte dell’altezza, i sei gradi e la chiave di riscontro che entries[2] dà come valore dopo, e a 4b93ebd8 il valore prima. Ogni muro cambiato fra le due nel 1500 e nel 1729 circa a ovest di 12,352° E (361 muri–edizione) è nell’elenco di I6, perciò nessun edificio vicino è cambiato senza registrazione; gli 86 muri–edizione della zona in cui è cambiata solo la chiave di riscontro puntano a record identici. La scheda di ogni muro cambiato si genera in inglese e in italiano con i sei gradi della tessera e collega la revisione fissata del suo evento. I muri cambiati si sovrappongono ad altri al massimo per 1,5 m², schegge che c’erano già prima di I6."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-23758210-03849a2de467bf7d",
+        "osm-23758210-8fcc7be92bcb35df"
+      ],
+      "attributes": [
+        "height",
+        "roof"
+      ],
+      "finding": {
+        "en": "I6 lowered the Angelo Raffaele’s two square bell towers, osm-23758210-03849a2de467bf7d (CTRN eaves 28.82 m) and osm-23758210-8fcc7be92bcb35df (13.68 m, a CTRN type median), to the 9 m church type in 1500 as parts of the earlier church.",
+        "it": "I6 ha abbassato nel 1500 al tipo di chiesa di 9 m i due campanili quadrati dell’Angelo Raffaele, osm-23758210-03849a2de467bf7d (gronda CTRN 28,82 m) e osm-23758210-8fcc7be92bcb35df (13,68 m, una mediana di tipo CTRN), come parti della chiesa precedente."
+      },
+      "source": "bake-i6-corrections.json cases (angelo-raffaele-rebuilt) and entries[2]",
+      "fix": "I6 (PR #333, merge efe10217), bake-i6-corrections.json entries[2], cause church-rebuilds, applied.",
+      "evidence": {
+        "en": "The two parts are near-square, 6.1 by 6.3 m (34.8 and 36.1 m²), and flank the south arm symmetrically, where the church has its twin bell towers beside the apse; one carries a 28.82 m CTRN eaves height that only a tower has on a 35 m² footprint. They lie inside the church way 138843126 with no tags of their own, so the OpenStreetMap tower tags I6 relied on miss them. I6’s cited revision 150206115 says ‘Completano la struttura due campanili quadrati, di impianto romanico’ and dates only the church’s rebuilding to 1618–39, not the towers. That is the case I6 resolved for San Geremia (a tower perhaps of the twelfth century) and Santa Sofia (an original shaft cut down at a date the source does not give) by keeping their carry-back. Instead both towers stand at 9 m, period-city-event, CCCCCC, record e22, with a card that calls them part of the earlier church at the nave eaves of the parish-church type. In c. 1729 the 28.82 m tower stands, as the closer views show.",
+        "it": "Le due parti sono quasi quadrate, 6,1 per 6,3 m (34,8 e 36,1 m²), e fiancheggiano simmetricamente il braccio sud, dove la chiesa ha i suoi campanili gemelli accanto all’abside; una ha una gronda CTRN di 28,82 m che su un’impronta di 35 m² ha solo una torre. Stanno dentro la way della chiesa 138843126 senza attributi propri, perciò gli attributi di torre di OpenStreetMap su cui I6 si è basato non le colgono. La revisione citata da I6, 150206115, dice ‘Completano la struttura due campanili quadrati, di impianto romanico’ e data al 1618–39 solo la ricostruzione della chiesa, non i campanili. È il caso che I6 ha risolto per San Geremia (un campanile forse del XII secolo) e Santa Sofia (una canna originaria accorciata in una data che la fonte non dà) mantenendone la retrodatazione. Invece i due campanili sono a 9 m, period-city-event, CCCCCC, record e22, con una scheda che li dice parte della chiesa precedente alla gronda della navata del tipo delle chiese parrocchiali. Nel 1729 circa il campanile di 28,82 m è in piedi, come mostrano le viste ravvicinate."
+      },
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "osm-1388438570-08f92d28b0e6a782",
+        "osm-1388438570-a80649499bea3733",
+        "osm-1388438570-ec16f7a33c05ef6b",
+        "osm-42141070-0617661db22f3215",
+        "osm-42141070-0b69f7141a6ec391",
+        "osm-42141070-b183cf376b965c97",
+        "osm-42141070-c54ee043a87d54bd",
+        "osm-560545670-69cd943b6331cc0b"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "date"
+      ],
+      "finding": {
+        "en": "I6 lowered eight parts of the present Greek-cross church (13.68 to 22 m) to the 9 m church type in 1500.",
+        "it": "I6 ha abbassato nel 1500 al tipo di chiesa di 9 m otto parti dell’attuale chiesa a croce greca (da 13,68 a 22 m)."
+      },
+      "source": "bake-i6-corrections.json cases (angelo-raffaele-rebuilt) and entries[2]",
+      "fix": "I6 (PR #333, merge efe10217), bake-i6-corrections.json entries[2], cause church-rebuilds, applied.",
+      "evidence": {
+        "en": "The pinned revision 150206115 says the unstable building was rebuilt completely early in the seventeenth century, finished by Francesco Contin in 1639, on the Greek-cross plan of the earlier structure. The eight parts stand at 9 m, period-city-event, CCCCCC, record e22. Its cards, in English and Italian, say what stood, name the dated change, and say that no source gives the earlier height, that the outline approximates the earlier one and that the roof is generic.",
+        "it": "La revisione fissata 150206115 dice che l’edificio, staticamente precario, fu ricostruito completamente all’inizio del Seicento e terminato da Francesco Contin nel 1639, sulla pianta a croce greca della struttura precedente. Le otto parti sono a 9 m, period-city-event, CCCCCC, record e22. Le sue schede, in inglese e in italiano, dicono che cosa sorgeva, nominano il cambiamento datato e dicono che nessuna fonte dà l’altezza precedente, che la sagoma approssima quella precedente e che il tetto è generico."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-1388437500-251656516714aac4"
+      ],
+      "attributes": [
+        "height"
+      ],
+      "finding": {
+        "en": "I6 lowered the Carmini chancel (osm-1388437500-251656516714aac4, 50.5 m²) from 20 m to the 9 m church type in 1500, as the earlier chancel of the Gothic church.",
+        "it": "I6 ha abbassato nel 1500 il presbiterio dei Carmini (osm-1388437500-251656516714aac4, 50,5 m²) da 20 m al tipo di chiesa di 9 m, come presbiterio precedente della chiesa gotica."
+      },
+      "source": "bake-i6-corrections.json cases (carmini-chancel-rebuilt) and entries[2]",
+      "fix": "I6 (PR #333, merge efe10217), bake-i6-corrections.json entries[2], cause church-rebuilds, applied.",
+      "evidence": {
+        "en": "The pinned revision 146654390 dates the rebuilding of the chancel and the two other apse chapels by Sebastiano Mariani to 1507–14 and says the church, rebuilt from 1286, was consecrated in 1348; the date holds. The before-state does not. The chancel’s card says no source gives the earlier church’s height and takes 9 m, the nave eaves of the atlas type for parish churches of the eleventh to thirteenth centuries. But the earlier church here is the Carmini’s own Gothic church, whose nave osm-1388437500-c786234d63c64d5b (682.8 m²) the row draws at 20 m in 1500 (period-city-persisted, CCCCCC) and which I6’s holds keep from 1348. The parish-church type describes neither a fourteenth-century Carmelite church nor its chancel. I6’s PR says the chancel joins its earlier church in 1500; at 9 m it does not, and the closer view shows a low stub at the end of the 20 m nave. Grade C overstates a type that does not apply.",
+        "it": "La revisione fissata 146654390 data al 1507–14 la ricostruzione del presbiterio e delle altre due cappelle absidali di Sebastiano Mariani e dice che la chiesa, ricostruita dal 1286, fu consacrata nel 1348; la data regge. Lo stato precedente no. La scheda del presbiterio dice che nessuna fonte dà l’altezza della chiesa precedente e prende 9 m, la gronda della navata del tipo dell’atlante per le chiese parrocchiali dei secoli XI–XIII. Ma la chiesa precedente qui è la stessa chiesa gotica dei Carmini, la cui navata osm-1388437500-c786234d63c64d5b (682,8 m²) la sezione disegna a 20 m nel 1500 (period-city-persisted, CCCCCC) e che le holds di I6 mantengono dal 1348. Il tipo della chiesa parrocchiale non descrive né una chiesa carmelitana del XIV secolo né il suo presbiterio. La PR di I6 dice che il presbiterio si unisce alla chiesa precedente nel 1500; a 9 m non lo fa, e la vista ravvicinata mostra un moncone basso in fondo alla navata di 20 m. Il grado C sovrastima un tipo che non si applica."
+      },
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "osm-8180401322-029202a202400220"
+      ],
+      "attributes": [
+        "height",
+        "footprint",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "finding": {
+        "en": "I6 made the Carmini bell tower a stand-in in 1500: its present outline at its present 46 m, graded CDDDDC.",
+        "it": "I6 ha reso sostitutivo nel 1500 il campanile dei Carmini: la sagoma attuale alla sua altezza attuale di 46 m, con gradi CDDDDC."
+      },
+      "source": "bake-i6-corrections.json cases (carmini-campanile-rebuilt) and entries[2]",
+      "fix": "I6 (PR #333, merge efe10217), bake-i6-corrections.json entries[2], cause church-rebuilds, applied.",
+      "evidence": {
+        "en": "The pinned revision 146654390 says the old bell tower beside the church was rebuilt by Giuseppe Sardi in 1676 and, elsewhere, that Sardi repaired the tower, which threatened collapse, in 1688; the event spans both. The wall stands at 46 m, period-city-event, CDDDDC, record e52, whose card says the present outline stands in for the old tower at a height no source gives, graded D. The Carmini is not a detailed site, so D for an unknown form is allowed.",
+        "it": "La revisione fissata 146654390 dice che l’antico campanile accanto alla chiesa fu ricostruito da Giuseppe Sardi nel 1676 e, altrove, che il Sardi risistemò nel 1688 il campanile, che minacciava rovina; l’evento comprende entrambe le date. Il muro è a 46 m, period-city-event, CDDDDC, record e52, la cui scheda dice che la sagoma attuale sostituisce l’antico campanile a un’altezza che nessuna fonte dà, con grado D. I Carmini non sono un sito dettagliato, perciò D per una forma ignota è ammesso."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-1388006700-01534c03730679b8",
+        "osm-1388006700-c4062ad48b74eeee",
+        "osm-176512910-fc945a958ad8ede7",
+        "osm-19270180-100e3be1f8e4deff",
+        "osm-19270180-60d6d8401cc9d848",
+        "osm-19270180-6b6b158893c1a3d4",
+        "osm-19270180-ad465e21f5083172",
+        "osm-19270180-bbe5a18885c1b735",
+        "osm-19270180-f8fcbad13acb8e48",
+        "osm-19270180-fdbaaa04444e2b1c",
+        "osm-4310035210-6881c5498d26d78f",
+        "roof-epfl1808-16001-block-d0d0d859ec336d0a"
+      ],
+      "attributes": [
+        "presence",
+        "footprint",
+        "date"
+      ],
+      "finding": {
+        "en": "I6 left the Gesuati, built in 1724–36, out of 1500 and c. 1729: its eleven parts (up to 30 m) no longer stand and the 1808 roof unit roof-epfl1808-16001 was trimmed to the outline.",
+        "it": "I6 ha omesso dal 1500 e dal 1729 circa i Gesuati, costruiti nel 1724–36: le loro undici parti (fino a 30 m) non ci sono più e l’unità di tetto del 1808 roof-epfl1808-16001 è stata ritagliata sulla sagoma."
+      },
+      "source": "bake-i6-corrections.json cases (gesuati-church-built) and entries[2]",
+      "fix": "I6 (PR #333, merge efe10217), bake-i6-corrections.json entries[2], cause church-rebuilds, applied.",
+      "evidence": {
+        "en": "The pinned revision 153269677 says the present building was built in 1724–36 for the Dominicans, beside the Gesuati’s earlier church of Santa Maria della Visitazione, begun in 1432. The trim of roof unit 16001 (63 m²) lies inside way 118714648 and no wall stands over the outline in either edition; the closer views show open ground on the Zattere in 1500 and c. 1729 and the church in 1846. In c. 1729 the church was being built, so leaving it out holds. In 1500 the same source says the new church required demolishing part of the old cloister on its left and extended over a branch of the rio della Carità, filled in the nineteenth century, so part of the site held cloister and part canal; the bake draws open ground. That is an approximation without a card rather than an overstated grade, recorded as a non-blocking follow-up.",
+        "it": "La revisione fissata 153269677 dice che l’edificio attuale fu costruito nel 1724–36 per i domenicani, accanto alla chiesa precedente dei Gesuati, Santa Maria della Visitazione, iniziata nel 1432. Il ritaglio dell’unità di tetto 16001 (63 m²) sta dentro la way 118714648 e nessun muro sta sopra la sagoma in nessuna delle due edizioni; le viste ravvicinate mostrano terreno libero sulle Zattere nel 1500 e nel 1729 circa e la chiesa nel 1846. Nel 1729 circa la chiesa era in costruzione, perciò l’omissione regge. Nel 1500 la stessa fonte dice che la nuova chiesa obbligò a demolire una parte dell’antico chiostro alla sua sinistra e si prolungava sopra un braccio del rio della Carità, interrato nell’Ottocento, perciò parte del sito era chiostro e parte canale; l’elaborazione disegna terreno libero. È un’approssimazione senza scheda, non un grado sovrastimato, ed è registrata come seguito non bloccante."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-18047380-e799633a24a37e40",
+        "roof-epfl1808-15994-block-a89e4c14a53075c3",
+        "roof-epfl1808-15995-block-a89e4c14a53075c3",
+        "roof-epfl1808-4846-block-a89e4c14a53075c3"
+      ],
+      "attributes": [
+        "presence",
+        "date"
+      ],
+      "finding": {
+        "en": "I6 left the church of the Eremite out of 1500 and trimmed three 1808 roof units by 0.3–2.1 m².",
+        "it": "I6 ha omesso dal 1500 la chiesa delle Eremite e ha ritagliato tre unità di tetto del 1808 di 0,3–2,1 m²."
+      },
+      "source": "bake-i6-corrections.json cases (eremite-church-built) and entries[2]",
+      "fix": "I6 (PR #333, merge efe10217), bake-i6-corrections.json entries[2], cause church-rebuilds, applied.",
+      "evidence": {
+        "en": "The pinned revision 138202547 says the church was built in 1693–94 to Lambranzi’s model and records no earlier building on its site. The part is absent in 1500 and stands in c. 1729; the three trims lie inside way 416601131.",
+        "it": "La revisione fissata 138202547 dice che la chiesa fu edificata tra il 1693 e il 1694 su modello del Lambranzi e non registra alcun edificio precedente sul sito. La parte manca nel 1500 ed è presente nel 1729 circa; i tre ritagli stanno dentro la way 416601131."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-1388437500-dd21cbd1034042b2",
+        "osm-42141070-e81d1202bd8a553a",
+        "osm-560545670-5f102920968e6354"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "date"
+      ],
+      "finding": {
+        "en": "I6 lowered the present church’s three parts (22, 20 and 10.16 m) to the 9 m church type.",
+        "it": "I6 ha abbassato al tipo di chiesa di 9 m le tre parti della chiesa attuale (22, 20 e 10,16 m)."
+      },
+      "source": "bake-i6-corrections.json cases (san-barnaba-rebuilt) and entries[2]",
+      "fix": "I6 (PR #333, merge efe10217), bake-i6-corrections.json entries[2], cause church-rebuilds, applied.",
+      "evidence": {
+        "en": "The pinned revision 148008635 says the church was consecrated on 6 December 1350 after several rebuildings and took its present form in 1779, when the renewal begun in 1749 to Lorenzo Boschetti’s design was completed. The three parts stand at 9 m, period-city-event, CCCCCC, record e21. Its cards, in English and Italian, say what stood, name the dated change, and say that no source gives the earlier height, that the outline approximates the earlier one and that the roof is generic. The bell tower (way 138843688) is a separate outline that I6 did not change.",
+        "it": "La revisione fissata 148008635 dice che la chiesa fu consacrata il 6 dicembre 1350 dopo vari rifacimenti e assunse l’aspetto attuale nel 1779, quando fu completato il rinnovamento iniziato nel 1749 su progetto di Lorenzo Boschetti. Le tre parti sono a 9 m, period-city-event, CCCCCC, record e21. Le sue schede, in inglese e in italiano, dicono che cosa sorgeva, nominano il cambiamento datato e dicono che nessuna fonte dà l’altezza precedente, che la sagoma approssima quella precedente e che il tetto è generico. Il campanile (way 138843688) è una sagoma separata che I6 non ha cambiato."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-1388413080-e3f38b66f8968a85",
+        "osm-1388414470-2015d24e14f4f43e",
+        "osm-1388414470-80e08a8fde85bbe1",
+        "osm-1388414470-9af35792af106c87",
+        "osm-1388438570-1a8c5905a2afa376",
+        "osm-23757980-9e366a6097606679"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "date"
+      ],
+      "finding": {
+        "en": "I6 lowered the present church’s six parts (16, 9, three of 13.68 and 18.55 m) to the 9 m church type in 1500.",
+        "it": "I6 ha abbassato nel 1500 al tipo di chiesa di 9 m le sei parti della chiesa attuale (16, 9, tre di 13,68 e 18,55 m)."
+      },
+      "source": "bake-i6-corrections.json cases (san-sebastiano-rebuilt) and entries[2]",
+      "fix": "I6 (PR #333, merge efe10217), bake-i6-corrections.json entries[2], cause church-rebuilds, applied.",
+      "evidence": {
+        "en": "The pinned revision 149162093 says a large Gothic church replaced the hospice buildings around 1455 and that the present church was begun in 1506 to Scarpagnino’s design and finished in 1548. The near-square 18.55 m part is the domed presbytery (OpenStreetMap way 817945572, roof:shape dome), not the bell tower, which the source places behind the apse. The six parts stand at 9 m, period-city-event, CCCCCC, record e16. Its cards, in English and Italian, say what stood, name the dated change, and say that no source gives the earlier height, that the outline approximates the earlier one and that the roof is generic.",
+        "it": "La revisione fissata 149162093 dice che intorno al 1455 una grande chiesa gotica sostituì gli edifici dell’ospizio e che la chiesa attuale fu iniziata nel 1506 su progetto dello Scarpagnino e terminata nel 1548. La parte quasi quadrata di 18,55 m è il presbiterio cupolato (way OpenStreetMap 817945572, roof:shape dome), non il campanile, che la fonte pone dietro l’abside. Le sei parti sono a 9 m, period-city-event, CCCCCC, record e16. Le sue schede, in inglese e in italiano, dicono che cosa sorgeva, nominano il cambiamento datato e dicono che nessuna fonte dà l’altezza precedente, che la sagoma approssima quella precedente e che il tetto è generico."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-1388420550-93c5b0973dbe69cd",
+        "osm-23757980-591074ac5b8051e9",
+        "osm-23758130-48bcfbc2f47cf6b5",
+        "osm-560545670-2ea2b3ce36aeae39",
+        "osm-8169289030-3475f5ac0cd663f7",
+        "osm-8169289030-e653737ccb4af07b",
+        "osm-8169289030-f9b755a3b4829143"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "date"
+      ],
+      "finding": {
+        "en": "I6 set the present church’s seven parts (5.8 to 21 m) to the 9 m church type in 1500, raising two low parts.",
+        "it": "I6 ha portato nel 1500 al tipo di chiesa di 9 m le sette parti della chiesa attuale (da 5,8 a 21 m), alzando due parti basse."
+      },
+      "source": "bake-i6-corrections.json cases (san-trovaso-rebuilt) and entries[2]",
+      "fix": "I6 (PR #333, merge efe10217), bake-i6-corrections.json entries[2], cause church-rebuilds, applied.",
+      "evidence": {
+        "en": "The pinned revision 151325063 says the church collapsed in 1583 and was rebuilt in seven years from 1584. One near-square part (13.18 m, OpenStreetMap way 818383967, roof:shape pyramidal) may be the bell tower; Chorus Venezia calls the tower beside the canal façade the new bell tower, and no source read dates a tower before the collapse, so drawing it with the earlier church holds. The seven parts stand at 9 m, period-city-event, CCCCCC, record e17. Its cards, in English and Italian, say what stood, name the dated change, and say that no source gives the earlier height, that the outline approximates the earlier one and that the roof is generic.",
+        "it": "La revisione fissata 151325063 dice che la chiesa crollò nel 1583 e dal 1584 fu ricostruita in sette anni. Una parte quasi quadrata (13,18 m, way OpenStreetMap 818383967, roof:shape pyramidal) potrebbe essere il campanile; Chorus Venezia chiama nuovo campanile quello accanto alla facciata sul rio, e nessuna fonte letta data una torre prima del crollo, perciò disegnarla con la chiesa precedente regge. Le sette parti sono a 9 m, period-city-event, CCCCCC, record e17. Le sue schede, in inglese e in italiano, dicono che cosa sorgeva, nominano il cambiamento datato e dicono che nessuna fonte dà l’altezza precedente, che la sagoma approssima quella precedente e che il tetto è generico."
+      },
+      "outcome": "holds"
+    }
+  ],
+  "visual": {
+    "cameras": [
+      "dorsoduro-1500-overview",
+      "dorsoduro-1500-boundary"
+    ],
+    "closerViews": "Each changed church at zoom 17.7 and pitch 58 (bearing 30 unless noted), in its treated editions and the next: angelo-raffaele-rebuilt (1500, c1729); carmini-chancel-rebuilt (1500, c1729); carmini-campanile-rebuilt (1500, c1729); gesuati-church-built (1500, c1729, 1846); eremite-church-built (1500, c1729); san-barnaba-rebuilt (1500, c1729, 1846); san-sebastiano-rebuilt (1500, c1729); san-trovaso-rebuilt (1500, c1729). The Angelo Raffaele also in Today (bearing 340); the Carmini (bearing 250 and 290), San Rocco (bearing 300) and Santa Sofia (bearing 200) also at pitch 55.",
+    "result": {
+      "en": "The closer views show the failing items: the Angelo Raffaele as one low 9 m mass with no towers, where c. 1729 shows the 28.82 m tower, and the Carmini chancel as a low stub at the east end of the 20 m nave beside the stand-in tower. The Gesuati and Eremite sites are clear, and the other churches are low 9 m masses. I6 introduced no floating or water-borne geometry or double roof that these views show.",
+      "it": "Le viste ravvicinate mostrano i punti non superati: l’Angelo Raffaele come un’unica massa bassa di 9 m senza campanili, dove il 1729 circa mostra il campanile di 28,82 m, e il presbiterio dei Carmini come un moncone basso in fondo alla navata di 20 m accanto al campanile sostitutivo. I siti dei Gesuati e delle Eremite sono liberi e le altre chiese sono masse basse di 9 m. I6 non ha introdotto geometria galleggiante o sull’acqua né tetti doppi visibili in queste viste."
+    }
+  },
+  "visibleErrors": 2,
+  "verdict": "corrections-required",
+  "checksRun": [
+    "`npm test` on origin/main at efe10217 before the re-check: 813 pass, 0 fail.",
+    "Walls of public/city/tiles decoded at z16 with @mapbox/vector-tile at efe10217 and at I6’s base 4b93ebd8, for 1500 and c. 1729 between 12.300° and 12.352° E (33,913 and 33,847 wall features), each wall–edition unioned across tiles and measured in UTM 33N with Shapely 2.2 and pyproj 3.8.",
+    "The 154 wall–editions of the six rows compared with bake-i6-corrections.json entries[2], before at 4b93ebd8 and after at efe10217: 0 mismatches. All 361 wall–editions that changed in that area are in I6’s list; the 86 whose evidence key alone changed point to identical records in data/period-city/tile-evidence.json.",
+    "Trims and removals of the omitted sites measured against data/period-city/event-ways.json (ways 138843459, 118714648, 416601131, 162951037); overlaps of every changed wall with all other walls of its edition measured with an STRtree.",
+    "348 cards rendered with featureCard in English and Italian for every changed wall in 1500 and c. 1729; the six grades on each match the tile. 398 cards of I6’s rebuilt-church events in the area link their pinned Italian Wikipedia revision.",
+    "The 22 pinned Italian Wikipedia revisions cited by the rows’ events read in full (action=raw) on 30 November 2026. OpenStreetMap ways 815455017, 815854664, 817945568, 817945572, 818014661, 818383967 and 819204524 read from the API; an Overpass query for bell towers within 80 m of seven churches; English Wikipedia, Angelo San Raffaele, Venice, and Chorus Venezia, Chiesa di San Trovaso, read online.",
+    "`scripts/review-cameras.mjs` generateReviewGallery on a local release build of efe10217 in Chrome at 1280×800: the six rows’ 12 fixed district views, 59 closer views of the 24 changed churches in their treated editions and the next, and 10 further views of the Angelo Raffaele, the Carmini, Santa Sofia and San Rocco.",
+    "Gate on this branch: `npm run lint`, `npm run typecheck`, `npm test` (813 pass, 0 fail) and `npm run build` pass; `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/san-rocco-dome.spec.js e2e/ghetto-nuovo-frontage.spec.js e2e/dorsoduro-1846-surfaces.spec.js e2e/viewer.spec.js e2e/reconstruction.spec.js`: 50 passed."
+  ],
+  "bakeCorrections": [
+    {
+      "cause": "church-rebuilds: a bell tower older than its church’s dated rebuilding lowered with the church (the case I6 fixed for Santa Sofia in review round 2)",
+      "ids": [
+        "osm-23758210-03849a2de467bf7d",
+        "osm-23758210-8fcc7be92bcb35df"
+      ],
+      "editions": [
+        "1500"
+      ],
+      "attribute": "height",
+      "finding": "The Angelo Raffaele’s twin square bell towers, which I6’s cited revision (oldid 150206115) calls ‘di impianto romanico’ and does not date to the 1618–39 rebuilding, stand in 1500 at 9 m as parts of the earlier church, graded C, with a card giving the nave eaves of the parish-church type. They have no tower tags of their own in OpenStreetMap, so the sweep treated them as church parts.",
+      "change": "List both parts under keep for angelo-raffaele-rebuilt in data/period-city/church-rebuilds.json, as for San Geremia and Santa Sofia, so they keep their own carry-back; or, if their form in 1500 is judged unknown, make them stand-ins at their present height with height D. Then check the sweep for other untagged near-square tower parts inside church outlines.",
+      "blocking": true
+    },
+    {
+      "cause": "church-rebuilds: a rebuilt part of a surviving church given the parish-church type instead of its own church’s form",
+      "ids": [
+        "osm-1388437500-251656516714aac4"
+      ],
+      "editions": [
+        "1500"
+      ],
+      "attribute": "height",
+      "finding": "The Carmini chancel stands in 1500 at 9 m, the nave eaves of the atlas type for parish churches of the eleventh to thirteenth centuries, graded C, with a card saying no source gives the earlier church’s height, while the same Gothic church’s nave osm-1388437500-c786234d63c64d5b stands beside it at 20 m, carried back as the church of 1348. The type does not describe a fourteenth-century Carmelite church or its chancel, and the chancel does not join its earlier church as I6’s PR intends.",
+      "change": "Give the chancel the same treatment as the Carmini tower: a stand-in at its present height with height D and a card saying the chancel before 1507 is unknown. Alternatively, give it the carried-back nave’s height with a card that says so. Either way, its card should not cite the parish-church type.",
+      "blocking": true
+    },
+    {
+      "cause": "church-rebuilds: an omitted site where the source records something earlier",
+      "ids": [
+        "osm-1388006700-01534c03730679b8",
+        "osm-1388006700-c4062ad48b74eeee",
+        "osm-176512910-fc945a958ad8ede7",
+        "osm-19270180-100e3be1f8e4deff",
+        "osm-19270180-60d6d8401cc9d848",
+        "osm-19270180-6b6b158893c1a3d4",
+        "osm-19270180-ad465e21f5083172",
+        "osm-19270180-bbe5a18885c1b735",
+        "osm-19270180-f8fcbad13acb8e48",
+        "osm-19270180-fdbaaa04444e2b1c",
+        "osm-4310035210-6881c5498d26d78f"
+      ],
+      "editions": [
+        "1500"
+      ],
+      "attribute": "presence",
+      "finding": "The Gesuati site is open ground in 1500. The cited revision (oldid 153269677) says the church of 1724–36 required demolishing part of the old cloister on its left and extended over a branch of the rio della Carità, filled in the nineteenth century, so in 1500 part of the site was cloister and part was canal. No card tells the reader why the site is empty.",
+      "change": "When a dated plan of the convent is traced, draw the cloister wing and the canal branch in 1500; until then the open ground is an approximation, not an overstated grade.",
+      "blocking": false
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final re-check after I6 · Dorsoduro (Claude)",
+    "date": "2026-11-30",
+    "note": {
+      "en": "Two of I6’s changes in Dorsoduro 1500 fail and need a re-bake. The Angelo Raffaele’s twin square bell towers, which I6’s cited revision calls Romanesque in layout and does not date to the 1618–39 rebuilding, are lowered to 9 m as part of the earlier church, the case I6 fixed for Santa Sofia; and the Carmini chancel stands at the 9 m parish-church type beside its own Gothic nave at 20 m, so it does not join its earlier church. The other 41 changed walls hold, among them the Gesuati and Eremite sites left clear and the Carmini tower standing in at height D.",
+      "it": "Due modifiche di I6 a Dorsoduro 1500 non reggono e richiedono una nuova rielaborazione. I campanili quadrati gemelli dell’Angelo Raffaele, che la revisione citata da I6 dice di impianto romanico e non data alla ricostruzione del 1618–39, sono abbassati a 9 m come parte della chiesa precedente, il caso che I6 ha corretto per Santa Sofia; e il presbiterio dei Carmini è al tipo di 9 m delle chiese parrocchiali accanto alla propria navata gotica di 20 m, perciò non si unisce alla chiesa precedente. Gli altri 41 muri cambiati reggono, fra cui i siti dei Gesuati e delle Eremite lasciati liberi e il campanile dei Carmini sostituito con altezza D."
+    },
+    "record": "/reviews/district-audits/dorsoduro-1500-independent-final-recheck-i6.json"
+  }
+}

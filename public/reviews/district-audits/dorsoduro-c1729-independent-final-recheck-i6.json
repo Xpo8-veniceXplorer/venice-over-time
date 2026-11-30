@@ -1,0 +1,151 @@
+{
+  "area": "dorsoduro",
+  "edition": "c1729",
+  "key": "dorsoduro/c1729",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final re-check after I6 · Dorsoduro (Claude)",
+  "date": "2026-11-30",
+  "record": "/reviews/district-audits/dorsoduro-c1729-independent-final-recheck-i6.json",
+  "note": {
+    "en": "Every change I6 made in Dorsoduro c. 1729 holds. The Gesuati, built in 1724–36, is left out while it was being built, with its 1808 roof unit trimmed only inside the church outline, and San Barnaba stands at the 9 m church type until its renewal of 1749–79, with a card that says what is inferred. The fixed cameras show open ground on the Zattere and nothing floating, doubled or anachronistic.",
+    "it": "Tutte le modifiche di I6 a Dorsoduro 1729 circa reggono. I Gesuati, costruiti nel 1724–36, sono omessi mentre erano in costruzione, con l’unità di tetto del 1808 ritagliata solo dentro la sagoma della chiesa, e San Barnaba è al tipo di chiesa di 9 m fino al rinnovamento del 1749–79, con una scheda che dice che cosa è dedotto. Le inquadrature fisse mostrano terreno libero sulle Zattere e nulla che galleggi, sia doppio o anacronistico."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November, after the I6 city bake (PR #333, merge efe10217), by a Claude agent that built neither the row nor I6 and wrote none of the row’s earlier review records. Only what I6 changed in the row was re-checked: the 15 walls that perRow in bake-i6-corrections.json lists, under 2 construction events. Every wall was checked mechanically and every event by hand, so no sample was drawn. Walls were decoded from the shipped z16 tiles and compared with the same tiles at I6’s base 4b93ebd8; footprints, trims and overlaps measured with Shapely 2.2 in UTM 33N; cards rendered with featureCard in English and Italian; each event’s pinned Italian Wikipedia revision read in full; OpenStreetMap part tags read from the API; and the row viewed from its fixed cameras and closer views on a local release build of efe10217.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, dopo la rielaborazione della città I6 (PR #333, merge efe10217), svolta da un agente Claude che non ha costruito né la sezione né I6 e non ha scritto nessuno dei record di revisione precedenti della sezione. È stato riverificato solo ciò che I6 ha cambiato nella sezione: i 15 muri che perRow in bake-i6-corrections.json elenca, sotto 2 eventi di costruzione. Ogni muro è stato controllato in modo automatico e ogni evento a mano, perciò non si è estratto alcun campione. I muri sono stati decodificati dalle tessere z16 pubblicate e confrontati con le stesse tessere della base di I6, 4b93ebd8; sagome, ritagli e sovrapposizioni misurati con Shapely 2.2 in UTM 33N; schede generate con featureCard in inglese e in italiano; la revisione fissata di Wikipedia in italiano di ogni evento letta per intero; gli attributi delle parti OpenStreetMap letti dall’API; e la sezione osservata dalle inquadrature fisse e da viste più ravvicinate su una build locale di efe10217."
+  },
+  "reviewedHead": "efe1021799581698632d51c300bd8155e018357e",
+  "bake": "I6, PR #333, merge efe1021799581698632d51c300bd8155e018357e",
+  "rechecks": "/reviews/district-audits/dorsoduro-c1729-independent-final.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i6-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "osm-1388006700-01534c03730679b8",
+        "osm-1388006700-c4062ad48b74eeee",
+        "osm-1388437500-dd21cbd1034042b2",
+        "osm-176512910-fc945a958ad8ede7",
+        "osm-19270180-100e3be1f8e4deff",
+        "osm-19270180-60d6d8401cc9d848",
+        "osm-19270180-6b6b158893c1a3d4",
+        "osm-19270180-ad465e21f5083172",
+        "osm-19270180-bbe5a18885c1b735",
+        "osm-19270180-f8fcbad13acb8e48",
+        "osm-19270180-fdbaaa04444e2b1c",
+        "osm-42141070-e81d1202bd8a553a",
+        "osm-4310035210-6881c5498d26d78f",
+        "osm-560545670-5f102920968e6354",
+        "roof-epfl1808-16001-block-d0d0d859ec336d0a"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "finding": {
+        "en": "I6 lists 15 changed walls in this row (perRow), under 2 construction events.",
+        "it": "I6 elenca 15 muri cambiati in questa sezione (perRow), sotto 2 eventi di costruzione."
+      },
+      "source": "bake-i6-corrections.json perRow and entries[2]",
+      "fix": "I6 (PR #333, merge efe10217), bake-i6-corrections.json entries[2], cause church-rebuilds, applied.",
+      "evidence": {
+        "en": "At efe10217 every wall–edition of the row has the height, height source, six grades and evidence key that entries[2] gives as its after value, and at 4b93ebd8 its before value. Every wall that changed between the two in 1500 and c. 1729 west of 12.352° E (361 wall–editions) is in I6’s list, so no neighbour changed unrecorded; the 86 wall–editions there whose evidence key alone changed point to identical records. Each changed wall’s card renders in English and Italian with the tile’s six grades and links its event’s pinned revision. The changed walls overlap other walls by at most 1.5 m², slivers that were there before I6.",
+        "it": "A efe10217 ogni muro–edizione della sezione ha l’altezza, la fonte dell’altezza, i sei gradi e la chiave di riscontro che entries[2] dà come valore dopo, e a 4b93ebd8 il valore prima. Ogni muro cambiato fra le due nel 1500 e nel 1729 circa a ovest di 12,352° E (361 muri–edizione) è nell’elenco di I6, perciò nessun edificio vicino è cambiato senza registrazione; gli 86 muri–edizione della zona in cui è cambiata solo la chiave di riscontro puntano a record identici. La scheda di ogni muro cambiato si genera in inglese e in italiano con i sei gradi della tessera e collega la revisione fissata del suo evento. I muri cambiati si sovrappongono ad altri al massimo per 1,5 m², schegge che c’erano già prima di I6."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-1388006700-01534c03730679b8",
+        "osm-1388006700-c4062ad48b74eeee",
+        "osm-176512910-fc945a958ad8ede7",
+        "osm-19270180-100e3be1f8e4deff",
+        "osm-19270180-60d6d8401cc9d848",
+        "osm-19270180-6b6b158893c1a3d4",
+        "osm-19270180-ad465e21f5083172",
+        "osm-19270180-bbe5a18885c1b735",
+        "osm-19270180-f8fcbad13acb8e48",
+        "osm-19270180-fdbaaa04444e2b1c",
+        "osm-4310035210-6881c5498d26d78f",
+        "roof-epfl1808-16001-block-d0d0d859ec336d0a"
+      ],
+      "attributes": [
+        "presence",
+        "footprint",
+        "date"
+      ],
+      "finding": {
+        "en": "I6 left the Gesuati, built in 1724–36, out of 1500 and c. 1729: its eleven parts (up to 30 m) no longer stand and the 1808 roof unit roof-epfl1808-16001 was trimmed to the outline.",
+        "it": "I6 ha omesso dal 1500 e dal 1729 circa i Gesuati, costruiti nel 1724–36: le loro undici parti (fino a 30 m) non ci sono più e l’unità di tetto del 1808 roof-epfl1808-16001 è stata ritagliata sulla sagoma."
+      },
+      "source": "bake-i6-corrections.json cases (gesuati-church-built) and entries[2]",
+      "fix": "I6 (PR #333, merge efe10217), bake-i6-corrections.json entries[2], cause church-rebuilds, applied.",
+      "evidence": {
+        "en": "The pinned revision 153269677 says the present building was built in 1724–36 for the Dominicans, beside the Gesuati’s earlier church of Santa Maria della Visitazione, begun in 1432. The trim of roof unit 16001 (63 m²) lies inside way 118714648 and no wall stands over the outline in either edition; the closer views show open ground on the Zattere in 1500 and c. 1729 and the church in 1846. In c. 1729 the church was being built, so leaving it out holds.",
+        "it": "La revisione fissata 153269677 dice che l’edificio attuale fu costruito nel 1724–36 per i domenicani, accanto alla chiesa precedente dei Gesuati, Santa Maria della Visitazione, iniziata nel 1432. Il ritaglio dell’unità di tetto 16001 (63 m²) sta dentro la way 118714648 e nessun muro sta sopra la sagoma in nessuna delle due edizioni; le viste ravvicinate mostrano terreno libero sulle Zattere nel 1500 e nel 1729 circa e la chiesa nel 1846. Nel 1729 circa la chiesa era in costruzione, perciò l’omissione regge."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-1388437500-dd21cbd1034042b2",
+        "osm-42141070-e81d1202bd8a553a",
+        "osm-560545670-5f102920968e6354"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "date"
+      ],
+      "finding": {
+        "en": "I6 lowered the present church’s three parts (22, 20 and 10.16 m) to the 9 m church type.",
+        "it": "I6 ha abbassato al tipo di chiesa di 9 m le tre parti della chiesa attuale (22, 20 e 10,16 m)."
+      },
+      "source": "bake-i6-corrections.json cases (san-barnaba-rebuilt) and entries[2]",
+      "fix": "I6 (PR #333, merge efe10217), bake-i6-corrections.json entries[2], cause church-rebuilds, applied.",
+      "evidence": {
+        "en": "The pinned revision 148008635 says the church was consecrated on 6 December 1350 after several rebuildings and took its present form in 1779, when the renewal begun in 1749 to Lorenzo Boschetti’s design was completed. The three parts stand at 9 m, period-city-event, CCCCCC, record e21. Its cards, in English and Italian, say what stood, name the dated change, and say that no source gives the earlier height, that the outline approximates the earlier one and that the roof is generic. The bell tower (way 138843688) is a separate outline that I6 did not change.",
+        "it": "La revisione fissata 148008635 dice che la chiesa fu consacrata il 6 dicembre 1350 dopo vari rifacimenti e assunse l’aspetto attuale nel 1779, quando fu completato il rinnovamento iniziato nel 1749 su progetto di Lorenzo Boschetti. Le tre parti sono a 9 m, period-city-event, CCCCCC, record e21. Le sue schede, in inglese e in italiano, dicono che cosa sorgeva, nominano il cambiamento datato e dicono che nessuna fonte dà l’altezza precedente, che la sagoma approssima quella precedente e che il tetto è generico. Il campanile (way 138843688) è una sagoma separata che I6 non ha cambiato."
+      },
+      "outcome": "holds"
+    }
+  ],
+  "visual": {
+    "cameras": [
+      "dorsoduro-c1729-overview",
+      "dorsoduro-c1729-boundary"
+    ],
+    "closerViews": "Each changed church at zoom 17.7 and pitch 58 (bearing 30 unless noted), in its treated editions and the next: gesuati-church-built (1500, c1729, 1846); san-barnaba-rebuilt (1500, c1729, 1846). The Angelo Raffaele also in Today (bearing 340); the Carmini (bearing 250 and 290), San Rocco (bearing 300) and Santa Sofia (bearing 200) also at pitch 55.",
+    "result": {
+      "en": "The closer views show open ground on the Zattere where the Gesuati stand from 1846, and San Barnaba as a low 9 m mass beside its bell tower. I6 introduced no floating or water-borne geometry, double roof, anachronism or missing landmark that these views show.",
+      "it": "Le viste ravvicinate mostrano terreno libero sulle Zattere dove i Gesuati sorgono dal 1846, e San Barnaba come una massa bassa di 9 m accanto al suo campanile. I6 non ha introdotto geometria galleggiante o sull’acqua, tetti doppi, anacronismi o monumenti mancanti visibili in queste viste."
+    }
+  },
+  "visibleErrors": 0,
+  "verdict": "passed",
+  "checksRun": [
+    "`npm test` on origin/main at efe10217 before the re-check: 813 pass, 0 fail.",
+    "Walls of public/city/tiles decoded at z16 with @mapbox/vector-tile at efe10217 and at I6’s base 4b93ebd8, for 1500 and c. 1729 between 12.300° and 12.352° E (33,913 and 33,847 wall features), each wall–edition unioned across tiles and measured in UTM 33N with Shapely 2.2 and pyproj 3.8.",
+    "The 154 wall–editions of the six rows compared with bake-i6-corrections.json entries[2], before at 4b93ebd8 and after at efe10217: 0 mismatches. All 361 wall–editions that changed in that area are in I6’s list; the 86 whose evidence key alone changed point to identical records in data/period-city/tile-evidence.json.",
+    "Trims and removals of the omitted sites measured against data/period-city/event-ways.json (ways 138843459, 118714648, 416601131, 162951037); overlaps of every changed wall with all other walls of its edition measured with an STRtree.",
+    "348 cards rendered with featureCard in English and Italian for every changed wall in 1500 and c. 1729; the six grades on each match the tile. 398 cards of I6’s rebuilt-church events in the area link their pinned Italian Wikipedia revision.",
+    "The 22 pinned Italian Wikipedia revisions cited by the rows’ events read in full (action=raw) on 30 November 2026. OpenStreetMap ways 815455017, 815854664, 817945568, 817945572, 818014661, 818383967 and 819204524 read from the API; an Overpass query for bell towers within 80 m of seven churches; English Wikipedia, Angelo San Raffaele, Venice, and Chorus Venezia, Chiesa di San Trovaso, read online.",
+    "`scripts/review-cameras.mjs` generateReviewGallery on a local release build of efe10217 in Chrome at 1280×800: the six rows’ 12 fixed district views, 59 closer views of the 24 changed churches in their treated editions and the next, and 10 further views of the Angelo Raffaele, the Carmini, Santa Sofia and San Rocco.",
+    "Gate on this branch: `npm run lint`, `npm run typecheck`, `npm test` (813 pass, 0 fail) and `npm run build` pass; `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/san-rocco-dome.spec.js e2e/ghetto-nuovo-frontage.spec.js e2e/dorsoduro-1846-surfaces.spec.js e2e/viewer.spec.js e2e/reconstruction.spec.js`: 50 passed."
+  ],
+  "bakeCorrections": [],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final re-check after I6 · Dorsoduro (Claude)",
+    "date": "2026-11-30",
+    "note": {
+      "en": "Every change I6 made in Dorsoduro c. 1729 holds. The Gesuati, built in 1724–36, is left out while it was being built, with its 1808 roof unit trimmed only inside the church outline, and San Barnaba stands at the 9 m church type until its renewal of 1749–79, with a card that says what is inferred. The fixed cameras show open ground on the Zattere and nothing floating, doubled or anachronistic.",
+      "it": "Tutte le modifiche di I6 a Dorsoduro 1729 circa reggono. I Gesuati, costruiti nel 1724–36, sono omessi mentre erano in costruzione, con l’unità di tetto del 1808 ritagliata solo dentro la sagoma della chiesa, e San Barnaba è al tipo di chiesa di 9 m fino al rinnovamento del 1749–79, con una scheda che dice che cosa è dedotto. Le inquadrature fisse mostrano terreno libero sulle Zattere e nulla che galleggi, sia doppio o anacronistico."
+    },
+    "record": "/reviews/district-audits/dorsoduro-c1729-independent-final-recheck-i6.json"
+  }
+}
