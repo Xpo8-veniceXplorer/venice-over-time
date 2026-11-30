@@ -285,14 +285,6 @@
   "fenice-history": {
    "title": "Teatro La Fenice, La Fenice and Malibran history",
    "url": "https://www.teatrolafenice.it/en/la-fenice-foundation/la-fenice-malibran-history/"
-  },
-  "dorigo-1995": {
-   "title": "Wladimiro Dorigo, ‘Le espressioni d’arte: gli edifici’, in Storia di Venezia II, L’età del Comune (Treccani, 1995)",
-   "url": "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/"
-  },
-  "atlas-san-nicolo-lido": {
-   "title": "Atlas model of the Romanesque basilica of San Nicolò al Lido, after Lazzaretto et al., San Nicolò del Lido (2025)",
-   "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/src/early-san-nicolo.js"
   }
  },
  "sanMarco": {
@@ -307,19 +299,6 @@
     ],
     "en": "San Moisè was rebuilt in its present form from 1632, with the façade of 1668 (Italian Wikipedia). No dated view, plan or measurement of the nave’s eaves since the rebuilding was found, so the present eaves are an estimate for this edition, graded C.",
     "it": "San Moisè fu ricostruita nelle forme attuali dal 1632, con la facciata del 1668 (Wikipedia in italiano). Non si è trovata alcuna veduta, pianta o misura datata della gronda della navata dopo la ricostruzione: la gronda attuale è quindi una stima per questa edizione, di grado C."
-   },
-   "before": {
-    "editions": [
-     "1500"
-    ],
-    "height": 9,
-    "sources": [
-     "itwiki-san-moise",
-     "dorigo-1995",
-     "atlas-san-nicolo-lido"
-    ],
-    "en": "In 1500 the medieval church stood: the three-aisled church rebuilt after the fire of 1105, which de’ Barbari’s view shows. The present church dates from 1632 (Italian Wikipedia). No source gives the medieval church’s height, so the wall takes 9 m, the nave eaves of the atlas type for Venetian parish churches of the eleventh to thirteenth centuries (Dorigo; the atlas model of San Nicolò al Lido), graded C. The outline is the present nave’s, an approximation of the older church, and the roof is the generic roof.",
-    "it": "Nel 1500 sorgeva la chiesa medievale: quella a tre navate ricostruita dopo l’incendio del 1105, che la veduta di de’ Barbari mostra. La chiesa attuale risale al 1632 (Wikipedia in italiano). Nessuna fonte dà l’altezza della chiesa medievale, perciò il muro prende 9 m, la gronda della navata del tipo dell’atlante per le chiese parrocchiali veneziane dei secoli XI–XIII (Dorigo; il modello dell’atlante di San Nicolò al Lido), di grado C. La sagoma è quella della navata attuale, un’approssimazione della chiesa più antica, e il tetto è quello generico."
    }
   },
   "osm-21069800-8400ab0c3f7a4b62": {
@@ -333,19 +312,6 @@
     ],
     "en": "San Fantin was rebuilt from 25 March 1507 to Scarpagnino’s design and completed by Sansovino in 1564 (Italian Wikipedia). No dated view, plan or measurement of this body’s eaves since the rebuilding was found, so the present eaves are an estimate for this edition, graded C.",
     "it": "San Fantin fu ricostruita dal 25 marzo 1507 su progetto dello Scarpagnino e completata dal Sansovino nel 1564 (Wikipedia in italiano). Non si è trovata alcuna veduta, pianta o misura datata della gronda di questo corpo dopo la ricostruzione: la gronda attuale è quindi una stima per questa edizione, di grado C."
-   },
-   "before": {
-    "editions": [
-     "1500"
-    ],
-    "height": 9,
-    "sources": [
-     "itwiki-san-fantin",
-     "dorigo-1995",
-     "atlas-san-nicolo-lido"
-    ],
-    "en": "In 1500 the older church stood, rebuilt by the Pisani in the twelfth century. The present church was begun on 25 March 1507 (Italian Wikipedia). No source gives the older church’s height, so the wall takes 9 m, the nave eaves of the atlas type for Venetian parish churches of the eleventh to thirteenth centuries (Dorigo; the atlas model of San Nicolò al Lido), graded C. The outline is the present body’s, an approximation of the older church, and the roof is the generic roof.",
-    "it": "Nel 1500 sorgeva la chiesa più antica, ricostruita dai Pisani nel XII secolo. La chiesa attuale fu iniziata il 25 marzo 1507 (Wikipedia in italiano). Nessuna fonte dà l’altezza della chiesa più antica, perciò il muro prende 9 m, la gronda della navata del tipo dell’atlante per le chiese parrocchiali veneziane dei secoli XI–XIII (Dorigo; il modello dell’atlante di San Nicolò al Lido), di grado C. La sagoma è quella del corpo attuale, un’approssimazione della chiesa più antica, e il tetto è quello generico."
    }
   },
   "osm-4500894290-2f718d4352430e7a": {

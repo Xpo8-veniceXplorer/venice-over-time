@@ -688,9 +688,17 @@ TEATRO_VERDE = {
 }
 
 
+# The hotel swimming pool east of the Zitelle: the wall's outline is OSM way 138995740, tagged leisure=swimming_pool, so
+# no edition draws it as a building and the pool's water shows (giudecca-1997- and
+# giudecca-today-independent-final-recheck-i5.json, bakeCorrections). No other wall matches an OSM pool, fountain or basin.
+SWIMMING_POOLS = {
+    'osm-23828290-dee668d13746eabe': 'swimming pool, the outline of way 138995740 (leisure=swimming_pool)',
+}
+
+
 def open_air_theatre():
-    bake.retire(buildings, {identifier: set(range(8)) for identifier in TEATRO_VERDE})
-    return TEATRO_VERDE
+    bake.retire(buildings, {identifier: set(range(8)) for identifier in {**TEATRO_VERDE, **SWIMMING_POOLS}})
+    return {**TEATRO_VERDE, **SWIMMING_POOLS}
 
 
 def santa_marta_cubo_1997():

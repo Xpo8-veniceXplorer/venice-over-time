@@ -11767,6 +11767,2835 @@
         ]
       },
       "effectNote": "1500 and c. 1729 show the earlier tower, whose form is not recorded; the present outline stands in for it as a proxy (public/reviews/district-audits/san-marco-c1886-independent-final.json)."
+    },
+    {
+      "id": "sant-antonin-campanile-completed",
+      "title": {
+        "en": "Sant’Antonin bell tower completed",
+        "it": "Completamento del campanile di Sant’Antonin"
+      },
+      "kind": "construction",
+      "area": [
+        "castello"
+      ],
+      "earliest": 1750,
+      "latest": 1750,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di Sant'Antonin",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Sant%27Antonin&oldid=149764512",
+          "note": "The bell tower was completed in 1750, apparently to the design of the parish priest Antonio Fusarini. In de’ Barbari’s view of 1500 the church has a bell tower with a conical spire."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            814626838
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives only the completion, in 1750, and cites no building record.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "sant-antonin-rebuilt",
+      "title": {
+        "en": "Sant’Antonin rebuilt",
+        "it": "Ricostruzione di Sant’Antonin"
+      },
+      "kind": "construction",
+      "area": [
+        "castello"
+      ],
+      "earliest": 1650,
+      "latest": 1680,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di Sant'Antonin",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Sant%27Antonin&oldid=149764512",
+          "note": "In the second half of the seventeenth century the church was completely rebuilt to a design attributed to Baldassare Longhena, and the works ended with its consecration in 1680. In de’ Barbari’s view of 1500 the earlier church has three aisles."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            370395380
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account dates the rebuilding to the second half of the seventeenth century and the consecration to 1680; the range is that reading.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-moise-rebuilt",
+      "title": {
+        "en": "San Moisè rebuilt in its present form",
+        "it": "Ricostruzione di San Moisè nelle forme attuali"
+      },
+      "kind": "construction",
+      "area": [
+        "san-marco"
+      ],
+      "earliest": 1632,
+      "latest": 1668,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Moisè",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Mois%C3%A8&oldid=150720917",
+          "note": "The three-aisled church built after the fire of 1105 appears in de’ Barbari’s view. The last rebuilding came in 1632, paid for by the Fini family, and spared the bell tower; the façade dates from 1668."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138804072
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives the rebuilding in 1632 and the façade in 1668, and cites no building record.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-fantin-rebuilt",
+      "title": {
+        "en": "San Fantin rebuilt",
+        "it": "Ricostruzione di San Fantin"
+      },
+      "kind": "construction",
+      "area": [
+        "san-marco"
+      ],
+      "earliest": 1507,
+      "latest": 1564,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Fantin",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Fantin&oldid=142550991",
+          "note": "Rebuilt by the Pisani in the twelfth century, the church was rebuilt again from 25 March 1507 to Antonio Abbondi’s (Scarpagnino’s) design, with a chapel added by Jacopo Sansovino, who completed the rebuilding in 1564."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138803200
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives the start on 25 March 1507 and the completion in 1564, and cites no building record.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "pieta-church-built",
+      "title": {
+        "en": "Santa Maria della Pietà built",
+        "it": "Costruzione della chiesa della Pietà"
+      },
+      "kind": "construction",
+      "area": [
+        "castello"
+      ],
+      "earliest": 1745,
+      "latest": 1760,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa della Pietà (Venezia)",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_della_Piet%C3%A0_(Venezia)&oldid=143877905",
+          "note": "The present church was built between 1745 and 1760 to Giorgio Massari’s design; its façade was completed only in 1906. The earlier church stood to the right of the present one."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138803298
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives 1745–1760 and cites no building record.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-giorgio-dei-greci-built",
+      "title": {
+        "en": "San Giorgio dei Greci built",
+        "it": "Costruzione di San Giorgio dei Greci"
+      },
+      "kind": "construction",
+      "area": [
+        "castello"
+      ],
+      "earliest": 1539,
+      "latest": 1577,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Giorgio dei Greci",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Giorgio_dei_Greci&oldid=152557800",
+          "note": "On 4 October 1511 the Greek community asked the Council of Ten to buy building land for a church. The source gives several milestones: the first stone on 1 November 1539; the works to Sante Lombardo’s design concluded in 1561 under Giannantonio Ciona, the year its summary gives for the consecration; the exterior completed with the dome in 1571; construction from 1539 to 1573 in one passage; and the church finished (“ultimata”) in 1577 in another. The bell tower followed in 1587–1603."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138801661
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives the first stone in 1539 and completion milestones from 1561 to 1577; the range runs from the first stone to the latest completion it gives. Every milestone falls after 1500.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "gesuati-church-built",
+      "title": {
+        "en": "Santa Maria del Rosario (the Gesuati) built",
+        "it": "Costruzione di Santa Maria del Rosario (Gesuati)"
+      },
+      "kind": "construction",
+      "area": [
+        "dorsoduro"
+      ],
+      "earliest": 1724,
+      "latest": 1736,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa dei Gesuati",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_dei_Gesuati&oldid=153269677",
+          "note": "The present building was built in 1724–36 for the Dominicans. The Gesuati’s earlier church of Santa Maria della Visitazione, begun in the fifteenth century, stands beside it."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            118714648
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives 1724–1736 and cites no building record.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "effectNote": "c. 1729 falls inside the range: the church begun in 1724 was finished in 1736, so the bake leaves it out then."
+    },
+    {
+      "id": "santi-apostoli-rebuilt",
+      "title": {
+        "en": "Santi Apostoli rebuilt",
+        "it": "Ricostruzione dei Santi Apostoli"
+      },
+      "kind": "construction",
+      "area": [
+        "cannaregio"
+      ],
+      "earliest": 1575,
+      "latest": 1575,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa dei Santi Apostoli (Venezia)",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_dei_Santi_Apostoli_(Venezia)&oldid=141219490",
+          "note": "In 1575 the church was rebuilt almost completely; the load-bearing walls, part of the fourteenth-century frescoes and the Corner chapel were kept."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138801674
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives the year 1575 and cites no building record.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "angelo-raffaele-rebuilt",
+      "title": {
+        "en": "Angelo Raffaele rebuilt",
+        "it": "Ricostruzione dell’Angelo Raffaele"
+      },
+      "kind": "construction",
+      "area": [
+        "dorsoduro"
+      ],
+      "earliest": 1618,
+      "latest": 1639,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa dell'Angelo Raffaele",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_dell%27Angelo_Raffaele&oldid=150206115",
+          "note": "Early in the seventeenth century the unstable building needed another complete rebuilding, which Francesco Contin finished in 1639."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138843126
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives 1618–1639 in its summary and the completion in 1639 in its text, and cites no building record.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "ospedaletto-church-built",
+      "title": {
+        "en": "Church of the Ospedaletto built",
+        "it": "Costruzione della chiesa dell’Ospedaletto"
+      },
+      "kind": "construction",
+      "area": [
+        "castello"
+      ],
+      "earliest": 1575,
+      "latest": 1575,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa dell'Ospedaletto",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_dell%27Ospedaletto&oldid=151849598",
+          "note": "The church was built in 1575 in the area once called “del bersaglio”, which housed the hospital founded by Saint Jerome Emiliani in 1528; Baldassare Longhena’s façade dates from 1670."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138801138
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives 1575 and cites no building record.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "maddalena-rebuilt",
+      "title": {
+        "en": "La Maddalena rebuilt on a circular plan",
+        "it": "Ricostruzione della Maddalena a pianta circolare"
+      },
+      "kind": "construction",
+      "area": [
+        "cannaregio"
+      ],
+      "earliest": 1763,
+      "latest": 1790,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa della Maddalena (Venezia)",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_della_Maddalena_(Venezia)&oldid=150250935",
+          "note": "From 1763 the church was rebuilt entirely on a circular plan to Tommaso Temanza’s design, which turned it towards the campo; the works ended in 1790 under Giannantonio Selva. The earlier church had been enlarged in the fourteenth century with a watchtower as its bell tower."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138842954
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives 1763–1790 and cites no building record.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "eremite-church-built",
+      "title": {
+        "en": "Church of the Eremite built",
+        "it": "Costruzione della chiesa delle Eremite"
+      },
+      "kind": "construction",
+      "area": [
+        "dorsoduro"
+      ],
+      "earliest": 1693,
+      "latest": 1694,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa delle Eremite",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_delle_Eremite&oldid=138202547",
+          "note": "The church, dedicated to Jesus, Joseph and Mary, was built in 1693–94 to Lambranzi’s model."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            416601131
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives 1693–1694 and cites no building record.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-barnaba-rebuilt",
+      "title": {
+        "en": "San Barnaba renewed",
+        "it": "Rinnovamento di San Barnaba"
+      },
+      "kind": "construction",
+      "area": [
+        "dorsoduro"
+      ],
+      "earliest": 1749,
+      "latest": 1779,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Barnaba (Venezia)",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Barnaba_(Venezia)&oldid=148008635",
+          "note": "After several rebuildings the church was consecrated on 6 December 1350; it took its present form in 1779, when the renewal begun in 1749 to Lorenzo Boschetti’s design was completed."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138843464
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives 1749–1779 and cites no building record.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-bartolomeo-rebuilt",
+      "title": {
+        "en": "San Bartolomeo enlarged",
+        "it": "Ampliamento di San Bartolomeo"
+      },
+      "kind": "construction",
+      "area": [
+        "san-marco"
+      ],
+      "earliest": 1723,
+      "latest": 1755,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Bartolomeo (Venezia)",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Bartolomeo_(Venezia)&oldid=152659218",
+          "note": "A radical enlargement began in 1723 and ended with the bell tower, completed in 1755 by Giovanni Scalfarotto on the site of the lower medieval tower with its spire."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138801057
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives 1723–1755 and cites no building record.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "effectNote": "c. 1729 falls inside the range: no source says how far the enlargement begun in 1723 had gone by 1729, so the bake draws the earlier church then."
+    },
+    {
+      "id": "san-beneto-rebuilt",
+      "title": {
+        "en": "San Beneto rebuilt",
+        "it": "Ricostruzione di San Beneto"
+      },
+      "kind": "construction",
+      "area": [
+        "san-marco"
+      ],
+      "earliest": 1619,
+      "latest": 1685,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Beneto",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Beneto&oldid=144587567",
+          "note": "The present church dates from the rebuilding of 1619, ordered by Patriarch Giovanni Tiepolo because the building was decayed and in danger of collapse, and finished in 1685; it was reconsecrated in 1695."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            166171823
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives 1619–1685 and cites no building record.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-felice-rebuilt",
+      "title": {
+        "en": "San Felice rebuilt",
+        "it": "Ricostruzione di San Felice"
+      },
+      "kind": "construction",
+      "area": [
+        "cannaregio"
+      ],
+      "earliest": 1531,
+      "latest": 1531,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Felice (Venezia)",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Felice_(Venezia)&oldid=151728481",
+          "note": "The church was rebuilt completely from 1531, in Codussi’s manner, because of its critical structural condition."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138801433
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives only the start of the rebuilding, in 1531, and cites no building record.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-francesco-della-vigna-campanile-built",
+      "title": {
+        "en": "San Francesco della Vigna bell tower built",
+        "it": "Costruzione del campanile di San Francesco della Vigna"
+      },
+      "kind": "construction",
+      "area": [
+        "castello"
+      ],
+      "earliest": 1543,
+      "latest": 1581,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Francesco della Vigna",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Francesco_della_Vigna&oldid=150537911",
+          "note": "The bell tower was begun in 1543; in 1581 Bernardino Ongarin built its top part."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138803554
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives 1543–1581 and cites no building record.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-francesco-della-vigna-rebuilt",
+      "title": {
+        "en": "San Francesco della Vigna rebuilt",
+        "it": "Ricostruzione di San Francesco della Vigna"
+      },
+      "kind": "construction",
+      "area": [
+        "castello"
+      ],
+      "earliest": 1534,
+      "latest": 1582,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Francesco della Vigna",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Francesco_della_Vigna&oldid=150537911",
+          "note": "Because the building threatened to collapse, it was rebuilt to Sansovino’s design: Doge Andrea Gritti laid the first stone on 15 August 1534, Palladio presented the façade design in 1562, and the finished church was consecrated on 2 August 1582."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138804531
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives the first stone in 1534 and the consecration in 1582, and cites no building record.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-francesco-di-paola-rebuilt",
+      "title": {
+        "en": "San Francesco di Paola rebuilt",
+        "it": "Ricostruzione di San Francesco di Paola"
+      },
+      "kind": "construction",
+      "area": [
+        "castello"
+      ],
+      "earliest": 1588,
+      "latest": 1588,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Francesco di Paola (Venezia)",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Francesco_di_Paola_(Venezia)&oldid=143221156",
+          "note": "A church of San Bartolomeo stood beside the old people’s hospital from the second half of the fourteenth century. In 1588 the unstable hospice and church passed to the Minims of Saint Francis of Paola, who rebuilt the church entirely."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            410105956
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives 1588 and cites no building record.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-gallo-church-built",
+      "title": {
+        "en": "San Gallo built",
+        "it": "Costruzione di San Gallo"
+      },
+      "kind": "construction",
+      "area": [
+        "san-marco"
+      ],
+      "earliest": 1581,
+      "latest": 1581,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Gallo (Venezia)",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Gallo_(Venezia)&oldid=148957971",
+          "note": "A first church of San Gallo was founded in about 1581 as the oratory of the Orseolo hospice, moved here from Piazza San Marco to make room for the Procuratie Nuove; it was enlarged in 1703."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            410105957
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives about 1581 and cites no building record.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-geremia-rebuilt",
+      "title": {
+        "en": "San Geremia rebuilt",
+        "it": "Ricostruzione di San Geremia"
+      },
+      "kind": "construction",
+      "area": [
+        "cannaregio"
+      ],
+      "earliest": 1753,
+      "latest": 1760,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Geremia",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Geremia&oldid=151748361",
+          "note": "The present building was designed by Carlo Corbellini in 1753, and the first mass in the rebuilt church was said on 27 April 1760. The façades on the campo and the Cannaregio canal date from 1861."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138843633
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives the design in 1753 and the first mass in 1760, and cites no building record.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-giovanni-grisostomo-campanile-built",
+      "title": {
+        "en": "San Giovanni Grisostomo bell tower completed",
+        "it": "Completamento del campanile di San Giovanni Grisostomo"
+      },
+      "kind": "construction",
+      "area": [
+        "cannaregio"
+      ],
+      "earliest": 1590,
+      "latest": 1590,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Giovanni Grisostomo",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Giovanni_Grisostomo&oldid=153271867",
+          "note": "The present bell tower was completed in 1590."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            162951037
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives only the completion, in 1590, and cites no building record.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-giovanni-di-malta-rebuilt",
+      "title": {
+        "en": "San Giovanni di Malta restructured",
+        "it": "Ristrutturazione di San Giovanni di Malta"
+      },
+      "kind": "construction",
+      "area": [
+        "castello"
+      ],
+      "earliest": 1565,
+      "latest": 1565,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Giovanni di Malta (Venezia)",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Giovanni_di_Malta_(Venezia)&oldid=152681836",
+          "note": "First built in the eleventh century as San Giovanni Battista, the church passed to the Knights Hospitaller in 1312; its present plan dates from its last restructuring, in 1565."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            314754899
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives 1565 and cites no building record.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-giovanni-in-bragora-rebuilt",
+      "title": {
+        "en": "San Giovanni in Bragora rebuilt",
+        "it": "Ricostruzione di San Giovanni in Bragora"
+      },
+      "kind": "construction",
+      "area": [
+        "castello"
+      ],
+      "earliest": 1475,
+      "latest": 1505,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Giovanni in Bragora",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Giovanni_in_Bragora&oldid=148950323",
+          "note": "The works lasted thirty years, from 1475 to 1505, when the church was reconsecrated, as the inscription over the main door records. Within them the chapel of Saint John the Almsgiver dates from 1481 and its decoration from 1493–94; Sebastiano Mariani kept the basilican plan and gave the church its late-Gothic brick façade."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138801077
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives 1475–1505 from the inscription on the façade.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "effectNote": "1500 falls inside the range: the chapel of Saint John the Almsgiver dates from 1481 and its decoration from 1493–94, but no source says how much of the walls, roofs and façade had been rebuilt by 1500, or when the reconsecrated church reached its present height, so the bake draws the earlier church then."
+    },
+    {
+      "id": "san-giuseppe-di-castello-built",
+      "title": {
+        "en": "San Giuseppe di Castello built",
+        "it": "Costruzione di San Giuseppe di Castello"
+      },
+      "kind": "construction",
+      "area": [
+        "castello"
+      ],
+      "earliest": 1512,
+      "latest": 1525,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Giuseppe di Castello",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Giuseppe_di_Castello&oldid=127596864",
+          "note": "In 1512 the Senate authorised the building of a church with an adjoining convent of Augustinian nuns; the encyclopaedia’s summary dates the church to about 1525."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138803936
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives the authorisation in 1512 and about 1525 for the church, and cites no building record.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-leonardo-rebuilt",
+      "title": {
+        "en": "San Leonardo rebuilt",
+        "it": "Ricostruzione di San Leonardo"
+      },
+      "kind": "construction",
+      "area": [
+        "cannaregio"
+      ],
+      "earliest": 1794,
+      "latest": 1794,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Leonardo (Venezia)",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Leonardo_(Venezia)&oldid=148874911",
+          "note": "After the restoration that led to its reconsecration in 1343, de’ Barbari’s view of 1500 still shows the church on Byzantine models. Towards the end of the eighteenth century its condition called for a total rebuilding, which ended in 1794."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138843471
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives only the completion, in 1794, and cites no building record.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-lio-transformed",
+      "title": {
+        "en": "San Lio transformed into a single hall",
+        "it": "Trasformazione di San Lio in aula unica"
+      },
+      "kind": "construction",
+      "area": [
+        "castello"
+      ],
+      "earliest": 1783,
+      "latest": 1783,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Lio",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Lio&oldid=152165739",
+          "note": "The church, originally a Byzantine three-aisled basilica, was radically transformed in 1783 into a single hall, and its bell tower was pulled down."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138803218
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives 1783 and cites no building record.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-lorenzo-rebuilt",
+      "title": {
+        "en": "San Lorenzo rebuilt",
+        "it": "Ricostruzione di San Lorenzo"
+      },
+      "kind": "construction",
+      "area": [
+        "castello"
+      ],
+      "earliest": 1592,
+      "latest": 1602,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Lorenzo (Venezia)",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Lorenzo_(Venezia)&oldid=152614102",
+          "note": "The rebuilding of San Lorenzo began in 1592 to Simone Sorella’s design and was substantially complete in 1602, except for the façade, which was never built; the church was reconsecrated in 1617."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            286784078
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives 1592–1602 and the reconsecration in 1617, and cites no building record.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-luca-rebuilt",
+      "title": {
+        "en": "San Luca rebuilt",
+        "it": "Ricostruzione di San Luca"
+      },
+      "kind": "construction",
+      "area": [
+        "san-marco"
+      ],
+      "earliest": 1550,
+      "latest": 1617,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Luca (Venezia)",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Luca_(Venezia)&oldid=144587608",
+          "note": "Around the middle of the sixteenth century the church was rebuilt completely; it was consecrated in 1617."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138800554
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account dates the rebuilding to around the middle of the sixteenth century and the consecration to 1617; the start of the range is that reading.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-marcuola-rebuilt",
+      "title": {
+        "en": "San Marcuola rebuilt",
+        "it": "Ricostruzione di San Marcuola"
+      },
+      "kind": "construction",
+      "area": [
+        "cannaregio"
+      ],
+      "earliest": 1730,
+      "latest": 1736,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Marcuola",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Marcuola&oldid=152761254",
+          "note": "Antonio Gaspari’s designs stayed on paper until 1730, when the work passed to Giorgio Massari, who finished the interior in 1736 but not the façade, which remains unfinished; the church was last consecrated in 1779."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138843630
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives 1730–1736 and cites no building record.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-martino-castello-rebuilt",
+      "title": {
+        "en": "San Martino rebuilt",
+        "it": "Ricostruzione di San Martino"
+      },
+      "kind": "construction",
+      "area": [
+        "castello"
+      ],
+      "earliest": 1546,
+      "latest": 1546,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Martino (Venezia, Castello)",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Martino_(Venezia%2C_Castello)&oldid=146813159",
+          "note": "The present building dates from the sixteenth century: the works began in 1546 to Jacopo Sansovino’s design."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138803652
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives only the start of the works, in 1546, and cites no building record.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-marziale-rebuilt",
+      "title": {
+        "en": "San Marziale rebuilt",
+        "it": "Ricostruzione di San Marziale"
+      },
+      "kind": "construction",
+      "area": [
+        "cannaregio"
+      ],
+      "earliest": 1693,
+      "latest": 1721,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Marziale (Venezia)",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Marziale_(Venezia)&oldid=137180968",
+          "note": "The old basilica, with three aisles and a tripartite façade, had fallen into poor condition; it was rebuilt in 1693 and consecrated on 28 September 1721."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            439574789
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives 1693 and the consecration in 1721, and cites no building record.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-maurizio-rebuilt",
+      "title": {
+        "en": "San Maurizio rebuilt",
+        "it": "Ricostruzione di San Maurizio"
+      },
+      "kind": "construction",
+      "area": [
+        "san-marco"
+      ],
+      "earliest": 1806,
+      "latest": 1818,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Maurizio (Venezia)",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Maurizio_(Venezia)&oldid=148059138",
+          "note": "The old fabric was rebuilt in the sixteenth century and consecrated in 1590. In 1806 it was demolished and rebuilt from 1807 on the plan of Sansovino’s San Geminiano; it reopened in 1817 and was reconsecrated in 1818."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            205848942
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives the demolition in 1806 and the reconsecration in 1818, and cites no building record.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-pietro-di-castello-rebuilt",
+      "title": {
+        "en": "San Pietro di Castello rebuilt",
+        "it": "Ricostruzione di San Pietro di Castello"
+      },
+      "kind": "construction",
+      "area": [
+        "castello"
+      ],
+      "earliest": 1596,
+      "latest": 1619,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Basilica di San Pietro di Castello",
+          "url": "https://it.wikipedia.org/w/index.php?title=Basilica_di_San_Pietro_di_Castello&oldid=153397125",
+          "note": "Patriarch Antonio Contarini restored the ceiling, vaults and floor in 1508–1524, and the minor chapels were rebuilt in 1512–1526. The works on the present church resumed in 1596 under Francesco Smeraldi, who built the façade; the summary dates the present basilica to 1596–1619."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138800730
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives 1596–1619 in its summary, and cites no building record.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-salvador-campanile-completed",
+      "title": {
+        "en": "San Salvador bell tower completed",
+        "it": "Completamento del campanile di San Salvador"
+      },
+      "kind": "construction",
+      "area": [
+        "san-marco"
+      ],
+      "earliest": 1895,
+      "latest": 1895,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Salvador",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Salvador&oldid=148264495",
+          "note": "The great twelfth-century tower stayed unfinished until the end of the nineteenth century, when it was completed in a sixteenth-century manner at the wish of the parishioners, in 1895."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            166138926
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives the completion in 1895 and cites no building record.",
+      "effect": {
+        "before": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "after": [
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-salvador-rebuilt",
+      "title": {
+        "en": "San Salvador rebuilt",
+        "it": "Ricostruzione di San Salvador"
+      },
+      "kind": "construction",
+      "area": [
+        "san-marco"
+      ],
+      "earliest": 1507,
+      "latest": 1534,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Salvador",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Salvador&oldid=148264495",
+          "note": "The old three-aisled basilica was demolished early in 1507, and the first stone of the present church was laid on 25 March 1507; the wall between the chancel and the aisles came down in 1528, and the high altar was finished by 1534. The façade was completed in 1649."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138800353
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives the first stone in 1507 and the high altar in 1534, and cites the inscription of 1528.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-sebastiano-rebuilt",
+      "title": {
+        "en": "San Sebastiano rebuilt",
+        "it": "Ricostruzione di San Sebastiano"
+      },
+      "kind": "construction",
+      "area": [
+        "dorsoduro"
+      ],
+      "earliest": 1506,
+      "latest": 1548,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Sebastiano (Venezia)",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Sebastiano_(Venezia)&oldid=149162093",
+          "note": "Around 1455 the small buildings of the hospice of about 1393 were replaced by a large church dedicated to Mary and to Saint Sebastian. The present church was begun in 1506 to Scarpagnino’s design, finished in 1548 and consecrated in 1562."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138843118
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives 1506–1548 and the consecration in 1562, and cites no building record.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-silvestro-rebuilt",
+      "title": {
+        "en": "San Silvestro rebuilt",
+        "it": "Ricostruzione di San Silvestro"
+      },
+      "kind": "construction",
+      "area": [
+        "san-polo"
+      ],
+      "earliest": 1837,
+      "latest": 1843,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Silvestro (Venezia)",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Silvestro_(Venezia)&oldid=153106103",
+          "note": "Rebuilt between 1422 and 1485, and altered in the seventeenth century, the church was rebuilt almost entirely in 1837–43 by Sebastiano Santi and Giovanni Battista Meduna because of its structural condition; the façade was redone in 1909."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138803603
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives 1837–1843 and cites no building record.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-trovaso-rebuilt",
+      "title": {
+        "en": "San Trovaso rebuilt",
+        "it": "Ricostruzione di San Trovaso"
+      },
+      "kind": "construction",
+      "area": [
+        "dorsoduro"
+      ],
+      "earliest": 1584,
+      "latest": 1591,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Trovaso",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Trovaso&oldid=151325063",
+          "note": "The church collapsed in 1583 and was rebuilt in seven years from 1584; it was consecrated in 1657."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            104686433
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives the collapse in 1583 and seven years of rebuilding from 1584, and cites no building record.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-vidal-rebuilt",
+      "title": {
+        "en": "San Vidal rebuilt",
+        "it": "Rifacimento di San Vidal"
+      },
+      "kind": "construction",
+      "area": [
+        "san-marco"
+      ],
+      "earliest": 1680,
+      "latest": 1700,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Vidal",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Vidal&oldid=144587554",
+          "note": "A further remaking of the church took place at the end of the seventeenth century, meant to turn its façade into a monument to Francesco Morosini, doge from 1688 to 1694."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138842959
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account dates the remaking only to the end of the seventeenth century; the range is that reading.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-zulian-rebuilt",
+      "title": {
+        "en": "San Zulian rebuilt",
+        "it": "Ricostruzione di San Zulian"
+      },
+      "kind": "construction",
+      "area": [
+        "san-marco"
+      ],
+      "earliest": 1553,
+      "latest": 1580,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Zulian",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Zulian&oldid=152061750",
+          "note": "By the middle of the sixteenth century the medieval church threatened to collapse; in 1553 Tommaso Rangone obtained leave to rebuild the façade at his own cost, and the new church was consecrated on 8 July 1580."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138802078
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives 1553 and the consecration in 1580, and cites no building record.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "santa-fosca-rebuilt",
+      "title": {
+        "en": "Santa Fosca rebuilt",
+        "it": "Riedificazione di Santa Fosca"
+      },
+      "kind": "construction",
+      "area": [
+        "cannaregio"
+      ],
+      "earliest": 1700,
+      "latest": 1741,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di Santa Fosca (Venezia, Cannaregio)",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Fosca_(Venezia%2C_Cannaregio)&oldid=125265108",
+          "note": "The present appearance dates from the rebuilding of the first half of the eighteenth century; the façade was begun in 1733 and finished perhaps in 1741, to Domenico Rossi’s design."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138842110
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account dates the rebuilding only to the first half of the eighteenth century and the façade to 1733–1741; the range is that reading.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "effectNote": "c. 1729 falls inside the range: the source dates the rebuilding only to the first half of the eighteenth century and the façade to 1733–41, so the bake draws the earlier church then."
+    },
+    {
+      "id": "santa-maria-della-fava-rebuilt",
+      "title": {
+        "en": "Santa Maria della Fava rebuilt",
+        "it": "Ricostruzione di Santa Maria della Fava"
+      },
+      "kind": "construction",
+      "area": [
+        "castello"
+      ],
+      "earliest": 1700,
+      "latest": 1750,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di Santa Maria della Fava",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_della_Fava&oldid=152659215",
+          "note": "The church built for an image of the Virgin from a wall of Ca’ Dolce was finished in 1500. Early in the eighteenth century the old church was pulled down for Antonio Gaspari’s new building, which Giorgio Massari finished in 1750 with the apse."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138803318
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account dates the demolition to the beginning of the eighteenth century and the completion to 1750; the start of the range is that reading.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "effectNote": "c. 1729 falls inside the range: the old church had been pulled down early in the eighteenth century and the new one was finished in 1750, so the bake draws neither then."
+    },
+    {
+      "id": "santa-maria-di-nazareth-built",
+      "title": {
+        "en": "Santa Maria di Nazareth (the Scalzi) built",
+        "it": "Costruzione di Santa Maria di Nazareth (Scalzi)"
+      },
+      "kind": "construction",
+      "area": [
+        "cannaregio"
+      ],
+      "earliest": 1672,
+      "latest": 1705,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di Santa Maria di Nazareth (Venezia)",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_di_Nazareth_(Venezia)&oldid=152048160",
+          "note": "The church owes its origin to the settlement of the Discalced Carmelites; Baldassare Longhena built it, Giuseppe Sardi built the façade in 1672–80, and it was consecrated in 1705."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138843459
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives 1672 for the start in its summary and the consecration in 1705, and cites no building record.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "carmini-campanile-rebuilt",
+      "title": {
+        "en": "Carmini bell tower rebuilt",
+        "it": "Ricostruzione del campanile dei Carmini"
+      },
+      "kind": "construction",
+      "area": [
+        "dorsoduro"
+      ],
+      "earliest": 1676,
+      "latest": 1688,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di Santa Maria dei Carmini",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_dei_Carmini&oldid=146654390",
+          "note": "The old bell tower beside the church was rebuilt in 1676 by Giuseppe Sardi; the same account says that the tower, which threatened to collapse, was repaired by Sardi in 1688, and that lightning destroyed its belfry and spire in 1756, which were rebuilt at once."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138842597
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives both 1676 and 1688 for Giuseppe Sardi’s work; the range spans both, and the account cites no building record.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "scuola-dalmata-seat-built",
+      "title": {
+        "en": "Seat of the Scuola di San Giorgio degli Schiavoni built",
+        "it": "Costruzione della sede della Scuola di San Giorgio degli Schiavoni"
+      },
+      "kind": "construction",
+      "area": [
+        "castello"
+      ],
+      "earliest": 1501,
+      "latest": 1552,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Scuola di San Giorgio degli Schiavoni",
+          "url": "https://it.wikipedia.org/w/index.php?title=Scuola_di_San_Giorgio_degli_Schiavoni&oldid=153581472",
+          "note": "From 1451 the Dalmatian confraternity met in a hall of the Hospital of Santa Caterina, which the account calls its seat for its first century; Carpaccio painted his cycle for that seat in 1502–07. The account also says the community built its present seat at the beginning of the sixteenth century, with a façade designed by Giovanni De Zan; the relief of Saint George over the door dates from 1552."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            446912055
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account dates the present seat to the beginning of the sixteenth century but also calls the hospital hall the seat for the confraternity’s first century; the range runs from 1501 to the façade relief of 1552.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "torre-di-porta-nuova-built",
+      "title": {
+        "en": "Torre di Porta Nuova built",
+        "it": "Costruzione della Torre di Porta Nuova"
+      },
+      "kind": "construction",
+      "area": [
+        "castello"
+      ],
+      "earliest": 1809,
+      "latest": 1815,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Arsenale di Venezia",
+          "url": "https://it.wikipedia.org/w/index.php?title=Arsenale_di_Venezia&oldid=152898548",
+          "note": "The Porta Nuova, with its new sea gate, was opened in 1809–10 to the French engineer Lessan’s design; the tower, built in the Napoleonic period, was then fitted with a machine for masting ships, completed with a large sheer-legs frame in 1815."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138804157
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives the gate’s opening in 1809–10 and the masting machine in 1815, and cites no building record.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "santa-maria-formosa-campanile-built",
+      "title": {
+        "en": "Santa Maria Formosa bell tower built",
+        "it": "Costruzione del campanile di Santa Maria Formosa"
+      },
+      "kind": "construction",
+      "area": [
+        "castello"
+      ],
+      "earliest": 1611,
+      "latest": 1688,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di Santa Maria Formosa",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_Formosa&oldid=151447677",
+          "note": "The Baroque bell tower was begun and designed by the priest Francesco Zucconi in 1611 and finished in 1688."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            654068299
+          ],
+          "note": "The present outline (OSM, fetched 29 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives 1611–1688 and cites no building record.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "santo-stefano-campanile-restored",
+      "title": {
+        "en": "Santo Stefano bell tower restored without its spire",
+        "it": "Ripristino del campanile di Santo Stefano senza la cuspide"
+      },
+      "kind": "construction",
+      "area": [
+        "san-marco"
+      ],
+      "earliest": 1585,
+      "latest": 1585,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di Santo Stefano (Venezia, San Marco)",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santo_Stefano_(Venezia%2C_San_Marco)&oldid=148023366",
+          "note": "The bell tower, older than its late-Renaissance look, was struck by lightning on 7 August 1585 and its belfry burnt with the bells; the destroyed upper parts were soon restored, but the spire was not rebuilt as it had been."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138841364
+          ],
+          "note": "The present outline (OSM, fetched 30 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives the lightning strike of 7 August 1585 and says only that the restoration followed soon; the range is that year.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-canciano-nave-raised",
+      "title": {
+        "en": "San Canciano’s nave raised by Massari",
+        "it": "Sopraelevazione della navata di San Canciano del Massari"
+      },
+      "kind": "construction",
+      "area": [
+        "cannaregio"
+      ],
+      "earliest": 1760,
+      "latest": 1763,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Canciano (Venezia)",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Canciano_(Venezia)&oldid=147520373",
+          "note": "Renewed in 1330 and consecrated in 1351, the church was rebuilt in the sixteenth century; in 1760–63 Giorgio Massari raised the central nave under a lowered vault with eight side windows and built a windowed drum over the main chapel."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138803207
+          ],
+          "note": "The present outline (OSM, fetched 30 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives 1760–1763 for Massari’s works and cites no building record.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "carmini-chancel-rebuilt",
+      "title": {
+        "en": "Carmini chancel rebuilt",
+        "it": "Ricostruzione del presbiterio dei Carmini"
+      },
+      "kind": "construction",
+      "area": [
+        "dorsoduro"
+      ],
+      "earliest": 1507,
+      "latest": 1514,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di Santa Maria dei Carmini",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_dei_Carmini&oldid=146654390",
+          "note": "Sebastiano Mariani rebuilt the chancel and the two other apse chapels in 1507–14, harmonising the Gothic church with the new Renaissance style."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "polygon",
+          "role": "after",
+          "coordinates": [
+            [
+              12.322433,
+              45.433101
+            ],
+            [
+              12.322432,
+              45.433109
+            ],
+            [
+              12.322438,
+              45.433101
+            ],
+            [
+              12.322561,
+              45.433153
+            ],
+            [
+              12.322567,
+              45.43315
+            ],
+            [
+              12.322572,
+              45.43312
+            ],
+            [
+              12.322551,
+              45.43309
+            ],
+            [
+              12.322513,
+              45.433075
+            ],
+            [
+              12.322471,
+              45.433078
+            ],
+            [
+              12.322433,
+              45.433101
+            ]
+          ],
+          "derivation": "The outline of stock part osm-1388437500-251656516714aac4 at the chancel end, rounded to seven decimals, from the OpenFreeMap tiles of the 15 November 2026 snapshot; the part has no OpenStreetMap way of its own."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives 1507–1514 and cites no building record.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-rocco-dome-completed",
+      "title": {
+        "en": "San Rocco’s dome completed",
+        "it": "Completamento della cupola di San Rocco"
+      },
+      "kind": "construction",
+      "area": [
+        "san-polo"
+      ],
+      "earliest": 1507,
+      "latest": 1507,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Rocco (Venezia, San Polo)",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Rocco_(Venezia%2C_San_Polo)&oldid=145878685",
+          "note": "The church begun in 1489 was inaugurated in 1494, though its dome was not finished before 1507. It was a single nave with an apsed, domed chancel flanked by two side chapels."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            815455016
+          ],
+          "note": "The present outline (OSM, fetched 30 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives the inauguration in 1494 and the dome as finished not before 1507, and cites no building record.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-rocco-rebuilt",
+      "title": {
+        "en": "San Rocco rebuilt by Scalfarotto",
+        "it": "Ristrutturazione di San Rocco dello Scalfarotto"
+      },
+      "kind": "construction",
+      "area": [
+        "san-polo"
+      ],
+      "earliest": 1726,
+      "latest": 1732,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Rocco (Venezia, San Polo)",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Rocco_(Venezia%2C_San_Polo)&oldid=145878685",
+          "note": "Between 1726 and 1732 the church was radically restructured to Giovanni Scalfarotto’s design, which replaced the flat ceiling with a vault lit by large thermal windows; the façade followed in 1765–69."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138843642
+          ],
+          "note": "The present outline (OSM, fetched 30 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives 1726–1732 for the restructuring and cites no building record.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "effectNote": "c. 1729 falls inside the range: no source says how far the restructuring begun in 1726 had gone by 1729, so the bake draws the earlier church then."
+    },
+    {
+      "id": "san-biagio-restructured",
+      "title": {
+        "en": "San Biagio restructured by Filippo Rossi",
+        "it": "Ristrutturazione di San Biagio di Filippo Rossi"
+      },
+      "kind": "construction",
+      "area": [
+        "castello"
+      ],
+      "earliest": 1749,
+      "latest": 1754,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Biagio (Venezia)",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Biagio_(Venezia)&oldid=150434783",
+          "note": "The church, first built with three aisles, was restructured in 1332; its last restructuring, in 1749–54, was the work of Filippo Rossi, proto of the Arsenale, and it was consecrated in 1757."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138803212
+          ],
+          "note": "The present outline (OSM, fetched 30 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives 1749–1754 and the consecration in 1757, and cites no building record.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-giacomo-di-rialto-replanned",
+      "title": {
+        "en": "San Giacomo di Rialto replanned as a Greek cross",
+        "it": "Trasformazione di San Giacomo di Rialto a croce greca"
+      },
+      "kind": "construction",
+      "area": [
+        "san-polo"
+      ],
+      "earliest": 1601,
+      "latest": 1601,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Giacomo di Rialto",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Giacomo_di_Rialto&oldid=153496219",
+          "note": "In 1601 Doge Marino Grimani ordered a new restoration, in which the floor was raised against high water and the original Latin plan was turned into the present Greek cross."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138800508
+          ],
+          "note": "The present outline (OSM, fetched 30 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives 1601 and cites no building record.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "santa-sofia-restructured",
+      "title": {
+        "en": "Santa Sofia restructured by Gaspari",
+        "it": "Ristrutturazione di Santa Sofia del Gaspari"
+      },
+      "kind": "construction",
+      "area": [
+        "cannaregio"
+      ],
+      "earliest": 1690,
+      "latest": 1700,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di Santa Sofia (Venezia)",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Sofia_(Venezia)&oldid=133753512",
+          "note": "Founded in 1020 with three aisles and octagonal apses, the church was restructured in 1225, in the fifteenth century and in 1508, and last in the final years of the seventeenth century by Antonio Gaspari, who gave it its present appearance; it was much reduced in the nineteenth century for the Strada Nova."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138801086
+          ],
+          "note": "The present outline (OSM, fetched 30 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account dates the last restructuring only to the final years of the seventeenth century; the range is that reading.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-samuele-restructured",
+      "title": {
+        "en": "San Samuele restructured",
+        "it": "Ristrutturazione di San Samuele"
+      },
+      "kind": "construction",
+      "area": [
+        "san-marco"
+      ],
+      "earliest": 1685,
+      "latest": 1685,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Samuele",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Samuele&oldid=141188051",
+          "note": "Built around 1000, destroyed by two fires early in the twelfth century and rebuilt, the church was almost completely restructured in 1685."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138841723
+          ],
+          "note": "The present outline (OSM, fetched 30 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives 1685 and cites no building record.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "santa-maria-del-giglio-restored",
+      "title": {
+        "en": "Santa Maria del Giglio restored",
+        "it": "Restauro di Santa Maria del Giglio"
+      },
+      "kind": "construction",
+      "area": [
+        "san-marco"
+      ],
+      "earliest": 1680,
+      "latest": 1680,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia cites no building record for these dates; Flaminio Corner’s Notizie storiche (1758) was not read for this event.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di Santa Maria del Giglio (Venezia)",
+          "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_del_Giglio_(Venezia)&oldid=149823321",
+          "note": "Rebuilt in 966 and 1105 after fires, the church took its present appearance after the restoration of 1680; its façade is Giuseppe Sardi’s."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138800998
+          ],
+          "note": "The present outline (OSM, fetched 30 November 2026; data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary account gives the restoration of 1680 and cites no building record.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
     }
   ]
 }

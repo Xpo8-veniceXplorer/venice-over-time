@@ -200,13 +200,13 @@ ROOF_SHAPES = {'gabled': ('gabled', 'a due falde'), 'hipped': ('hipped', 'a padi
                'skillion': ('single-pitch', 'a una falda'), 'pyramidal': ('pyramidal', 'a piramide')}
 # The roof-bake form of each tagged shape (scripts/roofscape-build.py). A pyramidal roof is a tapered cap.
 ROOF_FORMS = {'gabled': 'gable', 'hipped': 'hip', 'skillion': 'lean-to'}
-# The sentences of a carried-back record that give its Today height, which an earlier building's estimate replaces.
-TODAY_ESTIMATES = (
-    ('Its height is the Today estimate, assuming the structure persisted.',
-     'L’altezza è la stima odierna, nell’ipotesi che la struttura sia rimasta.'),
-    ('Its height is the Today estimate, assuming the building persisted.',
-     'L’altezza è la stima odierna, nell’ipotesi che l’edificio sia rimasto.'),
-)
+# Churches and bell towers rebuilt or built after an edition, which the present stock would otherwise draw there, and
+# what stands in each edition before their dated event (data/period-city/church-rebuilds.json;
+# san-marco-1500-independent-final-recheck-i5.json and i5-followups-recheck.json, bakeCorrections[0]).
+CHURCH_REBUILDS = json.loads((DATA / 'church-rebuilds.json').read_text())
+EARLIER, OMITTED = 'earlier', 'omitted'
+# The nave eaves of the atlas type for Venetian parish churches of the eleventh to thirteenth centuries.
+CHURCH_TYPE_EAVES = json.loads((DATA / 'medieval-landmarks.json').read_text())['churchType']['naveEavesM']
 
 
 def roof_note(entry):
@@ -244,8 +244,9 @@ def cite_tagged_roofs(evidence):
         way_id = way_source(part)
         evidence.cite(way_id, f'OpenStreetMap · way {part["way"]} v{part["version"]}',
                       f'https://www.openstreetmap.org/way/{part["way"]}/history/{part["version"]}')
-    for identifier, source in TAGGED_ROOFS['sources'].items():
+    for identifier, source in {**TAGGED_ROOFS['sources'], **CHURCH_REBUILDS['sources']}.items():
         evidence.cite(identifier, source['title'], source['url'])
+
 
 
 def roof_props(roof):
@@ -1066,6 +1067,18 @@ class Carryback:
         self.church_tree = STRtree([geometry for _, geometry in self.religious])
         self.parcel_tree = STRtree([geometry for _, geometry in self.parcels])
         self.sites = {event_id: union_all([context.way(way) for way in ways]) for event_id, ways in CONSTRUCTIONS.items()}
+        # The rebuilt churches and towers, each bell tower ahead of the church outline that contains it, and the
+        # footprints of their parts that stand in no form before the event, by edition.
+        self.church_sites = {event_id: union_all([
+            *(context.way(way) for ref in context.events[event_id]['geometryRef'] for way in ref.get('ways', [])),
+            *(context.project(Polygon(ref['coordinates'])) for ref in context.events[event_id]['geometryRef']
+              if ref['type'] == 'polygon')]) for event_id in CHURCH_REBUILDS['events']}
+        # A church or tower left out of an edition keeps that edition's 1808 roof units off its whole present outline.
+        self.church_omitted = defaultdict(list)
+        for event_id, entry in CHURCH_REBUILDS['events'].items():
+            for era, treatment in entry['treatment'].items():
+                if treatment == OMITTED and ERAS.index(era) in BLOCK_EDITIONS:
+                    self.church_omitted[ERAS.index(era)].append(self.church_sites[event_id])
         self.church = context.way(SAN_GIORGIO_CHURCH[1])
         # Parcels removed by dated events, with the editions after each removal (set by integrate_parcels).
         self.demolished = {}
@@ -1085,7 +1098,42 @@ class Carryback:
         cite_tagged_roofs(evidence)
 
     def kind(self, identifier, edition, footprint, stock_height, bespoke, extra, special):
-        """The class of a stock wall in an edition with 1808 parcels or blocks."""
+        """The class of a stock wall in an edition with 1808 parcels or blocks.
+
+        A church, tower or monument carried back in its present form to an edition before its dated construction or
+        rebuilding stands as the earlier church, or as a stand-in for the earlier tower, or not at all
+        (data/period-city/church-rebuilds.json). Nothing else changes in those editions or after the event."""
+        kind = self.stock_kind(identifier, edition, footprint, stock_height, bespoke, extra, special)
+        # Off the 1808 records the storey rule keeps a church, a tower or a part of at least 20 m at its Today height.
+        present = kind.startswith('persisted:') or kind in STOREY_NOTES and self.keeps_today(identifier, stock_height)
+        site = present and self.church_site(identifier, edition, footprint)
+        if not site:
+            return kind
+        if CHURCH_REBUILDS['events'][site]['treatment'][ERAS[edition]] == OMITTED:
+            # The edition's 1808 roof units stay off its footprint too (integrate_blocks).
+            self.church_omitted[edition].append(footprint)
+            return 'retired'
+        return 'event:' + site
+
+    def church_site(self, identifier, edition, footprint):
+        """The rebuilt church or tower whose outline holds most of a wall, if the edition comes before its dated event and
+        the wall is not a bell tower that keeps its own carry-back (data/period-city/church-rebuilds.json)."""
+        site = next((event_id for event_id, geometry in self.church_sites.items()
+                     if footprint.intersection(geometry).area >= 0.5 * footprint.area), None)
+        if site is None or edition not in self.context.slots(site, 'before') or \
+                identifier in CHURCH_REBUILDS['events'][site].get('keep', {}):
+            return None
+        return site
+
+    def keeps_today(self, identifier, stock_height):
+        """Whether the storey rule keeps a wall at its Today height (Carryback.storey_estimate)."""
+        if identifier not in self.today:
+            return False
+        row = today_row(self.today, identifier, stock_height)
+        return row['type'] in TALL_TYPES or row['height'] >= MONUMENT_HEIGHT
+
+    def stock_kind(self, identifier, edition, footprint, stock_height, bespoke, extra, special):
+        """The class of a stock wall in an edition with 1808 parcels or blocks, before any church rebuilding."""
         context, today, parcels, religious = self.context, self.today, self.parcels, self.religious
         anchor = footprint.representative_point()
         site = next((event_id for event_id, geometry in self.sites.items()
@@ -1134,6 +1182,8 @@ class Carryback:
         height_ids = ['arpav-ctrn-edifici'] if surveyed else ['openstreetmap']
         if kind.startswith('event:'):
             site = kind.split(':', 1)[1]
+            if edition in context.slots(site, 'before'):
+                return self.earlier(site, identifier, edition, row)
             event = context.events[site]
             evidence.event(event)
             # An event whose source qualifies its date says so on the card (santa-croce-1500-independent-final-recheck.json).
@@ -1185,10 +1235,46 @@ class Carryback:
                        **grades({attribute: 'C' for attribute in ATTRIBUTES}, **({'date': 'D'} if undated else {})))
         return self.tagged(identifier, edition, row, changes, round(row['height'], 2))
 
+    def earlier(self, site, identifier, edition, row):
+        """Changes and height for a part of a present church or tower in an edition before its dated rebuilding: the
+        earlier church at the nave eaves of the atlas church type, graded C, or the present outline standing in for the
+        same or an earlier building, with height D (data/period-city/church-rebuilds.json)."""
+        evidence, event = self.evidence, self.context.events[site]
+        evidence.event(event)
+        entry = CHURCH_REBUILDS['events'][site]
+        treatment = entry['treatment'][ERAS[edition]]
+        span = str(event['earliest']) if event['earliest'] == event['latest'] else f'{event["earliest"]}–{event["latest"]}'
+        reference = EVENT_REFERENCE + site
+        dated = {'en': f' The dated change that followed: {event["title"]["en"]} ({span}).',
+                 'it': f' Il cambiamento datato che seguì: {event["title"]["it"]} ({span}).'}
+        if treatment == EARLIER:
+            note = {
+                'en': entry['earlier']['en'] + dated['en'] + f' No source gives the earlier church’s height, so this part of the present outline takes {CHURCH_TYPE_EAVES:g} m, the nave eaves of the atlas type for Venetian parish churches of the eleventh to thirteenth centuries (Dorigo; the atlas model of San Nicolò al Lido), graded C. The outline is the present church’s, an approximation of the earlier one, and the roof is the generic roof.',
+                'it': entry['earlier']['it'] + dated['it'] + f' Nessuna fonte dà l’altezza della chiesa precedente, perciò questa parte della sagoma attuale prende {CHURCH_TYPE_EAVES:g} m, la gronda della navata del tipo dell’atlante per le chiese parrocchiali veneziane dei secoli XI–XIII (Dorigo; il modello dell’atlante di San Nicolò al Lido), di grado C. La sagoma è quella della chiesa attuale, un’approssimazione di quella precedente, e il tetto è quello generico.',
+            }
+            key = evidence.key('e', 'event', note, {
+                'position': ['openstreetmap'], 'footprint': ['openstreetmap'],
+                'height': ['dorigo-1995', 'atlas-san-nicolo-lido'], 'roof': ['dorigo-1995'], 'appearance': ['dorigo-1995'],
+                'date': [reference, *entry.get('sources', [])]})
+            return dict(height_source=EVENT_SOURCE, height_method='atlas-church-type', event_ids=site, facade_type='none',
+                        evidence_id=key, **grades({attribute: 'C' for attribute in ATTRIBUTES})), CHURCH_TYPE_EAVES
+        surveyed = row['source'].startswith(('arpav', 'ctrn'))
+        note = {
+            'en': entry['earlier']['en'] + dated['en'] + ' The present outline stands in for it at its present height, which no source gives for this edition, so the height is graded D.',
+            'it': entry['earlier']['it'] + dated['it'] + ' La sagoma attuale ne fa le veci all’altezza attuale, che nessuna fonte indica per questa edizione, perciò l’altezza ha grado D.',
+        }
+        key = evidence.key('e', 'event', note, {
+            'position': ['openstreetmap'], 'footprint': ['openstreetmap'],
+            'height': ['arpav-ctrn-edifici'] if surveyed else ['openstreetmap'], 'roof': ['openstreetmap'],
+            'appearance': ['openstreetmap'], 'date': [reference, *entry.get('sources', [])]})
+        return dict(height_source=EVENT_SOURCE, height_method=row['source'], event_ids=site, facade_type='none',
+                    evidence_id=key, **grades({attribute: 'C' for attribute in ATTRIBUTES}, height='D',
+                                              **entry.get('grades', {}))), round(row['height'], 2)
+
     def tagged(self, identifier, edition, row, changes, height):
         """A part whose OpenStreetMap way tags its own roof stands at its eaves, the Today row, with the tagged roof
-        above, and its record says so. The San Marco parts add their reasoning for the edition, or give an earlier
-        church's estimate in its place (data/period-city/tagged-roofs.json)."""
+        above, and its record says so. The San Marco parts add their reasoning for the edition
+        (data/period-city/tagged-roofs.json)."""
         roof = row.get('roof')
         if not roof:
             return changes, height
@@ -1196,13 +1282,6 @@ class Carryback:
         record = evidence.records[changes['evidence_id']]
         prefix = changes['evidence_id'].rstrip('0123456789')
         part = TAGGED_ROOFS['sanMarco'].get(identifier, {})
-        before = part.get('before')
-        if before and edition is not None and ERAS[edition] in before['editions']:
-            en, it = next(pair for pair in TODAY_ESTIMATES if pair[0] in record['note']['en'])
-            note = {'en': record['note']['en'].replace(en, before['en']), 'it': record['note']['it'].replace(it, before['it'])}
-            sources = dict(record['sources'], height=sorted({evidence.source(item) for item in before['sources']}))
-            return dict(changes, evidence_id=evidence.registered(prefix, record['kind'], note, sources),
-                        height_method='atlas-church-type', height_grade='C'), before['height']
         addition, carry = roof_note(row), part.get('carryBack', {})
         note = {language: ' '.join(text for text in (record['note'][language], addition[language], carry.get(language))
                                    if text) for language in ('en', 'it')}
@@ -1497,6 +1576,15 @@ def kept_pipeline(carryback, classes, pieces, stock_heights, bespoke, special, h
         host, share = hosts(edition, footprint)
         if host and share >= REGISTER_SHARE:
             plan[identifier][edition] = carryback.facade_host(edition, host, kept_for)
+            continue
+        # A kept wall at its Today height inside a church rebuilt after the edition stands as the earlier church too,
+        # and keeps its own treatment (data/period-city/church-rebuilds.json).
+        church = identifier in carryback.today and carryback.church_site(identifier, edition, footprint)
+        if church and CHURCH_REBUILDS['events'][church]['treatment'][ERAS[edition]] != OMITTED:
+            changes, height = carryback.earlier(church, identifier, edition,
+                                                today_row(carryback.today, identifier, stock_height))
+            plan[identifier][edition] = {**{k: v for k, v in changes.items() if k != 'facade_type'},
+                                         'height_source': KEPT_SOURCE}, height
         elif identifier in carryback.today:
             # Mostly off the 1808 records, the wall takes its Today height, assuming the building persisted.
             plan[identifier][edition] = carryback.facade_today(identifier, stock_height, kept_for)
@@ -1597,7 +1685,8 @@ def integrate_parcels(buildings, periods, context, carryback, masks, omitted, be
 
     # Stock carried back as a church, tower or monument in each edition, and all stock outlines, by edition.
     carried = {edition: STRtree([union_all(geometries) for (identifier, e), geometries in sorted(pieces.items())
-                                 if e == edition and classes[edition][identifier].startswith('persisted:')])
+                                 if e == edition and (classes[edition][identifier].startswith('persisted:') or
+                                                      classes[edition][identifier][len('event:'):] in CHURCH_REBUILDS['events'])])
                for edition in PARCEL_EDITIONS}
     outlines = {edition: [(identifier, union_all(geometries)) for (identifier, e), geometries in sorted(pieces.items())
                           if e == edition] for edition in PARCEL_EDITIONS}
@@ -1802,7 +1891,8 @@ def integrate_blocks(buildings, periods, context, carryback, masks, omitted, bes
             apron = wall.buffer(FACADE_CLEARANCE, join_style='mitre')
             kept.append(apron.difference(union_all(stock_tree.geometries.take(stock_tree.query(apron, predicate='intersects')))))
         parts = [('walls', geometry) for geometry in [*others[edition], *kept]] + \
-                [('masks', geometry) for geometry in [*omitted.get(edition, []), *cells(masks[edition])]] + \
+                [('masks', geometry) for geometry in [*omitted.get(edition, []), *carryback.church_omitted[edition],
+                                                      *cells(masks[edition])]] + \
                 [('water', geometry) for geometry in cells(edition_water(context, periods, edition))]
         rows = [(category, part) for category, geometry in parts for part in polygons(make_valid(geometry))]
         cutters[edition] = ([category for category, _ in rows], STRtree([part for _, part in rows]))
@@ -1811,8 +1901,10 @@ def integrate_blocks(buildings, periods, context, carryback, masks, omitted, bes
     hidden = defaultdict(lambda: defaultdict(int))
     parcel_records = {props['id']: props for props, _ in carryback.parcels}
     parcel_areas = {props['id']: geometry.area for props, geometry in carryback.parcels}
+    parcel_shapes = {props['id']: geometry for props, geometry in carryback.parcels}
     for edition in BLOCK_EDITIONS:
         categories, tree = cutters[edition]
+        omitted_churches = union_all(carryback.church_omitted[edition])
         for props, geometry in units[edition]:
             identifier = props['id']
             group = props['kind'] == 'block-group'
@@ -1822,6 +1914,12 @@ def integrate_blocks(buildings, periods, context, carryback, masks, omitted, bes
             later = [event_id for event_id in props['events'] if context.events[event_id]['kind'] == 'construction'
                      and edition in context.slots(event_id, 'before')]
             if later and parcel in parcel_areas and geometry.area < 0.5 * parcel_areas[parcel]:
+                hidden[edition]['later-construction'] += 1
+                continue
+            # A church, bell-tower or chapel parcel that lies mostly inside a church or tower that the edition leaves out
+            # belongs to that later building, so none of it stands (data/period-city/church-rebuilds.json).
+            if parcel in parcel_shapes and context.religious.get(geometry_id(parcel)) and not omitted_churches.is_empty and \
+                    parcel_shapes[parcel].intersection(omitted_churches).area >= 0.5 * parcel_areas[parcel]:
                 hidden[edition]['later-construction'] += 1
                 continue
             nearby = tree.query(geometry, predicate='intersects')

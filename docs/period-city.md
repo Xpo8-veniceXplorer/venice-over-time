@@ -354,6 +354,14 @@ The I5 bake applies the last bake items of the San Marco and Santa Croce 1913 re
 - **Dated events.** The audit’s 126 field changes ([event sources audit](event-sources-audit.md)) change the date grade of the walls their events date. Only the second ex-Fregnan lot’s range now spans an edition year (1995–98, across 1997); its effect keeps 1997 before the works, so no wall appears or disappears.
 - **Giudecca.** The period mask drops Ughi’s narrow built strips, retires the outlines under the 1500 clouds, one outline in Ughi’s water and three off-sheet outlines, and grades seven more D. The Zitelle date is C. The two swimming pools leave 1500–1913 and hold water in 1997: the San Biagio pool, which the dated 1997 land covered, joins the 1997 packet as dated water. See [Giudecca period mask](#giudecca-period-mask).
 
+### The I6 bake
+
+The I6 bake fixes the last failing San Marco row (1500) and the follow-up re-check after I5, and applies the same rule citywide: no church, scuola or bell tower stands in its present form in an edition before its dated construction or rebuilding. [`bake-i6-corrections.json`](../public/reviews/district-audits/bake-i6-corrections.json) gives every changed wall and every case checked that holds, by row and edition.
+
+- **Rebuilt churches.** 58 construction events in [`events.json`](../data/period-city/events.json) date the present churches and towers, and [`church-rebuilds.json`](../data/period-city/church-rebuilds.json) says what stands before each (see [the events doc](period-city-events.md#churches-and-towers-built-or-rebuilt-after-an-edition)). `Carryback.kind` applies them only to a part that the bake would otherwise carry back in its present form, or that the storey rule keeps at its Today height, and only in the editions before the event. Such a part stands as the earlier church at 9 m (C), stands in at its present height with height D, or is left out. Where it is left out, the edition's 1808 roof units stay off the whole present outline. A kept wall at its Today height takes the earlier church's height and record, and keeps its own treatment. The editions after each event and everything else are unchanged.
+- **San Moisè and San Fantin.** In 1500 every part of both present churches stands at 9 m, so each reads as one earlier church. This replaces the I5 treatment of the nave and the body alone (the `before` entries of [`tagged-roofs.json`](../data/period-city/tagged-roofs.json)).
+- **The block export.** The block export lists the new events among its unresolved events, as it does for San Simeon Piccolo and the Tolentini, because their outlines are not among its pinned shapes. The bake applies them.
+
 ### Known conflicts and decisions
 
 - **Arsenale Piemonte dock, 1913.** Kept as baked. The event defaults to *before*, but the reviewed Castello 1913 inspector record grades the modern slot D and leaves the 1903–17 works open. Changing the land and water needs a dated record of the works.
