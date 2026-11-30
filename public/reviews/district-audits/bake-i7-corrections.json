@@ -41,19 +41,19 @@
    "entry": "bakeCorrections[0]",
    "cause": "church-parts",
    "outcome": "applied",
-   "detail": "The two square towers of the Angelo Raffaele stand in for the earlier towers in 1500 at their present heights, 28.82 m (CTRN) and 13.68 m, with footprint, height, roof and appearance D. The re-check asked for keep, or a stand-in if the 1500 form is judged unknown. Levi (1890, §9, p. 16) dates the bell tower, about 31 m, to the rebuilding of 1618 on Francesco Contin’s model, while the pinned revision calls both towers Romanesque in plan without dating them, so the 1500 form is unknown and the stand-in applies (church-rebuilds.json, angelo-raffaele-rebuilt, parts). After review round 1 the cards say that no source gives the number, position or form of the earlier towers, and the footprint is D.",
+   "detail": "The two square towers of the Angelo Raffaele stand in for the earlier towers in 1500 at their present heights, 28.82 m (CTRN) and 13.68 m, with footprint, height, roof and appearance D. The re-check asked for keep, or a stand-in if the 1500 form is judged unknown. Levi (1890, §9, p. 16) dates the bell tower, about 31 m, to the rebuilding of 1618 on Francesco Contin’s model, while the pinned revision calls both towers Romanesque in plan without dating them, so the 1500 form is unknown and the stand-in applies (church-rebuilds.json, angelo-raffaele-rebuilt, parts). After review rounds 1 and 2 the cards say that no source gives the number, position or form of the earlier towers, and the position and footprint are D.",
    "changes": [
     [
      "osm-23758210-03849a2de467bf7d",
      "1500",
      "9 m period-city-event CCCCCC e22 [34.76 m²]",
-     "28.82 m period-city-event CDDDDC e47 [34.76 m²]"
+     "28.82 m period-city-event DDDDDC e47 [34.76 m²]"
     ],
     [
      "osm-23758210-8fcc7be92bcb35df",
      "1500",
      "9 m period-city-event CCCCCC e22 [35.91 m²]",
-     "13.68 m period-city-event CDDDDC e47 [35.91 m²]"
+     "13.68 m period-city-event DDDDDC e47 [35.91 m²]"
     ]
    ]
   },
@@ -180,7 +180,7 @@
    "entry": "bakeCorrections[0]",
    "cause": "church-parcels",
    "outcome": "applied",
-   "detail": "A church parcel of the 1808 register that lies mostly inside a church standing as the earlier church now stands with it at 9 m, with the church’s record and grades (Carryback.parcel_church), and a kept wall inside the church or on such a parcel takes the earlier church where its 1808 estimate stands taller. In 1500 that lowers San Vidal’s 12.4 and 9.3 m units, San Moisè’s 12.4 m front strip, the San Luca, Santa Maria del Giglio, San Zulian and San Maurizio church units, and San Bartolomeo’s three kept walls to 9 m. After review round 1, San Maurizio’s annexed rooms, roof-epfl1808-15824-way-6934, stand with the church too (church-rebuilds.json, parcels): the register lists that polygon as San Maurizio’s parcel H, ‘Locali Sacri annessi con Cortile’, owned by the church, while the geometry ID it shares also holds Santi Apostoli’s parcel H and two gardens. Each church parcel’s card gives its own reason for standing with the church.",
+   "detail": "A church parcel of the 1808 register that lies mostly inside a church standing as the earlier church now stands with it at 9 m, with the church’s record and grades (Carryback.parcel_church), and a kept wall inside the church or on such a parcel takes the earlier church where its 1808 estimate stands taller. In 1500 that lowers San Vidal’s 12.4 and 9.3 m units, San Moisè’s 12.4 m front strip, the San Luca, Santa Maria del Giglio, San Zulian and San Maurizio church units, and San Bartolomeo’s three kept walls to 9 m. After review round 1, San Maurizio’s annexed rooms, roof-epfl1808-15824-way-6934, stand with the church too (church-rebuilds.json, parcels): the register lists that polygon as San Maurizio’s parcel H, ‘Locali Sacri annessi con Cortile’, owned by the church, while the geometry ID it shares also holds Santi Apostoli’s parcel H and two gardens. Each church parcel’s card gives its own reason for standing with the church and, after review round 2, describes the parcel’s own outline and why the entry grades its footprint or roof D.",
    "changes": [
     [
      "osm-19269990-7cb61851d9704e0f",
