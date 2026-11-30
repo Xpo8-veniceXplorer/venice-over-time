@@ -3,13 +3,13 @@
  "edition": "1500",
  "key": "san-polo/1500",
  "stage": "independent",
- "status": "passed",
+ "status": "corrections-required",
  "reviewer": "Independent final re-check after I7 · San Polo (Claude)",
  "date": "2026-11-30",
  "record": "/reviews/district-audits/san-polo-1500-independent-final-recheck-i7.json",
  "note": {
-  "en": "The item that failed after I6 now holds: the three parts around San Rocco’s dome, which the cited revision says the restructuring of 1726–32 kept, stand at their own carry-back with a card that says why. I7’s other changes hold: San Giacomo di Rialto’s, San Silvestro’s and San Rocco’s 1808 parcels and kept walls stand at 9 m with their earlier churches, and San Tomà’s and San Polo’s tower parcels take height D, which does not overstate the evidence. San Polo’s surviving tower still stands at a 6.2 m placeholder although CTRN measures its eaves at 27.42 m, a non-blocking follow-up.",
-  "it": "Il punto non superato dopo I6 ora regge: le tre parti attorno alla cupola di San Rocco, che secondo la revisione citata la ristrutturazione del 1726–32 conservò, stanno sulla propria retrodatazione con una scheda che ne dice il motivo. Le altre modifiche di I7 reggono: le particelle del 1808 e i muri mantenuti di San Giacomo di Rialto, San Silvestro e San Rocco stanno a 9 m con le chiese precedenti, e le particelle di campanile di San Tomà e di San Polo prendono l’altezza D, che non sovrastima il riscontro. Il campanile superstite di San Polo resta però a 6,2 m provvisori benché la CTRN ne misuri la gronda a 27,42 m, un seguito non bloccante."
+  "en": "The item that failed after I6 now holds: the three parts around San Rocco’s dome, which the cited revision says the restructuring of 1726–32 kept, stand at their own carry-back with a card that says why, and San Giacomo di Rialto’s, San Silvestro’s and San Rocco’s 1808 parcels and kept walls stand at 9 m with their earlier churches. But San Tomà’s and San Polo’s tower parcels fail and need a re-bake: their height D is right, yet their roofs keep grade C from housing typologies that their cards say do not describe a bell tower, and San Polo’s surviving tower of 1352 shows as a 6.2 m stub though CTRN record 2841160 gives its eaves 25.23 m above its foot. Levi’s printed 81 m is rightly not used.",
+  "it": "Il punto non superato dopo I6 ora regge: le tre parti attorno alla cupola di San Rocco, che secondo la revisione citata la ristrutturazione del 1726–32 conservò, stanno sulla propria retrodatazione con una scheda che ne dice il motivo, e le particelle del 1808 e i muri mantenuti di San Giacomo di Rialto, San Silvestro e San Rocco stanno a 9 m con le chiese precedenti. Ma le particelle di campanile di San Tomà e di San Polo non reggono e richiedono una nuova rielaborazione: la loro altezza D è giusta, ma i tetti mantengono il grado C da tipologie abitative che le loro schede dicono non descrivere un campanile, e il campanile superstite di San Polo del 1352 appare come un moncone di 6,2 m benché il record CTRN 2841160 ne dia la gronda 25,23 m sopra il piede. È giusto non usare gli 81 m stampati da Levi."
  },
  "method": {
   "en": "A re-check under owner rule 4 of 28 November, after the I7 city bake (PR #341, merge b3fd52ba), by a Claude agent that built neither the row nor I7 and wrote none of the row’s earlier review records. Only what I7 changed in the row was re-checked: the items still failing in its latest record and the 9 walls that perRow in bake-i7-corrections.json lists. Every wall was checked, so no sample was drawn. Walls were decoded from the shipped z16 tiles and compared with I7’s after values and with the tiles at I7’s base 69155e7e; footprints and overlaps measured with Shapely 2.2 in UTM 33N; cards rendered with featureCard in English and Italian; Levi (1890) read on the scanned pages and each event’s pinned Italian Wikipedia revision read in full; the CTRN records in data/ctrn-venice.json.gz and the OpenStreetMap tags in data/period-city/osm-tags.json.gz read; and the row viewed from its fixed cameras and closer views on a local release build of b3fd52ba.",
@@ -74,19 +74,20 @@
     "roof-epfl1808-15912-block-f14bf780009951b5"
    ],
    "attributes": [
-    "height"
+    "height",
+    "roof"
    ],
    "finding": {
-    "en": "I7 graded the height of San Tomà’s and San Polo’s 1808 bell-tower parcels D and kept their 9.3 m and 6.2 m estimates.",
-    "it": "I7 ha dato grado D all’altezza delle particelle di campanile del 1808 di San Tomà e di San Polo mantenendone le stime di 9,3 m e 6,2 m."
+    "en": "I7 graded the height of San Tomà’s and San Polo’s 1808 bell-tower parcels D and kept their 9.3 m and 6.2 m estimates and their roofs graded C.",
+    "it": "I7 ha dato grado D all’altezza delle particelle di campanile del 1808 di San Tomà e di San Polo mantenendone le stime di 9,3 m e 6,2 m e i tetti di grado C."
    },
-   "source": "bake-i7-corrections.json sweeps (bell-towers); Levi (1890) §146 p. 90 and §173 p. 106",
+   "source": "bake-i7-corrections.json sweeps (bell-towers); data/period-city/tile-evidence.json records b53 and b42; Levi (1890) §146 p. 90 and §173 p. 106; CTRN record 2841160",
    "fix": "I7 (PR #341, merge b3fd52ba), sweeps, cause bell-towers, applied.",
    "evidence": {
-    "en": "San Tomà’s parcel stands at 9.3 m, record b53, and San Polo’s at 6.2 m, record b42, both CCDCCC, with cards that call the height a placeholder. Levi says San Tomà’s earlier tower was ‘elevato e quadrilatero’, as a Carlevaris print shows, without a height, and that its base now carries an 11 m tower restored in 1809 (§173, p. 106); and that San Polo’s, completed on 22 December 1352, is Gothic and ‘alto m. 81’ (§146, p. 90). The scan confirms 81 as printed, and CTRN record 2841160 on San Polo’s parcel measures the surviving tower’s eaves at 27.42 m, so not using Levi’s figure is right. Height D for both matches the evidence and the cards do not overstate it, so the change holds. Two limits remain, neither new in I7 (bakeCorrections): neither card says that the source records a tall tower or why Levi’s figure is not used, and San Polo’s surviving tower stands at 6.2 m among 12.4 m houses although CTRN measures its present eaves.",
-    "it": "La particella di San Tomà sta a 9,3 m, record b53, e quella di San Polo a 6,2 m, record b42, entrambe CCDCCC, con schede che dicono provvisoria l’altezza. Levi dice che il campanile precedente di San Tomà era ‘elevato e quadrilatero’, come mostra una stampa del Carlevaris, senza darne l’altezza, e che la sua base sostiene ora un campanile di 11 m restaurato nel 1809 (§173, p. 106); e che quello di San Polo, condotto a perfezione il 22 dicembre 1352, è gotico e ‘alto m. 81’ (§146, p. 90). La scansione conferma 81 come stampato, e il record CTRN 2841160 sulla particella di San Polo misura la gronda del campanile superstite a 27,42 m, perciò è giusto non usare la misura di Levi. L’altezza D per entrambi corrisponde al riscontro e le schede non lo sovrastimano, perciò la modifica regge. Restano due limiti, nessuno dei due nuovo in I7 (bakeCorrections): nessuna delle due schede dice che la fonte registra un campanile alto o perché non si usa la misura di Levi, e il campanile superstite di San Polo sta a 6,2 m fra case di 12,4 m benché la CTRN ne misuri la gronda attuale."
+    "en": "San Tomà’s parcel stands at 9.3 m, record b53, and San Polo’s at 6.2 m, record b42, both CCDCCC, with cards that call the height a placeholder. Levi says San Tomà’s earlier tower was ‘elevato e quadrilatero’, as a Carlevaris print shows, without a height, and that its base now carries an 11 m tower restored in 1809 (§173, p. 106); and that San Polo’s, completed on 22 December 1352, is Gothic and ‘alto m. 81’ (§146, p. 90). The scan confirms 81 as printed, and CTRN record 2841160 on San Polo’s parcel gives the surviving tower’s eaves at 27.42 m, 25.23 m above its foot, so not using Levi’s figure is right. The height grade D matches the evidence, but the roof stays C: the record’s roof sources are the 1808 register and the housing typologies of Gianighian and Pavanini and of Trincanato, and the card runs the ridge along the parcel’s frontage or longest edge, while the same card says the storey rule describes housing and not this bell tower. A housing ridge inferred for a bell tower overstates the evidence; I7 itself grades the roof D on the towers it draws at Levi’s heights. San Polo’s tower, which survives, shows as a 6.2 m stub with a house roof among 12.4 m houses although CTRN measures it, and neither card says that the source records a tall tower or why Levi’s figure is not used.",
+    "it": "La particella di San Tomà sta a 9,3 m, record b53, e quella di San Polo a 6,2 m, record b42, entrambe CCDCCC, con schede che dicono provvisoria l’altezza. Levi dice che il campanile precedente di San Tomà era ‘elevato e quadrilatero’, come mostra una stampa del Carlevaris, senza darne l’altezza, e che la sua base sostiene ora un campanile di 11 m restaurato nel 1809 (§173, p. 106); e che quello di San Polo, condotto a perfezione il 22 dicembre 1352, è gotico e ‘alto m. 81’ (§146, p. 90). La scansione conferma 81 come stampato, e il record CTRN 2841160 sulla particella di San Polo dà la gronda del campanile superstite a 27,42 m, 25,23 m sopra il piede, perciò è giusto non usare la misura di Levi. Il grado D dell’altezza corrisponde al riscontro, ma il tetto resta C: le fonti del tetto nel record sono il catasto del 1808 e le tipologie abitative di Gianighian e Pavanini e di Trincanato, e la scheda fa correre il colmo lungo il fronte o il lato più lungo della particella, mentre la stessa scheda dice che la regola dei piani descrive le abitazioni e non questo campanile. Un colmo da abitazione inferito per un campanile sovrastima il riscontro; I7 stesso dà grado D al tetto dei campanili che disegna alle altezze di Levi. Il campanile di San Polo, che è superstite, appare come un moncone di 6,2 m con tetto da casa fra case di 12,4 m benché la CTRN lo misuri, e nessuna delle due schede dice che la fonte registra un campanile alto o perché non si usa la misura di Levi."
    },
-   "outcome": "holds (recorded limit, not blocking)"
+   "outcome": "fails"
   },
   {
    "ids": [
@@ -123,28 +124,29 @@
   ],
   "closerViews": "At zoom 17.9–18 and pitch 55–58: San Rocco (bearing 300) in 1500, c. 1729 and 1846; San Giacomo di Rialto and San Silvestro (bearing 30) in 1500; San Polo’s tower (bearing 30) in 1500 and 1846; San Tomà’s tower (bearing 30) in c. 1729 and 1846.",
   "result": {
-   "en": "The closer views show San Rocco’s apses standing above the low 9 m nave, and San Giacomo and San Silvestro as low 9 m churches. San Polo’s tower does not show above the 12.4 m houses around it, the recorded limit. I7 introduced no floating, water-borne or doubled geometry in these views.",
-   "it": "Le viste ravvicinate mostrano le absidi di San Rocco più alte della navata bassa di 9 m, e San Giacomo e San Silvestro come chiese basse di 9 m. Il campanile di San Polo non emerge dalle case di 12,4 m che lo circondano, il limite registrato. I7 non ha introdotto geometria galleggiante, sull’acqua o doppia visibile in queste viste."
+   "en": "The closer views show San Rocco’s apses standing above the low 9 m nave, and San Giacomo and San Silvestro as low 9 m churches. San Polo’s tower does not show above the 12.4 m houses around the campo, a visible error. The views show no floating, water-borne or doubled geometry.",
+   "it": "Le viste ravvicinate mostrano le absidi di San Rocco più alte della navata bassa di 9 m, e San Giacomo e San Silvestro come chiese basse di 9 m. Il campanile di San Polo non emerge dalle case di 12,4 m attorno al campo, un errore visibile. Le viste non mostrano geometria galleggiante, sull’acqua o doppia."
   }
  },
- "visibleErrors": 0,
- "verdict": "passed",
+ "visibleErrors": 1,
+ "verdict": "corrections-required",
  "checksRun": [
   "`npm test` on origin/main at b3fd52ba before the re-check: 830 pass, 0 fail.",
   "Walls of public/city/tiles decoded at z16 with @mapbox/vector-tile at b3fd52ba and at I7’s base 69155e7e, tile columns 35008–35014 (138,576 and 138,698 wall pieces), each wall–edition unioned across tiles and measured in UTM 33N with Shapely 2.2 and pyproj 3.8.",
   "The 47 wall–editions that perRow lists for the 12 Dorsoduro and San Polo rows from 1500 to 1913 compared with the after values in entries and sweeps: 0 mismatches in height, height source, grades and evidence record. All 269 wall–editions that changed between base and head in those tile columns, evidence records compared by content, are listed in bake-i7-corrections.json, and none inside Dorsoduro or San Polo is filed under another row.",
-  "Overlaps of every changed wall with all other walls of its edition measured before and after with an STRtree: none above 0.79 m², and none enclosing or enclosed. Each 1808 bell-tower parcel I7 changed checked for any other wall over 12 m within 4 m in every edition; untrimmed 1808 church parcels from data/period-city/parcels-1846.geojson.gz measured against their present churches.",
+  "Overlaps of every changed wall with all other walls of its edition measured before and after with an STRtree: none above 0.79 m², and none enclosing or enclosed. Each 1808 bell-tower parcel I7 changed checked for any other wall over 12 m within 4 m in every edition; untrimmed 1808 church and tower parcels from data/period-city/parcels-1846.geojson.gz measured against their present churches and against the carried-back tower outlines; the evidence records’ roof and height sources read in data/period-city/tile-evidence.json.",
   "Cards rendered with featureCard in English and Italian for every changed wall–edition and for the walls beside the changed towers.",
   "Levi (1890) §9 p. 16, §16 p. 20, §138 p. 87, §146 p. 90 and §173 p. 106 read on the scanned leaves n17, n21, n88, n91 and n107 of archive.org icampanilidivene00levi on 30 November 2026; the pinned revisions 150206115, 146654390, 145878685, 153106103, 153496219, 149162093 and 151325063 read (action=raw).",
-  "CTRN records 2834962, 2840419 and 2841160 read from data/ctrn-venice.json.gz; OpenStreetMap tags of osm-4381631090-1756d37f46364c4a read from data/period-city/osm-tags.json.gz.",
+  "CTRN records 2834962, 2840419 and 2841160 read from data/ctrn-venice.json.gz (gronda is the eaves elevation, piede the foot); OpenStreetMap tags of osm-4381631090-1756d37f46364c4a and osm-8180401322-029202a202400220 read from data/period-city/osm-tags.json.gz.",
   "`scripts/review-cameras.mjs` generateReviewGallery on a local release build of b3fd52ba in Chrome at 1280×800: the 12 rows’ 24 fixed district views and 26 closer views of the changed churches and towers.",
   "Gate on this branch: `npm run lint`, `npm run typecheck`, `npm test` (830 pass, 0 fail) and `npm run build` pass; `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/san-rocco-dome.spec.js e2e/dorsoduro-1846-surfaces.spec.js e2e/san-polo-market-1997.spec.js e2e/rialto-comparison-views.spec.js e2e/viewer.spec.js e2e/reconstruction.spec.js`: 57 passed."
  ],
  "bakeCorrections": [
   {
-   "cause": "bell-towers: a surviving tower left at a housing placeholder although the repository holds a measured height",
+   "cause": "bell-towers: a surviving tower left at a housing placeholder, and placeholder tower parcels with a housing roof graded C",
    "ids": [
     "roof-epfl1808-15912-block-f14bf780009951b5",
+    "epfl1808-15912",
     "roof-epfl1808-15951-block-81b1eb945f14cf35"
    ],
    "editions": [
@@ -155,19 +157,19 @@
     "c1886",
     "1913"
    ],
-   "attribute": "height",
-   "finding": "San Polo’s bell tower, completed in 1352 and still standing, is drawn in every edition from 1500 to 1913 at the 6.2 m housing estimate of its 1808 parcel with height D. Levi’s printed 81 m (§146, p. 90) cannot be used, but CTRN record 2841160, on the same parcel, measures the surviving tower’s eaves at 27.42 m (foot 2.19 m), and no modern outline draws the tower in any edition. The card calls the height a placeholder without saying why Levi’s figure is not used. San Tomà’s card in 1500 and c. 1729 likewise calls the height a placeholder without saying that Levi (§173, p. 106) records the earlier tower as tall and square.",
-   "change": "Stand San Polo’s tower in at the CTRN eaves of record 2841160 with height D, as I7 does for the towers of the Carmini and the Angelo Raffaele, or carry it back at that height as a surviving tower, and say on the card why Levi’s 81 m is not used. Give San Tomà’s 1500 and c. 1729 card Levi’s reading of the earlier tall tower.",
-   "blocking": false
+   "attribute": "roof",
+   "finding": "San Polo’s bell tower, completed in 1352 and still standing, is drawn in every edition from 1500 to 1913 at the 6.2 m housing estimate of its 1808 parcel, height D, with a house roof graded C from the housing typologies. Levi’s printed 81 m (§146, p. 90) cannot be used, but CTRN record 2841160, on the same parcel, gives the surviving tower’s eaves at 27.42 m, 25.23 m above its foot, and no modern outline draws the tower in any edition. The card calls the height a placeholder without saying why Levi’s figure is not used. San Tomà’s 9.3 m placeholder has the same housing roof graded C, and its 1500 and c. 1729 card does not say that Levi (§173, p. 106) records the earlier tower as tall and square.",
+   "change": "Stand San Polo’s tower in at the CTRN height of record 2841160, as I7 does for the towers of the Carmini and the Angelo Raffaele, or carry it back at that height as a surviving tower, with the roof graded D and a card that says why Levi’s 81 m is not used. Grade the roof D on every bell-tower parcel drawn as a placeholder. Give San Tomà’s 1500 and c. 1729 card Levi’s reading of the earlier tall tower.",
+   "blocking": true
   }
  ],
  "registryEntry": {
-  "status": "passed",
+  "status": "corrections-required",
   "reviewer": "Independent final re-check after I7 · San Polo (Claude)",
   "date": "2026-11-30",
   "note": {
-   "en": "The item that failed after I6 now holds: the three parts around San Rocco’s dome, which the cited revision says the restructuring of 1726–32 kept, stand at their own carry-back with a card that says why. I7’s other changes hold: San Giacomo di Rialto’s, San Silvestro’s and San Rocco’s 1808 parcels and kept walls stand at 9 m with their earlier churches, and San Tomà’s and San Polo’s tower parcels take height D, which does not overstate the evidence. San Polo’s surviving tower still stands at a 6.2 m placeholder although CTRN measures its eaves at 27.42 m, a non-blocking follow-up.",
-   "it": "Il punto non superato dopo I6 ora regge: le tre parti attorno alla cupola di San Rocco, che secondo la revisione citata la ristrutturazione del 1726–32 conservò, stanno sulla propria retrodatazione con una scheda che ne dice il motivo. Le altre modifiche di I7 reggono: le particelle del 1808 e i muri mantenuti di San Giacomo di Rialto, San Silvestro e San Rocco stanno a 9 m con le chiese precedenti, e le particelle di campanile di San Tomà e di San Polo prendono l’altezza D, che non sovrastima il riscontro. Il campanile superstite di San Polo resta però a 6,2 m provvisori benché la CTRN ne misuri la gronda a 27,42 m, un seguito non bloccante."
+   "en": "The item that failed after I6 now holds: the three parts around San Rocco’s dome, which the cited revision says the restructuring of 1726–32 kept, stand at their own carry-back with a card that says why, and San Giacomo di Rialto’s, San Silvestro’s and San Rocco’s 1808 parcels and kept walls stand at 9 m with their earlier churches. But San Tomà’s and San Polo’s tower parcels fail and need a re-bake: their height D is right, yet their roofs keep grade C from housing typologies that their cards say do not describe a bell tower, and San Polo’s surviving tower of 1352 shows as a 6.2 m stub though CTRN record 2841160 gives its eaves 25.23 m above its foot. Levi’s printed 81 m is rightly not used.",
+   "it": "Il punto non superato dopo I6 ora regge: le tre parti attorno alla cupola di San Rocco, che secondo la revisione citata la ristrutturazione del 1726–32 conservò, stanno sulla propria retrodatazione con una scheda che ne dice il motivo, e le particelle del 1808 e i muri mantenuti di San Giacomo di Rialto, San Silvestro e San Rocco stanno a 9 m con le chiese precedenti. Ma le particelle di campanile di San Tomà e di San Polo non reggono e richiedono una nuova rielaborazione: la loro altezza D è giusta, ma i tetti mantengono il grado C da tipologie abitative che le loro schede dicono non descrivere un campanile, e il campanile superstite di San Polo del 1352 appare come un moncone di 6,2 m benché il record CTRN 2841160 ne dia la gronda 25,23 m sopra il piede. È giusto non usare gli 81 m stampati da Levi."
   },
   "record": "/reviews/district-audits/san-polo-1500-independent-final-recheck-i7.json"
  }
