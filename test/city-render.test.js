@@ -75,3 +75,18 @@ test('the inspection views keep the original water, land and shoreline', () => {
     assert.equal(/** @type {any} */ (cityStyle(era).layers.find(item => item.id === 'city-water')).paint['fill-color'], '#5d918d')
   }
 })
+
+test('the water bands along the quays are opaque, unblurred and a few metres wide', () => {
+  // Translucent or blurred offset lines draw dark wedges at every corner of the quays.
+  for (const era of editions) {
+    for (const id of ['city-water-depth', 'city-water-line']) {
+      const layer = /** @type {any} */ (cityStyle(era).layers.find(item => item.id === id))
+      assert.equal(layer.paint['line-opacity'], undefined, `${era} ${id}`)
+      assert.equal(layer.paint['line-blur'], undefined, `${era} ${id}`)
+      const [, , , , , maxZoom, width] = layer.paint['line-width']
+      assert.equal(maxZoom, 18)
+      // At zoom 18 one metre is about 4.8 pixels.
+      assert.ok(width <= 5 * 4.8, `${era} ${id} ${width}`)
+    }
+  }
+})

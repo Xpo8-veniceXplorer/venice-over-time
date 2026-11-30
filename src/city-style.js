@@ -31,6 +31,23 @@ const road = '#b1a99c'
 const garden = '#829264'
 const reclamation = '#d8c89a'
 
+/** Blend two hex colours. */
+function mix(from, to, share) {
+  const channel = (colour, i) => Number.parseInt(colour.slice(1 + i * 2, 3 + i * 2), 16)
+  return '#' + [0, 1, 2].map(i => Math.round(channel(from, i) + (channel(to, i) - channel(from, i)) * share)
+    .toString(16).padStart(2, '0')).join('')
+}
+
+/**
+ * A length of `value` metres on the ground at every zoom, never under `minimum` pixels.
+ * @returns {import('maplibre-gl').ExpressionSpecification}
+ */
+function metres(value, minimum) {
+  // At this latitude one pixel at zoom 0 covers about 54.9 km.
+  const at = zoom => Math.max(minimum, value * 2 ** zoom / 54900)
+  return ['interpolate', ['exponential', 2], ['zoom'], 13, at(13), 18, at(18)]
+}
+
 /**
  * @param {string | { id: string }} era
  * @param {{ cadastre?: boolean, grade?: string, tracings?: boolean }} [options]
@@ -71,6 +88,8 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
   const modernPonds = ['!', ['in', ['get', 'id'], ['literal', omittedWaterIds(id)]]]
   /** @type {import('maplibre-gl').LayerSpecification[]} */
   const waterEdges = [
+    // Opaque bands of pre-mixed colour, a few metres wide: translucent or blurred
+    // offset lines leave dark wedges at every corner of the quays.
     {
       id: 'city-water-depth',
       type: 'line',
@@ -78,11 +97,9 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
       'source-layer': 'shore',
       minzoom: 13,
       paint: {
-        'line-color': waterShade,
-        'line-opacity': ['interpolate', ['linear'], ['zoom'], 13, 0.16, 16, 0.32],
-        'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 13, 3, 15, 8, 18, 34],
-        'line-offset': ['interpolate', ['exponential', 1.6], ['zoom'], 13, 1.5, 15, 4, 18, 17],
-        'line-blur': ['interpolate', ['exponential', 1.6], ['zoom'], 13, 3, 15, 8, 18, 34],
+        'line-color': mix(water, waterShade, 0.22),
+        'line-width': metres(3.5, 1),
+        'line-offset': metres(1.75, 0.5),
       },
     },
     {
@@ -92,11 +109,9 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
       'source-layer': 'shore',
       minzoom: 14,
       paint: {
-        'line-color': waterShade,
-        'line-opacity': ['interpolate', ['linear'], ['zoom'], 14, 0.2, 17, 0.5],
-        'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 14, 1, 18, 5],
-        'line-offset': ['interpolate', ['exponential', 1.6], ['zoom'], 14, 0.5, 18, 2.5],
-        'line-blur': ['interpolate', ['exponential', 1.6], ['zoom'], 14, 1, 18, 3],
+        'line-color': mix(water, waterShade, 0.5),
+        'line-width': metres(1, 0.5),
+        'line-offset': metres(0.5, 0.25),
       },
     },
     {
