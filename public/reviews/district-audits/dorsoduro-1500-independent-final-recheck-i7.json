@@ -1,0 +1,258 @@
+{
+ "area": "dorsoduro",
+ "edition": "1500",
+ "key": "dorsoduro/1500",
+ "stage": "independent",
+ "status": "passed",
+ "reviewer": "Independent final re-check after I7 · Dorsoduro (Claude)",
+ "date": "2026-11-30",
+ "record": "/reviews/district-audits/dorsoduro-1500-independent-final-recheck-i7.json",
+ "note": {
+  "en": "Both items that failed after I6 now hold: the Angelo Raffaele’s two towers stand in at their present heights with every attribute but the date graded D, as Levi (1890, p. 16) dates the bell tower to the rebuilding of 1618, and the Carmini chancel stands in at 20 m beside its Gothic nave. I7’s other changes in the row hold: four church parcels stand at 9 m with their earlier churches, San Nicolò dei Mendicoli’s and San Barnaba’s bell towers stand alone at Levi’s heights, and three other tower parcels are graded D. The Gesuati site stays a recorded, non-blocking coverage gap.",
+  "it": "Entrambi i punti non superati dopo I6 ora reggono: i due campanili dell’Angelo Raffaele fanno le veci alle altezze attuali con tutti gli attributi tranne la data di grado D, poiché Levi (1890, p. 16) data il campanile alla ricostruzione del 1618, e il presbiterio dei Carmini fa le veci a 20 m accanto alla navata gotica. Le altre modifiche di I7 nella sezione reggono: quattro particelle di chiesa stanno a 9 m con le chiese precedenti, i campanili di San Nicolò dei Mendicoli e di San Barnaba stanno da soli alle altezze di Levi e altre tre particelle di campanile hanno grado D. Il sito dei Gesuati resta una lacuna di copertura registrata e non bloccante."
+ },
+ "method": {
+  "en": "A re-check under owner rule 4 of 28 November, after the I7 city bake (PR #341, merge b3fd52ba), by a Claude agent that built neither the row nor I7 and wrote none of the row’s earlier review records. Only what I7 changed in the row was re-checked: the items still failing in its latest record and the 13 walls that perRow in bake-i7-corrections.json lists. Every wall was checked, so no sample was drawn. Walls were decoded from the shipped z16 tiles and compared with I7’s after values and with the tiles at I7’s base 69155e7e; footprints and overlaps measured with Shapely 2.2 in UTM 33N; cards rendered with featureCard in English and Italian; Levi (1890) read on the scanned pages and each event’s pinned Italian Wikipedia revision read in full; the CTRN records in data/ctrn-venice.json.gz and the OpenStreetMap tags in data/period-city/osm-tags.json.gz read; and the row viewed from its fixed cameras and closer views on a local release build of b3fd52ba.",
+  "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, dopo la rielaborazione della città I7 (PR #341, merge b3fd52ba), svolta da un agente Claude che non ha costruito né la sezione né I7 e non ha scritto nessuno dei record di revisione precedenti della sezione. È stato riverificato solo ciò che I7 ha cambiato nella sezione: i punti ancora non superati nel suo ultimo record e i 13 muri che perRow in bake-i7-corrections.json elenca. Ogni muro è stato controllato, perciò non si è estratto alcun campione. I muri sono stati decodificati dalle tessere z16 pubblicate e confrontati con i valori dopo di I7 e con le tessere della base di I7, 69155e7e; sagome e sovrapposizioni misurate con Shapely 2.2 in UTM 33N; schede generate con featureCard in inglese e in italiano; Levi (1890) letto sulle pagine scansionate e la revisione fissata di Wikipedia in italiano di ogni evento letta per intero; letti i record CTRN in data/ctrn-venice.json.gz e gli attributi OpenStreetMap in data/period-city/osm-tags.json.gz; e la sezione osservata dalle inquadrature fisse e da viste più ravvicinate su una build locale di b3fd52ba."
+ },
+ "reviewedHead": "b3fd52ba0cdae10c8f266849483164ae901c2be2",
+ "bake": "I7, PR #341, merge b3fd52ba0cdae10c8f266849483164ae901c2be2",
+ "rechecks": "/reviews/district-audits/dorsoduro-1500-independent-final-recheck-i6.json",
+ "outcomeRecord": "/reviews/district-audits/bake-i7-corrections.json",
+ "checked": [
+  {
+   "ids": [
+    "osm-23758210-03849a2de467bf7d",
+    "osm-23758210-8fcc7be92bcb35df"
+   ],
+   "attributes": [
+    "position",
+    "footprint",
+    "height",
+    "roof",
+    "appearance",
+    "date"
+   ],
+   "finding": {
+    "en": "The re-check after I6 failed the Angelo Raffaele’s two square towers, lowered to the 9 m church type in 1500 (bakeCorrections[0]). I7 makes them stand-ins at their present heights, citing Levi (1890, p. 16).",
+    "it": "La riverifica dopo I6 non ha superato i due campanili quadrati dell’Angelo Raffaele, abbassati nel 1500 al tipo di chiesa di 9 m (bakeCorrections[0]). I7 li rende sostitutivi alle altezze attuali, citando Levi (1890, p. 16)."
+   },
+   "source": "dorsoduro-1500-independent-final-recheck-i6.json bakeCorrections[0]; bake-i7-corrections.json entries[0]",
+   "fix": "I7 (PR #341, merge b3fd52ba), entries[0], cause church-parts, applied.",
+   "evidence": {
+    "en": "Both stand in 1500 at their present heights, 28.82 m (CTRN eaves) and 13.68 m, period-city-event, DDDDDC, record e47, as entries[0] gives. Levi’s §9 on scanned leaf n17, printed page 16, reads ‘Minacciando rovina fu rifatta nel 1618. Di quest’epoca è il campanile alto circa m. 31 sul modello di Francesco Contin’, so the citation, page, height and date hold; the pinned revision 150206115 calls the two towers ‘di impianto romanico’ without dating them and dates the rebuilding to 1618–39. With the present tower dated to 1618 and no earlier tower recorded, a stand-in with every attribute but the date graded D matches the evidence, and the card, in English and Italian, says that no source gives the number, position or form of the earlier towers and that the present outline stands in at a height no source gives. The closer view shows the taller tower rising from the low 9 m church.",
+    "it": "Entrambi stanno nel 1500 alle altezze attuali, 28,82 m (gronda CTRN) e 13,68 m, period-city-event, DDDDDC, record e47, come dà entries[0]. Il §9 di Levi, sul foglio scansionato n17, pagina stampata 16, dice ‘Minacciando rovina fu rifatta nel 1618. Di quest’epoca è il campanile alto circa m. 31 sul modello di Francesco Contin’, perciò citazione, pagina, altezza e data reggono; la revisione fissata 150206115 dice i due campanili ‘di impianto romanico’ senza datarli e data la ricostruzione al 1618–39. Con il campanile attuale datato al 1618 e nessun campanile precedente registrato, un sostitutivo con tutti gli attributi tranne la data di grado D corrisponde al riscontro, e la scheda, in inglese e in italiano, dice che nessuna fonte dà il numero, la posizione o la forma dei campanili precedenti e che la sagoma attuale ne fa le veci a un’altezza che nessuna fonte dà. La vista ravvicinata mostra il campanile più alto che si leva dalla chiesa bassa di 9 m."
+   },
+   "outcome": "holds"
+  },
+  {
+   "ids": [
+    "osm-1388437500-251656516714aac4"
+   ],
+   "attributes": [
+    "height",
+    "footprint",
+    "roof",
+    "appearance"
+   ],
+   "finding": {
+    "en": "The re-check after I6 failed the Carmini chancel, given the 9 m parish-church type beside its own 20 m Gothic nave (bakeCorrections[1]). I7 makes it a stand-in at its present 20 m.",
+    "it": "La riverifica dopo I6 non ha superato il presbiterio dei Carmini, a cui era dato il tipo di 9 m delle chiese parrocchiali accanto alla propria navata gotica di 20 m (bakeCorrections[1]). I7 lo rende sostitutivo ai 20 m attuali."
+   },
+   "source": "dorsoduro-1500-independent-final-recheck-i6.json bakeCorrections[1]; bake-i7-corrections.json entries[1]",
+   "fix": "I7 (PR #341, merge b3fd52ba), entries[1], cause church-parts, applied.",
+   "evidence": {
+    "en": "The chancel stands at 20 m in 1500, period-city-event, CDDDDC, record e20, level with the nave osm-1388437500-c786234d63c64d5b at 20 m. The pinned revision 146654390 says Sebastiano Mariani rebuilt the chancel and the two other apse chapels between 1507 and 1514 in the church consecrated in 1348. The card says the earlier chancel of the Gothic church stood, that no source gives its form before then, and grades footprint, height, roof and appearance D; it no longer cites the parish-church type, Dorigo or San Nicolò al Lido.",
+    "it": "Il presbiterio sta a 20 m nel 1500, period-city-event, CDDDDC, record e20, alla stessa altezza della navata osm-1388437500-c786234d63c64d5b a 20 m. La revisione fissata 146654390 dice che Sebastiano Mariani ricostruì il presbiterio e le altre due cappelle absidali fra il 1507 e il 1514 nella chiesa consacrata nel 1348. La scheda dice che sorgeva il presbiterio precedente della chiesa gotica, che nessuna fonte ne dà la forma di prima, e dà grado D a sagoma, altezza, tetto e aspetto; non cita più il tipo delle chiese parrocchiali, Dorigo né San Nicolò al Lido."
+   },
+   "outcome": "holds"
+  },
+  {
+   "ids": [
+    "osm-1388006700-01534c03730679b8",
+    "osm-1388006700-c4062ad48b74eeee",
+    "osm-176512910-fc945a958ad8ede7",
+    "osm-19270180-100e3be1f8e4deff",
+    "osm-19270180-60d6d8401cc9d848",
+    "osm-19270180-6b6b158893c1a3d4",
+    "osm-19270180-ad465e21f5083172",
+    "osm-19270180-bbe5a18885c1b735",
+    "osm-19270180-f8fcbad13acb8e48",
+    "osm-19270180-fdbaaa04444e2b1c",
+    "osm-4310035210-6881c5498d26d78f"
+   ],
+   "attributes": [
+    "presence"
+   ],
+   "finding": {
+    "en": "The Gesuati site stays open ground in 1500, where the source records part of the old cloister and a branch of the rio della Carità (bakeCorrections[2] of the re-check after I6, not blocking).",
+    "it": "Il sito dei Gesuati resta terreno libero nel 1500, dove la fonte registra parte dell’antico chiostro e un braccio del rio della Carità (bakeCorrections[2] della riverifica dopo I6, non bloccante)."
+   },
+   "source": "dorsoduro-1500-independent-final-recheck-i6.json bakeCorrections[2]; bake-i7-corrections.json entries[2]",
+   "fix": "I7 entries[2], cause coverage-gap, not-applied: no dated plan of the convent is traced.",
+   "evidence": {
+    "en": "Unchanged by I7, which records it as not applied and not blocking. It stays a recorded coverage gap (bakeCorrections).",
+    "it": "Invariato da I7, che lo registra come non applicato e non bloccante. Resta una lacuna di copertura registrata (bakeCorrections)."
+   },
+   "outcome": "open, not blocking"
+  },
+  {
+   "ids": [
+    "roof-epfl1808-15975-block-a38097420cb2f8ce",
+    "roof-epfl1808-15977-block-0ff137fb17b6e3a4",
+    "roof-epfl1808-15977-block-0ff137fb17b6e3a4-cd47312e3a042445",
+    "roof-epfl1808-16000-block-9a86fca2459341c2",
+    "roof-epfl1808-16000-way-1243-block-9a86fca2459341c2"
+   ],
+   "attributes": [
+    "height",
+    "roof",
+    "date"
+   ],
+   "finding": {
+    "en": "I7 lowered the 1808 church parcels of the Angelo Raffaele, San Sebastiano and San Trovaso from 12.4 m to 9 m with their earlier churches, and raised a 6.2 m strip of San Trovaso’s register entry to 9 m.",
+    "it": "I7 ha abbassato da 12,4 m a 9 m le particelle di chiesa del 1808 dell’Angelo Raffaele, di San Sebastiano e di San Trovaso con le chiese precedenti, e ha alzato a 9 m una striscia di 6,2 m della voce di catasto di San Trovaso."
+   },
+   "source": "bake-i7-corrections.json sweeps (church-parcels)",
+   "fix": "I7 (PR #341, merge b3fd52ba), sweeps, cause church-parcels, applied.",
+   "evidence": {
+    "en": "Each stands at 9 m, period-city-blocks, CCCCCC, records e87 to e90, as the sweep gives. Untrimmed, the 1808 parcels 15975, 15977 and 16000 lie 81, 65 and 65 per cent inside their present churches’ parts, and the strip of entry 16000 touches the church; the drawn remnants touch the 9 m church parts. The cards name the earlier church and the dated change, 1618–39, 1506–48 and 1584–91, each confirmed in its pinned revision (150206115, 149162093, 151325063), and say the outline is the 1808 parcel’s and the roof generic.",
+    "it": "Ognuna sta a 9 m, period-city-blocks, CCCCCC, record da e87 a e90, come dà la verifica. Non ritagliate, le particelle del 1808 15975, 15977 e 16000 stanno per l’81, il 65 e il 65 per cento dentro le parti delle chiese attuali, e la striscia della voce 16000 tocca la chiesa; i resti disegnati toccano le parti di chiesa di 9 m. Le schede nominano la chiesa precedente e il cambiamento datato, 1618–39, 1506–48 e 1584–91, ciascuno confermato nella sua revisione fissata (150206115, 149162093, 151325063), e dicono che la sagoma è quella della particella del 1808 e il tetto generico."
+   },
+   "outcome": "holds"
+  },
+  {
+   "ids": [
+    "roof-epfl1808-15970-block-4c0a71718f952304",
+    "roof-epfl1808-15992-block-ef8bbd3a75859e28"
+   ],
+   "attributes": [
+    "height",
+    "roof",
+    "date"
+   ],
+   "finding": {
+    "en": "I7 drew San Nicolò dei Mendicoli’s and San Barnaba’s 1808 bell-tower parcels at Levi’s heights, 20 m and 35 m, flat-topped, raised from 6.2 m.",
+    "it": "I7 ha disegnato le particelle di campanile del 1808 di San Nicolò dei Mendicoli e di San Barnaba alle altezze di Levi, 20 m e 35 m, a sommità piana, alzandole da 6,2 m."
+   },
+   "source": "bake-i7-corrections.json sweeps (bell-towers); data/period-city/church-rebuilds.json towers 15970 and 15992",
+   "fix": "I7 (PR #341, merge b3fd52ba), sweeps, cause bell-towers, applied.",
+   "evidence": {
+    "en": "Both stand at 20 m and 35 m, period-city-blocks, CCCDCC, records b54 and b55, as the sweep gives. On the scanned pages Levi reads ‘Il campanile è una robusta torre di stile italo-bizantino del XII secolo alta m. 20 circa’ (§138, p. 87) and ‘Il campanile gotico, alto m. 35 circa, fu innalzato nel 1359’ (§16, p. 20), so both towers stood in this edition. Each is the only tall wall on its site: no other wall over 12 m lies within 4 m. The card names Levi’s page and says his figure is the overall height, drawn as a plain volume without spire or roof, so the roof is graded D. The flat top is honest as drawn: the atlas draws towers to their overall height, as the Carmini tower at 46 m, and CTRN record 2834962 on San Barnaba’s parcel measures the surviving tower’s eaves at 25.42 m, consistent with about 35 m to the spire tip.",
+    "it": "Entrambe stanno a 20 m e 35 m, period-city-blocks, CCCDCC, record b54 and b55, come dà la verifica. Sulle pagine scansionate Levi dice ‘Il campanile è una robusta torre di stile italo-bizantino del XII secolo alta m. 20 circa’ (§138, p. 87) e ‘Il campanile gotico, alto m. 35 circa, fu innalzato nel 1359’ (§16, p. 20), perciò entrambi i campanili esistevano in questa edizione. Ognuno è l’unico muro alto sul suo sito: nessun altro muro oltre i 12 m sta entro 4 m. La scheda indica la pagina di Levi e dice che la sua misura è l’altezza complessiva, disegnata come volume semplice senza cuspide né copertura, perciò il tetto ha grado D. La sommità piana è onesta così com’è disegnata: l’atlante disegna i campanili alla loro altezza complessiva, come quello dei Carmini a 46 m, e il record CTRN 2834962 sulla particella di San Barnaba misura la gronda del campanile superstite a 25,42 m, in accordo con circa 35 m alla punta della cuspide."
+   },
+   "outcome": "holds"
+  },
+  {
+   "ids": [
+    "roof-epfl1808-15983-block-576d777204caf1d4",
+    "roof-epfl1808-15987-block-70103f9743e80972",
+    "roof-epfl1808-16008-block-face82df4c707203"
+   ],
+   "attributes": [
+    "height"
+   ],
+   "finding": {
+    "en": "I7 graded the height of three other 1808 bell-tower parcels D and kept their 6.2 m estimates.",
+    "it": "I7 ha dato grado D all’altezza di altre tre particelle di campanile del 1808 mantenendone le stime di 6,2 m."
+   },
+   "source": "bake-i7-corrections.json sweeps (bell-towers)",
+   "fix": "I7 (PR #341, merge b3fd52ba), sweeps, cause bell-towers, applied.",
+   "evidence": {
+    "en": "Each stands at 6.2 m, period-city-blocks, CCDCCC, record b42, whose card says the 1808 register lists the parcel as a bell tower and that the storey rule does not describe a bell tower, so the height is a placeholder. A grade lowered to match the evidence holds; no height changed, so no neighbour changed beside them.",
+    "it": "Ognuna sta a 6,2 m, period-city-blocks, CCDCCC, record b42, la cui scheda dice che il catasto del 1808 registra la particella come campanile e che la regola dei piani non descrive un campanile, perciò l’altezza è provvisoria. Un grado abbassato per corrispondere al riscontro regge; nessuna altezza è cambiata, perciò accanto a esse non è cambiato nulla."
+   },
+   "outcome": "holds"
+  },
+  {
+   "ids": [
+    "osm-1388437500-251656516714aac4",
+    "osm-23758210-03849a2de467bf7d",
+    "osm-23758210-8fcc7be92bcb35df",
+    "roof-epfl1808-15970-block-4c0a71718f952304",
+    "roof-epfl1808-15975-block-a38097420cb2f8ce",
+    "roof-epfl1808-15977-block-0ff137fb17b6e3a4",
+    "roof-epfl1808-15977-block-0ff137fb17b6e3a4-cd47312e3a042445",
+    "roof-epfl1808-15983-block-576d777204caf1d4",
+    "roof-epfl1808-15987-block-70103f9743e80972",
+    "roof-epfl1808-15992-block-ef8bbd3a75859e28",
+    "roof-epfl1808-16000-block-9a86fca2459341c2",
+    "roof-epfl1808-16000-way-1243-block-9a86fca2459341c2",
+    "roof-epfl1808-16008-block-face82df4c707203"
+   ],
+   "attributes": [
+    "presence",
+    "footprint"
+   ],
+   "finding": {
+    "en": "Whether I7’s changes in this row hid, doubled or exposed a neighbour, or changed a wall it does not list.",
+    "it": "Se le modifiche di I7 in questa sezione hanno nascosto, raddoppiato o scoperto un edificio vicino, o cambiato un muro che non elencano."
+   },
+   "source": "bake-i7-corrections.json perRow, entries and sweeps; decoded tiles at 69155e7e and b3fd52ba",
+   "evidence": {
+    "en": "Every changed wall–edition has the height, height source, six grades, evidence record and footprint that I7 gives as its after value, and no wall in the row changed without being listed. No changed wall overlaps another wall of its edition by more than 0.79 m², before or after I7, and none encloses or lies inside another; footprints are unchanged.",
+    "it": "Ogni muro–edizione cambiato ha l’altezza, la fonte dell’altezza, i sei gradi, il record di riscontro e la sagoma che I7 dà come valore dopo, e nessun muro della sezione è cambiato senza essere elencato. Nessun muro cambiato si sovrappone a un altro muro della sua edizione per più di 0,79 m², prima o dopo I7, e nessuno ne racchiude un altro o vi è racchiuso; le sagome sono invariate."
+   },
+   "outcome": "holds"
+  }
+ ],
+ "visual": {
+  "cameras": [
+   "dorsoduro-1500-overview",
+   "dorsoduro-1500-boundary"
+  ],
+  "closerViews": "At zoom 17.2–18 and pitch 55–58: the Angelo Raffaele (bearing 340) and the Carmini (bearing 250) in 1500 and c. 1729; San Nicolò dei Mendicoli’s and San Barnaba’s towers (bearing 30) in 1500, c. 1729, 1846 and 1913; San Sebastiano, San Trovaso and the three placeholder towers (bearing 30) in 1500.",
+  "result": {
+   "en": "The closer views show the Angelo Raffaele’s taller tower rising from the low church, the Carmini chancel level with its nave beside the 46 m tower, and San Nicolò’s and San Barnaba’s towers each standing alone. I7 introduced no floating, water-borne or doubled geometry in these views.",
+   "it": "Le viste ravvicinate mostrano il campanile più alto dell’Angelo Raffaele che si leva dalla chiesa bassa, il presbiterio dei Carmini all’altezza della navata accanto al campanile di 46 m e i campanili di San Nicolò e di San Barnaba ciascuno da solo. I7 non ha introdotto geometria galleggiante, sull’acqua o doppia visibile in queste viste."
+  }
+ },
+ "visibleErrors": 0,
+ "verdict": "passed",
+ "checksRun": [
+  "`npm test` on origin/main at b3fd52ba before the re-check: 830 pass, 0 fail.",
+  "Walls of public/city/tiles decoded at z16 with @mapbox/vector-tile at b3fd52ba and at I7’s base 69155e7e, tile columns 35008–35014 (138,576 and 138,698 wall pieces), each wall–edition unioned across tiles and measured in UTM 33N with Shapely 2.2 and pyproj 3.8.",
+  "The 47 wall–editions that perRow lists for the 12 Dorsoduro and San Polo rows from 1500 to 1913 compared with the after values in entries and sweeps: 0 mismatches in height, height source, grades and evidence record. All 269 wall–editions that changed between base and head in those tile columns, evidence records compared by content, are listed in bake-i7-corrections.json, and none inside Dorsoduro or San Polo is filed under another row.",
+  "Overlaps of every changed wall with all other walls of its edition measured before and after with an STRtree: none above 0.79 m², and none enclosing or enclosed. Each 1808 bell-tower parcel I7 changed checked for any other wall over 12 m within 4 m in every edition; untrimmed 1808 church parcels from data/period-city/parcels-1846.geojson.gz measured against their present churches.",
+  "Cards rendered with featureCard in English and Italian for every changed wall–edition and for the walls beside the changed towers.",
+  "Levi (1890) §9 p. 16, §16 p. 20, §138 p. 87, §146 p. 90 and §173 p. 106 read on the scanned leaves n17, n21, n88, n91 and n107 of archive.org icampanilidivene00levi on 30 November 2026; the pinned revisions 150206115, 146654390, 145878685, 153106103, 153496219, 149162093 and 151325063 read (action=raw).",
+  "CTRN records 2834962, 2840419 and 2841160 read from data/ctrn-venice.json.gz; OpenStreetMap tags of osm-4381631090-1756d37f46364c4a read from data/period-city/osm-tags.json.gz.",
+  "`scripts/review-cameras.mjs` generateReviewGallery on a local release build of b3fd52ba in Chrome at 1280×800: the 12 rows’ 24 fixed district views and 26 closer views of the changed churches and towers.",
+  "Gate on this branch: `npm run lint`, `npm run typecheck`, `npm test` (830 pass, 0 fail) and `npm run build` pass; `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/san-rocco-dome.spec.js e2e/dorsoduro-1846-surfaces.spec.js e2e/san-polo-market-1997.spec.js e2e/rialto-comparison-views.spec.js e2e/viewer.spec.js e2e/reconstruction.spec.js`: 57 passed."
+ ],
+ "bakeCorrections": [
+  {
+   "cause": "coverage gap: an omitted site where the source records an earlier cloister wing and canal branch (carried from the re-check after I6)",
+   "ids": [
+    "osm-1388006700-01534c03730679b8",
+    "osm-1388006700-c4062ad48b74eeee",
+    "osm-176512910-fc945a958ad8ede7",
+    "osm-19270180-100e3be1f8e4deff",
+    "osm-19270180-60d6d8401cc9d848",
+    "osm-19270180-6b6b158893c1a3d4",
+    "osm-19270180-ad465e21f5083172",
+    "osm-19270180-bbe5a18885c1b735",
+    "osm-19270180-f8fcbad13acb8e48",
+    "osm-19270180-fdbaaa04444e2b1c",
+    "osm-4310035210-6881c5498d26d78f"
+   ],
+   "editions": [
+    "1500"
+   ],
+   "attribute": "presence",
+   "finding": "The Gesuati site is open ground in 1500. The cited revision (oldid 153269677) says the church of 1724–36 required demolishing part of the old cloister and extended over a branch of the rio della Carità, filled in the nineteenth century. I7 left it as not applied because no dated plan of the convent is traced.",
+   "change": "When a dated plan of the convent is traced, draw the cloister wing and the canal branch in 1500, with a card on the site until then.",
+   "blocking": false
+  }
+ ],
+ "registryEntry": {
+  "status": "passed",
+  "reviewer": "Independent final re-check after I7 · Dorsoduro (Claude)",
+  "date": "2026-11-30",
+  "note": {
+   "en": "Both items that failed after I6 now hold: the Angelo Raffaele’s two towers stand in at their present heights with every attribute but the date graded D, as Levi (1890, p. 16) dates the bell tower to the rebuilding of 1618, and the Carmini chancel stands in at 20 m beside its Gothic nave. I7’s other changes in the row hold: four church parcels stand at 9 m with their earlier churches, San Nicolò dei Mendicoli’s and San Barnaba’s bell towers stand alone at Levi’s heights, and three other tower parcels are graded D. The Gesuati site stays a recorded, non-blocking coverage gap.",
+   "it": "Entrambi i punti non superati dopo I6 ora reggono: i due campanili dell’Angelo Raffaele fanno le veci alle altezze attuali con tutti gli attributi tranne la data di grado D, poiché Levi (1890, p. 16) data il campanile alla ricostruzione del 1618, e il presbiterio dei Carmini fa le veci a 20 m accanto alla navata gotica. Le altre modifiche di I7 nella sezione reggono: quattro particelle di chiesa stanno a 9 m con le chiese precedenti, i campanili di San Nicolò dei Mendicoli e di San Barnaba stanno da soli alle altezze di Levi e altre tre particelle di campanile hanno grado D. Il sito dei Gesuati resta una lacuna di copertura registrata e non bloccante."
+  },
+  "record": "/reviews/district-audits/dorsoduro-1500-independent-final-recheck-i7.json"
+ }
+}
