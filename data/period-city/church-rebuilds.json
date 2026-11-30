@@ -1,0 +1,468 @@
+{
+ "note": {
+  "en": "Churches and bell towers that the present stock outlines would draw in an edition before their dated construction or rebuilding (public/reviews/district-audits/san-marco-1500-independent-final-recheck-i5.json and i5-followups-recheck.json, bakeCorrections[0]). Each entry names a construction event in events.json and what the bake draws in each edition before it: earlier, the earlier church that stood on the site, at the nave eaves of the atlas type for Venetian parish churches (medieval-landmarks.json, churchType), graded C; omitted, nothing, with the edition’s 1808 roof units kept off the site; standin, the present outline at its present height with height D, where the same or an earlier building stood but no source gives its form. A bell tower listed under keep keeps its own carry-back. Dates and readings come from the Italian Wikipedia revisions cited in each event, read on 29 November 2026.",
+  "it": "Chiese e campanili che le sagome attuali disegnerebbero in un’edizione anteriore alla loro costruzione o ricostruzione datata. Ogni voce indica un evento di costruzione in events.json e ciò che l’elaborazione disegna in ciascuna edizione precedente: earlier, la chiesa precedente sul sito, alla gronda della navata del tipo dell’atlante per le chiese parrocchiali veneziane (medieval-landmarks.json, churchType), di grado C; omitted, nulla, tenendo fuori dal sito le unità di tetto del 1808 dell’edizione; standin, la sagoma attuale all’altezza attuale con altezza D, dove sorgeva lo stesso edificio o uno precedente ma nessuna fonte ne dà la forma. Un campanile elencato in keep mantiene la propria retrodatazione. Date e letture vengono dalle revisioni di Wikipedia in italiano citate in ogni evento, lette il 29 novembre 2026."
+ },
+ "sources": {
+  "dorigo-1995": {
+   "title": "Wladimiro Dorigo, ‘Le espressioni d’arte: gli edifici’, in Storia di Venezia II, L’età del Comune (Treccani, 1995)",
+   "url": "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/"
+  },
+  "atlas-san-nicolo-lido": {
+   "title": "Atlas model of the Romanesque basilica of San Nicolò al Lido, after Lazzaretto et al., San Nicolò del Lido (2025)",
+   "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/src/early-san-nicolo.js"
+  }
+ },
+ "events": {
+  "sant-antonin-campanile-completed": {
+   "treatment": {
+    "1500": "standin",
+    "c1729": "standin"
+   },
+   "earlier": {
+    "en": "In this edition a bell tower stood here: de’ Barbari’s view of 1500 shows the church with a bell tower crowned by a conical spire, and the present tower was completed only in 1750.",
+    "it": "In questa edizione qui sorgeva un campanile: la veduta di de’ Barbari del 1500 mostra la chiesa con un campanile a cuspide conica, e il campanile attuale fu completato solo nel 1750."
+   },
+   "sources": [
+    "de-barbari-1500"
+   ],
+   "grades": {
+    "footprint": "D",
+    "roof": "D",
+    "appearance": "D"
+   }
+  },
+  "sant-antonin-rebuilt": {
+   "treatment": {
+    "1500": "earlier"
+   },
+   "earlier": {
+    "en": "In 1500 the earlier Gothic church stood, which de’ Barbari’s view shows with three aisles.",
+    "it": "Nel 1500 sorgeva la chiesa gotica precedente, che la veduta di de’ Barbari mostra a tre navate."
+   },
+   "sources": [
+    "de-barbari-1500"
+   ]
+  },
+  "san-moise-rebuilt": {
+   "treatment": {
+    "1500": "earlier"
+   },
+   "earlier": {
+    "en": "In 1500 the medieval church stood: the three-aisled church rebuilt after the fire of 1105, which de’ Barbari’s view labels S. MOISE.",
+    "it": "Nel 1500 sorgeva la chiesa medievale: quella a tre navate ricostruita dopo l’incendio del 1105, che la veduta di de’ Barbari indica come S. MOISE."
+   },
+   "sources": [
+    "de-barbari-1500"
+   ]
+  },
+  "san-fantin-rebuilt": {
+   "treatment": {
+    "1500": "earlier"
+   },
+   "earlier": {
+    "en": "In 1500 the older church stood, rebuilt by the Pisani in the twelfth century.",
+    "it": "Nel 1500 sorgeva la chiesa più antica, ricostruita dai Pisani nel XII secolo."
+   }
+  },
+  "pieta-church-built": {
+   "treatment": {
+    "1500": "omitted",
+    "c1729": "omitted"
+   }
+  },
+  "san-giorgio-dei-greci-built": {
+   "treatment": {
+    "1500": "omitted"
+   }
+  },
+  "gesuati-church-built": {
+   "treatment": {
+    "1500": "omitted",
+    "c1729": "omitted"
+   }
+  },
+  "santi-apostoli-rebuilt": {
+   "treatment": {
+    "1500": "earlier"
+   },
+   "earlier": {
+    "en": "In 1500 the earlier church stood, whose load-bearing walls the rebuilding of 1575 reused.",
+    "it": "Nel 1500 sorgeva la chiesa precedente, di cui la ricostruzione del 1575 riutilizzò i muri portanti."
+   }
+  },
+  "angelo-raffaele-rebuilt": {
+   "treatment": {
+    "1500": "earlier"
+   },
+   "earlier": {
+    "en": "In 1500 the earlier church stood, which the rebuilding of the early seventeenth century replaced.",
+    "it": "Nel 1500 sorgeva la chiesa precedente, sostituita dalla ricostruzione dell’inizio del Seicento."
+   }
+  },
+  "ospedaletto-church-built": {
+   "treatment": {
+    "1500": "omitted"
+   }
+  },
+  "maddalena-rebuilt": {
+   "treatment": {
+    "1500": "earlier",
+    "c1729": "earlier"
+   },
+   "earlier": {
+    "en": "In this edition the earlier church stood, enlarged in the fourteenth century with a watchtower as its bell tower.",
+    "it": "In questa edizione sorgeva la chiesa precedente, ingrandita nel XIV secolo con una torre di guardia come campanile."
+   }
+  },
+  "eremite-church-built": {
+   "treatment": {
+    "1500": "omitted"
+   }
+  },
+  "san-barnaba-rebuilt": {
+   "treatment": {
+    "1500": "earlier",
+    "c1729": "earlier"
+   },
+   "earlier": {
+    "en": "In this edition the earlier church stood, consecrated in 1350 after several rebuildings.",
+    "it": "In questa edizione sorgeva la chiesa precedente, consacrata nel 1350 dopo vari rifacimenti."
+   }
+  },
+  "san-bartolomeo-rebuilt": {
+   "treatment": {
+    "1500": "earlier",
+    "c1729": "earlier"
+   },
+   "earlier": {
+    "en": "In this edition the earlier church stood, before the radical enlargement of 1723–55.",
+    "it": "In questa edizione sorgeva la chiesa precedente, prima del radicale ampliamento del 1723–55."
+   }
+  },
+  "san-beneto-rebuilt": {
+   "treatment": {
+    "1500": "earlier"
+   },
+   "earlier": {
+    "en": "In 1500 the earlier church stood, which the rebuilding of 1619–85 replaced.",
+    "it": "Nel 1500 sorgeva la chiesa precedente, sostituita dalla ricostruzione del 1619–85."
+   }
+  },
+  "san-felice-rebuilt": {
+   "treatment": {
+    "1500": "earlier"
+   },
+   "earlier": {
+    "en": "In 1500 the earlier church stood, which the rebuilding begun in 1531 replaced.",
+    "it": "Nel 1500 sorgeva la chiesa precedente, sostituita dalla ricostruzione iniziata nel 1531."
+   }
+  },
+  "san-francesco-della-vigna-campanile-built": {
+   "treatment": {
+    "1500": "earlier"
+   },
+   "earlier": {
+    "en": "In 1500 the earlier church of San Francesco della Vigna stood; the bell tower was begun only in 1543, so its outline is drawn as part of the earlier church.",
+    "it": "Nel 1500 sorgeva la chiesa precedente di San Francesco della Vigna; il campanile fu iniziato solo nel 1543, perciò la sua sagoma è disegnata come parte della chiesa precedente."
+   }
+  },
+  "san-francesco-della-vigna-rebuilt": {
+   "treatment": {
+    "1500": "earlier"
+   },
+   "earlier": {
+    "en": "In 1500 the earlier church stood, which by the sixteenth century threatened to collapse.",
+    "it": "Nel 1500 sorgeva la chiesa precedente, che nel Cinquecento minacciava di crollare."
+   }
+  },
+  "san-francesco-di-paola-rebuilt": {
+   "treatment": {
+    "1500": "earlier"
+   },
+   "earlier": {
+    "en": "In 1500 the earlier church of San Bartolomeo stood beside the hospital, built in the second half of the fourteenth century.",
+    "it": "Nel 1500 sorgeva la chiesa precedente di San Bartolomeo accanto all’ospedale, costruita nella seconda metà del Trecento."
+   },
+   "keep": {
+    "osm-4101059602-c39ff7ebe8f23baa": {
+     "en": "No source found dates the bell tower, so it keeps its own carry-back.",
+     "it": "Nessuna fonte trovata data il campanile, perciò mantiene la propria retrodatazione."
+    }
+   }
+  },
+  "san-gallo-church-built": {
+   "treatment": {
+    "1500": "omitted"
+   }
+  },
+  "san-geremia-rebuilt": {
+   "treatment": {
+    "1500": "earlier",
+    "c1729": "earlier"
+   },
+   "earlier": {
+    "en": "In this edition the earlier medieval church stood, which the rebuilding of 1753–60 replaced.",
+    "it": "In questa edizione sorgeva la chiesa medievale precedente, sostituita dalla ricostruzione del 1753–60."
+   },
+   "keep": {
+    "osm-1388432942-13e83a38078f3014": {
+     "en": "The brick bell tower, perhaps of the twelfth century, with two narrow Romanesque two-light windows at its base, predates the rebuilding, so it keeps its own carry-back.",
+     "it": "Il campanile in mattoni a vista, forse del XII secolo, con due strette bifore romaniche alla base, è anteriore alla ricostruzione, perciò mantiene la propria retrodatazione."
+    }
+   }
+  },
+  "san-giovanni-grisostomo-campanile-built": {
+   "treatment": {
+    "1500": "omitted"
+   }
+  },
+  "san-giovanni-di-malta-rebuilt": {
+   "treatment": {
+    "1500": "earlier"
+   },
+   "earlier": {
+    "en": "In 1500 the earlier church of the Knights Hospitaller stood, first built in the eleventh century.",
+    "it": "Nel 1500 sorgeva la chiesa precedente dei Cavalieri Ospitalieri, edificata la prima volta nell’XI secolo."
+   }
+  },
+  "san-giovanni-in-bragora-rebuilt": {
+   "treatment": {
+    "1500": "earlier"
+   },
+   "earlier": {
+    "en": "In 1500 the church was being rebuilt: the works of 1475–1505 had not yet ended.",
+    "it": "Nel 1500 la chiesa era in ricostruzione: i lavori del 1475–1505 non erano ancora conclusi."
+   }
+  },
+  "san-giuseppe-di-castello-built": {
+   "treatment": {
+    "1500": "omitted"
+   }
+  },
+  "san-leonardo-rebuilt": {
+   "treatment": {
+    "1500": "earlier",
+    "c1729": "earlier"
+   },
+   "earlier": {
+    "en": "In this edition the earlier church stood, which de’ Barbari’s view of 1500 shows on Byzantine models.",
+    "it": "In questa edizione sorgeva la chiesa precedente, che la veduta di de’ Barbari del 1500 mostra su modelli bizantini."
+   },
+   "sources": [
+    "de-barbari-1500"
+   ]
+  },
+  "san-lio-transformed": {
+   "treatment": {
+    "1500": "earlier",
+    "c1729": "earlier"
+   },
+   "earlier": {
+    "en": "In this edition the earlier church stood, a three-aisled basilica in Byzantine forms with a bell tower.",
+    "it": "In questa edizione sorgeva la chiesa precedente, una basilica a tre navate di forme bizantine con il campanile."
+   }
+  },
+  "san-lorenzo-rebuilt": {
+   "treatment": {
+    "1500": "earlier"
+   },
+   "earlier": {
+    "en": "In 1500 the earlier church stood, which the rebuilding of 1592–1602 replaced.",
+    "it": "Nel 1500 sorgeva la chiesa precedente, sostituita dalla ricostruzione del 1592–1602."
+   }
+  },
+  "san-luca-rebuilt": {
+   "treatment": {
+    "1500": "earlier"
+   },
+   "earlier": {
+    "en": "In 1500 the earlier church stood, which the rebuilding of the mid-sixteenth century replaced.",
+    "it": "Nel 1500 sorgeva la chiesa precedente, sostituita dalla ricostruzione di metà Cinquecento."
+   }
+  },
+  "san-marcuola-rebuilt": {
+   "treatment": {
+    "1500": "earlier",
+    "c1729": "earlier"
+   },
+   "earlier": {
+    "en": "In this edition the earlier church stood, which Giorgio Massari rebuilt from 1730.",
+    "it": "In questa edizione sorgeva la chiesa precedente, ricostruita da Giorgio Massari dal 1730."
+   }
+  },
+  "san-martino-castello-rebuilt": {
+   "treatment": {
+    "1500": "earlier"
+   },
+   "earlier": {
+    "en": "In 1500 the earlier church stood, which the chronicles say was finished and consecrated in 932.",
+    "it": "Nel 1500 sorgeva la chiesa precedente, che le cronache dicono conclusa e consacrata nel 932."
+   }
+  },
+  "san-marziale-rebuilt": {
+   "treatment": {
+    "1500": "earlier"
+   },
+   "earlier": {
+    "en": "In 1500 the earlier church stood, a basilica with three aisles and a tripartite façade.",
+    "it": "Nel 1500 sorgeva la chiesa precedente, una basilica a tre navate con facciata tripartita."
+   }
+  },
+  "san-maurizio-rebuilt": {
+   "treatment": {
+    "1500": "earlier",
+    "c1729": "earlier"
+   },
+   "earlier": {
+    "en": "In this edition an earlier church stood: the old fabric was rebuilt in the sixteenth century and consecrated in 1590, and pulled down in 1806.",
+    "it": "In questa edizione sorgeva una chiesa precedente: la vecchia fabbrica fu riedificata nel XVI secolo e consacrata nel 1590, e demolita nel 1806."
+   }
+  },
+  "san-pietro-di-castello-rebuilt": {
+   "treatment": {
+    "1500": "earlier"
+   },
+   "earlier": {
+    "en": "In 1500 the earlier cathedral stood, which the works resumed in 1596 replaced.",
+    "it": "Nel 1500 sorgeva la cattedrale precedente, sostituita dai lavori ripresi nel 1596."
+   }
+  },
+  "san-salvador-campanile-completed": {
+   "treatment": {
+    "1500": "standin",
+    "c1729": "standin",
+    "1846": "standin",
+    "c1863": "standin",
+    "c1886": "standin"
+   },
+   "earlier": {
+    "en": "In this edition the great twelfth-century tower stood unfinished; it was completed only in 1895.",
+    "it": "In questa edizione la grande torre del XII secolo era incompiuta; fu completata solo nel 1895."
+   },
+   "grades": {
+    "roof": "D",
+    "appearance": "D"
+   }
+  },
+  "san-salvador-rebuilt": {
+   "treatment": {
+    "1500": "earlier"
+   },
+   "earlier": {
+    "en": "In 1500 the old three-aisled basilica stood, which was demolished early in 1507.",
+    "it": "Nel 1500 sorgeva la vecchia basilica a tre navate, demolita all’inizio del 1507."
+   }
+  },
+  "san-sebastiano-rebuilt": {
+   "treatment": {
+    "1500": "earlier"
+   },
+   "earlier": {
+    "en": "In 1500 the church built from about 1455, dedicated to Mary and to Saint Sebastian, stood on the site.",
+    "it": "Nel 1500 sorgeva sul sito la chiesa costruita dal 1455 circa, dedicata a Maria e a san Sebastiano."
+   }
+  },
+  "san-silvestro-rebuilt": {
+   "treatment": {
+    "1500": "earlier",
+    "c1729": "earlier"
+   },
+   "earlier": {
+    "en": "In this edition the church rebuilt between 1422 and 1485 stood.",
+    "it": "In questa edizione sorgeva la chiesa riedificata tra il 1422 e il 1485."
+   }
+  },
+  "san-trovaso-rebuilt": {
+   "treatment": {
+    "1500": "earlier"
+   },
+   "earlier": {
+    "en": "In 1500 the earlier church stood, which collapsed in 1583.",
+    "it": "Nel 1500 sorgeva la chiesa precedente, crollata nel 1583."
+   }
+  },
+  "san-vidal-rebuilt": {
+   "treatment": {
+    "1500": "earlier"
+   },
+   "earlier": {
+    "en": "In 1500 the earlier church stood, which the remaking at the end of the seventeenth century replaced.",
+    "it": "Nel 1500 sorgeva la chiesa precedente, sostituita dal rifacimento della fine del Seicento."
+   }
+  },
+  "san-zulian-rebuilt": {
+   "treatment": {
+    "1500": "earlier"
+   },
+   "earlier": {
+    "en": "In 1500 the medieval church stood, which by the middle of the sixteenth century threatened to collapse.",
+    "it": "Nel 1500 sorgeva la chiesa medievale, che a metà Cinquecento minacciava rovina."
+   }
+  },
+  "santa-fosca-rebuilt": {
+   "treatment": {
+    "1500": "earlier",
+    "c1729": "earlier"
+   },
+   "earlier": {
+    "en": "In this edition the earlier church stood, founded around the tenth century.",
+    "it": "In questa edizione sorgeva la chiesa precedente, fondata intorno al X secolo."
+   }
+  },
+  "santa-maria-della-fava-rebuilt": {
+   "treatment": {
+    "1500": "earlier",
+    "c1729": "omitted"
+   },
+   "earlier": {
+    "en": "In 1500 the earlier church stood, finished that year for an image of the Virgin from a wall of Ca’ Dolce.",
+    "it": "Nel 1500 sorgeva la chiesa precedente, terminata quell’anno per un’immagine della Vergine da un muro di Ca’ Dolce."
+   }
+  },
+  "santa-maria-di-nazareth-built": {
+   "treatment": {
+    "1500": "omitted"
+   }
+  },
+  "carmini-campanile-rebuilt": {
+   "treatment": {
+    "1500": "standin"
+   },
+   "earlier": {
+    "en": "In 1500 the old bell tower stood beside the church; Giuseppe Sardi rebuilt it in 1676–88.",
+    "it": "Nel 1500 sorgeva accanto alla chiesa l’antico campanile, ricostruito da Giuseppe Sardi nel 1676–88."
+   },
+   "grades": {
+    "footprint": "D",
+    "roof": "D",
+    "appearance": "D"
+   }
+  },
+  "scuola-dalmata-seat-built": {
+   "treatment": {
+    "1500": "standin"
+   },
+   "earlier": {
+    "en": "In 1500 the confraternity met in a hall of the Hospital of Santa Caterina; its present seat was built later in the sixteenth century.",
+    "it": "Nel 1500 la confraternita si riuniva in una sala dell’Ospedale di Santa Caterina; la sede attuale fu costruita più avanti nel Cinquecento."
+   },
+   "grades": {
+    "footprint": "D",
+    "roof": "D",
+    "appearance": "D"
+   }
+  },
+  "torre-di-porta-nuova-built": {
+   "treatment": {
+    "1500": "omitted",
+    "c1729": "omitted"
+   }
+  },
+  "santa-maria-formosa-campanile-built": {
+   "treatment": {
+    "1500": "omitted"
+   }
+  }
+ }
+}

@@ -94,6 +94,18 @@ Where houses or a public building replaced a church, the bake’s church rule ca
 - **First Santa Lucia station (1861).** No defensible building footprint was found. The guidebook plans merge the passenger building with the train shed and sit 35–40 m off at the Scalzi, and the building was replaced. Only the yard extent is traced.
 - **Palazzo dell’Esposizione (1894–95).** No defensible footprint was found. The palace reused Meduna’s Cavallerizza and the 1887 Palazzo dei Concerti and was enlarged until 1977, so today’s outline is not the 1895 one. Only the guidebook site mark is traced.
 
+## Churches and towers built or rebuilt after an edition
+
+The bake carries a modern church, bell-tower or monument outline back at its Today height, on the assumption that it persisted. The San Marco re-check after I5 and the follow-up re-check after I5 found churches that stood in their present form in 1500 or c. 1729 although they were built or rebuilt later. The I6 sweep checked every church, convent church, scuola and bell tower that the bake carried back in its present form to an edition from 1500 to 1913. Each OpenStreetMap outline was matched through Wikidata to its Italian Wikipedia article, and the article's dates for the present building were compared with each edition year. The cited revision of each article is pinned in the event.
+
+48 construction events (C) were added. [`church-rebuilds.json`](../data/period-city/church-rebuilds.json) gives what the bake draws in each edition before each event:
+
+- **The earlier church (`earlier`).** Where an earlier church stood on the site, the present outline's parts stand at 9 m, the nave eaves of the atlas type for parish churches (`churchType` in [`medieval-landmarks.json`](../data/period-city/medieval-landmarks.json)), graded C. The card says what stood there and what replaced it. This applies to San Moisè and San Fantin, San Salvador, San Giovanni in Bragora and 28 more churches in 1500, and to 10 of them in c. 1729. San Francesco della Vigna's bell tower, begun in 1543, stands in 1500 as part of the earlier church.
+- **Nothing (`omitted`).** Where no earlier building on the site is recorded, as at San Giorgio dei Greci, the Pietà, the Gesuati and the Torre di Porta Nuova, the present outline is left out and the edition's 1808 roof units stay off its footprint.
+- **A stand-in (`standin`).** Where the same or an earlier building stood but no source gives its form, the present outline stands in at its present height with height D. This applies to the San Salvador bell tower, finished only in 1895, from 1500 to c. 1886; to the Sant'Antonin and Carmini towers; and to the Scuola di San Giorgio degli Schiavoni in 1500.
+
+An edition that falls inside a construction range shows the earlier state unless the source records the new church in use by then. The event's `effectNote` says which. Bell towers that predate their church's rebuilding, or that no source dates, keep their own carry-back (`keep`). [`bake-i6-corrections.json`](../public/reviews/district-audits/bake-i6-corrections.json) lists every case by row and edition, and every church checked that holds, with its reason.
+
 ## Gaps from the district audits
 
 The 1997 and Today district audits found six gaps. Five events were added and four records were corrected.

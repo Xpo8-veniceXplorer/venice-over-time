@@ -8,6 +8,7 @@ import eventWays from '../data/period-city/event-ways.json' with { type: 'json' 
 import eventSurfaces from '../data/period-city/event-surfaces.json' with { type: 'json' }
 import post1997 from '../data/period-city/post-1997.json' with { type: 'json' }
 import giudeccaMask from '../data/period-city/giudecca-period-mask.json' with { type: 'json' }
+import churchRebuilds from '../data/period-city/church-rebuilds.json' with { type: 'json' }
 import { evidenceCards } from '../src/evidence-cards/index.js'
 import { facadeTypeFor, typeFacadeEligible } from '../src/facade-types.js'
 import { featureCard } from '../src/review-reader.js'
@@ -52,9 +53,12 @@ test('a parcel wall appears in 1846–1913 with the grades, height, type and not
     const undated = /No record dates it before the 1808 register/.test(note) && wall.last <= 1
     // A Giudecca grade record of the period mask can grade an attribute D on its own evidence, as for the Zitelle roof.
     const masked = giudeccaMask.gradeRecords.find(row => row.id === wall.building_id)?.attributes ?? {}
+    // A present tower standing in for the same or an earlier tower before its dated completion has height D, and D
+    // for whatever else no source gives (data/period-city/church-rebuilds.json).
+    const standin = /stands in for it at its present height/.test(note) ? churchRebuilds.events[wall.event_ids] : null
     for (const attribute of attributes) {
-      const unknown = (attribute === 'height' && placeholder) || (attribute === 'date' && undated) ||
-        masked[attribute]?.grade === 'D'
+      const unknown = (attribute === 'height' && (placeholder || standin)) || (attribute === 'date' && undated) ||
+        masked[attribute]?.grade === 'D' || standin?.grades?.[attribute] === 'D'
       assert.match(wall[attribute + '_grade'], unknown ? /^D$/ : /^[ABC]$/, wall.building_id)
     }
     assert.ok(Object.hasOwn(tileEvidence.records, wall.evidence_id), wall.building_id)
