@@ -1,0 +1,412 @@
+{
+  "area": "san-marco",
+  "edition": "1500",
+  "key": "san-marco/1500",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final re-check after I6 · San Marco (Claude)",
+  "date": "2026-11-30",
+  "record": "/reviews/district-audits/san-marco-1500-independent-final-recheck-i6.json",
+  "note": {
+    "en": "I6 holds for the walls it changed in 1500: every stock part of San Moisè and San Fantin now stands at the 9 m church type with a card saying the medieval church stood, nine more churches take the earlier church at 9 m, the San Salvador and Santo Stefano bell towers stand in with height D, San Gallo is left out, and each date matches its pinned Italian Wikipedia revision. Three items still fail and need a re-bake. Beside the 9 m churches, the 1808 cadastre’s church parcels and three kept walls keep their storey estimates of 9.3–13.92 m with cards that contradict them, most visibly 1808 units of 12.4 and 9.3 m filling 340 m² of San Vidal and a 12.4 m strip along San Moisè’s front; San Moisè’s 1808 bell-tower parcel stands at 6.2 m graded C; and San Salvador’s card offers the present outline as an approximation of the old basilica, although its cited source says the present church is much larger.",
+    "it": "I6 regge per i muri che ha cambiato nel 1500: ogni parte di San Moisè e di San Fantin è ora a 9 m, il tipo di chiesa, con una scheda che dice che sorgeva la chiesa medievale, altre nove chiese prendono la chiesa precedente a 9 m, i campanili di San Salvador e di Santo Stefano fanno da segnaposto con altezza D, San Gallo è escluso, e ogni data corrisponde alla revisione fissata di Wikipedia in italiano. Tre punti non reggono ancora e richiedono una nuova rielaborazione. Accanto alle chiese di 9 m, le particelle registrate come chiesa nel catasto del 1808 e tre muri mantenuti conservano le stime per piani di 9,3–13,92 m, con schede che le contraddicono, soprattutto unità del 1808 di 12,4 e 9,3 m su 340 m² di San Vidal e una striscia di 12,4 m lungo la fronte di San Moisè; la particella del campanile di San Moisè del 1808 è a 6,2 m con grado C; e la scheda di San Salvador presenta la sagoma attuale come approssimazione della vecchia basilica, benché la fonte citata dica che la chiesa attuale è molto più ampia."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November, after the I6 city bake (PR #333, merge efe10217), by a Claude agent that built neither the row nor I6 and wrote none of the row’s earlier review records. The item still failing in the row’s I5 re-check (bakeCorrections[0]) and all 36 walls that bake-i6-corrections.json lists for san-marco/1500 under perRow were re-checked, every one of them, so no sample was drawn, against the before and after values in its entries[0] and entries[2], with each of the 14 construction events and its pinned source. Walls were decoded from the shipped tiles at z12–z16 and compared with the same tiles at I6’s base 4b93ebd8, cards rendered with featureCard in English and Italian and opened by clicks in the app, roof meshes read from public/roofscape, footprints and 1808 parcel overlaps measured with Shapely 2.2 in UTM 33N, each pinned Italian Wikipedia revision read through the MediaWiki API on 30 November 2026, and the row viewed from its fixed district cameras and closer views on a local release build of efe10217, beside the same build serving the base tiles and roofs.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, dopo la rielaborazione della città I6 (PR #333, merge efe10217), svolta da un agente Claude che non ha costruito né la sezione né I6 e non ha scritto nessuno dei record di revisione precedenti della sezione. Sono stati riverificati il punto ancora non superato nella riverifica I5 della sezione (bakeCorrections[0]) e tutti i 36 muri che bake-i6-corrections.json elenca per san-marco/1500 in perRow, ciascuno, senza estrarre un campione, rispetto ai valori prima e dopo delle sue entries[0] ed entries[2], con ciascuno dei 14 eventi di costruzione e la sua fonte fissata. I muri sono stati decodificati dalle tessere pubblicate a z12–z16 e confrontati con le stesse tessere della base di I6, 4b93ebd8, le schede generate con featureCard in inglese e in italiano e aperte con clic nell’app, le mesh dei tetti lette da public/roofscape, le sagome e le sovrapposizioni con le particelle del 1808 misurate con Shapely 2.2 in UTM 33N, ogni revisione fissata di Wikipedia in italiano letta tramite l’API MediaWiki il 30 novembre 2026, e la sezione osservata dalle inquadrature fisse del sestiere e da viste più ravvicinate su una build locale di efe10217, accanto alla stessa build con le tessere e i tetti della base."
+  },
+  "reviewedHead": "efe1021799581698632d51c300bd8155e018357e",
+  "bake": "I6, PR #333, merge efe1021799581698632d51c300bd8155e018357e",
+  "rechecks": "/reviews/district-audits/san-marco-1500-independent-final-recheck-i5.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i6-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "osm-1388025550-c18bd917c55a731f",
+        "osm-21069800-8400ab0c3f7a4b62",
+        "osm-1388006700-1e515ed130c061b1",
+        "osm-8134032532-09f6cd997ab59d05",
+        "osm-20658830-e4c9f9549f2dee86",
+        "osm-23733090-908df9b0b49c7bc1",
+        "osm-20658830-86ea6a13a786cba9",
+        "osm-20658830-6233f76d6269df18",
+        "osm-1388006700-9261f844c53d17e2",
+        "osm-8134186892-3a828ee0f0113413"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "date"
+      ],
+      "finding": "Every part of San Moisè and San Fantin must take its 1500 state: I5 had lowered only the nave and the body, and the other eight parts stood at their present heights, from 11.7 to 26 m, with cards that assumed they persisted.",
+      "source": "san-marco-1500-independent-final-recheck-i5.json bakeCorrections[0]",
+      "fix": "I6 (PR #333), bake-i6-corrections.json entries[0], cause church-rebuilds, applied.",
+      "evidence": "All ten walls stand at 9 m from the ground, height_source period-city-event, height_method atlas-church-type, CCCCCC, with record e13 (san-moise-rebuilt) or e6 (san-fantin-rebuilt), at z12–z16, under the generic roof (cap 9–9.95 m). Their roof meshes now run from 9.12 m to at most 13.50 m, where before I6 they reached up to 26.75 m. The 26 m west-front strip, the 20 m east end, the 12.59 m part, San Fantin’s 17 m part under its 1 m gable, its 16.95, 11.7 and 14.92 m parts and the raised top drawn from the ground to 21 m all stand at 9 m. Each card says, in English and Italian, what stood in 1500, names the dated change that followed, and says that no source gives the earlier church’s height, so the part takes 9 m from the atlas type (Dorigo; the atlas model of San Nicolò al Lido), graded C, on the present outline as an approximation, under the generic roof; the six grades on each card match the tile. Italian Wikipedia oldid 150720917 says that San Moisè, rebuilt after the fire of 1105 with three aisles, appears in de’ Barbari’s view and was last rebuilt in 1632, sparing the bell tower; oldid 142550991 says that San Fantin was rebuilt by the Pisani in the twelfth century and again from 25 March 1507, completed by Sansovino in 1564. Two more San Moisè parts (OSM way 813403252 and an untagged part) and two San Fantin parts (way 813418685 and an untagged part) are drawn only in 1997 and Today, both before and after I6, so no stock part of either church stands above 9 m in 1500. A click at z18 on the nave opens 1500 / osm-1388025550-c18bd917c55a731f with this card.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "roof-epfl1808-15806-block-1424cec24b39d104",
+        "roof-epfl1808-15819-block-1424cec24b39d104"
+      ],
+      "attributes": [
+        "height",
+        "date"
+      ],
+      "finding": "The same item covers every part of San Moisè. Two 1808 roof units that the register lists as San Moisè’s church and bell tower still stand in 1500 at their 1808 estimates, which I6 did not change.",
+      "source": "san-marco-1500-independent-final-recheck-i5.json bakeCorrections[0]; bake-i6-corrections.json entries[0] detail, which says the bell tower is not among the stock outlines in any edition",
+      "fix": "None. Both units are identical in the tiles of 4b93ebd8 and efe10217.",
+      "evidence": "roof-epfl1808-15806-block-1424cec24b39d104 is the remainder of 1808 parcel 15806, the parcel that San Moisè’s nave belongs to from c. 1729. It is 159 m², lies 25 m² inside the present outline (way 138804072), and runs as a strip about 3 m wide along the west front and the north side. It stands at 12.4 m, CCCCCC, record b23, whose card says the 1808 register lists the parcel as church and that it keeps the 1808 eaves estimate. In 1500 this strip of the later church rises 3.4 m above the 9 m medieval church whose cards stand beside it. roof-epfl1808-15819-block-1424cec24b39d104, 22 m² at the south-west corner of the outline (15 m² inside), is the parcel the register lists as bell tower. It stands at 6.2 m, CCCCCC, record b36, which keeps the 1808 estimate of two storeys and grades the height C on the housing typology (Gianighian and Pavanini; Trincanato). Italian Wikipedia oldid 150720917 says the 1632 rebuilding spared the bell tower, which had been raised during the sixteenth century, so a medieval bell tower stood in 1500. A housing type does not support a bell tower’s height, so its height grade C overstates the evidence. I6’s detail says that San Moisè’s bell tower is not among the stock outlines in any edition, but the 1808 roof unit draws it in 1500 and c. 1729.",
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "osm-1388003532-eb887f1b7c9bbaba"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "date"
+      ],
+      "finding": "San Salvador (OSM way 138800353, church, height 29) stood in 1500 at its CTRN eaves of 23.26 m, CCCCCC, as if the present church, begun in 1507, had persisted.",
+      "source": "bake-i6-corrections.json entries[2], case san-salvador-rebuilt; perRow",
+      "fix": "I6 (PR #333), entries[2], cause church-rebuilds, applied: earlier.",
+      "evidence": "9 m, atlas-church-type, CCCCCC, record e0, at z12–z16, roof mesh 9.12–13.50 m (before I6, 23.38–27.81 m). Italian Wikipedia oldid 148264495 says that the old three-aisled church was demolished in the first months of 1507, that the first stone of Giorgio Spavento’s church was laid on 25 March 1507, that the wall between the chancel and the aisles came down in 1528, and that the high altar was finished by 1534. The event’s 1507–1534 at date grade C cites that revision, and the earlier treatment is supported. Each card says, in English and Italian, what stood in 1500, names the dated change that followed, and says that no source gives the earlier church’s height, so the part takes 9 m from the atlas type (Dorigo; the atlas model of San Nicolò al Lido), graded C, on the present outline as an approximation, under the generic roof; the six grades on each card match the tile. The type’s 9 m is a C estimate for a twelfth-century church. The same source describes the medieval basilica’s transept as high as its nave, its dome under a monumental tiburio of 1365 and its long portico, none of which the type draws. This is a recorded limit of the type, and the roof is graded C as the generic roof.",
+      "outcome": "holds for height, roof and date (footprint in the next item)"
+    },
+    {
+      "ids": [
+        "osm-1388003532-eb887f1b7c9bbaba"
+      ],
+      "attributes": [
+        "footprint"
+      ],
+      "finding": "The card offers the present 1,441 m² outline as an approximation of the earlier church, at footprint C.",
+      "source": "recheck-i6-note.md: does the grade match what is drawn, and does the card say what is inferred",
+      "fix": "None.",
+      "evidence": "Italian Wikipedia oldid 148264495, the revision the event cites, says that the new church occupied the site of the old one with a building much larger than its predecessor (“ben più ampio del precedente”), so that its aisles covered much of the old portico and of the campo. The cited source therefore says that the present outline is much larger than the church of 1500 and covers ground that was then a portico and an open square. The card calls the outline an approximation, says nothing of this, and grades it C, so the drawn 1500 basilica fills part of the 1500 campo with no warning. The footprint grade and the card overstate what the evidence supports.",
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "osm-1388006700-23c82af9fe860342",
+        "osm-1388006700-514d81f0c66d720e",
+        "osm-1388006700-7693dc95c7ec6d5b",
+        "osm-1388006700-df78b5f6d1228953",
+        "osm-19270180-df9239d4917c6bc9"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "date"
+      ],
+      "finding": "Five parts of San Bartolomeo (way 138801057) stood at 4.47–24 m, as carried back from the church enlarged in 1723–55.",
+      "source": "bake-i6-corrections.json entries[2], case san-bartolomeo-rebuilt; perRow",
+      "fix": "I6, entries[2], applied: earlier in 1500 and c. 1729.",
+      "evidence": "All five parts stand at 9 m, atlas-church-type, CCCCCC, record e7, with roof meshes from 9.12 to at most 11.44 m. The 24 m part, OSM way 450089307 (building:part, 24 m, pyramidal roof), is part of the church body. The bell tower is OSM way 164684905 (man_made=tower), outside the church outline and absent from the stock in every edition, so no tower is carried back here. Italian Wikipedia oldid 152659218 says that the twelfth-century church had three aisles, as de’ Barbari shows it, and that a radical enlargement began in 1723 and ended with the bell tower in 1755. The event cites that revision at date grade C, and the earlier treatment is supported for 1500. The 4.47 m part rises to 9 m as part of the earlier church, which the card covers as an approximation. Each card says, in English and Italian, what stood in 1500, names the dated change that followed, and says that no source gives the earlier church’s height, so the part takes 9 m from the atlas type (Dorigo; the atlas model of San Nicolò al Lido), graded C, on the present outline as an approximation, under the generic roof; the six grades on each card match the tile. Two kept walls on the same 1808 parcel stand at 9.3 m beside these parts (see the same-cause item).",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-18041640-5b88d0454a0644c4"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "date"
+      ],
+      "finding": "San Luca (way 138800554) stood at its CTRN eaves of 17.16 m.",
+      "source": "bake-i6-corrections.json entries[2], case san-luca-rebuilt",
+      "fix": "I6, entries[2], applied: earlier.",
+      "evidence": "9 m, CCCCCC, record e25, roof mesh 9.12–13.50 m. Italian Wikipedia oldid 144587608 says that the eleventh-century three-aisled church, restored in the thirteenth and fourteenth centuries, was rebuilt completely around the middle of the sixteenth century and consecrated in 1617. The event’s 1550–1617, with its date note explaining the start of the range, matches that revision. Each card says, in English and Italian, what stood in 1500, names the dated change that followed, and says that no source gives the earlier church’s height, so the part takes 9 m from the atlas type (Dorigo; the atlas model of San Nicolò al Lido), graded C, on the present outline as an approximation, under the generic roof; the six grades on each card match the tile.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-19270040-0a2480f3a408ed53",
+        "osm-23733090-f7581f902bafbea2"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "date"
+      ],
+      "finding": "San Beneto (way 166171823) stood at 12 and 14.14 m.",
+      "source": "bake-i6-corrections.json entries[2], case san-beneto-rebuilt",
+      "fix": "I6, entries[2], applied: earlier.",
+      "evidence": "Both parts stand at 9 m, CCCCCC, record e35, with roof meshes of 9.12–9.94 m and 9.12–12.81 m. Italian Wikipedia oldid 144587567 says that the church existed by 1013, that its present form dates from the rebuilding of 1619, finished in 1685, and that the earlier church was small, Romanesque, oriented east and three-aisled. The event cites that revision for 1619–1685. Each card says, in English and Italian, what stood in 1500, names the dated change that followed, and says that no source gives the earlier church’s height, so the part takes 9 m from the atlas type (Dorigo; the atlas model of San Nicolò al Lido), graded C, on the present outline as an approximation, under the generic roof; the six grades on each card match the tile. The present small bell tower (way 813503105) is drawn as part of the earlier church. The same source places the old, much taller Romanesque bell tower at the west, in the façade. Nothing inside the outline stands above 9.3 m in 1500, so the old tower is not drawn. I6 did not change this limit, and the card’s approximation covers the outline.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-4316137040-3c3efe51cfcd3574",
+        "osm-4486533400-7e6c3c16e35cc83e",
+        "osm-4486533400-a563454ad451509a",
+        "osm-8134722440-14b47a711451e20b"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "date"
+      ],
+      "finding": "Four parts of San Maurizio (way 205848942) stood at 10.96–15.27 m, as carried back from the church rebuilt from 1806.",
+      "source": "bake-i6-corrections.json entries[2], case san-maurizio-rebuilt",
+      "fix": "I6, entries[2], applied: earlier in 1500 and c. 1729.",
+      "evidence": "All four stand at 9 m, CCCCCC, record e44, with roof meshes from 9.12 to at most 12.81 m. Italian Wikipedia oldid 148059138 says that the church was rebuilt after the fire of 1105, that the old fabric was rebuilt in the sixteenth century, re-oriented and consecrated in 1590, and that it was demolished in 1806 and rebuilt from 1807, reopening in 1817 and reconsecrated in 1818. In 1500 the twelfth-century church stood, which the eleventh-to-thirteenth-century type fits. Each card says, in English and Italian, what stood in 1500, names the dated change that followed, and says that no source gives the earlier church’s height, so the part takes 9 m from the atlas type (Dorigo; the atlas model of San Nicolò al Lido), graded C, on the present outline as an approximation, under the generic roof; the six grades on each card match the tile. The c. 1729 state is checked in that row’s record.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-1388003650-321476654c4eef72",
+        "osm-20223010-c62d79bec2b3e616"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "date"
+      ],
+      "finding": "Two parts of San Vidal (way 138842959) stood at 9.02 and 26.11 m.",
+      "source": "bake-i6-corrections.json entries[2], case san-vidal-rebuilt",
+      "fix": "I6, entries[2], applied: earlier.",
+      "evidence": "Both parts stand at 9 m, CCCCCC, record e1, with roof meshes up to 10.69 and 11.44 m. Italian Wikipedia oldid 144587554 says that the church was founded in 1084, restructured towards the end of the twelfth century, and remade at the end of the seventeenth century. The event’s 1680–1700 is that reading, as its date note says. Each card says, in English and Italian, what stood in 1500, names the dated change that followed, and says that no source gives the earlier church’s height, so the part takes 9 m from the atlas type (Dorigo; the atlas model of San Nicolò al Lido), graded C, on the present outline as an approximation, under the generic roof; the six grades on each card match the tile. A 12.4 m 1808 church unit fills most of the rest of the outline (see the same-cause item).",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-4492680980-b207d97879233992"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "date"
+      ],
+      "finding": "San Zulian (way 138802078) stood at its CTRN eaves of 14.81 m.",
+      "source": "bake-i6-corrections.json entries[2], case san-zulian-rebuilt",
+      "fix": "I6, entries[2], applied: earlier.",
+      "evidence": "9 m, CCCCCC, record e45, roof mesh 9.12–13.50 m. Italian Wikipedia oldid 152061750 says that the church was rebuilt after the fire of 1205, probably as the three-aisled church with a spired bell tower that de’ Barbari shows; that by the middle of the sixteenth century it threatened to collapse; that Tommaso Rangone obtained leave in 1553; and that the new church was consecrated on 8 July 1580. The event cites that revision for 1553–1580. Each card says, in English and Italian, what stood in 1500, names the dated change that followed, and says that no source gives the earlier church’s height, so the part takes 9 m from the atlas type (Dorigo; the atlas model of San Nicolò al Lido), graded C, on the present outline as an approximation, under the generic roof; the six grades on each card match the tile.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-19269990-dfcfdded584827dd",
+        "osm-3321261780-d48f751e50147856"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "date"
+      ],
+      "finding": "San Samuele (way 138841723) stood at 8.9 m and 7 m.",
+      "source": "bake-i6-corrections.json entries[2], case san-samuele-restructured",
+      "fix": "I6, entries[2], applied: earlier.",
+      "evidence": "Both parts stand at 9 m, CCCCCC, record e33, with roof meshes up to 13.50 and 10.81 m. The 7 m part (way 813496207, 74 m²) rises 2 m into the earlier church at the type’s nave eaves, which the card’s approximation covers. Italian Wikipedia oldid 141188051 says that the church was built around 1000, destroyed by two fires early in the twelfth century and rebuilt, and almost completely restructured in 1685; the event cites that revision for 1685. The source dates San Samuele’s bell tower to the twelfth century. It lies outside the church outline and is not among the walls I6 changed. Each card says, in English and Italian, what stood in 1500, names the dated change that followed, and says that no source gives the earlier church’s height, so the part takes 9 m from the atlas type (Dorigo; the atlas model of San Nicolò al Lido), graded C, on the present outline as an approximation, under the generic roof; the six grades on each card match the tile.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-8125565770-e6994b32fd865c61",
+        "osm-8134722520-fe1a8295910a27f5",
+        "osm-8134722542-5d1379c5818c5cd9"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "date"
+      ],
+      "finding": "Three parts of Santa Maria del Giglio (way 138800998) stood at 12.78–20 m.",
+      "source": "bake-i6-corrections.json entries[2], case santa-maria-del-giglio-restored",
+      "fix": "I6, entries[2], applied: earlier.",
+      "evidence": "All three stand at 9 m, CCCCCC, record e47, with roof meshes from 9.12 to at most 13.38 m. Italian Wikipedia oldid 149823321 says that the church was rebuilt in 966 and 1105 after fires and took its present appearance after the restoration of 1680, with Giuseppe Sardi’s façade; the event cites it for 1680. Each card says, in English and Italian, what stood in 1500, names the dated change that followed, and says that no source gives the earlier church’s height, so the part takes 9 m from the atlas type (Dorigo; the atlas model of San Nicolò al Lido), graded C, on the present outline as an approximation, under the generic roof; the six grades on each card match the tile. The same source says that the fourteenth-century bell tower, standing apart from the church, was demolished in 1775. It lies outside the church outline and is not among the walls I6 changed, so it was not checked here.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-8128696272-66a6348f946c8a96",
+        "osm-8132287572-820383332f505224",
+        "osm-1661389262-86318e5dd1a6d2c5"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "finding": "The Santo Stefano bell tower (way 138841364) stood at 50 and 49.73 m, kept at its Today height by the storey rule with CCCCDD (records k8 and k10), and the San Salvador bell tower at 44 m with CCCCCC (record c1), each carried back in its present form.",
+      "source": "bake-i6-corrections.json entries[2], cases santo-stefano-campanile-restored and san-salvador-campanile-completed",
+      "fix": "I6, entries[2], applied: standin.",
+      "evidence": "The two Santo Stefano walls (27 and 25 m², no overlap, 87% of the tower outline) stand at 50 m (OSM way 812869627) and 49.73 m (CTRN), CCDDDC, records e48 and e49. San Salvador’s tower stands at 44 m, CCDDDC, record e24. Their roof meshes are unchanged (50.12–51.62, 49.88–50.88 and 44.12–46.12 m). Italian Wikipedia oldid 148023366 says that the Santo Stefano tower is older than its late-Renaissance look, that lightning struck it on 7 August 1585 and burnt the belfry, and that the upper parts were soon restored but the spire was not rebuilt. Oldid 148264495 says that San Salvador’s twelfth-century tower stayed unfinished until its completion in 1895. Both towers stood in 1500 in a form that no source measures, so a stand-in at height D is supported. Each card says what stood (a spire, an unfinished tower) and that the present outline stands in at its present height, graded D, with roof and appearance D. The six grades match the tiles.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-19269730-d674a23deaa554a0",
+        "roof-epfl1808-6417-block-726d346f6d6c83b9"
+      ],
+      "attributes": [
+        "presence",
+        "footprint"
+      ],
+      "finding": "San Gallo (way 410105957) stood at 6.01 m in 1500, as carried back from the oratory built about 1581.",
+      "source": "bake-i6-corrections.json entries[2], case san-gallo-church-built",
+      "fix": "I6, entries[2], applied: omitted in 1500, and the 1808 roof unit beside it trimmed off the outline.",
+      "evidence": "In 1500 nothing is drawn on the 108.5 m² outline, and no roof mesh remains there (before I6, ten roof triangles at 6.1–8.8 m). The wall stands again from c. 1729 as before. The neighbouring roof unit roof-epfl1808-6417-block-726d346f6d6c83b9 lost only the 0.58 m² sliver that overlapped the outline (388.43 → 387.85 m²), still stands at 9.3 m, record b12, and hides no neighbour. Italian Wikipedia oldid 148957971 says that a first church of San Gallo was founded about 1581 as the oratory of the Orseolo hospice, moved here from Piazza San Marco to make room for the Procuratie Nuove, and enlarged in 1703; it records nothing earlier on the site. The omitted treatment is supported. The site reads as a small court in 1500, and no reader note says that its 1500 use is unknown. This is noted, not failed, because the rule draws nothing where no earlier building is recorded.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "roof-epfl1808-15759-block-9c4a85f4d5dcfa1d",
+        "roof-epfl1808-15759-way-6790-block-9c4a85f4d5dcfa1d",
+        "roof-epfl1808-15806-block-1424cec24b39d104",
+        "roof-epfl1808-15756-block-d1137bbc57d38015",
+        "roof-epfl1808-15818-block-97ae241c3669338f",
+        "roof-epfl1808-15888-block-c2d5a3431f99af18",
+        "roof-epfl1808-15822-block-98f5470db6dd2e52",
+        "roof-epfl1808-15824-way-6934-block-98f5470db6dd2e52",
+        "osm-20223010-1bb264d8757bf4cf",
+        "osm-20223010-1c5019a5e44d4f45",
+        "osm-19269990-7cb61851d9704e0f"
+      ],
+      "attributes": [
+        "height",
+        "date"
+      ],
+      "finding": "Same cause, unchanged by I6: parts of the 1808 church that stand inside or against an outline that I6 treats as the earlier church keep their 1808 storey estimates in 1500, beside the 9 m earlier church.",
+      "source": "bake-i6-corrections.json causes.church-rebuilds (a church part that the bake would carry back in a later form to an edition before its rebuilding); san-marco-1500-independent-final-recheck-i5.json bakeCorrections[0], so that each church stands as one mass and its cards agree",
+      "fix": "None. I6 keeps the 1808 roof units off the outlines of omitted churches only; these units are identical in the tiles of 4b93ebd8 and efe10217.",
+      "evidence": "Each roof unit below is a 1808 parcel that the register lists as church. Its card (records b23 and b25) says it is not housing and keeps the 1808 eaves estimate, graded C on the housing typology, while the I6 cards beside it say that the earlier church stood at 9 m. San Vidal: roof-epfl1808-15759-block-9c4a85f4d5dcfa1d (269 m², 268 inside the 860 m² outline) at 12.4 m, and its way-6790 unit (71 m², all inside) at 9.3 m. These two cover 340 m², twice the 178 m² of I6’s two 9 m parts, so in 1500 San Vidal reads as a 12.4 m block with 9 m ends. San Moisè: the 12.4 m strip of parcel 15806 along the front and north side (see above). San Luca: roof-epfl1808-15756-block-d1137bbc57d38015, 34 m², all inside the outline, at 12.4 m. Santa Maria del Giglio: roof-epfl1808-15818-block-97ae241c3669338f (126 m², 23 inside, along the north side) at 12.4 m. San Zulian: roof-epfl1808-15888-block-c2d5a3431f99af18 (100 m², 12 inside) at 13.92 m. San Maurizio: roof-epfl1808-15822-block-98f5470db6dd2e52 (223 m², 9 inside) at 12.4 m and roof-epfl1808-15824-way-6934-block-98f5470db6dd2e52 (88 m², 13 inside) at 9.3 m, a band along the north side of the outline. San Bartolomeo: the kept walls osm-20223010-1bb264d8757bf4cf and osm-20223010-1c5019a5e44d4f45, the two side parts of the present church (OSM ways 450089437 and 1287815427, 14.5 m, on 1808 parcel 15882 with the nave), and osm-19269990-7cb61851d9704e0f stand at 9.3 m, record b0, kept for a listed façade at the 1808 unit’s estimate. In 1500 they differ from the 9 m nave by only 0.3 m, but their cards disagree with it. Before I6 most church parts stood above these units (San Vidal’s main part at 26.11 m, San Luca at 17.16 m, Santa Maria del Giglio at 20 m). I6 lowered the churches to 9 m and left the units at their estimates, so the bake now shows the later church’s parcel rising above the earlier church, the failure that I5’s item named. Smaller overlaps, of 5 m² or less, at San Salvador (1808 unit 15877) and San Samuele (unit 15938) were not assessed.",
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "san-marco area, editions 1500–c. 1886"
+      ],
+      "attributes": [
+        "height",
+        "footprint",
+        "roof",
+        "grades"
+      ],
+      "finding": "I6 should change nothing in the area beyond the walls its perRow lists.",
+      "source": "recheck-i6-note.md: check that the bake introduced nothing new",
+      "fix": "None expected.",
+      "evidence": "Every wall, roof and ridge feature at z16 in 12.326–12.342 E, 45.429–45.440 N was compared between efe10217 and 4b93ebd8 for editions 1500 to c. 1886, ignoring evidence-key numbers. 96 building IDs differ, and every one is listed under perRow for a San Marco row or a neighbouring row. All other walls differ at most in their evidence-key numbers, which I6 renumbered when it added records.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "procuratie-nuove-built",
+        "libreria-sansoviniana-built"
+      ],
+      "attributes": [
+        "presence and footprint"
+      ],
+      "finding": "About 3,410 m² of the Procuratie Nuove outline and about 895 m² of the Libreria outline stay open in 1500, where the woodcut shows roofs.",
+      "source": "san-marco-1500-independent-final-recheck-i5.json bakeCorrections[1], not blocking",
+      "fix": "Not applied: bake-i6-corrections.json entries[4] records that no footprint registered on the woodcut has been traced.",
+      "evidence": "Unchanged by I6. The 1500 coverage note still says that the woodcut shows roofs there and that the scene leaves that ground open.",
+      "outcome": "open, not blocking"
+    }
+  ],
+  "sameCause": {
+    "en": "bake-i6-corrections.json lists 36 walls for san-marco/1500, from 14 events: San Moisè and San Fantin (entries[0]), and San Bartolomeo, San Beneto, San Gallo, San Luca, San Maurizio, San Salvador and its bell tower, San Vidal, San Zulian, the Santo Stefano bell tower, San Samuele and Santa Maria del Giglio (entries[2]). Every one was checked, so no sample was drawn. Every stock part inside the 14 event outlines was decoded as well: the parts that I6 did not change are drawn only in 1997 and Today, or are the San Bartolomeo kept walls. The 1808 roof units and kept walls on the churches’ parcels are the same cause, unchanged by I6.",
+    "it": "bake-i6-corrections.json elenca 36 muri per san-marco/1500, da 14 eventi: San Moisè e San Fantin (entries[0]), e San Bartolomeo, San Beneto, San Gallo, San Luca, San Maurizio, San Salvador e il suo campanile, San Vidal, San Zulian, il campanile di Santo Stefano, San Samuele e Santa Maria del Giglio (entries[2]). Sono stati verificati tutti, perciò non si è estratto alcun campione. Sono state decodificate anche tutte le parti dentro le 14 sagome degli eventi: quelle che I6 non ha cambiato compaiono solo nel 1997 e oggi, oppure sono i muri mantenuti di San Bartolomeo. Le unità di tetto del 1808 e i muri mantenuti sulle particelle delle chiese hanno la stessa causa e I6 non li ha cambiati."
+  },
+  "visual": {
+    "cameras": [
+      "san-marco-1500-overview",
+      "san-marco-1500-boundary"
+    ],
+    "closerViews": "San Moisè from the east (12.33640, 45.43325, z18, pitch 58, bearing 240) and from the west (12.33612, 45.43312, z18, pitch 50, bearing 90 and 200); San Fantin (12.33426, 45.43388, bearing 60); San Salvador and its tower (12.33672, 45.43668, bearing 60; 12.33669, 45.43641, z17.6, pitch 60, bearing 200); San Bartolomeo, San Beneto, San Zulian, San Samuele and San Gallo (bearing 30); San Luca (bearing 150); San Vidal (12.32945, 45.43232, bearing 30 and 210); Santa Maria del Giglio and San Maurizio (bearing 200); the Santo Stefano tower (12.33198, 45.43330, z17.9, pitch 60, bearing 30). All at z18 and pitch 50 unless given, on efe10217 and on the same build with the 4b93ebd8 tiles and roofs.",
+    "result": "Every church that I6 lowered reads as a low mass at about 9 m under the generic roof, where before it stood at its present height: San Moisè’s 26 m front, San Vidal’s 26 m block and San Salvador’s 23 m church are gone. San Salvador’s 44 m tower and Santo Stefano’s tower still stand. No roof floats above a lowered wall, and San Gallo’s site is an open court. The failing items show in the closer views: San Vidal reads as a 12.4 m 1808 block with lower 9 m ends, and the 12.4 m strip of the 1808 church edges San Moisè’s front and north side. San Salvador’s low 9 m basilica fills the present outline as far as the campo. At the fixed district cameras the changes are too small to read. I6 introduced no water-borne geometry, double roof or missing landmark that these views show."
+  },
+  "visibleErrors": 2,
+  "verdict": "corrections-required",
+  "checksRun": [
+    "`npm test` on origin/main at efe10217 before the re-check: 813 pass, 0 fail.",
+    "Walls, roof and ridge tiers of public/city/tiles decoded at z12–z16 with @mapbox/vector-tile for every wall that bake-i6-corrections.json lists for San Marco and for every stock part inside the 14 event outlines, and compared with the same tiles at 4b93ebd8; the values match the before and after values in entries[0] and entries[2], and z12–z16 agree.",
+    "Every wall, roof and ridge feature at z16 in the San Marco area compared between efe10217 and 4b93ebd8 for editions 1500 to c. 1886: 96 IDs differ, all listed under perRow.",
+    "Roof meshes read from public/roofscape (quantization 16, chunk-relative vertices) by matching each triangle to the wall’s footprint, before and after I6.",
+    "Footprints, coverage of each event outline (data/period-city/event-ways.json) and 1808 parcel overlaps measured in UTM 33N with Shapely 2.2 and pyproj 3.8.",
+    "Reader cards rendered with `featureCard` in English and Italian for every San Marco wall I6 changed, in every edition where it changed (96 cards); the six grades on each card match the tile.",
+    "Pinned revisions read through the MediaWiki API on 30 November 2026: Italian Wikipedia oldid 150720917 (San Moisè), 142550991 (San Fantin), 152659218 (San Bartolomeo), 144587567 (San Beneto), 148957971 (San Gallo), 144587608 (San Luca), 148059138 (San Maurizio), 148264495 (San Salvador), 144587554 (San Vidal), 152061750 (San Zulian), 148023366 (Santo Stefano), 141188051 (San Samuele) and 149823321 (Santa Maria del Giglio); each resolves to its church’s article. OSM ways 450089307, 164684905 and the parts named here read from the OSM API.",
+    "Clicks at z18 in the app on San Moisè’s nave and on San Vidal’s 9 m part and its 12.4 m 1808 unit (1500) open their own records.",
+    "Fixed district cameras `san-marco` overview (12.3345, 45.4345, z14.6, pitch 35, bearing 78) and boundary (12.32894, 45.43169, z17.05, pitch 52, bearing 238), and closer views at z17.6–18, on a local release build of efe10217 in Chrome at 1280×800, beside the same build serving the 4b93ebd8 tiles and roofs.",
+    "`PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/san-luca-frontage.spec.js e2e/bovolo-reader.spec.js e2e/roof-fittings.spec.js e2e/reconstruction.spec.js e2e/viewer.spec.js`: 49 passed."
+  ],
+  "bakeCorrections": [
+    {
+      "cause": "church-rebuilds (same cause, unchanged by I6): 1808 church parcels and kept walls beside the earlier churches",
+      "ids": [
+        "roof-epfl1808-15759-block-9c4a85f4d5dcfa1d",
+        "roof-epfl1808-15759-way-6790-block-9c4a85f4d5dcfa1d",
+        "roof-epfl1808-15806-block-1424cec24b39d104",
+        "roof-epfl1808-15756-block-d1137bbc57d38015",
+        "roof-epfl1808-15818-block-97ae241c3669338f",
+        "roof-epfl1808-15888-block-c2d5a3431f99af18",
+        "roof-epfl1808-15822-block-98f5470db6dd2e52",
+        "roof-epfl1808-15824-way-6934-block-98f5470db6dd2e52",
+        "osm-20223010-1bb264d8757bf4cf",
+        "osm-20223010-1c5019a5e44d4f45",
+        "osm-19269990-7cb61851d9704e0f"
+      ],
+      "editions": [
+        "1500"
+      ],
+      "attribute": "height",
+      "finding": "I6 gives the stock parts of San Vidal, San Moisè, San Luca, Santa Maria del Giglio, San Zulian, San Maurizio and San Bartolomeo the earlier church at 9 m. The 1808 parcels that the register lists as these churches, and the kept walls on San Bartolomeo’s church parcel, still stand in 1500 at their 1808 storey estimates of 9.3–13.92 m. Their cards contradict the 9 m church beside them. San Vidal is the clearest: 340 m² of its outline stands at 12.4 and 9.3 m, against 178 m² at 9 m. Along San Moisè’s front and north side a 12.4 m strip of the 1808 church rises above the medieval church.",
+      "change": "Treat the 1808 church parcels inside or against an outline that a construction event treats as earlier as the event treats the church: 9 m with the event’s card, as I6 already does for the church parcels of omitted churches. Give a kept wall on the church’s parcel the earlier church’s height and record at any height, not only at its Today height. Or leave these units out and say so on the church cards.",
+      "blocking": true
+    },
+    {
+      "cause": "bell tower drawn at a housing height",
+      "ids": [
+        "roof-epfl1808-15819-block-1424cec24b39d104"
+      ],
+      "editions": [
+        "1500",
+        "c1729"
+      ],
+      "attribute": "height",
+      "finding": "The 1808 parcel that the register lists as San Moisè’s bell tower stands at 6.2 m, graded C on the housing typology, in 1500 (record b36) and c. 1729 (record b71). Italian Wikipedia oldid 150720917 says that the bell tower is the medieval church’s only surviving element, spared in 1632 and raised during the sixteenth century, so it stood in both editions as a bell tower, which a two-storey housing height does not describe. I6’s detail says that the bell tower is not among the stock outlines in any edition; this roof unit draws it.",
+      "change": "Draw the bell-tower parcel as a stand-in for the tower with height D, as I6 does for the Santo Stefano and San Salvador towers, or with a tower height from a cited source, and correct the entries[0] detail.",
+      "blocking": true
+    },
+    {
+      "cause": "earlier-church footprint that the cited source contradicts",
+      "ids": [
+        "osm-1388003532-eb887f1b7c9bbaba"
+      ],
+      "editions": [
+        "1500"
+      ],
+      "attribute": "footprint",
+      "finding": "San Salvador’s 1500 card offers the present 1,441 m² outline as an approximation of the old basilica, graded C. The revision it cites (Italian Wikipedia oldid 148264495) says that the new church is much larger than the old one and that its aisles covered much of the old portico and of the campo.",
+      "change": "Say on San Salvador’s 1500 card that the cited source records the present church as much larger, over the old portico and part of the campo, and grade the footprint D. Or draw the old church from a footprint traced on de’ Barbari’s view, graded honestly.",
+      "blocking": true
+    },
+    {
+      "cause": "lost-buildings (untraced remainder)",
+      "ids": [
+        "procuratie-nuove-built",
+        "libreria-sansoviniana-built"
+      ],
+      "editions": [
+        "1500"
+      ],
+      "attribute": "presence and footprint",
+      "finding": "About 3,410 m² of the Procuratie Nuove outline (OSM way 138803888) behind the traced range and about 895 m² of the Libreria outline (OSM way 206333242) behind the inns stay open in 1500, where the woodcut shows roofs. The reader says so.",
+      "change": "Draw these buildings from a footprint registered on the woodcut, graded honestly, when one is traced.",
+      "blocking": false
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final re-check after I6 · San Marco (Claude)",
+    "date": "2026-11-30",
+    "note": {
+      "en": "I6 holds for the walls it changed in 1500: every stock part of San Moisè and San Fantin now stands at the 9 m church type with a card saying the medieval church stood, nine more churches take the earlier church at 9 m, the San Salvador and Santo Stefano bell towers stand in with height D, San Gallo is left out, and each date matches its pinned Italian Wikipedia revision. Three items still fail and need a re-bake. Beside the 9 m churches, the 1808 cadastre’s church parcels and three kept walls keep their storey estimates of 9.3–13.92 m with cards that contradict them, most visibly 1808 units of 12.4 and 9.3 m filling 340 m² of San Vidal and a 12.4 m strip along San Moisè’s front; San Moisè’s 1808 bell-tower parcel stands at 6.2 m graded C; and San Salvador’s card offers the present outline as an approximation of the old basilica, although its cited source says the present church is much larger.",
+      "it": "I6 regge per i muri che ha cambiato nel 1500: ogni parte di San Moisè e di San Fantin è ora a 9 m, il tipo di chiesa, con una scheda che dice che sorgeva la chiesa medievale, altre nove chiese prendono la chiesa precedente a 9 m, i campanili di San Salvador e di Santo Stefano fanno da segnaposto con altezza D, San Gallo è escluso, e ogni data corrisponde alla revisione fissata di Wikipedia in italiano. Tre punti non reggono ancora e richiedono una nuova rielaborazione. Accanto alle chiese di 9 m, le particelle registrate come chiesa nel catasto del 1808 e tre muri mantenuti conservano le stime per piani di 9,3–13,92 m, con schede che le contraddicono, soprattutto unità del 1808 di 12,4 e 9,3 m su 340 m² di San Vidal e una striscia di 12,4 m lungo la fronte di San Moisè; la particella del campanile di San Moisè del 1808 è a 6,2 m con grado C; e la scheda di San Salvador presenta la sagoma attuale come approssimazione della vecchia basilica, benché la fonte citata dica che la chiesa attuale è molto più ampia."
+    },
+    "record": "/reviews/district-audits/san-marco-1500-independent-final-recheck-i6.json"
+  }
+}

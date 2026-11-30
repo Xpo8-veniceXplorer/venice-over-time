@@ -1,0 +1,92 @@
+{
+  "area": "san-marco",
+  "edition": "1846",
+  "key": "san-marco/1846",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final re-check after I6 · San Marco (Claude)",
+  "date": "2026-11-30",
+  "record": "/reviews/district-audits/san-marco-1846-independent-final-recheck-i6.json",
+  "note": {
+    "en": "I6 changed one wall in this row, San Salvador’s bell tower, which now stands in at its present 44 m with height, roof and appearance D until its completion in 1895, and it holds. The date matches the pinned Italian Wikipedia revision, and the card says that the twelfth-century tower stood unfinished and that the present outline stands in for it. Nothing else in the area changed beyond the walls I6 lists.",
+    "it": "I6 ha cambiato un solo muro in questa sezione, il campanile di San Salvador, che ora fa da segnaposto alla sua altezza attuale di 44 m con altezza, tetto e aspetto D fino al completamento del 1895, e regge. La data corrisponde alla revisione fissata di Wikipedia in italiano, e la scheda dice che la torre del XII secolo era incompiuta e che la sagoma attuale ne fa le veci. Nella zona non è cambiato altro oltre ai muri elencati da I6."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November, after the I6 city bake (PR #333, merge efe10217), by a Claude agent that built neither the row nor I6 and wrote none of the row’s earlier review records. The row was accepted, so only the wall that I6 changed in it was re-checked: osm-1661389262-86318e5dd1a6d2c5, the one wall that bake-i6-corrections.json lists for san-marco/1846 under perRow, against the before and after values in its entries[2]. Walls were decoded from the shipped tiles at z12–z16 and compared with the same tiles at I6’s base 4b93ebd8, cards rendered with featureCard in English and Italian and opened by clicks in the app, roof meshes read from public/roofscape, footprints and 1808 parcel overlaps measured with Shapely 2.2 in UTM 33N, each pinned Italian Wikipedia revision read through the MediaWiki API on 30 November 2026, and the row viewed from its fixed district cameras and closer views on a local release build of efe10217, beside the same build serving the base tiles and roofs.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, dopo la rielaborazione della città I6 (PR #333, merge efe10217), svolta da un agente Claude che non ha costruito né la sezione né I6 e non ha scritto nessuno dei record di revisione precedenti della sezione. La sezione era accettata, perciò è stato riverificato solo il muro che I6 vi ha cambiato: osm-1661389262-86318e5dd1a6d2c5, l’unico muro che bake-i6-corrections.json elenca per san-marco/1846 in perRow, rispetto ai valori prima e dopo delle sue entries[2]. I muri sono stati decodificati dalle tessere pubblicate a z12–z16 e confrontati con le stesse tessere della base di I6, 4b93ebd8, le schede generate con featureCard in inglese e in italiano e aperte con clic nell’app, le mesh dei tetti lette da public/roofscape, le sagome e le sovrapposizioni con le particelle del 1808 misurate con Shapely 2.2 in UTM 33N, ogni revisione fissata di Wikipedia in italiano letta tramite l’API MediaWiki il 30 novembre 2026, e la sezione osservata dalle inquadrature fisse del sestiere e da viste più ravvicinate su una build locale di efe10217, accanto alla stessa build con le tessere e i tetti della base."
+  },
+  "reviewedHead": "efe1021799581698632d51c300bd8155e018357e",
+  "bake": "I6, PR #333, merge efe1021799581698632d51c300bd8155e018357e",
+  "rechecks": "/reviews/district-audits/san-marco-1846-independent-final-recheck-i5.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i6-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "osm-1661389262-86318e5dd1a6d2c5"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "finding": "I6 makes San Salvador’s bell tower (OSM way 166138926, bell_tower, height 44) a stand-in until its completion in 1895: before I6 it stood here at 44 m, carried back with CCCCCC (record c1).",
+      "source": "bake-i6-corrections.json entries[2], case san-salvador-campanile-completed; perRow",
+      "fix": "I6 (PR #333), entries[2], cause church-rebuilds, applied: standin in 1500, c. 1729, 1846, c. 1863 and c. 1886.",
+      "evidence": "44 m from the ground, height_source period-city-event, height_method osm-height, CCDDDC, record e24, at z12–z16, roof mesh 44.12–46.12 m as before; the 59 m² footprint is unchanged and trims no neighbour. The date holds: Italian Wikipedia oldid 148264495 says the great twelfth-century tower stayed unfinished until the end of the nineteenth century and was completed in a sixteenth-century manner in 1895, and the event cites that revision at date grade C. The stand-in is supported, because the tower stood here, unfinished, and no source gives its height before 1895. The card says, in English and Italian, that the tower stood unfinished and was completed only in 1895, and that the present outline stands in for it at its present height, which no source gives for this edition, so the height is graded D; roof and appearance are D as well, and the six grades on the card match the tile. A click at z18 in 1846 opens 1846 / osm-1661389262-86318e5dd1a6d2c5 with this card. From 1913 the tower carries its own record, unchanged by I6.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "san-marco area, editions 1500–c. 1886"
+      ],
+      "attributes": [
+        "height",
+        "footprint",
+        "roof",
+        "grades"
+      ],
+      "finding": "I6 should change nothing in the area beyond the walls its perRow lists.",
+      "source": "recheck-i6-note.md: check that the bake introduced nothing new",
+      "fix": "None expected.",
+      "evidence": "Every wall, roof and ridge feature at z16 in 12.326–12.342 E, 45.429–45.440 N was compared between efe10217 and 4b93ebd8 for editions 1500 to c. 1886, ignoring evidence-key numbers. 96 building IDs differ, and every one is listed under perRow for a San Marco row or a neighbouring row. All other walls differ at most in their evidence-key numbers, which I6 renumbered when it added records.",
+      "outcome": "holds"
+    }
+  ],
+  "sameCause": {
+    "en": "bake-i6-corrections.json lists one wall for san-marco/1846, San Salvador’s bell tower, under the event san-salvador-campanile-completed. It was checked, so no sample was drawn.",
+    "it": "bake-i6-corrections.json elenca un solo muro per san-marco/1846, il campanile di San Salvador, sotto l’evento san-salvador-campanile-completed. È stato verificato, perciò non si è estratto alcun campione."
+  },
+  "visual": {
+    "cameras": [
+      "san-marco-1846-overview",
+      "san-marco-1846-boundary"
+    ],
+    "closerViews": "San Salvador’s tower (12.33669, 45.43641, z17.6, pitch 60, bearing 200), in this edition and in 1913, on efe10217.",
+    "result": "The tower stands at 44 m beside San Salvador, as before I6 and as in 1913, under its own roof (mesh 44.12–46.12 m). I6 changed only its grades and card, so the view is unchanged. I6 introduced no floating or water-borne geometry, double roof, anachronism or missing landmark that these views show."
+  },
+  "visibleErrors": 0,
+  "verdict": "passed",
+  "checksRun": [
+    "`npm test` on origin/main at efe10217 before the re-check: 813 pass, 0 fail.",
+    "Walls, roof and ridge tiers of public/city/tiles decoded at z12–z16 with @mapbox/vector-tile for every wall that bake-i6-corrections.json lists for San Marco and for every stock part inside the 14 event outlines, and compared with the same tiles at 4b93ebd8; the values match the before and after values in entries[0] and entries[2], and z12–z16 agree.",
+    "Every wall, roof and ridge feature at z16 in the San Marco area compared between efe10217 and 4b93ebd8 for editions 1500 to c. 1886: 96 IDs differ, all listed under perRow.",
+    "Roof meshes read from public/roofscape (quantization 16, chunk-relative vertices) by matching each triangle to the wall’s footprint, before and after I6.",
+    "Footprints, coverage of each event outline (data/period-city/event-ways.json) and 1808 parcel overlaps measured in UTM 33N with Shapely 2.2 and pyproj 3.8.",
+    "Reader cards rendered with `featureCard` in English and Italian for every San Marco wall I6 changed, in every edition where it changed (96 cards); the six grades on each card match the tile.",
+    "Pinned revisions read through the MediaWiki API on 30 November 2026: Italian Wikipedia oldid 150720917 (San Moisè), 142550991 (San Fantin), 152659218 (San Bartolomeo), 144587567 (San Beneto), 148957971 (San Gallo), 144587608 (San Luca), 148059138 (San Maurizio), 148264495 (San Salvador), 144587554 (San Vidal), 152061750 (San Zulian), 148023366 (Santo Stefano), 141188051 (San Samuele) and 149823321 (Santa Maria del Giglio); each resolves to its church’s article. OSM ways 450089307, 164684905 and the parts named here read from the OSM API.",
+    "A click at z18 in 1846 on the tower opens 1846 / osm-1661389262-86318e5dd1a6d2c5 with record e24.",
+    "Fixed district cameras `san-marco` overview (12.3345, 45.4345, z14.6, pitch 35, bearing 78) and boundary (12.32894, 45.43169, z17.05, pitch 52, bearing 238), and closer views at z17.6–18, on a local release build of efe10217 in Chrome at 1280×800, beside the same build serving the 4b93ebd8 tiles and roofs.",
+    "`PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/san-luca-frontage.spec.js e2e/bovolo-reader.spec.js e2e/roof-fittings.spec.js e2e/reconstruction.spec.js e2e/viewer.spec.js`: 49 passed."
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final re-check after I6 · San Marco (Claude)",
+    "date": "2026-11-30",
+    "note": {
+      "en": "I6 changed one wall in this row, San Salvador’s bell tower, which now stands in at its present 44 m with height, roof and appearance D until its completion in 1895, and it holds. The date matches the pinned Italian Wikipedia revision, and the card says that the twelfth-century tower stood unfinished and that the present outline stands in for it. Nothing else in the area changed beyond the walls I6 lists.",
+      "it": "I6 ha cambiato un solo muro in questa sezione, il campanile di San Salvador, che ora fa da segnaposto alla sua altezza attuale di 44 m con altezza, tetto e aspetto D fino al completamento del 1895, e regge. La data corrisponde alla revisione fissata di Wikipedia in italiano, e la scheda dice che la torre del XII secolo era incompiuta e che la sagoma attuale ne fa le veci. Nella zona non è cambiato altro oltre ai muri elencati da I6."
+    },
+    "record": "/reviews/district-audits/san-marco-1846-independent-final-recheck-i6.json"
+  }
+}
