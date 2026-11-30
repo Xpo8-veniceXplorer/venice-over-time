@@ -3,7 +3,8 @@
 The bake drops each (outline, edition) pair that data/period-city/giudecca-period-mask.json retires. This script adds
 each pair back with the same outline's fragments from its nearest drawn run in 1500–1913, or from its Today run where
 none is drawn, so scripts/giudecca-period-mask.py can be rerun on the shipped tiles (docs/period-city.md, "Giudecca
-period mask"). Pass the mask the tiles were baked with.
+period mask"). An outline drawn in no edition, which another rule of the bake retires everywhere, stays out. Pass the
+mask the tiles were baked with.
 
     node scripts/city-audit-tiles.mjs > "$TMPDIR/walls.ndjson"
     git show <bake commit>:data/period-city/giudecca-period-mask.json > "$TMPDIR/baked-mask.json"
@@ -32,7 +33,9 @@ def main(walls_path, mask_path, out_path):
         for identifier, slots in retired.items():
             drawn = runs[identifier]
             if not drawn:
-                raise ValueError(f'{identifier} is drawn in no edition of the tiles')
+                # Another rule of the bake retires it in every edition, so a bake without the mask omits it too.
+                print(f'{identifier} is drawn in no edition of the tiles; left out', file=sys.stderr)
+                continue
             for slot in sorted(slots):
                 if any(first <= slot <= last for first, last in drawn):
                     raise ValueError(f'{identifier} is still drawn in {EDITIONS[slot]}')
