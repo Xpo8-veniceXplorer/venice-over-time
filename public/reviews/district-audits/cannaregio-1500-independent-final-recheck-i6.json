@@ -1,0 +1,416 @@
+{
+  "area": "cannaregio",
+  "edition": "1500",
+  "key": "cannaregio/1500",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final re-check after I6 · Cannaregio (Claude)",
+  "date": "2026-11-30",
+  "record": "/reviews/district-audits/cannaregio-1500-independent-final-recheck-i6.json",
+  "note": {
+    "en": "Every change I6 made in Cannaregio 1500 holds: the 48 walls of twelve churches and towers match I6’s record, each date matches its pinned Italian Wikipedia revision, and each before-state follows its source. Santa Sofia’s and San Geremia’s bell towers keep their own carry-back unchanged beside their 9 m earlier churches, and the Scalzi and the Grisostomo tower leave their sites clear without hiding a neighbour. The fixed cameras show nothing new that is floating, doubled or anachronistic.",
+    "it": "Tutte le modifiche di I6 a Cannaregio 1500 reggono: i 48 muri di dodici chiese e campanili corrispondono al record di I6, ogni data corrisponde alla sua revisione fissata di Wikipedia in italiano e ogni stato precedente segue la sua fonte. I campanili di Santa Sofia e di San Geremia mantengono invariata la propria retrodatazione accanto alle chiese precedenti di 9 m, e gli Scalzi e il campanile di San Giovanni Grisostomo lasciano libero il loro sito senza nascondere edifici vicini. Le inquadrature fisse non mostrano nulla di nuovo che galleggi, sia doppio o anacronistico."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November, after the I6 city bake (PR #333, merge efe10217), by a Claude agent that built neither the row nor I6 and wrote none of the row’s earlier review records. Only what I6 changed in the row was re-checked: the 48 walls that perRow in bake-i6-corrections.json lists, under 12 construction events. Every wall was checked mechanically and every event by hand, so no sample was drawn. Walls were decoded from the shipped z16 tiles and compared with the same tiles at I6’s base 4b93ebd8; footprints, trims and overlaps measured with Shapely 2.2 in UTM 33N; cards rendered with featureCard in English and Italian; each event’s pinned Italian Wikipedia revision read in full; OpenStreetMap part tags read from the API; and the row viewed from its fixed cameras and closer views on a local release build of efe10217.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, dopo la rielaborazione della città I6 (PR #333, merge efe10217), svolta da un agente Claude che non ha costruito né la sezione né I6 e non ha scritto nessuno dei record di revisione precedenti della sezione. È stato riverificato solo ciò che I6 ha cambiato nella sezione: i 48 muri che perRow in bake-i6-corrections.json elenca, sotto 12 eventi di costruzione. Ogni muro è stato controllato in modo automatico e ogni evento a mano, perciò non si è estratto alcun campione. I muri sono stati decodificati dalle tessere z16 pubblicate e confrontati con le stesse tessere della base di I6, 4b93ebd8; sagome, ritagli e sovrapposizioni misurati con Shapely 2.2 in UTM 33N; schede generate con featureCard in inglese e in italiano; la revisione fissata di Wikipedia in italiano di ogni evento letta per intero; gli attributi delle parti OpenStreetMap letti dall’API; e la sezione osservata dalle inquadrature fisse e da viste più ravvicinate su una build locale di efe10217."
+  },
+  "reviewedHead": "efe1021799581698632d51c300bd8155e018357e",
+  "bake": "I6, PR #333, merge efe1021799581698632d51c300bd8155e018357e",
+  "rechecks": "/reviews/district-audits/cannaregio-1500-independent-final.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i6-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "osm-1388003650-daa1096e909e5f63",
+        "osm-1388003650-eb77f12c87d9143e",
+        "osm-1388006700-0fafba4055cbb96f",
+        "osm-1388008450-44637b01ae25cd79",
+        "osm-1388008450-6c17ff8955fed05a",
+        "osm-1388037940-0405fc2f9fe0a4f2",
+        "osm-1388413080-a043f9a8ad293f76",
+        "osm-1388438570-094b99d10c83be2b",
+        "osm-1388438570-9e09b6bef728d926",
+        "osm-1388438570-a4492a8291ce3a87",
+        "osm-1388438570-f01e3d5e4d884675",
+        "osm-19269730-1c789dc784a60408",
+        "osm-19269990-e9644bd868ae3aba",
+        "osm-19270040-32783e002f680987",
+        "osm-19270040-85106279bfcba219",
+        "osm-19270230-c1337699f15b621a",
+        "osm-20223010-153ed932481dc5ee",
+        "osm-20223010-6acf68f2ee728ea3",
+        "osm-20658830-8b825ff095c0f43f",
+        "osm-20717560-f593066743571ee6",
+        "osm-20804300-7d3ef07a4d5a1a2d",
+        "osm-20804300-dad419ab1ee74734",
+        "osm-21069800-08cecac539e4bba6",
+        "osm-21069800-a32ee333138d3c06",
+        "osm-23733090-7343bc12bf7fc1d0",
+        "osm-23757980-bff3c35153824ed4",
+        "osm-23757980-efa7dc2f3ff355a4",
+        "osm-3321261780-67d0a36116ca0a69",
+        "osm-560545670-28e159c94f7aa91f",
+        "osm-560545670-3e98f239776bc09e",
+        "osm-560545670-ca9466a591844e30",
+        "osm-560545670-cb4c2e8dd4719353",
+        "osm-560545670-f6c0dd0a45244a4d",
+        "osm-8158546642-a39f496389bde33d",
+        "osm-8158546910-25947115b8edbbc4",
+        "osm-8158546910-279bbc2ac400d567",
+        "osm-8158546910-2ef31744a0d1f477",
+        "osm-8158546910-4ba142f332fd5cd9",
+        "osm-8158546910-6b7adfbc159847f9",
+        "osm-8158546910-70c04e93bb9a8675",
+        "osm-8158546910-7716514f02ce6340",
+        "osm-8158546910-d81e5ecd2cfc71ce",
+        "osm-8169289030-2780d3b7d0780a5c",
+        "roof-epfl1808-13929-block-fc53b56142266bef",
+        "roof-epfl1808-15739-block-3283283ab90f3d3e",
+        "roof-epfl1808-15739-way-13499-block-3283283ab90f3d3e",
+        "roof-epfl1808-15866-block-fc53b56142266bef",
+        "roof-epfl1808-15868-block-fc53b56142266bef"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "finding": {
+        "en": "I6 lists 48 changed walls in this row (perRow), under 12 construction events.",
+        "it": "I6 elenca 48 muri cambiati in questa sezione (perRow), sotto 12 eventi di costruzione."
+      },
+      "source": "bake-i6-corrections.json perRow and entries[2]",
+      "fix": "I6 (PR #333, merge efe10217), bake-i6-corrections.json entries[2], cause church-rebuilds, applied.",
+      "evidence": {
+        "en": "At efe10217 every wall–edition of the row has the height, height source, six grades and evidence key that entries[2] gives as its after value, and at 4b93ebd8 its before value. Every wall that changed between the two in 1500 and c. 1729 west of 12.352° E (361 wall–editions) is in I6’s list, so no neighbour changed unrecorded; the 86 wall–editions there whose evidence key alone changed point to identical records. Of the row’s 48 wall–editions, 5 are not drawn and have no card, 39 render event cards in English and Italian with the tile’s six grades and a link to their event’s pinned revision, and 4 trimmed 1808 roof units render their unchanged parcel cards, which do not cite the church event. The changed walls overlap other walls by at most 1.5 m², slivers that were there before I6.",
+        "it": "A efe10217 ogni muro–edizione della sezione ha l’altezza, la fonte dell’altezza, i sei gradi e la chiave di riscontro che entries[2] dà come valore dopo, e a 4b93ebd8 il valore prima. Ogni muro cambiato fra le due nel 1500 e nel 1729 circa a ovest di 12,352° E (361 muri–edizione) è nell’elenco di I6, perciò nessun edificio vicino è cambiato senza registrazione; gli 86 muri–edizione della zona in cui è cambiata solo la chiave di riscontro puntano a record identici. Dei 48 muri–edizione della sezione, 5 non sono disegnati e non hanno scheda, 39 generano schede di evento in inglese e in italiano con i sei gradi della tessera e un collegamento alla revisione fissata del loro evento, e 4 unità di tetto del 1808 ritagliate generano le loro schede di particella invariate, che non citano l’evento della chiesa. I muri cambiati si sovrappongono ad altri al massimo per 1,5 m², schegge che c’erano già prima di I6."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-1388438570-094b99d10c83be2b",
+        "osm-1388438570-9e09b6bef728d926",
+        "osm-1388438570-a4492a8291ce3a87",
+        "osm-1388438570-f01e3d5e4d884675",
+        "osm-23757980-bff3c35153824ed4",
+        "osm-23757980-efa7dc2f3ff355a4",
+        "osm-560545670-28e159c94f7aa91f",
+        "osm-560545670-3e98f239776bc09e",
+        "osm-560545670-cb4c2e8dd4719353",
+        "osm-560545670-f6c0dd0a45244a4d",
+        "osm-8158546642-a39f496389bde33d",
+        "osm-8158546910-25947115b8edbbc4",
+        "osm-8158546910-279bbc2ac400d567",
+        "osm-8158546910-2ef31744a0d1f477",
+        "osm-8158546910-4ba142f332fd5cd9",
+        "osm-8158546910-6b7adfbc159847f9",
+        "osm-8158546910-70c04e93bb9a8675",
+        "osm-8158546910-7716514f02ce6340",
+        "osm-8158546910-d81e5ecd2cfc71ce"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "date"
+      ],
+      "finding": {
+        "en": "I6 lowered the 19 parts of the present church of 1753–60, among them its 35 m dome (OpenStreetMap way 815854664, roof:shape dome, min_height 24) and six 28 m parts, to the 9 m church type, and kept the bell tower osm-1388432942-13e83a38078f3014 under keep.",
+        "it": "I6 ha abbassato al tipo di chiesa di 9 m le 19 parti della chiesa attuale del 1753–60, fra cui la cupola di 35 m (way OpenStreetMap 815854664, roof:shape dome, min_height 24) e sei parti di 28 m, e ha mantenuto il campanile osm-1388432942-13e83a38078f3014 sotto keep."
+      },
+      "source": "bake-i6-corrections.json cases (san-geremia-rebuilt) and entries[2]",
+      "fix": "I6 (PR #333, merge efe10217), bake-i6-corrections.json entries[2], cause church-rebuilds, applied.",
+      "evidence": {
+        "en": "The pinned revision 151748361 says the present building was designed by Carlo Corbellini in 1753 and that the first mass in the rebuilt church was said on 27 April 1760; it calls the brick bell tower perhaps twelfth-century, with two Romanesque two-light windows at its base. All 19 parts stand at 9 m, period-city-event, CCCCCC, record e23. Its cards, in English and Italian, say what stood, name the dated change, and say that no source gives the earlier height, that the outline approximates the earlier one and that the roof is generic. The bell tower stands at 45.39 m (CTRN eaves), CCCCCC, as at I6’s base; only its evidence key changed (c8 to c7), to an identical record.",
+        "it": "La revisione fissata 151748361 dice che l’edificio attuale fu progettato da Carlo Corbellini nel 1753 e che la prima messa nella chiesa ricostruita fu celebrata il 27 aprile 1760; dice il campanile in mattoni forse del XII secolo, con due bifore romaniche alla base. Tutte le 19 parti sono a 9 m, period-city-event, CCCCCC, record e23. Le sue schede, in inglese e in italiano, dicono che cosa sorgeva, nominano il cambiamento datato e dicono che nessuna fonte dà l’altezza precedente, che la sagoma approssima quella precedente e che il tetto è generico. Il campanile è a 45,39 m (gronda CTRN), CCCCCC, come nella base di I6; è cambiata solo la chiave di riscontro (da c8 a c7), verso un record identico."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-1388003650-daa1096e909e5f63",
+        "osm-20658830-8b825ff095c0f43f",
+        "osm-21069800-a32ee333138d3c06"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "date"
+      ],
+      "finding": {
+        "en": "I6 lowered the three parts of the present round church, the 20 m rotunda and two annexes, to the 9 m church type.",
+        "it": "I6 ha abbassato al tipo di chiesa di 9 m le tre parti della chiesa rotonda attuale, la rotonda di 20 m e due annessi."
+      },
+      "source": "bake-i6-corrections.json cases (maddalena-rebuilt) and entries[2]",
+      "fix": "I6 (PR #333, merge efe10217), bake-i6-corrections.json entries[2], cause church-rebuilds, applied.",
+      "evidence": {
+        "en": "The pinned revision 150250935 says the church was rebuilt entirely on a circular plan from 1763 to Tommaso Temanza’s design, with the works ended in 1790 under Giannantonio Selva, and that the earlier church was enlarged in the fourteenth century with a watchtower as its bell tower. The three parts stand at 9 m, period-city-event, CCCCCC, record e3. Its cards, in English and Italian, say what stood, name the dated change, and say that no source gives the earlier height, that the outline approximates the earlier one and that the roof is generic.",
+        "it": "La revisione fissata 150250935 dice che la chiesa fu ricostruita interamente a pianta circolare dal 1763 su disegno di Tommaso Temanza, con i lavori terminati nel 1790 sotto Giannantonio Selva, e che la chiesa precedente fu ingrandita nel XIV secolo con una torre di guardia come campanile. Le tre parti sono a 9 m, period-city-event, CCCCCC, record e3. Le sue schede, in inglese e in italiano, dicono che cosa sorgeva, nominano il cambiamento datato e dicono che nessuna fonte dà l’altezza precedente, che la sagoma approssima quella precedente e che il tetto è generico."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-19270230-c1337699f15b621a",
+        "osm-23733090-7343bc12bf7fc1d0",
+        "osm-3321261780-67d0a36116ca0a69"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "date"
+      ],
+      "finding": {
+        "en": "I6 set the three parts of the present church (8.89, 14 and 7 m) to the 9 m church type.",
+        "it": "I6 ha portato al tipo di chiesa di 9 m le tre parti della chiesa attuale (8,89, 14 e 7 m)."
+      },
+      "source": "bake-i6-corrections.json cases (santa-fosca-rebuilt) and entries[2]",
+      "fix": "I6 (PR #333, merge efe10217), bake-i6-corrections.json entries[2], cause church-rebuilds, applied.",
+      "evidence": {
+        "en": "The pinned revision 125265108 says the present appearance dates from the rebuilding of the first half of the eighteenth century and that the façade was begun in 1733 and finished perhaps in 1741, to Domenico Rossi’s design; the event reads that as 1700–1741, graded C. The three parts stand at 9 m, period-city-event, CCCCCC, record e38. Its cards, in English and Italian, say what stood, name the dated change, and say that no source gives the earlier height, that the outline approximates the earlier one and that the roof is generic.",
+        "it": "La revisione fissata 125265108 dice che l’aspetto attuale risale alla riedificazione della prima metà del XVIII secolo e che la facciata fu iniziata nel 1733 e conclusa forse nel 1741, su progetto di Domenico Rossi; l’evento la legge come 1700–1741, con grado C. Le tre parti sono a 9 m, period-city-event, CCCCCC, record e38. Le sue schede, in inglese e in italiano, dicono che cosa sorgeva, nominano il cambiamento datato e dicono che nessuna fonte dà l’altezza precedente, che la sagoma approssima quella precedente e che il tetto è generico."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-1388003650-eb77f12c87d9143e",
+        "osm-1388008450-6c17ff8955fed05a"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "date"
+      ],
+      "finding": {
+        "en": "I6 lowered the present church’s 21 m body and an 11.46 m annex to the 9 m church type.",
+        "it": "I6 ha abbassato al tipo di chiesa di 9 m il corpo di 21 m della chiesa attuale e un annesso di 11,46 m."
+      },
+      "source": "bake-i6-corrections.json cases (san-marcuola-rebuilt) and entries[2]",
+      "fix": "I6 (PR #333, merge efe10217), bake-i6-corrections.json entries[2], cause church-rebuilds, applied.",
+      "evidence": {
+        "en": "The pinned revision 152761254 says Antonio Gaspari’s designs stayed on paper until 1730, when Giorgio Massari took over and finished the interior in 1736, and that the first structure was Romanesque, with three aisles under open trusses, which Massari turned into a single vaulted nave. The atlas type is the eleventh-to-thirteenth-century parish church, the church the source describes. The two parts stand at 9 m, period-city-event, CCCCCC, record e4. Its cards, in English and Italian, say what stood, name the dated change, and say that no source gives the earlier height, that the outline approximates the earlier one and that the roof is generic.",
+        "it": "La revisione fissata 152761254 dice che i progetti di Antonio Gaspari rimasero sulla carta fino al 1730, quando subentrò Giorgio Massari, che finì l’interno nel 1736, e che la prima struttura era romanica, a tre navate con capriate scoperte, che il Massari trasformò in una navata unica voltata. Il tipo dell’atlante è la chiesa parrocchiale dei secoli XI–XIII, la chiesa che la fonte descrive. Le due parti sono a 9 m, period-city-event, CCCCCC, record e4. Le sue schede, in inglese e in italiano, dicono che cosa sorgeva, nominano il cambiamento datato e dicono che nessuna fonte dà l’altezza precedente, che la sagoma approssima quella precedente e che il tetto è generico."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-1388413080-a043f9a8ad293f76",
+        "osm-560545670-ca9466a591844e30"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "date"
+      ],
+      "finding": {
+        "en": "I6 lowered the present church’s two parts (12.78 and 11.46 m) to the 9 m church type.",
+        "it": "I6 ha abbassato al tipo di chiesa di 9 m le due parti della chiesa attuale (12,78 e 11,46 m)."
+      },
+      "source": "bake-i6-corrections.json cases (san-leonardo-rebuilt) and entries[2]",
+      "fix": "I6 (PR #333, merge efe10217), bake-i6-corrections.json entries[2], cause church-rebuilds, applied.",
+      "evidence": {
+        "en": "The pinned revision 148874911 says de’ Barbari’s view of 1500 still shows the church on Byzantine models, a basilica with three aisles, and that the total rebuilding to Bernardino Maccaruzzi’s design ended in 1794. The two parts stand at 9 m, period-city-event, CCCCCC, record e15, which also cites de’ Barbari. Its cards, in English and Italian, say what stood, name the dated change, and say that no source gives the earlier height, that the outline approximates the earlier one and that the roof is generic.",
+        "it": "La revisione fissata 148874911 dice che la veduta di de’ Barbari del 1500 mostra ancora la chiesa su modelli bizantini, una basilica a tre navate, e che la ricostruzione totale su progetto di Bernardino Maccaruzzi terminò nel 1794. Le due parti sono a 9 m, period-city-event, CCCCCC, record e15, che cita anche de’ Barbari. Le sue schede, in inglese e in italiano, dicono che cosa sorgeva, nominano il cambiamento datato e dicono che nessuna fonte dà l’altezza precedente, che la sagoma approssima quella precedente e che il tetto è generico."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-1388006700-0fafba4055cbb96f",
+        "osm-19270040-85106279bfcba219",
+        "osm-20223010-6acf68f2ee728ea3"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "date"
+      ],
+      "finding": {
+        "en": "I6 lowered three parts of the present church (9.94, 12 and 10.95 m), among them the small polygonal drum over the main chapel (OpenStreetMap height 18), to the 9 m church type.",
+        "it": "I6 ha abbassato al tipo di chiesa di 9 m tre parti della chiesa attuale (9,94, 12 e 10,95 m), fra cui il piccolo tiburio poligonale sulla cappella maggiore (altezza OpenStreetMap 18)."
+      },
+      "source": "bake-i6-corrections.json cases (san-canciano-nave-raised) and entries[2]",
+      "fix": "I6 (PR #333, merge efe10217), bake-i6-corrections.json entries[2], cause church-rebuilds, applied.",
+      "evidence": {
+        "en": "The pinned revision 147520373 says Giorgio Massari raised the central nave in 1760–63 under a lowered vault with eight side windows and built a windowed drum over the main chapel, above the sixteenth-century structure. The three parts stand at 9 m, period-city-event, CCCCCC, record e5, whose card names Massari’s works; the drops are under 3 m. Its cards, in English and Italian, say what stood, name the dated change, and say that no source gives the earlier height, that the outline approximates the earlier one and that the roof is generic.",
+        "it": "La revisione fissata 147520373 dice che Giorgio Massari nel 1760–63 sopraelevò la navata centrale sotto una volta ribassata con otto finestre laterali e costruì un tiburio finestrato sopra la cappella maggiore, sopra la struttura cinquecentesca. Le tre parti sono a 9 m, period-city-event, CCCCCC, record e5, la cui scheda nomina i lavori del Massari; gli abbassamenti sono inferiori a 3 m. Le sue schede, in inglese e in italiano, dicono che cosa sorgeva, nominano il cambiamento datato e dicono che nessuna fonte dà l’altezza precedente, che la sagoma approssima quella precedente e che il tetto è generico."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-1388008450-44637b01ae25cd79",
+        "osm-20717560-f593066743571ee6",
+        "osm-21069800-08cecac539e4bba6"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "date"
+      ],
+      "finding": {
+        "en": "I6 lowered the present church’s 21 m body and two annexes to the 9 m church type in 1500.",
+        "it": "I6 ha abbassato nel 1500 al tipo di chiesa di 9 m il corpo di 21 m della chiesa attuale e due annessi."
+      },
+      "source": "bake-i6-corrections.json cases (santi-apostoli-rebuilt) and entries[2]",
+      "fix": "I6 (PR #333, merge efe10217), bake-i6-corrections.json entries[2], cause church-rebuilds, applied.",
+      "evidence": {
+        "en": "The pinned revision 141219490 says the church was totally rebuilt in 1021 and rebuilt almost completely in 1575, reusing the load-bearing walls and keeping part of the fourteenth-century frescoes and the Corner chapel. The three parts stand at 9 m, period-city-event, CCCCCC, record e10, whose card says the 1575 works reused the load-bearing walls. The source does not say whether those walls were raised, so the type of the eleventh-century parish church, graded C, is an honest estimate. Its cards, in English and Italian, say what stood, name the dated change, and say that no source gives the earlier height, that the outline approximates the earlier one and that the roof is generic.",
+        "it": "La revisione fissata 141219490 dice che la chiesa subì una totale ricostruzione nel 1021 e fu ricostruita quasi completamente nel 1575, riutilizzando i muri portanti e salvando parte degli affreschi trecenteschi e la cappella Corner. Le tre parti sono a 9 m, period-city-event, CCCCCC, record e10, la cui scheda dice che i lavori del 1575 riutilizzarono i muri portanti. La fonte non dice se quei muri furono rialzati, perciò il tipo della chiesa parrocchiale dell’XI secolo, con grado C, è una stima onesta. Le sue schede, in inglese e in italiano, dicono che cosa sorgeva, nominano il cambiamento datato e dicono che nessuna fonte dà l’altezza precedente, che la sagoma approssima quella precedente e che il tetto è generico."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-19269730-1c789dc784a60408"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "date"
+      ],
+      "finding": {
+        "en": "I6 lowered the present church (13.68 m) to the 9 m church type in 1500.",
+        "it": "I6 ha abbassato nel 1500 la chiesa attuale (13,68 m) al tipo di chiesa di 9 m."
+      },
+      "source": "bake-i6-corrections.json cases (san-felice-rebuilt) and entries[2]",
+      "fix": "I6 (PR #333, merge efe10217), bake-i6-corrections.json entries[2], cause church-rebuilds, applied.",
+      "evidence": {
+        "en": "The pinned revision 151728481 says the church, reconsecrated in 1267 after deep changes, was rebuilt completely from 1531 in Codussi’s manner. The part stands at 9 m, period-city-event, CCCCCC, record e28. Its cards, in English and Italian, say what stood, name the dated change, and say that no source gives the earlier height, that the outline approximates the earlier one and that the roof is generic.",
+        "it": "La revisione fissata 151728481 dice che la chiesa, riconsacrata nel 1267 perché profondamente modificata, fu ricostruita completamente a partire dal 1531 ispirandosi al Codussi. La parte è a 9 m, period-city-event, CCCCCC, record e28. Le sue schede, in inglese e in italiano, dicono che cosa sorgeva, nominano il cambiamento datato e dicono che nessuna fonte dà l’altezza precedente, che la sagoma approssima quella precedente e che il tetto è generico."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-20223010-153ed932481dc5ee"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "date"
+      ],
+      "finding": {
+        "en": "I6 lowered the present church (17.3 m) to the 9 m church type in 1500.",
+        "it": "I6 ha abbassato nel 1500 la chiesa attuale (17,3 m) al tipo di chiesa di 9 m."
+      },
+      "source": "bake-i6-corrections.json cases (san-marziale-rebuilt) and entries[2]",
+      "fix": "I6 (PR #333, merge efe10217), bake-i6-corrections.json entries[2], cause church-rebuilds, applied.",
+      "evidence": {
+        "en": "The pinned revision 137180968 says the old basilica, with three aisles and a tripartite façade, was rebuilt in 1693 and consecrated on 28 September 1721. The part stands at 9 m, period-city-event, CCCCCC, record e39. Its cards, in English and Italian, say what stood, name the dated change, and say that no source gives the earlier height, that the outline approximates the earlier one and that the roof is generic.",
+        "it": "La revisione fissata 137180968 dice che l’antica basilica, a tre navate con facciata tripartita, fu riedificata nel 1693 e consacrata il 28 settembre 1721. La parte è a 9 m, period-city-event, CCCCCC, record e39. Le sue schede, in inglese e in italiano, dicono che cosa sorgeva, nominano il cambiamento datato e dicono che nessuna fonte dà l’altezza precedente, che la sagoma approssima quella precedente e che il tetto è generico."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-20804300-7d3ef07a4d5a1a2d",
+        "osm-20804300-dad419ab1ee74734",
+        "osm-8169289030-2780d3b7d0780a5c",
+        "roof-epfl1808-13929-block-fc53b56142266bef",
+        "roof-epfl1808-15866-block-fc53b56142266bef",
+        "roof-epfl1808-15868-block-fc53b56142266bef"
+      ],
+      "attributes": [
+        "presence",
+        "footprint",
+        "date"
+      ],
+      "finding": {
+        "en": "I6 left the Scalzi out of 1500: its three parts no longer stand, the 1808 roof unit roof-epfl1808-15866 that lay mostly inside the church no longer stands, and two neighbouring roof units were trimmed to the outline.",
+        "it": "I6 ha omesso gli Scalzi dal 1500: le tre parti non ci sono più, l’unità di tetto del 1808 roof-epfl1808-15866 che stava per lo più dentro la chiesa non c’è più, e due unità di tetto vicine sono state ritagliate sulla sagoma."
+      },
+      "source": "bake-i6-corrections.json cases (santa-maria-di-nazareth-built) and entries[2]",
+      "fix": "I6 (PR #333, merge efe10217), bake-i6-corrections.json entries[2], cause church-rebuilds, applied.",
+      "evidence": {
+        "en": "The pinned revision 152048160 says the church owes its origin to the settlement of the Discalced Carmelites, that Giuseppe Sardi built the façade in 1672–80 and that it was consecrated in 1705; it records no earlier building on the site. Measured against way 138843459 (1,155.5 m²), roof unit 15866 lay 92.9% inside the outline, so it falls under I6’s rule for a church parcel lying mostly inside, and the trims of 15868 (281 m²) and 13929 (4 m²) lie wholly inside it. In 1500 no wall stands over the outline beyond a 1.1 m² sliver. c. 1729 is unchanged and draws no overlapping walls.",
+        "it": "La revisione fissata 152048160 dice che la chiesa deve la sua origine all’insediamento dei Carmelitani scalzi, che Giuseppe Sardi ne eresse la facciata nel 1672–80 e che fu consacrata nel 1705; non registra alcun edificio precedente sul sito. Misurata sulla way 138843459 (1.155,5 m²), l’unità di tetto 15866 stava per il 92,9% dentro la sagoma, perciò rientra nella regola di I6 per una particella di chiesa che vi sta per lo più dentro, e i ritagli di 15868 (281 m²) e di 13929 (4 m²) stanno interamente dentro. Nel 1500 nessun muro sta sopra la sagoma oltre a una scheggia di 1,1 m². Il 1729 circa è invariato e non disegna muri sovrapposti."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-19269990-e9644bd868ae3aba",
+        "osm-19270040-32783e002f680987"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "date"
+      ],
+      "finding": {
+        "en": "I6 lowered the two church parts (11.46 and 10.37 m) to the 9 m church type in 1500 and, after round 2 of its review, kept the bell tower osm-20658830-2f13b6c0f723ed73 (way 162227292) under keep.",
+        "it": "I6 ha abbassato nel 1500 le due parti della chiesa (11,46 e 10,37 m) al tipo di chiesa di 9 m e, dopo il secondo giro della revisione, ha mantenuto il campanile osm-20658830-2f13b6c0f723ed73 (way 162227292) sotto keep."
+      },
+      "source": "bake-i6-corrections.json cases (santa-sofia-restructured) and entries[2]",
+      "fix": "I6 (PR #333, merge efe10217), bake-i6-corrections.json entries[2], cause church-rebuilds, applied.",
+      "evidence": {
+        "en": "The pinned revision 133753512 says the church, founded in 1020 with three aisles and octagonal apses, was restructured in 1225, in the fifteenth century, in 1508 and last by Antonio Gaspari at the end of the seventeenth century; that the bell tower keeps part of its original shaft but was reduced, losing two orders of pilasters, its belfry and its spire; and it gives no date for the reduction. The two church parts stand at 9 m, period-city-event, CCCCCC, record e34. Its cards, in English and Italian, say what stood, name the dated change, and say that no source gives the earlier height, that the outline approximates the earlier one and that the roof is generic. The bell tower stands in 1500 at 20 m, osm-height, period-city-persisted, CCCCCC, record c4, identical to I6’s base in every property and record; its card says the outline rises at least 20 m and is carried back as a tower that predates the edition, a lower bound that matches a tower cut down at an unknown date.",
+        "it": "La revisione fissata 133753512 dice che la chiesa, fondata nel 1020 a tre navate con absidi ottagonali, fu ristrutturata nel 1225, nel XV secolo, nel 1508 e per l’ultima volta da Antonio Gaspari alla fine del Seicento; che il campanile conserva parte della canna originaria ma fu ridimensionato, perdendo due ordini di lesene, la cella e la cuspide; e non dà la data del ridimensionamento. Le due parti della chiesa sono a 9 m, period-city-event, CCCCCC, record e34. Le sue schede, in inglese e in italiano, dicono che cosa sorgeva, nominano il cambiamento datato e dicono che nessuna fonte dà l’altezza precedente, che la sagoma approssima quella precedente e che il tetto è generico. Nel 1500 il campanile è a 20 m, osm-height, period-city-persisted, CCCCCC, record c4, identico alla base di I6 in ogni proprietà e nel record; la sua scheda dice che la sagoma sale almeno a 20 m ed è retrodatata come torre anteriore all’edizione, un limite inferiore adatto a una torre accorciata in data ignota."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-1388037940-0405fc2f9fe0a4f2",
+        "roof-epfl1808-15739-block-3283283ab90f3d3e",
+        "roof-epfl1808-15739-way-13499-block-3283283ab90f3d3e"
+      ],
+      "attributes": [
+        "presence",
+        "date"
+      ],
+      "finding": {
+        "en": "I6 left the present bell tower of San Giovanni Grisostomo (30 m) out of 1500 and trimmed two 1808 roof units by under 1 m² each.",
+        "it": "I6 ha omesso dal 1500 il campanile attuale di San Giovanni Grisostomo (30 m) e ha ritagliato due unità di tetto del 1808 di meno di 1 m² ciascuna."
+      },
+      "source": "bake-i6-corrections.json cases (san-giovanni-grisostomo-campanile-built) and entries[2]",
+      "fix": "I6 (PR #333, merge efe10217), bake-i6-corrections.json entries[2], cause church-rebuilds, applied.",
+      "evidence": {
+        "en": "The pinned revision 153271867 says the first bell tower stood opposite, across the calle, and that the present one was completed in 1590, so nothing is recorded on its site in 1500. The tower is absent in 1500 and stands at 30 m in c. 1729; the trims of roof-epfl1808-15739 and its way-13499 unit lie inside way 162951037.",
+        "it": "La revisione fissata 153271867 dice che il primo campanile si trovava di fronte, oltre la calle, e che quello attuale fu ultimato nel 1590, perciò sul suo sito non è registrato nulla nel 1500. Il campanile manca nel 1500 ed è a 30 m nel 1729 circa; i ritagli di roof-epfl1808-15739 e della sua unità way-13499 stanno dentro la way 162951037."
+      },
+      "outcome": "holds"
+    }
+  ],
+  "visual": {
+    "cameras": [
+      "cannaregio-1500-overview",
+      "cannaregio-1500-boundary"
+    ],
+    "closerViews": "Each changed church at zoom 17.7 and pitch 58 (bearing 30 unless noted), in its treated editions and the next: san-geremia-rebuilt (1500, c1729, 1846); maddalena-rebuilt (1500, c1729, 1846); santa-fosca-rebuilt (1500, c1729, 1846); san-marcuola-rebuilt (1500, c1729, 1846); san-leonardo-rebuilt (1500, c1729, 1846); san-canciano-nave-raised (1500, c1729, 1846); santi-apostoli-rebuilt (1500, c1729); san-felice-rebuilt (1500, c1729); san-marziale-rebuilt (1500, c1729); santa-maria-di-nazareth-built (1500, c1729); santa-sofia-restructured (1500, c1729); san-giovanni-grisostomo-campanile-built (1500, c1729). The Angelo Raffaele also in Today (bearing 340); the Carmini (bearing 250 and 290), San Rocco (bearing 300) and Santa Sofia (bearing 200) also at pitch 55.",
+    "result": {
+      "en": "From the fixed cameras the changed churches are small; the closer views show San Geremia, the Maddalena, Santa Fosca, San Marcuola, San Leonardo, San Canciano, Santi Apostoli, San Felice and San Marziale as low 9 m masses where c. 1729 or 1846 shows the later churches, Santa Sofia’s 20 m tower beside its 9 m church, and clear ground at the Scalzi and the Grisostomo tower. I6 introduced no floating or water-borne geometry, double roof, anachronism or missing landmark that these views show.",
+      "it": "Dalle inquadrature fisse le chiese cambiate sono piccole; le viste ravvicinate mostrano San Geremia, la Maddalena, Santa Fosca, San Marcuola, San Leonardo, San Canciano, i Santi Apostoli, San Felice e San Marziale come masse basse di 9 m dove il 1729 circa o il 1846 mostrano le chiese successive, il campanile di 20 m di Santa Sofia accanto alla sua chiesa di 9 m e terreno libero agli Scalzi e al campanile di San Giovanni Grisostomo. I6 non ha introdotto geometria galleggiante o sull’acqua, tetti doppi, anacronismi o monumenti mancanti visibili in queste viste."
+    }
+  },
+  "visibleErrors": 0,
+  "verdict": "passed",
+  "checksRun": [
+    "`npm test` on origin/main at efe10217 before the re-check: 813 pass, 0 fail.",
+    "Walls of public/city/tiles decoded at z16 with @mapbox/vector-tile at efe10217 and at I6’s base 4b93ebd8, for 1500 and c. 1729 between 12.300° and 12.352° E (33,913 and 33,847 wall features), each wall–edition unioned across tiles and measured in UTM 33N with Shapely 2.2 and pyproj 3.8.",
+    "The 154 wall–editions of the six rows compared with bake-i6-corrections.json entries[2], before at 4b93ebd8 and after at efe10217: 0 mismatches. All 361 wall–editions that changed in that area are in I6’s list; the 86 whose evidence key alone changed point to identical records in data/period-city/tile-evidence.json.",
+    "Trims and removals of the omitted sites measured against data/period-city/event-ways.json (ways 138843459, 118714648, 416601131, 162951037); overlaps of every changed wall with all other walls of its edition measured with an STRtree.",
+    "348 cards rendered with featureCard in English and Italian for every drawn wall of the rows’ changed IDs in 1500 and c. 1729; the six grades on each match the tile. Of the 154 changed wall–editions in the six rows, 28 are not drawn, 117 render event cards that link their pinned Italian Wikipedia revision, and 9 trimmed 1808 roof units render their unchanged parcel cards.",
+    "The 22 pinned Italian Wikipedia revisions cited by the rows’ events read in full (action=raw) on 30 November 2026. OpenStreetMap ways 815455017, 815854664, 817945568, 817945572, 818014661, 818383967 and 819204524 read from the API; an Overpass query for bell towers within 80 m of seven churches; English Wikipedia, Angelo San Raffaele, Venice, and Chorus Venezia, Chiesa di San Trovaso, read online.",
+    "`scripts/review-cameras.mjs` generateReviewGallery on a local release build of efe10217 in Chrome at 1280×800: the six rows’ 12 fixed district views, 59 closer views of the 24 changed churches in their treated editions and the next, and 10 further views of the Angelo Raffaele, the Carmini, Santa Sofia and San Rocco.",
+    "Gate on this branch: `npm run lint`, `npm run typecheck`, `npm test` (813 pass, 0 fail) and `npm run build` pass; `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/san-rocco-dome.spec.js e2e/ghetto-nuovo-frontage.spec.js e2e/dorsoduro-1846-surfaces.spec.js e2e/viewer.spec.js e2e/reconstruction.spec.js`: 50 passed."
+  ],
+  "bakeCorrections": [],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final re-check after I6 · Cannaregio (Claude)",
+    "date": "2026-11-30",
+    "note": {
+      "en": "Every change I6 made in Cannaregio 1500 holds: the 48 walls of twelve churches and towers match I6’s record, each date matches its pinned Italian Wikipedia revision, and each before-state follows its source. Santa Sofia’s and San Geremia’s bell towers keep their own carry-back unchanged beside their 9 m earlier churches, and the Scalzi and the Grisostomo tower leave their sites clear without hiding a neighbour. The fixed cameras show nothing new that is floating, doubled or anachronistic.",
+      "it": "Tutte le modifiche di I6 a Cannaregio 1500 reggono: i 48 muri di dodici chiese e campanili corrispondono al record di I6, ogni data corrisponde alla sua revisione fissata di Wikipedia in italiano e ogni stato precedente segue la sua fonte. I campanili di Santa Sofia e di San Geremia mantengono invariata la propria retrodatazione accanto alle chiese precedenti di 9 m, e gli Scalzi e il campanile di San Giovanni Grisostomo lasciano libero il loro sito senza nascondere edifici vicini. Le inquadrature fisse non mostrano nulla di nuovo che galleggi, sia doppio o anacronistico."
+    },
+    "record": "/reviews/district-audits/cannaregio-1500-independent-final-recheck-i6.json"
+  }
+}
