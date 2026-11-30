@@ -258,8 +258,8 @@
       "1500": "standin"
      },
      "earlier": {
-      "en": "In 1500 an earlier bell tower stood. Levi (1890, p. 36) says the first tower was pointed, as the view of 1500 then attributed to Dürer, de’ Barbari’s, shows, unlike the present one. No source gives its height or exact site, so its footprint, roof and appearance are graded D as well, and the generic roof stands in for its spire.",
-      "it": "Nel 1500 sorgeva un campanile precedente. Levi (1890, p. 36) dice che il primo campanile era a punta, come mostra la veduta del 1500 allora attribuita a Dürer, quella di de’ Barbari, a differenza di quello attuale. Nessuna fonte ne dà l’altezza o il sito preciso, perciò anche la sagoma, il tetto e l’aspetto hanno grado D, e il tetto generico sta al posto della sua cuspide."
+      "en": "In 1500 an earlier bell tower stood. Levi (1890, p. 36) says the first tower was pointed, as the view of 1500 then attributed to Dürer, de’ Barbari’s, shows, unlike the present one. No source gives its height or exact site, so its footprint, roof and appearance are graded D as well, and its spire is not drawn.",
+      "it": "Nel 1500 sorgeva un campanile precedente. Levi (1890, p. 36) dice che il primo campanile era a punta, come mostra la veduta del 1500 allora attribuita a Dürer, quella di de’ Barbari, a differenza di quello attuale. Nessuna fonte ne dà l’altezza o il sito preciso, perciò anche la sagoma, il tetto e l’aspetto hanno grado D, e la sua cuspide non è disegnata."
      },
      "sources": [
       "levi-1890",
@@ -635,6 +635,12 @@
    "earlier": {
     "en": "In this edition an earlier form of the church stood: Giorgio Massari raised its nave and built a windowed drum over its main chapel only in 1760–63.",
     "it": "In questa edizione sorgeva una forma precedente della chiesa: Giorgio Massari ne sopraelevò la navata e costruì un tiburio finestrato sulla cappella maggiore solo nel 1760–63."
+   },
+   "keep": {
+    "osm-1388037940-0405fc2f9fe0a4f2": {
+     "en": "The bell tower, which Levi (1890, p. 22) dates to the fourteenth century, is not part of the works of 1760–63, so it keeps its own carry-back.",
+     "it": "Il campanile, che Levi (1890, p. 22) data al XIV secolo, non fa parte dei lavori del 1760–63, perciò mantiene la propria retrodatazione."
+    }
    }
   },
   "carmini-chancel-rebuilt": {

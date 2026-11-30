@@ -1,7 +1,7 @@
 {
  "note": {
-  "en": "The citywide bell-tower rule of the I8 bake (.worktrees brief i8-list, “One citywide tower rule”), applied to every bell-tower feature from 1500 to 1913 and to the standing towers that 1997 and Today did not draw. A tower that still stands takes its walls from its own CTRN eaves record, or from OpenStreetMap where it has none, and is carried back only with persistence evidence. A tower that no longer stands, or whose earlier form differed, takes a printed height only where the source gives an eaves or shaft height; otherwise it stands in at height D. A printed overall height is never drawn as a full-width shaft. No tower takes a house roof: its top is flat at the eaves with the roof graded D, or a pyramidal cap where a source gives the tower as pointed with its overall height. No tower is drawn twice: an 1808 bell-tower parcel that a drawn tower outline overlaps is left out. parcels lists the 1808 bell-tower parcels with a source of their own; a tower parcel not listed is a placeholder at its storey estimate, graded D. outlines lists the modern outlines that are bell towers, with any edition text and grades of their own. volumes lists the standing towers that no modern outline draws, drawn on their 1808 parcel at their CTRN eaves in the editions given.",
-  "it": "La regola unica dei campanili dell’elaborazione I8, applicata a ogni campanile dal 1500 al 1913 e ai campanili ancora in piedi che il 1997 e l’oggi non disegnavano. Un campanile ancora in piedi prende i muri dal proprio record di gronda CTRN, o da OpenStreetMap se non ne ha, ed è riportato indietro solo con prove di permanenza. Un campanile scomparso, o la cui forma precedente era diversa, prende un’altezza stampata solo se la fonte dà una gronda o un’altezza della canna; altrimenti è una sagoma sostitutiva con altezza D. Un’altezza complessiva stampata non è mai disegnata come canna a piena larghezza. Nessun campanile ha un tetto da casa: la sommità è piana alla gronda con la copertura di grado D, o una cuspide piramidale dove una fonte dà il campanile a punta con la sua altezza complessiva. Nessun campanile è disegnato due volte: una particella del campanile del 1808 su cui cade la sagoma di un campanile disegnato è esclusa. parcels elenca le particelle dei campanili del 1808 con una fonte propria; una particella di campanile non elencata è provvisoria alla stima dei piani, con grado D. outlines elenca le sagome moderne che sono campanili, con testo e gradi propri per edizione. volumes elenca i campanili in piedi che nessuna sagoma moderna disegna, disegnati sulla particella del 1808 alla gronda CTRN nelle edizioni indicate."
+  "en": "The citywide bell-tower rule of the I8 bake (.worktrees brief i8-list, “One citywide tower rule”), applied to every bell-tower feature from 1500 to 1913 and to the standing towers that 1997 and Today did not draw. A tower that still stands takes its walls from its own CTRN eaves record, or from OpenStreetMap where it has none, and is carried back only with persistence evidence. A tower that no longer stands, or whose earlier form differed, takes a printed height only where the source gives an eaves or shaft height; otherwise it stands in at height D. A printed overall height is never drawn as a full-width shaft. No tower takes a house roof: its top is flat at the eaves with the roof graded D, or a pyramidal cap where a source gives the tower as pointed with its overall height. No tower is drawn twice: an 1808 bell-tower parcel that a drawn tower outline overlaps is left out. parcels lists the 1808 bell-tower parcels with a source of their own; a tower parcel not listed is a placeholder at its storey estimate, graded D. outlines lists the modern outlines that are bell towers, with any edition text and grades of their own. volumes lists the standing towers that no modern outline draws, drawn on their 1808 parcel at their CTRN eaves in the editions given. An outline’s osm gives the way version that the pinned extract of 15 November 2026 drew, with its tagged height, roof and lowest level: the walls stand at the tagged height less the tagged roof, and a tagged pyramidal roof is drawn above them where the tower is carried back as itself. height gives a printed height where no survey record measures the tower.",
+  "it": "La regola unica dei campanili dell’elaborazione I8, applicata a ogni campanile dal 1500 al 1913 e ai campanili ancora in piedi che il 1997 e l’oggi non disegnavano. Un campanile ancora in piedi prende i muri dal proprio record di gronda CTRN, o da OpenStreetMap se non ne ha, ed è riportato indietro solo con prove di permanenza. Un campanile scomparso, o la cui forma precedente era diversa, prende un’altezza stampata solo se la fonte dà una gronda o un’altezza della canna; altrimenti è una sagoma sostitutiva con altezza D. Un’altezza complessiva stampata non è mai disegnata come canna a piena larghezza. Nessun campanile ha un tetto da casa: la sommità è piana alla gronda con la copertura di grado D, o una cuspide piramidale dove una fonte dà il campanile a punta con la sua altezza complessiva. Nessun campanile è disegnato due volte: una particella del campanile del 1808 su cui cade la sagoma di un campanile disegnato è esclusa. parcels elenca le particelle dei campanili del 1808 con una fonte propria; una particella di campanile non elencata è provvisoria alla stima dei piani, con grado D. outlines elenca le sagome moderne che sono campanili, con testo e gradi propri per edizione. volumes elenca i campanili in piedi che nessuna sagoma moderna disegna, disegnati sulla particella del 1808 alla gronda CTRN nelle edizioni indicate. osm di una sagoma dà la versione della way che l’estrazione fissata del 15 novembre 2026 disegnava, con altezza, tetto e livello più basso indicati: i muri stanno all’altezza indicata meno il tetto, e un tetto a piramide indicato è disegnato sopra di essi dove il campanile è riportato indietro come tale. height dà un’altezza stampata dove nessun record del rilievo misura il campanile."
  },
  "sources": {
   "levi-1890": {
@@ -34,7 +34,10 @@
      }
     }
    },
-   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n87/mode/1up"
+   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n87/mode/1up",
+   "cites": [
+    "san-moise-rebuilt"
+   ]
   },
   "15912": {
    "name": {
@@ -165,14 +168,14 @@
     "en": "San Nicolò dei Mendicoli",
     "it": "San Nicolò dei Mendicoli"
    },
-   "height": 27,
+   "height": 26,
    "grades": {
     "height": "D"
    },
    "levi": 87,
    "note": {
-    "en": "Levi (1890, p. 87) describes the bell tower as a sturdy twelfth-century tower about 20 m high, and it still stands. OpenStreetMap tags its present outline 27 m high. Neither figure is the eaves and they disagree, so the walls stand at the OpenStreetMap height, the tower’s own in the editions that draw its outline, and the height is graded D.",
-    "it": "Levi (1890, p. 87) descrive il campanile come una robusta torre del XII secolo alta circa 20 m, ed è ancora in piedi. OpenStreetMap indica la sua sagoma attuale alta 27 m. Nessuno dei due valori è la gronda ed essi non concordano, perciò i muri stanno all’altezza di OpenStreetMap, la stessa del campanile nelle edizioni che ne disegnano la sagoma, e l’altezza ha grado D."
+    "en": "Levi (1890, p. 87) describes the bell tower as a sturdy twelfth-century tower about 20 m high, and it still stands. OpenStreetMap way 817945566 v1 tags its present outline 27 m high with a 1 m pyramidal roof, so its eaves stand at 26 m. Levi’s figure is an overall height and the two disagree, so the walls stand at the OpenStreetMap eaves, the tower’s own in the editions that draw its outline, and the height is graded D.",
+    "it": "Levi (1890, p. 87) descrive il campanile come una robusta torre del XII secolo alta circa 20 m, ed è ancora in piedi. La way 817945566 v1 di OpenStreetMap indica la sua sagoma attuale alta 27 m con un tetto a piramide di 1 m, perciò la sua gronda sta a 26 m. Il valore di Levi è un’altezza complessiva e i due non concordano, perciò i muri stanno alla gronda di OpenStreetMap, la stessa del campanile nelle edizioni che ne disegnano la sagoma, e l’altezza ha grado D."
    },
    "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n88/mode/1up",
    "heightSources": [
@@ -191,24 +194,107 @@
    "name": {
     "en": "Santa Maria della Misericordia",
     "it": "Santa Maria della Misericordia"
+   },
+   "osm": {
+    "way": 138802555,
+    "version": 2,
+    "height": 23.0,
+    "roofHeight": 2.0,
+    "roofShape": "pyramidal"
    }
   },
   "osm-1388037940-0405fc2f9fe0a4f2": {
    "name": {
     "en": "San Canciano",
     "it": "San Canciano"
+   },
+   "osm": {
+    "way": 162951037,
+    "version": 4,
+    "height": 30.0,
+    "roofHeight": 2.0,
+    "roofShape": "pyramidal"
+   },
+   "editions": {
+    "1500": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 22) describes the bell tower as a fourteenth-century tower about 21 m high, an overall height that disagrees with OpenStreetMap’s 30 m, so the height is graded D.",
+      "it": "Levi (1890, p. 22) descrive il campanile come una torre del XIV secolo alta circa 21 m, un’altezza complessiva che non concorda con i 30 m di OpenStreetMap, perciò l’altezza ha grado D."
+     }
+    },
+    "c1729": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 22) describes the bell tower as a fourteenth-century tower about 21 m high, an overall height that disagrees with OpenStreetMap’s 30 m, so the height is graded D.",
+      "it": "Levi (1890, p. 22) descrive il campanile come una torre del XIV secolo alta circa 21 m, un’altezza complessiva che non concorda con i 30 m di OpenStreetMap, perciò l’altezza ha grado D."
+     }
+    },
+    "1846": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 22) describes the bell tower as a fourteenth-century tower about 21 m high, an overall height that disagrees with OpenStreetMap’s 30 m, so the height is graded D.",
+      "it": "Levi (1890, p. 22) descrive il campanile come una torre del XIV secolo alta circa 21 m, un’altezza complessiva che non concorda con i 30 m di OpenStreetMap, perciò l’altezza ha grado D."
+     }
+    },
+    "c1863": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 22) describes the bell tower as a fourteenth-century tower about 21 m high, an overall height that disagrees with OpenStreetMap’s 30 m, so the height is graded D.",
+      "it": "Levi (1890, p. 22) descrive il campanile come una torre del XIV secolo alta circa 21 m, un’altezza complessiva che non concorda con i 30 m di OpenStreetMap, perciò l’altezza ha grado D."
+     }
+    },
+    "c1886": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 22) describes the bell tower as a fourteenth-century tower about 21 m high, an overall height that disagrees with OpenStreetMap’s 30 m, so the height is graded D.",
+      "it": "Levi (1890, p. 22) descrive il campanile come una torre del XIV secolo alta circa 21 m, un’altezza complessiva che non concorda con i 30 m di OpenStreetMap, perciò l’altezza ha grado D."
+     }
+    },
+    "1913": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 22) describes the bell tower as a fourteenth-century tower about 21 m high, an overall height that disagrees with OpenStreetMap’s 30 m, so the height is graded D.",
+      "it": "Levi (1890, p. 22) descrive il campanile come una torre del XIV secolo alta circa 21 m, un’altezza complessiva che non concorda con i 30 m di OpenStreetMap, perciò l’altezza ha grado D."
+     }
+    }
    }
   },
   "osm-1388042320-4dca5faee7e96da0": {
    "name": {
     "en": "the Gesuiti",
     "it": "i Gesuiti"
+   },
+   "osm": {
+    "way": 138804232,
+    "version": 2,
+    "height": 41.0,
+    "roofHeight": 2.0,
+    "roofShape": "pyramidal"
    }
   },
   "osm-1388423982-c5d66f61fa2e476d": {
    "name": {
     "en": "Santa Margherita",
     "it": "Santa Margherita"
+   },
+   "height": 14,
+   "levi": 70,
+   "note": {
+    "en": "Levi (1890, p. 70) says the bell tower, built in 1305, renewed in the first half of the seventeenth century and finished in 1647, was partly demolished in 1808, so that it is now only about 14 m high, about the height of the adjoining church, and serves as a dwelling; before, it was pointed, with four corner turrets. No survey record measures it, so the walls stand at Levi’s 14 m from the demolition of 1808 on, graded C.",
+    "it": "Levi (1890, p. 70) dice che il campanile, eretto nel 1305, rinnovato nella prima metà del Seicento e compiuto nel 1647, fu demolito in parte nel 1808, cosicché ora è alto soltanto circa 14 m, circa l’altezza della contigua chiesa, e serve da abitazione; prima era a punta, con quattro campaniletti angolari. Nessun record del rilievo lo misura, perciò i muri stanno ai 14 m di Levi dalla demolizione del 1808 in poi, di grado C."
    }
   },
   "osm-1388432942-13e83a38078f3014": {
@@ -233,12 +319,27 @@
    "name": {
     "en": "San Giovanni Grisostomo",
     "it": "San Giovanni Grisostomo"
-   }
+   },
+   "osm": {
+    "way": 162951036,
+    "version": 5,
+    "height": 22.1,
+    "roofHeight": 1.6,
+    "roofShape": "pyramidal"
+   },
+   "event": "san-giovanni-grisostomo-campanile-built"
   },
   "osm-1661389262-86318e5dd1a6d2c5": {
    "name": {
     "en": "San Salvador",
     "it": "San Salvador"
+   },
+   "osm": {
+    "way": 166138926,
+    "version": 4,
+    "height": 44.0,
+    "roofHeight": 2.0,
+    "roofShape": "pyramidal"
    }
   },
   "osm-176512880-ac545bc7724b5fd3": {
@@ -255,6 +356,35 @@
    "note": {
     "en": "Levi (1890, p. 103) gives San Simeon Profeta’s bell tower, a small tower with a lantern rebuilt several times, as about 23 m high, its overall height; CTRN record 2842265 measures this outline’s eaves. The 1808 register’s bell-tower parcel, 15929, beside it is the same tower and is not drawn.",
     "it": "Levi (1890, p. 103) dà il campanile di San Simeon Profeta, un campanile a torretta con feral più volte rifabbricato, alto circa 23 m, la sua altezza complessiva; il record CTRN 2842265 misura la gronda di questa sagoma. La particella del campanile del catasto del 1808 accanto, la 15929, è lo stesso campanile e non è disegnata."
+   },
+   "editions": {
+    "1500": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "No source dates the rebuildings, so the measured height is not established for this edition and is graded D.",
+      "it": "Nessuna fonte data le rifabbriche, perciò l’altezza misurata non è accertata per questa edizione e ha grado D."
+     }
+    },
+    "c1729": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "No source dates the rebuildings, so the measured height is not established for this edition and is graded D.",
+      "it": "Nessuna fonte data le rifabbriche, perciò l’altezza misurata non è accertata per questa edizione e ha grado D."
+     }
+    },
+    "1846": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "No source dates the rebuildings, so the measured height is not established for this edition and is graded D.",
+      "it": "Nessuna fonte data le rifabbriche, perciò l’altezza misurata non è accertata per questa edizione e ha grado D."
+     }
+    }
    }
   },
   "osm-19269730-7d6feb2a0cfe350b": {
@@ -267,6 +397,13 @@
    "name": {
     "en": "San Zaccaria",
     "it": "San Zaccaria"
+   },
+   "osm": {
+    "way": 138804526,
+    "version": 6,
+    "height": 24.0,
+    "roofHeight": 2.0,
+    "roofShape": "pyramidal"
    }
   },
   "osm-20658830-2f13b6c0f723ed73": {
@@ -278,7 +415,8 @@
     "c1729": {
      "grades": {
       "height": "D",
-      "appearance": "D"
+      "appearance": "D",
+      "roof": "D"
      },
      "note": {
       "en": "The pinned revision of the church’s article says that before an undated reduction the tower had two orders of pilasters, a bell chamber and a spire, and Levi (1890, p. 104) describes it in 1890 as a thirteenth-century turret a little over 18 m high. The reduction is undated, so before Levi’s account the tower’s height, top and appearance are unknown: the present outline stands in at its present height, with height, roof and appearance graded D.",
@@ -288,7 +426,8 @@
     "1846": {
      "grades": {
       "height": "D",
-      "appearance": "D"
+      "appearance": "D",
+      "roof": "D"
      },
      "note": {
       "en": "The pinned revision of the church’s article says that before an undated reduction the tower had two orders of pilasters, a bell chamber and a spire, and Levi (1890, p. 104) describes it in 1890 as a thirteenth-century turret a little over 18 m high. The reduction is undated, so before Levi’s account the tower’s height, top and appearance are unknown: the present outline stands in at its present height, with height, roof and appearance graded D.",
@@ -298,7 +437,8 @@
     "c1863": {
      "grades": {
       "height": "D",
-      "appearance": "D"
+      "appearance": "D",
+      "roof": "D"
      },
      "note": {
       "en": "The pinned revision of the church’s article says that before an undated reduction the tower had two orders of pilasters, a bell chamber and a spire, and Levi (1890, p. 104) describes it in 1890 as a thirteenth-century turret a little over 18 m high. The reduction is undated, so before Levi’s account the tower’s height, top and appearance are unknown: the present outline stands in at its present height, with height, roof and appearance graded D.",
@@ -308,7 +448,8 @@
     "c1886": {
      "grades": {
       "height": "D",
-      "appearance": "D"
+      "appearance": "D",
+      "roof": "D"
      },
      "note": {
       "en": "The pinned revision of the church’s article says that before an undated reduction the tower had two orders of pilasters, a bell chamber and a spire, and Levi (1890, p. 104) describes it in 1890 as a thirteenth-century turret a little over 18 m high. The reduction is undated, so before Levi’s account the tower’s height, top and appearance are unknown: the present outline stands in at its present height, with height, roof and appearance graded D.",
@@ -321,6 +462,13 @@
       "it": "Levi (1890, p. 104) descrive il campanile nel 1890 come un torriotto del XIII secolo alto poco più di 18 metri, ridimensionato rispetto alla forma precedente in una data che le fonti non danno, perciò dal suo resoconto se ne riporta indietro l’altezza attuale."
      }
     }
+   },
+   "osm": {
+    "way": 162227292,
+    "version": 3,
+    "height": 20.0,
+    "roofHeight": 2.0,
+    "roofShape": "pyramidal"
    }
   },
   "osm-23758210-03849a2de467bf7d": {
@@ -335,16 +483,56 @@
     "it": "l’Angelo Raffaele"
    }
   },
+  "osm-3978244592-6130e9187370a4aa": {
+   "name": {
+    "en": "San Giorgio Maggiore",
+    "it": "San Giorgio Maggiore"
+   },
+   "editions": {
+    "1500": {
+     "note": {
+      "en": "Levi (1890) describes the earlier tower as tall and pointed; its spire is not drawn, and the present parts stand in for it with flat tops.",
+      "it": "Levi (1890) descrive la torre precedente come alta e a punta; la sua cuspide non è disegnata, e le parti attuali la sostituiscono con sommità piane."
+     }
+    },
+    "c1729": {
+     "note": {
+      "en": "Levi (1890) describes the earlier tower as tall and pointed; its spire is not drawn, and the present parts stand in for it with flat tops.",
+      "it": "Levi (1890) descrive la torre precedente come alta e a punta; la sua cuspide non è disegnata, e le parti attuali la sostituiscono con sommità piane."
+     }
+    }
+   },
+   "osm": {
+    "way": 397824459,
+    "version": 7,
+    "height": 71.0,
+    "roofHeight": 14.0,
+    "roofShape": "pyramidal",
+    "minHeight": 51.0
+   }
+  },
   "osm-4101059602-c39ff7ebe8f23baa": {
    "name": {
     "en": "San Francesco di Paola",
     "it": "San Francesco di Paola"
+   },
+   "osm": {
+    "way": 410105960,
+    "version": 4,
+    "height": 24.0,
+    "roofHeight": 2.0,
+    "roofShape": "pyramidal"
    }
   },
   "osm-4308969490-7e4b023a247566f0": {
    "name": {
     "en": "Sant’Antonin",
     "it": "Sant’Antonin"
+   },
+   "osm": {
+    "way": 814626838,
+    "version": 1,
+    "height": 30.0
    }
   },
   "osm-4381631090-1756d37f46364c4a": {
@@ -358,8 +546,8 @@
       "height": "D"
      },
      "note": {
-      "en": "Levi (1890, p. 87) describes the bell tower as a sturdy twelfth-century tower about 20 m high, and it still stands. OpenStreetMap tags its present outline 27 m high. Neither figure is the eaves and they disagree, so the walls stand at the OpenStreetMap height, the tower’s own in the editions that draw its outline, and the height is graded D.",
-      "it": "Levi (1890, p. 87) descrive il campanile come una robusta torre del XII secolo alta circa 20 m, ed è ancora in piedi. OpenStreetMap indica la sua sagoma attuale alta 27 m. Nessuno dei due valori è la gronda ed essi non concordano, perciò i muri stanno all’altezza di OpenStreetMap, la stessa del campanile nelle edizioni che ne disegnano la sagoma, e l’altezza ha grado D."
+      "en": "Levi (1890, p. 87) describes the bell tower as a sturdy twelfth-century tower about 20 m high, an overall height that disagrees with OpenStreetMap’s 27 m, so the height is graded D.",
+      "it": "Levi (1890, p. 87) descrive il campanile come una robusta torre del XII secolo alta circa 20 m, un’altezza complessiva che non concorda con i 27 m di OpenStreetMap, perciò l’altezza ha grado D."
      }
     },
     "c1863": {
@@ -367,8 +555,8 @@
       "height": "D"
      },
      "note": {
-      "en": "Levi (1890, p. 87) describes the bell tower as a sturdy twelfth-century tower about 20 m high, and it still stands. OpenStreetMap tags its present outline 27 m high. Neither figure is the eaves and they disagree, so the walls stand at the OpenStreetMap height, the tower’s own in the editions that draw its outline, and the height is graded D.",
-      "it": "Levi (1890, p. 87) descrive il campanile come una robusta torre del XII secolo alta circa 20 m, ed è ancora in piedi. OpenStreetMap indica la sua sagoma attuale alta 27 m. Nessuno dei due valori è la gronda ed essi non concordano, perciò i muri stanno all’altezza di OpenStreetMap, la stessa del campanile nelle edizioni che ne disegnano la sagoma, e l’altezza ha grado D."
+      "en": "Levi (1890, p. 87) describes the bell tower as a sturdy twelfth-century tower about 20 m high, an overall height that disagrees with OpenStreetMap’s 27 m, so the height is graded D.",
+      "it": "Levi (1890, p. 87) descrive il campanile come una robusta torre del XII secolo alta circa 20 m, un’altezza complessiva che non concorda con i 27 m di OpenStreetMap, perciò l’altezza ha grado D."
      }
     },
     "c1886": {
@@ -376,8 +564,8 @@
       "height": "D"
      },
      "note": {
-      "en": "Levi (1890, p. 87) describes the bell tower as a sturdy twelfth-century tower about 20 m high, and it still stands. OpenStreetMap tags its present outline 27 m high. Neither figure is the eaves and they disagree, so the walls stand at the OpenStreetMap height, the tower’s own in the editions that draw its outline, and the height is graded D.",
-      "it": "Levi (1890, p. 87) descrive il campanile come una robusta torre del XII secolo alta circa 20 m, ed è ancora in piedi. OpenStreetMap indica la sua sagoma attuale alta 27 m. Nessuno dei due valori è la gronda ed essi non concordano, perciò i muri stanno all’altezza di OpenStreetMap, la stessa del campanile nelle edizioni che ne disegnano la sagoma, e l’altezza ha grado D."
+      "en": "Levi (1890, p. 87) describes the bell tower as a sturdy twelfth-century tower about 20 m high, an overall height that disagrees with OpenStreetMap’s 27 m, so the height is graded D.",
+      "it": "Levi (1890, p. 87) descrive il campanile come una robusta torre del XII secolo alta circa 20 m, un’altezza complessiva che non concorda con i 27 m di OpenStreetMap, perciò l’altezza ha grado D."
      }
     },
     "1913": {
@@ -385,16 +573,30 @@
       "height": "D"
      },
      "note": {
-      "en": "Levi (1890, p. 87) describes the bell tower as a sturdy twelfth-century tower about 20 m high, and it still stands. OpenStreetMap tags its present outline 27 m high. Neither figure is the eaves and they disagree, so the walls stand at the OpenStreetMap height, the tower’s own in the editions that draw its outline, and the height is graded D.",
-      "it": "Levi (1890, p. 87) descrive il campanile come una robusta torre del XII secolo alta circa 20 m, ed è ancora in piedi. OpenStreetMap indica la sua sagoma attuale alta 27 m. Nessuno dei due valori è la gronda ed essi non concordano, perciò i muri stanno all’altezza di OpenStreetMap, la stessa del campanile nelle edizioni che ne disegnano la sagoma, e l’altezza ha grado D."
+      "en": "Levi (1890, p. 87) describes the bell tower as a sturdy twelfth-century tower about 20 m high, an overall height that disagrees with OpenStreetMap’s 27 m, so the height is graded D.",
+      "it": "Levi (1890, p. 87) descrive il campanile come una robusta torre del XII secolo alta circa 20 m, un’altezza complessiva che non concorda con i 27 m di OpenStreetMap, perciò l’altezza ha grado D."
      }
     }
+   },
+   "osm": {
+    "way": 817945566,
+    "version": 1,
+    "height": 27.0,
+    "roofHeight": 1.0,
+    "roofShape": "pyramidal"
    }
   },
   "osm-4500894290-dcb88ae348b76441": {
    "name": {
     "en": "San Giacomo dall’Orio",
     "it": "San Giacomo dall’Orio"
+   },
+   "osm": {
+    "way": 815803981,
+    "version": 1,
+    "height": 32.0,
+    "roofHeight": 2.0,
+    "roofShape": "pyramidal"
    }
   },
   "osm-66393180-0394c13b690598e2": {
@@ -403,10 +605,38 @@
     "it": "San Giacomo dall’Orio"
    }
   },
+  "osm-7772233822-b93d68e722cba9d2": {
+   "name": {
+    "en": "San Giorgio Maggiore",
+    "it": "San Giorgio Maggiore"
+   },
+   "editions": {
+    "1500": {
+     "note": {
+      "en": "Levi (1890) describes the earlier tower as tall and pointed; its spire is not drawn, and the present parts stand in for it with flat tops.",
+      "it": "Levi (1890) descrive la torre precedente come alta e a punta; la sua cuspide non è disegnata, e le parti attuali la sostituiscono con sommità piane."
+     }
+    },
+    "c1729": {
+     "note": {
+      "en": "Levi (1890) describes the earlier tower as tall and pointed; its spire is not drawn, and the present parts stand in for it with flat tops.",
+      "it": "Levi (1890) descrive la torre precedente come alta e a punta; la sua cuspide non è disegnata, e le parti attuali la sostituiscono con sommità piane."
+     }
+    }
+   }
+  },
   "osm-8128696272-66a6348f946c8a96": {
    "name": {
     "en": "Santo Stefano",
     "it": "Santo Stefano"
+   },
+   "osm": {
+    "way": 812869627,
+    "version": 1,
+    "height": 50.0,
+    "roofHeight": 2.0,
+    "roofShape": "pyramidal",
+    "minHeight": 42.0
    }
   },
   "osm-8132287572-820383332f505224": {
@@ -423,48 +653,109 @@
    "note": {
     "en": "OpenStreetMap way 813478300, read on 30 November 2026, tags this part 32 m high with an 8 m pyramidal roof, a tag the atlas’s pinned extract does not carry, so the cap is not drawn.",
     "it": "La way 813478300 di OpenStreetMap, letta il 30 novembre 2026, indica questa parte alta 32 m con un tetto a piramide di 8 m, un attributo che l’estrazione fissata dell’atlante non contiene, perciò la cuspide non è disegnata."
+   },
+   "osm": {
+    "way": 813478300,
+    "version": 4,
+    "height": 32.0,
+    "roofHeight": 8.0,
+    "roofShape": "pyramidal"
    }
   },
   "osm-8148715072-00bd6c47ff5b96f4": {
    "name": {
     "en": "San Francesco della Vigna",
     "it": "San Francesco della Vigna"
+   },
+   "osm": {
+    "way": 814871507,
+    "version": 1,
+    "height": 75.0,
+    "roofHeight": 17.0,
+    "roofShape": "pyramidal",
+    "minHeight": 52.0
    }
   },
   "osm-8149363962-cec2b5c6b68a35b6": {
    "name": {
     "en": "San Pietro di Castello",
     "it": "San Pietro di Castello"
+   },
+   "osm": {
+    "way": 814936396,
+    "version": 1,
+    "height": 46.5,
+    "roofHeight": 1.5,
+    "roofShape": "pyramidal",
+    "minHeight": 40.0
    }
   },
   "osm-8154422202-d4c62db875f9a624": {
    "name": {
     "en": "the Frari",
     "it": "i Frari"
+   },
+   "osm": {
+    "way": 815442220,
+    "version": 1,
+    "height": 61.0,
+    "roofHeight": 1.0,
+    "roofShape": "pyramidal",
+    "minHeight": 55.0
    }
   },
   "osm-8156214902-98e771def32ff67f": {
    "name": {
     "en": "Sant’Aponal",
     "it": "Sant’Aponal"
+   },
+   "osm": {
+    "way": 815621490,
+    "version": 1,
+    "height": 34.0,
+    "roofHeight": 2.0,
+    "roofShape": "pyramidal"
    }
   },
   "osm-8158546582-c18749b537517295": {
    "name": {
     "en": "San Geremia",
     "it": "San Geremia"
+   },
+   "osm": {
+    "way": 815854658,
+    "version": 1,
+    "height": 48.0,
+    "roofHeight": 2.0,
+    "roofShape": "pyramidal",
+    "minHeight": 43.0
    }
   },
   "osm-8159542892-625d829f779bb33b": {
    "name": {
     "en": "the Madonna dell’Orto",
     "it": "la Madonna dell’Orto"
+   },
+   "osm": {
+    "way": 815954289,
+    "version": 1,
+    "height": 55.0,
+    "roofHeight": 5.0,
+    "roofShape": "dome",
+    "minHeight": 46.0
    }
   },
   "osm-8166372842-9cd9f51fe56ae781": {
    "name": {
     "en": "San Giobbe",
     "it": "San Giobbe"
+   },
+   "osm": {
+    "way": 816637284,
+    "version": 2,
+    "height": 30.0,
+    "roofHeight": 2.0,
+    "roofShape": "pyramidal"
    }
   },
   "osm-8180401322-029202a202400220": {
@@ -474,7 +765,15 @@
    },
    "models": [
     "1846"
-   ]
+   ],
+   "osm": {
+    "way": 818040132,
+    "version": 1,
+    "height": 46.0,
+    "roofHeight": 2.0,
+    "roofShape": "pyramidal",
+    "minHeight": 40.0
+   }
   },
   "osm-8183839752-b69c2c595f5e1506": {
    "name": {
@@ -484,18 +783,42 @@
    "note": {
     "en": "OpenStreetMap way 818383975, read on 30 November 2026, tags this part 36 m high with a 2 m pyramidal roof, a tag the atlas’s pinned extract does not carry, so the cap is not drawn.",
     "it": "La way 818383975 di OpenStreetMap, letta il 30 novembre 2026, indica questa parte alta 36 m con un tetto a piramide di 2 m, un attributo che l’estrazione fissata dell’atlante non contiene, perciò la cuspide non è disegnata."
+   },
+   "osm": {
+    "way": 818383975,
+    "version": 1,
+    "height": 36.0,
+    "roofHeight": 2.0,
+    "roofShape": "pyramidal",
+    "minHeight": 31.0
    }
   },
   "osm-8194664252-4d567bdc86541b55": {
    "name": {
     "en": "Santi Apostoli",
     "it": "Santi Apostoli"
+   },
+   "osm": {
+    "way": 819466425,
+    "version": 2,
+    "height": 51.0,
+    "roofHeight": 5.0,
+    "roofShape": "pyramidal",
+    "minHeight": 42.0
    }
   },
   "osm-8201732402-19e65abfd80be860": {
    "name": {
     "en": "San Giuseppe di Castello",
     "it": "San Giuseppe di Castello"
+   },
+   "osm": {
+    "way": 820173240,
+    "version": 1,
+    "height": 34.0,
+    "roofHeight": 3.0,
+    "roofShape": "pyramidal",
+    "minHeight": 27.0
    }
   }
  },

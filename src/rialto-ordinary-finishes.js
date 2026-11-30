@@ -24,6 +24,8 @@ const nonHouseWalls = new Set([
   'osm-1388006700-23c82af9fe860342', 'osm-1388006700-514d81f0c66d720e',
   'osm-1388006700-7693dc95c7ec6d5b', 'osm-1388006700-df78b5f6d1228953',
   'osm-19270180-df9239d4917c6bc9', 'osm-23733090-115d95f6213eccdd',
+  // San Giovanni Grisostomo's bell tower (data/period-city/bell-towers.json)
+  'osm-1629510362-14bba8ce62308626',
   // Fabbriche Nuove, Fabbriche Vecchie and Palazzo dei Camerlenghi
   'osm-19269730-0e239830214b33d2', 'osm-19269990-4f68ea29cf443768', 'osm-19269990-0f41ec2fda59daaa',
   // Palazzo Bembo and Teatro Malibran

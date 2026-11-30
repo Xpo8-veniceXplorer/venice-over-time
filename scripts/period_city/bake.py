@@ -244,6 +244,9 @@ TOWER_SHARED = {'BOTTEGA'}
 # A tower parcel this close to a drawn bell-tower outline is the same tower, offset by the registration of the 1808 outline.
 TOWER_TOUCH = 1
 FLAT_TOP = {'flat_cap': True, 'gable_across_rise': 0}
+# The roof shapes that OpenStreetMap tags on bell towers, in words.
+TOWER_ROOFS = {'pyramidal': ('pyramidal', 'a piramide'), 'dome': ('domed', 'a cupola'), 'onion': ('onion', 'a cipolla'),
+               'gabled': ('gabled', 'a due falde'), 'hipped': ('hipped', 'a padiglione')}
 
 
 def church_entry(site, identifier, edition):
@@ -324,8 +327,11 @@ def tower_record(gid, edition, height, sources, events, volume=False):
     it.append('I muri sono semplici, e le tipologie abitative non descrivono un campanile, perciò l’aspetto ha grado D.')
     grades_.update(state.get('grades', {}))
     sources.update(roof=levi or ['epfl-1808'], appearance=['epfl-1808'])
-    if dated:
-        sources['date'] = sorted({*sources.get('date', []), *dated})
+    # A dated source that the card cites without its event dating the tower, such as San Moisè's raising.
+    cited = [EVENT_REFERENCE + event_id for event_id in entry.get('cites', [])]
+    events.extend(entry.get('cites', []))
+    if dated or cited:
+        sources['date'] = sorted({*sources.get('date', []), *dated, *cited})
     return round(height, 2), grades_, {'en': ' '.join(en), 'it': ' '.join(it)}, sources, drawing
 
 
@@ -364,7 +370,12 @@ def cite_tagged_roofs(evidence):
         way_id = way_source(part)
         evidence.cite(way_id, f'OpenStreetMap · way {part["way"]} v{part["version"]}',
                       f'https://www.openstreetmap.org/way/{part["way"]}/history/{part["version"]}')
-    for identifier, source in {**TAGGED_ROOFS['sources'], **CHURCH_REBUILDS['sources']}.items():
+    # The way versions that the pinned extract drew for the bell-tower outlines (bell-towers.json, outlines).
+    for row in TOWER_OUTLINES.values():
+        if 'osm' in row:
+            evidence.cite(way_source(row['osm']), f'OpenStreetMap · way {row["osm"]["way"]} v{row["osm"]["version"]}',
+                          f'https://www.openstreetmap.org/way/{row["osm"]["way"]}/history/{row["osm"]["version"]}')
+    for identifier, source in {**TAGGED_ROOFS['sources'], **CHURCH_REBUILDS['sources'], **BELL_TOWERS['sources']}.items():
         evidence.cite(identifier, source['title'], source['url'])
 
 
@@ -1569,45 +1580,90 @@ class Carryback:
         return dict(changes, evidence_id=self.evidence.amended(changes['evidence_id'], addition), footprint_grade='D')
 
     def tower_outline(self, identifier, edition, changes, height):
-        """A bell-tower outline carried back or standing in, under the citywide tower rule (bell-towers.json). Its top
-        is flat at its height, with the roof D and a roof row that says so, unless its way tags a roof of its own. A tower
-        without a measured or tagged height is a placeholder, graded D. The outline's own text and edition grades apply."""
-        evidence = self.evidence
+        """A bell-tower outline carried back or standing in, under the citywide tower rule (bell-towers.json).
+        - Height: where its pinned way tags a roof, the walls stand at the tagged height less the roof; a printed height
+          stands where no survey record measures the tower (Santa Maria Margherita); a tower without a measured, tagged
+          or printed height is a placeholder (D).
+        - Top: a tagged pyramidal roof rises above the eaves where the tower is carried back as itself (roof C);
+          otherwise the walls end flat, with the roof D and a roof row that says so.
+        - The outline's own text, edition grades and dated event apply."""
+        evidence, context = self.evidence, self.context
         row = TOWER_OUTLINES[identifier]
         own = row.get('editions', {}).get(ERAS[edition], {})
         record = evidence.records[changes['evidence_id']]
+        sources = {attribute: list(values) for attribute, values in record['sources'].items()}
         en, it = [record['note']['en']], [record['note']['it']]
         for text in (row.get('note'), own.get('note')):
             if text:
                 en.append(text['en'])
                 it.append(text['it'])
         update = dict(own.get('grades', {}))
-        method = changes.get('height_method')
-        if method in MEDIANS:
+        changes, notes = dict(changes), dict(record.get('notes') or {})
+        method, tagged = changes.get('height_method'), row.get('osm')
+        cap = None
+        if 'height' in row:
+            height = row['height']
+            update.setdefault('height', 'C')
+            sources['height'] = [evidence.source('levi-1890')]
+        elif tagged and method in ('osm-height', 'osm-render-height') and abs(height - tagged['height']) < 0.01 and \
+                'roofHeight' in tagged:
+            way = evidence.source(way_source(tagged))
+            sources['height'] = sorted({*sources['height'], way})
+            sources['roof'] = sorted({*sources['roof'], way})
+            eaves = round(tagged['height'] - tagged['roofHeight'], 2)
+            shape_en, shape_it = TOWER_ROOFS.get(tagged['roofShape'], (tagged['roofShape'], tagged['roofShape']))
+            en.append(f'OpenStreetMap way {tagged["way"]} v{tagged["version"]} tags this tower {tagged["height"]:g} m high with a {tagged["roofHeight"]:g} m {shape_en} roof, so the walls stand at the eaves, {eaves:g} m.')
+            it.append(f'La way {tagged["way"]} v{tagged["version"]} di OpenStreetMap indica questo campanile alto {comma(tagged["height"])} m con un tetto {shape_it} di {comma(tagged["roofHeight"])} m, perciò i muri stanno alla gronda, {comma(eaves)} m.')
+            if 'minHeight' in tagged:
+                en.append(f'The way maps the upper part of the tower, from {tagged["minHeight"]:g} m; no other outline draws the shaft below it, so this outline stands for the whole tower.')
+                it.append(f'La way disegna la parte superiore del campanile, da {comma(tagged["minHeight"])} m; nessun’altra sagoma disegna la canna sottostante, perciò questa sagoma rappresenta l’intero campanile.')
+            height = eaves
+            # The tagged cap belongs to the tower as it stands; a stand-in for an earlier form or a D roof leaves it out.
+            if tagged['roofShape'] == 'pyramidal' and changes.get('height_source') != EVENT_SOURCE and update.get('roof') != 'D' \
+                    and changes.get('height_grade') != 'D':
+                cap = tagged['roofHeight']
+        elif method in MEDIANS:
             update['height'] = 'D'
             en.append('No survey record or tag gives this tower’s height, so it stands at the median surveyed eaves of towers as a placeholder, graded D.')
             it.append('Nessun record del rilievo né attributo dà l’altezza di questo campanile, perciò sta alla mediana delle gronde rilevate dei campanili come valore provvisorio, di grado D.')
         elif method in ('osm-height', 'osm-render-height'):
             en.append('OpenStreetMap gives a tower’s overall height, which can run to the top of its cap or spire, so the flat top may stand above the eaves.')
             it.append('OpenStreetMap dà l’altezza complessiva di un campanile, che può arrivare alla sommità della cuspide, perciò la sommità piana può stare sopra la gronda.')
-        changes, notes = dict(changes), record.get('notes')
-        if not any(key in changes for key in ('roof_rise', 'taper_rise')):
+        if cap:
+            update['roof'] = 'C'
+            notes['roof'] = {
+                'en': f'The tagged pyramidal roof rises {cap:g} m above the eaves; it is carried back with the tower, on the assumption that it persisted, so the roof is graded C.',
+                'it': f'Il tetto a piramide indicato sale di {comma(cap)} m sopra la gronda; è riportato indietro con il campanile, nell’ipotesi che sia rimasto, perciò la copertura ha grado C.'}
+            changes.update(taper_rise=cap)
+            changes.pop('gable_across_rise', None)
+            self.capless[identifier].add(edition)
+        elif not any(key in changes for key in ('roof_rise', 'taper_rise')):
             update['roof'] = 'D'
-            notes = dict(notes or {}, roof={
+            notes['roof'] = {
                 'en': 'The tower’s cap or spire is not drawn: the walls end flat at their height, so the roof is graded D.',
-                'it': 'La cuspide o la copertura del campanile non è disegnata: i muri finiscono piani alla loro altezza, perciò la copertura ha grado D.'})
+                'it': 'La cuspide o la copertura del campanile non è disegnata: i muri finiscono piani alla loro altezza, perciò la copertura ha grado D.'}
             changes['gable_across_rise'] = 0
             self.capless[identifier].add(edition)
+        # The tower's own dated construction, after it (San Giovanni Grisostomo's, completed in 1590).
+        if 'event' in row and edition in context.slots(row['event'], 'after'):
+            event = context.events[row['event']]
+            evidence.event(event)
+            span = str(event['earliest']) if event['earliest'] == event['latest'] else f'{event["earliest"]}–{event["latest"]}'
+            en.append(f'{event["title"]["en"]} ({span}) dates the tower.')
+            it.append(f'{event["title"]["it"]} ({span}) data il campanile.')
+            sources['date'] = sorted({*sources['date'], EVENT_REFERENCE + row['event']})
+            changes['event_ids'] = ','.join(sorted({*filter(None, str(changes.get('event_ids') or '').split(',')), row['event']}))
+            update['date'] = event['dateGrade']
         # Every D grade is named on the card: a stand-in's appearance that its entry grades D without saying so.
         if {**changes, **{f'{a}_grade': g for a, g in update.items()}}.get('appearance_grade') == 'D' and \
-                'appearance' not in ' '.join(en) and 'appearance' not in (notes or {}):
-            notes = dict(notes or {}, appearance={
+                'appearance' not in ' '.join(en) and 'appearance' not in notes:
+            notes['appearance'] = {
                 'en': 'No source describes the tower’s surfaces in this edition, so the appearance is graded D.',
-                'it': 'Nessuna fonte descrive le superfici del campanile in questa edizione, perciò l’aspetto ha grado D.'})
+                'it': 'Nessuna fonte descrive le superfici del campanile in questa edizione, perciò l’aspetto ha grado D.'}
         key = evidence.registered(changes['evidence_id'].rstrip('0123456789'), record['kind'],
-                                  {'en': ' '.join(en), 'it': ' '.join(it)}, record['sources'], notes)
+                                  {'en': ' '.join(en), 'it': ' '.join(it)}, sources, notes or None)
         changes.update(evidence_id=key, **{f'{attribute}_grade': grade for attribute, grade in update.items()})
-        return changes, height
+        return changes, round(height, 2)
 
     def tower_outlines(self, plan, editions):
         """Apply the citywide tower rule to the bell-tower outlines that the plan carries back or stands in, in the given
@@ -2172,7 +2228,7 @@ def integrate_parcels(buildings, periods, context, carryback, masks, omitted, be
             } if remnant else note
             if remnant:
                 dropped['remnant'].add(identifier)
-            key = evidence.key('t', 'tower', text, sources) if gid in context.towers else evidence.key('p', 'parcel', text, sources)
+            key = evidence.key('w', 'tower', text, sources) if gid in context.towers else evidence.key('p', 'parcel', text, sources)
             for part in parts:
                 building(first, last, part, height, tone(identifier), identifier, part.representative_point(),
                          base=props.get('base', 0), wall_decimals=7, evidence_id=key, **common, **dated)
@@ -2393,7 +2449,7 @@ def integrate_blocks(buildings, periods, context, carryback, masks, omitted, bes
                 unit_grades = {attribute: value for attribute, value in changes.items() if attribute.endswith('_grade')}
                 method = {'height_method': changes['height_method']}
             else:
-                key = evidence.key('t' if tower else 'b', 'tower' if tower else 'block-group' if group else 'block', note, sources)
+                key = evidence.key('w' if tower else 'b', 'tower' if tower else 'block-group' if group else 'block', note, sources)
                 unit_grades = grades(props['grades'], **changed)
             lon, lat = context.geographic(*geometry.centroid.coords[0])
             common = dict(height_source=BLOCK_SOURCE, evidence_id=key, ridge_deg=ridge_bearing(lon, lat, props['ridge_deg']),

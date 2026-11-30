@@ -41,7 +41,10 @@ function spireHeights(features) {
     }, 0) !== 0)).sort((a, b) => a.tags.base - b.tags.base)
   // At z12 and z13 the grid can collapse the narrowest rings. Carry the
   // smallest surviving footprint up to the apex without widening any ring.
-  return new Map(tiers.map((tier, i) => [tier, tiers[i + 1]?.tags.base ?? tier.tags.spire_apex]))
+  // Each spire and dated run stacks on its own: a tile can hold several towers.
+  const spires = Map.groupBy(tiers, tier => [tier.tags.building_id, tier.tags.first, tier.tags.last].join('|'))
+  return new Map([...spires.values()].flatMap(stack =>
+    stack.map((tier, i) => [tier, stack[i + 1]?.tags.base ?? tier.tags.spire_apex])))
 }
 
 try {

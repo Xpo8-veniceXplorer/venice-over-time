@@ -629,10 +629,10 @@ def tower_volumes(evidence, pipelines, carryback):
             height, grades, note, sources, drawing = bake.tower_record(gid, edition, 0, sources, dated, volume=True)
             for event_id in dated:
                 evidence.event(pipelines.events[event_id])
-            key = evidence.key('t', 'tower', note, sources)
+            key = evidence.key('w', 'tower', note, sources)
             values = dict(height=height, evidence_id=key, drawing=drawing,
                           **{f'{attribute}_grade': grades.get(attribute, 'C') for attribute in bake.ATTRIBUTES},
-                          **({'event_ids': ','.join(dated)} if dated else {}))
+                          **({'event_ids': bake.TOWERS[gid]['event']} if 'event' in bake.TOWERS[gid] else {}))
             if runs and runs[-1][1] == edition - 1 and runs[-1][2] == values:
                 runs[-1][1] = edition
             else:
@@ -646,6 +646,38 @@ def tower_volumes(evidence, pipelines, carryback):
                 building(first, last, part, height, bake.tone(gid), f'campanile-epfl1808-{gid}', part.representative_point(),
                          wall_decimals=8, facade_type='none', height_source='arpav-ctrn-edifici',
                          height_source_id=survey['record'], **drawing, **values)
+
+
+# The stepped overview of a bell tower's pyramidal cap, as for the San Giorgio spire: the roof mesh draws the cap from
+# zoom 15, and these tiers stand in for it below (src/city-style.js, city-spire-overview). The colour is a neutral roof
+# tone, since no source gives a cap's covering (appearance D).
+SPIRE_SCALES = (1, 0.80, 0.60, 0.42, 0.29)
+SPIRE_COLOUR = '#8a7d70'
+SPIRE_TAGS = ('first', 'last', 'tone', 'building_id', 'building_lon', 'building_lat', 'height_source', 'evidence_id',
+              'position_grade', 'footprint_grade', 'height_grade', 'roof_grade', 'appearance_grade', 'date_grade', 'event_ids')
+
+
+def tower_spires(evidence):
+    """Overview tiers for the bell towers whose cap the citywide tower rule draws (data/period-city/bell-towers.json)."""
+    towers = set(bake.TOWER_OUTLINES)
+    spires = []
+    for item in buildings:
+        props = item['properties']
+        identifier = props['building_id']
+        if props['tier'] != 'wall' or 'taper_rise' not in props or 'taper_colour' in props or \
+                props.get('height_source') == SAN_GIORGIO_MODEL or \
+                not (identifier in towers or evidence.records.get(props.get('evidence_id'), {}).get('kind') == 'tower'):
+            continue
+        footprint = project(make_valid(shape(item['geometry'])))
+        seat, rise = props['height'], props['taper_rise']
+        tags = {key: props[key] for key in SPIRE_TAGS if key in props}
+        for i, scale in enumerate(SPIRE_SCALES):
+            part = affinity.scale(footprint, scale, scale, origin='centroid')
+            spires.append(feature(part, coordinate_decimals=8, tier='spire-overview', **tags,
+                                  base=round(seat + rise * i / len(SPIRE_SCALES), 3),
+                                  height=round(seat + rise * (i + 1) / len(SPIRE_SCALES), 3),
+                                  surface_colour=SPIRE_COLOUR, spire_apex=round(seat + rise, 3)))
+    buildings.extend(spires)
 
 
 def cannaregio_today_volumes():
@@ -1835,6 +1867,7 @@ if __name__ == '__main__':
     # The bell-tower outlines carried back or standing in end flat at their eaves (bell-towers.json).
     bake.drop_caps(buildings, carryback.capless)
     tower_volumes(evidence, pipelines, carryback)
+    tower_spires(evidence)
     attach_san_giorgio_campanile(campanile)
     bake.restyle(buildings, palace)
     # The palace's overview ridge tiers reach the tagged roof height, as its roof meshes do.

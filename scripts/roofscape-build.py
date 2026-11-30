@@ -180,15 +180,20 @@ def tapered_roof(polygon, seat, rise, offset_x, offset_y):
     return [v for a, b in zip(rim, rim[1:]) for v in a + b + apex], []
 
 
+# The wall properties that shape a roof mesh (scripts/period_city/bake.py, tower_record and roof_props).
+ROOF_KEYS = ('taper_rise', 'gable_across_rise', 'roof_form', 'roof_rise', 'roof_high_side')
+
+
 def merge_unchanged_blocks(footprints):
-    """Join the 1500 and c. 1729 runs of a block roof unit whose wall, height, tone and ridge are unchanged.
-    The tiles keep both runs for their edition evidence. One roof mesh serves both editions."""
+    """Join the 1500 and c. 1729 runs of a block roof unit whose wall, height, tone, ridge and roof form are unchanged.
+    The tiles keep both runs for their edition evidence. One roof mesh serves both editions. A unit whose roof differs
+    between them, such as San Moisè's bell tower, flat in 1500 and with its spire from c. 1729, keeps both meshes."""
     runs = defaultdict(list)
     for item in footprints:
         props = item['properties']
         if props['tier'] == 'wall' and props.get('height_source') == BLOCK_SOURCE and props['first'] == props['last']:
             runs[json.dumps([props['building_id'], item['geometry'], props['height'], props['tone'], props.get('ridge_deg'),
-                             props.get('base', 0)])].append(item)
+                             props.get('base', 0), *(props.get(key) for key in ROOF_KEYS)])].append(item)
     merged = set()
     for items in runs.values():
         if sorted(item['properties']['first'] for item in items) == [0, 1]:
