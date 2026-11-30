@@ -49,7 +49,7 @@
       "finding": "I6 should change nothing in the area beyond the walls its perRow lists.",
       "source": "recheck-i6-note.md: check that the bake introduced nothing new",
       "fix": "None expected.",
-      "evidence": "Every wall, roof and ridge feature at z16 in 12.326–12.342 E, 45.429–45.440 N was compared between efe10217 and 4b93ebd8 for editions 1500 to c. 1886, ignoring evidence-key numbers. 96 building IDs differ, and every one is listed under perRow for a San Marco row or a neighbouring row. All other walls differ at most in their evidence-key numbers, which I6 renumbered when it added records.",
+      "evidence": "Every wall, roof and ridge feature at z16 whose geometry intersects 12.326–12.342 E, 45.429–45.440 N was compared between efe10217 and 4b93ebd8 for each edition from 1500 to c. 1886, on geometry and on every property except the evidence key. 70 building IDs differ, across 105 ID–edition pairs, and every one is listed under perRow for a San Marco row or a neighbouring row. All other walls differ at most in their evidence-key numbers, which I6 renumbered when it added records.",
       "outcome": "holds"
     }
   ],
@@ -70,7 +70,7 @@
   "checksRun": [
     "`npm test` on origin/main at efe10217 before the re-check: 813 pass, 0 fail.",
     "Walls, roof and ridge tiers of public/city/tiles decoded at z12–z16 with @mapbox/vector-tile for every wall that bake-i6-corrections.json lists for San Marco and for every stock part inside the 14 event outlines, and compared with the same tiles at 4b93ebd8; the values match the before and after values in entries[0] and entries[2], and z12–z16 agree.",
-    "Every wall, roof and ridge feature at z16 in the San Marco area compared between efe10217 and 4b93ebd8 for editions 1500 to c. 1886: 96 IDs differ, all listed under perRow.",
+    "Every wall, roof and ridge feature at z16 whose geometry intersects 12.326–12.342 E, 45.429–45.440 N compared between efe10217 and 4b93ebd8 for each edition from 1500 to c. 1886, on geometry and every property except the evidence key: 70 IDs differ across 105 ID–edition pairs, all listed under perRow.",
     "Roof meshes read from public/roofscape (quantization 16, chunk-relative vertices) by matching each triangle to the wall’s footprint, before and after I6.",
     "Footprints, coverage of each event outline (data/period-city/event-ways.json) and 1808 parcel overlaps measured in UTM 33N with Shapely 2.2 and pyproj 3.8.",
     "Reader cards rendered with `featureCard` in English and Italian for every San Marco wall I6 changed, in every edition where it changed (96 cards); the six grades on each card match the tile.",
