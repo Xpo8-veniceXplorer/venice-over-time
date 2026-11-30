@@ -1,0 +1,233 @@
+{
+  "area": "castello",
+  "edition": "c1729",
+  "key": "castello/c1729",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final re-check after I6 · Castello (Claude)",
+  "date": "2026-11-30",
+  "record": "/reviews/district-audits/castello-c1729-independent-final-recheck-i6.json",
+  "note": {
+    "en": "I6 no longer draws the Pietà in c. 1729, and its changes to San Lio, San Biagio, the Sant’Antonin bell tower and the Porta Nuova tower match their pinned sources; this re-check’s reader fix makes the Santa Maria Formosa crossing’s height and roof rows say that the drum removed in 1926 is not drawn. One change fails: the bake leaves Santa Maria della Fava out of c. 1729 as if it were being built, but Flaminio Corner (1758) records the first stone in 1705 and the first Mass in the new church on 11 December 1715, so the church stood in this edition and its site is drawn as open paving. Drawing it needs a re-bake.",
+    "it": "I6 non disegna più la Pietà nel 1729 circa, e le sue modifiche a San Lio, San Biagio, al campanile di Sant’Antonin e alla torre di Porta Nuova concordano con le fonti fissate; la correzione del lettore di questa riverifica fa dire alle righe dell’altezza e del tetto della crociera di Santa Maria Formosa che il tamburo eliminato nel 1926 non è disegnato. Una modifica non regge: l’elaborazione toglie Santa Maria della Fava dal 1729 circa come se fosse in costruzione, ma Flaminio Corner (1758) registra la prima pietra nel 1705 e la prima messa nella nuova chiesa l’11 dicembre 1715, per cui la chiesa sorgeva in questa edizione e il suo sito è disegnato come uno spazio lastricato vuoto. Disegnarla richiede una nuova elaborazione."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 and the coordinator’s I6 note, after the I6 city bake (PR #333, merge efe10217), by a Claude agent that built neither the row, I6 nor its fixes and wrote none of the row’s earlier review records. It covers only the items still failing in i5-followups-recheck.json (bakeCorrections[0]), every wall I6 changed in this row (bake-i6-corrections.json, perRow) and the coordinator’s ruling on the Santa Maria Formosa dome, with no fresh sample of the row. The z16 city tiles were decoded at efe10217 and at its first parent 4b93ebd8 and compared wall by wall in UTM 33N with shapely 2.2.0 and pyproj 3.8.0, each wall assigned to the row by its largest overlap with data/production-areas.geojson; every changed wall was checked against its before and after values in the outcome record; the pinned Italian Wikipedia revision of every event was read, with Flaminio Corner’s Notizie storiche (1758), Cesare Augusto Levi’s I campanili di Venezia (1890) and the 1808 register where a before-state needed another account; cards were rendered with featureCard (src/review-reader.js) in English and Italian for a seeded sample of the changed walls; and the row was viewed from its fixed cameras and close views of the changed sites on a local release build in Chrome.",
+    "it": "Una riverifica secondo la regola 4 del proprietario e la nota I6 del coordinatore, dopo l’elaborazione cittadina I6 (PR #333, merge efe10217), svolta da un agente Claude che non ha costruito né la sezione, né I6, né le sue correzioni e non ha scritto nessuno dei documenti di revisione precedenti della sezione. Copre solo i punti ancora non superati in i5-followups-recheck.json (bakeCorrections[0]), ogni muro che I6 ha modificato in questa sezione (bake-i6-corrections.json, perRow) e la decisione del coordinatore sulla cupola di Santa Maria Formosa, senza un nuovo campione della sezione. Le tessere cittadine allo zoom 16 sono state decodificate a efe10217 e al suo primo genitore 4b93ebd8 e confrontate muro per muro in UTM 33N con shapely 2.2.0 e pyproj 3.8.0, assegnando ogni muro alla sezione secondo la sua maggiore sovrapposizione con data/production-areas.geojson; ogni muro modificato è stato confrontato con i valori prima e dopo del documento degli esiti; è stata letta la revisione fissata di Wikipedia in italiano di ogni evento, con le Notizie storiche di Flaminio Corner (1758), I campanili di Venezia di Cesare Augusto Levi (1890) e il catasto del 1808 dove uno stato precedente richiedeva un’altra fonte; le schede sono state generate con featureCard (src/review-reader.js) in inglese e in italiano per un campione estratto con seme dei muri modificati; e la sezione è stata osservata dalle inquadrature fisse e da viste ravvicinate dei siti modificati su una build locale, in Chrome."
+  },
+  "reviewedHead": "efe1021799581698632d51c300bd8155e018357e",
+  "bake": "I6, PR #333, merge efe1021799581698632d51c300bd8155e018357e",
+  "rechecks": "/reviews/district-audits/i5-followups-recheck.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i6-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "osm-176512910-bf6d2e6eb798252d",
+        "osm-1388025550-1bf96009963acad7",
+        "osm-19270180-0c0595aa70623ce8",
+        "osm-8147253520-8a90301a449e7f14",
+        "osm-8147253520-a9faac01ad3dbda2",
+        "roof-epfl1808-15754-way-3138-block-2ee44d521aa84fe8",
+        "roof-epfl1808-15754-way-3216-block-2ee44d521aa84fe8",
+        "roof-epfl1808-15755-block-2ee44d521aa84fe8"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "finding": "The Pietà, built in 1745–60, stood in its present form in c. 1729 at grade C.",
+      "source": "i5-followups-recheck.json bakeCorrections[0]",
+      "fix": "I6 (PR #333), bake-i6-corrections.json entries[1], case pieta-church-built: omitted in 1500 and c. 1729.",
+      "evidence": "All five walls are absent in 1500 and c. 1729 and nothing stands on the 952 m² outline (OpenStreetMap way 138803298). The two 1808 roof units removed with them, pieces way 3216 and way 3138 of geometry 15754, belong to the parcel the 1808 register records as “Chiesa sotto il titolo di Santa Maria del monastero della Pietà e luoghi sacri uniti” (quality CHIESA), so the 88 m² of way 3216 outside the modern outline is the later church’s own 1808 parcel, not a neighbour; the orphanage parcel 15755 loses 4 m² at the outline’s edge. The pinned revision dates the present church to 1745–1760 and places the earlier church, now lost, to its right; no source read says what stood on the present footprint before, so leaving it empty follows the I6 rule. The site reads as an open lot on the Riva degli Schiavoni in both editions (followUps[0]).",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-1388013470-63df927853c7e429",
+        "osm-1692766742-295f95a20d6525f0",
+        "osm-20658830-06d47f12a1508f12",
+        "osm-20658830-adc210e4c5f1d80f",
+        "osm-8141200842-9ebf00cea4fee2e7",
+        "roof-epfl1808-16007-block-27b145819ac6f9f3",
+        "roof-epfl1808-7651-block-27b145819ac6f9f3",
+        "roof-epfl1808-7660-block-608aabc3d7400b1b",
+        "roof-epfl1808-7662-block-001130652770d681"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "finding": "I6 leaves Santa Maria della Fava out of c. 1729: its five walls are absent and the 1808 roof units stay off its outline, because the event’s note reads the source as the old church pulled down early in the eighteenth century and the new one finished in 1750, so that neither stood then.",
+      "source": "bake-i6-corrections.json entries[2], case santa-maria-della-fava-rebuilt (omitted in c. 1729)",
+      "fix": "None in I6; needs a re-bake (bakeCorrections[0]).",
+      "evidence": "Corner (1758), p. 92, records that the first stone of the new church was laid on 5 August 1705, that work on its structure lasted a decade, that its first Mass was said on 11 December 1715 and that the old chapel was pulled down only afterwards, to enlarge the square in front. Levi (1890), §105, p. 74, gives the church as raised in 1705. The pinned revision says Giorgio Massari finished the church in 1750 by building the apse and that Tiepolo’s Education of the Virgin of 1732 hangs inside. So the church stood and was in use in c. 1729, short at most of Massari’s apse. In the tiles the five walls are absent, and the Oratorians’ house that the 1808 register records on geometry 16007 (“Monastero dei Pretti dell’Oratorio dei Filippini detto della Fava”) is cut from 714 to 312 m², 21 m² of it outside the church outline. The close view shows the site as open paving between the houses, where the 1846 view shows the church and its apse dome.",
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "osm-19270230-b1b74a4b85249f89",
+        "osm-20717560-100a0b6442de1661",
+        "osm-4492680980-958ec7d4c8699d94",
+        "osm-1388013580-48872e08ff5d392e",
+        "osm-4308969490-7e4b023a247566f0",
+        "osm-20716090-63ffbbdc4d1da1d7",
+        "roof-epfl1808-15800-way-30795-block-78919b54f795e260"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "finding": "I6’s other changes in c. 1729: San Lio and San Biagio as their earlier churches, the Sant’Antonin bell tower as a stand-in and the Porta Nuova tower left out.",
+      "source": "Coordinator’s I6 note: every feature I6 changed in the row",
+      "fix": "I6 (PR #333), bake-i6-corrections.json entries[1] and entries[2].",
+      "evidence": "Each wall matches its after value in the tiles. San Lio (earlier, record e37): the pinned revision dates its transformation into a single hall, and the demolition of its bell tower, to 1783. San Biagio (earlier, record e12): restructured by Filippo Rossi in 1749–54 and consecrated in 1757. The Sant’Antonin tower (standin, CDDDDC, record e43): completed in 1750, after a tower that Levi (1890, §11, p. 17) records rebuilt with the church in the seventeenth century. The Porta Nuova tower (omitted): built in the Napoleonic period, its gate opened in 1809–10 and its masting machine completed in 1815; the 1808 roof unit beside it loses 1.8 m², all inside the tower’s outline.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-8142485202-a2c185a42d0d9d8c"
+      ],
+      "attributes": [
+        "height",
+        "roof"
+      ],
+      "finding": "Coordinator’s ruling: Santa Maria Formosa’s dome lost its drum in 1926, so 1500–1913 draw the crossing without it and no source gives the drum’s height. This is a recorded limit, and the crossing’s height and roof rows and its card must say the drum is not drawn.",
+      "source": "Coordinator’s I6 note (RC6-CAS brief); bake-i6-corrections.json holds, “Santa Maria Formosa crossing and dome”",
+      "fix": "Fixed here in reader text (src/pipeline-evidence.js, formosaDrum): the height and roof rows of the crossing’s wall and roof cap in every edition whose record is a carried-back church (1500–1913) add that the drum beneath the dome is not drawn, that the engineer Giovanni Scolari’s restoration of 1926, after the 1916 bombing, removed it and that no source found gives its height, and cite the pinned revision. The grades stay C, as the ruling records a limit. No tile changes.",
+      "evidence": "Before the fix the card (record c1, 1808 parcel epfl1808-16870, 20 m, CCCCCC) said only that the height is the Today estimate, assuming the structure persisted. The pinned revision says the drum had been pierced with four more windows in the first half of the nineteenth century and that Scolari’s restoration of 1926 removed it. After the fix, clicking the crossing in the built app opens the card with the sentence in both rows in 1500 and c. 1729, in English and Italian; the 1997 and Today cards, whose crossing has no drum, do not carry it (test/santa-maria-formosa-drum.test.js).",
+      "outcome": "holds"
+    }
+  ],
+  "sameCause": {
+    "en": "bake-i6-corrections.json lists 24 walls and roof units for castello/c1729 under perRow, in six cases. Every one was compared with the tiles: heights, height sources, grades and records match the after values. The pair-by-pair diff of every Castello wall in c. 1729 between 4b93ebd8 and efe10217 finds those 24 and six more whose record key alone changed. Cards were rendered for a seeded sample of six of the 24 (seed “rc6-castello-i6”): the San Lio wall shows its tile grades and reasoning in English and Italian, and the five Fava and Pietà walls are absent.",
+    "it": "bake-i6-corrections.json elenca 24 muri e unità di tetto per castello/c1729 in perRow, in sei casi. Ognuno è stato confrontato con le tessere: altezze, fonti dell’altezza, gradi e record corrispondono ai valori dopo. Il confronto a coppie di ogni muro di Castello nel 1729 circa tra 4b93ebd8 ed efe10217 trova quei 24 e altri sei di cui è cambiata solo la chiave del record. Le schede sono state generate per un campione di sei dei 24 estratto con seme (seme «rc6-castello-i6»): il muro di San Lio mostra i gradi delle tessere e il ragionamento in inglese e in italiano, e i cinque muri della Fava e della Pietà sono assenti."
+  },
+  "visual": {
+    "cameras": [
+      "castello-c1729-overview",
+      "castello-c1729-boundary"
+    ],
+    "closerViews": "Santa Maria della Fava (12.33846, 45.43672, z18, pitch 45 and 12.33846, 45.4365, z17.8, pitch 55, beside the same views in 1500 and 1846), the Pietà (12.34492, 45.4335, z17.6, pitch 55), Santa Maria Formosa (12.3408, 45.4366, z17.8) and the Porta Nuova (12.3578, 45.4362, z17.4), all bearing 0",
+    "result": "The Fava’s site is open paving between the houses, where the 1846 view shows the church with its apse dome; the Pietà’s site is an open lot on the Riva. San Lio and San Biagio stand as low 9 m masses, the Sant’Antonin tower stands and the Porta Nuova tower is absent. No floating or water-borne geometry, double roof or missing landmark other than the Fava was seen, and the page logged no errors.",
+    "screenshotsCommitted": false
+  },
+  "visibleErrors": 1,
+  "verdict": "corrections-required",
+  "fixedHere": [
+    {
+      "id": "santa-maria-formosa-drum",
+      "files": [
+        "src/pipeline-evidence.js",
+        "test/santa-maria-formosa-drum.test.js"
+      ],
+      "en": "The height and roof rows of Santa Maria Formosa’s crossing (osm-8142485202-a2c185a42d0d9d8c) in 1500–1913 now say that the drum beneath the dome is not drawn, that the 1926 restoration removed it and that no source found gives its height, and cite the pinned revision; the grades stay C under the coordinator’s ruling. The note keys on the carried-back church record, so it shows on the wall and on the roof cap that a click opens.",
+      "it": "Le righe dell’altezza e del tetto della crociera di Santa Maria Formosa (osm-8142485202-a2c185a42d0d9d8c) nel 1500–1913 ora dicono che il tamburo sotto la cupola non è disegnato, che il restauro del 1926 lo eliminò e che nessuna fonte trovata ne indica l’altezza, e citano la revisione fissata; i gradi restano C secondo la decisione del coordinatore. La nota dipende dal record della chiesa riportata, perciò compare sul muro e sulla copertura che un clic apre."
+    }
+  ],
+  "followUps": [
+    {
+      "blocking": false,
+      "en": "The Pietà’s site reads as an open lot on the Riva degli Schiavoni in 1500 and c. 1729. The I6 rule leaves it empty because no source read says what stood on the present church’s footprint; de’ Barbari’s view and the dated Riva views of the 1720s could show whether the frontage was built, and if it was, a stand-in with D grades would draw it better.",
+      "it": "Il sito della Pietà appare come un lotto vuoto sulla Riva degli Schiavoni nel 1500 e nel 1729 circa. La regola di I6 lo lascia vuoto perché nessuna fonte letta dice che cosa sorgesse sull’impronta della chiesa attuale; la veduta di de’ Barbari e le vedute datate della Riva degli anni Venti del Settecento potrebbero mostrare se il fronte fosse costruito, e in tal caso una sagoma sostitutiva con gradi D lo disegnerebbe meglio."
+    }
+  ],
+  "checksRun": [
+    "At efe10217 before any edit: `npm run lint` and `npm run typecheck` clean, `npm test` 813 pass, 0 fail, `npm run build` passes.",
+    "Every z16 city tile decoded with @mapbox/vector-tile at efe10217 and at 4b93ebd8 (git archive into the system temp folder); pieces clipped to their tiles, merged per wall, edition and record, measured in UTM 33N with shapely 2.2.0 and pyproj 3.8.0, and assigned to an area by largest overlap with data/production-areas.geojson.",
+    "Every perRow wall of the four rows compared with its before and after value in bake-i6-corrections.json entries: 94 wall–editions, all matching in height, height source, grades and record, and in area within the z16 quantisation (at most 2.7%, on walls under 65 m²).",
+    "The present outline of every Castello case taken from data/period-city/event-ways.json; what each edition draws on it and the area each trimmed 1808 roof unit loses inside and outside it measured from the decoded tiles.",
+    "The 1808 register entries (the pinned CSV in scripts/period_city/bake.py, ENTRIES, whose SHA-256 matches) read for geometries 15754, 15755 and 16007.",
+    "featureCard, from src/review-reader.js, run in Node 22 on the decoded tile properties in English and Italian, for the seeded sample and the Santa Maria Formosa crossing, before and after the fix.",
+    "The pinned revisions read through the Wikipedia API; Corner (1758), pp. 90 and 92, and Levi (1890), pp. 17 and 74, read on the archive.org page images.",
+    "`npm run build`, then `vite preview` on 127.0.0.1 and Playwright with the installed Chrome at 1280×800: the fixed cameras and close views (not committed), and the crossing’s card opened by clicking it in 1500 and c. 1729 in English and Italian.",
+    "With the reader fix on this branch: `npm run lint` and `npm run typecheck` clean, `npm test` 815 pass, 0 fail (two new tests in test/santa-maria-formosa-drum.test.js, which failed before the fix, the second time on the roof cap that a click in the app opens), `npm run build` passes.",
+    "`PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/inspector-chunk.spec.js e2e/san-rocco-dome.spec.js e2e/giudecca-1913-audit.spec.js e2e/scene-interaction.spec.js`: 35 passed."
+  ],
+  "sourcesOpened": [
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Sant%27Antonin&oldid=149764512",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_della_Piet%C3%A0_(Venezia)&oldid=143877905",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Giorgio_dei_Greci&oldid=152557800",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_dell%27Ospedaletto&oldid=151849598",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Francesco_della_Vigna&oldid=150537911",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Francesco_di_Paola_(Venezia)&oldid=143221156",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Giovanni_di_Malta_(Venezia)&oldid=152681836",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Giovanni_in_Bragora&oldid=148950323",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Giuseppe_di_Castello&oldid=127596864",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Lio&oldid=152165739",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Lorenzo_(Venezia)&oldid=152614102",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Martino_(Venezia%2C_Castello)&oldid=146813159",
+    "https://it.wikipedia.org/w/index.php?title=Basilica_di_San_Pietro_di_Castello&oldid=153397125",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_della_Fava&oldid=152659215",
+    "https://it.wikipedia.org/w/index.php?title=Scuola_di_San_Giorgio_degli_Schiavoni&oldid=153581472",
+    "https://it.wikipedia.org/w/index.php?title=Arsenale_di_Venezia&oldid=152898548",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_Formosa&oldid=151447677",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Biagio_(Venezia)&oldid=150434783",
+    "https://archive.org/details/notiziestoriched00corn/page/n137/mode/1up",
+    "https://archive.org/details/notiziestoriched00corn/page/n139/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n18/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n36/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n37/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n75/mode/1up",
+    "https://raw.githubusercontent.com/epfl-timemachine/venice-1808-landregister/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717/venice_1808_landregister_textual_entries.csv"
+  ],
+  "bakeCorrections": [
+    {
+      "cause": "church-rebuilds",
+      "ids": [
+        "osm-1388013470-63df927853c7e429",
+        "osm-1692766742-295f95a20d6525f0",
+        "osm-20658830-06d47f12a1508f12",
+        "osm-20658830-adc210e4c5f1d80f",
+        "osm-8141200842-9ebf00cea4fee2e7",
+        "roof-epfl1808-16007-block-27b145819ac6f9f3",
+        "roof-epfl1808-7651-block-27b145819ac6f9f3",
+        "roof-epfl1808-7660-block-608aabc3d7400b1b",
+        "roof-epfl1808-7662-block-001130652770d681"
+      ],
+      "editions": [
+        "c1729"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "finding": "Santa Maria della Fava is left out of c. 1729, although Corner (1758), p. 92, records its first Mass on 11 December 1715 after a decade’s work begun on 5 August 1705, so its site shows as open paving and the Oratorians’ 1808 house is cut back around it.",
+      "change": "Date santa-maria-della-fava-rebuilt to 1705–1715, the first stone to the first Mass, citing Corner (1758), p. 92, and Levi (1890), §105, p. 74, beside the pinned revision in data/period-city/events.json, so that c. 1729 draws the church that was in use from 1715. Massari’s apse, which the revision dates to 1750 with the completion of the interiors, is a later phase: leave it out of c. 1729 where it has its own outline, and where it does not, say on the card that it is drawn although built later. The 1808 roof units then stay as they were before I6. The same re-bake should apply castello-1500-independent-final-recheck-i6.json bakeCorrections[0].",
+      "sources": [
+        "https://archive.org/details/notiziestoriched00corn/page/n137/mode/1up",
+        "https://archive.org/details/notiziestoriched00corn/page/n139/mode/1up",
+        "https://archive.org/details/icampanilidivene00levi/page/n75/mode/1up",
+        "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_della_Fava&oldid=152659215",
+        "https://raw.githubusercontent.com/epfl-timemachine/venice-1808-landregister/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717/venice_1808_landregister_textual_entries.csv"
+      ],
+      "blocking": true,
+      "owner": "coordinator"
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final re-check after I6 · Castello (Claude)",
+    "date": "2026-11-30",
+    "note": {
+      "en": "I6 no longer draws the Pietà in c. 1729, and its changes to San Lio, San Biagio, the Sant’Antonin bell tower and the Porta Nuova tower match their pinned sources; this re-check’s reader fix makes the Santa Maria Formosa crossing’s height and roof rows say that the drum removed in 1926 is not drawn. One change fails: the bake leaves Santa Maria della Fava out of c. 1729 as if it were being built, but Flaminio Corner (1758) records the first stone in 1705 and the first Mass in the new church on 11 December 1715, so the church stood in this edition and its site is drawn as open paving. Drawing it needs a re-bake.",
+      "it": "I6 non disegna più la Pietà nel 1729 circa, e le sue modifiche a San Lio, San Biagio, al campanile di Sant’Antonin e alla torre di Porta Nuova concordano con le fonti fissate; la correzione del lettore di questa riverifica fa dire alle righe dell’altezza e del tetto della crociera di Santa Maria Formosa che il tamburo eliminato nel 1926 non è disegnato. Una modifica non regge: l’elaborazione toglie Santa Maria della Fava dal 1729 circa come se fosse in costruzione, ma Flaminio Corner (1758) registra la prima pietra nel 1705 e la prima messa nella nuova chiesa l’11 dicembre 1715, per cui la chiesa sorgeva in questa edizione e il suo sito è disegnato come uno spazio lastricato vuoto. Disegnarla richiede una nuova elaborazione."
+    },
+    "record": "/reviews/district-audits/castello-c1729-independent-final-recheck-i6.json"
+  }
+}

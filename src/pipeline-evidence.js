@@ -13,6 +13,16 @@ const records = /** @type {Record<string, PipelineRecord>} */ (table.records)
 // Closed 1997 and Today roofs that the Arsenale record leaves open, with the reason each is a placeholder (galeazze-ruins-roof).
 const arsenaleRoofs = new Map(arsenale.open.flatMap(row => 'roofIds' in row ? row.roofIds.map(id => [id, row.roofNote]) : []))
 export const arsenaleRoofIds = [...arsenaleRoofs.keys()]
+// Santa Maria Formosa's crossing is carried back at its present height, but the 1926 restoration removed the drum
+// beneath the dome and no source found gives the drum's height, so the editions before 1926 draw it without the drum
+// and its height and roof rows say so (public/reviews/district-audits/castello-1500-independent-final-recheck-i6.json).
+const formosaDrum = {
+  id: 'osm-8142485202-a2c185a42d0d9d8c',
+  sourceId: addReference('santa-maria-formosa-drum', 'Wikipedia (it), Chiesa di Santa Maria Formosa', '',
+    'https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_Formosa&oldid=151447677'),
+  note: bi('The drum beneath the dome is not drawn. The engineer Giovanni Scolari’s restoration of 1926, after the 1916 bombing, removed it, and no source found gives its height, so the crossing stands at its present height.',
+    'Il tamburo sotto la cupola non è disegnato. Il restauro dell’ingegnere Giovanni Scolari del 1926, dopo il bombardamento del 1916, lo eliminò, e nessuna fonte trovata ne indica l’altezza, perciò la crociera sta alla sua altezza attuale.'),
+}
 for (const [id, { title, url }] of Object.entries(table.references)) {
   addReference(id, title.en, '', url, { title: bi(title.en, title.it) })
 }
@@ -85,6 +95,13 @@ export function pipelineEvidence(properties, base) {
   if (openRoof) {
     const { roof } = attributes
     attributes.roof = { ...roof, grade: 'D', note: bi(`${roof.note.en} ${openRoof.en}`, `${roof.note.it} ${openRoof.it}`) }
+  }
+  if (properties.building_id === formosaDrum.id && record.kind === 'persisted') {
+    for (const attribute of ['height', 'roof']) {
+      const { sourceIds, note } = attributes[attribute]
+      attributes[attribute] = { ...attributes[attribute], sourceIds: [...sourceIds, formosaDrum.sourceId],
+        note: bi(`${note.en} ${formosaDrum.note.en}`, `${note.it} ${formosaDrum.note.it}`) }
+    }
   }
   if (base.ordinaryReview && properties.ordinary_review) {
     // Where the bake gave a reviewed wall the pipeline's grade in place of the review's D, the pipeline's reasoning
