@@ -1,0 +1,259 @@
+{
+  "area": "cannaregio",
+  "edition": "c1729",
+  "key": "cannaregio/c1729",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final re-check after I7 · Cannaregio (Claude)",
+  "date": "2026-11-30",
+  "record": "/reviews/district-audits/cannaregio-c1729-independent-final-recheck-i7.json",
+  "note": {
+    "en": "One of I7’s changes in Cannaregio c. 1729 fails and needs a re-bake: the cards of parcels 15841 and 15845 call each the church parcel, where the 1808 register lists a chapel of San Gerardo with part of a two-storey house and the Oratorio del Cristo. The other 12 walls hold, among them Santa Fosca’s tower at Levi’s 31 m, the San Leonardo, San Canciano and San Marcuola parcels at 9 m, and Santa Fosca’s card, which now says its source does not show how far the rebuilding had gone by 1729.",
+    "it": "Una modifica di I7 a Cannaregio 1729 circa non regge e richiede una nuova rielaborazione: le schede delle particelle 15841 e 15845 dicono ciascuna particella della chiesa, dove il catasto del 1808 registra una cappella di San Gerardo con parte di una casa a due piani e l’Oratorio del Cristo. Gli altri 12 muri reggono, fra cui il campanile di Santa Fosca ai 31 m di Levi, le particelle di San Leonardo, San Canciano e San Marcuola a 9 m e la scheda di Santa Fosca, che ora dice che la sua fonte non mostra a che punto fosse la ricostruzione nel 1729."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November, after the I7 city bake (PR #341, merge b3fd52ba), by a Claude agent that built neither the row nor I7 and wrote none of the row’s earlier review records. Only what I7 changed in the row was re-checked: the 14 walls that perRow in bake-i7-corrections.json lists, every one of them, so no sample was drawn. Walls were decoded from the shipped z16 tiles and compared with the same tiles at I7’s base 69155e7e; roofs read from public/roofscape at both; 1808 parcels and their register entries read from the pinned EPFL dataset and measured against the present outlines with Shapely 2.2 in UTM 33N; cards rendered with featureCard in English and Italian; Levi (1890) read in its page images and the cited Italian Wikipedia revisions in full; and the row viewed from its fixed cameras and closer views on a local release build of b3fd52ba.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, dopo la rielaborazione della città I7 (PR #341, merge b3fd52ba), svolta da un agente Claude che non ha costruito né la sezione né I7 e non ha scritto nessuno dei record di revisione precedenti della sezione. È stato riverificato solo ciò che I7 ha cambiato nella sezione: i 14 muri che perRow in bake-i7-corrections.json elenca, tutti, perciò non si è estratto alcun campione. I muri sono stati decodificati dalle tessere z16 pubblicate e confrontati con le stesse tessere della base di I7, 69155e7e; i tetti letti da public/roofscape in entrambe; le particelle del 1808 e le loro voci di catasto lette dal dataset EPFL fissato e misurate sulle sagome attuali con Shapely 2.2 in UTM 33N; le schede generate con featureCard in inglese e in italiano; Levi (1890) letto nelle immagini delle pagine e le revisioni citate di Wikipedia in italiano lette per intero; e la sezione osservata dalle inquadrature fisse e da viste più ravvicinate su una build locale di b3fd52ba."
+  },
+  "reviewedHead": "b3fd52ba0cdae10c8f266849483164ae901c2be2",
+  "bake": "I7, PR #341, merge b3fd52ba0cdae10c8f266849483164ae901c2be2",
+  "baseline": "69155e7e8e0b42129fd7053f4e84332b357018d1",
+  "rechecks": "/reviews/district-audits/cannaregio-c1729-independent-final-recheck-i6.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i7-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "osm-1388432942-13e83a38078f3014",
+        "osm-19270230-c1337699f15b621a",
+        "osm-23733090-7343bc12bf7fc1d0",
+        "osm-3321261780-67d0a36116ca0a69",
+        "roof-epfl1808-12554-block-b323010096a82c7c",
+        "roof-epfl1808-15739-block-3283283ab90f3d3e",
+        "roof-epfl1808-15739-way-13499-block-3283283ab90f3d3e",
+        "roof-epfl1808-15739-way-13505-block-3283283ab90f3d3e",
+        "roof-epfl1808-15839-block-aaea983d124a5bf0",
+        "roof-epfl1808-15841-block-aaea983d124a5bf0",
+        "roof-epfl1808-15844-block-b0993cf24b8fd902",
+        "roof-epfl1808-15844-way-21257-block-b0993cf24b8fd902",
+        "roof-epfl1808-15845-block-b0993cf24b8fd902",
+        "roof-epfl1808-7989-block-5f1088822ccaeedd"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "finding": {
+        "en": "I7 lists 14 changed walls in this row (perRow).",
+        "it": "I7 elenca 14 muri cambiati in questa sezione (perRow)."
+      },
+      "source": "bake-i7-corrections.json perRow, entries and sweeps",
+      "fix": "I7 (PR #341, merge b3fd52ba), bake-i7-corrections.json.",
+      "evidence": {
+        "en": "At b3fd52ba every wall of the row has the height, height source, six grades and evidence key that I7 gives as its after value, and at I7’s base 69155e7e its before value. In Cannaregio c. 1729 10 walls changed in height, grades or footprint between the two, all in perRow; none was added or removed, so lowering or raising a wall hid no neighbour. San Geremia’s kept tower keeps its height and changes only its card (record c7), and Santa Fosca’s three parts only theirs (record e38 to e41). The 3915 wall–editions whose evidence key alone changed point to identical records in data/period-city/tile-evidence.json.",
+        "it": "A b3fd52ba ogni muro della sezione ha l’altezza, la fonte dell’altezza, i sei gradi e la chiave di riscontro che I7 dà come valore dopo, e alla base di I7, 69155e7e, il valore prima. A Cannaregio 1729 circa 10 muri sono cambiati in altezza, gradi o sagoma fra le due, tutti in perRow; nessuno è stato aggiunto o tolto, perciò abbassare o alzare un muro non ha nascosto alcun edificio vicino. Il campanile mantenuto di San Geremia conserva l’altezza e cambia solo la scheda (record c7), e le tre parti di Santa Fosca solo la loro (record da e38 a e41). I 3915 muri–edizione in cui è cambiata solo la chiave di riscontro puntano a record identici in data/period-city/tile-evidence.json."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-19270230-c1337699f15b621a",
+        "osm-23733090-7343bc12bf7fc1d0",
+        "osm-3321261780-67d0a36116ca0a69"
+      ],
+      "attributes": [
+        "date"
+      ],
+      "finding": {
+        "en": "I7 gave Santa Fosca’s three parts in c. 1729 a card saying that the source dates the rebuilding only to the first half of the eighteenth century and the façade to 1733–41, so it does not say how far the works had gone by 1729 (record e38 to e41); the walls are unchanged at 9 m.",
+        "it": "I7 ha dato alle tre parti di Santa Fosca nel 1729 circa una scheda che dice che la fonte data la ricostruzione solo alla prima metà del Settecento e la facciata al 1733–41, perciò non dice a che punto fossero i lavori nel 1729 (record da e38 a e41); i muri sono invariati a 9 m."
+      },
+      "source": "bake-i7-corrections.json entries[6]; cannaregio-c1729-independent-final-recheck-i6.json",
+      "fix": "I7 (PR #341, merge b3fd52ba), cause card-span, applied.",
+      "evidence": {
+        "en": "The pinned revision 125265108 says “L’aspetto attuale risale alla riedificazione della prima metà del XVIII secolo” and that work on the façade began in 1733 and ended perhaps in 1741, as the card now says in English and Italian, with the six grades CCCCCC and a link to that revision. The I6 re-check’s follow-up is met. Levi (1890, pp. 33–34) adds that the church was renewed in 1297 “e poscia alla fine del secolo XVII”, and the revision’s infobox gives its last consecration as 1733; both suggest the works were advanced by 1729, which the date grade C already allows (follow-up, not blocking).",
+        "it": "La revisione fissata 125265108 dice «L’aspetto attuale risale alla riedificazione della prima metà del XVIII secolo» e che i lavori della facciata iniziarono nel 1733 e si conclusero forse nel 1741, come ora dice la scheda in inglese e in italiano, con i sei gradi CCCCCC e un collegamento a quella revisione. Il seguito della riverifica dopo I6 è soddisfatto. Levi (1890, pp. 33–34) aggiunge che la chiesa fu rinnovata nel 1297 «e poscia alla fine del secolo XVII», e il riquadro della voce dà l’ultima consacrazione nel 1733; entrambi fanno pensare che i lavori fossero avanzati nel 1729, cosa che il grado di data C già ammette (seguito, non bloccante)."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "roof-epfl1808-12554-block-b323010096a82c7c",
+        "roof-epfl1808-15739-block-3283283ab90f3d3e",
+        "roof-epfl1808-15739-way-13499-block-3283283ab90f3d3e",
+        "roof-epfl1808-15739-way-13505-block-3283283ab90f3d3e",
+        "roof-epfl1808-15844-block-b0993cf24b8fd902",
+        "roof-epfl1808-15844-way-21257-block-b0993cf24b8fd902"
+      ],
+      "attributes": [
+        "height",
+        "footprint",
+        "date"
+      ],
+      "finding": {
+        "en": "I7 set 6 1808 church parcels of San Leonardo, San Canciano and San Marcuola to the earlier church’s 9 m, lowering them from 12.4 m or raising them from 6.2 m.",
+        "it": "I7 ha portato 6 particelle di chiesa del 1808 di San Leonardo, San Canciano e San Marcuola ai 9 m della chiesa precedente, abbassandole da 12,4 m o alzandole da 6,2 m."
+      },
+      "source": "bake-i7-corrections.json sweeps[1]",
+      "fix": "I7 (PR #341, merge b3fd52ba), cause church-parcels, applied.",
+      "evidence": {
+        "en": "The register lists each main polygon as a church: “Chiesa sopressa di S. Leonardo”, San Canziano’s church “e luoghi sacri uniti”, “Chiesa Parrocchiale di S. Marciliano con sacristia ivi annessa” and “Chiesa Collegiata e Parocchiale, sotto il titolo di S. Ermagora e Fortunato”. Measured against the present outlines in data/period-city/event-ways.json, the 1808 polygons lie 76.4% (San Leonardo, way 21839), 78.7% (San Canciano, way 14453) and 78.1% (San Marcuola, way 21711) inside their churches; San Canciano’s ways 13499 and 13505 and San Marcuola’s way 21257 are other polygons of church-only entries, touching or 0.71 m from the church, as the second rule requires. Each stands at 9 m, period-city-blocks, CCCCCC, records e61, e62, e63, e80 and e81, with a pitched roof from 9.12 m in public/roofscape. Its cards, in English and Italian, name the event, link its pinned revision, describe the parcel and say the outline approximates the earlier church and the roof is generic. Each event follows the edition (San Leonardo 1794, San Canciano 1760–63, San Marcuola 1730–36); the events are unchanged since the I6 re-check read their pinned revisions, so they were not re-read.",
+        "it": "Il catasto registra ogni poligono principale come chiesa: «Chiesa sopressa di S. Leonardo», la chiesa di San Canziano «e luoghi sacri uniti», «Chiesa Parrocchiale di S. Marciliano con sacristia ivi annessa» e «Chiesa Collegiata e Parocchiale, sotto il titolo di S. Ermagora e Fortunato». Misurati sulle sagome attuali di data/period-city/event-ways.json, i poligoni del 1808 ricadono per il 76,4% (San Leonardo, way 21839), 78,7% (San Canciano, way 14453) e 78,1% (San Marcuola, way 21711) nelle loro chiese; le way 13499 e 13505 di San Canciano e la way 21257 di San Marcuola sono altri poligoni di voci solo di chiesa, a contatto o a 0,71 m dalla chiesa, come vuole la seconda regola. Ognuna è a 9 m, period-city-blocks, CCCCCC, record e61, e62, e63, e80 ed e81, con un tetto a falde da 9,12 m in public/roofscape. Le sue schede, in inglese e in italiano, nominano l’evento, collegano la revisione fissata, descrivono la particella e dicono che la sagoma approssima la chiesa precedente e che il tetto è generico. Ogni evento segue l’edizione (San Leonardo 1794, San Canciano 1760–63, San Marcuola 1730–36); gli eventi sono invariati da quando la riverifica dopo I6 ne ha letto le revisioni fissate, perciò non sono stati riletti."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "roof-epfl1808-15841-block-aaea983d124a5bf0",
+        "roof-epfl1808-15845-block-b0993cf24b8fd902"
+      ],
+      "attributes": [
+        "footprint",
+        "height"
+      ],
+      "finding": {
+        "en": "I7 set parcels 15841 (raised from 6.2 m) and 15845 (lowered from 12.4 m) to the earlier church’s 9 m beside Santa Fosca and San Marcuola, and their cards call each “this part of the 1808 register’s church parcel”, whose outline is “an approximation of the earlier church”.",
+        "it": "I7 ha portato le particelle 15841 (alzata da 6,2 m) e 15845 (abbassata da 12,4 m) ai 9 m della chiesa precedente accanto a Santa Fosca e a San Marcuola, e le loro schede dicono ciascuna «questa parte della particella della chiesa del catasto del 1808», la cui sagoma è «un’approssimazione della chiesa precedente»."
+      },
+      "source": "bake-i7-corrections.json sweeps[1]",
+      "fix": "I7 (PR #341, merge b3fd52ba), cause church-parcels, applied.",
+      "evidence": {
+        "en": "The register does not list either as a church. Parcel HZ (geometry 15845, way 21710) is “Oratorio del Cristo, altre volte dell’Arciconfraternita della Morte dell’Orazione di Roma”, an oratory; parcel HR (geometry 15841, way 22537) is “Cappella aperta al pubblico culto sotto il titolo di S. Gerardo” and “Porzione di casa d’affitto in due piani”, a public chapel with part of a two-storey rental house. They lie 69.7% and 60.2% inside the present San Marcuola and Santa Fosca, so the code’s rule, which takes any religious parcel that is not a tower as a church parcel, applies; but the cards misdescribe what the register records, and for 15841 the register’s two-storey house, the only evidence for its height, supports the 6.2 m that I7 replaced with the church type. Both stand at 9 m, CCCCCC, records e92 and e80.",
+        "it": "Il catasto non registra nessuna delle due come chiesa. La particella HZ (geometria 15845, way 21710) è «Oratorio del Cristo, altre volte dell’Arciconfraternita della Morte dell’Orazione di Roma», un oratorio; la particella HR (geometria 15841, way 22537) è «Cappella aperta al pubblico culto sotto il titolo di S. Gerardo» e «Porzione di casa d’affitto in due piani», una cappella pubblica con parte di una casa d’affitto a due piani. Ricadono per il 69,7% e il 60,2% in San Marcuola e in Santa Fosca attuali, perciò la regola del codice, che prende come particella di chiesa ogni particella religiosa che non sia un campanile, si applica; ma le schede descrivono male ciò che il catasto registra, e per la 15841 la casa a due piani del catasto, unica evidenza della sua altezza, sostiene i 6,2 m che I7 ha sostituito con il tipo di chiesa. Entrambe sono a 9 m, CCCCCC, record e92 e e80."
+      },
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "roof-epfl1808-15839-block-aaea983d124a5bf0"
+      ],
+      "attributes": [
+        "height",
+        "roof"
+      ],
+      "finding": {
+        "en": "I7 raised Santa Fosca’s bell tower, a parcel the 1808 register lists only as “Campanile della Chiesa di S. Fosca”, from the 6.2 m housing estimate to the 31 m that Levi prints, drawn flat-topped.",
+        "it": "I7 ha alzato il campanile di Santa Fosca, particella che il catasto del 1808 registra solo come «Campanile della Chiesa di S. Fosca», dalla stima abitativa di 6,2 m ai 31 m che Levi stampa, disegnato a sommità piana."
+      },
+      "source": "bake-i7-corrections.json sweeps[2]; church-rebuilds.json towers 15839",
+      "fix": "I7 (PR #341, merge b3fd52ba), cause bell-towers, applied.",
+      "evidence": {
+        "en": "Levi (1890, p. 34, page image n35) calls the present tower medieval, of the fifteenth century, topped at the corners of the bell chamber by four squat pinnacles, quotes La Difesa (1887) that the bell chamber is later than 1410, when a storm brought down the top of the tower, records Saccardo’s restoration of 1887, and gives “È alto m. 31”. The wall stands at 31 m, CCCDCC, record b88, with one flat roof at 31.12 m in public/roofscape and no other roof inside it. Its cards, in English and Italian, quote Levi, link the book and say that his figure is the overall height, drawn as a plain volume without its spire or roof, so the roof is graded D. A flat top at the overall height overstates the mass of the spire, which the roof grade and card disclose, and height C holds for a fifteenth-century tower whose bell chamber postdates 1410. The tower stands clear in the closer views.",
+        "it": "Levi (1890, p. 34, immagine n35) dice il campanile attuale medievale, del XV secolo, sormontato agli angoli della cella da quattro tozzi pinnacoli, cita La Difesa (1887) per cui la cella campanaria è posteriore al 1410, quando una tromba marina ne fece cadere la cima, registra il restauro di Saccardo del 1887 e dà «È alto m. 31». Il muro è a 31 m, CCCDCC, record b88, con un unico tetto piano a 31,12 m in public/roofscape e nessun altro tetto al suo interno. Le sue schede, in inglese e in italiano, citano Levi, collegano il libro e dicono che la sua misura è l’altezza complessiva, disegnata come volume semplice senza cuspide né copertura, perciò la copertura ha grado D. Una sommità piana all’altezza complessiva esagera la massa della cuspide, cosa che il grado della copertura e la scheda dichiarano, e l’altezza C regge per un campanile del XV secolo con la cella posteriore al 1410. Il campanile è ben visibile nelle viste ravvicinate."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "roof-epfl1808-7989-block-5f1088822ccaeedd"
+      ],
+      "attributes": [
+        "height"
+      ],
+      "finding": {
+        "en": "I7 graded D the height of Santa Maria Nova’s bell tower, a parcel the 1808 register lists only as “Campanile della sopressa Chiesa di S. Maria Nova”, at its 1808 estimate of 6.2 m.",
+        "it": "I7 ha dato grado D all’altezza del campanile di Santa Maria Nova, particella che il catasto del 1808 registra solo come «Campanile della sopressa Chiesa di S. Maria Nova», alla stima del 1808 di 6,2 m."
+      },
+      "source": "bake-i7-corrections.json sweeps[2]",
+      "fix": "I7 (PR #341, merge b3fd52ba), cause bell-towers, applied.",
+      "evidence": {
+        "en": "Levi (1890, §124, p. 81) says the tower stood apart from the church, opposite its main door against the houses, was rebuilt from its foundations in 1498 and was demolished with the church in January 1839, and gives no height. The wall stands at 6.2 m, CCDCCC, record b78; its cards say the storey rule describes housing and not this bell tower, so its height is a placeholder. A placeholder graded D matches a tower whose height no source gives.",
+        "it": "Levi (1890, §124, p. 81) dice che il campanile era staccato dalla chiesa, quasi di fronte alla porta maggiore e addossato alle case, che fu restaurato dalle fondamenta nel 1498 e demolito con la chiesa nel gennaio 1839, e non ne dà l’altezza. Il muro è a 6,2 m, CCDCCC, record b78; le sue schede dicono che la regola dei piani descrive le abitazioni e non questo campanile, perciò l’altezza è provvisoria. Un valore provvisorio di grado D corrisponde a un campanile di cui nessuna fonte dà l’altezza."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-1388432942-13e83a38078f3014"
+      ],
+      "attributes": [
+        "height",
+        "date"
+      ],
+      "finding": {
+        "en": "I7 added to the card of San Geremia’s kept bell tower why it keeps its own carry-back; the wall is unchanged at 45.39 m.",
+        "it": "I7 ha aggiunto alla scheda del campanile mantenuto di San Geremia il motivo per cui mantiene la propria retrodatazione; il muro è invariato a 45,39 m."
+      },
+      "source": "bake-i7-corrections.json sweeps[0]",
+      "fix": "I7 (PR #341, merge b3fd52ba), cause church-parts, applied.",
+      "evidence": {
+        "en": "The pinned revision 151748361 says “Il campanile di mattoni a vista (forse risalente al XII secolo) presenta due strette bifore romaniche alla base”, and the card now says the same and that the tower predates the rebuilding of 1753–60. Levi (1890, §58, p. 38) gives the tower as above 50 m and dates no change to it. The wall stands at 45.39 m (CTRN eaves), CCCCCC, record c7, which only this wall uses in 1500 and c. 1729; the 32 other walls that used c7 before I7 now point to an identical generic record.",
+        "it": "La revisione fissata 151748361 dice «Il campanile di mattoni a vista (forse risalente al XII secolo) presenta due strette bifore romaniche alla base», e la scheda ora dice lo stesso e che il campanile è anteriore alla ricostruzione del 1753–60. Levi (1890, §58, p. 38) dà il campanile alto sopra i 50 m e non ne data alcuna modifica. Il muro è a 45,39 m (gronda CTRN), CCCCCC, record c7, usato solo da questo muro nel 1500 e nel 1729 circa; gli altri 32 muri che usavano c7 prima di I7 puntano ora a un record generico identico."
+      },
+      "outcome": "holds"
+    }
+  ],
+  "visual": {
+    "cameras": [
+      "cannaregio-c1729-overview",
+      "cannaregio-c1729-boundary"
+    ],
+    "closerViews": "At zoom 17.6 and pitch 58, bearings 0 and 180: Santa Fosca’s tower (1500, c1729, 1846, 1913), Santa Sofia’s tower (1500, c1729), San Marcuola (1500, c1729, 1846), San Leonardo (1500, c1729), San Canciano and Santa Maria Nova’s tower (1500, c1729), Santi Apostoli and San Marziale (1500), and San Geremia’s tower (1500, c1729).",
+    "result": {
+      "en": "From the fixed cameras the changes are small. The closer views show Santa Fosca’s tower flat-topped above the 9 m earlier church, the San Leonardo, San Canciano, San Marcuola and other church parcels as low 9 m masses with one pitched roof each, Santa Sofia’s 20 m tower and San Geremia’s 45 m tower beside their 9 m churches, and Santa Maria Nova’s tower as a low placeholder. I7 introduced no floating or water-borne geometry, double roof, anachronism or missing landmark that these views show; the failing items are grades and card text.",
+      "it": "Dalle inquadrature fisse le modifiche sono piccole. Le viste ravvicinate mostrano il campanile di Santa Fosca a sommità piana sopra la chiesa precedente di 9 m, le particelle di San Leonardo, San Canciano, San Marcuola e delle altre chiese come masse basse di 9 m con un solo tetto a falde ciascuna, il campanile di 20 m di Santa Sofia e quello di 45 m di San Geremia accanto alle loro chiese di 9 m, e il campanile di Santa Maria Nova come segnaposto basso. I7 non ha introdotto geometria galleggiante o sull’acqua, tetti doppi, anacronismi o monumenti mancanti visibili in queste viste; i punti non superati sono gradi e testo delle schede."
+    }
+  },
+  "visibleErrors": 0,
+  "verdict": "corrections-required",
+  "checksRun": [
+    "`npm test` on origin/main at b3fd52ba before the re-check: 830 pass, 0 fail.",
+    "Walls of public/city/tiles decoded at z16 with @mapbox/vector-tile at b3fd52ba (68,740 wall features) and at I7’s base 69155e7e (68,771), each wall–edition unioned across tiles and measured in UTM 33N with Shapely 2.2 and pyproj 3.8, and assigned to its row by its anchor in data/production-areas.geojson.",
+    "Every wall–edition of Cannaregio and Santa Croce from 1500 to 1913 compared between the two commits: the 32 that changed in height, height source, grades or footprint are all in I7’s perRow for these rows, none was added or removed, and the rest whose evidence key alone changed point to identical records in data/period-city/tile-evidence.json.",
+    "Roofs over every changed wall read from public/roofscape at both commits: one roof per wall at its new height (flat at 31.12 m and 23.12 m on the two towers, pitched from 9.12 m on the church parcels) and none left at the old height.",
+    "1808 register entries and polygons read from the pinned EPFL files (sha256 846f009f… and 144775c7…, as the bake pins them); each changed church parcel’s share inside its present church measured against data/period-city/event-ways.json; overlaps of every changed wall with all walls of its edition measured with an STRtree (largest 0.97 m², geometry unchanged by I7).",
+    "Cards rendered with featureCard in English and Italian for every changed wall–edition of the 12 rows; the six grades on each card match the tile.",
+    "Levi (1890) page images n34, n35 and n104 and its OCR text read on archive.org; the pinned Italian Wikipedia revisions 125265108, 151748361 and 133753512 read in full (action=raw) on 30 November 2026.",
+    "`scripts/review-cameras.mjs` generateReviewGallery on a local release build of b3fd52ba in Chrome at 1280×800: the 12 rows’ 24 fixed district views and 42 closer views of the changed towers and churches.",
+    "Gate on this branch: `npm run lint`, `npm run typecheck`, `npm test` (830 pass, 0 fail) and `npm run build` pass; `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/ghetto-nuovo-frontage.spec.js e2e/santa-croce-sample-history.spec.js e2e/viewer.spec.js e2e/reconstruction.spec.js`: 41 passed."
+  ],
+  "sourcesOpened": [
+    "Cesare Augusto Levi, I campanili di Venezia (1890), https://archive.org/details/icampanilidivene00levi, pp. 33–34 (§51, Santa Fosca), 38 (§58, San Geremia), 81 (§124, Santa Maria Nova) and 104 (§167, Santa Sofia), page images n34, n35 and the OCR text, read 30 November 2026",
+    "Wikipedia (it), Chiesa di Santa Fosca (Venezia, Cannaregio), oldid 125265108; Chiesa di San Geremia, oldid 151748361; Chiesa di Santa Sofia (Venezia), oldid 133753512; read in full (action=raw) on 30 November 2026",
+    "EPFL, Venice 1808 land register, textual entries and geometries at commit 15dafe2f (https://github.com/epfl-timemachine/venice-1808-landregister), checksums as pinned in scripts/period_city/bake.py and public/cadastre/source.json"
+  ],
+  "bakeCorrections": [
+    {
+      "cause": "church-parcels: a religious parcel that the register does not list as a church described on its card as the church parcel",
+      "ids": [
+        "roof-epfl1808-15841-block-aaea983d124a5bf0",
+        "roof-epfl1808-15845-block-b0993cf24b8fd902"
+      ],
+      "editions": [
+        "1500",
+        "c1729"
+      ],
+      "attribute": "footprint, height (card)",
+      "finding": "The cards of parcels 15841 and 15845 call each “this part of the 1808 register’s church parcel”, whose outline approximates the earlier church, but the register lists 15845 as the Oratorio del Cristo and 15841 as a public chapel of San Gerardo with part of a two-storey rental house. For 15841 that house is the only evidence for its height and supports the 6.2 m that I7 replaced with the 9 m church type.",
+      "change": "Have the card of a parcel that Carryback.parcel_church takes with a church say what the register lists when it is not a church (RELIGIOUS already gives oratory and chapel), and why it stands with the church. For 15841, either keep its 1808 estimate, which the register’s two-storey house supports, or say on its card why the church type replaces it. Then check the sweep’s other parcels whose register entry is not a church alone (bake-i7-corrections.json sweeps[1]).",
+      "blocking": true
+    }
+  ],
+  "followUps": [
+    {
+      "ids": [
+        "osm-19270230-c1337699f15b621a",
+        "osm-23733090-7343bc12bf7fc1d0",
+        "osm-3321261780-67d0a36116ca0a69"
+      ],
+      "editions": [
+        "c1729"
+      ],
+      "finding": "Levi (1890, pp. 33–34) dates a renewal of Santa Fosca to the end of the seventeenth century, and the pinned revision’s infobox gives its last consecration as 1733. The c. 1729 card could cite both beside the façade of 1733–41.",
+      "blocking": false
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final re-check after I7 · Cannaregio (Claude)",
+    "date": "2026-11-30",
+    "note": {
+      "en": "One of I7’s changes in Cannaregio c. 1729 fails and needs a re-bake: the cards of parcels 15841 and 15845 call each the church parcel, where the 1808 register lists a chapel of San Gerardo with part of a two-storey house and the Oratorio del Cristo. The other 12 walls hold, among them Santa Fosca’s tower at Levi’s 31 m, the San Leonardo, San Canciano and San Marcuola parcels at 9 m, and Santa Fosca’s card, which now says its source does not show how far the rebuilding had gone by 1729.",
+      "it": "Una modifica di I7 a Cannaregio 1729 circa non regge e richiede una nuova rielaborazione: le schede delle particelle 15841 e 15845 dicono ciascuna particella della chiesa, dove il catasto del 1808 registra una cappella di San Gerardo con parte di una casa a due piani e l’Oratorio del Cristo. Gli altri 12 muri reggono, fra cui il campanile di Santa Fosca ai 31 m di Levi, le particelle di San Leonardo, San Canciano e San Marcuola a 9 m e la scheda di Santa Fosca, che ora dice che la sua fonte non mostra a che punto fosse la ricostruzione nel 1729."
+    },
+    "record": "/reviews/district-audits/cannaregio-c1729-independent-final-recheck-i7.json"
+  }
+}
