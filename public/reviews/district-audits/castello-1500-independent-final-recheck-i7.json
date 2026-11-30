@@ -1,0 +1,378 @@
+{
+  "area": "castello",
+  "edition": "1500",
+  "key": "castello/1500",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final re-check after I7 · Castello (Claude)",
+  "date": "2026-11-30",
+  "record": "/reviews/district-audits/castello-1500-independent-final-recheck-i7.json",
+  "note": {
+    "en": "I7 settles the five items the re-check after I6 left open: Santa Maria della Fava, dated 1705–1715 from Corner (1758), is left off its present outline; San Lorenzo’s and San Martino’s earlier churches take footprint and roof D with cards that say how they differed; the San Francesco della Vigna and San Francesco di Paola towers stand in with D grades; and San Lio’s card says its bell tower is not drawn. This re-check finds four failures in what I7 changed or touched, each needing a re-bake: San Francesco della Vigna’s 1808 bell-tower parcel stands as a 9.3 m second tower beside the stand-in; Santa Ternita’s bell tower stands at 6.2 m although the Gazzetta di Venezia gives it 22 m when it fell in 1880, after it had been cut down by half; the building on San Severo’s site, prisons built after the church was razed in 1829, is again carried back as the church at C; and the Scuola Dalmata’s stand-in reaches no drawn wall, so the 1808 roof units on its outline stand at C before the seat was built.",
+    "it": "I7 risolve i cinque punti che la riverifica dopo I6 lasciava aperti: Santa Maria della Fava, datata 1705–1715 da Corner (1758), non è disegnata sulla sagoma attuale; le chiese precedenti di San Lorenzo e San Martino hanno sagoma e tetto con grado D e schede che dicono in che cosa differivano; i campanili di San Francesco della Vigna e di San Francesco di Paola sono sagome sostitutive con gradi D; e la scheda di San Lio dice che il campanile non è disegnato. Questa riverifica trova quattro errori in ciò che I7 ha modificato o toccato, ognuno dei quali richiede una nuova elaborazione: la particella del campanile di San Francesco della Vigna nel catasto del 1808 sorge come un secondo campanile di 9,3 m accanto alla sagoma sostitutiva; il campanile di Santa Ternita è alto 6,2 m benché la Gazzetta di Venezia gli dia 22 m quando crollò nel 1880, dopo essere stato dimezzato; l’edificio sul sedime di San Severo, le carceri costruite dopo la demolizione della chiesa nel 1829, è di nuovo riportato indietro come la chiesa con grado C; e la sagoma sostitutiva della Scuola Dalmata non raggiunge alcun muro disegnato, perciò le unità di tetto del 1808 sulla sua sagoma stanno con grado C prima che la sede fosse costruita."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 and the coordinator’s I7 note, after the I7 city bake (PR #341, merge b3fd52ba), by a Claude agent that built neither the row, I7 nor its fixes and wrote none of the row’s earlier review records. It covers only the items still failing in castello-1500-independent-final-recheck-i6.json (bakeCorrections[0]–[2] and followUps), every wall I7 changed in this row (bake-i7-corrections.json, perRow) and the Scuola Dalmata event the coordinator named, with no fresh sample of the row. The z16 city tiles were decoded at b3fd52ba and at the I7 base 69155e7e and compared wall by wall and edition by edition in UTM 33N with Shapely 2.2.0 and pyproj 3.8.0, each wall assigned to the row by its largest overlap with data/production-areas.geojson; every changed wall was checked against its before and after values and its sources were opened, among them Flaminio Corner’s Notizie storiche (1758), Cesare Augusto Levi’s I campanili di Venezia (1890), the Gazzetta di Venezia of 15 December 1880, Giuseppe Tassini’s Curiosità veneziane (1872) and the pinned 1808 register; the card of every changed wall–edition was rendered with featureCard (src/review-reader.js) in English and Italian, so no sample was drawn; and the row was viewed from its fixed cameras and close views of the changed sites on a local release build in Chrome.",
+    "it": "Una riverifica secondo la regola 4 del proprietario e la nota I7 del coordinatore, dopo l’elaborazione cittadina I7 (PR #341, merge b3fd52ba), svolta da un agente Claude che non ha costruito né la sezione, né I7, né le sue correzioni e non ha scritto nessuno dei documenti di revisione precedenti della sezione. Copre solo i punti ancora non superati in castello-1500-independent-final-recheck-i6.json (bakeCorrections[0]–[2] e followUps), ogni muro che I7 ha modificato in questa sezione (bake-i7-corrections.json, perRow) e l’evento della Scuola Dalmata indicato dal coordinatore, senza un nuovo campione della sezione. Le tessere cittadine allo zoom 16 sono state decodificate a b3fd52ba e alla base di I7, 69155e7e, e confrontate muro per muro ed edizione per edizione in UTM 33N con Shapely 2.2.0 e pyproj 3.8.0, assegnando ogni muro alla sezione secondo la sua maggiore sovrapposizione con data/production-areas.geojson; ogni muro modificato è stato confrontato con i valori prima e dopo e ne sono state aperte le fonti, tra cui le Notizie storiche di Flaminio Corner (1758), I campanili di Venezia di Cesare Augusto Levi (1890), la Gazzetta di Venezia del 15 dicembre 1880, le Curiosità veneziane di Giuseppe Tassini (1872) e il catasto del 1808 fissato; la scheda di ogni coppia muro–edizione modificata è stata generata con featureCard (src/review-reader.js) in inglese e in italiano, perciò non è stato estratto un campione; e la sezione è stata osservata dalle inquadrature fisse e da viste ravvicinate dei siti modificati su una build locale, in Chrome."
+  },
+  "reviewedHead": "b3fd52ba0cdae10c8f266849483164ae901c2be2",
+  "bake": "I7, PR #341, merge b3fd52ba0cdae10c8f266849483164ae901c2be2",
+  "rechecks": "/reviews/district-audits/castello-1500-independent-final-recheck-i6.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i7-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "osm-1388013470-63df927853c7e429",
+        "osm-1692766742-295f95a20d6525f0",
+        "osm-20658830-06d47f12a1508f12",
+        "osm-20658830-adc210e4c5f1d80f",
+        "osm-8141200842-9ebf00cea4fee2e7",
+        "roof-epfl1808-16007-block-27b145819ac6f9f3",
+        "roof-epfl1808-7651-block-27b145819ac6f9f3",
+        "roof-epfl1808-7660-block-608aabc3d7400b1b",
+        "roof-epfl1808-7662-block-001130652770d681"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "finding": "Santa Maria della Fava’s earlier church was drawn on the present church’s outline at C, although Corner (1758) puts the small old chapel in front of the new church.",
+      "source": "castello-1500-independent-final-recheck-i6.json bakeCorrections[0]",
+      "fix": "I7 (PR #341), bake-i7-corrections.json entries[14]: santa-maria-della-fava-rebuilt dated 1705–1715 and omitted in 1500.",
+      "evidence": "None of the five parts draws in 1500 at b3fd52ba, and nothing stands on the 1,159 m² outline (OpenStreetMap way 138803318) but 0.7 m² of roof-epfl1808-16007, the Oratorians’ house (parcel VV), which I7 trims from 714 to 312 m²; 7651, 7660 and 7662 lose under 4 m² each. events.json now dates the event from Corner (1758), p. 92, read on archive.org leaf n139: the first stone on 5 August 1705 and the first Mass on 11 December 1715, after which the old chapel was pulled down to enlarge the square in front of the new church; Levi (1890), §105, p. 74, gives 1705. The event’s geometry note records that the chapel stood in front of the present church and has no outline, so the empty site follows the I6 rule; the close views show an open paved lot joining the campo.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-8145948922-b8f40a98ecf9bc86",
+        "osm-1388006700-590ac6451dbe2f15",
+        "osm-1388006700-ee54a549a634b027",
+        "osm-20658830-73ddcff09fdc446c",
+        "osm-8147499120-57df836c1b4c2155",
+        "osm-8147499130-7c7aa670f1d7d8ca",
+        "osm-8147499130-f7b744903fc020af"
+      ],
+      "attributes": [
+        "footprint",
+        "roof"
+      ],
+      "finding": "San Lorenzo’s and San Martino’s earlier churches stood on their present outlines with footprint and roof C, although their pinned revisions describe a smaller domed cross-plan church and a church that Sansovino turned through ninety degrees.",
+      "source": "castello-1500-independent-final-recheck-i6.json bakeCorrections[1]",
+      "fix": "I7 entries[16]: Carryback.earlier applies the grades of data/period-city/church-rebuilds.json.",
+      "evidence": "San Lorenzo’s 1,341 m² part stands at 9 m with grades CDCDCC, record e57, whose card gives the pinned revision’s (oldid 152614102) reading of de’ Barbari: “non molto grande di corpo” (Sansovino and Martinioni, 1663), a cross plan under a dome with a low pointed roof, apparently fronted towards the campo by a long narthex or portico. San Martino’s five parts take CDCDCC, record e9, whose card gives the revision’s (oldid 146813159) account that Sansovino turned the whole building through ninety degrees and gave it a square plan. Both revisions were read again; height stays 9 m at C under the church type.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-8148715072-00bd6c47ff5b96f4",
+        "osm-4101059602-c39ff7ebe8f23baa"
+      ],
+      "attributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "finding": "Levi (1890) records older bell towers at San Francesco della Vigna, then drawn as part of the earlier nave, and at San Francesco di Paola, whose present tower was carried back at C.",
+      "source": "castello-1500-independent-final-recheck-i6.json bakeCorrections[2]",
+      "fix": "I7 entries[17]: both present outlines stand in for the older towers.",
+      "evidence": "San Francesco di Paola’s tower stands at 24 m with grades CDDDDC, record e48, whose card gives Levi, §53, p. 36: the first tower was pointed, as de’ Barbari shows, unlike the present one, and the generic roof stands in for its spire. San Francesco della Vigna’s tower, which drew as 9 m of the earlier nave, stands in at 75 m with CDDDDC, record e58, whose card gives Levi, §52, p. 35: an ancient tower struck by lightning in 1489, the present one finished in 1581. The 75 m is the OpenStreetMap height of the present tower part, spire included (the pinned revision gives about 70 m, Levi over 50 m), drawn flat-topped; at height and roof D that is honest for a tower of unknown form, though the card does not say so (followUps[1]). The 1808 bell-tower parcel beside it fails (checked[4]).",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-19270230-b1b74a4b85249f89",
+        "osm-20717560-100a0b6442de1661",
+        "osm-4492680980-958ec7d4c8699d94"
+      ],
+      "attributes": [
+        "appearance"
+      ],
+      "finding": "San Lio’s earlier-church card did not say that the basilica’s bell tower, pulled down in 1783, is not drawn.",
+      "source": "castello-1500-independent-final-recheck-i6.json followUps[1]",
+      "fix": "I7 entries[19]: the card says so.",
+      "evidence": "The three walls keep 9 m and CCCCCC; their record, e39 in place of e37, says in English and Italian that the bell tower, pulled down in 1783, has no outline and is not drawn, and is otherwise the same. I7’s holds explain why the two north parts stay with the earlier church.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "roof-epfl1808-15766-block-6d73611fce83f78d"
+      ],
+      "attributes": [
+        "footprint",
+        "height"
+      ],
+      "finding": "San Francesco della Vigna’s 1808 bell-tower parcel stands as a second tower beside the stand-in.",
+      "source": "bake-i7-corrections.json sweeps[2] (bell-towers)",
+      "fix": "I7 graded its height D as a placeholder.",
+      "evidence": "The parcel’s 35.9 m² remainder stands at 9.3 m with grades CCDCCC, record b27, whose card calls it the bell tower with a placeholder height. The register lists geometry 15766 as “Campanile della suddetta chiesa” (parcel BI) of San Francesco della Vigna. It touches the 49.5 m² tower outline osm-8148715072-00bd6c47ff5b96f4 and their centroids lie 4.3 m apart, so it is the same tower with the register’s offset; c. 1729 already tags that outline parcel_id epfl1808-15766. Under height inspection it shows as a red stub at the foot of the 75 m tower.",
+      "outcome": "fails (bakeCorrections[0])"
+    },
+    {
+      "ids": [
+        "roof-epfl1808-15776-block-211fe7eb92271002"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "finding": "Santa Ternita’s bell tower stands at 6.2 m as a placeholder.",
+      "source": "bake-i7-corrections.json sweeps[2] (bell-towers)",
+      "fix": "I7 graded its height D.",
+      "evidence": "The 20.4 m² parcel, which the register lists as “Campanile della suddetta chiesa” of Santa Ternita (parcel BU), stands at 6.2 m with grades CCDCCC, record b28, whose card cites the tower’s own event, santa-ternita-campanile-collapse. That event’s primary record, the Gazzetta di Venezia of 15 December 1880, p. 2 (archive.org GV1880-12, leaf n55, read for this re-check), gives the tower as “alta 22 metri” with walls 80 cm thick when it fell. Levi (1890), §174, pp. 106–107, dates it to the eleventh or twelfth century, pointed in style with a pyramidal spire, and says it had been halved (“dimezzato”). So in 1500 the tower stood more than 22 m, and the card’s own source contradicts the placeholder; under height inspection the tower is a red block lower than the houses around it.",
+      "outcome": "fails (bakeCorrections[1])"
+    },
+    {
+      "ids": [
+        "roof-epfl1808-15762-block-6d73611fce83f78d",
+        "roof-epfl1808-15774-block-c9d881116028f070",
+        "roof-epfl1808-15774-way-3666-block-c9d881116028f070",
+        "roof-epfl1808-15781-way-3451-block-6c89d49cdc3d6265",
+        "roof-epfl1808-15783-block-bf72548c46960f87",
+        "roof-epfl1808-15783-way-3439-block-bf72548c46960f87",
+        "roof-epfl1808-15788-way-2197-block-fe36c4f30c84bca7",
+        "roof-epfl1808-15789-way-1985-block-a4e13063371179a5",
+        "roof-epfl1808-15905-way-12713-block-c853fcd7ac5a4731",
+        "roof-epfl1808-9588-block-27406854f5eaa240"
+      ],
+      "attributes": [
+        "height"
+      ],
+      "finding": "1808 church parcels inside or against an earlier church stood at house heights of 6.2–15.5 m with block records.",
+      "source": "bake-i7-corrections.json sweeps[1] (church-parcels)",
+      "fix": "I7 stands each with its earlier church at 9 m, with the church’s record and grades.",
+      "evidence": "Each unit is a polygon of its church’s register entry, read in the pinned CSV: 15762 San Francesco della Vigna (BE), 15774 and its way 3666 Sant’Antonin (BS), 15781 way 3451 San Giovanni in Bragora (CB), 15783 and its way 3439 San Martino (CD), 15788 way 2197 San Francesco di Paola (CI), 15789 way 1985 San Pietro di Castello (CL), 15905 way 12713 San Lio (RR) and 9588 the suppressed church of the Commenda di Malta (4472), all of quality church. Each stands at 9 m with its church’s record, and San Martino’s two take footprint and roof D with it. No changed wall overlaps another by more than 1 m², and since each unit is the church’s own parcel, the lowering hides no neighbour and folds no house into a church.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-66393180-280d4d832f960219"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "finding": "scuola-dalmata-seat-built named OpenStreetMap way 446912055, on the site of San Severo, so the building there took the Scuola’s stand-in grades.",
+      "source": "Coordinator’s brief; bake-i7-corrections.json sweeps[3] (scuola-dalmata-site)",
+      "fix": "I7 names way 314636453, the Scuola’s own outline.",
+      "evidence": "Way 314636453 (170.6 m², tagged Scuola di San Giorgio degli Schiavoni) contains the pinned revision’s coordinates, 45.436263 N, 12.345977 E; way 446912055 lay 168 m from them. The event now names the right building, and osm-66393180-280d4d832f960219 no longer takes its grades. Two consequences fail: checked[8] and checked[9].",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-66393180-280d4d832f960219"
+      ],
+      "attributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "finding": "The building on San Severo’s site returns to its carry-back as the church at C.",
+      "source": "bake-i7-corrections.json sweeps[3] (scuola-dalmata-site)",
+      "fix": "I7: “San Severo’s site returns to its pre-I6 carry-back in 1500.”",
+      "evidence": "The 438 m² wall stands at 7.42 m with grades CCCCCC, record c1, whose card says the 1808 register records a church on the parcel (epfl1808-8824, “Chiesa sopressa di S. Severo”) and that its height is the Today estimate, assuming the structure persisted. Tassini (1872), p. 673, which the atlas’s event san-severo-demolished cites, says the church was closed in 1808, razed in 1829, and the political prisons built on its site. The present building is not the church, so the carry-back overstates its source.",
+      "outcome": "fails (bakeCorrections[2])"
+    },
+    {
+      "ids": [
+        "roof-epfl1808-15773-block-27406854f5eaa240",
+        "roof-epfl1808-9587-block-27406854f5eaa240"
+      ],
+      "attributes": [
+        "footprint",
+        "roof",
+        "appearance"
+      ],
+      "finding": "The Scuola Dalmata’s stand-in reaches no drawn wall in 1500.",
+      "source": "bake-i7-corrections.json sweeps[3] (scuola-dalmata-site)",
+      "fix": "I7: “The Scuola itself is drawn by 1808 roof units in 1500, which the stand-in does not change.”",
+      "evidence": "125.5 of the outline’s 170.6 m² are drawn by 1808 roof units at C with the generic block card, unchanged by I7: roof-epfl1808-15773 (“Chiesa sotto il titolo di San Giorgio degli Schiavoni”, parcel BR) at 12.4 m on 81.6 m², roof-epfl1808-9587 (the Furlani’s former Scuola and the Schiavoni’s upper rooms) at 6.2 m on 36.4 m², and 7.5 m² of 9586. The event dates the present seat to 1501–1552 and its entry in church-rebuilds.json grades the 1500 stand-in’s footprint, roof and appearance D, but those grades and its card reach none of these units, so they overstate what the atlas’s own event supports.",
+      "outcome": "fails (bakeCorrections[3])"
+    }
+  ],
+  "sameCause": {
+    "en": "bake-i7-corrections.json lists 34 walls and roof units for castello/1500 under perRow, from entries[14], [16], [17] and [19] and the church-parcels, bell-towers and Scuola Dalmata sweeps. Every one was compared with the tiles rather than sampled: heights, height sources, grades and records match the after values, and areas agree within the z16 quantisation. The wall-by-wall diff of every Castello wall in 1500 between 69155e7e and b3fd52ba finds those 34 and 48 more whose record key alone changed, with the record text unchanged, the renumbering the outcome record counts. Cards were rendered for all 29 changed walls still drawn, so no sample was drawn.",
+    "it": "bake-i7-corrections.json elenca 34 muri e unità di tetto per castello/1500 in perRow, da entries[14], [16], [17] e [19] e dalle verifiche estese sulle particelle delle chiese, sui campanili e sulla Scuola Dalmata. Ognuno è stato confrontato con le tessere invece di estrarne un campione: altezze, fonti dell’altezza, gradi e record corrispondono ai valori dopo, e le superfici concordano entro la quantizzazione dello zoom 16. Il confronto muro per muro di ogni muro di Castello nel 1500 tra 69155e7e e b3fd52ba trova quei 34 e altri 48 il cui solo identificativo del record è cambiato, con testo invariato, la rinumerazione contata dal documento degli esiti. Le schede sono state generate per tutti i 29 muri modificati ancora disegnati, perciò non è stato estratto un campione."
+  },
+  "visual": {
+    "cameras": [
+      "Castello district overview (12.3528, 45.4355, zoom 14.3, pitch 35, bearing 88)",
+      "Castello boundary approach (12.3414, 45.43433, zoom 16.6, pitch 52, bearing 5)"
+    ],
+    "closerViews": "Zoom 18, pitch 55, bearing 20, plain and under height inspection: Santa Maria della Fava (12.33812, 45.43697, also from above under footprint inspection and at pitch 50, bearing 250), San Francesco della Vigna’s tower (12.34863, 45.43818), Santa Ternita (12.34858, 45.4372), San Severo (12.3436, 45.43619), the Scuola Dalmata (12.3459, 45.43622), San Lorenzo (12.34554, 45.43726), San Martino (12.34891, 45.43463), San Francesco di Paola (12.3543, 45.43253) and San Lio (12.33857, 45.43753), beside the same views in c. 1729.",
+    "result": "The fixed views show no floating or water-borne geometry, double roof or missing landmark at their scale. Close up, the Fava’s site is an open paved lot joining the campo; San Lorenzo’s and San Martino’s earlier churches stand as low masses under generic roofs; the San Francesco di Paola stand-in stands red under height inspection; the San Francesco della Vigna stand-in rises 75 m with a red 9.3 m stub, the 1808 bell-tower parcel, at its foot; and Santa Ternita’s bell tower is a red 6.2 m block lower than the houses around it. San Severo’s and the Scuola’s sites show no visible fault; their failures are in the grades. The page logged no errors.",
+    "screenshotsCommitted": false
+  },
+  "visibleErrors": 2,
+  "verdict": "corrections-required",
+  "followUps": [
+    {
+      "blocking": false,
+      "ids": [],
+      "en": "Unchanged from castello-1500-independent-final-recheck-i6.json followUps[0], which bake-i7-corrections.json entries[18] leaves not applied: the Pietà’s site reads as an open lot on the Riva degli Schiavoni in 1500 and c. 1729, because no source read says what stood on the present church’s footprint.",
+      "it": "Invariato rispetto a castello-1500-independent-final-recheck-i6.json followUps[0], che bake-i7-corrections.json entries[18] lascia non applicato: il sito della Pietà appare come un lotto vuoto sulla Riva degli Schiavoni nel 1500 e nel 1729 circa, perché nessuna fonte letta dice che cosa sorgesse sull’impronta della chiesa attuale."
+    },
+    {
+      "blocking": false,
+      "ids": [
+        "osm-8148715072-00bd6c47ff5b96f4"
+      ],
+      "en": "The San Francesco della Vigna stand-in takes the present tower part’s OpenStreetMap height, 75 m, which includes the spire, drawn flat-topped. Its height and roof D cover that, but the card could say that the figure is the present tower’s overall height and that no spire is drawn.",
+      "it": "La sagoma sostitutiva di San Francesco della Vigna, disegnata con la sommità piatta, prende l’altezza OpenStreetMap della parte attuale della torre, 75 m, che comprende la cuspide. L’altezza e il tetto con grado D lo coprono, ma la scheda potrebbe dire che il valore è l’altezza complessiva della torre attuale e che nessuna cuspide è disegnata."
+    }
+  ],
+  "checksRun": [
+    "At b3fd52ba before any edit: `npm run lint` and `npm run typecheck` clean, `npm test` 830 pass, 0 fail, `npm run build` passes.",
+    "Every z16 city tile decoded with @mapbox/vector-tile at b3fd52ba and at 69155e7e (git archive into the system temp folder); pieces merged per wall, edition, record and height, measured in UTM 33N with Shapely 2.2.0 and pyproj 3.8.0, and assigned to an area by largest overlap with data/production-areas.geojson.",
+    "Every Castello wall in 1500–1913 compared between the two heads, with every tile property and the text of its record in data/period-city/tile-evidence.json: the changes are those of perRow, each at its after value; the other differences are record keys whose text is unchanged and edition ranges merged across editions.",
+    "Overlap of every changed wall with every other wall of its edition at both heads: none above 1 m².",
+    "The outlines of the Fava (way 138803318) and its apse (events.json), the Scuola (way 314636453) and the former Scuola way 446912055 (event-ways.json at 69155e7e), and what each edition draws on them, measured from the decoded tiles.",
+    "The pinned 1808 register entries (sha256 846f009f…, as recorded) read for geometries 7651, 7660, 7662, 8824, 9586–9588, 15762, 15766, 15773–15777, 15781, 15783, 15788, 15789, 15905, 15957 and 16007.",
+    "featureCard (src/review-reader.js) run in Node 22 on the decoded tile properties of the 62 perRow wall–editions still drawn in Castello and the four renumbered San Lio wall–editions of 1846–1913, 66 in all, in English and Italian.",
+    "The pinned revisions read through the Wikipedia API; Corner (1758), p. 92, Levi (1890), pp. 35–36 and 106–107, and the Gazzetta di Venezia, 15 December 1880, p. 2, read on the archive.org page images; Levi, p. 74, and Tassini (1872), p. 673, read in the archive.org text.",
+    "`npm run build`, then `vite preview` on 127.0.0.1 and Playwright with the installed Chrome at 1280×800: the fixed cameras of the six rows and close views of the changed sites, plain and under height or footprint inspection (not committed); the page logged no errors.",
+    "With the reader fix on this branch: `npm run lint` and `npm run typecheck` clean, `npm test` 832 pass, 0 fail (two new tests in test/santa-maria-della-fava-dates.test.js, the first of which failed before the fix), `npm run build` passes.",
+    "`PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npm run test:e2e -- e2e/inspector-chunk.spec.js e2e/san-rocco-dome.spec.js e2e/scene-interaction.spec.js`: 27 passed.",
+    "On the release build in Chrome, a click on the Fava’s nave opens its card in c. 1729 in English and in 1913 in Italian, each citing Corner (1758), p. 92, beside the revision for 1705–1715."
+  ],
+  "sourcesOpened": [
+    "https://archive.org/details/notiziestoriched00corn/page/n139/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n36/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n37/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n75/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n107/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n108/mode/1up",
+    "https://archive.org/details/GV1880-12/page/n55/mode/1up",
+    "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+    "https://raw.githubusercontent.com/epfl-timemachine/venice-1808-landregister/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717/venice_1808_landregister_textual_entries.csv",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_della_Fava&oldid=152659215",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Lorenzo_(Venezia)&oldid=152614102",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Martino_(Venezia%2C_Castello)&oldid=146813159",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Francesco_della_Vigna&oldid=150537911",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Francesco_di_Paola_(Venezia)&oldid=143221156",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Lio&oldid=152165739",
+    "https://it.wikipedia.org/w/index.php?title=Scuola_di_San_Giorgio_degli_Schiavoni&oldid=153581472",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Ternita&oldid=144007328",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Severo_(Venezia)&oldid=136444585",
+    "https://www.openstreetmap.org/way/314636453"
+  ],
+  "bakeCorrections": [
+    {
+      "cause": "bell-towers",
+      "ids": [
+        "roof-epfl1808-15766-block-6d73611fce83f78d"
+      ],
+      "editions": [
+        "1500",
+        "c1729"
+      ],
+      "attributes": [
+        "footprint",
+        "height"
+      ],
+      "finding": "The 1808 register’s bell-tower parcel of San Francesco della Vigna (geometry 15766, parcel BI, “Campanile della suddetta chiesa”) is the tower that osm-8148715072-00bd6c47ff5b96f4 draws: the two touch, their centroids lie 4.3 m apart, and in c. 1729 the carry-back already tags that tower with parcel_id epfl1808-15766. I7’s sweep took BI for a tower parcel that no modern outline draws, so its 36 m² remainder stands at the foot of the tower at 9.3 m as a placeholder bell tower, a second tower.",
+      "change": "Leave out an 1808 bell-tower parcel where a drawn modern tower outline lies on it (the carry-back already links them by parcel_id), so San Francesco della Vigna’s tower is drawn once in 1500 and c. 1729.",
+      "sources": [
+        "https://raw.githubusercontent.com/epfl-timemachine/venice-1808-landregister/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717/venice_1808_landregister_textual_entries.csv",
+        "https://archive.org/details/icampanilidivene00levi/page/n36/mode/1up",
+        "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Francesco_della_Vigna&oldid=150537911"
+      ],
+      "blocking": true,
+      "owner": "coordinator"
+    },
+    {
+      "cause": "bell-towers",
+      "ids": [
+        "roof-epfl1808-15776-block-211fe7eb92271002"
+      ],
+      "editions": [
+        "1500",
+        "c1729"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "finding": "Santa Ternita’s bell tower (geometry 15776, parcel BU) stands at 6.2 m as a placeholder with height D. Its own event, santa-ternita-campanile-collapse, cites the Gazzetta di Venezia of 15 December 1880, p. 2, which gives the tower as 22 m tall, with walls 80 cm thick, when it fell on 13 December 1880; Levi (1890, §174, pp. 106–107) dates it to the eleventh or twelfth century, pointed in style with a pyramidal spire, and says it had been cut down by half. It stood at least 22 m in every edition that draws it, and taller before it was halved. I7’s sweep checked tower parcels against Levi only, who gives no height.",
+      "change": "Draw the tower at the Gazzetta’s 22 m, flat-topped with roof D, with height D in 1500 and c. 1729 because it was taller before it was halved, and say on the card that Levi records a pyramidal spire, not drawn, and that the tower was cut down by half. The same parcel stands at 6.2 m in 1846 and c. 1863 (epfl1808-15776, record p128); the same fix applies there, with height D unless a source dates the halving.",
+      "sources": [
+        "https://archive.org/details/GV1880-12/page/n55/mode/1up",
+        "https://archive.org/details/icampanilidivene00levi/page/n107/mode/1up",
+        "https://archive.org/details/icampanilidivene00levi/page/n108/mode/1up",
+        "https://raw.githubusercontent.com/epfl-timemachine/venice-1808-landregister/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717/venice_1808_landregister_textual_entries.csv"
+      ],
+      "blocking": true,
+      "owner": "coordinator"
+    },
+    {
+      "cause": "before-state-grades",
+      "ids": [
+        "osm-66393180-280d4d832f960219"
+      ],
+      "editions": [
+        "1500",
+        "c1729"
+      ],
+      "attributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "finding": "The 438 m² building on the site of San Severo is carried back as the church: 7.42 m, grades CCCCCC, record c1, whose card says the 1808 register records a church on its parcel (epfl1808-8824, “Chiesa sopressa di S. Severo”) and that its height is the Today estimate, assuming the structure persisted. The atlas’s own event san-severo-demolished, from Tassini (1872), p. 673, says the church was razed in 1829 and the political prisons were built on its site, so the structure did not persist. Since I7 named the Scuola Dalmata’s own outline, 1500 returns to this carry-back; c. 1729 had it before I7.",
+      "change": "In 1500 and c. 1729 draw San Severo from the 1808 register’s church parcel 8824, which mapped the church before its demolition, at the atlas church type (9 m) with the demolition event on its card, and leave the present building out; or keep the present outline as a stand-in with footprint, height, roof and appearance D and a card that says the prisons replaced the church after 1829.",
+      "sources": [
+        "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+        "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Severo_(Venezia)&oldid=136444585",
+        "https://raw.githubusercontent.com/epfl-timemachine/venice-1808-landregister/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717/venice_1808_landregister_textual_entries.csv"
+      ],
+      "blocking": true,
+      "owner": "coordinator"
+    },
+    {
+      "cause": "before-state-grades",
+      "ids": [
+        "roof-epfl1808-15773-block-27406854f5eaa240",
+        "roof-epfl1808-9587-block-27406854f5eaa240"
+      ],
+      "editions": [
+        "1500"
+      ],
+      "attributes": [
+        "footprint",
+        "roof",
+        "appearance"
+      ],
+      "finding": "With its own outline, OpenStreetMap way 314636453 (170.6 m²), the Scuola Dalmata’s stand-in in 1500 (data/period-city/church-rebuilds.json, scuola-dalmata-seat-built: footprint, roof and appearance D, with a card that says the confraternity met in a hall of the Hospital of Santa Caterina and the present seat was built later) reaches no drawn wall. The outline is drawn by 1808 roof units at C with the generic block card: roof-epfl1808-15773, which the register lists as “Chiesa sotto il titolo di San Giorgio degli Schiavoni”, at 12.4 m on 81.6 m², and roof-epfl1808-9587, the Furlani’s former Scuola and the Schiavoni’s upper rooms, at 6.2 m on 36.4 m². So the seat the event dates to 1501–1552 stands at C in 1500.",
+      "change": "Apply the event’s stand-in to the 1808 roof units that lie on the Scuola’s outline in 1500, with footprint, roof and appearance D and the event’s card, or leave them out under the I6 rule, as at the Fava.",
+      "sources": [
+        "https://it.wikipedia.org/w/index.php?title=Scuola_di_San_Giorgio_degli_Schiavoni&oldid=153581472",
+        "https://www.openstreetmap.org/way/314636453",
+        "https://raw.githubusercontent.com/epfl-timemachine/venice-1808-landregister/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717/venice_1808_landregister_textual_entries.csv"
+      ],
+      "blocking": true,
+      "owner": "coordinator"
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final re-check after I7 · Castello (Claude)",
+    "date": "2026-11-30",
+    "note": {
+      "en": "I7 settles the five items the re-check after I6 left open: Santa Maria della Fava, dated 1705–1715 from Corner (1758), is left off its present outline; San Lorenzo’s and San Martino’s earlier churches take footprint and roof D with cards that say how they differed; the San Francesco della Vigna and San Francesco di Paola towers stand in with D grades; and San Lio’s card says its bell tower is not drawn. This re-check finds four failures in what I7 changed or touched, each needing a re-bake: San Francesco della Vigna’s 1808 bell-tower parcel stands as a 9.3 m second tower beside the stand-in; Santa Ternita’s bell tower stands at 6.2 m although the Gazzetta di Venezia gives it 22 m when it fell in 1880, after it had been cut down by half; the building on San Severo’s site, prisons built after the church was razed in 1829, is again carried back as the church at C; and the Scuola Dalmata’s stand-in reaches no drawn wall, so the 1808 roof units on its outline stand at C before the seat was built.",
+      "it": "I7 risolve i cinque punti che la riverifica dopo I6 lasciava aperti: Santa Maria della Fava, datata 1705–1715 da Corner (1758), non è disegnata sulla sagoma attuale; le chiese precedenti di San Lorenzo e San Martino hanno sagoma e tetto con grado D e schede che dicono in che cosa differivano; i campanili di San Francesco della Vigna e di San Francesco di Paola sono sagome sostitutive con gradi D; e la scheda di San Lio dice che il campanile non è disegnato. Questa riverifica trova quattro errori in ciò che I7 ha modificato o toccato, ognuno dei quali richiede una nuova elaborazione: la particella del campanile di San Francesco della Vigna nel catasto del 1808 sorge come un secondo campanile di 9,3 m accanto alla sagoma sostitutiva; il campanile di Santa Ternita è alto 6,2 m benché la Gazzetta di Venezia gli dia 22 m quando crollò nel 1880, dopo essere stato dimezzato; l’edificio sul sedime di San Severo, le carceri costruite dopo la demolizione della chiesa nel 1829, è di nuovo riportato indietro come la chiesa con grado C; e la sagoma sostitutiva della Scuola Dalmata non raggiunge alcun muro disegnato, perciò le unità di tetto del 1808 sulla sua sagoma stanno con grado C prima che la sede fosse costruita."
+    },
+    "record": "/reviews/district-audits/castello-1500-independent-final-recheck-i7.json"
+  }
+}

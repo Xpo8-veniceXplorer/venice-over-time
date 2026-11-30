@@ -1,0 +1,161 @@
+{
+  "area": "castello",
+  "edition": "1913",
+  "key": "castello/1913",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final re-check after I7 · Castello (Claude)",
+  "date": "2026-11-30",
+  "record": "/reviews/district-audits/castello-1913-independent-final-recheck-i7.json",
+  "note": {
+    "en": "I7 changes five walls in this row, all at Santa Maria della Fava: the church’s three parts and the apse’s two now cite their dated events, santa-maria-della-fava-rebuilt (1705–1715) and santa-maria-della-fava-apse-built (1750), in place of the generic 1808 card, with heights, outlines and grades unchanged. The church’s date row cited only the encyclopaedia revision, which dates the new church to the early eighteenth century, and this re-check’s reader fix adds Flaminio Corner (1758), p. 92, who gives the first stone in 1705 and the first Mass in 1715. Everything I7 changed holds, and no bell tower in the row changed, so the row stays passed.",
+    "it": "I7 modifica cinque muri in questa sezione, tutti a Santa Maria della Fava: le tre parti della chiesa e le due dell’abside ora citano i loro eventi datati, santa-maria-della-fava-rebuilt (1705–1715) e santa-maria-della-fava-apse-built (1750), al posto della scheda generica del 1808, con altezze, sagome e gradi invariati. La riga della data della chiesa citava solo la revisione dell’enciclopedia, che data la nuova chiesa all’inizio del Settecento, e la correzione del lettore di questa riverifica aggiunge Flaminio Corner (1758), p. 92, che dà la prima pietra nel 1705 e la prima messa nel 1715. Tutto ciò che I7 ha modificato regge, e nessun campanile della sezione è cambiato, perciò la sezione resta superata."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 and the coordinator’s I7 note, after the I7 city bake (PR #341, merge b3fd52ba), by a Claude agent that built neither the row, I7 nor its fixes and wrote none of the row’s earlier review records. It covers every wall I7 changed in this row (bake-i7-corrections.json, perRow, and the cause reopenedCauses gives) and any bell tower it touched, with no fresh sample of the row. The z16 city tiles were decoded at b3fd52ba and at the I7 base 69155e7e and compared wall by wall and edition by edition in UTM 33N with Shapely 2.2.0 and pyproj 3.8.0, each wall assigned to the row by its largest overlap with data/production-areas.geojson; every changed wall was checked against its before and after values and its sources were opened, among them Flaminio Corner’s Notizie storiche (1758), Cesare Augusto Levi’s I campanili di Venezia (1890), the Gazzetta di Venezia of 15 December 1880, Giuseppe Tassini’s Curiosità veneziane (1872) and the pinned 1808 register; the card of every changed wall–edition was rendered with featureCard (src/review-reader.js) in English and Italian, so no sample was drawn; and the row was viewed from its fixed cameras and close views of the changed sites on a local release build in Chrome.",
+    "it": "Una riverifica secondo la regola 4 del proprietario e la nota I7 del coordinatore, dopo l’elaborazione cittadina I7 (PR #341, merge b3fd52ba), svolta da un agente Claude che non ha costruito né la sezione, né I7, né le sue correzioni e non ha scritto nessuno dei documenti di revisione precedenti della sezione. Copre ogni muro che I7 ha modificato in questa sezione (bake-i7-corrections.json, perRow, e la causa indicata in reopenedCauses) e ogni campanile toccato, senza un nuovo campione della sezione. Le tessere cittadine allo zoom 16 sono state decodificate a b3fd52ba e alla base di I7, 69155e7e, e confrontate muro per muro ed edizione per edizione in UTM 33N con Shapely 2.2.0 e pyproj 3.8.0, assegnando ogni muro alla sezione secondo la sua maggiore sovrapposizione con data/production-areas.geojson; ogni muro modificato è stato confrontato con i valori prima e dopo e ne sono state aperte le fonti, tra cui le Notizie storiche di Flaminio Corner (1758), I campanili di Venezia di Cesare Augusto Levi (1890), la Gazzetta di Venezia del 15 dicembre 1880, le Curiosità veneziane di Giuseppe Tassini (1872) e il catasto del 1808 fissato; la scheda di ogni coppia muro–edizione modificata è stata generata con featureCard (src/review-reader.js) in inglese e in italiano, perciò non è stato estratto un campione; e la sezione è stata osservata dalle inquadrature fisse e da viste ravvicinate dei siti modificati su una build locale, in Chrome."
+  },
+  "reviewedHead": "b3fd52ba0cdae10c8f266849483164ae901c2be2",
+  "bake": "I7, PR #341, merge b3fd52ba0cdae10c8f266849483164ae901c2be2",
+  "rechecks": "/reviews/district-audits/castello-1913-independent-final-recheck-i3.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i7-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "osm-1388013470-63df927853c7e429",
+        "osm-20658830-06d47f12a1508f12",
+        "osm-20658830-adc210e4c5f1d80f"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "finding": "The church’s parts took the event card of santa-maria-della-fava-rebuilt in place of the 1808 carry-back.",
+      "source": "bake-i7-corrections.json entries[15], reopenedCauses (before-state-grades)",
+      "fix": "I7 (PR #341): church-rebuilds.json, citeAfter.",
+      "evidence": "The three parts stand at 26, 28.34 and 20 m with grades CCCCCC and the same areas before and after; only the record changes, from c1 and c0 (the carry-back citing 1808 parcel epfl1808-15957, the register’s “Chiesa sotto il titolo di Santa Maria della Consolazione … detta La Fava”) to e12 and e44, which name the event and its 1705–1715. Corner (1758), p. 92, read on archive.org leaf n139, gives the first stone on 5 August 1705 and the first Mass on 11 December 1715; the pinned revision (oldid 152659215) gives only the early eighteenth century and Massari’s apse of 1750.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-1388013470-63df927853c7e429",
+        "osm-20658830-06d47f12a1508f12",
+        "osm-20658830-adc210e4c5f1d80f"
+      ],
+      "attributes": [
+        "date"
+      ],
+      "finding": "The church’s event card dates it 1705–1715 but cites only the encyclopaedia revision, which says the old church was pulled down early in the eighteenth century for Gaspari’s new building and that Massari finished it in 1750 with the apse; it gives neither 1705 nor 1715.",
+      "source": "This re-check: card text of records e12 and e44, rendered with featureCard",
+      "fix": "Fixed here (fixedHere[0]): src/pipeline-evidence.js cites Corner (1758), p. 92, on the date row and the dated change.",
+      "evidence": "The bake cites one source per event, its primary record or else its first secondary source, so the 1705–1715 that events.json takes from Corner reached the card without him. Corner, p. 92 (archive.org leaf n139, read for this re-check), gives the first stone on 5 August 1705 and the first Mass in the new church on 11 December 1715. After the fix the date row and the dated change cite him in English and Italian in every edition from c. 1729 to 1913, with grade C and status unchanged; test/santa-maria-della-fava-dates.test.js failed before the fix.",
+      "outcome": "fixed here"
+    },
+    {
+      "ids": [
+        "osm-1692766742-295f95a20d6525f0",
+        "osm-8141200842-9ebf00cea4fee2e7"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "finding": "The apse and its dome part took the event card of santa-maria-della-fava-apse-built.",
+      "source": "bake-i7-corrections.json entries[15], reopenedCauses (before-state-grades)",
+      "fix": "I7 (PR #341): church-rebuilds.json, citeAfter.",
+      "evidence": "Both stand at 20 and 23 m with grades CCCCCC, as before; their record, e97 in place of c1, names the event and its 1750, which the pinned revision gives: Massari finished the church in 1750 with the apse, square in plan under a domed vault. The card cites that revision, which supports its date.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [],
+      "attributes": [
+        "height",
+        "roof"
+      ],
+      "finding": "Bell towers that I7 might have changed in this row.",
+      "source": "Coordinator’s brief; bake-i7-corrections.json sweeps[2] (bell-towers)",
+      "fix": "None.",
+      "evidence": "The five 1913 changes of the bell-tower sweep (epfl1808-15839, 15929, 15951, 15970 and 15992) lie in other districts, and the diff of every Castello wall between 69155e7e and b3fd52ba finds no bell tower changed in 1913.",
+      "outcome": "holds"
+    }
+  ],
+  "sameCause": {
+    "en": "perRow lists five walls for castello/1913, all from entries[15], and reopenedCauses gives only before-state-grades. The wall-by-wall diff of every Castello wall in 1913 between 69155e7e and b3fd52ba finds those five and 60 more whose record key alone changed, with unchanged text; no other property changed but edition ranges merged across editions. Cards were rendered for all five in English and Italian, so no sample was drawn.",
+    "it": "perRow elenca cinque muri per castello/1913, tutti da entries[15], e reopenedCauses indica solo before-state-grades. Il confronto muro per muro di ogni muro di Castello nel 1913 tra 69155e7e e b3fd52ba trova quei cinque e altri 60 il cui solo identificativo del record è cambiato, con testo invariato; nessun’altra proprietà è cambiata, salvo intervalli di edizioni uniti tra edizioni vicine. Le schede sono state generate per tutti e cinque in inglese e in italiano, perciò non è stato estratto un campione."
+  },
+  "visual": {
+    "cameras": [
+      "Castello district overview (12.3528, 45.4355, zoom 14.3, pitch 35, bearing 88)",
+      "Castello boundary approach (12.3414, 45.43433, zoom 16.6, pitch 52, bearing 5)"
+    ],
+    "closerViews": "Santa Maria della Fava at 12.33812, 45.43697, zoom 18, pitch 55, bearing 20, in 1846, beside the same view in c. 1729; the Fava’s walls are identical in every edition from 1846 to 1913, as the tile diff shows.",
+    "result": "The fixed views show no floating or water-borne geometry, double roof or missing landmark, and nothing that I7 changed shows at their scale. Close up, the Fava stands with its apse and dome part as before I7. The page logged no errors.",
+    "screenshotsCommitted": false
+  },
+  "visibleErrors": 0,
+  "verdict": "passed",
+  "fixedHere": [
+    {
+      "id": "santa-maria-della-fava-dates",
+      "files": [
+        "src/pipeline-evidence.js",
+        "test/santa-maria-della-fava-dates.test.js"
+      ],
+      "en": "The date row, the dated change and the source list of Santa Maria della Fava’s three church parts in c. 1729–1913 now cite Flaminio Corner (1758), p. 92, beside the revision the bake cites, for the event’s 1705–1715: the revision dates the new church only to the early eighteenth century. The date grade stays C and the event keeps its call for a primary record. The apse, whose 1750 the revision itself gives, is unchanged.",
+      "it": "La riga della data, il cambiamento datato e l’elenco delle fonti delle tre parti della chiesa di Santa Maria della Fava nel 1729 circa–1913 ora citano Flaminio Corner (1758), p. 92, accanto alla revisione citata dall’elaborazione, per il 1705–1715 dell’evento: la revisione data la nuova chiesa solo all’inizio del Settecento. Il grado della data resta C e l’evento continua a richiedere una fonte primaria. L’abside, il cui 1750 è dato dalla revisione stessa, non cambia."
+    }
+  ],
+  "followUps": [
+    {
+      "blocking": false,
+      "ids": [
+        "osm-8148715072-00bd6c47ff5b96f4"
+      ],
+      "en": "Outside this re-check: from c. 1729 San Francesco della Vigna’s bell tower stands at 75 m, the OpenStreetMap height of the tower part, with grades CCCCCC (record c1). The pinned revision gives about 70 m with the spire rebuilt in 1779 and Levi (1890, p. 35) over 50 m, so 75 m is the overall height drawn flat-topped; by the rule I7 applied to Levi’s heights, the roof would be D and the card would say the spire is not drawn. I7 did not change this wall in this edition.",
+      "it": "Fuori da questa riverifica: dal 1729 circa il campanile di San Francesco della Vigna è alto 75 m, l’altezza OpenStreetMap della parte della torre, con gradi CCCCCC (record c1). La revisione fissata dà circa 70 m con la cuspide ricostruita nel 1779 e Levi (1890, p. 35) oltre 50 m, perciò 75 m è l’altezza complessiva disegnata con la sommità piatta; secondo la regola che I7 ha applicato alle altezze di Levi, il tetto avrebbe grado D e la scheda direbbe che la cuspide non è disegnata. I7 non ha modificato questo muro in questa edizione."
+    }
+  ],
+  "checksRun": [
+    "At b3fd52ba before any edit: `npm run lint` and `npm run typecheck` clean, `npm test` 830 pass, 0 fail, `npm run build` passes.",
+    "Every z16 city tile decoded with @mapbox/vector-tile at b3fd52ba and at 69155e7e (git archive into the system temp folder); pieces merged per wall, edition, record and height, measured in UTM 33N with Shapely 2.2.0 and pyproj 3.8.0, and assigned to an area by largest overlap with data/production-areas.geojson.",
+    "Every Castello wall in 1500–1913 compared between the two heads, with every tile property and the text of its record in data/period-city/tile-evidence.json: the changes are those of perRow, each at its after value; the other differences are record keys whose text is unchanged and edition ranges merged across editions.",
+    "Overlap of every changed wall with every other wall of its edition at both heads: none above 1 m².",
+    "The outlines of the Fava (way 138803318) and its apse (events.json), the Scuola (way 314636453) and the former Scuola way 446912055 (event-ways.json at 69155e7e), and what each edition draws on them, measured from the decoded tiles.",
+    "The pinned 1808 register entries (sha256 846f009f…, as recorded) read for geometries 7651, 7660, 7662, 8824, 9586–9588, 15762, 15766, 15773–15777, 15781, 15783, 15788, 15789, 15905, 15957 and 16007.",
+    "featureCard (src/review-reader.js) run in Node 22 on the decoded tile properties of the 62 perRow wall–editions still drawn in Castello and the four renumbered San Lio wall–editions of 1846–1913, 66 in all, in English and Italian.",
+    "The pinned revisions read through the Wikipedia API; Corner (1758), p. 92, Levi (1890), pp. 35–36 and 106–107, and the Gazzetta di Venezia, 15 December 1880, p. 2, read on the archive.org page images; Levi, p. 74, and Tassini (1872), p. 673, read in the archive.org text.",
+    "`npm run build`, then `vite preview` on 127.0.0.1 and Playwright with the installed Chrome at 1280×800: the fixed cameras of the six rows and close views of the changed sites, plain and under height or footprint inspection (not committed); the page logged no errors.",
+    "With the reader fix on this branch: `npm run lint` and `npm run typecheck` clean, `npm test` 832 pass, 0 fail (two new tests in test/santa-maria-della-fava-dates.test.js, the first of which failed before the fix), `npm run build` passes.",
+    "`PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npm run test:e2e -- e2e/inspector-chunk.spec.js e2e/san-rocco-dome.spec.js e2e/scene-interaction.spec.js`: 27 passed.",
+    "On the release build in Chrome, a click on the Fava’s nave opens its card in c. 1729 in English and in 1913 in Italian, each citing Corner (1758), p. 92, beside the revision for 1705–1715."
+  ],
+  "sourcesOpened": [
+    "https://archive.org/details/notiziestoriched00corn/page/n139/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n75/mode/1up",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_della_Fava&oldid=152659215",
+    "https://raw.githubusercontent.com/epfl-timemachine/venice-1808-landregister/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717/venice_1808_landregister_textual_entries.csv",
+    "https://archive.org/details/GV1880-12/page/n55/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n107/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n108/mode/1up",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Francesco_della_Vigna&oldid=150537911",
+    "https://archive.org/details/icampanilidivene00levi/page/n36/mode/1up"
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final re-check after I7 · Castello (Claude)",
+    "date": "2026-11-30",
+    "note": {
+      "en": "I7 changes five walls in this row, all at Santa Maria della Fava: the church’s three parts and the apse’s two now cite their dated events, santa-maria-della-fava-rebuilt (1705–1715) and santa-maria-della-fava-apse-built (1750), in place of the generic 1808 card, with heights, outlines and grades unchanged. The church’s date row cited only the encyclopaedia revision, which dates the new church to the early eighteenth century, and this re-check’s reader fix adds Flaminio Corner (1758), p. 92, who gives the first stone in 1705 and the first Mass in 1715. Everything I7 changed holds, and no bell tower in the row changed, so the row stays passed.",
+      "it": "I7 modifica cinque muri in questa sezione, tutti a Santa Maria della Fava: le tre parti della chiesa e le due dell’abside ora citano i loro eventi datati, santa-maria-della-fava-rebuilt (1705–1715) e santa-maria-della-fava-apse-built (1750), al posto della scheda generica del 1808, con altezze, sagome e gradi invariati. La riga della data della chiesa citava solo la revisione dell’enciclopedia, che data la nuova chiesa all’inizio del Settecento, e la correzione del lettore di questa riverifica aggiunge Flaminio Corner (1758), p. 92, che dà la prima pietra nel 1705 e la prima messa nel 1715. Tutto ciò che I7 ha modificato regge, e nessun campanile della sezione è cambiato, perciò la sezione resta superata."
+    },
+    "record": "/reviews/district-audits/castello-1913-independent-final-recheck-i7.json"
+  }
+}

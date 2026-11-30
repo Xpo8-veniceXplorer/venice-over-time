@@ -28,14 +28,21 @@ for (const [id, { title, url }] of Object.entries(table.references)) {
 }
 // A date row that cites an event's source cites its corroboration beside it (src/event-corroboration.js).
 const corroborated = new Map(Object.keys(eventCorroboration).map(id => ['period-city-event-' + id, corroborationIds(id)]))
+// The bake cites an event's first secondary source. Santa Maria della Fava's revision dates the new church only to the early
+// eighteenth century, so its date row and dated change also cite the account that gives 1705–1715
+// (public/reviews/district-audits/castello-c1729-independent-final-recheck-i7.json).
+const datedBy = new Map([['period-city-event-santa-maria-della-fava-rebuilt', [addReference('santa-maria-della-fava-corner-1758',
+  'Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padova, 1758), p. 92', '',
+  'https://archive.org/details/notiziestoriched00corn/page/n139/mode/1up')]]])
 /** @param {string[]} ids */
-const withCorroboration = ids => ids.flatMap(id => [id, ...(corroborated.get(id) ?? [])])
+const withCorroboration = ids => ids.flatMap(id => [id, ...(corroborated.get(id) ?? []), ...(datedBy.get(id) ?? [])])
 const events = Object.fromEntries(Object.entries(table.events).map(([id, event]) => {
   const sourceId = addReference('period-city-event-' + id, event.source.title, '', event.source.url)
   const range = event.earliest === event.latest ? String(event.earliest) : `${event.earliest}–${event.latest}`
   const corroboration = corroborated.get(sourceId) ?? []
   return [id, {
-    id: 'period-city-' + id, earliest: event.earliest, latest: event.latest, title: event.title, sourceIds: [sourceId, ...corroboration],
+    id: 'period-city-' + id, earliest: event.earliest, latest: event.latest, title: event.title,
+    sourceIds: [sourceId, ...corroboration, ...(datedBy.get(sourceId) ?? [])],
     status: event.dateGrade === 'A' ? 'contemporary-record' : corroboration.length ? 'corroborated' : 'lead',
     note: bi(`The dated event list places this change in ${range}, with date grade ${event.dateGrade}. The atlas applies it to the editions after that date.`,
       `L’elenco degli eventi datati colloca questa trasformazione nel ${range}, con grado della data ${event.dateGrade}. L’atlante la applica alle edizioni successive.`),
