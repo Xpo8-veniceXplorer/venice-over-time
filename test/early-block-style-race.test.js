@@ -15,7 +15,7 @@ test('a block request that settles after its style is replaced, before the next 
   /** @type {Map<string, {resolve: () => void, reject: (error: Error) => void}>} */
   const pending = new Map()
   globalThis.fetch = path => path instanceof URL && /blocks-c1\d{3}\.geojson\.gz$/.test(path.pathname)
-    ? new Promise((resolve, reject) => pending.set(path.pathname.match(/c1\d{3}/)[0], {
+    ? new Promise((resolve, reject) => pending.set(path.pathname.match(/blocks-(c1\d{3})\.geojson\.gz$/)[1], {
       resolve: () => resolve(read(path)), reject,
     }))
     : read(path)
