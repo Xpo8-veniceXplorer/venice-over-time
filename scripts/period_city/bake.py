@@ -1598,6 +1598,12 @@ class Carryback:
                 'it': 'La cuspide o la copertura del campanile non è disegnata: i muri finiscono piani alla loro altezza, perciò la copertura ha grado D.'})
             changes['gable_across_rise'] = 0
             self.capless[identifier].add(edition)
+        # Every D grade is named on the card: a stand-in's appearance that its entry grades D without saying so.
+        if {**changes, **{f'{a}_grade': g for a, g in update.items()}}.get('appearance_grade') == 'D' and \
+                'appearance' not in ' '.join(en) and 'appearance' not in (notes or {}):
+            notes = dict(notes or {}, appearance={
+                'en': 'No source describes the tower’s surfaces in this edition, so the appearance is graded D.',
+                'it': 'Nessuna fonte descrive le superfici del campanile in questa edizione, perciò l’aspetto ha grado D.'})
         key = evidence.registered(changes['evidence_id'].rstrip('0123456789'), record['kind'],
                                   {'en': ' '.join(en), 'it': ' '.join(it)}, record['sources'], notes)
         changes.update(evidence_id=key, **{f'{attribute}_grade': grade for attribute, grade in update.items()})

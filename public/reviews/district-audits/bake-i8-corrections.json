@@ -1,0 +1,3069 @@
+{
+ "schema": "bake-outcome/1",
+ "id": "bake-i8-corrections",
+ "kind": "bake-outcome",
+ "base": "9f3773de0feb00adfeba64befa43b2495f9d9036",
+ "note": {
+  "en": "Outcome of the I8 city bake: the bake items of the re-checks after I7 (RC7-NW #342, RC7-DSP #343, RC7-CAS #345, RC7-SMA #344, RC7-GIU #346), their follow-ups, and one citywide bell-tower rule (data/period-city/bell-towers.json). Each entry names its source and index, its cause and its outcome, and each changed wall as [id, editions, before, after]. A before or after value gives the wall height in metres, its height_source, its six grades in the order position, footprint, height, roof, appearance, date, the evidence key and its footprint area; absent means the wall draws nothing in that edition. sweeps gives the citywide same-cause changes; towers lists every bell tower and what each edition draws; holds lists what was checked and kept, with the reason; perRow lists the changed walls by row for the re-checks; acceptedRowsTouched lists the accepted rows that change, with their walls and causes; renumbered counts, by key prefix, the wall–editions whose evidence key changed only because records were added or moved; selfCheck gives the checks run before the PR. Before values come from a bake of main’s code, which reproduces the tiles committed on main byte for byte.",
+  "it": "Esito della rielaborazione della città I8: le voci di elaborazione delle riverifiche dopo I7 (RC7-NW #342, RC7-DSP #343, RC7-CAS #345, RC7-SMA #344, RC7-GIU #346), i loro seguiti e una regola unica dei campanili per tutta la città (data/period-city/bell-towers.json). Ogni voce indica la fonte e l’indice, la causa e l’esito, e ogni muro modificato come [id, edizioni, prima, dopo]. Un valore prima o dopo dà l’altezza del muro in metri, la sua height_source, i sei gradi nell’ordine posizione, sagoma, altezza, copertura, aspetto, data, la chiave delle evidenze e l’area della sagoma; absent significa che il muro non è disegnato in quell’edizione. sweeps dà le modifiche della stessa causa in tutta la città; towers elenca ogni campanile e ciò che ogni edizione disegna; holds elenca ciò che è stato verificato e lasciato invariato, con il motivo; perRow elenca i muri modificati per sezione per le riverifiche; acceptedRowsTouched elenca le sezioni accettate che cambiano, con i muri e le cause; renumbered conta, per prefisso, le coppie muro–edizione la cui chiave è cambiata solo perché sono stati aggiunti o spostati record; selfCheck dà le verifiche eseguite prima della PR. I valori prima vengono da un’elaborazione del codice di main, che riproduce byte per byte le tessere di main."
+ },
+ "bake": {
+  "chain": [
+   "scripts.period_city.parcels_1846",
+   "scripts.period_city.blocks",
+   "scripts.period_city.medieval_canals",
+   "scripts.period_city.medieval_blocks",
+   "scripts.period_city.modern",
+   "scripts/city-geography.py --keep-buildings",
+   "scripts/roofscape-build.py",
+   "scripts/shore-tiles.mjs",
+   "scripts/period-city-draws.mjs",
+   "scripts/listed-facade-exposure.mjs --write"
+  ],
+  "mask": "scripts/giudecca-period-mask.py on the walls of main’s tiles unmasked with main’s mask (its docstring)",
+  "python": "3.13, shapely 2.2.0, pyproj 3.8.0, -B"
+ },
+ "rule": {
+  "en": "The citywide bell-tower rule of the I8 bake (.worktrees brief i8-list, “One citywide tower rule”), applied to every bell-tower feature from 1500 to 1913 and to the standing towers that 1997 and Today did not draw. A tower that still stands takes its walls from its own CTRN eaves record, or from OpenStreetMap where it has none, and is carried back only with persistence evidence. A tower that no longer stands, or whose earlier form differed, takes a printed height only where the source gives an eaves or shaft height; otherwise it stands in at height D. A printed overall height is never drawn as a full-width shaft. No tower takes a house roof: its top is flat at the eaves with the roof graded D, or a pyramidal cap where a source gives the tower as pointed with its overall height. No tower is drawn twice: an 1808 bell-tower parcel that a drawn tower outline overlaps is left out. parcels lists the 1808 bell-tower parcels with a source of their own; a tower parcel not listed is a placeholder at its storey estimate, graded D. outlines lists the modern outlines that are bell towers, with any edition text and grades of their own. volumes lists the standing towers that no modern outline draws, drawn on their 1808 parcel at their CTRN eaves in the editions given.",
+  "it": "La regola unica dei campanili dell’elaborazione I8, applicata a ogni campanile dal 1500 al 1913 e ai campanili ancora in piedi che il 1997 e l’oggi non disegnavano. Un campanile ancora in piedi prende i muri dal proprio record di gronda CTRN, o da OpenStreetMap se non ne ha, ed è riportato indietro solo con prove di permanenza. Un campanile scomparso, o la cui forma precedente era diversa, prende un’altezza stampata solo se la fonte dà una gronda o un’altezza della canna; altrimenti è una sagoma sostitutiva con altezza D. Un’altezza complessiva stampata non è mai disegnata come canna a piena larghezza. Nessun campanile ha un tetto da casa: la sommità è piana alla gronda con la copertura di grado D, o una cuspide piramidale dove una fonte dà il campanile a punta con la sua altezza complessiva. Nessun campanile è disegnato due volte: una particella del campanile del 1808 su cui cade la sagoma di un campanile disegnato è esclusa. parcels elenca le particelle dei campanili del 1808 con una fonte propria; una particella di campanile non elencata è provvisoria alla stima dei piani, con grado D. outlines elenca le sagome moderne che sono campanili, con testo e gradi propri per edizione. volumes elenca i campanili in piedi che nessuna sagoma moderna disegna, disegnati sulla particella del 1808 alla gronda CTRN nelle edizioni indicate."
+ },
+ "causes": {
+  "bell-towers": "The citywide tower rule (bell-towers.json): standing towers at their CTRN eaves or their Today height, earlier forms standing in at height D, no printed overall height as a full-width shaft, no house roof, no tower drawn twice, and the standing towers that no outline draws added on their 1808 parcels.",
+  "church-parcels": "A church parcel or kept wall says what the register lists, and grades D what it does not establish.",
+  "card": "A card that misreads its register link.",
+  "card-span": "A c. 1729 card inside the dated works.",
+  "before-state-grades": "A before-state that overstates its source.",
+  "coverage-gap": "An empty site, or rooms left out without a card.",
+  "lost-buildings-untraced": "A lost building with no traced footprint.",
+  "giudecca-mask": "The Giudecca period mask (docs/period-city.md#giudecca-period-mask).",
+  "giudecca-zitelle": "The Zitelle cards."
+ },
+ "entries": [
+  {
+   "source": "public/reviews/district-audits/cannaregio-1500-independent-final-recheck-i7.json",
+   "entry": "bakeCorrections[0]",
+   "cause": "bell-towers",
+   "outcome": "applied",
+   "detail": "Santa Sofia’s bell tower moves from keep to a stand-in under santa-sofia-restructured in 1500, with height, roof and appearance D; its card gives the pinned revision’s two orders of pilasters, bell chamber and spire before an undated reduction, and Levi’s 1890 turret a little over 18 m high. The same cause in c. 1729–c. 1886: the carried-back outline takes height and appearance D before Levi’s account (bell-towers.json, outlines); 1913 keeps height C from his account. Every edition ends flat with roof D.",
+   "changes": [
+    [
+     "osm-20658830-2f13b6c0f723ed73",
+     "1500",
+     "20 m period-city-persisted CCCCCC c14 [20.00 m²]",
+     "20 m period-city-event CCDDDC e101 [20.00 m²]"
+    ],
+    [
+     "osm-20658830-2f13b6c0f723ed73",
+     "c1729–c1886",
+     "20 m period-city-persisted CCCCCC c4 [20.00 m²]",
+     "20 m period-city-persisted CCDDDC c33 [20.00 m²]"
+    ],
+    [
+     "osm-20658830-2f13b6c0f723ed73",
+     "1913",
+     "20 m period-city-persisted CCCCCC c4 [20.00 m²]",
+     "20 m period-city-persisted CCCDCC c43 [20.00 m²]"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/cannaregio-1500-independent-final-recheck-i7.json",
+   "entry": "bakeCorrections[1]",
+   "also": [
+    "public/reviews/district-audits/cannaregio-c1729-independent-final-recheck-i7.json bakeCorrections[0]"
+   ],
+   "cause": "church-parcels",
+   "outcome": "applied",
+   "detail": "Parcel 15841’s card gives the register’s chapel of San Gerardo and part of a rental house on two floors, and keeps the 1808 estimate of 6.2 m that the house supports (parcelNotes, keepHeight); 15845’s card names the Oratorio del Cristo. Same cause: every church parcel that stands with a church now says what the register lists when it is not the church alone (sweeps, church-parcels).",
+   "changes": [
+    [
+     "roof-epfl1808-15841-block-aaea983d124a5bf0",
+     "1500",
+     "9 m period-city-blocks CCCCCC e79 [25.82 m²]",
+     "6.2 m period-city-blocks CCCCCC e83 [25.82 m²]"
+    ],
+    [
+     "roof-epfl1808-15841-block-aaea983d124a5bf0",
+     "c1729",
+     "9 m period-city-blocks CCCCCC e92 [25.82 m²]",
+     "6.2 m period-city-blocks CCCCCC e97 [25.82 m²]"
+    ],
+    [
+     "roof-epfl1808-15845-block-b0993cf24b8fd902",
+     "1500–c1729",
+     "9 m period-city-blocks CCCCCC e80 [208.68 m²]",
+     "9 m period-city-blocks CCCCCC e86 [208.68 m²]"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/cannaregio-1500-independent-final-recheck-i7.json",
+   "entry": "bakeCorrections[2]",
+   "cause": "card",
+   "outcome": "applied",
+   "detail": "Parcel 15825’s card says the pinned dataset links way 12236 to Santa Sofia’s church and a San Marcuola parish house, and that it is taken as Santi Apostoli’s by its position, two thirds inside the present church; the 9 m treatment stays.",
+   "changes": [
+    [
+     "roof-epfl1808-15825-block-5e454e560881d7e2",
+     "1500",
+     "9 m period-city-blocks CCCCCC e77 [317.16 m²]",
+     "9 m period-city-blocks CCCCCC e81 [317.16 m²]"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/castello-1500-independent-final-recheck-i7.json",
+   "entry": "bakeCorrections[0]",
+   "also": [
+    "public/reviews/district-audits/castello-c1729-independent-final-recheck-i7.json bakeCorrections[0]"
+   ],
+   "cause": "bell-towers",
+   "outcome": "applied",
+   "detail": "San Francesco della Vigna’s 1808 bell-tower parcel 15766 is left out in every edition from 1500 to 1913, where the tower outline draws the same tower. The 75 m outline ends flat with roof D from c. 1729 too, and its card says OpenStreetMap’s height runs to the top of the spire (castello-1500 and castello-1846 followUps[1]).",
+   "changes": [
+    [
+     "epfl1808-15766",
+     "1846–1913",
+     "9.3 m epfl-1808-parcels CCDCCC p147 [35.83 m²]",
+     "absent"
+    ],
+    [
+     "osm-8148715072-00bd6c47ff5b96f4",
+     "1500",
+     "75 m period-city-event CDDDDC e58 [49.04 m²]",
+     "75 m period-city-event CDDDDC e108 [49.04 m²]"
+    ],
+    [
+     "osm-8148715072-00bd6c47ff5b96f4",
+     "c1729–1913",
+     "75 m period-city-persisted CCCCCC c1 [49.04 m²]",
+     "75 m period-city-persisted CCCDCC c28 [49.04 m²]"
+    ],
+    [
+     "roof-epfl1808-15766-block-6d73611fce83f78d",
+     "1500",
+     "9.3 m period-city-blocks CCDCCC b27 [35.85 m²]",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-15766-block-6d73611fce83f78d",
+     "c1729",
+     "9.3 m period-city-blocks CCDCCC b76 [35.85 m²]",
+     "absent"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/castello-1500-independent-final-recheck-i7.json",
+   "entry": "bakeCorrections[1]",
+   "also": [
+    "public/reviews/district-audits/castello-c1729-independent-final-recheck-i7.json bakeCorrections[1]",
+    "public/reviews/district-audits/castello-1846-independent-final-recheck-i7.json followUps[0]"
+   ],
+   "cause": "bell-towers",
+   "outcome": "applied",
+   "detail": "Santa Ternita’s tower stands at the Gazzetta’s 22 m of 1880 in 1500, c. 1729, 1846 and c. 1863, with height D because Levi says it was halved at a date he does not give; flat top with roof D; the card names the pyramidal spire Levi records as not drawn.",
+   "changes": [
+    [
+     "epfl1808-15776",
+     "1846–c1863",
+     "6.2 m epfl-1808-parcels CCDCCC p128 [20.33 m²]",
+     "22 m epfl-1808-parcels CCDDDC t60 [20.33 m²]"
+    ],
+    [
+     "roof-epfl1808-15776-block-211fe7eb92271002",
+     "1500",
+     "6.2 m period-city-blocks CCDCCC b28 [20.34 m²]",
+     "22 m period-city-blocks CCDDDC t39 [20.34 m²]"
+    ],
+    [
+     "roof-epfl1808-15776-block-211fe7eb92271002",
+     "c1729",
+     "6.2 m period-city-blocks CCDCCC b78 [20.34 m²]",
+     "22 m period-city-blocks CCDDDC t49 [20.34 m²]"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/castello-1500-independent-final-recheck-i7.json",
+   "entry": "bakeCorrections[2]",
+   "also": [
+    "public/reviews/district-audits/castello-c1729-independent-final-recheck-i7.json bakeCorrections[2]"
+   ],
+   "cause": "before-state-grades",
+   "outcome": "applied",
+   "detail": "San Severo’s site: the prisons built after the church was razed in 1829 stand in for it in 1500 and c. 1729 (church-rebuilds.json entry on san-severo-demolished, mapped by the 1808 church parcel 8824), footprint, height, roof and appearance D, with a card citing Tassini (1872); the church parcel’s roof units give way to the stand-in.",
+   "changes": [
+    [
+     "osm-66393180-280d4d832f960219",
+     "1500–c1729",
+     "7.42 m period-city-persisted CCCCCC c1 [434.96 m²]",
+     "7.42 m period-city-event CDDDDC e55 [434.96 m²]"
+    ],
+    [
+     "roof-epfl1808-8824-block-636d618103a6d789",
+     "1500",
+     "12.4 m period-city-blocks CCCCCC b39 [85.97 m²]",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-8824-block-636d618103a6d789",
+     "c1729",
+     "12.4 m period-city-blocks CCCCCC b77 [85.97 m²]",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-8824-way-3782-block-636d618103a6d789",
+     "1500",
+     "6.2 m period-city-blocks CCCCCC b57 [14.13 m²]",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-8824-way-3782-block-636d618103a6d789",
+     "c1729",
+     "6.2 m period-city-blocks CCCCCC b79 [14.13 m²]",
+     "absent"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/castello-1500-independent-final-recheck-i7.json",
+   "entry": "bakeCorrections[3]",
+   "cause": "before-state-grades",
+   "outcome": "applied",
+   "detail": "The Scuola Dalmata’s outline is left out in 1500, as at the Fava (scuola-dalmata-seat-built, omitted): roof units 15773 and 9587 on it draw nothing, and 9581 and 9586 lose the part on the outline.",
+   "changes": [
+    [
+     "roof-epfl1808-15773-block-27406854f5eaa240",
+     "1500",
+     "12.4 m period-city-blocks CCCCCC b24 [81.16 m²]",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-9581-block-27406854f5eaa240",
+     "1500",
+     "6.2 m period-city-blocks CCCCCC b11 [259.67 m²]",
+     "6.2 m period-city-blocks CCCCCC b11 [259.64 m²]"
+    ],
+    [
+     "roof-epfl1808-9586-block-27406854f5eaa240",
+     "1500",
+     "6.2 m period-city-blocks CCCCCC b12 [109.40 m²]",
+     "6.2 m period-city-blocks CCCCCC b12 [102.05 m²]"
+    ],
+    [
+     "roof-epfl1808-9587-block-27406854f5eaa240",
+     "1500",
+     "6.2 m period-city-blocks CCCCCC b12 [36.33 m²]",
+     "absent"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/dorsoduro-1500-independent-final-recheck-i7.json",
+   "entry": "bakeCorrections[0]",
+   "also": [
+    "public/reviews/district-audits/dorsoduro-c1729-independent-final-recheck-i7.json bakeCorrections[0]",
+    "public/reviews/district-audits/dorsoduro-1846-independent-final-recheck-i7.json bakeCorrections[1]",
+    "public/reviews/district-audits/dorsoduro-c1863-independent-final-recheck-i7.json bakeCorrections[1]",
+    "public/reviews/district-audits/dorsoduro-c1886-independent-final-recheck-i7.json bakeCorrections[1]",
+    "public/reviews/district-audits/dorsoduro-1913-independent-final-recheck-i7.json bakeCorrections[1]"
+   ],
+   "cause": "bell-towers",
+   "outcome": "applied",
+   "detail": "The placeholder tower parcels 15983 and 16008 lose their house roof (flat, roof D) and their housing appearance grade (D); the Carmini parcel 15987 is left out in every edition from 1500 to 1913, where the tower outline or, in 1846, the atlas model draws the tower. The Carmini outline ends flat with roof D.",
+   "changes": [
+    [
+     "epfl1808-15987",
+     "1846–1913",
+     "6.2 m epfl-1808-parcels CCDCCC p185 [25.21 m²]",
+     "absent"
+    ],
+    [
+     "epfl1808-16008",
+     "1846–1913",
+     "6.2 m epfl-1808-parcels CCDCCC p128 [46.16 m²]",
+     "6.2 m epfl-1808-parcels CCDDDC t59 [46.16 m²]"
+    ],
+    [
+     "osm-8180401322-029202a202400220",
+     "1500",
+     "46 m period-city-event CDDDDC e59 [27.94 m²]",
+     "46 m period-city-event CDDDDC e109 [27.94 m²]"
+    ],
+    [
+     "osm-8180401322-029202a202400220",
+     "c1729",
+     "46 m period-city-persisted CCCCCC c4 [27.94 m²]",
+     "46 m period-city-persisted CCCDCC c29 [27.94 m²]"
+    ],
+    [
+     "osm-8180401322-029202a202400220",
+     "c1863–1913",
+     "46 m period-city-persisted CCCCCC c4 [27.94 m²]",
+     "46 m period-city-persisted CCCDCC c29 [27.94 m²]"
+    ],
+    [
+     "roof-epfl1808-15983-block-576d777204caf1d4",
+     "1500",
+     "6.2 m period-city-blocks CCDCCC b42 [17.39 m²]",
+     "6.2 m period-city-blocks CCDDDC t46 [17.39 m²]"
+    ],
+    [
+     "roof-epfl1808-15983-block-576d777204caf1d4",
+     "c1729",
+     "6.2 m period-city-blocks CCDCCC b76 [17.39 m²]",
+     "6.2 m period-city-blocks CCDDDC t56 [17.39 m²]"
+    ],
+    [
+     "roof-epfl1808-15987-block-70103f9743e80972",
+     "1500",
+     "6.2 m period-city-blocks CCDCCC b42 [25.21 m²]",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-15987-block-70103f9743e80972",
+     "c1729",
+     "6.2 m period-city-blocks CCDCCC b76 [25.21 m²]",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-16008-block-face82df4c707203",
+     "1500",
+     "6.2 m period-city-blocks CCDCCC b42 [46.21 m²]",
+     "6.2 m period-city-blocks CCDDDC t46 [46.21 m²]"
+    ],
+    [
+     "roof-epfl1808-16008-block-face82df4c707203",
+     "c1729",
+     "6.2 m period-city-blocks CCDCCC b76 [46.21 m²]",
+     "6.2 m period-city-blocks CCDDDC t56 [46.21 m²]"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/dorsoduro-1846-independent-final-recheck-i7.json",
+   "entry": "bakeCorrections[0]",
+   "also": [
+    "public/reviews/district-audits/dorsoduro-c1863-independent-final-recheck-i7.json bakeCorrections[0]",
+    "public/reviews/district-audits/dorsoduro-c1886-independent-final-recheck-i7.json bakeCorrections[0]",
+    "public/reviews/district-audits/dorsoduro-1913-independent-final-recheck-i7.json bakeCorrections[0]"
+   ],
+   "cause": "bell-towers",
+   "outcome": "applied",
+   "detail": "San Nicolò dei Mendicoli’s parcel 15970 is left out in 1846–1913, where the tower outline draws it; in 1500 and c. 1729 it stands for the tower at the outline’s 27 m with height D, since Levi’s 20 m and OpenStreetMap’s 27 m are overall heights that disagree, and the outline takes height D in 1846–1913 for the same reason. San Simeon Profeta’s parcel 15929 is left out from 1500 to 1913: the outline beside it, measured by CTRN record 2842265, is the tower.",
+   "changes": [
+    [
+     "epfl1808-15929",
+     "1846–1913",
+     "23 m epfl-1808-parcels CCDDCC p179 [27.29 m²]",
+     "absent"
+    ],
+    [
+     "epfl1808-15970",
+     "1846–1913",
+     "20 m epfl-1808-parcels CCCDCC p184 [27.87 m²]",
+     "absent"
+    ],
+    [
+     "osm-18047380-826c20879b56eb0f",
+     "1500–1913",
+     "22.59 m period-city-persisted CCCCCC c0 [25.32 m²]",
+     "22.59 m period-city-persisted CCCDCC c31 [25.32 m²]"
+    ],
+    [
+     "osm-4381631090-1756d37f46364c4a",
+     "1846–1913",
+     "27 m period-city-persisted CCCCCC c4 [50.48 m²]",
+     "27 m period-city-persisted CCDDCC c44 [50.48 m²]"
+    ],
+    [
+     "roof-epfl1808-15929-block-afa443797d10160c",
+     "1500",
+     "23 m period-city-blocks CCDDCC b46 [27.29 m²]",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-15929-block-afa443797d10160c",
+     "c1729",
+     "23 m period-city-blocks CCDDCC b94 [27.29 m²]",
+     "absent"
+    ],
+    [
+     "roof-epfl1808-15970-block-4c0a71718f952304",
+     "1500",
+     "20 m period-city-blocks CCCDCC b54 [48.31 m²]",
+     "27 m period-city-blocks CCDDDC t45 [48.31 m²]"
+    ],
+    [
+     "roof-epfl1808-15970-block-4c0a71718f952304",
+     "c1729",
+     "20 m period-city-blocks CCCDCC b99 [48.31 m²]",
+     "27 m period-city-blocks CCDDDC t55 [48.31 m²]"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/dorsoduro-1500-independent-final-recheck-i7.json",
+   "entry": "bakeCorrections[1]",
+   "cause": "coverage-gap",
+   "outcome": "not-applied",
+   "detail": "The Gesuati cloister wing and canal branch in 1500 need a dated plan of the convent, which is not traced. Non-blocking.",
+   "changes": []
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-1500-independent-final-recheck-i7.json",
+   "entry": "bakeCorrections[0]",
+   "also": [
+    "public/reviews/district-audits/giudecca-c1729-independent-final-recheck-i7.json bakeCorrections[0]"
+   ],
+   "cause": "giudecca-mask",
+   "outcome": "applied",
+   "detail": "In scripts/giudecca-period-mask.py an outline that the 20 m tolerance keeps with at least 99% of it in a rio Ughi engraves as water keeps position and footprint D in 1500 and c. 1729, with Ughi’s reading (inRio, RIO_READINGS). The four outlines in the Rio del Ponte Longo take it; every other decision reproduces.",
+   "changes": [
+    [
+     "osm-19269850-89fd4452a691287d",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2 [190.14 m²]",
+     "9.3 m period-city-typology DDCCDD gz5 [190.14 m²]"
+    ],
+    [
+     "osm-19269850-89fd4452a691287d",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4 [190.14 m²]",
+     "12.4 m period-city-typology DDCCDD gz6 [190.14 m²]"
+    ],
+    [
+     "osm-23828290-108befcf8539f3ab",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8 [64.98 m²]",
+     "6.2 m period-city-typology DDCCDD gz9 [64.98 m²]"
+    ],
+    [
+     "osm-23828290-108befcf8539f3ab",
+     "c1729",
+     "9.3 m period-city-typology CCCCDD s9 [64.98 m²]",
+     "9.3 m period-city-typology DDCCDD gz10 [64.98 m²]"
+    ],
+    [
+     "osm-23828290-8b72f994b5325b2b",
+     "1500",
+     "9.3 m period-city-typology CCCCDD s2 [297.55 m²]",
+     "9.3 m period-city-typology DDCCDD gz5 [297.55 m²]"
+    ],
+    [
+     "osm-23828290-8b72f994b5325b2b",
+     "c1729",
+     "12.4 m period-city-typology CCCCDD s4 [297.55 m²]",
+     "12.4 m period-city-typology DDCCDD gz6 [297.55 m²]"
+    ],
+    [
+     "osm-23828290-abeec0aff2a0f53b",
+     "1500",
+     "6.2 m period-city-typology CCCCDD s8 [141.20 m²]",
+     "6.2 m period-city-typology DDCCDD gz9 [141.20 m²]"
+    ],
+    [
+     "osm-23828290-abeec0aff2a0f53b",
+     "c1729",
+     "9.3 m period-city-typology CCCCDD s9 [141.20 m²]",
+     "9.3 m period-city-typology DDCCDD gz10 [141.20 m²]"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-1846-independent-final-recheck-i7.json",
+   "entry": "bakeCorrections[0]",
+   "also": [
+    "public/reviews/district-audits/giudecca-c1729-independent-final-recheck-i7.json bakeCorrections[1]",
+    "public/reviews/district-audits/giudecca-c1863-independent-final-recheck-i7.json bakeCorrections[0]",
+    "public/reviews/district-audits/giudecca-c1886-independent-final-recheck-i7.json bakeCorrections[0]",
+    "public/reviews/district-audits/giudecca-1913-independent-final-recheck-i7.json bakeCorrections[0]",
+    "public/reviews/district-audits/giudecca-1997-independent-final-recheck-i7.json bakeCorrections[0]",
+    "public/reviews/district-audits/giudecca-today-independent-final-recheck-i7.json bakeCorrections[0]",
+    "public/reviews/district-audits/giudecca-c1729-independent-final-recheck-i7.json followUps[0]"
+   ],
+   "cause": "giudecca-zitelle",
+   "outcome": "applied",
+   "detail": "The Zitelle cards credit FAI with the central dome only and no longer mention a lantern; the volumes give their appearance and date rows as the outline’s record does (period palette, C; 1581–1588, C); the Italian names the part without the doubled phrase and writes decimal commas; the heading reads “Church volume from a survey record”. The mask script leaves the two volumes out of its population. No grade changes.",
+   "changes": [
+    [
+     "giudecca-zitelle-church-body-ctrn-2813552",
+     "c1729–today",
+     "19.52 m arpav-ctrn-edifici CCCDCC z0 [99.72 m²]",
+     "19.52 m arpav-ctrn-edifici CCCDCC z0 [99.72 m²]"
+    ],
+    [
+     "giudecca-zitelle-dome-drum-ctrn-2813380",
+     "c1729–today",
+     "22.36 m arpav-ctrn-edifici CCCDCC z1 [185.38 m²]",
+     "22.36 m arpav-ctrn-edifici CCCDCC z1 [185.38 m²]"
+    ],
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "c1729–1913",
+     "16.01 m period-city-event CCCDCC gz2 [2297.78 m²]",
+     "16.01 m period-city-event CCCDCC gz2 [2297.78 m²]"
+    ],
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "1997",
+     "16.01 m period-city-1997 CCCDCC gz3 [2297.78 m²]",
+     "16.01 m period-city-1997 CCCDCC gz3 [2297.78 m²]"
+    ],
+    [
+     "osm-19269850-175f98d4d669b13d",
+     "today",
+     "16.01 m period-city-today CBCDCC gz4 [2297.78 m²]",
+     "16.01 m period-city-today CBCDCC gz4 [2297.78 m²]"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-1500-independent-final-recheck-i7.json",
+   "entry": "bakeCorrections[0]",
+   "also": [
+    "public/reviews/district-audits/san-marco-c1729-independent-final-recheck-i7.json bakeCorrections[0]",
+    "public/reviews/district-audits/san-marco-1846-independent-final-recheck-i7.json bakeCorrections[0]",
+    "public/reviews/district-audits/san-marco-c1863-independent-final-recheck-i7.json bakeCorrections[0]",
+    "public/reviews/district-audits/san-marco-c1886-independent-final-recheck-i7.json bakeCorrections[0]",
+    "public/reviews/district-audits/san-marco-1913-independent-final-recheck-i7.json bakeCorrections[0]",
+    "public/reviews/district-audits/san-marco-1846-independent-final-recheck-i7.json followUps[1]"
+   ],
+   "cause": "bell-towers",
+   "outcome": "applied",
+   "detail": "San Moisè’s tower stands at the 31.3 m eaves of CTRN record 2842338 (C) from c. 1729, with Levi’s pointed spire drawn as a pyramidal cap to his 47 m (roof C); in 1500, before it was raised, it stands in at those eaves with height and roof D and a flat top. 1997 and Today draw it on its 1808 parcel. Its appearance is D.",
+   "changes": [
+    [
+     "campanile-epfl1808-15819",
+     "1997–today",
+     "absent",
+     "31.3 m arpav-ctrn-edifici CCCCDC t67 [21.33 m²]"
+    ],
+    [
+     "epfl1808-15819",
+     "1846–1913",
+     "47 m epfl-1808-parcels CCCDCC p155 [21.33 m²]",
+     "31.3 m epfl-1808-parcels CCCCDC t62 [21.33 m²]"
+    ],
+    [
+     "roof-epfl1808-15819-block-1424cec24b39d104",
+     "1500",
+     "47 m period-city-blocks CCDDCC b36 [21.33 m²]",
+     "31.3 m period-city-blocks CCDDDC t41 [21.33 m²]"
+    ],
+    [
+     "roof-epfl1808-15819-block-1424cec24b39d104",
+     "c1729",
+     "47 m period-city-blocks CCCDCC b86 [21.33 m²]",
+     "31.3 m period-city-blocks CCCCDC t51 [21.33 m²]"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-1500-independent-final-recheck-i7.json",
+   "entry": "bakeCorrections[1]",
+   "also": [
+    "public/reviews/district-audits/san-marco-c1729-independent-final-recheck-i7.json bakeCorrections[3]"
+   ],
+   "cause": "church-parcels",
+   "outcome": "applied",
+   "detail": "San Bartolomeo’s kept wall says that only 41% of it lies on the church or its 1808 parcel and the rest on parcels the register lists as shops, so it stands at the earlier church’s 9 m as an approximation with its footprint D (Carryback.off_church). No other kept wall has the same cause.",
+   "changes": [
+    [
+     "osm-19269990-7cb61851d9704e0f",
+     "1500",
+     "9 m period-city-kept CCCCCC e7 [31.67 m²]",
+     "9 m period-city-kept CDCCCC e63 [31.67 m²]"
+    ],
+    [
+     "osm-19269990-7cb61851d9704e0f",
+     "c1729",
+     "9 m period-city-kept CCCCCC e8 [31.67 m²]",
+     "9 m period-city-kept CDCCCC e64 [31.67 m²]"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-1500-independent-final-recheck-i7.json",
+   "entry": "bakeCorrections[2]",
+   "cause": "lost-buildings-untraced",
+   "outcome": "not-applied",
+   "detail": "The Procuratie Nuove and Libreria remainders need a footprint registered on the woodcut, which is not traced. Non-blocking.",
+   "changes": []
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-c1729-independent-final-recheck-i7.json",
+   "entry": "bakeCorrections[1]",
+   "cause": "before-state-grades",
+   "outcome": "applied",
+   "detail": "San Maurizio’s c. 1729 stand-in grades its footprint D (CDDDDC), and its card says the present outline follows the plan of San Geminiano.",
+   "changes": [
+    [
+     "osm-4316137040-3c3efe51cfcd3574",
+     "c1729",
+     "10.96 m period-city-event CCDDDC e51 [316.34 m²]",
+     "10.96 m period-city-event CDDDDC e52 [316.34 m²]"
+    ],
+    [
+     "osm-4486533400-7e6c3c16e35cc83e",
+     "c1729",
+     "15 m period-city-event CCDDDC e52 [19.19 m²]",
+     "15 m period-city-event CDDDDC e53 [19.19 m²]"
+    ],
+    [
+     "osm-4486533400-a563454ad451509a",
+     "c1729",
+     "12.78 m period-city-event CCDDDC e51 [39.20 m²]",
+     "12.78 m period-city-event CDDDDC e52 [39.20 m²]"
+    ],
+    [
+     "osm-8134722440-14b47a711451e20b",
+     "c1729",
+     "15.27 m period-city-event CCDDDC e51 [48.06 m²]",
+     "15.27 m period-city-event CDDDDC e52 [48.06 m²]"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-c1729-independent-final-recheck-i7.json",
+   "entry": "bakeCorrections[2]",
+   "cause": "coverage-gap",
+   "outcome": "applied",
+   "detail": "San Maurizio’s annexed rooms are drawn in c. 1729 as their own 1808 roof unit at its storey estimate, graded as the other units, with the register’s reason on the card.",
+   "changes": [
+    [
+     "roof-epfl1808-15824-way-6934-block-98f5470db6dd2e52",
+     "c1729",
+     "absent",
+     "9.3 m period-city-blocks CCCCCC b75 [87.75 m²]"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/san-polo-1500-independent-final-recheck-i7.json",
+   "entry": "bakeCorrections[0]",
+   "also": [
+    "public/reviews/district-audits/san-polo-c1729-independent-final-recheck-i7.json bakeCorrections[0]",
+    "public/reviews/district-audits/san-polo-1846-independent-final-recheck-i7.json bakeCorrections[0]",
+    "public/reviews/district-audits/san-polo-c1863-independent-final-recheck-i7.json bakeCorrections[0]",
+    "public/reviews/district-audits/san-polo-c1886-independent-final-recheck-i7.json bakeCorrections[0]",
+    "public/reviews/district-audits/san-polo-1913-independent-final-recheck-i7.json bakeCorrections[0]"
+   ],
+   "cause": "bell-towers",
+   "outcome": "applied",
+   "detail": "San Polo’s tower stands at the 27.42 m eaves of CTRN record 2841160 in every edition from 1500 to 1913 (C, completed in 1352 and standing), flat with roof D, and its card says Levi’s 81 m is not used; 1997 and Today draw it on its 1808 parcel. San Tomà’s placeholder loses its house roof and its card gives Levi’s earlier tall square tower; from 1846 Levi’s 11 m is an overall height, so it stays a placeholder (D).",
+   "changes": [
+    [
+     "campanile-epfl1808-15912",
+     "1997–today",
+     "absent",
+     "27.42 m arpav-ctrn-edifici CCCDDC t72 [20.08 m²]"
+    ],
+    [
+     "epfl1808-15912",
+     "1846–1913",
+     "6.2 m epfl-1808-parcels CCDCCC p128 [20.08 m²]",
+     "27.42 m epfl-1808-parcels CCCDDC t64 [20.08 m²]"
+    ],
+    [
+     "epfl1808-15951",
+     "1846–1913",
+     "11 m epfl-1808-parcels CCCDCC p183 [34.87 m²]",
+     "9.3 m epfl-1808-parcels CCDDDC t65 [34.87 m²]"
+    ],
+    [
+     "roof-epfl1808-15912-block-f14bf780009951b5",
+     "1500",
+     "6.2 m period-city-blocks CCDCCC b42 [20.10 m²]",
+     "27.42 m period-city-blocks CCCDDC t43 [20.10 m²]"
+    ],
+    [
+     "roof-epfl1808-15912-block-f14bf780009951b5",
+     "c1729",
+     "6.2 m period-city-blocks CCDCCC b76 [20.10 m²]",
+     "27.42 m period-city-blocks CCCDDC t53 [20.10 m²]"
+    ],
+    [
+     "roof-epfl1808-15951-block-81b1eb945f14cf35",
+     "1500",
+     "9.3 m period-city-blocks CCDCCC b53 [34.83 m²]",
+     "9.3 m period-city-blocks CCDDDC t44 [34.83 m²]"
+    ],
+    [
+     "roof-epfl1808-15951-block-81b1eb945f14cf35",
+     "c1729",
+     "9.3 m period-city-blocks CCDCCC b98 [34.83 m²]",
+     "9.3 m period-city-blocks CCDDDC t54 [34.83 m²]"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/cannaregio-c1729-independent-final-recheck-i7.json",
+   "entry": "followUps[0]",
+   "cause": "card-span",
+   "outcome": "applied",
+   "detail": "Santa Fosca’s c. 1729 card gives Levi’s renewal at the end of the seventeenth century (p. 33) and the pinned revision’s last consecration of 1733.",
+   "changes": [
+    [
+     "osm-19270230-c1337699f15b621a",
+     "c1729",
+     "9 m period-city-event CCCCCC e41 [428.74 m²]",
+     "9 m period-city-event CCCCCC e41 [428.74 m²]"
+    ],
+    [
+     "osm-23733090-7343bc12bf7fc1d0",
+     "c1729",
+     "9 m period-city-event CCCCCC e41 [78.56 m²]",
+     "9 m period-city-event CCCCCC e41 [78.56 m²]"
+    ],
+    [
+     "osm-3321261780-67d0a36116ca0a69",
+     "c1729",
+     "9 m period-city-event CCCCCC e41 [57.07 m²]",
+     "9 m period-city-event CCCCCC e41 [57.07 m²]"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-1500-independent-final-recheck-i7.json",
+   "entry": "followUps[0]",
+   "also": [
+    "public/reviews/district-audits/san-marco-c1729-independent-final-recheck-i7.json followUps[0]",
+    "public/reviews/district-audits/san-marco-1846-independent-final-recheck-i7.json followUps[0]",
+    "public/reviews/district-audits/san-marco-c1863-independent-final-recheck-i7.json followUps[0]",
+    "public/reviews/district-audits/san-marco-c1886-independent-final-recheck-i7.json followUps[0]",
+    "public/reviews/district-audits/san-marco-1913-independent-final-recheck-i7.json followUps[0]"
+   ],
+   "cause": "bell-towers",
+   "outcome": "applied",
+   "detail": "San Bartolomeo’s tower, which the register names only in its owner column, is drawn on its 1808 parcel at the 32.48 m eaves of CTRN record 2842512 in every edition: from 1846 the tower of 1747–55 (C), and in 1500 and c. 1729 standing in for the lower medieval tower with its spire, on the same site by the pinned revision, with footprint, height, roof and appearance D.",
+   "changes": [
+    [
+     "campanile-epfl1808-15886",
+     "1500–c1729",
+     "absent",
+     "32.48 m arpav-ctrn-edifici CDDDDC t69 [15.22 m²]"
+    ],
+    [
+     "campanile-epfl1808-15886",
+     "1846–1913",
+     "absent",
+     "32.48 m arpav-ctrn-edifici CCCDDC t70 [15.22 m²]"
+    ],
+    [
+     "campanile-epfl1808-15886",
+     "1997–today",
+     "absent",
+     "32.48 m arpav-ctrn-edifici CCCDDC t71 [15.22 m²]"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-1500-independent-final-recheck-i7.json",
+   "entry": "followUps[1]",
+   "cause": "bell-towers",
+   "outcome": "applied",
+   "detail": "Every bell-tower parcel grades its appearance D: the housing typologies do not describe a tower. Santa Maria Zobenigo’s parcel 15802, which the register names as the bell tower in its owner column, is a placeholder too.",
+   "changes": [
+    [
+     "epfl1808-15802",
+     "1846–1913",
+     "9.3 m epfl-1808-parcels CCCCCC p7 [50.55 m²]",
+     "9.3 m epfl-1808-parcels CCDDDC t61 [50.55 m²]"
+    ],
+    [
+     "epfl1808-2971",
+     "1846–c1863",
+     "6.2 m epfl-1808-parcels CCDCCC p200 [15.02 m²]",
+     "6.2 m epfl-1808-parcels CCDDDC t59 [15.02 m²]"
+    ],
+    [
+     "roof-epfl1808-15802-block-8b99c0d696818a9e",
+     "1500",
+     "6.2 m period-city-blocks CCCCCC b12 [50.61 m²]",
+     "9.3 m period-city-blocks CCDDDC t40 [50.61 m²]"
+    ],
+    [
+     "roof-epfl1808-15802-block-8b99c0d696818a9e",
+     "c1729",
+     "9.3 m period-city-blocks CCCCCC b66 [50.61 m²]",
+     "9.3 m period-city-blocks CCDDDC t50 [50.61 m²]"
+    ],
+    [
+     "roof-epfl1808-2971-block-1ea0a1666c51d345",
+     "1500",
+     "6.2 m period-city-blocks CCDCCC b28 [15.03 m²]",
+     "6.2 m period-city-blocks CCDDDC t48 [15.03 m²]"
+    ],
+    [
+     "roof-epfl1808-2971-block-1ea0a1666c51d345",
+     "c1729",
+     "6.2 m period-city-blocks CCDCCC b78 [15.03 m²]",
+     "6.2 m period-city-blocks CCDDDC t58 [15.03 m²]"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-1500-independent-final-recheck-i7.json",
+   "entry": "followUps[2]",
+   "cause": "card",
+   "outcome": "not-applied",
+   "detail": "San Samuele’s parcel cites palazzo-grassi-built because the block export links an event to a unit whose 1808 parcel meets the construction’s mask by more than 1 m². Changing that threshold reaches every unit of the export; the 21 church parcels that meet their own church by less than 5 m² cite it rightly. Non-blocking; recorded for the next block export.",
+   "changes": []
+  },
+  {
+   "source": "public/reviews/district-audits/castello-1500-independent-final-recheck-i7.json",
+   "entry": "followUps[0]",
+   "cause": "coverage-gap",
+   "outcome": "not-applied",
+   "detail": "The Pietà site stays an open lot: no source read says what stood on the present church’s footprint. Non-blocking.",
+   "changes": []
+  }
+ ],
+ "sweeps": [
+  {
+   "cause": "bell-towers",
+   "outcome": "applied",
+   "detail": "The citywide tower rule applied to every bell-tower feature from 1500 to 1913 (bell-towers.json; the towers list below gives each tower’s outcome). Tower parcels: the CTRN eaves of the standing towers (Santa Fosca 28.73 m, San Barnaba 25.42 m) in place of Levi’s overall heights, placeholders for the others, no house roof and appearance D. Bell-tower outlines carried back, standing in or kept by the storey rule end flat at their height with the roof D and a roof row that says so; a tower with only a median height (Santa Margherita) takes height D. Santa Fosca and San Barnaba are drawn in 1997 and Today on their 1808 parcels.",
+   "changes": [
+    [
+     "campanile-epfl1808-15839",
+     "1997–today",
+     "absent",
+     "28.73 m arpav-ctrn-edifici CCCDDC t68 [30.23 m²]"
+    ],
+    [
+     "campanile-epfl1808-15992",
+     "1997–today",
+     "absent",
+     "25.42 m arpav-ctrn-edifici CCCDDC t73 [27.33 m²]"
+    ],
+    [
+     "epfl1808-14856",
+     "1846–1913",
+     "6.2 m epfl-1808-parcels CCDCCC p128 [24.32 m²]",
+     "6.2 m epfl-1808-parcels CCDDDC t59 [24.32 m²]"
+    ],
+    [
+     "epfl1808-15839",
+     "1846–1913",
+     "31 m epfl-1808-parcels CCCDCC p158 [30.23 m²]",
+     "28.73 m epfl-1808-parcels CCCDDC t63 [30.23 m²]"
+    ],
+    [
+     "epfl1808-15992",
+     "1846–1913",
+     "35 m epfl-1808-parcels CCCDCC p186 [18.55 m²]",
+     "25.42 m epfl-1808-parcels CCCDDC t66 [18.55 m²]"
+    ],
+    [
+     "osm-1388025222-2cfa74b0165dd266",
+     "1846–1913",
+     "40 m period-city-persisted CCCCCC c4 [28.12 m²]",
+     "40 m period-city-persisted CCCDCC c29 [28.12 m²]"
+    ],
+    [
+     "osm-1388025550-eb44047d57b25085",
+     "1500–1913",
+     "23 m period-city-persisted CCCCCC c1 [20.99 m²]",
+     "23 m period-city-persisted CCCDCC c28 [20.99 m²]"
+    ],
+    [
+     "osm-1388037940-0405fc2f9fe0a4f2",
+     "c1729–1913",
+     "30 m period-city-persisted CCCCCC c1 [29.43 m²]",
+     "30 m period-city-persisted CCCDCC c28 [29.43 m²]"
+    ],
+    [
+     "osm-1388042320-4dca5faee7e96da0",
+     "c1729–1913",
+     "41 m period-city-persisted CCCCCC c4 [74.33 m²]",
+     "41 m period-city-persisted CCCDCC c29 [74.33 m²]"
+    ],
+    [
+     "osm-1388423982-c5d66f61fa2e476d",
+     "1846–1913",
+     "30.6 m period-city-persisted CCCCCC c10 [27.39 m²]",
+     "30.6 m period-city-persisted CCDDCC c42 [27.39 m²]"
+    ],
+    [
+     "osm-1388432942-13e83a38078f3014",
+     "1500–c1729",
+     "45.39 m period-city-persisted CCCCCC c7 [22.55 m²]",
+     "45.39 m period-city-persisted CCCDCC c30 [22.55 m²]"
+    ],
+    [
+     "osm-1388432942-13e83a38078f3014",
+     "1846–1913",
+     "45.39 m period-city-persisted CCCCCC c10 [22.55 m²]",
+     "45.39 m period-city-persisted CCCDCC c32 [22.55 m²]"
+    ],
+    [
+     "osm-1575710792-f6fa751025c864d2",
+     "1500–c1886",
+     "55 m period-city-persisted CCCCCC c4 [23.71 m²]",
+     "55 m period-city-persisted CCCDCC c29 [23.71 m²]"
+    ],
+    [
+     "osm-1625090162-dab9100e2c3cfa51",
+     "1846–1913",
+     "46 m period-city-persisted CCCCCC c4 [39.74 m²]",
+     "46 m period-city-persisted CCCDCC c29 [39.74 m²]"
+    ],
+    [
+     "osm-1629510362-14bba8ce62308626",
+     "1846–1913",
+     "22.1 m period-city-persisted CCCCCC c4 [18.66 m²]",
+     "22.1 m period-city-persisted CCCDCC c29 [18.66 m²]"
+    ],
+    [
+     "osm-1661389262-86318e5dd1a6d2c5",
+     "1500–c1886",
+     "44 m period-city-event CCDDDC e26 [59.23 m²]",
+     "44 m period-city-event CCDDDC e100 [59.23 m²]"
+    ],
+    [
+     "osm-1661389262-86318e5dd1a6d2c5",
+     "1913",
+     "44 m period-city-persisted CCCCCC c1 [59.23 m²]",
+     "44 m period-city-persisted CCCDCC c28 [59.23 m²]"
+    ],
+    [
+     "osm-176512880-ac545bc7724b5fd3",
+     "1500–1913",
+     "28 m period-city-persisted CCCCCC c4 [24.66 m²]",
+     "28 m period-city-persisted CCCDCC c29 [24.66 m²]"
+    ],
+    [
+     "osm-18047380-826c20879b56eb0f",
+     "1500–1913",
+     "22.59 m period-city-persisted CCCCCC c0 [25.32 m²]",
+     "22.59 m period-city-persisted CCCDCC c31 [25.32 m²]"
+    ],
+    [
+     "osm-19269730-7d6feb2a0cfe350b",
+     "c1729–1913",
+     "30.6 m period-city-persisted CCCCCC c10 [29.31 m²]",
+     "30.6 m period-city-persisted CCCDCC c32 [29.31 m²]"
+    ],
+    [
+     "osm-19270180-7956328ba2ef8ae9",
+     "1500–1913",
+     "24 m period-city-persisted CCCCCC c4 [32.05 m²]",
+     "24 m period-city-persisted CCCDCC c29 [32.05 m²]"
+    ],
+    [
+     "osm-20658830-2f13b6c0f723ed73",
+     "1500",
+     "20 m period-city-persisted CCCCCC c14 [20.00 m²]",
+     "20 m period-city-event CCDDDC e101 [20.00 m²]"
+    ],
+    [
+     "osm-20658830-2f13b6c0f723ed73",
+     "c1729–c1886",
+     "20 m period-city-persisted CCCCCC c4 [20.00 m²]",
+     "20 m period-city-persisted CCDDDC c33 [20.00 m²]"
+    ],
+    [
+     "osm-20658830-2f13b6c0f723ed73",
+     "1913",
+     "20 m period-city-persisted CCCCCC c4 [20.00 m²]",
+     "20 m period-city-persisted CCCDCC c43 [20.00 m²]"
+    ],
+    [
+     "osm-23758210-03849a2de467bf7d",
+     "1500",
+     "28.82 m period-city-event DDDDDC e47 [34.51 m²]",
+     "28.82 m period-city-event DDDDDC e102 [34.51 m²]"
+    ],
+    [
+     "osm-23758210-03849a2de467bf7d",
+     "c1729–1913",
+     "28.82 m period-city-persisted CCCCCC c0 [34.51 m²]",
+     "28.82 m period-city-persisted CCCDCC c34 [34.51 m²]"
+    ],
+    [
+     "osm-23758210-8fcc7be92bcb35df",
+     "1500",
+     "13.68 m period-city-event DDDDDC e47 [35.66 m²]",
+     "13.68 m period-city-event DDDDDC e103 [35.66 m²]"
+    ],
+    [
+     "osm-23758210-8fcc7be92bcb35df",
+     "c1729–1913",
+     "13.68 m period-city-persisted CCCCCC c0 [35.66 m²]",
+     "13.68 m period-city-persisted CCDDCC c35 [35.66 m²]"
+    ],
+    [
+     "osm-4101059602-c39ff7ebe8f23baa",
+     "1500",
+     "24 m period-city-event CDDDDC e48 [22.45 m²]",
+     "24 m period-city-event CDDDDC e104 [22.45 m²]"
+    ],
+    [
+     "osm-4101059602-c39ff7ebe8f23baa",
+     "c1729–1913",
+     "24 m period-city-persisted CCCCCC c4 [22.45 m²]",
+     "24 m period-city-persisted CCCDCC c29 [22.45 m²]"
+    ],
+    [
+     "osm-4308969490-7e4b023a247566f0",
+     "1500–c1729",
+     "30 m period-city-event CDDDDC e49 [32.35 m²]",
+     "30 m period-city-event CDDDDC e105 [32.35 m²]"
+    ],
+    [
+     "osm-4308969490-7e4b023a247566f0",
+     "1846–1913",
+     "30 m period-city-persisted CCCCCC c1 [32.35 m²]",
+     "30 m period-city-persisted CCCDCC c28 [32.35 m²]"
+    ],
+    [
+     "osm-4381631090-1756d37f46364c4a",
+     "1846–1913",
+     "27 m period-city-persisted CCCCCC c4 [50.48 m²]",
+     "27 m period-city-persisted CCDDCC c44 [50.48 m²]"
+    ],
+    [
+     "osm-4500894290-dcb88ae348b76441",
+     "1500–1913",
+     "32 m period-city-persisted CCCCCC c1 [41.72 m²]",
+     "32 m period-city-persisted CCCDCC c28 [41.72 m²]"
+    ],
+    [
+     "osm-66393180-0394c13b690598e2",
+     "1500–1913",
+     "31.76 m period-city-persisted CCCCCC c10 [47.10 m²]",
+     "31.76 m period-city-persisted CCCDCC c32 [47.10 m²]"
+    ],
+    [
+     "osm-8128696272-66a6348f946c8a96",
+     "1500",
+     "50 m period-city-event CCDDDC e55 [26.55 m²]",
+     "50 m period-city-event CCDDDC e106 [26.55 m²]"
+    ],
+    [
+     "osm-8128696272-66a6348f946c8a96",
+     "c1729–1913",
+     "50 m period-city-typology CCCCDD k8 [26.55 m²]",
+     "50 m period-city-typology CCCDDD k11 [26.55 m²]"
+    ],
+    [
+     "osm-8132287572-820383332f505224",
+     "1500",
+     "49.73 m period-city-event CCDDDC e56 [25.68 m²]",
+     "49.73 m period-city-event CCDDDC e107 [25.68 m²]"
+    ],
+    [
+     "osm-8132287572-820383332f505224",
+     "c1729–1913",
+     "49.73 m period-city-typology CCCCDD k10 [25.68 m²]",
+     "49.73 m period-city-typology CCCDDD k12 [25.68 m²]"
+    ],
+    [
+     "osm-8134783002-d09649f52c7fdf02",
+     "1846–1913",
+     "32 m period-city-persisted CCCCCC c4 [25.51 m²]",
+     "32 m period-city-persisted CCCDCC c45 [25.51 m²]"
+    ],
+    [
+     "osm-8148715072-00bd6c47ff5b96f4",
+     "1500",
+     "75 m period-city-event CDDDDC e58 [49.04 m²]",
+     "75 m period-city-event CDDDDC e108 [49.04 m²]"
+    ],
+    [
+     "osm-8148715072-00bd6c47ff5b96f4",
+     "c1729–1913",
+     "75 m period-city-persisted CCCCCC c1 [49.04 m²]",
+     "75 m period-city-persisted CCCDCC c28 [49.04 m²]"
+    ],
+    [
+     "osm-8149363962-cec2b5c6b68a35b6",
+     "1500–1913",
+     "46.5 m period-city-persisted CCCCCC c1 [30.72 m²]",
+     "46.5 m period-city-persisted CCCDCC c28 [30.72 m²]"
+    ],
+    [
+     "osm-8154422202-d4c62db875f9a624",
+     "1500–c1886",
+     "61 m period-city-persisted CCCCCC c4 [60.65 m²]",
+     "61 m period-city-persisted CCCDCC c29 [60.65 m²]"
+    ],
+    [
+     "osm-8156214902-98e771def32ff67f",
+     "1500–1913",
+     "34 m period-city-persisted CCCCCC c1 [19.06 m²]",
+     "34 m period-city-persisted CCCDCC c28 [19.06 m²]"
+    ],
+    [
+     "osm-8158546582-c18749b537517295",
+     "1846–1913",
+     "48 m period-city-persisted CCCCCC c4 [29.30 m²]",
+     "48 m period-city-persisted CCCDCC c29 [29.30 m²]"
+    ],
+    [
+     "osm-8159542892-625d829f779bb33b",
+     "1846–1913",
+     "55 m period-city-persisted CCCCCC c4 [39.33 m²]",
+     "55 m period-city-persisted CCCDCC c29 [39.33 m²]"
+    ],
+    [
+     "osm-8166372842-9cd9f51fe56ae781",
+     "1500–1913",
+     "30 m period-city-persisted CCCCCC c4 [28.57 m²]",
+     "30 m period-city-persisted CCCDCC c29 [28.57 m²]"
+    ],
+    [
+     "osm-8180401322-029202a202400220",
+     "1500",
+     "46 m period-city-event CDDDDC e59 [27.94 m²]",
+     "46 m period-city-event CDDDDC e109 [27.94 m²]"
+    ],
+    [
+     "osm-8180401322-029202a202400220",
+     "c1729",
+     "46 m period-city-persisted CCCCCC c4 [27.94 m²]",
+     "46 m period-city-persisted CCCDCC c29 [27.94 m²]"
+    ],
+    [
+     "osm-8180401322-029202a202400220",
+     "c1863–1913",
+     "46 m period-city-persisted CCCCCC c4 [27.94 m²]",
+     "46 m period-city-persisted CCCDCC c29 [27.94 m²]"
+    ],
+    [
+     "osm-8183839752-b69c2c595f5e1506",
+     "1846–1913",
+     "36 m period-city-persisted CCCCCC c4 [21.22 m²]",
+     "36 m period-city-persisted CCCDCC c46 [21.22 m²]"
+    ],
+    [
+     "osm-8194664252-4d567bdc86541b55",
+     "1846–1913",
+     "51 m period-city-persisted CCCCCC c4 [19.99 m²]",
+     "51 m period-city-persisted CCCDCC c29 [19.99 m²]"
+    ],
+    [
+     "osm-8201732402-19e65abfd80be860",
+     "1846–1913",
+     "34 m period-city-persisted CCCCCC c4 [19.20 m²]",
+     "34 m period-city-persisted CCCDCC c29 [19.20 m²]"
+    ],
+    [
+     "roof-epfl1808-15839-block-aaea983d124a5bf0",
+     "1500",
+     "31 m period-city-blocks CCCDCC b37 [30.19 m²]",
+     "28.73 m period-city-blocks CCCDDC t42 [30.19 m²]"
+    ],
+    [
+     "roof-epfl1808-15839-block-aaea983d124a5bf0",
+     "c1729",
+     "31 m period-city-blocks CCCDCC b88 [30.19 m²]",
+     "28.73 m period-city-blocks CCCDDC t52 [30.19 m²]"
+    ],
+    [
+     "roof-epfl1808-15992-block-ef8bbd3a75859e28",
+     "1500",
+     "35 m period-city-blocks CCCDCC b55 [18.55 m²]",
+     "25.42 m period-city-blocks CCCDDC t47 [18.55 m²]"
+    ],
+    [
+     "roof-epfl1808-15992-block-ef8bbd3a75859e28",
+     "c1729",
+     "35 m period-city-blocks CCCDCC b100 [18.55 m²]",
+     "25.42 m period-city-blocks CCCDDC t57 [18.55 m²]"
+    ],
+    [
+     "roof-epfl1808-7989-block-5f1088822ccaeedd",
+     "1500",
+     "6.2 m period-city-blocks CCDCCC b28 [22.06 m²]",
+     "6.2 m period-city-blocks CCDDDC t48 [22.06 m²]"
+    ],
+    [
+     "roof-epfl1808-7989-block-5f1088822ccaeedd",
+     "c1729",
+     "6.2 m period-city-blocks CCDCCC b78 [22.06 m²]",
+     "6.2 m period-city-blocks CCDDDC t58 [22.06 m²]"
+    ]
+   ]
+  },
+  {
+   "cause": "church-parcels",
+   "outcome": "applied",
+   "detail": "Every 1808 parcel that stands with a church, checked against its register entries: those listed as something besides the church alone (oratory, sacristy, monastery, convent, barracks, house) say what the register lists. San Rocco’s oratory parcels, San Giacometto’s oratory, San Silvestro with the Capuchin monastery, San Sebastiano with its convent and Santa Maria Zobenigo with San Salvador’s sacristy and a barracks change their cards only.",
+   "changes": [
+    [
+     "roof-epfl1808-15818-block-97ae241c3669338f",
+     "1500",
+     "9 m period-city-blocks CCCCCC e74 [126.25 m²]",
+     "9 m period-city-blocks CCCCCC e78 [126.25 m²]"
+    ],
+    [
+     "roof-epfl1808-15890-block-64c8cc9226696a4c",
+     "1500",
+     "9 m period-city-blocks CCCCCC e83 [35.36 m²]",
+     "9 m period-city-blocks CCCCCC e88 [35.36 m²]"
+    ],
+    [
+     "roof-epfl1808-15901-block-f15d632176f8af9f",
+     "c1729",
+     "9 m period-city-blocks CCCCCC e93 [262.66 m²]",
+     "9 m period-city-blocks CCCCCC e98 [262.66 m²]"
+    ],
+    [
+     "roof-epfl1808-15937-block-577cb208c5b9024e",
+     "1500",
+     "9 m period-city-blocks CCCCCC e85 [75.07 m²]",
+     "9 m period-city-blocks CCCCCC e90 [75.07 m²]"
+    ],
+    [
+     "roof-epfl1808-15937-block-577cb208c5b9024e",
+     "c1729",
+     "9 m period-city-blocks CCCCCC e94 [75.07 m²]",
+     "9 m period-city-blocks CCCCCC e99 [75.07 m²]"
+    ],
+    [
+     "roof-epfl1808-15977-block-0ff137fb17b6e3a4",
+     "1500",
+     "9 m period-city-blocks CCCCCC e88 [179.13 m²]",
+     "9 m period-city-blocks CCCCCC e93 [179.13 m²]"
+    ],
+    [
+     "roof-epfl1808-15977-block-0ff137fb17b6e3a4-cd47312e3a042445",
+     "1500",
+     "9 m period-city-blocks CCCCCC e88 [16.75 m²]",
+     "9 m period-city-blocks CCCCCC e93 [16.75 m²]"
+    ]
+   ]
+  }
+ ],
+ "towers": {
+  "parcels": [
+   {
+    "gid": "827",
+    "register": "Campanile della Chiesa soppressa de' Santi Ubaldo, ed Agata",
+    "name": null,
+    "outcome": "No wall: a carried-back modern outline covers the parcel in every edition.",
+    "drawn": {}
+   },
+   {
+    "gid": "2971",
+    "register": "Campanile della Chiesa di S. Paterniano",
+    "name": null,
+    "outcome": "placeholder at the storey estimate, D",
+    "drawn": {
+     "1500": [
+      "roof-epfl1808-2971-block-1ea0a1666c51d345: 6.2 m period-city-blocks CCDDDC t48"
+     ],
+     "c1729": [
+      "roof-epfl1808-2971-block-1ea0a1666c51d345: 6.2 m period-city-blocks CCDDDC t58"
+     ],
+     "1846": [
+      "epfl1808-2971: 6.2 m epfl-1808-parcels CCDDDC t59"
+     ],
+     "c1863": [
+      "epfl1808-2971: 6.2 m epfl-1808-parcels CCDDDC t59"
+     ]
+    }
+   },
+   {
+    "gid": "7989",
+    "register": "Campanile della sopressa Chiesa di S. Maria Nova",
+    "name": null,
+    "outcome": "placeholder at the storey estimate, D",
+    "drawn": {
+     "1500": [
+      "roof-epfl1808-7989-block-5f1088822ccaeedd: 6.2 m period-city-blocks CCDDDC t48"
+     ],
+     "c1729": [
+      "roof-epfl1808-7989-block-5f1088822ccaeedd: 6.2 m period-city-blocks CCDDDC t58"
+     ]
+    }
+   },
+   {
+    "gid": "14856",
+    "register": "Campanile della Chiesa controscritta / Bottega d'affitto",
+    "name": null,
+    "outcome": "placeholder at the storey estimate, D",
+    "drawn": {
+     "1846": [
+      "epfl1808-14856: 6.2 m epfl-1808-parcels CCDDDC t59"
+     ],
+     "c1863": [
+      "epfl1808-14856: 6.2 m epfl-1808-parcels CCDDDC t59"
+     ],
+     "c1886": [
+      "epfl1808-14856: 6.2 m epfl-1808-parcels CCDDDC t59"
+     ],
+     "1913": [
+      "epfl1808-14856: 6.2 m epfl-1808-parcels CCDDDC t59"
+     ]
+    }
+   },
+   {
+    "gid": "15766",
+    "register": "Campanile della suddetta chiesa [chiesa di San Francesco della Vigna]",
+    "name": null,
+    "outcome": "Left out from 1500 to 1913: the tower outline draws it.",
+    "drawn": {}
+   },
+   {
+    "gid": "15776",
+    "register": "Campanile della suddetta chiesa [chiesa di sSanta Ternita]",
+    "name": "Santa Ternita",
+    "outcome": "printed height, D",
+    "drawn": {
+     "1500": [
+      "roof-epfl1808-15776-block-211fe7eb92271002: 22 m period-city-blocks CCDDDC t39"
+     ],
+     "c1729": [
+      "roof-epfl1808-15776-block-211fe7eb92271002: 22 m period-city-blocks CCDDDC t49"
+     ],
+     "1846": [
+      "epfl1808-15776: 22 m epfl-1808-parcels CCDDDC t60"
+     ],
+     "c1863": [
+      "epfl1808-15776: 22 m epfl-1808-parcels CCDDDC t60"
+     ]
+    }
+   },
+   {
+    "gid": "15802",
+    "register": "Campanile della Chiesa Parochiale di S. Maria Zobenigo",
+    "name": null,
+    "outcome": "placeholder at the storey estimate, D",
+    "drawn": {
+     "1500": [
+      "roof-epfl1808-15802-block-8b99c0d696818a9e: 9.3 m period-city-blocks CCDDDC t40"
+     ],
+     "c1729": [
+      "roof-epfl1808-15802-block-8b99c0d696818a9e: 9.3 m period-city-blocks CCDDDC t50"
+     ],
+     "1846": [
+      "epfl1808-15802: 9.3 m epfl-1808-parcels CCDDDC t61"
+     ],
+     "c1863": [
+      "epfl1808-15802: 9.3 m epfl-1808-parcels CCDDDC t61"
+     ],
+     "c1886": [
+      "epfl1808-15802: 9.3 m epfl-1808-parcels CCDDDC t61"
+     ],
+     "1913": [
+      "epfl1808-15802: 9.3 m epfl-1808-parcels CCDDDC t61"
+     ]
+    }
+   },
+   {
+    "gid": "15807",
+    "register": "Torre, e campanile della Chiesa di S. Marco",
+    "name": null,
+    "outcome": "No wall: San Marco’s campanile is an atlas model.",
+    "drawn": {}
+   },
+   {
+    "gid": "15819",
+    "register": "Campanile",
+    "name": "San Moisè",
+    "outcome": "CTRN eaves, carried back",
+    "drawn": {
+     "1500": [
+      "roof-epfl1808-15819-block-1424cec24b39d104: 31.3 m period-city-blocks CCDDDC t41"
+     ],
+     "c1729": [
+      "roof-epfl1808-15819-block-1424cec24b39d104: 31.3 m period-city-blocks CCCCDC t51"
+     ],
+     "1846": [
+      "epfl1808-15819: 31.3 m epfl-1808-parcels CCCCDC t62"
+     ],
+     "c1863": [
+      "epfl1808-15819: 31.3 m epfl-1808-parcels CCCCDC t62"
+     ],
+     "c1886": [
+      "epfl1808-15819: 31.3 m epfl-1808-parcels CCCCDC t62"
+     ],
+     "1913": [
+      "epfl1808-15819: 31.3 m epfl-1808-parcels CCCCDC t62"
+     ],
+     "1997": [
+      "campanile-epfl1808-15819: 31.3 m arpav-ctrn-edifici CCCCDC t67"
+     ],
+     "today": [
+      "campanile-epfl1808-15819: 31.3 m arpav-ctrn-edifici CCCCDC t67"
+     ]
+    }
+   },
+   {
+    "gid": "15839",
+    "register": "Campanile della Chiesa di S. Fosca",
+    "name": "Santa Fosca",
+    "outcome": "CTRN eaves, carried back",
+    "drawn": {
+     "1500": [
+      "roof-epfl1808-15839-block-aaea983d124a5bf0: 28.73 m period-city-blocks CCCDDC t42"
+     ],
+     "c1729": [
+      "roof-epfl1808-15839-block-aaea983d124a5bf0: 28.73 m period-city-blocks CCCDDC t52"
+     ],
+     "1846": [
+      "epfl1808-15839: 28.73 m epfl-1808-parcels CCCDDC t63"
+     ],
+     "c1863": [
+      "epfl1808-15839: 28.73 m epfl-1808-parcels CCCDDC t63"
+     ],
+     "c1886": [
+      "epfl1808-15839: 28.73 m epfl-1808-parcels CCCDDC t63"
+     ],
+     "1913": [
+      "epfl1808-15839: 28.73 m epfl-1808-parcels CCCDDC t63"
+     ],
+     "1997": [
+      "campanile-epfl1808-15839: 28.73 m arpav-ctrn-edifici CCCDDC t68"
+     ],
+     "today": [
+      "campanile-epfl1808-15839: 28.73 m arpav-ctrn-edifici CCCDDC t68"
+     ]
+    }
+   },
+   {
+    "gid": "15876",
+    "register": "[Campanile della Chiesa di S. Geremia]",
+    "name": null,
+    "outcome": "Left out: San Geremia’s two tower outlines draw it.",
+    "drawn": {}
+   },
+   {
+    "gid": "15886",
+    "register": "Campanile della suddetta Chiesa [di S. Bartolameo di Rialto]",
+    "name": "San Bartolomeo",
+    "outcome": "CTRN eaves, carried back",
+    "drawn": {
+     "1500": [
+      "campanile-epfl1808-15886: 32.48 m arpav-ctrn-edifici CDDDDC t69"
+     ],
+     "c1729": [
+      "campanile-epfl1808-15886: 32.48 m arpav-ctrn-edifici CDDDDC t69"
+     ],
+     "1846": [
+      "campanile-epfl1808-15886: 32.48 m arpav-ctrn-edifici CCCDDC t70"
+     ],
+     "c1863": [
+      "campanile-epfl1808-15886: 32.48 m arpav-ctrn-edifici CCCDDC t70"
+     ],
+     "c1886": [
+      "campanile-epfl1808-15886: 32.48 m arpav-ctrn-edifici CCCDDC t70"
+     ],
+     "1913": [
+      "campanile-epfl1808-15886: 32.48 m arpav-ctrn-edifici CCCDDC t70"
+     ],
+     "1997": [
+      "campanile-epfl1808-15886: 32.48 m arpav-ctrn-edifici CCCDDC t71"
+     ],
+     "today": [
+      "campanile-epfl1808-15886: 32.48 m arpav-ctrn-edifici CCCDDC t71"
+     ]
+    }
+   },
+   {
+    "gid": "15898",
+    "register": "Campanile della Chiesa di Sant Apollinare",
+    "name": null,
+    "outcome": "Left out: Sant’Aponal’s two tower outlines draw it.",
+    "drawn": {}
+   },
+   {
+    "gid": "15912",
+    "register": "Campanile della Chiesa di San Paolo detto San Polo",
+    "name": "San Polo",
+    "outcome": "CTRN eaves, carried back",
+    "drawn": {
+     "1500": [
+      "roof-epfl1808-15912-block-f14bf780009951b5: 27.42 m period-city-blocks CCCDDC t43"
+     ],
+     "c1729": [
+      "roof-epfl1808-15912-block-f14bf780009951b5: 27.42 m period-city-blocks CCCDDC t53"
+     ],
+     "1846": [
+      "epfl1808-15912: 27.42 m epfl-1808-parcels CCCDDC t64"
+     ],
+     "c1863": [
+      "epfl1808-15912: 27.42 m epfl-1808-parcels CCCDDC t64"
+     ],
+     "c1886": [
+      "epfl1808-15912: 27.42 m epfl-1808-parcels CCCDDC t64"
+     ],
+     "1913": [
+      "epfl1808-15912: 27.42 m epfl-1808-parcels CCCDDC t64"
+     ],
+     "1997": [
+      "campanile-epfl1808-15912: 27.42 m arpav-ctrn-edifici CCCDDC t72"
+     ],
+     "today": [
+      "campanile-epfl1808-15912: 27.42 m arpav-ctrn-edifici CCCDDC t72"
+     ]
+    }
+   },
+   {
+    "gid": "15929",
+    "register": "Campanile della Chiesa Suddetta",
+    "name": null,
+    "outcome": "Left out from 1500 to 1913: the outline measured by CTRN record 2842265 is the tower.",
+    "drawn": {}
+   },
+   {
+    "gid": "15951",
+    "register": "Campanile della Chiesa suddetta",
+    "name": "San Tomà",
+    "outcome": "placeholder at the storey estimate, D",
+    "drawn": {
+     "1500": [
+      "roof-epfl1808-15951-block-81b1eb945f14cf35: 9.3 m period-city-blocks CCDDDC t44"
+     ],
+     "c1729": [
+      "roof-epfl1808-15951-block-81b1eb945f14cf35: 9.3 m period-city-blocks CCDDDC t54"
+     ],
+     "1846": [
+      "epfl1808-15951: 9.3 m epfl-1808-parcels CCDDDC t65"
+     ],
+     "c1863": [
+      "epfl1808-15951: 9.3 m epfl-1808-parcels CCDDDC t65"
+     ],
+     "c1886": [
+      "epfl1808-15951: 9.3 m epfl-1808-parcels CCDDDC t65"
+     ],
+     "1913": [
+      "epfl1808-15951: 9.3 m epfl-1808-parcels CCDDDC t65"
+     ]
+    }
+   },
+   {
+    "gid": "15970",
+    "register": "Campanile della Chiesa Parrocchiale di San Niccolo di Bari",
+    "name": "San Nicolò dei Mendicoli",
+    "outcome": "printed height, D",
+    "drawn": {
+     "1500": [
+      "roof-epfl1808-15970-block-4c0a71718f952304: 27 m period-city-blocks CCDDDC t45"
+     ],
+     "c1729": [
+      "roof-epfl1808-15970-block-4c0a71718f952304: 27 m period-city-blocks CCDDDC t55"
+     ]
+    }
+   },
+   {
+    "gid": "15983",
+    "register": "Campanile della Chiesa suddetta ",
+    "name": null,
+    "outcome": "placeholder at the storey estimate, D",
+    "drawn": {
+     "1500": [
+      "roof-epfl1808-15983-block-576d777204caf1d4: 6.2 m period-city-blocks CCDDDC t46"
+     ],
+     "c1729": [
+      "roof-epfl1808-15983-block-576d777204caf1d4: 6.2 m period-city-blocks CCDDDC t56"
+     ]
+    }
+   },
+   {
+    "gid": "15987",
+    "register": "Campanile della Chiesa Suddetta",
+    "name": null,
+    "outcome": "Left out from 1500 to 1913: the tower outline, or in 1846 the atlas model, draws it.",
+    "drawn": {}
+   },
+   {
+    "gid": "15992",
+    "register": "Campanile della Chiesa Suddetta",
+    "name": "San Barnaba",
+    "outcome": "CTRN eaves, carried back",
+    "drawn": {
+     "1500": [
+      "roof-epfl1808-15992-block-ef8bbd3a75859e28: 25.42 m period-city-blocks CCCDDC t47"
+     ],
+     "c1729": [
+      "roof-epfl1808-15992-block-ef8bbd3a75859e28: 25.42 m period-city-blocks CCCDDC t57"
+     ],
+     "1846": [
+      "epfl1808-15992: 25.42 m epfl-1808-parcels CCCDDC t66"
+     ],
+     "c1863": [
+      "epfl1808-15992: 25.42 m epfl-1808-parcels CCCDDC t66"
+     ],
+     "c1886": [
+      "epfl1808-15992: 25.42 m epfl-1808-parcels CCCDDC t66"
+     ],
+     "1913": [
+      "epfl1808-15992: 25.42 m epfl-1808-parcels CCCDDC t66"
+     ],
+     "1997": [
+      "campanile-epfl1808-15992: 25.42 m arpav-ctrn-edifici CCCDDC t73"
+     ],
+     "today": [
+      "campanile-epfl1808-15992: 25.42 m arpav-ctrn-edifici CCCDDC t73"
+     ]
+    }
+   },
+   {
+    "gid": "16008",
+    "register": "Campanile della Chiesa Suddetta",
+    "name": null,
+    "outcome": "placeholder at the storey estimate, D",
+    "drawn": {
+     "1500": [
+      "roof-epfl1808-16008-block-face82df4c707203: 6.2 m period-city-blocks CCDDDC t46"
+     ],
+     "c1729": [
+      "roof-epfl1808-16008-block-face82df4c707203: 6.2 m period-city-blocks CCDDDC t56"
+     ],
+     "1846": [
+      "epfl1808-16008: 6.2 m epfl-1808-parcels CCDDDC t59"
+     ],
+     "c1863": [
+      "epfl1808-16008: 6.2 m epfl-1808-parcels CCDDDC t59"
+     ],
+     "c1886": [
+      "epfl1808-16008: 6.2 m epfl-1808-parcels CCDDDC t59"
+     ],
+     "1913": [
+      "epfl1808-16008: 6.2 m epfl-1808-parcels CCDDDC t59"
+     ]
+    }
+   }
+  ],
+  "outlines": [
+   {
+    "id": "osm-1388025222-2cfa74b0165dd266",
+    "name": "San Pietro di Castello",
+    "drawn": {
+     "1846": "40 m period-city-persisted CCCDCC c29",
+     "c1863": "40 m period-city-persisted CCCDCC c29",
+     "c1886": "40 m period-city-persisted CCCDCC c29",
+     "1913": "40 m period-city-persisted CCCDCC c29",
+     "1997": "40 m period-city-1997 CCCCCC y2",
+     "today": "40 m period-city-today CBCCCC t2"
+    }
+   },
+   {
+    "id": "osm-1388025550-eb44047d57b25085",
+    "name": "Santa Maria della Misericordia",
+    "drawn": {
+     "1500": "23 m period-city-persisted CCCDCC c28",
+     "c1729": "23 m period-city-persisted CCCDCC c28",
+     "1846": "23 m period-city-persisted CCCDCC c28",
+     "c1863": "23 m period-city-persisted CCCDCC c28",
+     "c1886": "23 m period-city-persisted CCCDCC c28",
+     "1913": "23 m period-city-persisted CCCDCC c28",
+     "1997": "23 m period-city-1997 CCCCCC y0",
+     "today": "23 m period-city-today CBCCCC t0"
+    }
+   },
+   {
+    "id": "osm-1388037940-0405fc2f9fe0a4f2",
+    "name": "San Canciano",
+    "drawn": {
+     "c1729": "30 m period-city-persisted CCCDCC c28",
+     "1846": "30 m period-city-persisted CCCDCC c28",
+     "c1863": "30 m period-city-persisted CCCDCC c28",
+     "c1886": "30 m period-city-persisted CCCDCC c28",
+     "1913": "30 m period-city-persisted CCCDCC c28",
+     "1997": "30 m period-city-1997 CCCCCC y0",
+     "today": "30 m period-city-today CBCCCC t0"
+    }
+   },
+   {
+    "id": "osm-1388042320-4dca5faee7e96da0",
+    "name": "the Gesuiti",
+    "drawn": {
+     "c1729": "41 m period-city-persisted CCCDCC c29",
+     "1846": "41 m period-city-persisted CCCDCC c29",
+     "c1863": "41 m period-city-persisted CCCDCC c29",
+     "c1886": "41 m period-city-persisted CCCDCC c29",
+     "1913": "41 m period-city-persisted CCCDCC c29",
+     "1997": "41 m period-city-1997 CCCCCC y0",
+     "today": "41 m period-city-today CBCCCC t0"
+    }
+   },
+   {
+    "id": "osm-1388423982-c5d66f61fa2e476d",
+    "name": "Santa Margherita",
+    "drawn": {
+     "1846": "30.6 m period-city-persisted CCDDCC c42",
+     "c1863": "30.6 m period-city-persisted CCDDCC c42",
+     "c1886": "30.6 m period-city-persisted CCDDCC c42",
+     "1913": "30.6 m period-city-persisted CCDDCC c42",
+     "1997": "30.6 m period-city-1997 CCCCCC y27",
+     "today": "30.6 m period-city-today CBCCCC t23"
+    }
+   },
+   {
+    "id": "osm-1388432942-13e83a38078f3014",
+    "name": "San Geremia",
+    "drawn": {
+     "1500": "45.39 m period-city-persisted CCCDCC c30",
+     "c1729": "45.39 m period-city-persisted CCCDCC c30",
+     "1846": "45.39 m period-city-persisted CCCDCC c32",
+     "c1863": "45.39 m period-city-persisted CCCDCC c32",
+     "c1886": "45.39 m period-city-persisted CCCDCC c32",
+     "1913": "45.39 m period-city-persisted CCCDCC c32",
+     "1997": "45.39 m period-city-1997 CCCCCC y1",
+     "today": "45.39 m period-city-today CBCCCC t1"
+    }
+   },
+   {
+    "id": "osm-1575710792-f6fa751025c864d2",
+    "name": "the Frari",
+    "drawn": {
+     "1500": "55 m period-city-persisted CCCDCC c29",
+     "c1729": "55 m period-city-persisted CCCDCC c29",
+     "1846": "55 m period-city-persisted CCCDCC c29",
+     "c1863": "55 m period-city-persisted CCCDCC c29",
+     "c1886": "55 m period-city-persisted CCCDCC c29",
+     "1913": "55 m atlas-modern-massing --DC-- None",
+     "1997": "55 m period-city-1997 CCCCCC y2",
+     "today": "55 m period-city-today CBCCCC t2"
+    }
+   },
+   {
+    "id": "osm-1625090162-dab9100e2c3cfa51",
+    "name": "the Madonna dell’Orto",
+    "drawn": {
+     "1846": "46 m period-city-persisted CCCDCC c29",
+     "c1863": "46 m period-city-persisted CCCDCC c29",
+     "c1886": "46 m period-city-persisted CCCDCC c29",
+     "1913": "46 m period-city-persisted CCCDCC c29",
+     "1997": "46 m period-city-1997 CCCCCC y2",
+     "today": "46 m period-city-today CBCCCC t2"
+    }
+   },
+   {
+    "id": "osm-1629510362-14bba8ce62308626",
+    "name": "San Giovanni Grisostomo",
+    "drawn": {
+     "1500": "9.3 m period-city-kept CCCCCC b0",
+     "c1729": "12.4 m period-city-kept CCCCCC b1",
+     "1846": "22.1 m period-city-persisted CCCDCC c29",
+     "c1863": "22.1 m period-city-persisted CCCDCC c29",
+     "c1886": "22.1 m period-city-persisted CCCDCC c29",
+     "1913": "22.1 m period-city-persisted CCCDCC c29",
+     "1997": "22.1 m period-city-1997 CCCCCC y0",
+     "today": "22.1 m period-city-today CBCCCC t0"
+    }
+   },
+   {
+    "id": "osm-1661389262-86318e5dd1a6d2c5",
+    "name": "San Salvador",
+    "drawn": {
+     "1500": "44 m period-city-event CCDDDC e100",
+     "c1729": "44 m period-city-event CCDDDC e100",
+     "1846": "44 m period-city-event CCDDDC e100",
+     "c1863": "44 m period-city-event CCDDDC e100",
+     "c1886": "44 m period-city-event CCDDDC e100",
+     "1913": "44 m period-city-persisted CCCDCC c28",
+     "1997": "44 m period-city-1997 CCCCCC y0",
+     "today": "44 m period-city-today CBCCCC t0"
+    }
+   },
+   {
+    "id": "osm-176512880-ac545bc7724b5fd3",
+    "name": "Sant’Aponal",
+    "drawn": {
+     "1500": "28 m period-city-persisted CCCDCC c29",
+     "c1729": "28 m period-city-persisted CCCDCC c29",
+     "1846": "28 m period-city-persisted CCCDCC c29",
+     "c1863": "28 m period-city-persisted CCCDCC c29",
+     "c1886": "28 m period-city-persisted CCCDCC c29",
+     "1913": "28 m period-city-persisted CCCDCC c29",
+     "1997": "28 m period-city-1997 CCCCCC y2",
+     "today": "28 m period-city-today CBCCCC t2"
+    }
+   },
+   {
+    "id": "osm-18047380-826c20879b56eb0f",
+    "name": "San Simeon Profeta",
+    "drawn": {
+     "1500": "22.59 m period-city-persisted CCCDCC c31",
+     "c1729": "22.59 m period-city-persisted CCCDCC c31",
+     "1846": "22.59 m period-city-persisted CCCDCC c31",
+     "c1863": "22.59 m period-city-persisted CCCDCC c31",
+     "c1886": "22.59 m period-city-persisted CCCDCC c31",
+     "1913": "22.59 m period-city-persisted CCCDCC c31",
+     "1997": "22.59 m period-city-1997 DDCDDD y1",
+     "today": "22.59 m period-city-today CBCCCC t1"
+    }
+   },
+   {
+    "id": "osm-19269730-7d6feb2a0cfe350b",
+    "name": "Santa Maria Formosa",
+    "drawn": {
+     "c1729": "30.6 m period-city-persisted CCCDCC c32",
+     "1846": "30.6 m period-city-persisted CCCDCC c32",
+     "c1863": "30.6 m period-city-persisted CCCDCC c32",
+     "c1886": "30.6 m period-city-persisted CCCDCC c32",
+     "1913": "30.6 m period-city-persisted CCCDCC c32",
+     "1997": "30.6 m period-city-1997 CCCCCC y1",
+     "today": "30.6 m period-city-today CBCCCC t1"
+    }
+   },
+   {
+    "id": "osm-19270180-7956328ba2ef8ae9",
+    "name": "San Zaccaria",
+    "drawn": {
+     "1500": "24 m period-city-persisted CCCDCC c29",
+     "c1729": "24 m period-city-persisted CCCDCC c29",
+     "1846": "24 m period-city-persisted CCCDCC c29",
+     "c1863": "24 m period-city-persisted CCCDCC c29",
+     "c1886": "24 m period-city-persisted CCCDCC c29",
+     "1913": "24 m period-city-persisted CCCDCC c29",
+     "1997": "24 m period-city-1997 CCCCCC y0",
+     "today": "24 m period-city-today CBCCCC t0"
+    }
+   },
+   {
+    "id": "osm-20658830-2f13b6c0f723ed73",
+    "name": "Santa Sofia",
+    "drawn": {
+     "1500": "20 m period-city-event CCDDDC e101",
+     "c1729": "20 m period-city-persisted CCDDDC c33",
+     "1846": "20 m period-city-persisted CCDDDC c33",
+     "c1863": "20 m period-city-persisted CCDDDC c33",
+     "c1886": "20 m period-city-persisted CCDDDC c33",
+     "1913": "20 m period-city-persisted CCCDCC c43",
+     "1997": "20 m period-city-1997 CCCCCC y0",
+     "today": "20 m period-city-today CBCCCC t0"
+    }
+   },
+   {
+    "id": "osm-23758210-03849a2de467bf7d",
+    "name": "the Angelo Raffaele",
+    "drawn": {
+     "1500": "28.82 m period-city-event DDDDDC e102",
+     "c1729": "28.82 m period-city-persisted CCCDCC c34",
+     "1846": "28.82 m period-city-persisted CCCDCC c34",
+     "c1863": "28.82 m period-city-persisted CCCDCC c34",
+     "c1886": "28.82 m period-city-persisted CCCDCC c34",
+     "1913": "28.82 m period-city-persisted CCCDCC c34",
+     "1997": "28.82 m period-city-1997 CCCCCC y1",
+     "today": "28.82 m period-city-today CBCCCC t1"
+    }
+   },
+   {
+    "id": "osm-23758210-8fcc7be92bcb35df",
+    "name": "the Angelo Raffaele",
+    "drawn": {
+     "1500": "13.68 m period-city-event DDDDDC e103",
+     "c1729": "13.68 m period-city-persisted CCDDCC c35",
+     "1846": "13.68 m period-city-persisted CCDDCC c35",
+     "c1863": "13.68 m period-city-persisted CCDDCC c35",
+     "c1886": "13.68 m period-city-persisted CCDDCC c35",
+     "1913": "13.68 m period-city-persisted CCDDCC c35",
+     "1997": "13.1 m period-city-1997 CCCCCC y27",
+     "today": "13.68 m period-city-today CBCCCC t23"
+    }
+   },
+   {
+    "id": "osm-4101059602-c39ff7ebe8f23baa",
+    "name": "San Francesco di Paola",
+    "drawn": {
+     "1500": "24 m period-city-event CDDDDC e104",
+     "c1729": "24 m period-city-persisted CCCDCC c29",
+     "1846": "24 m period-city-persisted CCCDCC c29",
+     "c1863": "24 m period-city-persisted CCCDCC c29",
+     "c1886": "24 m period-city-persisted CCCDCC c29",
+     "1913": "24 m period-city-persisted CCCDCC c29",
+     "1997": "24 m period-city-1997 CCCCCC y0",
+     "today": "24 m period-city-today CBCCCC t0"
+    }
+   },
+   {
+    "id": "osm-4308969490-7e4b023a247566f0",
+    "name": "Sant’Antonin",
+    "drawn": {
+     "1500": "30 m period-city-event CDDDDC e105",
+     "c1729": "30 m period-city-event CDDDDC e105",
+     "1846": "30 m period-city-persisted CCCDCC c28",
+     "c1863": "30 m period-city-persisted CCCDCC c28",
+     "c1886": "30 m period-city-persisted CCCDCC c28",
+     "1913": "30 m period-city-persisted CCCDCC c28",
+     "1997": "30 m period-city-1997 CCCCCC y0",
+     "today": "30 m period-city-today CBCCCC t0"
+    }
+   },
+   {
+    "id": "osm-4381631090-1756d37f46364c4a",
+    "name": "San Nicolò dei Mendicoli",
+    "drawn": {
+     "1846": "27 m period-city-persisted CCDDCC c44",
+     "c1863": "27 m period-city-persisted CCDDCC c44",
+     "c1886": "27 m period-city-persisted CCDDCC c44",
+     "1913": "27 m period-city-persisted CCDDCC c44",
+     "1997": "27 m period-city-1997 CCCCCC y0",
+     "today": "27 m period-city-today CBCCCC t0"
+    }
+   },
+   {
+    "id": "osm-4500894290-dcb88ae348b76441",
+    "name": "San Giacomo dall’Orio",
+    "drawn": {
+     "1500": "32 m period-city-persisted CCCDCC c28",
+     "c1729": "32 m period-city-persisted CCCDCC c28",
+     "1846": "32 m period-city-persisted CCCDCC c28",
+     "c1863": "32 m period-city-persisted CCCDCC c28",
+     "c1886": "32 m period-city-persisted CCCDCC c28",
+     "1913": "32 m period-city-persisted CCCDCC c28",
+     "1997": "32 m period-city-1997 DDCDDD y0",
+     "today": "32 m period-city-today CBCCCC t0"
+    }
+   },
+   {
+    "id": "osm-66393180-0394c13b690598e2",
+    "name": "San Giacomo dall’Orio",
+    "drawn": {
+     "1500": "31.76 m period-city-persisted CCCDCC c32",
+     "c1729": "31.76 m period-city-persisted CCCDCC c32",
+     "1846": "31.76 m period-city-persisted CCCDCC c32",
+     "c1863": "31.76 m period-city-persisted CCCDCC c32",
+     "c1886": "31.76 m period-city-persisted CCCDCC c32",
+     "1913": "31.76 m period-city-persisted CCCDCC c32",
+     "1997": "7.42 m period-city-1997 DDCDDD y75",
+     "today": "31.76 m period-city-today CBCCCC t1"
+    }
+   },
+   {
+    "id": "osm-8128696272-66a6348f946c8a96",
+    "name": "Santo Stefano",
+    "drawn": {
+     "1500": "50 m period-city-event CCDDDC e106",
+     "c1729": "50 m period-city-typology CCCDDD k11",
+     "1846": "50 m period-city-typology CCCDDD k11",
+     "c1863": "50 m period-city-typology CCCDDD k11",
+     "c1886": "50 m period-city-typology CCCDDD k11",
+     "1913": "50 m period-city-typology CCCDDD k11",
+     "1997": "50 m period-city-1997 CCCCCC y0",
+     "today": "50 m period-city-today CBCCCC t0"
+    }
+   },
+   {
+    "id": "osm-8132287572-820383332f505224",
+    "name": "Santo Stefano",
+    "drawn": {
+     "1500": "49.73 m period-city-event CCDDDC e107",
+     "c1729": "49.73 m period-city-typology CCCDDD k12",
+     "1846": "49.73 m period-city-typology CCCDDD k12",
+     "c1863": "49.73 m period-city-typology CCCDDD k12",
+     "c1886": "49.73 m period-city-typology CCCDDD k12",
+     "1913": "49.73 m period-city-typology CCCDDD k12",
+     "1997": "49.73 m period-city-1997 CCCCCC y1",
+     "today": "49.73 m period-city-today CBCCCC t1"
+    }
+   },
+   {
+    "id": "osm-8134783002-d09649f52c7fdf02",
+    "name": "San Vidal",
+    "drawn": {
+     "1846": "32 m period-city-persisted CCCDCC c45",
+     "c1863": "32 m period-city-persisted CCCDCC c45",
+     "c1886": "32 m period-city-persisted CCCDCC c45",
+     "1913": "32 m period-city-persisted CCCDCC c45",
+     "1997": "32 m period-city-1997 CCCCCC y0",
+     "today": "32 m period-city-today CBCCCC t0"
+    }
+   },
+   {
+    "id": "osm-8148715072-00bd6c47ff5b96f4",
+    "name": "San Francesco della Vigna",
+    "drawn": {
+     "1500": "75 m period-city-event CDDDDC e108",
+     "c1729": "75 m period-city-persisted CCCDCC c28",
+     "1846": "75 m period-city-persisted CCCDCC c28",
+     "c1863": "75 m period-city-persisted CCCDCC c28",
+     "c1886": "75 m period-city-persisted CCCDCC c28",
+     "1913": "75 m period-city-persisted CCCDCC c28",
+     "1997": "75 m period-city-1997 CCCCCC y0",
+     "today": "75 m period-city-today CBCCCC t0"
+    }
+   },
+   {
+    "id": "osm-8149363962-cec2b5c6b68a35b6",
+    "name": "San Pietro di Castello",
+    "drawn": {
+     "1500": "46.5 m period-city-persisted CCCDCC c28",
+     "c1729": "46.5 m period-city-persisted CCCDCC c28",
+     "1846": "46.5 m period-city-persisted CCCDCC c28",
+     "c1863": "46.5 m period-city-persisted CCCDCC c28",
+     "c1886": "46.5 m period-city-persisted CCCDCC c28",
+     "1913": "46.5 m period-city-persisted CCCDCC c28",
+     "1997": "46.5 m period-city-1997 CCCCCC y0",
+     "today": "46.5 m period-city-today CBCCCC t0"
+    }
+   },
+   {
+    "id": "osm-8154422202-d4c62db875f9a624",
+    "name": "the Frari",
+    "drawn": {
+     "1500": "61 m period-city-persisted CCCDCC c29",
+     "c1729": "61 m period-city-persisted CCCDCC c29",
+     "1846": "61 m period-city-persisted CCCDCC c29",
+     "c1863": "61 m period-city-persisted CCCDCC c29",
+     "c1886": "61 m period-city-persisted CCCDCC c29",
+     "1913": "61 m atlas-modern-massing --DC-- None",
+     "1997": "61 m period-city-1997 CCCCCC y0",
+     "today": "61 m period-city-today CBCCCC t0"
+    }
+   },
+   {
+    "id": "osm-8156214902-98e771def32ff67f",
+    "name": "Sant’Aponal",
+    "drawn": {
+     "1500": "34 m period-city-persisted CCCDCC c28",
+     "c1729": "34 m period-city-persisted CCCDCC c28",
+     "1846": "34 m period-city-persisted CCCDCC c28",
+     "c1863": "34 m period-city-persisted CCCDCC c28",
+     "c1886": "34 m period-city-persisted CCCDCC c28",
+     "1913": "34 m period-city-persisted CCCDCC c28",
+     "1997": "34 m period-city-1997 CCCCCC y0",
+     "today": "34 m period-city-today CBCCCC t0"
+    }
+   },
+   {
+    "id": "osm-8158546582-c18749b537517295",
+    "name": "San Geremia",
+    "drawn": {
+     "1846": "48 m period-city-persisted CCCDCC c29",
+     "c1863": "48 m period-city-persisted CCCDCC c29",
+     "c1886": "48 m period-city-persisted CCCDCC c29",
+     "1913": "48 m period-city-persisted CCCDCC c29",
+     "1997": "48 m period-city-1997 CCCCCC y0",
+     "today": "48 m period-city-today CBCCCC t0"
+    }
+   },
+   {
+    "id": "osm-8159542892-625d829f779bb33b",
+    "name": "the Madonna dell’Orto",
+    "drawn": {
+     "1846": "55 m period-city-persisted CCCDCC c29",
+     "c1863": "55 m period-city-persisted CCCDCC c29",
+     "c1886": "55 m period-city-persisted CCCDCC c29",
+     "1913": "55 m period-city-persisted CCCDCC c29",
+     "1997": "55 m period-city-1997 CCCCCC y0",
+     "today": "55 m period-city-today CBCCCC t0"
+    }
+   },
+   {
+    "id": "osm-8166372842-9cd9f51fe56ae781",
+    "name": "San Giobbe",
+    "drawn": {
+     "1500": "30 m period-city-persisted CCCDCC c29",
+     "c1729": "30 m period-city-persisted CCCDCC c29",
+     "1846": "30 m period-city-persisted CCCDCC c29",
+     "c1863": "30 m period-city-persisted CCCDCC c29",
+     "c1886": "30 m period-city-persisted CCCDCC c29",
+     "1913": "30 m period-city-persisted CCCDCC c29",
+     "1997": "30 m period-city-1997 CCCCCC y0",
+     "today": "30 m period-city-today CBCCCC t0"
+    }
+   },
+   {
+    "id": "osm-8180401322-029202a202400220",
+    "name": "the Carmini",
+    "drawn": {
+     "1500": "46 m period-city-event CDDDDC e109",
+     "c1729": "46 m period-city-persisted CCCDCC c29",
+     "c1863": "46 m period-city-persisted CCCDCC c29",
+     "c1886": "46 m period-city-persisted CCCDCC c29",
+     "1913": "46 m period-city-persisted CCCDCC c29",
+     "1997": "46 m period-city-1997 CCCCCC y0",
+     "today": "46 m period-city-today CBCCCC t0"
+    }
+   },
+   {
+    "id": "osm-8183839752-b69c2c595f5e1506",
+    "name": "San Trovaso",
+    "drawn": {
+     "1846": "36 m period-city-persisted CCCDCC c46",
+     "c1863": "36 m period-city-persisted CCCDCC c46",
+     "c1886": "36 m period-city-persisted CCCDCC c46",
+     "1913": "36 m period-city-persisted CCCDCC c46",
+     "1997": "36 m period-city-1997 CCCCCC y0",
+     "today": "36 m period-city-today CBCCCC t0"
+    }
+   },
+   {
+    "id": "osm-8194664252-4d567bdc86541b55",
+    "name": "Santi Apostoli",
+    "drawn": {
+     "1846": "51 m period-city-persisted CCCDCC c29",
+     "c1863": "51 m period-city-persisted CCCDCC c29",
+     "c1886": "51 m period-city-persisted CCCDCC c29",
+     "1913": "51 m period-city-persisted CCCDCC c29",
+     "1997": "51 m period-city-1997 CCCCCC y0",
+     "today": "51 m period-city-today CBCCCC t0"
+    }
+   },
+   {
+    "id": "osm-8201732402-19e65abfd80be860",
+    "name": "San Giuseppe di Castello",
+    "drawn": {
+     "1846": "34 m period-city-persisted CCCDCC c29",
+     "c1863": "34 m period-city-persisted CCCDCC c29",
+     "c1886": "34 m period-city-persisted CCCDCC c29",
+     "1913": "34 m period-city-persisted CCCDCC c29",
+     "1997": "34 m period-city-1997 CCCCCC y3",
+     "today": "34 m period-city-today CBCCCC t0"
+    }
+   }
+  ]
+ },
+ "holds": [
+  {
+   "name": "Register parcels listing a bell tower with other uses",
+   "ids": [
+    "epfl1808-15780",
+    "epfl1808-15903",
+    "epfl1808-15904",
+    "epfl1808-15911",
+    "epfl1808-15918",
+    "epfl1808-15921",
+    "epfl1808-15923",
+    "epfl1808-15925",
+    "epfl1808-15926",
+    "epfl1808-15947"
+   ],
+   "reason": "The register lists the tower on one polygon with a prison, a house, a court, a cemetery, a sacristy, an oratory or a church, so no footprint separates the tower; these parcels keep their own treatment. Where a tower outline stands on one (San Pietro di Castello, San Giacomo dall’Orio) the outline follows the tower rule."
+  },
+  {
+   "name": "Untagged slender church parts",
+   "ids": [
+    "osm-1388008450-91e95d2cac865e46",
+    "osm-1388025550-1bf96009963acad7",
+    "osm-1388437500-3d67f76079bec580",
+    "osm-1388040650-4b4e2c0c8b9b5233",
+    "osm-19270180-bbe5a18885c1b735",
+    "osm-19270180-fdbaaa04444e2b1c",
+    "osm-19270180-60d6d8401cc9d848",
+    "osm-19270180-ad465e21f5083172",
+    "osm-8154550122-d49104f3144d64fa",
+    "osm-8134032532-09f6cd997ab59d05",
+    "osm-4310037190-7faa8d4df7436bb2",
+    "osm-8169524480-ad501b6910b8dca7",
+    "osm-1388427630-ad93f98f5abd95ec"
+   ],
+   "reason": "Slender church components at least 20 m high that no OpenStreetMap tag or register entry identifies as bell towers; their way tags, read on 30 November 2026, give gabled roofs or domes, or they have no way of their own. The two Gesuati parts of 47–49 m² at CTRN eaves of 22.35 and 22.49 m (records 2833406 and 2833405) may be its twin towers, but no source read names them. They keep their carry-back."
+  },
+  {
+   "name": "OpenStreetMap towers that are not bell towers",
+   "ids": [
+    "osm-1388008450-809f37f95486ddc5",
+    "osm-1388008450-8e4c6637334b0f18",
+    "osm-1388008450-e64d481262ac1ac9",
+    "osm-1388008450-eef43d917418bb07",
+    "osm-1388025550-89f7c35aea513853",
+    "osm-1388025550-cc9516c98c8c2456",
+    "osm-1388025550-f19ed2088ef71b27",
+    "osm-176512910-938545cb7f3fb40b",
+    "osm-20658890-61fad9da1df9260a",
+    "osm-20658890-97f298feafa50591",
+    "osm-20658890-a59be3445516556b",
+    "osm-20658890-a5b09dd13e167507",
+    "osm-20658890-d7383d50c54aab25",
+    "osm-20658890-f098128518a0a95e",
+    "osm-20658890-f4eb64c810a6f325",
+    "osm-21069800-7be572f646791c36",
+    "osm-4310036220-0596725981fdf3ca",
+    "osm-4500894290-2f718d4352430e7a",
+    "osm-20716090-0fa87292a5ed126a",
+    "osm-20716090-2f1e5541ade140e2",
+    "osm-20716090-63ffbbdc4d1da1d7",
+    "osm-20716090-95763972c0a2acc1",
+    "osm-1692766742-295f95a20d6525f0",
+    "osm-8141200842-9ebf00cea4fee2e7"
+   ],
+   "reason": "Parts that OpenStreetMap types as towers on house, palace, theatre or Arsenale parcels (the Palazzo Reale, the Clock Tower, La Fenice’s fly tower, the Arsenale towers) or that are Santa Maria della Fava’s apse; they are not bell towers."
+  },
+  {
+   "name": "Towers drawn by atlas models",
+   "ids": [
+    "osm-3978244592-6130e9187370a4aa",
+    "osm-7772233822-b93d68e722cba9d2",
+    "osm-1575710792-f6fa751025c864d2",
+    "osm-8154422202-d4c62db875f9a624",
+    "osm-2526376932-4679db2e23631b5d"
+   ],
+   "reason": "San Giorgio’s campanile, the Frari’s in 1913 and San Marco’s keep their models and their own records."
+  },
+  {
+   "name": "San Giovanni Grisostomo’s tower in 1500 and c. 1729",
+   "ids": [
+    "osm-1629510362-14bba8ce62308626"
+   ],
+   "reason": "Kept for its listed façade at the height of the 1808 roof unit under it, whose card it carries; the tower rule applies from 1846, where the outline is carried back as the tower."
+  },
+  {
+   "name": "San Vidal’s and San Trovaso’s caps",
+   "ids": [
+    "osm-8134783002-d09649f52c7fdf02",
+    "osm-8183839752-b69c2c595f5e1506"
+   ],
+   "reason": "OpenStreetMap now tags pyramidal roofs of 8 and 2 m on these parts (ways 813478300 and 818383975, read on 30 November 2026), but the atlas’s pinned extract carries no roof tags for them, so the caps are not drawn (roof D) until the tags are pinned."
+  },
+  {
+   "name": "Levi’s overall heights",
+   "ids": [
+    "epfl1808-15839",
+    "epfl1808-15992",
+    "epfl1808-15912",
+    "epfl1808-15951",
+    "epfl1808-15970"
+   ],
+   "reason": "Levi’s figures for Santa Fosca (31 m), San Barnaba (about 35 m), San Polo (81 m), San Tomà (11 m) and San Nicolò dei Mendicoli (about 20 m) are overall heights, so none is drawn as a full-width shaft; the cards cite them."
+  }
+ ],
+ "perRow": {
+  "cannaregio/1500": [
+   "osm-1388025550-eb44047d57b25085",
+   "osm-1388432942-13e83a38078f3014",
+   "osm-20658830-2f13b6c0f723ed73",
+   "osm-8166372842-9cd9f51fe56ae781",
+   "roof-epfl1808-15825-block-5e454e560881d7e2",
+   "roof-epfl1808-15839-block-aaea983d124a5bf0",
+   "roof-epfl1808-15841-block-aaea983d124a5bf0",
+   "roof-epfl1808-15845-block-b0993cf24b8fd902",
+   "roof-epfl1808-7989-block-5f1088822ccaeedd"
+  ],
+  "cannaregio/1846": [
+   "epfl1808-15839",
+   "osm-1388025550-eb44047d57b25085",
+   "osm-1388037940-0405fc2f9fe0a4f2",
+   "osm-1388042320-4dca5faee7e96da0",
+   "osm-1388432942-13e83a38078f3014",
+   "osm-1625090162-dab9100e2c3cfa51",
+   "osm-1629510362-14bba8ce62308626",
+   "osm-20658830-2f13b6c0f723ed73",
+   "osm-8158546582-c18749b537517295",
+   "osm-8159542892-625d829f779bb33b",
+   "osm-8166372842-9cd9f51fe56ae781",
+   "osm-8194664252-4d567bdc86541b55"
+  ],
+  "cannaregio/1913": [
+   "epfl1808-15839",
+   "osm-1388025550-eb44047d57b25085",
+   "osm-1388037940-0405fc2f9fe0a4f2",
+   "osm-1388042320-4dca5faee7e96da0",
+   "osm-1388432942-13e83a38078f3014",
+   "osm-1625090162-dab9100e2c3cfa51",
+   "osm-1629510362-14bba8ce62308626",
+   "osm-20658830-2f13b6c0f723ed73",
+   "osm-8158546582-c18749b537517295",
+   "osm-8159542892-625d829f779bb33b",
+   "osm-8166372842-9cd9f51fe56ae781",
+   "osm-8194664252-4d567bdc86541b55"
+  ],
+  "cannaregio/1997": [
+   "campanile-epfl1808-15839"
+  ],
+  "cannaregio/c1729": [
+   "osm-1388025550-eb44047d57b25085",
+   "osm-1388037940-0405fc2f9fe0a4f2",
+   "osm-1388042320-4dca5faee7e96da0",
+   "osm-1388432942-13e83a38078f3014",
+   "osm-19270230-c1337699f15b621a",
+   "osm-20658830-2f13b6c0f723ed73",
+   "osm-23733090-7343bc12bf7fc1d0",
+   "osm-3321261780-67d0a36116ca0a69",
+   "osm-8166372842-9cd9f51fe56ae781",
+   "roof-epfl1808-15839-block-aaea983d124a5bf0",
+   "roof-epfl1808-15841-block-aaea983d124a5bf0",
+   "roof-epfl1808-15845-block-b0993cf24b8fd902",
+   "roof-epfl1808-7989-block-5f1088822ccaeedd"
+  ],
+  "cannaregio/c1863": [
+   "epfl1808-15839",
+   "osm-1388025550-eb44047d57b25085",
+   "osm-1388037940-0405fc2f9fe0a4f2",
+   "osm-1388042320-4dca5faee7e96da0",
+   "osm-1388432942-13e83a38078f3014",
+   "osm-1625090162-dab9100e2c3cfa51",
+   "osm-1629510362-14bba8ce62308626",
+   "osm-20658830-2f13b6c0f723ed73",
+   "osm-8158546582-c18749b537517295",
+   "osm-8159542892-625d829f779bb33b",
+   "osm-8166372842-9cd9f51fe56ae781",
+   "osm-8194664252-4d567bdc86541b55"
+  ],
+  "cannaregio/c1886": [
+   "epfl1808-15839",
+   "osm-1388025550-eb44047d57b25085",
+   "osm-1388037940-0405fc2f9fe0a4f2",
+   "osm-1388042320-4dca5faee7e96da0",
+   "osm-1388432942-13e83a38078f3014",
+   "osm-1625090162-dab9100e2c3cfa51",
+   "osm-1629510362-14bba8ce62308626",
+   "osm-20658830-2f13b6c0f723ed73",
+   "osm-8158546582-c18749b537517295",
+   "osm-8159542892-625d829f779bb33b",
+   "osm-8166372842-9cd9f51fe56ae781",
+   "osm-8194664252-4d567bdc86541b55"
+  ],
+  "cannaregio/today": [
+   "campanile-epfl1808-15839"
+  ],
+  "castello/1500": [
+   "osm-19270180-7956328ba2ef8ae9",
+   "osm-4101059602-c39ff7ebe8f23baa",
+   "osm-4308969490-7e4b023a247566f0",
+   "osm-66393180-280d4d832f960219",
+   "osm-8148715072-00bd6c47ff5b96f4",
+   "osm-8149363962-cec2b5c6b68a35b6",
+   "roof-epfl1808-15766-block-6d73611fce83f78d",
+   "roof-epfl1808-15773-block-27406854f5eaa240",
+   "roof-epfl1808-15776-block-211fe7eb92271002",
+   "roof-epfl1808-8824-block-636d618103a6d789",
+   "roof-epfl1808-8824-way-3782-block-636d618103a6d789",
+   "roof-epfl1808-9581-block-27406854f5eaa240",
+   "roof-epfl1808-9586-block-27406854f5eaa240",
+   "roof-epfl1808-9587-block-27406854f5eaa240"
+  ],
+  "castello/1846": [
+   "epfl1808-15766",
+   "epfl1808-15776",
+   "osm-1388025222-2cfa74b0165dd266",
+   "osm-19269730-7d6feb2a0cfe350b",
+   "osm-19270180-7956328ba2ef8ae9",
+   "osm-4101059602-c39ff7ebe8f23baa",
+   "osm-4308969490-7e4b023a247566f0",
+   "osm-8148715072-00bd6c47ff5b96f4",
+   "osm-8149363962-cec2b5c6b68a35b6",
+   "osm-8201732402-19e65abfd80be860"
+  ],
+  "castello/1913": [
+   "epfl1808-15766",
+   "osm-1388025222-2cfa74b0165dd266",
+   "osm-19269730-7d6feb2a0cfe350b",
+   "osm-19270180-7956328ba2ef8ae9",
+   "osm-4101059602-c39ff7ebe8f23baa",
+   "osm-4308969490-7e4b023a247566f0",
+   "osm-8148715072-00bd6c47ff5b96f4",
+   "osm-8149363962-cec2b5c6b68a35b6",
+   "osm-8201732402-19e65abfd80be860"
+  ],
+  "castello/c1729": [
+   "osm-19269730-7d6feb2a0cfe350b",
+   "osm-19270180-7956328ba2ef8ae9",
+   "osm-4101059602-c39ff7ebe8f23baa",
+   "osm-4308969490-7e4b023a247566f0",
+   "osm-66393180-280d4d832f960219",
+   "osm-8148715072-00bd6c47ff5b96f4",
+   "osm-8149363962-cec2b5c6b68a35b6",
+   "roof-epfl1808-15766-block-6d73611fce83f78d",
+   "roof-epfl1808-15776-block-211fe7eb92271002",
+   "roof-epfl1808-8824-block-636d618103a6d789",
+   "roof-epfl1808-8824-way-3782-block-636d618103a6d789"
+  ],
+  "castello/c1863": [
+   "epfl1808-15766",
+   "epfl1808-15776",
+   "osm-1388025222-2cfa74b0165dd266",
+   "osm-19269730-7d6feb2a0cfe350b",
+   "osm-19270180-7956328ba2ef8ae9",
+   "osm-4101059602-c39ff7ebe8f23baa",
+   "osm-4308969490-7e4b023a247566f0",
+   "osm-8148715072-00bd6c47ff5b96f4",
+   "osm-8149363962-cec2b5c6b68a35b6",
+   "osm-8201732402-19e65abfd80be860"
+  ],
+  "castello/c1886": [
+   "epfl1808-15766",
+   "osm-1388025222-2cfa74b0165dd266",
+   "osm-19269730-7d6feb2a0cfe350b",
+   "osm-19270180-7956328ba2ef8ae9",
+   "osm-4101059602-c39ff7ebe8f23baa",
+   "osm-4308969490-7e4b023a247566f0",
+   "osm-8148715072-00bd6c47ff5b96f4",
+   "osm-8149363962-cec2b5c6b68a35b6",
+   "osm-8201732402-19e65abfd80be860"
+  ],
+  "dorsoduro/1500": [
+   "osm-23758210-03849a2de467bf7d",
+   "osm-23758210-8fcc7be92bcb35df",
+   "osm-8180401322-029202a202400220",
+   "roof-epfl1808-15970-block-4c0a71718f952304",
+   "roof-epfl1808-15977-block-0ff137fb17b6e3a4",
+   "roof-epfl1808-15977-block-0ff137fb17b6e3a4-cd47312e3a042445",
+   "roof-epfl1808-15983-block-576d777204caf1d4",
+   "roof-epfl1808-15987-block-70103f9743e80972",
+   "roof-epfl1808-15992-block-ef8bbd3a75859e28",
+   "roof-epfl1808-16008-block-face82df4c707203"
+  ],
+  "dorsoduro/1846": [
+   "epfl1808-15970",
+   "epfl1808-15987",
+   "epfl1808-15992",
+   "epfl1808-16008",
+   "osm-1388423982-c5d66f61fa2e476d",
+   "osm-23758210-03849a2de467bf7d",
+   "osm-23758210-8fcc7be92bcb35df",
+   "osm-4381631090-1756d37f46364c4a",
+   "osm-8183839752-b69c2c595f5e1506"
+  ],
+  "dorsoduro/1913": [
+   "epfl1808-15970",
+   "epfl1808-15987",
+   "epfl1808-15992",
+   "epfl1808-16008",
+   "osm-1388423982-c5d66f61fa2e476d",
+   "osm-23758210-03849a2de467bf7d",
+   "osm-23758210-8fcc7be92bcb35df",
+   "osm-4381631090-1756d37f46364c4a",
+   "osm-8180401322-029202a202400220",
+   "osm-8183839752-b69c2c595f5e1506"
+  ],
+  "dorsoduro/1997": [
+   "campanile-epfl1808-15992"
+  ],
+  "dorsoduro/c1729": [
+   "osm-23758210-03849a2de467bf7d",
+   "osm-23758210-8fcc7be92bcb35df",
+   "osm-8180401322-029202a202400220",
+   "roof-epfl1808-15970-block-4c0a71718f952304",
+   "roof-epfl1808-15983-block-576d777204caf1d4",
+   "roof-epfl1808-15987-block-70103f9743e80972",
+   "roof-epfl1808-15992-block-ef8bbd3a75859e28",
+   "roof-epfl1808-16008-block-face82df4c707203"
+  ],
+  "dorsoduro/c1863": [
+   "epfl1808-15970",
+   "epfl1808-15987",
+   "epfl1808-15992",
+   "epfl1808-16008",
+   "osm-1388423982-c5d66f61fa2e476d",
+   "osm-23758210-03849a2de467bf7d",
+   "osm-23758210-8fcc7be92bcb35df",
+   "osm-4381631090-1756d37f46364c4a",
+   "osm-8180401322-029202a202400220",
+   "osm-8183839752-b69c2c595f5e1506"
+  ],
+  "dorsoduro/c1886": [
+   "epfl1808-15970",
+   "epfl1808-15987",
+   "epfl1808-15992",
+   "epfl1808-16008",
+   "osm-1388423982-c5d66f61fa2e476d",
+   "osm-23758210-03849a2de467bf7d",
+   "osm-23758210-8fcc7be92bcb35df",
+   "osm-4381631090-1756d37f46364c4a",
+   "osm-8180401322-029202a202400220",
+   "osm-8183839752-b69c2c595f5e1506"
+  ],
+  "dorsoduro/today": [
+   "campanile-epfl1808-15992"
+  ],
+  "giudecca/1500": [
+   "osm-19269850-89fd4452a691287d",
+   "osm-23828290-108befcf8539f3ab",
+   "osm-23828290-8b72f994b5325b2b",
+   "osm-23828290-abeec0aff2a0f53b"
+  ],
+  "giudecca/1846": [
+   "giudecca-zitelle-church-body-ctrn-2813552",
+   "giudecca-zitelle-dome-drum-ctrn-2813380",
+   "osm-19269850-175f98d4d669b13d"
+  ],
+  "giudecca/1913": [
+   "giudecca-zitelle-church-body-ctrn-2813552",
+   "giudecca-zitelle-dome-drum-ctrn-2813380",
+   "osm-19269850-175f98d4d669b13d"
+  ],
+  "giudecca/1997": [
+   "giudecca-zitelle-church-body-ctrn-2813552",
+   "giudecca-zitelle-dome-drum-ctrn-2813380",
+   "osm-19269850-175f98d4d669b13d"
+  ],
+  "giudecca/c1729": [
+   "giudecca-zitelle-church-body-ctrn-2813552",
+   "giudecca-zitelle-dome-drum-ctrn-2813380",
+   "osm-19269850-175f98d4d669b13d",
+   "osm-19269850-89fd4452a691287d",
+   "osm-23828290-108befcf8539f3ab",
+   "osm-23828290-8b72f994b5325b2b",
+   "osm-23828290-abeec0aff2a0f53b"
+  ],
+  "giudecca/c1863": [
+   "giudecca-zitelle-church-body-ctrn-2813552",
+   "giudecca-zitelle-dome-drum-ctrn-2813380",
+   "osm-19269850-175f98d4d669b13d"
+  ],
+  "giudecca/c1886": [
+   "giudecca-zitelle-church-body-ctrn-2813552",
+   "giudecca-zitelle-dome-drum-ctrn-2813380",
+   "osm-19269850-175f98d4d669b13d"
+  ],
+  "giudecca/today": [
+   "giudecca-zitelle-church-body-ctrn-2813552",
+   "giudecca-zitelle-dome-drum-ctrn-2813380",
+   "osm-19269850-175f98d4d669b13d"
+  ],
+  "san-marco/1500": [
+   "campanile-epfl1808-15886",
+   "osm-1661389262-86318e5dd1a6d2c5",
+   "osm-19269990-7cb61851d9704e0f",
+   "osm-8128696272-66a6348f946c8a96",
+   "osm-8132287572-820383332f505224",
+   "roof-epfl1808-15802-block-8b99c0d696818a9e",
+   "roof-epfl1808-15818-block-97ae241c3669338f",
+   "roof-epfl1808-15819-block-1424cec24b39d104",
+   "roof-epfl1808-2971-block-1ea0a1666c51d345"
+  ],
+  "san-marco/1846": [
+   "campanile-epfl1808-15886",
+   "epfl1808-15802",
+   "epfl1808-15819",
+   "epfl1808-2971",
+   "osm-1661389262-86318e5dd1a6d2c5",
+   "osm-8128696272-66a6348f946c8a96",
+   "osm-8132287572-820383332f505224",
+   "osm-8134783002-d09649f52c7fdf02"
+  ],
+  "san-marco/1913": [
+   "campanile-epfl1808-15886",
+   "epfl1808-15802",
+   "epfl1808-15819",
+   "osm-1661389262-86318e5dd1a6d2c5",
+   "osm-8128696272-66a6348f946c8a96",
+   "osm-8132287572-820383332f505224",
+   "osm-8134783002-d09649f52c7fdf02"
+  ],
+  "san-marco/1997": [
+   "campanile-epfl1808-15819",
+   "campanile-epfl1808-15886"
+  ],
+  "san-marco/c1729": [
+   "campanile-epfl1808-15886",
+   "osm-1661389262-86318e5dd1a6d2c5",
+   "osm-19269990-7cb61851d9704e0f",
+   "osm-4316137040-3c3efe51cfcd3574",
+   "osm-4486533400-7e6c3c16e35cc83e",
+   "osm-4486533400-a563454ad451509a",
+   "osm-8128696272-66a6348f946c8a96",
+   "osm-8132287572-820383332f505224",
+   "osm-8134722440-14b47a711451e20b",
+   "roof-epfl1808-15802-block-8b99c0d696818a9e",
+   "roof-epfl1808-15819-block-1424cec24b39d104",
+   "roof-epfl1808-15824-way-6934-block-98f5470db6dd2e52",
+   "roof-epfl1808-2971-block-1ea0a1666c51d345"
+  ],
+  "san-marco/c1863": [
+   "campanile-epfl1808-15886",
+   "epfl1808-15802",
+   "epfl1808-15819",
+   "epfl1808-2971",
+   "osm-1661389262-86318e5dd1a6d2c5",
+   "osm-8128696272-66a6348f946c8a96",
+   "osm-8132287572-820383332f505224",
+   "osm-8134783002-d09649f52c7fdf02"
+  ],
+  "san-marco/c1886": [
+   "campanile-epfl1808-15886",
+   "epfl1808-15802",
+   "epfl1808-15819",
+   "osm-1661389262-86318e5dd1a6d2c5",
+   "osm-8128696272-66a6348f946c8a96",
+   "osm-8132287572-820383332f505224",
+   "osm-8134783002-d09649f52c7fdf02"
+  ],
+  "san-marco/today": [
+   "campanile-epfl1808-15819",
+   "campanile-epfl1808-15886"
+  ],
+  "san-polo/1500": [
+   "osm-1575710792-f6fa751025c864d2",
+   "osm-176512880-ac545bc7724b5fd3",
+   "osm-8154422202-d4c62db875f9a624",
+   "osm-8156214902-98e771def32ff67f",
+   "roof-epfl1808-15890-block-64c8cc9226696a4c",
+   "roof-epfl1808-15912-block-f14bf780009951b5",
+   "roof-epfl1808-15937-block-577cb208c5b9024e",
+   "roof-epfl1808-15951-block-81b1eb945f14cf35"
+  ],
+  "san-polo/1846": [
+   "epfl1808-14856",
+   "epfl1808-15912",
+   "epfl1808-15951",
+   "osm-1575710792-f6fa751025c864d2",
+   "osm-176512880-ac545bc7724b5fd3",
+   "osm-8154422202-d4c62db875f9a624",
+   "osm-8156214902-98e771def32ff67f"
+  ],
+  "san-polo/1913": [
+   "epfl1808-14856",
+   "epfl1808-15912",
+   "epfl1808-15951",
+   "osm-176512880-ac545bc7724b5fd3",
+   "osm-8156214902-98e771def32ff67f"
+  ],
+  "san-polo/1997": [
+   "campanile-epfl1808-15912"
+  ],
+  "san-polo/c1729": [
+   "osm-1575710792-f6fa751025c864d2",
+   "osm-176512880-ac545bc7724b5fd3",
+   "osm-8154422202-d4c62db875f9a624",
+   "osm-8156214902-98e771def32ff67f",
+   "roof-epfl1808-15901-block-f15d632176f8af9f",
+   "roof-epfl1808-15912-block-f14bf780009951b5",
+   "roof-epfl1808-15937-block-577cb208c5b9024e",
+   "roof-epfl1808-15951-block-81b1eb945f14cf35"
+  ],
+  "san-polo/c1863": [
+   "epfl1808-14856",
+   "epfl1808-15912",
+   "epfl1808-15951",
+   "osm-1575710792-f6fa751025c864d2",
+   "osm-176512880-ac545bc7724b5fd3",
+   "osm-8154422202-d4c62db875f9a624",
+   "osm-8156214902-98e771def32ff67f"
+  ],
+  "san-polo/c1886": [
+   "epfl1808-14856",
+   "epfl1808-15912",
+   "epfl1808-15951",
+   "osm-1575710792-f6fa751025c864d2",
+   "osm-176512880-ac545bc7724b5fd3",
+   "osm-8154422202-d4c62db875f9a624",
+   "osm-8156214902-98e771def32ff67f"
+  ],
+  "san-polo/today": [
+   "campanile-epfl1808-15912"
+  ],
+  "santa-croce/1500": [
+   "osm-18047380-826c20879b56eb0f",
+   "osm-4500894290-dcb88ae348b76441",
+   "osm-66393180-0394c13b690598e2",
+   "roof-epfl1808-15929-block-afa443797d10160c"
+  ],
+  "santa-croce/1846": [
+   "epfl1808-15929",
+   "osm-18047380-826c20879b56eb0f",
+   "osm-4500894290-dcb88ae348b76441",
+   "osm-66393180-0394c13b690598e2"
+  ],
+  "santa-croce/1913": [
+   "epfl1808-15929",
+   "osm-18047380-826c20879b56eb0f",
+   "osm-4500894290-dcb88ae348b76441",
+   "osm-66393180-0394c13b690598e2"
+  ],
+  "santa-croce/c1729": [
+   "osm-18047380-826c20879b56eb0f",
+   "osm-4500894290-dcb88ae348b76441",
+   "osm-66393180-0394c13b690598e2",
+   "roof-epfl1808-15929-block-afa443797d10160c"
+  ],
+  "santa-croce/c1863": [
+   "epfl1808-15929",
+   "osm-18047380-826c20879b56eb0f",
+   "osm-4500894290-dcb88ae348b76441",
+   "osm-66393180-0394c13b690598e2"
+  ],
+  "santa-croce/c1886": [
+   "epfl1808-15929",
+   "osm-18047380-826c20879b56eb0f",
+   "osm-4500894290-dcb88ae348b76441",
+   "osm-66393180-0394c13b690598e2"
+  ]
+ },
+ "acceptedRowsTouched": {
+  "cannaregio/1846": {
+   "ids": [
+    "epfl1808-15839",
+    "osm-1388025550-eb44047d57b25085",
+    "osm-1388037940-0405fc2f9fe0a4f2",
+    "osm-1388042320-4dca5faee7e96da0",
+    "osm-1388432942-13e83a38078f3014",
+    "osm-1625090162-dab9100e2c3cfa51",
+    "osm-1629510362-14bba8ce62308626",
+    "osm-20658830-2f13b6c0f723ed73",
+    "osm-8158546582-c18749b537517295",
+    "osm-8159542892-625d829f779bb33b",
+    "osm-8166372842-9cd9f51fe56ae781",
+    "osm-8194664252-4d567bdc86541b55"
+   ],
+   "causes": [
+    "bell-towers"
+   ]
+  },
+  "cannaregio/1913": {
+   "ids": [
+    "epfl1808-15839",
+    "osm-1388025550-eb44047d57b25085",
+    "osm-1388037940-0405fc2f9fe0a4f2",
+    "osm-1388042320-4dca5faee7e96da0",
+    "osm-1388432942-13e83a38078f3014",
+    "osm-1625090162-dab9100e2c3cfa51",
+    "osm-1629510362-14bba8ce62308626",
+    "osm-20658830-2f13b6c0f723ed73",
+    "osm-8158546582-c18749b537517295",
+    "osm-8159542892-625d829f779bb33b",
+    "osm-8166372842-9cd9f51fe56ae781",
+    "osm-8194664252-4d567bdc86541b55"
+   ],
+   "causes": [
+    "bell-towers"
+   ]
+  },
+  "cannaregio/1997": {
+   "ids": [
+    "campanile-epfl1808-15839"
+   ],
+   "causes": [
+    "bell-towers"
+   ]
+  },
+  "cannaregio/c1863": {
+   "ids": [
+    "epfl1808-15839",
+    "osm-1388025550-eb44047d57b25085",
+    "osm-1388037940-0405fc2f9fe0a4f2",
+    "osm-1388042320-4dca5faee7e96da0",
+    "osm-1388432942-13e83a38078f3014",
+    "osm-1625090162-dab9100e2c3cfa51",
+    "osm-1629510362-14bba8ce62308626",
+    "osm-20658830-2f13b6c0f723ed73",
+    "osm-8158546582-c18749b537517295",
+    "osm-8159542892-625d829f779bb33b",
+    "osm-8166372842-9cd9f51fe56ae781",
+    "osm-8194664252-4d567bdc86541b55"
+   ],
+   "causes": [
+    "bell-towers"
+   ]
+  },
+  "cannaregio/c1886": {
+   "ids": [
+    "epfl1808-15839",
+    "osm-1388025550-eb44047d57b25085",
+    "osm-1388037940-0405fc2f9fe0a4f2",
+    "osm-1388042320-4dca5faee7e96da0",
+    "osm-1388432942-13e83a38078f3014",
+    "osm-1625090162-dab9100e2c3cfa51",
+    "osm-1629510362-14bba8ce62308626",
+    "osm-20658830-2f13b6c0f723ed73",
+    "osm-8158546582-c18749b537517295",
+    "osm-8159542892-625d829f779bb33b",
+    "osm-8166372842-9cd9f51fe56ae781",
+    "osm-8194664252-4d567bdc86541b55"
+   ],
+   "causes": [
+    "bell-towers"
+   ]
+  },
+  "cannaregio/today": {
+   "ids": [
+    "campanile-epfl1808-15839"
+   ],
+   "causes": [
+    "bell-towers"
+   ]
+  },
+  "castello/1846": {
+   "ids": [
+    "epfl1808-15766",
+    "epfl1808-15776",
+    "osm-1388025222-2cfa74b0165dd266",
+    "osm-19269730-7d6feb2a0cfe350b",
+    "osm-19270180-7956328ba2ef8ae9",
+    "osm-4101059602-c39ff7ebe8f23baa",
+    "osm-4308969490-7e4b023a247566f0",
+    "osm-8148715072-00bd6c47ff5b96f4",
+    "osm-8149363962-cec2b5c6b68a35b6",
+    "osm-8201732402-19e65abfd80be860"
+   ],
+   "causes": [
+    "bell-towers"
+   ]
+  },
+  "castello/1913": {
+   "ids": [
+    "epfl1808-15766",
+    "osm-1388025222-2cfa74b0165dd266",
+    "osm-19269730-7d6feb2a0cfe350b",
+    "osm-19270180-7956328ba2ef8ae9",
+    "osm-4101059602-c39ff7ebe8f23baa",
+    "osm-4308969490-7e4b023a247566f0",
+    "osm-8148715072-00bd6c47ff5b96f4",
+    "osm-8149363962-cec2b5c6b68a35b6",
+    "osm-8201732402-19e65abfd80be860"
+   ],
+   "causes": [
+    "bell-towers"
+   ]
+  },
+  "castello/c1863": {
+   "ids": [
+    "epfl1808-15766",
+    "epfl1808-15776",
+    "osm-1388025222-2cfa74b0165dd266",
+    "osm-19269730-7d6feb2a0cfe350b",
+    "osm-19270180-7956328ba2ef8ae9",
+    "osm-4101059602-c39ff7ebe8f23baa",
+    "osm-4308969490-7e4b023a247566f0",
+    "osm-8148715072-00bd6c47ff5b96f4",
+    "osm-8149363962-cec2b5c6b68a35b6",
+    "osm-8201732402-19e65abfd80be860"
+   ],
+   "causes": [
+    "bell-towers"
+   ]
+  },
+  "castello/c1886": {
+   "ids": [
+    "epfl1808-15766",
+    "osm-1388025222-2cfa74b0165dd266",
+    "osm-19269730-7d6feb2a0cfe350b",
+    "osm-19270180-7956328ba2ef8ae9",
+    "osm-4101059602-c39ff7ebe8f23baa",
+    "osm-4308969490-7e4b023a247566f0",
+    "osm-8148715072-00bd6c47ff5b96f4",
+    "osm-8149363962-cec2b5c6b68a35b6",
+    "osm-8201732402-19e65abfd80be860"
+   ],
+   "causes": [
+    "bell-towers"
+   ]
+  },
+  "dorsoduro/1997": {
+   "ids": [
+    "campanile-epfl1808-15992"
+   ],
+   "causes": [
+    "bell-towers"
+   ]
+  },
+  "dorsoduro/today": {
+   "ids": [
+    "campanile-epfl1808-15992"
+   ],
+   "causes": [
+    "bell-towers"
+   ]
+  },
+  "san-marco/1997": {
+   "ids": [
+    "campanile-epfl1808-15819",
+    "campanile-epfl1808-15886"
+   ],
+   "causes": [
+    "bell-towers"
+   ]
+  },
+  "san-marco/today": {
+   "ids": [
+    "campanile-epfl1808-15819",
+    "campanile-epfl1808-15886"
+   ],
+   "causes": [
+    "bell-towers"
+   ]
+  },
+  "san-polo/1997": {
+   "ids": [
+    "campanile-epfl1808-15912"
+   ],
+   "causes": [
+    "bell-towers"
+   ]
+  },
+  "san-polo/today": {
+   "ids": [
+    "campanile-epfl1808-15912"
+   ],
+   "causes": [
+    "bell-towers"
+   ]
+  },
+  "santa-croce/1500": {
+   "ids": [
+    "osm-18047380-826c20879b56eb0f",
+    "osm-4500894290-dcb88ae348b76441",
+    "osm-66393180-0394c13b690598e2",
+    "roof-epfl1808-15929-block-afa443797d10160c"
+   ],
+   "causes": [
+    "bell-towers"
+   ]
+  },
+  "santa-croce/1846": {
+   "ids": [
+    "epfl1808-15929",
+    "osm-18047380-826c20879b56eb0f",
+    "osm-4500894290-dcb88ae348b76441",
+    "osm-66393180-0394c13b690598e2"
+   ],
+   "causes": [
+    "bell-towers"
+   ]
+  },
+  "santa-croce/1913": {
+   "ids": [
+    "epfl1808-15929",
+    "osm-18047380-826c20879b56eb0f",
+    "osm-4500894290-dcb88ae348b76441",
+    "osm-66393180-0394c13b690598e2"
+   ],
+   "causes": [
+    "bell-towers"
+   ]
+  },
+  "santa-croce/c1729": {
+   "ids": [
+    "osm-18047380-826c20879b56eb0f",
+    "osm-4500894290-dcb88ae348b76441",
+    "osm-66393180-0394c13b690598e2",
+    "roof-epfl1808-15929-block-afa443797d10160c"
+   ],
+   "causes": [
+    "bell-towers"
+   ]
+  },
+  "santa-croce/c1863": {
+   "ids": [
+    "epfl1808-15929",
+    "osm-18047380-826c20879b56eb0f",
+    "osm-4500894290-dcb88ae348b76441",
+    "osm-66393180-0394c13b690598e2"
+   ],
+   "causes": [
+    "bell-towers"
+   ]
+  },
+  "santa-croce/c1886": {
+   "ids": [
+    "epfl1808-15929",
+    "osm-18047380-826c20879b56eb0f",
+    "osm-4500894290-dcb88ae348b76441",
+    "osm-66393180-0394c13b690598e2"
+   ],
+   "causes": [
+    "bell-towers"
+   ]
+  }
+ },
+ "renumbered": {
+  "b": 14866,
+  "c": 295,
+  "e": 245,
+  "gz": 11,
+  "p": 961
+ },
+ "selfCheck": {
+  "scope": "Every changed wall–edition of the bake (319 drawn wall–editions on 102 IDs, plus the walls this bake leaves out), not a sample: no row changes more than a few dozen walls, so every one was checked.",
+  "automated": {
+   "script": "A scratch check of the shipped bake against the reviewers’ criteria (not committed): the heading each record kind shows; doubled words in every English and Italian note and attribute note; a D roof, height or appearance named on the card; each dated event’s title shown with its range; nothing floating (base 0, or the 3.1 m sottoportico base); no changed wall hidden inside a taller one and no lower wall hidden inside a changed tower; no 1808 bell-tower parcel or volume within 1 m of a drawn bell-tower outline in the same edition; the four Ponte Longo outlines graded D.",
+   "counts": {
+    "wall-editions": 319,
+    "headings": 319,
+    "texts": 1226,
+    "grades": 319,
+    "geometry": 319,
+    "dates": 77,
+    "tower-pairs": 76
+   },
+   "failures": {},
+   "fixed": [
+    "San Salvador’s and Sant’Antonin’s tower stand-ins graded the appearance D without saying so: tower_outline now adds an appearance row when the grade is D and the card does not explain it."
+   ]
+  },
+  "sources": [
+   {
+    "source": "Levi (1890), archive.org full text (icampanilidivene00levi)",
+    "checked": "p. 20 San Barnaba Gothic, about 35 m, raised 1359; San Bartolomeo about 50 m after Moschini, erected 1747. pp. 33–34 Santa Fosca fifteenth-century, four squat pinnacles, 31 m, a renewal at the end of the seventeenth century. p. 86 San Moisè twelfth-century, Gothic, “a punta”, 47 m. p. 87 San Nicolò dei Mendicoli twelfth-century, about 20 m. p. 90 San Polo completed 22 December 1352, 81 m. p. 103 San Simeon Profeta turret with a lantern, about 23 m. p. 104 Santa Sofia thirteenth-century turret a little over 18 m. p. 106 San Tomà tall square earlier tower after Carlevaris, 11 m Roman-style tower restored 1809. pp. 106–107 Santa Ternita eleventh or twelfth century, pointed with a pyramidal spire, halved many years before."
+   },
+   {
+    "source": "it.wikipedia, Chiesa di San Moisè, oldid 150720917",
+    "checked": "The 1632 rebuilding spared the bell tower, raised during the sixteenth century; the tower is the only surviving element of the medieval church."
+   },
+   {
+    "source": "it.wikipedia, Chiesa di Santa Sofia (Venezia), oldid 133753512",
+    "checked": "The tower keeps part of its original shaft but was reduced; before, it had two orders of pilasters, a bell chamber and a spire. The card said “a second order”, now corrected to two orders."
+   },
+   {
+    "source": "it.wikipedia, Chiesa di San Bartolomeo (Venezia), oldid 152659218",
+    "checked": "The enlargement of 1723 ended with the bell tower, completed in 1755 by Giovanni Scalfarotto on the site of the lower medieval tower with its spire."
+   },
+   {
+    "source": "it.wikipedia, Chiesa di Santa Fosca (Venezia, Cannaregio), oldid 125265108",
+    "checked": "AnnoConsacr 1733 (ultima); façade 1733–41."
+   },
+   {
+    "source": "Tassini, Curiosità veneziane (1872), archive.org full text",
+    "checked": "S. Severo: closed 1808; “finalmente nel 1829 atterrossi, e sopra la sua area si eressero le carceri politiche” (p. 673)."
+   },
+   {
+    "source": "FAI, Chiesa di Santa Maria della Presentazione detta delle Zitelle",
+    "checked": "An “imponente cupola centrale”; no lantern anywhere on the page; inaugurated in 1586."
+   },
+   {
+    "source": "Gazzetta di Venezia, 15 December 1880 (archive.org GV1880-12)",
+    "checked": "The month’s full-text OCR does not surface the report; the 22 m and 80 cm walls are taken from the event record’s inspected reading (events.json, santa-ternita-campanile-collapse) and the Castello re-check, which read page n55."
+   },
+   {
+    "source": "ARPAV CTRN snapshot (data/ctrn-venice.json.gz)",
+    "checked": "Eaves of records 2842338 (31.3 m), 2841160 (27.42 m), 2832049 and 2832632 (28.73 and 31.15 m), 2834962 (25.42 m), 2842512 (32.48 m) and 2842265 (22.59 m), each centred within 3 m of its tower parcel or outline."
+   },
+   {
+    "source": "EPFL 1808 register entries (pinned CSV)",
+    "checked": "15841 HR1 chapel of San Gerardo and HR2 part of a rental house on two floors; 15845 HZ Oratorio del Cristo; 15825 HA Santa Sofia’s church and San Marcuola’s ruinous parish house; 15886 PP and 15802 D bell towers named in the owner column; the 21 bell-tower parcels of the towers list."
+   },
+   {
+    "source": "OpenStreetMap ways, read 30 November 2026",
+    "checked": "813478300 (San Vidal) and 818383975 (San Trovaso) tag pyramidal roofs on slender parts; 14 other slender church parts tag gabled roofs or domes, so they are not taken as towers (holds)."
+   }
+  ],
+  "cameras": {
+   "method": "The same camera (zoom 17.6, pitch 58, bearing 20) on each changed site, before on a build of main and after on this branch, 36 views each, not committed.",
+   "views": [
+    "cannaregio-parcels-1500",
+    "carmini-1500",
+    "carmini-1846",
+    "carmini-1913",
+    "ponte-longo-c1729",
+    "san-barnaba-1500",
+    "san-barnaba-today",
+    "san-bartolomeo-1846",
+    "san-bartolomeo-c1729",
+    "san-bartolomeo-today",
+    "san-maurizio-c1729",
+    "san-moise-1500",
+    "san-moise-1913",
+    "san-moise-c1729",
+    "san-moise-today",
+    "san-nicolo-1500",
+    "san-nicolo-1913",
+    "san-pietro-1846",
+    "san-polo-1500",
+    "san-polo-1913",
+    "san-polo-today",
+    "san-severo-1500",
+    "san-simeon-1913",
+    "san-simeon-c1729",
+    "santa-fosca-1500",
+    "santa-fosca-today",
+    "santa-sofia-1500",
+    "santa-sofia-1913",
+    "santa-ternita-1500",
+    "santa-ternita-1846",
+    "santo-stefano-c1729",
+    "scuola-dalmata-1500",
+    "sfdv-1500",
+    "sfdv-1913",
+    "sfdv-c1729",
+    "zitelle-c1729"
+   ],
+   "seen": [
+    "San Moisè’s 47 m shaft is now 31.3 m with a spire from c. 1729 and a flat top in 1500, and the tower stands in Today.",
+    "San Polo’s tower rises to 27.42 m from 1500 and stands in Today; San Bartolomeo’s tower rises beside the Rialto in every edition.",
+    "Santa Ternita’s stub rises to 22 m; the San Francesco della Vigna, Carmini and San Simeon Profeta strips beside their towers are gone; every tower top is flat.",
+    "Nothing floats, no wall stands on water, and no tower is doubled."
+   ]
+  }
+ }
+}
