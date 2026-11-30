@@ -47,7 +47,7 @@
       "finding": "Coordinator’s I6 note: confirm that no other wall matches a pool, fountain or basin.",
       "source": "Coordinator’s I6 note (RC6-CAS brief)",
       "fix": "None needed.",
-      "evidence": "The Overpass API returns, around the Giudecca (45.418–45.433 N, 12.298–12.347 E), OpenStreetMap ways 138995740 and 138988145 (leisure=swimming_pool), 555729365 (amenity=fountain, water=basin) and 1232459025, 1232459031, 1232459032 and 1455319562 (natural=water). At efe10217 no wall of any edition overlaps any of them by more than 1 m²; at 4b93ebd8 the only overlap was the retired wall over 138995740.",
+      "evidence": "The Overpass API returns, around the Giudecca (45.418–45.433 N, 12.298–12.347 E), OpenStreetMap ways 138995740 and 138988145 (leisure=swimming_pool), 555729365 (amenity=fountain, water=basin) and 1232459025, 1232459031, 1232459032 and 1455319562 (natural=water). At efe10217 no wall of any edition overlaps any of them by more than 1 m²; at 4b93ebd8 the only overlap above 1 m² was the retired wall over 138995740. The fountain basin 555729365, which lies north of the Giudecca within the query bounds, meets a wall edge by about 0.1 m² at both commits.",
       "outcome": "holds"
     }
   ],

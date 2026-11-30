@@ -177,6 +177,8 @@
     "https://archive.org/details/notiziestoriched00corn/page/n137/mode/1up",
     "https://archive.org/details/notiziestoriched00corn/page/n139/mode/1up",
     "https://archive.org/details/icampanilidivene00levi/page/n18/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n36/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n37/mode/1up",
     "https://archive.org/details/icampanilidivene00levi/page/n75/mode/1up",
     "https://raw.githubusercontent.com/epfl-timemachine/venice-1808-landregister/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717/venice_1808_landregister_textual_entries.csv"
   ],
@@ -206,7 +208,7 @@
         "date"
       ],
       "finding": "Santa Maria della Fava is left out of c. 1729, although Corner (1758), p. 92, records its first Mass on 11 December 1715 after a decade’s work begun on 5 August 1705, so its site shows as open paving and the Oratorians’ 1808 house is cut back around it.",
-      "change": "Date santa-maria-della-fava-rebuilt to 1705–1715, the first stone to the first Mass, citing Corner (1758), p. 92, and Levi (1890), §105, p. 74, beside the pinned revision in data/period-city/events.json, so that c. 1729 falls after it and the present church carries back as it does in 1846; Massari’s apse and presbytery, which the revision dates to 1750, may be left out or noted where they have their own outline. The 1808 roof units then stay as they were before I6. The same re-bake should apply castello-1500-independent-final-recheck-i6.json bakeCorrections[0].",
+      "change": "Date santa-maria-della-fava-rebuilt to 1705–1715, the first stone to the first Mass, citing Corner (1758), p. 92, and Levi (1890), §105, p. 74, beside the pinned revision in data/period-city/events.json, so that c. 1729 draws the church that was in use from 1715. Massari’s apse and presbytery, which the revision dates to 1750, are a later phase: leave them out of c. 1729 where they have their own outline, and where they do not, say on the card that they are drawn although built later. The 1808 roof units then stay as they were before I6. The same re-bake should apply castello-1500-independent-final-recheck-i6.json bakeCorrections[0].",
       "sources": [
         "https://archive.org/details/notiziestoriched00corn/page/n137/mode/1up",
         "https://archive.org/details/notiziestoriched00corn/page/n139/mode/1up",
