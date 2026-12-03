@@ -382,3 +382,36 @@ test('Santa Croce shows high-water marsh through the parish envelope, and block 
       locale === 'en' ? /across the lagoon/ : /tutta la laguna/)
   }
 })
+
+test('dated canals feather into the flats beside them, and the medieval rii carry the lagoon ripples', () => {
+  const passes = (layer, properties) => featureFilter(layer.filter).filter({ zoom: 15 }, { type: 3, properties })
+  for (const era of ['c1200', 'c1346']) {
+    for (const water of ['low', 'working', 'high']) {
+      const style = withTextures(() => earlyStyle(era, { water }))
+      const ids = style.layers.map(layer => layer.id)
+      const layer = id => style.layers.find(layer => layer.id === id)
+      const sites = style.sources['early-sites'].data.features
+      const fade = layer('early-site-water-fade')
+      // Drawn below the dated sites, whose banks cover it on their side of the water.
+      assert.equal(ids.indexOf('early-site-water-fade') + 1, ids.indexOf('early-site'), `${era} ${water}`)
+      assert.equal(fade.paint['line-color'], layer('early-site-water').paint['fill-color'])
+      assert.equal(fade.paint['line-opacity'], undefined)
+      // A blur of half the width keeps the stroke solid on the bank line, so the canal has no hard edge.
+      const at = (key, zoom) => createExpression(fade.paint[key]).value.evaluate({ zoom })
+      for (const zoom of [11, 15, 18]) assert.equal(at('line-width', zoom), 2 * at('line-blur', zoom), `${era} ${zoom}`)
+      const canal = sites.find(({ properties }) => properties.id === 'medieval-grand-canal').properties
+      assert.ok(passes(fade, canal))
+      const overlays = sites.filter(({ properties }) => properties.site === 'medieval-giudecca' && properties.height === 0)
+      assert.ok(overlays.length && overlays.every(({ properties }) => !passes(fade, properties)))
+      const canals = ids.indexOf('early-block-canals')
+      assert.deepEqual(ids.slice(canals + 1, canals + 3), ['early-block-texture-water-far', 'early-block-texture-water'])
+      assert.ok(passes(layer('early-block-texture-water'), { kind: 'canal' }))
+      assert.ok(!passes(layer('early-block-texture-water'), { kind: 'roof-unit' }))
+    }
+    for (const style of [withTextures(() => earlyStyle(era, { grade: 'appearance' })), earlyStyle(era)]) {
+      const ids = style.layers.map(layer => layer.id)
+      assert.ok(!ids.some(id => id.startsWith('early-block-texture')), era)
+    }
+    assert.ok(!withTextures(() => earlyStyle(era, { grade: 'appearance' })).layers.some(layer => layer.id === 'early-site-water-fade'))
+  }
+})
