@@ -396,11 +396,11 @@ test('dated canals feather into the flats beside them, and the medieval rii carr
       assert.equal(ids.indexOf('early-site-water-fade') + 1, ids.indexOf('early-site'), `${era} ${water}`)
       assert.equal(fade.paint['line-color'], layer('early-site-water').paint['fill-color'])
       assert.equal(fade.paint['line-opacity'], undefined)
-      // A solid core on the bank line, so the canal has no hard edge. MapLibre multiplies the blur by the
-      // perspective foreshortening, about 2.5 at the 60° maximum pitch, but not the width.
+      // A solid core on the bank line, so the canal has no hard edge. MapLibre adds a pixel to the blur and
+      // multiplies it by the perspective foreshortening, up to about 3 at the 60° maximum pitch, but not the width.
       const at = (key, zoom) => createExpression(fade.paint[key]).value.evaluate({ zoom })
       for (const zoom of [15, 16, 17.75, 18]) {
-        assert.ok(at('line-width', zoom) / 2 >= 2.5 * at('line-blur', zoom), `${era} ${zoom}`)
+        assert.ok(at('line-width', zoom) / 2 >= 3 * (at('line-blur', zoom) + 1), `${era} ${zoom}`)
       }
       const canal = sites.find(({ properties }) => properties.id === 'medieval-grand-canal').properties
       assert.ok(passes(fade, canal))

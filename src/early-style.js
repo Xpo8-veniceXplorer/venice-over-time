@@ -353,10 +353,10 @@ export function earlyStyle(eraId, {
   if (painterly) style.layers.splice(style.layers.findIndex(layer => layer.id === 'early-site'), 0, {
     id: 'early-site-water-fade', type: 'line', source: 'early-sites', filter: ['all', siteKind, ['==', ['get', 'kind'], 'water']],
     layout: { 'line-join': 'round' },
-    // Solid on the bank line, then clear 14 m out. MapLibre keeps line blur constant on
-    // screen while the width foreshortens, so a blur of under half the half-width keeps the
-    // bank solid at the 60° maximum pitch.
-    paint: { 'line-color': channelColor, 'line-width': metres(28, 2), 'line-blur': metres(5, 0.5) },
+    // Solid on the bank line, then clear 14 m out. MapLibre adds a pixel to the blur and
+    // scales it by the foreshortening, up to about 3 at the 60° maximum pitch, but leaves the
+    // width alone, so the blur stays under a third of the half-width less that pixel.
+    paint: { 'line-color': channelColor, 'line-width': metres(28, 2), 'line-blur': metres(2.5, 0.5) },
   })
   if (painterly) style.layers.push(
     ...textureLayer('settled', ['all', siteKind, ['==', ['get', 'kind'], 'land']], 0.9, 'early-sites'),
