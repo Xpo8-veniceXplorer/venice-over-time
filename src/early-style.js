@@ -353,8 +353,9 @@ export function earlyStyle(eraId, {
   if (painterly) style.layers.splice(style.layers.findIndex(layer => layer.id === 'early-site'), 0, {
     id: 'early-site-water-fade', type: 'line', source: 'early-sites', filter: ['all', siteKind, ['==', ['get', 'kind'], 'water']],
     layout: { 'line-join': 'round' },
-    // With the blur at half the width, the stroke is solid on the bank line and clears 12 m out.
-    paint: { 'line-color': channelColor, 'line-width': metres(24, 2), 'line-blur': metres(12, 1) },
+    // Solid for 4 m either side of the bank line, then clear 12 m out. The core stays solid
+    // where perspective widens the blur in pitched views.
+    paint: { 'line-color': channelColor, 'line-width': metres(24, 2), 'line-blur': metres(8, 0.5) },
   })
   if (painterly) style.layers.push(
     ...textureLayer('settled', ['all', siteKind, ['==', ['get', 'kind'], 'land']], 0.9, 'early-sites'),

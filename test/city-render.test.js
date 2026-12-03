@@ -3,7 +3,9 @@ import { test } from 'node:test'
 import { createPropertyExpression, latest, validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
 import { cityStyle } from '../src/city-style.js'
 import { earlyTextureSprite } from '../src/early-textures.js'
-import { cityModelBounds, contextFade } from '../src/lagoon-coverage.js'
+import { readFileSync } from 'node:fs'
+import { cityModelBounds, contextLand, contextWater } from '../src/lagoon-coverage.js'
+import { insideFootprint } from '../src/state.js'
 
 globalThis.location ??= new URL('https://example.com')
 
@@ -132,6 +134,9 @@ test('the water and open ground carry the lagoon textures in the normal render o
       const image = /** @type {any} */ (pattern).value.evaluate({ zoom: 14 }, { type: 3, properties: {} }).name
       assert.equal(image.endsWith('-far'), layer.maxzoom === 15, layer.id)
       assert.ok(ids.indexOf(layer.id) < ids.indexOf('lagoon-context'), layer.id)
+      // A texture never draws at a zoom where its water is hidden.
+      const water = /** @type {any} */ (style.layers.find(item => item.id === layer.id.replace(/-texture(-far)?$/, '')))
+      assert.ok((layer.minzoom ?? 0) >= (water.minzoom ?? 0), layer.id)
     }
     for (const options of modes.slice(1)) {
       const inspection = withTextures(() => cityStyle(era, options))
@@ -142,23 +147,31 @@ test('the water and open ground carry the lagoon textures in the normal render o
   }
 })
 
-test('the city model fades into the present-day context through frames inside its edge', () => {
+test('the city model fades into the present-day context through frames over the water inside its edge', () => {
   const [west, south, east, north] = cityModelBounds
-  const { features } = contextFade()
-  const outer = features[0].geometry.coordinates[0]
-  assert.deepEqual(new Set(outer.map(String)), new Set([[west, south], [west, north], [east, south], [east, north]].map(String)))
-  for (const [index, { geometry, properties }] of features.entries()) {
-    for (const [lng, lat] of geometry.coordinates.flat()) {
-      assert.ok(lng >= west && lng <= east && lat >= south && lat <= north)
+  const { data } = /** @type {any} */ (cityStyle('1500').sources['lagoon-context-fade'])
+  const { features } = JSON.parse(readFileSync(new URL('../public' + data, import.meta.url), 'utf8'))
+  assert.equal(features.length, 32)
+  const covers = (/** @type {any} */ feature, /** @type {number[]} */ point) => feature.geometry.coordinates.some(
+    (/** @type {number[][][]} */ [shell, ...holes]) => insideFootprint(point, shell) && !holes.some(hole => insideFootprint(point, hole)))
+  for (const kind of ['water', 'land']) {
+    const frames = features.filter((/** @type {any} */ feature) => feature.properties.kind === kind)
+    assert.equal(frames.length, 16, kind)
+    for (const [index, { geometry, properties }] of frames.entries()) {
+      for (const [lng, lat] of geometry.coordinates.flat(2)) assert.ok(lng >= west && lng <= east && lat >= south && lat <= north)
+      if (index + 1 < frames.length) assert.ok(properties.opacity > frames[index + 1].properties.opacity)
     }
-    // Each frame's hole is the next frame's outline, so the frames neither overlap nor leave a gap.
-    if (index + 1 < features.length) {
-      assert.deepEqual([...geometry.coordinates[1]].reverse(), features[index + 1].geometry.coordinates[0])
-      assert.ok(properties.opacity > features[index + 1].properties.opacity)
-    }
+    assert.ok(frames[0].properties.opacity > 0.95)
+    assert.ok(frames.at(-1).properties.opacity < 0.05)
   }
-  assert.ok(features[0].properties.opacity > 0.95)
-  assert.ok(features.at(-1).properties.opacity < 0.05)
+  // Each point at the edge fades towards the context across it: open water at the
+  // west edge to the muted water, the island the east edge crosses to the muted land.
+  const under = (/** @type {number[]} */ point) => features.filter((/** @type {any} */ feature) => covers(feature, point))
+    .map((/** @type {any} */ feature) => feature.properties.kind)
+  assert.deepEqual(under([west + 0.00002, 45.425]), ['water'])
+  assert.deepEqual(under([12.37397, 45.440419]), ['land'])
+  const fade = /** @type {any} */ (cityStyle('1500').layers.find(layer => layer.id === 'lagoon-context-fade'))
+  assert.deepEqual(fade.paint['fill-color'], ['match', ['get', 'kind'], 'land', contextLand, contextWater])
   for (const era of editions) {
     const ids = cityStyle(era).layers.map(layer => layer.id)
     assert.equal(ids.indexOf('lagoon-context-fade'), ids.indexOf('lagoon-context') + 1, era)

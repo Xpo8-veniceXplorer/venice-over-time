@@ -396,9 +396,11 @@ test('dated canals feather into the flats beside them, and the medieval rii carr
       assert.equal(ids.indexOf('early-site-water-fade') + 1, ids.indexOf('early-site'), `${era} ${water}`)
       assert.equal(fade.paint['line-color'], layer('early-site-water').paint['fill-color'])
       assert.equal(fade.paint['line-opacity'], undefined)
-      // A blur of half the width keeps the stroke solid on the bank line, so the canal has no hard edge.
+      // A solid core on the bank line, so the canal has no hard edge even where perspective widens the blur.
       const at = (key, zoom) => createExpression(fade.paint[key]).value.evaluate({ zoom })
-      for (const zoom of [11, 15, 18]) assert.equal(at('line-width', zoom), 2 * at('line-blur', zoom), `${era} ${zoom}`)
+      for (const zoom of [11, 15, 18]) {
+        assert.ok(at('line-width', zoom) - 2 * at('line-blur', zoom) >= at('line-width', zoom) / 4, `${era} ${zoom}`)
+      }
       const canal = sites.find(({ properties }) => properties.id === 'medieval-grand-canal').properties
       assert.ok(passes(fade, canal))
       const overlays = sites.filter(({ properties }) => properties.site === 'medieval-giudecca' && properties.height === 0)
