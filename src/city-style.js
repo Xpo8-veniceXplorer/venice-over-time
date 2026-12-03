@@ -8,7 +8,7 @@ import { cadastreLayer, cadastreSource } from './cadastre-1808.js'
 import { modernStyle } from './modern.js'
 import { applyReviewStyle, gradeColors } from './review-style.js'
 import { releasePath } from './release-path.js'
-import { cityModelBounds, contextLand, contextWater, lagoonContextSource } from './lagoon-coverage.js'
+import { cityModelBounds, contextFade, contextLand, contextWater, lagoonContextSource } from './lagoon-coverage.js'
 import { railwayOpeningIds } from './railway-1846-evidence.js'
 import { dorsoduro1846Plan } from './dorsoduro-1846-ordinary.js'
 import { santaLucia1913Locator, santaLucia1913LocatorLayer, santaLuciaFrontageEvidence } from './santa-lucia-frontage-evidence.js'
@@ -615,8 +615,18 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
       },
     })] : []
     const context = style.layers.splice(style.layers.findIndex(layer => layer.id === 'lagoon-context'), 1)
+    // A haze just inside the edge of the city model, so the present-day context does
+    // not meet the reconstruction on a hard line.
+    style.sources['lagoon-context-fade'] = { type: 'geojson', data: contextFade() }
+    /** @type {import('maplibre-gl').LayerSpecification} */
+    const fade = {
+      id: 'lagoon-context-fade',
+      type: 'fill',
+      source: 'lagoon-context-fade',
+      paint: { 'fill-color': contextWater, 'fill-opacity': ['get', 'opacity'], 'fill-antialias': false },
+    }
     style.layers.splice(style.layers.findIndex(layer => layer.id === 'city-buildings'), 0,
-      ...waterEdges, ...overhangs, ...bridges, ...context)
+      ...waterEdges, ...overhangs, ...bridges, ...context, fade)
   }
   return style
 }

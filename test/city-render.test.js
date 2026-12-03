@@ -3,6 +3,7 @@ import { test } from 'node:test'
 import { createPropertyExpression, latest, validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
 import { cityStyle } from '../src/city-style.js'
 import { earlyTextureSprite } from '../src/early-textures.js'
+import { cityModelBounds, contextFade } from '../src/lagoon-coverage.js'
 
 globalThis.location ??= new URL('https://example.com')
 
@@ -53,7 +54,7 @@ test('the shore draws above the dated ground it was baked from', () => {
   const today = cityStyle('today').layers.map(layer => layer.id)
   // Decks, canopies and bridges stand over the shore; the context mask covers it outside the city.
   assert.deepEqual(today.slice(today.indexOf('city-kerbs') + 1, today.indexOf('city-buildings')),
-    ['city-overhangs', 'city-present-bridges', 'lagoon-context'])
+    ['city-overhangs', 'city-present-bridges', 'lagoon-context', 'lagoon-context-fade'])
   for (const era of editions) {
     const ids = cityStyle(era).layers.map(layer => layer.id)
     assert.ok(ids.indexOf('city-kerbs') < ids.indexOf('lagoon-context'), era)
@@ -138,5 +139,33 @@ test('the water and open ground carry the lagoon textures in the normal render o
       assert.ok(!inspection.layers.some(layer => textured(layer) || ground(layer)), `${era} ${JSON.stringify(options)}`)
     }
     assert.ok(!cityStyle(era).layers.some(layer => textured(layer) || ground(layer)), era)
+  }
+})
+
+test('the city model fades into the present-day context through frames inside its edge', () => {
+  const [west, south, east, north] = cityModelBounds
+  const { features } = contextFade()
+  const outer = features[0].geometry.coordinates[0]
+  assert.deepEqual(new Set(outer.map(String)), new Set([[west, south], [west, north], [east, south], [east, north]].map(String)))
+  for (const [index, { geometry, properties }] of features.entries()) {
+    for (const [lng, lat] of geometry.coordinates.flat()) {
+      assert.ok(lng >= west && lng <= east && lat >= south && lat <= north)
+    }
+    // Each frame's hole is the next frame's outline, so the frames neither overlap nor leave a gap.
+    if (index + 1 < features.length) {
+      assert.deepEqual([...geometry.coordinates[1]].reverse(), features[index + 1].geometry.coordinates[0])
+      assert.ok(properties.opacity > features[index + 1].properties.opacity)
+    }
+  }
+  assert.ok(features[0].properties.opacity > 0.95)
+  assert.ok(features.at(-1).properties.opacity < 0.05)
+  for (const era of editions) {
+    const ids = cityStyle(era).layers.map(layer => layer.id)
+    assert.equal(ids.indexOf('lagoon-context-fade'), ids.indexOf('lagoon-context') + 1, era)
+    for (const options of modes.slice(1)) {
+      const style = cityStyle(era, options)
+      assert.equal(style.sources['lagoon-context-fade'], undefined, `${era} ${JSON.stringify(options)}`)
+      assert.ok(!style.layers.some(layer => layer.id === 'lagoon-context-fade'), `${era} ${JSON.stringify(options)}`)
+    }
   }
 })
